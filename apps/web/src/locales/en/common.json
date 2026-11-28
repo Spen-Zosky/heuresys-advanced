@@ -2714,7 +2714,7 @@
     },
     "nonMisurati": "Not measured for insufficient data: {{tratti}}.",
     "nonRaccomandabile": "This proposal is not a recommendation: it penalizes a protected group beyond the threshold, or uses a protected trait in the calculation. Review it before deciding.",
-    "metodo": "Four-fifths method: for each trait the share of people with a favorable outcome ({{favorevole}}) is compared group by group across {{persone}} people; the ratio between the lowest and the highest share must be at least {{soglia}}. Groups with fewer than {{minimo}} people are merged and not compared, and for them the number of people with a favorable outcome is not shown.",
+    "metodo": "Four-fifths method: for each trait the share of people with a favorable outcome ({{favorevole}}) is compared group by group across {{persone}} people; the ratio between the lowest and the highest share must be at least {{soglia}}. Groups with fewer than {{minimo}} people are merged and not compared. No group shows how many people it has or how many have a favorable outcome, and shares are whole percentages, so the count of a small group cannot be worked out by subtraction.",
     "favorevole": {
       "PRONTO_ENTRO_6_MESI": "ready now or within six months",
       "NON_A_RISCHIO_ALTO": "not flagged at high or critical risk of leaving",
@@ -2764,8 +2764,8 @@
       "NON_DICHIARATO": "Not declared",
       "GRUPPI_PICCOLI": "Small groups merged"
     },
-    "gruppoConQuota": "{{gruppo}}: {{favorevoli}} of {{persone}} ({{quota}})",
-    "gruppoSenzaQuota": "{{gruppo}}: {{persone}}, not compared",
+    "gruppoConQuota": "{{gruppo}}: {{quota}}",
+    "gruppoSenzaQuota": "{{gruppo}}: not compared",
     "nessunGruppo": "No people",
     "nonMisurato": "Not measured",
     "ingressiPuliti": "No protected trait enters the calculation.",

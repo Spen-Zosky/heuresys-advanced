@@ -12,9 +12,10 @@
  * quota di persone con l'esito favorevole; il rapporto fra la quota più bassa e la più alta deve
  * stare almeno a 0,8. Un gruppo sotto il minimo di persone non entra nel confronto e non viene
  * mostrato da solo (finisce in «gruppi piccoli»), così la dichiarazione non rivela il tratto di
- * una persona da sola, e i suoi favorevoli non escono. Non è una garanzia di anonimato: incrociando i
- * totali di più tratti si può a volte risalire al conteggio di un gruppo piccolo, quindi la pagina non la
- * promette. I valori mancanti stanno in «non dichiarato» e non entrano nel confronto.
+ * una persona da sola. Perché il conteggio di un gruppo piccolo non si ricavi per differenza
+ * (dai totali di un tratto confrontato per intero meno i gruppi confrontati di un altro), di ogni
+ * gruppo escono solo il nome e la quota a percentuale intera: né le persone né i favorevoli; senza
+ * almeno due gruppi confrontati non esce nessuna quota. Esito e rapporto si decidono sui valori esatti. I valori mancanti stanno in «non dichiarato» e non entrano nel confronto.
  *
  * Il controllo guarda anche gli ingressi del calcolo: un tratto protetto fra gli ingressi rende
  * la proposta non raccomandabile in ogni caso; un ingresso vicino a un tratto (l'anzianità
@@ -44,17 +45,15 @@ export const EquitaGruppoSchema = z
   .object({
     /** Il valore del tratto (FEMALE, DA_40_A_49, IT…) oppure NON_DICHIARATO o GRUPPI_PICCOLI. */
     gruppo: z.string().min(1).max(32),
-    persone: z.number().int().min(0),
-    /** Persone con l'esito favorevole; null quando il gruppo non entra nel confronto (non si mostra). */
-    favorevoli: z.number().int().min(0).nullable(),
-    /** Quota con l'esito favorevole, 0..1; null quando il gruppo non entra nel confronto. */
+    /** Quota con l'esito favorevole, 0..1 a percentuale intera; null quando il gruppo non entra nel confronto.
+     *  Le persone e i favorevoli del gruppo non escono: con i conteggi esatti un gruppo piccolo si ricaverebbe per differenza. */
     quota: z.number().min(0).max(1).nullable(),
     confrontato: z.boolean(),
   })
   .strict()
-  .refine((g) => g.confrontato === (g.favorevoli !== null && g.quota !== null), {
-    message: "un gruppo confrontato porta favorevoli e quota; uno non confrontato non li mostra",
-    path: ["favorevoli"],
+  .refine((g) => g.confrontato === (g.quota !== null), {
+    message: "un gruppo confrontato porta la quota; uno non confrontato non la mostra",
+    path: ["quota"],
   });
 export type EquitaGruppo = z.infer<typeof EquitaGruppoSchema>;
 

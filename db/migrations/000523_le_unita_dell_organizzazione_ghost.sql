@@ -15,6 +15,17 @@
 -- livello 3: 22; livello 4: 2. L'organizzazione ghost di RTL ha quindi 14 unità. Heuresys
 -- System ha 3 unità attive su due livelli, tutte ghost.
 --
+-- EMENDAMENTO E1 (2026-11-28, Enzo: «aggiungerei il ruolo di capo filiale»; ADR-0063 D2, E1).
+-- Le filiali stanno sotto il secondo livello (RTL: le 10 filiali di tipo BRANCH sotto la Divisione
+-- Retail Banking, misura del 2026-11-28 sulla produzione in sola lettura) e prima restavano fuori.
+-- Ora le serve UN SOLO ruolo ghost di Capo filiale per ogni unità del secondo livello che ne ha
+-- sotto di sé: livello 3, tipo FILIALE, `source_unit_id` vuoto perché il ruolo non copia una unità
+-- reale, padre l'unità del secondo livello. La riforma lo riconosce dal tipo e dal padre; le filiali
+-- che serve sono in `sys.v_ghost_filiali_servite`. L'organizzazione ghost di RTL passa da 14 a 15
+-- unità. Rollback dell'emendamento: riportare questo file alla forma del commit precedente e,
+-- prima della catena, chiudere le righe aperte di tipo FILIALE con sys.sys_ghost_riforma dopo aver
+-- tolto il ramo FILIALE dalla vista (la storia resta).
+--
 -- CHE COSA CREA. Solo aggiunte; le tabelle di business si LEGGONO soltanto.
 --   · `sys.v_ghost_units_derivate`: la vista che deriva l'organizzazione ghost dall'albero vivo.
 --     Una unità è attiva se `organization_unit_is_active` e non è scaduta; la radice è
@@ -57,6 +68,51 @@
 BEGIN;
 
 -- ── 1. La vista: l'organizzazione ghost derivata dall'albero vivo ───────────────────────────
+-- EMENDATA il 2026-11-28 (ADR-0063, emendamento E1 di D2): oltre al vertice e ai due livelli
+-- sotto, il ruolo ghost di Capo filiale. Le filiali (unità di tipo BRANCH sotto il secondo
+-- livello) non diventano una unità ghost ciascuna: tutte quelle che stanno sotto la stessa unità
+-- del secondo livello sono servite da un solo ruolo ghost, figlio di quell'unità, con
+-- `source_unit_id` vuoto (il ruolo non copia una unità reale) e livello 3. Le filiali servite si
+-- leggono da `sys.v_ghost_filiali_servite`. La discesa ora attraversa tutto l'albero attivo,
+-- con un tetto di 64 livelli contro i cicli.
+CREATE OR REPLACE VIEW sys.v_ghost_filiali_servite AS
+WITH RECURSIVE attive AS (
+  SELECT u.organization_unit_id, u.organization_unit_tenant_id, u.organization_unit_parent_id,
+         u.organization_unit_code, u.organization_unit_name, u.organization_unit_type,
+         u.organization_unit_manager_user_id
+    FROM sys.sys_organization_units u
+   WHERE u.organization_unit_is_active
+     AND (u.organization_unit_effective_to IS NULL OR u.organization_unit_effective_to >= current_date)
+),
+albero AS (
+  SELECT a.organization_unit_id, a.organization_unit_tenant_id, a.organization_unit_code,
+         a.organization_unit_name, a.organization_unit_type, a.organization_unit_manager_user_id,
+         0 AS livello, NULL::uuid AS secondo_livello_id
+    FROM attive a
+   WHERE a.organization_unit_parent_id IS NULL
+  UNION ALL
+  SELECT f.organization_unit_id, f.organization_unit_tenant_id, f.organization_unit_code,
+         f.organization_unit_name, f.organization_unit_type, f.organization_unit_manager_user_id,
+         al.livello + 1,
+         CASE WHEN al.livello + 1 = 2 THEN f.organization_unit_id ELSE al.secondo_livello_id END
+    FROM attive f
+    JOIN albero al ON al.organization_unit_id = f.organization_unit_parent_id
+                  AND al.organization_unit_tenant_id = f.organization_unit_tenant_id
+   WHERE al.livello < 64
+)
+SELECT organization_unit_tenant_id       AS tenant_id,
+       secondo_livello_id                AS ghost_parent_unit_id,
+       organization_unit_id              AS unit_id,
+       organization_unit_code            AS unit_code,
+       organization_unit_name            AS unit_name,
+       organization_unit_manager_user_id AS manager_user_id,
+       livello::smallint                 AS unit_level
+  FROM albero
+ WHERE livello >= 3 AND organization_unit_type = 'BRANCH';
+
+COMMENT ON VIEW sys.v_ghost_filiali_servite IS
+  'ADR-0063 D2 emendamento E1, mig 000523: le filiali attive sotto il secondo livello, con l''unità del secondo livello sotto cui stanno; le serve il ruolo ghost di Capo filiale.';
+
 CREATE OR REPLACE VIEW sys.v_ghost_units_derivate AS
 WITH RECURSIVE attive AS (
   SELECT u.organization_unit_id, u.organization_unit_tenant_id, u.organization_unit_parent_id,
@@ -87,13 +143,25 @@ SELECT organization_unit_tenant_id AS tenant_id,
        (CASE WHEN livello = 0 THEN 'VERTICE'
              WHEN organization_unit_type = 'DIVISION' THEN 'DIVISIONE'
              ELSE 'DIREZIONE' END)::varchar(16) AS ghost_kind,
-       organization_unit_code      AS ghost_code,
-       organization_unit_name      AS ghost_name,
-       organization_unit_type      AS source_type
-  FROM albero;
+       organization_unit_code::varchar(128)    AS ghost_code,
+       organization_unit_name::varchar(255)    AS ghost_name,
+       organization_unit_type::varchar(64)     AS source_type
+  FROM albero
+UNION ALL
+-- il ruolo ghost di Capo filiale: uno per ogni unità del secondo livello che ha filiali sotto di sé
+SELECT f.tenant_id,
+       NULL::uuid                                        AS source_unit_id,
+       f.ghost_parent_unit_id                            AS source_parent_id,
+       3::smallint                                       AS ghost_level,
+       'FILIALE'::varchar(16)                            AS ghost_kind,
+       ('CAPO-FILIALE-' || p.organization_unit_code)::varchar(128) AS ghost_code,
+       'Capo filiale'::varchar(255)                      AS ghost_name,
+       'BRANCH'::varchar(64)                             AS source_type
+  FROM (SELECT DISTINCT tenant_id, ghost_parent_unit_id FROM sys.v_ghost_filiali_servite) f
+  JOIN sys.sys_organization_units p ON p.organization_unit_id = f.ghost_parent_unit_id;
 
 COMMENT ON VIEW sys.v_ghost_units_derivate IS
-  'ADR-0063 D2, mig 000523: l''organizzazione ghost derivata dal vivo dall''albero delle unità attive del tenant (vertice e due livelli sotto).';
+  'ADR-0063 D2 (emendamento E1), mig 000523: l''organizzazione ghost derivata dal vivo dall''albero delle unità attive del tenant (vertice e due livelli sotto) e il ruolo ghost di Capo filiale, uno per unità del secondo livello con filiali.';
 
 -- ── 2. La storia ────────────────────────────────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS sys.sys_ghost_units (
@@ -115,11 +183,12 @@ CREATE TABLE IF NOT EXISTS sys.sys_ghost_units (
 
 ALTER TABLE sys.sys_ghost_units DROP CONSTRAINT IF EXISTS sys_ghost_units_level_check;
 ALTER TABLE sys.sys_ghost_units ADD CONSTRAINT sys_ghost_units_level_check
-  CHECK (ghost_unit_level BETWEEN 0 AND 2);
+  CHECK (ghost_unit_level BETWEEN 0 AND 3);
 ALTER TABLE sys.sys_ghost_units DROP CONSTRAINT IF EXISTS sys_ghost_units_kind_check;
 ALTER TABLE sys.sys_ghost_units ADD CONSTRAINT sys_ghost_units_kind_check
-  CHECK (ghost_unit_kind IN ('VERTICE', 'DIVISIONE', 'DIREZIONE')
-     AND ((ghost_unit_level = 0) = (ghost_unit_kind = 'VERTICE')));
+  CHECK (ghost_unit_kind IN ('VERTICE', 'DIVISIONE', 'DIREZIONE', 'FILIALE')
+     AND ((ghost_unit_level = 0) = (ghost_unit_kind = 'VERTICE'))
+     AND ((ghost_unit_level = 3) = (ghost_unit_kind = 'FILIALE')));
 ALTER TABLE sys.sys_ghost_units DROP CONSTRAINT IF EXISTS sys_ghost_units_opened_reason_check;
 ALTER TABLE sys.sys_ghost_units ADD CONSTRAINT sys_ghost_units_opened_reason_check
   CHECK (ghost_unit_opened_reason IN ('FORMAZIONE', 'NUOVA', 'MODIFICATA'));
@@ -133,6 +202,10 @@ ALTER TABLE sys.sys_ghost_units ADD CONSTRAINT sys_ghost_units_closed_check
 CREATE UNIQUE INDEX IF NOT EXISTS sys_ghost_units_open_uq
   ON sys.sys_ghost_units (ghost_unit_tenant_id, ghost_unit_source_unit_id)
   WHERE ghost_unit_valid_to IS NULL;
+-- un solo ruolo di Capo filiale aperto per unità del secondo livello (emendamento E1)
+CREATE UNIQUE INDEX IF NOT EXISTS sys_ghost_units_open_ruolo_uq
+  ON sys.sys_ghost_units (ghost_unit_tenant_id, ghost_unit_kind, ghost_unit_source_parent_id)
+  WHERE ghost_unit_valid_to IS NULL AND ghost_unit_source_unit_id IS NULL AND ghost_unit_kind = 'FILIALE';
 CREATE INDEX IF NOT EXISTS sys_ghost_units_tenant_idx
   ON sys.sys_ghost_units (ghost_unit_tenant_id, ghost_unit_valid_from);
 
@@ -194,12 +267,15 @@ BEGIN
   WITH d AS (SELECT * FROM sys.v_ghost_units_derivate WHERE tenant_id = p_tenant_id),
   da_chiudere AS (
     SELECT g.ghost_unit_id,
-           CASE WHEN d.source_unit_id IS NULL THEN 'USCITA' ELSE 'MODIFICATA' END AS motivo
+           CASE WHEN d.tenant_id IS NULL THEN 'USCITA' ELSE 'MODIFICATA' END AS motivo
       FROM sys.sys_ghost_units g
-      LEFT JOIN d ON d.source_unit_id = g.ghost_unit_source_unit_id
+      LEFT JOIN d ON (d.source_unit_id = g.ghost_unit_source_unit_id)
+                  -- un ruolo (Capo filiale) si riconosce dal tipo e dall'unità sotto cui sta
+                  OR (g.ghost_unit_kind = 'FILIALE' AND d.ghost_kind = 'FILIALE'
+                      AND d.source_parent_id = g.ghost_unit_source_parent_id)
      WHERE g.ghost_unit_tenant_id = p_tenant_id
        AND g.ghost_unit_valid_to IS NULL
-       AND (d.source_unit_id IS NULL
+       AND (d.tenant_id IS NULL
             OR g.ghost_unit_level <> d.ghost_level
             OR g.ghost_unit_kind <> d.ghost_kind
             OR g.ghost_unit_code <> d.ghost_code
@@ -224,14 +300,18 @@ BEGIN
          CASE WHEN v_vergine THEN 'FORMAZIONE'
               WHEN EXISTS (SELECT 1 FROM sys.sys_ghost_units s
                             WHERE s.ghost_unit_tenant_id = p_tenant_id
-                              AND s.ghost_unit_source_unit_id = d.source_unit_id) THEN 'MODIFICATA'
+                              AND (s.ghost_unit_source_unit_id = d.source_unit_id
+                                   OR (d.ghost_kind = 'FILIALE' AND s.ghost_unit_kind = 'FILIALE'
+                                       AND s.ghost_unit_source_parent_id = d.source_parent_id))) THEN 'MODIFICATA'
               ELSE 'NUOVA' END,
          v_ora
     FROM sys.v_ghost_units_derivate d
    WHERE d.tenant_id = p_tenant_id
      AND NOT EXISTS (SELECT 1 FROM sys.sys_ghost_units g
                       WHERE g.ghost_unit_tenant_id = p_tenant_id
-                        AND g.ghost_unit_source_unit_id = d.source_unit_id
+                        AND (g.ghost_unit_source_unit_id = d.source_unit_id
+                             OR (d.ghost_kind = 'FILIALE' AND g.ghost_unit_kind = 'FILIALE'
+                                 AND g.ghost_unit_source_parent_id = d.source_parent_id))
                         AND g.ghost_unit_valid_to IS NULL);
   GET DIAGNOSTICS v_aperte = ROW_COUNT;
 

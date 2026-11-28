@@ -31,7 +31,11 @@ async function login(t: TestApp, email: string): Promise<S> {
   return { cookies, csrfToken: body.csrfToken, tenantId };
 }
 
-interface G { ghostUnitId: string; sourceUnitId: string | null; level: number; kind: string; code: string; name: string; openedReason: string; closedReason: string | null; validTo: string | null }
+interface G { ghostUnitId: string; sourceUnitId: string | null; sourceParentId: string | null; level: number; kind: string; code: string; name: string; openedReason: string; closedReason: string | null; validTo: string | null; servedUnits: Array<{ unitId: string; name: string; managerName: string | null }> }
+
+/** Come la riforma riconosce una riga: l'unità reale, o per il Capo filiale il tipo e il padre. */
+const chiave = (sourceUnitId: string | null, kind: string, parent: string | null) =>
+  sourceUnitId ?? `${kind}@${parent}`;
 
 let suite: TestApp;
 let s: S;
@@ -87,15 +91,17 @@ describe("/v1/ghost-units integration", () => {
 
   it("LIST: le unità ghost sono quelle dell'albero vivo, entro il secondo livello, con un solo vertice", async () => {
     const body = await attive();
-    const vista = await pool.query<{ source_unit_id: string; ghost_level: number; ghost_kind: string }>(
-      `SELECT source_unit_id, ghost_level, ghost_kind FROM sys.v_ghost_units_derivate WHERE tenant_id = $1`,
+    const vista = await pool.query<{ source_unit_id: string | null; source_parent_id: string | null; ghost_level: number; ghost_kind: string }>(
+      `SELECT source_unit_id, source_parent_id, ghost_level, ghost_kind FROM sys.v_ghost_units_derivate WHERE tenant_id = $1`,
       [s.tenantId],
     );
     expect(body.allineata).toBe(true);
     expect(body.total).toBe(vista.rowCount);
     expect(body.total).toBeGreaterThan(0);
-    expect(new Set(body.items.map((g) => g.sourceUnitId))).toEqual(new Set(vista.rows.map((v) => v.source_unit_id)));
-    expect(body.items.every((g) => g.level >= 0 && g.level <= 2 && g.validTo === null)).toBe(true);
+    expect(new Set(body.items.map((g) => chiave(g.sourceUnitId, g.kind, g.sourceParentId))))
+      .toEqual(new Set(vista.rows.map((v) => chiave(v.source_unit_id, v.ghost_kind, v.source_parent_id))));
+    expect(body.items.every((g) => g.validTo === null)).toBe(true);
+    expect(body.items.every((g) => (g.kind === "FILIALE" ? g.level === 3 : g.level >= 0 && g.level <= 2))).toBe(true);
     expect(body.items.filter((g) => g.kind === "VERTICE")).toHaveLength(1);
   });
 
@@ -113,7 +119,61 @@ describe("/v1/ghost-units integration", () => {
       [s.tenantId],
     );
     const body = await attive();
-    expect(body.total).toBe(Number(r.rows[0]?.n));
+    expect(body.items.filter((g) => g.kind !== "FILIALE")).toHaveLength(Number(r.rows[0]?.n));
+  });
+
+  it("CAPO FILIALE: un solo ruolo per ogni unità del secondo livello con filiali, che le serve tutte", async () => {
+    // le filiali attive sotto il secondo livello, ricavate qui senza la vista, con l'unità del secondo livello sopra di loro
+    const f = await pool.query<{ anc: string; unit: string }>(
+      `WITH RECURSIVE t AS (
+         SELECT organization_unit_id AS id, organization_unit_type AS tipo, 0 AS l, NULL::uuid AS anc
+           FROM sys.sys_organization_units u
+          WHERE organization_unit_tenant_id = $1 AND organization_unit_is_active
+            AND (organization_unit_effective_to IS NULL OR organization_unit_effective_to >= current_date)
+            AND u.organization_unit_parent_id IS NULL
+         UNION ALL
+         SELECT c.organization_unit_id, c.organization_unit_type, t.l + 1,
+                CASE WHEN t.l + 1 = 2 THEN c.organization_unit_id ELSE t.anc END
+           FROM sys.sys_organization_units c JOIN t ON c.organization_unit_parent_id = t.id
+          WHERE c.organization_unit_is_active AND (c.organization_unit_effective_to IS NULL OR c.organization_unit_effective_to >= current_date) AND t.l < 64)
+       SELECT anc, id AS unit FROM t WHERE l >= 3 AND tipo = 'BRANCH'`,
+      [s.tenantId],
+    );
+    const attese = new Map<string, Set<string>>();
+    for (const x of f.rows) attese.set(x.anc, (attese.get(x.anc) ?? new Set()).add(x.unit));
+    const body = await attive();
+    const ruoli = body.items.filter((g) => g.kind === "FILIALE");
+    expect(ruoli).toHaveLength(attese.size);
+    for (const g of ruoli) {
+      expect(g.sourceUnitId).toBeNull();
+      expect(g.level).toBe(3);
+      expect(g.name).toBe("Capo filiale");
+      // il padre è un'unità ghost del secondo livello
+      expect(body.items.find((p) => p.sourceUnitId === g.sourceParentId)?.level).toBe(2);
+      expect(new Set(g.servedUnits.map((u) => u.unitId))).toEqual(attese.get(g.sourceParentId!));
+    }
+    // le altre unità non servono niente
+    expect(body.items.filter((g) => g.kind !== "FILIALE").every((g) => g.servedUnits.length === 0)).toBe(true);
+  });
+
+  it("CAPO FILIALE: un'altra filiale non apre un secondo ruolo, e la riforma resta a zero", async () => {
+    const body = await attive();
+    const ruolo = body.items.find((g) => g.kind === "FILIALE");
+    if (!ruolo) return; // un tenant senza filiali sotto il secondo livello: niente da provare
+    const prima = ruolo.servedUnits.length;
+    await pool.query(
+      `INSERT INTO sys.sys_organization_units (organization_unit_tenant_id, organization_unit_parent_id,
+              organization_unit_code, organization_unit_name, organization_unit_type, organization_unit_is_active)
+       SELECT organization_unit_tenant_id, organization_unit_id, 'FIL-PROVA-E1', 'Filiale di prova E1', 'BRANCH', true
+         FROM sys.sys_organization_units WHERE organization_unit_id = $1`,
+      [ruolo.sourceParentId],
+    );
+    expect((await deriva()).total).toBe(0);
+    expect(await riforma()).toMatchObject({ aperte: 0, chiuse: 0 });
+    const dopo = (await attive()).items.filter((g) => g.kind === "FILIALE" && g.sourceParentId === ruolo.sourceParentId);
+    expect(dopo).toHaveLength(1);
+    expect(dopo[0]?.ghostUnitId).toBe(ruolo.ghostUnitId);
+    expect(dopo[0]?.servedUnits).toHaveLength(prima + 1);
   });
 
   it("RIFORMA: senza cambiamenti dell'albero non scrive niente", async () => {

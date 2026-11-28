@@ -53,6 +53,9 @@ INFORMATIVE = {
         "una riga per unita' ghost di ogni tenant. Conta stato, non anomalie: lo scarto fra la "
         "vista e la storia lo misura GET /v1/ghost-units (campo allineata) e lo pretende a zero "
         "la post-condizione della 000523 a ogni deploy",
+    "v_ghost_filiali_servite":
+        "ADR-0063 D2 emendamento E1, mig 000523: le filiali sotto il secondo livello che il ruolo "
+        "ghost di Capo filiale serve, una riga per filiale. Conta stato, non anomalie",
     "v_reconciliation_status": "registro delle decisioni di riconciliazione, non un difetto",
     "v_reference_translation_coverage": "copertura traduzioni per entita', metrica",
     "v_pip_completeness": "elenca i PIP incompleti: informativa, ha una soglia propria",

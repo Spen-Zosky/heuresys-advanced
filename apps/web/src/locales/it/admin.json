@@ -630,6 +630,8 @@
     "caption": "Elenco delle posizioni ordinato per titolo",
     "columns": {
       "title": "Posizione",
+      "criticalityRationale": "Perché è critica",
+      "criticalityRationaleHint": "Si scrive nel registro delle posizioni critiche.",
       "criticality": "Criticità",
       "incumbent": "Titolare",
       "unit": "Unità",

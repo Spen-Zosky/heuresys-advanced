@@ -346,6 +346,19 @@ export async function listSuccession(
 
 // ── Critical positions (sys_critical_positions — catalog, no person rows) ────
 
+/**
+ * Il perimetro delle posizioni per chi non vede tutto il tenant: quelle delle unità in cui ricopre un
+ * posto chi sta nel suo perimetro. È lo stesso criterio dei riquadri (`quadro/lenti.ts`), così il
+ * totale del registro e il numero nel riquadro coincidono per chiunque.
+ */
+const nelPerimetro = (positionId: string, param: number): string =>
+  `${positionId} IN (SELECT p1.position_id FROM sys.sys_positions p1
+      WHERE p1.position_organization_unit_id IN (
+            SELECT p2.position_organization_unit_id FROM sys.sys_user_position_assignments a2
+              JOIN sys.sys_positions p2 ON p2.position_id = a2.user_position_assignment_position_id
+             WHERE a2.user_position_assignment_status = 'ACTIVE'
+               AND a2.user_position_assignment_user_id = ANY($${param}::uuid[])))`;
+
 interface CriticalPositionDbRow {
   critical_position_id: string;
   critical_position_tenant_id: string;
@@ -383,6 +396,7 @@ export async function listCriticalPositions(
   q: DbConnector,
   tenantId: string | undefined,
   query: CriticalPositionListQuery,
+  userIdAllowList?: string[],
 ): Promise<{ items: CriticalPosition[]; total: number }> {
   // il registro conta le sole posizioni attive: stessa definizione dei riquadri e dei segnali
   const where: string[] = [`EXISTS (SELECT 1 FROM sys.sys_positions attiva WHERE attiva.position_id = critical_position_position_id AND attiva.position_is_active)`];
@@ -390,6 +404,10 @@ export async function listCriticalPositions(
   if (tenantId) {
     params.push(tenantId);
     where.push(`critical_position_tenant_id = $${params.length}`);
+  }
+  if (userIdAllowList) {
+    params.push(userIdAllowList);
+    where.push(nelPerimetro("critical_position_position_id", params.length));
   }
   const wc = `WHERE ${where.join(" AND ")}`;
 
@@ -474,6 +492,10 @@ export async function listCriticalCoverage(
   if (tenantId) {
     params.push(tenantId);
     where.push(`cp.critical_position_tenant_id = $${params.length}`);
+  }
+  if (userIdAllowList) {
+    params.push(userIdAllowList);
+    where.push(nelPerimetro("cp.critical_position_position_id", params.length));
   }
   const wc = `WHERE ${where.join(" AND ")}`;
 

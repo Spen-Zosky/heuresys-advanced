@@ -630,6 +630,8 @@
     "caption": "Position list sorted by title",
     "columns": {
       "title": "Position",
+      "criticalityRationale": "Why it is critical",
+      "criticalityRationaleHint": "It is written in the critical positions register.",
       "criticality": "Criticality",
       "incumbent": "Incumbent",
       "unit": "Unit",

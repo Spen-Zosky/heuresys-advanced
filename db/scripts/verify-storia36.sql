@@ -6202,6 +6202,8 @@ BEGIN
   -- ST-C5f: togliere la criticità in anagrafica a una posizione del registro
   v_fired := false;
   BEGIN
+    -- 000533: il legame registro-anagrafica si spegne qui, e l'eccezione finale lo riaccende
+    ALTER TABLE sys.sys_positions DISABLE TRIGGER sys_positions_registro_critiche;
     UPDATE sys.sys_positions SET position_criticality = 'MEDIUM'
      WHERE position_id = (SELECT cp.critical_position_position_id FROM sys.sys_critical_positions cp
                            WHERE cp.critical_position_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0' LIMIT 1);
@@ -6218,6 +6220,8 @@ BEGIN
   -- ST-C5f(ii): dichiarare critica in anagrafica una posizione fuori registro
   v_fired := false;
   BEGIN
+    -- 000533: il legame registro-anagrafica si spegne qui, e l'eccezione finale lo riaccende
+    ALTER TABLE sys.sys_positions DISABLE TRIGGER sys_positions_registro_critiche;
     UPDATE sys.sys_positions SET position_criticality = 'CRITICAL'
      WHERE position_id = (SELECT p.position_id FROM sys.sys_positions p
                            WHERE p.position_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'

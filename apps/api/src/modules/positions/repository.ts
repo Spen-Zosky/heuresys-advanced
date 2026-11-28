@@ -254,6 +254,24 @@ export async function insertPosition(
   return rowToPosition(res.rows[0]!);
 }
 
+/* === Registro delle posizioni critiche ================================== */
+
+/** La riga la crea il database (000533) quando la posizione diventa critica: qui si scrive il perché. */
+export async function motivaPosizioneCritica(
+  q: DbConnector,
+  positionId: string,
+  motivazione: string,
+  scrittaDa: { userId: string; agente: boolean },
+): Promise<void> {
+  await q.query(
+    `UPDATE sys.sys_critical_positions
+        SET critical_position_rationale = $2, created_by = $3,
+            critical_position_metadata = critical_position_metadata || jsonb_build_object('motivataDa', $4::text)
+      WHERE critical_position_position_id = $1`,
+    [positionId, motivazione, scrittaDa.userId, scrittaDa.agente ? "agente" : "persona"],
+  );
+}
+
 /* === Update (partial) ================================================== */
 
 export async function updatePositionPartial(

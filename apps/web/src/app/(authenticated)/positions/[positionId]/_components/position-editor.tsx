@@ -40,6 +40,7 @@ interface FormValues {
   reportsToPositionId: string;
   ownerUserId: string;
   criticality: string;
+  criticalityRationale: string;
   economicWeight: string;
   isActive: boolean;
   effectiveFrom: string;
@@ -93,7 +94,7 @@ export function PositionEditor({ positionId }: { positionId: string }) {
     enabled: canUpdate && !ownerMasked && tenantDellaPosizione !== null,
   });
 
-  const { register, handleSubmit, formState } = useForm<FormValues>({
+  const { register, handleSubmit, formState, watch } = useForm<FormValues>({
     values: position.data
       ? {
           title: position.data.title,
@@ -102,6 +103,7 @@ export function PositionEditor({ positionId }: { positionId: string }) {
           reportsToPositionId: position.data.reportsToPositionId ?? "",
           ownerUserId: position.data.ownerUserId ?? "",
           criticality: position.data.criticality ?? "",
+          criticalityRationale: "",
           economicWeight:
             position.data.economicWeight === null || position.data.economicWeight === undefined
               ? ""
@@ -113,6 +115,9 @@ export function PositionEditor({ positionId }: { positionId: string }) {
       : undefined,
   });
 
+  // Quando la posizione diventa critica serve il perché: l'API lo scrive nel registro delle critiche.
+  const diventaCritica = watch("criticality") === "CRITICAL" && position.data?.criticality !== "CRITICAL";
+
   const save = useMutation({
     mutationFn: (v: FormValues) => {
       const body: Record<string, unknown> = {
@@ -121,6 +126,9 @@ export function PositionEditor({ positionId }: { positionId: string }) {
         jobRoleId: orNull(v.jobRoleId),
         reportsToPositionId: orNull(v.reportsToPositionId),
         criticality: orNull(v.criticality),
+        ...(v.criticality === "CRITICAL" && v.criticalityRationale.trim() !== ""
+          ? { criticalityRationale: v.criticalityRationale.trim() }
+          : {}),
         isActive: v.isActive,
         effectiveTo: orNull(v.effectiveTo),
       };
@@ -262,6 +270,27 @@ export function PositionEditor({ positionId }: { positionId: string }) {
                 ))}
               </select>
             </div>
+
+            {diventaCritica && (
+              <div>
+                <label htmlFor="pos-criticality-rationale" className="mb-1 block text-sm font-medium text-foreground">
+                  {t("positions.detail.edit.criticalityRationale")} <span aria-hidden="true">*</span>
+                </label>
+                <Input
+                  id="pos-criticality-rationale"
+                  data-testid="position-edit-criticality-rationale"
+                  aria-required="true"
+                  aria-describedby="pos-criticality-rationale-hint"
+                  {...register("criticalityRationale", {
+                    shouldUnregister: true,
+                    validate: (v) => (v ?? "").trim().length >= 3 || t("positions.detail.edit.criticalityRationaleHint"),
+                  })}
+                />
+                <p id="pos-criticality-rationale-hint" className={`mt-1 text-xs ${formState.errors.criticalityRationale ? "text-danger" : "text-muted-foreground"}`}>
+                  {t("positions.detail.edit.criticalityRationaleHint")}
+                </p>
+              </div>
+            )}
 
             {!weightMasked && (
             <div>

@@ -103,6 +103,9 @@ const TABELLE: Record<string, Riga> = {
   "sys.sys_job_roles": ["PERSONAL", "Modelli e configurazione", "Mansioni"],
   "sys.sys_critical_positions": ["EVALUATION", "Talento e successione", "Posizioni critiche", "nonASe"],
   "sys.sys_position_succession_relevance": ["EVALUATION", "Talento e successione", "Rilevanza per la successione", "nonASe"],
+  // Giudizio sull'uscita (000529, ADR-0063 D3): «rimpianta o no» è un giudizio dell'organizzazione,
+  // non si comunica alla persona, come la successione.
+  "sys.sys_employment_exit_assessments": ["EVALUATION", "Talento e successione", "Giudizi sulle uscite", "nonASe"],
   "sys.sys_position_career_paths": ["PERSONAL", "Carriera", "Percorsi di carriera delle posizioni"],
   "sys.sys_position_kpi_requirements": ["EVALUATION", "Obiettivi e indicatori", "Indicatori richiesti dalle posizioni"],
   "sys.sys_position_learning_requirements": ["SKILL", "Formazione", "Formazione richiesta dalle posizioni"],
@@ -383,6 +386,7 @@ const SOGGETTO: ReadonlySet<string> = new Set([
   "sys.sys_scenarios.scenario_owner_user_id",
   "sys.sys_scenario_shadow_assignments.shadow_assignment_user_id",
   "sys.sys_agent_signals.agent_signal_recipient_user_id",
+  "sys.sys_employment_exit_assessments.exit_assessment_user_id",
   "sys.sys_assessments.assessment_subject_user_id",
   "sys.sys_attendance.attendance_subject_user_id",
   "sys.sys_auth_identities.auth_identity_user_id",

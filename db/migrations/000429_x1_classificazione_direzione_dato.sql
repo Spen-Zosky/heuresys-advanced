@@ -393,7 +393,9 @@ VALUES
   ('sys_cockpit_indicators', 'nativo', 'EMENDATO per la mig 000528 (ADR-0063 D2): catalogo degli strumenti del cockpit dei ruoli ghost, della piattaforma'),
   ('sys_cockpit_thresholds', 'nativo', 'EMENDATO per la mig 000528 (ADR-0063 D3): soglie del cockpit per tenant, proposte dall''agente e approvate dalla persona'),
   ('sys_cockpit_indicator_snapshots', 'nativo', 'EMENDATO per la mig 000528 (ADR-0063 D2): fotografie degli strumenti del cockpit, scritte dal giro notturno'),
-  ('sys_cockpit_alert_acks', 'nativo', 'EMENDATO per la mig 000528 (ADR-0063 D3): riconoscimenti e accantonamenti degli allarmi del cockpit, scritti dall''API');
+  ('sys_cockpit_alert_acks', 'nativo', 'EMENDATO per la mig 000528 (ADR-0063 D3): riconoscimenti e accantonamenti degli allarmi del cockpit, scritti dall''API'),
+  ('sys_employment_exit_assessments', 'nativo', 'EMENDATO per la mig 000529 (ADR-0063 D3): giudizi sulle uscite, proposti dall''agente e confermati dalla persona'),
+  ('sys_attrition_forecasts', 'nativo', 'EMENDATO per la mig 000529 (ADR-0063 D2): stime delle uscite, scritte dal modello di previsione');
 
 INSERT INTO sys.sys_classificazione_direzione_dato (tabella, stato, motivo)
 SELECT tabella, stato, motivo FROM _classificazione_000429
@@ -417,15 +419,15 @@ BEGIN
   -- database vuoto le due misure coincidono (315); su uno gia' popolato le righe in piu'
   -- appartengono ad altri file e non sono un errore di questo.
   SELECT count(*) INTO n_dich FROM _classificazione_000429;
-  IF n_dich <> 342 THEN
-    RAISE EXCEPTION '000429: il file dichiara % righe di classificazione, attese 342', n_dich;
+  IF n_dich <> 344 THEN
+    RAISE EXCEPTION '000429: il file dichiara % righe di classificazione, attese 344', n_dich;
   END IF;
 
   SELECT count(*) INTO n_proprie
     FROM _classificazione_000429 d
     JOIN sys.sys_classificazione_direzione_dato c ON c.tabella = d.tabella AND c.stato = d.stato;
-  IF n_proprie <> 342 THEN
-    RAISE EXCEPTION '000429: attese 342 righe di classificazione di questo file, trovate %', n_proprie;
+  IF n_proprie <> 344 THEN
+    RAISE EXCEPTION '000429: attese 344 righe di classificazione di questo file, trovate %', n_proprie;
   END IF;
 
   SELECT count(*) INTO n_non_class FROM sys.v_tabelle_non_classificate;
@@ -445,14 +447,15 @@ BEGIN
   -- 83 nativo da 000522: sys_agent_signals (F4a).
   -- 84 nativo da 000523: sys_ghost_units, la storia dell'organizzazione ghost (G1).
   -- 88 nativo da 000528: le quattro tabelle del cockpit dei ruoli ghost.
-  IF n_ibrido <> 77 OR n_nativo <> 88 OR n_importato <> 131 OR n_infra <> 46 THEN
-    RAISE EXCEPTION '000429: conteggio inatteso — ibrido=% nativo=% importato=% infrastruttura=% (attesi 77/88/131/46)',
+  -- 90 nativo da 000529: giudizi sulle uscite e stime delle uscite.
+  IF n_ibrido <> 77 OR n_nativo <> 90 OR n_importato <> 131 OR n_infra <> 46 THEN
+    RAISE EXCEPTION '000429: conteggio inatteso — ibrido=% nativo=% importato=% infrastruttura=% (attesi 77/90/131/46)',
       n_ibrido, n_nativo, n_importato, n_infra;
   END IF;
 
   SELECT count(*) INTO n_tot FROM sys.sys_classificazione_direzione_dato;
   n_altre := n_tot - n_proprie;
-  RAISE NOTICE '000429: 342 tabelle classificate (77 ibrido, 88 nativo, 131 importato, 46 infrastruttura); altre righe gia'' presenti, di altri file: %; v_tabelle_non_classificate a zero.', n_altre;
+  RAISE NOTICE '000429: 344 tabelle classificate (77 ibrido, 90 nativo, 131 importato, 46 infrastruttura); altre righe gia'' presenti, di altri file: %; v_tabelle_non_classificate a zero.', n_altre;
 END $$;
 
 COMMIT;

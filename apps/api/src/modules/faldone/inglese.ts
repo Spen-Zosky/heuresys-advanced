@@ -147,6 +147,7 @@ export const TITOLI_EN: Readonly<Record<string, string>> = {
   "Unità negli scenari what-if": "Units in what-if scenarios",
   "Presenza negli scenari what-if": "Presence in what-if scenarios",
   "Prontezza": "Readiness",
+  "Giudizi sulle uscite": "Exit assessments",
   "Punteggi di successione": "Succession scores",
   "Prontezza alla successione": "Succession readiness",
   "Bacini di successione": "Succession pools",

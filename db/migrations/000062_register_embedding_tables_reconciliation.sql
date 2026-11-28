@@ -256,7 +256,11 @@ VALUES
   ('sys_cockpit_indicator_snapshots', 'D', 'EXCLUDE', NULL,
    '[sign-off: EXCLUDE — fotografie degli strumenti del cockpit (ADR-0063 D2, mig 000528): righe scritte dal giro notturno, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000528.]'),
   ('sys_cockpit_alert_acks', 'D', 'EXCLUDE', NULL,
-   '[sign-off: EXCLUDE — riconoscimenti degli allarmi del cockpit (ADR-0063 D3, mig 000528): righe scritte dall''API, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000528.]')
+   '[sign-off: EXCLUDE — riconoscimenti degli allarmi del cockpit (ADR-0063 D3, mig 000528): righe scritte dall''API, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000528.]'),
+  ('sys_employment_exit_assessments', 'D', 'EXCLUDE', NULL,
+   '[sign-off: EXCLUDE — giudizi sulle uscite (ADR-0063 D3, mig 000529): proposti dall''agente e confermati dalla persona, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000529.]'),
+  ('sys_attrition_forecasts', 'D', 'EXCLUDE', NULL,
+   '[sign-off: EXCLUDE — stime delle uscite (ADR-0063 D2, mig 000529): righe scritte dal modello di previsione, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000529.]')
 ON CONFLICT (reconciliation_registry_table_name) DO NOTHING;
 
 DO $$

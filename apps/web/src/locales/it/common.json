@@ -1620,7 +1620,15 @@
       "requestId": "Richiesta",
       "stepId": "Passo",
       "surveyId": "Questionario",
-      "versionId": "Versione"
+      "versionId": "Versione",
+      "horizonsMonths": "Orizzonti in mesi",
+      "draws": "Estrazioni della simulazione",
+      "annualExitRate": "Tasso di uscita annuo imposto",
+      "positionIds": "Posizioni",
+      "constraints": "Vincoli",
+      "maxMoves": "Numero massimo di spostamenti",
+      "maxReadinessMonths": "Prontezza massima in mesi",
+      "protectCritical": "Proteggi le posizioni critiche"
     },
     "valori": {
       "ACCEPTED": "Accettata",

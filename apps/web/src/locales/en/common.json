@@ -1620,7 +1620,15 @@
       "requestId": "Request",
       "stepId": "Step",
       "surveyId": "Survey",
-      "versionId": "Version"
+      "versionId": "Version",
+      "horizonsMonths": "Horizons in months",
+      "draws": "Simulation draws",
+      "annualExitRate": "Imposed annual exit rate",
+      "positionIds": "Positions",
+      "constraints": "Constraints",
+      "maxMoves": "Maximum number of moves",
+      "maxReadinessMonths": "Maximum readiness in months",
+      "protectCritical": "Protect critical positions"
     },
     "valori": {
       "ACCEPTED": "Accepted",

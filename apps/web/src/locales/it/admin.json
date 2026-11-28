@@ -226,7 +226,8 @@
       "kind": "Mostra",
       "tenant": "Tenant",
       "allTenants": "Tutti",
-      "ALL": "Tutte le utenze"
+      "ALL": "Tutte le utenze",
+      "presenza": "Presenza"
     },
     "noRole": "Nessuna posizione attiva",
     "noSite": "—",
@@ -417,6 +418,17 @@
       "chiudiTutte": "Chiudi tutte le sessioni",
       "chiuse": "Sessioni chiuse.",
       "errore": "Operazione non riuscita. Riprova."
+    },
+    "countPresenza": {
+      "IN_FORZA": "{{count}} persone in forza",
+      "IN_FORZA_one": "{{count}} persona in forza",
+      "USCITI": "{{count}} ex dipendenti",
+      "USCITI_one": "{{count}} ex dipendente"
+    },
+    "presenza": {
+      "ALL": "Tutte, anche gli ex dipendenti",
+      "IN_FORZA": "In forza oggi",
+      "USCITI": "Ex dipendenti"
     }
   },
   "tenants": {

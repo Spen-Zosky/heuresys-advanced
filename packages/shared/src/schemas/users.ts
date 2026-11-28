@@ -111,6 +111,10 @@ export const UserListQuerySchema = z.object({
    *  un mandato di piattaforma filtra per tenant; per chi ha un tenant e' ignorato,
    *  perche' il perimetro lo decide il servizio, non la richiesta. */
   tenantId: z.uuid().optional(),
+  /** F3c: «IN_FORZA» = le persone che oggi lavorano nell'organizzazione (non disattivate, cessazione
+   *  non ancora arrivata); «USCITI» = gli ex dipendenti, che restano nel tenant con la loro storia.
+   *  Assente = tutte le utenze, come prima. */
+  presenza: z.enum(["IN_FORZA", "USCITI"]).optional(),
   ...paginationFields(200, 50),
 });
 export type UserListQuery = z.infer<typeof UserListQuerySchema>;

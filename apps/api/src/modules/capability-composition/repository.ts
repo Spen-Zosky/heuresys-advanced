@@ -12,6 +12,7 @@
 import type { Pool, PoolClient } from "pg";
 import { pool } from "../../db/client.js";
 import { VRIO_MAX_PROFICIENCY_RANK } from "@heuresys/shared";
+import { personaInForza } from "../../lib/scope/persone.js";
 import type { CapabilitySubjectType } from "@heuresys/shared";
 
 type Queryable = Pool | PoolClient;
@@ -486,7 +487,8 @@ export async function loadVrioInputs(tenantId: string | null, q: Queryable = poo
   const headcountRes = await q.query<{ headcount: string }>(
     `SELECT count(*)::text AS headcount FROM sys.sys_users u
       WHERE ($1::uuid IS NULL OR u.user_tenant_id = $1::uuid)
-        AND u.user_type NOT IN ('SERVICE', 'GENERATED_INCUMBENT')`, // D3-09: le persone, non le utenze di servizio
+        AND u.user_type IS DISTINCT FROM 'GENERATED_INCUMBENT'
+        AND ${personaInForza("u")}`, // D3-09 + F3c: le persone in forza oggi, non le utenze di servizio né gli ex dipendenti
     [tenantId],
   );
   const headcount = Number(headcountRes.rows[0]?.headcount ?? 0);
@@ -538,6 +540,9 @@ export async function loadVrioInputs(tenantId: string | null, q: Queryable = poo
               avg(CASE WHEN ev.cnt > 0 THEN 1.0 ELSE 0.0 END)                AS evidence_share
          FROM sys.sys_user_skills us
          JOIN sys.sys_skills s ON s.skill_id = us.user_skill_skill_id AND s.skill_group_id IS NOT NULL
+         -- chi possiede la competenza si conta solo se è in forza oggi: il denominatore della rarità
+         -- (headcount) è l'organico di oggi, e chi è uscito non porta più la competenza in azienda
+         JOIN sys.sys_users u ON u.user_id = us.user_skill_user_id AND ${personaInForza("u")}
          LEFT JOIN sys.sys_skill_proficiency_levels pl
                 ON pl.skill_proficiency_level_code = us.user_skill_proficiency
          LEFT JOIN LATERAL (

@@ -80,6 +80,8 @@ export interface EsitoSottoVincoli {
   mesiAllaCopertura: number | null;
   /** quanti spostamenti di valore positivo erano possibili prima dei vincoli */
   candidatiAmmessi: number;
+  /** le persone fra cui l'opzione ha scelto: i candidati ammessi dalla regola 2, prima dei vincoli (per l'equità) */
+  candidati: readonly string[];
 }
 
 function confronta(a: string, b: string): number {
@@ -213,6 +215,7 @@ export function calcolaSottoVincoli(x: IngressoSottoVincoli, vincoli: Vincoli = 
     pesoDaCoprire: daCoprire.reduce((s, p) => s + peso(posizioni.get(p)!.criticita), 0),
     mesiAllaCopertura: spostamenti.length === 0 ? null : Math.max(...spostamenti.map((s) => s.mesi)),
     candidatiAmmessi: ammessi.length,
+    candidati: [...new Set(ammessi.map((s) => s.userId))].sort(confronta),
   };
 }
 

@@ -17,19 +17,25 @@
  *                                  lascia una posizione critica); il risultato `costo_dei_vincoli` dice
  *                                  quanto valore i vincoli tolgono rispetto a B.
  *
- * Equità: B e C spostano persone; finché le opzioni degli scenari non hanno il calcolo di F6b il
- * controllo si dichiara DATI_INSUFFICIENTI e nessuna opzione è raccomandata.
+ * Equità (F6b): per ogni opzione che sposta persone, il controllo confronta per genere, età,
+ * nazionalità e stato civile chi riceve uno spostamento fra i candidati ammessi (pronti, sulle
+ * posizioni da coprire, senza chi esce), prima dei vincoli: così l'effetto dei vincoli sui gruppi si
+ * vede. Nessuna opzione è raccomandata.
  */
 import type { PoolClient } from "pg";
 import { withTransaction } from "../../db/client.js";
 import { UnprocessableEntityError } from "../../errors/index.js";
 import { CALCOLATORE_SOTTO_VINCOLI, calcolaSottoVincoli, type EsitoSottoVincoli, type Vincoli } from "./calcolatori/sotto-vincoli.js";
 import * as repo from "./repository.js";
+import { rigaEquita } from "./service.js";
+import { dichiaraEquita } from "../../lib/equita/index.js";
 import type { Fonte, TitolareOmbraCompleto } from "./repository.js";
 
 export const VINCOLI_DI_RIFERIMENTO: Readonly<Required<Pick<Vincoli, "mesiMassimi" | "proteggiCritiche">>> = { mesiMassimi: 6, proteggiCritiche: true };
-const METODO_EQUITA_PROVVISORIO = "equita-non-calcolata@0.1.0";
-const SOGLIA_EQUITA = 0.8;
+/** Che cosa conta come favorevole in un'opzione di mobilità: ricevere uno spostamento nella soluzione. */
+export const EQUITA_FAVOREVOLE_SPOSTAMENTO = "RICEVE_UNO_SPOSTAMENTO" as const;
+/** Ciò su cui il calcolatore sceglie: la prontezza (in mesi) e la criticità delle posizioni coperte e lasciate. */
+export const EQUITA_INGRESSI_SOTTO_VINCOLI = ["readiness_level", "position_criticality"] as const;
 
 export interface RichiestaSottoVincoli {
   tenantId: string;
@@ -176,11 +182,12 @@ async function calcolaDentro(c: PoolClient, r: RichiestaSottoVincoli): Promise<S
       });
     }
     if (toccaPersone) {
-      await repo.inserisciEquita(c, {
-        optionId, tenantId: r.tenantId, trait: "GENERE",
-        groups: "non confrontati: il calcolo dell'equità sulle opzioni degli scenari non è ancora in servizio (voce F6b del piano)",
-        ratio: null, threshold: SOGLIA_EQUITA, outcome: "DATI_INSUFFICIENTI", method: METODO_EQUITA_PROVVISORIO,
-      });
+      const scelti = new Set(esito.spostamenti.map((x) => x.userId));
+      const d = await dichiaraEquita(c, esito.candidati.map((userId) => ({ userId })), r.tenantId,
+        (x) => scelti.has(x.userId), EQUITA_FAVOREVOLE_SPOSTAMENTO, EQUITA_INGRESSI_SOTTO_VINCOLI);
+      for (const t of d.tratti) {
+        await repo.inserisciEquita(c, { optionId, tenantId: r.tenantId, ...rigaEquita(t), threshold: d.soglia, method: d.metodo });
+      }
     }
     await scriviOmbra(c, { versionId, tenantId: r.tenantId, optionId, uscite, esito, titolari: ombra.titolari });
     opzioni.push({ code: p.code, optionId, esito });

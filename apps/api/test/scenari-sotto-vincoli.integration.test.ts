@@ -4,6 +4,7 @@ import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { userWithRole } from "./helpers/actors.js";
 import { loginRaw } from "./helpers/login.js";
 import { pool, closePool } from "../src/db/client.js";
+import { EQUITA_METODO } from "../src/lib/equita/index.js";
 import { CALCOLATORE_SOTTO_VINCOLI } from "../src/modules/scenari/calcolatori/sotto-vincoli.js";
 
 /**
@@ -91,7 +92,11 @@ describe("F3b-4 — lo scenario sotto vincoli", () => {
     expect(ris("B", "valore_coperto")! >= ris("C", "valore_coperto")!).toBe(true);
     for (const o of v.options) {
       expect(o.recommended).toBe(false);
-      if (o.touchesPeople) expect(o.equityChecks.length).toBeGreaterThan(0);
+      if (o.touchesPeople) {
+        // F6b: il controllo vero, non più quello provvisorio
+        expect(o.equityChecks.length).toBeGreaterThan(0);
+        for (const e of o.equityChecks) expect(e.method).toBe(EQUITA_METODO);
+      }
       for (const r of o.results) {
         expect(r.computedBy).toBe(CALCOLATORE_SOTTO_VINCOLI);
         expect(r.sources.length).toBeGreaterThan(0);

@@ -43,7 +43,7 @@ test.describe("MVP-3 Tappa E-UI /me/security — TOTP enrollment flow", () => {
 
     await expect(page.getByTestId("me-security-page")).toBeVisible();
     await expect(page.getByTestId("me-security-title")).toContainText(
-      /Sicurezza account/i,
+      /Sicurezza dell'account/i,
     );
     await expect(page.getByTestId("me-security-factors-count")).toContainText(/\d+\s+totali/);
 

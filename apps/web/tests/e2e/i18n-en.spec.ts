@@ -82,7 +82,7 @@ const CASES = [
     en: "Skills visible in the catalogue, both global and tenant-scoped.",
   },
   { ns: "blueprints", path: "/blueprints", en: "Blueprint variants with family and industry." },
-  { ns: "ess", path: "/me", en: "My area" }, // IT: "Area personale"
+  { ns: "ess", path: "/me", en: "My HR" }, // IT: "Area personale"
   {
     ns: "analytics",
     path: "/analytics/workforce",

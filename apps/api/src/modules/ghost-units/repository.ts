@@ -5,7 +5,7 @@
  */
 
 import type { Pool, PoolClient } from "pg";
-import type { GhostTraits, GhostUnit } from "@heuresys/shared";
+import type { GhostServedUnit, GhostTraits, GhostUnit } from "@heuresys/shared";
 
 export type DbConnector = Pool | PoolClient;
 
@@ -25,6 +25,7 @@ interface Row {
   ghost_unit_valid_from: Date;
   ghost_unit_valid_to: Date | null;
   ghost_unit_closed_reason: GhostUnit["closedReason"];
+  served_units: GhostServedUnit[];
 }
 
 const SELECT = `
@@ -37,7 +38,23 @@ const SELECT = `
                 THEN m.user_last_name || ', ' || m.user_first_name
               ELSE m.user_display_name END AS manager_name,
          g.ghost_unit_opened_reason, g.ghost_unit_valid_from, g.ghost_unit_valid_to,
-         g.ghost_unit_closed_reason
+         g.ghost_unit_closed_reason,
+         -- il ruolo di Capo filiale (ADR-0063 D2, E1): le filiali vive che serve, per nome
+         COALESCE((
+           SELECT json_agg(json_build_object(
+                    'unitId', f.unit_id, 'code', f.unit_code, 'name', f.unit_name,
+                    'managerUserId', fm.user_id,
+                    'managerName', CASE WHEN fm.user_id IS NULL THEN NULL
+                                        WHEN fm.user_last_name IS NOT NULL AND fm.user_first_name IS NOT NULL
+                                          THEN fm.user_last_name || ', ' || fm.user_first_name
+                                        ELSE fm.user_display_name END)
+                    ORDER BY f.unit_name)
+             FROM sys.v_ghost_filiali_servite f
+             LEFT JOIN sys.sys_users fm
+                    ON fm.user_id = f.manager_user_id AND fm.user_tenant_id = f.tenant_id
+            WHERE g.ghost_unit_kind = 'FILIALE' AND g.ghost_unit_valid_to IS NULL
+              AND f.tenant_id = g.ghost_unit_tenant_id
+              AND f.ghost_parent_unit_id = g.ghost_unit_source_parent_id), '[]'::json) AS served_units
     FROM sys.sys_ghost_units g
     LEFT JOIN sys.sys_organization_units u
            ON u.organization_unit_id = g.ghost_unit_source_unit_id
@@ -63,6 +80,7 @@ function toGhost(r: Row): GhostUnit {
     validFrom: r.ghost_unit_valid_from.toISOString(),
     validTo: r.ghost_unit_valid_to ? r.ghost_unit_valid_to.toISOString() : null,
     closedReason: r.ghost_unit_closed_reason,
+    servedUnits: r.served_units ?? [],
   };
 }
 

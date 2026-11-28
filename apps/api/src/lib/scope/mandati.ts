@@ -63,6 +63,10 @@ export const CAN_GRANT_ROLES: ReadonlySet<RoleCode> = new Set<RoleCode>([
   "PLATFORM_ADMIN",
   "TENANT_ADMIN",
   "SECURITY_ADMIN",
+  // Enzo, 2026-11-28 (mig. 000531): il Direttore Risorse Umane concede e revoca i ruoli alle
+  // persone del proprio tenant. Cade nel ramo tenant-scoped come TENANT_ADMIN; i mandati forti
+  // restano un atto che decide un secondo titolare (ADR-0050 D4), le incompatibilità D7 valgono.
+  "HRMS_MANAGER",
 ]);
 
 /**

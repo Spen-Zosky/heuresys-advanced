@@ -147,19 +147,33 @@ describe("insights API P2 (cap③ succession-readiness + skill-gap)", () => {
 
   it("successione: le posizioni omonime della stessa unità portano ordinale e totale", async () => {
     await recompute(admin, "succession-readiness");
-    const b = (await list(tenantAdmin, "succession-readiness")).json() as {
-      items: (RItem & { positionTitle: string; positionOrgUnitName: string | null; positionSeatNumber: number; positionSeatCount: number })[];
-    };
+    type Voce = RItem & { positionTitle: string; positionOrgUnitName: string | null; positionSeatNumber: number; positionSeatCount: number };
+    const prima = (await list(tenantAdmin, "succession-readiness")).json() as { items: Voce[] };
+    // una posizione ritirata, omonima di una mostrata, non deve gonfiare il totale
+    const ritirata = await pool.query<{ id: string }>(
+      `INSERT INTO sys.sys_positions (position_tenant_id, position_code, position_title, position_organization_unit_id, position_is_active)
+       SELECT position_tenant_id, 'ZZ-PROVA-RITIRATA', position_title, position_organization_unit_id, false
+         FROM sys.sys_positions WHERE position_id = $1
+       RETURNING position_id::text AS id`,
+      [prima.items[0]!.positionId],
+    );
+    let b: { items: Voce[] };
+    try {
+      b = (await list(tenantAdmin, "succession-readiness")).json() as { items: Voce[] };
+    } finally {
+      await pool.query(`DELETE FROM sys.sys_positions WHERE position_id = $1`, [ritirata.rows[0]!.id]);
+    }
     // l'atteso si ricava dal registro delle posizioni, non da un elenco scritto qui
     const attese = await pool.query<{ id: string; n: number; totale: number }>(
       `SELECT position_id::text AS id,
               row_number() OVER (w ORDER BY position_is_active DESC, position_code)::int AS n,
               count(*) OVER (w)::int AS totale
          FROM sys.sys_positions
-       WINDOW w AS (PARTITION BY position_tenant_id, position_title, position_organization_unit_id)`,
+        WHERE position_is_active
+       WINDOW w AS (PARTITION BY position_tenant_id, COALESCE(position_title, position_code), position_organization_unit_id)`,
     );
     const perId = new Map(attese.rows.map((r) => [r.id, r]));
-    for (const i of b.items) {
+    for (const i of b.items.filter((x) => perId.has(x.positionId))) {
       expect([i.positionSeatNumber, i.positionSeatCount]).toEqual([perId.get(i.positionId)!.n, perId.get(i.positionId)!.totale]);
     }
     expect(b.items.some((i) => i.positionSeatCount > 1)).toBe(true);

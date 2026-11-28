@@ -76,6 +76,11 @@ BEGIN
     END IF;
   END LOOP;
 
+  DELETE FROM sys.sys_organization_unit_history
+   WHERE organization_unit_history_id IN (SELECT chiave FROM staging.rtl_nomenclatura_titoli_undo
+                                           WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'INSERT'
+                                             AND tabella = 'sys_organization_unit_history');
+
   PERFORM sys.sys_ghost_riforma('86ba7a65-217f-48ba-8ce5-5c09b40a66b0'::uuid);
 
   UPDATE staging.rtl_nomenclatura_titoli_undo SET annullato_il = clock_timestamp()

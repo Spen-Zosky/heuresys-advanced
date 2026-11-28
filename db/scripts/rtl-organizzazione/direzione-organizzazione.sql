@@ -205,6 +205,29 @@ WITH ins AS (
 INSERT INTO staging.rtl_direzione_organizzazione_undo (run_id, azione, tabella, chiave)
 SELECT (SELECT run_id FROM ctx), 'INSERT', 'sys_tenant_processes', tenant_process_id FROM processi_nuovi;
 
+-- 4bis. La storia dell'organigramma racconta i due cambiamenti (regola C6c della storia: l'ultimo esito
+-- dichiarato è il nome di oggi). Righe della corsa: l'inversa le toglie.
+WITH ins AS (
+  INSERT INTO sys.sys_organization_unit_history (
+    organization_unit_history_unit_id, organization_unit_history_tenant_id, organization_unit_history_change_type,
+    organization_unit_history_old_value, organization_unit_history_new_value, organization_unit_history_effective_at,
+    organization_unit_history_notes)
+  SELECT (SELECT id FROM nuova), x.tenant, 'CREATED', '{"exists": false}'::jsonb,
+         jsonb_build_object('name', 'Direzione Organizzazione e Processi', 'parent_name', 'Divisione Risorse Umane e Organizzazione'),
+         x.dal::timestamptz,
+         'Nasce il presidio dell''organizzazione della banca: progettazione organizzativa, normativa interna, processi, progetti e cambiamento.'
+    FROM ctx x
+  UNION ALL
+  SELECT (SELECT id FROM un WHERE c = 'UFF-ORG'), x.tenant, 'RENAMED',
+         jsonb_build_object('name', 'Ufficio Sviluppo, Formazione e Organizzazione'),
+         jsonb_build_object('name', 'Ufficio Sviluppo e Formazione'), x.dal::timestamptz,
+         'Cede l''organizzazione alla nuova Direzione Organizzazione e Processi e resta su sviluppo e formazione.'
+    FROM ctx x
+  RETURNING organization_unit_history_id
+)
+INSERT INTO staging.rtl_direzione_organizzazione_undo (run_id, azione, tabella, chiave)
+SELECT (SELECT run_id FROM ctx), 'INSERT', 'sys_organization_unit_history', organization_unit_history_id FROM ins;
+
 -- 5. L'inglese dei testi nuovi. Le righe scritte qui sono del giornale (l'inversa le toglie).
 CREATE TEMP TABLE en(entity_table text, entity_id uuid, field text, testo text) ON COMMIT DROP;
 INSERT INTO en

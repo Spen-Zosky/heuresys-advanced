@@ -66,6 +66,12 @@ BEGIN
      WHERE organization_unit_id = r.chiave;
   END LOOP;
 
+  -- la storia scritta dalla corsa si toglie (l'ha creata la corsa, e dopo l'inversa non è più vera)
+  DELETE FROM sys.sys_organization_unit_history
+   WHERE organization_unit_history_id IN (SELECT chiave FROM staging.rtl_direzione_organizzazione_undo
+                                           WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'INSERT'
+                                             AND tabella = 'sys_organization_unit_history');
+
   -- traduzioni: quelle sovrascritte tornano, quelle nuove della corsa si tolgono (le ha create la corsa)
   FOR r IN SELECT azione, riga_prima FROM staging.rtl_direzione_organizzazione_undo
             WHERE run_id = v_run AND annullato_il IS NULL AND tabella = 'sys_reference_translations' LOOP

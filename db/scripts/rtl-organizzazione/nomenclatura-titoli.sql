@@ -136,6 +136,21 @@ UPDATE sys.sys_organization_units
        updated_at = now()
  WHERE organization_unit_id = (SELECT id FROM un WHERE c = 'DIV-MKT');
 
+-- La storia dell'organigramma racconta il cambiamento (regola C6c: l'ultimo esito è il nome di oggi).
+WITH ins AS (
+  INSERT INTO sys.sys_organization_unit_history (
+    organization_unit_history_unit_id, organization_unit_history_tenant_id, organization_unit_history_change_type,
+    organization_unit_history_old_value, organization_unit_history_new_value, organization_unit_history_effective_at,
+    organization_unit_history_notes)
+  SELECT (SELECT id FROM un WHERE c = 'DIV-MKT'), (SELECT tenant FROM ctx), 'RENAMED',
+         jsonb_build_object('name', 'Divisione Marketing e Comunicazione'),
+         jsonb_build_object('name', 'Direzione Marketing e Comunicazione'), TIMESTAMPTZ '2026-11-28 00:00:00+01',
+         'Non ha unità sotto di sé: diventa una Direzione a staff del Direttore Generale (nomenclatura del 2026-11-28).'
+  RETURNING organization_unit_history_id
+)
+INSERT INTO staging.rtl_nomenclatura_titoli_undo (run_id, azione, tabella, chiave)
+SELECT (SELECT run_id FROM ctx), 'INSERT', 'sys_organization_unit_history', organization_unit_history_id FROM ins;
+
 -- L'inglese del nome nuovo, prima di ricavare i titoli inglesi che lo contengono.
 CREATE TEMP TABLE en(entity_table text, entity_id uuid, field text, testo text) ON COMMIT DROP;
 INSERT INTO en VALUES ('sys_organization_units', (SELECT id FROM un WHERE c = 'DIV-MKT'), 'name', 'Marketing and Communications Department');

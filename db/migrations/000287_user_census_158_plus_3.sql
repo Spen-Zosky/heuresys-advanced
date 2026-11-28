@@ -61,7 +61,11 @@ WITH atteso(tenant_code, persone_attese) AS (
 ),
 reale AS (
   SELECT t.tenant_code,
-         count(*) FILTER (WHERE u.user_type IS DISTINCT FROM 'SERVICE') AS persone_reali
+         -- EMENDATO 2026-11-28 (F3c, ADR-0063): chi e' uscito (user_status DEACTIVATED,
+         -- cluster storia36 C15) non e' piu' una persona del censimento. La decisione
+         -- di Enzo del 26/11 aggiunge gli ex dipendenti senza toccare i 158 attivi.
+         count(*) FILTER (WHERE u.user_type IS DISTINCT FROM 'SERVICE'
+                            AND u.user_status IS DISTINCT FROM 'DEACTIVATED') AS persone_reali
     FROM sys.sys_tenancies t
     LEFT JOIN sys.sys_users u ON u.user_tenant_id = t.tenant_id
    GROUP BY t.tenant_code
@@ -81,7 +85,7 @@ SELECT COALESCE(a.tenant_code, r.tenant_code)          AS tenant_code,
 
 COMMENT ON VIEW sys.v_user_census_deviation IS
   '#139 — scostamenti dal censimento dichiarato delle persone (Enzo 2026-08-07: RTL 158 + Heuresys 3). '
-  'Zero righe = censimento rispettato. Le utenze di servizio (user_type=SERVICE) NON contano come persone. '
+  'Zero righe = censimento rispettato. Le utenze di servizio (user_type=SERVICE) e chi e uscito (user_status=DEACTIVATED) NON contano come persone. '
   'Interrogata automaticamente da docs/kb/tools/db_health.py a ogni avvio di sessione.';
 
 -- §3 — post-condizioni.
@@ -110,7 +114,9 @@ BEGIN
     RAISE EXCEPTION '000287: il censimento non torna — %', v_det;
   END IF;
 
-  SELECT count(*) INTO v_pers FROM sys.sys_users WHERE user_type IS DISTINCT FROM 'SERVICE';
+  SELECT count(*) INTO v_pers FROM sys.sys_users
+   WHERE user_type IS DISTINCT FROM 'SERVICE'
+     AND user_status IS DISTINCT FROM 'DEACTIVATED';
   IF v_pers <> 161 THEN
     RAISE EXCEPTION '000287: le persone sono % invece di 161', v_pers;
   END IF;

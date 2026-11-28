@@ -2721,7 +2721,8 @@
       "DIVARIO_AL_PIU_LIEVE": "aligned with the role or with a minor gap",
       "POTENZIALE_ALTO": "assessed as high potential",
       "RIMPIAZZO_SCELTO": "chosen as replacement",
-      "RICEVE_UNO_SPOSTAMENTO": "received a move"
+      "RICEVE_UNO_SPOSTAMENTO": "chosen for a move",
+      "SPOSTATA_IN_PIU_DELLA_META_DELLE_ESTRAZIONI": "moved internally in more than half of the draws"
     },
     "colTratto": "Protected trait",
     "colGruppi": "Groups",

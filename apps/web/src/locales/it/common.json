@@ -2721,7 +2721,8 @@
       "DIVARIO_AL_PIU_LIEVE": "allineata al ruolo o con un divario lieve",
       "POTENZIALE_ALTO": "valutata ad alto potenziale",
       "RIMPIAZZO_SCELTO": "scelta come rimpiazzo",
-      "RICEVE_UNO_SPOSTAMENTO": "ha ricevuto uno spostamento"
+      "RICEVE_UNO_SPOSTAMENTO": "scelta per uno spostamento",
+      "SPOSTATA_IN_PIU_DELLA_META_DELLE_ESTRAZIONI": "spostata internamente in più della metà delle estrazioni"
     },
     "colTratto": "Tratto protetto",
     "colGruppi": "Gruppi",

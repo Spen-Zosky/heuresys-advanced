@@ -440,6 +440,26 @@ export const ScenarioOverTimeCreateSchema = z
   .strict();
 export type ScenarioOverTimeCreate = z.infer<typeof ScenarioOverTimeCreateSchema>;
 
+/**
+ * Lo scenario sotto vincoli (S-T5, mobilità interna ottimale, voce F3b-4): le posizioni da coprire
+ * (senza, quelle oggi senza titolare principale) e i vincoli dell'opzione C. Una posizione indicata
+ * che ha un titolare si considera liberata: nello scenario il titolare esce.
+ */
+export const ScenarioConstrainedCreateSchema = z
+  .object({
+    positionIds: z.array(z.string().uuid()).min(1).max(50).optional(),
+    constraints: z
+      .object({
+        maxMoves: z.number().int().min(0).max(50).optional(),
+        maxReadinessMonths: z.literal([0, 6, 12, 24]).optional(),
+        protectCritical: z.boolean().optional(),
+      })
+      .strict()
+      .optional(),
+  })
+  .strict();
+export type ScenarioConstrainedCreate = z.infer<typeof ScenarioConstrainedCreateSchema>;
+
 /** Uno scenario con la sua versione più recente (null se non ne ha ancora una). */
 export const ScenarioDetailSchema = z
   .object({

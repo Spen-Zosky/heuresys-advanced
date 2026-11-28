@@ -100,6 +100,22 @@ describe("«posizione critica» = posizione attiva nel registro, allineato all'a
     expect(await stato(p.positionId)).toMatchObject({ colonna: "CRITICAL", iscritta: true, rilevanza: true });
   });
 
+  it("chi scrive una posizione non ha bisogno di diritti sul registro: le funzioni girano col proprietario", async () => {
+    const f = await pool.query<{ nome: string; definer: boolean; percorso: string[] | null; superutente: boolean; pubblica: boolean }>(
+      `SELECT p.proname AS nome, p.prosecdef AS definer, p.proconfig AS percorso, r.rolsuper AS superutente,
+              EXISTS (SELECT 1 FROM aclexplode(COALESCE(p.proacl, acldefault('f', p.proowner))) a
+                       WHERE a.grantee = 0 AND a.privilege_type = 'EXECUTE') AS pubblica
+         FROM pg_proc p JOIN pg_roles r ON r.oid = p.proowner
+        WHERE p.pronamespace = 'sys'::regnamespace
+          AND p.proname IN ('sys_registro_critiche_tenant', 'sys_posizione_allinea_registro', 'sys_registro_critiche_allinea')`,
+    );
+    expect(f.rows).toHaveLength(3);
+    for (const x of f.rows) {
+      expect(x).toMatchObject({ definer: true, superutente: false, pubblica: false });
+      expect(x.percorso).toContain("search_path=pg_catalog, sys, pg_temp");
+    }
+  });
+
   it("il registro rifiuta una posizione di un altro tenant", async () => {
     const p = await crea(hr, {});
     const altro = await pool.query<{ id: string }>(`SELECT tenant_id AS id FROM sys.sys_tenancies WHERE tenant_id <> $1 LIMIT 1`, [tenantId]);

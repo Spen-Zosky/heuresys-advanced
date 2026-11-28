@@ -207,8 +207,9 @@ export const positionsService = {
       }
       throw new NotFoundError("Position");
     }
-    const motivazione = motivazioneCritica(actor, patch, target.criticality);
     const updated = await withTransaction(async (tx) => {
+      // letta nella transazione: due scritture insieme non decidono su un valore vecchio
+      const motivazione = motivazioneCritica(actor, patch, await repo.criticitaBloccata(tx, id));
       const riga = await repo.updatePositionPartial(tx, id, patch, actor.userId);
       if (riga && motivazione) {
         await repo.motivaPosizioneCritica(tx, id, motivazione, { userId: actor.userId, agente: !!actor.agente });

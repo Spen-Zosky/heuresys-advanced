@@ -256,6 +256,15 @@ export async function insertPosition(
 
 /* === Registro delle posizioni critiche ================================== */
 
+/** La criticità di adesso, con la riga bloccata fino alla fine della transazione. */
+export async function criticitaBloccata(q: DbConnector, positionId: string): Promise<string | null> {
+  const r = await q.query<{ c: string | null }>(
+    `SELECT position_criticality AS c FROM sys.sys_positions WHERE position_id = $1 FOR UPDATE`,
+    [positionId],
+  );
+  return r.rows[0]?.c ?? null;
+}
+
 /** La riga la crea il database (000533) quando la posizione diventa critica: qui si scrive il perché. */
 export async function motivaPosizioneCritica(
   q: DbConnector,
@@ -265,8 +274,9 @@ export async function motivaPosizioneCritica(
 ): Promise<void> {
   await q.query(
     `UPDATE sys.sys_critical_positions
-        SET critical_position_rationale = $2, created_by = $3,
-            critical_position_metadata = critical_position_metadata || jsonb_build_object('motivataDa', $4::text)
+        SET critical_position_rationale = $2,
+            critical_position_metadata = critical_position_metadata
+              || jsonb_build_object('motivataDa', $4::text, 'motivataDaUtente', $3::text)
       WHERE critical_position_position_id = $1`,
     [positionId, motivazione, scrittaDa.userId, scrittaDa.agente ? "agente" : "persona"],
   );

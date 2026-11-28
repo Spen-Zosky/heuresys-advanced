@@ -211,17 +211,19 @@ WITH ins AS (
   INSERT INTO sys.sys_organization_unit_history (
     organization_unit_history_unit_id, organization_unit_history_tenant_id, organization_unit_history_change_type,
     organization_unit_history_old_value, organization_unit_history_new_value, organization_unit_history_effective_at,
-    organization_unit_history_notes)
+    organization_unit_history_notes, organization_unit_history_actor_user_id)
   SELECT (SELECT id FROM nuova), x.tenant, 'CREATED', '{"exists": false}'::jsonb,
          jsonb_build_object('name', 'Direzione Organizzazione e Processi', 'parent_name', 'Divisione Risorse Umane e Organizzazione'),
-         x.dal::timestamptz,
-         'Nasce il presidio dell''organizzazione della banca: progettazione organizzativa, normativa interna, processi, progetti e cambiamento.'
+         (x.dal::timestamp AT TIME ZONE 'Europe/Rome'),
+         'Nasce il presidio dell''organizzazione della banca: progettazione organizzativa, normativa interna, processi, progetti e cambiamento.',
+         (SELECT organization_unit_manager_user_id FROM sys.sys_organization_units WHERE organization_unit_id = (SELECT id FROM un WHERE c = 'DIV-HR'))
     FROM ctx x
   UNION ALL
   SELECT (SELECT id FROM un WHERE c = 'UFF-ORG'), x.tenant, 'RENAMED',
          jsonb_build_object('name', 'Ufficio Sviluppo, Formazione e Organizzazione'),
-         jsonb_build_object('name', 'Ufficio Sviluppo e Formazione'), x.dal::timestamptz,
-         'Cede l''organizzazione alla nuova Direzione Organizzazione e Processi e resta su sviluppo e formazione.'
+         jsonb_build_object('name', 'Ufficio Sviluppo e Formazione'), (x.dal::timestamp AT TIME ZONE 'Europe/Rome'),
+         'Cede l''organizzazione alla nuova Direzione Organizzazione e Processi e resta su sviluppo e formazione.',
+         (SELECT organization_unit_manager_user_id FROM sys.sys_organization_units WHERE organization_unit_id = (SELECT id FROM un WHERE c = 'DIV-HR'))
     FROM ctx x
   RETURNING organization_unit_history_id
 )

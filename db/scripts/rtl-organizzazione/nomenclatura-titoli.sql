@@ -141,11 +141,12 @@ WITH ins AS (
   INSERT INTO sys.sys_organization_unit_history (
     organization_unit_history_unit_id, organization_unit_history_tenant_id, organization_unit_history_change_type,
     organization_unit_history_old_value, organization_unit_history_new_value, organization_unit_history_effective_at,
-    organization_unit_history_notes)
+    organization_unit_history_notes, organization_unit_history_actor_user_id)
   SELECT (SELECT id FROM un WHERE c = 'DIV-MKT'), (SELECT tenant FROM ctx), 'RENAMED',
          jsonb_build_object('name', 'Divisione Marketing e Comunicazione'),
-         jsonb_build_object('name', 'Direzione Marketing e Comunicazione'), TIMESTAMPTZ '2026-11-28 00:00:00+01',
-         'Non ha unità sotto di sé: diventa una Direzione a staff del Direttore Generale (nomenclatura del 2026-11-28).'
+         jsonb_build_object('name', 'Direzione Marketing e Comunicazione'), (TIMESTAMP '2026-11-28 00:00' AT TIME ZONE 'Europe/Rome'),
+         'Non ha unità sotto di sé: diventa una Direzione a staff del Direttore Generale (nomenclatura del 2026-11-28).',
+         (SELECT organization_unit_manager_user_id FROM sys.sys_organization_units WHERE organization_unit_id = (SELECT id FROM un WHERE c = 'DIV-HR'))
   RETURNING organization_unit_history_id
 )
 INSERT INTO staging.rtl_nomenclatura_titoli_undo (run_id, azione, tabella, chiave)

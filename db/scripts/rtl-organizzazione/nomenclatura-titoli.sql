@@ -6,7 +6,7 @@
 -- Senza -v applica=1 è una prova a secco (ROLLBACK). Fuori catena, con giornale e inversa
 -- (nomenclatura-titoli-inversa.sql -v run_id=<uuid>).
 --
--- PRIMA: la migrazione 000528 (forme dei titoli, attributo «funzione di controllo», titolo originale) e
+-- PRIMA: la migrazione 000531 (forme dei titoli, attributo «funzione di controllo», titolo originale) e
 -- lo script direzione-organizzazione.sql (la Direzione Organizzazione e Processi esiste).
 --
 -- COSA FA, in quest'ordine:
@@ -71,7 +71,7 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'sys' AND table_name = 'sys_positions'
                     AND column_name = 'position_title_original')
      OR to_regprocedure('sys.fn_titolo_responsabile(uuid,text)') IS NULL THEN
-    RAISE EXCEPTION 'guardia: manca la migrazione 000528';
+    RAISE EXCEPTION 'guardia: manca la migrazione 000531';
   END IF;
   IF NOT EXISTS (SELECT 1 FROM un WHERE c = 'DIR-ORG' AND att) THEN
     RAISE EXCEPTION 'guardia: la Direzione Organizzazione e Processi non c''è (prima direzione-organizzazione.sql)';

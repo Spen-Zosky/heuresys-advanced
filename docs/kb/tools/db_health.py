@@ -48,6 +48,11 @@ PSQL = ["psql", "-h", os.environ.get("PGHOST", "localhost"),
 # Viste `v_*` che NON sono sentinelle: contano stato, non anomalie. Una vista
 # elencata qui non fa mai fallire il cruscotto — e senza motivo non e' una deroga.
 INFORMATIVE = {
+    "v_critical_role_coverage_live":
+        "cockpit dei ruoli ghost, mig 000529: la copertura dei ruoli critici calcolata dal vivo, "
+        "una riga per posizione critica attiva (candidati in forza per orizzonte di prontezza). "
+        "Conta stato, non anomalie: la usano il giro notturno e gli agenti, e la maschera dei "
+        "piccoli numeri resta all'API",
     "v_ghost_units_derivate":
         "ADR-0063 D2, mig 000523: l'organizzazione ghost derivata dall'albero vivo delle unita', "
         "una riga per unita' ghost di ogni tenant. Conta stato, non anomalie: lo scarto fra la "

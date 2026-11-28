@@ -147,6 +147,7 @@ export const TITOLI_EN: Readonly<Record<string, string>> = {
   "Unità negli scenari what-if": "Units in what-if scenarios",
   "Presenza negli scenari what-if": "Presence in what-if scenarios",
   "Prontezza": "Readiness",
+  "Giudizi sulle uscite": "Exit assessments",
   "Punteggi di successione": "Succession scores",
   "Prontezza alla successione": "Succession readiness",
   "Bacini di successione": "Succession pools",
@@ -216,6 +217,10 @@ export const TITOLI_EN: Readonly<Record<string, string>> = {
   "Scenari what-if": "What-if scenarios",
   "Versioni degli scenari": "Scenario versions",
   "Segnalazioni ricevute dagli agenti": "Signals received from agents",
+  "Soglie del cockpit approvate": "Cockpit thresholds approved",
+  "Allarmi del cockpit riconosciuti": "Cockpit alarms acknowledged",
+  "Interventi del cockpit decisi": "Cockpit interventions decided",
+  "Piani dell'organico approvati": "Headcount plans approved",
   // Modelli e configurazione
   "Attivazioni dei modelli": "Blueprint activations",
   "Personalizzazioni dei modelli": "Blueprint overrides",

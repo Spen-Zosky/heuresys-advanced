@@ -411,6 +411,9 @@ export interface StoredSubjectPositionRow {
   positionTitle: string | null;
   /** Unità organizzativa della posizione (letta solo dalla successione). */
   positionOrgUnitName?: string | null;
+  /** Ordinale e numero delle posizioni con lo stesso titolo nella stessa unità (solo successione). */
+  positionSeatNumber?: number | null;
+  positionSeatCount?: number | null;
   value: number;
   category: string;
   modelVersion: string;
@@ -624,6 +627,8 @@ function mapSubjectPosition(r: Record<string, unknown>): StoredSubjectPositionRo
     positionCode: (r.position_code as string | null) ?? null,
     positionTitle: (r.position_title as string | null) ?? null,
     positionOrgUnitName: (r.position_org_unit_name as string | null) ?? null,
+    positionSeatNumber: (r.position_seat_number as number | null) ?? null,
+    positionSeatCount: (r.position_seat_count as number | null) ?? null,
     value: Number(r.value),
     category: r.category as string,
     modelVersion: r.model_version as string,
@@ -656,6 +661,8 @@ export async function readReadinessScores(q: DbConnector, scope: ScopeFilter): P
             sr.succession_readiness_score_position_id AS position_id,
             p.position_code, p.position_title,
             ou.organization_unit_name AS position_org_unit_name,
+            seats.seat_number AS position_seat_number,
+            seats.seat_count  AS position_seat_count,
             sr.succession_readiness_score_value         AS value,
             sr.succession_readiness_score_horizon       AS category,
             sr.succession_readiness_score_model_version AS model_version,
@@ -665,6 +672,13 @@ export async function readReadinessScores(q: DbConnector, scope: ScopeFilter): P
      JOIN sys.sys_users u ON u.user_id = sr.succession_readiness_score_user_id
      LEFT JOIN sys.sys_positions p ON p.position_id = sr.succession_readiness_score_position_id
      LEFT JOIN sys.sys_organization_units ou ON ou.organization_unit_id = p.position_organization_unit_id
+     LEFT JOIN (
+       SELECT position_id,
+              row_number() OVER (omonime ORDER BY position_is_active DESC, position_code)::int AS seat_number,
+              count(*) OVER (omonime)::int AS seat_count
+       FROM sys.sys_positions
+       WINDOW omonime AS (PARTITION BY position_tenant_id, position_title, position_organization_unit_id)
+     ) seats ON seats.position_id = sr.succession_readiness_score_position_id
      LEFT JOIN sys.sys_user_position_assignments a
        ON a.user_position_assignment_user_id = sr.succession_readiness_score_user_id
       AND a.user_position_assignment_kind = 'PRIMARY' AND a.user_position_assignment_status = 'ACTIVE'

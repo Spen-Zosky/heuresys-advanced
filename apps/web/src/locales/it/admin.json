@@ -1521,6 +1521,7 @@
     "caption": "Prontezza alla successione (più pronti in cima)",
     "colSubject": "Persona",
     "colPosition": "Posizione-obiettivo",
+    "seat": "Posizione n. {{numero}} di {{totale}}",
     "colUnit": "Unità organizzativa",
     "colValue": "Prontezza",
     "colHorizon": "Orizzonte",

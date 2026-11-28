@@ -1521,6 +1521,7 @@
     "caption": "Succession readiness (most ready first)",
     "colSubject": "Person",
     "colPosition": "Target position",
+    "seat": "Position no. {{numero}} of {{totale}}",
     "colUnit": "Organizational unit",
     "colValue": "Readiness",
     "colHorizon": "Horizon",

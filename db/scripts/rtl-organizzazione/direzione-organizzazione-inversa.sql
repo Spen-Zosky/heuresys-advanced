@@ -39,6 +39,16 @@ BEGIN
     RAISE EXCEPTION 'guardia: una delle due posizioni è stata cambiata dopo la corsa; niente scritto';
   END IF;
 
+  -- unità e processi nuovi: si spengono, e per primi, perché Barbieri torni a guidare l'ufficio
+  -- (un responsabile guida una sola unità: ux_organization_unit_manager_unico)
+  UPDATE sys.sys_tenant_processes SET tenant_process_is_active = false
+   WHERE tenant_process_id IN (SELECT chiave FROM staging.rtl_direzione_organizzazione_undo
+                                WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'INSERT' AND tabella = 'sys_tenant_processes');
+  UPDATE sys.sys_organization_units SET organization_unit_is_active = false, organization_unit_manager_user_id = NULL,
+         organization_unit_effective_to = CURRENT_DATE
+   WHERE organization_unit_id IN (SELECT chiave FROM staging.rtl_direzione_organizzazione_undo
+                                   WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'INSERT' AND tabella = 'sys_organization_units');
+
   -- posizioni e ufficio: i campi toccati tornano dal giornale
   FOR r IN SELECT chiave, riga_prima FROM staging.rtl_direzione_organizzazione_undo
             WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'UPDATE' AND tabella = 'sys_positions' LOOP
@@ -55,15 +65,6 @@ BEGIN
            organization_unit_manager_user_id = (r.riga_prima->>'organization_unit_manager_user_id')::uuid
      WHERE organization_unit_id = r.chiave;
   END LOOP;
-
-  -- unità e processi nuovi: si spengono
-  UPDATE sys.sys_tenant_processes SET tenant_process_is_active = false
-   WHERE tenant_process_id IN (SELECT chiave FROM staging.rtl_direzione_organizzazione_undo
-                                WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'INSERT' AND tabella = 'sys_tenant_processes');
-  UPDATE sys.sys_organization_units SET organization_unit_is_active = false, organization_unit_manager_user_id = NULL,
-         organization_unit_effective_to = CURRENT_DATE
-   WHERE organization_unit_id IN (SELECT chiave FROM staging.rtl_direzione_organizzazione_undo
-                                   WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'INSERT' AND tabella = 'sys_organization_units');
 
   -- traduzioni: quelle sovrascritte tornano, quelle nuove della corsa si tolgono (le ha create la corsa)
   FOR r IN SELECT azione, riga_prima FROM staging.rtl_direzione_organizzazione_undo

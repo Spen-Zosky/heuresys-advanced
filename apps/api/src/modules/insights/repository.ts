@@ -674,10 +674,12 @@ export async function readReadinessScores(q: DbConnector, scope: ScopeFilter): P
      LEFT JOIN sys.sys_organization_units ou ON ou.organization_unit_id = p.position_organization_unit_id
      LEFT JOIN (
        SELECT position_id,
-              row_number() OVER (omonime ORDER BY position_is_active DESC, position_code)::int AS seat_number,
+              row_number() OVER (omonime ORDER BY position_code)::int AS seat_number,
               count(*) OVER (omonime)::int AS seat_count
        FROM sys.sys_positions
-       WINDOW omonime AS (PARTITION BY position_tenant_id, position_title, position_organization_unit_id)
+       -- le ritirate si contano a parte; senza titolo la pagina scrive il codice, quindi vale il codice
+       WINDOW omonime AS (PARTITION BY position_tenant_id, COALESCE(position_title, position_code),
+                                       position_organization_unit_id, position_is_active)
      ) seats ON seats.position_id = sr.succession_readiness_score_position_id
      LEFT JOIN sys.sys_user_position_assignments a
        ON a.user_position_assignment_user_id = sr.succession_readiness_score_user_id

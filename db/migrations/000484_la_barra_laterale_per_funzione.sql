@@ -148,7 +148,7 @@ INSERT INTO barra_mappa (route, persp, grp, ord, icon, label, label_en) VALUES
   ('/me/gaps',                      'PERSONAL',     'me_growth',    1220, 'Crosshair',           'I miei divari di competenze',        'My skill gaps'),
   ('/me/certifications',            'PERSONAL',     'me_growth',    1230, 'BadgeCheck',          'Le mie certificazioni',              'My certifications'),
   ('/me/learning',                  'PERSONAL',     'me_growth',    1240, 'BookOpenCheck',       'La mia formazione',                  'My learning'),
-  ('/me/learning/catalog',        'PERSONAL',     'me_growth',    1250, 'Library',             'Catalogo dei percorsi',              'Learning catalog'),
+  ('/me/learning/catalogue',        'PERSONAL',     'me_growth',    1250, 'Library',             'Catalogo dei percorsi',              'Learning catalog'),
   ('/me/career',                    'PERSONAL',     'me_growth',    1260, 'Milestone',               'La mia carriera',                    'My career'),
   ('/me/career/target',             'PERSONAL',     'me_growth',    1270, 'FlagTriangleRight',                'Obiettivo di carriera',              'Career goal'),
   ('/me/matching',                  'PERSONAL',     'me_growth',    1280, 'Telescope',           'Occupazioni compatibili',            'Matching occupations'),

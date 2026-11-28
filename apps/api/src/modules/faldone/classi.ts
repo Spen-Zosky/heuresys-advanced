@@ -249,6 +249,10 @@ const TABELLE: Record<string, Riga> = {
   // Segnalatori (000522, ADR-0063 E6): le segnalazioni che una persona ha ricevuto nel suo perimetro.
   // Riguardano posizioni, non la persona; la successione non va mai al titolare (guardia G4).
   "sys.sys_agent_signals": ["ACTIVITY", "Assistente e agenti", "Segnalazioni ricevute dagli agenti"],
+  // Cockpit dei ruoli ghost (000528, ADR-0063 D3): la persona vi compare per ciò che ha fatto, come
+  // autrice dell'approvazione di una soglia o del riconoscimento di un allarme.
+  "sys.sys_cockpit_thresholds": ["ACTIVITY", "Assistente e agenti", "Soglie del cockpit approvate"],
+  "sys.sys_cockpit_alert_acks": ["ACTIVITY", "Assistente e agenti", "Allarmi del cockpit riconosciuti"],
   // ── Modelli e configurazione (la persona vi compare come autrice o approvatrice)
   "sys.sys_blueprint_activations": ["ACTIVITY", "Modelli e configurazione", "Attivazioni dei modelli"],
   "sys.sys_blueprint_overrides": ["ACTIVITY", "Modelli e configurazione", "Personalizzazioni dei modelli"],

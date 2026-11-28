@@ -526,6 +526,7 @@ export async function loadVrioInputs(tenantId: string | null, q: Queryable = poo
               ON a.user_position_assignment_position_id = p.position_id
              AND a.user_position_assignment_kind = 'PRIMARY'
              AND a.user_position_assignment_status = 'ACTIVE'
+         JOIN sys.sys_users u ON u.user_id = a.user_position_assignment_user_id AND ${personaInForza("u")}
          JOIN sys.sys_user_skills us
               ON us.user_skill_user_id = a.user_position_assignment_user_id
              AND us.user_skill_skill_id = r.skill_id

@@ -85,7 +85,7 @@ describe("F3c — gli ex dipendenti non entrano nei conteggi di oggi", () => {
     expect(inForza.total).toBe(inForzaPrima.total);
     expect(inForza.items.some((u) => ex.includes(u.userId))).toBe(false);
 
-    const usciti = await elenco({ presenza: "USCITI" });
+    const usciti = await elenco({ type: "STANDARD", presenza: "USCITI" });
     for (const id of ex) expect(usciti.items.map((u) => u.userId)).toContain(id);
     expect(usciti.items.every((u) => u.type !== "SERVICE")).toBe(true);
     expect(inForza.total + usciti.total).toBe((await elenco({ type: "STANDARD" })).total);

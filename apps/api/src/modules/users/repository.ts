@@ -116,7 +116,7 @@ export async function listUsers(
   if (filter.query.presenza) {
     // il predicato chiede l'alias: le colonne di sys.sys_users qui non sono qualificate
     where.push(filter.query.presenza === "IN_FORZA" ? personaInForza("sys_users")
-      : `(${soloPersone("sys_users")} AND NOT ${personaInForza("sys_users")})`); // gli usciti sono persone, non utenze tecniche
+      : `(${soloPersone("sys_users")} AND user_type IS DISTINCT FROM 'GENERATED_INCUMBENT' AND NOT ${personaInForza("sys_users")})`); // gli usciti sono persone, non utenze tecniche
   }
   if (filter.query.search) {
     params.push(`%${filter.query.search}%`);

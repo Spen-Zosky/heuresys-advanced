@@ -142,7 +142,18 @@ BEGIN
   END IF;
 END $$;
 
--- 1. L'unità nuova.
+-- 1. L'ufficio diventa Sviluppo e Formazione, guidato da Russo, che riporta al Direttore Risorse Umane.
+--    Prima dell'unità nuova: un responsabile guida una sola unità (ux_organization_unit_manager_unico).
+UPDATE sys.sys_organization_units
+   SET organization_unit_name = 'Ufficio Sviluppo e Formazione',
+       organization_unit_manager_user_id = (SELECT persona FROM tit WHERE posto = 'POS-UFF-ORG-SPFO-1')
+ WHERE organization_unit_id = (SELECT id FROM un WHERE c = 'UFF-ORG');
+UPDATE sys.sys_positions
+   SET position_title = 'Responsabile Ufficio Sviluppo e Formazione',
+       position_reports_to_position_id = (SELECT id FROM po WHERE c = 'POS-00000403')
+ WHERE position_id = (SELECT id FROM po WHERE c = 'POS-UFF-ORG-SPFO-1');
+
+-- 2. L'unità nuova.
 CREATE TEMP TABLE nuova ON COMMIT DROP AS
 WITH ins AS (
   INSERT INTO sys.sys_organization_units (
@@ -162,22 +173,12 @@ WITH ins AS (
 INSERT INTO staging.rtl_direzione_organizzazione_undo (run_id, azione, tabella, chiave)
 SELECT (SELECT run_id FROM ctx), 'INSERT', 'sys_organization_units', id FROM nuova;
 
--- 2. La posizione di Barbieri passa nella direzione.
+-- 3. La posizione di Barbieri passa nella direzione.
 UPDATE sys.sys_positions
    SET position_organization_unit_id = (SELECT id FROM nuova),
        position_title = 'Responsabile Direzione Organizzazione e Processi',
        position_reports_to_position_id = (SELECT id FROM po WHERE c = 'POS-00000403')
  WHERE position_id = (SELECT id FROM po WHERE c = 'POS-CMD-UFF-ORG');
-
--- 3. L'ufficio diventa Sviluppo e Formazione, guidato da Russo, che riporta al Direttore Risorse Umane.
-UPDATE sys.sys_organization_units
-   SET organization_unit_name = 'Ufficio Sviluppo e Formazione',
-       organization_unit_manager_user_id = (SELECT persona FROM tit WHERE posto = 'POS-UFF-ORG-SPFO-1')
- WHERE organization_unit_id = (SELECT id FROM un WHERE c = 'UFF-ORG');
-UPDATE sys.sys_positions
-   SET position_title = 'Responsabile Ufficio Sviluppo e Formazione',
-       position_reports_to_position_id = (SELECT id FROM po WHERE c = 'POS-00000403')
- WHERE position_id = (SELECT id FROM po WHERE c = 'POS-UFF-ORG-SPFO-1');
 
 -- 4. I due sottoprocessi.
 CREATE TEMP TABLE processi_nuovi ON COMMIT DROP AS

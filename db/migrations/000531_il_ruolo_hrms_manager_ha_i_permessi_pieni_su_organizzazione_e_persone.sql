@@ -65,7 +65,7 @@ BEGIN
     FROM sys.sys_auth_role_permissions rp
     JOIN sys.sys_auth_permissions p ON p.auth_permission_id = rp.auth_permission_id
     JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
-   WHERE r.auth_role_code = 'HRMS_MANAGER'
+   WHERE r.auth_role_code = 'HRMS_MANAGER' AND rp.revoked_at IS NULL
      AND p.auth_permission_code IN ('process_owner:read', 'dashboard_branch:view', 'role:assign');
   IF n_grant <> 3 THEN RAISE EXCEPTION '000531: le concessioni a HRMS_MANAGER sono % invece di 3', n_grant; END IF;
 
@@ -74,7 +74,7 @@ BEGIN
     SELECT 1 FROM sys.sys_auth_role_permissions rp
       JOIN sys.sys_auth_permissions p ON p.auth_permission_id = rp.auth_permission_id
       JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
-     WHERE r.auth_role_code = 'HRMS_MANAGER'
+     WHERE r.auth_role_code = 'HRMS_MANAGER' AND rp.revoked_at IS NULL  -- un ritiro marca la riga (000420)
        AND p.auth_permission_code IN ('whistleblowing:read', 'whistleblowing:manage',
                                       'gdpr:erase', 'gdpr:retention')) THEN
     RAISE EXCEPTION '000531: HRMS_MANAGER porta un permesso che ADR-0036 §5 o un ritiro tengono fuori';

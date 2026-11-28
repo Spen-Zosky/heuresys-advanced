@@ -115,6 +115,18 @@ CREATE TEMP TABLE impronta_prima ON COMMIT DROP AS SELECT
   (SELECT md5(string_agg(to_jsonb(t)::text, '|' ORDER BY t.organization_unit_id)) FROM sys.sys_organization_units t
     WHERE t.organization_unit_id NOT IN (SELECT id FROM toccate)) AS altre_unita;
 
+-- Le sentinelle che riguardano unità, posizioni, ruoli e traduzioni: nessuna deve crescere.
+CREATE TEMP TABLE sentinelle_prima(vista text, n bigint) ON COMMIT DROP;
+DO $$
+DECLARE v text; n bigint;
+BEGIN
+  FOREACH v IN ARRAY ARRAY['v_ruoli_fuori_modello', 'v_direzione_del_dato_violata', 'v_reference_translation_orphans', 'v_reference_translations_senza_soggetto', 'v_tenant_processes_parent_defects', 'v_orphan_position_assignments', 'v_positions_without_job_role', 'v_tenant_boundary_violations'] LOOP
+    IF to_regclass('sys.' || v) IS NULL THEN CONTINUE; END IF;
+    EXECUTE format('SELECT count(*) FROM sys.%I', v) INTO n;
+    INSERT INTO sentinelle_prima VALUES (v, n);
+  END LOOP;
+END $$;
+
 -- A. Le funzioni di controllo.
 INSERT INTO staging.rtl_nomenclatura_titoli_undo (run_id, azione, tabella, chiave, riga_prima)
 SELECT (SELECT run_id FROM ctx), 'UPDATE', 'sys_organization_units', u.organization_unit_id, to_jsonb(u)
@@ -243,6 +255,16 @@ CREATE TEMP TABLE riforma ON COMMIT DROP AS
 SELECT * FROM sys.sys_ghost_riforma((SELECT tenant FROM ctx));
 
 -- Post-condizioni.
+DO $$
+DECLARE s record; n bigint; cresciute text;
+BEGIN
+  FOR s IN SELECT * FROM sentinelle_prima LOOP
+    EXECUTE format('SELECT count(*) FROM sys.%I', s.vista) INTO n;
+    IF n > s.n THEN cresciute := coalesce(cresciute || ', ', '') || s.vista || ' ' || s.n || '→' || n; END IF;
+  END LOOP;
+  IF cresciute IS NOT NULL THEN RAISE EXCEPTION 'post-condizione: sentinelle cresciute: %', cresciute; END IF;
+END $$;
+
 DO $$
 DECLARE peggiori int; p record; q record; n int; rotte text;
 BEGIN

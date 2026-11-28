@@ -66,6 +66,13 @@ BEGIN
      WHERE organization_unit_id = r.chiave;
   END LOOP;
 
+  -- il ruolo di comando concesso dalla corsa si revoca (non si cancella: la concessione resta nella storia)
+  UPDATE sys.sys_user_auth_roles SET user_auth_role_revoked_at = clock_timestamp()
+   WHERE user_auth_role_revoked_at IS NULL
+     AND user_auth_role_id IN (SELECT chiave FROM staging.rtl_direzione_organizzazione_undo
+                                WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'INSERT'
+                                  AND tabella = 'sys_user_auth_roles');
+
   -- la storia scritta dalla corsa si toglie (l'ha creata la corsa, e dopo l'inversa non è più vera)
   DELETE FROM sys.sys_organization_unit_history
    WHERE organization_unit_history_id IN (SELECT chiave FROM staging.rtl_direzione_organizzazione_undo

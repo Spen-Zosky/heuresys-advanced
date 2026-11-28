@@ -142,6 +142,18 @@ BEGIN
   END IF;
 END $$;
 
+-- Le sentinelle che riguardano unità, posizioni, ruoli e traduzioni: nessuna deve crescere.
+CREATE TEMP TABLE sentinelle_prima(vista text, n bigint) ON COMMIT DROP;
+DO $$
+DECLARE v text; n bigint;
+BEGIN
+  FOREACH v IN ARRAY ARRAY['v_ruoli_fuori_modello', 'v_direzione_del_dato_violata', 'v_reference_translation_orphans', 'v_reference_translations_senza_soggetto', 'v_tenant_processes_parent_defects', 'v_orphan_position_assignments', 'v_positions_without_job_role', 'v_tenant_boundary_violations'] LOOP
+    IF to_regclass('sys.' || v) IS NULL THEN CONTINUE; END IF;
+    EXECUTE format('SELECT count(*) FROM sys.%I', v) INTO n;
+    INSERT INTO sentinelle_prima VALUES (v, n);
+  END LOOP;
+END $$;
+
 -- 1. L'ufficio diventa Sviluppo e Formazione, guidato da Russo, che riporta al Direttore Risorse Umane.
 --    Prima dell'unità nuova: un responsabile guida una sola unità (ux_organization_unit_manager_unico).
 UPDATE sys.sys_organization_units
@@ -179,6 +191,24 @@ UPDATE sys.sys_positions
        position_title = 'Responsabile della Direzione Organizzazione e Processi',
        position_reports_to_position_id = (SELECT id FROM po WHERE c = 'POS-00000403')
  WHERE position_id = (SELECT id FROM po WHERE c = 'POS-CMD-UFF-ORG');
+
+-- 3bis. Chi guida un ufficio ha il ruolo di comando TEAM_LEADER (sentinella v_ruoli_fuori_modello, che
+-- lo ricava da v_ruoli_di_comando_attesi). Lo concede il responsabile della Divisione Risorse Umane.
+WITH ins AS (
+  INSERT INTO sys.sys_user_auth_roles (user_auth_role_user_id, user_auth_role_role_id, user_auth_role_tenant_id,
+                                       user_auth_role_granted_by, user_auth_role_reason)
+  SELECT t.persona, r.auth_role_id, x.tenant,
+         (SELECT organization_unit_manager_user_id FROM sys.sys_organization_units WHERE organization_unit_id = (SELECT id FROM un WHERE c = 'DIV-HR')),
+         'Responsabile dell''Ufficio Sviluppo e Formazione dal 2026-11-28 (Direzione Organizzazione e Processi, decisione di Enzo): ruolo di comando atteso.'
+    FROM ctx x JOIN tit t ON t.posto = 'POS-UFF-ORG-SPFO-1'
+    JOIN sys.sys_auth_roles r ON r.auth_role_code = 'TEAM_LEADER'
+   WHERE NOT EXISTS (SELECT 1 FROM sys.sys_user_auth_roles g
+                      WHERE g.user_auth_role_user_id = t.persona AND g.user_auth_role_role_id = r.auth_role_id
+                        AND g.user_auth_role_revoked_at IS NULL)
+  RETURNING user_auth_role_id
+)
+INSERT INTO staging.rtl_direzione_organizzazione_undo (run_id, azione, tabella, chiave)
+SELECT (SELECT run_id FROM ctx), 'INSERT', 'sys_user_auth_roles', user_auth_role_id FROM ins;
 
 -- 4. I due sottoprocessi.
 CREATE TEMP TABLE processi_nuovi ON COMMIT DROP AS
@@ -262,6 +292,16 @@ ON CONFLICT (entity_table, entity_id, field, locale) DO UPDATE
   WHERE sys_reference_translations.text IS DISTINCT FROM EXCLUDED.text;
 
 -- Post-condizioni.
+DO $$
+DECLARE s record; n bigint; cresciute text;
+BEGIN
+  FOR s IN SELECT * FROM sentinelle_prima LOOP
+    EXECUTE format('SELECT count(*) FROM sys.%I', s.vista) INTO n;
+    IF n > s.n THEN cresciute := coalesce(cresciute || ', ', '') || s.vista || ' ' || s.n || '→' || n; END IF;
+  END LOOP;
+  IF cresciute IS NOT NULL THEN RAISE EXCEPTION 'post-condizione: sentinelle cresciute: %', cresciute; END IF;
+END $$;
+
 DO $$
 DECLARE peggiori int; difetti int; p record; i record;
 BEGIN

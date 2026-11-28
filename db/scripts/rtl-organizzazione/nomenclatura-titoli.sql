@@ -136,6 +136,25 @@ UPDATE sys.sys_organization_units
        updated_at = now()
  WHERE organization_unit_id = (SELECT id FROM un WHERE c = 'DIV-MKT');
 
+-- L'inglese del nome nuovo, prima di ricavare i titoli inglesi che lo contengono.
+CREATE TEMP TABLE en(entity_table text, entity_id uuid, field text, testo text) ON COMMIT DROP;
+INSERT INTO en VALUES ('sys_organization_units', (SELECT id FROM un WHERE c = 'DIV-MKT'), 'name', 'Marketing and Communications Department');
+
+INSERT INTO staging.rtl_nomenclatura_titoli_undo (run_id, azione, tabella, chiave, riga_prima)
+SELECT (SELECT run_id FROM ctx), CASE WHEN t.reference_translation_id IS NULL THEN 'INSERT' ELSE 'UPDATE' END,
+       'sys_reference_translations', coalesce(t.reference_translation_id, gen_random_uuid()),
+       CASE WHEN t.reference_translation_id IS NULL
+            THEN jsonb_build_object('entity_table', e.entity_table, 'entity_id', e.entity_id, 'field', e.field, 'locale', 'en')
+            ELSE to_jsonb(t) END
+  FROM en e LEFT JOIN sys.sys_reference_translations t
+    ON t.entity_table = e.entity_table AND t.entity_id = e.entity_id AND t.field = e.field AND t.locale = 'en';
+
+INSERT INTO sys.sys_reference_translations (entity_table, entity_id, field, locale, text, source)
+SELECT entity_table, entity_id, field, 'en', testo, 'LLM' FROM en
+ON CONFLICT (entity_table, entity_id, field, locale) DO UPDATE
+  SET text = EXCLUDED.text, source = 'LLM', updated_at = now()
+  WHERE sys_reference_translations.text IS DISTINCT FROM EXCLUDED.text;
+
 -- C. I titoli dei responsabili.
 CREATE TEMP TABLE cambi ON COMMIT DROP AS
 SELECT p.position_id, p.position_code, u.organization_unit_code AS unita, p.position_title AS vecchio,
@@ -172,23 +191,9 @@ UPDATE sys.sys_positions p
        updated_at = now()
   FROM cambi c WHERE p.position_id = c.position_id;
 
--- E. I bacini di successione delle posizioni cambiate (solo quelli che portavano il nome derivato).
-INSERT INTO staging.rtl_nomenclatura_titoli_undo (run_id, azione, tabella, chiave, riga_prima)
-SELECT (SELECT run_id FROM ctx), 'UPDATE', 'sys_succession_pools', sp.succession_pool_id, to_jsonb(sp)
-  FROM sys.sys_succession_pools sp JOIN cambi c ON c.position_id = sp.succession_pool_position_id
- WHERE sp.succession_pool_name = 'Successione — ' || c.vecchio;
-
-UPDATE sys.sys_succession_pools sp
-   SET succession_pool_name = 'Successione — ' || c.nuovo, updated_at = now()
-  FROM cambi c
- WHERE c.position_id = sp.succession_pool_position_id
-   AND sp.succession_pool_name = 'Successione — ' || c.vecchio;
-
--- D. L'inglese: i titoli cambiati e il nome nuovo di Marketing.
-CREATE TEMP TABLE en(entity_table text, entity_id uuid, field text, testo text) ON COMMIT DROP;
-INSERT INTO en
-SELECT 'sys_organization_units', (SELECT id FROM un WHERE c = 'DIV-MKT'), 'name', 'Marketing and Communications Department'
-UNION ALL SELECT 'sys_positions', position_id, 'title', nuovo_en FROM cambi WHERE nuovo_en IS NOT NULL;
+-- D. L'inglese dei titoli cambiati.
+TRUNCATE en;
+INSERT INTO en SELECT 'sys_positions', position_id, 'title', nuovo_en FROM cambi WHERE nuovo_en IS NOT NULL;
 
 INSERT INTO staging.rtl_nomenclatura_titoli_undo (run_id, azione, tabella, chiave, riga_prima)
 SELECT (SELECT run_id FROM ctx), CASE WHEN t.reference_translation_id IS NULL THEN 'INSERT' ELSE 'UPDATE' END,
@@ -204,6 +209,18 @@ SELECT entity_table, entity_id, field, 'en', testo, 'LLM' FROM en
 ON CONFLICT (entity_table, entity_id, field, locale) DO UPDATE
   SET text = EXCLUDED.text, source = 'LLM', updated_at = now()
   WHERE sys_reference_translations.text IS DISTINCT FROM EXCLUDED.text;
+
+-- E. I bacini di successione delle posizioni cambiate (solo quelli che portavano il nome derivato).
+INSERT INTO staging.rtl_nomenclatura_titoli_undo (run_id, azione, tabella, chiave, riga_prima)
+SELECT (SELECT run_id FROM ctx), 'UPDATE', 'sys_succession_pools', sp.succession_pool_id, to_jsonb(sp)
+  FROM sys.sys_succession_pools sp JOIN cambi c ON c.position_id = sp.succession_pool_position_id
+ WHERE sp.succession_pool_name = 'Successione — ' || c.vecchio;
+
+UPDATE sys.sys_succession_pools sp
+   SET succession_pool_name = 'Successione — ' || c.nuovo, updated_at = now()
+  FROM cambi c
+ WHERE c.position_id = sp.succession_pool_position_id
+   AND sp.succession_pool_name = 'Successione — ' || c.vecchio;
 
 -- F. L'organizzazione ghost si riforma sull'albero nuovo.
 CREATE TEMP TABLE riforma ON COMMIT DROP AS

@@ -35,7 +35,7 @@ BEGIN
   -- guardia: i campi scritti sono ancora quelli
   IF EXISTS (SELECT 1 FROM sys.sys_positions p JOIN staging.rtl_direzione_organizzazione_undo g
                ON g.tabella = 'sys_positions' AND g.chiave = p.position_id AND g.run_id = v_run AND g.annullato_il IS NULL
-              WHERE p.position_title NOT IN ('Responsabile Direzione Organizzazione e Processi', 'Responsabile Ufficio Sviluppo e Formazione')) THEN
+              WHERE p.position_title NOT IN ('Responsabile della Direzione Organizzazione e Processi', 'Responsabile dell''Ufficio Sviluppo e Formazione')) THEN
     RAISE EXCEPTION 'guardia: una delle due posizioni è stata cambiata dopo la corsa; niente scritto';
   END IF;
 

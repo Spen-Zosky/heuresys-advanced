@@ -149,7 +149,7 @@ UPDATE sys.sys_organization_units
        organization_unit_manager_user_id = (SELECT persona FROM tit WHERE posto = 'POS-UFF-ORG-SPFO-1')
  WHERE organization_unit_id = (SELECT id FROM un WHERE c = 'UFF-ORG');
 UPDATE sys.sys_positions
-   SET position_title = 'Responsabile Ufficio Sviluppo e Formazione',
+   SET position_title = 'Responsabile dell''Ufficio Sviluppo e Formazione',
        position_reports_to_position_id = (SELECT id FROM po WHERE c = 'POS-00000403')
  WHERE position_id = (SELECT id FROM po WHERE c = 'POS-UFF-ORG-SPFO-1');
 
@@ -176,7 +176,7 @@ SELECT (SELECT run_id FROM ctx), 'INSERT', 'sys_organization_units', id FROM nuo
 -- 3. La posizione di Barbieri passa nella direzione.
 UPDATE sys.sys_positions
    SET position_organization_unit_id = (SELECT id FROM nuova),
-       position_title = 'Responsabile Direzione Organizzazione e Processi',
+       position_title = 'Responsabile della Direzione Organizzazione e Processi',
        position_reports_to_position_id = (SELECT id FROM po WHERE c = 'POS-00000403')
  WHERE position_id = (SELECT id FROM po WHERE c = 'POS-CMD-UFF-ORG');
 

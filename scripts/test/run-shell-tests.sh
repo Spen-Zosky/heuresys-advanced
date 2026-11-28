@@ -793,6 +793,31 @@ if [ -f "$CG" ] && [ -f "$DW" ]; then
   { [ "$rc" = 1 ] && <<<"$out" grep -q 'NON VERDE'; } \
     && ok "atlante: atlas-freshness rosso anche sul commit dell'atlante => non deploya" \
     || fail "atlante ancora rosso ($rc: $out)"
+
+  # --- 28/11/2026: UN DEPLOY FALLITO NON SI RITENTA OGNI 5 MINUTI.
+  #     Quel giorno la 000287 ha fermato il deploy di b35904bd alle 14:36 UTC e il timer l'ha
+  #     rilanciato a ogni tick, riapplicando ogni volta 000001-000286. Qui vm-deploy.sh e' un
+  #     sostituto che esce 7 e conta le proprie chiamate.
+  cp "$F/af_green.json" "$F/persha/$SHA_AF_ATLANTE.json"
+  rm -f "$W/.deploy-watch-state"
+  printf '#!/usr/bin/env bash\necho x >> "%s/chiamate"\nexit "${STUB_RC:-7}"\n' "$F" > "$W/scripts/vm-deploy.sh"
+  dwr() { BLOCCO_FILE="$W/.blocco-prova" BLOCCO_GH=true CI_GATE_FIXTURE="$F/persha" REPO_DIR="$W" bash "$W/scripts/deploy-watch.sh" "$@" 2>&1; }
+  chiamate() { wc -l < "$F/chiamate" 2>/dev/null | tr -d ' ' || echo 0; }
+  out="$(dwr)"; rc=$?
+  { [ "$rc" = 7 ] && grep -q "^fallito:$SHA_AF_ARMATO" "$W/.deploy-watch-state" && [ "$(chiamate)" = 1 ]; } \
+    && ok "deploy fallito: esce con il codice di vm-deploy e scrive fallito:<sha>" || fail "deploy fallito non registrato ($rc: $out)"
+  out="$(dwr)"; rc=$?
+  { [ "$rc" = 0 ] && <<<"$out" grep -q "FALLITO" && [ "$(chiamate)" = 1 ]; } \
+    && ok "deploy fallito: il tick dopo NON ritenta (vm-deploy non richiamato)" || fail "deploy fallito ritentato in automatico ($rc, chiamate $(chiamate): $out)"
+  out="$(STUB_RC=0 dwr --riprova)"; rc=$?
+  { [ "$rc" = 0 ] && [ "$(chiamate)" = 2 ] && [ ! -s "$W/.deploy-watch-state" ]; } \
+    && ok "deploy fallito: --riprova ritenta una volta, e il verde toglie il blocco" || fail "--riprova ($rc, chiamate $(chiamate): $out)"
+  printf 'fallito:%s 2026-11-28T14:36:19Z rc=1\n' "$SHA_FIX" > "$W/.deploy-watch-state"
+  out="$(STUB_RC=0 dwr)"; rc=$?
+  { [ "$rc" = 0 ] && [ "$(chiamate)" = 3 ]; } \
+    && ok "deploy fallito di un altro sha: un commit nuovo armato riparte da solo" || fail "sha nuovo bloccato dal fallimento vecchio ($rc: $out)"
+  out="$(dwr --boh)"; rc=$?
+  [ "$rc" = 2 ] && ok "deploy-watch: argomento sconosciuto => 2" || fail "deploy-watch argomento sconosciuto ($rc)"
   rm -rf "$F"
 else
   fail "$CG o $DW mancante"
@@ -2091,10 +2116,10 @@ RT="$(mktemp -d)"
   echo b > b; git add b; git commit -qm B; git push -q origin HEAD:refs/heads/main
   git switch -q -c laterale; echo c > c; git add c; git commit -qm C; git push -q origin HEAD:refs/heads/laterale
   git switch -q --detach origin/main 2>/dev/null || git checkout -q main
-  touch "$RT/dump"; echo "$RT/dump" > "$RT/mark"
+  touch "$RT/dump"; echo "$RT/dump" > "$RT/mark"; echo "000001_x.sql:nessuno" > "$RT/registro"
 ) >/dev/null 2>&1
 W="$RT/w"; B="$(git -C "$W" rev-parse origin/main)"; C="$(git -C "$W" rev-parse laterale)"; A="$(git -C "$W" rev-parse origin/prod)"
-rl() { ( cd "$W" && RILASCIO_BACKUP_MARK="$RT/mark" RILASCIO_NO_RINNOVO=1 "$@" ) >/dev/null 2>&1; }
+rl() { ( cd "$W" && RILASCIO_BACKUP_MARK="$RT/mark" RILASCIO_NO_RINNOVO=1 RILASCIO_REGISTRO="$RT/registro" "$@" ) >/dev/null 2>&1; }
 prod_e() { [ "$(git -C "$RT/origin.git" rev-parse refs/heads/prod)" = "$1" ]; }
 rl env RILASCIO_CI_STATO="6 5 0 1" bash scripts/rilascia.sh "$B"; e=$?
 [ $e = 1 ] && prod_e "$A" && ok "rilascia: CI rossa -> fermo, prod non si muove" || fail "rilascia: CI rossa non ferma (exit $e)"
@@ -2120,6 +2145,8 @@ rl env RILASCIO_CI_STATO="6 6 0 0" bash scripts/rilascia.sh "$B"; e=$?
 [ $e = 1 ] && prod_e "$C" && ok "rilascia: servirebbe un force-push -> fermo" || fail "rilascia: non fast-forward non ferma (exit $e)"
 ( cd "$ROOT" && RILASCIO_CI_STATO="6 6 0 0" ARMA_DRYRUN=1 bash scripts/rilascia.sh HEAD --dry-run ) >/dev/null 2>&1; e=$?
 [ $e = 1 ] && ok "rilascia: variabili di test su origin reale -> fermo" || fail "rilascia: variabili di test accettate su origin reale (exit $e)"
+( cd "$ROOT" && RILASCIO_CATENA_ESITO=0 ARMA_DRYRUN=1 bash scripts/rilascia.sh HEAD --dry-run ) >/dev/null 2>&1; e=$?
+[ $e = 1 ] && ok "rilascia: RILASCIO_CATENA_ESITO su origin reale -> fermo (G5 non si scavalca)" || fail "rilascia: G5 scavalcabile su origin reale (exit $e)"
 # G0 (22/11): cartella indietro rispetto a origin/main => ff-only e si prosegue; divergente => fermo
 git -C "$W" reset -q --hard "$A" 2>/dev/null; git -C "$RT/origin.git" update-ref refs/heads/prod "$A"
 rl env RILASCIO_CI_STATO="6 6 0 0" bash scripts/rilascia.sh "$B" --dry-run; e=$?
@@ -2127,6 +2154,22 @@ rl env RILASCIO_CI_STATO="6 6 0 0" bash scripts/rilascia.sh "$B" --dry-run; e=$?
 git -C "$W" reset -q --hard "$A"; echo x > "$W/x"; git -C "$W" add x; git -C "$W" -c user.email=t@t -c user.name=t commit -qm locale
 rl env RILASCIO_CI_STATO="6 6 0 0" bash scripts/rilascia.sh "$B"; e=$?
 [ $e = 1 ] && prod_e "$A" && ok "rilascia G0: cartella divergente => fermo, prod non si muove" || fail "rilascia G0 divergente (exit $e)"
+# G5 (28/11/2026): se il deploy riapplichera' la catena, la catena si prova sulla copia della
+# produzione, e un rosso lì ferma il rilascio. Il caso vero: la 000287 cadeva a meta' deploy.
+git -C "$W" reset -q --hard "$B"; git -C "$RT/origin.git" update-ref refs/heads/prod "$B"
+mkdir -p "$W/db/migrations"; echo "SELECT 1;" > "$W/db/migrations/000002_y.sql"
+git -C "$W" add db; git -C "$W" -c user.email=t@t -c user.name=t commit -qm D; git -C "$W" push -q origin HEAD:refs/heads/main
+D="$(git -C "$W" rev-parse HEAD)"
+rl env RILASCIO_CI_STATO="6 6 0 0" RILASCIO_CATENA_ESITO=1 bash scripts/rilascia.sh "$D"; e=$?
+[ $e = 1 ] && prod_e "$B" && ok "rilascia G5: migrazione in attesa + catena rossa sulla copia della produzione => fermo" || fail "rilascia G5 catena rossa non ferma (exit $e)"
+: > "$RT/registro.vuoto"
+rl env RILASCIO_CI_STATO="6 6 0 0" RILASCIO_CATENA_ESITO=0 RILASCIO_REGISTRO="$RT/registro.vuoto" bash scripts/rilascia.sh "$D"; e=$?
+[ $e = 1 ] && prod_e "$B" && ok "rilascia G5: registro della produzione vuoto => fermo (non si dichiara sicuro al buio)" || fail "rilascia G5 registro vuoto (exit $e)"
+echo "000002_y.sql:$(git -C "$W" show "$D:db/migrations/000002_y.sql" | sha256sum | awk '{print $1}')" > "$RT/registro.allineato"
+rl env RILASCIO_CI_STATO="6 6 0 0" RILASCIO_CATENA_ESITO=1 RILASCIO_REGISTRO="$RT/registro.allineato" bash scripts/rilascia.sh "$D" --dry-run; e=$?
+[ $e = 0 ] && prod_e "$B" && ok "rilascia G5: niente in attesa => la catena non gira al deploy, la prova non serve" || fail "rilascia G5 niente in attesa (exit $e)"
+rl env RILASCIO_CI_STATO="6 6 0 0" RILASCIO_CATENA_ESITO=0 bash scripts/rilascia.sh "$D"; e=$?
+[ $e = 0 ] && prod_e "$D" && ok "rilascia G5: catena verde sulla copia della produzione => arma" || fail "rilascia G5 verde non arma (exit $e)"
 rm -rf "$RT"
 # 23/11: vm-deploy.sh (senza copia rilasciata) si allinea allo sha armato, non alla punta
 section "sync-target.sh — DEPLOY_SHA vince su origin/<ramo> (prova R1 sul gemello)"

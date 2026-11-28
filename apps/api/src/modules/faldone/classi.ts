@@ -256,6 +256,9 @@ const TABELLE: Record<string, Riga> = {
   // autrice dell'approvazione di una soglia o del riconoscimento di un allarme.
   "sys.sys_cockpit_thresholds": ["ACTIVITY", "Assistente e agenti", "Soglie del cockpit approvate"],
   "sys.sys_cockpit_alert_acks": ["ACTIVITY", "Assistente e agenti", "Allarmi del cockpit riconosciuti"],
+  // Interventi del cockpit e piano dell'organico (000530): la persona li mette in coda, li conferma o li approva.
+  "sys.sys_cockpit_interventions": ["ACTIVITY", "Assistente e agenti", "Interventi del cockpit decisi"],
+  "sys.sys_headcount_plans": ["ACTIVITY", "Posizione e organizzazione", "Piani dell'organico approvati"],
   // ── Modelli e configurazione (la persona vi compare come autrice o approvatrice)
   "sys.sys_blueprint_activations": ["ACTIVITY", "Modelli e configurazione", "Attivazioni dei modelli"],
   "sys.sys_blueprint_overrides": ["ACTIVITY", "Modelli e configurazione", "Personalizzazioni dei modelli"],

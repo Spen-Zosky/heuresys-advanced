@@ -260,7 +260,11 @@ VALUES
   ('sys_employment_exit_assessments', 'D', 'EXCLUDE', NULL,
    '[sign-off: EXCLUDE — giudizi sulle uscite (ADR-0063 D3, mig 000529): proposti dall''agente e confermati dalla persona, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000529.]'),
   ('sys_attrition_forecasts', 'D', 'EXCLUDE', NULL,
-   '[sign-off: EXCLUDE — stime delle uscite (ADR-0063 D2, mig 000529): righe scritte dal modello di previsione, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000529.]')
+   '[sign-off: EXCLUDE — stime delle uscite (ADR-0063 D2, mig 000529): righe scritte dal modello di previsione, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000529.]'),
+  ('sys_headcount_plans', 'D', 'EXCLUDE', NULL,
+   '[sign-off: EXCLUDE — piano dell''organico (ADR-0063 D3, mig 000530): righe scritte e approvate dalla persona, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000530.]'),
+  ('sys_cockpit_interventions', 'D', 'EXCLUDE', NULL,
+   '[sign-off: EXCLUDE — interventi del cockpit (ADR-0063 D3, mig 000530): preparati dall''agente e confermati dalla persona, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000530.]')
 ON CONFLICT (reconciliation_registry_table_name) DO NOTHING;
 
 DO $$

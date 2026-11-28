@@ -102,7 +102,7 @@ describe("GET /v1/me/quadro", () => {
     expect(nonVisto.insight.map((i) => i.chiave)).not.toContain("segnalazioni-aperte");
   });
 
-  it("«posizioni critiche» conta la sola criticità CRITICAL; la criticità alta ha la sua voce, in due lingue", async () => {
+  it("«posizioni critiche» conta il registro; la criticità alta ha la sua voce, in due lingue", async () => {
     const t0 = await pool.query<{ tenant_id: string }>(
       `SELECT u.user_tenant_id AS tenant_id FROM sys.sys_users u WHERE u.user_email = 'federica.marchetti@rtl-bank.org'`,
     );
@@ -110,14 +110,16 @@ describe("GET /v1/me/quadro", () => {
     const hr = { userId: "00000000-0000-0000-0000-000000000000", tenantId, roles: ["TENANT_ADMIN"] } as ActorContext;
     // l'atteso si ricava dal registro delle posizioni
     const attesi = await pool.query<{ c: string; scoperte: number; senza: number }>(
-      `SELECT p.position_criticality AS c,
+      `SELECT CASE WHEN EXISTS (SELECT 1 FROM sys.sys_critical_positions r WHERE r.critical_position_position_id = p.position_id)
+                   THEN 'CRITICAL' ELSE p.position_criticality END AS c,
               count(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a
                  WHERE a.user_position_assignment_position_id = p.position_id AND a.user_position_assignment_status = 'ACTIVE'))::int AS scoperte,
               count(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM sys.sys_succession_pools sp
                  JOIN sys.sys_successor_candidates sc ON sc.successor_candidate_pool_id = sp.succession_pool_id
                  WHERE sp.succession_pool_position_id = p.position_id))::int AS senza
          FROM sys.sys_positions p
-        WHERE p.position_is_active AND p.position_tenant_id = $1 AND p.position_criticality IN ('CRITICAL','HIGH')
+        WHERE p.position_is_active AND p.position_tenant_id = $1 AND (p.position_criticality = 'HIGH'
+           OR EXISTS (SELECT 1 FROM sys.sys_critical_positions r WHERE r.critical_position_position_id = p.position_id))
         GROUP BY 1`,
       [tenantId],
     );

@@ -384,13 +384,14 @@ export async function listCriticalPositions(
   tenantId: string | undefined,
   query: CriticalPositionListQuery,
 ): Promise<{ items: CriticalPosition[]; total: number }> {
-  const where: string[] = [];
+  // il registro conta le sole posizioni attive: stessa definizione dei riquadri e dei segnali
+  const where: string[] = [`EXISTS (SELECT 1 FROM sys.sys_positions attiva WHERE attiva.position_id = critical_position_position_id AND attiva.position_is_active)`];
   const params: unknown[] = [];
   if (tenantId) {
     params.push(tenantId);
     where.push(`critical_position_tenant_id = $${params.length}`);
   }
-  const wc = where.length ? `WHERE ${where.join(" AND ")}` : "";
+  const wc = `WHERE ${where.join(" AND ")}`;
 
   const totalRow = await q.query<{ total: string }>(
     `SELECT count(*)::text AS total FROM sys.sys_critical_positions ${wc}`,
@@ -468,13 +469,13 @@ export async function listCriticalCoverage(
   /** Il perimetro di chi guarda (sottoalbero o se' stesso): vuoto/assente = tutti i candidati del tenant. */
   userIdAllowList?: string[],
 ): Promise<{ items: CriticalCoverage[]; total: number }> {
-  const where: string[] = [];
+  const where: string[] = [`EXISTS (SELECT 1 FROM sys.sys_positions attiva WHERE attiva.position_id = cp.critical_position_position_id AND attiva.position_is_active)`];
   const params: unknown[] = [];
   if (tenantId) {
     params.push(tenantId);
     where.push(`cp.critical_position_tenant_id = $${params.length}`);
   }
-  const wc = where.length ? `WHERE ${where.join(" AND ")}` : "";
+  const wc = `WHERE ${where.join(" AND ")}`;
 
   const totalRow = await q.query<{ total: string }>(
     `SELECT count(*)::text AS total FROM sys.sys_critical_positions cp ${wc}`,

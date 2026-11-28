@@ -54,6 +54,22 @@ describe("anche le ripartizioni per valore le fa il sistema", () => {
     expect(c?.perValore?.["m"]).toBeUndefined();
   });
 
+  it("dice che i conteggi di un elenco a più pagine sono parziali", () => {
+    const items = [{ stato: "ACTIVE" }, { stato: "ACTIVE" }];
+    expect(contaBooleani({ items, total: 40 })?.nota).toContain("2 righe di questa pagina su 40");
+    expect(contaBooleani({ items, total: 2 })?.nota).not.toContain("questa pagina");
+  });
+
+  it("non conta codici, identificativi e valute come scelte", () => {
+    const c = contaBooleani({ items: [{ positionCode: "CEO", currency: "EUR", stato: "ACTIVE" }, { positionCode: "CFO", currency: "EUR", stato: "ACTIVE" }] });
+    expect(Object.keys(c?.perValore ?? {})).toEqual(["stato"]);
+  });
+
+  it("per «posizione critica» le istruzioni indicano il registro, non isCritical", () => {
+    expect(ISTRUZIONI_ASSISTENTE).toContain("critical-positions");
+    expect(ISTRUZIONI_ASSISTENTE).not.toContain("isCritical=true");
+  });
+
   it("le istruzioni dicono di copiare le ripartizioni da perValore", () => {
     expect(ISTRUZIONI_ASSISTENTE).toContain("perValore");
   });

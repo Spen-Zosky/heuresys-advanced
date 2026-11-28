@@ -15,6 +15,7 @@
  * Le lenti contano persone, posizioni, richieste: mai un nome né un importo individuale. Quelle
  * su rischio d'uscita e retribuzioni girano solo per i mandati HR (`soloMandatoHR`).
  */
+import { nelRegistroCritiche } from "../../lib/posizioni-critiche.js";
 import type { AreaQuadro, Insight } from "@heuresys/shared";
 import { pool } from "../../db/client.js";
 import { contaSegnalazioniAperte } from "../whistleblowing/repository.js";
@@ -90,7 +91,7 @@ export const LENTI: Lente[] = [
     chiave: "posizioni-critiche-scoperte",
     aree: ["organizzazione", "posizioni"],
     sql: `WITH ${POS} SELECT count(*)::int AS valore, NULL::int AS prima FROM pos
-           WHERE pos.position_criticality = 'CRITICAL' AND NOT ${OCCUPATA}`,
+           WHERE ${nelRegistroCritiche("pos.position_id")} AND NOT ${OCCUPATA}`,
     leggi: (v, _p, L) =>
       v === 0
         ? { tono: "positivo", titolo: L.t("Tutte le posizioni critiche hanno un titolare", "Every critical position has a holder"), dettaglio: L.t("Nessun processo importante è senza una persona che lo presidia.", "No important process is without someone looking after it."), azione: null }
@@ -105,7 +106,7 @@ export const LENTI: Lente[] = [
     chiave: "alta-criticita-scoperte",
     aree: ["organizzazione", "posizioni"],
     sql: `WITH ${POS} SELECT count(*)::int AS valore, NULL::int AS prima FROM pos
-           WHERE pos.position_criticality = 'HIGH' AND NOT ${OCCUPATA}`,
+           WHERE pos.position_criticality = 'HIGH' AND NOT ${nelRegistroCritiche("pos.position_id")} AND NOT ${OCCUPATA}`,
     leggi: (v, _p, L) =>
       v === 0
         ? null
@@ -140,7 +141,7 @@ export const LENTI: Lente[] = [
     chiave: "critiche-senza-successore",
     aree: ["organizzazione", "posizioni"],
     sql: `WITH ${POS} SELECT count(*)::int AS valore, NULL::int AS prima FROM pos
-           WHERE pos.position_criticality = 'CRITICAL'
+           WHERE ${nelRegistroCritiche("pos.position_id")}
              AND NOT EXISTS (SELECT 1 FROM sys.sys_succession_pools sp
                                JOIN sys.sys_successor_candidates sc ON sc.successor_candidate_pool_id = sp.succession_pool_id
                               WHERE sp.succession_pool_position_id = pos.position_id)`,
@@ -158,7 +159,7 @@ export const LENTI: Lente[] = [
     chiave: "alta-criticita-senza-successore",
     aree: ["organizzazione", "posizioni"],
     sql: `WITH ${POS} SELECT count(*)::int AS valore, NULL::int AS prima FROM pos
-           WHERE pos.position_criticality = 'HIGH'
+           WHERE pos.position_criticality = 'HIGH' AND NOT ${nelRegistroCritiche("pos.position_id")}
              AND NOT EXISTS (SELECT 1 FROM sys.sys_succession_pools sp
                                JOIN sys.sys_successor_candidates sc ON sc.successor_candidate_pool_id = sp.succession_pool_id
                               WHERE sp.succession_pool_position_id = pos.position_id)`,

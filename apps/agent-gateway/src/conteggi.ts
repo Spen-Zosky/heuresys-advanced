@@ -25,11 +25,14 @@ const MAX_CAMPI = 12;
 const MAX_VALORI = 12;
 /** Un valore a scelta della piattaforma: maiuscole, cifre e trattini bassi (READY_NOW, CANDIDATE). */
 const SCELTA = /^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*$/;
+/** Campi scritti in maiuscolo che non sono una scelta: codici, identificativi, valute. */
+const NON_SCELTA = /(code|codice|id|currency|valuta|sigla)$/i;
 
 function contaScelte(righe: Riga[]): Record<string, Record<string, number>> {
   const perValore: Record<string, Record<string, number>> = {};
   const campi = new Set(righe.flatMap((r) => Object.keys(r)));
   for (const campo of campi) {
+    if (NON_SCELTA.test(campo)) continue;
     const valori = righe.map((r) => r[campo] ?? null);
     if (!valori.every((v) => v === null || (typeof v === "string" && SCELTA.test(v)))) continue;
     const conta = new Map<string, number>();
@@ -61,10 +64,13 @@ export function contaBooleani(dati: unknown): ConteggiBooleani | null {
   const perValore = contaScelte(righe as Riga[]);
   const haScelte = Object.keys(perValore).length > 0;
   if (Object.keys(perCampo).length === 0 && !haScelte) return null;
+  const total = (dati as Record<string, unknown>)["total"];
+  const parziale = typeof total === "number" && total > righe.length;
   return {
     suRighe: righe.length,
     perCampo,
     ...(haScelte ? { perValore } : {}),
-    nota: "conteggi fatti dal sistema sulle righe lette: per quanti sono veri o falsi, e per le ripartizioni per valore (perValore), usa questi numeri, non contare a mente",
+    nota: "conteggi fatti dal sistema sulle righe lette: per quanti sono veri o falsi, e per le ripartizioni per valore (perValore), usa questi numeri, non contare a mente" +
+      (parziale ? `. Attenzione: riguardano solo le ${righe.length} righe di questa pagina su ${total}: per la ripartizione completa leggi tutte le pagine e somma` : ""),
   };
 }

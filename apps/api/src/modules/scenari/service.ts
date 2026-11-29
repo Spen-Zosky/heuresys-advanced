@@ -55,10 +55,11 @@ const TRATTO_SCENARIO: Readonly<Record<EquitaTratto, "GENERE" | "ETA" | "NAZIONA
 };
 
 /** La riga da salvare per un tratto: i gruppi come JSON, con il tratto vero quando la colonna lo riduce ad ALTRO. */
-export function rigaEquita(t: EquitaControlloTratto): { trait: string; groups: string; ratio: number | null; outcome: string } {
+export function rigaEquita(t: EquitaControlloTratto, persone: number): { trait: string; groups: string; ratio: number | null; outcome: string } {
   return {
     trait: TRATTO_SCENARIO[t.tratto],
-    groups: JSON.stringify({ tratto: t.tratto, gruppi: t.gruppi }),
+    // I gruppi portano solo nome e quota: le persone escono una volta, sul totale della proposta.
+    groups: JSON.stringify({ tratto: t.tratto, persone, gruppi: t.gruppi }),
     ratio: t.rapporto,
     outcome: t.esito,
   };
@@ -210,7 +211,7 @@ async function calcolaDentro(c: PoolClient, r: RichiestaUscite, uscite: string[]
       const d = await dichiaraEquita(c, candidatiConsiderati(esito, ombra.posizioni, successori, uscite), r.tenantId,
         (x) => scelti.has(x.userId), EQUITA_FAVOREVOLE_SUCCESSIONE, EQUITA_INGRESSI_SUCCESSIONE);
       for (const t of d.tratti) {
-        await repo.inserisciEquita(c, { optionId, tenantId: r.tenantId, ...rigaEquita(t), threshold: d.soglia, method: d.metodo });
+        await repo.inserisciEquita(c, { optionId, tenantId: r.tenantId, ...rigaEquita(t, d.persone), threshold: d.soglia, method: d.metodo });
       }
     }
     await scriviOmbraOpzione(c, { versionId, tenantId: r.tenantId, optionId, uscite, esito, titolari: ombra.titolari });

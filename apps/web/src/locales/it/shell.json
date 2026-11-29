@@ -71,7 +71,7 @@
       "learning": "Formazione",
       "learning_training-initiatives": "Iniziative formative",
       "admin_roles": "Ruoli e permessi",
-      "admin_agent-capabilities": "Capacità dell'agente",
+      "admin_agent-capabilities": "Capacità degli agenti",
       "admin_agent-requests": "Richieste dell'agente",
       "admin_mfa-policy": "Autenticazione a più fattori",
       "provenance": "Registro di provenienza",
@@ -113,7 +113,10 @@
       "me_kpis": "I miei KPI",
       "me_analytics": "Le mie analisi",
       "tenant-processes": "Processi",
-      "organization_backstage": "Backstage"
+      "organization_backstage": "Backstage",
+      "admin_agent-weekly-summary": "Riepilogo settimanale",
+      "admin_catalogo-kpi": "Catalogo dei KPI",
+      "admin_tassonomie": "Tassonomie"
     },
     "rami": {
       "dash_aree": "Contesti",
@@ -146,7 +149,8 @@
       "ag_assistenti": "Assistenti",
       "me_docs": "La mia documentazione",
       "dash_azienda": "Azienda",
-      "dash_processi": "Processi"
+      "dash_processi": "Processi",
+      "cfg_agenti": "Controllo degli agenti"
     }
   },
   "tabs": {

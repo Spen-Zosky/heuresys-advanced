@@ -2383,7 +2383,7 @@
   },
   "backstage": {
     "title": "Backstage",
-    "description": "L'organizzazione ghost del cliente: il vertice, le divisioni e le direzioni, ricavati dal vivo dall'albero delle unità. Per ognuna un Capo agente affianca il responsabile reale.",
+    "description": "L'organizzazione ghost del cliente: il vertice, le divisioni e le direzioni, ricavati dal vivo dall'albero delle unità, e un solo Capo filiale per tutte le filiali. Per ognuna un Capo agente affianca il responsabile reale.",
     "negato": "Per ora il Backstage è riservato ai ruoli di amministrazione della piattaforma e di responsabile della direzione HR. Se ti serve, puoi inviare una richiesta all'Amministratore del Sistema.",
     "back": "← Organigramma",
     "guida": {
@@ -2548,7 +2548,11 @@
       "nonUnita": "Nessuna: è un ruolo comune alle filiali qui sotto",
       "personeValore_one": "{{totali}} nella filiale servita",
       "personeValore_other": "{{totali}} nelle {{filiali}} filiali servite",
-      "filialiServite": "Filiali servite"
+      "filialiServite": "Filiali servite",
+      "responsabiliValore_one": "{{count}} responsabile, uno per filiale su {{filiali}}",
+      "responsabiliValore_other": "{{count}} responsabili, uno per filiale su {{filiali}}",
+      "posizioniValore_one": "{{posizioni}} posizione nelle filiali servite, scoperte: {{scoperte}}",
+      "posizioniValore_other": "{{posizioni}} posizioni nelle filiali servite, scoperte: {{scoperte}}"
     }
   }
 }

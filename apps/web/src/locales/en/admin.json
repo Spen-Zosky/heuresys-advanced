@@ -2383,7 +2383,7 @@
   },
   "backstage": {
     "title": "Backstage",
-    "description": "The client's ghost organization: the apex, the divisions and the departments, derived live from the unit tree. For each one an agent Head works alongside the real head.",
+    "description": "The client's ghost organization: the apex, the divisions and the departments, derived live from the unit tree, and a single branch manager for all the branches. For each one an agent Head works alongside the real head.",
     "negato": "For now the Backstage is reserved for the platform administration and HR department head roles. If you need it, you can send a request to the System Administrator.",
     "back": "← Org chart",
     "guida": {
@@ -2548,7 +2548,11 @@
       "nonUnita": "None: it is a role shared by the branches below",
       "personeValore_one": "{{totali}} in the branch served",
       "personeValore_other": "{{totali}} in the {{filiali}} branches served",
-      "filialiServite": "Branches served"
+      "filialiServite": "Branches served",
+      "responsabiliValore_one": "{{count}} head, one per branch out of {{filiali}}",
+      "responsabiliValore_other": "{{count}} heads, one per branch out of {{filiali}}",
+      "posizioniValore_one": "{{posizioni}} position in the branches served, vacant: {{scoperte}}",
+      "posizioniValore_other": "{{posizioni}} positions in the branches served, vacant: {{scoperte}}"
     }
   }
 }

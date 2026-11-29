@@ -114,9 +114,7 @@
       "me_analytics": "My analytics",
       "tenant-processes": "Processes",
       "organization_backstage": "Backstage",
-      "admin_agent-weekly-summary": "Weekly summary",
-      "admin_catalogo-kpi": "KPI catalog",
-      "admin_tassonomie": "Taxonomies"
+      "admin_agent-weekly-summary": "Weekly summary"
     },
     "rami": {
       "dash_aree": "Contexts",

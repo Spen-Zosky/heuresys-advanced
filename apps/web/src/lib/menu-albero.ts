@@ -192,8 +192,6 @@ export const PERCORSO: Record<string, { gruppo: string; ramo: string[]; ordine: 
   "/organization/backstage": { gruppo: "agenti", ramo: ["ag_ghost"], ordine: 820 },
   "/admin/agent-capabilities": { gruppo: "agenti", ramo: ["cfg_agenti"], ordine: 830 },
   "/admin/agent-weekly-summary": { gruppo: "agenti", ramo: ["cfg_agenti"], ordine: 840 },
-  "/admin/catalogo-kpi": { gruppo: "people", ramo: ["talent", "talento_risultati"], ordine: 535 },
-  "/admin/tassonomie": { gruppo: "configuration", ramo: ["cfg_dati"], ordine: 1295 },
   "/org-director/advisor": { gruppo: "agenti", ramo: ["ag_assistenti"], ordine: 890 },
   "/me/org-chart": { gruppo: "me", ramo: ["me_lavoro"], ordine: 910 },
   "/me": { gruppo: "me", ramo: ["me_lavoro"], ordine: 920 },
@@ -282,8 +280,6 @@ export const ICONA_RAMO: Record<string, string> = {
 export const ICONA_VOCE: Record<string, string> = {
   "/admin/agent-capabilities": "Cpu",
   "/admin/agent-weekly-summary": "CalendarRange",
-  "/admin/catalogo-kpi": "BookMarked",
-  "/admin/tassonomie": "Shapes",
   "/dashboard": "LayoutPanelTop",
   "/dashboard/company": "AppWindow",
   "/dashboard/tenant": "Factory",

@@ -180,11 +180,10 @@ export const RESOURCE_SENZA_DATI_DI_PERSONA: Readonly<Record<string, string>> = 
   // `modules/tenant-consolidation/sorgenti.ts`). Chi decide è un attore, non un soggetto.
   consolidation: "consolidamento col prototipo: voci di struttura, mai persone",
   tenant_blueprint: "il fascicolo di configurazione di un tenant",
-  // 000531 — Backstage e configurazione degli agenti: unità ghost (ruoli, non persone), capacità e
-  // riepiloghi degli agenti, modelli dei KPI. Struttura e configurazione, nessun identificativo.
+  // 000538 — Backstage e configurazione degli agenti: unità ghost (ruoli, non persone), capacità e
+  // riepiloghi degli agenti. Struttura e configurazione, nessun identificativo.
   ghost_unit: "organizzazione ghost: ruoli e unità di agenti, non persone",
   agent_capability: "capacità degli agenti: configurazione, non persone",
-  process_kpi_template: "modelli di KPI: struttura degli indicatori, non chi li raggiunge",
   bpm_process: "definizioni di processo",
   job_role: "catalogo delle mansioni — la mansione è un posto, non chi lo occupa",
   // #54 F4 (S1095) — la voce di menu `recruiting` porta questa resource, e il cancello di #99 F7

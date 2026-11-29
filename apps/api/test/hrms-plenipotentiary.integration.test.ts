@@ -133,6 +133,22 @@ describe("I21 — HRMS_MANAGER data plenipotentiary (ADR-0027 §2.7)", () => {
     expect(r.statusCode).toBe(404);
   });
 
+  // B1, revisione indipendente della #604 (2026-11-29): role:assign vale per i ruoli di cliente del
+  // tenant, non per il piano di piattaforma. Il caso è quello della revisione: concedersi BLUEPRINT_MANAGER
+  // aprirebbe i fascicoli dei modelli di tutti i tenant (haMandatoGestioneModelli).
+  for (const ruolo of ["BLUEPRINT_MANAGER", "SALES", "PLATFORM_OPERATOR", "IMPLEMENTATION_CONSULTANT", "PLATFORM_ADMIN"]) {
+    it(`BOUNDARY role:assign: HRMS_MANAGER non si concede ${ruolo} (piano di piattaforma) → 403`, async () => {
+      const r = await suite.app.inject({
+        method: "POST",
+        url: `/v1/users/${hrms.userId}/roles`,
+        headers: { cookie: ch(hrms.cookies), "x-csrf-token": hrms.csrfToken, "content-type": "application/json" },
+        payload: { roleCode: ruolo },
+      });
+      expect(r.statusCode).toBe(403);
+      expect(codeOf(r)).toBe("PLATFORM_GRANT_FORBIDDEN");
+    });
+  }
+
   it("design contract: all 9 I21 data-business perms are mapped to HRMS_MANAGER in the DB", async () => {
     const res = await pool.query<{ code: string }>(
       `SELECT p.auth_permission_code AS code

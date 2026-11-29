@@ -19,7 +19,8 @@ vi.mock("../../src/modules/users/repository.js", () => ({
 }));
 
 const { usersService } = await import("../../src/modules/users/service.js");
-const { PLATFORM_PLANE_ROLES } = await import("../../src/lib/scope/mandati.js");
+const { PLATFORM_PLANE_ROLES, MODEL_MANAGEMENT_ROLES, PROCESS_DESIGN_ROLES, PLATFORM_ASSIGNED_MANDATE_ROLES } =
+  await import("../../src/lib/scope/mandati.js");
 
 const attore = (roles: string[]): ActorContext =>
   ({ userId: "attore", tenantId: "t1", roles } as unknown as ActorContext);
@@ -49,6 +50,13 @@ describe("grantRole: i ruoli del piano di piattaforma li concede solo PLATFORM_A
   it("controprova: PLATFORM_ADMIN concede un ruolo del piano di piattaforma", async () => {
     await usersService.grantRole(attore(["PLATFORM_ADMIN"]), "bersaglio", "BLUEPRINT_MANAGER", undefined);
     expect(insertRoleGrant).toHaveBeenCalledTimes(1);
+  });
+
+  it("chi apre i modelli di tutti i tenant (gestione modelli, disegno dei processi) sta nel piano", () => {
+    // haMandatoGestioneModelli toglie il perimetro in tenant-blueprints: chi lo porta vede i fascicoli di
+    // tutti i clienti. Un ruolo nuovo in questi insiemi senza entrare nel piano si vedrebbe qui rosso.
+    for (const r of [...MODEL_MANAGEMENT_ROLES, ...PROCESS_DESIGN_ROLES, ...PLATFORM_ASSIGNED_MANDATE_ROLES])
+      expect(PLATFORM_PLANE_ROLES.has(r)).toBe(true);
   });
 
   it("l'insieme copre il mandato di piattaforma e i ruoli assegnati, non i ruoli di cliente", () => {

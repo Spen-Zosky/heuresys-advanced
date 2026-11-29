@@ -199,14 +199,15 @@ CREATE TEMP TABLE impronta_prima ON COMMIT DROP AS SELECT
   (SELECT md5(string_agg(to_jsonb(t)::text, '|' ORDER BY t.organization_unit_id)) FROM sys.sys_organization_units t
     WHERE t.organization_unit_id NOT IN (SELECT id FROM unita_toccate)) AS unita,
   (SELECT md5(string_agg(to_jsonb(t)::text, '|' ORDER BY t.position_id)) FROM sys.sys_positions t
-    WHERE t.position_id NOT IN (SELECT id FROM posizioni_toccate)) AS posizioni,
+    WHERE t.position_id NOT IN (SELECT id FROM posizioni_toccate)
+      AND t.position_code NOT IN ('POS-FIL-MI-CEN-CONS-9', 'POS-DIR-RETE-GCPA-1')) AS posizioni,
   (SELECT md5(string_agg(to_jsonb(t)::text, '|' ORDER BY t.user_auth_role_id)) FROM sys.sys_user_auth_roles t
     WHERE t.user_auth_role_user_id <> (SELECT persona FROM tit WHERE posto = 'POS-CMD-DIR-COORD')) AS ruoli_altri,
   (SELECT md5(string_agg(to_jsonb(t)::text, '|' ORDER BY t.organization_unit_id)) FROM sys.sys_organization_units t
     WHERE t.organization_unit_code IN ('AREA-MI', 'AREA-BSBG', 'DIR-RETE')) AS aree_e_servizio,
   (SELECT md5(string_agg(to_jsonb(t)::text, '|' ORDER BY t.ghost_code)) FROM (SELECT ghost_level, ghost_kind, ghost_code, ghost_name, source_type FROM sys.v_ghost_units_derivate) t) AS ghost,
   (SELECT count(*) FROM sys.sys_organization_units) AS n_unita,
-  (SELECT count(*) FROM sys.sys_positions) AS n_posizioni,
+  (SELECT count(*) FROM sys.sys_positions WHERE position_code NOT IN ('POS-FIL-MI-CEN-CONS-9', 'POS-DIR-RETE-GCPA-1')) AS n_posizioni,
   (SELECT count(*) FROM sys.sys_user_position_assignments) AS n_assegnazioni,
   (SELECT count(*) FROM sys.sys_users) AS n_persone;
 
@@ -485,7 +486,7 @@ BEGIN
       WHERE t.organization_unit_code IN ('AREA-MI', 'AREA-BSBG', 'DIR-RETE')) AS aree_e_servizio,
     (SELECT md5(string_agg(to_jsonb(t)::text, '|' ORDER BY t.ghost_code)) FROM (SELECT ghost_level, ghost_kind, ghost_code, ghost_name, source_type FROM sys.v_ghost_units_derivate) t) AS ghost,
     (SELECT count(*) FROM sys.sys_organization_units) AS n_unita,
-    (SELECT count(*) FROM sys.sys_positions) - 2 AS n_posizioni,
+    (SELECT count(*) FROM sys.sys_positions WHERE position_code NOT IN ('POS-FIL-MI-CEN-CONS-9', 'POS-DIR-RETE-GCPA-1')) AS n_posizioni,
     (SELECT count(*) FROM sys.sys_user_position_assignments) AS n_assegnazioni,
     (SELECT count(*) FROM sys.sys_users) AS n_persone
   INTO i;

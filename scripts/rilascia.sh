@@ -19,7 +19,7 @@
 #       salta i job e risulta verde: scripts/ci/tree-gia-verificato.sh; G3 non cambia)
 #   G4  backup di heuresys_advanced verificato da meno di 24 ore
 #       (marcatore di ~/.claude/tools/backup-verificato.sh; se e' vecchio lo rinnova)
-#   G5  se il deploy riapplichera' la catena delle migrazioni (un file nuovo o cambiato
+#   G5  (dentro arma-deploy.sh, scripts/lib/prova-catena.sh) se il deploy riapplichera' la catena delle migrazioni (un file nuovo o cambiato
 #       rispetto al registro della produzione), la catena del commit si prova intera, due
 #       volte, su una copia FRESCA della produzione: db/scripts/ci-rehearsal.sh --from-prod.
 #       Regola di Enzo del 2026-11-28: i cambi di popolazione si provano su tutta la catena
@@ -33,8 +33,9 @@
 # Esiti: 0 armato o gia' armato · 1 guardia rossa (niente spinto) · 2 uso sbagliato
 # Env per i test: RILASCIO_CI_STATO="<totale> <verdi> <in_corso> <rosse>",
 #                 RILASCIO_BACKUP_MARK=<file>, RILASCIO_NO_RINNOVO=1,
-#                 RILASCIO_REGISTRO=<file file_name:sha256>, RILASCIO_CATENA_ESITO=<0|1>
-# Env: RILASCIO_DB (default heuresys_advanced) — il database di produzione di questa macchina
+#                 RILASCIO_REGISTRO=<file file_name:sha256>, RILASCIO_CATENA_ESITO=<0|1>,
+#                 RILASCIO_DB, RILASCIO_PROD_HOST (solo con un origin locale: su un origin vero
+#                 fermano la G5, vedi scripts/lib/prova-catena.sh)
 # ============================================================================
 set -euo pipefail
 
@@ -108,41 +109,15 @@ fi
 fresco || rosso "G4: nessun backup verificato di heuresys_advanced nelle ultime 24 ore"
 echo "[rilascio] G4 ok — backup verificato ($(sed -n 1p "$MARK" 2>/dev/null | xargs -r basename))"
 
-# G5 — la catena del commit sulla copia della produzione, se il deploy la riapplichera'
-# Lo stesso criterio di db/scripts/migrate-if-pending.sh: un file della catena che non ha nel
-# registro sys.sys_schema_migrations la stessa coppia nome:sha256 fa ripartire migrate.sh, che
-# riapplica TUTTA la catena (una transazione per file). Se niente e' in attesa, al deploy la
-# catena non gira e non c'e' niente da provare.
-DBP="${RILASCIO_DB:-heuresys_advanced}"
-if [ -n "${RILASCIO_REGISTRO:-}" ]; then REGISTRO="$(cat "$RILASCIO_REGISTRO")"
-else
-  REGISTRO="$(sudo -n -u postgres psql -d "$DBP" -tAc "SELECT file_name || ':' || sha256 FROM sys.sys_schema_migrations" 2>/dev/null)" \
-    || rosso "G5: registro delle migrazioni di $DBP non leggibile (serve sudo -u postgres): non so se il deploy riapplichera' la catena"
+# G5 la fa arma-deploy.sh (scripts/lib/prova-catena.sh), anche in dry-run: e' l'atto unico che arma,
+# quindi vale anche per la chiusura di sessione e per align-clones.
+if [ -n "$DRY" ]; then
+  bash "$ROOT/scripts/arma-deploy.sh" --sha "$SHA" --dry-run
+  echo "[rilascio] DRY-RUN — guardie verdi, armerei origin/prod -> $SHORT"; exit 0
 fi
-[ -n "$REGISTRO" ] || rosso "G5: registro delle migrazioni di $DBP vuoto: il deploy riapplicherebbe tutta la catena, e non lo dichiaro sicuro al buio"
-IN_ATTESA=""
-while IFS= read -r f; do
-  case "$f" in db/migrations/*.sql) : ;; *) continue ;; esac
-  h="$(git show "$SHA:$f" | sha256sum | awk '{print $1}')"
-  grep -qxF "$(basename "$f"):$h" <<<"$REGISTRO" || IN_ATTESA="$IN_ATTESA $(basename "$f")"
-done < <(git ls-tree -r --name-only "$SHA" -- db/migrations/)
-if [ -z "$IN_ATTESA" ]; then
-  echo "[rilascio] G5 ok — nessuna migrazione nuova o cambiata: al deploy la catena non gira"
-else
-  echo "[rilascio] G5: in attesa${IN_ATTESA} — provo la catena intera di $SHORT su una copia fresca di $DBP"
-  if [ -n "${RILASCIO_CATENA_ESITO:-}" ]; then catena_rc="$RILASCIO_CATENA_ESITO"
-  else
-    catena_rc=0
-    CI_REHEARSAL_PROD_DB="$DBP" bash "$ROOT/db/scripts/ci-rehearsal.sh" --from-prod --migrations-from "$SHA" || catena_rc=$?
-  fi
-  [ "$catena_rc" = 0 ] || rosso "G5: la catena di $SHORT non regge sulla copia della produzione (vedi sopra): il deploy si fermerebbe a meta'. Si corregge la guardia o il dato, poi si rilascia"
-  echo "[rilascio] G5 ok — catena intera di $SHORT verde sulla copia della produzione"
-fi
-
-if [ -n "$DRY" ]; then echo "[rilascio] DRY-RUN — guardie verdi, armerei origin/prod -> $SHORT"; exit 0; fi
 
 # L'atto e' uno solo (#217 I4): arma-deploy.sh, sul commit verificato.
-bash "$ROOT/scripts/arma-deploy.sh" --sha "$SHA" --why "${WHY:-rilascio $SHORT dal thread, guardie G1-G5 verdi}"
+bash "$ROOT/scripts/arma-deploy.sh" --sha "$SHA" --why "${WHY:-rilascio $SHORT dal thread, guardie G1-G4 verdi, G5 nell atto}"
 # Main resta fermo fino a DEPLOYATO (scripts/blocco-rilascio.sh, 2026-11-20): il deploy parte solo se
 # origin/main e' ancora il commit armato. Non e' una guardia del rilascio: se il blocco non si scrive
 # il rilascio resta armato, e lo si dice.

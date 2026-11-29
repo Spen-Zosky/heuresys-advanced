@@ -24,7 +24,7 @@ case "${1:-}" in
     ;;
   applica)
     $P sql "$D/direzione-risorse-umane.sql" -v "capo_ufficio_personale=$CAPO" -v applica=1 2>&1 | tee "$LOG/dirhr_applica.log" | tail -60
-    grep -E '^run_id' "$LOG/dirhr_applica.log" | sed -E 's/.*\|//; s/ //g' > "$RUN_FILE"
+    grep -E '^ *run_id' "$LOG/dirhr_applica.log" | sed -E 's/.*\|//; s/ //g' > "$RUN_FILE"
     echo "run_id: $(cat "$RUN_FILE")"
     echo "--- seconda corsa (attesa: GIÀ APPLICATO)"
     $P sql "$D/direzione-risorse-umane.sql" -v "capo_ufficio_personale=$CAPO" -v applica=1 2>&1 | tail -3
@@ -40,7 +40,7 @@ case "${1:-}" in
     ;;
   riapplica)
     $P sql "$D/direzione-risorse-umane.sql" -v "capo_ufficio_personale=$CAPO" -v applica=1 2>&1 | tee "$LOG/dirhr_riapplica.log" | tail -60
-    grep -E '^run_id' "$LOG/dirhr_riapplica.log" | sed -E 's/.*\|//; s/ //g' > "$RUN_FILE"
+    grep -E '^ *run_id' "$LOG/dirhr_riapplica.log" | sed -E 's/.*\|//; s/ //g' > "$RUN_FILE"
     $P impronta riapplicato
     echo "--- differenze applicato/riapplicato"; $P confronta applicato riapplicato
     ;;

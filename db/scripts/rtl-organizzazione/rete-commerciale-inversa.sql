@@ -10,7 +10,8 @@
 -- La riga aggiunta a staging.rtl_allinea_org_undo (se c'era da aggiungerla) resta: descrive il riporto di prima.
 -- IMPRONTE: dopo l'inversa le righe tornano identiche salvo updated_at (i trigger di sys_positions e sys_user_target_positions lo
 -- riscrivono a ogni UPDATE: si escluda dal confronto) e salvo: le due posizioni vacanti restano
--- spente con il loro codice, e in sys_user_auth_roles resta la riga MANAGER della corsa, revocata (storia dei ruoli).
+-- spente con il loro codice insieme ai requisiti di competenza che la derivazione 000096 ha loro dato (dato derivato dalla
+-- catena, che a ogni deploy lo ricalcola: non si cancella dall'inversa), e in sys_user_auth_roles resta la riga MANAGER della corsa, revocata (storia dei ruoli).
 -- GUARDIA: i campi scritti dalla corsa hanno ancora il valore scritto (nessuno ha toccato le righe dopo).
 -- ============================================================================
 \set ON_ERROR_STOP on

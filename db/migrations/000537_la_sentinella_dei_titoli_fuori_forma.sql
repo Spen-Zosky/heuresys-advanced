@@ -1,5 +1,5 @@
 -- ============================================================================
--- 000533 — La sentinella dei titoli dei responsabili fuori forma.
+-- 000537 — La sentinella dei titoli dei responsabili fuori forma.
 --
 -- DECISIONE. Enzo, 2026-11-28 (thread «Distinguere capo divisione e capo direzione», sezione 9 della
 -- proposta): il titolo di chi guida un'unità segue la forma del suo tipo (000532), e un titolo fuori forma
@@ -41,6 +41,6 @@ SELECT u.organization_unit_tenant_id AS tenant_id,
    AND p.position_title IS DISTINCT FROM sys.fn_titolo_responsabile(u.organization_unit_id, 'it');
 
 COMMENT ON VIEW sys.v_titoli_responsabili_fuori_forma IS
-  'Unità attive il cui responsabile ha un titolo diverso dalla forma del tipo (sys.fn_titolo_responsabile, 000532). Decisione di Enzo del 2026-11-28 (000533).';
+  'Unità attive il cui responsabile ha un titolo diverso dalla forma del tipo (sys.fn_titolo_responsabile, 000532). Decisione di Enzo del 2026-11-28 (000537).';
 
 COMMIT;

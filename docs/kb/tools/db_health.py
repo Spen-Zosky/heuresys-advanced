@@ -49,7 +49,7 @@ PSQL = ["psql", "-h", os.environ.get("PGHOST", "localhost"),
 # elencata qui non fa mai fallire il cruscotto — e senza motivo non e' una deroga.
 INFORMATIVE = {
     "v_titoli_responsabili_fuori_forma":
-        "mig 000533, decisione di Enzo del 2026-11-28: i titoli dei responsabili fuori dalla forma del "
+        "mig 000537, decisione di Enzo del 2026-11-28: i titoli dei responsabili fuori dalla forma del "
         "tipo d'unita'. RTL e' a zero dal 2026-11-29; le 2 righe di Heuresys System (HS-PROD, HS-MGMT) "
         "sono fuori da quella decisione e aspettano Enzo. Quando il tenant di piattaforma e' deciso, "
         "si toglie da qui e deve stare a zero",

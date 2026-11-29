@@ -523,6 +523,10 @@ BEGIN
   FROM sys.sys_time_off_requests r
   WHERE r.request_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
     AND r.request_status = 'APPROVED'
+    -- le richieste che finiscono oltre il calendario (ferie future chieste dall'API,
+    -- 000536) non hanno ancora giorni lavorativi da confrontare: si guardano quando il
+    -- calendario le raggiunge, invece di dare rosso a ogni richiesta di gennaio
+    AND r.request_end_date <= (SELECT max(cal_date) FROM staging.storia36_calendar)
     AND r.request_days_requested IS DISTINCT FROM (
       SELECT count(*)::numeric FROM staging.storia36_calendar c
       WHERE c.cal_date BETWEEN r.request_start_date AND r.request_end_date

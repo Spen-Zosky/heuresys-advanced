@@ -55,7 +55,9 @@
 # danno. Quindi un vm-deploy.sh uscito non zero scrive `fallito:<sha>` nello stato, e i tick
 # successivi su quello stesso sha restano fermi e lo dicono. Si riparte da soli solo con un
 # commit nuovo armato (la correzione); per ritentare lo stesso sha, dopo aver capito la causa:
-#     bash scripts/deploy-watch.sh --riprova
+#     bash ~/heuresys-servizio/advanced-produzione/scripts/deploy-watch.sh --riprova
+# dalla copia rilasciata, dove c'e' (la VM): REPO_DIR e' la cartella dello script, e dalla
+# cartella del repo si leggerebbe il LAST_GOOD_SHA sbagliato. Dove non c'e' (linux-pc), dal repo.
 #
 # Uso: bash scripts/deploy-watch.sh [--riprova]   (di norma via systemd; a mano per diagnosi)
 # Env: REPO_DIR PUBLIC_HOST API_PORT WEB_PORT  (resi dall'unit) · DEPLOY_WATCH_DRYRUN=1
@@ -163,7 +165,7 @@ case "$STATO_PREC" in
     else
       say "il deploy di ${ARMED:0:8} e' FALLITO (${STATO_PREC#fallito:$ARMED }) — non ritento in automatico."
       say "        Si riparte armando la correzione (rilascia.sh <sha nuovo>), oppure, capita la causa,"
-      say "        con: bash scripts/deploy-watch.sh --riprova"
+      say "        con: bash $REPO_DIR/scripts/deploy-watch.sh --riprova"
       exit 0
     fi ;;
 esac
@@ -320,6 +322,6 @@ if [ "$rc" -ne 0 ]; then
   printf 'fallito:%s %s rc=%s\n' "$ARMED" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$rc" > "$STATE_FILE"
   err "DEPLOY FALLITO di ${ARMED:0:8} (uscita $rc). I prossimi tick NON lo ritentano."
   err "        Leggi il motivo nel journal, correggi e arma il commit nuovo; per ritentare lo stesso sha:"
-  err "        bash scripts/deploy-watch.sh --riprova"
+  err "        bash $REPO_DIR/scripts/deploy-watch.sh --riprova"
 fi
 exit "$rc"

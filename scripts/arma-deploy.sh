@@ -27,7 +27,8 @@
 # Esiti (stampati e registrati nel diario delle chiusure):
 #   eseguito : la ref e' stata spinta su HEAD                        -> exit 0
 #   saltato  : origin/<ref> era GIA' su HEAD, non c'era niente da fare -> exit 0
-#   fallito  : origin ha rifiutato (non fast-forward)                -> exit 1
+#   fallito  : origin ha rifiutato (non fast-forward), o la G5 e' rossa -> exit 1
+#   ignoto   : G5 non eseguibile da questa macchina (non e' la produzione) -> exit 3
 #
 # UN NON-FAST-FORWARD NON SI FORZA MAI IN AUTOMATICO. Succede solo se la punta e'
 # stata riportata indietro (revert duro, reset): una force-push su una ref di
@@ -79,7 +80,14 @@ if [ ! -f "$SCRIPTS/lib/prova-catena.sh" ]; then
 fi
 # shellcheck disable=SC1091
 . "$SCRIPTS/lib/prova-catena.sh"
-if ! prova_catena "$HEAD_SHA" "$ROOT"; then
+g5=0; prova_catena "$HEAD_SHA" "$ROOT" || g5=$?
+if [ "$g5" = 3 ]; then
+  # Non e' un rosso della catena: da questa macchina la prova non si puo' fare. Esito distinto,
+  # cosi' una chiusura da Windows non diventa rossa a ogni giro (rilievo 4 della revisione di #628).
+  echo "[arma] NON ARMATO DA QUI — $SHORT si arma dalla VM: bash scripts/rilascia.sh $SHORT" >&2
+  diario ignoto "G5: non armabile da questa macchina, si arma dalla VM (rilascia.sh $SHORT)"
+  exit 3
+elif [ "$g5" != 0 ]; then
   diario fallito "G5: la catena di $SHORT non e' provata sulla copia della produzione"
   exit 1
 fi

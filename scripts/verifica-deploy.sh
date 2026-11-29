@@ -90,6 +90,9 @@ su_host() {
   if host_locale "$1"; then bash -c "$2"; else ssh "${SSH_OPTS[@]}" "$1" "$2"; fi
 }
 VERDETTO=""
+# Dove la produzione gira da una copia rilasciata (la VM), il sorvegliante si rilancia da li':
+# dalla cartella del repo leggerebbe il LAST_GOOD_SHA e deployerebbe dalla cartella sbagliata.
+RIPROVA_COME="correggi e arma il commit nuovo, oppure, capita la causa, sull'host: bash ~/heuresys-servizio/advanced-produzione/scripts/deploy-watch.sh --riprova (dove la copia rilasciata non c'e', dalla cartella del repo: bash scripts/deploy-watch.sh --riprova)"
 
 esito() { printf '  %-22s %s\n' "$1" "$2"; }
 
@@ -234,7 +237,7 @@ giro() {
       motivo="CI verde, $allineati/$host_tot host allineati — il sorvegliante propaga entro ~5 min"
     fi
     if [ -n "$falliti" ]; then
-      verdetto="DISALLINEATO"; motivo="deploy di $SHORT fallito su:$falliti e non ritentato: correggi e arma il commit nuovo, oppure, capita la causa, bash scripts/deploy-watch.sh --riprova"
+      verdetto="DISALLINEATO"; motivo="deploy di $SHORT fallito su:$falliti e non ritentato: $RIPROVA_COME"
     elif [ -n "$servizi_ko" ]; then
       verdetto="DISALLINEATO"; motivo="servizi non attivi su:$servizi_ko"
     elif [ "$prod_vetrina" = "200" ]; then
@@ -245,6 +248,12 @@ giro() {
       verdetto="IN-VOLO"
       motivo="rifacimento del clone in corso su:$cloni_in_corso - api e web sono fermi di proposito, ripassare fra un minuto"
     fi
+  fi
+
+  # Un fallimento LETTO vince su «non so» (revisione di #628, rilievo 5): se gh non risponde o un
+  # altro host tace, il deploy caduto su un host misurato resta un fatto, e va detto.
+  if [ "$verdetto" = "NON-VERIFICATO" ] && [ -n "$falliti" ]; then
+    verdetto="DISALLINEATO"; motivo="deploy di $SHORT fallito su:$falliti e non ritentato (${motivo}): $RIPROVA_COME"
   fi
 
   VERDETTO="$verdetto"

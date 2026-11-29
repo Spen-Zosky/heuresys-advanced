@@ -847,6 +847,16 @@ printf 'fallito:%s 2026-11-28T14:36:19Z rc=1\n' 11111111111111111111111111111111
 out="$(vd)"; rc=$?
 { [ "$rc" = 0 ] && <<<"$out" grep -q 'VERDETTO: IN-VOLO'; } \
   && ok "verifica-deploy: fallimento di un altro sha => non accusa lo sha atteso" || fail "verifica-deploy fallito altro sha ($rc: $out)"
+# Revisione di #628, rilievo 5: con gh muto il verdetto era NON-VERIFICATO (2) anche col fallimento letto.
+printf 'fallito:%s 2026-11-28T14:36:19Z rc=1\n' "$VD_SHA" > "$VD/home/heuresys-advanced/.deploy-watch-state"
+printf '#!/usr/bin/env bash\nexit 1\n' > "$VD/bin/gh"
+out="$(vd)"; rc=$?
+{ [ "$rc" = 1 ] && <<<"$out" grep -q 'VERDETTO: DISALLINEATO'; } \
+  && ok "verifica-deploy: CI non misurabile ma deploy fallito letto => DISALLINEATO (il fatto vince sul non so)" || fail "verifica-deploy fallito con gh muto ($rc: $out)"
+rm -f "$VD/home/heuresys-advanced/.deploy-watch-state"
+out="$(vd)"; rc=$?
+{ [ "$rc" = 2 ] && <<<"$out" grep -q 'VERDETTO: NON-VERIFICATO'; } \
+  && ok "verifica-deploy: CI non misurabile e nessun fallimento => resta NON-VERIFICATO" || fail "verifica-deploy gh muto senza fallimento ($rc: $out)"
 rm -rf "$VD"
 
 section "#217 I3 — il deploy non aspetta piu' la CI (e il rosso resta rosso)"
@@ -968,13 +978,59 @@ if [ -f "$AD" ] && [ -f "$AC" ]; then
     || fail "arma-deploy G5 rosso ($rc: $out)"
   out="$(RILASCIO_REGISTRO="$T/registro" RILASCIO_CATENA_ESITO=1 arma --dry-run)"; rc=$?
   [ "$rc" = 1 ] && ok "arma-deploy G5: anche il dry-run si ferma (rilascia.sh --dry-run lo vede)" || fail "arma-deploy G5 dry-run ($rc: $out)"
-  out="$( (cd "$W" && RILASCIO_DB=nessun_db_g5_prova bash scripts/arma-deploy.sh) 2>&1)"; rc=$?
-  { [ "$rc" = 1 ] && [ "$(git -C "$B" rev-parse refs/heads/prod)" = "$SHA1" ]; } \
-    && ok "arma-deploy G5: registro della produzione non leggibile qui => NON arma (si arma dalla VM)" \
-    || fail "arma-deploy G5 registro illeggibile ($rc: $out)"
+  out="$( (cd "$W" && RILASCIO_PROD_HOST=nessun-host-g5.invalid bash scripts/arma-deploy.sh) 2>&1)"; rc=$?
+  { [ "$rc" = 3 ] && <<<"$out" grep -q 'NON ARMATO DA QUI' && [ "$(git -C "$B" rev-parse refs/heads/prod)" = "$SHA1" ]; } \
+    && ok "arma-deploy G5: fuori dalla macchina di produzione => NON arma, esito distinto (3, si arma dalla VM)" \
+    || fail "arma-deploy G5 fuori dalla produzione ($rc: $out)"
   out="$(RILASCIO_REGISTRO="$T/registro" RILASCIO_CATENA_ESITO=0 arma)"; rc=$?
   { [ "$rc" = 0 ] && [ "$(git -C "$B" rev-parse refs/heads/prod)" = "$(git -C "$W" rev-parse HEAD)" ]; } \
     && ok "arma-deploy G5: catena verde sulla copia della produzione => arma" || fail "arma-deploy G5 verde ($rc: $out)"
+  # Rilievo 1 della revisione di #628: su un gemello (linux-pc, Debian) sudo -u postgres risponde e il
+  # database si chiama heuresys_advanced, ma e' una copia. Gemello finto: hostname -I ha l'indirizzo
+  # dell'host atteso, c'e' la copia rilasciata, sudo risponde al registro; cambia solo il commento.
+  # Con la libreria di #609/265ee8f il caso COPIA armava (registro letto => verde).
+  G="$T/gemello"; mkdir -p "$G/bin" "$G/home/heuresys-servizio/advanced-produzione"
+  printf '#!/usr/bin/env bash\n[ "$1" = -G ] && echo "hostname 192.0.2.10"\n' > "$G/bin/ssh"
+  printf '#!/usr/bin/env bash\n[ "$1" = hosts ] && echo "192.0.2.10 prod.finta"\n' > "$G/bin/getent"
+  printf '#!/usr/bin/env bash\n[ "$1" = -I ] && echo "10.0.0.5 192.0.2.10" || echo gemello\n' > "$G/bin/hostname"
+  printf '#!/usr/bin/env bash\ncase "$*" in *shobj_description*) cat "%s/commento" ;; *sys_schema_migrations*) echo "000001_a.sql:altra" ;; esac\n' "$G" > "$G/bin/sudo"
+  chmod +x "$G/bin/"*
+  g5() { (cd "$W" && PATH="$G/bin:$PATH" HOME="$G/home" RILASCIO_CATENA_ESITO=0 bash -c '. scripts/lib/prova-catena.sh && prova_catena HEAD .') 2>&1; }
+  echo "COPIA di lavoro su debian" > "$G/commento"
+  out="$(g5)"; rc=$?
+  { [ "$rc" = 3 ] && <<<"$out" grep -q 'segnato come copia'; } \
+    && ok "prova_catena: database segnato COPIA (gemello) => non armabile da qui, mai un verde sulla copia" || fail "prova_catena COPIA ($rc: $out)"
+  : > "$G/commento"
+  out="$(g5)"; rc=$?
+  { [ "$rc" = 0 ] && <<<"$out" grep -q 'catena intera'; } \
+    && ok "prova_catena: indirizzo, copia rilasciata e database senza COPIA => prova la catena" || fail "prova_catena produzione finta ($rc: $out)"
+  rm -rf "$G/home/heuresys-servizio"
+  out="$(g5)"; rc=$?
+  { [ "$rc" = 3 ] && <<<"$out" grep -q 'advanced-produzione'; } \
+    && ok "prova_catena: senza la copia rilasciata => non armabile da qui" || fail "prova_catena senza copia rilasciata ($rc: $out)"
+  mkdir -p "$G/home/heuresys-servizio/advanced-produzione"
+  printf '#!/usr/bin/env bash\n[ "$1" = -I ] && echo "10.0.0.5" || echo gemello\n' > "$G/bin/hostname"
+  out="$(g5)"; rc=$?
+  { [ "$rc" = 3 ] && <<<"$out" grep -q 'non e. oracle-vm-default'; } \
+    && ok "prova_catena: indirizzo diverso da quello della VM => non armabile da qui" || fail "prova_catena indirizzo ($rc: $out)"
+  # Rilievo 7: RILASCIO_DB (e RILASCIO_PROD_HOST) su un origin vero fanno leggere un altro registro.
+  R7="$T/origine-vera"; git clone -q "$W" "$R7"; git -C "$R7" remote set-url origin https://github.com/esempio/finto.git
+  out="$( (cd "$R7" && RILASCIO_DB=altro_db bash -c '. scripts/lib/prova-catena.sh && prova_catena HEAD .') 2>&1)"; rc=$?
+  { [ "$rc" = 1 ] && <<<"$out" grep -q 'origin reale'; } \
+    && ok "prova_catena: RILASCIO_DB su un origin reale => fermo" || fail "prova_catena RILASCIO_DB origin reale ($rc: $out)"
+  # Rilievo 6: due prove insieme non fanno due copie della produzione.
+  if command -v flock >/dev/null; then
+    printf '#!/usr/bin/env bash\n[ "$1" = -I ] && echo "10.0.0.5 192.0.2.10" || echo gemello\n' > "$G/bin/hostname"
+    mkdir -p "$W/db/scripts"; printf '#!/usr/bin/env bash\nexit 0\n' > "$W/db/scripts/ci-rehearsal.sh"
+    mkdir -p "$G/home/.cache/heuresys-rehearsal"
+    ( flock 9; sleep 4 ) 9>"$G/home/.cache/heuresys-rehearsal/prova-catena.lock" &
+    sleep 1
+    out="$( (cd "$W" && PATH="$G/bin:$PATH" HOME="$G/home" XDG_CACHE_HOME= RILASCIO_LOCK_ATTESA=1 bash -c '. scripts/lib/prova-catena.sh && prova_catena HEAD .') 2>&1)"; rc=$?
+    wait
+    { [ "$rc" = 1 ] && <<<"$out" grep -q "un'altra prova della catena"; } \
+      && ok "prova_catena: un'altra prova in corso => aspetta e poi si ferma, niente seconda copia" || fail "prova_catena lock ($rc: $out)"
+    rm -rf "$W/db/scripts"
+  fi
   rm -f "$W/scripts/lib/prova-catena.sh"; echo z >> "$W/f"; git -C "$W" commit -qam senza-guardia
   out="$(arma)"; rc=$?
   [ "$rc" = 1 ] && ok "arma-deploy: senza scripts/lib/prova-catena.sh non arma" || fail "arma-deploy senza G5 ($rc: $out)"
@@ -989,6 +1045,26 @@ if [ -f "$AD" ] && [ -f "$AC" ]; then
     ok "align-clones: chiama arma-deploy dentro la guardia DEPLOY=1 (chi deploya arma, chi no no)"
   else
     fail "align-clones: la chiamata ad arma-deploy manca o non e' guardata da DEPLOY=1"
+  fi
+
+  # Revisione di #628, rilievo 2: il deploy sincrono di align-clones applica la catena SUBITO, quindi
+  # la G5 deve stare prima di vm-deploy-remote, non solo nell'armamento in fondo.
+  if awk '!/^[[:space:]]*#/ && /g5_prima_del_deploy "\$kind"/ {g=NR}
+          !/^[[:space:]]*#/ && /vm-deploy-remote\.sh" "\$HOST"/ {d=NR}
+          END {exit !(g && d && g < d && d - g < 6)}' "$AC"; then
+    ok "align-clones: la G5 gira prima del deploy sincrono per host (la catena non si applica senza prova)"
+  else
+    fail "align-clones: il deploy sincrono non e' preceduto dalla G5"
+  fi
+  if grep -vE '^[[:space:]]*#' "$AC" | grep -q 'ssh .*bash scripts/arma-deploy\.sh'; then
+    ok "align-clones: arma sulla VM (fuori dalla VM la G5 rifiuterebbe a deploy gia' fatto)"
+  else
+    fail "align-clones: l'armamento non gira sulla VM"
+  fi
+  if grep -vE '^[[:space:]]*#' scripts/close-propagate.sh | grep -q 'arm_rc" = 3'; then
+    ok "close-propagate: «non armato da qui» (3) e' un esito distinto, non un FAILED arma"
+  else
+    fail "close-propagate: l'uscita 3 di arma-deploy non e' distinta"
   fi
 
   # UN ARMAMENTO, UNA RIGA DI DIARIO. E' il rumore che #217 vuole togliere dal rendiconto

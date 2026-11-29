@@ -116,7 +116,7 @@ if [ -n "$DRY" ]; then
 fi
 
 # L'atto e' uno solo (#217 I4): arma-deploy.sh, sul commit verificato.
-bash "$ROOT/scripts/arma-deploy.sh" --sha "$SHA" --why "${WHY:-rilascio $SHORT dal thread, guardie G1-G5 verdi}"
+bash "$ROOT/scripts/arma-deploy.sh" --sha "$SHA" --why "${WHY:-rilascio $SHORT dal thread, guardie G1-G4 verdi, G5 nell atto}"
 # Main resta fermo fino a DEPLOYATO (scripts/blocco-rilascio.sh, 2026-11-20): il deploy parte solo se
 # origin/main e' ancora il commit armato. Non e' una guardia del rilascio: se il blocco non si scrive
 # il rilascio resta armato, e lo si dice.

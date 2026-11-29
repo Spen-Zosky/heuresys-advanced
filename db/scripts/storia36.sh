@@ -139,6 +139,11 @@ avanzamento() {
   local appr="$REPO_ROOT/db/seeds/storia36/07_approvals.sql"
   [[ -f "$adv" ]] || { err "$ADV_SEED non trovato"; exit 1; }
 
+  # I SALDI FERIE dell'anno (e dal 1 dicembre del successivo) devono esistere
+  # PRIMA che le presenze nuove li consumino: passaggio d'anno automatico (000535).
+  log "avanzamento: garantisco i saldi ferie dell'anno"
+  "${PSQL[@]}" -c "SELECT * FROM staging.saldi_ferie_rinnova();"
+
   log "avanzamento: estendo la storia (finestra: ${WINDOW_END:-ieri})"
   "${PSQL[@]}" "${WFLAG[@]}" -f "$adv"
 

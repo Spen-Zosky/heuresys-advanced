@@ -464,18 +464,8 @@ BEGIN
   CROSS JOIN generate_series(2023, 2025) AS y(y)
   CROSS JOIN (VALUES ('VACATION'), ('SICK'), ('PERSONAL')) AS t(lt)
   CROSS JOIN LATERAL (
-    SELECT CASE t.lt
-      WHEN 'VACATION' THEN round(
-        (CASE WHEN s.ccnl LIKE 'QD%' THEN 29
-              WHEN s.ccnl = 'Dirigente' THEN 30
-              WHEN y.y - extract(year FROM s.hire) >= 10 THEN 28
-              WHEN y.y - extract(year FROM s.hire) >= 5  THEN 25
-              ELSE 23 END)
-        * CASE WHEN extract(year FROM s.hire) = y.y
-               THEN (13 - extract(month FROM s.hire)) / 12.0
-               ELSE 1 END)
-      WHEN 'SICK' THEN 180
-      ELSE 4 END AS tot
+    -- una regola in un posto solo (000535): il diritto annuo vive in staging
+    SELECT staging.saldo_ferie_diritto(t.lt, s.ccnl, s.hire::date, y.y) AS tot
   ) ent
   WHERE extract(year FROM s.hire) <= y.y
   ON CONFLICT DO NOTHING;
@@ -497,7 +487,7 @@ BEGIN
     FROM sys.sys_time_off_balances b2
     WHERE b2.balance_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
       AND b2.balance_leave_type IN ('VACATION','SICK','PERSONAL')
-      AND b2.balance_year BETWEEN 2023 AND 2026
+      AND b2.balance_year >= 2023
   ) d
   WHERE d.balance_id = b.balance_id
     AND b.balance_used_days IS DISTINCT FROM d.n;

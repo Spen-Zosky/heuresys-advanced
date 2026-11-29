@@ -453,7 +453,8 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
 
   // L'ordine dei gruppi scelto dalla persona (preferenze sul server) vale anche per il menu mobile e
   // per la ricerca Ctrl+K, non solo per la barra a sinistra (che lo applica da sé, in `BarraLaterale`).
-  const ordinePersonale = applicaOrdine(groups.map((g) => g.id), prefs.data?.sidebarOrder ?? null);
+  const puoRiordinare = (user.roles ?? []).includes("PLATFORM_ADMIN");
+  const ordinePersonale = applicaOrdine(groups.map((g) => g.id), puoRiordinare ? (prefs.data?.sidebarOrder ?? null) : null);
   const gruppiPersonali = ordinePersonale.map((id) => groups.find((g) => g.id === id)).filter((g): g is NavGroup => !!g);
 
   // D1 (giro qa-web 18/11): la ricerca in alto (Ctrl+K) si apriva su «Nessun comando configurato». Ora offre le
@@ -576,6 +577,7 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
           groups={groups}
           iconeGruppi={iconeGruppi}
           ordineSalvato={prefs.data?.sidebarOrder ?? null}
+          riordinabile={puoRiordinare}
           onCambiaOrdine={(sidebarOrder) => updatePrefs.mutate({ sidebarOrder })}
           etichettaManiglia={(gruppo) => t("shell:ui.moveGroup", { gruppo })}
           suggerimentoManiglia={t("shell:ui.moveGroupHint")}

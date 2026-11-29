@@ -88,6 +88,55 @@ import {
   UsersRound,
   Workflow,
   LogOut,
+  AppWindow,
+  Armchair,
+  BookCopy,
+  BookOpenCheck,
+  BotMessageSquare,
+  Brain,
+  CalendarCheck,
+  ChartArea,
+  ChartLine,
+  ChartScatter,
+  ChartSpline,
+  CircleCheckBig,
+  CircleDot,
+  CircleUser,
+  Clapperboard,
+  ContactRound,
+  DoorOpen,
+  Download,
+  DraftingCompass,
+  Factory,
+  FileSearch,
+  FlagTriangleRight,
+  FolderOpen,
+  Ghost,
+  GitCompare,
+  Globe,
+  Goal,
+  IdCard,
+  LayoutGrid,
+  LayoutPanelTop,
+  ListTree,
+  Map as MapIcon,
+  Medal,
+  MessageCircleMore,
+  Milestone,
+  Presentation,
+  School,
+  Settings,
+  Share2,
+  Signpost,
+  Sparkles,
+  Stethoscope,
+  ThumbsUp,
+  Timer,
+  Trophy,
+  UserCheck,
+  UserRoundCog,
+  Wallet,
+  Waypoints,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useCurrentUser, useCurrentUserPermissions, useLogout, useMyInterfaces, useMyPreferences, useUpdateMyPreferences } from "../../lib/api/auth";
@@ -106,7 +155,7 @@ import { CorpoGruppo, useScorrimentoMenu } from "../../components/menu-laterale"
 import { BarraLaterale } from "../../components/barra-laterale";
 import { applicaOrdine, inizialeMaiuscola } from "@/lib/menu-testi";
 import { ReteDiPagina } from "../../lib/leggibile";
-import { alberoDelGruppo, ramoDi, type VoceMenu } from "../../lib/menu-albero";
+import { alberoDelGruppo, ICONA_GRUPPO, ICONA_RAMO, ICONA_VOCE, ramoDi, type VoceMenu } from "../../lib/menu-albero";
 
 const ICON = "h-4 w-4 shrink-0";
 
@@ -186,6 +235,56 @@ const ICON_MAP: Record<string, ReactNode> = {
   Users: <Users className={ICON} />,
   UsersRound: <UsersRound className={ICON} />,
   Workflow: <Workflow className={ICON} />,
+  AppWindow: <AppWindow className={ICON} />,
+  Armchair: <Armchair className={ICON} />,
+  BookCopy: <BookCopy className={ICON} />,
+  BookOpenCheck: <BookOpenCheck className={ICON} />,
+  BotMessageSquare: <BotMessageSquare className={ICON} />,
+  Brain: <Brain className={ICON} />,
+  CalendarCheck: <CalendarCheck className={ICON} />,
+  ChartArea: <ChartArea className={ICON} />,
+  ChartLine: <ChartLine className={ICON} />,
+  ChartScatter: <ChartScatter className={ICON} />,
+  ChartSpline: <ChartSpline className={ICON} />,
+  Circle: <Circle className={ICON} />,
+  CircleCheckBig: <CircleCheckBig className={ICON} />,
+  CircleDot: <CircleDot className={ICON} />,
+  CircleUser: <CircleUser className={ICON} />,
+  Clapperboard: <Clapperboard className={ICON} />,
+  ContactRound: <ContactRound className={ICON} />,
+  DoorOpen: <DoorOpen className={ICON} />,
+  Download: <Download className={ICON} />,
+  DraftingCompass: <DraftingCompass className={ICON} />,
+  Factory: <Factory className={ICON} />,
+  FileSearch: <FileSearch className={ICON} />,
+  FlagTriangleRight: <FlagTriangleRight className={ICON} />,
+  FolderOpen: <FolderOpen className={ICON} />,
+  Ghost: <Ghost className={ICON} />,
+  GitCompare: <GitCompare className={ICON} />,
+  Globe: <Globe className={ICON} />,
+  Goal: <Goal className={ICON} />,
+  IdCard: <IdCard className={ICON} />,
+  LayoutGrid: <LayoutGrid className={ICON} />,
+  LayoutPanelTop: <LayoutPanelTop className={ICON} />,
+  ListTree: <ListTree className={ICON} />,
+  Map: <MapIcon className={ICON} />,
+  Medal: <Medal className={ICON} />,
+  MessageCircleMore: <MessageCircleMore className={ICON} />,
+  Milestone: <Milestone className={ICON} />,
+  Presentation: <Presentation className={ICON} />,
+  School: <School className={ICON} />,
+  Settings: <Settings className={ICON} />,
+  Share2: <Share2 className={ICON} />,
+  Signpost: <Signpost className={ICON} />,
+  Sparkles: <Sparkles className={ICON} />,
+  Stethoscope: <Stethoscope className={ICON} />,
+  ThumbsUp: <ThumbsUp className={ICON} />,
+  Timer: <Timer className={ICON} />,
+  Trophy: <Trophy className={ICON} />,
+  UserCheck: <UserCheck className={ICON} />,
+  UserRoundCog: <UserRoundCog className={ICON} />,
+  Wallet: <Wallet className={ICON} />,
+  Waypoints: <Waypoints className={ICON} />,
 };
 
 /** Shown when an entry declares no icon, or one this map does not know yet. */
@@ -326,13 +425,13 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
   const byGroup = new Map<string, Array<VoceMenu & { ramo: string[] }>>();
   for (const section of sections) {
     for (const i of section.interfaces) {
-      const { gruppo, ramo } = ramoDi(i.route, i.sidebarGroup);
+      const { gruppo, ramo, ordine } = ramoDi(i.route, i.sidebarGroup);
       // Il registro delle interfacce porta le etichette in italiano: in inglese si traducono per
       // rotta (`shell:nav.voci.<rotta>`); una rotta senza traduzione tiene l'etichetta del registro.
       const etichetta = i18n.language === "en"
         ? t(`shell:nav.voci.${i.route.replace(/^\//, "").replace(/\//g, "_")}`, { defaultValue: i.label })
         : i.label;
-      const voce = { id: i.code, label: inizialeMaiuscola(etichetta), href: i.route, icona: i.icon ?? null, ordine: i.order, ramo, ...(NAV_TESTID[i.code] ? { testId: NAV_TESTID[i.code] } : {}) };
+      const voce = { id: i.code, label: inizialeMaiuscola(etichetta), href: i.route, icona: ICONA_VOCE[i.route] ?? i.icon ?? null, ordine: ordine ?? i.order, ramo, ...(NAV_TESTID[i.code] ? { testId: NAV_TESTID[i.code] } : {}) };
       const arr = byGroup.get(gruppo);
       if (arr) arr.push(voce);
       else byGroup.set(gruppo, [voce]);
@@ -340,12 +439,16 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
   }
   const minOrder = (items: Array<{ ordine: number }>) => Math.min(...items.map((i) => i.ordine));
   const iconaDi = (v: VoceMenu) => ICON_MAP[v.icona ?? ""] ?? FALLBACK_ICON;
+  const iconaRamoDi = (chiave: string): ReactNode => ICON_MAP[ICONA_RAMO[chiave] ?? ""] ?? null;
+  const iconeGruppi: Record<string, ReactNode> = Object.fromEntries(
+    [...byGroup.keys()].map((sub) => [`nav-${sub}`, ICON_MAP[ICONA_GRUPPO[sub] ?? ""] ?? FALLBACK_ICON]),
+  );
   const groups: NavGroup[] = [...byGroup.entries()]
     .sort(([, a], [, b]) => minOrder(a) - minOrder(b))
     .map(([sub, items]) => ({
       id: `nav-${sub}`,
       label: t(`shell:nav.groups.${sub === "me" ? "me_area" : sub}`, { defaultValue: sub }),
-      customContent: <CorpoGruppo id={`nav-${sub}`} albero={alberoDelGruppo(items)} attiva={activeRoute} icone={iconaDi} />,
+      customContent: <CorpoGruppo id={`nav-${sub}`} albero={alberoDelGruppo(items)} attiva={activeRoute} icone={iconaDi} iconaRamo={iconaRamoDi} />,
     }));
 
   // L'ordine dei gruppi scelto dalla persona (preferenze sul server) vale anche per il menu mobile e
@@ -471,6 +574,7 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
       sidebar={
         <BarraLaterale
           groups={groups}
+          iconeGruppi={iconeGruppi}
           ordineSalvato={prefs.data?.sidebarOrder ?? null}
           onCambiaOrdine={(sidebarOrder) => updatePrefs.mutate({ sidebarOrder })}
           etichettaManiglia={(gruppo) => t("shell:ui.moveGroup", { gruppo })}

@@ -9,7 +9,8 @@
  *   3. solo l'approvazione produce l'effetto su sys.sys_user_auth_roles, nella stessa
  *      transazione, e l'effetto porta il riferimento all'atto.
  * Il perimetro è quello di `grantRole`: PLATFORM_ADMIN su tutti i tenant e sulle concessioni di
- * piattaforma; TENANT_ADMIN e SECURITY_ADMIN sul proprio tenant soltanto.
+ * piattaforma; gli altri che possono concedere ruoli (TENANT_ADMIN, SECURITY_ADMIN, HRMS_MANAGER)
+ * sul proprio tenant soltanto, e mai un ruolo del piano di piattaforma (B1, revisione della #604).
  * D7 si rifiuta già alla proposta (`mandatoIncompatibileCon`) e di nuovo, senza scampo, nel
  * database all'approvazione.
  */
@@ -34,6 +35,7 @@ import {
   haMandatoPiattaforma,
   mandatoIncompatibileCon,
   puoConcedereRuoli,
+  ruoloDelPianoDiPiattaforma,
 } from "../../lib/scope/mandati.js";
 import * as usersRepo from "../users/repository.js";
 import * as repo from "./repository.js";
@@ -131,7 +133,7 @@ export const mandateActsService = {
           tenantId = body.tenantId ?? target.tenantId;
         }
       } else {
-        if (role.isPlatform) {
+        if (role.isPlatform || ruoloDelPianoDiPiattaforma(roleCode)) {
           throw new ForbiddenError("Only PLATFORM_ADMIN proposes platform-scoped mandates", "PLATFORM_GRANT_FORBIDDEN");
         }
         tenantId = actor.tenantId;

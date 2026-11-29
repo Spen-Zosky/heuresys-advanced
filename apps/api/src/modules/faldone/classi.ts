@@ -173,7 +173,7 @@ const TABELLE: Record<string, Riga> = {
   "sys.sys_employee_position_fit_scores": ["EVALUATION", "Valutazioni", "Aderenza alle posizioni", "nonASe"],
   // ── Talento e successione
   "sys.sys_talent_scores": ["EVALUATION", "Talento e successione", "Punteggi di talento", "nonASe"],
-  "sys.sys_flight_risk_scores": ["EVALUATION", "Talento e successione", "Rischio di uscita", "nonASe"],
+  "sys.sys_flight_risk_scores": ["EVALUATION", "Talento e successione", "Rischio di abbandono", "nonASe"],
   "sys.sys_model_predictions": ["EVALUATION", "Talento e successione", "Previsioni dei modelli", "nonASe"],
   "sys.sys_readiness_scores": ["EVALUATION", "Talento e successione", "Prontezza", "nonASe"],
   "sys.sys_succession_scores": ["EVALUATION", "Talento e successione", "Punteggi di successione", "nonASe"],

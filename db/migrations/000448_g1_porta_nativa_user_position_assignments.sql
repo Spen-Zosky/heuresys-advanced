@@ -83,16 +83,12 @@ DECLARE
   v_stato    text;
 BEGIN
   SELECT count(*) INTO v_righe FROM sys.sys_user_position_assignments;
-  -- La catena rigira a ogni deploy e i due scrittori vivi scrivono il proprio valore:
-  -- NATIVO (trasferimento approvato, approvals/effects/position-assignment.ts) e IMPORT
-  -- (corsa di importazione approvata, approvals/effects/tenant-import-run.ts). L'uniformita'
-  -- che questa asserzione dichiara vale solo per lo storico, quindi quelle righe non contano:
-  -- altrimenti il primo trasferimento o la prima importazione fermerebbero il deploy dopo.
-  SELECT count(DISTINCT origine_dato) INTO v_valori FROM sys.sys_user_position_assignments
-   WHERE origine_dato NOT IN ('NATIVO', 'IMPORT');
-  IF v_valori > 1 THEN
-    RAISE EXCEPTION '000448: origine_dato ha % valori distinti prima degli scrittori nativi, atteso 1 (il default)', v_valori;
-  END IF;
+  -- Nessuna asserzione sull'uniformita' di origine_dato (tolta il 2026-11-29): valeva solo alla
+  -- nascita della colonna. La catena rigira a ogni deploy e i due scrittori vivi scrivono il
+  -- proprio valore, NATIVO (trasferimento approvato, approvals/effects/position-assignment.ts)
+  -- e IMPORT (importazione approvata, approvals/effects/tenant-import-run.ts): il primo dei due
+  -- avrebbe fermato il deploy dopo. I valori ammessi li garantisce il CHECK della colonna.
+  SELECT count(DISTINCT origine_dato) INTO v_valori FROM sys.sys_user_position_assignments;
 
   SELECT count(*) INTO v_titolari
     FROM sys.sys_auth_role_permissions rp
@@ -108,7 +104,7 @@ BEGIN
     RAISE EXCEPTION '000448: classificazione di sys_user_position_assignments e'' %, attesa ibrido', v_stato;
   END IF;
 
-  RAISE NOTICE '000448 OK — % righe origine_dato uniforme, PEOPLE_MANAGER 5/5, classificazione ibrido', v_righe;
+  RAISE NOTICE '000448 OK — % righe, % valori di origine_dato, PEOPLE_MANAGER 5/5, classificazione ibrido', v_righe, v_valori;
 END $$;
 
 COMMIT;

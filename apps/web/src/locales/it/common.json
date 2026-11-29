@@ -2722,7 +2722,7 @@
     },
     "nonMisurati": "Non misurato per dati insufficienti: {{tratti}}.",
     "nonRaccomandabile": "Questa proposta non è una raccomandazione: penalizza un gruppo protetto oltre la soglia, o usa un tratto protetto nel calcolo. Va rivista prima di decidere.",
-    "metodo": "Metodo dei quattro quinti: per ogni tratto si confronta, gruppo per gruppo, la quota di persone con esito favorevole ({{favorevole}}) su {{persone}} persone; il rapporto fra la quota più bassa e la più alta deve essere almeno {{soglia}}. I gruppi con meno di {{minimo}} persone sono riuniti e non confrontati, e per loro non si mostra quante persone hanno l'esito favorevole.",
+    "metodo": "Metodo dei quattro quinti: per ogni tratto si confronta, gruppo per gruppo, la quota di persone con esito favorevole ({{favorevole}}) su {{persone}} persone; il rapporto fra la quota più bassa e la più alta deve essere almeno {{soglia}}. I gruppi con meno di {{minimo}} persone sono riuniti e non confrontati. Di nessun gruppo si mostra quante persone conta né quante hanno l'esito favorevole, e le quote sono a percentuale intera: così il numero di un gruppo piccolo non si ricava per differenza.",
     "favorevole": {
       "PRONTO_ENTRO_6_MESI": "pronta ora o entro sei mesi",
       "NON_A_RISCHIO_ALTO": "non segnalata a rischio di abbandono alto o critico",
@@ -2774,8 +2774,8 @@
       "NON_DICHIARATO": "Non dichiarato",
       "GRUPPI_PICCOLI": "Gruppi piccoli riuniti"
     },
-    "gruppoConQuota": "{{gruppo}}: {{favorevoli}} su {{persone}} ({{quota}})",
-    "gruppoSenzaQuota": "{{gruppo}}: {{persone}}, non confrontati",
+    "gruppoConQuota": "{{gruppo}}: {{quota}}",
+    "gruppoSenzaQuota": "{{gruppo}}: non confrontati",
     "nessunGruppo": "Nessuna persona",
     "nonMisurato": "Non misurato",
     "ingressiPuliti": "Nessun tratto protetto entra nel calcolo.",

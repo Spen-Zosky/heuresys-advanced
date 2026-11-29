@@ -65,6 +65,8 @@ SELECT r.auth_role_id, p.auth_permission_id
    );
 
 -- --- 3. Classificazione X-1: importato -> ibrido (il secondo scrittore nativo e' nato ORA) --
+-- Dal 2026-11-29 la 000429 dichiara gia' 'ibrido' (emendata): questo UPDATE e' un no-op e resta
+-- per i database in cui la 000429 e' girata nella forma vecchia; l'asserzione 'ibrido' sotto resta.
 UPDATE sys.sys_classificazione_direzione_dato
    SET stato = 'ibrido',
        motivo = 'due scrittori applicativi reali: materializzazione/importazione approvata (segnaposto e persone vere) E il gesto nativo di G-1 (proposta approvata dal modulo user-position-assignments, D4=B) - entrambi continuano a scrivere, non e'' un seed una tantum',
@@ -81,7 +83,13 @@ DECLARE
   v_stato    text;
 BEGIN
   SELECT count(*) INTO v_righe FROM sys.sys_user_position_assignments;
-  SELECT count(DISTINCT origine_dato) INTO v_valori FROM sys.sys_user_position_assignments;
+  -- La catena rigira a ogni deploy e i due scrittori vivi scrivono il proprio valore:
+  -- NATIVO (trasferimento approvato, approvals/effects/position-assignment.ts) e IMPORT
+  -- (corsa di importazione approvata, approvals/effects/tenant-import-run.ts). L'uniformita'
+  -- che questa asserzione dichiara vale solo per lo storico, quindi quelle righe non contano:
+  -- altrimenti il primo trasferimento o la prima importazione fermerebbero il deploy dopo.
+  SELECT count(DISTINCT origine_dato) INTO v_valori FROM sys.sys_user_position_assignments
+   WHERE origine_dato NOT IN ('NATIVO', 'IMPORT');
   IF v_valori > 1 THEN
     RAISE EXCEPTION '000448: origine_dato ha % valori distinti prima degli scrittori nativi, atteso 1 (il default)', v_valori;
   END IF;

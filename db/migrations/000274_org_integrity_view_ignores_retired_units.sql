@@ -46,6 +46,8 @@ WITH atteso AS (
       ('GENERAL_MANAGEMENT','HEADQUARTERS'),
       ('DIVISION','GENERAL_MANAGEMENT'), ('DIVISION','HEADQUARTERS'),
       ('DEPARTMENT','DIVISION'),         ('DEPARTMENT','HEADQUARTERS'),
+      -- una Direzione a staff del Direttore Generale (Marketing e Comunicazione di RTL, decisione di Enzo del 2026-11-28)
+      ('DEPARTMENT','GENERAL_MANAGEMENT'),
       ('AREA','DIVISION'),
       ('BRANCH','AREA'),                 ('BRANCH','DIVISION'),
       ('OFFICE','DEPARTMENT'),           ('OFFICE','DIVISION'),

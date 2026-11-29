@@ -19,13 +19,23 @@
 #       salta i job e risulta verde: scripts/ci/tree-gia-verificato.sh; G3 non cambia)
 #   G4  backup di heuresys_advanced verificato da meno di 24 ore
 #       (marcatore di ~/.claude/tools/backup-verificato.sh; se e' vecchio lo rinnova)
+#   G5  (dentro arma-deploy.sh, scripts/lib/prova-catena.sh) se il deploy riapplichera' la catena delle migrazioni (un file nuovo o cambiato
+#       rispetto al registro della produzione), la catena del commit si prova intera, due
+#       volte, su una copia FRESCA della produzione: db/scripts/ci-rehearsal.sh --from-prod.
+#       Regola di Enzo del 2026-11-28: i cambi di popolazione si provano su tutta la catena
+#       relazionale prima del rilascio. Quel giorno 16 ex dipendenti entrati in produzione da
+#       un seed (non da una migrazione) hanno fatto cadere la 000287 a meta' deploy; la CI non
+#       poteva vederlo, perche' heuresys_ci non ha i dati che entrano dai riti.
 # Dopo: l'atto e' arma-deploy.sh (uno solo, #217 I4); il rollout lo fa
 # heuresys-advanced-deploy-watch.timer; la verifica dal vivo e' scripts/verifica-deploy.sh.
 #
 # Uso:   bash scripts/rilascia.sh <sha> [--why <testo>] [--dry-run]
 # Esiti: 0 armato o gia' armato · 1 guardia rossa (niente spinto) · 2 uso sbagliato
 # Env per i test: RILASCIO_CI_STATO="<totale> <verdi> <in_corso> <rosse>",
-#                 RILASCIO_BACKUP_MARK=<file>, RILASCIO_NO_RINNOVO=1
+#                 RILASCIO_BACKUP_MARK=<file>, RILASCIO_NO_RINNOVO=1,
+#                 RILASCIO_REGISTRO=<file file_name:sha256>, RILASCIO_CATENA_ESITO=<0|1>,
+#                 RILASCIO_DB, RILASCIO_PROD_HOST (solo con un origin locale: su un origin vero
+#                 fermano la G5, vedi scripts/lib/prova-catena.sh)
 # ============================================================================
 set -euo pipefail
 
@@ -44,7 +54,7 @@ ROOT="$(git rev-parse --show-toplevel)"; cd "$ROOT"
 rosso() { echo "[rilascio] FERMO — $*" >&2; exit 1; }
 # Le variabili per i test valgono solo in una fixture con origin locale: su un origin vero
 # (GitHub) la loro sola presenza ferma il rilascio, cosi' nessuno scavalca G3/G4 dall'ambiente.
-if [ -n "${RILASCIO_CI_STATO:-}${RILASCIO_BACKUP_MARK:-}${RILASCIO_NO_RINNOVO:-}" ]; then
+if [ -n "${RILASCIO_CI_STATO:-}${RILASCIO_BACKUP_MARK:-}${RILASCIO_NO_RINNOVO:-}${RILASCIO_REGISTRO:-}${RILASCIO_CATENA_ESITO:-}" ]; then
   case "$(git remote get-url origin 2>/dev/null)" in
     /*|file://*) : ;;
     *) rosso "variabili RILASCIO_* di test presenti su un origin reale" ;;
@@ -99,10 +109,15 @@ fi
 fresco || rosso "G4: nessun backup verificato di heuresys_advanced nelle ultime 24 ore"
 echo "[rilascio] G4 ok — backup verificato ($(sed -n 1p "$MARK" 2>/dev/null | xargs -r basename))"
 
-if [ -n "$DRY" ]; then echo "[rilascio] DRY-RUN — guardie verdi, armerei origin/prod -> $SHORT"; exit 0; fi
+# G5 la fa arma-deploy.sh (scripts/lib/prova-catena.sh), anche in dry-run: e' l'atto unico che arma,
+# quindi vale anche per la chiusura di sessione e per align-clones.
+if [ -n "$DRY" ]; then
+  bash "$ROOT/scripts/arma-deploy.sh" --sha "$SHA" --dry-run
+  echo "[rilascio] DRY-RUN — guardie verdi, armerei origin/prod -> $SHORT"; exit 0
+fi
 
 # L'atto e' uno solo (#217 I4): arma-deploy.sh, sul commit verificato.
-bash "$ROOT/scripts/arma-deploy.sh" --sha "$SHA" --why "${WHY:-rilascio $SHORT dal thread, guardie G1-G4 verdi}"
+bash "$ROOT/scripts/arma-deploy.sh" --sha "$SHA" --why "${WHY:-rilascio $SHORT dal thread, guardie G1-G4 verdi, G5 nell atto}"
 # Main resta fermo fino a DEPLOYATO (scripts/blocco-rilascio.sh, 2026-11-20): il deploy parte solo se
 # origin/main e' ancora il commit armato. Non e' una guardia del rilascio: se il blocco non si scrive
 # il rilascio resta armato, e lo si dice.

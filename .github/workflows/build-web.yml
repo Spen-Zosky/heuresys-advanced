@@ -50,7 +50,9 @@ jobs:
     # churn — DEBT_REGISTER D-09). Push events have no PR context → run.
     if: ${{ !cancelled() && needs.tree.outputs.skip != 'true' && ((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && !contains(github.event.pull_request.labels.*.name, 'defer-major')) }}
     runs-on: [self-hosted, off-prod]
-    timeout-minutes: 20
+    # 30 min (erano 20): quando la cache pnpm manca, il salvataggio finale comprime ~2 GB e su un
+    # runner con disco meccanico supera il tetto a build gia' verde (mule, job 141211560957, 2026-11-29).
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

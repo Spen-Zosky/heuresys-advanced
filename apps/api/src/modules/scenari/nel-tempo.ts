@@ -246,7 +246,7 @@ async function calcolaDentro(c: PoolClient, r: RichiestaNelTempo): Promise<Scena
       const d = await dichiaraEquita(c, esito.candidati.map((userId) => ({ userId })), r.tenantId,
         (x) => (esito.quotaSpostata.get(x.userId) ?? 0) > 0.5, EQUITA_FAVOREVOLE_NEL_TEMPO, EQUITA_INGRESSI_SUCCESSIONE);
       for (const t of d.tratti) {
-        await repo.inserisciEquita(c, { optionId, tenantId: r.tenantId, ...rigaEquita(t), threshold: d.soglia, method: d.metodo });
+        await repo.inserisciEquita(c, { optionId, tenantId: r.tenantId, ...rigaEquita(t, d.persone), threshold: d.soglia, method: d.metodo });
       }
     }
     opzioni.push({ code: p.code, optionId, esito });

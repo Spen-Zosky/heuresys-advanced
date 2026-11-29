@@ -1,0 +1,270 @@
+# ADR-0064 — Il perimetro di ciascun ruolo: scopo, che cosa vede, che cosa modifica, che cosa gli è escluso, chi decide
+
+- **Status**: PROPOSTO. Diventa ACCETTATO quando Enzo Spenuso lo approva nel thread «Definire il perimetro dei ruoli».
+- **Date**: 2026-11-29
+- **Redatto da**: Claude Code, thread «Definire il perimetro dei ruoli» del progetto «ENZO: heuresys ecosystem».
+- **Richiesta**: Enzo Spenuso, 2026-11-29 alle 16:35 ora di Roma: «accetto tutti. crea qualcosa di simile ad un ADR che definisce in modo chiaro, articolato e preciso il perimetro di ciascuno di questi ruoli e che fa da riferimento definitivo e costante».
+- **Basi decise da Enzo**:
+  - la definizione del TENANT_ADMIN, 2026-11-29 alle 16:27 ora di Roma (riportata in §3.B3);
+  - i consigli sul perimetro di DPO, Custode delle segnalazioni, Responsabile della sicurezza, responsabili di divisione, di direzione e di filiale, Dipendente, accettati con «accetto tutti» alle 16:35;
+  - le regole già decise e richiamate in §2 (Backstage e agenti, struttura della barra laterale, permessi legati ai ruoli, incarichi delicati).
+- **Builds on**: ADR-0027 (due assi), ADR-0032 (il mandato di piattaforma vede retribuzioni e valutazioni mascherate), ADR-0035 (ritirare non è cancellare), ADR-0036 (perimetri gerarchici e funzionali, le cinque eccezioni del §5), ADR-0040 (l'agente legge ciò che legge la persona), ADR-0050 (il mandato come atto a due persone), ADR-0055 (la piattaforma concede con un motivo), ADR-0057 (il modello dei ruoli), ADR-0063 (l'organizzazione ghost, il Backstage).
+- **Non tocca**: gli invarianti I1-I23 di `CLAUDE.md`; la mascheratura di ADR-0032; le cinque eccezioni di ADR-0036 §5, che valgono per ogni ruolo descritto qui.
+
+Metro ADR-0063: asse 1, 9; criterio 1
+
+Il metro: ogni funzione è anche dell'agente (criterio 1) solo se il perimetro della persona è definito, perché l'agente legge e propone dentro quel perimetro e mai fuori (ADR-0040, ADR-0063 D3, D8). Assi della sezione 3 del piano di attuazione: governo e sicurezza, e chi usa l'IA.
+
+> **In parole semplici.**
+> 1. Questo documento dice, per ogni ruolo della piattaforma, a che cosa serve, che cosa vede, che cosa può cambiare, che cosa non vede mai e chi decide. È il riferimento: quando il codice dice altro, è il codice che va corretto.
+> 2. I permessi appartengono ai ruoli, mai alle persone. Quando si nomina una persona, si intende il ruolo che tiene.
+> 3. Il TENANT_ADMIN è un tecnico della Divisione IT: integra Heuresys nei sistemi dell'azienda e fa l'help desk tecnico. Non ha nessun ruolo sui contenuti HR.
+> 4. Solo PLATFORM_ADMIN e HRMS_MANAGER vedono il Backstage e le voci degli agenti. Solo PLATFORM_ADMIN cambia la struttura della barra laterale, e la cambia per tutti.
+> 5. Oggi i permessi reali si discostano dal perimetro in alcuni punti, elencati in §4. Non si correggono qui: si propongono a Enzo come seguito.
+
+---
+
+## §1 — Contesto
+
+Nel codice ci sono 24 ruoli (`packages/shared/src/schemas/role-codes.ts`, specchio del catalogo `sys.sys_auth_roles`). Il loro perimetro oggi è scritto in tre posti diversi: i permessi concessi dalle migrazioni (`sys.sys_auth_role_permissions`), gli insiemi di ruoli in `apps/api/src/lib/scope/` (`resolver.ts`, `mandati.ts`, `mask.ts`) e i commenti delle migrazioni che hanno creato ciascun ruolo. Nessun documento diceva per ogni ruolo, in un posto solo, che cosa deve vedere e che cosa no. Il 2026-11-29 Enzo ha definito il TENANT_ADMIN e ha accettato i consigli sugli altri ruoli: questo ADR li raccoglie e li rende il riferimento.
+
+## §2 — Regole comuni a tutti i ruoli
+
+**R1. I permessi sono dei ruoli, mai delle persone.** Nessun accesso si concede a un'utenza. Quando Enzo nomina una persona («Valentina Conti») in materia di permessi intende il suo ruolo (regola del 2026-11-28).
+
+**R2. Due assi.** Il perimetro di una persona è l'intersezione dell'asse gerarchico (su chi: la propria catena nell'albero delle unità) e dell'asse funzionale (che cosa: `edit`, `read`, `mask`, `none` per classe di dato) (ADR-0027, ADR-0036, I16-I20). Il ruolo di comando nasce dall'organigramma e non si concede a mano (ADR-0057 R2); il ruolo funzionale si concede con un motivo, al massimo uno per persona salvo eccezione dichiarata (ADR-0057 R4).
+
+**R3. Le cinque eccezioni valgono per tutti** (ADR-0036 §5): le segnalazioni sono isolate nel solo canale del Custode; i dati di categoria particolare hanno un accesso separato; la retribuzione dei vertici si vede solo da un livello pari o superiore dell'albero; le valutazioni non comunicate restano invisibili finché non sono comunicate all'interessato; il perimetro dell'intero tenant con le classi sensibili mascherate è del solo DPO.
+
+**R4. Backstage e agenti.** Il Backstage (l'organizzazione ghost, ADR-0063 D2) e le voci degli agenti (capacità, riepilogo settimanale, controllo degli agenti) sono visibili solo a PLATFORM_ADMIN e HRMS_MANAGER (permessi `ghost_unit:read`, `ghost_unit:reform`, `agent_capability:activate`).
+
+**R5. L'assistente è di tutti, con i permessi della persona.** Ogni persona del tenant usa l'assistente (`agent_conversation:use:self`); l'agente legge ciò che la persona legge e propone ciò che la persona può confermare (ADR-0040, ADR-0063 D3, D8). L'agente non usa mai i mandati di Custode delle segnalazioni e di Responsabile della sicurezza, nemmeno in lettura (ADR-0050 D6 emendato, `MANDATI_MAI_ALL_AGENTE`). Nessuna scrittura parte senza la conferma della persona; il modo `LIBERA` resta spento (ADR-0063 D4).
+
+**R6. La struttura della barra laterale** (gruppi, rami, ordine, nomi) la modifica solo PLATFORM_ADMIN, e la modifica per tutti. Gli altri ruoli non vedono nemmeno i comandi per spostare, rinominare, eliminare, aggiungere o copiare; non esiste un salvataggio per persona (regola di Enzo del 2026-11-29).
+
+**R7. Gli incarichi delicati non si tolgono da un pari.** L'utenza di chi tiene un ruolo pari o superiore non si cambia, non si disattiva e non si cancella da un collega dello stesso grado: un mandato forte si toglie con l'atto a due persone di ADR-0050 D4. Il grado è: 3 piano di piattaforma, 2 mandato forte (`MANDATE_ROLES`), 1 ogni altro ruolo (PR #641, `gradoDeiRuoli` e `puoAmministrareUtenzaDi` in `lib/scope/mandati.ts`).
+
+**R8. Chi propone e chi decide sui contenuti HR.** Sui dati di business del tenant decide l'HRMS_MANAGER (I22). I responsabili di linea propongono per la propria struttura; le decisioni di ordinaria gestione che un processo assegna loro (approvare una richiesta di ferie, redigere la valutazione di un collaboratore nel ciclo) restano loro.
+
+**R9. Chi concede i ruoli.** I ruoli di comando li calcola l'organigramma. I ruoli funzionali del tenant li concede l'HRMS_MANAGER, con il motivo; un mandato forte si concede e si toglie con l'atto a due persone (ADR-0050 D4). I ruoli del piano di piattaforma e il ruolo HRMS_MANAGER li concede solo PLATFORM_ADMIN. In RTL Bank, finché è un tenant dimostrativo, il nome del titolare lo sceglie Enzo (ADR-0057 R4).
+
+## §3 — Il perimetro ruolo per ruolo
+
+Per ogni ruolo: **scopo**, **vede**, **modifica**, **escluso**, **chi decide** (chi concede il ruolo e chi decide su ciò che il ruolo propone). I nomi in italiano sono quelli dell'interfaccia (`apps/web/src/locales/it/shell.json`). I ruoli segnati «perimetro proposto» non erano nei consigli del 2026-11-29: il perimetro descrive ciò che fanno oggi, ripulito dove contrasta con le regole di §2, e diventa definitivo con l'approvazione di questo ADR.
+
+### A. Il piano di piattaforma
+
+**A1. PLATFORM_ADMIN — Amministratore piattaforma** (il ruolo di Enzo, owner della piattaforma).
+- **Scopo**: possiede e governa la piattaforma per tutti i tenant: configurazione, ruoli di piattaforma, modelli, agenti, rilasci, struttura dei menu.
+- **Vede**: tutti i tenant e tutte le superfici, comprese quelle tecniche; il Backstage e le voci degli agenti. Retribuzioni e valutazioni gli arrivano mascherate (ADR-0032), perché il suo è un mandato tecnico.
+- **Modifica**: la configurazione della piattaforma e dei tenant; la struttura della barra laterale per tutti (R6); il catalogo delle capacità degli agenti; i ruoli di piattaforma e il ruolo HRMS_MANAGER (R9).
+- **Escluso**: il canale delle segnalazioni e l'identità di chi segnala (ADR-0036 §5); i dati di categoria particolare; retribuzioni e valutazioni in chiaro.
+- **Chi decide**: è il ruolo di chi possiede la piattaforma; non si concede ad altri senza una decisione di Enzo.
+
+**A2. BLUEPRINT_MANAGER — Gestore dei modelli** (perimetro proposto).
+- **Scopo**: costruisce e mantiene i modelli (blueprint, processi, tassonomie di piattaforma) che i tenant adottano.
+- **Vede**: i modelli di piattaforma e i fascicoli di configurazione dei soli clienti che gli sono assegnati (`sys_platform_user_tenant_assignments`).
+- **Modifica**: i modelli e i processi; il responsabile dei processi del tenant assegnato (ADR-0060 P3).
+- **Escluso**: i dati delle persone; i clienti non assegnati; la concessione dei ruoli.
+- **Chi decide**: lo concede PLATFORM_ADMIN. L'adozione di un modello in un tenant la decide l'HRMS_MANAGER del tenant.
+
+**A3. IMPLEMENTATION_CONSULTANT — Consulente di avviamento** (perimetro proposto).
+- **Scopo**: porta un cliente nuovo dalla firma all'esercizio: corse di ricerca, importazioni, modello operativo.
+- **Vede**: i moduli dell'avviamento (blueprint del tenant, corse di ricerca, importazioni, anagrafica del tenant) dei soli clienti assegnati, compresi i candidati delle importazioni in chiaro.
+- **Modifica**: le corse di ricerca e di importazione dei clienti assegnati.
+- **Escluso**: i clienti non assegnati; l'approvazione dei candidati importati; la concessione dei ruoli; i contenuti HR del tenant dopo l'avviamento.
+- **Chi decide**: lo concede PLATFORM_ADMIN; ciò che importa lo approva il tenant.
+
+**A4. PLATFORM_OPERATOR — Operatore di piattaforma** (perimetro proposto).
+- **Scopo**: segue il funzionamento tecnico dei clienti assegnati.
+- **Vede**: in sola lettura i moduli tecnici dei soli clienti assegnati.
+- **Modifica**: niente.
+- **Escluso**: i dati delle persone; sessioni e utenze; i clienti non assegnati.
+- **Chi decide**: lo concede PLATFORM_ADMIN.
+
+**A5. SALES — Commerciale** (perimetro proposto).
+- **Scopo**: segue il rapporto commerciale con i clienti assegnati.
+- **Vede**: in sola lettura le informazioni commerciali e di configurazione dei soli clienti assegnati.
+- **Modifica**: niente.
+- **Escluso**: i dati delle persone; i clienti non assegnati.
+- **Chi decide**: lo concede PLATFORM_ADMIN.
+
+### B. I mandati del tenant
+
+**B1. HRMS_MANAGER — Responsabile HRMS** (in RTL è il ruolo della Direzione Risorse Umane).
+- **Scopo**: governa i contenuti HR e organizzativi del tenant; è il decisore sui dati di business (I22).
+- **Vede**: tutto il tenant in chiaro (mandato HR, I20), salvo le cinque eccezioni di R3; il Backstage e le voci degli agenti (R4); il consolidamento e gli scenari.
+- **Modifica**: ogni dato di business del tenant (persone, posizioni, unità, competenze, carriere, successione, formazione, KPI, obiettivi, valutazioni, retribuzioni); le utenze delle persone, dentro R7; decide il modo delle capacità degli agenti nel tenant, il consolidamento e le riforme del Backstage; concede i ruoli funzionali del tenant (R9).
+- **Escluso**: le segnalazioni; i dati di categoria particolare fuori dal loro accesso separato; la configurazione tecnica e le integrazioni (sono del TENANT_ADMIN); i ruoli di piattaforma; la struttura della barra laterale.
+- **Chi decide**: lo concede PLATFORM_ADMIN, con l'atto a due persone (ADR-0050 D4).
+
+**B2. PEOPLE_MANAGER — Responsabile del personale** (perimetro proposto).
+- **Scopo**: gestione operativa delle persone per conto dell'HRMS_MANAGER.
+- **Vede**: tutto il tenant per perimetro (mandato HR), con le cinque eccezioni di R3; in lettura i dati importati.
+- **Modifica**: i dati nativi e ibridi delle persone (obiettivi, competenze, formazione, carriera, KPI, posizioni, organigramma), dentro R7.
+- **Escluso**: i dati importati in scrittura; GDPR, avviamento, selezione, tassonomia, segnalazioni; il Backstage e gli agenti; la concessione dei ruoli.
+- **Chi decide**: lo concede l'HRMS_MANAGER con l'atto a due persone; le decisioni di indirizzo restano dell'HRMS_MANAGER.
+
+**B3. TENANT_ADMIN — Amministratore tenant** (definizione di Enzo del 2026-11-29).
+- **Scopo**: è il responsabile della gestione tecnologica e lavora nella Divisione IT. Presidia l'integrazione di Heuresys Advanced nei sistemi informativi dell'azienda. Si interfaccia con l'help desk tecnico del fornitore della piattaforma ed è a sua volta l'help desk tecnico degli utilizzatori interni. È responsabile degli interventi utili all'interoperabilità: l'onboarding tecnologico, i sistemi di connessione con gli altri sistemi aziendali (per esempio SAP o Zucchetti), gli estrattori e i connettori. Non ha alcun ruolo sui contenuti.
+- **Vede**: la configurazione tecnica del tenant; le utenze (nome, email, stato, ruoli, ultimo accesso) per fare l'help desk; lo stato delle integrazioni, delle importazioni e dei connettori; il modello operativo in lettura (`operating_model:read`) per l'onboarding; la struttura delle unità come contenitori, senza i dati delle persone.
+- **Modifica**: la configurazione tecnica del tenant; i connettori, gli estrattori e le corse di importazione tecnica; il ciclo di vita tecnico delle utenze (creazione, attivazione, sblocco, reimpostazione dell'accesso) dentro R7.
+- **Escluso**: tutti i contenuti HR (dati delle persone, competenze, valutazioni, retribuzioni, formazione, KPI, obiettivi, carriere, successione, scenari, consolidamento, selezione); il Backstage e le voci degli agenti (R4); la concessione dei ruoli; le operazioni GDPR sui dati delle persone; le segnalazioni.
+- **Chi decide**: lo concede l'HRMS_MANAGER con l'atto a due persone, a una persona della Divisione IT.
+
+**B4. DPO — Responsabile protezione dati** (consiglio accettato il 2026-11-29).
+- **Scopo**: controllo sulla protezione dei dati. È un ruolo di controllo, non di gestione.
+- **Vede**: i registri dei trattamenti, le richieste degli interessati, i consensi e i registri degli accessi. Vede i dati di una persona solo dentro una pratica aperta (accesso, rettifica, cancellazione) che la riguarda.
+- **Modifica**: le pratiche degli interessati (apre, istruisce, chiude, esporta, cancella nei casi di legge); non modifica mai i contenuti HR.
+- **Escluso**: i dati delle persone fuori da una pratica aperta; retribuzioni e valutazioni fuori dalla pratica; le segnalazioni; il Backstage e gli agenti.
+- **Chi decide**: lo concede l'HRMS_MANAGER con l'atto a due persone.
+
+**B5. WHISTLEBLOWING_CUSTODIAN — Custode segnalazioni** (consiglio accettato il 2026-11-29).
+- **Scopo**: gestisce il canale delle segnalazioni del D.Lgs. 24/2023.
+- **Vede**: solo il canale delle segnalazioni e il proprio fascicolo.
+- **Modifica**: lo stato e l'istruttoria delle segnalazioni.
+- **Escluso**: l'identità di chi segnala, che nessuno vede, nemmeno PLATFORM_ADMIN: non si memorizza (`modules/whistleblowing/repository.ts`); il resto della piattaforma oltre al proprio fascicolo. L'agente non usa mai questo mandato (R5).
+- **Chi decide**: lo concede l'HRMS_MANAGER con l'atto a due persone.
+
+**B6. SECURITY_ADMIN — Amministratore sicurezza** (consiglio accettato il 2026-11-29).
+- **Scopo**: controllo della sicurezza degli accessi, dal lato del controllo.
+- **Vede**: utenze, accessi, sessioni, secondo fattore (2FA), registri e incidenti di sicurezza.
+- **Modifica**: la politica del secondo fattore; la revoca delle sessioni e il blocco di un'utenza compromessa, dentro R7.
+- **Escluso**: i contenuti HR, come il TENANT_ADMIN; la concessione dei ruoli; il Backstage e gli agenti. L'agente non usa mai questo mandato (R5).
+- **Chi decide**: lo concede l'HRMS_MANAGER con l'atto a due persone.
+
+**B7. DATA_STEWARD — Custode del dato** (perimetro proposto).
+- **Scopo**: custodisce il dato che arriva da fuori.
+- **Vede**: le corse di importazione, la sincronizzazione delle fonti, la provenienza, il registro dei conflitti fra dato importato e dato nativo; i candidati delle importazioni mascherati.
+- **Modifica**: la risoluzione dei conflitti e le corse di importazione.
+- **Escluso**: la scrittura sui dati nativi; i contenuti HR in chiaro; il Backstage e gli agenti.
+- **Chi decide**: lo concede l'HRMS_MANAGER.
+
+**B8. TAXONOMY_STEWARD — Referente tassonomia** (perimetro proposto).
+- **Scopo**: governa le competenze e i ruoli professionali del proprio tenant.
+- **Vede**: il catalogo delle competenze, dei ruoli professionali e dei sinonimi del tenant.
+- **Modifica**: lo stesso catalogo, nel solo tenant.
+- **Escluso**: la tassonomia di piattaforma (di PLATFORM_ADMIN); i dati delle persone.
+- **Chi decide**: lo concede l'HRMS_MANAGER.
+
+**B9. RECRUITER — Selezionatore** (perimetro proposto).
+- **Scopo**: conduce la selezione dall'inizio alla fine.
+- **Vede**: le richieste di personale, i candidati, i colloqui e le offerte del tenant.
+- **Modifica**: lo stesso ciclo della selezione.
+- **Escluso**: i dati dei dipendenti oltre a ciò che serve alla selezione interna; retribuzioni e valutazioni dei dipendenti.
+- **Chi decide**: lo concede l'HRMS_MANAGER; l'offerta la approva chi il processo indica.
+
+**B10. HIRING_MANAGER — Responsabile assunzione** (perimetro proposto).
+- **Scopo**: è il responsabile della struttura che assume.
+- **Vede**: le richieste e i candidati della propria struttura (sotto-albero).
+- **Modifica**: il riscontro dei colloqui.
+- **Escluso**: le offerte; le strutture fuori dal proprio sotto-albero.
+- **Chi decide**: lo concede l'HRMS_MANAGER.
+
+**B11. PROCESS_OWNER — Responsabile di processo** (perimetro proposto).
+- **Scopo**: governa i processi di cui regge la posizione di responsabile.
+- **Vede**: i propri processi, le attività, le approvazioni e i loro indicatori; il lavoro, non le persone.
+- **Modifica**: la descrizione e gli indicatori dei propri processi; propone le modifiche al disegno.
+- **Escluso**: i dati personali oltre ai nomi di chi svolge le attività; i processi di cui non è responsabile.
+- **Chi decide**: lo concede l'HRMS_MANAGER; il ridisegno lo decide l'HRMS_MANAGER (ADR-0060 P3).
+
+### C. I ruoli di comando (calcolati dall'organigramma, ADR-0057 R2)
+
+**C1. CEO — Amministratore delegato** (perimetro proposto).
+- **Scopo**: vertice dell'azienda.
+- **Vede**: tutta l'azienda per catena: organico, competenze, valutazioni comunicate, formazione, piani di successione e retribuzioni individuali, salvo le eccezioni di R3.
+- **Modifica**: ciò che un processo gli assegna (approvazioni); propone sul resto.
+- **Escluso**: le segnalazioni; i dati di categoria particolare; il Backstage e gli agenti; la configurazione.
+- **Chi decide**: lo calcola l'organigramma; sui contenuti decide l'HRMS_MANAGER (R8).
+
+**C2. MANAGER come Responsabile di divisione** (consiglio accettato il 2026-11-29).
+- **Scopo**: guida una divisione.
+- **Vede**: le persone della propria divisione e delle unità sotto: organico, competenze, valutazioni comunicate, formazione, piani di successione e **retribuzioni individuali**.
+- **Modifica**: ciò che un processo gli assegna (approvazioni, valutazioni dei collaboratori nel ciclo); propone il resto.
+- **Escluso**: le catene sorelle; la retribuzione di chi sta sopra di lui (R3); le segnalazioni; il Backstage e gli agenti.
+- **Chi decide**: lo calcola l'organigramma; decide l'HRMS_MANAGER.
+
+**C3. MANAGER come Responsabile di direzione** (consiglio accettato il 2026-11-29).
+- **Scopo**: guida una direzione.
+- **Vede**: come C2, ma delle retribuzioni vede **solo i totali della struttura**, non gli importi individuali.
+- **Modifica**, **Escluso**, **Chi decide**: come C2.
+- Il ruolo nel codice è uno solo (`MANAGER`): la differenza fra C2 e C3 nasce dal tipo dell'unità che la persona guida (divisione o direzione), non da un ruolo diverso.
+
+**C4. BRANCH_MANAGER — Direttore di filiale** (consiglio accettato il 2026-11-29).
+- **Scopo**: guida una filiale.
+- **Vede**: le persone della propria filiale: organico, competenze, valutazioni comunicate, formazione, piani di successione; delle retribuzioni **solo i totali della filiale**.
+- **Modifica**, **Escluso**, **Chi decide**: come C2.
+
+**C5. TEAM_LEADER — Capo squadra** (perimetro proposto).
+- **Scopo**: guida un'unità foglia.
+- **Vede**: le persone della propria unità: organico, competenze, valutazioni comunicate, formazione.
+- **Modifica**: ciò che un processo gli assegna; propone il resto.
+- **Escluso**: retribuzioni, individuali e totali; le altre unità; il Backstage e gli agenti.
+- **Chi decide**: lo calcola l'organigramma; decide l'HRMS_MANAGER.
+
+### D. Il ruolo di tutti
+
+**D1. USER — Dipendente** (consiglio accettato il 2026-11-29).
+- **Scopo**: ogni persona del tenant; ce l'hanno tutti (ADR-0057 R3).
+- **Vede**: il proprio fascicolo completo (anche retribuzione e valutazioni comunicate); l'organigramma; la rubrica (nome, ruolo, struttura, contatti). Usa l'assistente con i propri permessi (R5).
+- **Modifica**: i propri dati modificabili, le proprie richieste (ferie, formazione, obiettivi di carriera), le autovalutazioni.
+- **Escluso**: valutazioni, retribuzioni e ogni altro dato delle altre persone.
+- **Chi decide**: è di tutti; sulle sue richieste decide chi il processo indica.
+
+### E. Ruoli senza titolari o ritirati
+
+**E1. TEAM_MEMBER — Membro del team**: non si concede più dal 2026-11-10 (ADR-0057 R3); l'appartenenza a una squadra sta in `sys.sys_team_members`.
+
+**E2. READ_ONLY — Sola lettura** e **E3. ORG_DIRECTOR — Direttore organizzativo**: oggi senza titolari in RTL (ADR-0057 §3). Il loro ritiro con il metodo di ADR-0035 è una proposta del seguito (§5).
+
+## §4 — Il perimetro confrontato con i permessi reali di oggi
+
+**Come è stato misurato.** Lettura di `main` al commit `476a47e` (2026-11-29): le migrazioni in `db/migrations/`, l'allowlist del TENANT_ADMIN (`000210` più le estensioni marcate `TENANT_ADMIN-ALLOWLIST-EXTEND`, ricostruita con lo stesso metodo di `apps/api/test/rbac-tenant-admin-allowlist.test.ts`), gli insiemi di ruoli in `apps/api/src/lib/scope/` e la barra laterale in `apps/web`. La tabella viva `sys.sys_auth_role_permissions` di produzione non è stata letta da questo thread (l'utenza in sola lettura non ha accesso alle tabelle `sys_auth_*`): la conferma dal vivo si fa con la query qui sotto da un thread che ha l'accesso.
+
+```sql
+SELECT r.auth_role_code, p.auth_permission_code
+  FROM sys.sys_auth_role_permissions rp
+  JOIN sys.sys_auth_roles r USING (auth_role_id)
+  JOIN sys.sys_auth_permissions p USING (auth_permission_id)
+ ORDER BY 1, 2;
+```
+
+| # | Ruolo | Perimetro di questo ADR | Oggi nel codice | Esito |
+|---|---|---|---|---|
+| 1 | TENANT_ADMIN | nessun contenuto HR | è nel mandato HR (`HR_MANDATED_ROLES`, `lib/scope/resolver.ts`): vede in chiaro tutto il tenant; l'allowlist conta 215 permessi, fra cui `compensation_intelligence:read/update`, `assessment:*`, `goal:*`, `kpi:*`, `career_succession:*`, `skill:*`, `learning:*`, `performance-review:*`, `scenario:create/read` (000524), `consolidation:read` (000465), `agent_capability:read` (000481), `gdpr:read/export/erase`, `candidate:*`, `offer:manage`, `tenant_blueprint:approve` | **differenza** |
+| 2 | TENANT_ADMIN | non concede ruoli | `role:assign` nell'allowlist e `TENANT_ADMIN` in `CAN_GRANT_ROLES` (`lib/scope/mandati.ts`) | **differenza** |
+| 3 | TENANT_ADMIN | non vede le voci degli agenti | le voci degli agenti si aprono con `agent_capability:activate`, che non ha (PR #638 in corso); vede ancora il Catalogo dei KPI e le Tassonomie, che sono contenuti (nota della PR #638) | in corso, resta il catalogo |
+| 4 | TENANT_ADMIN | `operating_model:read` per l'onboarding | ha anche `operating_model:update/delete`; la migrazione 000539 è in arrivo | in corso |
+| 5 | HRMS_MANAGER | decisore sui contenuti, Backstage, agenti, concede i ruoli funzionali | `ghost_unit:*` (000526), `agent_capability:activate` (000481), `consolidation:decide/run` (000465), `CAN_GRANT_ROLES` (000531) | allineato |
+| 6 | DPO | dati delle persone solo dentro una pratica aperta | perimetro dell'intero tenant con le classi sensibili mascherate (`TENANT_WIDE_MASKED_ROLES`), cioè vede tutte le persone sempre | **differenza** |
+| 7 | DPO | registri dei trattamenti, consensi, registri degli accessi | nel codice non c'è un registro dei trattamenti né una superficie dei registri degli accessi per il DPO; il modulo `gdpr` ha lettura, esportazione, cancellazione e conservazione | **lacuna** |
+| 8 | WHISTLEBLOWING_CUSTODIAN | solo il canale, identità mai vista | isolamento assoluto (ADR-0036 §5, sentinella 000414), identità non memorizzata, agente escluso (`MANDATI_MAI_ALL_AGENTE`) | allineato |
+| 9 | SECURITY_ADMIN | controllo, non concede ruoli | `role:assign` e `CAN_GRANT_ROLES` (000425), `delegation:manage` | **differenza** |
+| 10 | SECURITY_ADMIN | registri e incidenti di sicurezza | sessioni, revoca, 2FA e matrice dei ruoli ci sono; una superficie per i registri e gli incidenti no | **lacuna** |
+| 11 | MANAGER come responsabile di divisione | retribuzioni individuali della propria catena | `MANAGER` non ha `compensation_intelligence:read` (000005); ce l'hanno CEO, HRMS_MANAGER, PEOPLE_MANAGER, TENANT_ADMIN | **differenza** |
+| 12 | MANAGER come responsabile di direzione, BRANCH_MANAGER | solo i totali delle retribuzioni della struttura | non c'è una vista dei totali per struttura distinta dagli importi individuali; il codice non distingue la divisione dalla direzione, perché il ruolo è uno solo | **lacuna** |
+| 13 | MANAGER | propone, decide l'HRMS_MANAGER | `user:update`, `organization_unit:update`, `position:update`, `user_position_assignment:create/update` concessi da 000005: scrive direttamente | **differenza** |
+| 14 | PLATFORM_ADMIN | la struttura della barra laterale vale per tutti | solo PLATFORM_ADMIN riordina (`layout.tsx`, `puoRiordinare`), ma l'ordine si salva nelle sue preferenze personali (`sidebarOrder`) e lo vede solo lui; il controllo è solo nel frontend | **differenza** |
+| 15 | PLATFORM_ADMIN | retribuzioni e valutazioni mascherate | ADR-0032, `lib/scope/mask.ts` | allineato |
+| 16 | tutti | utenze dei pari intoccabili | PR #641 (`TARGET_RANK_FORBIDDEN`), non ancora unita | in corso |
+| 17 | READ_ONLY, ORG_DIRECTOR | senza titolari | esistono nel catalogo e hanno permessi; nessun titolare in RTL | da ritirare |
+| 18 | ruoli del perimetro proposto (A2-A5, B2, B7-B11, C1, C5) | come in §3 | coerenti con le migrazioni che li hanno creati (000422, 000426-000432, 000449); da confermare con la query dal vivo | da misurare |
+
+## §5 — Il seguito, da proporre a Enzo una volta sola
+
+Le differenze non si correggono in questo ADR. Diventano voci di lavoro solo con il sì di Enzo:
+
+1. TENANT_ADMIN fuori dal mandato HR: togliere `TENANT_ADMIN` da `HR_MANDATED_ROLES`, `CAN_GRANT_ROLES` e dai permessi di contenuto dell'allowlist, lasciando quelli tecnici (righe 1-4).
+2. DPO: dal perimetro dell'intero tenant al perimetro della pratica aperta; costruire il registro dei trattamenti e la superficie dei registri degli accessi (righe 6-7).
+3. SECURITY_ADMIN: togliere la concessione dei ruoli; costruire la superficie dei registri e degli incidenti (righe 9-10).
+4. Responsabili di linea: retribuzioni individuali ai responsabili di divisione, totali per struttura ai responsabili di direzione e di filiale, distinzione per tipo di unità (righe 11-12).
+5. Responsabili di linea: dalle scritture dirette alle proposte che decide l'HRMS_MANAGER, salvo le decisioni che un processo assegna loro (riga 13).
+6. Barra laterale: la struttura scelta da PLATFORM_ADMIN vale per tutti e il controllo passa anche nell'API (riga 14).
+7. Ritiro di READ_ONLY e ORG_DIRECTOR con il metodo di ADR-0035 (riga 17).
+8. La misura dal vivo della matrice completa, ruolo per ruolo (riga 18).
+
+## §6 — Conseguenze
+
+- Questo ADR è il riferimento del perimetro di ogni ruolo. Un permesso, un insieme di ruoli in `lib/scope/` o una voce di menu che lo contraddice è un difetto.
+- Un ruolo nuovo nasce con la sua scheda in §3, prima della migrazione che lo crea.
+- Un cambiamento di perimetro si fa emendando questo ADR, con la decisione di Enzo.

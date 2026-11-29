@@ -45,7 +45,7 @@ test.describe("MVP-3 Tappa E-UI /me/security — TOTP enrollment flow", () => {
     await expect(page.getByTestId("me-security-title")).toContainText(
       /Sicurezza dell'account/i,
     );
-    await expect(page.getByTestId("me-security-factors-count")).toContainText(/\d+\s+totali/);
+    await expect(page.getByTestId("me-security-factors-count")).toContainText(/\d+\s+total[ei]/);
 
     // The enroll button is visible on initial render (no pending factor).
     await expect(page.getByTestId("me-security-enroll-button")).toBeVisible();

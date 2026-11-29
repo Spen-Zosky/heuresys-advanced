@@ -2494,12 +2494,14 @@
     "tipi": {
       "VERTICE": "Vertice",
       "DIVISIONE": "Divisione",
-      "DIREZIONE": "Direzione"
+      "DIREZIONE": "Direzione",
+      "FILIALE": "Capo filiale"
     },
     "livelli": {
       "0": "Vertice",
       "1": "Primo livello",
-      "2": "Secondo livello"
+      "2": "Secondo livello",
+      "3": "Sotto il secondo livello"
     },
     "aperture": {
       "FORMAZIONE": "Formazione del Backstage",
@@ -2543,6 +2545,19 @@
       "indietro": "Indietro",
       "chiudi": "Chiudi",
       "chiudiCascata": "Chiudi tutte"
+    },
+    "riepilogoFiliale_one": ", {{count}} ruolo di Capo filiale per {{filiali}} filiali",
+    "riepilogoFiliale_other": ", {{count}} ruoli di Capo filiale per {{filiali}} filiali",
+    "capoFiliale": {
+      "nome": "Capo filiale",
+      "responsabili_one": "{{count}} responsabile di filiale",
+      "responsabili_other": "{{count}} responsabili di filiale",
+      "affianca_one": "Il Capo filiale agente è un ruolo solo, che affianca il responsabile dell'unica filiale servita, leggendo con il suo perimetro.",
+      "affianca_other": "Il Capo filiale agente è un ruolo solo per tutte le {{count}} filiali: affianca il responsabile di ciascuna, leggendo ogni volta con il perimetro della persona che serve.",
+      "nonUnita": "Nessuna: è un ruolo comune alle filiali qui sotto",
+      "personeValore_one": "{{totali}} nella filiale servita",
+      "personeValore_other": "{{totali}} nelle {{filiali}} filiali servite",
+      "filialiServite": "Filiali servite"
     }
   }
 }

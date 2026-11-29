@@ -186,7 +186,7 @@ async function calcolaDentro(c: PoolClient, r: RichiestaSottoVincoli): Promise<S
       const d = await dichiaraEquita(c, esito.candidati.map((userId) => ({ userId })), r.tenantId,
         (x) => scelti.has(x.userId), EQUITA_FAVOREVOLE_SPOSTAMENTO, EQUITA_INGRESSI_SOTTO_VINCOLI);
       for (const t of d.tratti) {
-        await repo.inserisciEquita(c, { optionId, tenantId: r.tenantId, ...rigaEquita(t), threshold: d.soglia, method: d.metodo });
+        await repo.inserisciEquita(c, { optionId, tenantId: r.tenantId, ...rigaEquita(t, d.persone), threshold: d.soglia, method: d.metodo });
       }
     }
     await scriviOmbra(c, { versionId, tenantId: r.tenantId, optionId, uscite, esito, titolari: ombra.titolari });

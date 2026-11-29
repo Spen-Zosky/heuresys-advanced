@@ -8,7 +8,8 @@
 -- dell'organigramma e bacini di successione; riattiva il ruolo TEAM_LEADER e revoca il MANAGER concesso dalla
 -- corsa; rimette chiave e bersaglio degli obiettivi di carriera ri-derivati; toglie la storia scritta dalla corsa; rimette le traduzioni inglesi sovrascritte e toglie quelle nuove.
 -- La riga aggiunta a staging.rtl_allinea_org_undo (se c'era da aggiungerla) resta: descrive il riporto di prima.
--- IMPRONTE: dopo l'inversa le righe tornano identiche (updated_at compreso), salvo: le due posizioni vacanti restano
+-- IMPRONTE: dopo l'inversa le righe tornano identiche salvo updated_at (i trigger di sys_positions e sys_user_target_positions lo
+-- riscrivono a ogni UPDATE: si escluda dal confronto) e salvo: le due posizioni vacanti restano
 -- spente con il loro codice, e in sys_user_auth_roles resta la riga MANAGER della corsa, revocata (storia dei ruoli).
 -- GUARDIA: i campi scritti dalla corsa hanno ancora il valore scritto (nessuno ha toccato le righe dopo).
 -- ============================================================================

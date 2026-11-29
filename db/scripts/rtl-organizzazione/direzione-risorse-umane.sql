@@ -298,7 +298,7 @@ WITH ins AS (
     user_position_assignment_kind, user_position_assignment_fte, user_position_assignment_start_date,
     user_position_assignment_status, user_position_assignment_notes, user_position_assignment_metadata, origine_dato)
   SELECT x.tenant, v.persona, v.posizione, 'PRIMARY', 1.000, x.dal, 'ACTIVE',
-         'Direzione Risorse Umane: ' || v.nota || ' (decisione di Enzo del 2026-11-29)', '{}'::jsonb, 'NATIVO'
+         'Direzione Risorse Umane: ' || v.nota || ' (decisione di Enzo del 2026-11-29)', '{}'::jsonb, 'MATERIALIZZAZIONE'
     FROM ctx x CROSS JOIN LATERAL (VALUES
       ((SELECT persona FROM tit WHERE posto = 'POS-CMD-UFF-PERS'),
        (SELECT position_id FROM posti_nuovi WHERE position_code = 'POS-CMD-DIR-HR'),

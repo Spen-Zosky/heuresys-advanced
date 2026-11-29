@@ -18,12 +18,11 @@
 --   · guardia: la riga del registro appartiene allo stesso tenant della posizione (I5);
 --   · ciò che esce dal registro si copia prima in `staging.registro_critiche_undo`.
 --
--- I PERMESSI. Le tre funzioni sono SECURITY DEFINER, con il percorso di ricerca fissato, di
--- proprietà del proprietario di `sys.sys_positions` (mai un superutente) e senza EXECUTE a PUBLIC.
--- Chi può scrivere una posizione provoca così le sole scritture derivate, scritte qui, senza
--- ricevere diritti propri su registro, rilevanza e giornale: concederli ruolo per ruolo darebbe di
--- più del necessario, e un ruolo dimenticato scoprirebbe l'errore solo a esecuzione. Prova con un
--- ruolo estraneo: db/scripts/prova-registro-critiche-ruoli.sql.
+-- I PERMESSI. I trigger girano con i diritti di chi scrive: in questo database non esistono funzioni
+-- SECURITY DEFINER (deploy/postgres/README.md). Chi scrive posizioni (`heuresys_app`,
+-- `heuresys_agenti`) ha già registro e rilevanza e, per i privilegi predefiniti, le tabelle di
+-- `staging`; il giornale si concede comunque qui e la post-condizione lo ricontrolla. Prova:
+-- db/scripts/prova-registro-critiche-ruoli.sql.
 --
 -- I DATI. Misura in produzione del 2026-11-28, sola lettura: 0 posizioni CRITICAL fuori registro,
 -- 0 righe del registro con anagrafica diversa, 0 righe di un altro tenant, 0 critiche non segnalate
@@ -55,9 +54,29 @@ CREATE TABLE IF NOT EXISTS staging.registro_critiche_undo (
 );
 CREATE INDEX IF NOT EXISTS registro_critiche_undo_position_idx ON staging.registro_critiche_undo (position_id);
 
+DO $$
+DECLARE r text;
+BEGIN
+  FOREACH r IN ARRAY ARRAY['heuresys_app', 'heuresys_agenti'] LOOP
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = r) THEN
+      EXECUTE format('GRANT SELECT, INSERT ON staging.registro_critiche_undo TO %I', r);
+      IF NOT (has_table_privilege(r, 'sys.sys_critical_positions', 'SELECT')
+              AND has_table_privilege(r, 'sys.sys_critical_positions', 'INSERT')
+              AND has_table_privilege(r, 'sys.sys_critical_positions', 'UPDATE')
+              AND has_table_privilege(r, 'sys.sys_critical_positions', 'DELETE')
+              AND has_table_privilege(r, 'sys.sys_position_succession_relevance', 'SELECT')
+              AND has_table_privilege(r, 'sys.sys_position_succession_relevance', 'INSERT')
+              AND has_table_privilege(r, 'sys.sys_position_succession_relevance', 'UPDATE')
+              AND has_table_privilege(r, 'staging.registro_critiche_undo', 'INSERT')) THEN
+        RAISE EXCEPTION '000533: il ruolo % scrive posizioni ma non registro, rilevanza e giornale', r;
+      END IF;
+    END IF;
+  END LOOP;
+END $$;
+
 -- ── 2. La guardia del tenant ────────────────────────────────────────────────────────────────
 CREATE OR REPLACE FUNCTION sys.sys_registro_critiche_tenant() RETURNS trigger
-LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, sys, pg_temp AS $fn$
+LANGUAGE plpgsql AS $fn$
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM sys.sys_positions p
                   WHERE p.position_id = NEW.critical_position_position_id
@@ -69,7 +88,7 @@ END $fn$;
 
 -- ── 3. Anagrafica → registro ────────────────────────────────────────────────────────────────
 CREATE OR REPLACE FUNCTION sys.sys_posizione_allinea_registro() RETURNS trigger
-LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, sys, pg_temp AS $fn$
+LANGUAGE plpgsql AS $fn$
 BEGIN
   IF NEW.position_criticality = 'CRITICAL' THEN
     INSERT INTO sys.sys_critical_positions
@@ -86,7 +105,7 @@ END $fn$;
 
 -- ── 4. Registro → anagrafica e rilevanza di successione ─────────────────────────────────────
 CREATE OR REPLACE FUNCTION sys.sys_registro_critiche_allinea() RETURNS trigger
-LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, sys, pg_temp AS $fn$
+LANGUAGE plpgsql AS $fn$
 BEGIN
   IF TG_OP = 'DELETE' OR (TG_OP = 'UPDATE' AND OLD.critical_position_position_id <> NEW.critical_position_position_id) THEN
     -- se la posizione stessa sta sparendo (cancellazione a cascata) non resta niente da allineare
@@ -109,22 +128,6 @@ BEGIN
   END IF;
   RETURN NULL;
 END $fn$;
-
-DO $$
-DECLARE proprietario text; f text;
-BEGIN
-  SELECT tableowner INTO STRICT proprietario FROM pg_tables WHERE schemaname = 'sys' AND tablename = 'sys_positions';
-  FOREACH f IN ARRAY ARRAY['sys.sys_registro_critiche_tenant()', 'sys.sys_posizione_allinea_registro()', 'sys.sys_registro_critiche_allinea()'] LOOP
-    EXECUTE format('ALTER FUNCTION %s OWNER TO %I', f, proprietario);
-    EXECUTE format('REVOKE ALL ON FUNCTION %s FROM PUBLIC', f);
-  END LOOP;
-  IF EXISTS (SELECT 1 FROM pg_proc p JOIN pg_roles r ON r.oid = p.proowner
-              WHERE p.pronamespace = 'sys'::regnamespace
-                AND p.proname IN ('sys_registro_critiche_tenant', 'sys_posizione_allinea_registro', 'sys_registro_critiche_allinea')
-                AND (r.rolsuper OR NOT p.prosecdef)) THEN
-    RAISE EXCEPTION '000533: una funzione del registro è di un superutente o non è SECURITY DEFINER';
-  END IF;
-END $$;
 
 CREATE OR REPLACE TRIGGER sys_critical_positions_tenant BEFORE INSERT OR UPDATE ON sys.sys_critical_positions
   FOR EACH ROW EXECUTE FUNCTION sys.sys_registro_critiche_tenant();

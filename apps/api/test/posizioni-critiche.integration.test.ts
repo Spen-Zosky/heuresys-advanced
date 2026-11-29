@@ -100,20 +100,22 @@ describe("«posizione critica» = posizione attiva nel registro, allineato all'a
     expect(await stato(p.positionId)).toMatchObject({ colonna: "CRITICAL", iscritta: true, rilevanza: true });
   });
 
-  it("chi scrive una posizione non ha bisogno di diritti sul registro: le funzioni girano col proprietario", async () => {
-    const f = await pool.query<{ nome: string; definer: boolean; percorso: string[] | null; superutente: boolean; pubblica: boolean }>(
-      `SELECT p.proname AS nome, p.prosecdef AS definer, p.proconfig AS percorso, r.rolsuper AS superutente,
-              EXISTS (SELECT 1 FROM aclexplode(COALESCE(p.proacl, acldefault('f', p.proowner))) a
-                       WHERE a.grantee = 0 AND a.privilege_type = 'EXECUTE') AS pubblica
-         FROM pg_proc p JOIN pg_roles r ON r.oid = p.proowner
-        WHERE p.pronamespace = 'sys'::regnamespace
-          AND p.proname IN ('sys_registro_critiche_tenant', 'sys_posizione_allinea_registro', 'sys_registro_critiche_allinea')`,
+  it("i ruoli che scrivono posizioni scrivono anche registro, rilevanza e giornale; nessuna funzione cambia diritti", async () => {
+    const senza = await pool.query<{ ruolo: string }>(
+      `SELECT r.rolname AS ruolo FROM pg_roles r
+        WHERE NOT r.rolsuper AND r.rolname !~ '^pg_'
+          AND (has_table_privilege(r.oid, 'sys.sys_positions', 'INSERT') OR has_table_privilege(r.oid, 'sys.sys_positions', 'UPDATE'))
+          AND NOT (has_table_privilege(r.oid, 'sys.sys_critical_positions', 'INSERT')
+               AND has_table_privilege(r.oid, 'sys.sys_critical_positions', 'DELETE')
+               AND has_table_privilege(r.oid, 'sys.sys_position_succession_relevance', 'INSERT')
+               AND has_table_privilege(r.oid, 'sys.sys_position_succession_relevance', 'UPDATE')
+               AND has_table_privilege(r.oid, 'staging.registro_critiche_undo', 'INSERT'))`,
     );
-    expect(f.rows).toHaveLength(3);
-    for (const x of f.rows) {
-      expect(x).toMatchObject({ definer: true, superutente: false, pubblica: false });
-      expect(x.percorso).toContain("search_path=pg_catalog, sys, pg_temp");
-    }
+    expect(senza.rows.map((r) => r.ruolo)).toEqual([]);
+    const definer = await pool.query<{ nome: string }>(
+      `SELECT proname AS nome FROM pg_proc WHERE pronamespace = 'sys'::regnamespace AND prosecdef`,
+    );
+    expect(definer.rows).toEqual([]);
   });
 
   it("il registro rifiuta una posizione di un altro tenant", async () => {

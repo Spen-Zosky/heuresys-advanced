@@ -6203,6 +6203,8 @@ BEGIN
   v_fired := false;
   BEGIN
     -- 000533: il legame registro-anagrafica si spegne qui, e l'eccezione finale lo riaccende
+    -- una transazione lunga sulle posizioni non deve tenere appesa la custodia
+    SET LOCAL lock_timeout = '10s';
     ALTER TABLE sys.sys_positions DISABLE TRIGGER sys_positions_registro_critiche;
     UPDATE sys.sys_positions SET position_criticality = 'MEDIUM'
      WHERE position_id = (SELECT cp.critical_position_position_id FROM sys.sys_critical_positions cp
@@ -6221,6 +6223,8 @@ BEGIN
   v_fired := false;
   BEGIN
     -- 000533: il legame registro-anagrafica si spegne qui, e l'eccezione finale lo riaccende
+    -- una transazione lunga sulle posizioni non deve tenere appesa la custodia
+    SET LOCAL lock_timeout = '10s';
     ALTER TABLE sys.sys_positions DISABLE TRIGGER sys_positions_registro_critiche;
     UPDATE sys.sys_positions SET position_criticality = 'CRITICAL'
      WHERE position_id = (SELECT p.position_id FROM sys.sys_positions p

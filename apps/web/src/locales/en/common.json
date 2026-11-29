@@ -2416,7 +2416,7 @@
         "testo": "The numeric value of the review, on the scale shown next to it."
       },
       "rischioDiUscita": {
-        "termine": "flight risk",
+        "termine": "attrition risk|flight risk",
         "testo": "The estimated probability that the person leaves the company in the coming months, from signals such as seniority, reviews and the market."
       },
       "indice": {

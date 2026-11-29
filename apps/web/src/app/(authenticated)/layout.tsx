@@ -21,8 +21,6 @@ import {
   BadgeCheck,
   Blocks,
   BookMarked,
-  CalendarRange,
-  Cpu,
   BookOpen,
   Briefcase,
   BriefcaseBusiness,
@@ -157,7 +155,7 @@ import { CorpoGruppo, useScorrimentoMenu } from "../../components/menu-laterale"
 import { BarraLaterale } from "../../components/barra-laterale";
 import { applicaOrdine, inizialeMaiuscola } from "@/lib/menu-testi";
 import { ReteDiPagina } from "../../lib/leggibile";
-import { alberoDelGruppo, ICONA_GRUPPO, ICONA_RAMO, ramoDi, type VoceMenu } from "../../lib/menu-albero";
+import { alberoDelGruppo, ICONA_GRUPPO, ICONA_RAMO, ICONA_VOCE, ramoDi, type VoceMenu } from "../../lib/menu-albero";
 
 const ICON = "h-4 w-4 shrink-0";
 
@@ -172,8 +170,6 @@ const ICON_MAP: Record<string, ReactNode> = {
   BadgeCheck: <BadgeCheck className={ICON} />,
   Blocks: <Blocks className={ICON} />,
   BookMarked: <BookMarked className={ICON} />,
-  CalendarRange: <CalendarRange className={ICON} />,
-  Cpu: <Cpu className={ICON} />,
   BookOpen: <BookOpen className={ICON} />,
   Briefcase: <Briefcase className={ICON} />,
   BriefcaseBusiness: <BriefcaseBusiness className={ICON} />,
@@ -435,7 +431,7 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
       const etichetta = i18n.language === "en"
         ? t(`shell:nav.voci.${i.route.replace(/^\//, "").replace(/\//g, "_")}`, { defaultValue: i.label })
         : i.label;
-      const voce = { id: i.code, label: inizialeMaiuscola(etichetta), href: i.route, icona: i.icon ?? null, ordine: ordine ?? i.order, ramo, ...(NAV_TESTID[i.code] ? { testId: NAV_TESTID[i.code] } : {}) };
+      const voce = { id: i.code, label: inizialeMaiuscola(etichetta), href: i.route, icona: ICONA_VOCE[i.route] ?? i.icon ?? null, ordine: ordine ?? i.order, ramo, ...(NAV_TESTID[i.code] ? { testId: NAV_TESTID[i.code] } : {}) };
       const arr = byGroup.get(gruppo);
       if (arr) arr.push(voce);
       else byGroup.set(gruppo, [voce]);

@@ -6,6 +6,11 @@
 -- registro: Backstage (organizzazione ghost), Capacità degli agenti, Riepilogo settimanale degli
 -- agenti, Catalogo dei KPI, Tassonomie. Senza voce nessuno le trova.
 --
+-- LE DUE VOCI DEGLI AGENTI (capacità, riepilogo) si aprono con `agent_capability:activate`, che hanno
+-- HRMS_MANAGER e PLATFORM_ADMIN e NON TENANT_ADMIN (decisione di Enzo, 2026-11-29: il responsabile
+-- tecnologico della Divisione IT non ha un ruolo sui contenuti): `agent_capability:read`, che il
+-- TENANT_ADMIN ha dalla 000481, le renderebbe visibili anche a lui. Le rotte restano com'erano.
+--
 -- I PERMESSI SONO QUELLI CHE LE ROTTE GIÀ ESIGONO (nessuno nuovo, nessuna concessione cambia):
 -- `ghost_unit:read` (000526: PLATFORM_ADMIN e HRMS_MANAGER, per ruolo e mai per persona),
 -- `agent_capability:read`, `process_kpi_template:read`, `operating_model:read`.
@@ -34,14 +39,14 @@ INSERT INTO sys.sys_ui_interfaces
    ui_interface_required_resource, ui_interface_required_action,
    ui_interface_requires_admin, ui_interface_order, ui_interface_is_active)
 SELECT v.codice, v.etichetta, v.rotta, v.icona, 'configuration', 'GOVERNANCE',
-       v.risorsa, 'read', false, v.ord, true
+       v.risorsa, v.azione, false, v.ord, true
   FROM (VALUES
-    ('ghost-backstage',      'Backstage',                      '/organization/backstage',     'Clapperboard',    'ghost_unit',            971),
-    ('agent-capabilities',   'Capacità degli agenti',          '/admin/agent-capabilities',   'Cpu',            'agent_capability',      972),
-    ('agent-weekly-summary', 'Riepilogo settimanale',          '/admin/agent-weekly-summary', 'CalendarRange',  'agent_capability',      973),
-    ('kpi-catalog',          'Catalogo dei KPI',               '/admin/catalogo-kpi',         'BookMarked',     'process_kpi_template',  974),
-    ('tassonomie',           'Tassonomie',                     '/admin/tassonomie',           'Shapes',         'operating_model',       975)
-  ) AS v(codice, etichetta, rotta, icona, risorsa, ord)
+    ('ghost-backstage',      'Backstage',                      '/organization/backstage',     'Clapperboard',    'ghost_unit',            'read', 971),
+    ('agent-capabilities',   'Capacità degli agenti',          '/admin/agent-capabilities',   'Cpu',            'agent_capability',      'activate', 972),
+    ('agent-weekly-summary', 'Riepilogo settimanale',          '/admin/agent-weekly-summary', 'CalendarRange',  'agent_capability',      'activate', 973),
+    ('kpi-catalog',          'Catalogo dei KPI',               '/admin/catalogo-kpi',         'BookMarked',     'process_kpi_template',  'read', 974),
+    ('tassonomie',           'Tassonomie',                     '/admin/tassonomie',           'Shapes',         'operating_model',       'read', 975)
+  ) AS v(codice, etichetta, rotta, icona, risorsa, azione, ord)
  WHERE NOT EXISTS (SELECT 1 FROM sys.sys_ui_interfaces i
                     WHERE i.ui_interface_code = v.codice OR i.ui_interface_route = v.rotta)
 ON CONFLICT (ui_interface_code) DO NOTHING;
@@ -85,6 +90,13 @@ BEGIN
       OR i.ui_interface_is_active <> p.attiva;
   IF v_cambiate <> 0 THEN
     RAISE EXCEPTION '000538: % voci di menu esistenti sono cambiate', v_cambiate;
+  END IF;
+
+  SELECT count(*) INTO n FROM sys.sys_ui_interfaces
+   WHERE ui_interface_code IN ('agent-capabilities', 'agent-weekly-summary')
+     AND ui_interface_required_action <> 'activate';
+  IF n <> 0 THEN
+    RAISE EXCEPTION '000538: % voci degli agenti non richiedono agent_capability:activate', n;
   END IF;
 
   RAISE NOTICE '000538: voci del Backstage e della configurazione degli agenti presenti, 0 voci cambiate';

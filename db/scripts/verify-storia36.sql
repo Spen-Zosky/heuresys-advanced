@@ -767,7 +767,14 @@ BEGIN
        WHERE ac.user_position_assignment_user_id = r.review_subject_user_id
          AND ac.user_position_assignment_kind = 'PRIMARY'
          AND ac.user_position_assignment_status = 'ACTIVE'
-         AND mc.user_position_assignment_user_id = r.review_reviewer_user_id);
+         AND mc.user_position_assignment_user_id = r.review_reviewer_user_id
+         -- Solo per le righe toccate da un riordino autorizzato: l'unita' del posto attuale del soggetto ha un evento di
+         -- storia in una data di storia36_riordini(), e la review e' anteriore a quel riordino. Mai in generale.
+         AND EXISTS (SELECT 1 FROM sys.sys_organization_unit_history h
+                      WHERE h.organization_unit_history_unit_id = pc.position_organization_unit_id
+                        AND (h.organization_unit_history_effective_at AT TIME ZONE 'Europe/Rome')::date
+                            = ANY (staging.storia36_riordini())
+                        AND r.review_period_end < (h.organization_unit_history_effective_at AT TIME ZONE 'Europe/Rome')::date));
   IF v_cnt > 0 THEN
     RAISE EXCEPTION 'C2c: % review con reviewer diverso dal manager gerarchico (es. %)', v_cnt, v_sample;
   END IF;

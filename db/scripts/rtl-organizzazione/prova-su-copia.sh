@@ -88,8 +88,10 @@ case "$cmd" in
     say "copia pronta: $DB"
     ;;
   nome) nome ;;
-  sql)   f="${1:?serve un file}"; shift; runtime -f "$f" "$@" ;;
-  super) f="${1:?serve un file}"; shift; super -f "$f" "$@" ;;
+  sql)   f="${1:?serve un file (o - per lo standard input)}"; shift
+         if [ "$f" = "-" ]; then runtime "$@"; else runtime -f "$f" "$@"; fi ;;
+  super) f="${1:?serve un file (o - per lo standard input)}"; shift
+         if [ "$f" = "-" ]; then super "$@"; else super -f "$f" "$@"; fi ;;
   impronta)
     et="${1:?serve un etichetta}"
     out="$STATO_DIR/impronta_$et.tsv"

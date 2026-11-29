@@ -161,6 +161,8 @@ BEGIN
   SELECT balance_id, v_tag FROM _sfr_nuovi
   ON CONFLICT (balance_id) DO UPDATE SET migrazione = EXCLUDED.migrazione, registrato_at = now();
 
+  -- origine_dato resta 'IMPORT' come in tutte le righe della tabella: la 000438
+  -- rigira a ogni deploy e pretende un solo valore distinto (MATERIALIZZAZIONE la romperebbe)
   INSERT INTO sys.sys_time_off_balances (
     balance_id, balance_tenant_id, balance_natural_key,
     balance_subject_user_id, balance_leave_type, balance_year,
@@ -169,7 +171,7 @@ BEGIN
     origine_dato)
   SELECT n.balance_id, c_rtl,
          'STORIA36::C1::BAL::' || n.user_id || '::' || n.lt || '::' || n.y,
-         n.user_id, n.lt, n.y, n.tot, 0, 0, 0, n.tot, 0, 'MATERIALIZZAZIONE'
+         n.user_id, n.lt, n.y, n.tot, 0, 0, 0, n.tot, 0, 'IMPORT'
     FROM _sfr_nuovi n
   ON CONFLICT DO NOTHING;
   GET DIAGNOSTICS v_n = ROW_COUNT;

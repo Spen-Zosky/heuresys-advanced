@@ -48,6 +48,38 @@ BEGIN
     RAISE EXCEPTION 'guardia: il codice DIV-HRO non c''è più sull''unità toccata dalla corsa; niente scritto';
   END IF;
 
+  -- guardia: nessuna riga di altre tabelle dipende dai posti e dall'unità nuovi con una cancellazione a cascata
+  -- (obiettivi di carriera, successione, KPI, piani di organico, cockpit...): cancellare i posti le porterebbe via in silenzio.
+  FOR r IN
+    SELECT c.conrelid::regclass AS tab, a.attname AS col, c.confrelid::regclass AS rif
+      FROM pg_constraint c JOIN pg_attribute a ON a.attrelid = c.conrelid AND a.attnum = c.conkey[1]
+     WHERE c.contype = 'f' AND c.confdeltype = 'c' AND array_length(c.conkey, 1) = 1
+       AND c.confrelid IN ('sys.sys_positions'::regclass, 'sys.sys_organization_units'::regclass)
+       AND c.conrelid NOT IN ('sys.sys_position_career_paths'::regclass, 'sys.sys_organization_unit_history'::regclass)
+  LOOP
+    EXECUTE format('SELECT count(*) FROM %s WHERE %I IN (SELECT chiave FROM staging.rtl_direzione_risorse_umane_undo '
+                   'WHERE run_id = $1 AND annullato_il IS NULL AND azione = ''INSERT'' AND tabella = %L)',
+                   r.tab, r.col, regexp_replace(r.rif::text, '^sys\.', ''))
+      INTO n USING v_run;
+    IF n > 0 THEN
+      RAISE EXCEPTION 'guardia: % righe di % dipendono da righe create dalla corsa (a cascata); niente scritto', n, r.tab;
+    END IF;
+  END LOOP;
+
+  -- guardia: riaprire una titolarità non deve creare due titolari attivi sullo stesso posto
+  IF EXISTS (SELECT 1 FROM staging.rtl_direzione_risorse_umane_undo j
+               JOIN sys.sys_user_position_assignments o ON o.user_position_assignment_id = j.chiave
+               JOIN sys.sys_user_position_assignments x ON x.user_position_assignment_position_id = o.user_position_assignment_position_id
+                AND x.user_position_assignment_kind = 'PRIMARY' AND x.user_position_assignment_status = 'ACTIVE'
+                AND x.user_position_assignment_user_id <> o.user_position_assignment_user_id
+                AND x.user_position_assignment_id NOT IN (SELECT chiave FROM staging.rtl_direzione_risorse_umane_undo
+                                                           WHERE run_id = v_run AND azione = 'INSERT'
+                                                             AND tabella = 'sys_user_position_assignments')
+              WHERE j.run_id = v_run AND j.annullato_il IS NULL AND j.azione = 'UPDATE'
+                AND j.tabella = 'sys_user_position_assignments') THEN
+    RAISE EXCEPTION 'guardia: un posto da riaprire ha ora un altro titolare attivo; niente scritto';
+  END IF;
+
   -- 1. i ruoli: i concessi dalla corsa si revocano, il revocato torna
   UPDATE sys.sys_user_auth_roles SET user_auth_role_revoked_at = clock_timestamp()
    WHERE user_auth_role_revoked_at IS NULL

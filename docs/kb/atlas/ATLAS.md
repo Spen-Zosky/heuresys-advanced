@@ -1,6 +1,6 @@
 # ATLAS — mappa cross-layer heuresys-advanced (GENERATO)
 
-> Generato da `docs/kb/tools/build_atlas.py` @ commit `90e298ca` (2026-11-28T18:57:45+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
+> Generato da `docs/kb/tools/build_atlas.py` @ commit `4408765c` (2026-11-29T02:25:40+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
 
 ## Conteggi
 
@@ -60,7 +60,7 @@
 | faldone | /v1/faldone, /v1/me/faldone | 6 | 2 | 1 | 1 |
 | gdpr | /v1/gdpr | 5 | 4 | 4 | 1 |
 | generated-origins | /v1/generated-origins | 2 | 1 | 1 | 1 |
-| ghost-units | /v1/ghost-units | 4 | 2 | 6 | 1 |
+| ghost-units | /v1/ghost-units | 4 | 2 | 7 | 1 |
 | goals | /v1/goals | 12 | 4 | 8 | 4 |
 | hierarchy-levels | /v1/hierarchy-levels | 1 | 1 | 10 | 2 |
 | insights | /v1/insights | 7 | 2 | 26 | 6 |

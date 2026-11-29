@@ -24,7 +24,7 @@
     "attachments": "Attachments"
   },
   "landing": {
-    "title": "My area",
+    "title": "My HR",
     "description": "Your personal overview: position, learning and development gaps.",
     "greeting": "Hi, {{name}}",
     "rolesLabel": "Roles: {{roles}}",
@@ -102,7 +102,7 @@
     "risk": {
       "none": "No data",
       "error": "Could not load risk data.",
-      "flightTitle": "Flight risk",
+      "flightTitle": "Attrition risk",
       "value": "Value",
       "band": "Band",
       "model": "Model",
@@ -131,7 +131,7 @@
   },
   "careerTarget": {
     "back": "← My career",
-    "title": "Declare career goal",
+    "title": "Career goal",
     "description": "Select the position you want to reach; the request will be reviewed by your manager.",
     "cardTitle": "New target position",
     "filterLabel": "Search position",
@@ -206,7 +206,7 @@
     "caption": "Documents list"
   },
   "gaps": {
-    "title": "My gaps",
+    "title": "My skill gaps",
     "description": "Open development gaps on your skills.",
     "count": "{{count}} open",
     "count_one": "{{count}} open",
@@ -223,7 +223,7 @@
     "gapSize": "gap {{value}}"
   },
   "timeOff": {
-    "title": "Time off",
+    "title": "Time off & leave",
     "description": "Your balances, new absence requests and the approved history.",
     "balancesTitle": "Your balances",
     "balancesEmpty": "No leave balance available.",
@@ -319,7 +319,7 @@
     }
   },
   "surveys": {
-    "title": "Surveys",
+    "title": "My surveys",
     "description": "Surveys assigned to you.",
     "count": "{{count}} surveys",
     "count_one": "{{count}} survey",
@@ -404,7 +404,7 @@
     "alreadyAssigned": "Already assigned"
   },
   "matching": {
-    "title": "Compatible occupations",
+    "title": "Matching occupations",
     "description": "The ESCO occupations most aligned with your skill profile.",
     "count": "{{count}} occupations",
     "count_one": "{{count}} occupation",
@@ -772,7 +772,7 @@
   },
   "selfAssessment": {
     "back": "← My skills",
-    "title": "Skill self-assessment",
+    "title": "Skills self-assessment",
     "description": "Declare your proficiency level on a skill; the assessment will be reviewed by your manager.",
     "cardTitle": "New declaration",
     "filterLabel": "Search skill",
@@ -874,7 +874,7 @@
     "noProcess": "No process"
   },
   "performance": {
-    "title": "My performance reviews",
+    "title": "My reviews",
     "description": "The reviews that have been shared with you.",
     "count": "{{count}} reviews",
     "count_one": "{{count}} review",
@@ -891,7 +891,7 @@
     "colPotential": "Potential"
   },
   "delegations": {
-    "title": "Delegations",
+    "title": "My delegations",
     "description": "The activities you entrust to someone in your chain, and those entrusted to you. Every action taken on someone else's behalf stays signed.",
     "error": "Unable to load delegations.",
     "proposals": {

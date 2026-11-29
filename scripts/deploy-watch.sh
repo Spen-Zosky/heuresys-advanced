@@ -46,10 +46,30 @@
 #   !=0 da vm-deploy.sh — propagato cosi' com'e'
 # «CI ancora in volo» NON e' un fallimento: ci-gate esce 75 e qui diventa 0 silenzioso.
 #
-# Uso: bash scripts/deploy-watch.sh   (di norma via systemd; a mano per diagnosi)
+# DOPO UN DEPLOY FALLITO NON SI RITENTA DA SOLI (regola di Enzo del 2026-11-28)
+# ---------------------------------------------------------------------------
+# Il 28/11 la migrazione 000287 ha fermato il deploy di b35904bd alle 14:36 UTC, e il timer
+# l'ha rilanciato ogni 5 minuti: ogni giro riapplicava 000001-000286 (una transazione per
+# file) prima di cadere di nuovo sullo stesso punto, e a ogni giro TENANT_ADMIN perdeva 30
+# permessi. Un errore del database non passa aspettando: ritentarlo e' solo ripetere il
+# danno. Quindi un vm-deploy.sh uscito non zero scrive `fallito:<sha>` nello stato, e i tick
+# successivi su quello stesso sha restano fermi e lo dicono. Si riparte da soli solo con un
+# commit nuovo armato (la correzione); per ritentare lo stesso sha, dopo aver capito la causa:
+#     bash ~/heuresys-servizio/advanced-produzione/scripts/deploy-watch.sh --riprova
+# dalla copia rilasciata, dove c'e' (la VM): REPO_DIR e' la cartella dello script, e dalla
+# cartella del repo si leggerebbe il LAST_GOOD_SHA sbagliato. Dove non c'e' (linux-pc), dal repo.
+#
+# Uso: bash scripts/deploy-watch.sh [--riprova]   (di norma via systemd; a mano per diagnosi)
 # Env: REPO_DIR PUBLIC_HOST API_PORT WEB_PORT  (resi dall'unit) · DEPLOY_WATCH_DRYRUN=1
 # ============================================================================
 set -euo pipefail
+
+RIPROVA=0
+case "${1:-}" in
+  --riprova) RIPROVA=1 ;;
+  "") : ;;
+  *) echo "uso: deploy-watch.sh [--riprova]" >&2; exit 2 ;;
+esac
 
 REPO_DIR="${REPO_DIR:-$(cd "$(dirname "$0")/.." && pwd)}"
 BRANCH="${BRANCH:-main}"
@@ -134,6 +154,21 @@ if [ "$ARMED" = "$LAST_GOOD" ]; then
   say "gia' in produzione (${ARMED:0:8}) — niente da fare"
   exit 0
 fi
+
+# --- 2b. un deploy di questo sha e' gia' fallito: non si ritenta da soli (28/11/2026).
+STATO_PREC="$(cat "$STATE_FILE" 2>/dev/null || true)"
+case "$STATO_PREC" in
+  "fallito:$ARMED"*)
+    if [ "$RIPROVA" = 1 ]; then
+      say "--riprova: tolgo il blocco del deploy fallito di ${ARMED:0:8} e ritento una volta"
+      rm -f "$STATE_FILE"
+    else
+      say "il deploy di ${ARMED:0:8} e' FALLITO (${STATO_PREC#fallito:$ARMED }) — non ritento in automatico."
+      say "        Si riparte armando la correzione (rilascia.sh <sha nuovo>), oppure, capita la causa,"
+      say "        con: bash $REPO_DIR/scripts/deploy-watch.sh --riprova"
+      exit 0
+    fi ;;
+esac
 
 say "armato ${ARMED:0:8}, in produzione ${LAST_GOOD:0:8} — verifico la CI"
 
@@ -277,4 +312,16 @@ say "deploy di ${ARMED:0:8} (utente $SERVICE_USER, repo $REPO_DIR)"
 rm -f "$STATE_FILE"
 # lo sha da portare in produzione e' quello armato, detto per nome (la copia rilasciata non fa reset)
 export DEPLOY_SHA="$ARMED"
-exec bash "$REPO_DIR/scripts/vm-deploy.sh"
+# Non `exec`: l'esito di vm-deploy.sh si legge qui, perche' un fallimento deve fermare i tick
+# successivi su questo sha invece di farli ripartire (28/11/2026, vedi l'intestazione).
+set +e
+bash "$REPO_DIR/scripts/vm-deploy.sh"
+rc=$?
+set -e
+if [ "$rc" -ne 0 ]; then
+  printf 'fallito:%s %s rc=%s\n' "$ARMED" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$rc" > "$STATE_FILE"
+  err "DEPLOY FALLITO di ${ARMED:0:8} (uscita $rc). I prossimi tick NON lo ritentano."
+  err "        Leggi il motivo nel journal, correggi e arma il commit nuovo; per ritentare lo stesso sha:"
+  err "        bash $REPO_DIR/scripts/deploy-watch.sh --riprova"
+fi
+exit "$rc"

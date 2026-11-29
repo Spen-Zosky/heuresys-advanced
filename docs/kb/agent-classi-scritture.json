@@ -1566,6 +1566,12 @@
     "percorso": "/nel-tempo",
     "ragione": "calcola uno scenario what-if nel tempo (S-T3): scrive solo le tabelle degli scenari e della struttura ombra, mai la struttura del tenant né una persona (ADR-0063 D3, D5)"
    },
+   "post_sotto_vincoli": {
+    "classe": "B",
+    "metodo": "POST",
+    "percorso": "/sotto-vincoli",
+    "ragione": "calcola uno scenario what-if sotto vincoli (S-T5): scrive solo le tabelle degli scenari e della struttura ombra, mai la struttura del tenant né una persona (ADR-0063 D3, D5)"
+   },
    "post_uscite": {
     "classe": "B",
     "metodo": "POST",

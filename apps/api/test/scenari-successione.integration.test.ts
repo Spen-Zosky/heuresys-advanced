@@ -158,14 +158,15 @@ describe("F3b-1 — lo scenario di uscita calcolato su RTL", () => {
         expect(x.method).toBe(EQUITA_METODO);
         expect(["SUPERATO", "NON_SUPERATO", "DATI_INSUFFICIENTI"]).toContain(x.outcome);
         expect(x.outcome === "DATI_INSUFFICIENTI").toBe(x.ratio === null);
-        const g = JSON.parse(x.groups!) as { tratto: string; gruppi: { persone: number; favorevoli: number | null; confrontato: boolean }[] };
+        const g = JSON.parse(x.groups!) as { tratto: string; persone: number; gruppi: { gruppo: string; quota: number | null; confrontato: boolean }[] };
         expect(x.trait === "ALTRO" ? g.tratto === "STATO_CIVILE" : g.tratto === x.trait).toBe(true);
-        // i gruppi non confrontati non mostrano i favorevoli; nessun identificativo né data esce
-        expect(g.gruppi.every((y) => y.confrontato || y.favorevoli === null)).toBe(true);
+        // di un gruppo escono solo nome e quota (così un gruppo piccolo non si ricava per differenza); nessun identificativo né data
+        expect(g.gruppi.every((y) => Object.keys(y).sort().join() === "confrontato,gruppo,quota")).toBe(true);
+        expect(g.gruppi.every((y) => y.confrontato === (y.quota !== null))).toBe(true);
         expect(x.groups).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-/);
       }
       // ogni tratto conta le stesse persone: i candidati fra cui l'opzione ha scelto
-      const totali = righe.map((x) => (JSON.parse(x.groups!) as { gruppi: { persone: number }[] }).gruppi.reduce((a, y) => a + y.persone, 0));
+      const totali = righe.map((x) => (JSON.parse(x.groups!) as { persone: number }).persone);
       expect(new Set(totali).size).toBe(1);
       expect(totali[0]).toBeGreaterThan(0);
     }

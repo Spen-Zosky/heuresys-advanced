@@ -6,7 +6,7 @@
 -- Senza -v applica=1 è una prova a secco (ROLLBACK).
 -- Rimette dal giornale unità (nome, padre), posizioni (titolo, unità, riporto), nodi e archi del grafo
 -- dell'organigramma e bacini di successione; riattiva il ruolo TEAM_LEADER e revoca il MANAGER concesso dalla
--- corsa; toglie la storia scritta dalla corsa; rimette le traduzioni inglesi sovrascritte e toglie quelle nuove.
+-- corsa; rimette chiave e bersaglio degli obiettivi di carriera ri-derivati; toglie la storia scritta dalla corsa; rimette le traduzioni inglesi sovrascritte e toglie quelle nuove.
 -- La riga aggiunta a staging.rtl_allinea_org_undo (se c'era da aggiungerla) resta: descrive il riporto di prima.
 -- IMPRONTE: dopo l'inversa le righe tornano identiche (updated_at compreso), salvo: le due posizioni vacanti restano
 -- spente con il loro codice, e in sys_user_auth_roles resta la riga MANAGER della corsa, revocata (storia dei ruoli).
@@ -60,6 +60,15 @@ BEGIN
            position_reports_to_position_id = (r.riga_prima->>'position_reports_to_position_id')::uuid,
            updated_at = (r.riga_prima->>'updated_at')::timestamptz
      WHERE position_id = r.chiave;
+  END LOOP;
+
+  -- obiettivi di carriera ri-derivati (3bis): chiave e bersaglio di prima tornano; la chiave del giornale è quella nuova
+  FOR r IN SELECT chiave, riga_prima FROM staging.rtl_rete_commerciale_undo
+            WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'UPDATE' AND tabella = 'sys_user_target_positions' LOOP
+    UPDATE sys.sys_user_target_positions
+       SET user_target_position_id = (r.riga_prima->>'user_target_position_id')::uuid,
+           user_target_position_position_id = (r.riga_prima->>'user_target_position_position_id')::uuid
+     WHERE user_target_position_id = r.chiave;
   END LOOP;
 
   -- le posizioni vacanti create dalla corsa si spengono (non si cancellano: il codice resta occupato)

@@ -25,6 +25,8 @@
 --      TEAM_LEADER a MANAGER (sys.v_ruoli_di_comando_attesi): si concede MANAGER e si revoca TEAM_LEADER.
 --   5. La storia dell'organigramma racconta la rinomina e i 10 spostamenti (regola C6c); l'inglese dei testi cambiati
 --      (sys_reference_translations, come la 000517); i bacini di successione che portavano il titolo derivato.
+--   5bis. Gli obiettivi di carriera che il riordino rende «non una crescita» (C5c(iv), al più 3) si ri-derivano con la
+--      regola del seed (passo 3bis nel corpo), nel giornale.
 --   6. Il grafo dell'organigramma attivo (sys_visualization_*) riflette etichette e riporti delle posizioni toccate.
 --   Non tocca: persone, assegnazioni, utenze, mansioni (job role), contratti, centri di costo (non esistono per
 --   unità), KPI, processi, progetti e squadre (si agganciano all'unità per id, che non cambia), il modello
@@ -307,6 +309,82 @@ UPDATE sys.sys_positions
        position_title = sys.fn_titolo_responsabile((SELECT id FROM un WHERE c = 'DIR-COORD'), 'it'),
        updated_at = now()
  WHERE position_id = (SELECT id FROM po WHERE c = 'POS-CMD-DIR-COORD');
+
+-- 3bis. Gli obiettivi di carriera che il riordino rende «non una crescita» (regola C5c(iv)).
+-- Le filiali scendono di un livello sotto la direzione: un obiettivo «vice di filiale -> direttore di filiale» il cui
+-- vice non riporta al proprio direttore (caso di ignazio.orlando) non è più un gradino in su. Si ri-derivano con la
+-- regola del seed (db/seeds/storia36/05_career.sql, righe 184-211), come fece la 000277 l'8/8: stesso percorso di
+-- carriera, il gradino immediatamente superiore, mestiere diverso, qualcuno ci lavora; la chiave contiene il bersaglio
+-- e si ricalcola. Il giornale tiene la riga di prima; l'inversa la rimette. Guardia: al più 3 righe, e per ognuna un
+-- bersaglio; altrimenti si ferma senza scrivere.
+CREATE OR REPLACE FUNCTION pg_temp.h(t text) RETURNS int LANGUAGE sql IMMUTABLE AS
+$fn$ SELECT ('x'||substr(md5(t),1,8))::bit(32)::int & 2147483647 $fn$;
+CREATE TEMP TABLE prof ON COMMIT DROP AS
+WITH RECURSIVE disc AS (
+  SELECT p.position_id, 0 AS livello FROM sys.sys_positions p
+   WHERE p.position_tenant_id = (SELECT tenant FROM ctx) AND p.position_reports_to_position_id IS NULL
+  UNION ALL
+  SELECT p.position_id, d.livello + 1 FROM sys.sys_positions p
+    JOIN disc d ON d.position_id = p.position_reports_to_position_id
+   WHERE p.position_tenant_id = (SELECT tenant FROM ctx)
+)
+SELECT position_id, min(livello) AS livello FROM disc GROUP BY 1;
+CREATE TEMP TABLE rotti ON COMMIT DROP AS
+SELECT t.user_target_position_id AS tid, t.user_target_position_user_id AS uid,
+       a.user_position_assignment_position_id AS pos
+  FROM sys.sys_user_target_positions t
+  JOIN sys.sys_user_position_assignments a
+    ON a.user_position_assignment_user_id = t.user_target_position_user_id
+   AND a.user_position_assignment_kind = 'PRIMARY' AND a.user_position_assignment_status = 'ACTIVE'
+  JOIN sys.sys_positions p_ora  ON p_ora.position_id  = a.user_position_assignment_position_id
+  JOIN sys.sys_positions p_meta ON p_meta.position_id = t.user_target_position_position_id
+  LEFT JOIN prof l_ora  ON l_ora.position_id  = p_ora.position_id
+  LEFT JOIN prof l_meta ON l_meta.position_id = p_meta.position_id
+ WHERE t.user_target_position_tenant_id = (SELECT tenant FROM ctx)
+   AND t.user_target_position_review_status <> 'REJECTED'
+   AND (l_meta.livello IS NULL OR l_ora.livello IS NULL OR l_meta.livello >= l_ora.livello
+     OR p_meta.position_title = p_ora.position_title
+     OR NOT EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a2
+                     WHERE a2.user_position_assignment_position_id = p_meta.position_id
+                       AND a2.user_position_assignment_status = 'ACTIVE'));
+CREATE TEMP TABLE bersaglio ON COMMIT DROP AS
+WITH cand AS (
+  SELECT r.uid, r.tid, pcp_meta.position_id AS target,
+         row_number() OVER (PARTITION BY r.tid ORDER BY lm.livello DESC, pg_temp.h(r.uid::text || pcp_meta.position_id::text)) AS rango
+    FROM rotti r
+    JOIN prof l_ora ON l_ora.position_id = r.pos
+    JOIN sys.sys_position_career_paths pcp_ora ON pcp_ora.position_id = r.pos
+     AND pcp_ora.position_career_path_metadata->>'storia36' = 'C5'
+    JOIN sys.sys_position_career_paths pcp_meta ON pcp_meta.career_path_id = pcp_ora.career_path_id
+     AND pcp_meta.position_id <> r.pos AND pcp_meta.position_career_path_metadata->>'storia36' = 'C5'
+    JOIN prof lm ON lm.position_id = pcp_meta.position_id
+    JOIN sys.sys_positions p_meta ON p_meta.position_id = pcp_meta.position_id
+    JOIN sys.sys_positions p_ora  ON p_ora.position_id  = r.pos
+   WHERE lm.livello < l_ora.livello AND p_meta.position_title <> p_ora.position_title
+     AND EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a
+                  WHERE a.user_position_assignment_position_id = pcp_meta.position_id
+                    AND a.user_position_assignment_status = 'ACTIVE'))
+SELECT tid, uid, target,
+       uuid_generate_v5('6ba7b810-9dad-11d1-80b4-00c04fd430c8', 'STORIA36::C5::TARGET::' || uid || '::' || target) AS id_nuovo
+  FROM cand WHERE rango = 1;
+DO $$
+DECLARE n_r int; n_b int;
+BEGIN
+  SELECT count(*) INTO n_r FROM rotti;
+  SELECT count(*) INTO n_b FROM bersaglio;
+  IF n_r > 3 THEN RAISE EXCEPTION 'guardia: % obiettivi di carriera rotti dal riordino (attesi al più 3); niente scritto', n_r; END IF;
+  IF n_b <> n_r THEN RAISE EXCEPTION 'guardia: % obiettivi rotti ma % bersagli ri-derivabili; niente scritto', n_r, n_b; END IF;
+  IF EXISTS (SELECT 1 FROM bersaglio b JOIN sys.sys_user_target_positions x ON x.user_target_position_id = b.id_nuovo) THEN
+    RAISE EXCEPTION 'guardia: la persona ha già una riga con il bersaglio ri-derivato; niente scritto';
+  END IF;
+END $$;
+-- la chiave del giornale è la chiave NUOVA; la riga di prima porta la vecchia
+INSERT INTO staging.rtl_rete_commerciale_undo (run_id, azione, tabella, chiave, riga_prima)
+SELECT (SELECT run_id FROM ctx), 'UPDATE', 'sys_user_target_positions', b.id_nuovo, to_jsonb(t)
+  FROM sys.sys_user_target_positions t JOIN bersaglio b ON b.tid = t.user_target_position_id;
+UPDATE sys.sys_user_target_positions t
+   SET user_target_position_position_id = b.target, user_target_position_id = b.id_nuovo
+  FROM bersaglio b WHERE t.user_target_position_id = b.tid;
 
 -- 4. L'inglese dei testi cambiati, in due passate: prima il nome inglese della direzione e i titoli delle coordinatrici,
 --    poi il titolo inglese del responsabile, che contiene il nome inglese della direzione (sys.fn_titolo_responsabile).

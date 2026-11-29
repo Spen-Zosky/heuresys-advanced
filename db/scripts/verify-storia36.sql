@@ -4028,6 +4028,13 @@ END $fn$;
 --      succession_readiness_scores (3 = `..._horizon`) ·
 --      behavioral_assessments (3 = `..._dimension`).
 --
+--  (d) sys_scenario_results — scrive il motore degli scenari (mig 000515) solo
+--      quando una persona di RTL, o l'assistente per lei, calcola uno scenario:
+--      `scenario_result_computed_at` e' l'istante vero del calcolo, non una
+--      data da far seguire a un fatto storico. Dal momento in cui le righe
+--      superano 30 la parte (iii) la vedeva fuori perimetro e la custodia
+--      diventava rossa (29/11/2026): e' il caso (c), quindi esente.
+--
 --  (c) sys_person_evidence_records — ridatata dal C12, ma non ha un fatto
 --      proprio da seguire (nessun periodo): sta fuori dalla parte (i), che
 --      misura l'aderenza a un fatto, non la sola dispersione.
@@ -4055,7 +4062,7 @@ DECLARE
     'sys_flight_risk_scores', 'sys_gap_analysis_results', 'sys_skill_gap_scores',
     'sys_talent_scores', 'sys_employee_position_fit_scores', 'sys_readiness_scores',
     'sys_succession_scores', 'sys_model_predictions', 'sys_succession_readiness_scores',
-    'sys_behavioral_assessments'];
+    'sys_behavioral_assessments', 'sys_scenario_results'];
   v_i     int;
   v_tab   text;
   v_col   text;

@@ -3081,8 +3081,10 @@ RETURNS date[] LANGUAGE sql IMMUTABLE AS $fn$
   SELECT ARRAY[
     DATE '2025-03-01',   -- il riordino raccontato dalla storia 36 mesi (6 eventi)
     DATE '2026-08-04',   -- la ricostruzione dell'organigramma, migrazioni 000244-000246
-    DATE '2026-11-28'    -- la Direzione Organizzazione e Processi e Marketing a staff del DG, decisi da Enzo il 2026-11-28
+    DATE '2026-11-28',   -- la Direzione Organizzazione e Processi e Marketing a staff del DG, decisi da Enzo il 2026-11-28
                          -- (db/scripts/rtl-organizzazione/direzione-organizzazione.sql e nomenclatura-titoli.sql)
+    DATE '2026-11-29'    -- la Direzione Risorse Umane sotto la divisione, decisa da Enzo il 2026-11-29
+                         -- (db/scripts/rtl-organizzazione/direzione-risorse-umane.sql)
   ];
 $fn$;
 

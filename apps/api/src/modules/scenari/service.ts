@@ -27,7 +27,7 @@ import type { PoolClient } from "pg";
 import { withTransaction } from "../../db/client.js";
 import { ForbiddenError, NotFoundError, UnprocessableEntityError } from "../../errors/index.js";
 import type { ActorContext } from "../../lib/actor.js";
-import type { ScenarioDetail, ScenarioExitsCreate, ScenarioList, ScenarioOverTimeCreate } from "@heuresys/shared";
+import type { ScenarioDetail, ScenarioExitsCreate, ScenarioConstrainedCreate, ScenarioList, ScenarioOverTimeCreate } from "@heuresys/shared";
 import { dettaglioScenario, elencoScenari } from "./lettura.js";
 import {
   CALCOLATORE_SUCCESSIONE,
@@ -36,6 +36,7 @@ import {
   type EsitoSuccessione,
 } from "./calcolatori/successione.js";
 import { calcolaScenarioNelTempo } from "./nel-tempo.js";
+import { calcolaScenarioSottoVincoli } from "./sotto-vincoli.js";
 import * as repo from "./repository.js";
 import type { Fonte, TitolareOmbraCompleto } from "./repository.js";
 import type { Successore, PosizioneOmbra } from "./calcolatori/successione.js";
@@ -283,6 +284,28 @@ export const scenariService = {
       ...(body.horizonsMonths ? { orizzontiMesi: body.horizonsMonths } : {}),
       ...(body.draws ? { estrazioni: body.draws } : {}),
       ...(body.annualExitRate !== undefined ? { tassoAnnuoImposto: body.annualExitRate } : {}),
+    });
+    const d = await dettaglioScenario(tenantId, s.scenarioId);
+    return d!;
+  },
+
+  /** F3b-4: lo scenario sotto vincoli (S-T5), l'abbinamento ottimo con e senza i vincoli chiesti. */
+  async createConstrained(a: ActorContext, body: ScenarioConstrainedCreate): Promise<ScenarioDetail> {
+    const tenantId = tenantDi(a);
+    const k = body.constraints;
+    const s = await calcolaScenarioSottoVincoli({
+      tenantId,
+      actorUserId: a.userId,
+      ...(body.positionIds ? { positionIds: body.positionIds } : {}),
+      ...(k
+        ? {
+            vincoli: {
+              ...(k.maxMoves !== undefined ? { massimoSpostamenti: k.maxMoves } : {}),
+              ...(k.maxReadinessMonths !== undefined ? { mesiMassimi: k.maxReadinessMonths } : {}),
+              ...(k.protectCritical !== undefined ? { proteggiCritiche: k.protectCritical } : {}),
+            },
+          }
+        : {}),
     });
     const d = await dettaglioScenario(tenantId, s.scenarioId);
     return d!;

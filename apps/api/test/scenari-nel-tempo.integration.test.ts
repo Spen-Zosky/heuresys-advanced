@@ -4,6 +4,7 @@ import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { userWithRole } from "./helpers/actors.js";
 import { loginRaw } from "./helpers/login.js";
 import { pool, closePool } from "../src/db/client.js";
+import { EQUITA_METODO } from "../src/lib/equita/index.js";
 import { CALCOLATORE_NEL_TEMPO } from "../src/modules/scenari/calcolatori/nel-tempo.js";
 
 /**
@@ -75,7 +76,11 @@ describe("F3b-3 — lo scenario nel tempo", () => {
     expect(tasso!.sources.some((s) => s.kind === "STORIA")).toBe(true);
     for (const o of v.options) {
       expect(o.recommended).toBe(false);
-      if (o.touchesPeople) expect(o.equityChecks.length).toBeGreaterThan(0);
+      if (o.touchesPeople) {
+        // F6b: il controllo vero, non più quello provvisorio
+        expect(o.equityChecks.length).toBeGreaterThan(0);
+        for (const e of o.equityChecks) expect(e.method).toBe(EQUITA_METODO);
+      }
       for (const mesi of [6, 12, 36]) {
         const sc = o.results.find((r) => r.metricCode === "posizioni_scoperte" && r.horizonMonths === mesi);
         expect(sc, `${o.code} a ${mesi} mesi`).toBeDefined();

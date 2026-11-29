@@ -1620,7 +1620,15 @@
       "requestId": "Request",
       "stepId": "Step",
       "surveyId": "Survey",
-      "versionId": "Version"
+      "versionId": "Version",
+      "horizonsMonths": "Horizons in months",
+      "draws": "Simulation draws",
+      "annualExitRate": "Imposed annual exit rate",
+      "positionIds": "Positions",
+      "constraints": "Constraints",
+      "maxMoves": "Maximum number of moves",
+      "maxReadinessMonths": "Maximum readiness in months",
+      "protectCritical": "Protect critical positions"
     },
     "valori": {
       "ACCEPTED": "Accepted",
@@ -2720,7 +2728,9 @@
       "NON_A_RISCHIO_ALTO": "not flagged at high or critical risk of leaving",
       "DIVARIO_AL_PIU_LIEVE": "aligned with the role or with a minor gap",
       "POTENZIALE_ALTO": "assessed as high potential",
-      "RIMPIAZZO_SCELTO": "chosen as replacement"
+      "RIMPIAZZO_SCELTO": "chosen as replacement",
+      "RICEVE_UNO_SPOSTAMENTO": "chosen for a move",
+      "SPOSTATA_IN_PIU_DELLA_META_DELLE_ESTRAZIONI": "moved internally in more than half of the draws"
     },
     "colTratto": "Protected trait",
     "colGruppi": "Groups",

@@ -477,13 +477,8 @@ BEGIN
      SET balance_used_days = d.n, updated_at = now()
   FROM (
     SELECT b2.balance_id,
-           COALESCE((SELECT count(*)::numeric FROM sys.sys_attendance a
-             WHERE a.attendance_subject_user_id = b2.balance_subject_user_id
-               AND extract(year FROM a.attendance_date)::int = b2.balance_year
-               AND a.attendance_status = CASE b2.balance_leave_type
-                     WHEN 'VACATION' THEN 'VACATION'
-                     WHEN 'SICK' THEN 'SICK'
-                     ELSE 'PAID_LEAVE' END), 0) AS n
+           -- una regola in un posto solo (000536): presenze + richieste approvate future
+           staging.saldo_goduto(b2.balance_subject_user_id, b2.balance_leave_type, b2.balance_year) AS n
     FROM sys.sys_time_off_balances b2
     WHERE b2.balance_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
       AND b2.balance_leave_type IN ('VACATION','SICK','PERSONAL')

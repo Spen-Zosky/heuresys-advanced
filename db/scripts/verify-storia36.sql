@@ -490,14 +490,8 @@ BEGIN
     AND b.balance_leave_type IN ('VACATION','SICK','PERSONAL')
     AND b.balance_year BETWEEN extract(year FROM p_start)::int
                            AND extract(year FROM (SELECT max(attendance_date) FROM sys.sys_attendance))::int
-    AND b.balance_used_days IS DISTINCT FROM (
-      SELECT count(*)::numeric FROM sys.sys_attendance a
-      WHERE a.attendance_subject_user_id = b.balance_subject_user_id
-        AND extract(year FROM a.attendance_date)::int = b.balance_year
-        AND a.attendance_status = CASE b.balance_leave_type
-              WHEN 'VACATION' THEN 'VACATION'
-              WHEN 'SICK' THEN 'SICK'
-              ELSE 'PAID_LEAVE' END);
+    AND b.balance_used_days IS DISTINCT FROM
+        staging.saldo_goduto(b.balance_subject_user_id, b.balance_leave_type, b.balance_year);
   IF v_ii > 0 THEN
     BEGIN
       RAISE EXCEPTION 'C1c(ii): % balance con used_days diverso dal derivato attendance (es. %)', v_ii, v_sample;

@@ -33,8 +33,9 @@
 # Esiti: 0 armato o gia' armato · 1 guardia rossa (niente spinto) · 2 uso sbagliato
 # Env per i test: RILASCIO_CI_STATO="<totale> <verdi> <in_corso> <rosse>",
 #                 RILASCIO_BACKUP_MARK=<file>, RILASCIO_NO_RINNOVO=1,
-#                 RILASCIO_REGISTRO=<file file_name:sha256>, RILASCIO_CATENA_ESITO=<0|1>
-# Env: RILASCIO_DB (default heuresys_advanced) — il database di produzione di questa macchina
+#                 RILASCIO_REGISTRO=<file file_name:sha256>, RILASCIO_CATENA_ESITO=<0|1>,
+#                 RILASCIO_DB, RILASCIO_PROD_HOST (solo con un origin locale: su un origin vero
+#                 fermano la G5, vedi scripts/lib/prova-catena.sh)
 # ============================================================================
 set -euo pipefail
 

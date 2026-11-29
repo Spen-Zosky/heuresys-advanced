@@ -149,7 +149,7 @@ g5_prima_del_deploy() {
     G5_ESITO=fermo; return 1
   fi
   log "[$kind] G5 — la catena di origin/main sulla copia della produzione, prima del deploy"
-  ssh -o BatchMode=yes "$HOST" "cd '$REPO' && . scripts/lib/prova-catena.sh && prova_catena HEAD ." || rc=$?
+  ssh -o BatchMode=yes "$HOST" "bash -c 'cd \"$REPO\" && . scripts/lib/prova-catena.sh && prova_catena HEAD .'" || rc=$?
   if [ "$rc" = 0 ]; then G5_ESITO=ok; return 0; fi
   G5_ESITO=fermo; return 1
 }

@@ -35,7 +35,9 @@ import * as meRepo from "../me/repository.js";
 import {
   resolveOrgReadScope, canReadOrgTarget, HR_MANDATED_ROLES, haPerimetroTenantMascherato,
 } from "../../lib/scope/resolver.js";
-import { MANDATE_ROLES, haMandatoUtenze, puoConcedereRuoli, ruoloDelPianoDiPiattaforma } from "../../lib/scope/mandati.js";
+import {
+  MANDATE_ROLES, haMandatoUtenze, puoAmministrareUtenzaDi, puoConcedereRuoli, ruoloDelPianoDiPiattaforma,
+} from "../../lib/scope/mandati.js";
 import { masksSensitiveClass, masksTopOfChainPay, maskFields } from "../../lib/scope/mask.js";
 import { chainLevelOf } from "../../lib/scope/org.js";
 import { serveConferma } from "../../lib/scope/conferma.js";
@@ -109,6 +111,23 @@ async function canActOnTarget(
   // read / update: self, HR-mandate, or the actor's TRANSITIVE org sub-tree (ADR-0027 F1).
   // Field-level limits for non-admins are enforced separately by ensureFieldsAllowed.
   return canReadOrgTarget(pool, actor, target.userId, target.tenantId);
+}
+
+/**
+ * Segnalazione di sicurezza sulla #604 (2026-11-29): l'utenza di chi ha un grado pari o superiore
+ * (mandato forte, piano di piattaforma) non si modifica, disattiva o cancella da qui. Un mandato si
+ * toglie con un atto deciso da un secondo titolare (ADR-0050 D4). La propria utenza resta fuori dalla
+ * regola: i suoi limiti sono SELF_DEACTIVATE / SELF_PURGE e i campi ordinari.
+ */
+async function ensureTargetRankAllowed(actor: ActorContext, target: User): Promise<void> {
+  if (target.userId === actor.userId) return;
+  const ruoli = (await repo.listRoleGrantsForUser(pool, target.userId)).map((g) => g.roleCode as RoleCode);
+  if (!puoAmministrareUtenzaDi(actor, ruoli)) {
+    throw new ForbiddenError(
+      "The account of a holder of an equal or higher role cannot be changed, deactivated or deleted here; a mandate is withdrawn with a mandate act",
+      "TARGET_RANK_FORBIDDEN",
+    );
+  }
 }
 
 function ensureFieldsAllowed(actor: ActorContext, patch: UpdateUserBody): void {
@@ -314,6 +333,7 @@ export const usersService = {
       throw new NotFoundError("User");
     }
     ensureFieldsAllowed(actor, patch);
+    await ensureTargetRankAllowed(actor, target);
 
     // Email uniqueness check on rename (per-tenant unique index).
     if (patch.email && patch.email.toLowerCase() !== target.email.toLowerCase()) {
@@ -340,6 +360,7 @@ export const usersService = {
     if (target.userId === actor.userId) {
       throw new ConflictError("Cannot deactivate your own account", "SELF_DEACTIVATE");
     }
+    await ensureTargetRankAllowed(actor, target);
     const ok = await repo.deactivateUser(pool, id);
     if (!ok) {
       throw new ConflictError("User already deactivated", "USER_ALREADY_DEACTIVATED");
@@ -366,6 +387,7 @@ export const usersService = {
     if (target.userId === actor.userId) {
       throw new ConflictError("Cannot purge your own account", "SELF_PURGE");
     }
+    await ensureTargetRankAllowed(actor, target);
     const blocking = await repo.findBlockingHistory(pool, id);
     if (blocking.length > 0) {
       const dettaglio = blocking

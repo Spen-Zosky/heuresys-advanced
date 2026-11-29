@@ -9,7 +9,7 @@ export interface Profilo {
 }
 
 export const PROFILI: Record<string, Profilo> = {
-  "hr": { email: "valentina.conti@rtl-bank.org", chi: "Conti, Valentina (Direttore Risorse Umane)" },
+  "hr": { email: "valentina.conti@rtl-bank.org", chi: "Conti, Valentina (Responsabile della Divisione Risorse Umane e Organizzazione)" },
   "capo-retail": { email: "sergio.caputo@rtl-bank.org", chi: "Caputo, Sergio (Divisione Retail Banking)" },
   "capo-crediti": { email: "paolo.caputo@rtl-bank.org", chi: "Caputo, Paolo (Divisione Crediti)" },
   "capo-operations": { email: "luca.bianchi@rtl-bank.org", chi: "Bianchi, Luca (Divisione Operations)" },

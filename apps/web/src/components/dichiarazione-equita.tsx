@@ -42,9 +42,9 @@ export function DichiarazioneEquita({ equita }: { equita: EquitaDichiarazione })
     return t(`equita.gruppo.${tratto}.${g}`, { defaultValue: g });
   };
   const descriviGruppo = (tratto: EquitaTratto, g: EquitaGruppo): string =>
-    g.confrontato && g.quota !== null && g.favorevoli !== null
-      ? t("equita.gruppoConQuota", { gruppo: nomeGruppo(tratto, g.gruppo), favorevoli: fmt.numero(g.favorevoli), persone: fmt.numero(g.persone), quota: fmt.percento(g.quota, "0-1") })
-      : t("equita.gruppoSenzaQuota", { gruppo: nomeGruppo(tratto, g.gruppo), persone: fmt.numero(g.persone) });
+    g.confrontato && g.quota !== null
+      ? t("equita.gruppoConQuota", { gruppo: nomeGruppo(tratto, g.gruppo), quota: fmt.percento(g.quota, "0-1") })
+      : t("equita.gruppoSenzaQuota", { gruppo: nomeGruppo(tratto, g.gruppo) });
 
   return (
     <Card data-testid="equita-dichiarazione" data-esito={equita.esito} data-raccomandabile={String(equita.raccomandabile)}>

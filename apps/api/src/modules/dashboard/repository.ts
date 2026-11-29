@@ -466,7 +466,7 @@ const TREND_ENTITIES: ReadonlyArray<{
   /** Additional row filter (columns prefixed with the `t` alias). */
   extraWhere: string;
 }> = [
-  { key: "users", table: "sys.sys_users", tsColumn: "created_at", tenantColumn: "user_tenant_id", extraWhere: `AND ${soloPersone("t")}` },
+  { key: "users", table: "sys.sys_users", tsColumn: "created_at", tenantColumn: "user_tenant_id", extraWhere: `AND ${personaInForza("t")}` },
   { key: "positions", table: "sys.sys_positions", tsColumn: "created_at", tenantColumn: "position_tenant_id", extraWhere: "AND t.position_is_active = true" },
   { key: "organizationUnits", table: "sys.sys_organization_units", tsColumn: "created_at", tenantColumn: "organization_unit_tenant_id", extraWhere: "" },
   { key: "learningPaths", table: "sys.sys_learning_paths", tsColumn: "created_at", tenantColumn: "learning_path_tenant_id", extraWhere: "" },

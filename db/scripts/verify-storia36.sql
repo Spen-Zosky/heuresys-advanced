@@ -753,23 +753,21 @@ BEGIN
     AND r.review_reviewer_user_id IS DISTINCT FROM COALESCE(
           NULLIF(m.mgr, r.review_subject_user_id),
           (SELECT user_id FROM sys.sys_users WHERE user_email = 'enzo.spenuso@heuresys.com'))
-    -- Chi ha cambiato posto dopo la review (promosso, 2026-11-29) fu valutato dal capo che aveva ALLORA: si accetta anche
-    -- il titolare, alla data della review, del posto a cui riportava il posto che il soggetto occupava alla data.
+    -- Un riordino sposta i capi dopo la storia: il valore «alla data» di un posto (giornale dell'allineamento) puo' dire un capo
+    -- che oggi non lo e' piu'. Si accetta anche chi e' oggi il manager del soggetto sulla struttura attuale (2026-11-29, la
+    -- promozione di chi guida l'ufficio del personale: le sue review del 2023 le firmo' chi oggi guida la direzione).
     AND NOT EXISTS (
       SELECT 1
-        FROM sys.sys_user_position_assignments ad
-        JOIN sys.sys_user_position_assignments md
-          ON md.user_position_assignment_position_id = staging.storia36_riporto_at(ad.user_position_assignment_position_id, r.review_period_end)
-         AND md.user_position_assignment_kind = 'PRIMARY'
-         AND md.user_position_assignment_start_date <= r.review_period_end
-         AND (md.user_position_assignment_end_date IS NULL OR md.user_position_assignment_end_date >= r.review_period_end)
-         AND md.user_position_assignment_status IN ('ACTIVE', 'ENDED')
-       WHERE ad.user_position_assignment_user_id = r.review_subject_user_id
-         AND ad.user_position_assignment_kind = 'PRIMARY'
-         AND ad.user_position_assignment_start_date <= r.review_period_end
-         AND (ad.user_position_assignment_end_date IS NULL OR ad.user_position_assignment_end_date >= r.review_period_end)
-         AND ad.user_position_assignment_status IN ('ACTIVE', 'ENDED')
-         AND md.user_position_assignment_user_id = r.review_reviewer_user_id);
+        FROM sys.sys_user_position_assignments ac
+        JOIN sys.sys_positions pc ON pc.position_id = ac.user_position_assignment_position_id
+        JOIN sys.sys_user_position_assignments mc
+          ON mc.user_position_assignment_position_id = pc.position_reports_to_position_id
+         AND mc.user_position_assignment_kind = 'PRIMARY'
+         AND mc.user_position_assignment_status = 'ACTIVE'
+       WHERE ac.user_position_assignment_user_id = r.review_subject_user_id
+         AND ac.user_position_assignment_kind = 'PRIMARY'
+         AND ac.user_position_assignment_status = 'ACTIVE'
+         AND mc.user_position_assignment_user_id = r.review_reviewer_user_id);
   IF v_cnt > 0 THEN
     RAISE EXCEPTION 'C2c: % review con reviewer diverso dal manager gerarchico (es. %)', v_cnt, v_sample;
   END IF;

@@ -752,7 +752,24 @@ BEGIN
     AND r.review_subject_user_id IS NOT NULL
     AND r.review_reviewer_user_id IS DISTINCT FROM COALESCE(
           NULLIF(m.mgr, r.review_subject_user_id),
-          (SELECT user_id FROM sys.sys_users WHERE user_email = 'enzo.spenuso@heuresys.com'));
+          (SELECT user_id FROM sys.sys_users WHERE user_email = 'enzo.spenuso@heuresys.com'))
+    -- Chi ha cambiato posto dopo la review (promosso, 2026-11-29) fu valutato dal capo che aveva ALLORA: si accetta anche
+    -- il titolare, alla data della review, del posto a cui riportava il posto che il soggetto occupava alla data.
+    AND NOT EXISTS (
+      SELECT 1
+        FROM sys.sys_user_position_assignments ad
+        JOIN sys.sys_user_position_assignments md
+          ON md.user_position_assignment_position_id = staging.storia36_riporto_at(ad.user_position_assignment_position_id, r.review_period_end)
+         AND md.user_position_assignment_kind = 'PRIMARY'
+         AND md.user_position_assignment_start_date <= r.review_period_end
+         AND (md.user_position_assignment_end_date IS NULL OR md.user_position_assignment_end_date >= r.review_period_end)
+         AND md.user_position_assignment_status IN ('ACTIVE', 'ENDED')
+       WHERE ad.user_position_assignment_user_id = r.review_subject_user_id
+         AND ad.user_position_assignment_kind = 'PRIMARY'
+         AND ad.user_position_assignment_start_date <= r.review_period_end
+         AND (ad.user_position_assignment_end_date IS NULL OR ad.user_position_assignment_end_date >= r.review_period_end)
+         AND ad.user_position_assignment_status IN ('ACTIVE', 'ENDED')
+         AND md.user_position_assignment_user_id = r.review_reviewer_user_id);
   IF v_cnt > 0 THEN
     RAISE EXCEPTION 'C2c: % review con reviewer diverso dal manager gerarchico (es. %)', v_cnt, v_sample;
   END IF;

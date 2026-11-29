@@ -52,6 +52,23 @@ export const PLATFORM_ASSIGNED_MANDATE_ROLES: ReadonlySet<RoleCode> = new Set<Ro
 ]);
 
 /**
+ * I ruoli del piano di piattaforma: il mandato tecnico e i ruoli assegnati ai clienti (modelli,
+ * avviamento, vendita, operazioni). Li concede e li revoca solo chi ha il mandato di piattaforma.
+ * Revisione indipendente della #604 (B1, 2026-11-29): `grantRole` fermava solo i ruoli con
+ * `auth_role_is_platform = true` (il solo PLATFORM_ADMIN), così un concessore di tenant
+ * (TENANT_ADMIN, SECURITY_ADMIN, HRMS_MANAGER) poteva darsi BLUEPRINT_MANAGER o SALES.
+ * TAXONOMY_STEWARD e SECURITY_ADMIN restano fuori: sono ruoli di cliente.
+ */
+export const PLATFORM_PLANE_ROLES: ReadonlySet<RoleCode> = new Set<RoleCode>([
+  ...PLATFORM_MANDATE_ROLES,
+  ...PLATFORM_ASSIGNED_MANDATE_ROLES,
+]);
+
+export function ruoloDelPianoDiPiattaforma(role: RoleCode): boolean {
+  return PLATFORM_PLANE_ROLES.has(role);
+}
+
+/**
  * Chi può concedere o revocare un ruolo a un'altra persona (`users/service.ts` `grantRole` /
  * `revokeRole`, e `listRoles` che ne condivide il predicato). `SECURITY_ADMIN` (R-7, migration
  * 000425) vi entra col vincolo di tenant che `TENANT_ADMIN` già ha e `PLATFORM_ADMIN` no:

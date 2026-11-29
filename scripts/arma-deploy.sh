@@ -69,6 +69,21 @@ if [ "$REMOTE_SHA" = "$HEAD_SHA" ]; then
   exit 0
 fi
 
+# G5 (28/11/2026): se il deploy riapplichera' la catena delle migrazioni, la catena si prova prima
+# sulla copia della produzione. Sta qui, e non nei chiamanti, perche' questo e' l'unico atto che
+# arma: rilascia.sh, close-propagate.sh e align-clones.sh la passano tutti, anche in dry-run.
+if [ ! -f "$SCRIPTS/lib/prova-catena.sh" ]; then
+  echo "[arma] FERMO — manca scripts/lib/prova-catena.sh (guardia G5): non armo senza la prova della catena" >&2
+  diario fallito "G5 assente: manca scripts/lib/prova-catena.sh"
+  exit 1
+fi
+# shellcheck disable=SC1091
+. "$SCRIPTS/lib/prova-catena.sh"
+if ! prova_catena "$HEAD_SHA" "$ROOT"; then
+  diario fallito "G5: la catena di $SHORT non e' provata sulla copia della produzione"
+  exit 1
+fi
+
 if [ -n "$DRYRUN" ]; then
   echo "[arma] DRY-RUN — spingerei origin/$REF -> $SHORT${WHY:+ ($WHY)}"
   exit 0

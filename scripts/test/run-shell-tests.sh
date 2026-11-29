@@ -823,6 +823,32 @@ else
   fail "$CG o $DW mancante"
 fi
 
+# ------------------- 29/11/2026: verifica-deploy legge il deploy fallito (revisione di #609)
+# Prima un deploy caduto a meta' con la CI verde si leggeva IN-VOLO ed usciva 0, mentre il
+# sorvegliante, da #609, non lo ritenta piu'. Tutto offline: gh, ssh, curl e systemctl finti.
+section "verifica-deploy.sh — un deploy fallito e non ritentato e' DISALLINEATO"
+VD="$(mktemp -d)"; mkdir -p "$VD/bin" "$VD/home/heuresys-advanced/pg_dump_snapshots"
+VD_SHA="$(git rev-parse HEAD)"
+printf '%s\n' 0000000000000000000000000000000000000000 > "$VD/home/heuresys-advanced/pg_dump_snapshots/LAST_GOOD_SHA"
+printf '#!/usr/bin/env bash\necho "5 5 0 0"\n' > "$VD/bin/gh"
+printf '#!/usr/bin/env bash\ncase "$*" in *showcase*) printf 404 ;; *) printf 200 ;; esac\n' > "$VD/bin/curl"
+printf '#!/usr/bin/env bash\necho active\n' > "$VD/bin/systemctl"
+printf '#!/usr/bin/env bash\n[ "$1" = -G ] && { echo "hostname 192.0.2.77"; exit 0; }\nHOME="%s/home" PATH="%s/bin:$PATH" bash -c "${@: -1}"\n' "$VD" "$VD" > "$VD/bin/ssh"
+chmod +x "$VD/bin/"*
+vd() { PATH="$VD/bin:$PATH" HOSTS=finto HOSTS_FACOLTATIVI= bash scripts/verifica-deploy.sh "$VD_SHA" 2>&1; }
+out="$(vd)"; rc=$?
+{ [ "$rc" = 0 ] && <<<"$out" grep -q 'VERDETTO: IN-VOLO'; } \
+  && ok "verifica-deploy: host indietro, CI verde, nessun fallimento => IN-VOLO (come prima)" || fail "verifica-deploy IN-VOLO ($rc: $out)"
+printf 'fallito:%s 2026-11-28T14:36:19Z rc=1\n' "$VD_SHA" > "$VD/home/heuresys-advanced/.deploy-watch-state"
+out="$(vd)"; rc=$?
+{ [ "$rc" = 1 ] && <<<"$out" grep -q 'VERDETTO: DISALLINEATO' && <<<"$out" grep -q 'riprova'; } \
+  && ok "verifica-deploy: deploy fallito sullo sha atteso => DISALLINEATO, esce 1, dice come ripartire" || fail "verifica-deploy fallito ($rc: $out)"
+printf 'fallito:%s 2026-11-28T14:36:19Z rc=1\n' 1111111111111111111111111111111111111111 > "$VD/home/heuresys-advanced/.deploy-watch-state"
+out="$(vd)"; rc=$?
+{ [ "$rc" = 0 ] && <<<"$out" grep -q 'VERDETTO: IN-VOLO'; } \
+  && ok "verifica-deploy: fallimento di un altro sha => non accusa lo sha atteso" || fail "verifica-deploy fallito altro sha ($rc: $out)"
+rm -rf "$VD"
+
 section "#217 I3 — il deploy non aspetta piu' la CI (e il rosso resta rosso)"
 # IL DIFETTO CHE QUESTI TEST IMPEDISCONO. `deploy-watch.sh` e `vm-deploy.sh` facevano alla
 # STESSA CI la STESSA domanda e si comportavano in modo opposto: il sorvegliante «riprovo al
@@ -895,7 +921,7 @@ if [ -f "$AD" ] && [ -f "$AC" ]; then
   git init -q --bare "$B"
   git init -q "$W"; git -C "$W" config user.email t@t; git -C "$W" config user.name t
   git -C "$W" config commit.gpgsign false
-  mkdir -p "$W/scripts"; cp "$AD" "$W/scripts/"
+  mkdir -p "$W/scripts/lib"; cp "$AD" "$W/scripts/"; cp scripts/lib/prova-catena.sh "$W/scripts/lib/"
   echo x > "$W/f"; git -C "$W" add -A >/dev/null; git -C "$W" commit -qm c1
   git -C "$W" remote add origin "$B"; git -C "$W" push -q origin HEAD:refs/heads/main
   SHA1="$(git -C "$W" rev-parse HEAD)"
@@ -929,6 +955,29 @@ if [ -f "$AD" ] && [ -f "$AC" ]; then
   { [ "$rc" = 1 ] && [ "$(git -C "$B" rev-parse refs/heads/prod)" = "$SHA_DIV" ]; } \
     && ok "arma-deploy: non-fast-forward => esce 1 e NON forza la ref di produzione" \
     || fail "arma-deploy non-fast-forward ($rc: $out — prod=$(git -C "$B" rev-parse --short refs/heads/prod))"
+
+  # G5 DENTRO L'ATTO (29/11/2026, revisione di #609): la chiusura di sessione e align-clones armano
+  # con arma-deploy.sh senza passare da rilascia.sh, quindi la prova della catena sta qui.
+  git -C "$W" push -qf origin "$SHA1:refs/heads/prod"
+  mkdir -p "$W/db/migrations"; echo "SELECT 1;" > "$W/db/migrations/000001_a.sql"
+  git -C "$W" add -A >/dev/null; git -C "$W" commit -qm catena
+  echo "000001_a.sql:altra" > "$T/registro"
+  out="$(RILASCIO_REGISTRO="$T/registro" RILASCIO_CATENA_ESITO=1 arma)"; rc=$?
+  { [ "$rc" = 1 ] && <<<"$out" grep -q 'G5' && [ "$(git -C "$B" rev-parse refs/heads/prod)" = "$SHA1" ]; } \
+    && ok "arma-deploy G5: catena in attesa e rossa sulla copia della produzione => NON arma (anche dalla chiusura)" \
+    || fail "arma-deploy G5 rosso ($rc: $out)"
+  out="$(RILASCIO_REGISTRO="$T/registro" RILASCIO_CATENA_ESITO=1 arma --dry-run)"; rc=$?
+  [ "$rc" = 1 ] && ok "arma-deploy G5: anche il dry-run si ferma (rilascia.sh --dry-run lo vede)" || fail "arma-deploy G5 dry-run ($rc: $out)"
+  out="$( (cd "$W" && RILASCIO_DB=nessun_db_g5_prova bash scripts/arma-deploy.sh) 2>&1)"; rc=$?
+  { [ "$rc" = 1 ] && [ "$(git -C "$B" rev-parse refs/heads/prod)" = "$SHA1" ]; } \
+    && ok "arma-deploy G5: registro della produzione non leggibile qui => NON arma (si arma dalla VM)" \
+    || fail "arma-deploy G5 registro illeggibile ($rc: $out)"
+  out="$(RILASCIO_REGISTRO="$T/registro" RILASCIO_CATENA_ESITO=0 arma)"; rc=$?
+  { [ "$rc" = 0 ] && [ "$(git -C "$B" rev-parse refs/heads/prod)" = "$(git -C "$W" rev-parse HEAD)" ]; } \
+    && ok "arma-deploy G5: catena verde sulla copia della produzione => arma" || fail "arma-deploy G5 verde ($rc: $out)"
+  rm -f "$W/scripts/lib/prova-catena.sh"; echo z >> "$W/f"; git -C "$W" commit -qam senza-guardia
+  out="$(arma)"; rc=$?
+  [ "$rc" = 1 ] && ok "arma-deploy: senza scripts/lib/prova-catena.sh non arma" || fail "arma-deploy senza G5 ($rc: $out)"
   rm -rf "$T"
 
   # L'INNESTO in align-clones. Controllo strutturale, ma costruito per essere falsificabile:
@@ -949,7 +998,7 @@ if [ -f "$AD" ] && [ -f "$AC" ]; then
   git init -q --bare "$B2"
   git init -q "$W2"; git -C "$W2" config user.email t@t; git -C "$W2" config user.name t
   git -C "$W2" config commit.gpgsign false
-  mkdir -p "$W2/scripts" "$W2/.handoff"; cp "$AD" scripts/close-log.sh "$W2/scripts/"
+  mkdir -p "$W2/scripts/lib" "$W2/.handoff"; cp "$AD" scripts/close-log.sh "$W2/scripts/"; cp scripts/lib/prova-catena.sh "$W2/scripts/lib/"
   echo x > "$W2/f"; git -C "$W2" add -A >/dev/null; git -C "$W2" commit -qm c1
   git -C "$W2" remote add origin "$B2"; git -C "$W2" push -q origin HEAD:refs/heads/main
   ( cd "$W2" && HEURESYS_CLOSE_LOG="$T2/diario.ndjson" bash scripts/arma-deploy.sh >/dev/null 2>&1 )
@@ -2111,7 +2160,7 @@ RT="$(mktemp -d)"
   git init -q --bare origin.git
   git clone -q origin.git w 2>/dev/null; cd w
   git config user.email t@t; git config user.name t
-  mkdir scripts; cp "$ROOT/scripts/rilascia.sh" "$ROOT/scripts/arma-deploy.sh" scripts/
+  mkdir -p scripts/lib; cp "$ROOT/scripts/rilascia.sh" "$ROOT/scripts/arma-deploy.sh" scripts/; cp "$ROOT/scripts/lib/prova-catena.sh" scripts/lib/
   git add .; git commit -qm A; git push -q origin HEAD:refs/heads/main HEAD:refs/heads/prod
   echo b > b; git add b; git commit -qm B; git push -q origin HEAD:refs/heads/main
   git switch -q -c laterale; echo c > c; git add c; git commit -qm C; git push -q origin HEAD:refs/heads/laterale

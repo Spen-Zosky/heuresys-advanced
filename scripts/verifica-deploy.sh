@@ -111,6 +111,13 @@ ci_conta() {
 sha_host() {
   su_host "$1" "find ~/heuresys-advanced -maxdepth 3 -name LAST_GOOD_SHA -print0 2>/dev/null        | xargs -0 -r cat 2>/dev/null | head -1" 2>/dev/null
 }
+# Dal 28/11/2026 il sorvegliante non ritenta un deploy fallito: scrive `fallito:<sha> <ora> rc=<n>`
+# nel suo stato, accanto al repo da cui nasce la copia rilasciata. Senza leggerlo, un deploy caduto
+# a meta' con la CI verde si leggeva IN-VOLO («il sorvegliante propaga entro ~5 min») ed usciva 0,
+# mentre il sorvegliante non avrebbe propagato piu' niente (rilievo della revisione di #609).
+watch_host() {
+  su_host "$1" "head -1 ~/heuresys-advanced/.deploy-watch-state 2>/dev/null" 2>/dev/null
+}
 # Un clone in corso ferma api e web DI PROPOSITO e li riaccende a lavoro finito
 # (`ExecStopPost` di heuresys-advanced-clonedb.service). Misurato in S1084: clone concluso
 # 16:02:37 con `Result=success`, API ripartita 16:02:41 - quattro secondi dopo. Chiedere
@@ -129,7 +136,7 @@ servizi_host() {
 
 giro() {
   local totali ok in_corso rosse ci_line verdetto="IN-VOLO" motivo="" \
-        allineati=0 host_tot=0 servizi_ko="" cloni_in_corso="" prod_readyz prod_login
+        allineati=0 host_tot=0 servizi_ko="" cloni_in_corso="" falliti="" prod_readyz prod_login
 
   ci_line="$(ci_conta || true)"
   if [ -z "$ci_line" ]; then
@@ -146,7 +153,7 @@ giro() {
   fi
 
   for h in $HOSTS $HOSTS_FACOLTATIVI; do
-    local s sv sv_raw clone clone_nota="" facoltativo=""
+    local s sv sv_raw w clone clone_nota="" facoltativo=""
     case " $HOSTS_FACOLTATIVI " in *" $h "*) facoltativo=1 ;; esac
     s="$(sha_host "$h")"
     if [ -z "$s" ] && [ -n "$facoltativo" ]; then
@@ -169,6 +176,10 @@ giro() {
       allineati=$((allineati + 1)); esito "$h" "deployato ${s:0:8} · servizi $sv$clone_nota"
     else
       esito "$h" "fermo su ${s:0:8} (atteso $SHORT) · servizi $sv$clone_nota"
+      w="$(watch_host "$h")"
+      case "$w" in
+        "fallito:${SHA:0:40}"*) falliti="$falliti $h"; esito "$h" "DEPLOY FALLITO (${w#fallito:${SHA:0:40} }): il sorvegliante non ritenta" ;;
+      esac
     fi
     case "$sv" in
       *inactive*|*failed*)
@@ -222,7 +233,9 @@ giro() {
       verdetto="IN-VOLO"
       motivo="CI verde, $allineati/$host_tot host allineati — il sorvegliante propaga entro ~5 min"
     fi
-    if [ -n "$servizi_ko" ]; then
+    if [ -n "$falliti" ]; then
+      verdetto="DISALLINEATO"; motivo="deploy di $SHORT fallito su:$falliti e non ritentato: correggi e arma il commit nuovo, oppure, capita la causa, bash scripts/deploy-watch.sh --riprova"
+    elif [ -n "$servizi_ko" ]; then
       verdetto="DISALLINEATO"; motivo="servizi non attivi su:$servizi_ko"
     elif [ "$prod_vetrina" = "200" ]; then
       verdetto="DISALLINEATO"; motivo="la vetrina /showcase e' accesa in produzione (NEXT_PUBLIC_ENABLE_SHOWCASE)"

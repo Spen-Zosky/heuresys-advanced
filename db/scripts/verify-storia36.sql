@@ -2531,7 +2531,10 @@ BEGIN
     AND (l_meta.livello IS NULL OR l_ora.livello IS NULL
       -- non e' piu' in alto: ne' per livello, ne' passando da esecutore a capo (un posto con riporti diretti
       -- che quello di partenza non ha); il livello da solo non basta fra rami di profondita' diversa (2026-11-29)
-      OR (l_meta.livello >= l_ora.livello
+      -- A pari livello il passaggio e' laterale e ammesso (cambio di funzione, mestiere diverso: lo dice il predicato
+      -- sotto); un livello PIU' IN BASSO no. Con l'ufficio del personale sotto la direzione (2026-11-29) due
+      -- obiettivi di filiale verso l'ufficio sono diventati pari livello: erano crescita solo per la profondita' di allora.
+      OR (l_meta.livello > l_ora.livello
           AND NOT (EXISTS (SELECT 1 FROM sys.sys_positions r WHERE r.position_reports_to_position_id = p_meta.position_id)
                    AND NOT EXISTS (SELECT 1 FROM sys.sys_positions r WHERE r.position_reports_to_position_id = p_ora.position_id)))
       OR p_meta.position_title = p_ora.position_title     -- e' lo stesso mestiere

@@ -283,7 +283,7 @@ VALUES
   ('sys_user_learning_assignments', 'ibrido', 'RATIFICATA X-1 (2026-09-19, regola ''il secondo scrittore conta solo se continua a scrivere''): regola meccanica: scrittore API (iscrizione self-service a un percorso) E scrittori di importazione (seed storia36, riconciliazione) coesistono'),
   ('sys_user_learning_evidence', 'importato', 'nessuna rotta di scrittura (solo SELECT in evidence/repository.ts:63); scritta da seed storia36/rtl-rebuild/riconciliazione'),
   ('sys_user_pay_slips', 'importato', 'RATIFICATA X-1 (2026-09-19, regola ''il secondo scrittore conta solo se continua a scrivere''): D6'),
-  ('sys_user_position_assignments', 'importato', 'nessuna rotta CRUD nativa trovata (il gesto assegnazione persona-posizione non e'' ancora costruito: e'' G-1, fase F6 del mandato); gli unici scrittori in apps/ap'),
+  ('sys_user_position_assignments', 'ibrido', 'EMENDATO per la mig 000448 (2026-11-29): due scrittori applicativi reali, la materializzazione o l''importazione approvata e il gesto nativo di G-1 (trasferimento approvato, approvals/effects/position-assignment.ts); prima era importato e la 000448 lo correggeva dopo la sentinella 000447, che a ogni deploy vedeva le righe NATIVO come violazioni'),
   ('sys_user_preferences', 'nativo', 'unico scrittore e'' l''API self-service (preferenze tema/palette/lingua); nessun writer di importazione trovato'),
   ('sys_user_professional_experiences', 'importato', 'nessuna rotta di scrittura (solo SELECT in me/repository.ts:2017); scritta da seed storia36 e dal meccanismo di avanzamento'),
   ('sys_user_profile_embeddings', 'nativo', 'unico scrittore e'' la rotta POST /reindex (matching:admin) che ricalcola gli embedding dalle evidenze di competenza; nessun writer di importazione dati-cliente'),
@@ -451,14 +451,16 @@ BEGIN
   -- 88 nativo da 000528: le quattro tabelle del cockpit dei ruoli ghost.
   -- 90 nativo da 000529: giudizi sulle uscite e stime delle uscite.
   -- 92 nativo da 000530: piano dell'organico e interventi del cockpit.
-  IF n_ibrido <> 77 OR n_nativo <> 92 OR n_importato <> 131 OR n_infra <> 46 THEN
-    RAISE EXCEPTION '000429: conteggio inatteso — ibrido=% nativo=% importato=% infrastruttura=% (attesi 77/92/131/46)',
+  -- 78 ibrido e 130 importato da 000448: sys_user_position_assignments e' ibrido gia' qui, prima
+  --   della sentinella 000447 (altrimenti ogni deploy la riportava a importato fino alla 000448).
+  IF n_ibrido <> 78 OR n_nativo <> 92 OR n_importato <> 130 OR n_infra <> 46 THEN
+    RAISE EXCEPTION '000429: conteggio inatteso — ibrido=% nativo=% importato=% infrastruttura=% (attesi 78/92/130/46)',
       n_ibrido, n_nativo, n_importato, n_infra;
   END IF;
 
   SELECT count(*) INTO n_tot FROM sys.sys_classificazione_direzione_dato;
   n_altre := n_tot - n_proprie;
-  RAISE NOTICE '000429: 346 tabelle classificate (77 ibrido, 92 nativo, 131 importato, 46 infrastruttura); altre righe gia'' presenti, di altri file: %; v_tabelle_non_classificate a zero.', n_altre;
+  RAISE NOTICE '000429: 346 tabelle classificate (78 ibrido, 92 nativo, 130 importato, 46 infrastruttura); altre righe gia'' presenti, di altri file: %; v_tabelle_non_classificate a zero.', n_altre;
 END $$;
 
 COMMIT;

@@ -52,6 +52,23 @@ export const PLATFORM_ASSIGNED_MANDATE_ROLES: ReadonlySet<RoleCode> = new Set<Ro
 ]);
 
 /**
+ * I ruoli del piano di piattaforma: il mandato tecnico e i ruoli assegnati ai clienti (modelli,
+ * avviamento, vendita, operazioni). Li concede e li revoca solo chi ha il mandato di piattaforma.
+ * Revisione indipendente della #604 (B1, 2026-11-29): `grantRole` fermava solo i ruoli con
+ * `auth_role_is_platform = true` (il solo PLATFORM_ADMIN), così un concessore di tenant
+ * (TENANT_ADMIN, SECURITY_ADMIN, HRMS_MANAGER) poteva darsi BLUEPRINT_MANAGER o SALES.
+ * TAXONOMY_STEWARD e SECURITY_ADMIN restano fuori: sono ruoli di cliente.
+ */
+export const PLATFORM_PLANE_ROLES: ReadonlySet<RoleCode> = new Set<RoleCode>([
+  ...PLATFORM_MANDATE_ROLES,
+  ...PLATFORM_ASSIGNED_MANDATE_ROLES,
+]);
+
+export function ruoloDelPianoDiPiattaforma(role: RoleCode): boolean {
+  return PLATFORM_PLANE_ROLES.has(role);
+}
+
+/**
  * Chi può concedere o revocare un ruolo a un'altra persona (`users/service.ts` `grantRole` /
  * `revokeRole`, e `listRoles` che ne condivide il predicato). `SECURITY_ADMIN` (R-7, migration
  * 000425) vi entra col vincolo di tenant che `TENANT_ADMIN` già ha e `PLATFORM_ADMIN` no:
@@ -63,6 +80,10 @@ export const CAN_GRANT_ROLES: ReadonlySet<RoleCode> = new Set<RoleCode>([
   "PLATFORM_ADMIN",
   "TENANT_ADMIN",
   "SECURITY_ADMIN",
+  // Enzo, 2026-11-28 (mig. 000531): il Direttore Risorse Umane concede e revoca i ruoli alle
+  // persone del proprio tenant. Cade nel ramo tenant-scoped come TENANT_ADMIN; i mandati forti
+  // restano un atto che decide un secondo titolare (ADR-0050 D4), le incompatibilità D7 valgono.
+  "HRMS_MANAGER",
 ]);
 
 /**
@@ -101,6 +122,60 @@ export function puoConcedereRuoli(actor: ActorContext): boolean {
 
 export function haMandatoGdpr(actor: ActorContext): boolean {
   return actor.roles.some((r) => GDPR_MANDATE_ROLES.has(r));
+}
+
+/**
+ * Chi amministra le utenze delle persone del tenant: le disattiva, le cancella (revoca di creazione,
+ * ADR-0037) e ne cambia i campi riservati (email, stato…). Regola di Enzo del 2026-11-28: il ruolo
+ * HRMS_MANAGER ha i permessi pieni su tutto ciò che fa funzionare organizzazione e risorse umane,
+ * persone comprese; prima il servizio lo riservava al solo TENANT_ADMIN per nome, mentre il permesso
+ * RBAC `user:delete` lo aveva già anche HRMS_MANAGER. PEOPLE_MANAGER resta fuori: ha il perimetro del
+ * mandato HR ma permessi più stretti (resolver.ts). Il vincolo di tenant resta nel servizio.
+ */
+export const USER_ACCOUNT_MANDATE_ROLES: ReadonlySet<RoleCode> = new Set<RoleCode>(["TENANT_ADMIN", "HRMS_MANAGER"]);
+
+export function haMandatoUtenze(actor: ActorContext): boolean {
+  return actor.roles.some((r) => USER_ACCOUNT_MANDATE_ROLES.has(r));
+}
+
+/**
+ * Il grado di chi porta certi ruoli, per l'amministrazione delle utenze (segnalazione di sicurezza
+ * sulla #604, 2026-11-29): 3 il piano di piattaforma, 2 un mandato forte (MANDATE_ROLES: TENANT_ADMIN,
+ * HRMS_MANAGER, PEOPLE_MANAGER, DPO, SECURITY_ADMIN, custode delle segnalazioni), 1 ogni altro ruolo.
+ * La regola sta sui ruoli, mai sulle persone.
+ */
+export function gradoDeiRuoli(roles: readonly RoleCode[]): number {
+  if (roles.some((r) => ruoloDelPianoDiPiattaforma(r))) return 3;
+  if (roles.some((r) => MANDATE_ROLES.has(r))) return 2;
+  return 1;
+}
+
+/**
+ * Nessuno modifica, disattiva o cancella l'utenza di chi ha un grado pari o superiore al proprio:
+ * altrimenti chi ha il mandato sulle utenze neutralizzerebbe un mandato forte con un gesto solo,
+ * aggirando l'atto a due mani (ADR-0050 D4). Fra ruoli ordinari (grado 1) la regola non si applica:
+ * un responsabile modifica i campi ordinari dei suoi collaboratori.
+ *
+ * PLATFORM_ADMIN sta sopra ogni altro grado, ma non su un altro PLATFORM_ADMIN: l'incarico di
+ * piattaforma si toglie con l'atto deciso da un secondo titolare (revisione Fable della #641,
+ * 2026-11-29), e solo dopo l'utenza si disattiva. Lo stesso vale per la chiusura delle sessioni
+ * (`azione: "sessioni"`) con una sola eccezione: PLATFORM_ADMIN la può fare anche su un altro
+ * PLATFORM_ADMIN, perché è la misura d'emergenza su un'utenza compromessa e non toglie nessun incarico.
+ */
+export function puoAmministrareRuoliDi(
+  ruoliAttore: readonly RoleCode[],
+  ruoliBersaglio: readonly RoleCode[],
+  azione: "utenza" | "sessioni" = "utenza",
+): boolean {
+  if (ruoliHannoMandatoPiattaforma(ruoliAttore)) {
+    return azione === "sessioni" || !ruoliHannoMandatoPiattaforma(ruoliBersaglio);
+  }
+  const bersaglio = gradoDeiRuoli(ruoliBersaglio);
+  return bersaglio === 1 || bersaglio < gradoDeiRuoli(ruoliAttore);
+}
+
+export function puoAmministrareUtenzaDi(actor: ActorContext, ruoliBersaglio: readonly RoleCode[]): boolean {
+  return puoAmministrareRuoliDi(actor.roles, ruoliBersaglio, "utenza");
 }
 
 /** Chi gestisce i modelli (F14, Enzo 2026-11-26): apre ogni fascicolo di configurazione, in elenco e

@@ -19,7 +19,7 @@ import {
   type EquitaTratto,
 } from "@heuresys/shared";
 
-export const EQUITA_METODO = "equita-quattro-quinti@1.0.0";
+export const EQUITA_METODO = "equita-quattro-quinti@1.1.0";
 export const EQUITA_SOGLIA = 0.8;
 export const EQUITA_MINIMO_GRUPPO = 5;
 
@@ -76,7 +76,18 @@ function valoreDelTratto(t: TrattiPersona | undefined, tratto: EquitaTratto, ogg
   return v && v.trim() && v !== "UNSPECIFIED" ? v.trim().toUpperCase() : null;
 }
 
-const arrotonda = (x: number): number => Math.round(x * 10000) / 10000;
+/**
+ * Ciò che esce non permette di ricavare un conteggio per differenza. Con i conteggi esatti si può:
+ * dai totali di un tratto confrontato per intero si ottiene il numero di favorevoli di tutta la
+ * proposta, e sottraendo quelli dei gruppi confrontati di un altro tratto resta il conteggio del suo
+ * gruppo piccolo. Perciò di un gruppo escono solo il nome e, se è confrontato, la quota a percentuale
+ * intera: né le sue persone né i suoi favorevoli. Senza almeno due gruppi confrontati non esce nessuna
+ * quota (una quota sola, sul totale, darebbe il numero dei favorevoli). Il rapporto esce troncato a due
+ * decimali, così un 0,795 non si legge 0,80 accanto a «non superato». Esito e rapporto si decidono sui
+ * valori esatti, che restano qui.
+ */
+const arrotondaQuota = (q: number): number => Math.round(q * 100) / 100;
+const troncaRapporto = (r: number): number => Math.floor(r * 100 + 1e-9) / 100;
 
 export function controllaTratto(
   persone: PersonaInProposta[],
@@ -93,36 +104,36 @@ export function controllaTratto(
     if (p.favorevole) c.favorevoli += 1;
     conteggi.set(g, c);
   }
-  const gruppi: EquitaGruppo[] = [];
-  const piccoli = { persone: 0, favorevoli: 0 };
+  const esatti: { gruppo: string; persone: number; favorevoli: number }[] = [];
+  const piccoli = { persone: 0 };
   for (const [g, c] of [...conteggi.entries()].sort(([a], [b]) => a.localeCompare(b))) {
     if (g === EQUITA_GRUPPO_NON_DICHIARATO) continue;
     if (c.persone < minimo) {
       piccoli.persone += c.persone;
-      piccoli.favorevoli += c.favorevoli;
       continue;
     }
-    gruppi.push({ gruppo: g, persone: c.persone, favorevoli: c.favorevoli, quota: arrotonda(c.favorevoli / c.persone), confrontato: true });
+    esatti.push({ gruppo: g, persone: c.persone, favorevoli: c.favorevoli });
   }
-  // I gruppi piccoli e i non dichiarati si contano ma non si confrontano: né i favorevoli né la quota escono
-  // (null, non 0: uno zero si leggerebbe come «nessuno ha l'esito favorevole»).
-  if (piccoli.persone > 0) gruppi.push({ gruppo: EQUITA_GRUPPO_PICCOLI, persone: piccoli.persone, favorevoli: null, quota: null, confrontato: false });
-  const nd = conteggi.get(EQUITA_GRUPPO_NON_DICHIARATO);
-  if (nd) gruppi.push({ gruppo: EQUITA_GRUPPO_NON_DICHIARATO, persone: nd.persone, favorevoli: null, quota: null, confrontato: false });
+  const confrontabili = esatti.length >= 2;
+  const gruppi: EquitaGruppo[] = esatti.map((g) => ({
+    gruppo: g.gruppo, quota: confrontabili ? arrotondaQuota(g.favorevoli / g.persone) : null, confrontato: confrontabili,
+  }));
+  if (piccoli.persone > 0) gruppi.push({ gruppo: EQUITA_GRUPPO_PICCOLI, quota: null, confrontato: false });
+  if (conteggi.has(EQUITA_GRUPPO_NON_DICHIARATO)) gruppi.push({ gruppo: EQUITA_GRUPPO_NON_DICHIARATO, quota: null, confrontato: false });
 
-  const confrontati = gruppi.filter((g) => g.confrontato);
-  if (confrontati.length < 2) {
+  if (!confrontabili) {
     return { tratto, esito: "DATI_INSUFFICIENTI", rapporto: null, gruppoMenoFavorito: null, gruppoPiuFavorito: null, gruppi };
   }
-  const ordinati = [...confrontati].sort((a, b) => (a.quota as number) - (b.quota as number));
+  const quota = (g: { persone: number; favorevoli: number }) => g.favorevoli / g.persone;
+  const ordinati = [...esatti].sort((a, b) => quota(a) - quota(b));
   const basso = ordinati[0]!;
   const alto = ordinati[ordinati.length - 1]!;
   // Nessuno favorito in nessun gruppo: non c'è disparità da misurare, il rapporto è 1.
-  const rapporto = (alto.quota as number) === 0 ? 1 : arrotonda((basso.quota as number) / (alto.quota as number));
+  const esatto = quota(alto) === 0 ? 1 : quota(basso) / quota(alto);
   return {
     tratto,
-    esito: rapporto >= soglia ? "SUPERATO" : "NON_SUPERATO",
-    rapporto,
+    esito: esatto >= soglia ? "SUPERATO" : "NON_SUPERATO",
+    rapporto: troncaRapporto(esatto),
     gruppoMenoFavorito: basso.gruppo,
     gruppoPiuFavorito: alto.gruppo,
     gruppi,

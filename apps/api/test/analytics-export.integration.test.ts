@@ -12,6 +12,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { loginRaw } from "./helpers/login.js";
 import { closePool, pool } from "../src/db/client.js";
+import { personaInForza } from "../src/lib/scope/persone.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 
 const PWD = TEST_PERSONA_PASSWORD;
@@ -93,7 +94,7 @@ describe("GET /v1/analytics/:view/export integration", () => {
     expect(body).toContain("# summary");
     expect(body).toContain("key,value");
     expect(body).toContain("scope.kind,PLATFORM");
-    const { rows } = await pool.query<{ n: string }>(`SELECT count(*)::text AS n FROM sys.sys_users WHERE user_type <> 'SERVICE'`);
+    const { rows } = await pool.query<{ n: string }>(`SELECT count(*)::text AS n FROM sys.sys_users u WHERE ${personaInForza("u")}`);
     expect(body).toContain(`totalHeadcount,${rows[0]!.n}`);
     // breakdown arrays become their own sections.
     expect(body).toContain("# byOrgUnit");
@@ -112,7 +113,7 @@ describe("GET /v1/analytics/:view/export integration", () => {
     expect(r.headers["content-disposition"]).toContain('analytics-workforce-');
     expect(r.headers["content-disposition"]).toContain('.json"');
     const parsed = JSON.parse(r.body) as { totalHeadcount: number; scope: { kind: string } };
-    const { rows } = await pool.query<{ n: string }>(`SELECT count(*)::text AS n FROM sys.sys_users WHERE user_type <> 'SERVICE'`);
+    const { rows } = await pool.query<{ n: string }>(`SELECT count(*)::text AS n FROM sys.sys_users u WHERE ${personaInForza("u")}`);
     expect(parsed.totalHeadcount).toBe(Number(rows[0]!.n));
     expect(parsed.scope.kind).toBe("PLATFORM");
   });

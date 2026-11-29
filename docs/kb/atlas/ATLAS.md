@@ -1,18 +1,18 @@
 # ATLAS — mappa cross-layer heuresys-advanced (GENERATO)
 
-> Generato da `docs/kb/tools/build_atlas.py` @ commit `4408765c` (2026-11-29T02:25:40+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
+> Generato da `docs/kb/tools/build_atlas.py` @ commit `83705d5eb` (2026-11-29T23:29:54+01:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
 
 ## Conteggi
 
 | Layer | Valore |
 |---|---|
 | Moduli API | 129 |
-| Route API | 767 |
+| Route API | 768 |
 | Pagine web | 147 |
 | Schemi shared | 143 |
-| Tabelle DB | 449 (vuote: 39) |
-| Viste / matview | 98 / 0 |
-| Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 354 |
+| Tabelle DB | 457 (vuote: 45) |
+| Viste / matview | 100 / 0 |
+| Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 355 |
 
 ## Moduli API
 
@@ -109,7 +109,7 @@
 | research | — | 0 | 0 | 20 | 1 |
 | review-cycles | /v1/review-cycles | 4 | 2 | 1 | 2 |
 | rubrica | — | 0 | 0 | 4 | 2 |
-| scenari | /v1/scenari | 4 | 2 | 15 | 4 |
+| scenari | /v1/scenari | 5 | 2 | 15 | 5 |
 | seed-acquisition-runs | /v1/seed-acquisition-runs | 6 | 3 | 1 | 1 |
 | seed-approval-decisions | /v1/seed-approval-decisions | 3 | 2 | 2 | 1 |
 | seed-candidate-records | /v1/seed-candidate-records | 5 | 2 | 3 | 1 |
@@ -168,6 +168,7 @@
 - `sys.sys_agent_capability_operations`
 - `sys.sys_agent_requests`
 - `sys.sys_alignment_decisions`
+- `sys.sys_attrition_forecasts`
 - `sys.sys_auth_mfa_otp_challenges`
 - `sys.sys_auth_mfa_webauthn_credentials`
 - `sys.sys_auth_password_reset_tokens`
@@ -184,10 +185,15 @@
 - `sys.sys_blueprint_content_strategies`
 - `sys.sys_blueprint_content_strategy_items`
 - `sys.sys_blueprint_content_training_skills`
+- `sys.sys_cockpit_alert_acks`
+- `sys.sys_cockpit_indicator_snapshots`
+- `sys.sys_cockpit_interventions`
 - `sys.sys_conflitti_ibridi`
 - `sys.sys_content_blueprint_links`
 - `sys.sys_content_media`
+- `sys.sys_employment_exit_assessments`
 - `sys.sys_generated_record_origins`
+- `sys.sys_headcount_plans`
 - `sys.sys_mandate_act_audit`
 - `sys.sys_mandate_acts`
 - `sys.sys_notification_preferences`
@@ -197,15 +203,20 @@
 - `sys.sys_project_dependencies`
 - `sys.sys_project_phases`
 
+## Tabelle DB non leggibili dal ruolo di lettura (non contate)
+
+- `staging.rtl_direzione_organizzazione_undo`
+- `staging.rtl_nomenclatura_titoli_undo`
+
 ## Key counts live
 
 - tenants_active: **2**
 - users: **192**
 - positions: **319**
-- org_units: **45**
+- org_units: **46**
 - roles: **24**
 - permissions: **256**
-- role_permission_mappings: **1351**
+- role_permission_mappings: **1354**
 - ui_interfaces_active: **79**
 - skills: **14032**
 

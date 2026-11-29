@@ -117,6 +117,10 @@ export interface EsitoNelTempo {
   unitaCheCedono: Record<number, UnitaCheCede[]>;
   /** il tasso trimestrale medio estratto, per la spiegazione */
   tassoTrimestraleMedio: number;
+  /** i successori pronti della tavola: le persone fra cui la copertura interna può scegliere (per l'equità) */
+  candidati: readonly string[];
+  /** per ogni candidato, la quota delle estrazioni in cui è spostato almeno una volta nell'orizzonte più lungo */
+  quotaSpostata: ReadonlyMap<string, number>;
 }
 
 interface Intervallo {
@@ -162,7 +166,7 @@ function unaCorsa(
   copertura: Copertura,
   estrazione: number,
   trimestri: number,
-): { q: number; uscite: number[]; spostamenti: number[]; assunzioni: number[]; scoperture: Intervallo[] } {
+): { q: number; uscite: number[]; spostamenti: number[]; spostati: Set<string>; assunzioni: number[]; scoperture: Intervallo[] } {
   const casoUscite = generatore((x.seme + Math.imul(estrazione + 1, 0x9e3779b1)) >>> 0);
   const casoEsterni = generatore((x.seme ^ Math.imul(estrazione + 1, 0x85ebca6b)) >>> 0);
   const q = x.tasso.tipo === "IMPOSTO" ? x.tasso.trimestrale : betaQuantile(casoUscite(), x.tasso.a, x.tasso.b);
@@ -176,6 +180,7 @@ function unaCorsa(
 
   const uscite: number[] = [];
   const spostamenti: number[] = [];
+  const spostati = new Set<string>();
   const assunzioni: number[] = [];
   const scoperture: Intervallo[] = [];
 
@@ -213,6 +218,7 @@ function unaCorsa(
       if (p.successoreUserId === null) continue;
       const al = dal + (p.mesi ?? 0);
       sposta.set(p.successoreUserId, al);
+      spostati.add(p.successoreUserId);
       spostamenti.push(al);
       if (al > dal) scoperture.push({ posizioneId: p.posizioneId, dal, al });
     }
@@ -244,7 +250,7 @@ function unaCorsa(
     titolari.length = 0;
     titolari.push(...nuovi);
   }
-  return { q, uscite, spostamenti, assunzioni, scoperture };
+  return { q, uscite, spostamenti, spostati, assunzioni, scoperture };
 }
 
 export function calcolaNelTempo(x: IngressoNelTempo, copertura: Copertura): EsitoNelTempo {
@@ -262,10 +268,12 @@ export function calcolaNelTempo(x: IngressoNelTempo, copertura: Copertura): Esit
   const serie = new Map<number, Serie>(orizzonti.map((h) => [h, { uscite: [], scoperte: [], critiche: [], mesi: [], spostate: [], esterne: [], conCritica: 0 }]));
   const cedimenti = new Map<number, Map<string, number>>(orizzonti.map((h) => [h, new Map()]));
   let sommaQ = 0;
+  const volteSpostata = new Map<string, number>();
 
   for (let e = 0; e < x.estrazioni; e++) {
     const c = unaCorsa(x, copertura, e, trimestri);
     sommaQ += c.q;
+    for (const u of c.spostati) volteSpostata.set(u, (volteSpostata.get(u) ?? 0) + 1);
     for (const h of orizzonti) {
       const s = serie.get(h)!;
       const aperte = new Set<string>();
@@ -294,6 +302,7 @@ export function calcolaNelTempo(x: IngressoNelTempo, copertura: Copertura): Esit
     }
   }
 
+  const candidati = [...new Set(x.successori.filter((s) => s.prontezza !== null && s.prontezza !== "NOT_READY").map((s) => s.userId))].sort(confronta);
   const unitaCheCedono: Record<number, UnitaCheCede[]> = {};
   for (const h of orizzonti) {
     unitaCheCedono[h] = [...cedimenti.get(h)!]
@@ -318,6 +327,8 @@ export function calcolaNelTempo(x: IngressoNelTempo, copertura: Copertura): Esit
     }),
     unitaCheCedono,
     tassoTrimestraleMedio: sommaQ / x.estrazioni,
+    candidati,
+    quotaSpostata: new Map(candidati.map((u) => [u, (volteSpostata.get(u) ?? 0) / x.estrazioni])),
   };
 }
 

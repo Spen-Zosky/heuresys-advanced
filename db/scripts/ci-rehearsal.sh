@@ -31,6 +31,14 @@
 #
 # DUE MODI
 #   (default)     copia di heuresys_ci  — la riproduzione FEDELE della CI.
+#   --from-prod   copia FRESCA della produzione di questa macchina (pg_dump + pg_restore
+#                 del database di POSTGRES_DB, o di CI_REHEARSAL_PROD_DB). Risponde a «la
+#                 catena regge sui dati veri di adesso?», che heuresys_ci non sa dire: un seed
+#                 o un rito che cambia le popolazioni in produzione (28/11/2026: 16 ex dipendenti
+#                 di RTL) lascia heuresys_ci com'era, e le guardie che contano persone passano
+#                 in CI e cadono al deploy. Le sentinelle si misurano prima e dopo la catena:
+#                 rosso solo se la catena ne accende una nuova o ne peggiora una. E' la guardia
+#                 G5 di scripts/rilascia.sh. Gira dove sta la produzione (la VM).
 #   --from-zero   database vergine      — piu' severo: nessun dato, nemmeno quelli che
 #                 la CI ha. Risponde a «la catena si ricostruisce dal nulla?». Misurato
 #                 il 2026-08-07: NO, si ferma alla 000049, che pretende dati che nessuna
@@ -48,6 +56,7 @@
 #     bash db/scripts/ci-rehearsal.sh
 #     bash db/scripts/ci-rehearsal.sh --migrations-from 61f582b6^   # la catena com'era
 #     bash db/scripts/ci-rehearsal.sh --from-zero                   # il modo severo
+#     bash db/scripts/ci-rehearsal.sh --from-prod --migrations-from <sha>   # sulla produzione di adesso
 #     bash db/scripts/ci-rehearsal.sh --keep                        # non distruggere alla fine
 #
 # Da Windows, in una riga:
@@ -67,6 +76,7 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --keep)              KEEP=1 ;;
     --from-zero)         MODE="from-zero" ;;
+    --from-prod)         MODE="from-prod" ;;
     --like-ci)           MODE="like-ci" ;;
     --migrations-from)   MIG_REF="${2:?--migrations-from vuole un riferimento git}"; shift ;;
     -h|--help)           sed -n '2,55p' "$0"; exit 0 ;;
@@ -89,6 +99,9 @@ sudo -n -u postgres psql -p "$PGPORT_LOCAL" -tAc 'SELECT 1' >/dev/null 2>&1 \
 # la prova non prova niente (un superuser non incontra mai un errore di permessi).
 # shellcheck disable=SC1090
 set -a; . "$ENV_FILE"; set +a
+# B2 tappa 3: la password del proprietario puo' stare fuori dal .env (come in migrate.sh)
+# shellcheck disable=SC1091
+[ -f "$ROOT/deploy/postgres/env-proprietario.sh" ] && . "$ROOT/deploy/postgres/env-proprietario.sh"
 ROLE="${POSTGRES_USER:?POSTGRES_USER assente dal .env}"
 : "${POSTGRES_PASSWORD:?POSTGRES_PASSWORD assente dal .env}"
 
@@ -106,6 +119,9 @@ cleanup() {
   # anche con --keep (che conserva il database, non le credenziali). Fino al 2026-11-26 il
   # ramo --keep usciva prima di questa riga e lasciava il file in /tmp.
   rm -f "${ENV_TMP:-}" 2>/dev/null || true
+  # La copia della produzione (--from-prod) e' un dato vero: non resta in giro nemmeno con --keep.
+  rm -f "${DUMP_TMP:-}" 2>/dev/null || true
+  if [ -n "${SENT_DIR:-}" ]; then rm -rf "$SENT_DIR"; fi
   if [ "$KEEP" = 1 ]; then
     say "database di prova CONSERVATO: $DB (rimuovilo con: sudo -u postgres dropdb $DB)"
     return
@@ -121,6 +137,27 @@ cleanup() {
 trap cleanup EXIT
 
 # --- 1. il database della prova ---------------------------------------------------------
+copia_acl() {
+  local SRC="$1"
+  sudo -u postgres psql -p "$PGPORT_LOCAL" -qc "
+    DO \$\$
+    DECLARE g record;
+    BEGIN
+      FOR g IN
+        SELECT a.grantee, a.privilege_type
+          FROM pg_database d, LATERAL aclexplode(coalesce(d.datacl, acldefault('d', d.datdba))) a
+         WHERE d.datname = '$SRC'
+      LOOP
+        IF g.grantee = 0 THEN
+          EXECUTE format('GRANT %s ON DATABASE %I TO PUBLIC', g.privilege_type, '$DB');
+        ELSE
+          EXECUTE format('GRANT %s ON DATABASE %I TO %I', g.privilege_type, '$DB',
+                          (SELECT rolname FROM pg_roles WHERE oid = g.grantee));
+        END IF;
+      END LOOP;
+    END \$\$;"
+}
+
 if [ "$MODE" = "like-ci" ]; then
   sudo -u postgres psql -p "$PGPORT_LOCAL" -tAc \
     "SELECT 1 FROM pg_database WHERE datname='$TEMPLATE_DB'" | grep -q 1 \
@@ -146,24 +183,36 @@ if [ "$MODE" = "like-ci" ]; then
   # prova solo li'). Si replica qui l'ACL del modello, riga per riga, cosi' la copia
   # riparte con lo STESSO permesso del database vero — la fedeltà che questo script
   # promette (riga 25-26 sopra).
-  sudo -u postgres psql -p "$PGPORT_LOCAL" -qc "
-    DO \$\$
-    DECLARE g record;
-    BEGIN
-      FOR g IN
-        SELECT a.grantee, a.privilege_type
-          FROM pg_database d, LATERAL aclexplode(coalesce(d.datacl, acldefault('d', d.datdba))) a
-         WHERE d.datname = '$TEMPLATE_DB'
-      LOOP
-        IF g.grantee = 0 THEN
-          EXECUTE format('GRANT %s ON DATABASE %I TO PUBLIC', g.privilege_type, '$DB');
-        ELSE
-          EXECUTE format('GRANT %s ON DATABASE %I TO %I', g.privilege_type, '$DB',
-                          (SELECT rolname FROM pg_roles WHERE oid = g.grantee));
-        END IF;
-      END LOOP;
-    END \$\$;"
+  copia_acl "$TEMPLATE_DB"
   say "copia fatta in $(( $(date +%s) - t_copy0 ))s"
+elif [ "$MODE" = "from-prod" ]; then
+  # Copia FRESCA della produzione di questa macchina. Non `createdb --template`: pretende zero
+  # connessioni sul modello, e la produzione ne ha sempre. pg_dump prende una fotografia
+  # coerente senza fermare niente; pg_restore la ricostruisce come postgres, quindi con gli
+  # stessi proprietari e gli stessi permessi (i ruoli stanno nel cluster, che e' lo stesso).
+  PROD_DB="${CI_REHEARSAL_PROD_DB:-${POSTGRES_DB:?POSTGRES_DB assente dal .env}}"
+  case "$PROD_DB" in heuresys_rehearsal_*) die "la produzione non puo' chiamarsi come una prova: '$PROD_DB'" ;; esac
+  sudo -u postgres psql -p "$PGPORT_LOCAL" -tAc \
+    "SELECT 1 FROM pg_database WHERE datname='$PROD_DB'" | grep -q 1 \
+    || die "$PROD_DB non esiste su questa macchina: --from-prod gira dove sta la produzione (la VM)."
+  DUMP_DIR="${XDG_RUNTIME_DIR:-}"
+  if [ -z "$DUMP_DIR" ] || [ ! -d "$DUMP_DIR" ] || [ ! -w "$DUMP_DIR" ]; then DUMP_DIR="$HOME/.cache/heuresys-rehearsal"; fi
+  # La fotografia pesa ~150 MB: se la cartella e' in memoria (XDG_RUNTIME_DIR) si scende su disco.
+  case "$DUMP_DIR" in /run/*) DUMP_DIR="$HOME/.cache/heuresys-rehearsal" ;; esac
+  mkdir -p "$DUMP_DIR"; chmod 700 "$DUMP_DIR"
+  DUMP_TMP="$(umask 077; mktemp "$DUMP_DIR/produzione.XXXXXX.dump")"
+  log "fotografia di $PROD_DB (pg_dump -Fc, la produzione non si ferma e non si tocca)"
+  t_copy0=$(date +%s)
+  sudo -u postgres pg_dump -p "$PGPORT_LOCAL" -Fc "$PROD_DB" > "$DUMP_TMP" || die "pg_dump di $PROD_DB fallito"
+  say "fotografia fatta in $(( $(date +%s) - t_copy0 ))s ($(du -h "$DUMP_TMP" | cut -f1))"
+  log "ricostruzione in $DB"
+  t_copy0=$(date +%s)
+  sudo -u postgres createdb -p "$PGPORT_LOCAL" -O "$ROLE" "$DB"
+  sudo -u postgres pg_restore -p "$PGPORT_LOCAL" --exit-on-error -d "$DB" < "$DUMP_TMP" \
+    || die "pg_restore in $DB fallito: la copia non e' fedele, la prova non si fa"
+  rm -f "$DUMP_TMP"
+  copia_acl "$PROD_DB"
+  say "copia della produzione pronta in $(( $(date +%s) - t_copy0 ))s"
 else
   log "database vergine: $DB (ruolo $ROLE, porta $PGPORT_LOCAL)"
   sudo -u postgres createdb -p "$PGPORT_LOCAL" -O "$ROLE" "$DB"
@@ -210,11 +259,32 @@ if [ -n "$MIG_REF" ]; then
   # La catena COM'ERA a un certo commit, estratta senza toccare l'albero di lavoro
   # (niente `git checkout`: e' un divieto, e sarebbe anche un modo per perdere lavoro).
   MIG_TMP="$(mktemp -d)"
-  git -C "$ROOT" archive "$MIG_REF" db/migrations db/scripts | tar -x -C "$MIG_TMP"
+  # migrate.sh include deploy/postgres/env-proprietario.sh (dal 21/11): senza quel file la catena
+  # estratta cadeva al primo `.`. Si prende anche lui, dove il commit ce l'ha.
+  if git -C "$ROOT" cat-file -e "$MIG_REF:deploy/postgres/env-proprietario.sh" 2>/dev/null; then
+    git -C "$ROOT" archive "$MIG_REF" db/migrations db/scripts deploy/postgres/env-proprietario.sh | tar -x -C "$MIG_TMP"
+  else
+    git -C "$ROOT" archive "$MIG_REF" db/migrations db/scripts | tar -x -C "$MIG_TMP"
+  fi
   MIGRATE_SH="$MIG_TMP/db/scripts/migrate.sh"
   say "catena presa da $MIG_REF: $(ls "$MIG_TMP"/db/migrations/*.sql | wc -l) file"
 else
   say "catena dall'albero di lavoro: $(ls "$ROOT"/db/migrations/*.sql | wc -l) file"
+fi
+
+DBH="$ROOT/docs/kb/tools/db_health.py"
+PY="$(command -v python3 || command -v python || true)"
+SENT_DIR=""
+if [ "$MODE" = "from-prod" ]; then
+  # La produzione puo' avere gia' una sentinella accesa (un allarme noto, non nato da questo
+  # rilascio): la si misura sulla copia PRIMA della catena, e dopo conta solo cio' che la
+  # catena accende o peggiora.
+  [ -n "$PY" ] && [ -f "$DBH" ] || die "db_health.py o python non disponibili: --from-prod non misura le sentinelle"
+  SENT_DIR="$(cd "$ENV_DIR" && umask 077 && mktemp -d "$ENV_DIR/sentinelle.XXXXXX")"
+  log "sentinelle della produzione prima della catena (punto di partenza)"
+  PGHOST=127.0.0.1 PGPORT="$PGPORT_LOCAL" PGUSER="$ROLE" PGDATABASE="$DB" \
+  PGPASSWORD="$POSTGRES_PASSWORD" "$PY" "$DBH" --sentinelle --compatto --json "$SENT_DIR/prima.json" || true
+  [ -s "$SENT_DIR/prima.json" ] || die "sentinelle della copia non misurabili prima della catena"
 fi
 
 log "applico la catena (modo: $MODE)"
@@ -255,6 +325,12 @@ if [ "$chain_rc" != 0 ]; then
   if [ "$MODE" = "like-ci" ]; then
     log "ESITO: ROSSO — la catena non passa sul database della CI"
     say "e' la stessa rottura che in CI si scoprirebbe ~25 minuti dopo il push. Correggila e rilancia."
+  elif [ "$MODE" = "from-prod" ]; then
+    log "ESITO: ROSSO — la catena non passa sulla copia della produzione di adesso"
+    say "e' la rottura che il deploy incontrerebbe a meta', dopo aver gia' riapplicato i file prima"
+    say "di quello che cade (28/11/2026: la 000287 contava 174 persone invece di 158). Di solito la"
+    say "causa e' un cambio di popolazione o di dati che una guardia della catena non conosce:"
+    say "si emenda la guardia (il file che la crea, ADR-0035), poi si rilascia."
   else
     log "ESITO: ROSSO — la catena non si applica su un database VUOTO (modo severo)"
     say "puo' voler dire due cose diverse: una post-condizione pretende dati che nessuna"
@@ -272,9 +348,34 @@ fi
 # di «sentinella» che divergono al primo cambiamento. Si invoca lo strumento e basta.
 log "sentinelle (docs/kb/tools/db_health.py sul database di prova)"
 sent_rc=0
-DBH="$ROOT/docs/kb/tools/db_health.py"
-PY="$(command -v python3 || command -v python || true)"
-if [ -z "$PY" ] || [ ! -f "$DBH" ]; then
+if [ "$MODE" = "from-prod" ]; then
+  PGHOST=127.0.0.1 PGPORT="$PGPORT_LOCAL" PGUSER="$ROLE" PGDATABASE="$DB" \
+  PGPASSWORD="$POSTGRES_PASSWORD" "$PY" "$DBH" --sentinelle --compatto --json "$SENT_DIR/dopo.json" || true
+  if [ ! -s "$SENT_DIR/dopo.json" ]; then
+    sent_rc=2
+  else
+    # Rosso solo cio' che la catena accende o peggiora; un allarme gia' acceso in produzione
+    # con lo stesso numero di righe resta un allarme noto, e lo si stampa.
+    "$PY" - "$SENT_DIR/prima.json" "$SENT_DIR/dopo.json" <<'PYEOF' || sent_rc=1
+import json, sys
+prima = {x["vista"]: x for x in json.load(open(sys.argv[1]))["sentinelle"]}
+dopo = json.load(open(sys.argv[2]))["sentinelle"]
+peggio = []
+for x in dopo:
+    if not x["allarme"]:
+        continue
+    p = prima.get(x["vista"])
+    if p and p["allarme"] and x["righe"] <= p["righe"]:
+        print(f"  [noto] {x['vista']}: {x['righe']} righe, gia' acceso in produzione ({p['righe']})")
+    else:
+        peggio.append(f"{x['vista']}: {p['righe'] if p else 'assente'} -> {x['righe']}")
+for r in peggio:
+    print(f"  [!!] la catena accende o peggiora {r}")
+sys.exit(1 if peggio else 0)
+PYEOF
+  fi
+  rm -rf "$SENT_DIR"
+elif [ -z "$PY" ] || [ ! -f "$DBH" ]; then
   say "db_health.py o python non disponibili qui — sentinelle NON misurate (non e' un verde)"
   sent_rc=2
 else
@@ -289,5 +390,6 @@ case "$sent_rc" in
 esac
 case "$MODE" in
   like-ci)   log "ESITO: VERDE — catena intera + sentinelle a zero sul database della CI ($((t1 - t0))s di catena)" ;;
+  from-prod) log "ESITO: VERDE — catena intera, due passate, sulla copia della produzione di adesso; nessuna sentinella nuova o peggiorata ($((t1 - t0))s di catena)" ;;
   from-zero) log "ESITO: VERDE — catena intera + sentinelle a zero su un database VUOTO ($((t1 - t0))s di catena)" ;;
 esac

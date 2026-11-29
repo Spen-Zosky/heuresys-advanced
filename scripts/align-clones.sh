@@ -132,6 +132,28 @@ linuxpc_cfg() { HOST=linux-pc;      REPO=/home/enzo/heuresys-advanced;   NVMUSE=
 reachable() { ssh -o BatchMode=yes -o ConnectTimeout=8 "$1" 'exit 0' 2>/dev/null; }
 
 SKIPPED=""
+DEPLOYATI=""
+# G5 PRIMA DEL DEPLOY SINCRONO (revisione di #628, rilievo 2). Il deploy per host qui sotto
+# applica la catena alla produzione SUBITO (vm-deploy-remote -> migrate-if-pending), quindi la
+# prova della catena non puo' stare nell'armamento in fondo: a quel punto il danno e' fatto.
+# Si prova sulla VM, dove sta la produzione, nella cartella del repo appena riallineata a
+# origin/main (lo stesso commit che sta per essere deployato), con scripts/lib/prova-catena.sh.
+# Il linux-pc usa l'esito della VM della stessa corsa; da solo (`align-clones.sh linuxpc
+# --deploy`) non deploya, perche' la prova si fa solo sulla VM.
+G5_ESITO=""
+g5_prima_del_deploy() {
+  local kind="$1" rc=0
+  case "$G5_ESITO" in ok) return 0 ;; fermo) return 1 ;; esac
+  if [ "$kind" != vm ]; then
+    warn "[$kind] G5: la catena si prova solo sulla VM — deploya insieme alla VM (align-clones.sh all --deploy)"
+    G5_ESITO=fermo; return 1
+  fi
+  log "[$kind] G5 — la catena di origin/main sulla copia della produzione, prima del deploy"
+  ssh -o BatchMode=yes "$HOST" "bash -c 'cd \"$REPO\" && . scripts/lib/prova-catena.sh && prova_catena HEAD .'" || rc=$?
+  if [ "$rc" = 0 ]; then G5_ESITO=ok; return 0; fi
+  G5_ESITO=fermo; return 1
+}
+
 align_one() {
   local kind="$1"; "${kind}_cfg"
 
@@ -177,8 +199,13 @@ align_one() {
   fi
 
   if { [ "$kind" = vm ] || [ "$kind" = linuxpc ]; } && [ "$DEPLOY" = 1 ]; then
-    log "[$kind] PROD deploy (detached + poll — survives a client-SSH timeout, D-49)"
-    REMOTE_REPO="$REPO" DEPLOY_ENV="$DEPLOY_ENV" KIND="$kind" bash "$SCRIPTS/vm-deploy-remote.sh" "$HOST"
+    if ! g5_prima_del_deploy "$kind"; then
+      warn "[$kind] deploy NON eseguito — G5: la catena non e' provata sulla copia della produzione (vedi sopra)"
+    else
+      log "[$kind] PROD deploy (detached + poll — survives a client-SSH timeout, D-49)"
+      REMOTE_REPO="$REPO" DEPLOY_ENV="$DEPLOY_ENV" KIND="$kind" bash "$SCRIPTS/vm-deploy-remote.sh" "$HOST"
+      DEPLOYATI="$DEPLOYATI $kind"
+    fi
   elif [ "$kind" = vm ] || [ "$kind" = linuxpc ]; then
     # Il messaggio riporta la RAGIONE misurata, non un elenco di cause possibili: «no code change /
     # --no-deploy» era vero come disgiunzione e inutile come informazione (S1046).
@@ -230,13 +257,27 @@ esac
 # Il deploy e' avvenuto: ADESSO si puo' dire «eseguito» senza mentire (vedi la nota
 # sopra). Ci si arriva solo passando dai deploy per host, che sotto `set -e` abortiscono
 # la corsa se falliscono.
-[ "$DEPLOY" = 1 ] && { [ -f "$SCRIPTS/close-log.sh" ] && bash "$SCRIPTS/close-log.sh" step deploy \
-  eseguito "$DEPLOY_WHY" >/dev/null 2>&1 || true; }
+[ "$DEPLOY" = 1 ] && [ -n "$DEPLOYATI" ] && { [ -f "$SCRIPTS/close-log.sh" ] && bash "$SCRIPTS/close-log.sh" step deploy \
+  eseguito "$DEPLOY_WHY (G5 verde)" >/dev/null 2>&1 || true; }
+[ "$DEPLOY" = 1 ] && [ "$G5_ESITO" = fermo ] && { [ -f "$SCRIPTS/close-log.sh" ] && bash "$SCRIPTS/close-log.sh" step deploy \
+  fallito "G5: catena non provata sulla copia della produzione, deploy non eseguito" >/dev/null 2>&1 || true; }
 
+# L'armamento si fa SULLA VM (revisione di #628, rilievo 2): fuori dalla VM la G5 dentro
+# arma-deploy.sh non si puo' fare e rifiuterebbe, lasciando refs/heads/prod indietro rispetto a
+# cio' che gira (il difetto del 18/08). La cartella della VM e' su origin/main, cioe' sul commit
+# appena deployato, e li' la G5 trova la catena gia' applicata: niente in attesa, nessuna prova.
 if [ "$DEPLOY" = 1 ] && [ -f "$SCRIPTS/arma-deploy.sh" ]; then
-  log "arma — refs/heads/${DEPLOY_ARM_REF:-prod} sullo sha appena portato in produzione"
-  bash "$SCRIPTS/arma-deploy.sh" --why "align-clones ha deployato: $DEPLOY_WHY" || \
-    warn "armamento non riuscito — vedi il messaggio di arma-deploy.sh qui sopra"
+  case " $DEPLOYATI " in
+    *" vm "*)
+      vm_cfg
+      log "arma — refs/heads/${DEPLOY_ARM_REF:-prod} sullo sha appena portato in produzione (sulla VM)"
+      ssh -o BatchMode=yes "$HOST" "cd '$REPO' && DEPLOY_ARM_REF=$(printf %q "${DEPLOY_ARM_REF:-prod}") bash scripts/arma-deploy.sh --why $(printf %q "align-clones ha deployato: $DEPLOY_WHY")" || \
+        warn "armamento non riuscito sulla VM — vedi il messaggio qui sopra" ;;
+    *) log "arma — non eseguito: la VM non e' stata deployata in questa corsa" ;;
+  esac
+fi
+if [ "$G5_ESITO" = fermo ]; then
+  warn "G5: deploy non eseguito, la catena di origin/main non e' provata sulla copia della produzione"; exit 1
 fi
 
 log "alignment complete (deploy=$DEPLOY delta=$DELTA${SKIPPED:+ skipped:$SKIPPED})"

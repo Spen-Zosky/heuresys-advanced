@@ -7,6 +7,7 @@
  */
 import type { ScenarioDetail, Scenario, ScenarioVersion, ScenarioSource } from "@heuresys/shared";
 import { pool } from "../../db/client.js";
+import { gruppiPubblicabili } from "../../lib/equita/pubblica.js";
 
 const iso = (d: Date | string | null): string | null => (d === null ? null : new Date(d).toISOString());
 const num = (x: string | number | null): number | null => (x === null ? null : Number(x));
@@ -161,7 +162,7 @@ export async function dettaglioScenario(tenantId: string, scenarioId: string): P
         computedBy: x.computed_by, computedAt: iso(x.computed_at)!, sources: fontiDi("result_id", x.id),
       })),
       equityChecks: equita.rows.filter((e) => e.option_id === o.id).map((e) => ({
-        id: e.id, trait: e.trait, groups: e.groups, ratio: num(e.ratio), threshold: Number(e.threshold),
+        id: e.id, trait: e.trait, groups: gruppiPubblicabili(e.groups), ratio: num(e.ratio), threshold: Number(e.threshold),
         outcome: e.outcome, method: e.method, computedAt: iso(e.computed_at)!,
       })),
     })),

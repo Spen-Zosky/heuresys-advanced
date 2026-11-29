@@ -33,11 +33,20 @@ async function get(s: S, url: string) {
   return suite.app.inject({ method: "GET", url, headers: { cookie: ch(s.cookies) } });
 }
 
-/** Rilegge il valore citato dall'endpoint che la citazione stessa dichiara. */
-async function reread(c: AdvisorCitation): Promise<number | string | null> {
-  const r = await get(director, c.endpoint);
-  if (r.statusCode !== 200) return null;
-  const body = r.json() as Record<string, unknown>;
+/**
+ * Rilegge il valore citato dall'endpoint che la citazione stessa dichiara.
+ * Molte citazioni dichiarano lo stesso endpoint: `letti` tiene la risposta di ciascun
+ * endpoint distinto per la durata di UN confronto, così ogni fonte si rilegge una volta
+ * sola invece di una per citazione (prima ~N GET seriali sui runner lenti = timeout a 20 s).
+ * Il confronto resta lo stesso: valore dichiarato contro valore letto dall'endpoint citato.
+ */
+async function reread(c: AdvisorCitation, letti: Map<string, Record<string, unknown> | null>): Promise<number | string | null> {
+  if (!letti.has(c.endpoint)) {
+    const r = await get(director, c.endpoint);
+    letti.set(c.endpoint, r.statusCode === 200 ? (r.json() as Record<string, unknown>) : null);
+  }
+  const body = letti.get(c.endpoint) ?? null;
+  if (body === null) return null;
   if (c.source === "VRIO") {
     const items = body["items"] as Array<Record<string, unknown>>;
     const item = items.find((i) => i["skillGroupId"] === c.subjectId);
@@ -101,9 +110,10 @@ describe("/v1/advisor — raccomandazioni prescrittive con citazioni (#58 F4)", 
   // LA guardia: ogni valore citato deve corrispondere a quello che l'endpoint citato risponde.
   it("ogni citazione è verificabile: valore dichiarato = valore riletto dalla fonte", async () => {
     let checked = 0;
+    const letti = new Map<string, Record<string, unknown> | null>();
     for (const s of first.items) {
       for (const c of s.citations) {
-        const actual = await reread(c);
+        const actual = await reread(c, letti);
         expect(actual, `citazione irrisolvibile: ${c.source} ${c.subjectId} ${c.field}`).not.toBeNull();
         if (typeof c.value === "number" && typeof actual === "number") {
           expect(Math.abs(actual - c.value), `${c.source}.${c.field} su ${c.subjectLabel}`).toBeLessThanOrEqual(0.011);

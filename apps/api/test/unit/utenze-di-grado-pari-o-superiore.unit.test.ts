@@ -4,7 +4,7 @@
  * chi porta un ruolo pari o superiore (un altro mandato forte, un ruolo del piano di piattaforma):
  * il servizio non guardava i ruoli del bersaglio, e la disattivazione aggirava l'atto di mandato
  * (ADR-0050 D4). La regola sta sui ruoli: nessuno modifica, disattiva o cancella l'utenza di chi ha
- * un grado pari o superiore al proprio; PLATFORM_ADMIN resta sopra tutti; la propria utenza resta
+ * un grado pari o superiore al proprio; PLATFORM_ADMIN resta sopra tutti tranne che su un altro PLATFORM_ADMIN (vedi sessioni-e-piattaforma-grado); la propria utenza resta
  * modificabile nei campi ordinari. Il repository è simulato: la prova guarda la sola decisione.
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";

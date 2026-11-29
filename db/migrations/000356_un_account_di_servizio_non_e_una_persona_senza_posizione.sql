@@ -156,17 +156,30 @@ BEGIN
   SELECT count(*) INTO n_service FROM sys.sys_users
    WHERE user_type = 'SERVICE' AND user_status = 'ACTIVE';
 
-  -- 1. gli account di servizio non contano piu'
-  IF n_senza_posizione <> 0 THEN
-    RAISE EXCEPTION
-      'Restano % persone attive senza posizione dopo l esclusione dei SERVICE: NON sono account di servizio, sono persone vere e vanno guardate',
-      n_senza_posizione;
-  END IF;
-
+  -- La catena rigira a ogni deploy: le persone senza posizione di OGGI sono un dato vivo
+  -- (una cessazione approvata ne lascia una), che db_health.py sorveglia; qui non si pretende
+  -- che siano zero, altrimenti la prima cessazione fermerebbe il deploy dopo (2026-11-29).
+  -- Si prova invece il criterio, su sonde annullate, rispetto al valore di partenza.
+  --
+  -- 1. un account di servizio senza posizione NON conta
   -- 2. ...MA la regola deve ancora saper vedere una persona vera senza posizione,
-  --    o l avrei spenta invece che corretta. Si prova su una persona finta, dentro
-  --    un savepoint che la annulla: una prova che non puo' fallire non e' una prova.
+  --    o l avrei spenta invece che corretta. Si prova su sonde finte, dentro
+  --    un savepoint che le annulla: una prova che non puo' fallire non e' una prova.
   BEGIN
+    INSERT INTO sys.sys_users (user_tenant_id, user_email, user_display_name, user_type, user_status)
+    SELECT tenant_id, 'sonda-000356-servizio@invalid', 'Sonda Servizio', 'SERVICE', 'ACTIVE'
+      FROM sys.sys_tenancies LIMIT 1;
+
+    SELECT violazioni INTO n_persone_vere
+      FROM sys.fn_organization_integrity_violations()
+     WHERE regola = 'persone attive senza posizione';
+
+    IF n_persone_vere <> n_senza_posizione THEN
+      RAISE EXCEPTION
+        'La regola conta un account SERVICE come persona senza posizione (% invece di %)',
+        n_persone_vere, n_senza_posizione;
+    END IF;
+
     INSERT INTO sys.sys_users (user_tenant_id, user_email, user_display_name, user_type, user_status)
     SELECT tenant_id, 'sonda-000356@invalid', 'Sonda Regola', 'STANDARD', 'ACTIVE'
       FROM sys.sys_tenancies LIMIT 1;
@@ -175,20 +188,20 @@ BEGIN
       FROM sys.fn_organization_integrity_violations()
      WHERE regola = 'persone attive senza posizione';
 
-    IF n_persone_vere <> 1 THEN
+    IF n_persone_vere <> n_senza_posizione + 1 THEN
       RAISE EXCEPTION
-        'La regola NON vede una persona STANDARD senza posizione (ne conta %): sarebbe spenta, non corretta',
-        n_persone_vere;
+        'La regola NON vede una persona STANDARD senza posizione (ne conta % su % attese): sarebbe spenta, non corretta',
+        n_persone_vere, n_senza_posizione + 1;
     END IF;
 
-    RAISE EXCEPTION 'sonda-ok';   -- annulla la sonda risalendo al blocco esterno
+    RAISE EXCEPTION 'sonda-ok';   -- annulla le sonde risalendo al blocco esterno
   EXCEPTION WHEN OTHERS THEN
     IF SQLERRM <> 'sonda-ok' THEN RAISE; END IF;
   END;
 
   RAISE NOTICE
-    'OK — % account SERVICE esclusi, 0 persone vere senza posizione, e la regola sa ancora vedere una persona senza posizione (provato).',
-    n_service;
+    'OK — % account SERVICE esclusi, % persone vere senza posizione oggi (sorvegliate da db_health), e la regola esclude i SERVICE e vede una persona senza posizione (provato).',
+    n_service, n_senza_posizione;
 END $$;
 
 COMMIT;

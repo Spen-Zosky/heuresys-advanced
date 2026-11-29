@@ -76,7 +76,7 @@ BEGIN
   END IF;
   IF NOT EXISTS (SELECT 1 FROM sys.sys_organization_units
                  WHERE organization_unit_tenant_id = v_tenant
-                   AND organization_unit_code IN ('RTL','DIV-CFO','DIV-MKT','DIR-COMPL','DIV-HR')
+                   AND organization_unit_code IN ('RTL','DIV-CFO','DIV-MKT','DIR-COMPL','DIV-HR','DIV-HRO')
                  GROUP BY organization_unit_tenant_id HAVING count(*) = 5) THEN
     RAISE EXCEPTION 'Expected anchor OUs (RTL,DIV-CFO,DIV-MKT,DIR-COMPL,DIV-HR) missing for RTL';
   END IF;
@@ -316,7 +316,7 @@ SET position_organization_unit_id = hr.organization_unit_id,
     position_owner_user_id        = COALESCE(p.position_owner_user_id, hr.organization_unit_manager_user_id)
 FROM sys.sys_organization_units hr
 WHERE hr.organization_unit_tenant_id = :'rtl'::uuid
-  AND hr.organization_unit_code = 'DIV-HR'
+  AND hr.organization_unit_code IN ('DIV-HR', 'DIV-HRO')
   AND p.position_tenant_id = :'rtl'::uuid
   AND p.position_code = 'POS-c550cecf';
 

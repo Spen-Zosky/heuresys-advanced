@@ -51,6 +51,13 @@ let posRtl: string, posHeu: string, posXtenant: string; // RTL (visible) + Heure
 const POS_CODES = ["IT_MATCH_POS_RTL", "IT_MATCH_POS_HEU", "IT_MATCH_POS_XT"];
 const JR_CODES = ["IT_MATCH_JR_NEAR", "IT_MATCH_JR_XT"];
 
+// La preparazione inserisce vettori in tabelle con indice HNSW su un database appena copiato dal modello.
+// Misurato sulla mule il 2026-11-29 (corsa 46283798298): i due INSERT hanno richiesto 29,2 s e 8,0 s
+// con le pagine da rileggere dal disco e un checkpoint in corso, oltre il limite di 30 s dell'hook
+// («Hook timed out in 30000ms»); sul linux-pc la stessa preparazione dura 8-10 s. Limite dichiarato
+// solo qui, 120 s. Lettura non dimostrata: va cronometrata su una copia fresca della mule.
+const TIMEOUT_PREPARAZIONE_VETTORI = 120_000;
+
 beforeAll(async () => {
   suite = await buildTestApp();
   admin = await login(suite, "platform-test-admin@collaudo.invalid");
@@ -153,7 +160,7 @@ beforeAll(async () => {
   posRtl = await mkPos(POS_CODES[0]!, rtlTenant, jrNear);
   posHeu = await mkPos(POS_CODES[1]!, heuTenant, jrNear);
   posXtenant = await mkPos(POS_CODES[2]!, heuTenant, jrXtenant); // jrXtenant referenced ONLY cross-tenant → I5-hidden from RTL
-});
+}, TIMEOUT_PREPARAZIONE_VETTORI);
 
 afterAll(async () => {
   await pool.query(`DELETE FROM sys.sys_esco_occupation_embeddings WHERE esco_uri IN ($1,$2)`, [URI_FIN, URI_COOK]);

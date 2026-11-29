@@ -195,7 +195,7 @@ BEGIN
   IF to_regclass('staging.rtl_allinea_org_undo') IS NOT NULL THEN
     INSERT INTO staging.rtl_allinea_org_undo (tabella, chiave, riga)
     SELECT 'sys_positions', p.position_id, to_jsonb(p)
-      FROM sys.sys_positions p WHERE p.position_id IN (SELECT id FROM po WHERE c IN ('POS-CMD-UFF-PERS', 'POS-UFF-ORG-SPFO-1'))
+      FROM sys.sys_positions p WHERE p.position_id IN (SELECT id FROM po WHERE c IN ('POS-UFF-ORG-SPFO-1'))
     ON CONFLICT (tabella, chiave) DO NOTHING;
   END IF;
 END $$;

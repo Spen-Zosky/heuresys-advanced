@@ -2132,7 +2132,12 @@ BEGIN
   WHERE u.user_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
     AND u.user_status = 'ACTIVE'
     AND EXISTS (SELECT 1 FROM sys.sys_positions p
-                 WHERE p.position_reports_to_position_id = a.user_position_assignment_position_id)
+                 WHERE p.position_reports_to_position_id = a.user_position_assignment_position_id
+                   -- un preposto ha persone da sorvegliare: un posto vacante non ne dà (2026-11-29)
+                   AND EXISTS (SELECT 1 FROM sys.sys_user_position_assignments s
+                                WHERE s.user_position_assignment_position_id = p.position_id
+                                  AND s.user_position_assignment_kind = 'PRIMARY'
+                                  AND s.user_position_assignment_status = 'ACTIVE'))
     AND NOT EXISTS (
       SELECT 1 FROM sys.sys_user_certifications c
        WHERE c.user_certification_user_id = u.user_id

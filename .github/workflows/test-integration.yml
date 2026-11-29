@@ -75,7 +75,11 @@ jobs:
     # checkout reaches the runner. Plus: skip Dependabot defer-major PRs (runner
     # churn — DEBT_REGISTER D-09). Push events have no PR context → run.
     if: ${{ !cancelled() && needs.tree.outputs.skip != 'true' && ((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && !contains(github.event.pull_request.labels.*.name, 'defer-major')) }}
-    runs-on: [self-hosted, off-prod]
+    # 2026-11-29: l'etichetta `ci-meta` sta solo su linux-pc-runner e mod-hpz420workstation-runner.
+    # Esclude la mule (7 GB di RAM, disco meccanico): la preparazione di semantic-matching e la ricerca
+    # a testo libero vi superano i limiti dei test (beforeAll 29,2 s + 8,0 s, corsa 46283798298). La mule
+    # resta per gli altri lavori `off-prod` (Playwright). Per riammetterla: aggiungerle l'etichetta.
+    runs-on: [self-hosted, off-prod, ci-meta]
     # 35min (raised from 25, S1115): the suite has grown from 153 to 292 files since
     # S1023's 13-14min measurement — 5 PASSING runs on 2026-09-26 measured 21-23min
     # job time (checkout→vitest), living 2-4min under the old 25min ceiling. One more

@@ -105,7 +105,7 @@
     "delegated_other": "{{count}} steps decided by delegation"
   },
   "engagement": {
-    "title": "Climate and surveys",
+    "title": "Engagement & surveys",
     "description": "Survey results and quick check-in trend.",
     "count": "{{count}} surveys",
     "count_one": "{{count}} survey",
@@ -820,7 +820,7 @@
     }
   },
   "roles": {
-    "title": "Roles and permissions",
+    "title": "Roles & permissions",
     "description": "What each access role can do, permission by permission. Read only.",
     "count": "{{roles}} roles · {{perms}} permissions · {{total}} grants",
     "accessDeniedTitle": "Access denied",
@@ -1475,15 +1475,15 @@
     }
   },
   "insights": {
-    "title": "Flight risk",
+    "title": "Attrition risk",
     "description": "A score from 0 to 100 for each person: the higher it is, the more likely they are to leave. It is computed with a transparent rule that can be read item by item.",
-    "descriptionScoped": "Scope {{kind}} · flight-risk score per person, explained item by item.",
+    "descriptionScoped": "Scope {{kind}} · attrition-risk score per person, explained item by item.",
     "count": "{{count}} people scored",
     "count_one": "{{count}} person scored",
-    "errorMessage": "Unable to load the flight risk.",
+    "errorMessage": "Unable to load the attrition risk.",
     "emptyTitle": "No scores",
     "emptyDescription": "No score computed yet. Run a recompute.",
-    "caption": "Flight risk (highest first)",
+    "caption": "Attrition risk (highest first)",
     "colSubject": "Person",
     "colScore": "Score",
     "colBand": "Band",
@@ -1579,7 +1579,7 @@
     "evidenceOpen": "View evidence"
   },
   "mfaPolicy": {
-    "title": "Mandatory MFA policy",
+    "title": "Multi-factor authentication",
     "description": "Mandatory two-step verification per tenant: in-scope users without an active factor must set one up at their next sign-in.",
     "count": "{{enabled}} active of {{total}} tenants",
     "cardTitle": "Per-tenant policies",
@@ -1652,7 +1652,7 @@
     "panelTitle": "Agent conversation"
   },
   "provenance": {
-    "title": "Provenance ledger",
+    "title": "Provenance register",
     "description": "Ingestion lineage of every imported record — source, mapping confidence, AI-assist and human-approval marks (AI-Act / GDPR art.22 audit).",
     "byTable": "By target table",
     "records": "Records",
@@ -1783,7 +1783,7 @@
     }
   },
   "timeOff": {
-    "title": "Time-off & leave",
+    "title": "Time off & leave",
     "description": "Leave requests, tenant accrual policy and the per-balance transaction ledger. Read-only consultation.",
     "requests": "Leave requests",
     "accrualRules": "Accrual rules",
@@ -2046,7 +2046,7 @@
     "consentNote": "Consent recorded on {{date}} (version {{version}})."
   },
   "generatedOrigins": {
-    "title": "Generated records registry",
+    "title": "Generated rows register",
     "description": "Which rows of this company were created by a build, and from which version of which dossier. Not \"how many\": which ones.",
     "byTable": "By table",
     "records": "The rows",

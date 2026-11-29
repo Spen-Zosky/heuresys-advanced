@@ -66,6 +66,16 @@ describe("calcolatore nel tempo", () => {
     expect(a(e, 12).uscite.mediana).toBe(1);
   });
 
+  it("equità: candidati pronti e quota delle estrazioni in cui ciascuno è spostato", () => {
+    const conInPiu = base({ successori: [...base().successori, suc("P3", "Z", "NOT_READY")] });
+    const interna = calcolaNelTempo(conInPiu, "INTERNA");
+    expect(interna.candidati).toEqual(["S1", "S2"]); // Z non è pronta
+    expect(interna.quotaSpostata.get("S1")).toBe(1);
+    expect(interna.quotaSpostata.get("S2")).toBe(1);
+    const nessuna = calcolaNelTempo(conInPiu, "NESSUNA");
+    expect(nessuna.quotaSpostata.get("S1")).toBe(0);
+  });
+
   it("copertura esterna: senza successori P1 si copre da fuori dopo la selezione di tre mesi", () => {
     const e = calcolaNelTempo(base({ successori: [], giorniSelezione: [3 * GIORNI_PER_MESE] }), "INTERNA_ED_ESTERNA");
     expect(a(e, 3).posizioniScoperte.mediana).toBe(1);

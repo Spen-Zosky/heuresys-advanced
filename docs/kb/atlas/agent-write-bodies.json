@@ -7909,6 +7909,49 @@
      "additionalProperties": false
     }
    },
+   "post_sotto_vincoli": {
+    "schema": "ScenarioConstrainedCreateSchema",
+    "body": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "type": "object",
+     "properties": {
+      "positionIds": {
+       "minItems": 1,
+       "maxItems": 50,
+       "type": "array",
+       "items": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+       }
+      },
+      "constraints": {
+       "type": "object",
+       "properties": {
+        "maxMoves": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 50
+        },
+        "maxReadinessMonths": {
+         "type": "number",
+         "enum": [
+          0,
+          6,
+          12,
+          24
+         ]
+        },
+        "protectCritical": {
+         "type": "boolean"
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "additionalProperties": false
+    }
+   },
    "post_uscite": {
     "schema": "ScenarioExitsCreateSchema",
     "body": {

@@ -27,7 +27,7 @@ import type { PoolClient } from "pg";
 import { withTransaction } from "../../db/client.js";
 import { ForbiddenError, NotFoundError, UnprocessableEntityError } from "../../errors/index.js";
 import type { ActorContext } from "../../lib/actor.js";
-import type { ScenarioDetail, ScenarioExitsCreate, ScenarioList, ScenarioOverTimeCreate } from "@heuresys/shared";
+import type { ScenarioDetail, ScenarioExitsCreate, ScenarioConstrainedCreate, ScenarioList, ScenarioOverTimeCreate } from "@heuresys/shared";
 import { dettaglioScenario, elencoScenari } from "./lettura.js";
 import {
   CALCOLATORE_SUCCESSIONE,
@@ -36,6 +36,7 @@ import {
   type EsitoSuccessione,
 } from "./calcolatori/successione.js";
 import { calcolaScenarioNelTempo } from "./nel-tempo.js";
+import { calcolaScenarioSottoVincoli } from "./sotto-vincoli.js";
 import * as repo from "./repository.js";
 import type { Fonte, TitolareOmbraCompleto } from "./repository.js";
 import type { Successore, PosizioneOmbra } from "./calcolatori/successione.js";
@@ -54,10 +55,11 @@ const TRATTO_SCENARIO: Readonly<Record<EquitaTratto, "GENERE" | "ETA" | "NAZIONA
 };
 
 /** La riga da salvare per un tratto: i gruppi come JSON, con il tratto vero quando la colonna lo riduce ad ALTRO. */
-export function rigaEquita(t: EquitaControlloTratto): { trait: string; groups: string; ratio: number | null; outcome: string } {
+export function rigaEquita(t: EquitaControlloTratto, persone: number): { trait: string; groups: string; ratio: number | null; outcome: string } {
   return {
     trait: TRATTO_SCENARIO[t.tratto],
-    groups: JSON.stringify({ tratto: t.tratto, gruppi: t.gruppi }),
+    // I gruppi portano solo nome e quota: le persone escono una volta, sul totale della proposta.
+    groups: JSON.stringify({ tratto: t.tratto, persone, gruppi: t.gruppi }),
     ratio: t.rapporto,
     outcome: t.esito,
   };
@@ -209,7 +211,7 @@ async function calcolaDentro(c: PoolClient, r: RichiestaUscite, uscite: string[]
       const d = await dichiaraEquita(c, candidatiConsiderati(esito, ombra.posizioni, successori, uscite), r.tenantId,
         (x) => scelti.has(x.userId), EQUITA_FAVOREVOLE_SUCCESSIONE, EQUITA_INGRESSI_SUCCESSIONE);
       for (const t of d.tratti) {
-        await repo.inserisciEquita(c, { optionId, tenantId: r.tenantId, ...rigaEquita(t), threshold: d.soglia, method: d.metodo });
+        await repo.inserisciEquita(c, { optionId, tenantId: r.tenantId, ...rigaEquita(t, d.persone), threshold: d.soglia, method: d.metodo });
       }
     }
     await scriviOmbraOpzione(c, { versionId, tenantId: r.tenantId, optionId, uscite, esito, titolari: ombra.titolari });
@@ -283,6 +285,28 @@ export const scenariService = {
       ...(body.horizonsMonths ? { orizzontiMesi: body.horizonsMonths } : {}),
       ...(body.draws ? { estrazioni: body.draws } : {}),
       ...(body.annualExitRate !== undefined ? { tassoAnnuoImposto: body.annualExitRate } : {}),
+    });
+    const d = await dettaglioScenario(tenantId, s.scenarioId);
+    return d!;
+  },
+
+  /** F3b-4: lo scenario sotto vincoli (S-T5), l'abbinamento ottimo con e senza i vincoli chiesti. */
+  async createConstrained(a: ActorContext, body: ScenarioConstrainedCreate): Promise<ScenarioDetail> {
+    const tenantId = tenantDi(a);
+    const k = body.constraints;
+    const s = await calcolaScenarioSottoVincoli({
+      tenantId,
+      actorUserId: a.userId,
+      ...(body.positionIds ? { positionIds: body.positionIds } : {}),
+      ...(k
+        ? {
+            vincoli: {
+              ...(k.maxMoves !== undefined ? { massimoSpostamenti: k.maxMoves } : {}),
+              ...(k.maxReadinessMonths !== undefined ? { mesiMassimi: k.maxReadinessMonths } : {}),
+              ...(k.protectCritical !== undefined ? { proteggiCritiche: k.protectCritical } : {}),
+            },
+          }
+        : {}),
     });
     const d = await dettaglioScenario(tenantId, s.scenarioId);
     return d!;

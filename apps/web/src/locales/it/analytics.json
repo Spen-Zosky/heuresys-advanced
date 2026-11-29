@@ -5,7 +5,7 @@
     "title": "Nessun dato"
   },
   "workforce": {
-    "title": "Analisi Forza Lavoro",
+    "title": "Analisi della forza lavoro",
     "description": "Quante persone ci sono in ogni unità organizzativa e per ogni titolo di posizione, nel tuo ambito.",
     "stats": {
       "totalLabel": "Organico totale",
@@ -22,7 +22,7 @@
     "emptyDesc": "Non ci sono dati sulla forza lavoro nel tuo ambito al momento."
   },
   "kpi": {
-    "title": "Analisi degli indicatori",
+    "title": "KPI",
     "description": "Quanto i risultati ottenuti si avvicinano agli obiettivi fissati, per gli indicatori (KPI) che hanno un risultato misurato, nel tuo ambito.",
     "stats": {
       "targetsLabel": "Obiettivi fissati",
@@ -37,7 +37,7 @@
     "measuredNote": "La media riguarda {{measured}} indicatori su {{total}}: sono i soli con un risultato misurato."
   },
   "attendance": {
-    "title": "Analisi presenze",
+    "title": "Presenze e straordinari",
     "description": "Ore lavorate (ordinarie e straordinarie) per mese e unità organizzativa nel tuo ambito.",
     "stats": {
       "totalLabel": "Ore totali",

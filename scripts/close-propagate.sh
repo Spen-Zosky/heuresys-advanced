@@ -296,8 +296,14 @@ if [ "$do_arm" = 1 ] && [ -z "$FAILED" ]; then
   # e l'altro no. Il diario lo scrive arma-deploy: registrarlo anche qui darebbe due righe
   # per un passo solo, che e' esattamente il difetto che #217 vuole togliere dal rendiconto.
   log "arma — origin/$ARM_REF -> $(git rev-parse --short HEAD) ($arm_why)"
-  if bash "$SCRIPTS/arma-deploy.sh" --ref "$ARM_REF" --why "$arm_why"; then
+  arm_rc=0; bash "$SCRIPTS/arma-deploy.sh" --ref "$ARM_REF" --why "$arm_why" || arm_rc=$?
+  if [ "$arm_rc" = 0 ]; then
     arm_outcome="eseguito"
+  elif [ "$arm_rc" = 3 ]; then
+    # G5: da questa macchina la catena non si prova (non e' la produzione). Non e' un guasto
+    # della chiusura: si arma dalla VM con scripts/rilascia.sh (revisione di #628, rilievo 4).
+    arm_outcome="ignoto"
+    warn "non armato da qui — la G5 si prova solo sulla VM: bash scripts/rilascia.sh $(git rev-parse --short HEAD)"
   else
     FAILED="$FAILED arma"; arm_outcome="fallito"
     warn "armamento rifiutato — vedi il messaggio di arma-deploy.sh qui sopra"

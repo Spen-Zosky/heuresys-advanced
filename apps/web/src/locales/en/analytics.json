@@ -5,7 +5,7 @@
     "title": "No data"
   },
   "workforce": {
-    "title": "Workforce Analytics",
+    "title": "Workforce analysis",
     "description": "How many people are in each organizational unit and under each position title, in your scope.",
     "stats": {
       "totalLabel": "Total workforce",
@@ -22,7 +22,7 @@
     "emptyDesc": "There is no workforce data within your scope at the moment."
   },
   "kpi": {
-    "title": "Indicator analysis",
+    "title": "KPIs",
     "description": "How close the results achieved are to the targets, for the indicators (KPIs) that have a measured result, in your scope.",
     "stats": {
       "targetsLabel": "Targets set",
@@ -37,7 +37,7 @@
     "measuredNote": "The average covers {{measured}} indicators out of {{total}}: the only ones with a measured result."
   },
   "attendance": {
-    "title": "Attendance Analytics",
+    "title": "Attendance & overtime",
     "description": "Worked hours (regular and overtime) by month and organizational unit within your scope.",
     "stats": {
       "totalLabel": "Total hours",
@@ -58,7 +58,7 @@
     "emptyDesc": "There is no attendance recorded within your scope at the moment."
   },
   "compensation": {
-    "title": "Compensation Analytics",
+    "title": "Compensation analysis",
     "description": "Distribution of pay bands (€) by organizational unit and position equity within your scope.",
     "stats": {
       "profilesLabel": "Compensation profiles",

@@ -164,6 +164,14 @@ afterAll(async () => {
   await suite.app.close();
 });
 
+// Timeout di 60 s (invece dei 20 s di default) solo sui due casi «skills/:id/similar».
+// Misura del 2026-11-29 (linux-pc, copie usa-e-getta, 14.032 vettori): la query costa 0,4-0,7 s a caldo
+// e 1,5-2,2 s a freddo, stesso piano anche dopo ANALYZE; i due casi in vitest durano 0,5-0,9 s.
+// La scansione esatta legge ~73 MB di vettori dal TOAST: sulla mule (7 GB di RAM) sotto contesa di
+// disco e CPU ha superato i 20 s (#614, #638). Ipotesi, non dimostrata: alla prossima caduta si
+// legge il registro delle istruzioni lente di quel runner. Nessun altro test ha questo timeout.
+const TIMEOUT_SCANSIONE_ESATTA = 60_000;
+
 describe("semantic-matching API", () => {
   // ── kNN content (throwaway entities; robust to a populated table) ──
   it("ranks the most-similar occupation first for a user's profile", async () => {
@@ -219,7 +227,7 @@ describe("semantic-matching API", () => {
     expect(ids).toContain(skillB);      // RTL-owned → visible (cosine 1.0 → present even among real skills)
     expect(ids).not.toContain(skillC);  // NULL-tenant non-global → hidden cross-tenant
     expect(ids).not.toContain(skillA);  // self excluded
-  });
+  }, TIMEOUT_SCANSIONE_ESATTA);
 
   it("GET /skills/:id/similar — PLATFORM_ADMIN sees across tenants (incl. the NULL-tenant skill)", async () => {
     const r = await suite.app.inject({ method: "GET", url: `/v1/matching/skills/${skillA}/similar?limit=20`, headers: { cookie: ch(admin.cookies) } });
@@ -227,7 +235,7 @@ describe("semantic-matching API", () => {
     const ids = (r.json() as { items: { skillId: string }[] }).items.map((x) => x.skillId);
     expect(ids).toContain(skillB);
     expect(ids).toContain(skillC);
-  });
+  }, TIMEOUT_SCANSIONE_ESATTA);
 
   // ── person → positions (AI ②·Fase 3, "option C"): role-match score via position_job_role_id ──
   it("ranks the near-role position first for a user's profile + carries the role score", async () => {

@@ -159,6 +159,7 @@ describe("I21 — HRMS_MANAGER data plenipotentiary (ADR-0027 §2.7)", () => {
          JOIN sys.sys_users u ON u.user_id = uar.user_auth_role_user_id AND u.user_tenant_id = $1
         WHERE uar.user_auth_role_revoked_at IS NULL AND uar.user_auth_role_user_id <> $2
         LIMIT 1`, [antonioTenant, antonioId]);
+    expect(ta.rows.length, "serve un secondo TENANT_ADMIN nel tenant di RTL").toBeGreaterThan(0);
     const id = ta.rows[0]!.id;
     const h = { cookie: ch(hrms.cookies), "x-csrf-token": hrms.csrfToken, "content-type": "application/json" };
     const patch = await suite.app.inject({ method: "PATCH", url: `/v1/users/${id}`, headers: h, payload: { status: "SUSPENDED" } });

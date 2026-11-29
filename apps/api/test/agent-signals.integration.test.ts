@@ -66,7 +66,9 @@ describe("segnalatori F4a: il giro", () => {
          FROM sys.sys_agent_signals s JOIN sys.sys_inbox_notifications n ON n.notification_id = s.agent_signal_notification_id
         WHERE s.agent_signal_status = 'APERTA'`,
     );
-    expect(avvisi.rows.length).toBe(uno.opened);
+    // la copia di produzione porta già le sue segnalazioni aperte: dopo il giro quelle ancora vere
+    // (kept) si sommano alle nuove (opened); la tabella non si presume vuota
+    expect(avvisi.rows.length).toBe(uno.kept + uno.opened);
     for (const a of avvisi.rows) {
       expect(a.type).toBe("SYSTEM");
       expect(messaggioDellAvviso(a.type, a.subject, a.body)?.code).toMatch(/^AGENT_SIGNAL_/);
@@ -75,7 +77,7 @@ describe("segnalatori F4a: il giro", () => {
     const due = await giro();
     expect(due.opened).toBe(0);
     expect(due.notified).toBe(0);
-    expect(due.kept).toBe(uno.opened);
+    expect(due.kept).toBe(uno.kept + uno.opened);
     expect(due.outOfScope).toBe(0);
   });
 

@@ -96,6 +96,21 @@ describe("mandato K, R-7 — SECURITY_ADMIN", () => {
     expect((r.json() as { error: { code: string } }).error.code).toBe("PLATFORM_GRANT_FORBIDDEN");
   });
 
+  // B1, revisione indipendente della #604 (2026-11-29): il flag di catalogo `auth_role_is_platform`
+  // copre il solo PLATFORM_ADMIN; i ruoli assegnati ai clienti dal piano di piattaforma restano suoi.
+  for (const ruolo of ["BLUEPRINT_MANAGER", "SALES", "PLATFORM_OPERATOR", "IMPLEMENTATION_CONSULTANT"]) {
+    it(`SECURITY_ADMIN NON concede ${ruolo} (piano di piattaforma) → 403`, async () => {
+      const r = await suite.app.inject({
+        method: "POST",
+        url: `/v1/users/${targetRtlId}/roles`,
+        headers: headers(securityAdmin),
+        payload: { roleCode: ruolo },
+      });
+      expect(r.statusCode).toBe(403);
+      expect((r.json() as { error: { code: string } }).error.code).toBe("PLATFORM_GRANT_FORBIDDEN");
+    });
+  }
+
   it("SECURITY_ADMIN NON esce dal proprio tenant → 404 (non 403: nasconde l'esistenza)", async () => {
     const r = await suite.app.inject({
       method: "POST",

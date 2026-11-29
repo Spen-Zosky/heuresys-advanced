@@ -35,7 +35,7 @@ import * as meRepo from "../me/repository.js";
 import {
   resolveOrgReadScope, canReadOrgTarget, HR_MANDATED_ROLES, haPerimetroTenantMascherato,
 } from "../../lib/scope/resolver.js";
-import { MANDATE_ROLES, haMandatoUtenze, puoConcedereRuoli } from "../../lib/scope/mandati.js";
+import { MANDATE_ROLES, haMandatoUtenze, puoConcedereRuoli, ruoloDelPianoDiPiattaforma } from "../../lib/scope/mandati.js";
 import { masksSensitiveClass, masksTopOfChainPay, maskFields } from "../../lib/scope/mask.js";
 import { chainLevelOf } from "../../lib/scope/org.js";
 import { serveConferma } from "../../lib/scope/conferma.js";
@@ -438,10 +438,11 @@ export const usersService = {
         grantTenantId = requestedTenantId ?? target.tenantId;
       }
     } else {
-      // TENANT_ADMIN path
-      if (role.isPlatform) {
+      // Ramo di tenant (TENANT_ADMIN, SECURITY_ADMIN, HRMS_MANAGER): niente ruoli del piano di
+      // piattaforma, né col flag di catalogo né per appartenenza al piano (B1, revisione della #604).
+      if (role.isPlatform || ruoloDelPianoDiPiattaforma(roleCode)) {
         throw new ForbiddenError(
-          "TENANT_ADMIN cannot grant platform-scoped roles",
+          "Only PLATFORM_ADMIN can grant platform-plane roles",
           "PLATFORM_GRANT_FORBIDDEN",
         );
       }
@@ -500,6 +501,13 @@ export const usersService = {
       }
       if (grant.tenantId !== actor.tenantId) {
         throw new NotFoundError("RoleGrant");
+      }
+      // Simmetrico a grantRole (B1): un ruolo del piano di piattaforma lo revoca solo PLATFORM_ADMIN.
+      if (ruoloDelPianoDiPiattaforma(grant.roleCode as RoleCode)) {
+        throw new ForbiddenError(
+          "Only PLATFORM_ADMIN can revoke platform-plane roles",
+          "PLATFORM_REVOKE_FORBIDDEN",
+        );
       }
     }
     // ADR-0050 D4: anche la revoca di un mandato è un atto, deciso da un secondo titolare.

@@ -6601,9 +6601,16 @@ BEGIN
              (staging.storia36_riordini())[2]::timestamp AT TIME ZONE 'Europe/Rome'
      WHERE organization_unit_history_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0';
     PERFORM staging.storia36_check_c6a();
+    -- Il blocco deve SEMPRE annullare cio' che scrive: senza questa eccezione
+    -- l'UPDATE restava nel database (29/11/2026: tutte le date dello storico unita'
+    -- di RTL portate al 2026-08-04). Il rollback del sotto-blocco avviene solo se
+    -- il blocco termina con un'eccezione, quindi si termina sempre con una.
+    RAISE EXCEPTION 'ST_ALLOWED';
   EXCEPTION WHEN OTHERS THEN
-    v_fired := true;
-    RAISE EXCEPTION 'SELFTEST C6a(ii-bis) FALLITO: un riordino REGISTRATO viene rifiutato (%)', SQLERRM;
+    IF SQLERRM <> 'ST_ALLOWED' THEN
+      v_fired := true;
+      RAISE EXCEPTION 'SELFTEST C6a(ii-bis) FALLITO: un riordino REGISTRATO viene rifiutato (%)', SQLERRM;
+    END IF;
   END;
   RAISE NOTICE '[OK] SELFTEST C6a(ii-bis) (il secondo riordino registrato e'' ammesso, rollback)';
 

@@ -4,7 +4,7 @@
 - **Date**: 2026-11-29
 - **Redatto da**: Claude Code, thread «Definire il perimetro dei ruoli» del progetto «ENZO: heuresys ecosystem».
 - **Richiesta**: Enzo Spenuso, 2026-11-29 alle 16:35 ora di Roma: «accetto tutti. crea qualcosa di simile ad un ADR che definisce in modo chiaro, articolato e preciso il perimetro di ciascuno di questi ruoli e che fa da riferimento definitivo e costante».
-- **Basi decise da Enzo**:
+- **Basi decise da Enzo** (il 2026-11-29 alle 17:00 ora di Roma Enzo ha approvato anche le raccomandazioni su gradi di linea, capo filiale e rete di RTL: «concordo con le tue raccomandazioni. adesso vanno fate riflettere sia nell'organigramma che nell'ADR dei perimetri», R11 e R12):
   - la definizione del TENANT_ADMIN, 2026-11-29 alle 16:27 ora di Roma (riportata in §3.B3);
   - i consigli sul perimetro di DPO, Custode delle segnalazioni, Responsabile della sicurezza, responsabili di divisione, di direzione e di filiale, Dipendente, accettati con «accetto tutti» alle 16:35;
   - le regole già decise e richiamate in §2 (Backstage e agenti, struttura della barra laterale, permessi legati ai ruoli, incarichi delicati);
@@ -21,9 +21,11 @@ Il metro: ogni funzione è anche dell'agente (criterio 1) solo se il perimetro d
 > 1. Questo documento dice, per ogni ruolo della piattaforma, a che cosa serve, che cosa vede, che cosa può cambiare, che cosa non vede mai e chi decide. È il riferimento: quando il codice dice altro, è il codice che va corretto.
 > 2. I permessi appartengono ai ruoli, mai alle persone. Quando si nomina una persona, si intende il ruolo che tiene.
 > 3. Il TENANT_ADMIN è un tecnico della Divisione IT: integra Heuresys nei sistemi dell'azienda e fa l'help desk tecnico. Non ha nessun ruolo sui contenuti HR.
-> 4. La Divisione Risorse Umane e Organizzazione ha un capo, l'HR_ORG_MANAGER, e sotto di sé due direzioni: la Direzione Risorse Umane, guidata dall'HRMS_MANAGER, e la Direzione Organizzazione e Processi, guidata dall'ORG_DIRECTOR. Oggi nel codice il ruolo HR_ORG_MANAGER non esiste e l'organigramma di RTL non ha la Direzione Risorse Umane (§4.2).
-> 5. Solo PLATFORM_ADMIN e HR_ORG_MANAGER vedono il Backstage e le voci degli agenti. Solo PLATFORM_ADMIN cambia la struttura della barra laterale, e la cambia per tutti.
-> 6. Oggi i permessi reali si discostano dal perimetro in alcuni punti, elencati in §4. Non si correggono qui: si propongono a Enzo come seguito.
+> 4. La Divisione Risorse Umane e Organizzazione ha un capo, l'HR_ORG_MANAGER, e sotto di sé due direzioni: la Direzione Risorse Umane, guidata dall'HRMS_MANAGER, e la Direzione Organizzazione e Processi, guidata dall'ORG_MANAGER. Oggi nel codice il ruolo HR_ORG_MANAGER non esiste e l'organigramma di RTL non ha la Direzione Risorse Umane (§4.2).
+> 5. Il grado nella linea e la funzione sono due cose diverse. Il grado (capo divisione, capo direzione, capo filiale) è uguale in tutte le divisioni e lo dà l'organigramma a chi è titolare dell'unità. La funzione (HR_ORG_MANAGER, HRMS_MANAGER, ORG_MANAGER, TENANT_ADMIN, sicurezza, privacy) si aggiunge solo dove una divisione governa qualcosa per tutta l'azienda.
+> 6. Nessuna filiale sta direttamente sotto una divisione. In RTL le filiali vanno sotto la Direzione Rete Commerciale; le aree non servono.
+> 7. Solo PLATFORM_ADMIN e HR_ORG_MANAGER vedono il Backstage e le voci degli agenti. Solo PLATFORM_ADMIN cambia la struttura della barra laterale, e la cambia per tutti.
+> 8. Oggi i permessi reali si discostano dal perimetro in alcuni punti, elencati in §4. Non si correggono qui: si propongono a Enzo come seguito.
 
 ---
 
@@ -47,15 +49,21 @@ Nel codice ci sono 24 ruoli, più l'HR_ORG_MANAGER che questo ADR introduce (R10
 
 **R7. Gli incarichi delicati non si tolgono da un pari.** L'utenza di chi tiene un ruolo pari o superiore non si cambia, non si disattiva e non si cancella da un collega dello stesso grado: un mandato forte si toglie con l'atto a due persone di ADR-0050 D4. Il grado è: 3 piano di piattaforma, 2 mandato forte (`MANDATE_ROLES`), 1 ogni altro ruolo (PR #641, `gradoDeiRuoli` e `puoAmministrareUtenzaDi` in `lib/scope/mandati.ts`).
 
-**R8. Chi propone e chi decide sui contenuti HR.** Sui dati di business del tenant decide l'HR_ORG_MANAGER (I22). I responsabili di linea propongono per la propria struttura; le decisioni di ordinaria gestione che un processo assegna loro (approvare una richiesta di ferie, redigere la valutazione di un collaboratore nel ciclo) restano loro.
+**R8. Chi propone e chi decide sui contenuti HR.** Sui dati di business del tenant l'ultima parola è dell'HR_ORG_MANAGER (I22). Le decisioni sulle persone le prende la Direzione Risorse Umane (HRMS_MANAGER), quelle su struttura e processi la Direzione Organizzazione e Processi (ORG_MANAGER), dentro gli indirizzi dell'HR_ORG_MANAGER. I responsabili di linea propongono per la propria struttura; le decisioni di ordinaria gestione che un processo assegna loro (approvare una richiesta di ferie, redigere la valutazione di un collaboratore nel ciclo) restano loro.
 
 **R9. Chi concede i ruoli.** I ruoli di comando li calcola l'organigramma. I ruoli funzionali del tenant li concede l'HR_ORG_MANAGER, con il motivo; un mandato forte si concede e si toglie con l'atto a due persone (ADR-0050 D4). I ruoli del piano di piattaforma e il ruolo HR_ORG_MANAGER li concede solo PLATFORM_ADMIN. In RTL Bank, finché è un tenant dimostrativo, il nome del titolare lo sceglie Enzo (ADR-0057 R4).
 
 **R10. La Divisione Risorse Umane e Organizzazione** (correzione di Enzo del 2026-11-29 alle 16:44 ora di Roma). La funzione HR e organizzativa del tenant è una divisione con due direzioni sotto:
 - il capo della divisione tiene il ruolo **HR_ORG_MANAGER** (Responsabile Risorse Umane e Organizzazione; Enzo lo chiama HR&ORG_MANAGER, e nel codice il nome si scrive senza la «&»): è il decisore sui dati di business del tenant (I22) e sulle superfici apicali (Backstage, agenti, consolidamento, concessione dei ruoli);
 - il capo della **Direzione Risorse Umane** tiene il ruolo **HRMS_MANAGER**: governa i contenuti delle persone (anagrafica di lavoro, competenze, formazione, carriere, successione, valutazioni, retribuzioni, amministrazione del personale);
-- il capo della **Direzione Organizzazione e Processi** tiene il ruolo **ORG_DIRECTOR**: governa la struttura (unità, posizioni, riporti, modello operativo) e i processi.
+- il capo della **Direzione Organizzazione e Processi** tiene il ruolo **ORG_MANAGER**: governa la struttura (unità, posizioni, riporti, modello operativo) e i processi.
 I nomi delle unità e dei titoli seguono la nomenclatura decisa da Enzo il 2026-11-28 (PR #606): «Responsabile della Divisione Risorse Umane e Organizzazione», «Responsabile della Direzione Risorse Umane», «Responsabile della Direzione Organizzazione e Processi». I tre sono ruoli funzionali che seguono la posizione: chi regge l'unità tiene il ruolo, chi la lascia lo perde. Nel Backstage la divisione ha il suo Capo ghost (ADR-0063 D2); le due direzioni stanno al terzo livello e oggi non hanno un Capo ghost proprio: le serve la squadra di subagenti del Capo della divisione.
+
+**R11. Il grado nella linea e la funzione.** Sono due assi distinti e si sommano.
+- **Il grado nella linea** è uguale in tutte le divisioni e non si scrive a mano: lo assegna l'organigramma a chi è titolare dell'unità, così ruolo e organigramma non possono divergere (ADR-0057 R2). I gradi sono: vertice (CEO), **capo divisione**, **capo direzione**, **capo filiale**, capo di un'unità foglia (TEAM_LEADER). Il perimetro gerarchico lo dà l'albero: chi è capo vede la sua unità e tutto ciò che le sta sotto, mai le catene sorelle (I16-I20). I tre gradi capo divisione, capo direzione e capo filiale sostituiscono l'unico `MANAGER` di oggi.
+- **La funzione** è un ruolo funzionale che si aggiunge al grado solo dove una divisione o una direzione governa qualcosa per tutta l'azienda: HR_ORG_MANAGER, HRMS_MANAGER e ORG_MANAGER nella Divisione Risorse Umane e Organizzazione (R10); TENANT_ADMIN nell'IT; il Responsabile della sicurezza; il DPO per la privacy. Una divisione nuova funziona subito con il solo grado; una funzione nuova si aggiunge con una decisione di Enzo che emenda questo ADR.
+
+**R12. La rete delle filiali.** Nessuna filiale sta direttamente sotto una divisione: sta sotto una direzione. In RTL, banca regionale con dieci filiali, le aree territoriali non servono: le filiali stanno sotto la **Direzione Rete Commerciale** (oggi Direzione Coordinamento Commerciale, che si rinomina), che assegna gli obiettivi, segue i risultati e guida i capi filiale. I due ex responsabili d'area sono **coordinatori territoriali** di staff del responsabile della direzione (Milano, Brescia-Bergamo), non un livello gerarchico sopra le filiali. La **Direzione Governo e Supporto Rete** resta una direzione di servizio: pianificazione e budget della rete, controlli e qualità, processi operativi e normativa, supporto amministrativo e formazione commerciale; serve le filiali ma non le comanda. Ogni filiale ha così un solo capo in linea: capo divisione, poi capo direzione, poi capo filiale. Nel Backstage resta un solo Capo filiale ghost per tutte le filiali (ADR-0063 D2, emendamento E1).
 
 ## §3 — Il perimetro ruolo per ruolo
 
@@ -111,7 +119,7 @@ Per ogni ruolo: **scopo**, **vede**, **modifica**, **escluso**, **chi decide** (
 - **Scopo**: guida la Direzione Risorse Umane, sotto la divisione; governa i contenuti delle persone.
 - **Vede**: tutto il tenant in chiaro per i contenuti delle persone (mandato HR, I20), salvo le cinque eccezioni di R3.
 - **Modifica**: anagrafica di lavoro, competenze, formazione, carriere, successione, valutazioni, retribuzioni, amministrazione del personale, dentro R7; propone all'HR_ORG_MANAGER le decisioni di indirizzo.
-- **Escluso**: la struttura organizzativa e i processi (sono dell'ORG_DIRECTOR, che lui legge); il Backstage e le voci degli agenti; il consolidamento in decisione; la concessione dei ruoli; le segnalazioni; la configurazione tecnica.
+- **Escluso**: la struttura organizzativa e i processi (sono dell'ORG_MANAGER, che lui legge); il Backstage e le voci degli agenti; il consolidamento in decisione; la concessione dei ruoli; le segnalazioni; la configurazione tecnica.
 - **Chi decide**: lo concede l'HR_ORG_MANAGER con l'atto a due persone, a chi regge la Direzione Risorse Umane.
 
 **B2. PEOPLE_MANAGER — Responsabile del personale** (perimetro proposto).
@@ -184,7 +192,7 @@ Per ogni ruolo: **scopo**, **vede**, **modifica**, **escluso**, **chi decide** (
 - **Escluso**: i dati personali oltre ai nomi di chi svolge le attività; i processi di cui non è responsabile.
 - **Chi decide**: lo concede l'HR_ORG_MANAGER; il ridisegno lo decide l'HR_ORG_MANAGER (ADR-0060 P3).
 
-**B12. ORG_DIRECTOR — Responsabile della Direzione Organizzazione e Processi** (R10; oggi il ruolo esiste nel catalogo, con il nome «Direttore organizzativo», ma non ha titolari).
+**B12. ORG_MANAGER — Responsabile della Direzione Organizzazione e Processi** (R10; ruolo da introdurre: nel catalogo c'è già `ORG_DIRECTOR`, «Direttore organizzativo», senza titolari, e il seguito decide se riusarlo con questo nome o ritirarlo).
 - **Scopo**: guida la Direzione Organizzazione e Processi, sotto la divisione; governa la struttura e i processi del tenant.
 - **Vede**: l'organigramma completo, le posizioni, i riporti, il modello operativo, i processi e i loro indicatori; delle persone ciò che serve alla struttura (chi regge che cosa), senza retribuzioni né valutazioni individuali.
 - **Modifica**: unità, posizioni, riporti, modello operativo, processi e loro responsabili, dentro R7; propone all'HR_ORG_MANAGER i riordini.
@@ -200,27 +208,28 @@ Per ogni ruolo: **scopo**, **vede**, **modifica**, **escluso**, **chi decide** (
 - **Escluso**: le segnalazioni; i dati di categoria particolare; il Backstage e gli agenti; la configurazione.
 - **Chi decide**: lo calcola l'organigramma; sui contenuti decide l'HR_ORG_MANAGER (R8).
 
-**C2. MANAGER come Responsabile di divisione** (consiglio accettato il 2026-11-29).
+**C2. Capo divisione** (grado di linea, R11; codice proposto `DIVISION_HEAD`, oggi `MANAGER`; consiglio accettato il 2026-11-29).
 - **Scopo**: guida una divisione.
-- **Vede**: le persone della propria divisione e delle unità sotto: organico, competenze, valutazioni comunicate, formazione, piani di successione e **retribuzioni individuali**.
-- **Modifica**: ciò che un processo gli assegna (approvazioni, valutazioni dei collaboratori nel ciclo); propone il resto.
-- **Escluso**: le catene sorelle; la retribuzione di chi sta sopra di lui (R3); le segnalazioni; il Backstage e gli agenti.
-- **Chi decide**: lo calcola l'organigramma; decide l'HR_ORG_MANAGER.
+- **Vede**: le persone della propria divisione e di tutte le direzioni e le unità sotto: organico, competenze, valutazioni comunicate, formazione, piani di successione e **retribuzioni individuali**.
+- **Modifica**: ciò che un processo gli assegna (approvazioni, valutazioni dei collaboratori diretti nel ciclo); propone il resto.
+- **Escluso**: le catene sorelle; la retribuzione di chi sta sopra di lui (R3); le segnalazioni; il Backstage e gli agenti, salvo che tenga la funzione HR_ORG_MANAGER.
+- **Chi decide**: lo assegna l'organigramma al titolare della divisione; sulle persone decide la Direzione Risorse Umane (R8).
 
-**C3. MANAGER come Responsabile di direzione** (consiglio accettato il 2026-11-29).
+**C3. Capo direzione** (grado di linea, R11; codice proposto `DEPARTMENT_HEAD`, oggi `MANAGER`; consiglio accettato il 2026-11-29).
 - **Scopo**: guida una direzione.
-- **Vede**: come C2, ma delle retribuzioni vede **solo i totali della struttura**, non gli importi individuali.
-- **Modifica**, **Escluso**, **Chi decide**: come C2.
-- Il ruolo nel codice è uno solo (`MANAGER`): la differenza fra C2 e C3 nasce dal tipo dell'unità che la persona guida (divisione o direzione), non da un ruolo diverso.
+- **Vede**: le persone della propria direzione e delle unità sotto, come C2; delle retribuzioni **solo i totali della struttura**, non gli importi individuali.
+- **Modifica**, **Escluso**, **Chi decide**: come C2, riferiti alla direzione.
 
-**C4. BRANCH_MANAGER — Direttore di filiale** (consiglio accettato il 2026-11-29).
-- **Scopo**: guida una filiale.
-- **Vede**: le persone della propria filiale: organico, competenze, valutazioni comunicate, formazione, piani di successione; delle retribuzioni **solo i totali della filiale**.
-- **Modifica**, **Escluso**, **Chi decide**: come C2.
+**C4. BRANCH_MANAGER — Capo filiale** (grado di linea, R11 e R12; consiglio accettato il 2026-11-29).
+- **Scopo**: guida una filiale; è il terzo grado di linea, sotto il capo della direzione da cui la filiale dipende.
+- **Vede**: le persone della propria filiale: organico, presenze, ferie, competenze, formazione e valutazioni comunicate dei suoi collaboratori; delle retribuzioni **solo i totali della filiale**, mai i dati individuali.
+- **Modifica**: conferma ferie e presenze dei collaboratori; propone assunzioni, trasferimenti, formazione e valutazioni.
+- **Escluso**: le altre filiali; le retribuzioni individuali; le segnalazioni; il Backstage e gli agenti.
+- **Chi decide**: lo assegna l'organigramma a chi è titolare di un'unità di tipo filiale; le decisioni sulle persone restano alla Direzione Risorse Umane (R8). Nel Backstage c'è un solo Capo filiale ghost per tutte le filiali (ADR-0063 E1).
 
 **C5. TEAM_LEADER — Capo squadra** (perimetro proposto).
-- **Scopo**: guida un'unità foglia.
-- **Vede**: le persone della propria unità: organico, competenze, valutazioni comunicate, formazione.
+- **Scopo**: guida un'unità foglia (un ufficio o una squadra senza unità sotto).
+- **Vede**: le persone della propria unità: organico, presenze, ferie, competenze, valutazioni comunicate, formazione.
 - **Modifica**: ciò che un processo gli assegna; propone il resto.
 - **Escluso**: retribuzioni, individuali e totali; le altre unità; il Backstage e gli agenti.
 - **Chi decide**: lo calcola l'organigramma; decide l'HR_ORG_MANAGER.
@@ -260,12 +269,13 @@ SELECT r.auth_role_code, p.auth_permission_code
 | 4 | TENANT_ADMIN | `operating_model:read` per l'onboarding | ha anche `operating_model:update/delete`; la migrazione 000539 è in arrivo | in corso |
 | 5 | HR_ORG_MANAGER | decisore sui contenuti, Backstage, agenti, concede i ruoli funzionali | il ruolo non esiste (`role-codes.ts`); i suoi poteri sono di HRMS_MANAGER: `ghost_unit:*` (000526), `agent_capability:activate` (000481), `consolidation:decide/run` (000465), `CAN_GRANT_ROLES` (000531), I22 | **differenza** |
 | 5a | HRMS_MANAGER | capo della Direzione Risorse Umane, solo contenuti delle persone | è il plenipotenziario del tenant (I22) e porta Backstage, agenti, consolidamento e concessione dei ruoli | **differenza** |
-| 5b | ORG_DIRECTOR | capo della Direzione Organizzazione e Processi | il ruolo esiste («Direttore organizzativo», 000145) senza titolari; il capo della direzione non lo tiene | **differenza** |
+| 5b | ORG_MANAGER | capo della Direzione Organizzazione e Processi | il ruolo non esiste; c'è `ORG_DIRECTOR` («Direttore organizzativo», 000145) senza titolari; il capo della direzione non lo tiene | **differenza** |
 | 6 | DPO | dati delle persone solo dentro una pratica aperta | perimetro dell'intero tenant con le classi sensibili mascherate (`TENANT_WIDE_MASKED_ROLES`), cioè vede tutte le persone sempre | **differenza** |
 | 7 | DPO | registri dei trattamenti, consensi, registri degli accessi | nel codice non c'è un registro dei trattamenti né una superficie dei registri degli accessi per il DPO; il modulo `gdpr` ha lettura, esportazione, cancellazione e conservazione | **lacuna** |
 | 8 | WHISTLEBLOWING_CUSTODIAN | solo il canale, identità mai vista | isolamento assoluto (ADR-0036 §5, sentinella 000414), identità non memorizzata, agente escluso (`MANDATI_MAI_ALL_AGENTE`) | allineato |
 | 9 | SECURITY_ADMIN | controllo, non concede ruoli | `role:assign` e `CAN_GRANT_ROLES` (000425), `delegation:manage` | **differenza** |
 | 10 | SECURITY_ADMIN | registri e incidenti di sicurezza | sessioni, revoca, 2FA e matrice dei ruoli ci sono; una superficie per i registri e gli incidenti no | **lacuna** |
+| 10a | capo divisione, capo direzione, capo filiale | tre gradi distinti, assegnati dall'organigramma | un solo ruolo `MANAGER` per divisioni e direzioni, `BRANCH_MANAGER` per le filiali; `sys.v_ruoli_di_comando_attesi` (000495) calcola già il grado dal titolare dell'unità, ma non distingue divisione e direzione | **differenza** |
 | 11 | MANAGER come responsabile di divisione | retribuzioni individuali della propria catena | `MANAGER` non ha `compensation_intelligence:read` (000005); ce l'hanno CEO, HRMS_MANAGER, PEOPLE_MANAGER, TENANT_ADMIN | **differenza** |
 | 12 | MANAGER come responsabile di direzione, BRANCH_MANAGER | solo i totali delle retribuzioni della struttura | non c'è una vista dei totali per struttura distinta dagli importi individuali; il codice non distingue la divisione dalla direzione, perché il ruolo è uno solo | **lacuna** |
 | 13 | MANAGER | propone, decide l'HR_ORG_MANAGER | `user:update`, `organization_unit:update`, `position:update`, `user_position_assignment:create/update` concessi da 000005: scrive direttamente | **differenza** |
@@ -292,9 +302,30 @@ Al terzo livello sotto `DIV-HR` non c'è nessuna unità.
 |---|---|---|---|
 | O1 | una divisione con a capo l'HR_ORG_MANAGER | la divisione c'è, guidata da Conti, Valentina; il suo ruolo funzionale è HRMS_MANAGER, con TENANT_ADMIN (`modello-ruoli.sql`, ADR-0057 D1) | **differenza** di ruolo |
 | O2 | una Direzione Risorse Umane sotto la divisione, con a capo l'HRMS_MANAGER | la direzione non esiste: i due uffici HR (Sviluppo e Formazione, Amministrazione del Personale) riportano direttamente alla divisione | **differenza** di struttura |
-| O3 | una Direzione Organizzazione e Processi, con a capo l'ORG_DIRECTOR | la direzione c'è, guidata da Barbieri, Paolo; il suo ruolo funzionale è BLUEPRINT_MANAGER (ADR-0057 D2), non ORG_DIRECTOR | **differenza** di ruolo |
+| O3 | una Direzione Organizzazione e Processi, con a capo l'ORG_MANAGER | la direzione c'è, guidata da Barbieri, Paolo; il suo ruolo funzionale è BLUEPRINT_MANAGER (ADR-0057 D2), non ORG_MANAGER | **differenza** di ruolo |
 | O4 | il TENANT_ADMIN è una persona della Divisione IT | è tenuto dal capo della Divisione Risorse Umane e Organizzazione | **differenza** |
 | O5 | il Capo ghost della divisione (ADR-0063 D2) | da verificare nel Backstage: `sys_ghost_units` non è leggibile con l'utenza di sola lettura | da misurare |
+
+### §4.3 — La rete di RTL in produzione
+
+**Come è stato misurato.** Stessa lettura in sola lettura di §4.2, il 2026-11-29 alle 16:53 ora di Roma, sotto `DIV-RETAIL`.
+
+| Livello sotto la divisione | Unità | Tipo | Stato | Responsabile |
+|---|---|---|---|---|
+| 1 | Direzione Coordinamento Commerciale (DIR-COORD) | DEPARTMENT | attiva | Martini, Riccardo |
+| 1 | Direzione Governo e Supporto Rete (DIR-RETE) | DEPARTMENT | attiva | Villa, Olivia |
+| 1 | Area Milano e Provincia (AREA-MI) | AREA | spenta | Leone, Xenia |
+| 1 | Area Brescia-Bergamo (AREA-BSBG) | AREA | spenta | Pellegrini, Marta |
+| 1 | dieci filiali (FIL-*) | BRANCH | attive | un responsabile ciascuna |
+
+La Divisione Retail Banking (DIV-RETAIL, DIVISION) è guidata da Caputo, Sergio e riporta alla Direzione Generale. Sotto le direzioni e le filiali non c'è nessuna unità.
+
+| # | Atteso (R12) | Oggi | Esito |
+|---|---|---|---|
+| N1 | nessuna filiale direttamente sotto una divisione | le dieci filiali stanno direttamente sotto DIV-RETAIL | **differenza** |
+| N2 | le filiali sotto la Direzione Rete Commerciale | la direzione si chiama ancora Direzione Coordinamento Commerciale e non ha unità sotto | **differenza** |
+| N3 | niente aree; i due ex responsabili d'area coordinatori territoriali di staff nella Direzione Rete Commerciale | le due aree esistono, spente, con il responsabile ancora registrato | **differenza** |
+| N4 | Governo e Supporto Rete direzione di servizio | è una direzione attiva senza unità sotto | allineato |
 
 ## §5 — Il seguito, da proporre a Enzo una volta sola
 
@@ -308,10 +339,12 @@ Le differenze non si correggono in questo ADR. Diventano voci di lavoro solo con
 6. Barra laterale: la struttura scelta da PLATFORM_ADMIN vale per tutti e il controllo passa anche nell'API (riga 14).
 7. Ritiro di READ_ONLY con il metodo di ADR-0035 (riga 17).
 8. La misura dal vivo della matrice completa, ruolo per ruolo (riga 18).
-9. Introdurre l'HR_ORG_MANAGER (righe 5, 5a, 5b; O1, O3). Proposta: un codice nuovo `HR_ORG_MANAGER` in `role-codes.ts` e in una migrazione nuova, con i permessi di oggi di HRMS_MANAGER; i predicati di `lib/scope/` che nominano HRMS_MANAGER per i poteri apicali (Backstage, agenti, consolidamento, `CAN_GRANT_ROLES`, `USER_ACCOUNT_MANDATE_ROLES`) passano all'HR_ORG_MANAGER; poi HRMS_MANAGER si restringe ai contenuti delle persone e ORG_DIRECTOR prende struttura e processi. Il ruolo va a chi regge la divisione, senza cambiare il codice di HRMS_MANAGER, che le migrazioni e le prove citano centinaia di volte: rinominarlo costerebbe molto e non si potrebbe tornare indietro facilmente.
+9. Introdurre l'HR_ORG_MANAGER (righe 5, 5a, 5b; O1, O3). Proposta: un codice nuovo `HR_ORG_MANAGER` in `role-codes.ts` e in una migrazione nuova, con i permessi di oggi di HRMS_MANAGER; i predicati di `lib/scope/` che nominano HRMS_MANAGER per i poteri apicali (Backstage, agenti, consolidamento, `CAN_GRANT_ROLES`, `USER_ACCOUNT_MANDATE_ROLES`) passano all'HR_ORG_MANAGER; poi HRMS_MANAGER si restringe ai contenuti delle persone e ORG_MANAGER prende struttura e processi. Il ruolo va a chi regge la divisione, senza cambiare il codice di HRMS_MANAGER, che le migrazioni e le prove citano centinaia di volte: rinominarlo costerebbe molto e non si potrebbe tornare indietro facilmente.
 10. Creare la Direzione Risorse Umane sotto la divisione e spostarvi i due uffici HR, con uno script fuori catena con giornale e inversa, come per la Direzione Organizzazione e Processi (O2). Il responsabile della nuova direzione lo sceglie Enzo.
-11. Dare l'ORG_DIRECTOR a chi regge la Direzione Organizzazione e Processi e il TENANT_ADMIN a una persona della Divisione IT (O3, O4).
+11. Dare l'ORG_MANAGER a chi regge la Direzione Organizzazione e Processi e il TENANT_ADMIN a una persona della Divisione IT (O3, O4).
 12. Misurare il Capo ghost della divisione nel Backstage (O5).
+13. I tre gradi di linea al posto di `MANAGER`: codici `DIVISION_HEAD` e `DEPARTMENT_HEAD` (proposti) accanto a `BRANCH_MANAGER`, assegnati da `sys.v_ruoli_di_comando_attesi` secondo il tipo dell'unità; poi le retribuzioni individuali solo al capo divisione (righe 10a, 11, 12).
+14. La rete di RTL (N1-N3), con uno script fuori catena con giornale e inversa: rinominare la Direzione Coordinamento Commerciale in Direzione Rete Commerciale, spostarvi sotto le dieci filiali, portarvi i due ex responsabili d'area come coordinatori territoriali di staff, ritirare le due aree con il metodo di ADR-0035. Questa voce l'ha già approvata Enzo il 2026-11-29 e la esegue un thread dedicato all'organigramma.
 
 ## §6 — Conseguenze
 

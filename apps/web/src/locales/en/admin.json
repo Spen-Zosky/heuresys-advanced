@@ -2483,12 +2483,14 @@
     "tipi": {
       "VERTICE": "Apex",
       "DIVISIONE": "Division",
-      "DIREZIONE": "Department"
+      "DIREZIONE": "Department",
+      "FILIALE": "Branch manager"
     },
     "livelli": {
       "0": "Apex",
       "1": "First level",
-      "2": "Second level"
+      "2": "Second level",
+      "3": "Below the second level"
     },
     "aperture": {
       "FORMAZIONE": "Backstage formation",
@@ -2532,6 +2534,19 @@
       "indietro": "Back",
       "chiudi": "Close",
       "chiudiCascata": "Close all"
+    },
+    "riepilogoFiliale_one": ", {{count}} branch manager role for {{filiali}} branches",
+    "riepilogoFiliale_other": ", {{count}} branch manager roles for {{filiali}} branches",
+    "capoFiliale": {
+      "nome": "Branch manager",
+      "responsabili_one": "{{count}} branch head",
+      "responsabili_other": "{{count}} branch heads",
+      "affianca_one": "The branch manager agent is a single role that works alongside the head of the only branch it serves, reading with that person's scope.",
+      "affianca_other": "The branch manager agent is a single role for all {{count}} branches: it works alongside the head of each one, reading every time with the scope of the person it serves.",
+      "nonUnita": "None: it is a role shared by the branches below",
+      "personeValore_one": "{{totali}} in the branch served",
+      "personeValore_other": "{{totali}} in the {{filiali}} branches served",
+      "filialiServite": "Branches served"
     }
   }
 }

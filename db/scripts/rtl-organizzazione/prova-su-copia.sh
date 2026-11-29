@@ -96,7 +96,7 @@ case "$cmd" in
     et="${1:?serve un etichetta}"
     out="$STATO_DIR/impronta_$et.tsv"
     # Una riga per tabella: conteggio e somma delle impronte delle righe (commutativa: non dipende dall'ordine).
-    super -tA -F $'\t' -o "$out" <<'SQL'
+    super -tA -F $'\t' > "$out" <<'SQL'
 SELECT string_agg(format('SELECT %L AS tab, count(*) AS n, coalesce(sum(hashtextextended(t::text, 0)::numeric), 0) AS h FROM %I.%I t',
                          n.nspname || '.' || c.relname, n.nspname, c.relname), E'\nUNION ALL\n' ORDER BY n.nspname, c.relname)
   FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace

@@ -224,3 +224,12 @@ export async function updateJobRolePartial(
   );
   return res.rows[0] ? toJr(res.rows[0]) : null;
 }
+
+/** Proprietario della riga: NULL = voce del catalogo comune, altrimenti il tenant che l'ha creata. */
+export async function proprietarioDelRuolo(q: DbConnector, id: string): Promise<string | null | undefined> {
+  const res = await q.query<{ t: string | null }>(
+    `SELECT job_role_tenant_id AS t FROM sys.sys_job_roles WHERE job_role_id = $1`,
+    [id],
+  );
+  return res.rows[0] ? res.rows[0].t : undefined;
+}

@@ -121,7 +121,7 @@ export const GUIDA_BACKSTAGE: Record<"it" | "en", { parti: ParteGuida[] }> = {
 
 Il **Backstage** è l'organizzazione che lavora dietro le quinte di quella reale. Per il vertice e per ogni divisione e direzione del tenant esiste un'unità del Backstage, e ognuna avrà un **Capo agente** con la sua squadra di specialisti. Il Capo affianca il responsabile reale dell'unità: legge i dati con i permessi della persona che serve, prepara analisi e scenari what-if, segnala ciò che merita attenzione.
 
-Il Backstage non è un secondo organigramma da mantenere a mano. **Si ricava dall'albero vivo delle unità**: il vertice e i due livelli sotto di lui. Quando l'organizzazione reale cambia, il Backstage lo vede e si riallinea; ogni forma che ha avuto resta nella storia.
+Il Backstage non è un secondo organigramma da mantenere a mano. **Si ricava dall'albero vivo delle unità**: il vertice e i due livelli sotto di lui, più un solo ruolo di **Capo filiale** per tutte le filiali che stanno più in basso. Quando l'organizzazione reale cambia, il Backstage lo vede e si riallinea; ogni forma che ha avuto resta nella storia.
 
 > Gli agenti preparano, leggono e segnalano. **Nessuna scrittura sui dati parte senza la conferma della persona collegata** che la chiede, e nel limite dei suoi permessi.`,
       },
@@ -169,6 +169,7 @@ La scheda dice chi affianca il Capo, il tipo e il livello, l'unità reale, il re
 | Vertice | L'unità in cima all'albero, guidata dal Direttore Generale |
 | Divisione | Un'unità reale di tipo divisione, entro il secondo livello sotto il vertice |
 | Direzione | Ogni altra unità entro il secondo livello, Direzione generale compresa |
+| Capo filiale | Un solo ruolo del Backstage per tutte le filiali sotto la stessa divisione: affianca il responsabile di ciascuna, con il perimetro della persona che serve |
 | Capo agente | L'agente che affianca il responsabile di un'unità del Backstage |
 | Periodo | Un tratto di tempo in cui un'unità del Backstage ha avuto la stessa forma |
 | Deriva | La differenza fra il Backstage e l'albero vivo di oggi |
@@ -188,7 +189,7 @@ Per ora il Backstage è riservato a due ruoli: l'amministrazione della piattafor
 
 **Backstage** is the organization working behind the scenes of the real one. The apex and every division and department of the tenant have a Backstage unit, and each will have an **agent Head** with its own team of specialists. The Head works alongside the unit's real head: it reads data with the permissions of the person it serves, prepares analyses and what-if scenarios, and flags what deserves attention.
 
-Backstage is not a second org chart to maintain by hand. **It is derived from the live tree of units**: the apex and the two levels below it. When the real organization changes, Backstage notices and realigns; every shape it has had stays in the history.
+Backstage is not a second org chart to maintain by hand. **It is derived from the live tree of units**: the apex and the two levels below it, plus a single **branch manager** role for all the branches further down. When the real organization changes, Backstage notices and realigns; every shape it has had stays in the history.
 
 > Agents prepare, read and flag. **No write to the data starts without the confirmation of the signed-in person** who asks for it, and within their permissions.`,
       },
@@ -236,6 +237,7 @@ The card says whom the Head works alongside, the type and level, the real unit, 
 | Apex | The unit at the top of the tree, led by the General Manager |
 | Division | A real unit of type division, within the second level below the apex |
 | Department | Any other unit within the second level, General Management included |
+| Branch manager | A single Backstage role for all the branches under the same division: it works alongside the head of each one, with the scope of the person it serves |
 | Agent Head | The agent working alongside the head of a Backstage unit |
 | Period | A span of time in which a Backstage unit kept the same shape |
 | Drift | The difference between Backstage and today's live tree |

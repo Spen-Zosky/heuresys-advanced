@@ -18,7 +18,7 @@ import { useFormat } from "@/lib/format";
 import { useEnumLabel } from "@/lib/enum-labels";
 import { Riferimento } from "@/components/scheda-rapida";
 import { StatusPill } from "@/components/status-pill";
-import type { PosizioneViva, UnitaViva } from "./dati";
+import { addettiDelRuolo, chiaveDeriva, chiaveGhost, type PosizioneViva, type UnitaViva } from "./dati";
 
 export interface DatiBackstage {
   attive: GhostUnit[];
@@ -79,22 +79,27 @@ function Corpo({ g, dati }: { g: GhostUnit; dati: DatiBackstage }) {
   const sotto = dati.attive.filter((x) => g.sourceUnitId && x.sourceParentId === g.sourceUnitId);
   const persone = viva ? [...viva.persone].sort((a, b) => Number(b.responsabile) - Number(a.responsabile) || a.etichetta.localeCompare(b.etichetta, "it")) : [];
   const posizioni = g.sourceUnitId ? dati.posizioni.filter((p) => p.unitaId === g.sourceUnitId) : [];
-  const periodi = dati.storia.filter((x) => (g.sourceUnitId ? x.sourceUnitId === g.sourceUnitId : x.ghostUnitId === g.ghostUnitId));
-  const deriva = dati.deriva.find((d) => d.sourceUnitId && d.sourceUnitId === g.sourceUnitId);
+  const ruolo = g.kind === "FILIALE";
+  const periodi = dati.storia.filter((x) => (g.sourceUnitId || ruolo ? chiaveGhost(x) === chiaveGhost(g) : x.ghostUnitId === g.ghostUnitId));
+  const deriva = dati.deriva.find((d) => chiaveDeriva(d) === chiaveGhost(g));
   const aperta = g.validTo === null;
+  const filiali = g.servedUnits;
+  const addettiFiliali = ruolo ? addettiDelRuolo(g, dati.vive) : null;
 
   return (
     <div data-testid="scheda-ghost-corpo">
       <p className="rounded-md border border-border bg-muted/40 px-3 py-2 text-sm">
-        {g.managerName
-          ? t("backstage.scheda.capoAffianca", { unita: g.name, persona: g.managerName })
-          : t("backstage.scheda.capoSenzaResponsabile", { unita: g.name })}
+        {ruolo
+          ? t("backstage.capoFiliale.affianca", { count: filiali.length })
+          : g.managerName
+            ? t("backstage.scheda.capoAffianca", { unita: g.name, persona: g.managerName })
+            : t("backstage.scheda.capoSenzaResponsabile", { unita: g.name })}
       </p>
       <dl className="mt-3 divide-y divide-border">
         <Riga etichetta={t("backstage.scheda.tipo")}>{t(`backstage.tipi.${g.kind}`)}</Riga>
         <Riga etichetta={t("backstage.scheda.livello")}>{t(`backstage.livelli.${g.level}`)}</Riga>
         <Riga etichetta={t("backstage.scheda.unitaReale")}>
-          {g.sourceUnitId ? <Riferimento tipo="unita" id={g.sourceUnitId}>{viva?.nome ?? g.name}</Riferimento> : t("backstage.scheda.unitaEliminata")}
+          {g.sourceUnitId ? <Riferimento tipo="unita" id={g.sourceUnitId}>{viva?.nome ?? g.name}</Riferimento> : ruolo ? t("backstage.capoFiliale.nonUnita") : t("backstage.scheda.unitaEliminata")}
           {g.sourceType ? <span className="ml-2 text-xs text-muted-foreground">{enumLabel("orgUnitType", g.sourceType)}</span> : null}
         </Riga>
         <Riga etichetta={t("backstage.scheda.responsabile")}>
@@ -102,7 +107,8 @@ function Corpo({ g, dati }: { g: GhostUnit; dati: DatiBackstage }) {
         </Riga>
         <Riga etichetta={t("backstage.scheda.sopra")}>{sopra ? <NomeGhost g={sopra} /> : g.level === 0 ? t("backstage.scheda.eIlVertice") : null}</Riga>
         <Riga etichetta={t("backstage.scheda.persone")}>
-          {viva ? t("backstage.scheda.personeValore", { unita: fmt.numero(viva.persone.length), totali: fmt.numero(viva.addettiTotali) }) : null}
+          {viva ? t("backstage.scheda.personeValore", { unita: fmt.numero(viva.persone.length), totali: fmt.numero(viva.addettiTotali) })
+            : ruolo && addettiFiliali !== null ? t("backstage.capoFiliale.personeValore", { count: filiali.length, filiali: fmt.numero(filiali.length), totali: fmt.numero(addettiFiliali) }) : null}
         </Riga>
         <Riga etichetta={t("backstage.scheda.posizioni")}>
           {viva ? t("backstage.scheda.posizioniValore", { count: viva.posizioni, posizioni: fmt.numero(viva.posizioni), scoperte: fmt.numero(viva.scoperte) }) : null}
@@ -132,6 +138,19 @@ function Corpo({ g, dati }: { g: GhostUnit; dati: DatiBackstage }) {
             <li key={x.ghostUnitId} className="flex items-baseline justify-between gap-2 text-sm">
               <NomeGhost g={x} />
               <span className="text-xs text-muted-foreground">{t(`backstage.tipi.${x.kind}`)}</span>
+            </li>
+          ))}
+        </ul>
+      </Sezione>
+
+      <Sezione titolo={t("backstage.capoFiliale.filialiServite")} quanti={filiali.length}>
+        <ul className="max-h-72 space-y-1 overflow-y-auto pr-1" data-testid="scheda-ghost-filiali">
+          {filiali.map((f) => (
+            <li key={f.unitId} className="flex items-baseline justify-between gap-3 text-sm">
+              <Riferimento tipo="unita" id={f.unitId}>{f.name}</Riferimento>
+              <span className="min-w-0 text-right text-xs text-muted-foreground">
+                {f.managerUserId && f.managerName ? <Riferimento tipo="persona" id={f.managerUserId}>{f.managerName}</Riferimento> : t("backstage.senzaResponsabile")}
+              </span>
             </li>
           ))}
         </ul>

@@ -548,6 +548,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_organization_units",
       "sys_tenancies",
       "sys_users",
+      "v_ghost_filiali_servite",
       "v_ghost_units_derivate"
     ]
   },

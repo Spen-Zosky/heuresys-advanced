@@ -17,7 +17,7 @@ import {
 } from "../../config/constants.js";
 import { UnauthorizedError, NotFoundError, ForbiddenError, ApiError } from "../../errors/index.js";
 import { pool, withTransaction } from "../../db/client.js";
-import { ruoliHannoMandatoPiattaforma, ruoliPortanoMandato } from "../../lib/scope/mandati.js";
+import { puoAmministrareRuoliDi, ruoliHannoMandatoPiattaforma, ruoliPortanoMandato } from "../../lib/scope/mandati.js";
 
 import { hashPassword, verifyPassword } from "./password.js";
 import { generateOpaqueToken, sha256Hex } from "./tokens.js";
@@ -756,6 +756,17 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
         if (!target) throw new NotFoundError("User");
         if (target.userTenantId !== input.actorTenantId) {
           throw new ForbiddenError("Cannot revoke users outside your tenant");
+        }
+      }
+      // Revisione Fable della #641 (2026-11-29): le sessioni di chi ha un grado pari o superiore non si
+      // chiudono da qui (stessa regola dell'amministrazione delle utenze); le proprie sì.
+      if (input.targetUserId !== input.actorUserId) {
+        const ruoliBersaglio = (await repo.getUserRoleGrants(pool, input.targetUserId)).map((g) => g.roleCode as RoleCode);
+        if (!puoAmministrareRuoliDi(input.actorRoles, ruoliBersaglio, "sessioni")) {
+          throw new ForbiddenError(
+            "The sessions of a holder of an equal or higher role cannot be closed here",
+            "TARGET_RANK_FORBIDDEN",
+          );
         }
       }
       await withTransaction(async (tx) => {

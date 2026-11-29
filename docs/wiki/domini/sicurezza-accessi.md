@@ -2,9 +2,9 @@
 dominio: sicurezza-accessi
 natura: riferimento
 stato: vivo
-aggiornato_il: 2026-11-25
+aggiornato_il: 2026-11-29
 sintesi: Autenticazione separata, perimetro gerarchico e modalità funzionale, maschere e mandati
-fonti: [.claude/rules/security-auth.md, apps/api/src/lib/scope/mask.ts, docs/architecture/adr/0036_hierarchical_and_functional_domains.md]
+fonti: [.claude/rules/security-auth.md, apps/api/src/lib/scope/mask.ts, apps/api/src/lib/scope/mandati.ts, apps/api/src/modules/mandate-acts/service.ts, docs/architecture/adr/0036_hierarchical_and_functional_domains.md]
 concetti: [perimetro, mandato, maschera, autenticazione]
 ---
 
@@ -39,6 +39,17 @@ concetti: [perimetro, mandato, maschera, autenticazione]
 | cosa | comando |
 |---|---|
 | perimetri dell'agente | `python docs/kb/tools/check_concetti_agente.py` |
+
+### Quando chi porta un incarico delicato lascia l'azienda
+
+Vale per `TENANT_ADMIN`, `HRMS_MANAGER`, `DPO` e per gli altri mandati forti (`MANDATE_ROLES` in `apps/api/src/lib/scope/mandati.ts`), e per `PLATFORM_ADMIN`. L'ordine è fisso: prima l'incarico, poi l'utenza. Il servizio rifiuta l'ordine inverso (403 `TARGET_RANK_FORBIDDEN`), perché disattivare l'utenza di un titolare di grado pari o superiore aggirerebbe l'atto a due persone di ADR-0050 D4.
+
+1. Chi può concedere ruoli propone l'atto di revoca dell'incarico (`POST /v1/mandate-acts`, tipo `REVOKE`, con il motivo): per i mandati del tenant lo propone un titolare di `TENANT_ADMIN`, `SECURITY_ADMIN` o `HRMS_MANAGER` del tenant; per `PLATFORM_ADMIN` lo propone un altro `PLATFORM_ADMIN`. Chi lascia non propone né decide sul proprio incarico.
+2. Un secondo titolare che può concedere ruoli approva (`POST /v1/mandate-acts/:id/approve`): non chi ha proposto, non la persona che lascia. Solo l'approvazione toglie il ruolo, e l'effetto porta il riferimento all'atto.
+3. Con l'incarico tolto l'utenza è di grado ordinario: chi ha il mandato sulle utenze (`TENANT_ADMIN`, `HRMS_MANAGER`, `PLATFORM_ADMIN`) la disattiva (`DELETE /v1/users/:id`). Se la persona va anche cancellata dai dati, vale la regola di ADR-0037.
+4. In emergenza (utenza compromessa) le sessioni si chiudono subito con `POST /v1/auth/admin/revoke-user/:userId`: lo può fare chi è di grado superiore, e `PLATFORM_ADMIN` anche su un altro `PLATFORM_ADMIN`; chiudere le sessioni non toglie nessun incarico, che si toglie comunque con l'atto.
+
+Se la persona che lascia è l'unica a portare l'incarico, prima si concede lo stesso incarico a chi la sostituisce (stesso atto a due persone, tipo `GRANT`), perché l'atto di revoca ha sempre bisogno di un secondo titolare che lo decida.
 
 ## Storia
 

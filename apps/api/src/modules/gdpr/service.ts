@@ -14,7 +14,9 @@
  */
 import { pool, withTransaction } from "../../db/client.js";
 import type { ActorContext } from "../../lib/actor.js";
-import { haMandatoGdpr } from "../../lib/scope/mandati.js";
+import { haMandatoGdpr, puoAmministrareUtenzaDi } from "../../lib/scope/mandati.js";
+import type { RoleCode } from "../../config/constants.js";
+import { listRoleGrantsForUser } from "../users/repository.js";
 import { ForbiddenError, NotFoundError, ConflictError } from "../../errors/index.js";
 import * as repo from "./repository.js";
 import { classificazioneDi } from "../faldone/classi.js";
@@ -135,6 +137,15 @@ export const gdprService = {
     }
     if (subject.user_id === actor.userId) {
       throw new ConflictError("Refusing to erase the requesting actor", "SELF_ERASURE");
+    }
+    // Stessa regola di users/service.ts (PR #641): l'utenza di chi porta un ruolo pari o superiore non si
+    // cancella da qui; un mandato si toglie prima con l'atto deciso da un secondo titolare (ADR-0050 D4).
+    const ruoliSoggetto = (await listRoleGrantsForUser(pool, subject.user_id)).map((g) => g.roleCode as RoleCode);
+    if (!puoAmministrareUtenzaDi(actor, ruoliSoggetto)) {
+      throw new ForbiddenError(
+        "The account of a holder of an equal or higher role cannot be erased here; withdraw the mandate with a mandate act first",
+        "TARGET_RANK_FORBIDDEN",
+      );
     }
 
     const entries = await repo.listDataMap(pool);

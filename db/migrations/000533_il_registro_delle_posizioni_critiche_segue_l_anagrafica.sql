@@ -29,7 +29,7 @@
 -- dalla rilevanza. Il riallineamento qui sotto è quindi atteso a zero righe; resta perché la
 -- precondizione si ricontrolla al momento dell'esecuzione. Aggiunge soltanto: non toglie
 -- iscrizioni né abbassa criticità.
--- IDEMPOTENTE: IF NOT EXISTS, funzioni CREATE OR REPLACE, trigger DROP IF EXISTS e CREATE,
+-- IDEMPOTENTE: IF NOT EXISTS, funzioni e trigger CREATE OR REPLACE,
 --   riallineamento sulle sole divergenze.
 -- ROLLBACK DICHIARATO:
 --   DROP TRIGGER sys_positions_registro_critiche ON sys.sys_positions;

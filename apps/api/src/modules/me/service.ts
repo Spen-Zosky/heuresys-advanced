@@ -6,7 +6,7 @@
 import { pool, withTransaction } from "../../db/client.js";
 import { dominiCheApronoUnaSuperficie } from "../../lib/scope/domains.js";
 import { almenoUnaCellaAperta } from "../../lib/scope/matrix.js";
-import { MANDATI_FUNZIONALI_CON_SUPERFICIE } from "../../lib/scope/mandati.js";
+import { MANDATI_FUNZIONALI_CON_SUPERFICIE, ruoliHannoMandatoPiattaforma } from "../../lib/scope/mandati.js";
 import type { RoleCode } from "../../config/constants.js";
 import { NotFoundError, ForbiddenError, ConflictError, UnprocessableEntityError } from "../../errors/index.js";
 import type {
@@ -595,6 +595,11 @@ export const meService = {
    *  the resolving actor (FK isolation, never from request input); null tenant is allowed (the
    *  column is nullable for platform-scoped users). */
   async updatePreferences(actor: SelfActor, patch: UpdateUserPreferenceBody): Promise<UserPreference> {
+    // L'ordine dei gruppi della barra laterale lo gestisce solo il ruolo PLATFORM_ADMIN (decisione di
+    // Enzo, 2026-11-29): il divieto sta anche qui, non solo nell'interfaccia. Tema, lingua e il ritorno all'ordine standard (null) restano di tutti.
+    if (patch.sidebarOrder != null && !ruoliHannoMandatoPiattaforma(actor.roles as RoleCode[])) {
+      throw new ForbiddenError("Sidebar order is managed by PLATFORM_ADMIN only", "SIDEBAR_ORDER_ADMIN_ONLY");
+    }
     return repo.upsertPreferences(pool, actor.userId, actor.tenantId, patch);
   },
 

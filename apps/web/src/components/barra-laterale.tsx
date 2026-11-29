@@ -262,7 +262,7 @@ interface Maniglia {
 
 function GruppoBarra({ group, icona, titolo, aperto, onCambia, maniglia, trascinato, linea }: { group: NavGroup; icona?: ReactNode; titolo: string; aperto: boolean; onCambia: () => void; maniglia: Maniglia | null; trascinato: boolean; linea: "prima" | undefined }) {
   return (
-    <div className={`sidebar-group border-t border-border ${aperto ? "" : "border-b"}`} data-group={group.id} data-chiuso={aperto ? undefined : ""} data-trascinato={trascinato ? "" : undefined}>
+    <div className={`sidebar-group border-t border-border ${aperto ? "" : "border-b [&:has(+[data-chiuso])]:border-b-0"}`} data-group={group.id} data-chiuso={aperto ? undefined : ""} data-trascinato={trascinato ? "" : undefined}>
       <div className="sidebar-drop-line" data-visibile={linea ? "" : undefined} aria-hidden />
       <div className="sidebar-group-testata flex items-center">
         <button

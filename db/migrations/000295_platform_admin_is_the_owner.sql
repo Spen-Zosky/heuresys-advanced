@@ -126,8 +126,10 @@ BEGIN
     RAISE EXCEPTION '000295: % valutazioni senza soggetto o valutatore', v_n;
   END IF;
 
+  -- Decisione di Enzo del 2026-11-29: il censimento e' un allarme (db_health.py), non
+  -- ferma il deploy (vedi 000287).
   IF EXISTS (SELECT 1 FROM sys.v_user_census_deviation) THEN
-    RAISE EXCEPTION '000295: il censimento non torna piu dopo la rimozione';
+    RAISE WARNING '000295: il censimento dichiarato non torna (allarme, non blocca)';
   END IF;
 
   RAISE NOTICE '000295 done: mandato al proprietario (% amministratori attivi); % righe ri-attribuite; % rimosso; % persone, % utenze di servizio',

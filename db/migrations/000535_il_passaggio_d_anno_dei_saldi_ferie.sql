@@ -30,6 +30,14 @@
 --   è un dato importato, e la discrepanza va decisa a parte. Il riporto dei
 --   giorni non goduti (carryover) resta a 0 come in tutti i saldi esistenti.
 --
+-- ⚠ Il ritorno NON è duraturo da solo: la corsa delle 03:45 (e ogni deploy)
+--   ricrea i saldi che mancano. Per un ritorno che resti, prima si ferma la
+--   chiamata (il passo «garantisco i saldi ferie» di storia36.sh e la chiamata
+--   in coda a questo file), poi si ripristina.
+-- SENTINELLA: `sys.v_persona_attiva_senza_saldo_dell_anno` deve avere 0 righe;
+--   se la chiamata smette di girare, la si vede prima che qualcuno non riesca
+--   a chiedere ferie.
+--
 -- ROLLBACK: `staging.saldi_ferie_rinnova_undo`, una riga per saldo creato, tag
 -- `SFR-YYYYMMDD`. Ripristino di una passata (toglie SOLO le righe create da
 -- quella passata e ancora intatte — goduto, in attesa e rettifica a zero):
@@ -82,6 +90,7 @@ DECLARE
   v_anno int := extract(year FROM CURRENT_DATE)::int;
   v_anni int[];
   v_n    int := 0;
+  v_doppi bigint;
   v_fuori_prima bigint;
   v_fuori_dopo  bigint;
 BEGIN
@@ -113,7 +122,17 @@ BEGIN
       SELECT u.user_id, e.user_employment_hire_date AS hire, c.user_contract_ccnl_level AS ccnl
         FROM sys.sys_users u
         JOIN sys.sys_user_employment e ON e.user_employment_user_id = u.user_id
-        LEFT JOIN sys.sys_user_contracts c ON c.user_contract_user_id = u.user_id
+        -- l'inquadramento è quello del contratto IN VIGORE e più recente, come in
+        -- hierarchy-levels/repository.ts: una join nuda con più contratti darebbe
+        -- due diritti diversi per lo stesso saldo, e ON CONFLICT ne terrebbe uno a caso
+        LEFT JOIN LATERAL (
+          SELECT c2.user_contract_ccnl_level
+            FROM sys.sys_user_contracts c2
+           WHERE c2.user_contract_user_id = u.user_id
+             AND c2.user_contract_status = 'ACTIVE'
+           ORDER BY c2.user_contract_start_date DESC, c2.user_contract_id
+           LIMIT 1
+        ) c ON true
        WHERE u.user_tenant_id = c_rtl
          AND u.user_status = 'ACTIVE'
          AND e.user_employment_hire_date IS NOT NULL
@@ -128,10 +147,19 @@ BEGIN
           AND b.balance_leave_type = t.lt
           AND b.balance_year = y.y);
 
-  -- il giornale PRIMA della scrittura, e si procede solo se copre
+  -- GUARDIA: un saldo, un candidato. Due righe con lo stesso id vorrebbero dire
+  -- due diritti per lo stesso saldo, e non si scrive niente finché non è chiaro.
+  SELECT count(*) - count(DISTINCT balance_id) INTO v_doppi FROM _sfr_nuovi;
+  IF v_doppi > 0 THEN
+    RAISE EXCEPTION 'saldi ferie: % candidati doppi per lo stesso saldo (più contratti in vigore?): non scrivo', v_doppi;
+  END IF;
+
+  -- il giornale PRIMA della scrittura, e si procede solo se copre. Se un saldo
+  -- è stato tolto per altra via e ricreato in un altro giorno, il tag segue
+  -- l'ultima creazione: il ripristino di quel tag lo deve vedere.
   INSERT INTO staging.saldi_ferie_rinnova_undo (balance_id, migrazione)
   SELECT balance_id, v_tag FROM _sfr_nuovi
-  ON CONFLICT (balance_id) DO NOTHING;
+  ON CONFLICT (balance_id) DO UPDATE SET migrazione = EXCLUDED.migrazione, registrato_at = now();
 
   INSERT INTO sys.sys_time_off_balances (
     balance_id, balance_tenant_id, balance_natural_key,
@@ -141,7 +169,7 @@ BEGIN
     origine_dato)
   SELECT n.balance_id, c_rtl,
          'STORIA36::C1::BAL::' || n.user_id || '::' || n.lt || '::' || n.y,
-         n.user_id, n.lt, n.y, n.tot, 0, 0, 0, n.tot, 0, 'IMPORT'
+         n.user_id, n.lt, n.y, n.tot, 0, 0, 0, n.tot, 0, 'MATERIALIZZAZIONE'
     FROM _sfr_nuovi n
   ON CONFLICT DO NOTHING;
   GET DIAGNOSTICS v_n = ROW_COUNT;
@@ -185,9 +213,36 @@ BEGIN
   RETURN v_n;
 END $$;
 
+-- ── (d2) la sentinella dell'invariante ───────────────────────────────────────
+-- Una riga per ogni persona attiva di RTL con assunzione che, per l'anno in corso
+-- (e dal 1° dicembre anche per il successivo), non ha uno dei tre saldi.
+CREATE OR REPLACE VIEW sys.v_persona_attiva_senza_saldo_dell_anno AS
+SELECT u.user_id, y.y AS anno, t.lt AS tipo
+  FROM sys.sys_users u
+  JOIN sys.sys_user_employment e ON e.user_employment_user_id = u.user_id
+ CROSS JOIN LATERAL unnest(
+         CASE WHEN extract(month FROM CURRENT_DATE) = 12
+              THEN ARRAY[extract(year FROM CURRENT_DATE)::int, extract(year FROM CURRENT_DATE)::int + 1]
+              ELSE ARRAY[extract(year FROM CURRENT_DATE)::int] END) AS y(y)
+ CROSS JOIN (VALUES ('VACATION'), ('SICK'), ('PERSONAL')) AS t(lt)
+ WHERE u.user_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+   AND u.user_status = 'ACTIVE'
+   AND e.user_employment_hire_date IS NOT NULL
+   AND extract(year FROM e.user_employment_hire_date) <= y.y
+   AND NOT EXISTS (
+     SELECT 1 FROM sys.sys_time_off_balances b
+      WHERE b.balance_tenant_id = u.user_tenant_id
+        AND b.balance_subject_user_id = u.user_id
+        AND b.balance_leave_type = t.lt
+        AND b.balance_year = y.y);
+
+COMMENT ON VIEW sys.v_persona_attiva_senza_saldo_dell_anno IS
+  'Sentinella (000535): una persona attiva di RTL senza un saldo ferie/malattia/permessi dell''anno (da dicembre anche del successivo). Deve avere 0 righe; la chiude staging.saldi_ferie_rinnova().';
+
 -- ── (e) la prima passata, adesso ─────────────────────────────────────────────
 -- La catena si riapplica a ogni deploy (ADR-0035): la chiamata è idempotente.
--- Oggi (novembre) garantisce solo l'anno in corso e scrive 0 righe; il 2027 si
+-- Oggi (novembre) garantisce solo l'anno in corso: in produzione non manca
+-- nessun saldo 2026 (misurato il 29/11), quindi scrive 0 righe; il 2027 si
 -- crea dal 1° dicembre dall'avanzamento notturno, o prima con
 -- `SELECT * FROM staging.saldi_ferie_rinnova(2027)`.
 DO $$

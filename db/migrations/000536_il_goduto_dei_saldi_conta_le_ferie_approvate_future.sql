@@ -14,7 +14,7 @@
 -- ── LA REGOLA, IN UN POSTO SOLO ─────────────────────────────────────────────
 --   goduto = giorni di presenza nell'anno con lo stato del tipo
 --          + per ogni richiesta APPROVED del tipo che inizia nell'anno e finisce
---            dopo l'ultima presenza registrata: i giorni richiesti MENO le
+--            dopo l'ultima presenza registrata del suo tenant: i giorni richiesti MENO le
 --            presenze già registrate dentro quella richiesta
 -- Così una richiesta non si conta due volte (le sue presenze passate stanno già
 -- nel primo addendo) e una richiesta interamente futura conta per intero.
@@ -52,7 +52,10 @@ LANGUAGE sql STABLE AS $$
          AND r.request_status = 'APPROVED'
          AND r.request_leave_type = p_tipo
          AND extract(year FROM r.request_start_date)::int = p_anno
-         AND r.request_end_date > (SELECT max(attendance_date) FROM sys.sys_attendance)), 0)
+         -- la frontiera e' quella del TENANT della richiesta: usa l'indice (tenant, data) invece
+         -- di scorrere le presenze di tutti (misurato: +55 s sul seed 01 con il massimo globale)
+         AND r.request_end_date > (SELECT max(a3.attendance_date) FROM sys.sys_attendance a3
+                                    WHERE a3.attendance_tenant_id = r.request_tenant_id)), 0)
 $$;
 
 COMMENT ON FUNCTION staging.saldo_goduto(uuid, varchar, int) IS

@@ -1,3 +1,7 @@
+-- GUARDIA ALLINEAMENTO-RTL (ADR-0035): questo file racconta un passaggio storico di RTL che l'allineamento alla corsa (db/scripts/rtl-allinea) ha superato.
+-- Dove il giornale dell'allineamento esiste il corpo si salta; altrove si applica come sempre.
+SELECT (to_regclass('staging.rtl_allinea_org_undo') IS NULL) AS esegui_storica \gset
+\if :esegui_storica
 -- ═══════════════════════════════════════════════════════════════════════════════
 -- 000252_job_roles_for_reconstructed_positions.sql
 --
@@ -179,8 +183,12 @@ BEGIN
     RAISE EXCEPTION 'Ruoli della mappa senza famiglia professionale: %', n_senza_famiglia;
   END IF;
 
-  -- LA PROVA: la sentinella torna a zero
-  SELECT count(*) INTO n_orfane FROM sys.v_positions_without_job_role;
+  -- LA PROVA: la sentinella torna a zero sulle posizioni di questa mappa. Solo su quelle:
+  -- la catena rigira a ogni deploy, e una posizione creata dopo dall'applicazione senza
+  -- ruolo (il contratto lo ammette, jobRoleId e' facoltativo) e' un dato vivo che la
+  -- sentinella v_positions_without_job_role mostra, non un errore di questo file (2026-11-29).
+  SELECT count(*) INTO n_orfane FROM sys.v_positions_without_job_role v
+    JOIN mappa_ruoli m ON m.titolo = v.position_title;
   IF n_orfane <> 0 THEN
     RAISE EXCEPTION 'Posizioni attive ancora senza ruolo professionale: %', n_orfane;
   END IF;
@@ -217,3 +225,4 @@ COMMIT;
 --   DELETE FROM sys.sys_job_roles
 --    WHERE job_role_description LIKE 'Ruolo professionale introdotto con la ricostruzione%';
 -- COMMIT;
+\endif

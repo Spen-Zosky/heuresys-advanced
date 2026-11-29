@@ -15,6 +15,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { loginRaw } from "./helpers/login.js";
+import { platformAdmin } from "./helpers/actors.js";
 import { pool, closePool } from "../src/db/client.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 
@@ -100,18 +101,31 @@ describe("/v1/me/preferences (WS-4 P1)", () => {
     expect(p.json()).toEqual({ theme: "light", locale: "en", sidebarOrder: null });
   });
 
-  it("PATCH sidebarOrder persists the order; omitting it keeps it; null restores the standard order", async () => {
+  it("PATCH sidebarOrder è del solo PLATFORM_ADMIN: persiste, omesso resta, null torna allo standard", async () => {
+    const adminActor = await platformAdmin();
+    const adminS = await login(suite, adminActor.email);
+    await pool.query(`DELETE FROM sys.sys_user_preferences WHERE user_preference_user_id = $1`, [adminS.userId]);
     const ordine = ["nav-people", "nav-dashboards", "nav-organization"];
-    const p = await patchPrefs(suite, employeeS, { sidebarOrder: ordine });
+    const p = await patchPrefs(suite, adminS, { sidebarOrder: ordine });
     expect(p.statusCode).toBe(200);
     expect(p.json().sidebarOrder).toEqual(ordine);
-    const altro = await patchPrefs(suite, employeeS, { theme: "light" });
+    const altro = await patchPrefs(suite, adminS, { theme: "light" });
     expect(altro.json().sidebarOrder).toEqual(ordine);
-    expect((await getPrefs(suite, employeeS)).json().sidebarOrder).toEqual(ordine);
-    const reset = await patchPrefs(suite, employeeS, { sidebarOrder: null });
+    expect((await getPrefs(suite, adminS)).json().sidebarOrder).toEqual(ordine);
+    const reset = await patchPrefs(suite, adminS, { sidebarOrder: null });
     expect(reset.statusCode).toBe(200);
     expect(reset.json().sidebarOrder).toBeNull();
+    expect((await getPrefs(suite, adminS)).json().sidebarOrder).toBeNull();
+    await pool.query(`DELETE FROM sys.sys_user_preferences WHERE user_preference_user_id = $1`, [adminS.userId]);
+  });
+
+  it("PATCH sidebarOrder da un ruolo diverso da PLATFORM_ADMIN → 403 SIDEBAR_ORDER_ADMIN_ONLY, e null resta permesso", async () => {
+    const p = await patchPrefs(suite, employeeS, { sidebarOrder: ["nav-people", "nav-dashboards"] });
+    expect(p.statusCode).toBe(403);
+    expect(p.json().error.code).toBe("SIDEBAR_ORDER_ADMIN_ONLY");
     expect((await getPrefs(suite, employeeS)).json().sidebarOrder).toBeNull();
+    const reset = await patchPrefs(suite, employeeS, { sidebarOrder: null });
+    expect(reset.statusCode).toBe(200);
   });
 
   it("PATCH with an invalid sidebarOrder → 400", async () => {

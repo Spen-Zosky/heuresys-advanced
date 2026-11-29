@@ -1,3 +1,7 @@
+-- GUARDIA ALLINEAMENTO-RTL (ADR-0035): questo file racconta un passaggio storico di RTL che l'allineamento alla corsa (db/scripts/rtl-allinea) ha superato.
+-- Dove il giornale dell'allineamento esiste il corpo si salta; altrove si applica come sempre.
+SELECT (to_regclass('staging.rtl_allinea_org_undo') IS NULL) AS esegui_storica \gset
+\if :esegui_storica
 -- ═══════════════════════════════════════════════════════════════════════════════
 -- 000258_reconnect_position_tree.sql
 --
@@ -290,3 +294,4 @@ COMMIT;
 --   I riporti precedenti puntavano a posizioni disattivate o non esistevano: il
 --   ritorno allo stato di partenza e' lo snapshot pre-migrazione, non uno script.
 --   La funzione si riporta indietro ricreandola senza il ramo R5.
+\endif

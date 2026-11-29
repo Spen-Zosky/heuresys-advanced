@@ -13,6 +13,11 @@
 --   `staging.saldo_ferie_diritto()` (la regola di 000535) dove oggi differisce
 --   (misurato il 2026-11-29: 39 persone su 158, il 2026 era un import del vecchio
 --   sistema). NON tocca goduto, in attesa, riporto, rettifica, maturato.
+-- ⚠ DICHIARATO: (1) la regola è la convenzione del progetto (000535), non il CCNL alla lettera
+--   (quadri nell'anno di assunzione, ex festività variabili); (2) `balance_accrued_days` resta al
+--   valore vecchio: dopo lo script maturato e totale divergono per le righe allineate, mentre nei
+--   saldi creati dalla 000535 sono uguali; (3) una rettifica già presente non si tocca (si conta
+--   e si stampa); (4) la tabella del giornale nasce da questo script, non dalla catena.
 -- GUARDIA: solo righe con origine IMPORT (un gesto nativo non si sovrascrive,
 --   000446 D5=C); la riga non deve restare con goduto oltre spettanza+riporto+
 --   rettifica (se sì, si salta e si dice quale).

@@ -70,23 +70,35 @@ function soliTratti(x: Tratti): GhostTraits {
   return { sourceParentId: x.sourceParentId, level: x.level, kind: x.kind, code: x.code, name: x.name, sourceType: x.sourceType };
 }
 
-/** Pura: accoppia per unità reale le righe aperte e quelle vive e dice che cosa è cambiato. */
+/**
+ * La chiave con cui la riforma riconosce una riga: l'unità reale, oppure, per un ruolo che non
+ * copia una unità (il Capo filiale, ADR-0063 D2 E1), il tipo e l'unità sotto cui sta.
+ */
+export function chiaveGhost(x: Tratti): string | null {
+  if (x.sourceUnitId) return x.sourceUnitId;
+  return x.kind === "FILIALE" && x.sourceParentId ? `FILIALE@${x.sourceParentId}` : null;
+}
+
+/** Pura: accoppia per unità reale (o per ruolo) le righe aperte e quelle vive e dice che cosa è cambiato. */
 export function confrontaDeriva(aperte: Tratti[], vive: Tratti[]): GhostDriftItem[] {
-  const viveDi = new Map(vive.filter((v) => v.sourceUnitId).map((v) => [v.sourceUnitId!, v]));
+  const viveDi = new Map<string, Tratti>();
+  for (const v of vive) { const k = chiaveGhost(v); if (k) viveDi.set(k, v); }
   const visti = new Set<string>();
   const out: GhostDriftItem[] = [];
   for (const g of aperte) {
-    const v = g.sourceUnitId ? viveDi.get(g.sourceUnitId) : undefined;
-    if (!v) {
+    const k = chiaveGhost(g);
+    const v = k ? viveDi.get(k) : undefined;
+    if (!k || !v) {
       out.push({ change: "USCITA", sourceUnitId: g.sourceUnitId, ghost: soliTratti(g), live: null, changedFields: [] });
       continue;
     }
-    visti.add(v.sourceUnitId!);
+    visti.add(k);
     const campi = GHOST_DRIFT_FIELD_VALUES.filter((c) => g[c] !== v[c]);
     if (campi.length) out.push({ change: "MODIFICATA", sourceUnitId: g.sourceUnitId, ghost: soliTratti(g), live: soliTratti(v), changedFields: campi });
   }
   for (const v of vive) {
-    if (v.sourceUnitId && visti.has(v.sourceUnitId)) continue;
+    const k = chiaveGhost(v);
+    if (k && visti.has(k)) continue;
     out.push({ change: "NUOVA", sourceUnitId: v.sourceUnitId, ghost: null, live: soliTratti(v), changedFields: [] });
   }
   const ordine = (x: GhostDriftItem) => (x.live ?? x.ghost)!;

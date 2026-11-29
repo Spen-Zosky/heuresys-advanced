@@ -18,6 +18,9 @@
 --   3. Le posizioni delle due ex responsabili d'area (POS-CMD-AREA-MI, POS-CMD-AREA-BSBG) passano nella
 --      Direzione Rete Commerciale come «Coordinatore territoriale», riportano al responsabile della direzione,
 --      senza unità sotto. Le due Aree restano spente (già chiuse l'11 novembre): non si toccano.
+--   3bis. I due posti che le coordinatrici occupavano prima (responsabile consulenza di Milano Centro, responsabile
+--      gestione cassa e pagamenti in Governo e Supporto Rete) restano nell'organigramma come posizioni VACANTI,
+--      con lo stesso titolo, la stessa unità e lo stesso riporto: nessuno ci viene spostato (decisione del coordinatore).
 --   4. Il responsabile della direzione ha ora unità attive sotto di sé: il ruolo di comando atteso passa da
 --      TEAM_LEADER a MANAGER (sys.v_ruoli_di_comando_attesi): si concede MANAGER e si revoca TEAM_LEADER.
 --   5. La storia dell'organigramma racconta la rinomina e i 10 spostamenti (regola C6c); l'inglese dei testi cambiati
@@ -134,6 +137,13 @@ BEGIN
      OR EXISTS (SELECT 1 FROM un WHERE c IN ('AREA-MI', 'AREA-BSBG') AND att) THEN
     RAISE EXCEPTION 'guardia: le due posizioni d''area non hanno ciascuna un titolare attivo, oppure un''Area è riaccesa; niente scritto';
   END IF;
+  IF EXISTS (SELECT 1 FROM po WHERE c IN ('POS-FIL-MI-CEN-CONS-9', 'POS-DIR-RETE-GCPA-1')) THEN
+    RAISE EXCEPTION 'guardia: i codici delle due posizioni vacanti esistono già; niente scritto';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM po WHERE c = 'POS-FIL-MI-CEN-CASS-2') OR NOT EXISTS (SELECT 1 FROM po WHERE c = 'POS-FIL-MI-SEM-CONS-1')
+     OR NOT EXISTS (SELECT 1 FROM un WHERE c = 'DIR-RETE' AND att) THEN
+    RAISE EXCEPTION 'guardia: mancano le posizioni da cui si ricavano i due posti vacanti; niente scritto';
+  END IF;
   IF EXISTS (SELECT 1 FROM un WHERE att AND padre IN (SELECT id FROM un WHERE c IN ('AREA-MI', 'AREA-BSBG'))) THEN
     RAISE EXCEPTION 'guardia: un''Area spenta ha unità attive sotto di sé; niente scritto';
   END IF;
@@ -230,6 +240,30 @@ UPDATE sys.sys_positions
    SET position_reports_to_position_id = (SELECT id FROM po WHERE c = 'POS-CMD-DIR-COORD'), updated_at = now()
  WHERE position_id IN (SELECT posto_id FROM fil);
 
+-- 2bis. I due posti lasciati liberi dalle coordinatrici restano come posizioni vacanti (stesso titolo, unità e riporto di prima).
+CREATE TEMP TABLE vacanti ON COMMIT DROP AS
+SELECT v.nuovo_codice, v.job_da, p.position_title AS titolo, p.position_organization_unit_id AS unita,
+       p.position_reports_to_position_id AS riporta, p.position_criticality AS criticita, p.position_effective_from AS dal,
+       t.text AS titolo_en
+  FROM (VALUES ('POS-FIL-MI-CEN-CONS-9', 'POS-CMD-AREA-MI',   'POS-FIL-MI-SEM-CONS-1'),
+               ('POS-DIR-RETE-GCPA-1',  'POS-CMD-AREA-BSBG', 'POS-FIL-MI-CEN-CASS-2')) AS v(nuovo_codice, vecchio, job_da)
+  JOIN sys.sys_positions p ON p.position_code = v.vecchio AND p.position_tenant_id = (SELECT tenant FROM ctx)
+  LEFT JOIN sys.sys_reference_translations t ON t.entity_table = 'sys_positions' AND t.entity_id = p.position_id
+       AND t.field = 'title' AND t.locale = 'en';
+-- un posto vacante non ha titolare: nessuna assegnazione si crea
+WITH ins AS (
+  INSERT INTO sys.sys_positions (position_tenant_id, position_code, position_title, position_organization_unit_id,
+                                 position_job_role_id, position_reports_to_position_id, position_criticality,
+                                 position_is_active, position_effective_from)
+  SELECT (SELECT tenant FROM ctx), v.nuovo_codice, v.titolo, v.unita,
+         (SELECT position_job_role_id FROM sys.sys_positions WHERE position_code = v.job_da AND position_tenant_id = (SELECT tenant FROM ctx)),
+         v.riporta, v.criticita, true, v.dal
+    FROM vacanti v
+  RETURNING position_id
+)
+INSERT INTO staging.rtl_rete_commerciale_undo (run_id, azione, tabella, chiave)
+SELECT (SELECT run_id FROM ctx), 'INSERT', 'sys_positions', position_id FROM ins;
+
 -- 3. Le due coordinatrici territoriali: stessa posizione (il codice è un identificatore stabile), nuova casa e nuovo titolo.
 UPDATE sys.sys_positions p
    SET position_organization_unit_id = (SELECT id FROM un WHERE c = 'DIR-COORD'),
@@ -248,6 +282,9 @@ UPDATE sys.sys_positions
 -- 4. L'inglese dei testi cambiati, in due passate: prima il nome inglese della direzione e i titoli delle coordinatrici,
 --    poi il titolo inglese del responsabile, che contiene il nome inglese della direzione (sys.fn_titolo_responsabile).
 INSERT INTO en SELECT 'sys_positions', (SELECT id FROM po WHERE po.c = c.posto), 'title', c.nuovo_en FROM coord c;
+INSERT INTO en SELECT 'sys_positions', n.position_id, 'title', v.titolo_en
+  FROM vacanti v JOIN sys.sys_positions n ON n.position_code = v.nuovo_codice AND n.position_tenant_id = (SELECT tenant FROM ctx)
+ WHERE v.titolo_en IS NOT NULL;
 
 INSERT INTO staging.rtl_rete_commerciale_undo (run_id, azione, tabella, chiave, riga_prima)
 SELECT (SELECT run_id FROM ctx), CASE WHEN t.reference_translation_id IS NULL THEN 'INSERT' ELSE 'UPDATE' END,
@@ -412,14 +449,15 @@ BEGIN
     (SELECT md5(string_agg(to_jsonb(t)::text, '|' ORDER BY t.organization_unit_id)) FROM sys.sys_organization_units t
       WHERE t.organization_unit_id NOT IN (SELECT id FROM unita_toccate)) AS unita,
     (SELECT md5(string_agg(to_jsonb(t)::text, '|' ORDER BY t.position_id)) FROM sys.sys_positions t
-      WHERE t.position_id NOT IN (SELECT id FROM posizioni_toccate)) AS posizioni,
+      WHERE t.position_id NOT IN (SELECT id FROM posizioni_toccate)
+        AND t.position_code NOT IN ('POS-FIL-MI-CEN-CONS-9', 'POS-DIR-RETE-GCPA-1')) AS posizioni,
     (SELECT md5(string_agg(to_jsonb(t)::text, '|' ORDER BY t.user_auth_role_id)) FROM sys.sys_user_auth_roles t
       WHERE t.user_auth_role_user_id <> (SELECT persona FROM tit WHERE posto = 'POS-CMD-DIR-COORD')) AS ruoli_altri,
     (SELECT md5(string_agg(to_jsonb(t)::text, '|' ORDER BY t.organization_unit_id)) FROM sys.sys_organization_units t
       WHERE t.organization_unit_code IN ('AREA-MI', 'AREA-BSBG', 'DIR-RETE')) AS aree_e_servizio,
     (SELECT md5(string_agg(to_jsonb(t)::text, '|' ORDER BY t.ghost_code)) FROM (SELECT ghost_level, ghost_kind, ghost_code, ghost_name, source_type FROM sys.v_ghost_units_derivate) t) AS ghost,
     (SELECT count(*) FROM sys.sys_organization_units) AS n_unita,
-    (SELECT count(*) FROM sys.sys_positions) AS n_posizioni,
+    (SELECT count(*) FROM sys.sys_positions) - 2 AS n_posizioni,
     (SELECT count(*) FROM sys.sys_user_position_assignments) AS n_assegnazioni,
     (SELECT count(*) FROM sys.sys_users) AS n_persone
   INTO i;
@@ -431,6 +469,13 @@ BEGIN
       p.aree_e_servizio = i.aree_e_servizio, p.ghost = i.ghost, p.n_unita = i.n_unita, p.n_posizioni = i.n_posizioni,
       p.n_assegnazioni = i.n_assegnazioni, p.n_persone = i.n_persone;
   END IF;
+
+  -- I due posti vacanti esistono, sono attivi e non hanno titolare.
+  SELECT count(*) INTO n FROM sys.sys_positions x
+   WHERE x.position_code IN ('POS-FIL-MI-CEN-CONS-9', 'POS-DIR-RETE-GCPA-1') AND x.position_is_active
+     AND x.position_job_role_id IS NOT NULL
+     AND NOT EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a WHERE a.user_position_assignment_position_id = x.position_id);
+  IF n <> 2 THEN RAISE EXCEPTION 'post-condizione: attesi 2 posti vacanti, trovati %', n; END IF;
 
   -- La forma nuova dell'albero.
   SELECT count(*) INTO n FROM sys.sys_organization_units

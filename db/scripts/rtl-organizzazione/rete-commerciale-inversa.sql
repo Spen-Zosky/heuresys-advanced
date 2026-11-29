@@ -60,6 +60,11 @@ BEGIN
      WHERE position_id = r.chiave;
   END LOOP;
 
+  -- le posizioni vacanti create dalla corsa si spengono (non si cancellano: il codice resta occupato)
+  UPDATE sys.sys_positions SET position_is_active = false, position_effective_to = CURRENT_DATE, updated_at = now()
+   WHERE position_id IN (SELECT chiave FROM staging.rtl_rete_commerciale_undo
+                          WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'INSERT' AND tabella = 'sys_positions');
+
   -- bacini di successione
   FOR r IN SELECT chiave, riga_prima FROM staging.rtl_rete_commerciale_undo
             WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'UPDATE' AND tabella = 'sys_succession_pools' LOOP

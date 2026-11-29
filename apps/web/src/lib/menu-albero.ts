@@ -240,6 +240,7 @@ export const ICONA_GRUPPO: Record<string, string> = {
   me: "House",
   organization: "Network",
   people: "Users",
+  processes: "Workflow",
 };
 export const ICONA_RAMO: Record<string, string> = {
   ag_assistenti: "MessageCircleMore",
@@ -278,7 +279,7 @@ export const ICONA_VOCE: Record<string, string> = {
   "/dashboard": "LayoutPanelTop",
   "/dashboard/company": "AppWindow",
   "/dashboard/tenant": "Factory",
-  "/dashboard/platform": "Circle",
+  "/dashboard/platform": "ServerCog",
   "/dashboard/org": "Gauge",
   "/org-director": "Compass",
   "/dashboard/branch": "Store",
@@ -345,13 +346,13 @@ export const ICONA_VOCE: Record<string, string> = {
   "/admin/mfa-policy": "Fingerprint",
   "/provenance": "FileSearch",
   "/generated-origins": "DatabaseZap",
-  "/whistleblowing-console": "Circle",
+  "/whistleblowing-console": "TriangleAlert",
   "/content": "Newspaper",
   "/blueprints": "DraftingCompass",
   "/tenant-blueprints": "FileStack",
   "/tenants": "Landmark",
   "/consolidation": "GitMerge",
   "/seed-acquisition/runs": "Download",
-  "/system-health": "Circle",
-  "/leads": "Circle",
+  "/system-health": "Activity",
+  "/leads": "Contact",
 };

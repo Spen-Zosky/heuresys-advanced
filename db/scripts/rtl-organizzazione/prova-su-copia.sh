@@ -120,7 +120,7 @@ SQL
     trap 'rm -f "$ENV_TMP"' EXIT
     { printf 'POSTGRES_HOST=127.0.0.1\nPOSTGRES_PORT=%s\nPOSTGRES_DB=%s\nPOSTGRES_USER=%s\nPOSTGRES_PASSWORD=%s\n' \
         "$PGPORT_LOCAL" "$(nome)" "$ROLE" "$POSTGRES_PASSWORD"; } > "$ENV_TMP"
-    ENV_FILE="$ENV_TMP" bash "$ROOT/db/scripts/migrate.sh"
+    bash "$ROOT/db/scripts/migrate.sh" "$ENV_TMP"
     ;;
   togli)
     DB="$(nome)"

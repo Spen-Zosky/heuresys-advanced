@@ -1620,7 +1620,15 @@
       "requestId": "Richiesta",
       "stepId": "Passo",
       "surveyId": "Questionario",
-      "versionId": "Versione"
+      "versionId": "Versione",
+      "horizonsMonths": "Orizzonti in mesi",
+      "draws": "Estrazioni della simulazione",
+      "annualExitRate": "Tasso di uscita annuo imposto",
+      "positionIds": "Posizioni",
+      "constraints": "Vincoli",
+      "maxMoves": "Numero massimo di spostamenti",
+      "maxReadinessMonths": "Prontezza massima in mesi",
+      "protectCritical": "Proteggi le posizioni critiche"
     },
     "valori": {
       "ACCEPTED": "Accettata",
@@ -2408,7 +2416,7 @@
         "testo": "Il valore numerico della valutazione, sulla scala indicata accanto."
       },
       "rischioDiUscita": {
-        "termine": "rischio di uscita",
+        "termine": "rischio di abbandono|rischio di uscita",
         "testo": "La probabilità stimata che la persona lasci l'azienda nei prossimi mesi, da segnali come anzianità, valutazioni e mercato."
       },
       "indice": {
@@ -2717,10 +2725,12 @@
     "metodo": "Metodo dei quattro quinti: per ogni tratto si confronta, gruppo per gruppo, la quota di persone con esito favorevole ({{favorevole}}) su {{persone}} persone; il rapporto fra la quota più bassa e la più alta deve essere almeno {{soglia}}. I gruppi con meno di {{minimo}} persone sono riuniti e non confrontati, e per loro non si mostra quante persone hanno l'esito favorevole.",
     "favorevole": {
       "PRONTO_ENTRO_6_MESI": "pronta ora o entro sei mesi",
-      "NON_A_RISCHIO_ALTO": "non segnalata a rischio di uscita alto o critico",
+      "NON_A_RISCHIO_ALTO": "non segnalata a rischio di abbandono alto o critico",
       "DIVARIO_AL_PIU_LIEVE": "allineata al ruolo o con un divario lieve",
       "POTENZIALE_ALTO": "valutata ad alto potenziale",
-      "RIMPIAZZO_SCELTO": "scelta come rimpiazzo"
+      "RIMPIAZZO_SCELTO": "scelta come rimpiazzo",
+      "RICEVE_UNO_SPOSTAMENTO": "scelta per uno spostamento",
+      "SPOSTATA_IN_PIU_DELLA_META_DELLE_ESTRAZIONI": "spostata internamente in più della metà delle estrazioni"
     },
     "colTratto": "Tratto protetto",
     "colGruppi": "Gruppi",

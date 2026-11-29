@@ -142,7 +142,7 @@ export const TITOLI_EN: Readonly<Record<string, string>> = {
   "Aderenza alle posizioni": "Position fit",
   // Talento e successione
   "Punteggi di talento": "Talent scores",
-  "Rischio di uscita": "Flight risk",
+  "Rischio di abbandono": "Attrition risk",
   "Previsioni dei modelli": "Model predictions",
   "Unità negli scenari what-if": "Units in what-if scenarios",
   "Presenza negli scenari what-if": "Presence in what-if scenarios",

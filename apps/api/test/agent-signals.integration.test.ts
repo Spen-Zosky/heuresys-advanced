@@ -33,6 +33,11 @@ const conteggiBusiness = async (): Promise<Record<string, number>> => {
   return r.rows[0]!;
 };
 
+const apertePerId = async (): Promise<string[]> =>
+  (await pool.query<{ id: string }>(
+    `SELECT agent_signal_id::text AS id FROM sys.sys_agent_signals WHERE agent_signal_status = 'APERTA' ORDER BY 1`,
+  )).rows.map((r) => r.id);
+
 beforeAll(async () => {
   const t = await pool.query<{ tenant_id: string }>(`SELECT tenant_id FROM sys.sys_tenancies WHERE tenant_code = $1`, [RTL]);
   if (!t.rows[0]) throw new Error("tenant RTL_BANK assente nella copia della CI");
@@ -42,6 +47,7 @@ beforeAll(async () => {
 describe("segnalatori F4a: il giro", () => {
   it("segnala nel perimetro, non tocca le tabelle di business e non ripete", async () => {
     const prima = await conteggiBusiness();
+    const gia = new Set(await apertePerId());
     const uno = await giro();
     expect(await conteggiBusiness()).toEqual(prima);
     expect(uno.outOfScope).toBe(0);
@@ -66,16 +72,23 @@ describe("segnalatori F4a: il giro", () => {
          FROM sys.sys_agent_signals s JOIN sys.sys_inbox_notifications n ON n.notification_id = s.agent_signal_notification_id
         WHERE s.agent_signal_status = 'APERTA'`,
     );
-    expect(avvisi.rows.length).toBe(uno.opened);
+    // la copia di produzione porta già le sue segnalazioni aperte: la tabella non si presume vuota,
+    // e le nuove sono quelle che il primo giro ha aggiunto
+    const nuove = (await apertePerId()).filter((id) => !gia.has(id));
+    expect(nuove.length).toBe(uno.opened);
+    expect(avvisi.rows.length).toBeGreaterThanOrEqual(uno.opened);
     for (const a of avvisi.rows) {
       expect(a.type).toBe("SYSTEM");
       expect(messaggioDellAvviso(a.type, a.subject, a.body)?.code).toMatch(/^AGENT_SIGNAL_/);
     }
 
+    const dopoIlPrimo = await apertePerId();
     const due = await giro();
     expect(due.opened).toBe(0);
     expect(due.notified).toBe(0);
-    expect(due.kept).toBe(uno.opened);
+    // «non ripete»: il secondo giro lascia le stesse segnalazioni aperte del primo (la copia di produzione
+    // ne porta di sue: non si confrontano i conteggi di «kept», che dipendono da cosa c'era già)
+    expect(await apertePerId()).toEqual(dopoIlPrimo);
     expect(due.outOfScope).toBe(0);
   });
 

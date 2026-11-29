@@ -16,6 +16,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { loginRaw } from "./helpers/login.js";
 import { closePool, pool } from "../src/db/client.js";
+import { personaInForza } from "../src/lib/scope/persone.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 
 const PWD = TEST_PERSONA_PASSWORD;
@@ -108,7 +109,7 @@ describe("GET /v1/analytics/* integration", () => {
     const body = await getJson<WorkforceBody>("/v1/analytics/workforce", platformS);
     expect(body.scope.kind).toBe("PLATFORM");
     expect(body.scope.tenantId).toBeNull();
-    const expectedHeadcount = await num(`SELECT count(*)::text AS n FROM sys.sys_users WHERE user_type <> 'SERVICE'`);
+    const expectedHeadcount = await num(`SELECT count(*)::text AS n FROM sys.sys_users u WHERE ${personaInForza("u")}`);
     expect(body.totalHeadcount).toBe(expectedHeadcount);
     expect(body.byOrgUnit.length).toBeGreaterThan(0);
     expect(body.byJobRole.length).toBeGreaterThan(0);
@@ -130,7 +131,7 @@ describe("GET /v1/analytics/* integration", () => {
            ON a.user_position_assignment_user_id = u.user_id
           AND a.user_position_assignment_kind = 'PRIMARY' AND a.user_position_assignment_status = 'ACTIVE'
          LEFT JOIN sys.sys_positions p ON p.position_id = a.user_position_assignment_position_id
-        WHERE u.user_type <> 'SERVICE'`,
+        WHERE ${personaInForza("u")}`,
     );
     expect(body.byJobRole.length).toBe(titoli);
   });
@@ -141,7 +142,7 @@ describe("GET /v1/analytics/* integration", () => {
     expect(body.scope.tenantId).not.toBeNull();
     // Own-tenant headcount equals the live per-tenant user count.
     const { rows } = await pool.query<{ n: string }>(
-      `SELECT count(*)::text AS n FROM sys.sys_users WHERE user_tenant_id = $1::uuid AND user_type <> 'SERVICE'`,
+      `SELECT count(*)::text AS n FROM sys.sys_users u WHERE u.user_tenant_id = $1::uuid AND ${personaInForza("u")}`,
       [body.scope.tenantId],
     );
     expect(body.totalHeadcount).toBe(Number(rows[0]?.n ?? 0));

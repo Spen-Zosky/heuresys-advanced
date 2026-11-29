@@ -3233,6 +3233,12 @@
      "path": "/nel-tempo",
      "permission": "scenario:create"
     },
+    "post_sotto_vincoli": {
+     "classe": "B",
+     "method": "POST",
+     "path": "/sotto-vincoli",
+     "permission": "scenario:create"
+    },
     "post_uscite": {
      "classe": "B",
      "method": "POST",

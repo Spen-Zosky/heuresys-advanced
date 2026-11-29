@@ -389,7 +389,15 @@ VALUES
   ('sys_scenario_shadow_positions', 'nativo', 'EMENDATO per la mig 000515 (ADR-0063 D5, F3a): struttura ombra: posizioni copiate per uno scenario, scritte solo dall''API'),
   ('sys_scenario_shadow_assignments', 'nativo', 'EMENDATO per la mig 000515 (ADR-0063 D5, F3a): struttura ombra: titolari copiati per uno scenario, scritte solo dall''API'),
   ('sys_agent_signals', 'nativo', 'EMENDATO per la mig 000522 (ADR-0063 E6, F4a): segnalazioni degli agenti a una persona del tenant, scritte solo dal segnalatore'),
-  ('sys_ghost_units', 'nativo', 'EMENDATO per la mig 000523 (ADR-0063 D2, G1): storia dell''organizzazione ghost, derivata dall''albero delle unita'' e scritta solo da sys.sys_ghost_riforma');
+  ('sys_ghost_units', 'nativo', 'EMENDATO per la mig 000523 (ADR-0063 D2, G1): storia dell''organizzazione ghost, derivata dall''albero delle unita'' e scritta solo da sys.sys_ghost_riforma'),
+  ('sys_cockpit_indicators', 'nativo', 'EMENDATO per la mig 000528 (ADR-0063 D2): catalogo degli strumenti del cockpit dei ruoli ghost, della piattaforma'),
+  ('sys_cockpit_thresholds', 'nativo', 'EMENDATO per la mig 000528 (ADR-0063 D3): soglie del cockpit per tenant, proposte dall''agente e approvate dalla persona'),
+  ('sys_cockpit_indicator_snapshots', 'nativo', 'EMENDATO per la mig 000528 (ADR-0063 D2): fotografie degli strumenti del cockpit, scritte dal giro notturno'),
+  ('sys_cockpit_alert_acks', 'nativo', 'EMENDATO per la mig 000528 (ADR-0063 D3): riconoscimenti e accantonamenti degli allarmi del cockpit, scritti dall''API'),
+  ('sys_employment_exit_assessments', 'nativo', 'EMENDATO per la mig 000529 (ADR-0063 D3): giudizi sulle uscite, proposti dall''agente e confermati dalla persona'),
+  ('sys_attrition_forecasts', 'nativo', 'EMENDATO per la mig 000529 (ADR-0063 D2): stime delle uscite, scritte dal modello di previsione'),
+  ('sys_headcount_plans', 'nativo', 'EMENDATO per la mig 000530 (ADR-0063 D3): piano dell''organico per unità e periodo, scritto e approvato dalla persona'),
+  ('sys_cockpit_interventions', 'nativo', 'EMENDATO per la mig 000530 (ADR-0063 D3): interventi del cockpit preparati dall''agente e confermati dalla persona');
 
 INSERT INTO sys.sys_classificazione_direzione_dato (tabella, stato, motivo)
 SELECT tabella, stato, motivo FROM _classificazione_000429
@@ -413,15 +421,15 @@ BEGIN
   -- database vuoto le due misure coincidono (315); su uno gia' popolato le righe in piu'
   -- appartengono ad altri file e non sono un errore di questo.
   SELECT count(*) INTO n_dich FROM _classificazione_000429;
-  IF n_dich <> 338 THEN
-    RAISE EXCEPTION '000429: il file dichiara % righe di classificazione, attese 338', n_dich;
+  IF n_dich <> 346 THEN
+    RAISE EXCEPTION '000429: il file dichiara % righe di classificazione, attese 346', n_dich;
   END IF;
 
   SELECT count(*) INTO n_proprie
     FROM _classificazione_000429 d
     JOIN sys.sys_classificazione_direzione_dato c ON c.tabella = d.tabella AND c.stato = d.stato;
-  IF n_proprie <> 338 THEN
-    RAISE EXCEPTION '000429: attese 338 righe di classificazione di questo file, trovate %', n_proprie;
+  IF n_proprie <> 346 THEN
+    RAISE EXCEPTION '000429: attese 346 righe di classificazione di questo file, trovate %', n_proprie;
   END IF;
 
   SELECT count(*) INTO n_non_class FROM sys.v_tabelle_non_classificate;
@@ -440,14 +448,17 @@ BEGIN
   -- 82 nativo da 000515: le undici tabelle del motore degli scenari (F3a).
   -- 83 nativo da 000522: sys_agent_signals (F4a).
   -- 84 nativo da 000523: sys_ghost_units, la storia dell'organizzazione ghost (G1).
-  IF n_ibrido <> 77 OR n_nativo <> 84 OR n_importato <> 131 OR n_infra <> 46 THEN
-    RAISE EXCEPTION '000429: conteggio inatteso — ibrido=% nativo=% importato=% infrastruttura=% (attesi 77/84/131/46)',
+  -- 88 nativo da 000528: le quattro tabelle del cockpit dei ruoli ghost.
+  -- 90 nativo da 000529: giudizi sulle uscite e stime delle uscite.
+  -- 92 nativo da 000530: piano dell'organico e interventi del cockpit.
+  IF n_ibrido <> 77 OR n_nativo <> 92 OR n_importato <> 131 OR n_infra <> 46 THEN
+    RAISE EXCEPTION '000429: conteggio inatteso — ibrido=% nativo=% importato=% infrastruttura=% (attesi 77/92/131/46)',
       n_ibrido, n_nativo, n_importato, n_infra;
   END IF;
 
   SELECT count(*) INTO n_tot FROM sys.sys_classificazione_direzione_dato;
   n_altre := n_tot - n_proprie;
-  RAISE NOTICE '000429: 338 tabelle classificate (77 ibrido, 84 nativo, 131 importato, 46 infrastruttura); altre righe gia'' presenti, di altri file: %; v_tabelle_non_classificate a zero.', n_altre;
+  RAISE NOTICE '000429: 346 tabelle classificate (77 ibrido, 92 nativo, 131 importato, 46 infrastruttura); altre righe gia'' presenti, di altri file: %; v_tabelle_non_classificate a zero.', n_altre;
 END $$;
 
 COMMIT;

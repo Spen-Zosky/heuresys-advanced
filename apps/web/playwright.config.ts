@@ -75,6 +75,12 @@ export default defineConfig({
   //  perche' la variabile lo sovrascriveva. Il difetto vero non era l'assenza del referto:
   //  era che nessuno DICEVA dove fosse. Ora lo dice questo commento e lo stampa lo script.)
   reporter: [["list"]],
+  // In CI Playwright raccoglie da sé le informazioni git: sulle PR lancia un `git fetch`
+  // con un limite di 3 s e, se lo supera, lo uccide lasciando `.git/shallow.lock`. Il passo
+  // successivo del workflow che fa `git fetch` cade allora con «File già esistente»
+  // (PR #610, job 141208053608, runner della mule, 2026-11-29). Quelle informazioni non le
+  // usa nessuno (il reporter è `list`): la raccolta resta spenta.
+  captureGitInfo: { commit: false, diff: false },
   use: {
     baseURL: WEB_BASE_URL,
     trace: "retain-on-failure",

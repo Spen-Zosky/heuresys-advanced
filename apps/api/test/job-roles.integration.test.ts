@@ -271,6 +271,43 @@ describe("/v1/job-roles/* integration", () => {
     expect(daPiattaforma.statusCode).toBe(200);
   });
 
+  it("D1 — un cliente con job_role:update non modifica una voce del catalogo comune presente nel suo profilo (403), la piattaforma si'", async () => {
+    // Voce del catalogo (proprietario NULL) il cui codice sta nel profilo della banca:
+    // e' leggibile dal cliente, ma non scrivibile. Si deriva dal vivo, niente elenchi cablati.
+    const bancaId = (await pool.query<{ id: string }>(
+      `SELECT user_tenant_id AS id FROM sys.sys_users WHERE lower(user_email) = $1`,
+      ["tommaso.fiore@rtl-bank.org"],
+    )).rows[0]!.id;
+    const codici = await codiciDelProfilo(pool, bancaId, "job_roles");
+    const voce = await pool.query<{ id: string; name: string }>(
+      `SELECT job_role_id AS id, job_role_name AS name FROM sys.sys_job_roles
+        WHERE job_role_tenant_id IS NULL AND job_role_code = ANY($1::text[]) LIMIT 1`,
+      [codici],
+    );
+    expect(voce.rowCount, "nessuna voce comune nel profilo: la prova non discrimina").toBe(1);
+    const { id, name } = voce.rows[0]!;
+    const tenantAdmin = await login(suite, "federica.marchetti@rtl-bank.org");
+    const res = await suite.app.inject({
+      method: "PATCH",
+      url: `/v1/job-roles/${id}`,
+      headers: { cookie: ch(tenantAdmin.cookies), "x-csrf-token": tenantAdmin.csrfToken },
+      payload: { name: `${name} MODIFICATO` },
+    });
+    expect(res.statusCode).toBe(403);
+    expect((res.json() as ErrEnvelope).error.code).toBe("GLOBAL_JOB_ROLE_EDIT_FORBIDDEN");
+    const dopo = await pool.query<{ name: string }>(
+      `SELECT job_role_name AS name FROM sys.sys_job_roles WHERE job_role_id = $1`, [id]);
+    expect(dopo.rows[0]!.name).toBe(name);
+    // la piattaforma invece puo' (a nome identico: nessun cambiamento persistente)
+    const ok = await suite.app.inject({
+      method: "PATCH",
+      url: `/v1/job-roles/${id}`,
+      headers: { cookie: ch(platformS.cookies), "x-csrf-token": platformS.csrfToken },
+      payload: { name },
+    });
+    expect(ok.statusCode).toBe(200);
+  });
+
   it("B22 — il catalogo non si svuota: i ruoli fuori profilo restano nel catalogo di piattaforma", async () => {
     // La condizione che Enzo ha posto per iscritto, verificata sul dato e non sul discorso.
     const catalogo = await pool.query<{ n: string }>(

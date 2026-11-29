@@ -42,6 +42,8 @@ function applySidebarState(collapsed: boolean) {
 
 export interface BarraLateraleProps {
   groups: ReadonlyArray<NavGroup>;
+  /** L'icona outlined di ogni gruppo di primo livello (colore secondario), per id del gruppo. */
+  iconeGruppi?: Record<string, ReactNode>;
   /** L'ordine scelto dalla persona (dal server); `null` = ordine standard. */
   ordineSalvato: string[] | null;
   /** Salva il nuovo ordine; `null` = ripristina quello standard. */
@@ -202,6 +204,7 @@ export function BarraLaterale(p: BarraLateraleProps) {
               <GruppoBarra
                 key={id}
                 group={g}
+                icona={p.iconeGruppi?.[id]}
                 titolo={titolo}
                 aperto={eAperto(memoria, id)}
                 onCambia={() => scrivi(CHIAVE_GRUPPI, (m) => ({ ...m, [id]: !eAperto(m, id) }))}
@@ -253,9 +256,9 @@ interface Maniglia {
   onKeyDown: (e: KeyboardEvent<HTMLButtonElement>) => void;
 }
 
-function GruppoBarra({ group, titolo, aperto, onCambia, maniglia, trascinato, linea }: { group: NavGroup; titolo: string; aperto: boolean; onCambia: () => void; maniglia: Maniglia; trascinato: boolean; linea: "prima" | undefined }) {
+function GruppoBarra({ group, icona, titolo, aperto, onCambia, maniglia, trascinato, linea }: { group: NavGroup; icona?: ReactNode; titolo: string; aperto: boolean; onCambia: () => void; maniglia: Maniglia; trascinato: boolean; linea: "prima" | undefined }) {
   return (
-    <div className="sidebar-group" data-group={group.id} data-chiuso={aperto ? undefined : ""} data-trascinato={trascinato ? "" : undefined}>
+    <div className={`sidebar-group border-t border-border ${aperto ? "" : "border-b"}`} data-group={group.id} data-chiuso={aperto ? undefined : ""} data-trascinato={trascinato ? "" : undefined}>
       <div className="sidebar-drop-line" data-visibile={linea ? "" : undefined} aria-hidden />
       <div className="sidebar-group-testata flex items-center">
         <button
@@ -268,6 +271,7 @@ function GruppoBarra({ group, titolo, aperto, onCambia, maniglia, trascinato, li
           <svg data-group-chevron className="h-3 w-3 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9" />
           </svg>
+          {icona ? <span className="shrink-0 text-palette-2" aria-hidden>{icona}</span> : null}
           <span>{titolo}</span>
         </button>
         <button

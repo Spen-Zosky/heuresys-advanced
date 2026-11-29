@@ -5,7 +5,7 @@
  * non-technological counterpart of PLATFORM_ADMIN. Migration 000169 granted the
  * data-business write/delete/admin perms it lacked; this proves the grant end-to-end
  * (DB → RBAC cache → requirePermission) on a REAL persona, AND proves the boundary
- * held: the technological plane (role/tenant/mfa/blueprint/brownfield/seed) is NOT
+ * held: the technological plane (tenant/mfa/blueprint/brownfield/seed) is NOT
  * granted.
  *
  * GRANT FIXTURE (same pattern as the F3 *-scope tests): transiently grant HRMS_MANAGER
@@ -126,11 +126,11 @@ describe("I21 — HRMS_MANAGER data plenipotentiary (ADR-0027 §2.7)", () => {
     expect(r.statusCode).toBe(404);
   });
 
-  it("BOUNDARY: HRMS_MANAGER is NOT granted the technological plane — role:assign is DENIED (403)", async () => {
-    // role:assign lives on the PLATFORM_ADMIN plane (I21 grants DATA, not technology).
+  it("GRANTED role:assign (Enzo 2026-11-28, mig. 000531): revoking a grant passes the gate and the mandate (404, not 403)", async () => {
+    // Il Direttore Risorse Umane concede e revoca i ruoli nel proprio tenant (CAN_GRANT_ROLES).
     const r = await del(suite, hrms, `/v1/users/${GHOST}/roles/${GHOST}`);
-    expect(r.statusCode).toBe(403);
-    expect(codeOf(r)).toBe("FORBIDDEN");
+    expect(r.statusCode).not.toBe(403);
+    expect(r.statusCode).toBe(404);
   });
 
   it("design contract: all 9 I21 data-business perms are mapped to HRMS_MANAGER in the DB", async () => {
@@ -146,7 +146,7 @@ describe("I21 — HRMS_MANAGER data plenipotentiary (ADR-0027 §2.7)", () => {
   });
 
   it("BOUNDARY: the technological perms stayed OFF HRMS_MANAGER", async () => {
-    const TECH = ["mfa_policy:manage", "tenant:update", "role:assign", "auth:revoke_user", "seed_acquisition:trigger"];
+    const TECH = ["mfa_policy:manage", "tenant:update", "auth:revoke_user", "seed_acquisition:trigger"];
     const res = await pool.query<{ code: string }>(
       `SELECT p.auth_permission_code AS code
          FROM sys.sys_auth_role_permissions rp

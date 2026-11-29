@@ -35,7 +35,7 @@ import * as meRepo from "../me/repository.js";
 import {
   resolveOrgReadScope, canReadOrgTarget, HR_MANDATED_ROLES, haPerimetroTenantMascherato,
 } from "../../lib/scope/resolver.js";
-import { MANDATE_ROLES, puoConcedereRuoli } from "../../lib/scope/mandati.js";
+import { MANDATE_ROLES, haMandatoUtenze, puoConcedereRuoli } from "../../lib/scope/mandati.js";
 import { masksSensitiveClass, masksTopOfChainPay, maskFields } from "../../lib/scope/mask.js";
 import { chainLevelOf } from "../../lib/scope/org.js";
 import { serveConferma } from "../../lib/scope/conferma.js";
@@ -66,9 +66,6 @@ const REVIEW_JUDGMENT_FIELDS = [
 
 function isPlatformAdmin(a: ActorContext): boolean {
   return a.roles.includes("PLATFORM_ADMIN");
-}
-function isTenantAdmin(a: ActorContext): boolean {
-  return a.roles.includes("TENANT_ADMIN");
 }
 function requireOwnTenant(a: ActorContext): string {
   if (!a.tenantId) throw new ForbiddenError("Tenant context required");
@@ -103,10 +100,11 @@ async function canActOnTarget(
   intent: "read" | "update" | "delete",
 ): Promise<boolean> {
   if (intent === "delete") {
-    // Delete stays admin-only — no axis grants it.
+    // Delete stays a mandate act — no org axis grants it: PLATFORM_ADMIN, or TENANT_ADMIN /
+    // HRMS_MANAGER in their own tenant (`haMandatoUtenze`, Enzo 2026-11-28).
     if (isPlatformAdmin(actor)) return true;
     if (!actor.tenantId || target.tenantId !== actor.tenantId) return false;
-    return isTenantAdmin(actor);
+    return haMandatoUtenze(actor);
   }
   // read / update: self, HR-mandate, or the actor's TRANSITIVE org sub-tree (ADR-0027 F1).
   // Field-level limits for non-admins are enforced separately by ensureFieldsAllowed.
@@ -114,7 +112,7 @@ async function canActOnTarget(
 }
 
 function ensureFieldsAllowed(actor: ActorContext, patch: UpdateUserBody): void {
-  if (isPlatformAdmin(actor) || isTenantAdmin(actor)) return;
+  if (isPlatformAdmin(actor) || haMandatoUtenze(actor)) return;
   for (const k of Object.keys(patch)) {
     if (!NON_PRIVILEGED_FIELDS.has(k)) {
       throw new ForbiddenError(

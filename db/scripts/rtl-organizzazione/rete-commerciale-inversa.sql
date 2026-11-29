@@ -8,6 +8,8 @@
 -- dell'organigramma e bacini di successione; riattiva il ruolo TEAM_LEADER e revoca il MANAGER concesso dalla
 -- corsa; toglie la storia scritta dalla corsa; rimette le traduzioni inglesi sovrascritte e toglie quelle nuove.
 -- La riga aggiunta a staging.rtl_allinea_org_undo (se c'era da aggiungerla) resta: descrive il riporto di prima.
+-- IMPRONTE: dopo l'inversa le righe tornano identiche (updated_at compreso), salvo: le due posizioni vacanti restano
+-- spente con il loro codice, e in sys_user_auth_roles resta la riga MANAGER della corsa, revocata (storia dei ruoli).
 -- GUARDIA: i campi scritti dalla corsa hanno ancora il valore scritto (nessuno ha toccato le righe dopo).
 -- ============================================================================
 \set ON_ERROR_STOP on
@@ -44,7 +46,7 @@ BEGIN
     UPDATE sys.sys_organization_units
        SET organization_unit_name = r.riga_prima->>'organization_unit_name',
            organization_unit_parent_id = (r.riga_prima->>'organization_unit_parent_id')::uuid,
-           updated_at = now()
+           updated_at = (r.riga_prima->>'updated_at')::timestamptz
      WHERE organization_unit_id = r.chiave;
   END LOOP;
 
@@ -56,7 +58,7 @@ BEGIN
            position_title_original = r.riga_prima->>'position_title_original',
            position_organization_unit_id = (r.riga_prima->>'position_organization_unit_id')::uuid,
            position_reports_to_position_id = (r.riga_prima->>'position_reports_to_position_id')::uuid,
-           updated_at = now()
+           updated_at = (r.riga_prima->>'updated_at')::timestamptz
      WHERE position_id = r.chiave;
   END LOOP;
 
@@ -68,7 +70,7 @@ BEGIN
   -- bacini di successione
   FOR r IN SELECT chiave, riga_prima FROM staging.rtl_rete_commerciale_undo
             WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'UPDATE' AND tabella = 'sys_succession_pools' LOOP
-    UPDATE sys.sys_succession_pools SET succession_pool_name = r.riga_prima->>'succession_pool_name', updated_at = now()
+    UPDATE sys.sys_succession_pools SET succession_pool_name = r.riga_prima->>'succession_pool_name', updated_at = (r.riga_prima->>'updated_at')::timestamptz
      WHERE succession_pool_id = r.chiave;
   END LOOP;
 
@@ -105,7 +107,7 @@ BEGIN
   FOR r IN SELECT azione, riga_prima FROM staging.rtl_rete_commerciale_undo
             WHERE run_id = v_run AND annullato_il IS NULL AND tabella = 'sys_reference_translations' LOOP
     IF r.azione = 'UPDATE' THEN
-      UPDATE sys.sys_reference_translations SET text = r.riga_prima->>'text', source = r.riga_prima->>'source', updated_at = now()
+      UPDATE sys.sys_reference_translations SET text = r.riga_prima->>'text', source = r.riga_prima->>'source', updated_at = (r.riga_prima->>'updated_at')::timestamptz
        WHERE reference_translation_id = (r.riga_prima->>'reference_translation_id')::uuid;
     ELSE
       DELETE FROM sys.sys_reference_translations

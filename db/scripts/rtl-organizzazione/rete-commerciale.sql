@@ -137,8 +137,10 @@ BEGIN
      OR EXISTS (SELECT 1 FROM un WHERE c IN ('AREA-MI', 'AREA-BSBG') AND att) THEN
     RAISE EXCEPTION 'guardia: le due posizioni d''area non hanno ciascuna un titolare attivo, oppure un''Area è riaccesa; niente scritto';
   END IF;
-  IF EXISTS (SELECT 1 FROM po WHERE c IN ('POS-FIL-MI-CEN-CONS-9', 'POS-DIR-RETE-GCPA-1')) THEN
-    RAISE EXCEPTION 'guardia: i codici delle due posizioni vacanti esistono già; niente scritto';
+  -- un codice già presente ma spento (l'inversa non cancella) si riaccende al passo 2bis; uno attivo ferma lo script
+  IF EXISTS (SELECT 1 FROM sys.sys_positions x WHERE x.position_code IN ('POS-FIL-MI-CEN-CONS-9', 'POS-DIR-RETE-GCPA-1')
+                AND x.position_tenant_id = (SELECT tenant FROM ctx) AND x.position_is_active) THEN
+    RAISE EXCEPTION 'guardia: i codici delle due posizioni vacanti esistono già e sono attivi; niente scritto';
   END IF;
   IF NOT EXISTS (SELECT 1 FROM po WHERE c = 'POS-FIL-MI-CEN-CASS-2') OR NOT EXISTS (SELECT 1 FROM po WHERE c = 'POS-FIL-MI-SEM-CONS-1')
      OR NOT EXISTS (SELECT 1 FROM un WHERE c = 'DIR-RETE' AND att) THEN
@@ -254,6 +256,19 @@ SELECT v.nuovo_codice, v.job_da, p.position_title AS titolo, p.position_organiza
   LEFT JOIN sys.sys_reference_translations t ON t.entity_table = 'sys_positions' AND t.entity_id = p.position_id
        AND t.field = 'title' AND t.locale = 'en';
 -- un posto vacante non ha titolare: nessuna assegnazione si crea
+-- le posizioni spente da una corsa inversa precedente si riaccendono (stesso codice), le altre si creano
+WITH ria AS (
+  UPDATE sys.sys_positions x
+     SET position_title = v.titolo, position_organization_unit_id = v.unita, position_reports_to_position_id = v.riporta,
+         position_job_role_id = (SELECT position_job_role_id FROM sys.sys_positions WHERE position_code = v.job_da AND position_tenant_id = (SELECT tenant FROM ctx)),
+         position_criticality = v.criticita, position_is_active = true, position_effective_from = v.dal, position_effective_to = NULL,
+         updated_at = now()
+    FROM vacanti v
+   WHERE x.position_code = v.nuovo_codice AND x.position_tenant_id = (SELECT tenant FROM ctx) AND NOT x.position_is_active
+  RETURNING x.position_id
+)
+INSERT INTO staging.rtl_rete_commerciale_undo (run_id, azione, tabella, chiave)
+SELECT (SELECT run_id FROM ctx), 'INSERT', 'sys_positions', position_id FROM ria;
 WITH ins AS (
   INSERT INTO sys.sys_positions (position_tenant_id, position_code, position_title, position_organization_unit_id,
                                  position_job_role_id, position_reports_to_position_id, position_criticality,
@@ -262,10 +277,12 @@ WITH ins AS (
          (SELECT position_job_role_id FROM sys.sys_positions WHERE position_code = v.job_da AND position_tenant_id = (SELECT tenant FROM ctx)),
          v.riporta, v.criticita, true, v.dal
     FROM vacanti v
+   WHERE NOT EXISTS (SELECT 1 FROM sys.sys_positions e WHERE e.position_code = v.nuovo_codice AND e.position_tenant_id = (SELECT tenant FROM ctx))
   RETURNING position_id
 )
 INSERT INTO staging.rtl_rete_commerciale_undo (run_id, azione, tabella, chiave)
 SELECT (SELECT run_id FROM ctx), 'INSERT', 'sys_positions', position_id FROM ins;
+
 
 -- 2ter. Chi riportava alle due coordinatrici riporta al posto vacante corrispondente (stessa unità di prima, nessun orfano).
 UPDATE sys.sys_positions s

@@ -1,6 +1,9 @@
 -- ============================================================================
--- RTL, spettanze ferie 2026 allineate alla regola del CCNL Credito (Enzo, 2026-11-29).
--- FUORI CATENA: si lancia a mano, una volta, dopo il rilascio di 000535.
+-- RTL, spettanze ferie 2026 allineate alla regola del CCNL Credito (decisione del
+-- coordinatore del progetto, 2026-11-29: RTL è un tenant di prova, si allinea tutto alla catena).
+-- FUORI CATENA: si lancia con l'involucro db/scripts/rtl-saldi-2026-allinea-ccnl.sh, che
+-- impone il backup verificato, fa la prova e poi, solo con --esegui, la corsa vera.
+-- Si lancia dopo il rilascio di 000535.
 --
 --   psql -v ON_ERROR_STOP=1 [-v prova=1] -f db/scripts/rtl-saldi-2026-allinea-ccnl.sql
 --
@@ -43,7 +46,8 @@ DECLARE
   v_run uuid := gen_random_uuid();
   v_n_pre bigint; v_n_post bigint;
   v_h_pre text; v_h_post text;
-  v_cand int; v_saltate int; v_fatte int;
+  v_cand int; v_saltate int; v_fatte int; v_rett int;
+  v_t_pre text; v_t_post text;
 BEGIN
   IF to_regprocedure('staging.saldo_ferie_diritto(character varying,character varying,date,integer)') IS NULL THEN
     RAISE EXCEPTION 'manca staging.saldo_ferie_diritto (000535 non applicata): non procedo';
@@ -73,6 +77,13 @@ BEGIN
      AND extract(year FROM e.user_employment_hire_date) <= 2026;
 
   SELECT count(*) INTO v_cand FROM _al WHERE dopo IS DISTINCT FROM prima;
+  SELECT count(*) INTO v_rett FROM _al WHERE dopo IS DISTINCT FROM prima AND balance_adjustment_days <> 0;
+  RAISE NOTICE 'saldi 2026: di cui con una rettifica gia'' presente (non toccata): %', v_rett;
+  -- il totale di TUTTI i saldi che non si toccano, fuori dall'impronta delle altre colonne
+  SELECT md5(string_agg(balance_id || '=' || balance_total_days, ';' ORDER BY balance_id)) INTO v_t_pre
+    FROM sys.sys_time_off_balances
+   WHERE balance_tenant_id = c_rtl
+     AND balance_id NOT IN (SELECT balance_id FROM _al WHERE dopo IS DISTINCT FROM prima);
   SELECT count(*) INTO v_saltate FROM _al
    WHERE dopo IS DISTINCT FROM prima
      AND (origine_dato <> 'IMPORT' OR balance_used_days > dopo + balance_carryover_days + balance_adjustment_days);
@@ -110,6 +121,11 @@ BEGIN
         ON u.balance_id = b.balance_id AND u.run_id = v_run WHERE b.balance_total_days <> u.totale_dopo) > 0 THEN
     RAISE EXCEPTION 'un totale non e'' quello dichiarato: annullo';
   END IF;
+  SELECT md5(string_agg(balance_id || '=' || balance_total_days, ';' ORDER BY balance_id)) INTO v_t_post
+    FROM sys.sys_time_off_balances
+   WHERE balance_tenant_id = c_rtl
+     AND balance_id NOT IN (SELECT balance_id FROM _al WHERE dopo IS DISTINCT FROM prima);
+  IF v_t_post IS DISTINCT FROM v_t_pre THEN RAISE EXCEPTION 'il totale di un saldo non toccato e'' cambiato: annullo'; END IF;
   RAISE NOTICE 'saldi 2026 allineati: % (run_id %)', v_fatte, v_run;
 END $$;
 

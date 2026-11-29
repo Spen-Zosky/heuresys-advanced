@@ -149,6 +149,27 @@ describe("I21 — HRMS_MANAGER data plenipotentiary (ADR-0027 §2.7)", () => {
     });
   }
 
+  // Segnalazione di sicurezza sulla #604 (2026-11-29): l'utenza di chi porta un ruolo pari o superiore
+  // (qui un altro titolare di TENANT_ADMIN del tenant) non si cambia, disattiva o cancella da qui.
+  it("BOUNDARY utenze: HRMS_MANAGER non tocca l'utenza di un TENANT_ADMIN del tenant → 403 TARGET_RANK_FORBIDDEN", async () => {
+    const ta = await pool.query<{ id: string }>(
+      `SELECT uar.user_auth_role_user_id AS id
+         FROM sys.sys_user_auth_roles uar
+         JOIN sys.sys_auth_roles r ON r.auth_role_id = uar.user_auth_role_role_id AND r.auth_role_code = 'TENANT_ADMIN'
+         JOIN sys.sys_users u ON u.user_id = uar.user_auth_role_user_id AND u.user_tenant_id = $1
+        WHERE uar.user_auth_role_revoked_at IS NULL AND uar.user_auth_role_user_id <> $2
+        LIMIT 1`, [antonioTenant, antonioId]);
+    expect(ta.rows.length, "serve un secondo TENANT_ADMIN nel tenant di RTL").toBeGreaterThan(0);
+    const id = ta.rows[0]!.id;
+    const h = { cookie: ch(hrms.cookies), "x-csrf-token": hrms.csrfToken, "content-type": "application/json" };
+    const patch = await suite.app.inject({ method: "PATCH", url: `/v1/users/${id}`, headers: h, payload: { status: "SUSPENDED" } });
+    expect(patch.statusCode).toBe(403);
+    expect(codeOf(patch)).toBe("TARGET_RANK_FORBIDDEN");
+    const dis = await del(suite, hrms, `/v1/users/${id}`);
+    expect(dis.statusCode).toBe(403);
+    expect(codeOf(dis)).toBe("TARGET_RANK_FORBIDDEN");
+  });
+
   it("design contract: all 9 I21 data-business perms are mapped to HRMS_MANAGER in the DB", async () => {
     const res = await pool.query<{ code: string }>(
       `SELECT p.auth_permission_code AS code

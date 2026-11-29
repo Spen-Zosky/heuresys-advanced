@@ -91,7 +91,7 @@ case "$cmd" in
   sql)   f="${1:?serve un file}"; shift; runtime -f "$f" "$@" ;;
   super) f="${1:?serve un file}"; shift; super -f "$f" "$@" ;;
   impronta)
-    et="${1:?serve un'etichetta}"
+    et="${1:?serve un etichetta}"
     out="$STATO_DIR/impronta_$et.tsv"
     # Una riga per tabella: conteggio e somma delle impronte delle righe (commutativa: non dipende dall'ordine).
     super -tA -F $'\t' -o "$out" <<'SQL'

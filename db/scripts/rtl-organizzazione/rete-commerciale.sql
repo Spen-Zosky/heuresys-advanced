@@ -109,7 +109,7 @@ INSERT INTO coord VALUES
 DO $$
 DECLARE n int;
 BEGIN
-  IF strpos(pg_get_viewdef('sys.v_organization_unit_integrity'::regclass), '''BRANCH''::text, ''DEPARTMENT''::text') = 0 THEN
+  IF pg_get_viewdef('sys.v_organization_unit_integrity'::regclass) !~ '''BRANCH''::text,\s*''DEPARTMENT''::text' THEN
     RAISE EXCEPTION 'guardia: la vista di annidamento non ammette ancora BRANCH sotto DEPARTMENT (manca la 000274 emendata); niente scritto';
   END IF;
   IF to_regprocedure('sys.fn_titolo_responsabile(uuid,text)') IS NULL THEN
@@ -186,7 +186,10 @@ END $$;
 CREATE TEMP TABLE unita_toccate ON COMMIT DROP AS
 SELECT id FROM un WHERE c = 'DIR-COORD' UNION SELECT unita_id FROM fil;
 CREATE TEMP TABLE posizioni_toccate ON COMMIT DROP AS
-SELECT id FROM po WHERE c IN ('POS-CMD-DIR-COORD', 'POS-CMD-AREA-MI', 'POS-CMD-AREA-BSBG') UNION SELECT posto_id FROM fil;
+SELECT id FROM po WHERE c IN ('POS-CMD-DIR-COORD', 'POS-CMD-AREA-MI', 'POS-CMD-AREA-BSBG') UNION SELECT posto_id FROM fil
+UNION -- chi riportava alle due coordinatrici (passo 2ter): finisce nel giornale ed esce dall'impronta
+SELECT p.position_id FROM sys.sys_positions p
+ WHERE p.position_reports_to_position_id IN (SELECT id FROM po WHERE c IN ('POS-CMD-AREA-MI', 'POS-CMD-AREA-BSBG'));
 
 CREATE TEMP TABLE impronta_prima ON COMMIT DROP AS SELECT
   (SELECT md5(string_agg(to_jsonb(t)::text, '|' ORDER BY t.user_position_assignment_id)) FROM sys.sys_user_position_assignments t) AS assegnazioni,
@@ -263,6 +266,14 @@ WITH ins AS (
 )
 INSERT INTO staging.rtl_rete_commerciale_undo (run_id, azione, tabella, chiave)
 SELECT (SELECT run_id FROM ctx), 'INSERT', 'sys_positions', position_id FROM ins;
+
+-- 2ter. Chi riportava alle due coordinatrici riporta al posto vacante corrispondente (stessa unità di prima, nessun orfano).
+UPDATE sys.sys_positions s
+   SET position_reports_to_position_id = nv.position_id, updated_at = now()
+  FROM (VALUES ('POS-CMD-AREA-MI', 'POS-FIL-MI-CEN-CONS-9'), ('POS-CMD-AREA-BSBG', 'POS-DIR-RETE-GCPA-1')) AS m(vecchio, nuovo)
+  JOIN po ON po.c = m.vecchio
+  JOIN sys.sys_positions nv ON nv.position_code = m.nuovo AND nv.position_tenant_id = (SELECT tenant FROM ctx)
+ WHERE s.position_reports_to_position_id = po.id;
 
 -- 3. Le due coordinatrici territoriali: stessa posizione (il codice è un identificatore stabile), nuova casa e nuovo titolo.
 UPDATE sys.sys_positions p
@@ -476,6 +487,10 @@ BEGIN
      AND x.position_job_role_id IS NOT NULL
      AND NOT EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a WHERE a.user_position_assignment_position_id = x.position_id);
   IF n <> 2 THEN RAISE EXCEPTION 'post-condizione: attesi 2 posti vacanti, trovati %', n; END IF;
+
+  SELECT count(*) INTO n FROM sys.sys_positions
+   WHERE position_reports_to_position_id IN (SELECT id FROM po WHERE c IN ('POS-CMD-AREA-MI', 'POS-CMD-AREA-BSBG'));
+  IF n <> 0 THEN RAISE EXCEPTION 'post-condizione: % posizioni riportano ancora a una coordinatrice territoriale', n; END IF;
 
   -- La forma nuova dell'albero.
   SELECT count(*) INTO n FROM sys.sys_organization_units

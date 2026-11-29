@@ -23,6 +23,12 @@
 -- Prerequisiti: 000244-000248 applicate.
 -- ═══════════════════════════════════════════════════════════════════════════════
 
+-- Guardia della storia (come nelle sorelle 000245-000251): dopo il riordino del 2026-11-29
+-- (db/scripts/rtl-organizzazione/rete-commerciale.sql) le verifiche di organico e di riporto qui sotto
+-- descrivono un albero che non c'e' piu'; la catena le riesegue solo su un database nuovo (ADR-0035).
+SELECT (to_regclass('staging.rtl_allinea_org_undo') IS NULL) AS esegui_storica \gset
+\if :esegui_storica
+
 BEGIN;
 
 -- ───────────────────────────────────────────────────────────────────────────────
@@ -262,6 +268,8 @@ BEGIN
 END $$;
 
 COMMIT;
+
+\endif
 
 -- ═══════════════════════════════════════════════════════════════════════════════
 -- VERIFICHE DA ESEGUIRE A MANO DOPO L'APPLICAZIONE

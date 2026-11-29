@@ -79,6 +79,10 @@ BEGIN
        SET position_reports_to_position_id = (r.riga_prima->>'position_reports_to_position_id')::uuid
      WHERE position_id = r.chiave;
   END LOOP;
+  DELETE FROM sys.sys_position_career_paths
+   WHERE position_career_path_id IN (SELECT chiave FROM staging.rtl_direzione_risorse_umane_undo
+                                          WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'INSERT'
+                                            AND tabella = 'sys_position_career_paths');
   DELETE FROM sys.sys_positions
    WHERE position_id IN (SELECT chiave FROM staging.rtl_direzione_risorse_umane_undo
                           WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'INSERT' AND tabella = 'sys_positions');

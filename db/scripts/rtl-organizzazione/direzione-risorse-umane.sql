@@ -259,6 +259,26 @@ WITH ins AS (
 INSERT INTO staging.rtl_direzione_risorse_umane_undo (run_id, azione, tabella, chiave)
 SELECT (SELECT run_id FROM ctx), 'INSERT', 'sys_positions', position_id FROM posti_nuovi;
 
+-- 4b. I posti nuovi entrano negli stessi percorsi di carriera dei posti da cui discendono (il capo della direzione
+--     in quelli dell'ufficio che Colombo dirigeva; i due vacanti in quelli dei loro gemelli): senza, gli obiettivi
+--     di carriera di Colombo non sarebbero più raggiungibili (storia36 C5c).
+CREATE TEMP TABLE percorsi_nuovi ON COMMIT DROP AS
+WITH ins AS (
+  INSERT INTO sys.sys_position_career_paths (position_id, position_career_path_tenant_id, career_path_id, position_career_path_metadata)
+  SELECT n.position_id, c.position_career_path_tenant_id, c.career_path_id,
+         jsonb_build_object('criterio', 'come il posto da cui discende', 'decisione', '2026-11-29')
+    FROM posti_nuovi n
+    JOIN (VALUES ('POS-CMD-DIR-HR', 'POS-CMD-UFF-PERS'), ('POS-UFF-PERS-ADPE-2', 'POS-UFF-PERS-ADPE-1'),
+                 ('POS-UFF-ORG-SPFO-2', 'POS-UFF-ORG-SPFO-1')) AS m(nuovo, origine) ON m.nuovo = n.position_code
+    JOIN sys.sys_positions po_o ON po_o.position_code = m.origine
+     AND po_o.position_tenant_id = (SELECT tenant FROM ctx)
+    JOIN sys.sys_position_career_paths c ON c.position_id = po_o.position_id
+  RETURNING position_career_path_id
+) SELECT * FROM ins;
+
+INSERT INTO staging.rtl_direzione_risorse_umane_undo (run_id, azione, tabella, chiave)
+SELECT (SELECT run_id FROM ctx), 'INSERT', 'sys_position_career_paths', position_career_path_id FROM percorsi_nuovi;
+
 -- 5. I due uffici riportano al nuovo responsabile di direzione.
 UPDATE sys.sys_positions
    SET position_reports_to_position_id = (SELECT position_id FROM posti_nuovi WHERE position_code = 'POS-CMD-DIR-HR')

@@ -2529,11 +2529,16 @@ BEGIN
   WHERE t.user_target_position_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
     AND t.user_target_position_review_status <> 'REJECTED'
     AND (l_meta.livello IS NULL OR l_ora.livello IS NULL
-      OR l_meta.livello >= l_ora.livello                  -- non e' piu' in alto
+      -- non e' piu' in alto: ne' per livello, ne' passando da esecutore a capo (un posto con riporti diretti
+      -- che quello di partenza non ha); il livello da solo non basta fra rami di profondita' diversa (2026-11-29)
+      OR (l_meta.livello >= l_ora.livello
+          AND NOT (EXISTS (SELECT 1 FROM sys.sys_positions r WHERE r.position_reports_to_position_id = p_meta.position_id)
+                   AND NOT EXISTS (SELECT 1 FROM sys.sys_positions r WHERE r.position_reports_to_position_id = p_ora.position_id)))
       OR p_meta.position_title = p_ora.position_title     -- e' lo stesso mestiere
+      -- una scrivania che nessuno ha mai occupato; un posto reso vacante (titolarita' chiusa) e' un obiettivo valido
       OR NOT EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a2
                       WHERE a2.user_position_assignment_position_id = p_meta.position_id
-                        AND a2.user_position_assignment_status = 'ACTIVE'));
+                        AND a2.user_position_assignment_status IN ('ACTIVE', 'ENDED')));
   IF v_cnt > 0 THEN
     BEGIN
       RAISE EXCEPTION 'C5c(iv): % obiettivi che non sono una crescita (stesso livello o piu'' in basso, stesso mestiere, o posizione senza titolari) (es. %)', v_cnt, v_sample;

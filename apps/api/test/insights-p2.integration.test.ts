@@ -192,7 +192,7 @@ describe("insights API P2 (cap③ succession-readiness + skill-gap)", () => {
     expect(r.statusCode).toBe(200);
     const body = r.json() as { items: RItem[]; equita: unknown };
     const d = EquitaDichiarazioneSchema.parse(body.equita);
-    expect(d.metodo).toBe("equita-quattro-quinti@1.0.0");
+    expect(d.metodo).toBe("equita-quattro-quinti@1.1.0");
     expect(d.persone).toBe(new Set(body.items.map((x) => x.userId)).size);
     expect(d.tratti.map((t) => t.tratto)).toEqual(["GENERE", "ETA", "NAZIONALITA", "STATO_CIVILE"]);
     expect(d.ingressi).toEqual(["position_fit", "kpi", "tenure"]);

@@ -29,7 +29,8 @@
 --   · `sys.sys_attrition_forecasts`: la stima delle uscite per tenant o unità, orizzonte di 3, 6 o
 --     12 mesi, con la banda bassa e alta, il metodo e la sua versione. Una stima per tenant, unità,
 --     data, orizzonte e metodo.
---   · Guardie: persona e unità nello stesso tenant della riga (I5).
+--   · Guardie: persona e unità nello stesso tenant della riga (I5); un giudizio nasce proposto,
+--     lo conferma una persona e da confermato non si riscrive (ADR-0063 D3).
 --
 -- LA TABELLA VECCHIA DELLA COPERTURA NON SI RITIRA QUI. `sys_critical_role_coverage_status` la
 -- riempie il seme di riconciliazione db/seeds/reconciliation/32_critical_role_coverage_status.sql
@@ -186,39 +187,73 @@ CREATE UNIQUE INDEX IF NOT EXISTS sys_attrition_forecasts_uq
 COMMENT ON TABLE sys.sys_attrition_forecasts IS
   'ADR-0063 D2, mig 000529: stima delle uscite per tenant o unità, con banda e metodo; la scrive il modello di previsione.';
 
--- ── 4. La guardia del tenant (I5) ───────────────────────────────────────────────────────────
+-- ── 4. Le guardie del tenant (I5) e della decisione (ADR-0063 D3) ───────────────────────────
+-- Emendato il 2026-11-28 prima del primo rilascio (revisione di sicurezza della PR #596): ogni
+-- collegamento si controlla da sé, e un giudizio sull'uscita nasce proposto. Diventa confermato
+-- solo per un aggiornamento che porta chi giudica, e il quando lo scrive il database; un giudizio
+-- confermato non si riscrive. Il confronto dei campi è sys.sys_cockpit_campi_cambiati (000528).
 CREATE OR REPLACE FUNCTION sys.sys_cockpit_talenti_guardia_tenant() RETURNS trigger
 LANGUAGE plpgsql AS $$
-DECLARE v_tenant uuid; v_altro uuid; v_cosa text;
+DECLARE v_tenant uuid; v_altro uuid; v_campi text[];
 BEGIN
+  IF TG_OP = 'UPDATE' AND to_jsonb(NEW) -> (TG_ARGV[0]) IS DISTINCT FROM to_jsonb(OLD) -> (TG_ARGV[0]) THEN
+    RAISE EXCEPTION 'cockpit: una riga non cambia tenant' USING ERRCODE = 'check_violation';
+  END IF;
+
   IF TG_TABLE_NAME = 'sys_employment_exit_assessments' THEN
     v_tenant := NEW.exit_assessment_tenant_id;
     SELECT user_tenant_id INTO v_altro FROM sys.sys_users WHERE user_id = NEW.exit_assessment_user_id;
-    v_cosa := 'la persona uscita';
-    IF v_altro = v_tenant AND NEW.exit_assessment_judged_by IS NOT NULL THEN
-      SELECT user_tenant_id INTO v_altro FROM sys.sys_users WHERE user_id = NEW.exit_assessment_judged_by;
-      v_cosa := 'la persona che giudica l''uscita';
+    IF v_altro IS DISTINCT FROM v_tenant THEN
+      RAISE EXCEPTION 'cockpit: la persona uscita è di un altro tenant' USING ERRCODE = 'check_violation';
     END IF;
+    IF NEW.exit_assessment_judged_by IS NOT NULL THEN
+      SELECT user_tenant_id INTO v_altro FROM sys.sys_users WHERE user_id = NEW.exit_assessment_judged_by;
+      IF v_altro IS DISTINCT FROM v_tenant THEN
+        RAISE EXCEPTION 'cockpit: la persona che giudica l''uscita è di un altro tenant' USING ERRCODE = 'check_violation';
+      END IF;
+    END IF;
+    IF TG_OP = 'INSERT' THEN
+      IF NEW.exit_assessment_status <> 'PROPOSTA' OR NEW.exit_assessment_judged_by IS NOT NULL
+         OR NEW.exit_assessment_judged_at IS NOT NULL THEN
+        RAISE EXCEPTION 'cockpit: un giudizio sull''uscita nasce proposto; lo conferma dopo una persona' USING ERRCODE = 'check_violation';
+      END IF;
+    ELSIF OLD.exit_assessment_status = 'PROPOSTA' THEN
+      IF NEW.exit_assessment_status = 'CONFERMATA' THEN
+        IF NEW.exit_assessment_judged_by IS NULL THEN
+          RAISE EXCEPTION 'cockpit: un giudizio sull''uscita si conferma solo con la persona che giudica' USING ERRCODE = 'check_violation';
+        END IF;
+        NEW.exit_assessment_judged_at := now();
+      ELSIF NEW.exit_assessment_judged_by IS NOT NULL OR NEW.exit_assessment_judged_at IS NOT NULL THEN
+        RAISE EXCEPTION 'cockpit: un giudizio non confermato non ha chi l''ha giudicato' USING ERRCODE = 'check_violation';
+      END IF;
+    ELSE
+      v_campi := sys.sys_cockpit_campi_cambiati(to_jsonb(NEW), to_jsonb(OLD), ARRAY[]::text[],
+        ARRAY['exit_assessment_judged_by=sys_users.user_id']);
+      IF cardinality(v_campi) > 0 THEN
+        RAISE EXCEPTION 'cockpit: un giudizio confermato non si riscrive (%)', array_to_string(v_campi, ', ')
+          USING ERRCODE = 'check_violation';
+      END IF;
+    END IF;
+
   ELSIF TG_TABLE_NAME = 'sys_attrition_forecasts' THEN
     v_tenant := NEW.attrition_forecast_tenant_id;
     IF NEW.attrition_forecast_unit_id IS NOT NULL THEN
       SELECT organization_unit_tenant_id INTO v_altro FROM sys.sys_organization_units
        WHERE organization_unit_id = NEW.attrition_forecast_unit_id;
-      v_cosa := 'l''unità della stima';
+      IF v_altro IS DISTINCT FROM v_tenant THEN
+        RAISE EXCEPTION 'cockpit: l''unità della stima è di un altro tenant' USING ERRCODE = 'check_violation';
+      END IF;
     END IF;
-  END IF;
-  IF v_altro IS NOT NULL AND v_altro <> v_tenant THEN
-    RAISE EXCEPTION 'cockpit: % è di un altro tenant', v_cosa USING ERRCODE = 'check_violation';
   END IF;
   RETURN NEW;
 END $$;
 
 DROP TRIGGER IF EXISTS sys_exit_assessments_guardia_tenant ON sys.sys_employment_exit_assessments;
 CREATE TRIGGER sys_exit_assessments_guardia_tenant BEFORE INSERT OR UPDATE ON sys.sys_employment_exit_assessments
-  FOR EACH ROW EXECUTE FUNCTION sys.sys_cockpit_talenti_guardia_tenant();
+  FOR EACH ROW EXECUTE FUNCTION sys.sys_cockpit_talenti_guardia_tenant('exit_assessment_tenant_id');
 DROP TRIGGER IF EXISTS sys_attrition_forecasts_guardia_tenant ON sys.sys_attrition_forecasts;
 CREATE TRIGGER sys_attrition_forecasts_guardia_tenant BEFORE INSERT OR UPDATE ON sys.sys_attrition_forecasts
-  FOR EACH ROW EXECUTE FUNCTION sys.sys_cockpit_talenti_guardia_tenant();
+  FOR EACH ROW EXECUTE FUNCTION sys.sys_cockpit_talenti_guardia_tenant('attrition_forecast_tenant_id');
 
 -- ── 5. GDPR: il giudizio parla della persona uscita ─────────────────────────────────────────
 INSERT INTO sys.sys_gdpr_data_map (
@@ -249,6 +284,26 @@ BEGIN
   RAISE NOTICE '000529: copertura dal vivo su % posizioni critiche; giudizi sulle uscite %, stime %.',
     n_critiche, (SELECT count(*) FROM sys.sys_employment_exit_assessments),
     (SELECT count(*) FROM sys.sys_attrition_forecasts);
+END $$;
+
+-- Le tabelle nuove sono classificate (000429, I23) e registrate (000062) prima che questo file
+-- le crei: se una manca, v_tabelle_non_classificate o il registro della riconciliazione la
+-- vedrebbero scoperta dopo il deploy. Si controlla qui, dove la tabella nasce.
+DO $$
+DECLARE attese text[] := ARRAY['sys_employment_exit_assessments', 'sys_attrition_forecasts']; n int;
+BEGIN
+  SELECT count(*) INTO n FROM sys.sys_classificazione_direzione_dato WHERE tabella = ANY (attese);
+  IF n <> 2 THEN
+    RAISE EXCEPTION '000529: le due tabelle nuove non sono tutte classificate in 000429 (%)', n;
+  END IF;
+  SELECT count(*) INTO n FROM sys.sys_reconciliation_registry WHERE reconciliation_registry_table_name = ANY (attese);
+  IF n <> 2 THEN
+    RAISE EXCEPTION '000529: le due tabelle nuove non sono tutte registrate in 000062 (%)', n;
+  END IF;
+  SELECT count(*) INTO n FROM sys.v_tabelle_non_classificate WHERE tabella = ANY (attese);
+  IF n <> 0 THEN
+    RAISE EXCEPTION '000529: % tabelle nuove in v_tabelle_non_classificate', n;
+  END IF;
 END $$;
 
 COMMIT;

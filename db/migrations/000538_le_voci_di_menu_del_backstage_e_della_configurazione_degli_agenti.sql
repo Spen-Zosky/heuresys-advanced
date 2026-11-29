@@ -36,11 +36,11 @@ INSERT INTO sys.sys_ui_interfaces
 SELECT v.codice, v.etichetta, v.rotta, v.icona, 'configuration', 'GOVERNANCE',
        v.risorsa, 'read', false, v.ord, true
   FROM (VALUES
-    ('ghost-backstage',      'Backstage',                      '/organization/backstage',     'Clapperboard',    'ghost_unit',            980),
-    ('agent-capabilities',   'Capacità degli agenti',          '/admin/agent-capabilities',   'Cpu',            'agent_capability',      985),
-    ('agent-weekly-summary', 'Riepilogo settimanale',          '/admin/agent-weekly-summary', 'CalendarRange',  'agent_capability',      990),
-    ('kpi-catalog',          'Catalogo dei KPI',               '/admin/catalogo-kpi',         'BookMarked',     'process_kpi_template',  995),
-    ('tassonomie',           'Tassonomie',                     '/admin/tassonomie',           'Shapes',         'operating_model',      1000)
+    ('ghost-backstage',      'Backstage',                      '/organization/backstage',     'Clapperboard',    'ghost_unit',            971),
+    ('agent-capabilities',   'Capacità degli agenti',          '/admin/agent-capabilities',   'Cpu',            'agent_capability',      972),
+    ('agent-weekly-summary', 'Riepilogo settimanale',          '/admin/agent-weekly-summary', 'CalendarRange',  'agent_capability',      973),
+    ('kpi-catalog',          'Catalogo dei KPI',               '/admin/catalogo-kpi',         'BookMarked',     'process_kpi_template',  974),
+    ('tassonomie',           'Tassonomie',                     '/admin/tassonomie',           'Shapes',         'operating_model',       975)
   ) AS v(codice, etichetta, rotta, icona, risorsa, ord)
  WHERE NOT EXISTS (SELECT 1 FROM sys.sys_ui_interfaces i
                     WHERE i.ui_interface_code = v.codice OR i.ui_interface_route = v.rotta)

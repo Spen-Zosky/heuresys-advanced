@@ -49,8 +49,10 @@
 --   · `sys.sys_cockpit_alert_acks`: il registro, solo in aggiunta, di chi ha riconosciuto,
 --     accantonato o ripristinato un allarme. Accantonare chiede il motivo e una scadenza entro
 --     90 giorni (ISA-18.2: un allarme non si spegne per sempre).
---   · Guardie: l'unità di una fotografia e la persona di un riconoscimento o di un'approvazione
---     stanno nello stesso tenant della riga (I5, FK più guardia, mai RLS).
+--   · Guardie: l'unità e la soglia di una fotografia, la persona di un'approvazione, la persona e
+--     la fotografia di un riconoscimento stanno nello stesso tenant della riga (I5, FK più
+--     guardia, mai RLS). Una soglia nasce proposta e solo una persona la approva; una soglia
+--     approvata o ritirata non si riscrive (ADR-0063 D3).
 --   · I dati: i 39 strumenti del cockpit HRMS_MANAGER e, per ogni tenant, le soglie proposte
 --     dall'agente per i 34 strumenti che ne hanno. Restano PROPOSTE: le approva la persona che
 --     tiene il ruolo, dal cockpit (ADR-0063 D3). Il seed porta a uno stato dichiarato: il catalogo
@@ -69,7 +71,8 @@
 --   DELETE FROM sys.sys_translatable_field WHERE entity_table = 'sys_cockpit_indicators';
 --   DROP TABLE sys.sys_cockpit_alert_acks, sys.sys_cockpit_indicator_snapshots,
 --              sys.sys_cockpit_thresholds, sys.sys_cockpit_indicators;
---   DROP FUNCTION sys.sys_cockpit_guardia_tenant(), sys.sys_cockpit_alert_acks_solo_aggiunta();
+--   DROP FUNCTION sys.sys_cockpit_guardia_tenant(), sys.sys_cockpit_alert_acks_solo_aggiunta(),
+--                 sys.sys_cockpit_campi_cambiati(jsonb, jsonb, text[], text[]);
 --   e le righe in 000429, 000062 e audit-storia36-empty-tables.txt.
 -- ============================================================================================
 
@@ -292,53 +295,145 @@ DROP TRIGGER IF EXISTS sys_cockpit_alert_acks_solo_aggiunta ON sys.sys_cockpit_a
 CREATE TRIGGER sys_cockpit_alert_acks_solo_aggiunta BEFORE UPDATE ON sys.sys_cockpit_alert_acks
   FOR EACH ROW EXECUTE FUNCTION sys.sys_cockpit_alert_acks_solo_aggiunta();
 
--- ── 5. La guardia del tenant (I5) ───────────────────────────────────────────────────────────
--- L'unità di una fotografia, la persona che approva una soglia e quella che riconosce un allarme
--- stanno nello stesso tenant della riga. Una sola funzione per le tre tabelle.
+-- ── 5. Le guardie del tenant (I5) e della decisione (ADR-0063 D3) ─────────────────────────────
+-- Emendato il 2026-11-28 prima del primo rilascio, dopo la revisione di sicurezza della PR #596:
+-- la guardia controllava la soglia di una fotografia solo se non aveva già controllato l'unità,
+-- non controllava la fotografia di un riconoscimento e lasciava nascere una soglia già approvata.
+--
+-- Il confronto dei campi. Restituisce i campi che sono cambiati fra OLD e NEW, salvo quelli
+-- liberi e salvo quelli che diventano vuoti per un ON DELETE SET NULL. Un campo annullabile si
+-- scrive `colonna=tabella.chiave`: il vuoto è ammesso solo se la riga a cui puntava non c'è più,
+-- così chi ha deciso non si cancella a mano mentre la persona esiste ancora. La usano anche la
+-- 000529 e la 000530.
+CREATE OR REPLACE FUNCTION sys.sys_cockpit_campi_cambiati(
+  p_new jsonb, p_old jsonb, p_liberi text[], p_annullabili text[]
+) RETURNS text[]
+LANGUAGE plpgsql STABLE AS $$
+DECLARE v_campi text[] := '{}'; k text; v_ann text; v_tab text; v_chiave text; v_esiste boolean;
+BEGIN
+  FOR k IN SELECT jsonb_object_keys(p_new) ORDER BY 1 LOOP
+    CONTINUE WHEN k = ANY (p_liberi || ARRAY['updated_at']);
+    CONTINUE WHEN (p_new -> k) IS NOT DISTINCT FROM (p_old -> k);
+    SELECT a INTO v_ann FROM unnest(p_annullabili) AS a WHERE split_part(a, '=', 1) = k;
+    IF v_ann IS NOT NULL AND (p_new -> k) = 'null'::jsonb THEN
+      v_tab := split_part(split_part(v_ann, '=', 2), '.', 1);
+      v_chiave := split_part(split_part(v_ann, '=', 2), '.', 2);
+      EXECUTE format('SELECT EXISTS (SELECT 1 FROM sys.%I WHERE %I = $1)', v_tab, v_chiave)
+        INTO v_esiste USING (p_old ->> k)::uuid;
+      CONTINUE WHEN NOT v_esiste;
+    END IF;
+    v_campi := v_campi || k;
+  END LOOP;
+  RETURN v_campi;
+END $$;
+COMMENT ON FUNCTION sys.sys_cockpit_campi_cambiati(jsonb, jsonb, text[], text[]) IS
+  '000528: i campi cambiati fra due versioni di una riga del cockpit, esclusi quelli liberi e quelli annullati da un ON DELETE SET NULL (la riga puntata non esiste più). Serve alle guardie che rendono immutabile una decisione presa.';
+
+-- L'unità e la soglia di una fotografia, la persona che approva una soglia, la persona e la
+-- fotografia di un riconoscimento stanno nello stesso tenant della riga; la soglia e la
+-- fotografia parlano dello stesso strumento della riga. Ogni collegamento si controlla da sé.
+-- Una soglia nasce PROPOSTA: diventa APPROVATA solo per un aggiornamento che porta chi approva,
+-- e il quando lo scrive il database. Una soglia approvata non cambia più valori, autore o data:
+-- si ritira soltanto; una soglia ritirata non cambia più.
 CREATE OR REPLACE FUNCTION sys.sys_cockpit_guardia_tenant() RETURNS trigger
 LANGUAGE plpgsql AS $$
-DECLARE v_tenant uuid; v_altro uuid; v_cosa text;
+DECLARE v_tenant uuid; v_indicatore uuid; v_altro uuid; v_altro_ind uuid; v_campi text[];
 BEGIN
+  IF TG_OP = 'UPDATE' AND to_jsonb(NEW) -> (TG_ARGV[0]) IS DISTINCT FROM to_jsonb(OLD) -> (TG_ARGV[0]) THEN
+    RAISE EXCEPTION 'cockpit: una riga non cambia tenant' USING ERRCODE = 'check_violation';
+  END IF;
+
   IF TG_TABLE_NAME = 'sys_cockpit_indicator_snapshots' THEN
     v_tenant := NEW.cockpit_snapshot_tenant_id;
+    v_indicatore := NEW.cockpit_snapshot_indicator_id;
     IF NEW.cockpit_snapshot_unit_id IS NOT NULL THEN
       SELECT organization_unit_tenant_id INTO v_altro FROM sys.sys_organization_units
        WHERE organization_unit_id = NEW.cockpit_snapshot_unit_id;
-      v_cosa := 'l''unità della fotografia';
+      IF v_altro IS DISTINCT FROM v_tenant THEN
+        RAISE EXCEPTION 'cockpit: l''unità della fotografia è di un altro tenant' USING ERRCODE = 'check_violation';
+      END IF;
     END IF;
-    IF v_altro IS NULL AND NEW.cockpit_snapshot_threshold_id IS NOT NULL THEN
-      SELECT cockpit_threshold_tenant_id INTO v_altro FROM sys.sys_cockpit_thresholds
-       WHERE cockpit_threshold_id = NEW.cockpit_snapshot_threshold_id;
-      v_cosa := 'la soglia della fotografia';
+    IF NEW.cockpit_snapshot_threshold_id IS NOT NULL THEN
+      SELECT cockpit_threshold_tenant_id, cockpit_threshold_indicator_id INTO v_altro, v_altro_ind
+        FROM sys.sys_cockpit_thresholds WHERE cockpit_threshold_id = NEW.cockpit_snapshot_threshold_id;
+      IF v_altro IS DISTINCT FROM v_tenant THEN
+        RAISE EXCEPTION 'cockpit: la soglia della fotografia è di un altro tenant' USING ERRCODE = 'check_violation';
+      END IF;
+      IF v_altro_ind IS DISTINCT FROM v_indicatore THEN
+        RAISE EXCEPTION 'cockpit: la soglia della fotografia è di un altro strumento' USING ERRCODE = 'check_violation';
+      END IF;
     END IF;
+
   ELSIF TG_TABLE_NAME = 'sys_cockpit_thresholds' THEN
     v_tenant := NEW.cockpit_threshold_tenant_id;
     IF NEW.cockpit_threshold_approved_by IS NOT NULL THEN
       SELECT user_tenant_id INTO v_altro FROM sys.sys_users WHERE user_id = NEW.cockpit_threshold_approved_by;
-      v_cosa := 'la persona che approva la soglia';
+      IF v_altro IS DISTINCT FROM v_tenant THEN
+        RAISE EXCEPTION 'cockpit: la persona che approva la soglia è di un altro tenant' USING ERRCODE = 'check_violation';
+      END IF;
     END IF;
+    IF TG_OP = 'INSERT' THEN
+      IF NEW.cockpit_threshold_status <> 'PROPOSTA' OR NEW.cockpit_threshold_approved_by IS NOT NULL
+         OR NEW.cockpit_threshold_approved_at IS NOT NULL THEN
+        RAISE EXCEPTION 'cockpit: una soglia nasce proposta; si approva dopo, da una persona' USING ERRCODE = 'check_violation';
+      END IF;
+    ELSIF OLD.cockpit_threshold_status = 'PROPOSTA' THEN
+      IF NEW.cockpit_threshold_status = 'APPROVATA' THEN
+        IF NEW.cockpit_threshold_approved_by IS NULL THEN
+          RAISE EXCEPTION 'cockpit: una soglia si approva solo con la persona che la approva' USING ERRCODE = 'check_violation';
+        END IF;
+        NEW.cockpit_threshold_approved_at := now();
+      ELSIF NEW.cockpit_threshold_approved_by IS NOT NULL OR NEW.cockpit_threshold_approved_at IS NOT NULL THEN
+        RAISE EXCEPTION 'cockpit: una soglia non approvata non ha chi l''ha approvata' USING ERRCODE = 'check_violation';
+      END IF;
+    ELSE
+      IF OLD.cockpit_threshold_status = 'RITIRATA' AND NEW.cockpit_threshold_status <> 'RITIRATA' THEN
+        RAISE EXCEPTION 'cockpit: una soglia ritirata non torna in vigore' USING ERRCODE = 'check_violation';
+      END IF;
+      IF NEW.cockpit_threshold_status = 'PROPOSTA' THEN
+        RAISE EXCEPTION 'cockpit: una soglia decisa non torna proposta' USING ERRCODE = 'check_violation';
+      END IF;
+      v_campi := sys.sys_cockpit_campi_cambiati(to_jsonb(NEW), to_jsonb(OLD),
+        CASE WHEN OLD.cockpit_threshold_status = 'APPROVATA'
+             THEN ARRAY['cockpit_threshold_status', 'cockpit_threshold_valid_to'] ELSE ARRAY[]::text[] END,
+        ARRAY['cockpit_threshold_approved_by=sys_users.user_id']);
+      IF cardinality(v_campi) > 0 THEN
+        RAISE EXCEPTION 'cockpit: una soglia % non si riscrive (%)', lower(OLD.cockpit_threshold_status),
+          array_to_string(v_campi, ', ') USING ERRCODE = 'check_violation';
+      END IF;
+    END IF;
+
   ELSIF TG_TABLE_NAME = 'sys_cockpit_alert_acks' THEN
     v_tenant := NEW.cockpit_alert_ack_tenant_id;
     IF NEW.cockpit_alert_ack_user_id IS NOT NULL THEN
       SELECT user_tenant_id INTO v_altro FROM sys.sys_users WHERE user_id = NEW.cockpit_alert_ack_user_id;
-      v_cosa := 'la persona che riconosce l''allarme';
+      IF v_altro IS DISTINCT FROM v_tenant THEN
+        RAISE EXCEPTION 'cockpit: la persona che riconosce l''allarme è di un altro tenant' USING ERRCODE = 'check_violation';
+      END IF;
     END IF;
-  END IF;
-  IF v_altro IS NOT NULL AND v_altro <> v_tenant THEN
-    RAISE EXCEPTION 'cockpit: % è di un altro tenant', v_cosa USING ERRCODE = 'check_violation';
+    IF NEW.cockpit_alert_ack_snapshot_id IS NOT NULL THEN
+      SELECT cockpit_snapshot_tenant_id, cockpit_snapshot_indicator_id INTO v_altro, v_altro_ind
+        FROM sys.sys_cockpit_indicator_snapshots WHERE cockpit_snapshot_id = NEW.cockpit_alert_ack_snapshot_id;
+      IF v_altro IS DISTINCT FROM v_tenant THEN
+        RAISE EXCEPTION 'cockpit: la fotografia dell''allarme è di un altro tenant' USING ERRCODE = 'check_violation';
+      END IF;
+      IF v_altro_ind IS DISTINCT FROM NEW.cockpit_alert_ack_indicator_id THEN
+        RAISE EXCEPTION 'cockpit: la fotografia dell''allarme è di un altro strumento' USING ERRCODE = 'check_violation';
+      END IF;
+    END IF;
   END IF;
   RETURN NEW;
 END $$;
 
 DROP TRIGGER IF EXISTS sys_cockpit_snapshots_guardia_tenant ON sys.sys_cockpit_indicator_snapshots;
 CREATE TRIGGER sys_cockpit_snapshots_guardia_tenant BEFORE INSERT OR UPDATE ON sys.sys_cockpit_indicator_snapshots
-  FOR EACH ROW EXECUTE FUNCTION sys.sys_cockpit_guardia_tenant();
+  FOR EACH ROW EXECUTE FUNCTION sys.sys_cockpit_guardia_tenant('cockpit_snapshot_tenant_id');
 DROP TRIGGER IF EXISTS sys_cockpit_thresholds_guardia_tenant ON sys.sys_cockpit_thresholds;
 CREATE TRIGGER sys_cockpit_thresholds_guardia_tenant BEFORE INSERT OR UPDATE ON sys.sys_cockpit_thresholds
-  FOR EACH ROW EXECUTE FUNCTION sys.sys_cockpit_guardia_tenant();
+  FOR EACH ROW EXECUTE FUNCTION sys.sys_cockpit_guardia_tenant('cockpit_threshold_tenant_id');
 DROP TRIGGER IF EXISTS sys_cockpit_alert_acks_guardia_tenant ON sys.sys_cockpit_alert_acks;
 CREATE TRIGGER sys_cockpit_alert_acks_guardia_tenant BEFORE INSERT OR UPDATE ON sys.sys_cockpit_alert_acks
-  FOR EACH ROW EXECUTE FUNCTION sys.sys_cockpit_guardia_tenant();
+  FOR EACH ROW EXECUTE FUNCTION sys.sys_cockpit_guardia_tenant('cockpit_alert_ack_tenant_id');
 
 -- ── 6. Il catalogo del cockpit HRMS_MANAGER, stato dichiarato ───────────────────────────────
 CREATE TEMP TABLE _strumenti_000528 (
@@ -735,6 +830,26 @@ BEGIN
   SELECT count(*) INTO n_tenant FROM sys.sys_tenancies;
   RAISE NOTICE '000528: 39 strumenti del cockpit HRMS_MANAGER, 78 traduzioni, soglie per % tenant (% righe di soglia in tutto).',
     n_tenant, (SELECT count(*) FROM sys.sys_cockpit_thresholds);
+END $$;
+
+-- Le tabelle nuove sono classificate (000429, I23) e registrate (000062) prima che questo file
+-- le crei: se una manca, v_tabelle_non_classificate o il registro della riconciliazione la
+-- vedrebbero scoperta dopo il deploy. Si controlla qui, dove la tabella nasce.
+DO $$
+DECLARE attese text[] := ARRAY['sys_cockpit_indicators', 'sys_cockpit_thresholds', 'sys_cockpit_indicator_snapshots', 'sys_cockpit_alert_acks']; n int;
+BEGIN
+  SELECT count(*) INTO n FROM sys.sys_classificazione_direzione_dato WHERE tabella = ANY (attese);
+  IF n <> 4 THEN
+    RAISE EXCEPTION '000528: le quattro tabelle nuove non sono tutte classificate in 000429 (%)', n;
+  END IF;
+  SELECT count(*) INTO n FROM sys.sys_reconciliation_registry WHERE reconciliation_registry_table_name = ANY (attese);
+  IF n <> 4 THEN
+    RAISE EXCEPTION '000528: le quattro tabelle nuove non sono tutte registrate in 000062 (%)', n;
+  END IF;
+  SELECT count(*) INTO n FROM sys.v_tabelle_non_classificate WHERE tabella = ANY (attese);
+  IF n <> 0 THEN
+    RAISE EXCEPTION '000528: % tabelle nuove in v_tabelle_non_classificate', n;
+  END IF;
 END $$;
 
 COMMIT;

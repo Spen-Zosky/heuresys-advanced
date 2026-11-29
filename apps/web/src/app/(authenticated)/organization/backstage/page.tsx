@@ -36,7 +36,7 @@ import { StatusPill } from "@/components/status-pill";
 import { Riferimento } from "@/components/scheda-rapida";
 import { OrganigrammaBlocchi } from "@/components/organigramma/blocchi";
 import { useOrganigramma } from "@/components/organigramma/dati";
-import { CHIAVE_GHOST, ghostABlocchi, useDerivaGhost, useGhost, useStoriaGhost, type UnitaViva } from "./_components/dati";
+import { addettiDelRuolo, CHIAVE_GHOST, chiaveDeriva, chiaveGhost, ghostABlocchi, useDerivaGhost, useGhost, useStoriaGhost, type UnitaViva } from "./_components/dati";
 import { NomeGhost, SchedeGhostProvider, useSchedaGhost, valoreTratto, type DatiBackstage } from "./_components/scheda-ghost";
 import { GuidaBackstage } from "./_components/guida";
 
@@ -164,6 +164,7 @@ function Backstage({ tenantId }: { tenantId: string | null }) {
             <span className="font-semibold">{org.data?.cliente ?? ""}</span>{" "}
             <span className="text-muted-foreground">
               — {t("backstage.riepilogo", { unita: fmt.numero(attive.length), divisioni: fmt.numero(quanti("DIVISIONE")), direzioni: fmt.numero(quanti("DIREZIONE")) })}
+              {quanti("FILIALE") ? t("backstage.riepilogoFiliale", { count: quanti("FILIALE"), filiali: fmt.numero(attive.reduce((n, x) => n + x.servedUnits.length, 0)) }) : ""}
             </span>
           </p>
           {allineata
@@ -199,8 +200,8 @@ function Albero({ dati }: { dati: DatiBackstage }) {
   const { t } = useTranslation("admin");
   const s = useSchedaGhost();
   const blocchi = useMemo(() => ghostABlocchi(dati.attive, dati.vive), [dati.attive, dati.vive]);
-  const perSorgente = useMemo(() => new Map(dati.attive.filter((g) => g.sourceUnitId).map((g) => [g.sourceUnitId!, g.ghostUnitId])), [dati.attive]);
-  const evidenzia = useMemo(() => new Set(dati.deriva.map((d) => d.sourceUnitId).filter((x): x is string => !!x)), [dati.deriva]);
+  const perSorgente = useMemo(() => new Map(dati.attive.map((g) => [chiaveGhost(g), g.ghostUnitId])), [dati.attive]);
+  const evidenzia = useMemo(() => new Set(dati.deriva.map(chiaveDeriva)), [dati.deriva]);
   return (
     <div className="space-y-2" data-testid="backstage-albero">
       <p className="text-xs text-muted-foreground">{t("backstage.legendaAlbero")}{evidenzia.size ? ` ${t("backstage.legendaDeriva")}` : ""}</p>
@@ -220,7 +221,7 @@ function Albero({ dati }: { dati: DatiBackstage }) {
 function Elenco({ dati }: { dati: DatiBackstage }) {
   const { t } = useTranslation("admin");
   const fmt = useFormat();
-  const derivate = new Map(dati.deriva.map((d) => [d.sourceUnitId, d]));
+  const derivate = new Map(dati.deriva.map((d) => [chiaveDeriva(d), d]));
   const sopraDi = (g: GhostUnit) => dati.attive.find((x) => x.sourceUnitId && x.sourceUnitId === g.sourceParentId);
   const c = (k: string) => t(`backstage.colonne.${k}`);
   const colonne: DataColumn<GhostUnit>[] = [
@@ -228,13 +229,18 @@ function Elenco({ dati }: { dati: DatiBackstage }) {
     { header: c("tipo"), cell: (g) => t(`backstage.tipi.${g.kind}`) },
     { header: c("livello"), cell: (g) => t(`backstage.livelli.${g.level}`) },
     { header: c("sopra"), cell: (g) => { const x = sopraDi(g); return x ? <NomeGhost g={x} /> : <span className="text-muted-foreground">—</span>; } },
-    { header: c("responsabile"), cell: (g) => (g.managerUserId && g.managerName ? <Riferimento tipo="persona" id={g.managerUserId}>{g.managerName}</Riferimento> : <span className="text-xs text-muted-foreground">{t("backstage.senzaResponsabile")}</span>) },
-    { header: c("persone"), align: "right", cell: (g) => { const v = g.sourceUnitId ? dati.vive.get(g.sourceUnitId) : undefined; return <span className="tabular-nums">{v ? fmt.numero(v.addettiTotali) : "—"}</span>; } },
+    {
+      header: c("responsabile"),
+      cell: (g) => (g.kind === "FILIALE"
+        ? <span className="text-xs text-muted-foreground">{t("backstage.capoFiliale.responsabili", { count: g.servedUnits.filter((f) => f.managerUserId).length })}</span>
+        : g.managerUserId && g.managerName ? <Riferimento tipo="persona" id={g.managerUserId}>{g.managerName}</Riferimento> : <span className="text-xs text-muted-foreground">{t("backstage.senzaResponsabile")}</span>),
+    },
+    { header: c("persone"), align: "right", cell: (g) => { const n = addettiDelRuolo(g, dati.vive); return <span className="tabular-nums">{n === null ? "—" : fmt.numero(n)}</span>; } },
     { header: c("inVigoreDal"), cell: (g) => <span className="tabular-nums">{fmt.data(g.validFrom)}</span> },
     { header: c("codice"), secondaria: true, cell: (g) => g.code },
     {
       header: c("stato"),
-      cell: (g) => { const d = derivate.get(g.sourceUnitId); return d ? <StatusPill tone="warning">{t(`backstage.deriva.cambi.${d.change}`)}</StatusPill> : <StatusPill tone="success">{t("backstage.stati.allineata")}</StatusPill>; },
+      cell: (g) => { const d = derivate.get(chiaveGhost(g)); return d ? <StatusPill tone="warning">{t(`backstage.deriva.cambi.${d.change}`)}</StatusPill> : <StatusPill tone="success">{t("backstage.stati.allineata")}</StatusPill>; },
     },
   ];
   return (

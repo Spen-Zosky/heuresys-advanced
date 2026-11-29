@@ -41,15 +41,24 @@ function headers(s: S): Record<string, string> {
   return { cookie: ch(s.cookies), "x-csrf-token": s.csrfToken };
 }
 
-/** Next Monday..Tuesday at least 30 days out — 2 working days, same calendar year (frozen tx now()). */
+/** Next Monday..Tuesday about 30 days out — 2 working days, in the current calendar year (frozen tx now()). */
 function pickRange(): { start: string; end: string } {
   const d = new Date();
   d.setUTCDate(d.getUTCDate() + 30);
   while (d.getUTCDay() !== 1) d.setUTCDate(d.getUTCDate() + 1);
-  // A late-December Monday could cross the year with its Tuesday — step back a week.
-  const tue = new Date(d);
-  tue.setUTCDate(tue.getUTCDate() + 1);
-  if (tue.getUTCFullYear() !== d.getUTCFullYear()) d.setUTCDate(d.getUTCDate() - 7);
+  // The balances exist only for the current year: from late November the +30 Monday falls in
+  // the next one (and a late-December Monday can cross the year with its Tuesday). Step back a
+  // week at a time to the last Monday..Tuesday of the current year that is still in the future.
+  const now = new Date();
+  const year = now.getUTCFullYear();
+  const tueYear = (m: Date) => {
+    const t = new Date(m);
+    t.setUTCDate(t.getUTCDate() + 1);
+    return t.getUTCFullYear();
+  };
+  while ((d.getUTCFullYear() !== year || tueYear(d) !== year) && d.getTime() - 7 * 86_400_000 > now.getTime()) {
+    d.setUTCDate(d.getUTCDate() - 7);
+  }
   const start = d.toISOString().slice(0, 10);
   const e = new Date(d);
   e.setUTCDate(e.getUTCDate() + 1);

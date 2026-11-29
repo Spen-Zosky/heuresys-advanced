@@ -24,8 +24,9 @@
 --     SCARTATO, ESEGUITO, FALLITO: confermato ed eseguito vogliono chi ha confermato e quando,
 --     scartato vuole il motivo, eseguito vuole la data. L'esito a 30 e 90 giorni: valore dello
 --     strumento a quella data, misurato e non stimato.
---   · Guardie: unità e persone nello stesso tenant della riga (I5); un intervento non si esegue
---     se non è stato confermato.
+--   · Guardie: unità, persone e fotografia nello stesso tenant della riga (I5); un piano nasce in
+--     bozza e un intervento preparato, li decide solo una persona, e una decisione presa non si
+--     riscrive; un intervento non si esegue se non è stato confermato (ADR-0063 D3).
 --
 -- I DATI. Le due tabelle nascono vuote: il piano lo scrive la persona che tiene il ruolo, gli
 -- interventi li prepara l'agente. Motivo in db/scripts/audit-storia36-empty-tables.txt.
@@ -177,55 +178,185 @@ COMMENT ON TABLE sys.sys_cockpit_interventions IS
   'ADR-0063 D3, mig 000530: interventi preparati dall''agente dal cockpit, confermati o scartati dalla persona, con l''esito misurato a 30 e 90 giorni.';
 
 -- ── 3. Le guardie ───────────────────────────────────────────────────────────────────────────
--- Unità e persone nello stesso tenant della riga (I5); un intervento si esegue solo se era
--- confermato, e una decisione presa non torna indietro.
+-- Emendato il 2026-11-28 prima del primo rilascio, dopo la revisione di sicurezza della PR #596:
+-- un intervento poteva nascere già confermato, chi e quando aveva deciso si potevano riscrivere
+-- e la fotografia d'origine poteva essere di un altro tenant. Ora il database garantisce la
+-- conferma della persona (ADR-0063 D3):
+--   · unità, persone e fotografia stanno nello stesso tenant della riga, e la fotografia parla
+--     dello stesso strumento dell'intervento (I5); una riga non cambia tenant;
+--   · un piano nasce in bozza e un intervento nasce preparato o in coda, senza nessuna decisione;
+--   · un piano si approva, un intervento si conferma o si scarta, solo con la persona che decide;
+--     il quando lo scrive il database, e così l'ora della messa in coda e dell'esecuzione;
+--   · le strade sono queste e non altre: preparato e in coda si scambiano; da lì si conferma o si
+--     scarta; solo un confermato si esegue o fallisce; scartato, eseguito e fallito sono finali;
+--   · una decisione presa non si riscrive: dopo la conferma restano liberi solo lo stato verso
+--     l'esecuzione e, dopo l'esecuzione, la misura dell'esito; un piano approvato si ritira
+--     soltanto. Il confronto dei campi è sys.sys_cockpit_campi_cambiati (000528).
 CREATE OR REPLACE FUNCTION sys.sys_cockpit_azione_guardia() RETURNS trigger
 LANGUAGE plpgsql AS $$
-DECLARE v_tenant uuid; v_persone uuid[]; v_altro uuid; v_cosa text;
+DECLARE v_tenant uuid; v_persone uuid[]; v_altro uuid; v_altro_ind uuid; v_campi text[];
+        v_vecchio text; v_nuovo text;
 BEGIN
+  IF TG_OP = 'UPDATE' AND to_jsonb(NEW) -> (TG_ARGV[0]) IS DISTINCT FROM to_jsonb(OLD) -> (TG_ARGV[0]) THEN
+    RAISE EXCEPTION 'cockpit: una riga non cambia tenant' USING ERRCODE = 'check_violation';
+  END IF;
+
   IF TG_TABLE_NAME = 'sys_headcount_plans' THEN
     v_tenant := NEW.headcount_plan_tenant_id;
     SELECT organization_unit_tenant_id INTO v_altro FROM sys.sys_organization_units
      WHERE organization_unit_id = NEW.headcount_plan_unit_id;
-    IF v_altro IS NOT NULL AND v_altro <> v_tenant THEN
+    IF v_altro IS DISTINCT FROM v_tenant THEN
       RAISE EXCEPTION 'cockpit: l''unità del piano è di un altro tenant' USING ERRCODE = 'check_violation';
     END IF;
     v_persone := ARRAY[NEW.headcount_plan_approved_by, NEW.created_by];
-    v_cosa := 'una persona del piano';
+    v_nuovo := NEW.headcount_plan_status;
+    IF TG_OP = 'INSERT' THEN
+      IF v_nuovo <> 'BOZZA' OR NEW.headcount_plan_approved_by IS NOT NULL OR NEW.headcount_plan_approved_at IS NOT NULL THEN
+        RAISE EXCEPTION 'cockpit: un piano dell''organico nasce in bozza; lo approva dopo una persona' USING ERRCODE = 'check_violation';
+      END IF;
+    ELSE
+      v_vecchio := OLD.headcount_plan_status;
+      IF v_vecchio = 'BOZZA' THEN
+        IF v_nuovo = 'APPROVATO' THEN
+          IF NEW.headcount_plan_approved_by IS NULL THEN
+            RAISE EXCEPTION 'cockpit: un piano si approva solo con la persona che lo approva' USING ERRCODE = 'check_violation';
+          END IF;
+          NEW.headcount_plan_approved_at := now();
+        ELSIF NEW.headcount_plan_approved_by IS NOT NULL OR NEW.headcount_plan_approved_at IS NOT NULL THEN
+          RAISE EXCEPTION 'cockpit: un piano non approvato non ha chi l''ha approvato' USING ERRCODE = 'check_violation';
+        END IF;
+      ELSE
+        IF v_vecchio = 'RITIRATO' AND v_nuovo <> 'RITIRATO' OR v_nuovo = 'BOZZA' THEN
+          RAISE EXCEPTION 'cockpit: un piano % non torna %', lower(v_vecchio), lower(v_nuovo) USING ERRCODE = 'check_violation';
+        END IF;
+        v_campi := sys.sys_cockpit_campi_cambiati(to_jsonb(NEW), to_jsonb(OLD),
+          CASE WHEN v_vecchio = 'APPROVATO' THEN ARRAY['headcount_plan_status', 'headcount_plan_note']
+               ELSE ARRAY['headcount_plan_note'] END,
+          ARRAY['headcount_plan_approved_by=sys_users.user_id', 'created_by=sys_users.user_id']);
+        IF cardinality(v_campi) > 0 THEN
+          RAISE EXCEPTION 'cockpit: un piano % non si riscrive (%)', lower(v_vecchio), array_to_string(v_campi, ', ')
+            USING ERRCODE = 'check_violation';
+        END IF;
+      END IF;
+    END IF;
+
   ELSE
     v_tenant := NEW.cockpit_intervention_tenant_id;
     v_persone := ARRAY[NEW.cockpit_intervention_queued_by, NEW.cockpit_intervention_decided_by];
-    v_cosa := 'una persona dell''intervento';
-    IF TG_OP = 'UPDATE' THEN
-      IF NEW.cockpit_intervention_status IN ('ESEGUITO', 'FALLITO')
-         AND OLD.cockpit_intervention_status NOT IN ('CONFERMATO', 'ESEGUITO', 'FALLITO') THEN
-        RAISE EXCEPTION 'cockpit: un intervento si esegue solo dopo la conferma (era %)', OLD.cockpit_intervention_status
-          USING ERRCODE = 'check_violation';
+    IF NEW.cockpit_intervention_snapshot_id IS NOT NULL THEN
+      SELECT cockpit_snapshot_tenant_id, cockpit_snapshot_indicator_id INTO v_altro, v_altro_ind
+        FROM sys.sys_cockpit_indicator_snapshots WHERE cockpit_snapshot_id = NEW.cockpit_intervention_snapshot_id;
+      IF v_altro IS DISTINCT FROM v_tenant THEN
+        RAISE EXCEPTION 'cockpit: la fotografia dell''intervento è di un altro tenant' USING ERRCODE = 'check_violation';
       END IF;
-      IF OLD.cockpit_intervention_status IN ('SCARTATO', 'ESEGUITO', 'FALLITO')
-         AND NEW.cockpit_intervention_status IS DISTINCT FROM OLD.cockpit_intervention_status THEN
-        RAISE EXCEPTION 'cockpit: un intervento % non cambia più stato', OLD.cockpit_intervention_status
-          USING ERRCODE = 'check_violation';
+      IF v_altro_ind IS DISTINCT FROM NEW.cockpit_intervention_indicator_id THEN
+        RAISE EXCEPTION 'cockpit: la fotografia dell''intervento è di un altro strumento' USING ERRCODE = 'check_violation';
       END IF;
-    ELSIF NEW.cockpit_intervention_status IN ('ESEGUITO', 'FALLITO') THEN
-      RAISE EXCEPTION 'cockpit: un intervento nasce preparato, non eseguito' USING ERRCODE = 'check_violation';
+    END IF;
+    v_nuovo := NEW.cockpit_intervention_status;
+    IF TG_OP = 'INSERT' THEN
+      IF v_nuovo NOT IN ('PREPARATO', 'IN_CODA')
+         OR NEW.cockpit_intervention_decided_by IS NOT NULL OR NEW.cockpit_intervention_decided_at IS NOT NULL
+         OR NEW.cockpit_intervention_reject_reason IS NOT NULL OR NEW.cockpit_intervention_executed_at IS NOT NULL
+         OR NEW.cockpit_intervention_failure_reason IS NOT NULL THEN
+        RAISE EXCEPTION 'cockpit: un intervento nasce preparato o in coda, senza nessuna decisione' USING ERRCODE = 'check_violation';
+      END IF;
+      IF v_nuovo = 'IN_CODA' THEN
+        NEW.cockpit_intervention_queued_at := now();
+      ELSIF NEW.cockpit_intervention_queued_by IS NOT NULL OR NEW.cockpit_intervention_queued_at IS NOT NULL THEN
+        RAISE EXCEPTION 'cockpit: un intervento preparato non è in coda' USING ERRCODE = 'check_violation';
+      END IF;
+    ELSE
+      v_vecchio := OLD.cockpit_intervention_status;
+      IF v_vecchio IN ('PREPARATO', 'IN_CODA') THEN
+        IF v_nuovo IN ('ESEGUITO', 'FALLITO') THEN
+          RAISE EXCEPTION 'cockpit: un intervento si esegue solo dopo la conferma (era %)', v_vecchio
+            USING ERRCODE = 'check_violation';
+        END IF;
+        IF v_nuovo IN ('CONFERMATO', 'SCARTATO') THEN
+          IF NEW.cockpit_intervention_decided_by IS NULL THEN
+            RAISE EXCEPTION 'cockpit: un intervento si conferma o si scarta solo con la persona che decide'
+              USING ERRCODE = 'check_violation';
+          END IF;
+          NEW.cockpit_intervention_decided_at := now();
+          IF OLD.cockpit_intervention_queued_at IS NULL THEN
+            NEW.cockpit_intervention_queued_at := now();
+          ELSE
+            NEW.cockpit_intervention_queued_at := OLD.cockpit_intervention_queued_at;
+          END IF;
+        ELSIF NEW.cockpit_intervention_decided_by IS NOT NULL OR NEW.cockpit_intervention_decided_at IS NOT NULL
+           OR NEW.cockpit_intervention_reject_reason IS NOT NULL THEN
+          RAISE EXCEPTION 'cockpit: un intervento non deciso non ha chi l''ha deciso' USING ERRCODE = 'check_violation';
+        ELSIF v_nuovo = 'IN_CODA' THEN
+          IF v_vecchio = 'PREPARATO' THEN
+            NEW.cockpit_intervention_queued_at := now();
+          ELSE
+            NEW.cockpit_intervention_queued_at := OLD.cockpit_intervention_queued_at;
+          END IF;
+        ELSE
+          -- torna preparato: esce dalla coda
+          NEW.cockpit_intervention_queued_by := NULL;
+          NEW.cockpit_intervention_queued_at := NULL;
+        END IF;
+        IF NEW.cockpit_intervention_executed_at IS NOT NULL OR NEW.cockpit_intervention_failure_reason IS NOT NULL THEN
+          RAISE EXCEPTION 'cockpit: un intervento non confermato non ha esecuzione' USING ERRCODE = 'check_violation';
+        END IF;
+      ELSIF v_vecchio = 'CONFERMATO' THEN
+        IF v_nuovo NOT IN ('CONFERMATO', 'ESEGUITO', 'FALLITO') THEN
+          RAISE EXCEPTION 'cockpit: un intervento confermato si esegue o fallisce, non torna %', lower(v_nuovo)
+            USING ERRCODE = 'check_violation';
+        END IF;
+        IF v_nuovo <> 'CONFERMATO' THEN
+          NEW.cockpit_intervention_executed_at := now();
+        END IF;
+        v_campi := sys.sys_cockpit_campi_cambiati(to_jsonb(NEW), to_jsonb(OLD),
+          ARRAY['cockpit_intervention_status', 'cockpit_intervention_executed_at',
+                'cockpit_intervention_failure_reason', 'cockpit_intervention_baseline_value'],
+          ARRAY['cockpit_intervention_queued_by=sys_users.user_id',
+                'cockpit_intervention_decided_by=sys_users.user_id',
+                'cockpit_intervention_snapshot_id=sys_cockpit_indicator_snapshots.cockpit_snapshot_id']);
+        IF cardinality(v_campi) > 0 THEN
+          RAISE EXCEPTION 'cockpit: un intervento confermato non si riscrive (%)', array_to_string(v_campi, ', ')
+            USING ERRCODE = 'check_violation';
+        END IF;
+      ELSE
+        IF v_nuovo IS DISTINCT FROM v_vecchio THEN
+          RAISE EXCEPTION 'cockpit: un intervento % non cambia più stato', lower(v_vecchio) USING ERRCODE = 'check_violation';
+        END IF;
+        v_campi := sys.sys_cockpit_campi_cambiati(to_jsonb(NEW), to_jsonb(OLD),
+          CASE WHEN v_vecchio = 'ESEGUITO'
+               THEN ARRAY['cockpit_intervention_outcome_30d', 'cockpit_intervention_outcome_30d_on',
+                          'cockpit_intervention_outcome_90d', 'cockpit_intervention_outcome_90d_on',
+                          'cockpit_intervention_outcome_note']
+               ELSE ARRAY[]::text[] END,
+          ARRAY['cockpit_intervention_queued_by=sys_users.user_id',
+                'cockpit_intervention_decided_by=sys_users.user_id',
+                'cockpit_intervention_snapshot_id=sys_cockpit_indicator_snapshots.cockpit_snapshot_id']);
+        IF cardinality(v_campi) > 0 THEN
+          RAISE EXCEPTION 'cockpit: un intervento % non si riscrive (%)', lower(v_vecchio), array_to_string(v_campi, ', ')
+            USING ERRCODE = 'check_violation';
+        END IF;
+      END IF;
     END IF;
   END IF;
+
   SELECT u.user_tenant_id INTO v_altro
     FROM unnest(v_persone) AS p(id) JOIN sys.sys_users u ON u.user_id = p.id
    WHERE u.user_tenant_id <> v_tenant LIMIT 1;
   IF v_altro IS NOT NULL THEN
-    RAISE EXCEPTION 'cockpit: % è di un altro tenant', v_cosa USING ERRCODE = 'check_violation';
+    RAISE EXCEPTION 'cockpit: una persona % è di un altro tenant',
+      CASE WHEN TG_TABLE_NAME = 'sys_headcount_plans' THEN 'del piano' ELSE 'dell''intervento' END
+      USING ERRCODE = 'check_violation';
   END IF;
   RETURN NEW;
 END $$;
 
 DROP TRIGGER IF EXISTS sys_headcount_plans_guardia ON sys.sys_headcount_plans;
 CREATE TRIGGER sys_headcount_plans_guardia BEFORE INSERT OR UPDATE ON sys.sys_headcount_plans
-  FOR EACH ROW EXECUTE FUNCTION sys.sys_cockpit_azione_guardia();
+  FOR EACH ROW EXECUTE FUNCTION sys.sys_cockpit_azione_guardia('headcount_plan_tenant_id');
 DROP TRIGGER IF EXISTS sys_cockpit_interventions_guardia ON sys.sys_cockpit_interventions;
 CREATE TRIGGER sys_cockpit_interventions_guardia BEFORE INSERT OR UPDATE ON sys.sys_cockpit_interventions
-  FOR EACH ROW EXECUTE FUNCTION sys.sys_cockpit_azione_guardia();
+  FOR EACH ROW EXECUTE FUNCTION sys.sys_cockpit_azione_guardia('cockpit_intervention_tenant_id');
 
 -- ── 4. La post-condizione ───────────────────────────────────────────────────────────────────
 DO $$
@@ -238,6 +369,26 @@ BEGIN
   END IF;
   RAISE NOTICE '000530: piani dell''organico %, interventi del cockpit %.',
     (SELECT count(*) FROM sys.sys_headcount_plans), (SELECT count(*) FROM sys.sys_cockpit_interventions);
+END $$;
+
+-- Le tabelle nuove sono classificate (000429, I23) e registrate (000062) prima che questo file
+-- le crei: se una manca, v_tabelle_non_classificate o il registro della riconciliazione la
+-- vedrebbero scoperta dopo il deploy. Si controlla qui, dove la tabella nasce.
+DO $$
+DECLARE attese text[] := ARRAY['sys_headcount_plans', 'sys_cockpit_interventions']; n int;
+BEGIN
+  SELECT count(*) INTO n FROM sys.sys_classificazione_direzione_dato WHERE tabella = ANY (attese);
+  IF n <> 2 THEN
+    RAISE EXCEPTION '000530: le due tabelle nuove non sono tutte classificate in 000429 (%)', n;
+  END IF;
+  SELECT count(*) INTO n FROM sys.sys_reconciliation_registry WHERE reconciliation_registry_table_name = ANY (attese);
+  IF n <> 2 THEN
+    RAISE EXCEPTION '000530: le due tabelle nuove non sono tutte registrate in 000062 (%)', n;
+  END IF;
+  SELECT count(*) INTO n FROM sys.v_tabelle_non_classificate WHERE tabella = ANY (attese);
+  IF n <> 0 THEN
+    RAISE EXCEPTION '000530: % tabelle nuove in v_tabelle_non_classificate', n;
+  END IF;
 END $$;
 
 COMMIT;

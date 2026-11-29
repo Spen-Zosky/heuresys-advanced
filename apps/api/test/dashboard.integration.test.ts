@@ -7,6 +7,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { loginRaw } from "./helpers/login.js";
 import { pool, closePool } from "../src/db/client.js";
+import { personaInForza } from "../src/lib/scope/persone.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 import { unManagerConPosizioniAttive, unEstraneoOrganizzativo } from "./helpers/org-actors.js";
 import { M1 } from "../src/lib/scope/matrix.js";
@@ -166,7 +167,7 @@ describe("GET /v1/dashboard/widgets integration", () => {
       recentActivity: Array<{ kind: string; resourceId: string }>;
     };
     const atteso = await pool.query<{ n: string }>(
-      `SELECT count(*)::text AS n FROM sys.sys_users WHERE user_tenant_id = $1 AND user_type <> 'SERVICE'`,
+      `SELECT count(*)::text AS n FROM sys.sys_users u WHERE u.user_tenant_id = $1 AND ${personaInForza("u")}`,
       [body.scope.tenantId],
     );
     expect(body.counters.users).toBe(Number(atteso.rows[0]!.n));

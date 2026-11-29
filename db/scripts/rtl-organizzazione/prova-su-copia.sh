@@ -103,8 +103,7 @@ SELECT string_agg(format('SELECT %L AS tab, count(*) AS n, coalesce(sum(hashtext
  WHERE c.relkind IN ('r', 'p') AND NOT c.relispartition
    AND n.nspname NOT IN ('pg_catalog', 'information_schema', 'pg_toast') AND n.nspname NOT LIKE 'pg_temp%'
 \gset
-SELECT 1 \gset
-:"string_agg" ORDER BY 1
+SELECT * FROM (:string_agg) x ORDER BY 1;
 SQL
     ;;
   confronta)

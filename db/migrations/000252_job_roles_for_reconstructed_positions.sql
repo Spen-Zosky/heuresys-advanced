@@ -1,3 +1,7 @@
+-- GUARDIA ALLINEAMENTO-RTL (ADR-0035): questo file racconta un passaggio storico di RTL che l'allineamento alla corsa (db/scripts/rtl-allinea) ha superato.
+-- Dove il giornale dell'allineamento esiste il corpo si salta; altrove si applica come sempre.
+SELECT (to_regclass('staging.rtl_allinea_org_undo') IS NULL) AS esegui_storica \gset
+\if :esegui_storica
 -- ═══════════════════════════════════════════════════════════════════════════════
 -- 000252_job_roles_for_reconstructed_positions.sql
 --
@@ -221,3 +225,4 @@ COMMIT;
 --   DELETE FROM sys.sys_job_roles
 --    WHERE job_role_description LIKE 'Ruolo professionale introdotto con la ricostruzione%';
 -- COMMIT;
+\endif

@@ -32,7 +32,8 @@
 -- dati toccata: cambia cio' che il controllo GUARDA, non cio' che il database contiene.
 --
 -- ⚠ PERCHE' EMENDARE QUI E NON LA 000258 (ADR-0035, e la differenza conta): la 000258
--- crea la funzione con `CREATE OR REPLACE`, quindi la catena la ricrea a ogni deploy e
+-- crea la funzione con `CREATE OR REPLACE`, quindi la catena la ricrea a ogni deploy (dal
+-- 2026-11-29 la 000258 ha la guardia ALLINEAMENTO-RTL e in produzione la ricrea questo file) e
 -- una modifica a valle **regge** — e' il caso in cui il file successivo e' la fonte, non
 -- una toppa. Emendare la 000258 farebbe divergere due file che dicono la stessa cosa;
 -- questo file la supersede in modo dichiarato, e il commento della funzione lo scrive.

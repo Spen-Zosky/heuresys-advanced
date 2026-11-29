@@ -63,6 +63,10 @@ export const CAN_GRANT_ROLES: ReadonlySet<RoleCode> = new Set<RoleCode>([
   "PLATFORM_ADMIN",
   "TENANT_ADMIN",
   "SECURITY_ADMIN",
+  // Enzo, 2026-11-28 (mig. 000531): il Direttore Risorse Umane concede e revoca i ruoli alle
+  // persone del proprio tenant. Cade nel ramo tenant-scoped come TENANT_ADMIN; i mandati forti
+  // restano un atto che decide un secondo titolare (ADR-0050 D4), le incompatibilità D7 valgono.
+  "HRMS_MANAGER",
 ]);
 
 /**
@@ -101,6 +105,20 @@ export function puoConcedereRuoli(actor: ActorContext): boolean {
 
 export function haMandatoGdpr(actor: ActorContext): boolean {
   return actor.roles.some((r) => GDPR_MANDATE_ROLES.has(r));
+}
+
+/**
+ * Chi amministra le utenze delle persone del tenant: le disattiva, le cancella (revoca di creazione,
+ * ADR-0037) e ne cambia i campi riservati (email, stato…). Regola di Enzo del 2026-11-28: il ruolo
+ * HRMS_MANAGER ha i permessi pieni su tutto ciò che fa funzionare organizzazione e risorse umane,
+ * persone comprese; prima il servizio lo riservava al solo TENANT_ADMIN per nome, mentre il permesso
+ * RBAC `user:delete` lo aveva già anche HRMS_MANAGER. PEOPLE_MANAGER resta fuori: ha il perimetro del
+ * mandato HR ma permessi più stretti (resolver.ts). Il vincolo di tenant resta nel servizio.
+ */
+export const USER_ACCOUNT_MANDATE_ROLES: ReadonlySet<RoleCode> = new Set<RoleCode>(["TENANT_ADMIN", "HRMS_MANAGER"]);
+
+export function haMandatoUtenze(actor: ActorContext): boolean {
+  return actor.roles.some((r) => USER_ACCOUNT_MANDATE_ROLES.has(r));
 }
 
 /** Chi gestisce i modelli (F14, Enzo 2026-11-26): apre ogni fascicolo di configurazione, in elenco e

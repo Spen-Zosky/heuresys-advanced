@@ -157,7 +157,9 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: "22"
-          cache: pnpm
+          # NIENTE `cache: pnpm`: runner persistente, lo store di pnpm sta gia' sul disco e sopravvive
+          # fra le corse (stessa misura e stessa correzione di lint.yml, 2026-09-08). Salvarlo costa piu'
+          # del lavoro e sulla mule (disco meccanico) il salvataggio fallisce o supera i tempi (#670, #672).
 
       - name: Install (frozen lockfile)
         run: pnpm install --frozen-lockfile --prefer-offline
@@ -183,9 +185,9 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: apps/web/.next/cache
-          key: ${{ runner.os }}-nextjs-${{ hashFiles('**/pnpm-lock.yaml') }}-${{ hashFiles('apps/web/**/*.{js,jsx,ts,tsx}') }}
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('apps/web/src/**/*.{js,jsx,ts,tsx}', 'apps/web/next.config.js', 'apps/web/package.json') }}
           restore-keys: |
-            ${{ runner.os }}-nextjs-${{ hashFiles('**/pnpm-lock.yaml') }}-
+            ${{ runner.os }}-nextjs-${{ hashFiles('pnpm-lock.yaml') }}-
 
       # heuresys_ci è un clone di PROD congelato al provisioning (D-08). Portarlo
       # a HEAD è idempotente e provato a due passate.

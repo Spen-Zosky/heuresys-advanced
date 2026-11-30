@@ -2047,5 +2047,141 @@
       "jobRole": "Ruolo",
       "score": "Somiglianza"
     }
+  },
+  "lifecycle": {
+    "window": "Periodo",
+    "windowOption_one": "Ultimo mese",
+    "windowOption_other": "Ultimi {{count}} mesi",
+    "period": "dal {{da}} al {{a}}",
+    "error": "I movimenti delle persone non si sono potuti leggere",
+    "emptyDesc": "Nel periodo scelto non ci sono movimenti nel tuo perimetro: prova un periodo più lungo.",
+    "inForce": "In forza",
+    "left": "Uscito",
+    "current": "Incarico attuale",
+    "superseded": "Incarico concluso",
+    "sameUnit": "Stessa unità",
+    "years_one": "{{n}} anno",
+    "years_other": "{{n}} anni",
+    "fields": {
+      "person": "Persona",
+      "position": "Posizione",
+      "lastPosition": "Ultima posizione",
+      "unit": "Unità",
+      "startDate": "Ingresso",
+      "endDate": "Ultimo giorno",
+      "tenure": "Anzianità",
+      "accountStatus": "Stato dell'utenza",
+      "status": "Stato",
+      "fromPosition": "Posizione di prima",
+      "fromUnit": "Unità di prima",
+      "toPosition": "Posizione nuova",
+      "toUnit": "Unità nuova",
+      "changeDate": "Decorrenza"
+    },
+    "onboarding": {
+      "title": "Inserimento",
+      "description": "Chi è entrato in azienda nel periodo: il primo incarico, la posizione e l'unità d'ingresso, e se è ancora in forza.",
+      "count_one": "{{n}} ingresso",
+      "count_other": "{{n}} ingressi",
+      "emptyTitle": "Nessun ingresso"
+    },
+    "changes": {
+      "title": "Cambi di ruolo",
+      "description": "Chi è passato da una posizione a un'altra nel periodo, sull'incarico principale: da dove, verso dove e da quando.",
+      "kind": "Tipo di cambio",
+      "kindAll": "Tutti",
+      "kindSame": "Nella stessa unità",
+      "kindOther": "Verso un'altra unità",
+      "count_one": "{{n}} cambio su {{totale}}",
+      "count_other": "{{n}} cambi su {{totale}}",
+      "emptyTitle": "Nessun cambio di ruolo"
+    },
+    "offboarding": {
+      "title": "Uscite",
+      "description": "Chi ha lasciato l'azienda nel periodo: l'ultima posizione, l'ultimo giorno, gli anni in azienda e lo stato dell'utenza.",
+      "count_one": "{{n}} uscita",
+      "count_other": "{{n}} uscite",
+      "emptyTitle": "Nessuna uscita"
+    }
+  },
+  "internalMobility": {
+    "title": "Mobilità interna",
+    "description": "I passaggi delle persone da un'unità a un'altra nel periodo: dove la selezione interna ha coperto posti con persone dell'azienda.",
+    "toUnit": "Unità di arrivo",
+    "allUnits": "Tutte le unità",
+    "count_one": "{{n}} passaggio",
+    "count_other": "{{n}} passaggi",
+    "emptyTitle": "Nessun passaggio fra unità"
+  },
+  "internalCandidates": {
+    "title": "Candidati interni",
+    "description": "Le persone che puntano a una posizione dell'azienda: la posizione obiettivo, chi la occupa oggi, l'orizzonte e lo stato della revisione.",
+    "error": "I candidati interni non si sono potuti leggere",
+    "emptyTitle": "Nessun candidato interno",
+    "emptyDesc": "Nel tuo perimetro nessuna persona ha una posizione obiettivo con questi filtri.",
+    "all": "Tutti",
+    "count_one": "{{n}} candidatura su {{totale}}",
+    "count_other": "{{n}} candidature su {{totale}}",
+    "positionNotVisible": "Posizione non visibile",
+    "vacant": "Vacante",
+    "fields": {
+      "person": "Persona",
+      "target": "Posizione obiettivo",
+      "unit": "Unità",
+      "holder": "Titolare attuale",
+      "horizon": "Orizzonte",
+      "reviewer": "Revisore",
+      "status": "Stato"
+    },
+    "horizon": {
+      "SHORT_TERM": "Breve periodo",
+      "MEDIUM_TERM": "Medio periodo",
+      "LONG_TERM": "Lungo periodo"
+    },
+    "status": {
+      "PENDING_REVIEW": "In attesa di revisione",
+      "APPROVED": "Approvata",
+      "REJECTED": "Respinta",
+      "WITHDRAWN": "Ritirata"
+    }
+  },
+  "workforcePlanning": {
+    "title": "Pianificazione dell'organico",
+    "description": "Per ogni unità: le posizioni coperte e vacanti oggi, le persone in forza e i movimenti del periodo, punto di partenza degli scenari sull'organico.",
+    "show": "Mostra",
+    "showAll": "Tutte le unità",
+    "showVacant": "Con posizioni vacanti",
+    "showShrinking": "In calo nel periodo",
+    "count_one": "{{n}} unità su {{totale}}",
+    "count_other": "{{n}} unità su {{totale}}",
+    "emptyTitle": "Nessuna unità",
+    "emptyDesc": "Nel tuo perimetro non ci sono unità organizzative attive.",
+    "emptyFilter": "Nessuna unità con questo filtro",
+    "stats": {
+      "vacant": "Posizioni vacanti",
+      "vacantDesc": "su {{totale}} posizioni attive",
+      "entries": "Ingressi",
+      "exits": "Uscite",
+      "transfers": "Passaggi fra unità",
+      "inWindow": "nel periodo scelto"
+    },
+    "fields": {
+      "unit": "Unità",
+      "positions": "Posizioni",
+      "vacant": "Vacanti",
+      "headcount": "Persone in forza",
+      "entries": "Ingressi",
+      "exits": "Uscite",
+      "transfersIn": "Arrivi da altre unità",
+      "transfersOut": "Partenze verso altre unità",
+      "net": "Saldo",
+      "coverage": "Copertura"
+    },
+    "coverage": {
+      "full": "Coperta",
+      "partial": "Con vacanti",
+      "none": "Senza titolari",
+      "noPositions": "Senza posizioni"
+    }
   }
 }

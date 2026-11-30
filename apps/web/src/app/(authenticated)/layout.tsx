@@ -150,6 +150,11 @@ import {
   FileSignature,
   TrendingUpDown,
   ChartGantt,
+  DoorClosed,
+  Shuffle,
+  UserSearch,
+  ArrowLeftRight,
+  RefreshCw,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useCurrentUser, useCurrentUserPermissions, useLogout, useMyInterfaces, useMyPreferences, useUpdateMyPreferences } from "../../lib/api/auth";
@@ -275,6 +280,11 @@ const ICON_MAP: Record<string, ReactNode> = {
   MessageSquareText: <MessageSquareText className={ICON} />,
   Siren: <Siren className={ICON} />,
   Combine: <Combine className={ICON} />,
+  DoorClosed: <DoorClosed className={ICON} />,
+  Shuffle: <Shuffle className={ICON} />,
+  UserSearch: <UserSearch className={ICON} />,
+  ArrowLeftRight: <ArrowLeftRight className={ICON} />,
+  RefreshCw: <RefreshCw className={ICON} />,
   FileSignature: <FileSignature className={ICON} />,
   TrendingUpDown: <TrendingUpDown className={ICON} />,
   ChartGantt: <ChartGantt className={ICON} />,

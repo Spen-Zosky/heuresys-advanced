@@ -24,8 +24,8 @@
 --     ragione scritta (apps/api/src/lib/scope/data-classes.ts): niente classi.
 --   · /me/notifications è area personale (I17): prospettiva PERSONAL e nessuna classe.
 --
--- IL CONTEGGIO TOTALE DELLE DICHIARAZIONI si sposta qui da 000543 (la regola che quel file
--- lascia scritta): 45 + 4 = 49. 000543 tiene la guardia delle proprie righe. Le esenzioni (classi
+-- IL CONTEGGIO TOTALE DELLE DICHIARAZIONI si era spostato qui da 000543 (45 + 4 = 49) e da qui
+-- è passato a 000545 (49 + 6 = 55), il file che ne aggiunge dopo. 000543 tiene la guardia delle proprie righe. Le esenzioni (classi
 -- aperte al tenant) non cambiano: il loro totale resta in 000543.
 --
 -- I GRUPPI E GLI ORDINI stanno dentro gli intervalli dei gruppi della 000484 (la barra per
@@ -98,7 +98,7 @@ SELECT i.ui_interface_id, v.classe
 ON CONFLICT ON CONSTRAINT sys_ui_interface_data_classes_uq DO NOTHING;
 
 DO $$
-DECLARE n int; v_cambiate int; n_totale int;
+DECLARE n int; v_cambiate int;
 BEGIN
   -- 1. I permessi dichiarati esistono: una coppia che non corrisponde a nulla nasconde la voce a tutti.
   SELECT count(*) INTO n FROM sys.sys_auth_permissions
@@ -145,7 +145,7 @@ BEGIN
   END IF;
 
   -- 5. Le dichiarazioni di classe: le quattro di questo file, nessuna sulle voci senza dati di
-  --    persona né sull'area personale (I17), e il totale (spostato qui da 000543).
+  --    persona né sull'area personale (I17), il totale sta in 000545.
   SELECT count(*) INTO n
     FROM sys.sys_ui_interface_data_classes dc
     JOIN sys.sys_ui_interfaces i ON i.ui_interface_id = dc.ui_interface_id
@@ -161,11 +161,8 @@ BEGIN
   IF n <> 0 THEN
     RAISE EXCEPTION '000544: % classi su voci che non ne devono dichiarare', n;
   END IF;
-  SELECT count(*) INTO n_totale FROM sys.sys_ui_interface_data_classes;
-  IF n_totale <> 49 THEN
-    RAISE EXCEPTION '000544: le dichiarazioni di classe totali sono % invece di 49 — chi ne aggiunge '
-                    'sposta questo conteggio nel proprio file', n_totale;
-  END IF;
+  -- Il totale delle dichiarazioni (49 dopo questo file) si è spostato in 000545, che ne aggiunge
+  -- sei: la catena si riapplica intera a ogni deploy, e al secondo passaggio qui ne troverebbe 55.
 
   RAISE NOTICE '000544: 8 voci (filiali, team, scenari, percorsi, abbinamento, segnalazioni, conversazioni, notifiche), 4 dichiarazioni di classe, 0 voci cambiate';
 END $$;

@@ -44,6 +44,13 @@ Piattaforma agentica (ADR-0063): ogni pagina interroga `/v1/*` ed è una vista d
 - `/agents/tokens` esce dal gruppo 2: i gettoni degli agenti non si salvano (la rotta emette e basta), quindi una lettura chiede prima di decidere che cosa mostrare (il diario `audit.agent_gateway_decisions`?). È una mini-milestone API a sé, dopo il gruppo 3.
 - Serve Enzo: no. Distruttiva: no.
 
+## Simulazione del gruppo 3
+
+- Già vero: la storia degli incarichi (`sys_user_position_assignments`, stati ACTIVE e ENDED), le posizioni attive con la loro unità, gli obiettivi di carriera con la loro API (`/v1/user-target-positions`, `career_succession:read`), il risolutore dell'asse organizzativo (`resolveOrgReadScope`).
+- Effetto: il modulo API `lifecycle` con quattro letture (`/v1/lifecycle/onboarding`, `/changes`, `/offboarding`, `/plan`) sotto `user:list` e il perimetro organizzativo, con la prova di integrazione (un trasferimento e un'uscita costruiti nella transazione del file); sei pagine (Inserimento, Cambi di ruolo, Uscite, Candidati interni, Mobilità interna, Pianificazione dell'organico) con i testi nelle due lingue; la migrazione 000545 con sei voci e sei dichiarazioni di classe (user PERSONAL, career_succession EVALUATION); il conteggio totale delle dichiarazioni si sposta da 000544 a 000545 (55).
+- `sys_organization_unit_history` non serve: la mobilità fra unità si legge dall'unità della posizione di prima e di dopo.
+- Serve Enzo: no. Distruttiva: no.
+
 ## Che cosa non si chiude in questa sessione
 
 Il gruppo 4 ha tabelle nuove e una revisione Fable per ciascuna migrazione: può chiudersi in una sessione successiva. Lo stato si legge dalla tabella qui sotto.
@@ -54,5 +61,5 @@ Il gruppo 4 ha tabelle nuove e una revisione Fable per ciascuna migrazione: può
 |---|---|---|---|---|
 | 1 | #689 | — | — | — |
 | 2 | ramo locale, PR dopo l'unione di #689 | — | — | — |
-| 3 | — | — | — | — |
+| 3 | ramo locale con il gruppo 2, PR dopo l'unione di #689 | — | — | — |
 | 4 | — | — | — | — |

@@ -128,7 +128,13 @@
       "recruiting_matching": "Abbinamento interno",
       "agents_signals": "Segnalazioni degli agenti",
       "agents_conversations": "Conversazioni con gli agenti",
-      "me_notifications": "Notifiche"
+      "me_notifications": "Notifiche",
+      "lifecycle_onboarding": "Inserimento",
+      "lifecycle_changes": "Cambi di ruolo",
+      "lifecycle_offboarding": "Uscite",
+      "recruiting_internal-candidates": "Candidati interni",
+      "recruiting_internal-mobility": "Mobilità interna",
+      "analytics_workforce-planning": "Pianificazione dell'organico"
     },
     "rami": {
       "dash_aree": "Contesti",
@@ -164,7 +170,8 @@
       "dash_processi": "Processi",
       "cfg_agenti": "Controllo degli agenti",
       "org_scenari": "Scenari",
-      "sel_interna": "Selezione interna"
+      "sel_interna": "Selezione interna",
+      "ciclo_vita": "Ciclo di vita"
     }
   },
   "tabs": {

@@ -60,6 +60,7 @@ export * from "./schemas/ghost-units.js";
 export * from "./schemas/ui-structure.js";
 export * from "./schemas/cockpit.js";
 export * from "./schemas/hierarchy-levels.js";
+export * from "./schemas/lifecycle.js";
 export * from "./schemas/succession-pools.js";
 export * from "./schemas/successor-candidates.js";
 export * from "./schemas/successor-readiness.js";

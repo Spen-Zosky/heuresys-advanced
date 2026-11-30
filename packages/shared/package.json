@@ -312,6 +312,11 @@
       "heuresys-source": "./src/schemas/hierarchy-levels.ts",
       "default": "./dist/schemas/hierarchy-levels.js"
     },
+    "./schemas/lifecycle": {
+      "types": "./dist/schemas/lifecycle.d.ts",
+      "heuresys-source": "./src/schemas/lifecycle.ts",
+      "default": "./dist/schemas/lifecycle.js"
+    },
     "./schemas/organization-unit-history": {
       "types": "./dist/schemas/organization-unit-history.d.ts",
       "heuresys-source": "./src/schemas/organization-unit-history.ts",

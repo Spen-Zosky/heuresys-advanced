@@ -2047,5 +2047,141 @@
       "jobRole": "Role",
       "score": "Similarity"
     }
+  },
+  "lifecycle": {
+    "window": "Period",
+    "windowOption_one": "Last month",
+    "windowOption_other": "Last {{count}} months",
+    "period": "from {{da}} to {{a}}",
+    "error": "The people movements could not be read",
+    "emptyDesc": "There are no movements in your scope for the chosen period: try a longer period.",
+    "inForce": "Employed",
+    "left": "Left",
+    "current": "Current assignment",
+    "superseded": "Assignment ended",
+    "sameUnit": "Same unit",
+    "years_one": "{{n}} year",
+    "years_other": "{{n}} years",
+    "fields": {
+      "person": "Person",
+      "position": "Position",
+      "lastPosition": "Last position",
+      "unit": "Unit",
+      "startDate": "Start",
+      "endDate": "Last day",
+      "tenure": "Tenure",
+      "accountStatus": "Account status",
+      "status": "Status",
+      "fromPosition": "Previous position",
+      "fromUnit": "Previous unit",
+      "toPosition": "New position",
+      "toUnit": "New unit",
+      "changeDate": "Effective from"
+    },
+    "onboarding": {
+      "title": "Onboarding",
+      "description": "Who joined the company in the period: the first assignment, the starting position and unit, and whether they are still employed.",
+      "count_one": "{{n}} new hire",
+      "count_other": "{{n}} new hires",
+      "emptyTitle": "No new hires"
+    },
+    "changes": {
+      "title": "Role changes",
+      "description": "Who moved from one position to another in the period, on the primary assignment: from where, to where and since when.",
+      "kind": "Kind of change",
+      "kindAll": "All",
+      "kindSame": "Within the same unit",
+      "kindOther": "To another unit",
+      "count_one": "{{n}} change of {{totale}}",
+      "count_other": "{{n}} changes of {{totale}}",
+      "emptyTitle": "No role changes"
+    },
+    "offboarding": {
+      "title": "Offboarding",
+      "description": "Who left the company in the period: the last position, the last day, the years in the company and the account status.",
+      "count_one": "{{n}} leaver",
+      "count_other": "{{n}} leavers",
+      "emptyTitle": "No leavers"
+    }
+  },
+  "internalMobility": {
+    "title": "Internal mobility",
+    "description": "People moving from one unit to another in the period: where internal recruiting filled roles with the company's own people.",
+    "toUnit": "Destination unit",
+    "allUnits": "All units",
+    "count_one": "{{n}} move",
+    "count_other": "{{n}} moves",
+    "emptyTitle": "No moves between units"
+  },
+  "internalCandidates": {
+    "title": "Internal candidates",
+    "description": "The people aiming at a position in the company: the target position, who holds it today, the horizon and the review status.",
+    "error": "The internal candidates could not be read",
+    "emptyTitle": "No internal candidates",
+    "emptyDesc": "In your scope nobody has a target position with these filters.",
+    "all": "All",
+    "count_one": "{{n}} candidacy of {{totale}}",
+    "count_other": "{{n}} candidacies of {{totale}}",
+    "positionNotVisible": "Position not visible",
+    "vacant": "Vacant",
+    "fields": {
+      "person": "Person",
+      "target": "Target position",
+      "unit": "Unit",
+      "holder": "Current holder",
+      "horizon": "Horizon",
+      "reviewer": "Reviewer",
+      "status": "Status"
+    },
+    "horizon": {
+      "SHORT_TERM": "Short term",
+      "MEDIUM_TERM": "Medium term",
+      "LONG_TERM": "Long term"
+    },
+    "status": {
+      "PENDING_REVIEW": "Awaiting review",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected",
+      "WITHDRAWN": "Withdrawn"
+    }
+  },
+  "workforcePlanning": {
+    "title": "Workforce planning",
+    "description": "For each unit: positions filled and vacant today, people employed and the movements of the period, the starting point for headcount scenarios.",
+    "show": "Show",
+    "showAll": "All units",
+    "showVacant": "With vacant positions",
+    "showShrinking": "Shrinking in the period",
+    "count_one": "{{n}} unit of {{totale}}",
+    "count_other": "{{n}} units of {{totale}}",
+    "emptyTitle": "No units",
+    "emptyDesc": "There are no active organizational units in your scope.",
+    "emptyFilter": "No unit matches this filter",
+    "stats": {
+      "vacant": "Vacant positions",
+      "vacantDesc": "of {{totale}} active positions",
+      "entries": "New hires",
+      "exits": "Leavers",
+      "transfers": "Moves between units",
+      "inWindow": "in the chosen period"
+    },
+    "fields": {
+      "unit": "Unit",
+      "positions": "Positions",
+      "vacant": "Vacant",
+      "headcount": "Employed",
+      "entries": "New hires",
+      "exits": "Leavers",
+      "transfersIn": "Arrivals from other units",
+      "transfersOut": "Departures to other units",
+      "net": "Net change",
+      "coverage": "Coverage"
+    },
+    "coverage": {
+      "full": "Filled",
+      "partial": "With vacancies",
+      "none": "No holders",
+      "noPositions": "No positions"
+    }
   }
 }

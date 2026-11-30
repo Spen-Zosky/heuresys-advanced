@@ -2194,5 +2194,62 @@
       "none": "Senza titolari",
       "noPositions": "Senza posizioni"
     }
+  },
+  "agentAccess": {
+    "title": "Accessi degli agenti",
+    "description": "Che cosa gli agenti hanno fatto per conto delle persone: ogni strumento chiamato passa dal cancello, che lo lascia passare o lo ferma. Per persona le letture e le scritture passate e quelle fermate; per decisione l'operazione, la ragione e l'esito.",
+    "windowOption_one": "Ultimo giorno",
+    "windowOption_other": "Ultimi {{count}} giorni",
+    "totals_one": "{{n}} decisione: {{passate}} passate, {{fermate}} fermate, {{persone}} persone",
+    "totals_other": "{{n}} decisioni: {{passate}} passate, {{fermate}} fermate, {{persone}} persone",
+    "error": "Gli accessi degli agenti non si sono potuti leggere",
+    "emptyTitle": "Nessun accesso degli agenti",
+    "emptyDesc": "Nel periodo scelto nessun agente ha lavorato per conto delle persone del tuo perimetro.",
+    "emptyFilter": "Nessuna decisione con questo filtro",
+    "all": "Tutti",
+    "unknownPerson": "Persona non riconosciuta",
+    "operationWithoutName": "Operazione senza nome nel catalogo",
+    "allowed": "Passata",
+    "refused": "Fermata",
+    "truncated": "Si vedono le {{n}} decisioni più recenti su {{totale}}",
+    "tabs": {
+      "people": "Per persona",
+      "decisions": "Decisioni"
+    },
+    "fields": {
+      "person": "Persona",
+      "tenant": "Azienda",
+      "reads": "Letture",
+      "writes": "Scritture",
+      "conversations": "Conversazioni",
+      "lastAt": "Ultimo accesso",
+      "refused": "Fermate",
+      "at": "Quando",
+      "kind": "Tipo",
+      "operation": "Operazione",
+      "reason": "Ragione",
+      "outcome": "Esito"
+    },
+    "kind": {
+      "READ": "Lettura",
+      "WRITE": "Scrittura",
+      "VIEW": "Comando di vista",
+      "REFUSED": "Strumento non ammesso"
+    },
+    "reason": {
+      "READ_AUTO_ALLOW": "Lettura nel perimetro della persona",
+      "READ_OVER_THRESHOLD_APPROVED": "Lettura oltre la soglia, approvata",
+      "READ_OVER_THRESHOLD_CONSENTED": "Lettura oltre la soglia, con il consenso della persona",
+      "READ_OVER_THRESHOLD_DENIED": "Lettura oltre la soglia, negata",
+      "READ_OVER_THRESHOLD_EXPIRED": "Lettura oltre la soglia, senza risposta in tempo",
+      "WRITE_HUMAN_APPROVED": "Scrittura confermata dalla persona",
+      "WRITE_DENIED_OR_TIMEOUT": "Scrittura negata o senza risposta",
+      "WRITE_CAPABILITY_LIBERA": "Scrittura eseguita da sola",
+      "VIEW_COMMAND": "Comando sulla pagina aperta",
+      "TOOL_NOT_ALLOWLISTED": "Strumento fuori dall'elenco ammesso",
+      "OPERATION_UNRESOLVED": "Operazione non riconosciuta",
+      "ACTION_CLASS_UNKNOWN": "Tipo di azione non riconosciuto",
+      "OTHER": "Altra ragione"
+    }
   }
 }

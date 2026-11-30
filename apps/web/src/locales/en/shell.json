@@ -134,7 +134,8 @@
       "lifecycle_offboarding": "Offboarding",
       "recruiting_internal-candidates": "Internal applications",
       "recruiting_internal-mobility": "Internal mobility",
-      "analytics_workforce-planning": "Workforce planning"
+      "analytics_workforce-planning": "Workforce planning",
+      "agents_tokens": "Agent access"
     },
     "rami": {
       "dash_aree": "Contexts",

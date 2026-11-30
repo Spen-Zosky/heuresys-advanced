@@ -48,6 +48,7 @@
     "/lifecycle/offboarding": [],
     "/recruiting/internal-candidates": [],
     "/recruiting/internal-mobility": [],
-    "/analytics/workforce-planning": []
+    "/analytics/workforce-planning": [],
+    "/agents/tokens": []
   }
 }

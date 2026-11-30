@@ -11,6 +11,7 @@ export const PAGINE_IDONEE_AGENTE: readonly string[] = [
   "/admin/tassonomie",
   "/agents/conversations",
   "/agents/signals",
+  "/agents/tokens",
   "/analytics/attendance",
   "/analytics/compensation",
   "/analytics/kpi",

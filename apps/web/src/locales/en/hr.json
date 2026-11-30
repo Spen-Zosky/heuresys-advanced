@@ -2194,5 +2194,62 @@
       "none": "No holders",
       "noPositions": "No positions"
     }
+  },
+  "agentAccess": {
+    "title": "Agent access",
+    "description": "What the agents did on behalf of people: every tool they call goes through the gate, which lets it through or stops it. Per person the reads and writes let through and those stopped; per decision the operation, the reason and the outcome.",
+    "windowOption_one": "Last day",
+    "windowOption_other": "Last {{count}} days",
+    "totals_one": "{{n}} decision: {{passate}} let through, {{fermate}} stopped, {{persone}} people",
+    "totals_other": "{{n}} decisions: {{passate}} let through, {{fermate}} stopped, {{persone}} people",
+    "error": "The agent access could not be read",
+    "emptyTitle": "No agent access",
+    "emptyDesc": "In the chosen period no agent worked on behalf of the people in your scope.",
+    "emptyFilter": "No decision matches this filter",
+    "all": "All",
+    "unknownPerson": "Unrecognized person",
+    "operationWithoutName": "Operation without a name in the catalog",
+    "allowed": "Let through",
+    "refused": "Stopped",
+    "truncated": "Showing the {{n}} most recent decisions of {{totale}}",
+    "tabs": {
+      "people": "By person",
+      "decisions": "Decisions"
+    },
+    "fields": {
+      "person": "Person",
+      "tenant": "Company",
+      "reads": "Reads",
+      "writes": "Writes",
+      "conversations": "Conversations",
+      "lastAt": "Last access",
+      "refused": "Stopped",
+      "at": "When",
+      "kind": "Kind",
+      "operation": "Operation",
+      "reason": "Reason",
+      "outcome": "Outcome"
+    },
+    "kind": {
+      "READ": "Read",
+      "WRITE": "Write",
+      "VIEW": "View command",
+      "REFUSED": "Tool not allowed"
+    },
+    "reason": {
+      "READ_AUTO_ALLOW": "Read within the person's scope",
+      "READ_OVER_THRESHOLD_APPROVED": "Read over the threshold, approved",
+      "READ_OVER_THRESHOLD_CONSENTED": "Read over the threshold, with the person's consent",
+      "READ_OVER_THRESHOLD_DENIED": "Read over the threshold, denied",
+      "READ_OVER_THRESHOLD_EXPIRED": "Read over the threshold, no answer in time",
+      "WRITE_HUMAN_APPROVED": "Write confirmed by the person",
+      "WRITE_DENIED_OR_TIMEOUT": "Write denied or unanswered",
+      "WRITE_CAPABILITY_LIBERA": "Write carried out on its own",
+      "VIEW_COMMAND": "Command on the open page",
+      "TOOL_NOT_ALLOWLISTED": "Tool outside the allowed list",
+      "OPERATION_UNRESOLVED": "Operation not recognized",
+      "ACTION_CLASS_UNKNOWN": "Kind of action not recognized",
+      "OTHER": "Other reason"
+    }
   }
 }

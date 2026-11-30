@@ -727,6 +727,11 @@
       "heuresys-source": "./src/schemas/agent-weekly-summary.ts",
       "default": "./dist/schemas/agent-weekly-summary.js"
     },
+    "./schemas/agent-access": {
+      "types": "./dist/schemas/agent-access.d.ts",
+      "heuresys-source": "./src/schemas/agent-access.ts",
+      "default": "./dist/schemas/agent-access.js"
+    },
     "./schemas/agent-conversations": {
       "types": "./dist/schemas/agent-conversations.d.ts",
       "heuresys-source": "./src/schemas/agent-conversations.ts",

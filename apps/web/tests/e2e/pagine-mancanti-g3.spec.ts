@@ -3,7 +3,7 @@
  *
  * Piano docs/piani/PIANO_pagine-mancanti-sidebar_20261130.md, gruppo 3: le sei pagine nate per le
  * voci della barra laterale approvata (Inserimento, Cambi di ruolo, Uscite, Candidature interne,
- * Mobilità interna, Pianificazione dell'organico). Login reale. Con il mandato HR ogni pagina si
+ * Mobilità interna, Pianificazione dell'organico) e Accessi degli agenti. Login reale. Con il mandato HR ogni pagina si
  * apre con dati veri o con il suo stato vuoto, mai con un errore, e la sua voce è nel menu; cambiare
  * il periodo rilegge i dati. Il controllo negativo: chi lavora solo nell'area personale non ha le
  * voci e la guardia gli nega le pagine.
@@ -18,6 +18,7 @@ const PAGINE = [
   { rotta: "/lifecycle/offboarding", pagina: "lifecycle-offboarding-page", contenuto: ["lifecycle-offboarding-table", "lifecycle-offboarding-empty"], errore: "lifecycle-offboarding-error" },
   { rotta: "/recruiting/internal-candidates", pagina: "internal-candidates-page", contenuto: ["internal-applications-table", "internal-applications-empty", "internal-candidates-table", "internal-candidates-empty"], errore: "internal-candidates-error" },
   { rotta: "/recruiting/internal-mobility", pagina: "internal-mobility-page", contenuto: ["internal-mobility-table", "internal-mobility-empty"], errore: "internal-mobility-error" },
+  { rotta: "/agents/tokens", pagina: "agent-access-page", contenuto: ["agent-access-people", "agent-access-empty"], errore: "agent-access-error" },
   { rotta: "/analytics/workforce-planning", pagina: "workforce-planning-page", contenuto: ["workforce-planning-table", "workforce-planning-empty"], errore: "workforce-planning-error" },
 ] as const;
 

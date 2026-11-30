@@ -211,6 +211,7 @@ export const PERCORSO: Record<string, { gruppo: string; ramo: string[]; ordine: 
   "/admin/agent-capabilities": { gruppo: "agenti", ramo: ["cfg_agenti"], ordine: 830 },
   "/admin/agent-weekly-summary": { gruppo: "agenti", ramo: ["cfg_agenti"], ordine: 840 },
   "/agents/signals": { gruppo: "agenti", ramo: ["cfg_agenti"], ordine: 845 },
+  "/agents/tokens": { gruppo: "agenti", ramo: ["cfg_agenti"], ordine: 848 },
   "/org-director/advisor": { gruppo: "agenti", ramo: ["ag_assistenti"], ordine: 890 },
   "/agents/conversations": { gruppo: "agenti", ramo: ["ag_assistenti"], ordine: 895 },
   "/me/org-chart": { gruppo: "me", ramo: ["me_lavoro"], ordine: 910 },
@@ -404,6 +405,7 @@ export const ICONA_VOCE: Record<string, string> = {
   "/lifecycle/changes": "Shuffle",
   "/lifecycle/offboarding": "DoorClosed",
   "/agents/signals": "Siren",
+  "/agents/tokens": "KeySquare",
   "/agents/conversations": "MessageSquareText",
   "/me/notifications": "BellRing",
 };

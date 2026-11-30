@@ -51,6 +51,11 @@ Piattaforma agentica (ADR-0063): ogni pagina interroga `/v1/*` ed è una vista d
 - `sys_organization_unit_history` non serve: la mobilità fra unità si legge dall'unità della posizione di prima e di dopo.
 - Serve Enzo: no. Distruttiva: no.
 
+## Accessi degli agenti (/agents/tokens)
+
+- Lettura scelta: un gettone d'agente non si salva, quindi la pagina mostra le decisioni del cancello (`audit.agent_gateway_decisions`), che sono la traccia di ogni accesso. Nuova rotta `/v1/agent-access?days=7|30|90` (`agent_capability:read`, perimetro del riepilogo settimanale), prova di integrazione con righe del diario scritte nella transazione; voce nella 000545 (`agent_capability:activate` come le voci sorelle della 000538, nessuna classe).
+- Serve Enzo: no. Distruttiva: no.
+
 ## Che cosa non si chiude in questa sessione
 
 Il gruppo 4 ha tabelle nuove e una revisione Fable per ciascuna migrazione: può chiudersi in una sessione successiva. Lo stato si legge dalla tabella qui sotto.
@@ -61,5 +66,5 @@ Il gruppo 4 ha tabelle nuove e una revisione Fable per ciascuna migrazione: può
 |---|---|---|---|---|
 | 1 | #689 | — | — | — |
 | 2 | ramo locale, PR dopo l'unione di #689 | — | — | — |
-| 3 | ramo locale con il gruppo 2, PR dopo l'unione di #689 | — | — | — |
+| 3 (con gli accessi degli agenti) | ramo locale con il gruppo 2, PR dopo l'unione di #689 | — | — | — |
 | 4 | — | — | — | — |

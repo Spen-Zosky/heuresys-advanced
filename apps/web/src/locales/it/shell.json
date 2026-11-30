@@ -134,7 +134,8 @@
       "lifecycle_offboarding": "Uscite",
       "recruiting_internal-candidates": "Candidature interne",
       "recruiting_internal-mobility": "Mobilità interna",
-      "analytics_workforce-planning": "Pianificazione dell'organico"
+      "analytics_workforce-planning": "Pianificazione dell'organico",
+      "agents_tokens": "Accessi degli agenti"
     },
     "rami": {
       "dash_aree": "Contesti",

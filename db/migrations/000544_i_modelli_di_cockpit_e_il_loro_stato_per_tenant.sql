@@ -65,6 +65,10 @@ CREATE TABLE IF NOT EXISTS sys.sys_cockpit_models (
 
 CREATE UNIQUE INDEX IF NOT EXISTS sys_cockpit_models_code_uq ON sys.sys_cockpit_models (cockpit_model_code);
 
+DROP TRIGGER IF EXISTS sys_cockpit_models_set_updated_at ON sys.sys_cockpit_models;
+CREATE TRIGGER sys_cockpit_models_set_updated_at BEFORE UPDATE ON sys.sys_cockpit_models
+  FOR EACH ROW EXECUTE FUNCTION sys.sys_set_updated_at();
+
 ALTER TABLE sys.sys_cockpit_models DROP CONSTRAINT IF EXISTS sys_cockpit_models_code_check;
 ALTER TABLE sys.sys_cockpit_models ADD CONSTRAINT sys_cockpit_models_code_check
   CHECK (cockpit_model_code ~ '^[A-Z][A-Z0-9_]{1,63}$');

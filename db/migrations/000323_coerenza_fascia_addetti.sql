@@ -179,7 +179,7 @@ BEGIN
     -- trigger sys_set_updated_at muoverebbe updated_at a ogni rilascio (la catena
     -- rigira questo file). Se il trigger NON respingesse, la RAISE qui sopra fa
     -- fallire la migrazione per intero e la transazione annulla anche quella UPDATE.
-    RAISE NOTICE '000323: il trigger MORDE — 99999 addetti su fascia reale respinti, valore originale (%) ripristinato', v_addetti;
+    RAISE NOTICE '000323: il trigger MORDE — 99999 addetti su fascia reale respinti, valore originale (%) intatto', v_addetti;
   END IF;
 END $$;
 

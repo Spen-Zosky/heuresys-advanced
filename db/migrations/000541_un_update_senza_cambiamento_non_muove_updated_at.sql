@@ -11,7 +11,7 @@
 -- restituisce OLD: la riga resta com'era, `updated_at` compreso, anche quando il chiamante lo
 -- scrive a mano (`updated_at = now()` esplicito). Non si restituisce NULL: il numero di righe
 -- toccate resta quello (una rotta che controlla il rowCount per rispondere 404 non cambia).
--- Il confronto passa da to_jsonb, che regge ogni tipo di colonna (json, vector, array).
+-- Il confronto è sul testo della riga (updated_at esclusa): regge ogni tipo e non scarta scritture che cambiano solo la forma (scala di un numeric, spazi di un json).
 --
 -- COSA CAMBIA PER CHI SCRIVE. Un UPDATE davvero cambiato muove updated_at come prima. Un UPDATE
 -- identico non lo muove più: chi voleva «toccare» la riga per altro scopo deve cambiare un valore.
@@ -27,9 +27,18 @@ RETURNS trigger
 LANGUAGE plpgsql
 AS $func$
 BEGIN
-  IF TG_OP = 'UPDATE'
-     AND (to_jsonb(NEW) - 'updated_at') IS NOT DISTINCT FROM (to_jsonb(OLD) - 'updated_at') THEN
-    RETURN OLD;  -- nessun cambiamento reale: la riga, updated_at compreso, resta com'era
+  -- Confronto sulla rappresentazione testuale della riga, con updated_at riportata a
+  -- quella vecchia: conserva scala dei numeric e forma dei json (una scrittura che cambia
+  -- solo la forma NON è scartata) e regge ogni tipo di colonna. Le colonne GENERATED in un
+  -- BEFORE trigger valgono ancora NULL in NEW: lì il confronto risulta «diverso» e
+  -- updated_at si muove come prima (ripiego sicuro). Vincolo sui nomi: il trigger che
+  -- aggiorna updated_at deve scattare DOPO gli altri BEFORE che modificano NEW
+  -- (convenzione <tabella>_set_updated_at, ordine alfabetico), o non li vede.
+  IF TG_OP = 'UPDATE' THEN
+    NEW.updated_at := OLD.updated_at;
+    IF NEW::text = OLD::text THEN
+      RETURN OLD;  -- nessun cambiamento reale: la riga resta com'era
+    END IF;
   END IF;
   NEW.updated_at := now();
   RETURN NEW;

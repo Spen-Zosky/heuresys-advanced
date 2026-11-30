@@ -36,7 +36,7 @@ case "${1:-}" in
     $P sql "$D/direzione-risorse-umane-inversa.sql" -v "run_id=$RID" 2>&1 | tail -15
     $P sql "$D/direzione-risorse-umane-inversa.sql" -v "run_id=$RID" -v applica=1 2>&1 | tee "$LOG/dirhr_annulla.log" | tail -15
     $P impronta annullato
-    echo "--- differenze prima/annullato"; $P confronta prima annullato
+    echo "--- differenze prima/annullato (attese SOLO: sys_positions +3 e sys_organization_units +1 per i posti e la direzione spenti, e le tabelle del loro rimando, es. sys_position_skill_requirements dopo un deploy)"; $P confronta prima annullato
     ;;
   riapplica)
     $P sql "$D/direzione-risorse-umane.sql" -v "capo_ufficio_personale=$CAPO" -v applica=1 2>&1 | tee "$LOG/dirhr_riapplica.log" | tail -60

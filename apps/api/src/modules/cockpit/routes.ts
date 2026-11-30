@@ -1,0 +1,23 @@
+/**
+ * apps/api/src/modules/cockpit/routes.ts
+ * 1 endpoint sotto /v1/cockpit (ADR-0063 D2-D3, fase 1 del cockpit dei ruoli ghost): la vista
+ * «Oggi», in sola lettura. Il cockpit sta nel Backstage e ne usa il permesso di lettura
+ * (ghost_unit:read, 000526): per ora dei soli ruoli PLATFORM_ADMIN e HRMS_MANAGER.
+ */
+
+import { actorFromRequest as actor } from "../../lib/actor.js";
+import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
+
+import { CockpitQuerySchema, CockpitTodayResponseSchema } from "@heuresys/shared";
+import { cockpitService } from "./service.js";
+import { requirePermission } from "../../middleware/rbac.js";
+
+export const cockpitRoutes: FastifyPluginAsyncZod = async (app) => {
+  app.get("/oggi", {
+    preHandler: [requirePermission("ghost_unit:read")],
+    schema: {
+      querystring: CockpitQuerySchema,
+      response: { 200: CockpitTodayResponseSchema },
+    },
+  }, async (req) => cockpitService.today(actor(req), req.query.tenantId));
+};

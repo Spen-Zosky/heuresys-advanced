@@ -39,6 +39,7 @@ import { useOrganigramma } from "@/components/organigramma/dati";
 import { addettiDelRuolo, CHIAVE_GHOST, chiaveDeriva, chiaveGhost, ghostABlocchi, useDerivaGhost, useGhost, useStoriaGhost, type UnitaViva } from "./_components/dati";
 import { NomeGhost, SchedeGhostProvider, useSchedaGhost, valoreTratto, type DatiBackstage } from "./_components/scheda-ghost";
 import { GuidaBackstage } from "./_components/guida";
+import { CockpitOggi } from "./_components/cockpit";
 
 export default function BackstagePage() {
   const { t } = useTranslation("admin");
@@ -121,6 +122,10 @@ function Backstage({ tenantId }: { tenantId: string | null }) {
   const letture = [g, st, dr, org];
   const fatte = letture.filter((q) => !q.isLoading).length;
   const inCorso = letture.some((q) => q.isFetching);
+  // Il cockpit, finché non è approvato, lo usa l'agente (Enzo, 28/11/2026): la scheda la vede il solo
+  // mandato di piattaforma, che lo approva. L'API lo dà anche a HRMS_MANAGER per l'agente del suo ruolo.
+  const ruoli = useCurrentUserPermissions();
+  const vedeCockpit = ruoli.data?.roles.includes("PLATFORM_ADMIN") ?? false;
 
   const vive = useMemo(() => new Map<string, UnitaViva>((org.data?.unita ?? []).map((u) => [u.id, u])), [org.data]);
   const dati: DatiBackstage = useMemo(() => ({
@@ -188,6 +193,7 @@ function Backstage({ tenantId }: { tenantId: string | null }) {
               { id: "elenco", titolo: t("backstage.schede.elenco"), conteggio: attive.length, contenuto: <Elenco dati={dati} /> },
               { id: "storia", titolo: t("backstage.schede.storia"), conteggio: dati.storia.length, contenuto: <Storia dati={dati} isError={st.isError} error={st.error} /> },
               { id: "deriva", titolo: t("backstage.schede.deriva"), conteggio: dati.deriva.length, contenuto: <Deriva dati={dati} tenantId={tenantId} isError={dr.isError} error={dr.error} /> },
+              ...(vedeCockpit ? [{ id: "cockpit", titolo: t("backstage.schede.cockpit"), contenuto: <CockpitOggi tenantId={tenantId} /> }] : []),
             ]}
           />
         )}

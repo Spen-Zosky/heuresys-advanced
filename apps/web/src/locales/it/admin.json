@@ -2416,7 +2416,8 @@
       "albero": "Albero",
       "elenco": "Elenco",
       "storia": "Storia",
-      "deriva": "Deriva"
+      "deriva": "Deriva",
+      "cockpit": "Cockpit"
     },
     "legendaAlbero": "Il Backstage dal vertice in giù, con le persone di ogni unità reale (il responsabile in grassetto). Doppio clic su un riquadro per aprirne la scheda.",
     "legendaDeriva": "I riquadri bordati di colore sono in deriva rispetto all'albero vivo.",
@@ -2553,6 +2554,85 @@
       "responsabiliValore_other": "{{count}} responsabili, uno per filiale su {{filiali}}",
       "posizioniValore_one": "{{posizioni}} posizione nelle filiali servite, scoperte: {{scoperte}}",
       "posizioniValore_other": "{{posizioni}} posizioni nelle filiali servite, scoperte: {{scoperte}}"
+    },
+    "cockpit": {
+      "titolo": "Cockpit del Capo Risorse Umane e Organizzazione",
+      "prova": "Vista di prova: finché non è approvato, il cockpit lo usa l'agente. Qui si mostra per l'approvazione, in sola lettura.",
+      "calcolato": "Calcolato dal vivo il {{quando}}: {{calcolati}} strumenti su {{totale}} hanno già il loro calcolo.",
+      "aggiorna": "Aggiorna",
+      "aggiornando": "Aggiornamento in corso",
+      "caricamento": "Calcolo degli strumenti sui dati del tenant",
+      "errore": "Non è stato possibile calcolare il cockpit",
+      "spie": {
+        "NORMALE": "Nella norma",
+        "ATTENZIONE": "Attenzione",
+        "AVVISO": "Avviso",
+        "NON_MISURATO": "Non misurato"
+      },
+      "principali": "Gli strumenti principali",
+      "tutti": "Tutti gli strumenti del catalogo",
+      "caption_one": "{{count}} strumento del catalogo",
+      "caption_other": "{{count}} strumenti del catalogo",
+      "colonne": {
+        "squadra": "Squadra",
+        "strumento": "Strumento",
+        "valore": "Valore",
+        "base": "Base",
+        "cadenza": "Cadenza",
+        "soglia": "Soglia",
+        "stato": "Spia"
+      },
+      "squadre": {
+        "TALENTI": "Talenti",
+        "COMPETENZE": "Competenze",
+        "OBIETTIVI": "Obiettivi e valutazioni",
+        "SELEZIONE": "Selezione",
+        "ORGANIZZAZIONE": "Organizzazione",
+        "PROCESSI": "Processi",
+        "AMMINISTRAZIONE": "Amministrazione del personale"
+      },
+      "cadenze": {
+        "GIORNALIERA": "Giornaliera",
+        "MENSILE": "Mensile",
+        "TRIMESTRALE": "Trimestrale"
+      },
+      "mancanze": {
+        "CALCOLO_NON_DISPONIBILE": "Calcolo in arrivo",
+        "NESSUNA_BASE": "Nessuna base da misurare",
+        "CICLO_IN_BOZZA": "Il ciclo annuale è ancora in bozza",
+        "NESSUN_CICLO_ANNUALE": "Nessun ciclo annuale avviato",
+        "NESSUNA_RILEVAZIONE_CHIUSA": "Nessuna rilevazione di clima chiusa"
+      },
+      "base": "{{num}} su {{den}}",
+      "baseMedia": "media di {{den}} risposte",
+      "giorni_one": "{{count}} giorno",
+      "giorni_other": "{{count}} giorni",
+      "soglia": {
+        "ambraSotto": "ambra sotto {{v}}",
+        "rossoSotto": "rosso sotto {{v}}",
+        "ambraSopra": "ambra sopra {{v}}",
+        "rossoSopra": "rosso sopra {{v}}",
+        "nessuna": "Nessuna soglia",
+        "stati": {
+          "PROPOSTA": "Proposta",
+          "APPROVATA": "Approvata",
+          "RITIRATA": "Ritirata"
+        }
+      },
+      "scheda": {
+        "definizione": "Definizione",
+        "fonti": "Da dove viene il dato",
+        "valore": "Valore",
+        "base": "Base",
+        "riferimento": "Riferimento",
+        "dataDato": "Dato al",
+        "soglia": "Soglia",
+        "motivazione": "Motivazione della soglia",
+        "spia": "Spia",
+        "perche": "Perché manca il valore",
+        "cadenza": "Cadenza",
+        "chiudi": "Chiudi"
+      }
     }
   }
 }

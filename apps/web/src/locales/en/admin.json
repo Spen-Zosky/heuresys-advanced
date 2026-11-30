@@ -2416,7 +2416,8 @@
       "albero": "Tree",
       "elenco": "List",
       "storia": "History",
-      "deriva": "Drift"
+      "deriva": "Drift",
+      "cockpit": "Cockpit"
     },
     "legendaAlbero": "Backstage from the apex down, with the people of each real unit (the head in bold). Double-click a box to open its card.",
     "legendaDeriva": "Boxes with a colored border are drifting from the live tree.",
@@ -2553,6 +2554,85 @@
       "responsabiliValore_other": "{{count}} heads, one per branch out of {{filiali}}",
       "posizioniValore_one": "{{posizioni}} position in the branches served, vacant: {{scoperte}}",
       "posizioniValore_other": "{{posizioni}} positions in the branches served, vacant: {{scoperte}}"
+    },
+    "cockpit": {
+      "titolo": "Cockpit of the Human Resources and Organization Head",
+      "prova": "Trial view: until it is approved, the cockpit is used by the agent. It is shown here for approval, read-only.",
+      "calcolato": "Computed live on {{quando}}: {{calcolati}} of {{totale}} indicators already have their calculation.",
+      "aggiorna": "Refresh",
+      "aggiornando": "Refreshing",
+      "caricamento": "Computing the indicators on the tenant's data",
+      "errore": "The cockpit could not be computed",
+      "spie": {
+        "NORMALE": "Normal",
+        "ATTENZIONE": "Attention",
+        "AVVISO": "Alert",
+        "NON_MISURATO": "Not measured"
+      },
+      "principali": "Primary indicators",
+      "tutti": "All indicators in the catalog",
+      "caption_one": "{{count}} indicator in the catalog",
+      "caption_other": "{{count}} indicators in the catalog",
+      "colonne": {
+        "squadra": "Squad",
+        "strumento": "Indicator",
+        "valore": "Value",
+        "base": "Base",
+        "cadenza": "Cadence",
+        "soglia": "Threshold",
+        "stato": "Light"
+      },
+      "squadre": {
+        "TALENTI": "Talent",
+        "COMPETENZE": "Skills",
+        "OBIETTIVI": "Goals and reviews",
+        "SELEZIONE": "Recruitment",
+        "ORGANIZZAZIONE": "Organization",
+        "PROCESSI": "Processes",
+        "AMMINISTRAZIONE": "Personnel administration"
+      },
+      "cadenze": {
+        "GIORNALIERA": "Daily",
+        "MENSILE": "Monthly",
+        "TRIMESTRALE": "Quarterly"
+      },
+      "mancanze": {
+        "CALCOLO_NON_DISPONIBILE": "Calculation coming",
+        "NESSUNA_BASE": "Nothing to measure",
+        "CICLO_IN_BOZZA": "The annual cycle is still a draft",
+        "NESSUN_CICLO_ANNUALE": "No annual cycle started",
+        "NESSUNA_RILEVAZIONE_CHIUSA": "No closed climate survey"
+      },
+      "base": "{{num}} of {{den}}",
+      "baseMedia": "average of {{den}} answers",
+      "giorni_one": "{{count}} day",
+      "giorni_other": "{{count}} days",
+      "soglia": {
+        "ambraSotto": "amber below {{v}}",
+        "rossoSotto": "red below {{v}}",
+        "ambraSopra": "amber above {{v}}",
+        "rossoSopra": "red above {{v}}",
+        "nessuna": "No threshold",
+        "stati": {
+          "PROPOSTA": "Proposed",
+          "APPROVATA": "Approved",
+          "RITIRATA": "Withdrawn"
+        }
+      },
+      "scheda": {
+        "definizione": "Definition",
+        "fonti": "Where the data comes from",
+        "valore": "Value",
+        "base": "Base",
+        "riferimento": "Reference",
+        "dataDato": "Data as of",
+        "soglia": "Threshold",
+        "motivazione": "Threshold rationale",
+        "spia": "Light",
+        "perche": "Why the value is missing",
+        "cadenza": "Cadence",
+        "chiudi": "Close"
+      }
     }
   }
 }

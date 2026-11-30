@@ -31,9 +31,16 @@ const CHIAVE_SCORRIMENTO = "hrx-menu-scorrimento";
    (errore #418). */
 const memoriaRami = () => istantanea(CHIAVE_RAMI);
 
-/* Colore dell'icona per livello (Enzo, 2026-11-28): primo livello secondario (sull'intestazione del gruppo),
-   secondo primario, dal terzo monocromatico. `livello` qui parte da 0 sotto il gruppo (= secondo livello). */
-const coloreIcona = (livello: number) => (livello === 0 ? "text-primary" : "text-muted-foreground");
+/* Colore dell'icona per livello (Enzo, 2026-11-28; prototipo `sidebar_prova_20261128.html`): il primo
+   livello (l'intestazione del gruppo) ha il colore secondario, il secondo un altro colore, dal terzo in poi
+   un solo colore neutro. Le icone sono tutte outline, con il tratto sottile del prototipo (1,6).
+   `livello` qui parte da 0 sotto il gruppo (= secondo livello). */
+export const coloreIcona = (livello: number) =>
+  livello === 0 ? "text-palette-3 [&_svg]:stroke-[1.6]" : "text-muted-foreground [&_svg]:stroke-[1.6]";
+
+/* Rientro per livello, come nel prototipo: 14 px al primo livello e 14 px in più a ogni ramo; la barra ha già
+   8 px di margine, quindi sotto il gruppo (livello 0 = secondo livello) si parte da 20 px. */
+const rientro = (livello: number) => 20 + livello * 14;
 
 function Voce({ v, attiva, icona, livello }: { v: VoceMenu; attiva: boolean; icona: ReactNode; livello: number }) {
   return (
@@ -50,7 +57,7 @@ function Voce({ v, attiva, icona, livello }: { v: VoceMenu; attiva: boolean; ico
         className={`nav-link flex items-center gap-2 rounded-control py-1.5 pr-2 text-sm transition ${
           attiva ? "bg-accent font-medium text-foreground" : "text-muted-foreground hover:bg-accent hover:text-foreground"
         }`}
-        style={{ paddingLeft: `${0.5 + livello * 0.75}rem`, ...(attiva ? { boxShadow: "inset 2px 0 0 var(--primary)" } : {}) }}
+        style={{ paddingLeft: `${rientro(livello)}px`, ...(attiva ? { boxShadow: "inset 2px 0 0 var(--primary)" } : {}) }}
       >
         <span className={`shrink-0 ${coloreIcona(livello)}`}>{icona}</span>
         {/* Forense 15/11 (Enzo): nessuna voce si tronca: «Consolidamento con il pro…» non si
@@ -83,12 +90,12 @@ function RamoMenu({
         // `nav-link`: con la barra ridotta alle sole icone il pulsante si centra e l'etichetta
         // (`nav-label`) sparisce, invece di andare a capo lettera per lettera («Str utt ura»).
         title={titolo}
-        className="nav-link flex w-full items-center gap-1.5 rounded-control py-1.5 pr-2 text-left text-xs font-medium text-muted-foreground transition hover:text-foreground"
-        style={{ paddingLeft: `${0.5 + livello * 0.75}rem` }}
+        className="nav-link flex w-full items-center gap-2 rounded-control py-1.5 pr-2 text-left text-sm text-foreground transition hover:bg-accent"
+        style={{ paddingLeft: `${rientro(livello)}px` }}
       >
-        <ChevronRight className={`h-3 w-3 shrink-0 transition-transform ${visibile ? "rotate-90" : ""}`} aria-hidden />
         {iconaRamo?.(ramo.chiave) ? <span className={`shrink-0 ${coloreIcona(livello)}`} aria-hidden>{iconaRamo(ramo.chiave)}</span> : null}
-        <span className="nav-label min-w-0 whitespace-normal break-words leading-snug">{titolo}</span>
+        <span className="nav-label min-w-0 flex-1 whitespace-normal break-words leading-snug">{titolo}</span>
+        <ChevronRight className={`nav-label h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform ${visibile ? "rotate-90" : ""}`} aria-hidden />
       </button>
       {visibile ? <ContenutoRamo ramo={ramo} idPadre={id} attiva={attiva} icone={icone} iconaRamo={iconaRamo} livello={livello + 1} /> : null}
     </li>
@@ -99,7 +106,8 @@ function ContenutoRamo({
   ramo, idPadre, attiva, icone, iconaRamo, livello,
 }: { ramo: Ramo; idPadre: string; attiva: string | null; icone: (v: VoceMenu) => ReactNode; iconaRamo?: (chiave: string) => ReactNode; livello: number }) {
   return (
-    <ul className="space-y-0.5">
+    // La linea verticale del prototipo: una sottile guida che ricalca la gerarchia dei rami.
+    <ul className="menu-figli space-y-0.5" style={{ ["--g" as string]: `${rientro(livello - 1) + 8}px` }}>
       {ramo.voci.map((v) => (
         <Voce key={v.id} v={v} attiva={v.href === attiva} icona={icone(v)} livello={livello} />
       ))}
@@ -119,7 +127,7 @@ export function CorpoGruppo(props: { id: string; albero: Ramo; attiva: string | 
   }, [albero, id, attiva]);
   return (
     <li className="list-none">
-      <ContenutoRamo ramo={albero} idPadre={id} attiva={attiva} icone={props.icone} livello={0} />
+      <ContenutoRamo ramo={albero} idPadre={id} attiva={attiva} icone={props.icone} iconaRamo={props.iconaRamo} livello={0} />
     </li>
   );
 }

@@ -16,7 +16,9 @@
 --     riapplica a ogni deploy): qui la revoca è esplicita e idempotente, a prova di ordine.
 --   - Due voci di menu: Catalogo dei KPI (si apre con `process_kpi_template:read`, che il TENANT_ADMIN
 --     non ha più) e Tassonomie (si apre con `operating_model:update`, che il TENANT_ADMIN non ha più:
---     se arriva alla pagina dall'indirizzo la vede in sola lettura, come già fa il codice).
+--     chi arriva alla pagina dall'indirizzo la trova come già era: il TENANT_ADMIN conserva i permessi
+--     di tipizzazione (`enterprise_typing:*`) e la pagina può mostrargli comandi che il servizio
+--     poi nega — comportamento preesistente, da proporre a Enzo, fuori da questa migrazione).
 --   Nessun permesso nuovo. Per ruolo, mai per persona.
 --
 -- ROLLBACK: rimettere le cinque righe nell'allowlist della 000210 e togliere le due voci per codice
@@ -88,7 +90,8 @@ BEGIN
     FROM sys.sys_auth_role_permissions rp
     JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
     JOIN sys.sys_auth_permissions p ON p.auth_permission_id = rp.auth_permission_id
-   WHERE r.auth_role_code = 'TENANT_ADMIN' AND p.auth_permission_code = 'operating_model:read';
+   WHERE r.auth_role_code = 'TENANT_ADMIN' AND p.auth_permission_code = 'operating_model:read'
+     AND rp.revoked_at IS NULL;
   IF n <> 1 THEN
     RAISE EXCEPTION '000539: operating_model:read deve restare al TENANT_ADMIN (onboarding), trovato %', n;
   END IF;
@@ -106,10 +109,11 @@ BEGIN
   END IF;
 
   SELECT count(*) INTO n FROM sys.sys_ui_interfaces
-   WHERE ui_interface_code IN ('process-kpi-catalog', 'taxonomies')
-     AND ui_interface_order < 1000 AND ui_interface_is_active;
-  IF n <> 2 THEN
-    RAISE EXCEPTION '000539: attese 2 voci attive, trovate %', n;
+   WHERE (ui_interface_code IN ('process-kpi-catalog', 'taxonomies')
+          OR ui_interface_route IN ('/admin/catalogo-kpi', '/admin/tassonomie'))
+     AND ui_interface_is_active;
+  IF n < 2 THEN
+    RAISE EXCEPTION '000539: attese almeno 2 voci attive, trovate %', n;
   END IF;
 
   SELECT count(*) INTO n

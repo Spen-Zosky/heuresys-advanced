@@ -43,7 +43,7 @@ export default function OrgChartPage() {
     [elenco.data],
   );
   const [scelto, setScelto] = useState("");
-  const predefinito = clienti.length > 1 && me.data ? (clienti.find((x) => x.tenantId !== me.data?.tenantId)?.tenantId ?? null) : null;
+  const predefinito = clienti.length > 1 && me.data ? (clienti.find((x) => x.tenantId !== (me.data?.tenantId ?? me.data?.homeTenantId))?.tenantId ?? null) : null;
   const tenantId = richiesto ?? (scelto || predefinito);
   const puoBackstage = useCan("ghost_unit:read");
   const puoApriOrganizzazione = usePuoAprire("/organization");

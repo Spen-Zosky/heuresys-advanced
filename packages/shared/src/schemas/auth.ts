@@ -149,6 +149,12 @@ export const MeResponseSchema = z.object({
   email: z.email(),
   roles: z.array(RoleCodeSchema),
   tenantId: z.uuid().nullable(),
+  /**
+   * Il tenant a cui la persona appartiene, anche quando `tenantId` è vuoto perché il mandato è di
+   * piattaforma: serve alle pagine che, per un mandato di piattaforma, partono dal primo cliente e
+   * non dal tenant della piattaforma stessa.
+   */
+  homeTenantId: z.uuid().nullable(),
   /** Nome della persona, per l'intestazione: il web lo scrive «Cognome, Nome». */
   firstName: z.string().nullable(),
   lastName: z.string().nullable(),

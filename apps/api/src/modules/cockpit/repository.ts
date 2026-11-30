@@ -548,7 +548,9 @@ const mandatesToReconfirm: Calculator = async (q, t) => conto(await uno(q,
 
 /**
  * Le eccezioni di conformità aperte: buste paga incoerenti con il contratto, straordinari non
- * autorizzati, persone senza secondo fattore, richieste privacy aperte, segnalazioni di illeciti aperte.
+ * autorizzati, persone senza secondo fattore, richieste privacy aperte. Le segnalazioni di illeciti
+ * non entrano: sono in isolamento assoluto (ADR-0036 §5, #99 F4) e il loro numero lo conosce solo
+ * la custodia; il cockpit non le legge, nemmeno per contarle.
  */
 const complianceExceptions: Calculator = async (q, t) => conto(await uno(q,
   `SELECT (SELECT count(*) FROM sys.v_payslip_contract_mismatch v
@@ -557,10 +559,7 @@ const complianceExceptions: Calculator = async (q, t) => conto(await uno(q,
         + (SELECT count(*) FROM sys.v_persona_senza_secondo_fattore v
              JOIN sys.sys_users u ON u.user_id = v.user_id WHERE u.user_tenant_id = $1)
         + (SELECT count(*) FROM sys.sys_gdpr_requests
-            WHERE gdpr_request_tenant_id = $1 AND gdpr_request_status NOT IN ('COMPLETED', 'DRY_RUN'))
-        + (SELECT count(*) FROM sys.sys_whistleblowing_reports
-            WHERE whistleblowing_report_tenant_id = $1
-              AND whistleblowing_report_status IN ('NEW', 'UNDER_REVIEW', 'MORE_INFO_REQUESTED')) AS num,
+            WHERE gdpr_request_tenant_id = $1 AND gdpr_request_status NOT IN ('COMPLETED', 'DRY_RUN')) AS num,
           NULL::bigint AS den`, t));
 
 /** Quota dei giorni persona degli ultimi 30 giorni in malattia, ferie o permesso. */

@@ -184,6 +184,7 @@ export const RESOURCE_SENZA_DATI_DI_PERSONA: Readonly<Record<string, string>> = 
   // riepiloghi degli agenti. Struttura e configurazione, nessun identificativo.
   ghost_unit: "organizzazione ghost: ruoli e unità di agenti, non persone",
   agent_capability: "capacità degli agenti: configurazione, non persone",
+  process_kpi_template: "catalogo dei KPI di processo: definizioni, non persone",
   bpm_process: "definizioni di processo",
   job_role: "catalogo delle mansioni — la mansione è un posto, non chi lo occupa",
   // #54 F4 (S1095) — la voce di menu `recruiting` porta questa resource, e il cancello di #99 F7

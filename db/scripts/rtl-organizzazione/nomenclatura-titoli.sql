@@ -158,7 +158,7 @@ WITH ins AS (
          jsonb_build_object('name', 'Divisione Marketing e Comunicazione'),
          jsonb_build_object('name', 'Direzione Marketing e Comunicazione'), (TIMESTAMP '2026-11-28 00:00' AT TIME ZONE 'Europe/Rome'),
          'Non ha unità sotto di sé: diventa una Direzione a staff del Direttore Generale (nomenclatura del 2026-11-28).',
-         (SELECT organization_unit_manager_user_id FROM sys.sys_organization_units WHERE organization_unit_id = (SELECT id FROM un WHERE c = 'DIV-HR'))
+         (SELECT organization_unit_manager_user_id FROM sys.sys_organization_units WHERE organization_unit_id = (SELECT id FROM un WHERE c IN ('DIV-HR', 'DIV-HRO')))
   RETURNING organization_unit_history_id
 )
 INSERT INTO staging.rtl_nomenclatura_titoli_undo (run_id, azione, tabella, chiave)

@@ -752,7 +752,26 @@ BEGIN
     AND r.review_subject_user_id IS NOT NULL
     AND r.review_reviewer_user_id IS DISTINCT FROM COALESCE(
           NULLIF(m.mgr, r.review_subject_user_id),
-          (SELECT user_id FROM sys.sys_users WHERE user_email = 'enzo.spenuso@heuresys.com'));
+          (SELECT user_id FROM sys.sys_users WHERE user_email = 'enzo.spenuso@heuresys.com'))
+    -- Un riordino sposta i capi dopo la storia: il valore «alla data» di un posto (giornale dell'allineamento) puo' dire un capo
+    -- che oggi non lo e' piu'. Si accetta anche chi e' oggi il manager del soggetto sulla struttura attuale (2026-11-29, la
+    -- promozione di chi guida l'ufficio del personale: le sue review del 2023 le firmo' chi oggi guida la direzione).
+    AND NOT EXISTS (
+      SELECT 1
+        FROM sys.sys_user_position_assignments ac
+        JOIN sys.sys_positions pc ON pc.position_id = ac.user_position_assignment_position_id
+        JOIN sys.sys_user_position_assignments mc
+          ON mc.user_position_assignment_position_id = pc.position_reports_to_position_id
+         AND mc.user_position_assignment_kind = 'PRIMARY'
+         AND mc.user_position_assignment_status = 'ACTIVE'
+       WHERE ac.user_position_assignment_user_id = r.review_subject_user_id
+         AND ac.user_position_assignment_kind = 'PRIMARY'
+         AND ac.user_position_assignment_status = 'ACTIVE'
+         AND mc.user_position_assignment_user_id = r.review_reviewer_user_id
+         -- Solo per chi ha cambiato posto in un riordino autorizzato: la sua assegnazione attuale parte in una data di
+         -- storia36_riordini() e la review e' anteriore a quel passaggio. Mai in generale (revisione Fable, 2026-11-29).
+         AND ac.user_position_assignment_start_date = ANY (staging.storia36_riordini())
+         AND r.review_period_end < ac.user_position_assignment_start_date);
   IF v_cnt > 0 THEN
     RAISE EXCEPTION 'C2c: % review con reviewer diverso dal manager gerarchico (es. %)', v_cnt, v_sample;
   END IF;
@@ -2132,7 +2151,12 @@ BEGIN
   WHERE u.user_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
     AND u.user_status = 'ACTIVE'
     AND EXISTS (SELECT 1 FROM sys.sys_positions p
-                 WHERE p.position_reports_to_position_id = a.user_position_assignment_position_id)
+                 WHERE p.position_reports_to_position_id = a.user_position_assignment_position_id
+                   -- un preposto ha persone da sorvegliare: un posto vacante non ne dà (2026-11-29)
+                   AND EXISTS (SELECT 1 FROM sys.sys_user_position_assignments s
+                                WHERE s.user_position_assignment_position_id = p.position_id
+                                  AND s.user_position_assignment_kind = 'PRIMARY'
+                                  AND s.user_position_assignment_status = 'ACTIVE'))
     AND NOT EXISTS (
       SELECT 1 FROM sys.sys_user_certifications c
        WHERE c.user_certification_user_id = u.user_id
@@ -2524,11 +2548,39 @@ BEGIN
   WHERE t.user_target_position_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
     AND t.user_target_position_review_status <> 'REJECTED'
     AND (l_meta.livello IS NULL OR l_ora.livello IS NULL
-      OR l_meta.livello >= l_ora.livello                  -- non e' piu' in alto
+      -- non e' piu' in alto: ne' per livello, ne' passando da esecutore a capo (un posto con riporti diretti TITOLARI
+      -- che quello di partenza non ha). A pari livello il passaggio e' ammesso solo se la profondita' del posto
+      -- obiettivo e' cambiata per un riordino autorizzato (storia36_riordini): e' il caso in cui l'obiettivo era
+      -- una crescita quando e' stato scelto e ha perso un livello per una decisione dell'organizzazione (2026-11-29).
+      OR ((l_meta.livello > l_ora.livello
+           OR (l_meta.livello = l_ora.livello
+               AND NOT EXISTS (SELECT 1 FROM sys.sys_organization_unit_history h
+                                WHERE h.organization_unit_history_unit_id = p_meta.position_organization_unit_id
+                                  AND (h.organization_unit_history_effective_at AT TIME ZONE 'Europe/Rome')::date
+                                      = ANY (staging.storia36_riordini())
+                                  -- il riordino e' posteriore alla scelta dell'obiettivo (revisione Fable, 2026-11-30)
+                                  AND h.organization_unit_history_effective_at > t.created_at)))
+          AND NOT (EXISTS (SELECT 1 FROM sys.sys_positions r
+                            WHERE r.position_reports_to_position_id = p_meta.position_id AND r.position_is_active
+                              AND EXISTS (SELECT 1 FROM sys.sys_user_position_assignments rt
+                                           WHERE rt.user_position_assignment_position_id = r.position_id
+                                             AND rt.user_position_assignment_kind = 'PRIMARY'
+                                             AND rt.user_position_assignment_status = 'ACTIVE'))
+                   AND NOT EXISTS (SELECT 1 FROM sys.sys_positions r WHERE r.position_reports_to_position_id = p_ora.position_id AND r.position_is_active)
+                   -- l'eccezione vale solo se l'unita' dell'obiettivo ha avuto un riordino autorizzato dopo la scelta (revisione Fable, 2026-11-30)
+                   AND EXISTS (SELECT 1 FROM sys.sys_organization_unit_history h
+                                WHERE h.organization_unit_history_unit_id = p_meta.position_organization_unit_id
+                                  AND (h.organization_unit_history_effective_at AT TIME ZONE 'Europe/Rome')::date
+                                      = ANY (staging.storia36_riordini())
+                                  AND h.organization_unit_history_effective_at > t.created_at)))
       OR p_meta.position_title = p_ora.position_title     -- e' lo stesso mestiere
+      -- una scrivania che nessuno ha mai occupato; un posto reso vacante (titolarita' chiusa) e' un obiettivo valido
       OR NOT EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a2
                       WHERE a2.user_position_assignment_position_id = p_meta.position_id
-                        AND a2.user_position_assignment_status = 'ACTIVE'));
+                        AND (a2.user_position_assignment_status = 'ACTIVE'
+                             -- o un posto reso vacante da un riordino autorizzato (la titolarita' e' finita il giorno prima)
+                             OR (a2.user_position_assignment_status = 'ENDED' AND p_meta.position_is_active
+                                 AND a2.user_position_assignment_end_date + 1 = ANY (staging.storia36_riordini())))));
   IF v_cnt > 0 THEN
     BEGIN
       RAISE EXCEPTION 'C5c(iv): % obiettivi che non sono una crescita (stesso livello o piu'' in basso, stesso mestiere, o posizione senza titolari) (es. %)', v_cnt, v_sample;
@@ -3083,8 +3135,8 @@ RETURNS date[] LANGUAGE sql IMMUTABLE AS $fn$
     DATE '2026-08-04',   -- la ricostruzione dell'organigramma, migrazioni 000244-000246
     DATE '2026-11-28',   -- la Direzione Organizzazione e Processi e Marketing a staff del DG, decisi da Enzo il 2026-11-28
                          -- (db/scripts/rtl-organizzazione/direzione-organizzazione.sql e nomenclatura-titoli.sql)
-    DATE '2026-11-29'    -- la Direzione Rete Commerciale ospita le 10 filiali, decisione di Enzo del 2026-11-29
-                         -- (db/scripts/rtl-organizzazione/rete-commerciale.sql)
+    DATE '2026-11-29'    -- la Direzione Rete Commerciale ospita le 10 filiali (rete-commerciale.sql) e la Direzione Risorse Umane
+                         -- nasce sotto la divisione (direzione-risorse-umane.sql): decisioni di Enzo del 2026-11-29, stessa data
   ];
 $fn$;
 

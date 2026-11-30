@@ -2671,7 +2671,7 @@
         "NESSUNA_RILEVAZIONE_CHIUSA": "Nessuna rilevazione di clima chiusa"
       },
       "base": "{{num}} su {{den}}",
-      "baseMedia": "media di {{den}} risposte",
+      "baseMedia": "media su {{den}}",
       "giorni_one": "{{count}} giorno",
       "giorni_other": "{{count}} giorni",
       "soglia": {

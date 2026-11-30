@@ -2671,7 +2671,7 @@
         "NESSUNA_RILEVAZIONE_CHIUSA": "No closed climate survey"
       },
       "base": "{{num}} of {{den}}",
-      "baseMedia": "average of {{den}} answers",
+      "baseMedia": "average over {{den}}",
       "giorni_one": "{{count}} day",
       "giorni_other": "{{count}} days",
       "soglia": {

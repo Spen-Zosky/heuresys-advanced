@@ -293,13 +293,18 @@ function Pannello({ titolo, destra, children, testId, className = "" }: { titolo
   );
 }
 
-/** La scala della barra: le quote da 0 a 100, i punteggi da 0 a 10, il resto fino a un quarto oltre il più grande in gioco. */
+/** La scala della barra: le quote da 0 a 100, i punteggi da 0 a 10, il resto fino a un quarto oltre il più grande in gioco; con un negativo, simmetrica. */
 function scala(i: CockpitIndicator): [number, number] {
+  const s = i.threshold;
+  const punti = [i.value ?? 0, s?.redAbove ?? 0, s?.amberAbove ?? 0, s?.amberBelow ?? 0, s?.redBelow ?? 0];
+  // un divario può essere negativo: la barra allora è simmetrica attorno allo zero
+  if (punti.some((v) => v < 0)) {
+    const m = Math.ceil(Math.max(...punti.map(Math.abs), 1) * 1.25);
+    return [-m, m];
+  }
   if (i.unit === "PERCENTUALE") return [0, 100];
   if (i.unit === "PUNTEGGIO") return [0, 10];
-  const s = i.threshold;
-  const m = Math.max(i.value ?? 0, s?.redAbove ?? 0, s?.amberAbove ?? 0, s?.amberBelow ?? 0, s?.redBelow ?? 0, 1);
-  return [0, Math.ceil(m * 1.25)];
+  return [0, Math.ceil(Math.max(...punti, 1) * 1.25)];
 }
 
 /** L'obiettivo segnato sulla barra: dove comincia il verde. Un intervallo non ha un punto solo. */

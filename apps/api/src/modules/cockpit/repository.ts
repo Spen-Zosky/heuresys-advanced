@@ -257,14 +257,360 @@ const climateScore: Calculator = async (q, t) => {
   };
 };
 
-/** I calcoli che la fase 1 sa fare: i sei strumenti principali del cockpit HRMS_MANAGER. */
+/** Un conteggio: zero è un valore vero, non una mancanza. La base, quando c'è, dice su quanti. */
+function conto(r: RawMeasure | undefined): Measure {
+  const num = n(r?.num) ?? 0;
+  return {
+    value: num, numerator: num, denominator: n(r?.den), reference: r?.ref ?? null, dataAsOf: r?.as_of ?? null,
+    missingReason: null,
+  };
+}
+
+/** Una media (giorni, riporti): senza niente da mediare il valore manca, non vale zero. */
+function media(r: RawMeasure | undefined, decimali = 1): Measure {
+  const val = n(r?.val);
+  const f = 10 ** decimali;
+  return {
+    value: val === null ? null : Math.round(val * f) / f, numerator: null, denominator: n(r?.den),
+    reference: r?.ref ?? null, dataAsOf: r?.as_of ?? null,
+    missingReason: val === null ? "NESSUNA_BASE" : null,
+  };
+}
+
+const uno = async (q: Queryable, sql: string, t: string): Promise<RawMeasure | undefined> =>
+  (await q.query<RawMeasure>(sql, [t])).rows[0];
+
+// ── Talenti e rimpiazzo ────────────────────────────────────────────────────────────────────
+
+/** Posizioni critiche (attive) senza nessun candidato nel pool, a qualsiasi orizzonte. */
+const criticalNoSuccessor: Calculator = async (q, t) => conto(await uno(q,
+  `SELECT count(*) FILTER (WHERE candidates = 0) AS num, count(*) AS den
+     FROM sys.v_critical_role_coverage_live WHERE tenant_id = $1`, t));
+
+/** Giorni dall'ultimo calcolo salvato della copertura dei ruoli critici. */
+const coverageCalcAge: Calculator = async (q, t) => media(await uno(q,
+  `SELECT (current_date - max(critical_role_coverage_computed_at)::date) AS val, count(*) AS den,
+          to_char(max(critical_role_coverage_computed_at), 'YYYY-MM-DD') AS as_of
+     FROM sys.sys_critical_role_coverage_status WHERE critical_role_coverage_status_tenant_id = $1`, t), 0);
+
+/** Persone in forza il cui punteggio di rischio di uscita più recente è nella fascia alta. */
+const flightRiskHigh: Calculator = async (q, t) => conto(await uno(q,
+  `WITH ultimo AS (
+     SELECT DISTINCT ON (f.flight_risk_score_user_id) f.flight_risk_score_band AS fascia, f.flight_risk_score_computed_at AS il
+       FROM sys.sys_flight_risk_scores f
+       JOIN sys.sys_users u ON u.user_id = f.flight_risk_score_user_id
+      WHERE f.flight_risk_score_tenant_id = $1 AND ${IN_FORZA}
+      ORDER BY f.flight_risk_score_user_id, f.flight_risk_score_computed_at DESC)
+   SELECT count(*) FILTER (WHERE fascia = 'HIGH') AS num, count(*) AS den,
+          to_char(max(il), 'YYYY-MM-DD') AS as_of FROM ultimo`, t));
+
+/**
+ * La matrice prestazione e potenziale dell'ultimo ciclo chiuso: le valutazioni concluse con le due
+ * caselle, del periodo più recente già finito, delle persone oggi in forza.
+ */
+const nineBox = (prest: number, pot: number): Calculator => async (q, t) => conto(await uno(q,
+  `WITH concluse AS (
+     SELECT r.review_subject_user_id AS chi, r.review_performance_box AS pr, r.review_potential_box AS po,
+            r.review_period_end AS fine
+       FROM sys.sys_performance_reviews r
+       JOIN sys.sys_users u ON u.user_id = r.review_subject_user_id
+      WHERE r.review_tenant_id = $1 AND r.review_status IN ('COMPLETED', 'FINALIZED')
+        AND r.review_performance_box IS NOT NULL AND r.review_potential_box IS NOT NULL
+        AND r.review_period_end <= current_date AND ${IN_FORZA}),
+   ultimo AS (SELECT max(fine) AS fine FROM concluse)
+   SELECT count(DISTINCT c.chi) FILTER (WHERE c.pr = ${prest} AND c.po = ${pot}) AS num,
+          count(DISTINCT c.chi) AS den,
+          to_char(min(ultimo.fine), 'YYYY') AS ref, to_char(min(ultimo.fine), 'YYYY-MM-DD') AS as_of
+     FROM ultimo LEFT JOIN concluse c ON c.fine = ultimo.fine`, t));
+
+// ── Competenze e formazione ────────────────────────────────────────────────────────────────
+
+/** Quota delle posizioni coperte con requisiti critici il cui titolare ne manca almeno uno. */
+const criticalGapPositions: Calculator = async (q, t) => quota(await uno(q,
+  `SELECT count(*) FILTER (WHERE NOT cieca AND requisiti_critici_mancanti > 0) AS num,
+          count(*) FILTER (WHERE NOT cieca) AS den
+     FROM sys.v_positions_with_critical_skill_gap WHERE tenant_id = $1`, t));
+
+/** Posizioni coperte senza requisiti critici: la lacuna lì non si può misurare. */
+const positionsWithoutRequirements: Calculator = async (q, t) => conto(await uno(q,
+  `SELECT count(*) FILTER (WHERE cieca) AS num, count(*) AS den
+     FROM sys.v_positions_with_critical_skill_gap WHERE tenant_id = $1`, t));
+
+/** Assegnazioni obbligatorie aperte, di persone in forza, oltre la scadenza. */
+const mandatoryOverdue: Calculator = async (q, t) => conto(await uno(q,
+  `SELECT count(*) FILTER (WHERE a.user_learning_assignment_deadline < current_date) AS num, count(*) AS den
+     FROM sys.sys_user_learning_assignments a
+     JOIN sys.sys_users u ON u.user_id = a.user_learning_assignment_user_id
+    WHERE a.user_learning_assignment_tenant_id = $1 AND a.user_learning_assignment_is_mandatory
+      AND a.user_learning_assignment_status NOT IN ('COMPLETED', 'CANCELLED') AND ${IN_FORZA}`, t));
+
+/** Certificazioni valide delle persone in forza che scadono nei prossimi 90 giorni. */
+const certExpiring90d: Calculator = async (q, t) => conto(await uno(q,
+  `SELECT count(*) FILTER (WHERE c.user_certification_expires_date <= current_date + 90) AS num, count(*) AS den
+     FROM sys.sys_user_certifications c
+     JOIN sys.sys_users u ON u.user_id = c.user_certification_user_id
+    WHERE c.user_certification_tenant_id = $1 AND ${IN_FORZA}
+      AND (c.user_certification_expires_date IS NULL OR c.user_certification_expires_date >= current_date)`, t));
+
+/** Quota delle assegnazioni formative completate sul totale (annullate escluse). */
+const trainingCompletion: Calculator = async (q, t) => quota(await uno(q,
+  `SELECT count(*) FILTER (WHERE user_learning_assignment_status = 'COMPLETED') AS num, count(*) AS den
+     FROM sys.sys_user_learning_assignments
+    WHERE user_learning_assignment_tenant_id = $1 AND user_learning_assignment_status <> 'CANCELLED'`, t));
+
+// ── Obiettivi e valutazioni ────────────────────────────────────────────────────────────────
+
+/** Sessioni di calibrazione con la data passata e mai chiuse. */
+const calibrationsPastDate: Calculator = async (q, t) => conto(await uno(q,
+  `SELECT count(*) FILTER (WHERE calibration_session_scheduled_at < now()) AS num, count(*) AS den
+     FROM sys.sys_calibration_sessions
+    WHERE calibration_session_tenant_id = $1 AND calibration_session_status IN ('SCHEDULED', 'IN_PROGRESS')`, t));
+
+/** Quota degli obiettivi numerici dell'anno in corso con almeno una misura nel loro periodo. */
+const kpiMeasured: Calculator = async (q, t) => quota(await uno(q,
+  `SELECT count(*) FILTER (WHERE EXISTS (
+            SELECT 1 FROM sys.sys_kpi_measurements m
+             WHERE m.kpi_measurement_tenant_id = k.kpi_target_tenant_id
+               AND m.kpi_measurement_kpi_id = k.kpi_target_kpi_id
+               AND m.kpi_measurement_position_id IS NOT DISTINCT FROM k.kpi_target_position_id
+               AND m.kpi_measurement_user_id IS NOT DISTINCT FROM k.kpi_target_user_id
+               AND m.kpi_measurement_period_start <= k.kpi_target_period_end
+               AND m.kpi_measurement_period_end >= k.kpi_target_period_start)) AS num,
+          count(*) AS den, to_char(current_date, 'YYYY') AS ref
+     FROM sys.sys_kpi_targets k
+    WHERE k.kpi_target_tenant_id = $1
+      AND k.kpi_target_period_start <= make_date(extract(year FROM current_date)::int, 12, 31)
+      AND k.kpi_target_period_end >= make_date(extract(year FROM current_date)::int, 1, 1)`, t));
+
+/** Quota degli obiettivi chiave attivi il cui periodo comprende oggi. */
+const okrCurrent: Calculator = async (q, t) => quota(await uno(q,
+  `SELECT count(*) FILTER (WHERE current_date BETWEEN okr_period_start AND okr_period_end) AS num, count(*) AS den
+     FROM sys.sys_okrs WHERE okr_tenant_id = $1 AND okr_status = 'ACTIVE'`, t));
+
+// ── Selezione ──────────────────────────────────────────────────────────────────────────────
+
+/** Giorni medi dall'apertura delle richieste di personale ancora aperte. */
+const openRequisitionsAge: Calculator = async (q, t) => media(await uno(q,
+  `SELECT avg(current_date - requisition_opened_on) AS val, count(*) AS den
+     FROM sys.sys_job_requisitions
+    WHERE requisition_tenant_id = $1 AND requisition_status = 'OPEN' AND requisition_opened_on IS NOT NULL`, t));
+
+/** Posizioni attive senza titolare da oltre 90 giorni: lo stesso conto della striscia dell'organico. */
+const vacantOver90d: Calculator = async (q, t) => {
+  const h = await loadHeadcount(q, t);
+  return conto({ num: h.vacant_over_90, den: h.vacant_positions });
+};
+
+/** Giorni medi fra apertura e chiusura delle richieste di personale coperte. */
+const timeToFill: Calculator = async (q, t) => media(await uno(q,
+  `SELECT avg(requisition_closed_on - requisition_opened_on) AS val, count(*) AS den
+     FROM sys.sys_job_requisitions
+    WHERE requisition_tenant_id = $1 AND requisition_status = 'FILLED'
+      AND requisition_opened_on IS NOT NULL AND requisition_closed_on IS NOT NULL`, t));
+
+/** Quota delle offerte concluse (accettate, rifiutate, scadute) che sono state accettate. */
+const offerAcceptance: Calculator = async (q, t) => quota(await uno(q,
+  `SELECT count(*) FILTER (WHERE offer_status = 'ACCEPTED') AS num, count(*) AS den
+     FROM sys.sys_job_offers
+    WHERE offer_tenant_id = $1 AND offer_status IN ('ACCEPTED', 'DECLINED', 'EXPIRED')`, t));
+
+/** Candidature in corso: in screening, a colloquio o in offerta. */
+const applicationsInProgress: Calculator = async (q, t) => conto(await uno(q,
+  `SELECT count(*) FILTER (WHERE application_stage IN ('SCREENING', 'INTERVIEWING', 'OFFER')) AS num, count(*) AS den
+     FROM sys.sys_candidate_applications WHERE application_tenant_id = $1`, t));
+
+// ── Organizzazione, cambiamento e clima ────────────────────────────────────────────────────
+
+/** Riporti diretti medi dei responsabili con almeno un riporto: lo stesso conto della striscia. */
+const spanOfControl: Calculator = async (q, t) => {
+  const h = await loadHeadcount(q, t);
+  return media({ num: null, den: h.managers, val: h.reports_avg });
+};
+
+/** Segnalazioni aperte degli agenti con gravità alta, contate per soggetto. */
+const agentSignalsHigh: Calculator = async (q, t) => conto(await uno(q,
+  `SELECT count(DISTINCT (agent_signal_subject_type, agent_signal_subject_id)) AS num, NULL::bigint AS den
+     FROM sys.sys_agent_signals
+    WHERE agent_signal_tenant_id = $1 AND agent_signal_status = 'APERTA' AND agent_signal_severity = 'HIGH'`, t));
+
+/** Proposte dell'agente ancora in attesa oltre la scadenza (il tenant viene dalla conversazione). */
+const agentProposalsExpired: Calculator = async (q, t) => conto(await uno(q,
+  `SELECT count(*) FILTER (WHERE p.agent_proposal_expires_at < now()) AS num, count(*) AS den
+     FROM sys.sys_agent_proposals p
+     JOIN sys.sys_agent_activities a ON a.agent_activity_id = p.agent_proposal_activity_id
+     JOIN sys.sys_agent_conversations c ON c.agent_conversation_id = a.agent_activity_conversation_id
+    WHERE c.agent_conversation_tenant_id = $1 AND p.agent_proposal_status = 'IN_ATTESA'`, t));
+
+/** Scenari what-if aperti nel tenant. */
+const openScenarios: Calculator = async (q, t) => conto(await uno(q,
+  `SELECT count(*) FILTER (WHERE scenario_status = 'APERTO') AS num, count(*) AS den
+     FROM sys.sys_scenarios WHERE scenario_tenant_id = $1`, t));
+
+/** Quota delle persone invitate che hanno risposto all'ultima rilevazione chiusa (la stessa del clima). */
+const climateResponseRate: Calculator = async (q, t) => {
+  const r = quota(await uno(q,
+    `WITH ultima AS (
+       SELECT s.survey_id, s.survey_title, s.survey_end_date, s.survey_total_invitations
+         FROM sys.sys_surveys s
+        WHERE s.survey_tenant_id = $1 AND s.survey_status = 'closed'
+          AND EXISTS (SELECT 1 FROM sys.sys_survey_responses r
+                       WHERE r.survey_response_survey_id = s.survey_id AND r.survey_response_rating_value IS NOT NULL)
+        ORDER BY s.survey_end_date DESC NULLS LAST, s.created_at DESC
+        LIMIT 1)
+     SELECT (SELECT count(DISTINCT r.survey_response_subject_user_id) FROM sys.sys_survey_responses r
+              WHERE r.survey_response_survey_id = ultima.survey_id) AS num,
+            ultima.survey_total_invitations AS den, ultima.survey_title AS ref,
+            to_char(ultima.survey_end_date, 'YYYY-MM-DD') AS as_of
+       FROM ultima`, t));
+  return r.denominator === null && r.reference === null ? { ...r, missingReason: "NESSUNA_RILEVAZIONE_CHIUSA" } : r;
+};
+
+// ── Processi e progetti ────────────────────────────────────────────────────────────────────
+
+/** Processi attivi senza una posizione attiva che ne risponda. */
+const processesWithoutOwner: Calculator = async (q, t) => conto(await uno(q,
+  `SELECT count(*) FILTER (WHERE NOT EXISTS (
+            SELECT 1 FROM sys.sys_positions p
+             WHERE p.position_id = tp.tenant_process_owner_position_id AND p.position_is_active)) AS num,
+          count(*) AS den
+     FROM sys.sys_tenant_processes tp WHERE tp.tenant_process_tenant_id = $1 AND tp.tenant_process_is_active`, t));
+
+/** Processi attivi senza alcun KPI di riferimento nel modello da cui vengono. */
+const processesWithoutKpi: Calculator = async (q, t) => conto(await uno(q,
+  `SELECT count(*) FILTER (WHERE NOT EXISTS (
+            SELECT 1 FROM sys.sys_process_kpi_templates k
+             WHERE k.process_kpi_template_process_id = tp.tenant_process_source_blueprint_process_id)) AS num,
+          count(*) AS den
+     FROM sys.sys_tenant_processes tp WHERE tp.tenant_process_tenant_id = $1 AND tp.tenant_process_is_active`, t));
+
+/** Quota dei progetti attivi con la data di fine e almeno una fase. */
+const projectsPlanned: Calculator = async (q, t) => quota(await uno(q,
+  `SELECT count(*) FILTER (WHERE pr.project_ends_on IS NOT NULL AND EXISTS (
+            SELECT 1 FROM sys.sys_project_phases f WHERE f.project_phase_project_id = pr.project_id)) AS num,
+          count(*) AS den
+     FROM sys.sys_projects pr WHERE pr.project_tenant_id = $1 AND pr.project_status = 'ACTIVE'`, t));
+
+// ── Amministrazione e retribuzioni ─────────────────────────────────────────────────────────
+
+/** Richieste di assenza ancora in attesa con la data di inizio già passata. */
+const leavePendingStarted: Calculator = async (q, t) => conto(await uno(q,
+  `SELECT count(*) FILTER (WHERE request_start_date < current_date) AS num, count(*) AS den
+     FROM sys.sys_time_off_requests WHERE request_tenant_id = $1 AND request_status = 'PENDING'`, t));
+
+/** Richieste approvate il cui effetto non è mai stato applicato. */
+const approvedNotApplied: Calculator = async (q, t) => conto(await uno(q,
+  `SELECT count(*) FILTER (WHERE approval_request_applied_at IS NULL) AS num, count(*) AS den
+     FROM sys.sys_approval_requests WHERE approval_request_tenant_id = $1 AND approval_request_status = 'APPROVED'`, t));
+
+/** Retribuzione del contratto attivo e fascia della posizione oggi tenuta, per le persone in forza. */
+const RETRIBUZIONI = `
+  WITH retribuzioni AS (
+    SELECT DISTINCT ON (u.user_id) u.user_id, c.user_contract_gross_annual_salary AS lordo,
+           c.user_contract_ccnl_level AS livello, b.compensation_band_min_eur AS minimo,
+           upper(btrim(d.user_demographics_gender)) AS genere
+      FROM sys.sys_users u
+      JOIN sys.sys_user_contracts c ON c.user_contract_user_id = u.user_id AND c.user_contract_status = 'ACTIVE'
+      LEFT JOIN sys.sys_user_demographics d ON d.user_demographics_user_id = u.user_id
+      LEFT JOIN sys.sys_user_position_assignments a
+             ON a.user_position_assignment_user_id = u.user_id AND a.user_position_assignment_status = 'ACTIVE'
+            AND a.user_position_assignment_start_date <= current_date
+            AND (a.user_position_assignment_end_date IS NULL OR a.user_position_assignment_end_date >= current_date)
+      LEFT JOIN sys.sys_position_compensation_profiles pcp ON pcp.position_id = a.user_position_assignment_position_id
+      LEFT JOIN sys.sys_compensation_bands b ON b.compensation_band_id = pcp.compensation_band_id
+     WHERE u.user_tenant_id = $1 AND ${IN_FORZA} AND c.user_contract_gross_annual_salary > 0
+     ORDER BY u.user_id, c.user_contract_start_date DESC NULLS LAST, b.compensation_band_min_eur DESC NULLS LAST)`;
+
+/** Quota delle persone in forza pagate sotto il minimo della fascia della posizione. */
+const payBelowBand: Calculator = async (q, t) => quota(await uno(q,
+  `${RETRIBUZIONI}
+   SELECT count(*) FILTER (WHERE lordo < minimo) AS num, count(*) AS den
+     FROM retribuzioni WHERE minimo IS NOT NULL`, t));
+
+/**
+ * Divario retributivo uomini-donne, media dei livelli contrattuali pesata sulle persone: per ogni
+ * livello con uomini e donne, (media uomini - media donne) / media uomini. Negativo: donne più alte.
+ */
+const genderPayGap: Calculator = async (q, t) => media(await uno(q,
+  `${RETRIBUZIONI},
+   livelli AS (
+     SELECT livello, count(*) AS persone,
+            avg(lordo) FILTER (WHERE genere IN ('MALE', 'M')) AS uomini,
+            avg(lordo) FILTER (WHERE genere IN ('FEMALE', 'F')) AS donne
+       FROM retribuzioni WHERE livello IS NOT NULL AND genere IN ('MALE', 'M', 'FEMALE', 'F')
+      GROUP BY livello)
+   SELECT sum((uomini - donne) / uomini * 100 * persone) / NULLIF(sum(persone), 0) AS val,
+          sum(persone) AS den
+     FROM livelli WHERE uomini > 0 AND donne IS NOT NULL`, t), 2);
+
+/** Concessioni di ruolo con mandato senza un atto che le riconfermi. */
+const mandatesToReconfirm: Calculator = async (q, t) => conto(await uno(q,
+  `SELECT count(*) AS num, NULL::bigint AS den FROM sys.v_mandato_da_riconfermare WHERE tenant = $1`, t));
+
+/**
+ * Le eccezioni di conformità aperte: buste paga incoerenti con il contratto, straordinari non
+ * autorizzati, persone senza secondo fattore, richieste privacy aperte, segnalazioni di illeciti aperte.
+ */
+const complianceExceptions: Calculator = async (q, t) => conto(await uno(q,
+  `SELECT (SELECT count(*) FROM sys.v_payslip_contract_mismatch v
+             JOIN sys.sys_users u ON u.user_email = v.user_email WHERE u.user_tenant_id = $1)
+        + (SELECT count(*) FROM sys.v_straordinari_non_autorizzati WHERE tenant_id = $1)
+        + (SELECT count(*) FROM sys.v_persona_senza_secondo_fattore v
+             JOIN sys.sys_users u ON u.user_id = v.user_id WHERE u.user_tenant_id = $1)
+        + (SELECT count(*) FROM sys.sys_gdpr_requests
+            WHERE gdpr_request_tenant_id = $1 AND gdpr_request_status NOT IN ('COMPLETED', 'DRY_RUN'))
+        + (SELECT count(*) FROM sys.sys_whistleblowing_reports
+            WHERE whistleblowing_report_tenant_id = $1
+              AND whistleblowing_report_status IN ('NEW', 'UNDER_REVIEW', 'MORE_INFO_REQUESTED')) AS num,
+          NULL::bigint AS den`, t));
+
+/** Quota dei giorni persona degli ultimi 30 giorni in malattia, ferie o permesso. */
+const absenceRate30d: Calculator = async (q, t) => quota(await uno(q,
+  `SELECT count(*) FILTER (WHERE attendance_status IN ('SICK', 'VACATION', 'PAID_LEAVE')) AS num, count(*) AS den,
+          to_char(max(attendance_date), 'YYYY-MM-DD') AS as_of
+     FROM sys.sys_attendance
+    WHERE attendance_tenant_id = $1 AND attendance_date > current_date - 30 AND attendance_date <= current_date`, t));
+
+/** I calcoli del cockpit HRMS_MANAGER: tutti i 39 strumenti del catalogo. */
 export const CALCULATORS: Readonly<Record<string, Calculator>> = {
   "HR.TAL.CRITICAL_READY_NOW": criticalReadyNow,
+  "HR.TAL.CRITICAL_NO_SUCCESSOR": criticalNoSuccessor,
+  "HR.TAL.COVERAGE_CALC_AGE": coverageCalcAge,
+  "HR.TAL.FLIGHT_RISK_HIGH": flightRiskHigh,
   "HR.TAL.EXIT_RATE_12M": exitRate12m,
+  "HR.TAL.NINEBOX_TOP": nineBox(3, 3),
+  "HR.TAL.NINEBOX_BOTTOM": nineBox(1, 1),
+  "HR.COM.CRITICAL_GAP_POSITIONS": criticalGapPositions,
+  "HR.COM.POSITIONS_WITHOUT_REQUIREMENTS": positionsWithoutRequirements,
+  "HR.COM.MANDATORY_OVERDUE": mandatoryOverdue,
+  "HR.COM.CERT_EXPIRING_90D": certExpiring90d,
+  "HR.COM.TRAINING_COMPLETION": trainingCompletion,
   "HR.OBV.REVIEW_CYCLE_COMPLETION": reviewCycleCompletion,
   "HR.OBV.GOALS_OVERDUE": goalsOverdue,
+  "HR.OBV.CALIBRATIONS_PAST_DATE": calibrationsPastDate,
+  "HR.OBV.KPI_MEASURED": kpiMeasured,
+  "HR.OBV.OKR_CURRENT": okrCurrent,
+  "HR.SEL.OPEN_REQUISITIONS_AGE": openRequisitionsAge,
+  "HR.SEL.VACANT_OVER_90D": vacantOver90d,
+  "HR.SEL.TIME_TO_FILL": timeToFill,
+  "HR.SEL.OFFER_ACCEPTANCE": offerAcceptance,
+  "HR.SEL.APPLICATIONS_IN_PROGRESS": applicationsInProgress,
   "HR.ORG.POSITIONS_FILLED": positionsFilled,
+  "HR.ORG.SPAN_OF_CONTROL": spanOfControl,
+  "HR.ORG.AGENT_SIGNALS_HIGH": agentSignalsHigh,
+  "HR.ORG.AGENT_PROPOSALS_EXPIRED": agentProposalsExpired,
+  "HR.ORG.OPEN_SCENARIOS": openScenarios,
   "HR.ORG.CLIMATE_SCORE": climateScore,
+  "HR.ORG.CLIMATE_RESPONSE_RATE": climateResponseRate,
+  "HR.PRO.PROCESSES_WITHOUT_OWNER": processesWithoutOwner,
+  "HR.PRO.PROCESSES_WITHOUT_KPI": processesWithoutKpi,
+  "HR.PRO.PROJECTS_PLANNED": projectsPlanned,
+  "HR.AMM.LEAVE_PENDING_STARTED": leavePendingStarted,
+  "HR.AMM.APPROVED_NOT_APPLIED": approvedNotApplied,
+  "HR.AMM.PAY_BELOW_BAND": payBelowBand,
+  "HR.AMM.GENDER_PAY_GAP": genderPayGap,
+  "HR.AMM.MANDATES_TO_RECONFIRM": mandatesToReconfirm,
+  "HR.AMM.COMPLIANCE_EXCEPTIONS": complianceExceptions,
+  "HR.AMM.ABSENCE_RATE_30D": absenceRate30d,
 };
 
 export interface HeadcountRow {

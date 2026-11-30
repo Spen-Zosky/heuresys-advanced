@@ -13,14 +13,15 @@ import { useTranslation } from "react-i18next";
 import { Button, Input } from "@heuresys/ui";
 import type { BlueprintProcess, BlueprintVariant, EnterpriseSizeBand } from "@heuresys/shared";
 import { apiFetch } from "@/lib/api/fetch";
-import { useCurrentUserPermissions } from "@/lib/api/auth";
+import { useScriveInPiattaforma } from "@/lib/scrive-in-piattaforma";
 
 const CAMPO =
   "w-full rounded-input border border-border bg-background px-2 py-1 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const testo = (s: string): string | null => (s.trim() === "" ? null : s.trim());
 
 export function usePuoCorreggere(): boolean {
-  return useCurrentUserPermissions().data?.permissions.includes("blueprint:override") ?? false;
+  // Le scritture su varianti e processi di blueprint le accetta il servizio solo dal PLATFORM_ADMIN.
+  return useScriveInPiattaforma()("blueprint:override");
 }
 
 export function DatiVariante({ v }: { v: BlueprintVariant }) {

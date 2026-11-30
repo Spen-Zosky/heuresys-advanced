@@ -72,6 +72,15 @@ const versione = async () => {
   return r[0] ? { varianteId: r[0].var, versionId: r[0].ver } : null;
 };
 
+// il nome della variante e' un'etichetta, non la descrizione: prima frase, al massimo 80 caratteri, tagliata a parola
+// (stessa regola della migrazione 000540, che ha corretto i nomi gia' entrati)
+const nomeBreve = (d) => {
+  const f = String(d).split(/\.\s|\s—\s|:\s/)[0].trim().replace(/\.$/, "");
+  if (f.length <= 80) return f;
+  const t = f.slice(0, 80).replace(/\s+\S*$/, "");
+  return (t === "" ? f.slice(0, 79) : t) + "…";
+};
+
 async function carica(op = {}) {
   // prima del database: il pacchetto deve passare lo schema della sua versione e i limiti delle colonne (convalida-pacchetto.mjs)
   const cv = convalida(raw);
@@ -85,7 +94,7 @@ async function carica(op = {}) {
   // la variante e' il prototipo: si crea al primo pacchetto, e i successivi diventano versioni nuove della stessa (C3)
   const varEsistente = op.ricevimento ? (await q("SELECT blueprint_variant_id AS id, blueprint_variant_family_id AS fam FROM sys.sys_blueprint_variants WHERE blueprint_variant_code = $1", [raw.meta.prototipoId]))[0] : undefined;
   if (varEsistente && varEsistente.fam !== fam) throw new Error(`la variante ${raw.meta.prototipoId} esiste in un'altra famiglia: niente si sposta`);
-  const varId = varEsistente?.id ?? (await q(`INSERT INTO sys.sys_blueprint_variants (blueprint_variant_family_id, blueprint_variant_code, blueprint_variant_name, blueprint_variant_description, blueprint_variant_size_band_id) VALUES ($1,$2,$3,$4,$5) RETURNING blueprint_variant_id`, [fam, raw.meta.prototipoId, raw.contesto.descrizione.it.slice(0, 250), raw.contesto.descrizione.it, banda]))[0].blueprint_variant_id;
+  const varId = varEsistente?.id ?? (await q(`INSERT INTO sys.sys_blueprint_variants (blueprint_variant_family_id, blueprint_variant_code, blueprint_variant_name, blueprint_variant_description, blueprint_variant_size_band_id) VALUES ($1,$2,$3,$4,$5) RETURNING blueprint_variant_id`, [fam, raw.meta.prototipoId, nomeBreve(raw.contesto.descrizione.it), raw.contesto.descrizione.it, banda]))[0].blueprint_variant_id;
   // la versione 1 la crea il trigger alla nascita della variante: il contenuto entra sempre in una versione nuova, la prima e' la 2
   const numero = Number((await q("SELECT coalesce(max(blueprint_variant_version_number), 1) + 1 AS n FROM sys.sys_blueprint_variant_versions WHERE blueprint_variant_version_variant_id = $1", [varId]))[0].n);
   const verId = (await q(`INSERT INTO sys.sys_blueprint_variant_versions (blueprint_variant_version_variant_id, blueprint_variant_version_number, blueprint_variant_version_status, blueprint_variant_version_notes) VALUES ($1, $2, 'DRAFT', $3) RETURNING blueprint_variant_version_id`, [varId, numero, "Accoglienza del pacchetto " + raw.meta.schema]))[0].blueprint_variant_version_id;

@@ -120,7 +120,15 @@
       "recruiting_interviews": "Interviews",
       "recruiting_offers": "Offers",
       "analytics_predictions": "Forecasts",
-      "organization_hierarchy-levels": "Hierarchy levels"
+      "organization_hierarchy-levels": "Hierarchy levels",
+      "organization_branches": "Branches and sites",
+      "organization_teams": "Teams",
+      "scenarios": "What-if scenarios",
+      "learning_paths": "Learning paths",
+      "recruiting_matching": "Internal matching",
+      "agents_signals": "Agent signals",
+      "agents_conversations": "Agent conversations",
+      "me_notifications": "Notifications"
     },
     "rami": {
       "dash_aree": "Contexts",
@@ -154,7 +162,9 @@
       "me_docs": "My documentation",
       "dash_azienda": "Company",
       "dash_processi": "Processes",
-      "cfg_agenti": "Agent control"
+      "cfg_agenti": "Agent control",
+      "org_scenari": "Scenarios",
+      "sel_interna": "Internal recruiting"
     }
   },
   "tabs": {

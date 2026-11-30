@@ -37,6 +37,13 @@ Piattaforma agentica (ADR-0063): ogni pagina interroga `/v1/*` ed è una vista d
 - Serve Enzo: no.
 - Distruttiva: no.
 
+## Simulazione del gruppo 2
+
+- Già vero: le API e i loro permessi (`branch:list`, `team:list`/`team:read`, `scenario:read`, `learning:read`, `matching:read`, `notification:read:self`, `agent_conversation:use:self`). `/learning/paths` riusa il pannello dei percorsi che vive come scheda di `/learning`; `/me/notifications` riusa le preferenze di notifica della pagina Sicurezza.
+- Effetto: otto pagine, i testi in italiano e in inglese, la migrazione 000544 con otto voci di registro e quattro dichiarazioni di classe (team ACTIVITY, scenari EVALUATION, percorsi e abbinamento SKILL); `notification` e `agent_conversation` entrano fra le resource senza dati di persona con la ragione scritta; il conteggio totale delle dichiarazioni si sposta da 000543 a 000544.
+- `/agents/tokens` esce dal gruppo 2: i gettoni degli agenti non si salvano (la rotta emette e basta), quindi una lettura chiede prima di decidere che cosa mostrare (il diario `audit.agent_gateway_decisions`?). È una mini-milestone API a sé, dopo il gruppo 3.
+- Serve Enzo: no. Distruttiva: no.
+
 ## Che cosa non si chiude in questa sessione
 
 Il gruppo 4 ha tabelle nuove e una revisione Fable per ciascuna migrazione: può chiudersi in una sessione successiva. Lo stato si legge dalla tabella qui sotto.
@@ -45,7 +52,7 @@ Il gruppo 4 ha tabelle nuove e una revisione Fable per ciascuna migrazione: può
 
 | gruppo | PR | unita | in produzione | voce visibile |
 |---|---|---|---|---|
-| 1 | — | — | — | — |
-| 2 | — | — | — | — |
+| 1 | #689 | — | — | — |
+| 2 | ramo locale, PR dopo l'unione di #689 | — | — | — |
 | 3 | — | — | — | — |
 | 4 | — | — | — | — |

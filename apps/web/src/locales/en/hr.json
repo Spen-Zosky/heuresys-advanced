@@ -859,6 +859,10 @@
     "tabs": {
       "modules": "Modules",
       "paths": "Paths"
+    },
+    "pathsPage": {
+      "title": "Learning paths",
+      "description": "The ordered sequences of courses that lead to an outcome, from the company and the platform."
     }
   },
   "training": {
@@ -1846,6 +1850,202 @@
     "why": {
       "LIVELLO_ASSENTE": "The contract does not state the level",
       "LIVELLO_FUORI_SCALA": "The level is not in the collective agreement's scale"
+    }
+  },
+  "branches": {
+    "title": "Branches and sites",
+    "description": "The company's sites: the unit each one hosts, who runs it, the address and the status.",
+    "error": "Branches could not be loaded",
+    "emptyTitle": "No branches",
+    "emptyDesc": "The company has no registered sites yet.",
+    "allCities": "All cities",
+    "count_one": "{{n}} branch of {{totale}}",
+    "count_other": "{{n}} branches of {{totale}}",
+    "unitNotVisible": "Unit not visible",
+    "open": "Active",
+    "closed": "Closed",
+    "fields": {
+      "branch": "Branch",
+      "head": "Head",
+      "address": "Address",
+      "postalCode": "Postcode",
+      "city": "City",
+      "status": "Status"
+    }
+  },
+  "teams": {
+    "title": "Teams",
+    "description": "The teams in your scope: the unit they come from, who leads them, how many people and the status. Open a team to see who is in it.",
+    "error": "Teams could not be loaded",
+    "emptyTitle": "No teams",
+    "emptyDesc": "There are no teams in your scope.",
+    "noneTitle": "No teams with this filter",
+    "noneDesc": "Change the selected status to see the other teams.",
+    "count_one": "{{n}} team of {{totale}}",
+    "count_other": "{{n}} teams of {{totale}}",
+    "filter": {
+      "all": "All",
+      "active": "Active",
+      "inactive": "Closed"
+    },
+    "active": "Active",
+    "inactive": "Closed",
+    "noMembers": "The team has no members.",
+    "roleLead": "Lead",
+    "roleMember": "Member",
+    "fields": {
+      "team": "Team",
+      "unit": "Unit",
+      "lead": "Lead",
+      "members": "People",
+      "status": "Status"
+    }
+  },
+  "scenarios": {
+    "title": "What-if scenarios",
+    "description": "The \"what happens if…\" questions opened in the company, by people or by agents. Open a scenario to compare the computed options: you decide here, nothing is applied from here.",
+    "error": "Scenarios could not be loaded",
+    "emptyTitle": "No scenarios",
+    "emptyDesc": "Nobody has opened a scenario in this company yet.",
+    "noneTitle": "No scenarios in this area",
+    "noneDesc": "Pick another area to see the other scenarios.",
+    "allDomains": "All areas",
+    "count_one": "{{n}} scenario of {{totale}}",
+    "count_other": "{{n}} scenarios of {{totale}}",
+    "noOptions": "The scenario has no computed options yet.",
+    "noResults": "No computed results for this option.",
+    "versionLine": "Version {{n}}, {{stato}}",
+    "computedAt": "computed on {{data}}",
+    "baseline": "No action",
+    "recommended": "Recommended",
+    "band": "from {{low}} to {{high}}",
+    "fields": {
+      "scenario": "Scenario",
+      "domain": "Area",
+      "family": "Kind of analysis",
+      "openedBy": "Opened by",
+      "updatedAt": "Updated on",
+      "status": "Status"
+    },
+    "domain": {
+      "TALENTI": "Talent",
+      "COMPETENZE": "Skills",
+      "KPI": "Indicators",
+      "SELEZIONE": "Recruiting",
+      "ORGANIZZAZIONE": "Organization",
+      "CAMBIAMENTO": "Change",
+      "PROCESSI": "Processes",
+      "PERSONE": "People",
+      "COMBINATO": "Several areas"
+    },
+    "family": {
+      "EFFETTO_DIRETTO": "Direct effect",
+      "CASCATA": "Cascade",
+      "NEL_TEMPO": "Over time",
+      "SOTTO_VINCOLI": "Under constraints",
+      "COMBINATO": "Combined"
+    },
+    "origin": {
+      "PERSONA": "A person",
+      "ASSISTENTE": "The assistant",
+      "SEGNALATORE": "A signalling agent"
+    },
+    "status": {
+      "APERTO": "Open",
+      "CHIUSO": "Closed"
+    },
+    "versionStatus": {
+      "BOZZA": "draft",
+      "CALCOLATA": "computed",
+      "ARCHIVIATA": "archived"
+    }
+  },
+  "agentSignals": {
+    "title": "Agent signals",
+    "description": "What the agents of the ghost organization found and sent to you, through your chain or your mandate. Agents only signal: open the position or the unit to decide.",
+    "error": "Signals could not be loaded",
+    "emptyTitle": "No signals",
+    "emptyDesc": "There are no signals for you in this status.",
+    "count_one": "{{n}} signal",
+    "count_other": "{{n}} signals",
+    "fields": {
+      "what": "Signal",
+      "subject": "About",
+      "why": "Why",
+      "severity": "Severity",
+      "basis": "You get it because",
+      "lastSeen": "Last seen",
+      "expires": "Expires on",
+      "status": "Status"
+    },
+    "signaler": {
+      "POSIZIONE_CRITICA_SENZA_SUCCESSORE": "Critical position without a successor",
+      "AMPIEZZA_DI_CONTROLLO": "Span of control over the threshold",
+      "POSIZIONE_SCOPERTA": "Position without a holder"
+    },
+    "basis": {
+      "CATENA": "You run the unit or one above it",
+      "MANDATO_HR": "You hold the HR mandate"
+    },
+    "status": {
+      "APERTA": "Open",
+      "RISOLTA": "Resolved",
+      "SCADUTA": "Expired",
+      "RITIRATA": "Withdrawn"
+    }
+  },
+  "agentConversations": {
+    "title": "Agent conversations",
+    "description": "Your conversations with the assistant: what you asked, what it answered and which proposals still wait for your confirmation. Proposals are confirmed in the assistant window.",
+    "error": "Conversations could not be loaded",
+    "emptyTitle": "No conversations",
+    "emptyDesc": "You have not talked to the assistant yet.",
+    "count_one": "{{n}} conversation",
+    "count_other": "{{n}} conversations",
+    "noActivity": "No requests",
+    "pending_one": "{{n}} proposal waits for your confirmation",
+    "pending_other": "{{n}} proposals wait for your confirmation",
+    "agent": {
+      "assistente-hr": "HR assistant",
+      "other": "Agent"
+    },
+    "fields": {
+      "title": "Conversation",
+      "agent": "Agent",
+      "startedAt": "Started on",
+      "updatedAt": "Last activity",
+      "status": "Status"
+    },
+    "activityStatus": {
+      "IN_CORSO": "Running",
+      "IN_ATTESA": "Waiting for your confirmation",
+      "FATTA": "Completed",
+      "FALLITA": "Failed",
+      "INTERROTTA": "Interrupted"
+    }
+  },
+  "recruitingMatching": {
+    "title": "Internal matching",
+    "description": "For a person in the company, the positions and roles their skills profile is closest to. The agent proposes, the choice stays yours.",
+    "searchLabel": "Person",
+    "searchPlaceholder": "Type at least {{n}} letters of the surname or the name",
+    "chooseTitle": "Choose a person",
+    "chooseDesc": "Search for a person to see the positions and roles closest to their profile.",
+    "forPerson": "Matches for",
+    "untitled": "Untitled",
+    "error": "Matches could not be loaded",
+    "emptyTitle": "No matches",
+    "emptyDesc": "No position or role is close enough to this person's profile.",
+    "noEvidenceTitle": "Empty skills profile",
+    "noEvidenceDesc": "The person has no recorded skills: without a profile there is nothing to compare.",
+    "tabs": {
+      "positions": "Positions",
+      "jobRoles": "Roles"
+    },
+    "fields": {
+      "position": "Position",
+      "jobRole": "Role",
+      "score": "Similarity"
     }
   }
 }

@@ -859,6 +859,10 @@
     "tabs": {
       "modules": "Moduli",
       "paths": "Percorsi"
+    },
+    "pathsPage": {
+      "title": "Percorsi formativi",
+      "description": "Le sequenze ordinate di corsi che portano a un risultato, dell'azienda e della piattaforma."
     }
   },
   "training": {
@@ -1846,6 +1850,202 @@
     "why": {
       "LIVELLO_ASSENTE": "Il contratto non indica il livello",
       "LIVELLO_FUORI_SCALA": "Il livello non sta nella scala del contratto collettivo"
+    }
+  },
+  "branches": {
+    "title": "Filiali e sedi",
+    "description": "Le sedi dell'azienda: l'unità che ciascuna ospita, chi la dirige, l'indirizzo e lo stato.",
+    "error": "Le filiali non si sono potute leggere",
+    "emptyTitle": "Nessuna filiale",
+    "emptyDesc": "L'azienda non ha ancora sedi registrate.",
+    "allCities": "Tutte le città",
+    "count_one": "{{n}} filiale su {{totale}}",
+    "count_other": "{{n}} filiali su {{totale}}",
+    "unitNotVisible": "Unità non visibile",
+    "open": "Attiva",
+    "closed": "Chiusa",
+    "fields": {
+      "branch": "Filiale",
+      "head": "Responsabile",
+      "address": "Indirizzo",
+      "postalCode": "CAP",
+      "city": "Città",
+      "status": "Stato"
+    }
+  },
+  "teams": {
+    "title": "Team",
+    "description": "I team del tuo perimetro: l'unità da cui nascono, chi li guida, quante persone e lo stato. Apri un team per vedere chi ne fa parte.",
+    "error": "I team non si sono potuti leggere",
+    "emptyTitle": "Nessun team",
+    "emptyDesc": "Nel tuo perimetro non ci sono team.",
+    "noneTitle": "Nessun team con questo filtro",
+    "noneDesc": "Cambia lo stato scelto per vedere gli altri team.",
+    "count_one": "{{n}} team su {{totale}}",
+    "count_other": "{{n}} team su {{totale}}",
+    "filter": {
+      "all": "Tutti",
+      "active": "Attivi",
+      "inactive": "Chiusi"
+    },
+    "active": "Attivo",
+    "inactive": "Chiuso",
+    "noMembers": "Il team non ha componenti.",
+    "roleLead": "Guida",
+    "roleMember": "Componente",
+    "fields": {
+      "team": "Team",
+      "unit": "Unità",
+      "lead": "Guida",
+      "members": "Persone",
+      "status": "Stato"
+    }
+  },
+  "scenarios": {
+    "title": "Scenari what-if",
+    "description": "Le domande «che cosa succede se…» aperte nell'azienda, dalle persone o dagli agenti. Apri uno scenario per confrontare le opzioni calcolate: si decide qui, non si applica niente da qui.",
+    "error": "Gli scenari non si sono potuti leggere",
+    "emptyTitle": "Nessuno scenario",
+    "emptyDesc": "Nessuno ha ancora aperto uno scenario in quest'azienda.",
+    "noneTitle": "Nessuno scenario in quest'ambito",
+    "noneDesc": "Scegli un altro ambito per vedere gli altri scenari.",
+    "allDomains": "Tutti gli ambiti",
+    "count_one": "{{n}} scenario su {{totale}}",
+    "count_other": "{{n}} scenari su {{totale}}",
+    "noOptions": "Lo scenario non ha ancora opzioni calcolate.",
+    "noResults": "Nessun risultato calcolato per questa opzione.",
+    "versionLine": "Versione {{n}}, {{stato}}",
+    "computedAt": "calcolata il {{data}}",
+    "baseline": "Nessuna azione",
+    "recommended": "Raccomandata",
+    "band": "da {{low}} a {{high}}",
+    "fields": {
+      "scenario": "Scenario",
+      "domain": "Ambito",
+      "family": "Tipo di analisi",
+      "openedBy": "Aperto da",
+      "updatedAt": "Aggiornato il",
+      "status": "Stato"
+    },
+    "domain": {
+      "TALENTI": "Talenti",
+      "COMPETENZE": "Competenze",
+      "KPI": "Indicatori",
+      "SELEZIONE": "Selezione",
+      "ORGANIZZAZIONE": "Organizzazione",
+      "CAMBIAMENTO": "Cambiamento",
+      "PROCESSI": "Processi",
+      "PERSONE": "Persone",
+      "COMBINATO": "Più ambiti"
+    },
+    "family": {
+      "EFFETTO_DIRETTO": "Effetto diretto",
+      "CASCATA": "A cascata",
+      "NEL_TEMPO": "Nel tempo",
+      "SOTTO_VINCOLI": "Sotto vincoli",
+      "COMBINATO": "Combinato"
+    },
+    "origin": {
+      "PERSONA": "Una persona",
+      "ASSISTENTE": "L'assistente",
+      "SEGNALATORE": "Un agente segnalatore"
+    },
+    "status": {
+      "APERTO": "Aperto",
+      "CHIUSO": "Chiuso"
+    },
+    "versionStatus": {
+      "BOZZA": "in bozza",
+      "CALCOLATA": "calcolata",
+      "ARCHIVIATA": "archiviata"
+    }
+  },
+  "agentSignals": {
+    "title": "Segnalazioni degli agenti",
+    "description": "Ciò che gli agenti dell'organizzazione ghost hanno trovato e mandato a te, per la tua catena o per il tuo mandato. Gli agenti segnalano: apri la posizione o l'unità per decidere.",
+    "error": "Le segnalazioni non si sono potute leggere",
+    "emptyTitle": "Nessuna segnalazione",
+    "emptyDesc": "Non ci sono segnalazioni per te in questo stato.",
+    "count_one": "{{n}} segnalazione",
+    "count_other": "{{n}} segnalazioni",
+    "fields": {
+      "what": "Segnalazione",
+      "subject": "Su che cosa",
+      "why": "Perché",
+      "severity": "Gravità",
+      "basis": "Ti arriva perché",
+      "lastSeen": "Vista l'ultima volta",
+      "expires": "Scade il",
+      "status": "Stato"
+    },
+    "signaler": {
+      "POSIZIONE_CRITICA_SENZA_SUCCESSORE": "Posizione critica senza successore",
+      "AMPIEZZA_DI_CONTROLLO": "Ampiezza di controllo oltre la soglia",
+      "POSIZIONE_SCOPERTA": "Posizione senza titolare"
+    },
+    "basis": {
+      "CATENA": "Dirigi l'unità o una sopra",
+      "MANDATO_HR": "Hai il mandato HR"
+    },
+    "status": {
+      "APERTA": "Aperta",
+      "RISOLTA": "Risolta",
+      "SCADUTA": "Scaduta",
+      "RITIRATA": "Ritirata"
+    }
+  },
+  "agentConversations": {
+    "title": "Conversazioni con gli agenti",
+    "description": "Le tue conversazioni con l'assistente: che cosa hai chiesto, che cosa ha risposto e quali proposte aspettano ancora la tua conferma. Le proposte si confermano nella finestra dell'assistente.",
+    "error": "Le conversazioni non si sono potute leggere",
+    "emptyTitle": "Nessuna conversazione",
+    "emptyDesc": "Non hai ancora parlato con l'assistente.",
+    "count_one": "{{n}} conversazione",
+    "count_other": "{{n}} conversazioni",
+    "noActivity": "Nessuna richiesta",
+    "pending_one": "{{n}} proposta aspetta la tua conferma",
+    "pending_other": "{{n}} proposte aspettano la tua conferma",
+    "agent": {
+      "assistente-hr": "Assistente HR",
+      "other": "Agente"
+    },
+    "fields": {
+      "title": "Conversazione",
+      "agent": "Agente",
+      "startedAt": "Iniziata il",
+      "updatedAt": "Ultima attività",
+      "status": "Stato"
+    },
+    "activityStatus": {
+      "IN_CORSO": "In corso",
+      "IN_ATTESA": "Aspetta la tua conferma",
+      "FATTA": "Conclusa",
+      "FALLITA": "Non riuscita",
+      "INTERROTTA": "Interrotta"
+    }
+  },
+  "recruitingMatching": {
+    "title": "Abbinamento interno",
+    "description": "Per una persona dell'azienda, le posizioni e i ruoli a cui il suo profilo di competenze somiglia di più. L'agente propone, la scelta resta tua.",
+    "searchLabel": "Persona",
+    "searchPlaceholder": "Scrivi almeno {{n}} lettere del cognome o del nome",
+    "chooseTitle": "Scegli una persona",
+    "chooseDesc": "Cerca una persona per vedere le posizioni e i ruoli più vicini al suo profilo.",
+    "forPerson": "Abbinamenti per",
+    "untitled": "Senza titolo",
+    "error": "Gli abbinamenti non si sono potuti leggere",
+    "emptyTitle": "Nessun abbinamento",
+    "emptyDesc": "Non ci sono posizioni o ruoli abbastanza vicini al profilo di questa persona.",
+    "noEvidenceTitle": "Profilo di competenze vuoto",
+    "noEvidenceDesc": "La persona non ha competenze registrate: senza profilo non c'è niente da confrontare.",
+    "tabs": {
+      "positions": "Posizioni",
+      "jobRoles": "Ruoli"
+    },
+    "fields": {
+      "position": "Posizione",
+      "jobRole": "Ruolo",
+      "score": "Somiglianza"
     }
   }
 }

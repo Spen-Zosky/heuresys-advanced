@@ -120,7 +120,15 @@
       "recruiting_interviews": "Colloqui",
       "recruiting_offers": "Offerte",
       "analytics_predictions": "Previsioni",
-      "organization_hierarchy-levels": "Livelli gerarchici"
+      "organization_hierarchy-levels": "Livelli gerarchici",
+      "organization_branches": "Filiali e sedi",
+      "organization_teams": "Team",
+      "scenarios": "Scenari what-if",
+      "learning_paths": "Percorsi formativi",
+      "recruiting_matching": "Abbinamento interno",
+      "agents_signals": "Segnalazioni degli agenti",
+      "agents_conversations": "Conversazioni con gli agenti",
+      "me_notifications": "Notifiche"
     },
     "rami": {
       "dash_aree": "Contesti",
@@ -154,7 +162,9 @@
       "me_docs": "La mia documentazione",
       "dash_azienda": "Azienda",
       "dash_processi": "Processi",
-      "cfg_agenti": "Controllo degli agenti"
+      "cfg_agenti": "Controllo degli agenti",
+      "org_scenari": "Scenari",
+      "sel_interna": "Selezione interna"
     }
   },
   "tabs": {

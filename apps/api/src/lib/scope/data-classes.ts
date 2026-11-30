@@ -215,6 +215,13 @@ export const RESOURCE_SENZA_DATI_DI_PERSONA: Readonly<Record<string, string>> = 
   provenance: "tracciabilità dei dati: da dove vengono, non di chi sono",
   content: "contenuti editoriali",
   visualization: "grafici salvati",
+  // 000543 (piano pagine mancanti della barra, 2026-11-30): le voci Colloqui e Offerte portano le
+  // resource dei loro permessi (`interview:feedback`, `offer:manage`). Il soggetto è il CANDIDATO
+  // ESTERNO, come per `leads`: non sta nell'organico, non ha una posizione né una catena, e la
+  // tassonomia delle classi descrive i dati dei dipendenti. L'importo di un'offerta resta comunque
+  // mascherato al mandato tecnico dal service (job-offers, ADR-0036 quarta modalità).
+  interview: "colloqui con candidati ESTERNI all'organico (come `leads`): la tassonomia delle classi descrive i dati dei dipendenti",
+  offer: "offerte a candidati ESTERNI all'organico (come `leads`); l'importo è mascherato al mandato tecnico dal service",
   leads: "contatti commerciali esterni: non sono la forza lavoro del tenant, e la tassonomia delle classi descrive i dati DEI DIPENDENTI",
   // ✅ `surveys` NON È PIÙ QUI (#235, S1085): la riga che stava in questo elenco diceva che la
   // resource non porta dati di persona, ed era falsa — 862 risposte su 862 portano

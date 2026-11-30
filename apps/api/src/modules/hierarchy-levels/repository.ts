@@ -27,6 +27,26 @@ export async function scalaDaVersioni(q: DbConnector, versionIds: readonly strin
   return { ordine: r.rows.map((x) => x.code) };
 }
 
+/** Nome e minimo annuo di ciascun livello delle versioni date (stesso perimetro di `scalaDaVersioni`). */
+export async function dettagliDeiLivelli(
+  q: DbConnector,
+  versionIds: readonly string[],
+): Promise<Map<string, { nome: string | null; minimoAnnuo: number | null }>> {
+  const m = new Map<string, { nome: string | null; minimoAnnuo: number | null }>();
+  if (versionIds.length === 0) return m;
+  const r = await q.query<{ code: string; name: string | null; minimo: string | null }>(
+    `SELECT blueprint_content_ccnl_level_code AS code,
+            min(blueprint_content_ccnl_level_name) AS name,
+            max(blueprint_content_ccnl_level_annual_minimum_eur)::text AS minimo
+       FROM sys.sys_blueprint_content_ccnl_levels
+      WHERE blueprint_content_ccnl_level_version_id = ANY($1::uuid[])
+      GROUP BY blueprint_content_ccnl_level_code`,
+    [versionIds],
+  );
+  for (const x of r.rows) m.set(x.code, { nome: x.name, minimoAnnuo: x.minimo === null ? null : Number(x.minimo) });
+  return m;
+}
+
 /** Le versioni in vigore dei modelli che il tenant ha attivi oggi (stessa regola di `codiciDelProfilo`, C4). */
 export async function versioniAttiveDelTenant(q: DbConnector, tenantId: string): Promise<string[]> {
   const r = await q.query<{ id: string }>(

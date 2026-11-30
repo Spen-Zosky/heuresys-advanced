@@ -1418,7 +1418,11 @@
       "scheduledAt": "Interview date and time",
       "durationMin": "Duration in minutes",
       "interviewer": "Interviewer",
-      "startDate": "Start date"
+      "startDate": "Start date",
+      "candidate": "Candidate",
+      "kind": "Type",
+      "sentOn": "Sent on",
+      "respondedOn": "Answered on"
     },
     "requisitions": {
       "title": "Job requisitions",
@@ -1495,6 +1499,28 @@
       "raccomandazione": "Recommendation",
       "voto": "Score (0-10)",
       "annulla": "Cancel"
+    },
+    "filters": {
+      "all": "All",
+      "noneTitle": "No results with these filters",
+      "noneDesc": "Change or remove a filter to see the other rows."
+    },
+    "interviews": {
+      "title": "Interviews",
+      "description": "Every recruiting interview, most recent first. They are scheduled and assessed in the application, which opens from the name.",
+      "emptyTitle": "No interviews",
+      "emptyDesc": "Interviews are created inside an application: once one is scheduled, it appears here.",
+      "count_one": "{{n}} interview of {{totale}}",
+      "count_other": "{{n}} interviews of {{totale}}",
+      "openApplication": "Open the application"
+    },
+    "offers": {
+      "title": "Offers",
+      "description": "Job offers made to candidates, with amount, contract and answer. They are prepared and updated in the application, which opens from the name.",
+      "emptyTitle": "No offers",
+      "emptyDesc": "An offer is prepared inside an application: once one exists, it appears here.",
+      "count_one": "{{n}} offer of {{totale}}",
+      "count_other": "{{n}} offers of {{totale}}"
     }
   },
   "mentorship": {
@@ -1777,5 +1803,49 @@
       "PREREQUISITE_OF": "Prerequisite of"
     },
     "apriEsco": "Open the entry in the ESCO catalog"
+  },
+  "hierarchyLevels": {
+    "title": "Hierarchy levels",
+    "description": "Whoever is above never has a lower contract level than whoever is below. Here are the collective agreement's level scale and today's org-chart warnings: they are flags to check, not blocks.",
+    "error": "The level check could not be computed.",
+    "noTenantTitle": "The check is about a client",
+    "noTenantDesc": "The check runs on a client's org chart, and your access is not tied to any client.",
+    "noScaleTitle": "No level scale",
+    "noScaleDesc": "The client has no active collective agreement to derive the level order from, so there is nothing to compare.",
+    "noWarningsTitle": "No warnings",
+    "noWarningsDesc": "Every head has a level equal to or higher than the people in their unit.",
+    "allAssessableTitle": "Everyone can be assessed",
+    "allAssessableDesc": "Every person has a contract level that is in the scale.",
+    "toCheck": "To check",
+    "tiles": {
+      "levels": "Levels in the scale",
+      "units": "Units checked",
+      "warnings": "Warnings",
+      "unassessable": "People not assessable"
+    },
+    "tabs": {
+      "warnings": "Warnings",
+      "scale": "Level scale",
+      "unassessable": "Not assessable"
+    },
+    "fields": {
+      "unit": "Unit",
+      "head": "Head",
+      "headLevel": "Head's level",
+      "subordinate": "Person in the unit",
+      "subordinateLevel": "Person's level",
+      "reason": "Reason",
+      "status": "Status",
+      "rank": "Rank in the scale",
+      "level": "Level",
+      "annualMinimum": "Annual minimum",
+      "person": "Person",
+      "post": "Post",
+      "why": "Why"
+    },
+    "why": {
+      "LIVELLO_ASSENTE": "The contract does not state the level",
+      "LIVELLO_FUORI_SCALA": "The level is not in the collective agreement's scale"
+    }
   }
 }

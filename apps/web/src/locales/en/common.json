@@ -909,6 +909,34 @@
       "ON_HOLD": "On hold",
       "COMPLETED": "Completed",
       "CANCELLED": "Cancelled"
+    },
+    "predictionType": {
+      "TURNOVER": "Attrition risk",
+      "PERFORMANCE": "Expected performance",
+      "GENERIC": "Other forecast"
+    },
+    "predictionLabel": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "critical": "Critical",
+      "low_risk": "Low risk",
+      "medium_risk": "Medium risk",
+      "high_risk": "High risk",
+      "critical_risk": "Critical risk"
+    },
+    "predictiveModelType": {
+      "classification": "Classification",
+      "regression": "Regression",
+      "clustering": "Clustering",
+      "timeseries": "Time series",
+      "other": "Other"
+    },
+    "predictiveModelStatus": {
+      "draft": "Draft",
+      "active": "Active",
+      "archived": "Archived",
+      "deprecated": "Superseded"
     }
   },
   "masked": "withheld for your profile",

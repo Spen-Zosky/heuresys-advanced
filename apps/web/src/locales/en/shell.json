@@ -116,7 +116,11 @@
       "me_analytics": "My analytics",
       "tenant-processes": "Processes",
       "organization_backstage": "Backstage",
-      "admin_agent-weekly-summary": "Weekly summary"
+      "admin_agent-weekly-summary": "Weekly summary",
+      "recruiting_interviews": "Interviews",
+      "recruiting_offers": "Offers",
+      "analytics_predictions": "Forecasts",
+      "organization_hierarchy-levels": "Hierarchy levels"
     },
     "rami": {
       "dash_aree": "Contexts",
@@ -191,7 +195,9 @@
       "pipeline": "Pipeline",
       "requisitions": "Requisitions",
       "postings": "Postings",
-      "candidates": "Candidates"
+      "candidates": "Candidates",
+      "interviews": "Interviews",
+      "offers": "Offers"
     },
     "performance": {
       "cycles": "Cycles and reviews",

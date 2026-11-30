@@ -27,6 +27,7 @@
     "agents:signals": "tsx src/modules/agent-signals/signals-cli.ts",
     "approvals:sla": "tsx src/modules/approvals/sla-cli.ts",
     "consolidation:run": "tsx src/modules/tenant-consolidation/giri-cli.ts",
+    "consolidation:translate-reasons": "tsx src/modules/tenant-consolidation/motivi-cli.ts",
     "consolidation:distance": "tsx src/modules/tenant-consolidation/distanza-cli.ts"
   },
   "dependencies": {

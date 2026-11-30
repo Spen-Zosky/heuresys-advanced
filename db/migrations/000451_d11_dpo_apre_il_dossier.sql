@@ -114,7 +114,13 @@ UPDATE sys.sys_auth_roles
        'Enzo del 2026-09-24 e 2026-09-25). Tenant-scoped come TENANT_ADMIN/HRMS_MANAGER, '
        'nessun mandato di piattaforma e nessun mandato HR: i campi di COMPENSATION ed '
        'EVALUATION gli arrivano assenti e dichiarati in `masked`.'
- WHERE auth_role_code = 'DPO';
+ WHERE auth_role_code = 'DPO'
+   AND auth_role_description IS DISTINCT FROM 'Nucleo GDPR del tenant (gdpr:read, gdpr:export, gdpr:erase, gdpr:retention) piu'' la '
+       'lettura del dossier di qualunque persona del tenant con retribuzione e valutazioni '
+       'MASCHERATE: quinta eccezione dichiarata ad ADR-0036 §5 (mandato K, D11, decisioni di '
+       'Enzo del 2026-09-24 e 2026-09-25). Tenant-scoped come TENANT_ADMIN/HRMS_MANAGER, '
+       'nessun mandato di piattaforma e nessun mandato HR: i campi di COMPENSATION ed '
+       'EVALUATION gli arrivano assenti e dichiarati in `masked`.';
 
 -- 3. La traduzione EN — la guardia della 000255 pretende copertura totale su sys_auth_roles,
 --    nome E descrizione. Cambiata la descrizione IT, va cambiata anche quella EN, o la
@@ -131,7 +137,12 @@ UPDATE sys.sys_reference_translations t
    AND t.entity_id = r.auth_role_id
    AND r.auth_role_code = 'DPO'
    AND t.field = 'description'
-   AND t.locale = 'en';
+   AND t.locale = 'en'
+   AND t.text IS DISTINCT FROM 'Tenant GDPR core (gdpr:read, gdpr:export, gdpr:erase, gdpr:retention) plus reading the '
+       'dossier of any person in the tenant with pay and evaluations MASKED: the fifth declared '
+       'exception of ADR-0036 §5 (mandato K, D11, Enzo''s decisions of 2026-09-24 and 2026-09-25). '
+       'Tenant-scoped like TENANT_ADMIN/HRMS_MANAGER, with no platform mandate and no HR mandate: '
+       'COMPENSATION and EVALUATION fields arrive absent and declared in `masked`.';
 
 -- (c) LE POST-CONDIZIONI — e la prima protegge cio' che NON doveva cambiare.
 DO $$

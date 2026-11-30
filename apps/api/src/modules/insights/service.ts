@@ -422,6 +422,7 @@ function toReadinessScore(row: repo.StoredSubjectPositionRow): SuccessionReadine
     userId: row.userId, tenantId: row.tenantId, displayName: row.displayName,
     positionId: row.positionId, positionCode: row.positionCode, positionTitle: row.positionTitle,
     positionOrgUnitName: row.positionOrgUnitName ?? null,
+    positionSeatNumber: row.positionSeatNumber ?? null, positionSeatCount: row.positionSeatCount ?? null,
     value: row.value, horizon: row.category as SuccessionReadinessHorizon,
     modelVersion: row.modelVersion, computedAt: row.computedAt, features: readFeatures(row.payload),
   };
@@ -439,7 +440,7 @@ function toSkillGapScore(row: repo.StoredSubjectPositionRow): SkillGapScore {
  * Ordine degli elenchi: per valore decrescente; a parità, per «Cognome, Nome» e poi per
  * posizione e unità, invece che per identificativo.
  */
-export function perValorePoiNome<T extends { displayName: string | null; positionTitle?: string | null; positionOrgUnitName?: string | null }>(
+export function perValorePoiNome<T extends { displayName: string | null; positionTitle?: string | null; positionOrgUnitName?: string | null; positionSeatNumber?: number | null }>(
   valore: (r: T) => number | undefined,
 ): (x: T, y: T) => number {
   const testo = (a: string | null | undefined, b: string | null | undefined) => (a ?? "").localeCompare(b ?? "", "it");
@@ -447,7 +448,8 @@ export function perValorePoiNome<T extends { displayName: string | null; positio
     (valore(y) ?? 0) - (valore(x) ?? 0) ||
     testo(x.displayName, y.displayName) ||
     testo(x.positionTitle, y.positionTitle) ||
-    testo(x.positionOrgUnitName, y.positionOrgUnitName);
+    testo(x.positionOrgUnitName, y.positionOrgUnitName) ||
+    (x.positionSeatNumber ?? 0) - (y.positionSeatNumber ?? 0);
 }
 
 export const insightsService = {

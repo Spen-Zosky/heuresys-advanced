@@ -31,6 +31,50 @@ describe("i conteggi per sottoinsieme li fa il sistema", () => {
   });
 });
 
+// Difetto del 2026-11-28, risposta in inglese: «6/3/7/6» su 22 candidati che erano 5/3/7/7.
+describe("anche le ripartizioni per valore le fa il sistema", () => {
+  const candidati = (conta: Record<string, number>) => ({
+    items: Object.entries(conta).flatMap(([readinessLevel, n]) =>
+      Array.from({ length: n }, (_, i) => ({ id: `${readinessLevel}-${i}`, readinessLevel, status: "CANDIDATE", note: "testo libero" })),
+    ),
+  });
+
+  it("conta le righe per ogni valore di un campo a scelta", () => {
+    const c = contaBooleani(candidati({ READY_NOW: 5, READY_6_MONTHS: 3, READY_1_YEAR: 7, READY_2_YEARS: 7 }));
+    expect(c?.suRighe).toBe(22);
+    expect(c?.perValore?.["readinessLevel"]).toEqual({ READY_NOW: 5, READY_6_MONTHS: 3, READY_1_YEAR: 7, READY_2_YEARS: 7 });
+    expect(c?.perValore?.["status"]).toEqual({ CANDIDATE: 22 });
+    expect(c?.perValore?.["note"]).toBeUndefined();
+    expect(c?.perValore?.["id"]).toBeUndefined();
+  });
+
+  it("dichiara i vuoti e non conta i campi mascherati", () => {
+    const c = contaBooleani({ items: [{ l: "READY_NOW", m: "{omissis}" }, { l: null, m: "READY_NOW" }] });
+    expect(c?.perValore?.["l"]).toEqual({ READY_NOW: 1, "(assente)": 1 });
+    expect(c?.perValore?.["m"]).toBeUndefined();
+  });
+
+  it("dice che i conteggi di un elenco a più pagine sono parziali", () => {
+    const items = [{ stato: "ACTIVE" }, { stato: "ACTIVE" }];
+    expect(contaBooleani({ items, total: 40 })?.nota).toContain("2 righe di questa pagina su 40");
+    expect(contaBooleani({ items, total: 2 })?.nota).not.toContain("questa pagina");
+  });
+
+  it("non conta codici, identificativi e valute come scelte", () => {
+    const c = contaBooleani({ items: [{ positionCode: "CEO", currency: "EUR", stato: "ACTIVE" }, { positionCode: "CFO", currency: "EUR", stato: "ACTIVE" }] });
+    expect(Object.keys(c?.perValore ?? {})).toEqual(["stato"]);
+  });
+
+  it("per «posizione critica» le istruzioni indicano il registro, non isCritical", () => {
+    expect(ISTRUZIONI_ASSISTENTE).toContain("critical-positions");
+    expect(ISTRUZIONI_ASSISTENTE).not.toContain("isCritical=true");
+  });
+
+  it("le istruzioni dicono di copiare le ripartizioni da perValore", () => {
+    expect(ISTRUZIONI_ASSISTENTE).toContain("perValore");
+  });
+});
+
 describe("le istruzioni sui numeri e sui dati assenti", () => {
   it("il modello non conta a mente e usa total o conteggi", () => {
     expect(ISTRUZIONI_ASSISTENTE).toContain("non si contano a mente");

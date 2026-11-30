@@ -103,6 +103,9 @@ export const SuccessionReadinessScoreSchema = z.object({
   positionTitle: z.string().nullable(),
   /** Unità organizzativa della posizione: distingue posizioni con lo stesso titolo. */
   positionOrgUnitName: z.string().nullable(),
+  /** Ordinale (da 1) fra le posizioni con lo stesso titolo nella stessa unità, e quante sono. */
+  positionSeatNumber: z.number().int().min(1).nullable(),
+  positionSeatCount: z.number().int().min(1).nullable(),
   // giudizio (mascherabile, ADR-0032 / #124 D4): il valore, l'orizzonte che ne
   // deriva e la spiegazione coi valori grezzi. Restano la persona e la POSIZIONE
   // per cui e' stata valutata: che una candidatura sia stata considerata non e'

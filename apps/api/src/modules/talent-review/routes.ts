@@ -56,7 +56,7 @@ export const talentReviewRoutes: FastifyPluginAsyncZod = async (app) => {
   }, async (req) => talentReviewService.listSuccession(actor(req), req.query));
 
   app.get("/critical-positions", {
-    config: { orgGate: "catalog", tenantGate: "service" },
+    config: { orgGate: "aggregate", tenantGate: "service" },
     preHandler: [requirePermission("talent:read")],
     schema: {
       querystring: CriticalPositionListQuerySchema,

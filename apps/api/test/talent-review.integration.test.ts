@@ -168,7 +168,7 @@ describe("#29 A/L3 talent-review 9-box read", () => {
   // ── critical positions / coverage: catalog (tenant-only, no org gate) ───────
 
   it("critical-positions catalog: PLATFORM_ADMIN total == whole live table", async () => {
-    const live = await liveCount(`SELECT count(*)::text AS n FROM sys.sys_critical_positions`);
+    const live = await liveCount(`SELECT count(*)::text AS n FROM sys.sys_critical_positions JOIN sys.sys_positions ON position_id = critical_position_position_id AND position_is_active`);
     const r = await suite.app.inject({
       method: "GET", url: "/v1/talent-review/critical-positions?limit=200", headers: { cookie: ch(admin.cookies) },
     });
@@ -195,9 +195,9 @@ describe("#29 A/L3 talent-review 9-box read", () => {
   });
 
   it("critical-coverage catalog: PLATFORM_ADMIN all; TENANT_ADMIN own-tenant (live-derived)", async () => {
-    const liveAll = await liveCount(`SELECT count(*)::text AS n FROM sys.sys_critical_positions`);
+    const liveAll = await liveCount(`SELECT count(*)::text AS n FROM sys.sys_critical_positions JOIN sys.sys_positions ON position_id = critical_position_position_id AND position_is_active`);
     const liveRtl = await liveCount(
-      `SELECT count(*)::text AS n FROM sys.sys_critical_positions WHERE critical_position_tenant_id = $1`,
+      `SELECT count(*)::text AS n FROM sys.sys_critical_positions JOIN sys.sys_positions ON position_id = critical_position_position_id AND position_is_active WHERE critical_position_tenant_id = $1`,
       [rtlTenantId]);
     const rA = await suite.app.inject({
       method: "GET", url: "/v1/talent-review/critical-coverage?limit=200", headers: { cookie: ch(admin.cookies) },

@@ -1428,7 +1428,7 @@
       "interviewerUserId": "Interviewer",
       "isActive": "Active",
       "isAnonymous": "Anonymous",
-      "isCritical": "Critical",
+      "isCritical": "Critical for succession",
       "isDefault": "Default",
       "isGlobal": "Global",
       "isOptional": "Optional",

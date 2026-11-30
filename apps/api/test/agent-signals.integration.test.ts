@@ -185,7 +185,8 @@ describe("segnalatori F4a: la guardia del perimetro nel database (000522)", () =
       `SELECT p.position_id, a.user_position_assignment_user_id AS user_id
          FROM sys.sys_positions p JOIN sys.sys_user_position_assignments a
            ON a.user_position_assignment_position_id = p.position_id AND a.user_position_assignment_status = 'ACTIVE'
-        WHERE p.position_tenant_id = $1 AND p.position_is_active AND p.position_criticality = 'CRITICAL'
+        WHERE p.position_tenant_id = $1 AND p.position_is_active
+          AND EXISTS (SELECT 1 FROM sys.sys_critical_positions r WHERE r.critical_position_position_id = p.position_id)
           AND EXISTS (SELECT 1 FROM sys.sys_organization_units o WHERE o.organization_unit_manager_user_id = a.user_position_assignment_user_id)
         ORDER BY 1 LIMIT 1`,
       [tenantId],

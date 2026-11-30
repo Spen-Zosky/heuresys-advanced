@@ -10,7 +10,7 @@
  * is no `talent:read:self` permission).
  */
 import { pool } from "../../db/client.js";
-import { isPlatform, type ActorContext } from "../../lib/actor.js";
+import { type ActorContext } from "../../lib/actor.js";
 import type {
   NineBoxListQuery,
   FitScoreListQuery,
@@ -129,8 +129,8 @@ export const talentReviewService = {
 
   /** Critical positions (position-level, no person rows) — tenant-scoped only. */
   async listCriticalPositions(actor: ActorContext, query: CriticalPositionListQuery) {
-    const tenantId = isPlatform(actor) ? undefined : actor.tenantId ?? undefined;
-    return repo.listCriticalPositions(pool, tenantId, query);
+    const f = await orgFilter(actor);
+    return repo.listCriticalPositions(pool, f.tenantId, query, f.userIdAllowList);
   },
 
   /**

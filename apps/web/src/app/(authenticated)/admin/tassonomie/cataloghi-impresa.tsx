@@ -12,7 +12,7 @@ import { Button, Card, CardContent, CardHeader, CardTitle, Input } from "@heures
 import type { EnterpriseSizeBand, EnterpriseSizeBandCode, OperatingModel } from "@heuresys/shared";
 import { StatoCaricamento, StatoErrore } from "@/components/stato-pagina";
 import { apiFetch } from "@/lib/api/fetch";
-import { useScriveTassonomie } from "./scrive-tassonomie";
+import { useScriveInPiattaforma } from "@/lib/scrive-in-piattaforma";
 import { useEnumLabel } from "@/lib/enum-labels";
 import { useFormat } from "@/lib/format";
 
@@ -66,7 +66,7 @@ function Fascia({ b, puo }: { b: EnterpriseSizeBand; puo: boolean }) {
 
 export function FasceDimensionali() {
   const { t } = useTranslation("admin");
-  const puoScrivere = useScriveTassonomie();
+  const puoScrivere = useScriveInPiattaforma();
   const ORDINE: EnterpriseSizeBandCode[] = ["XS", "S", "M", "L", "XL"];
   const fasce = useQuery({ queryKey: ["enterprise-size-bands"], queryFn: () => apiFetch<{ items: EnterpriseSizeBand[]; total: number }>("/v1/enterprise-size-bands?limit=200") });
   const elenco = [...(fasce.data?.items ?? [])].sort((a, b) => ORDINE.indexOf(a.code) - ORDINE.indexOf(b.code));
@@ -100,7 +100,7 @@ export function ModelliOperativi() {
     onSuccess: () => { setBz(vuoto); void qc.invalidateQueries({ queryKey: ["operating-models"] }); },
   });
   const elenco = [...(modelli.data?.items ?? [])].sort((a, b) => a.name.localeCompare(b.name, "it"));
-  const puo = useScriveTassonomie()("operating_model:update");
+  const puo = useScriveInPiattaforma()("operating_model:update");
   const esistente = elenco.find((m) => m.code === bz.code.trim());
   return (
     <Card data-testid="modelli-operativi">

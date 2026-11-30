@@ -12,7 +12,7 @@ import { useTranslation } from "react-i18next";
 import { Button, Input } from "@heuresys/ui";
 import type { ActivityClassification, ActivityClassificationMapping, ActivityMappingKind } from "@heuresys/shared";
 import { apiFetch } from "@/lib/api/fetch";
-import { useScriveTassonomie } from "./scrive-tassonomie";
+import { useScriveInPiattaforma } from "@/lib/scrive-in-piattaforma";
 import { useEnumLabel } from "@/lib/enum-labels";
 import type { VoceClasse } from "./catalogo-classi";
 
@@ -26,7 +26,7 @@ export function Corrispondenze({ voce }: { voce: VoceClasse }) {
   const { t } = useTranslation("admin");
   const enumLabel = useEnumLabel();
   const qc = useQueryClient();
-  const puoScrivere = useScriveTassonomie();
+  const puoScrivere = useScriveInPiattaforma();
   const chiave = ["activity-classification-mappings", voce.id];
   const corr = useQuery({
     queryKey: chiave,

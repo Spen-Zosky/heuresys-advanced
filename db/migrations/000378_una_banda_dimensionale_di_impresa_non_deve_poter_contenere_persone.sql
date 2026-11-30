@@ -116,42 +116,50 @@ BEGIN
     SELECT enterprise_size_band_id INTO v_id
       FROM sys.sys_enterprise_size_bands ORDER BY enterprise_size_band_id LIMIT 1;
 
-    -- ② prima il testo libero
-    UPDATE sys.sys_enterprise_size_bands
-       SET enterprise_size_band_description =
-             coalesce(enterprise_size_band_description, '') || ' __PROVA_000378__ mario.rossi@example.org'
-     WHERE enterprise_size_band_id = v_id;
-    SELECT count(*) INTO n_persone
-      FROM sys.v_banda_dimensionale_con_dato_di_persona WHERE porta = 'descrizione';
-    IF n_persone = 0 THEN
-      RAISE EXCEPTION
-        '000378: la sentinella NON vede un indirizzo di posta iniettato in '
-        '`enterprise_size_band_description` — e'' cieca sul testo libero, e una guardia cieca '
-        'e'' peggio di nessuna guardia';
-    END IF;
-    UPDATE sys.sys_enterprise_size_bands
-       SET enterprise_size_band_description =
-             nullif(replace(enterprise_size_band_description,
-                            ' __PROVA_000378__ mario.rossi@example.org', ''), '')
-     WHERE enterprise_size_band_description LIKE '%__PROVA_000378__%';
+    BEGIN
+      -- ② prima il testo libero
+      UPDATE sys.sys_enterprise_size_bands
+         SET enterprise_size_band_description =
+               coalesce(enterprise_size_band_description, '') || ' __PROVA_000378__ mario.rossi@example.org'
+       WHERE enterprise_size_band_id = v_id;
+      SELECT count(*) INTO n_persone
+        FROM sys.v_banda_dimensionale_con_dato_di_persona WHERE porta = 'descrizione';
+      IF n_persone = 0 THEN
+        RAISE EXCEPTION
+          '000378: la sentinella NON vede un indirizzo di posta iniettato in '
+          '`enterprise_size_band_description` — e'' cieca sul testo libero, e una guardia cieca '
+          'e'' peggio di nessuna guardia';
+      END IF;
+      UPDATE sys.sys_enterprise_size_bands
+         SET enterprise_size_band_description =
+               nullif(replace(enterprise_size_band_description,
+                              ' __PROVA_000378__ mario.rossi@example.org', ''), '')
+       WHERE enterprise_size_band_description LIKE '%__PROVA_000378__%';
 
-    -- ① poi il JSONB
-    UPDATE sys.sys_enterprise_size_bands
-       SET enterprise_size_band_metadata =
-             coalesce(enterprise_size_band_metadata, '{}'::jsonb)
-             || '{"__prova_000378_referente": "mario.rossi@example.org"}'::jsonb
-     WHERE enterprise_size_band_id = v_id;
-    SELECT count(*) INTO n_persone
-      FROM sys.v_banda_dimensionale_con_dato_di_persona WHERE porta = 'metadata';
-    IF n_persone = 0 THEN
-      RAISE EXCEPTION
-        '000378: la sentinella NON vede un referente iniettato in '
-        '`enterprise_size_band_metadata` — e'' cieca sul JSONB, e una guardia cieca e'' peggio '
-        'di nessuna guardia';
-    END IF;
-    UPDATE sys.sys_enterprise_size_bands
-       SET enterprise_size_band_metadata = enterprise_size_band_metadata - '__prova_000378_referente'
-     WHERE enterprise_size_band_metadata ? '__prova_000378_referente';
+      -- ① poi il JSONB
+      UPDATE sys.sys_enterprise_size_bands
+         SET enterprise_size_band_metadata =
+               coalesce(enterprise_size_band_metadata, '{}'::jsonb)
+               || '{"__prova_000378_referente": "mario.rossi@example.org"}'::jsonb
+       WHERE enterprise_size_band_id = v_id;
+      SELECT count(*) INTO n_persone
+        FROM sys.v_banda_dimensionale_con_dato_di_persona WHERE porta = 'metadata';
+      IF n_persone = 0 THEN
+        RAISE EXCEPTION
+          '000378: la sentinella NON vede un referente iniettato in '
+          '`enterprise_size_band_metadata` — e'' cieca sul JSONB, e una guardia cieca e'' peggio '
+          'di nessuna guardia';
+      END IF;
+      UPDATE sys.sys_enterprise_size_bands
+         SET enterprise_size_band_metadata = enterprise_size_band_metadata - '__prova_000378_referente'
+       WHERE enterprise_size_band_metadata ? '__prova_000378_referente';
+
+      -- le iniezioni si disfano con il rollback del blocco: le UPDATE di ripristino qui sopra
+      -- riscrivevano la riga vera e muovevano updated_at a ogni rilascio (la catena si riapplica).
+      RAISE EXCEPTION 'rollback-selftest-000378';
+    EXCEPTION WHEN OTHERS THEN
+      IF SQLERRM <> 'rollback-selftest-000378' THEN RAISE; END IF;
+    END;
 
     -- 3. …e dopo le due prove la sentinella e' tornata a zero: le iniezioni sono disfatte.
     SELECT count(*) INTO n_persone FROM sys.v_banda_dimensionale_con_dato_di_persona;

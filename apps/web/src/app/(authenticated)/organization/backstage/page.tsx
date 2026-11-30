@@ -196,7 +196,6 @@ function Backstage({ tenantId }: { tenantId: string | null }) {
               { id: "elenco", titolo: t("backstage.schede.elenco"), conteggio: attive.length, contenuto: <Elenco dati={dati} /> },
               { id: "storia", titolo: t("backstage.schede.storia"), conteggio: dati.storia.length, contenuto: <Storia dati={dati} isError={st.isError} error={st.error} /> },
               { id: "deriva", titolo: t("backstage.schede.deriva"), conteggio: dati.deriva.length, contenuto: <Deriva dati={dati} tenantId={tenantId} isError={dr.isError} error={dr.error} /> },
-              ...(vedeCockpit ? [{ id: "cockpit", titolo: t("backstage.schede.cockpit"), contenuto: <div className="space-y-3"><CockpitRuoli tenantId={tenantId} /><CockpitOggi tenantId={tenantId} cliente={org.data?.cliente ?? ""} /></div> }] : []),
             ]}
           />
         )}

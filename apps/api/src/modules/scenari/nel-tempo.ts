@@ -17,8 +17,10 @@
  * estratta di nuovo a ogni estrazione; con `annualExitRate` è imposto, ed è una prova di resistenza
  * («e se nei prossimi 12 mesi esce il 10%?»), dichiarata come vincolo e non come stima.
  *
- * Equità: B e C spostano persone; finché le opzioni degli scenari non hanno il calcolo di F6b, il
- * controllo si dichiara DATI_INSUFFICIENTI e nessuna opzione è raccomandata (come in service.ts).
+ * Equità (F6b): B e C spostano persone. Il controllo confronta, fra i successori pronti della
+ * tavola, chi è spostato in più della metà delle estrazioni (SPOSTATA_IN_PIU_DELLA_META_DELLE_ESTRAZIONI):
+ * la dichiarazione vuole un sì o un no per persona, e la simulazione dà una frequenza. Ingressi come
+ * nella successione, perché la cascata è la stessa. Nessuna opzione è raccomandata.
  */
 import type { PoolClient } from "pg";
 import { withTransaction } from "../../db/client.js";
@@ -37,6 +39,8 @@ import {
   type TassoUscita,
 } from "./calcolatori/nel-tempo.js";
 import * as repo from "./repository.js";
+import { EQUITA_INGRESSI_SUCCESSIONE, rigaEquita } from "./service.js";
+import { dichiaraEquita } from "../../lib/equita/index.js";
 import type { Fonte } from "./repository.js";
 
 export const ORIZZONTI_PREDEFINITI = [6, 12, 36] as const;
@@ -46,8 +50,8 @@ export const SEME_NEL_TEMPO = 20261128;
 /** Quante unità «che cedono» si mostrano per orizzonte. */
 export const UNITA_MOSTRATE = 5;
 
-const METODO_EQUITA_PROVVISORIO = "equita-non-calcolata@0.1.0";
-const SOGLIA_EQUITA = 0.8;
+/** Che cosa conta come favorevole nel tempo: essere spostata internamente in più della metà delle estrazioni. */
+export const EQUITA_FAVOREVOLE_NEL_TEMPO = "SPOSTATA_IN_PIU_DELLA_META_DELLE_ESTRAZIONI" as const;
 
 export interface RichiestaNelTempo {
   tenantId: string;
@@ -239,11 +243,11 @@ async function calcolaDentro(c: PoolClient, r: RichiestaNelTempo): Promise<Scena
       }
     }
     if (toccaPersone) {
-      await repo.inserisciEquita(c, {
-        optionId, tenantId: r.tenantId, trait: "GENERE",
-        groups: "non confrontati: il calcolo dell'equità sulle opzioni degli scenari non è ancora in servizio (voce F6b del piano)",
-        ratio: null, threshold: SOGLIA_EQUITA, outcome: "DATI_INSUFFICIENTI", method: METODO_EQUITA_PROVVISORIO,
-      });
+      const d = await dichiaraEquita(c, esito.candidati.map((userId) => ({ userId })), r.tenantId,
+        (x) => (esito.quotaSpostata.get(x.userId) ?? 0) > 0.5, EQUITA_FAVOREVOLE_NEL_TEMPO, EQUITA_INGRESSI_SUCCESSIONE);
+      for (const t of d.tratti) {
+        await repo.inserisciEquita(c, { optionId, tenantId: r.tenantId, ...rigaEquita(t, d.persone), threshold: d.soglia, method: d.metodo });
+      }
     }
     opzioni.push({ code: p.code, optionId, esito });
   }

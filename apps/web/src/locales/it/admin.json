@@ -1475,15 +1475,15 @@
     }
   },
   "insights": {
-    "title": "Rischio di uscita",
+    "title": "Rischio di abbandono",
     "description": "Un punteggio da 0 a 100 per ogni persona: più è alto, più è probabile che lasci l'azienda. È calcolato con una regola trasparente, leggibile voce per voce.",
-    "descriptionScoped": "Ambito {{kind}} · punteggio di rischio di uscita per persona, spiegato voce per voce.",
+    "descriptionScoped": "Ambito {{kind}} · punteggio di rischio di abbandono per persona, spiegato voce per voce.",
     "count": "{{count}} persone valutate",
     "count_one": "{{count}} persona valutata",
-    "errorMessage": "Impossibile caricare il rischio di uscita.",
+    "errorMessage": "Impossibile caricare il rischio di abbandono.",
     "emptyTitle": "Nessun punteggio",
     "emptyDescription": "Nessun punteggio calcolato. Esegui un ricalcolo.",
-    "caption": "Rischio di uscita (il più alto in cima)",
+    "caption": "Rischio di abbandono (il più alto in cima)",
     "colSubject": "Persona",
     "colScore": "Punteggio",
     "colBand": "Fascia",
@@ -1578,7 +1578,7 @@
     "evidenceOpen": "Vedi evidenze"
   },
   "mfaPolicy": {
-    "title": "Policy MFA obbligatoria",
+    "title": "Autenticazione a più fattori",
     "description": "Verifica in due passaggi obbligatoria per tenant: gli utenti dei ruoli in ambito senza un fattore attivo dovranno configurarne uno al prossimo accesso.",
     "count": "{{enabled}} attive su {{total}} tenant",
     "cardTitle": "Policy per tenant",
@@ -1782,7 +1782,7 @@
     }
   },
   "timeOff": {
-    "title": "Ferie & permessi",
+    "title": "Ferie e permessi",
     "description": "Richieste di assenza, policy di maturazione del tenant e registro delle transazioni per saldo. Consultazione in sola lettura.",
     "requests": "Richieste di assenza",
     "accrualRules": "Regole di maturazione",
@@ -2380,7 +2380,7 @@
   },
   "backstage": {
     "title": "Backstage",
-    "description": "L'organizzazione ghost del cliente: il vertice, le divisioni e le direzioni, ricavati dal vivo dall'albero delle unità. Per ognuna un Capo agente affianca il responsabile reale.",
+    "description": "L'organizzazione ghost del cliente: il vertice, le divisioni e le direzioni, ricavati dal vivo dall'albero delle unità, e un solo Capo filiale per tutte le filiali. Per ognuna un Capo agente affianca il responsabile reale.",
     "negato": "Per ora il Backstage è riservato ai ruoli di amministrazione della piattaforma e di responsabile della direzione HR. Se ti serve, puoi inviare una richiesta all'Amministratore del Sistema.",
     "back": "← Organigramma",
     "guida": {
@@ -2545,7 +2545,11 @@
       "nonUnita": "Nessuna: è un ruolo comune alle filiali qui sotto",
       "personeValore_one": "{{totali}} nella filiale servita",
       "personeValore_other": "{{totali}} nelle {{filiali}} filiali servite",
-      "filialiServite": "Filiali servite"
+      "filialiServite": "Filiali servite",
+      "responsabiliValore_one": "{{count}} responsabile, uno per filiale su {{filiali}}",
+      "responsabiliValore_other": "{{count}} responsabili, uno per filiale su {{filiali}}",
+      "posizioniValore_one": "{{posizioni}} posizione nelle filiali servite, scoperte: {{scoperte}}",
+      "posizioniValore_other": "{{posizioni}} posizioni nelle filiali servite, scoperte: {{scoperte}}"
     }
   }
 }

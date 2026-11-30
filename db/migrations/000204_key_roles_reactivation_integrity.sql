@@ -1,3 +1,7 @@
+-- GUARDIA ALLINEAMENTO-RTL (ADR-0035): questo file racconta un passaggio storico di RTL che l'allineamento alla corsa (db/scripts/rtl-allinea) ha superato.
+-- Dove il giornale dell'allineamento esiste il corpo si salta; altrove si applica come sempre.
+SELECT (to_regclass('staging.rtl_allinea_org_undo') IS NULL) AS esegui_storica \gset
+\if :esegui_storica
 -- ============================================================================
 -- 000204_key_roles_reactivation_integrity.sql — completamento coerente del
 -- mandato #70 (S1025, "copri i ruoli chiave vacanti").
@@ -71,3 +75,4 @@ BEGIN
 
   RAISE NOTICE '000204: CRO (alice) e Securities Dealer (alberto) riattivati coerentemente (utente + catena).';
 END $$;
+\endif

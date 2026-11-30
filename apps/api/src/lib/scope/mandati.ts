@@ -138,6 +138,46 @@ export function haMandatoUtenze(actor: ActorContext): boolean {
   return actor.roles.some((r) => USER_ACCOUNT_MANDATE_ROLES.has(r));
 }
 
+/**
+ * Il grado di chi porta certi ruoli, per l'amministrazione delle utenze (segnalazione di sicurezza
+ * sulla #604, 2026-11-29): 3 il piano di piattaforma, 2 un mandato forte (MANDATE_ROLES: TENANT_ADMIN,
+ * HRMS_MANAGER, PEOPLE_MANAGER, DPO, SECURITY_ADMIN, custode delle segnalazioni), 1 ogni altro ruolo.
+ * La regola sta sui ruoli, mai sulle persone.
+ */
+export function gradoDeiRuoli(roles: readonly RoleCode[]): number {
+  if (roles.some((r) => ruoloDelPianoDiPiattaforma(r))) return 3;
+  if (roles.some((r) => MANDATE_ROLES.has(r))) return 2;
+  return 1;
+}
+
+/**
+ * Nessuno modifica, disattiva o cancella l'utenza di chi ha un grado pari o superiore al proprio:
+ * altrimenti chi ha il mandato sulle utenze neutralizzerebbe un mandato forte con un gesto solo,
+ * aggirando l'atto a due mani (ADR-0050 D4). Fra ruoli ordinari (grado 1) la regola non si applica:
+ * un responsabile modifica i campi ordinari dei suoi collaboratori.
+ *
+ * PLATFORM_ADMIN sta sopra ogni altro grado, ma non su un altro PLATFORM_ADMIN: l'incarico di
+ * piattaforma si toglie con l'atto deciso da un secondo titolare (revisione Fable della #641,
+ * 2026-11-29), e solo dopo l'utenza si disattiva. Lo stesso vale per la chiusura delle sessioni
+ * (`azione: "sessioni"`) con una sola eccezione: PLATFORM_ADMIN la può fare anche su un altro
+ * PLATFORM_ADMIN, perché è la misura d'emergenza su un'utenza compromessa e non toglie nessun incarico.
+ */
+export function puoAmministrareRuoliDi(
+  ruoliAttore: readonly RoleCode[],
+  ruoliBersaglio: readonly RoleCode[],
+  azione: "utenza" | "sessioni" = "utenza",
+): boolean {
+  if (ruoliHannoMandatoPiattaforma(ruoliAttore)) {
+    return azione === "sessioni" || !ruoliHannoMandatoPiattaforma(ruoliBersaglio);
+  }
+  const bersaglio = gradoDeiRuoli(ruoliBersaglio);
+  return bersaglio === 1 || bersaglio < gradoDeiRuoli(ruoliAttore);
+}
+
+export function puoAmministrareUtenzaDi(actor: ActorContext, ruoliBersaglio: readonly RoleCode[]): boolean {
+  return puoAmministrareRuoliDi(actor.roles, ruoliBersaglio, "utenza");
+}
+
 /** Chi gestisce i modelli (F14, Enzo 2026-11-26): apre ogni fascicolo di configurazione, in elenco e
  *  in scheda, senza il perimetro dei clienti assegnati. */
 export const MODEL_MANAGEMENT_ROLES: ReadonlySet<RoleCode> = new Set<RoleCode>(["BLUEPRINT_MANAGER"]);

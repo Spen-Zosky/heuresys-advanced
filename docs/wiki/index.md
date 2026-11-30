@@ -19,7 +19,7 @@ Il wiki segue il modello llm-wiki: fonti grezze (codice, ADR, registri), pagine 
 | [processi-organizzazione](domini/processi-organizzazione.md) | processi-organizzazione | Posizioni, unità, processi e attività: la partecipazione si lega alla posizione | 2026-11-25 |
 | [prodotto-visione](domini/prodotto-visione.md) | prodotto-visione | Heuresys come piattaforma agentica del cambiamento organizzativo | 2026-11-26 |
 | [qualita-verifica](domini/qualita-verifica.md) | qualita-verifica | Fatto vuol dire dimostrato dal vivo; cancelli in CI e controlli dei documenti | 2026-11-25 |
-| [sicurezza-accessi](domini/sicurezza-accessi.md) | sicurezza-accessi | Autenticazione separata, perimetro gerarchico e modalità funzionale, maschere e mandati | 2026-11-25 |
+| [sicurezza-accessi](domini/sicurezza-accessi.md) | sicurezza-accessi | Autenticazione separata, perimetro gerarchico e modalità funzionale, maschere e mandati | 2026-11-29 |
 | [stato-pianificazione](domini/stato-pianificazione.md) | stato-pianificazione | Dove si legge lo stato, il backlog, i debiti e i piani | 2026-11-25 |
 | [storia-archivio](domini/storia-archivio.md) | storia-archivio | Che cosa è stato ritirato e da dove si recupera; il brownfield e il legacy come storia | 2026-11-25 |
 | [tassonomie-conoscenza](domini/tassonomie-conoscenza.md) | tassonomie-conoscenza | ESCO, ISCO, NACE, ATECO, CCNL: aperte a tutte le industrie nel datastore, il tenant vede il suo perimetro | 2026-11-25 |

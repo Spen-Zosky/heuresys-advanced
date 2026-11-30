@@ -85,6 +85,11 @@ function Corpo({ g, dati }: { g: GhostUnit; dati: DatiBackstage }) {
   const aperta = g.validTo === null;
   const filiali = g.servedUnits;
   const addettiFiliali = ruolo ? addettiDelRuolo(g, dati.vive) : null;
+  // il Capo filiale non ha un'unità sua: responsabili e posizioni sono quelli delle filiali servite
+  const filialiVive = filiali.map((f) => dati.vive.get(f.unitId)).filter((v): v is UnitaViva => !!v);
+  const posizioniFiliali = filialiVive.reduce((n, v) => n + v.posizioni, 0);
+  const scoperteFiliali = filialiVive.reduce((n, v) => n + v.scoperte, 0);
+  const responsabiliFiliali = filiali.filter((f) => f.managerUserId).length;
 
   return (
     <div data-testid="scheda-ghost-corpo">
@@ -103,7 +108,8 @@ function Corpo({ g, dati }: { g: GhostUnit; dati: DatiBackstage }) {
           {g.sourceType ? <span className="ml-2 text-xs text-muted-foreground">{enumLabel("orgUnitType", g.sourceType)}</span> : null}
         </Riga>
         <Riga etichetta={t("backstage.scheda.responsabile")}>
-          {g.managerUserId && g.managerName ? <Riferimento tipo="persona" id={g.managerUserId}>{g.managerName}</Riferimento> : null}
+          {g.managerUserId && g.managerName ? <Riferimento tipo="persona" id={g.managerUserId}>{g.managerName}</Riferimento>
+            : ruolo ? t("backstage.capoFiliale.responsabiliValore", { count: responsabiliFiliali, filiali: fmt.numero(filiali.length) }) : null}
         </Riga>
         <Riga etichetta={t("backstage.scheda.sopra")}>{sopra ? <NomeGhost g={sopra} /> : g.level === 0 ? t("backstage.scheda.eIlVertice") : null}</Riga>
         <Riga etichetta={t("backstage.scheda.persone")}>
@@ -111,7 +117,8 @@ function Corpo({ g, dati }: { g: GhostUnit; dati: DatiBackstage }) {
             : ruolo && addettiFiliali !== null ? t("backstage.capoFiliale.personeValore", { count: filiali.length, filiali: fmt.numero(filiali.length), totali: fmt.numero(addettiFiliali) }) : null}
         </Riga>
         <Riga etichetta={t("backstage.scheda.posizioni")}>
-          {viva ? t("backstage.scheda.posizioniValore", { count: viva.posizioni, posizioni: fmt.numero(viva.posizioni), scoperte: fmt.numero(viva.scoperte) }) : null}
+          {viva ? t("backstage.scheda.posizioniValore", { count: viva.posizioni, posizioni: fmt.numero(viva.posizioni), scoperte: fmt.numero(viva.scoperte) })
+            : ruolo && filialiVive.length ? t("backstage.capoFiliale.posizioniValore", { count: posizioniFiliali, posizioni: fmt.numero(posizioniFiliali), scoperte: fmt.numero(scoperteFiliali) }) : null}
         </Riga>
         <Riga etichetta={t("backstage.scheda.inVigoreDal")}>{fmt.data(g.validFrom)}</Riga>
         <Riga etichetta={t("backstage.scheda.motivoApertura")}>{t(`backstage.aperture.${g.openedReason}`)}</Riga>

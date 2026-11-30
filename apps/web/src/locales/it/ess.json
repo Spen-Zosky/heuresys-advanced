@@ -1,6 +1,6 @@
 {
   "surveys": {
-    "title": "Sondaggi",
+    "title": "I miei sondaggi",
     "description": "I sondaggi assegnati a te.",
     "count": "{{count}} sondaggi",
     "count_one": "{{count}} sondaggio",
@@ -157,7 +157,7 @@
   },
   "careerTarget": {
     "back": "← La mia carriera",
-    "title": "Dichiara obiettivo di carriera",
+    "title": "Obiettivo di carriera",
     "description": "Seleziona la posizione che desideri raggiungere; la richiesta sarà revisionata dal tuo manager.",
     "cardTitle": "Nuova posizione target",
     "filterLabel": "Cerca posizione",
@@ -232,7 +232,7 @@
     "caption": "Elenco documenti"
   },
   "gaps": {
-    "title": "I miei divari",
+    "title": "I miei divari di competenze",
     "description": "Divari di sviluppo aperti sulle tue skill.",
     "count": "{{count}} aperti",
     "count_one": "{{count}} aperto",
@@ -628,7 +628,7 @@
     }
   },
   "security": {
-    "title": "Sicurezza account",
+    "title": "Sicurezza dell'account",
     "description": "Gestione fattori MFA per autenticazione a due fattori.",
     "count_one": "{{count}} totale",
     "count_other": "{{count}} totali",
@@ -748,7 +748,7 @@
     }
   },
   "skills": {
-    "title": "Le mie skill",
+    "title": "Le mie competenze",
     "description": "Il tuo portafoglio skill corrente e lo storico delle evidenze.",
     "count": "{{count}} skill",
     "count_one": "{{count}} skill",
@@ -772,7 +772,7 @@
   },
   "selfAssessment": {
     "back": "← Le mie skill",
-    "title": "Auto-valutazione skill",
+    "title": "Autovalutazione delle competenze",
     "description": "Dichiara il tuo livello di competenza su una skill; la valutazione sarà revisionata dal tuo manager.",
     "cardTitle": "Nuova dichiarazione",
     "filterLabel": "Cerca skill",
@@ -891,7 +891,7 @@
     "colPotential": "Potenziale"
   },
   "delegations": {
-    "title": "Deleghe",
+    "title": "Le mie deleghe",
     "description": "Le attività che affidi a una persona della tua catena, e quelle che ti sono state affidate. Ogni azione fatta per conto di altri resta firmata.",
     "error": "Impossibile caricare le deleghe.",
     "proposals": {

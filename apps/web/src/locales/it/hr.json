@@ -666,7 +666,7 @@
     }
   },
   "career": {
-    "title": "Carriere e successione",
+    "title": "Carriera e successione",
     "description": "Percorsi di carriera, bacini di successione e candidati. I candidati sono le persone indicate a mano per ciascun bacino; il calcolo automatico della prontezza è in Approfondimenti.",
     "tabs": {
       "paths": "Percorsi di carriera",
@@ -1038,7 +1038,7 @@
     "sample_one": "campione di {{count}}"
   },
   "advisor": {
-    "title": "Consigli operativi",
+    "title": "Consulente organizzativo",
     "description": "Raccomandazioni derivate dalle scorecard di capability, VRIO e salute organizzativa. Ogni consiglio nasce da un dato reale e ne porta la fonte: niente è generato da un modello linguistico.",
     "count": "{{count}} raccomandazioni",
     "count_one": "{{count}} raccomandazione",

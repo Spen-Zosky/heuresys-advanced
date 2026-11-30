@@ -31,6 +31,10 @@ const CHIAVE_SCORRIMENTO = "hrx-menu-scorrimento";
    (errore #418). */
 const memoriaRami = () => istantanea(CHIAVE_RAMI);
 
+/* Colore dell'icona per livello (Enzo, 2026-11-28): primo livello secondario (sull'intestazione del gruppo),
+   secondo primario, dal terzo monocromatico. `livello` qui parte da 0 sotto il gruppo (= secondo livello). */
+const coloreIcona = (livello: number) => (livello === 0 ? "text-primary" : "text-muted-foreground");
+
 function Voce({ v, attiva, icona, livello }: { v: VoceMenu; attiva: boolean; icona: ReactNode; livello: number }) {
   return (
     <li>
@@ -48,7 +52,7 @@ function Voce({ v, attiva, icona, livello }: { v: VoceMenu; attiva: boolean; ico
         }`}
         style={{ paddingLeft: `${0.5 + livello * 0.75}rem`, ...(attiva ? { boxShadow: "inset 2px 0 0 var(--primary)" } : {}) }}
       >
-        <span className="shrink-0">{icona}</span>
+        <span className={`shrink-0 ${coloreIcona(livello)}`}>{icona}</span>
         {/* Forense 15/11 (Enzo): nessuna voce si tronca: «Consolidamento con il pro…» non si
             riconosceva. L'etichetta va a capo; il suggerimento resta per la barra a sole icone. */}
         <span className="nav-label min-w-0 whitespace-normal break-words leading-snug">{v.testId ? <span data-testid={v.testId}>{v.label}</span> : v.label}</span>
@@ -58,8 +62,8 @@ function Voce({ v, attiva, icona, livello }: { v: VoceMenu; attiva: boolean; ico
 }
 
 function RamoMenu({
-  ramo, idPadre, attiva, icone, livello,
-}: { ramo: Ramo; idPadre: string; attiva: string | null; icone: (v: VoceMenu) => ReactNode; livello: number }) {
+  ramo, idPadre, attiva, icone, iconaRamo, livello,
+}: { ramo: Ramo; idPadre: string; attiva: string | null; icone: (v: VoceMenu) => ReactNode; iconaRamo?: (chiave: string) => ReactNode; livello: number }) {
   const { t } = useTranslation();
   const id = `${idPadre}/${ramo.chiave}`;
   const memoria = useSyncExternalStore(iscrivi, memoriaRami, () => "{}");
@@ -83,30 +87,31 @@ function RamoMenu({
         style={{ paddingLeft: `${0.5 + livello * 0.75}rem` }}
       >
         <ChevronRight className={`h-3 w-3 shrink-0 transition-transform ${visibile ? "rotate-90" : ""}`} aria-hidden />
+        {iconaRamo?.(ramo.chiave) ? <span className={`shrink-0 ${coloreIcona(livello)}`} aria-hidden>{iconaRamo(ramo.chiave)}</span> : null}
         <span className="nav-label min-w-0 whitespace-normal break-words leading-snug">{titolo}</span>
       </button>
-      {visibile ? <ContenutoRamo ramo={ramo} idPadre={id} attiva={attiva} icone={icone} livello={livello + 1} /> : null}
+      {visibile ? <ContenutoRamo ramo={ramo} idPadre={id} attiva={attiva} icone={icone} iconaRamo={iconaRamo} livello={livello + 1} /> : null}
     </li>
   );
 }
 
 function ContenutoRamo({
-  ramo, idPadre, attiva, icone, livello,
-}: { ramo: Ramo; idPadre: string; attiva: string | null; icone: (v: VoceMenu) => ReactNode; livello: number }) {
+  ramo, idPadre, attiva, icone, iconaRamo, livello,
+}: { ramo: Ramo; idPadre: string; attiva: string | null; icone: (v: VoceMenu) => ReactNode; iconaRamo?: (chiave: string) => ReactNode; livello: number }) {
   return (
     <ul className="space-y-0.5">
       {ramo.voci.map((v) => (
         <Voce key={v.id} v={v} attiva={v.href === attiva} icona={icone(v)} livello={livello} />
       ))}
       {ramo.rami.map((r) => (
-        <RamoMenu key={r.chiave} ramo={r} idPadre={idPadre} attiva={attiva} icone={icone} livello={livello} />
+        <RamoMenu key={r.chiave} ramo={r} idPadre={idPadre} attiva={attiva} icone={icone} iconaRamo={iconaRamo} livello={livello} />
       ))}
     </ul>
   );
 }
 
 /** Il corpo di un gruppo della barra laterale, da passare a `NavGroup.customContent`. */
-export function CorpoGruppo(props: { id: string; albero: Ramo; attiva: string | null; icone: (v: VoceMenu) => ReactNode }) {
+export function CorpoGruppo(props: { id: string; albero: Ramo; attiva: string | null; icone: (v: VoceMenu) => ReactNode; iconaRamo?: (chiave: string) => ReactNode }) {
   const { id, albero, attiva } = props;
   useEffect(() => {
     const catena = catenaVersoPagina(albero, id, attiva);

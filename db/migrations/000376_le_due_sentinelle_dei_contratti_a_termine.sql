@@ -105,42 +105,46 @@ BEGIN
   IF v_contratto IS NULL THEN
     RAISE NOTICE '000376: nessun contratto con anzianita'' oltre i 12 mesi — prove NON eseguite';
   ELSE
-    -- prova ①: il tipo sbagliato per l'anzianita' che la persona ha
-    UPDATE sys.sys_user_contracts
-       SET user_contract_type = 'fixed_term',
-           user_contract_end_date = v_assunto + interval '10 months'
-     WHERE user_contract_id = v_contratto;
-    SELECT count(*) INTO v_n FROM sys.v_contratto_a_termine_fuori_ammissibilita
-     WHERE user_contract_id = v_contratto;
-    IF v_n <> 1 THEN
-      RAISE EXCEPTION '000376: la sentinella dell''ammissibilita'' NON vede il caso iniettato — non e'' una prova';
-    END IF;
+    BEGIN
+      -- prova ①: il tipo sbagliato per l'anzianita' che la persona ha
+      UPDATE sys.sys_user_contracts
+         SET user_contract_type = 'fixed_term',
+             user_contract_end_date = v_assunto + interval '10 months'
+       WHERE user_contract_id = v_contratto;
+      SELECT count(*) INTO v_n FROM sys.v_contratto_a_termine_fuori_ammissibilita
+       WHERE user_contract_id = v_contratto;
+      IF v_n <> 1 THEN
+        RAISE EXCEPTION '000376: la sentinella dell''ammissibilita'' NON vede il caso iniettato — non e'' una prova';
+      END IF;
 
-    -- prova ②: scadenza oltre i 16 mesi dall'assunzione
-    UPDATE sys.sys_user_contracts
-       SET user_contract_end_date = v_assunto + interval '20 months'
-     WHERE user_contract_id = v_contratto;
-    SELECT count(*) INTO v_n FROM sys.v_contratto_a_termine_durata_incoerente
-     WHERE user_contract_id = v_contratto;
-    IF v_n <> 1 THEN
-      RAISE EXCEPTION '000376: la sentinella della durata NON vede la scadenza troppo lontana';
-    END IF;
+      -- prova ②: scadenza oltre i 16 mesi dall'assunzione
+      UPDATE sys.sys_user_contracts
+         SET user_contract_end_date = v_assunto + interval '20 months'
+       WHERE user_contract_id = v_contratto;
+      SELECT count(*) INTO v_n FROM sys.v_contratto_a_termine_durata_incoerente
+       WHERE user_contract_id = v_contratto;
+      IF v_n <> 1 THEN
+        RAISE EXCEPTION '000376: la sentinella della durata NON vede la scadenza troppo lontana';
+      END IF;
 
-    -- prova ②-bis: e nemmeno l'assenza di scadenza le deve sfuggire, che e'
-    -- il caso da cui tutto e' partito — 25 contratti in vigore per sempre.
-    UPDATE sys.sys_user_contracts
-       SET user_contract_end_date = NULL
-     WHERE user_contract_id = v_contratto;
-    SELECT count(*) INTO v_n FROM sys.v_contratto_a_termine_durata_incoerente
-     WHERE user_contract_id = v_contratto;
-    IF v_n <> 1 THEN
-      RAISE EXCEPTION '000376: la sentinella della durata NON vede il contratto senza scadenza';
-    END IF;
+      -- prova ②-bis: e nemmeno l'assenza di scadenza le deve sfuggire, che e'
+      -- il caso da cui tutto e' partito — 25 contratti in vigore per sempre.
+      UPDATE sys.sys_user_contracts
+         SET user_contract_end_date = NULL
+       WHERE user_contract_id = v_contratto;
+      SELECT count(*) INTO v_n FROM sys.v_contratto_a_termine_durata_incoerente
+       WHERE user_contract_id = v_contratto;
+      IF v_n <> 1 THEN
+        RAISE EXCEPTION '000376: la sentinella della durata NON vede il contratto senza scadenza';
+      END IF;
 
-    -- si disfa: il caso iniettato torna com'era (permanent, senza fine)
-    UPDATE sys.sys_user_contracts
-       SET user_contract_type = 'permanent', user_contract_end_date = NULL
-     WHERE user_contract_id = v_contratto;
+      -- si disfa con un rollback del blocco, non con una UPDATE di ripristino: riscrivere
+      -- la riga farebbe muovere updated_at del contratto a ogni rilascio (la catena
+      -- rigira questo file) e imporrebbe 'permanent' anche se il contratto era altro.
+      RAISE EXCEPTION 'rollback-selftest-000376';
+    EXCEPTION WHEN OTHERS THEN
+      IF SQLERRM <> 'rollback-selftest-000376' THEN RAISE; END IF;
+    END;
 
     RAISE NOTICE '000376: entrambe le sentinelle provate ROSSE su un caso vero, e disfatto';
   END IF;

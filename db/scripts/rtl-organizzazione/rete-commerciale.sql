@@ -518,6 +518,18 @@ WITH nuovi AS (
 )
 INSERT INTO staging.rtl_rete_commerciale_undo (run_id, azione, tabella, chiave)
 SELECT (SELECT run_id FROM ctx), 'INSERT', 'sys_visualization_nodes', node_id FROM nuovi;
+-- la disposizione: il nodo nuovo ha una posizione in ogni disposizione del grafo (regola C11a(ii)), accanto a quella della coordinatrice
+INSERT INTO sys.sys_visualization_node_layouts (layout_id, node_id, x, y, z, locked)
+SELECT nl.layout_id, nv.node_id, nl.x + 40, nl.y + 40, nl.z, false
+  FROM (VALUES ('POS-CMD-AREA-MI', 'POS-FIL-MI-CEN-CONS-9'), ('POS-CMD-AREA-BSBG', 'POS-DIR-RETE-GCPA-1')) AS m(vecchio, nuovo)
+  JOIN po ON po.c = m.vecchio
+  JOIN sys.sys_positions np ON np.position_code = m.nuovo AND np.position_tenant_id = (SELECT tenant FROM ctx)
+  JOIN sys.sys_visualization_nodes old ON old.node_source_entity_type = 'POSITION' AND old.node_source_entity_id = po.id
+   AND old.node_graph_id IN (SELECT graph_id FROM grafo)
+  JOIN sys.sys_visualization_nodes nv ON nv.node_graph_id = old.node_graph_id AND nv.node_source_entity_id = np.position_id
+  JOIN sys.sys_visualization_node_layouts nl ON nl.node_id = old.node_id
+ON CONFLICT (layout_id, node_id) DO NOTHING;
+-- (l'inversa toglie i nodi nuovi e le loro disposizioni cadono con loro: la chiave esterna è ON DELETE CASCADE)
 WITH nuovi AS (
   INSERT INTO sys.sys_visualization_edges (edge_graph_id, edge_source_node_id, edge_target_node_id, edge_type)
   SELECT s.node_graph_id, s.node_id, t.node_id, 'REPORTS_TO'

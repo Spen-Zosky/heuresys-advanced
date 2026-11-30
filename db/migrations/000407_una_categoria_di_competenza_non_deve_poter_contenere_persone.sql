@@ -137,43 +137,51 @@ BEGIN
     SELECT skill_category_id, skill_category_description INTO c_id, descr_pre
       FROM sys.sys_skill_categories ORDER BY skill_category_id LIMIT 1;
 
-    -- ② prima il testo libero
-    UPDATE sys.sys_skill_categories
-       SET skill_category_description =
-             coalesce(skill_category_description, '') || ' __PROVA_000407__ mario.rossi@example.org'
-     WHERE skill_category_id = c_id;
-    SELECT count(*) INTO n_persone
-      FROM sys.v_categoria_di_competenza_con_dato_di_persona WHERE porta = 'descrizione';
-    IF n_persone = 0 THEN
-      RAISE EXCEPTION
-        '000407: la sentinella NON vede un indirizzo di posta iniettato in '
-        '`skill_category_description` — e'' cieca sul testo libero, e una guardia cieca '
-        'e'' peggio di nessuna guardia';
-    END IF;
-    -- il ripristino rimette il valore SALVATO, non uno ricostruito: '' e NULL sono due
-    -- valori diversi e un `nullif` li confonderebbe — l'impronta al passo 4 lo vedrebbe.
-    UPDATE sys.sys_skill_categories
-       SET skill_category_description = descr_pre
-     WHERE skill_category_id = c_id;
+    BEGIN
+      -- ② prima il testo libero
+      UPDATE sys.sys_skill_categories
+         SET skill_category_description =
+               coalesce(skill_category_description, '') || ' __PROVA_000407__ mario.rossi@example.org'
+       WHERE skill_category_id = c_id;
+      SELECT count(*) INTO n_persone
+        FROM sys.v_categoria_di_competenza_con_dato_di_persona WHERE porta = 'descrizione';
+      IF n_persone = 0 THEN
+        RAISE EXCEPTION
+          '000407: la sentinella NON vede un indirizzo di posta iniettato in '
+          '`skill_category_description` — e'' cieca sul testo libero, e una guardia cieca '
+          'e'' peggio di nessuna guardia';
+      END IF;
+      -- il ripristino rimette il valore SALVATO, non uno ricostruito: '' e NULL sono due
+      -- valori diversi e un `nullif` li confonderebbe — l'impronta al passo 4 lo vedrebbe.
+      UPDATE sys.sys_skill_categories
+         SET skill_category_description = descr_pre
+       WHERE skill_category_id = c_id;
 
-    -- ① poi il JSONB — per AGGIUNTA di una chiave, cosi' le sette chiavi ereditate restano
-    --    dove sono e il ripristino le lascia intatte (l'impronta lo verifica).
-    UPDATE sys.sys_skill_categories
-       SET skill_category_metadata =
-             coalesce(skill_category_metadata, '{}'::jsonb)
-             || '{"__prova_000407_referente": "mario.rossi@example.org"}'::jsonb
-     WHERE skill_category_id = c_id;
-    SELECT count(*) INTO n_persone
-      FROM sys.v_categoria_di_competenza_con_dato_di_persona WHERE porta = 'metadata';
-    IF n_persone = 0 THEN
-      RAISE EXCEPTION
-        '000407: la sentinella NON vede un referente iniettato in '
-        '`skill_category_metadata` — e'' cieca sul JSONB, e una guardia cieca e'' peggio '
-        'di nessuna guardia';
-    END IF;
-    UPDATE sys.sys_skill_categories
-       SET skill_category_metadata = skill_category_metadata - '__prova_000407_referente'
-     WHERE skill_category_metadata ? '__prova_000407_referente';
+      -- ① poi il JSONB — per AGGIUNTA di una chiave, cosi' le sette chiavi ereditate restano
+      --    dove sono e il ripristino le lascia intatte (l'impronta lo verifica).
+      UPDATE sys.sys_skill_categories
+         SET skill_category_metadata =
+               coalesce(skill_category_metadata, '{}'::jsonb)
+               || '{"__prova_000407_referente": "mario.rossi@example.org"}'::jsonb
+       WHERE skill_category_id = c_id;
+      SELECT count(*) INTO n_persone
+        FROM sys.v_categoria_di_competenza_con_dato_di_persona WHERE porta = 'metadata';
+      IF n_persone = 0 THEN
+        RAISE EXCEPTION
+          '000407: la sentinella NON vede un referente iniettato in '
+          '`skill_category_metadata` — e'' cieca sul JSONB, e una guardia cieca e'' peggio '
+          'di nessuna guardia';
+      END IF;
+      UPDATE sys.sys_skill_categories
+         SET skill_category_metadata = skill_category_metadata - '__prova_000407_referente'
+       WHERE skill_category_metadata ? '__prova_000407_referente';
+
+      -- le iniezioni si disfano con il rollback del blocco, non con UPDATE di ripristino:
+      -- riscrivere la riga vera muoveva updated_at a ogni rilascio (la catena si riapplica).
+      RAISE EXCEPTION 'rollback-selftest-000407';
+    EXCEPTION WHEN OTHERS THEN
+      IF SQLERRM <> 'rollback-selftest-000407' THEN RAISE; END IF;
+    END;
 
     -- 3. …e dopo le due prove la sentinella e' tornata a zero: le iniezioni sono disfatte.
     SELECT count(*) INTO n_persone FROM sys.v_categoria_di_competenza_con_dato_di_persona;

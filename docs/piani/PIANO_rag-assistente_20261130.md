@@ -1,0 +1,43 @@
+# Piano: la biblioteca dell'assistente, RAG vettoriale con i permessi di chi chiede (2026-11-30)
+
+Stato: **sostanza approvata da Enzo il 2026-11-30 alle 19:14 ora di Roma** (scheda «Approvi la proposta RAG con le quattro raccomandazioni?», risposta «Sì, anche testi sulle persone»), nel thread «Progettare il RAG vettoriale dell'assistente». Le decisioni sono in [ADR-0065](../architecture/adr/0065_la_biblioteca_dell_assistente_rag.md), ACCETTATO da Enzo il 2026-11-30 alle 19:24 ora di Roma («confermo, puoi partire»). R0 è fatta; l'attuazione riparte da R1 in un thread suo.
+
+Metro ADR-0063: asse 2, 5, 10, 11; criterio 1, 7.
+
+## 1. Che cosa non si chiude con questo piano
+
+- Questa sessione scrive solo la voce R-Z (questo piano e l'ADR). Ogni altra voce parte in un thread suo, con la sua PR, le sue prove e la sua dimostrazione dal vivo su RTL con una persona reale del tenant (ADR-0026).
+- La voce R0 richiede la VM (misure in sola lettura sulla produzione).
+- L'apertura a un cliente vero (dati che passano da Voyage, interruttore del web) resta una scelta di Enzo fuori da questo piano.
+
+## 2. Voci
+
+| id | cosa | chi | fatta quando | stato |
+|---|---|---|---|---|
+| R-Z | Piano e ADR-0065 nel repo | Claude | PR unita | FATTO con la PR #695 |
+| R0 | Misure sulla VM: versione pgvector, chiave Voyage presente (senza leggerne il valore), spazio disco, conteggio dei documenti vivi, dei contenuti e degli allegati per tenant, dei testi sulle persone per tabella; listino Voyage | Claude, thread con sessione VM | comandi e output con orario | FATTO il 2026-11-30, 18:16-18:21 UTC, sola lettura (rapporto del thread «Misurare la VM per il RAG dell'assistente»; esito: nessun blocco tecnico per R1, il limite è il contenuto) |
+| R1 | Migrazione: tabelle dei pezzi e delle fonti in `sys.*`, indice vettoriale HNSW e indice testuale, registro dei pezzi da rifare, permesso «assistente: ricerca web», pubblico per documento | Claude | ci-rehearsal sul gemello verde; migrazione in produzione con backup verificato; tabelle vuote e indici presenti | GATED su R0 |
+| R2 | Scaffale 1 (piattaforma) caricato; strumento dell'assistente «cerca nella conoscenza» con fonti; ADR e documenti tecnici solo a PLATFORM_ADMIN e HRMS_MANAGER | Claude | login su RTL: «come si avvia un ciclo di valutazione?» cita il wiki o l'ADR giusti; una persona senza mandato non vede gli ADR | GATED su R1 |
+| R3 | Concetti con vettore e ricerca ibrida (concetti, parole, significato, fusione per rango) | Claude | batteria di 50 domande scritte da Claude: concetto giusto nei primi tre almeno 9 volte su 10, prima e dopo | GATED su R2 |
+| R3b | Domande non coperte: registro senza dati del tenant, agente settimanale che propone sinonimi, concetti o documenti nuovi nella casella del backstage, misura della copertura nel cruscotto (ADR-0065 D11) | Claude | una domanda nuova senza concetto risponde dalla biblioteca e dichiara il limite; compare nel registro senza nomi o valori di RTL; la proposta della settimana arriva nella casella; il cruscotto mostra la quota coperta | GATED su R3 |
+| R4 | Scaffale 2 (organizzazione del tenant) con filtro per tenant, permesso e perimetro, e rilettura dal vivo; batteria avversaria in CI | Claude | due persone di RTL con ruoli diversi vedono pezzi diversi; zero fughe verso Heuresys System e verso catene sorelle | GATED su R3 |
+| R4b | Documenti aziendali: estrazione locale del testo dei file, pubblico per documento, caricamento anche dall'assistente con conferma, versioni | Claude | regolamento PDF riservato a HRMS_MANAGER: lui riceve risposte con pagina e paragrafo, una persona di un'altra unità non lo trova; una bozza resta bozza senza conferma | GATED su R4. R0 ha misurato che RTL non ha allegati e ha pochi documenti brevi: il materiale di prova si crea dentro questo passo |
+| R4c | Scaffale 3 (testi sulle persone) con le regole di I16-I22 sulla persona a cui il testo si riferisce; batteria avversaria rafforzata (ogni ruolo, ogni classe sensibile, secondo fattore) | Claude | un responsabile trova le note della sua catena e non quelle della catena sorella; un USER solo le proprie; retribuzione e valutazioni chiedono il secondo fattore come nelle pagine | GATED su R4b |
+| R5 | Aggiornamento automatico (al rilascio, timer ogni 15 minuti, controllo domenicale) e controllo di freschezza nel cruscotto | Claude | un contenuto di RTL modificato si trova nella forma nuova entro 15 minuti | GATED su R4c |
+| R5b | Instradamento dati, biblioteca, web; strumento web con filtro in uscita in codice, permesso per ruolo, interruttore per tenant, diario | Claude | tre domande prendono ciascuna la strada giusta e lo mostrano; una domanda con il nome di una persona di RTL è bloccata prima di uscire; un ruolo senza permesso non vede lo strumento | GATED su R5 |
+| R6 | Misura finale e rilascio | Claude | batteria completa in produzione, consumi prima e dopo, rapporto breve in questo piano | GATED su R5b |
+
+## 3. Simulazione delle voci prima dell'esecuzione
+
+Si scrive qui, voce per voce, quando il thread che la prende la apre: che cosa deve già essere vero, quale strumento produce l'effetto (letta la sua configurazione reale), chi porta il risultato in produzione, se serve Enzo, e quale guardia ferma una voce distruttiva.
+
+## 4. Oltre R6: la visione d'arrivo (ADR-0065 D13)
+
+Non fa parte di questo ciclo: ogni blocco diventa un programma suo, aperto con Enzo dopo R6. V1 grafo della conoscenza unico di advanced e datastore; V2 memoria per persona e memoria organizzativa; V3 agenti proattivi dei Capi ghost sulla biblioteca; V4 valutazione continua notturna che ferma i rilasci in peggioramento; V5 documenti ricchi (scansioni, tabelle, immagini).
+
+## 5. Registro fuori ciclo
+
+Dalle misure di R0, da proporre a Enzo una volta a fine ciclo:
+- Non esistono guide d'uso per le persone del tenant oltre la guida del backstage: lo scaffale 1 ne avrebbe bisogno.
+- `sys_user_documents` dichiara file PDF che sul disco non ci sono (riferimenti senza file).
+- L'estensione `unaccent` non è installata: servirebbe alla ricerca a parole con gli accenti italiani.

@@ -185,21 +185,29 @@ BEGIN
                       'la prova non e'' eseguibile e la sentinella non si installa alla cieca';
     END IF;
 
-    UPDATE sys.sys_okrs
-       SET okr_description = coalesce(okr_description, '') || ' __PROVA_I21__ organic product line'
-     WHERE okr_id = v_id;
+    BEGIN
+      UPDATE sys.sys_okrs
+         SET okr_description = coalesce(okr_description, '') || ' __PROVA_I21__ organic product line'
+       WHERE okr_id = v_id;
 
-    SELECT count(*) INTO n_iniez FROM sys.v_contenuto_fuori_settore;
-    IF n_iniez <> n_prima + 1 THEN
-      RAISE EXCEPTION 'SENTINELLA I21: iniettato un termine dichiarato in un OKR e la vista '
-                      'vede % righe invece di % — e'' CIECA, e una guardia cieca e'' peggio '
-                      'di nessuna guardia', n_iniez, n_prima + 1;
-    END IF;
+      SELECT count(*) INTO n_iniez FROM sys.v_contenuto_fuori_settore;
+      IF n_iniez <> n_prima + 1 THEN
+        RAISE EXCEPTION 'SENTINELLA I21: iniettato un termine dichiarato in un OKR e la vista '
+                        'vede % righe invece di % — e'' CIECA, e una guardia cieca e'' peggio '
+                        'di nessuna guardia', n_iniez, n_prima + 1;
+      END IF;
 
-    UPDATE sys.sys_okrs
-       SET okr_description = nullif(replace(okr_description,
-                                            ' __PROVA_I21__ organic product line', ''), '')
-     WHERE okr_id = v_id;
+      UPDATE sys.sys_okrs
+         SET okr_description = nullif(replace(okr_description,
+                                              ' __PROVA_I21__ organic product line', ''), '')
+       WHERE okr_id = v_id;
+
+      -- le iniezioni si disfano con il rollback del blocco, non con UPDATE di ripristino:
+      -- riscrivere la riga vera muoveva updated_at a ogni rilascio (la catena si riapplica).
+      RAISE EXCEPTION 'rollback-selftest-000388';
+    EXCEPTION WHEN OTHERS THEN
+      IF SQLERRM <> 'rollback-selftest-000388' THEN RAISE; END IF;
+    END;
 
     -- 3. …e l'iniezione e' disfatta: si torna esattamente al numero di partenza.
     SELECT count(*) INTO n_dopo FROM sys.v_contenuto_fuori_settore;

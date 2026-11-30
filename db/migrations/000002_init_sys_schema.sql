@@ -26,6 +26,12 @@ RETURNS trigger
 LANGUAGE plpgsql
 AS $func$
 BEGIN
+  -- 000541: un UPDATE senza cambiamento reale non muove updated_at (la catena si
+  -- riapplica a ogni rilascio e non deve ritoccare righe già allineate).
+  IF TG_OP = 'UPDATE'
+     AND (to_jsonb(NEW) - 'updated_at') IS NOT DISTINCT FROM (to_jsonb(OLD) - 'updated_at') THEN
+    RETURN OLD;
+  END IF;
   NEW.updated_at := now();
   RETURN NEW;
 END;

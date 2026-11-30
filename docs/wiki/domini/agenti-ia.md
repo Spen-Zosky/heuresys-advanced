@@ -29,6 +29,7 @@ concetti: [agente, assistente, applet]
 | [0056](../../architecture/adr/0056_i_principi_agentici_dottrina_comune_degli_agenti.md) | I principi agentici sono la dottrina comune degli agenti di advanced e del datastore | ACCETTATO il 2026-11-06 da Enzo Spenuso, alle 04:00 UTC |
 | [0060](../../architecture/adr/0060_le_applet_dell_assistente.md) | Le applet dell'assistente: il lavoro che l'assistente costruisce e svolge, entro i permessi di chi lo chiede | ACCETTATO il 2026-11-18 da Enzo Spenuso, alle 15:50 UTC |
 | [0063](../../architecture/adr/0063_heuresys_ai_driven_l_organizzazione_ghost.md) | Heuresys è AI-driven: un'organizzazione ghost di agenti lavora con le persone del tenant | ACCETTATO il 2026-11-26 da Enzo Spenuso |
+| [0065](../../architecture/adr/0065_la_biblioteca_dell_assistente_rag.md) | La biblioteca dell'assistente: ricerca per significato con i permessi di chi chiede | ACCETTATO il 2026-11-30 da Enzo Spenuso, alle 18:24 UTC |
 <!-- /generato -->
 
 ## Come si fa

@@ -500,6 +500,38 @@ SELECT (SELECT run_id FROM ctx), 'UPDATE', 'sys_visualization_edges', e.edge_id,
   FROM sys.sys_visualization_edges e JOIN sys.sys_visualization_nodes s ON s.node_id = e.edge_source_node_id
  WHERE e.edge_graph_id IN (SELECT graph_id FROM grafo) AND e.edge_type = 'REPORTS_TO'
    AND s.node_source_entity_id IN (SELECT id FROM posizioni_toccate);
+-- 8a. I due posti vacanti hanno un nodo nel grafo (copia di quello della coordinatrice di prima: tipo, gruppo e metadati)
+-- e un arco REPORTS_TO verso il nodo di chi riportava alla coordinatrice; senza nodo gli archi dei loro subordinati
+-- resterebbero puntati alla coordinatrice. Il giornale registra le righe nuove; l'inversa le toglie dopo aver rimesso gli archi.
+WITH nuovi AS (
+  INSERT INTO sys.sys_visualization_nodes (node_graph_id, node_source_entity_type, node_source_entity_id, node_label,
+                                           node_type, node_group_key, node_metadata)
+  SELECT n.node_graph_id, 'POSITION', nv.position_id, nv.position_title, n.node_type, n.node_group_key, n.node_metadata
+    FROM (VALUES ('POS-CMD-AREA-MI', 'POS-FIL-MI-CEN-CONS-9'), ('POS-CMD-AREA-BSBG', 'POS-DIR-RETE-GCPA-1')) AS m(vecchio, nuovo)
+    JOIN po ON po.c = m.vecchio
+    JOIN sys.sys_positions nv ON nv.position_code = m.nuovo AND nv.position_tenant_id = (SELECT tenant FROM ctx)
+    JOIN sys.sys_visualization_nodes n ON n.node_source_entity_type = 'POSITION' AND n.node_source_entity_id = po.id
+     AND n.node_graph_id IN (SELECT graph_id FROM grafo)
+   WHERE NOT EXISTS (SELECT 1 FROM sys.sys_visualization_nodes x
+                      WHERE x.node_graph_id = n.node_graph_id AND x.node_source_entity_id = nv.position_id)
+  RETURNING node_id
+)
+INSERT INTO staging.rtl_rete_commerciale_undo (run_id, azione, tabella, chiave)
+SELECT (SELECT run_id FROM ctx), 'INSERT', 'sys_visualization_nodes', node_id FROM nuovi;
+WITH nuovi AS (
+  INSERT INTO sys.sys_visualization_edges (edge_graph_id, edge_source_node_id, edge_target_node_id, edge_type)
+  SELECT s.node_graph_id, s.node_id, t.node_id, 'REPORTS_TO'
+    FROM sys.sys_positions nv
+    JOIN sys.sys_visualization_nodes s ON s.node_source_entity_type = 'POSITION' AND s.node_source_entity_id = nv.position_id
+     AND s.node_graph_id IN (SELECT graph_id FROM grafo)
+    JOIN sys.sys_visualization_nodes t ON t.node_graph_id = s.node_graph_id AND t.node_source_entity_id = nv.position_reports_to_position_id
+   WHERE nv.position_code IN ('POS-FIL-MI-CEN-CONS-9', 'POS-DIR-RETE-GCPA-1') AND nv.position_tenant_id = (SELECT tenant FROM ctx)
+     AND NOT EXISTS (SELECT 1 FROM sys.sys_visualization_edges e WHERE e.edge_source_node_id = s.node_id AND e.edge_type = 'REPORTS_TO')
+  RETURNING edge_id
+)
+INSERT INTO staging.rtl_rete_commerciale_undo (run_id, azione, tabella, chiave)
+SELECT (SELECT run_id FROM ctx), 'INSERT', 'sys_visualization_edges', edge_id FROM nuovi;
+
 UPDATE sys.sys_visualization_nodes n
    SET node_label = p.position_title,
        node_group_key = CASE WHEN po.c IN ('POS-CMD-AREA-MI', 'POS-CMD-AREA-BSBG') THEN 'DIR-COORD' ELSE n.node_group_key END
@@ -587,6 +619,18 @@ BEGIN
   SELECT count(*) INTO n FROM sys.sys_positions
    WHERE position_reports_to_position_id IN (SELECT id FROM po WHERE c IN ('POS-CMD-AREA-MI', 'POS-CMD-AREA-BSBG'));
   IF n <> 0 THEN RAISE EXCEPTION 'post-condizione: % posizioni riportano ancora a una coordinatrice territoriale', n; END IF;
+
+  -- Il grafo concorda con le posizioni: ogni arco REPORTS_TO di una posizione toccata o vacante punta al nodo del suo riporto di oggi.
+  SELECT count(*) INTO n
+    FROM sys.sys_visualization_edges e
+    JOIN sys.sys_visualization_nodes s ON s.node_id = e.edge_source_node_id
+    JOIN sys.sys_visualization_nodes t ON t.node_id = e.edge_target_node_id
+    JOIN sys.sys_positions p ON p.position_id = s.node_source_entity_id
+   WHERE e.edge_graph_id IN (SELECT graph_id FROM grafo) AND e.edge_type = 'REPORTS_TO'
+     AND (p.position_id IN (SELECT position_id FROM sys.sys_positions WHERE position_code IN ('POS-FIL-MI-CEN-CONS-9', 'POS-DIR-RETE-GCPA-1'))
+          OR p.position_id IN (SELECT id FROM posizioni_toccate))
+     AND t.node_source_entity_id IS DISTINCT FROM p.position_reports_to_position_id;
+  IF n <> 0 THEN RAISE EXCEPTION 'post-condizione: % archi del grafo non concordano con il riporto delle posizioni', n; END IF;
 
   -- La forma nuova dell'albero.
   SELECT count(*) INTO n FROM sys.sys_organization_units

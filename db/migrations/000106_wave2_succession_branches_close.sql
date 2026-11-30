@@ -67,7 +67,10 @@ FROM (VALUES
    'public.succession_candidates (206; 25 imported via plan-cascade)',
    '[WAVE2 CLOSE S982] IMPORTED (seed 49, PM decision D2/D3): 25 candidates (24 RTL on the 8 pooled plans + 1 HS DEACTIVATED-user candidate on the COO pool). FALSE-FRIEND CORRECTED (supersedes the S972 note "no pool_id column"): succession_candidates.critical_role_id REFERENCES succession_plans(id) — measured 120/120 + explicit DDL FK — so the plan->candidate cascade EXISTS. Readiness mapped (ready_now/1y/2y 1:1; ready_3*/development_needed->NOT_READY, raw in metadata). TERMINAL residue (PM D3): 86 anchor-less candidates + 12 candidates on unpooled plans + 1 HS candidate unresolved in advanced; legacy career cluster (~2,300 rows, job FKs 100% NULL, no advanced target) = OUT-OF-SCOPE Wave-2 declared.')
 ) AS d(tbl, src, note)
-WHERE r.reconciliation_registry_table_name = d.tbl;
+WHERE r.reconciliation_registry_table_name = d.tbl
+  AND (r.reconciliation_registry_declared_status IS DISTINCT FROM 'IMPORT'
+       OR r.reconciliation_registry_legacy_source IS DISTINCT FROM d.src
+       OR r.reconciliation_registry_rationale NOT LIKE '%[WAVE2 CLOSE S982]%');
 
 -- ---------------------------------------------------------------------------
 -- 2) sys_successor_readiness — rationale-only refresh (status stays NO_SOURCE).
@@ -79,7 +82,8 @@ UPDATE sys.sys_reconciliation_registry r SET
          ELSE '[WAVE2 S982] cascade-parent branch DECAYED (sys_successor_candidates now populated by seed 49); the NO_SOURCE verdict STANDS on the no-numeric-score branch (legacy readiness_level is categorical, already mapped into sys_successor_candidates.readiness_level + metadata). | '
               || r.reconciliation_registry_rationale END,
   reconciliation_registry_decided_at = now()
-WHERE r.reconciliation_registry_table_name = 'sys_successor_readiness';
+WHERE r.reconciliation_registry_table_name = 'sys_successor_readiness'
+  AND r.reconciliation_registry_rationale NOT LIKE '%[WAVE2 S982]%';
 
 -- ---------------------------------------------------------------------------
 -- 3) Post-condition asserts.

@@ -24,6 +24,8 @@ export interface AuthMeUser {
   lastName?: string | null;
   displayName?: string | null;
   tenantId: string | null;
+  /** Il tenant della persona anche con un mandato di piattaforma (`tenantId` vuoto); assente nel login. */
+  homeTenantId?: string | null;
   roles: string[];
 }
 

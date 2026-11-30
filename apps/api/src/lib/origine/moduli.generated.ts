@@ -345,6 +345,28 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_career_paths"
     ]
   },
+  "cockpit": {
+    "prefissi": [
+      "/v1/cockpit"
+    ],
+    "tabelle": [
+      "sys_cockpit_indicators",
+      "sys_cockpit_thresholds",
+      "sys_goals",
+      "sys_performance_reviews",
+      "sys_positions",
+      "sys_reference_translations",
+      "sys_review_cycles",
+      "sys_survey_questions",
+      "sys_survey_responses",
+      "sys_surveys",
+      "sys_tenancies",
+      "sys_user_employment",
+      "sys_user_position_assignments",
+      "sys_users",
+      "v_critical_role_coverage_live"
+    ]
+  },
   "compensation": {
     "prefissi": [
       "/v1/compensation"

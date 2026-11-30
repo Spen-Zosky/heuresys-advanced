@@ -67,11 +67,13 @@ ON CONFLICT (auth_permission_code) DO NOTHING;
 -- 2. job-requisition:read/:manage restano vivi e concessi, solo "superati" nel testo.
 UPDATE sys.sys_auth_permissions
    SET auth_permission_description = 'SUPERATO da requisition:read, candidate:read, interview:feedback (mandato K, R-10, 2026-09-19): il permesso resta concesso ai plenipotenziari per compatibilita'', nessuna rotta lo controlla piu''.'
- WHERE auth_permission_code = 'job-requisition:read';
+ WHERE auth_permission_code = 'job-requisition:read'
+   AND auth_permission_description IS DISTINCT FROM 'SUPERATO da requisition:read, candidate:read, interview:feedback (mandato K, R-10, 2026-09-19): il permesso resta concesso ai plenipotenziari per compatibilita'', nessuna rotta lo controlla piu''.';
 
 UPDATE sys.sys_auth_permissions
    SET auth_permission_description = 'SUPERATO da requisition:manage, candidate:write, interview:feedback, offer:manage (mandato K, R-10, 2026-09-19): il permesso resta concesso ai plenipotenziari per compatibilita'', nessuna rotta lo controlla piu''.'
- WHERE auth_permission_code = 'job-requisition:manage';
+ WHERE auth_permission_code = 'job-requisition:manage'
+   AND auth_permission_description IS DISTINCT FROM 'SUPERATO da requisition:manage, candidate:write, interview:feedback, offer:manage (mandato K, R-10, 2026-09-19): il permesso resta concesso ai plenipotenziari per compatibilita'', nessuna rotta lo controlla piu''.';
 
 -- 3. Estensione allowlist TENANT_ADMIN (D-57, guardia rbac-tenant-admin-allowlist).
 -- TENANT_ADMIN-ALLOWLIST-EXTEND

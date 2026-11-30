@@ -4,12 +4,17 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Badge } from "@heuresys/ui";
+import Link from "next/link";
 import {
   USER_TARGET_POSITION_HORIZON_VALUES,
+  type CandidateApplicationListResponse,
+  type CandidateListResponse,
+  type JobPostingListResponse,
   USER_TARGET_POSITION_REVIEW_STATUS_VALUES,
   type UserTargetPositionListResponse,
 } from "@heuresys/shared";
 import { PageHeader } from "@/components/intestazione-pagina";
+import { SchedePagina } from "@/components/schede-pagina";
 import { NomePersona } from "@/components/nome-persona";
 import { Riferimento } from "@/components/scheda-rapida";
 import { StatoCaricamento, StatoErrore, StatoNegato, StatoVuoto } from "@/components/stato-pagina";
@@ -17,19 +22,17 @@ import { apiFetch } from "@/lib/api/fetch";
 import { useCan } from "@/lib/api/auth";
 import { useFormat } from "@/lib/format";
 import { useRubrica } from "@/lib/leggibile";
+import { candidateName } from "@/lib/recruiting";
 import { SELECT_CLASS, TD, TH } from "../../lifecycle/_comune";
 
 /**
- * Candidati interni (voce della barra laterale approvata il 28/11, piano
- * docs/piani/PIANO_pagine-mancanti-sidebar_20261130.md, gruppo 3).
- *
- * Le persone del tenant che puntano a una posizione: gli obiettivi di carriera
+ * Le posizioni obiettivo: le persone del tenant che puntano a una posizione, gli obiettivi di carriera
  * (`/v1/user-target-positions`, `career_succession:read`), con la posizione obiettivo, la sua unità
  * e chi la occupa oggi, l'orizzonte, chi revisiona e lo stato della revisione. È la riserva da cui
  * la selezione interna parte prima di cercare fuori. La revisione si fa dove già si fa (la scheda
  * di carriera), qui si legge.
  */
-export default function InternalCandidatesPage() {
+function PosizioniObiettivo() {
   const { t } = useTranslation("hr");
   const fmt = useFormat();
   const puo = useCan("career_succession:read");
@@ -56,11 +59,8 @@ export default function InternalCandidatesPage() {
   );
 
   return (
-    <div data-testid="internal-candidates-page" className="mx-auto max-w-7xl space-y-6 px-6 pb-8">
-      <PageHeader title={t("internalCandidates.title")} description={t("internalCandidates.description")} />
-      {!puo ? (
-        <StatoNegato testId="internal-candidates-denied" />
-      ) : (
+    <div className="space-y-6">
+      {!puo ? null : (
         <>
           <div className="flex flex-wrap items-end gap-4">
             <label className="space-y-1 text-sm">
@@ -127,6 +127,117 @@ export default function InternalCandidatesPage() {
             </div>
           )}
         </>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Le candidature interne agli annunci: le candidature (`/v1/candidate-applications`,
+ * `candidate:read`) dei candidati con provenienza interna (`/v1/candidates`, source INTERNAL),
+ * con l'annuncio, il giorno e lo stadio in ultima colonna. La candidatura si apre dal nome.
+ */
+function CandidatureAgliAnnunci() {
+  const { t } = useTranslation("hr");
+  const fmt = useFormat();
+  const puoAnnunci = useCan("requisition:read");
+  const candidature = useQuery({
+    queryKey: ["candidate-applications", "elenco", 200],
+    queryFn: ({ signal }) => apiFetch<CandidateApplicationListResponse>("/v1/candidate-applications?limit=200", { signal }),
+    retry: 0,
+    staleTime: 60_000,
+  });
+  const candidati = useQuery({
+    queryKey: ["candidates", "interni"],
+    queryFn: ({ signal }) => apiFetch<CandidateListResponse>("/v1/candidates?source=INTERNAL&limit=200", { signal }),
+    retry: 0,
+    staleTime: 60_000,
+  });
+  const annunci = useQuery({
+    queryKey: ["job-postings", "elenco", 200],
+    queryFn: ({ signal }) => apiFetch<JobPostingListResponse>("/v1/job-postings?limit=200", { signal }),
+    enabled: puoAnnunci,
+    retry: 0,
+    staleTime: 60_000,
+  });
+  const righe = useMemo(() => {
+    const persone = new Map((candidati.data?.items ?? []).map((c) => [c.candidateId, c] as const));
+    const titoli = new Map((annunci.data?.items ?? []).map((p) => [p.postingId, p.title] as const));
+    return (candidature.data?.items ?? []).flatMap((a) => {
+      const c = persone.get(a.candidateId);
+      if (!c) return [];
+      return [{ a, nome: candidateName(c), chiave: `${c.lastName} ${c.firstName}`.toLocaleLowerCase("it"), annuncio: titoli.get(a.postingId) ?? null }];
+    }).sort((x, y) => x.chiave.localeCompare(y.chiave, "it"));
+  }, [candidature.data, candidati.data, annunci.data]);
+
+  if (candidature.isLoading || candidati.isLoading) return <StatoCaricamento />;
+  if (candidature.isError || candidati.isError) {
+    return (
+      <StatoErrore errore={candidature.error ?? candidati.error} titolo={t("internalCandidates.error")} testId="internal-applications-error"
+        onRiprova={() => { void candidature.refetch(); void candidati.refetch(); }} />
+    );
+  }
+  if (righe.length === 0) {
+    return <StatoVuoto testId="internal-applications-empty" titolo={t("internalCandidates.applications.emptyTitle")} motivo={t("internalCandidates.applications.emptyDesc")} />;
+  }
+  return (
+    <div className="space-y-4">
+      <p className="text-sm text-muted-foreground" data-testid="internal-applications-count">
+        {t("internalCandidates.applications.count", { count: righe.length, n: fmt.numero(righe.length) })}
+      </p>
+      <div className="overflow-x-auto rounded-card border border-border">
+        <table className="w-full text-sm" data-testid="internal-applications-table">
+          <thead className="bg-muted/40 text-left text-xs uppercase text-muted-foreground">
+            <tr>
+              <th className={TH}>{t("recruiting.fields.candidate")}</th>
+              <th className={TH}>{t("recruiting.fields.posting")}</th>
+              <th className={TH}>{t("recruiting.fields.appliedOn")}</th>
+              <th className={TH}>{t("recruiting.fields.stage")}</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-border">
+            {righe.map(({ a, nome, annuncio }) => (
+              <tr key={a.applicationId} data-testid="internal-application-row">
+                <td className={`${TD} font-medium`}>
+                  <Link href={`/recruiting/applications/${a.applicationId}`} className="hover:underline">{nome}</Link>
+                </td>
+                <td className={TD}>{annuncio ?? t("internalCandidates.applications.postingNotVisible")}</td>
+                <td className={`${TD} tabular-nums`}>{fmt.data(a.appliedOn)}</td>
+                <td className={TD}>
+                  <Badge variant={a.stage === "HIRED" ? "default" : "outline"}>{t(`recruiting.stage.${a.stage}`)}</Badge>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Candidature interne (voce della barra laterale approvata il 28/11, piano
+ * docs/piani/PIANO_pagine-mancanti-sidebar_20261130.md, gruppo 3): la selezione interna vista dai
+ * due lati. Le candidature dei dipendenti agli annunci aperti, per chi gestisce i candidati
+ * (`candidate:read`), e le posizioni obiettivo, per chi legge la carriera e successione
+ * (`career_succession:read`). Una scheda compare solo a chi ha il suo permesso: nessuna porta a 403.
+ */
+export default function InternalCandidatesPage() {
+  const { t } = useTranslation("hr");
+  const puoCandidature = useCan("candidate:read");
+  const puoObiettivi = useCan("career_succession:read");
+  return (
+    <div data-testid="internal-candidates-page" className="mx-auto max-w-7xl space-y-6 px-6 pb-8">
+      <PageHeader title={t("internalCandidates.title")} description={t("internalCandidates.description")} />
+      {!puoCandidature && !puoObiettivi ? (
+        <StatoNegato testId="internal-candidates-denied" />
+      ) : (
+        <SchedePagina
+          schede={[
+            { id: "candidature", titolo: t("internalCandidates.tabs.applications"), nascosta: !puoCandidature, contenuto: <CandidatureAgliAnnunci /> },
+            { id: "obiettivi", titolo: t("internalCandidates.tabs.targets"), nascosta: !puoObiettivi, contenuto: <PosizioniObiettivo /> },
+          ]}
+        />
       )}
     </div>
   );

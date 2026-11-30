@@ -2,7 +2,7 @@
  * apps/web/tests/e2e/pagine-mancanti-g3.spec.ts
  *
  * Piano docs/piani/PIANO_pagine-mancanti-sidebar_20261130.md, gruppo 3: le sei pagine nate per le
- * voci della barra laterale approvata (Inserimento, Cambi di ruolo, Uscite, Candidati interni,
+ * voci della barra laterale approvata (Inserimento, Cambi di ruolo, Uscite, Candidature interne,
  * Mobilità interna, Pianificazione dell'organico). Login reale. Con il mandato HR ogni pagina si
  * apre con dati veri o con il suo stato vuoto, mai con un errore, e la sua voce è nel menu; cambiare
  * il periodo rilegge i dati. Il controllo negativo: chi lavora solo nell'area personale non ha le
@@ -16,7 +16,7 @@ const PAGINE = [
   { rotta: "/lifecycle/onboarding", pagina: "lifecycle-onboarding-page", contenuto: ["lifecycle-onboarding-table", "lifecycle-onboarding-empty"], errore: "lifecycle-onboarding-error" },
   { rotta: "/lifecycle/changes", pagina: "lifecycle-changes-page", contenuto: ["lifecycle-changes-table", "lifecycle-changes-empty"], errore: "lifecycle-changes-error" },
   { rotta: "/lifecycle/offboarding", pagina: "lifecycle-offboarding-page", contenuto: ["lifecycle-offboarding-table", "lifecycle-offboarding-empty"], errore: "lifecycle-offboarding-error" },
-  { rotta: "/recruiting/internal-candidates", pagina: "internal-candidates-page", contenuto: ["internal-candidates-table", "internal-candidates-empty"], errore: "internal-candidates-error" },
+  { rotta: "/recruiting/internal-candidates", pagina: "internal-candidates-page", contenuto: ["internal-applications-table", "internal-applications-empty", "internal-candidates-table", "internal-candidates-empty"], errore: "internal-candidates-error" },
   { rotta: "/recruiting/internal-mobility", pagina: "internal-mobility-page", contenuto: ["internal-mobility-table", "internal-mobility-empty"], errore: "internal-mobility-error" },
   { rotta: "/analytics/workforce-planning", pagina: "workforce-planning-page", contenuto: ["workforce-planning-table", "workforce-planning-empty"], errore: "workforce-planning-error" },
 ] as const;

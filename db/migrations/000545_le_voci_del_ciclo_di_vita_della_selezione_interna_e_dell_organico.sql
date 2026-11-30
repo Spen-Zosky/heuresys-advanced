@@ -1,5 +1,5 @@
 -- ============================================================================
--- 000545 — Le voci di menu di Inserimento, Cambi di ruolo, Uscite, Candidati interni,
+-- 000545 — Le voci di menu di Inserimento, Cambi di ruolo, Uscite, Candidature interne,
 --          Mobilità interna e Pianificazione dell'organico.
 --
 -- Piano docs/piani/PIANO_pagine-mancanti-sidebar_20261130.md, gruppo 3: sei pagine che la barra
@@ -12,7 +12,8 @@
 --   · Uscite                      /lifecycle/offboarding          → user:list              (modules/lifecycle)
 --   · Mobilità interna            /recruiting/internal-mobility   → user:list              (modules/lifecycle)
 --   · Pianificazione dell'organico /analytics/workforce-planning  → user:list              (modules/lifecycle)
---   · Candidati interni           /recruiting/internal-candidates → career_succession:read (modules/user-target-positions)
+--   · Candidature interne         /recruiting/internal-candidates → career_succession:read (modules/user-target-positions;
+--                                 la scheda delle candidature agli annunci chiede in più candidate:read)
 --
 -- LE CLASSI DI DATO (cancello di domains-f7.integration.test.ts, RESOURCE_DATA_CLASS): user →
 -- PERSONAL, career_succession → EVALUATION, come le altre voci delle stesse resource (l'elenco
@@ -46,7 +47,7 @@ INSERT INTO sys.sys_ui_interfaces
 SELECT v.codice, v.etichetta, v.rotta, v.icona, v.gruppo, v.prospettiva,
        v.risorsa, v.azione, false, v.ord, true
   FROM (VALUES
-    ('recruiting-internal-candidates', 'Candidati interni',            '/recruiting/internal-candidates', 'UserSearch',     'people',    'WORKFORCE',    'career_succession', 'read', 444),
+    ('recruiting-internal-candidates', 'Candidature interne',          '/recruiting/internal-candidates', 'UserSearch',     'people',    'WORKFORCE',    'career_succession', 'read', 444),
     ('recruiting-internal-mobility',   'Mobilità interna',             '/recruiting/internal-mobility',   'ArrowLeftRight', 'people',    'WORKFORCE',    'user',              'list', 445),
     ('lifecycle-onboarding',           'Inserimento',                  '/lifecycle/onboarding',           'DoorOpen',       'people',    'WORKFORCE',    'user',              'list', 446),
     ('lifecycle-changes',              'Cambi di ruolo',               '/lifecycle/changes',              'Shuffle',        'people',    'WORKFORCE',    'user',              'list', 447),
@@ -61,7 +62,7 @@ ON CONFLICT (ui_interface_code) DO NOTHING;
 INSERT INTO sys.sys_reference_translations (entity_table, entity_id, field, locale, text, source)
 SELECT 'sys_ui_interfaces', i.ui_interface_id, 'ui_interface_label', 'en', v.en, 'MANUAL'
   FROM (VALUES
-    ('recruiting-internal-candidates', 'Internal candidates'),
+    ('recruiting-internal-candidates', 'Internal applications'),
     ('recruiting-internal-mobility',   'Internal mobility'),
     ('lifecycle-onboarding',           'Onboarding'),
     ('lifecycle-changes',              'Role changes'),
@@ -150,7 +151,7 @@ BEGIN
                     'sposta questo conteggio nel proprio file', n_totale;
   END IF;
 
-  RAISE NOTICE '000545: 6 voci (inserimento, cambi di ruolo, uscite, candidati interni, mobilità interna, organico), 6 dichiarazioni di classe, 0 voci cambiate';
+  RAISE NOTICE '000545: 6 voci (inserimento, cambi di ruolo, uscite, candidature interne, mobilità interna, organico), 6 dichiarazioni di classe, 0 voci cambiate';
 END $$;
 
 COMMIT;

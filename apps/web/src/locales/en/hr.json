@@ -2114,8 +2114,8 @@
     "emptyTitle": "No moves between units"
   },
   "internalCandidates": {
-    "title": "Internal candidates",
-    "description": "The people aiming at a position in the company: the target position, who holds it today, the horizon and the review status.",
+    "title": "Internal applications",
+    "description": "Internal recruiting from both sides: employees' applications to open postings and the positions people are aiming at, with who holds them today and the review status.",
     "error": "The internal candidates could not be read",
     "emptyTitle": "No internal candidates",
     "emptyDesc": "In your scope nobody has a target position with these filters.",
@@ -2143,6 +2143,17 @@
       "APPROVED": "Approved",
       "REJECTED": "Rejected",
       "WITHDRAWN": "Withdrawn"
+    },
+    "tabs": {
+      "applications": "Applications to postings",
+      "targets": "Target positions"
+    },
+    "applications": {
+      "count_one": "{{n}} internal application",
+      "count_other": "{{n}} internal applications",
+      "emptyTitle": "No internal applications",
+      "emptyDesc": "No employee has applied to the postings you can see.",
+      "postingNotVisible": "Posting not visible"
     }
   },
   "workforcePlanning": {

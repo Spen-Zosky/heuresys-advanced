@@ -173,12 +173,12 @@ BEGIN
     IF NOT v_ha_morso THEN
       RAISE EXCEPTION '000323: il trigger NON ha respinto 99999 addetti su una fascia reale: e'' installato ma inerte';
     END IF;
-    -- Il tentativo respinto non lascia traccia (la UPDATE e' stata annullata dal
-    -- RAISE), ma si ri-afferma il valore misurato all'inizio per non dipendere da
-    -- come Postgres tratta lo statement fallito.
-    UPDATE sys.sys_tenant_blueprint_versions
-       SET tenant_blueprint_version_employee_count = v_addetti
-     WHERE tenant_blueprint_version_id = v_versione;
+    -- Il tentativo respinto non lascia traccia: la UPDATE sta dentro un blocco con
+    -- EXCEPTION, e Postgres ne annulla il sub-statement. Non si «ri-afferma» il
+    -- valore con una seconda UPDATE: riscriverebbe la riga uguale a se stessa, e il
+    -- trigger sys_set_updated_at muoverebbe updated_at a ogni rilascio (la catena
+    -- rigira questo file). Se il trigger NON respingesse, la RAISE qui sopra fa
+    -- fallire la migrazione per intero e la transazione annulla anche quella UPDATE.
     RAISE NOTICE '000323: il trigger MORDE — 99999 addetti su fascia reale respinti, valore originale (%) ripristinato', v_addetti;
   END IF;
 END $$;

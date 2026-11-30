@@ -1,6 +1,6 @@
 /**
  * apps/api/src/modules/ui-structure/routes.ts
- * 7 endpoint sotto /v1/ui-structure (mig. 000541, passo 1 del pennino «Modifica»).
+ * 7 endpoint sotto /v1/ui-structure (mig. 000542, passo 1 del pennino «Modifica»).
  * Lettura della struttura pubblicata: ogni persona con una sessione (la barra è di tutti).
  * Tutto il resto: `ui_structure:manage`, che ha solo PLATFORM_ADMIN.
  */

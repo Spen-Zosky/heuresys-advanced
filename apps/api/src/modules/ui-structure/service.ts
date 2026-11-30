@@ -1,7 +1,7 @@
 /**
  * apps/api/src/modules/ui-structure/service.ts
  *
- * La struttura della barra laterale (mig. 000541). La legge chiunque abbia una sessione (la barra è
+ * La struttura della barra laterale (mig. 000542). La legge chiunque abbia una sessione (la barra è
  * di tutti); la gestisce solo il mandato di piattaforma (PLATFORM_ADMIN): il permesso `ui_structure:manage`
  * lo ha solo quel ruolo e il servizio ricontrolla il mandato. Mai una scelta per persona.
  */

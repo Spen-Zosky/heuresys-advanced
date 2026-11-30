@@ -1,5 +1,5 @@
 /**
- * La struttura della barra laterale (mig. 000541): le regole che la rendono buona, senza database.
+ * La struttura della barra laterale (mig. 000542): le regole che la rendono buona, senza database.
  * Un albero con gruppi alla radice, rami e voci; ogni voce porta una pagina che esiste; nessuna pagina
  * attiva sparisce (nascondere è un flag); niente cicli, niente oltre sei livelli.
  */

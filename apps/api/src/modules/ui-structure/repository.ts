@@ -1,6 +1,6 @@
 /**
  * apps/api/src/modules/ui-structure/repository.ts
- * SQL per sys.sys_ui_structure_versions e sys.sys_ui_structure_nodes (mig. 000541).
+ * SQL per sys.sys_ui_structure_versions e sys.sys_ui_structure_nodes (mig. 000542).
  * La struttura è della piattaforma, non di un tenant: nessun filtro per tenant.
  */
 

@@ -182,7 +182,7 @@ export const RESOURCE_SENZA_DATI_DI_PERSONA: Readonly<Record<string, string>> = 
   tenant_blueprint: "il fascicolo di configurazione di un tenant",
   // 000538 — Backstage e configurazione degli agenti: unità ghost (ruoli, non persone), capacità e
   // riepiloghi degli agenti. Struttura e configurazione, nessun identificativo.
-  // 000541 — la struttura della barra laterale: nomi di voci e gruppi, nessun dato di persona.
+  // 000542 — la struttura della barra laterale: nomi di voci e gruppi, nessun dato di persona.
   ui_structure: "struttura della barra laterale: voci e gruppi di menu, non persone",
   ghost_unit: "organizzazione ghost: ruoli e unità di agenti, non persone",
   agent_capability: "capacità degli agenti: configurazione, non persone",

@@ -1,5 +1,5 @@
 -- ============================================================================================
--- 000541 — La struttura della barra laterale si salva nel database (passo 1 del pennino «Modifica»).
+-- 000542 — La struttura della barra laterale si salva nel database (passo 1 del pennino «Modifica»).
 --
 -- LA REGOLA (Enzo, 2026-11-29 e 2026-11-30). La struttura della barra (gruppi, rami, voci, ordine,
 -- nomi italiano/inglese, icone) la gestisce SOLO il ruolo PLATFORM_ADMIN, vale per tutti i ruoli e
@@ -78,9 +78,9 @@ CREATE INDEX IF NOT EXISTS sys_ui_structure_nodes_version_idx
   ON sys.sys_ui_structure_nodes (ui_structure_version_id, ui_structure_node_parent, ui_structure_node_position);
 
 COMMENT ON TABLE sys.sys_ui_structure_versions IS
-  '000541 — versioni della struttura della barra laterale (BOZZA, PUBBLICATA, ARCHIVIATA, SCARTATA). Una sola bozza e una sola pubblicata. Senza pubblicata vale la struttura del codice.';
+  '000542 — versioni della struttura della barra laterale (BOZZA, PUBBLICATA, ARCHIVIATA, SCARTATA). Una sola bozza e una sola pubblicata. Senza pubblicata vale la struttura del codice.';
 COMMENT ON TABLE sys.sys_ui_structure_nodes IS
-  '000541 — nodi di una versione: GROUP (radice), BRANCH, ITEM (una pagina di sys_ui_interfaces, anche in due punti: la copia di un ramo). Nascondere non cancella.';
+  '000542 — nodi di una versione: GROUP (radice), BRANCH, ITEM (una pagina di sys_ui_interfaces, anche in due punti: la copia di un ramo). Nascondere non cancella.';
 
 INSERT INTO sys.sys_auth_permissions
   (auth_permission_code, auth_permission_name, auth_permission_resource, auth_permission_action)
@@ -110,7 +110,7 @@ DO $$
 DECLARE n_grant int; n_trad int;
 BEGIN
   IF to_regclass('sys.sys_ui_structure_versions') IS NULL OR to_regclass('sys.sys_ui_structure_nodes') IS NULL THEN
-    RAISE EXCEPTION '000541: le tabelle della struttura non ci sono';
+    RAISE EXCEPTION '000542: le tabelle della struttura non ci sono';
   END IF;
 
   -- il permesso ce l'ha PLATFORM_ADMIN e nessun altro ruolo
@@ -119,22 +119,22 @@ BEGIN
     JOIN sys.sys_auth_permissions p ON p.auth_permission_id = rp.auth_permission_id
     JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
    WHERE p.auth_permission_code = 'ui_structure:manage' AND r.auth_role_code = 'PLATFORM_ADMIN';
-  IF n_grant <> 1 THEN RAISE EXCEPTION '000541: PLATFORM_ADMIN ha % concessioni di ui_structure:manage invece di 1', n_grant; END IF;
+  IF n_grant <> 1 THEN RAISE EXCEPTION '000542: PLATFORM_ADMIN ha % concessioni di ui_structure:manage invece di 1', n_grant; END IF;
 
   IF EXISTS (
     SELECT 1 FROM sys.sys_auth_role_permissions rp
       JOIN sys.sys_auth_permissions p ON p.auth_permission_id = rp.auth_permission_id
       JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
      WHERE p.auth_permission_code = 'ui_structure:manage' AND r.auth_role_code <> 'PLATFORM_ADMIN') THEN
-    RAISE EXCEPTION '000541: un ruolo diverso da PLATFORM_ADMIN ha ui_structure:manage';
+    RAISE EXCEPTION '000542: un ruolo diverso da PLATFORM_ADMIN ha ui_structure:manage';
   END IF;
 
   SELECT count(*) INTO n_trad FROM sys.sys_reference_translations t
     JOIN sys.sys_auth_permissions p ON p.auth_permission_id = t.entity_id
    WHERE t.entity_table = 'sys_auth_permissions' AND t.locale = 'en' AND t.field = 'name'
      AND p.auth_permission_code = 'ui_structure:manage';
-  IF n_trad <> 1 THEN RAISE EXCEPTION '000541: la traduzione EN è % invece di 1', n_trad; END IF;
+  IF n_trad <> 1 THEN RAISE EXCEPTION '000542: la traduzione EN è % invece di 1', n_trad; END IF;
 
   -- questa migrazione non crea nessuna struttura: la barra resta quella del codice finché non si pubblica
-  RAISE NOTICE '000541 ok: 2 tabelle, 1 permesso, 1 concessione, 1 traduzione';
+  RAISE NOTICE '000542 ok: 2 tabelle, 1 permesso, 1 concessione, 1 traduzione';
 END $$;

@@ -1,7 +1,7 @@
 /**
  * apps/api/test/ui-structure.integration.test.ts
  *
- * La struttura della barra laterale salvata nel database (mig. 000541, passo 1 del pennino «Modifica»).
+ * La struttura della barra laterale salvata nel database (mig. 000542, passo 1 del pennino «Modifica»).
  * La legge ogni persona con una sessione; la gestisce solo PLATFORM_ADMIN (`ui_structure:manage`).
  * Bozza → Pubblica → archivio; «Annulla» scarta; «Ripristina struttura standard» torna a quella del codice.
  * Le prove non assumono un database vuoto: partono dallo stato che trovano e lo confrontano con sé stesso.
@@ -41,7 +41,7 @@ const scrivi = (s: S, method: "PUT" | "POST", url: string, payload?: unknown) =>
   return suite.app.inject({ method, url, headers, payload: payload as object | undefined });
 };
 
-describe("/v1/ui-structure (000541)", () => {
+describe("/v1/ui-structure (000542)", () => {
   beforeAll(async () => {
     suite = await buildTestApp();
     admin = await login(suite, (await platformAdmin()).email);

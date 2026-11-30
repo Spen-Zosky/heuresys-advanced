@@ -1,7 +1,7 @@
 /**
  * packages/shared/src/schemas/ui-structure.ts
  *
- * La struttura della barra laterale salvata nel database (mig. 000541, passo 1 del pennino «Modifica»).
+ * La struttura della barra laterale salvata nel database (mig. 000542, passo 1 del pennino «Modifica»).
  * La gestisce SOLO il ruolo PLATFORM_ADMIN (`ui_structure:manage`), vale per tutti i ruoli e per tutti i
  * tenant. Le modifiche nascono in una BOZZA visibile solo a chi gestisce; «Pubblica» le rende valide per
  * tutti. Senza una versione pubblicata la barra è quella del codice (la struttura standard).

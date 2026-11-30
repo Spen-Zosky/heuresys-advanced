@@ -1,4 +1,9 @@
 -- ============================================================================
+-- SCOPO (coerente con le decisioni di Enzo del 2026-11-29): il ruolo HRMS_MANAGER resta al responsabile della Divisione
+-- (Conti, Valentina); Colombo, Maria guida la Direzione Risorse Umane con il ruolo MANAGER; Bruno, Marco guida l'Ufficio
+-- Amministrazione del Personale; i posti operativi aggiunti restano VACANTI (tre in tutto, ADPE-1 compreso).
+-- ORDINE: la corsa va fatta DOPO il rilascio della versione di verify-storia36.sql di questa stessa PR (C2c, preposti, C5c(iv)):
+-- con la versione di prima la custodia andrebbe rossa. La corsa verifica che le regole della storia che passavano passino ancora.
 -- RTL, la Direzione Risorse Umane nella Divisione Risorse Umane e Organizzazione. Decisione di Enzo del
 -- 2026-11-29 (thread «Creare la Direzione Risorse Umane in RTL»: «non vedo DIR-HR, e DIV-HR è fuorviante
 -- perché non riporta la responsabilità e il comando su DIR-ORG»), a valle di ADR-0064 R10: la divisione
@@ -79,7 +84,7 @@ CREATE TABLE IF NOT EXISTS staging.rtl_direzione_risorse_umane_undo (
 
 SELECT (EXISTS (SELECT 1 FROM sys.sys_organization_units
                  WHERE organization_unit_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
-                   AND organization_unit_code IN ('DIR-HR', 'DIV-HRO'))
+                   AND organization_unit_code IN ('DIR-HR', 'DIV-HRO') AND organization_unit_is_active)
         OR EXISTS (SELECT 1 FROM staging.rtl_direzione_risorse_umane_undo WHERE annullato_il IS NULL)) AS gia_applicato \gset
 \if :gia_applicato
   \echo 'GIÀ APPLICATO: DIR-HR o DIV-HRO esistono, o il giornale ha una corsa aperta. Niente da fare.'
@@ -112,9 +117,11 @@ SELECT p.c AS posto, a.user_position_assignment_id AS assegnazione, a.user_posit
 
 DO $$
 BEGIN
-  IF EXISTS (SELECT 1 FROM un WHERE c IN ('DIV-HRO', 'DIR-HR'))
-     OR EXISTS (SELECT 1 FROM po WHERE c IN ('POS-CMD-DIR-HR', 'POS-UFF-PERS-ADPE-2', 'POS-UFF-ORG-SPFO-2')) THEN
-    RAISE EXCEPTION 'guardia: DIV-HRO, DIR-HR o i codici dei posti nuovi esistono già; niente scritto';
+  -- un'unità o un posto SPENTI da una inversa precedente (restano, con i loro rimandi) si riaccendono più sotto: non sono un ostacolo
+  IF EXISTS (SELECT 1 FROM un WHERE c IN ('DIV-HRO', 'DIR-HR') AND att)
+     OR EXISTS (SELECT 1 FROM sys.sys_positions WHERE position_tenant_id = (SELECT tenant FROM ctx) AND position_is_active
+                   AND position_code IN ('POS-CMD-DIR-HR', 'POS-UFF-PERS-ADPE-2', 'POS-UFF-ORG-SPFO-2')) THEN
+    RAISE EXCEPTION 'guardia: DIV-HRO, DIR-HR o i codici dei posti nuovi esistono già e sono attivi; niente scritto';
   END IF;
   IF NOT EXISTS (SELECT 1 FROM un d JOIN un g ON g.id = d.padre AND g.c = 'DG'
                   WHERE d.c = 'DIV-HR' AND d.att AND d.tipo = 'DIVISION'
@@ -148,6 +155,22 @@ END $$;
 
 -- Misure prima: le regole dell'organigramma e le impronte di ciò che NON deve cambiare.
 CREATE TEMP TABLE regole_prima ON COMMIT DROP AS SELECT * FROM sys.fn_organization_integrity_violations();
+-- Le regole della storia che passano prima della corsa (con le funzioni di storia36 oggi nel database): dopo devono passare ancora.
+-- Questa corsa va fatta DOPO il rilascio della versione di verify-storia36.sql che la accompagna (C2c, preposti, C5c(iv)).
+CREATE TEMP TABLE storia_prima(regola text, passa boolean) ON COMMIT DROP;
+DO $$
+DECLARE f text;
+BEGIN
+  FOR f IN SELECT p.proname FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+            WHERE n.nspname = 'staging' AND p.proname LIKE 'storia36\_check\_%' AND p.pronargs = 0 ORDER BY 1 LOOP
+    BEGIN
+      EXECUTE 'SELECT staging.' || f || '()';
+      INSERT INTO storia_prima VALUES (f, true);
+    EXCEPTION WHEN OTHERS THEN
+      INSERT INTO storia_prima VALUES (f, false);
+    END;
+  END LOOP;
+END $$;
 CREATE TEMP TABLE persone_toccate ON COMMIT DROP AS
 SELECT persona FROM tit WHERE posto IN ('POS-CMD-UFF-PERS', 'POS-UFF-PERS-ADPE-1');
 CREATE TEMP TABLE impronta_prima ON COMMIT DROP AS
@@ -225,6 +248,14 @@ WITH ins AS (
          x.dal, true,
          jsonb_build_object('org_level', '3', 'decisione', '2026-11-29')
     FROM ctx x
+  -- se una inversa precedente l'ha spenta, la stessa riga si riaccende (il codice è unico per tenant)
+  ON CONFLICT (organization_unit_tenant_id, organization_unit_code) DO UPDATE
+    SET organization_unit_name = EXCLUDED.organization_unit_name, organization_unit_type = EXCLUDED.organization_unit_type,
+        organization_unit_type_id = EXCLUDED.organization_unit_type_id, organization_unit_parent_id = EXCLUDED.organization_unit_parent_id,
+        organization_unit_relation = EXCLUDED.organization_unit_relation, organization_unit_manager_user_id = EXCLUDED.organization_unit_manager_user_id,
+        organization_unit_effective_from = EXCLUDED.organization_unit_effective_from, organization_unit_effective_to = NULL,
+        organization_unit_is_active = true,
+        organization_unit_metadata = EXCLUDED.organization_unit_metadata
   RETURNING organization_unit_id
 ) SELECT organization_unit_id AS id FROM ins;
 
@@ -253,6 +284,13 @@ WITH ins AS (
       ('POS-UFF-ORG-SPFO-2', 'Specialista Formazione e Sviluppo', (SELECT id FROM un WHERE c = 'UFF-ORG'),
        (SELECT mansione FROM po WHERE c = 'POS-UFF-ORG-SPFO-1'), (SELECT id FROM po WHERE c = 'POS-UFF-ORG-SPFO-1'), 'LOW', true)
     ) AS v(codice, titolo, unita, mansione, riporta, criticita, vacante)
+  -- se una inversa precedente li ha spenti, gli stessi posti si riaccendono (il codice è unico per tenant)
+  ON CONFLICT (position_tenant_id, position_code) DO UPDATE
+    SET position_title = EXCLUDED.position_title, position_organization_unit_id = EXCLUDED.position_organization_unit_id,
+        position_job_role_id = EXCLUDED.position_job_role_id, position_reports_to_position_id = EXCLUDED.position_reports_to_position_id,
+        position_criticality = EXCLUDED.position_criticality, position_is_active = true,
+        position_effective_from = EXCLUDED.position_effective_from, position_effective_to = NULL,
+        position_metadata = EXCLUDED.position_metadata
   RETURNING position_id, position_code
 ) SELECT * FROM ins;
 
@@ -409,7 +447,9 @@ SELECT g.graph_id FROM sys.sys_visualization_graphs g
 INSERT INTO staging.rtl_direzione_risorse_umane_undo (run_id, azione, tabella, chiave, riga_prima)
 SELECT (SELECT run_id FROM ctx), 'UPDATE', 'sys_visualization_nodes', n.node_id, to_jsonb(n)
   FROM sys.sys_visualization_nodes n
- WHERE n.node_graph_id IN (SELECT graph_id FROM grafo) AND n.node_group_key = 'DIV-HR'
+ WHERE n.node_graph_id IN (SELECT graph_id FROM grafo)
+   AND (n.node_group_key = 'DIV-HR'
+        OR (n.node_source_entity_type = 'POSITION' AND n.node_source_entity_id IN (SELECT id FROM po WHERE c = 'POS-UFF-ORG-SPFO-1')))
 UNION ALL
 SELECT (SELECT run_id FROM ctx), 'UPDATE', 'sys_visualization_edges', e.edge_id, to_jsonb(e)
   FROM sys.sys_visualization_edges e JOIN sys.sys_visualization_nodes s ON s.node_id = e.edge_source_node_id
@@ -417,10 +457,19 @@ SELECT (SELECT run_id FROM ctx), 'UPDATE', 'sys_visualization_edges', e.edge_id,
    AND s.node_source_entity_id IN (SELECT id FROM po WHERE c IN ('POS-CMD-UFF-PERS', 'POS-UFF-ORG-SPFO-1'));
 UPDATE sys.sys_visualization_nodes SET node_group_key = 'DIV-HRO'
  WHERE node_graph_id IN (SELECT graph_id FROM grafo) AND node_group_key = 'DIV-HR';
+-- lo specialista formazione e sviluppo ora ha un riporto diretto (il posto vacante): il suo nodo è MANAGER, come vuole la
+-- regola dei tipi del grafo (ROOT senza capo, MANAGER con riporti, CONTRIBUTOR altrimenti; seeds/storia36/11_platform_config.sql).
+UPDATE sys.sys_visualization_nodes SET node_type = 'MANAGER'
+ WHERE node_graph_id IN (SELECT graph_id FROM grafo) AND node_source_entity_type = 'POSITION'
+   AND node_source_entity_id IN (SELECT id FROM po WHERE c = 'POS-UFF-ORG-SPFO-1');
 WITH nuovi AS (
   INSERT INTO sys.sys_visualization_nodes (node_graph_id, node_source_entity_type, node_source_entity_id, node_label,
                                            node_type, node_group_key, node_metadata)
-  SELECT n.node_graph_id, 'POSITION', nv.position_id, nv.position_title, n.node_type, n.node_group_key, n.node_metadata
+  SELECT n.node_graph_id, 'POSITION', nv.position_id, nv.position_title,
+         CASE WHEN EXISTS (SELECT 1 FROM sys.sys_positions f WHERE f.position_reports_to_position_id = nv.position_id)
+              THEN 'MANAGER' ELSE 'CONTRIBUTOR' END,
+         (SELECT o.organization_unit_code FROM sys.sys_organization_units o WHERE o.organization_unit_id = nv.position_organization_unit_id),
+         n.node_metadata
     FROM (VALUES ('POS-CMD-UFF-PERS', 'POS-CMD-DIR-HR'), ('POS-UFF-PERS-ADPE-1', 'POS-UFF-PERS-ADPE-2'),
                  ('POS-UFF-ORG-SPFO-1', 'POS-UFF-ORG-SPFO-2')) AS m(modello, nuovo)
     JOIN po ON po.c = m.modello
@@ -513,6 +562,68 @@ BEGIN
       p.persone = i.persone, p.contratti = i.contratti, p.assegnazioni = i.assegnazioni, p.unita = i.unita,
       p.posizioni = i.posizioni, p.concessioni = i.concessioni, p.processi = i.processi;
   END IF;
+END $$;
+
+-- Post-condizioni sulla forma: grafo, vacanze, albero, regole della storia.
+DO $$
+DECLARE n int; q record; rotte text;
+BEGIN
+  -- Il grafo: deve esserci, e i tre posti nuovi hanno un nodo in ogni grafo attivo (se il nodo modello manca la corsa si ferma,
+  -- non lascia archi vecchi).
+  SELECT count(*) INTO n FROM grafo;
+  IF n = 0 THEN RAISE EXCEPTION 'post-condizione: nessun grafo ORG_CHART attivo per il tenant'; END IF;
+  SELECT count(*) INTO n FROM grafo g CROSS JOIN posti_nuovi pn
+   WHERE NOT EXISTS (SELECT 1 FROM sys.sys_visualization_nodes x
+                      WHERE x.node_graph_id = g.graph_id AND x.node_source_entity_type = 'POSITION' AND x.node_source_entity_id = pn.position_id);
+  IF n <> 0 THEN RAISE EXCEPTION 'post-condizione: % posti nuovi senza nodo nel grafo (nodo modello mancante?)', n; END IF;
+  -- ogni arco REPORTS_TO dei posti nuovi o toccati punta al nodo del riporto di oggi, e ogni posto nuovo ne ha uno
+  SELECT count(*) INTO n
+    FROM sys.sys_visualization_edges e
+    JOIN sys.sys_visualization_nodes s ON s.node_id = e.edge_source_node_id
+    JOIN sys.sys_visualization_nodes t ON t.node_id = e.edge_target_node_id
+    JOIN sys.sys_positions pz ON pz.position_id = s.node_source_entity_id
+   WHERE e.edge_graph_id IN (SELECT graph_id FROM grafo) AND e.edge_type = 'REPORTS_TO'
+     AND (pz.position_id IN (SELECT position_id FROM posti_nuovi)
+          OR pz.position_id IN (SELECT id FROM po WHERE c IN ('POS-CMD-UFF-PERS', 'POS-UFF-ORG-SPFO-1')))
+     AND t.node_source_entity_id IS DISTINCT FROM pz.position_reports_to_position_id;
+  IF n <> 0 THEN RAISE EXCEPTION 'post-condizione: % archi del grafo non concordano con il riporto delle posizioni', n; END IF;
+  SELECT count(*) INTO n FROM grafo g CROSS JOIN posti_nuovi pn
+   WHERE NOT EXISTS (SELECT 1 FROM sys.sys_visualization_edges e JOIN sys.sys_visualization_nodes s ON s.node_id = e.edge_source_node_id
+                      WHERE e.edge_graph_id = g.graph_id AND e.edge_type = 'REPORTS_TO' AND s.node_source_entity_id = pn.position_id);
+  IF n <> 0 THEN RAISE EXCEPTION 'post-condizione: % posti nuovi senza arco REPORTS_TO nel grafo', n; END IF;
+  SELECT count(*) INTO n FROM sys.sys_visualization_nodes x JOIN posti_nuovi pn ON pn.position_id = x.node_source_entity_id
+    JOIN sys.sys_positions pz ON pz.position_id = pn.position_id
+   WHERE x.node_graph_id IN (SELECT graph_id FROM grafo)
+     AND x.node_group_key IS DISTINCT FROM (SELECT o.organization_unit_code FROM sys.sys_organization_units o WHERE o.organization_unit_id = pz.position_organization_unit_id);
+  IF n <> 0 THEN RAISE EXCEPTION 'post-condizione: % nodi nuovi nel gruppo sbagliato', n; END IF;
+
+  -- I due posti vacanti esistono, sono attivi e non hanno titolare.
+  SELECT count(*) INTO n FROM sys.sys_positions x
+   WHERE x.position_code IN ('POS-UFF-PERS-ADPE-2', 'POS-UFF-ORG-SPFO-2') AND x.position_is_active AND x.position_job_role_id IS NOT NULL
+     AND NOT EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a WHERE a.user_position_assignment_position_id = x.position_id);
+  IF n <> 2 THEN RAISE EXCEPTION 'post-condizione: attesi 2 posti vacanti, trovati %', n; END IF;
+
+  -- La forma dell'albero.
+  SELECT count(*) INTO n FROM sys.sys_organization_units
+   WHERE organization_unit_parent_id = (SELECT id FROM un WHERE c = 'DIV-HR') AND organization_unit_is_active
+     AND organization_unit_code IN ('DIR-HR', 'DIR-ORG');
+  IF n <> 2 THEN RAISE EXCEPTION 'post-condizione: sotto la divisione attese DIR-HR e DIR-ORG, trovate % delle due', n; END IF;
+  SELECT count(*) INTO n FROM sys.sys_organization_units
+   WHERE organization_unit_parent_id = (SELECT id FROM nuova) AND organization_unit_is_active AND organization_unit_code IN ('UFF-ORG', 'UFF-PERS');
+  IF n <> 2 THEN RAISE EXCEPTION 'post-condizione: sotto DIR-HR attesi UFF-ORG e UFF-PERS, trovati % dei due', n; END IF;
+  SELECT count(*) INTO n FROM sys.sys_positions
+   WHERE position_reports_to_position_id = (SELECT position_id FROM posti_nuovi WHERE position_code = 'POS-CMD-DIR-HR') AND position_is_active;
+  IF n <> 2 THEN RAISE EXCEPTION 'post-condizione: al responsabile della direzione devono riportare 2 posizioni, trovate %', n; END IF;
+
+  -- Le regole della storia che passavano passano ancora.
+  FOR q IN SELECT regola FROM storia_prima WHERE passa LOOP
+    BEGIN
+      EXECUTE 'SELECT staging.' || q.regola || '()';
+    EXCEPTION WHEN OTHERS THEN
+      rotte := coalesce(rotte || ', ', '') || q.regola || ' (' || SQLERRM || ')';
+    END;
+  END LOOP;
+  IF rotte IS NOT NULL THEN RAISE EXCEPTION 'post-condizione: regole della storia rotte: %', rotte; END IF;
 END $$;
 
 SELECT 'run_id' AS voce, run_id::text AS valore FROM ctx

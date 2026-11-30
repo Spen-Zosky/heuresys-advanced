@@ -11,7 +11,9 @@
 --     riaprono come erano;
 --   · ruoli: i ruoli di comando concessi dalla corsa si revocano (la concessione resta nella storia), il
 --     TEAM_LEADER revocato dalla corsa a Colombo torna attivo;
---   · si tolgono le righe che la corsa ha creato: unità DIR-HR, i tre posti nuovi, la storia, l'inglese;
+--   · la storia, i percorsi di carriera, i nodi e gli archi del grafo e l'inglese creati dalla corsa si tolgono; l'unità DIR-HR e i
+--     tre posti nuovi si SPENGONO (restano, con i rimandi che la catena vi aggancia dopo un rilascio: requisiti di competenza), e
+--     l'apply li riaccende se la corsa si ripete;
 --   · l'organizzazione ghost si riforma (la sua storia conserva entrambi i passaggi: è la sua natura).
 -- La riga aggiunta a staging.rtl_allinea_org_undo resta: descrive il riporto di prima ed è vera anche dopo.
 -- GUARDIE: le righe create dalla corsa sono ancora come le ha lasciate (nessun'altra riga le usa: le chiavi
@@ -37,10 +39,11 @@ LOCK TABLE sys.sys_organization_units, sys.sys_positions, sys.sys_user_position_
            sys.sys_user_auth_roles, sys.sys_visualization_nodes, sys.sys_visualization_edges IN SHARE ROW EXCLUSIVE MODE;
 
 DO $$
-DECLARE v_run uuid := current_setting('rtl.run_id')::uuid; n int; r record;
+DECLARE v_run uuid := current_setting('rtl.run_id')::uuid; n int; r record; v_tot int;
 BEGIN
   SELECT count(*) INTO n FROM staging.rtl_direzione_risorse_umane_undo WHERE run_id = v_run AND annullato_il IS NULL;
   IF n = 0 THEN RAISE EXCEPTION 'guardia: nessuna riga aperta nel giornale per il run_id %', v_run; END IF;
+  v_tot := n;
 
   IF NOT EXISTS (SELECT 1 FROM sys.sys_organization_units o JOIN staging.rtl_direzione_risorse_umane_undo g
                    ON g.tabella = 'sys_organization_units' AND g.chiave = o.organization_unit_id AND g.run_id = v_run
@@ -48,23 +51,17 @@ BEGIN
     RAISE EXCEPTION 'guardia: il codice DIV-HRO non c''è più sull''unità toccata dalla corsa; niente scritto';
   END IF;
 
-  -- guardia: nessuna riga di altre tabelle dipende dai posti e dall'unità nuovi con una cancellazione a cascata
-  -- (obiettivi di carriera, successione, KPI, piani di organico, cockpit...): cancellare i posti le porterebbe via in silenzio.
-  FOR r IN
-    SELECT c.conrelid::regclass AS tab, a.attname AS col, c.confrelid::regclass AS rif
-      FROM pg_constraint c JOIN pg_attribute a ON a.attrelid = c.conrelid AND a.attnum = c.conkey[1]
-     WHERE c.contype = 'f' AND c.confdeltype = 'c' AND array_length(c.conkey, 1) = 1
-       AND c.confrelid IN ('sys.sys_positions'::regclass, 'sys.sys_organization_units'::regclass)
-       AND c.conrelid NOT IN ('sys.sys_position_career_paths'::regclass, 'sys.sys_organization_unit_history'::regclass)
-  LOOP
-    EXECUTE format('SELECT count(*) FROM %s WHERE %I IN (SELECT chiave FROM staging.rtl_direzione_risorse_umane_undo '
-                   'WHERE run_id = $1 AND annullato_il IS NULL AND azione = ''INSERT'' AND tabella = %L)',
-                   r.tab, r.col, regexp_replace(r.rif::text, '^sys\.', ''))
-      INTO n USING v_run;
-    IF n > 0 THEN
-      RAISE EXCEPTION 'guardia: % righe di % dipendono da righe create dalla corsa (a cascata); niente scritto', n, r.tab;
-    END IF;
-  END LOOP;
+  -- (nessuna guardia sulle cascate: i posti e l'unità della corsa non si cancellano più, si spengono; i rimandi che la catena vi
+  -- aggancia dopo un rilascio, come i requisiti di competenza, restano al loro posto)
+
+  -- guardia: nessun titolare attivo sui posti vacanti (o su un posto nuovo) che non sia una titolarità creata dalla corsa
+  SELECT count(*) INTO n FROM sys.sys_user_position_assignments x
+   WHERE x.user_position_assignment_position_id IN (SELECT chiave FROM staging.rtl_direzione_risorse_umane_undo
+                                                     WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'INSERT' AND tabella = 'sys_positions')
+     AND x.user_position_assignment_status = 'ACTIVE'
+     AND x.user_position_assignment_id NOT IN (SELECT chiave FROM staging.rtl_direzione_risorse_umane_undo
+                                                WHERE run_id = v_run AND azione = 'INSERT' AND tabella = 'sys_user_position_assignments');
+  IF n > 0 THEN RAISE EXCEPTION 'guardia: % titolarità attive sui posti nuovi non sono della corsa (un posto vacante ha ora un titolare); niente scritto', n; END IF;
 
   -- guardia: riaprire una titolarità non deve creare due titolari attivi sullo stesso posto
   IF EXISTS (SELECT 1 FROM staging.rtl_direzione_risorse_umane_undo j
@@ -113,7 +110,8 @@ BEGIN
   END LOOP;
   FOR r IN SELECT chiave, riga_prima FROM staging.rtl_direzione_risorse_umane_undo
             WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'UPDATE' AND tabella = 'sys_visualization_nodes' LOOP
-    UPDATE sys.sys_visualization_nodes SET node_group_key = r.riga_prima->>'node_group_key' WHERE node_id = r.chiave;
+    UPDATE sys.sys_visualization_nodes SET node_group_key = r.riga_prima->>'node_group_key', node_type = r.riga_prima->>'node_type'
+     WHERE node_id = r.chiave;
   END LOOP;
   DELETE FROM sys.sys_visualization_edges
    WHERE edge_id IN (SELECT chiave FROM staging.rtl_direzione_risorse_umane_undo
@@ -133,7 +131,9 @@ BEGIN
    WHERE position_career_path_id IN (SELECT chiave FROM staging.rtl_direzione_risorse_umane_undo
                                           WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'INSERT'
                                             AND tabella = 'sys_position_career_paths');
-  DELETE FROM sys.sys_positions
+  -- i posti nuovi si SPENGONO, non si cancellano: dopo un rilascio la catena (000096) vi aggancia i requisiti di competenza, e la
+  -- cancellazione li porterebbe via a cascata. L'apply li riaccende se la corsa si ripete (stesso codice, unico per tenant).
+  UPDATE sys.sys_positions SET position_is_active = false, position_effective_to = current_date
    WHERE position_id IN (SELECT chiave FROM staging.rtl_direzione_risorse_umane_undo
                           WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'INSERT' AND tabella = 'sys_positions');
 
@@ -152,7 +152,9 @@ BEGIN
            organization_unit_metadata = (r.riga_prima->'organization_unit_metadata')
      WHERE organization_unit_id = r.chiave;
   END LOOP;
-  DELETE FROM sys.sys_organization_units
+  -- la direzione si SPEGNE, non si cancella (i posti spenti vi puntano, e dopo un rilascio la catena può averle agganciato altro)
+  UPDATE sys.sys_organization_units SET organization_unit_is_active = false, organization_unit_manager_user_id = NULL,
+         organization_unit_effective_to = current_date
    WHERE organization_unit_id IN (SELECT chiave FROM staging.rtl_direzione_risorse_umane_undo
                                    WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'INSERT' AND tabella = 'sys_organization_units');
   FOR r IN SELECT chiave, riga_prima FROM staging.rtl_direzione_risorse_umane_undo
@@ -178,9 +180,41 @@ BEGIN
 
   PERFORM sys.sys_ghost_riforma('86ba7a65-217f-48ba-8ce5-5c09b40a66b0'::uuid);
 
+  -- post-condizioni: ciò che la corsa ha creato è spento (conteggio esatto), ciò che ha cambiato è com'era (riga per riga)
+  SELECT count(*) INTO n FROM staging.rtl_direzione_risorse_umane_undo j
+   WHERE j.run_id = v_run AND j.annullato_il IS NULL AND j.azione = 'INSERT' AND j.tabella = 'sys_positions';
+  IF n <> 3 THEN RAISE EXCEPTION 'post-condizione: attesi 3 posti creati dalla corsa nel giornale, trovati %', n; END IF;
+  SELECT count(*) INTO n FROM sys.sys_positions
+   WHERE position_id IN (SELECT chiave FROM staging.rtl_direzione_risorse_umane_undo
+                          WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'INSERT' AND tabella = 'sys_positions')
+     AND position_is_active;
+  IF n <> 0 THEN RAISE EXCEPTION 'post-condizione: % posti della corsa ancora attivi', n; END IF;
+  SELECT count(*) INTO n FROM sys.sys_organization_units
+   WHERE organization_unit_id IN (SELECT chiave FROM staging.rtl_direzione_risorse_umane_undo
+                                   WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'INSERT' AND tabella = 'sys_organization_units')
+     AND organization_unit_is_active;
+  IF n <> 0 THEN RAISE EXCEPTION 'post-condizione: l''unità della corsa è ancora attiva'; END IF;
+  SELECT count(*) INTO n FROM staging.rtl_direzione_risorse_umane_undo j
+    JOIN sys.sys_organization_units o ON o.organization_unit_id = j.chiave
+   WHERE j.run_id = v_run AND j.annullato_il IS NULL AND j.azione = 'UPDATE' AND j.tabella = 'sys_organization_units'
+     AND (o.organization_unit_code IS DISTINCT FROM j.riga_prima->>'organization_unit_code'
+          OR o.organization_unit_parent_id IS DISTINCT FROM (j.riga_prima->>'organization_unit_parent_id')::uuid
+          OR o.organization_unit_manager_user_id IS DISTINCT FROM (j.riga_prima->>'organization_unit_manager_user_id')::uuid);
+  IF n <> 0 THEN RAISE EXCEPTION 'post-condizione: % unità non tornate com''erano', n; END IF;
+  SELECT count(*) INTO n FROM staging.rtl_direzione_risorse_umane_undo j
+    JOIN sys.sys_positions p ON p.position_id = j.chiave
+   WHERE j.run_id = v_run AND j.annullato_il IS NULL AND j.azione = 'UPDATE' AND j.tabella = 'sys_positions'
+     AND p.position_reports_to_position_id IS DISTINCT FROM (j.riga_prima->>'position_reports_to_position_id')::uuid;
+  IF n <> 0 THEN RAISE EXCEPTION 'post-condizione: % posizioni con il riporto non tornato', n; END IF;
+  SELECT count(*) INTO n FROM staging.rtl_direzione_risorse_umane_undo j
+    JOIN sys.sys_visualization_edges e ON e.edge_id = j.chiave
+   WHERE j.run_id = v_run AND j.annullato_il IS NULL AND j.azione = 'UPDATE' AND j.tabella = 'sys_visualization_edges'
+     AND e.edge_target_node_id IS DISTINCT FROM (j.riga_prima->>'edge_target_node_id')::uuid;
+  IF n <> 0 THEN RAISE EXCEPTION 'post-condizione: % archi del grafo non tornati', n; END IF;
+
   UPDATE staging.rtl_direzione_risorse_umane_undo SET annullato_il = clock_timestamp()
    WHERE run_id = v_run AND annullato_il IS NULL;
-  RAISE NOTICE 'inversa: % righe del giornale annullate', n;
+  RAISE NOTICE 'inversa: % righe del giornale annullate', v_tot;
 END $$;
 
 SELECT d.regola, d.violazioni FROM sys.fn_organization_integrity_violations() d ORDER BY 1;

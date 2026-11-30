@@ -2566,7 +2566,13 @@ BEGIN
                                            WHERE rt.user_position_assignment_position_id = r.position_id
                                              AND rt.user_position_assignment_kind = 'PRIMARY'
                                              AND rt.user_position_assignment_status = 'ACTIVE'))
-                   AND NOT EXISTS (SELECT 1 FROM sys.sys_positions r WHERE r.position_reports_to_position_id = p_ora.position_id)))
+                   AND NOT EXISTS (SELECT 1 FROM sys.sys_positions r WHERE r.position_reports_to_position_id = p_ora.position_id)
+                   -- l'eccezione vale solo se l'unita' dell'obiettivo ha avuto un riordino autorizzato dopo la scelta (revisione Fable, 2026-11-30)
+                   AND EXISTS (SELECT 1 FROM sys.sys_organization_unit_history h
+                                WHERE h.organization_unit_history_unit_id = p_meta.position_organization_unit_id
+                                  AND (h.organization_unit_history_effective_at AT TIME ZONE 'Europe/Rome')::date
+                                      = ANY (staging.storia36_riordini())
+                                  AND h.organization_unit_history_effective_at > t.created_at)))
       OR p_meta.position_title = p_ora.position_title     -- e' lo stesso mestiere
       -- una scrivania che nessuno ha mai occupato; un posto reso vacante (titolarita' chiusa) e' un obiettivo valido
       OR NOT EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a2

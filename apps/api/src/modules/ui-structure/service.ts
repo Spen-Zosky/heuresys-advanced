@@ -31,7 +31,9 @@ function soloPiattaforma(actor: ActorContext): void {
 export const uiStructureService = {
   /** La struttura valida per tutti; null = quella del codice. */
   async published(_actor: ActorContext): Promise<UiStructurePublishedResponse> {
-    return { published: await repo.findByStatus(pool, "PUBLISHED") };
+    const pubblicata = await repo.findByStatus(pool, "PUBLISHED");
+    // La nota è un appunto interno di chi gestisce: la barra di tutti non la riceve.
+    return { published: pubblicata ? { ...pubblicata, note: null } : null };
   },
 
   async draft(actor: ActorContext): Promise<UiStructureDraftResponse> {
@@ -55,13 +57,15 @@ export const uiStructureService = {
     const codici = await repo.activeInterfaceCodes(pool);
     const difetti = difettiDellaStruttura(body.nodes, codici);
     if (difetti.length > 0) {
-      throw new ValidationError(`Struttura non valida: ${difetti.slice(0, 5).join("; ")}${difetti.length > 5 ? ` (+${difetti.length - 5})` : ""}`);
+      throw new ValidationError({ difetti }, `Struttura non valida: ${difetti.slice(0, 5).join("; ")}${difetti.length > 5 ? ` (+${difetti.length - 5})` : ""}`);
     }
     return withTransaction(async (client) => {
+      await repo.lockScritture(client);
       const esistente = await repo.findByStatus(client, "DRAFT", { forUpdate: true });
       const id = esistente?.versionId ?? (await repo.insertDraft(client, body.note ?? null, actor.userId));
       if (esistente && body.note !== undefined) await repo.setNote(client, id, body.note);
       await repo.replaceDraftNodes(client, id, body.nodes);
+      await repo.touchVersion(client, id);
       const salvata = await repo.findByStatus(client, "DRAFT");
       if (!salvata) throw new NotFoundError("UiStructureDraft");
       return salvata;
@@ -72,6 +76,7 @@ export const uiStructureService = {
   async publish(actor: ActorContext): Promise<{ published: UiStructureVersion }> {
     soloPiattaforma(actor);
     return withTransaction(async (client) => {
+      await repo.lockScritture(client);
       const bozza = await repo.findByStatus(client, "DRAFT", { forUpdate: true });
       if (!bozza) throw new NotFoundError("UiStructureDraft");
       // Ricontrollo al momento di pubblicare: le pagine attive possono essere cambiate dopo il salvataggio.
@@ -92,6 +97,7 @@ export const uiStructureService = {
   async discard(actor: ActorContext): Promise<UiStructureDiscardResponse> {
     soloPiattaforma(actor);
     return withTransaction(async (client) => {
+      await repo.lockScritture(client);
       const bozza = await repo.findByStatus(client, "DRAFT", { forUpdate: true });
       if (!bozza) return { discarded: false };
       await repo.setStatus(client, bozza.versionId, "DISCARDED");
@@ -103,6 +109,7 @@ export const uiStructureService = {
   async restoreStandard(actor: ActorContext): Promise<UiStructureRestoreResponse> {
     soloPiattaforma(actor);
     return withTransaction(async (client) => {
+      await repo.lockScritture(client);
       const attuale = await repo.findByStatus(client, "PUBLISHED", { forUpdate: true });
       if (!attuale) return { published: null, archivedVersionId: null };
       await repo.setStatus(client, attuale.versionId, "ARCHIVED");

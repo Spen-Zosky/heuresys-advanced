@@ -185,3 +185,15 @@ export async function activeInterfaceCodes(q: DbConnector): Promise<Set<string>>
   );
   return new Set(res.rows.map((r) => r.code));
 }
+
+/**
+ * Serializza le scritture sulla struttura: una sola transazione alla volta tiene la bozza e la pubblicata.
+ * Serve anche quando la bozza non esiste ancora (FOR UPDATE non blocca una riga che non c'è).
+ */
+export async function lockScritture(q: DbConnector): Promise<void> {
+  await q.query(`SELECT pg_advisory_xact_lock(hashtext('ui_structure'))`);
+}
+
+export async function touchVersion(q: DbConnector, versionId: string): Promise<void> {
+  await q.query(`UPDATE sys.sys_ui_structure_versions SET updated_at = now() WHERE ui_structure_version_id = $1`, [versionId]);
+}

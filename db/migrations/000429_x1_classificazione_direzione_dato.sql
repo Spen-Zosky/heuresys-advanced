@@ -365,6 +365,8 @@ VALUES
   ('sys_mandate_act_audit', 'infrastruttura', 'EMENDATO per la mig 000475 (ADR-0050 D4): popolata da un trigger di database, registro di audit degli atti di mandato'),
   ('sys_agent_capabilities', 'infrastruttura', 'EMENDATO per la mig 000480 (ADR-0053 A1, ADR-0056 D2): catalogo di piattaforma delle capacita'' degli agenti, nessun dato di un tenant'),
   ('sys_agent_capability_operations', 'infrastruttura', 'EMENDATO per la mig 000480 (ADR-0053 A1, ADR-0056 D2): elenco chiuso delle operazioni di una capacita'' con la classe A/B/C, nessun dato di un tenant'),
+  ('sys_ui_structure_versions', 'infrastruttura', 'EMENDATO per la mig 000541: versioni della struttura della barra laterale (bozza, pubblicata, archivio), uguale per tutti i tenant, scritte solo dall''API da PLATFORM_ADMIN, nessun dato di un tenant'),
+  ('sys_ui_structure_nodes', 'infrastruttura', 'EMENDATO per la mig 000541: nodi (gruppi, rami, voci) di una versione della struttura della barra laterale, nessun dato di un tenant'),
   ('sys_agent_capability_activations', 'nativo', 'EMENDATO per la mig 000480 (ADR-0053 A1): attivazioni di una capacita'' per tenant, scritte solo dall''API, nessuno scrittore di importazione'),
   ('sys_agent_conversations', 'nativo', 'EMENDATO per la mig 000483 (ADR-0056 D4): conversazioni di una persona con l''assistente, scritte solo dall''API, nessuno scrittore di importazione'),
   ('sys_agent_activities', 'nativo', 'EMENDATO per la mig 000483 (ADR-0056 D4): attivita'' dell''assistente in una conversazione, scritte solo dall''API'),
@@ -421,15 +423,15 @@ BEGIN
   -- database vuoto le due misure coincidono (315); su uno gia' popolato le righe in piu'
   -- appartengono ad altri file e non sono un errore di questo.
   SELECT count(*) INTO n_dich FROM _classificazione_000429;
-  IF n_dich <> 346 THEN
-    RAISE EXCEPTION '000429: il file dichiara % righe di classificazione, attese 346', n_dich;
+  IF n_dich <> 348 THEN
+    RAISE EXCEPTION '000429: il file dichiara % righe di classificazione, attese 348', n_dich;
   END IF;
 
   SELECT count(*) INTO n_proprie
     FROM _classificazione_000429 d
     JOIN sys.sys_classificazione_direzione_dato c ON c.tabella = d.tabella AND c.stato = d.stato;
-  IF n_proprie <> 346 THEN
-    RAISE EXCEPTION '000429: attese 346 righe di classificazione di questo file, trovate %', n_proprie;
+  IF n_proprie <> 348 THEN
+    RAISE EXCEPTION '000429: attese 348 righe di classificazione di questo file, trovate %', n_proprie;
   END IF;
 
   SELECT count(*) INTO n_non_class FROM sys.v_tabelle_non_classificate;
@@ -454,14 +456,15 @@ BEGIN
   -- 78 ibrido e 130 importato da 000448: sys_user_position_assignments e' ibrido gia' qui, prima
   --   della sentinella 000447 (altrimenti ogni deploy la riportava a importato fino alla 000448).
   -- 79 ibrido e 129 importato da 000533: sys_critical_positions passa da importato a ibrido.
-  IF n_ibrido <> 79 OR n_nativo <> 92 OR n_importato <> 129 OR n_infra <> 46 THEN
-    RAISE EXCEPTION '000429: conteggio inatteso — ibrido=% nativo=% importato=% infrastruttura=% (attesi 79/92/129/46)',
+  -- 48 infrastruttura da 000541: le due tabelle della struttura della barra laterale.
+  IF n_ibrido <> 79 OR n_nativo <> 92 OR n_importato <> 129 OR n_infra <> 48 THEN
+    RAISE EXCEPTION '000429: conteggio inatteso — ibrido=% nativo=% importato=% infrastruttura=% (attesi 79/92/129/48)',
       n_ibrido, n_nativo, n_importato, n_infra;
   END IF;
 
   SELECT count(*) INTO n_tot FROM sys.sys_classificazione_direzione_dato;
   n_altre := n_tot - n_proprie;
-  RAISE NOTICE '000429: 346 tabelle classificate (79 ibrido, 92 nativo, 129 importato, 46 infrastruttura); altre righe gia'' presenti, di altri file: %; v_tabelle_non_classificate a zero.', n_altre;
+  RAISE NOTICE '000429: 348 tabelle classificate (79 ibrido, 92 nativo, 129 importato, 48 infrastruttura); altre righe gia'' presenti, di altri file: %; v_tabelle_non_classificate a zero.', n_altre;
 END $$;
 
 COMMIT;

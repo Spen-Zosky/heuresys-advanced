@@ -130,7 +130,7 @@ export default function ContentEditPage() {
   const perms = useCurrentUserPermissions();
   const can = useMemo(() => {
     const set = new Set(perms.data?.permissions ?? []);
-    return { update: set.has("content:update"), publish: set.has("content:publish") };
+    return { update: set.has("content:update"), delete: set.has("content:delete"), publish: set.has("content:publish") };
   }, [perms.data]);
 
   const invalidateDoc = () => {
@@ -203,7 +203,7 @@ export default function ContentEditPage() {
         header: t("content.detail.vCols.actions"),
         align: "right",
         cell: (v) =>
-          v.versionId === currentVersionId ? (
+          v.versionId === currentVersionId || !can.update ? (
             <span className="text-xs text-muted-foreground">—</span>
           ) : (
             <Button
@@ -219,7 +219,7 @@ export default function ContentEditPage() {
           ),
       },
     ],
-    [t, currentVersionId, restore, fmt],
+    [t, currentVersionId, restore, fmt, can.update],
   );
 
   if (detail.isError) {
@@ -306,6 +306,8 @@ export default function ContentEditPage() {
             className="grid grid-cols-1 gap-3 md:grid-cols-2"
             noValidate
           >
+            {/* Senza content:update i campi si leggono soltanto: il salvataggio darebbe 403. */}
+            <fieldset disabled={!can.update} className="contents">
             <div className="md:col-span-2">
               <label htmlFor="edit-title-input" className="mb-1 block text-sm font-medium text-foreground">
                 {t("content.create.titleLabel")} <span aria-hidden="true">*</span>
@@ -362,19 +364,24 @@ export default function ContentEditPage() {
               </label>
               <Input id="edit-changenote-input" data-testid="content-edit-changenote" {...register("changeNote")} />
             </div>
+            </fieldset>
             <div className="flex flex-wrap items-center gap-3 md:col-span-2">
-              <Button type="submit" data-testid="content-edit-submit" disabled={isSubmitting || save.isPending || !doc}>
-                {isSubmitting || save.isPending ? t("content.detail.saving") : t("content.detail.save")}
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                data-testid="content-delete"
-                disabled={remove.isPending || !doc}
-                onClick={() => remove.mutate()}
-              >
-                {remove.isPending ? t("content.detail.deleting") : t("content.detail.delete")}
-              </Button>
+              {can.update && (
+                <Button type="submit" data-testid="content-edit-submit" disabled={isSubmitting || save.isPending || !doc}>
+                  {isSubmitting || save.isPending ? t("content.detail.saving") : t("content.detail.save")}
+                </Button>
+              )}
+              {can.delete && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  data-testid="content-delete"
+                  disabled={remove.isPending || !doc}
+                  onClick={() => remove.mutate()}
+                >
+                  {remove.isPending ? t("content.detail.deleting") : t("content.detail.delete")}
+                </Button>
+              )}
               {feedback && (
                 <p
                   data-testid={feedback.kind === "ok" ? "content-edit-success" : "content-edit-error"}

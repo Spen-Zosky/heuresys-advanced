@@ -30,6 +30,8 @@ export const JobRoleSchema = z.object({
   description: z.string().nullable(),
   seniorityLevel: JobRoleSenioritySchema.nullable(),
   metadata: z.record(z.string(), z.unknown()),
+  // true = voce del catalogo comune (nessun proprietario): la modifica è del solo mandato di piattaforma.
+  isGlobal: z.boolean(),
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
 });

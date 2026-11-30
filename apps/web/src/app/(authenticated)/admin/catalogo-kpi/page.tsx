@@ -37,9 +37,12 @@ async function leggiTutto<T>(percorso: string, limite: number): Promise<T[]> {
 }
 
 function useNomi() {
-  const kpi = useQuery({ queryKey: ["kpi-definitions", "tutti"], queryFn: () => leggiTutto<KpiDefinition>("/v1/kpi-definitions", 200) });
-  const processi = useQuery({ queryKey: ["blueprint-processes", "tutti"], queryFn: () => leggiTutto<BlueprintProcess>("/v1/blueprint-processes", 500) });
-  const unita = useQuery({ queryKey: ["organization-units", "tutte"], queryFn: () => leggiTutto<OrganizationUnit>("/v1/organization-units", 200) });
+  // Ogni lettura parte solo se la persona ha il permesso che la rotta chiede: senza, la pagina
+  // si aprirebbe con una chiamata rifiutata (403) e il nome mancherebbe comunque.
+  const perms = useCurrentUserPermissions().data?.permissions ?? [];
+  const kpi = useQuery({ queryKey: ["kpi-definitions", "tutti"], enabled: perms.includes("kpi:read"), queryFn: () => leggiTutto<KpiDefinition>("/v1/kpi-definitions", 200) });
+  const processi = useQuery({ queryKey: ["blueprint-processes", "tutti"], enabled: perms.includes("blueprint:read"), queryFn: () => leggiTutto<BlueprintProcess>("/v1/blueprint-processes", 500) });
+  const unita = useQuery({ queryKey: ["organization-units", "tutte"], enabled: perms.includes("organization_unit:read"), queryFn: () => leggiTutto<OrganizationUnit>("/v1/organization-units", 200) });
   return {
     kpi: [...(kpi.data ?? [])].sort((a, b) => a.name.localeCompare(b.name, "it")),
     processi: [...(processi.data ?? [])].sort((a, b) => a.name.localeCompare(b.name, "it")),

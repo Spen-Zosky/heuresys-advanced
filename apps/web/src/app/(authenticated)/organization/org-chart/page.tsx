@@ -23,6 +23,7 @@ import { useCan, useCurrentUser } from "@/lib/api/auth";
 import { useTranslation } from "react-i18next";
 import { Layers } from "lucide-react";
 import { Card, CardContent } from "@heuresys/ui";
+import { usePuoAprire } from "@/lib/pagina-aperta";
 import { PageHeader } from "@/components/intestazione-pagina";
 import { VistaOrganigramma } from "@/components/organigramma/vista";
 
@@ -45,6 +46,7 @@ export default function OrgChartPage() {
   const predefinito = clienti.length > 1 && me.data ? (clienti.find((x) => x.tenantId !== me.data?.tenantId)?.tenantId ?? null) : null;
   const tenantId = richiesto ?? (scelto || predefinito);
   const puoBackstage = useCan("ghost_unit:read");
+  const puoApriOrganizzazione = usePuoAprire("/organization");
   return (
     <div data-testid="org-chart-page" className="mx-auto max-w-[96rem] space-y-6 px-6 pb-8">
       <PageHeader
@@ -62,7 +64,7 @@ export default function OrgChartPage() {
           </Link> : undefined
         }
         breadcrumbs={
-          <Link
+          !puoApriOrganizzazione ? undefined : <Link
             href="/organization"
             data-testid="org-chart-back"
             className="text-sm text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"

@@ -5415,7 +5415,11 @@ BEGIN
     UPDATE sys.sys_time_off_balances SET balance_used_days = balance_used_days + 7
      WHERE ctid = (SELECT ctid FROM sys.sys_time_off_balances
                    WHERE balance_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
-                     AND balance_leave_type = 'VACATION' LIMIT 1);
+                     AND balance_leave_type = 'VACATION'
+                     -- l'anno dell'ultima presenza: dal 1/12 esistono i saldi dell'anno dopo (000535),
+                     -- che C1c(ii) non guarda, e un LIMIT 1 senza anno poteva pescarli.
+                     AND balance_year = extract(year FROM (SELECT max(attendance_date) FROM sys.sys_attendance))::int
+                   LIMIT 1);
     PERFORM staging.storia36_check_c1c(current_setting('storia36.window_start')::date);
     RAISE EXCEPTION 'ST_NOT_FIRED';
   EXCEPTION WHEN OTHERS THEN

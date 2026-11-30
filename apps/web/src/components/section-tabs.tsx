@@ -19,7 +19,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { cn } from "@heuresys/ui";
-import { useCurrentUserPermissions } from "@/lib/api/auth";
+import { useCurrentUserPermissions, useMyInterfaces } from "@/lib/api/auth";
+import { pageVerdict } from "@/lib/page-guard";
 
 type Tab = { href: string; key: string };
 type Group = { id: string; tabs: ReadonlyArray<Tab> };
@@ -137,12 +138,16 @@ export function SectionTabs() {
   const pathname = usePathname() ?? "";
   const { t } = useTranslation("shell");
   const perms = useCurrentUserPermissions();
+  const registro = useMyInterfaces().data?.routes ?? [];
   const group = MERGE_GROUPS.find((g) => g.tabs.some((tb) => matchHref(pathname, tb.href)));
   if (!group) return null;
   // Una scheda si mostra se chi guarda ha il permesso dei suoi dati; quella su cui si è resta
   // sempre (la pagina stessa dice «non hai accesso» se serve). Mentre i permessi si caricano, le
   // schede con un permesso compaiono dopo, non prima.
   const tabs = group.tabs.filter((tb) => {
+    // Una scheda che la guardia di pagina chiuderebbe (il registro la nega a questo ruolo) non si
+    // mostra: il clic porterebbe a una pagina negata. Con il registro non ancora caricato non si nega niente.
+    if (!matchHref(pathname, tb.href) && pageVerdict(tb.href, registro, SECTION_TAB_GROUPS).kind === "denied") return false;
     const p = permessoDellaScheda(tb.href);
     return !p || matchHref(pathname, tb.href) || (perms.data?.permissions.includes(p) ?? false);
   });

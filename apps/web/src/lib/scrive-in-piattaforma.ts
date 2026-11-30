@@ -17,3 +17,12 @@ export function useScriveInPiattaforma(): (permesso: string) => boolean {
   const dati = useCurrentUserPermissions().data;
   return (permesso) => puoScrivereInPiattaforma(dati?.roles, dati?.permissions, permesso);
 }
+
+/**
+ * Chi può modificare le voci GLOBALI dei cataloghi (competenze, mansioni del catalogo comune, KPI,
+ * moduli formativi): il servizio le accetta solo dal mandato di piattaforma. Le voci del proprio
+ * tenant le modifica chi ha il permesso di aggiornamento. Per ruolo, mai per persona.
+ */
+export function useHaMandatoPiattaforma(): boolean {
+  return (useCurrentUserPermissions().data?.roles ?? []).includes("PLATFORM_ADMIN");
+}

@@ -31,13 +31,14 @@ interface Row {
   job_role_description: string | null;
   job_role_seniority_level: string | null;
   job_role_metadata: Record<string, unknown>;
+  job_role_tenant_id: string | null;
   created_at: Date;
   updated_at: Date;
 }
 
 const COLS = `job_role_id, job_role_family_id, job_role_code, job_role_name,
   job_role_description, job_role_seniority_level, job_role_metadata,
-  created_at, updated_at`;
+  job_role_tenant_id, created_at, updated_at`;
 
 function toJr(r: Row): JobRole {
   return {
@@ -48,6 +49,7 @@ function toJr(r: Row): JobRole {
     description: r.job_role_description,
     seniorityLevel: r.job_role_seniority_level as JobRole["seniorityLevel"],
     metadata: r.job_role_metadata,
+    isGlobal: r.job_role_tenant_id === null,
     createdAt: r.created_at.toISOString(),
     updatedAt: r.updated_at.toISOString(),
   };

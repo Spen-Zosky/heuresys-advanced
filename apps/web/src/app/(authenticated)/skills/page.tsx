@@ -9,11 +9,12 @@ import type { Skill } from "@heuresys/shared";
 import { usePaginatedList } from "@/lib/hooks/use-paginated-list";
 import { DataTablePanel, type DataColumn } from "@/components/data-table-panel";
 import { SemanticSearchPanel } from "@/components/semantic-search-panel";
+import { useHaMandatoPiattaforma } from "@/lib/scrive-in-piattaforma";
 import { StatusPill } from "@/components/status-pill";
 import { SkillCreator, SkillEditor } from "./_components/skill-forms";
 import { SkillAliasesPanel, SkillEdgesPanel } from "./_components/skill-relations";
 
-function buildColumns(t: TFunction, onEdit: (id: string) => void): DataColumn<Skill>[] {
+function buildColumns(t: TFunction, onEdit: (id: string) => void, puoGlobali: boolean): DataColumn<Skill>[] {
   return [
     { header: t("shared.code"), cell: (s) => <Codice value={s.code} /> },
     { header: t("shared.name"), cell: (s) => <span className="font-medium text-foreground" data-nome-proprio="">{s.name}</span> },
@@ -27,11 +28,12 @@ function buildColumns(t: TFunction, onEdit: (id: string) => void): DataColumn<Sk
     },
     {
       header: t("common:table.actions"),
-      cell: (s) => (
+      // Le voci globali le modifica solo il mandato di piattaforma: altrimenti il comando darebbe 403.
+      cell: (s) => (s.isGlobal && !puoGlobali ? null : (
         <Button type="button" variant="outline" data-testid={`skill-edit-${s.code}`} onClick={() => onEdit(s.skillId)}>
           {t("skills.form.edit")}
         </Button>
-      ),
+      )),
     },
   ];
 }
@@ -45,7 +47,8 @@ export default function SkillsCataloguePage() {
   // voce appena creata (o una da correggere) e' irraggiungibile per modificarla.
   // Il filtro lo applica il SERVER — l'API lo offre gia' (#43).
   const [cerca, setCerca] = useState("");
-  const columns = useMemo(() => buildColumns(t, setEditingId), [t]);
+  const puoGlobali = useHaMandatoPiattaforma();
+  const columns = useMemo(() => buildColumns(t, setEditingId, puoGlobali), [t, puoGlobali]);
   // C4 (#42): server-side pagination. The catalogue holds ~14k rows — the legacy
   // `?limit=200` silently truncated it to the first page's worth.
   const skills = usePaginatedList<Skill>({

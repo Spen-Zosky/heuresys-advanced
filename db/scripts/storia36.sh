@@ -264,6 +264,25 @@ prune_reports() {
   log "retention: rimossi ${#vecchi[@]} report oltre gli ultimi $keep"
 }
 
+# Copia durevole del report: la cartella del repo sta dentro la copia rilasciata
+# e sparisce con la potatura dei rilasci. Fuori dal repo, ultimi 90 report.
+# Non blocca mai la custodia: se la copia fallisce lo dice e prosegue.
+conserva_report() {
+  local dir="${STORIA36_REPORT_DURABLE_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/heuresys-advanced/storia36}" keep=90 f n
+  local -a buoni=() vecchi=()
+  mkdir -p "$dir" && cp -f -- "$1" "$dir/" || { log "attenzione: copia durevole del report non riuscita ($dir)"; return 0; }
+  for f in "$dir"/custodia-*.md; do
+    [[ "$(basename "$f")" =~ ^custodia-[0-9]{4}-[0-9]{2}-[0-9]{2}\.md$ ]] || continue
+    buoni+=("$f")
+  done
+  n=$(( ${#buoni[@]} - keep ))
+  if (( n > 0 )); then
+    vecchi=("${buoni[@]:0:$n}")
+    rm -f -- "${vecchi[@]}"
+  fi
+  log "report conservato: $dir/$(basename "$1")"
+}
+
 custodia() {
   local today report rawlog overall=0
   today="$(date +%F)"
@@ -346,9 +365,16 @@ custodia() {
     echo "</details>"
   } >"$report"
 
+  # Un rosso si legge dal journal senza il report: i nomi dei check rossi vanno
+  # anche su stderr (il 28/11/2026 il journal diceva solo «check ROSSI» e il
+  # report era stato potato col rilascio, quindi il check non si e' piu' trovato).
+  if [[ "$overall" -ne 0 ]]; then
+    grep -E '\[ROSSO\]' "$rawlog" | sed 's/^/[storia36] ROSSO: /' >&2 || true
+  fi
   rm -f "$rawlog"
   log "report: ${report#"$REPO_ROOT"/}"
   prune_reports
+  conserva_report "$report"
   if [[ "$overall" -eq 0 ]]; then
     log "custodia VERDE"
   else

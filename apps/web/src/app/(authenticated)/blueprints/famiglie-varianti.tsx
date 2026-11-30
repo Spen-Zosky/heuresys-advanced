@@ -14,7 +14,7 @@ import { useTranslation } from "react-i18next";
 import { Button, Input } from "@heuresys/ui";
 import type { BlueprintFamily, EnterpriseSizeBand } from "@heuresys/shared";
 import { apiFetch } from "@/lib/api/fetch";
-import { useCurrentUserPermissions } from "@/lib/api/auth";
+import { useScriveInPiattaforma } from "@/lib/scrive-in-piattaforma";
 
 const CAMPO =
   "w-full rounded-input border border-border bg-background px-2 py-1 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -61,9 +61,10 @@ function Famiglia({ f, puoCorreggere }: { f: BlueprintFamily; puoCorreggere: boo
 export function FamiglieVarianti({ famiglie }: { famiglie: BlueprintFamily[] }) {
   const { t } = useTranslation("blueprints");
   const qc = useQueryClient();
-  const perms = useCurrentUserPermissions().data?.permissions ?? [];
-  const puoCreare = perms.includes("blueprint:activate");
-  const puoCorreggere = perms.includes("blueprint:override");
+  // Famiglie e varianti di blueprint le scrive solo il PLATFORM_ADMIN (il servizio rifiuta gli altri).
+  const puoScrivere = useScriveInPiattaforma();
+  const puoCreare = puoScrivere("blueprint:activate");
+  const puoCorreggere = puoScrivere("blueprint:override");
   const fasce = useQuery({
     queryKey: ["enterprise-size-bands"],
     queryFn: () => apiFetch<{ items: EnterpriseSizeBand[] }>("/v1/enterprise-size-bands?limit=200"),

@@ -88,7 +88,7 @@ SELECT (EXISTS (SELECT 1 FROM sys.sys_organization_units
 \endif
 
 LOCK TABLE sys.sys_organization_units, sys.sys_positions, sys.sys_user_position_assignments,
-           sys.sys_user_auth_roles IN SHARE ROW EXCLUSIVE MODE;
+           sys.sys_user_auth_roles, sys.sys_visualization_nodes, sys.sys_visualization_edges IN SHARE ROW EXCLUSIVE MODE;
 
 CREATE TEMP TABLE ctx ON COMMIT DROP AS
 SELECT '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'::uuid AS tenant, gen_random_uuid() AS run_id,
@@ -399,6 +399,75 @@ SELECT entity_table, entity_id, field, 'en', testo, 'LLM' FROM en
 ON CONFLICT (entity_table, entity_id, field, locale) DO UPDATE
   SET text = EXCLUDED.text, source = 'LLM', updated_at = now()
   WHERE sys_reference_translations.text IS DISTINCT FROM EXCLUDED.text;
+
+-- 9b. Il grafo dell'organigramma attivo (sys_visualization_*): i tre posti nuovi hanno un nodo, una disposizione e un
+-- arco REPORTS_TO; i riporti cambiati (capo ufficio personale e specialista formazione) puntano al nodo nuovo; il gruppo
+-- DIV-HR diventa DIV-HRO. Il giornale registra le righe prima di scriverle; l'inversa le rimette o le toglie.
+CREATE TEMP TABLE grafo ON COMMIT DROP AS
+SELECT g.graph_id FROM sys.sys_visualization_graphs g
+ WHERE g.graph_tenant_id = (SELECT tenant FROM ctx) AND g.graph_type = 'ORG_CHART' AND g.graph_is_active;
+INSERT INTO staging.rtl_direzione_risorse_umane_undo (run_id, azione, tabella, chiave, riga_prima)
+SELECT (SELECT run_id FROM ctx), 'UPDATE', 'sys_visualization_nodes', n.node_id, to_jsonb(n)
+  FROM sys.sys_visualization_nodes n
+ WHERE n.node_graph_id IN (SELECT graph_id FROM grafo) AND n.node_group_key = 'DIV-HR'
+UNION ALL
+SELECT (SELECT run_id FROM ctx), 'UPDATE', 'sys_visualization_edges', e.edge_id, to_jsonb(e)
+  FROM sys.sys_visualization_edges e JOIN sys.sys_visualization_nodes s ON s.node_id = e.edge_source_node_id
+ WHERE e.edge_graph_id IN (SELECT graph_id FROM grafo) AND e.edge_type = 'REPORTS_TO'
+   AND s.node_source_entity_id IN (SELECT id FROM po WHERE c IN ('POS-CMD-UFF-PERS', 'POS-UFF-ORG-SPFO-1'));
+UPDATE sys.sys_visualization_nodes SET node_group_key = 'DIV-HRO'
+ WHERE node_graph_id IN (SELECT graph_id FROM grafo) AND node_group_key = 'DIV-HR';
+WITH nuovi AS (
+  INSERT INTO sys.sys_visualization_nodes (node_graph_id, node_source_entity_type, node_source_entity_id, node_label,
+                                           node_type, node_group_key, node_metadata)
+  SELECT n.node_graph_id, 'POSITION', nv.position_id, nv.position_title, n.node_type, n.node_group_key, n.node_metadata
+    FROM (VALUES ('POS-CMD-UFF-PERS', 'POS-CMD-DIR-HR'), ('POS-UFF-PERS-ADPE-1', 'POS-UFF-PERS-ADPE-2'),
+                 ('POS-UFF-ORG-SPFO-1', 'POS-UFF-ORG-SPFO-2')) AS m(modello, nuovo)
+    JOIN po ON po.c = m.modello
+    JOIN sys.sys_positions nv ON nv.position_code = m.nuovo AND nv.position_tenant_id = (SELECT tenant FROM ctx)
+    JOIN sys.sys_visualization_nodes n ON n.node_source_entity_type = 'POSITION' AND n.node_source_entity_id = po.id
+     AND n.node_graph_id IN (SELECT graph_id FROM grafo)
+   WHERE NOT EXISTS (SELECT 1 FROM sys.sys_visualization_nodes x
+                      WHERE x.node_graph_id = n.node_graph_id AND x.node_source_entity_id = nv.position_id)
+  RETURNING node_id
+)
+INSERT INTO staging.rtl_direzione_risorse_umane_undo (run_id, azione, tabella, chiave)
+SELECT (SELECT run_id FROM ctx), 'INSERT', 'sys_visualization_nodes', node_id FROM nuovi;
+-- la disposizione (regola C11a(ii)): il nodo nuovo ha una posizione in ogni disposizione, accanto a quella del modello.
+-- Cadono con il nodo alla sua cancellazione (chiave esterna ON DELETE CASCADE).
+INSERT INTO sys.sys_visualization_node_layouts (layout_id, node_id, x, y, z, locked)
+SELECT nl.layout_id, nv.node_id, nl.x + 40, nl.y + 40, nl.z, false
+  FROM (VALUES ('POS-CMD-UFF-PERS', 'POS-CMD-DIR-HR'), ('POS-UFF-PERS-ADPE-1', 'POS-UFF-PERS-ADPE-2'),
+               ('POS-UFF-ORG-SPFO-1', 'POS-UFF-ORG-SPFO-2')) AS m(modello, nuovo)
+  JOIN po ON po.c = m.modello
+  JOIN sys.sys_positions np ON np.position_code = m.nuovo AND np.position_tenant_id = (SELECT tenant FROM ctx)
+  JOIN sys.sys_visualization_nodes old ON old.node_source_entity_type = 'POSITION' AND old.node_source_entity_id = po.id
+   AND old.node_graph_id IN (SELECT graph_id FROM grafo)
+  JOIN sys.sys_visualization_nodes nv ON nv.node_graph_id = old.node_graph_id AND nv.node_source_entity_id = np.position_id
+  JOIN sys.sys_visualization_node_layouts nl ON nl.node_id = old.node_id
+ON CONFLICT (layout_id, node_id) DO NOTHING;
+-- i riporti cambiati puntano al nodo del loro nuovo capo
+UPDATE sys.sys_visualization_edges e
+   SET edge_target_node_id = t.node_id
+  FROM sys.sys_visualization_nodes s, sys.sys_positions p, sys.sys_visualization_nodes t
+ WHERE e.edge_graph_id IN (SELECT graph_id FROM grafo) AND e.edge_type = 'REPORTS_TO'
+   AND s.node_id = e.edge_source_node_id AND p.position_id = s.node_source_entity_id
+   AND p.position_id IN (SELECT id FROM po WHERE c IN ('POS-CMD-UFF-PERS', 'POS-UFF-ORG-SPFO-1'))
+   AND t.node_graph_id = e.edge_graph_id AND t.node_source_entity_id = p.position_reports_to_position_id;
+WITH nuovi AS (
+  INSERT INTO sys.sys_visualization_edges (edge_graph_id, edge_source_node_id, edge_target_node_id, edge_type)
+  SELECT s.node_graph_id, s.node_id, t.node_id, 'REPORTS_TO'
+    FROM sys.sys_positions nv
+    JOIN sys.sys_visualization_nodes s ON s.node_source_entity_type = 'POSITION' AND s.node_source_entity_id = nv.position_id
+     AND s.node_graph_id IN (SELECT graph_id FROM grafo)
+    JOIN sys.sys_visualization_nodes t ON t.node_graph_id = s.node_graph_id AND t.node_source_entity_id = nv.position_reports_to_position_id
+   WHERE nv.position_code IN ('POS-CMD-DIR-HR', 'POS-UFF-PERS-ADPE-2', 'POS-UFF-ORG-SPFO-2')
+     AND nv.position_tenant_id = (SELECT tenant FROM ctx)
+     AND NOT EXISTS (SELECT 1 FROM sys.sys_visualization_edges e WHERE e.edge_source_node_id = s.node_id AND e.edge_type = 'REPORTS_TO')
+  RETURNING edge_id
+)
+INSERT INTO staging.rtl_direzione_risorse_umane_undo (run_id, azione, tabella, chiave)
+SELECT (SELECT run_id FROM ctx), 'INSERT', 'sys_visualization_edges', edge_id FROM nuovi;
 
 -- 10. L'organizzazione ghost si riforma sull'albero nuovo (il codice della divisione è cambiato).
 CREATE TEMP TABLE riforma ON COMMIT DROP AS SELECT * FROM sys.sys_ghost_riforma((SELECT tenant FROM ctx));

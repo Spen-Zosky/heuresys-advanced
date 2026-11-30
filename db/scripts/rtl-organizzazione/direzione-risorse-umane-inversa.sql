@@ -34,7 +34,7 @@ BEGIN;
 SELECT set_config('rtl.run_id', :'run_id', true);
 
 LOCK TABLE sys.sys_organization_units, sys.sys_positions, sys.sys_user_position_assignments,
-           sys.sys_user_auth_roles IN SHARE ROW EXCLUSIVE MODE;
+           sys.sys_user_auth_roles, sys.sys_visualization_nodes, sys.sys_visualization_edges IN SHARE ROW EXCLUSIVE MODE;
 
 DO $$
 DECLARE v_run uuid := current_setting('rtl.run_id')::uuid; n int; r record;
@@ -103,6 +103,24 @@ BEGIN
            user_position_assignment_notes = r.riga_prima->>'user_position_assignment_notes'
      WHERE user_position_assignment_id = r.chiave;
   END LOOP;
+
+  -- 2b. il grafo dell'organigramma: gli archi e i gruppi tornano com'erano, gli archi e i nodi nuovi si tolgono
+  -- (le disposizioni dei nodi nuovi cadono con loro: chiave esterna ON DELETE CASCADE)
+  FOR r IN SELECT chiave, riga_prima FROM staging.rtl_direzione_risorse_umane_undo
+            WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'UPDATE' AND tabella = 'sys_visualization_edges' LOOP
+    UPDATE sys.sys_visualization_edges SET edge_target_node_id = (r.riga_prima->>'edge_target_node_id')::uuid
+     WHERE edge_id = r.chiave;
+  END LOOP;
+  FOR r IN SELECT chiave, riga_prima FROM staging.rtl_direzione_risorse_umane_undo
+            WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'UPDATE' AND tabella = 'sys_visualization_nodes' LOOP
+    UPDATE sys.sys_visualization_nodes SET node_group_key = r.riga_prima->>'node_group_key' WHERE node_id = r.chiave;
+  END LOOP;
+  DELETE FROM sys.sys_visualization_edges
+   WHERE edge_id IN (SELECT chiave FROM staging.rtl_direzione_risorse_umane_undo
+                      WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'INSERT' AND tabella = 'sys_visualization_edges');
+  DELETE FROM sys.sys_visualization_nodes
+   WHERE node_id IN (SELECT chiave FROM staging.rtl_direzione_risorse_umane_undo
+                      WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'INSERT' AND tabella = 'sys_visualization_nodes');
 
   -- 3. le posizioni: i riporti tornano; i posti nuovi si tolgono
   FOR r IN SELECT chiave, riga_prima FROM staging.rtl_direzione_risorse_umane_undo

@@ -19,6 +19,7 @@ import { PageHeader } from "@/components/intestazione-pagina";
 import { StatoCaricamento, StatoErrore, StatoNegato } from "@/components/stato-pagina";
 import { apiFetch } from "@/lib/api/fetch";
 import { useCurrentUserPermissions } from "@/lib/api/auth";
+import { useScriveInPiattaforma } from "@/lib/scrive-in-piattaforma";
 import { useFormat } from "@/lib/format";
 
 const SELECT_CLASS =
@@ -50,9 +51,9 @@ function PerProcesso() {
   const { t } = useTranslation("admin");
   const fmt = useFormat();
   const qc = useQueryClient();
-  const perms = useCurrentUserPermissions().data?.permissions ?? [];
   // K15: la colonna «Togli» c'è solo per chi può togliere; per gli altri sarebbe vuota in ogni riga.
-  const puoTogliere = perms.includes("process_kpi_template:delete");
+  const puoScrivere = useScriveInPiattaforma();
+  const puoTogliere = puoScrivere("process_kpi_template:delete");
   const nomi = useNomi();
   const [scelta, setScelta] = useState({ processId: "", kpiId: "", peso: "1" });
   const righe = useQuery({ queryKey: ["process-kpi-templates"], queryFn: () => leggiTutto<ProcessKpiTemplate>("/v1/process-kpi-templates", 500) });
@@ -101,7 +102,7 @@ function PerProcesso() {
             ))}
           </tbody>
         </table>
-        {perms.includes("process_kpi_template:update") && (
+        {puoScrivere("process_kpi_template:update") && (
           <div className="grid grid-cols-1 items-end gap-3 md:grid-cols-4">
             <label className="text-sm font-medium text-foreground">{t("catalogoKpi.processi.processo")}
               <select className={SELECT_CLASS} value={scelta.processId} onChange={(e) => setScelta({ ...scelta, processId: e.target.value })} data-testid="kpi-template-process-process">

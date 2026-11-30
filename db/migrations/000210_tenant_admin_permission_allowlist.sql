@@ -164,9 +164,11 @@ INSERT INTO _ta_allowlist(code) VALUES
     ('okr:delete'),
     ('okr:read'),
     ('okr:update'),
-    ('operating_model:delete'),
     ('operating_model:read'),
-    ('operating_model:update'),
+    -- [2026-11-29, decisione di Enzo] TENANT_ADMIN e' il responsabile tecnologico della Divisione IT e non
+    -- ha un ruolo sui contenuti: `operating_model:update|delete` (editor delle Tassonomie) e tutto
+    -- `process_kpi_template:*` (Catalogo dei KPI) sono TOLTI (000539). `operating_model:read` RESTA:
+    -- l'onboarding tecnologico (tipizzazione dell'impresa, fascicolo del tenant) carica da li' l'elenco dei modelli.
     ('org_director:read'),
     ('organization_unit:create'),
     ('organization_unit:delete'),
@@ -185,9 +187,6 @@ INSERT INTO _ta_allowlist(code) VALUES
     ('position:read'),
     ('position:update'),
     ('predictions:read'),
-    ('process_kpi_template:delete'),
-    ('process_kpi_template:read'),
-    ('process_kpi_template:update'),
     ('process_owner:read'),
     ('provenance:read'),
     ('role:assign'),

@@ -1,6 +1,6 @@
 # Piano: la biblioteca dell'assistente, RAG vettoriale con i permessi di chi chiede (2026-11-30)
 
-Stato: **sostanza approvata da Enzo il 2026-11-30 alle 19:14 ora di Roma** (scheda «Approvi la proposta RAG con le quattro raccomandazioni?», risposta «Sì, anche testi sulle persone»), nel thread «Progettare il RAG vettoriale dell'assistente». Le decisioni sono in [ADR-0065](../architecture/adr/0065_la_biblioteca_dell_assistente_rag.md), proposto. Nessuna voce di attuazione è partita.
+Stato: **sostanza approvata da Enzo il 2026-11-30 alle 19:14 ora di Roma** (scheda «Approvi la proposta RAG con le quattro raccomandazioni?», risposta «Sì, anche testi sulle persone»), nel thread «Progettare il RAG vettoriale dell'assistente». Le decisioni sono in [ADR-0065](../architecture/adr/0065_la_biblioteca_dell_assistente_rag.md), ACCETTATO da Enzo il 2026-11-30 alle 19:24 ora di Roma («confermo, puoi partire»). R0 è fatta; l'attuazione riparte da R1 in un thread suo.
 
 ## 1. Che cosa non si chiude con questo piano
 
@@ -12,7 +12,7 @@ Stato: **sostanza approvata da Enzo il 2026-11-30 alle 19:14 ora di Roma** (sche
 
 | id | cosa | chi | fatta quando | stato |
 |---|---|---|---|---|
-| R-Z | Piano e ADR-0065 nel repo | Claude | PR unita | ACTIVE |
+| R-Z | Piano e ADR-0065 nel repo | Claude | PR unita | FATTO con la PR #695 |
 | R0 | Misure sulla VM: versione pgvector, chiave Voyage presente (senza leggerne il valore), spazio disco, conteggio dei documenti vivi, dei contenuti e degli allegati per tenant, dei testi sulle persone per tabella; listino Voyage | Claude, thread con sessione VM | comandi e output con orario | FATTO il 2026-11-30, 18:16-18:21 UTC, sola lettura (rapporto del thread «Misurare la VM per il RAG dell'assistente»; esito: nessun blocco tecnico per R1, il limite è il contenuto) |
 | R1 | Migrazione: tabelle dei pezzi e delle fonti in `sys.*`, indice vettoriale HNSW e indice testuale, registro dei pezzi da rifare, permesso «assistente: ricerca web», pubblico per documento | Claude | ci-rehearsal sul gemello verde; migrazione in produzione con backup verificato; tabelle vuote e indici presenti | GATED su R0 |
 | R2 | Scaffale 1 (piattaforma) caricato; strumento dell'assistente «cerca nella conoscenza» con fonti; ADR e documenti tecnici solo a PLATFORM_ADMIN e HRMS_MANAGER | Claude | login su RTL: «come si avvia un ciclo di valutazione?» cita il wiki o l'ADR giusti; una persona senza mandato non vede gli ADR | GATED su R1 |

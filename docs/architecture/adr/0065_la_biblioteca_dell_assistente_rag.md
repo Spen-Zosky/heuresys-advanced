@@ -1,6 +1,6 @@
 # ADR-0065 — La biblioteca dell'assistente: ricerca per significato con i permessi di chi chiede
 
-- **Status**: PROPOSTO. La sostanza è stata approvata da Enzo Spenuso il 2026-11-30 alle 18:14 UTC (19:14 ora di Roma), nel thread «Progettare il RAG vettoriale dell'assistente», sulla scheda «Approvi la proposta RAG con le quattro raccomandazioni?»: «Sì, anche testi sulle persone». Questo testo traduce la proposta approvata in decisioni; diventa ACCETTATO con la conferma di Enzo sul testo.
+- **Status**: ACCETTATO il 2026-11-30 da Enzo Spenuso, alle 18:24 UTC (19:24 ora di Roma), nel progetto «ENZO: heuresys ecosystem»: «confermo, puoi partire». La sostanza è stata approvata da Enzo Spenuso il 2026-11-30 alle 18:14 UTC (19:14 ora di Roma), nel thread «Progettare il RAG vettoriale dell'assistente», sulla scheda «Approvi la proposta RAG con le quattro raccomandazioni?»: «Sì, anche testi sulle persone». Questo testo traduce la proposta approvata in decisioni.
 - **Date**: 2026-11-30
 - **Redatto da**: Claude Code, thread «Progettare il RAG vettoriale dell'assistente» del progetto «ENZO: heuresys ecosystem».
 - **Richiesta**: Enzo, 2026-11-30 alle 19:11 ora di Roma: rendere l'assistente «più esteso e potente», con un «raffinato sistema di RAG vettorializzato»; alle 19:13: deve capire le domande in linguaggio naturale e trasformarle, quando serve, in interrogazioni sui nostri dati o in ricerche sul web; alle 19:14: deve conoscere e trattare i documenti aziendali del tenant.

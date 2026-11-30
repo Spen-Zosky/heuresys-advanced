@@ -3127,8 +3127,8 @@ RETURNS date[] LANGUAGE sql IMMUTABLE AS $fn$
     DATE '2026-08-04',   -- la ricostruzione dell'organigramma, migrazioni 000244-000246
     DATE '2026-11-28',   -- la Direzione Organizzazione e Processi e Marketing a staff del DG, decisi da Enzo il 2026-11-28
                          -- (db/scripts/rtl-organizzazione/direzione-organizzazione.sql e nomenclatura-titoli.sql)
-    DATE '2026-11-29'    -- la Direzione Risorse Umane sotto la divisione, decisa da Enzo il 2026-11-29
-                         -- (db/scripts/rtl-organizzazione/direzione-risorse-umane.sql)
+    DATE '2026-11-29'    -- la Direzione Rete Commerciale ospita le 10 filiali (rete-commerciale.sql) e la Direzione Risorse Umane
+                         -- nasce sotto la divisione (direzione-risorse-umane.sql): decisioni di Enzo del 2026-11-29, stessa data
   ];
 $fn$;
 
@@ -4076,6 +4076,13 @@ END $fn$;
 --      succession_readiness_scores (3 = `..._horizon`) ·
 --      behavioral_assessments (3 = `..._dimension`).
 --
+--  (d) sys_scenario_results — scrive il motore degli scenari (mig 000515) solo
+--      quando una persona di RTL, o l'assistente per lei, calcola uno scenario:
+--      `scenario_result_computed_at` e' l'istante vero del calcolo, non una
+--      data da far seguire a un fatto storico. Dal momento in cui le righe
+--      superano 30 la parte (iii) la vedeva fuori perimetro e la custodia
+--      diventava rossa (29/11/2026): e' il caso (c), quindi esente.
+--
 --  (c) sys_person_evidence_records — ridatata dal C12, ma non ha un fatto
 --      proprio da seguire (nessun periodo): sta fuori dalla parte (i), che
 --      misura l'aderenza a un fatto, non la sola dispersione.
@@ -4103,7 +4110,7 @@ DECLARE
     'sys_flight_risk_scores', 'sys_gap_analysis_results', 'sys_skill_gap_scores',
     'sys_talent_scores', 'sys_employee_position_fit_scores', 'sys_readiness_scores',
     'sys_succession_scores', 'sys_model_predictions', 'sys_succession_readiness_scores',
-    'sys_behavioral_assessments'];
+    'sys_behavioral_assessments', 'sys_scenario_results'];
   v_i     int;
   v_tab   text;
   v_col   text;
@@ -6640,9 +6647,16 @@ BEGIN
              (staging.storia36_riordini())[2]::timestamp AT TIME ZONE 'Europe/Rome'
      WHERE organization_unit_history_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0';
     PERFORM staging.storia36_check_c6a();
+    -- Il blocco deve SEMPRE annullare cio' che scrive: senza questa eccezione
+    -- l'UPDATE restava nel database (29/11/2026: tutte le date dello storico unita'
+    -- di RTL portate al 2026-08-04). Il rollback del sotto-blocco avviene solo se
+    -- il blocco termina con un'eccezione, quindi si termina sempre con una.
+    RAISE EXCEPTION 'ST_ALLOWED';
   EXCEPTION WHEN OTHERS THEN
-    v_fired := true;
-    RAISE EXCEPTION 'SELFTEST C6a(ii-bis) FALLITO: un riordino REGISTRATO viene rifiutato (%)', SQLERRM;
+    IF SQLERRM <> 'ST_ALLOWED' THEN
+      v_fired := true;
+      RAISE EXCEPTION 'SELFTEST C6a(ii-bis) FALLITO: un riordino REGISTRATO viene rifiutato (%)', SQLERRM;
+    END IF;
   END;
   RAISE NOTICE '[OK] SELFTEST C6a(ii-bis) (il secondo riordino registrato e'' ammesso, rollback)';
 

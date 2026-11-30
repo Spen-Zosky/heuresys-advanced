@@ -28,6 +28,7 @@ CREATE TABLE IF NOT EXISTS staging.rtl_rete_commerciale_organico_undo (
   undo_id bigserial PRIMARY KEY, run_id uuid NOT NULL, chiave uuid NOT NULL, riga_prima jsonb NOT NULL,
   eseguito_il timestamptz NOT NULL DEFAULT clock_timestamp(), annullato_il timestamptz
 );
+ALTER TABLE staging.rtl_rete_commerciale_organico_undo ADD COLUMN IF NOT EXISTS riga_dopo jsonb;
 SELECT EXISTS (SELECT 1 FROM staging.rtl_rete_commerciale_organico_undo WHERE annullato_il IS NULL) AS gia_applicato \gset
 \if :gia_applicato
   \echo 'GIÀ APPLICATO: il giornale ha una corsa aperta. Niente da fare.'
@@ -42,7 +43,7 @@ SELECT '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'::uuid AS tenant, gen_random_uuid()
 CREATE TEMP TABLE nuova ON COMMIT DROP AS
 SELECT * FROM (VALUES
  ('DIR-COORD', 'Direzione Rete Commerciale: coordina le dieci filiali, che riportano al suo responsabile, e risponde alla Divisione Retail Banking (catena: capo divisione, capo direzione, capo filiale). Organico della direzione: il responsabile, i due coordinatori territoriali (Milano e Provincia, Brescia-Bergamo) e lo staff di direzione; le persone delle filiali sono contate nelle filiali.'),
- ('DIR-RETE', 'Direzione Governo e Supporto Rete: direzione di servizio alla rete commerciale (governo, controlli e supporto operativo alle filiali) nella Divisione Retail Banking. Non ha filiali sotto di sé: dipendono dalla Direzione Rete Commerciale.'),
+ ('DIR-RETE', 'Direzione Governo e Supporto Rete: direzione di servizio alla rete commerciale nella Divisione Retail Banking: customer care e qualità, qualità e supporto rete, assistenza clienti e reclami, gestione cassa e pagamenti. Non ha filiali sotto di sé: dipendono dalla Direzione Rete Commerciale.'),
  ('DIV-RETAIL', 'Divisione Retail Banking: livello di coordinamento (capo divisione) della Direzione Rete Commerciale e della Direzione Governo e Supporto Rete; le filiali dipendono dalla Direzione Rete Commerciale. Team di divisione ridotto: lo staff operativo è nelle direzioni sottostanti.'),
  ('FIL-MI-PRO', 'Filiale Milano Porta Romana: unità periferica della rete commerciale, risponde alla Direzione Rete Commerciale (Divisione Retail Banking). Organico: il direttore di filiale e le persone della filiale.'),
  ('FIL-MI-SEM', 'Filiale Milano Sempione: unità periferica della rete commerciale, risponde alla Direzione Rete Commerciale (Divisione Retail Banking). Organico: il direttore di filiale e le persone della filiale.'),
@@ -87,6 +88,12 @@ SELECT (SELECT run_id FROM ctx), u.organization_unit_id, to_jsonb(u)
 UPDATE sys.sys_organization_units u
    SET organization_unit_headcount_note = s.nota, organization_unit_planned_headcount = s.persone, updated_at = now()
   FROM sel s WHERE u.organization_unit_id = s.id;
+
+-- il giornale tiene anche ciò che la corsa ha scritto: l'inversa ne pretende l'uguaglianza esatta
+UPDATE staging.rtl_rete_commerciale_organico_undo g
+   SET riga_dopo = jsonb_build_object('nota', u.organization_unit_headcount_note, 'organico', u.organization_unit_planned_headcount)
+  FROM sys.sys_organization_units u
+ WHERE g.run_id = (SELECT run_id FROM ctx) AND u.organization_unit_id = g.chiave;
 
 DO $$
 DECLARE p record; i record; n int;

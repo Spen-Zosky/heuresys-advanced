@@ -630,8 +630,6 @@
     "caption": "Position list sorted by title",
     "columns": {
       "title": "Position",
-      "criticalityRationale": "Why it is critical",
-      "criticalityRationaleHint": "It is written in the critical positions register.",
       "criticality": "Criticality",
       "incumbent": "Incumbent",
       "unit": "Unit",
@@ -672,6 +670,8 @@
         "reportsTo": "Reports to",
         "owner": "Owner",
         "criticality": "Criticality",
+        "criticalityRationale": "Why it is critical",
+        "criticalityRationaleHint": "It is written in the critical positions register.",
         "economicWeight": "Economic weight (0-1)",
         "effectiveFrom": "Effective from",
         "effectiveTo": "Effective to",

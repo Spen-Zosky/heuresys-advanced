@@ -6,6 +6,7 @@
 - **Richiesta**: Enzo, 2026-11-30 alle 19:11 ora di Roma: rendere l'assistente «più esteso e potente», con un «raffinato sistema di RAG vettorializzato»; alle 19:13: deve capire le domande in linguaggio naturale e trasformarle, quando serve, in interrogazioni sui nostri dati o in ricerche sul web; alle 19:14: deve conoscere e trattare i documenti aziendali del tenant.
 - **Piano di attuazione**: [`docs/piani/PIANO_rag-assistente_20261130.md`](../../piani/PIANO_rag-assistente_20261130.md).
 - **Builds on**: ADR-0040 (l'agente legge ciò che legge la persona), ADR-0036 (perimetri e mandati), ADR-0056 (principi agentici; D3 il motore degli agenti, questione chiusa), ADR-0060 (applet dell'assistente), ADR-0063 (Heuresys AI-driven, organizzazione ghost).
+- **Metro ADR-0063**: asse 2, 5, 10, 11; criterio 1, 7 (conoscenza di documenti e politiche, fatti con la fonte, assistenza in ogni funzione, qualità misurata dalle batterie).
 - **Non tocca**: gli invarianti di `CLAUDE.md` (I1-I23), il cancello delle scritture e il modo `LIBERA` spento (ADR-0063 D4).
 
 > **In parole semplici.**

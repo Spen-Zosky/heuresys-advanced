@@ -190,6 +190,8 @@ export const PERCORSO: Record<string, { gruppo: string; ramo: string[]; ordine: 
   "/engagement": { gruppo: "people", ramo: ["analytics"], ordine: 750 },
   "/visualizations": { gruppo: "people", ramo: ["analytics"], ordine: 760 },
   "/organization/backstage": { gruppo: "agenti", ramo: ["ag_ghost"], ordine: 820 },
+  "/admin/agent-capabilities": { gruppo: "agenti", ramo: ["cfg_agenti"], ordine: 830 },
+  "/admin/agent-weekly-summary": { gruppo: "agenti", ramo: ["cfg_agenti"], ordine: 840 },
   "/org-director/advisor": { gruppo: "agenti", ramo: ["ag_assistenti"], ordine: 890 },
   "/me/org-chart": { gruppo: "me", ramo: ["me_lavoro"], ordine: 910 },
   "/me": { gruppo: "me", ramo: ["me_lavoro"], ordine: 920 },
@@ -247,6 +249,7 @@ export const ICONA_RAMO: Record<string, string> = {
   ag_ghost: "Ghost",
   analytics: "ChartPie",
   carriera: "Map",
+  cfg_agenti: "ShieldCheck",
   cfg_dati: "Database",
   cfg_modello: "Blocks",
   cfg_sito: "Globe",
@@ -276,6 +279,8 @@ export const ICONA_RAMO: Record<string, string> = {
 
 /** Icona outlined univoca di ogni voce (Enzo, 2026-11-28): vale in attesa che il registro la porti (000484). */
 export const ICONA_VOCE: Record<string, string> = {
+  "/admin/agent-capabilities": "Cpu",
+  "/admin/agent-weekly-summary": "CalendarRange",
   "/dashboard": "LayoutPanelTop",
   "/dashboard/company": "AppWindow",
   "/dashboard/tenant": "Factory",

@@ -113,7 +113,8 @@
       "me_kpis": "My KPIs",
       "me_analytics": "My analytics",
       "tenant-processes": "Processes",
-      "organization_backstage": "Backstage"
+      "organization_backstage": "Backstage",
+      "admin_agent-weekly-summary": "Weekly summary"
     },
     "rami": {
       "dash_aree": "Contexts",
@@ -146,7 +147,8 @@
       "ag_assistenti": "Assistants",
       "me_docs": "My documentation",
       "dash_azienda": "Company",
-      "dash_processi": "Processes"
+      "dash_processi": "Processes",
+      "cfg_agenti": "Agent control"
     }
   },
   "tabs": {

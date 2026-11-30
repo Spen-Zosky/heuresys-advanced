@@ -725,3 +725,81 @@ export async function loadOpenInterventions(q: Queryable, t: string): Promise<In
   );
   return r.rows;
 }
+
+// ── I cockpit dei ruoli ghost del tenant (mig 000544) ──────────────────────────────────────────
+
+export interface CockpitRoleRow {
+  ghost_code: string;
+  ghost_name: string;
+  ghost_kind: string;
+  ghost_level: number;
+  deployment_id: string | null;
+  model_code: string | null;
+  model_name: string | null;
+  model_name_en: string | null;
+  status: string | null;
+  changed_at: Date | null;
+  changed_by: string | null;
+}
+
+/**
+ * Le unità ghost aperte del tenant con il cockpit vivo agganciato (quello non RITIRATO; se c'è
+ * solo uno ritirato, si mostra l'ultimo ritirato). Il legame è il codice dell'unità, che resta
+ * uguale quando l'unità si chiude e si riapre (000523).
+ */
+export async function loadCockpitRoles(q: Queryable, t: string): Promise<CockpitRoleRow[]> {
+  const r = await q.query<CockpitRoleRow>(
+    `SELECT g.ghost_unit_code AS ghost_code, g.ghost_unit_name AS ghost_name,
+            g.ghost_unit_kind AS ghost_kind, g.ghost_unit_level AS ghost_level,
+            d.cockpit_deployment_id AS deployment_id, m.cockpit_model_code AS model_code,
+            m.cockpit_model_name AS model_name, tn.text AS model_name_en,
+            d.cockpit_deployment_status AS status, d.cockpit_deployment_changed_at AS changed_at,
+            CASE WHEN u.user_id IS NULL THEN NULL
+                 WHEN u.user_last_name IS NOT NULL AND u.user_first_name IS NOT NULL
+                   THEN u.user_last_name || ', ' || u.user_first_name
+                 ELSE u.user_display_name END AS changed_by
+       FROM sys.sys_ghost_units g
+       LEFT JOIN LATERAL (
+         SELECT x.* FROM sys.sys_cockpit_deployments x
+          WHERE x.cockpit_deployment_tenant_id = g.ghost_unit_tenant_id
+            AND x.cockpit_deployment_ghost_code = g.ghost_unit_code
+          ORDER BY (x.cockpit_deployment_status <> 'RITIRATO') DESC, x.cockpit_deployment_changed_at DESC
+          LIMIT 1) d ON true
+       LEFT JOIN sys.sys_cockpit_models m ON m.cockpit_model_id = d.cockpit_deployment_model_id
+       LEFT JOIN sys.sys_reference_translations tn
+              ON tn.entity_table = 'sys_cockpit_models' AND tn.entity_id = m.cockpit_model_id
+             AND tn.field = 'name' AND tn.locale = 'en'
+       LEFT JOIN sys.sys_users u ON u.user_id = d.cockpit_deployment_changed_by
+      WHERE g.ghost_unit_tenant_id = $1 AND g.ghost_unit_valid_to IS NULL
+      ORDER BY g.ghost_unit_level, g.ghost_unit_kind DESC, g.ghost_unit_code`,
+    [t],
+  );
+  return r.rows;
+}
+
+export async function findDeployment(q: Queryable, id: string): Promise<{ tenant_id: string; status: string } | null> {
+  const r = await q.query<{ tenant_id: string; status: string }>(
+    `SELECT cockpit_deployment_tenant_id AS tenant_id, cockpit_deployment_status AS status
+       FROM sys.sys_cockpit_deployments WHERE cockpit_deployment_id = $1`,
+    [id],
+  );
+  return r.rows[0] ?? null;
+}
+
+/**
+ * Il passaggio di stato, solo se lo stato è ancora quello che la persona ha visto. Il trigger di
+ * 000544 ricontrolla il passaggio e la persona, e scrive la storia. Restituisce false se lo stato
+ * era cambiato nel frattempo.
+ */
+export async function changeDeploymentStatus(
+  q: Queryable, id: string, from: string, to: string, by: string, note: string | null,
+): Promise<boolean> {
+  const r = await q.query(
+    `UPDATE sys.sys_cockpit_deployments
+        SET cockpit_deployment_status = $3, cockpit_deployment_changed_by = $4,
+            cockpit_deployment_changed_at = now(), cockpit_deployment_note = $5, updated_at = now()
+      WHERE cockpit_deployment_id = $1 AND cockpit_deployment_status = $2`,
+    [id, from, to, by, note],
+  );
+  return (r.rowCount ?? 0) === 1;
+}

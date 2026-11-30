@@ -397,7 +397,10 @@ VALUES
   ('sys_employment_exit_assessments', 'nativo', 'EMENDATO per la mig 000529 (ADR-0063 D3): giudizi sulle uscite, proposti dall''agente e confermati dalla persona'),
   ('sys_attrition_forecasts', 'nativo', 'EMENDATO per la mig 000529 (ADR-0063 D2): stime delle uscite, scritte dal modello di previsione'),
   ('sys_headcount_plans', 'nativo', 'EMENDATO per la mig 000530 (ADR-0063 D3): piano dell''organico per unità e periodo, scritto e approvato dalla persona'),
-  ('sys_cockpit_interventions', 'nativo', 'EMENDATO per la mig 000530 (ADR-0063 D3): interventi del cockpit preparati dall''agente e confermati dalla persona');
+  ('sys_cockpit_interventions', 'nativo', 'EMENDATO per la mig 000530 (ADR-0063 D3): interventi del cockpit preparati dall''agente e confermati dalla persona'),
+  ('sys_cockpit_models', 'nativo', 'EMENDATO per la mig 000544 (ADR-0063 D2): modelli di cockpit della piattaforma, uno per tipo di ruolo ghost'),
+  ('sys_cockpit_deployments', 'nativo', 'EMENDATO per la mig 000544 (ADR-0063 D3): stato del cockpit di un tenant, deciso dal mandato di piattaforma'),
+  ('sys_cockpit_deployment_events', 'nativo', 'EMENDATO per la mig 000544 (ADR-0063 D3): storia degli stati del cockpit, scritta dal database');
 
 INSERT INTO sys.sys_classificazione_direzione_dato (tabella, stato, motivo)
 SELECT tabella, stato, motivo FROM _classificazione_000429

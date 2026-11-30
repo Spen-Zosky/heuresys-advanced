@@ -8,6 +8,10 @@
  *
  * Il cockpit sta nel Backstage e ne segue l'accesso (ghost_unit:read, 000526): legge come
  * HRMS_MANAGER (valentina.conti@), un TENANT_ADMIN senza Backstage (governo@) riceve un diniego.
+ *
+ * I cockpit dei ruoli (000544): l'elenco dei ruoli ghost con lo stato del loro cockpit, e la
+ * decisione (approva, rimetti in prova, ritira) che spetta al solo cockpit:approve, cioè a
+ * PLATFORM_ADMIN (platform-test-admin@). La prova che decide riporta lo stato a com'era.
  */
 
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -16,7 +20,7 @@ import { loginRaw } from "./helpers/login.js";
 import { pool, closePool } from "../src/db/client.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 import { spia } from "../src/modules/cockpit/service.js";
-import type { CockpitIndicator, CockpitTodayResponse } from "@heuresys/shared";
+import type { CockpitIndicator, CockpitRolesResponse, CockpitTodayResponse } from "@heuresys/shared";
 
 interface S { cookies: Map<string, string>; tenantId: string }
 function ch(c: Map<string, string>) { return [...c.entries()].map(([n, v]) => `${n}=${v}`).join("; "); }
@@ -231,5 +235,99 @@ describe("/v1/cockpit integration", () => {
     expect((r.json() as { error: { code: string } }).error.code).toBe("FORBIDDEN");
     const anonimo = await suite.app.inject({ method: "GET", url: "/v1/cockpit/oggi" });
     expect(anonimo.statusCode).toBe(401);
+  });
+  // ── I cockpit dei ruoli (000544) ──────────────────────────────────────────────────────────
+
+  const PIATTAFORMA = "platform-test-admin@collaudo.invalid";
+  async function csrfLogin(email: string): Promise<{ cookie: string; csrf: string }> {
+    const r = await loginRaw(suite.app, email, TEST_PERSONA_PASSWORD);
+    return { cookie: r.cookies.map((c) => `${c.name}=${c.value}`).join("; "), csrf: (r.json() as { csrfToken: string }).csrfToken };
+  }
+
+  it("RUOLI: tutte e sole le unità ghost aperte del tenant, con il cockpit agganciato e chi può decidere", async () => {
+    const r = await suite.app.inject({ method: "GET", url: "/v1/cockpit/ruoli", headers: { cookie: ch(s.cookies) } });
+    expect(r.statusCode).toBe(200);
+    const b = r.json() as CockpitRolesResponse;
+    const aperte = await pool.query<{ code: string }>(
+      `SELECT ghost_unit_code AS code FROM sys.sys_ghost_units
+        WHERE ghost_unit_tenant_id = $1 AND ghost_unit_valid_to IS NULL ORDER BY ghost_unit_code`, [s.tenantId]);
+    expect(b.tenantId).toBe(s.tenantId);
+    expect(b.items.map((i) => i.ghostCode).sort()).toEqual(aperte.rows.map((x) => x.code));
+    expect(b.total).toBe(aperte.rows.length);
+    // HRMS_MANAGER legge ma non decide (scelta B di Enzo, 30/11/2026).
+    expect(b.canDecide).toBe(false);
+    const vivi = await pool.query<{ code: string; status: string }>(
+      `SELECT cockpit_deployment_ghost_code AS code, cockpit_deployment_status AS status
+         FROM sys.sys_cockpit_deployments
+        WHERE cockpit_deployment_tenant_id = $1 AND cockpit_deployment_status <> 'RITIRATO'`, [s.tenantId]);
+    for (const v of vivi.rows) {
+      const i = b.items.find((x) => x.ghostCode === v.code);
+      if (i) expect(i.status).toBe(v.status);
+    }
+    for (const i of b.items) {
+      expect(i.status === "DA_PREPARARE").toBe(i.deploymentId === null);
+      if (i.deploymentId) expect(i.modelName).toBeTruthy();
+    }
+  });
+
+  it("DECISIONE: solo cockpit:approve decide; lo stato visto deve essere quello vero; il passaggio resta nella storia", async () => {
+    const vivo = await pool.query<{ id: string; status: string }>(
+      `SELECT cockpit_deployment_id AS id, cockpit_deployment_status AS status FROM sys.sys_cockpit_deployments
+        WHERE cockpit_deployment_tenant_id = $1 AND cockpit_deployment_status IN ('IN_PROVA', 'APPROVATO')
+        ORDER BY cockpit_deployment_changed_at LIMIT 1`, [s.tenantId]);
+    const d = vivo.rows[0];
+    if (!d) throw new Error("nel tenant HR di prova non c'è un cockpit in prova o approvato (000544 ne crea uno)");
+    const url = `/v1/cockpit/ruoli/${d.id}/decisione`;
+
+    // HRMS_MANAGER non ha cockpit:approve: il middleware nega.
+    const hr = await csrfLogin(MANDATO_HR);
+    const no = await suite.app.inject({ method: "POST", url,
+      headers: { cookie: hr.cookie, "x-csrf-token": hr.csrf, "content-type": "application/json" },
+      payload: { decision: "RITIRA", expectedStatus: d.status } });
+    expect(no.statusCode).toBe(403);
+    expect((no.json() as { error: { code: string } }).error.code).toBe("FORBIDDEN");
+
+    const pa = await csrfLogin(PIATTAFORMA);
+    const h = { cookie: pa.cookie, "x-csrf-token": pa.csrf, "content-type": "application/json" };
+    // Senza CSRF non passa.
+    const senza = await suite.app.inject({ method: "POST", url, headers: { cookie: pa.cookie, "content-type": "application/json" },
+      payload: { decision: "RIPROVA", expectedStatus: d.status } });
+    expect(senza.statusCode).toBe(403);
+    // Uno stato visto diverso da quello vero: niente cambia.
+    const altro = d.status === "IN_PROVA" ? "APPROVATO" : "IN_PROVA";
+    const vecchio = await suite.app.inject({ method: "POST", url, headers: h,
+      payload: { decision: altro === "APPROVATO" ? "RIPROVA" : "APPROVA", expectedStatus: altro } });
+    expect(vecchio.statusCode).toBe(409);
+    expect((vecchio.json() as { error: { code: string } }).error.code).toBe("COCKPIT_STATO_CAMBIATO");
+    // Un passaggio che non esiste.
+    const vietato = await suite.app.inject({ method: "POST", url, headers: h,
+      payload: { decision: "APPROVA", expectedStatus: "APPROVATO" } });
+    expect(vietato.statusCode).toBe(409);
+    expect((vietato.json() as { error: { code: string } }).error.code).toBe("COCKPIT_PASSAGGIO_NON_AMMESSO");
+
+    // Andata e ritorno: lo stato torna com'era, e la storia ha due righe in più con chi ha deciso.
+    const prima = await pool.query<{ n: string }>(
+      `SELECT count(*) AS n FROM sys.sys_cockpit_deployment_events WHERE cockpit_deployment_id = $1`, [d.id]);
+    const andata = d.status === "IN_PROVA" ? { decision: "APPROVA", to: "APPROVATO" } : { decision: "RIPROVA", to: "IN_PROVA" };
+    const ritorno = d.status === "IN_PROVA" ? "RIPROVA" : "APPROVA";
+    try {
+      const a = await suite.app.inject({ method: "POST", url, headers: h, payload: { decision: andata.decision, expectedStatus: d.status } });
+      expect(a.statusCode).toBe(200);
+      const b = a.json() as CockpitRolesResponse;
+      expect(b.canDecide).toBe(true);
+      expect(b.items.find((i) => i.deploymentId === d.id)?.status).toBe(andata.to);
+    } finally {
+      const r = await suite.app.inject({ method: "POST", url, headers: h, payload: { decision: ritorno, expectedStatus: andata.to } });
+      expect(r.statusCode).toBe(200);
+    }
+    const ora = await pool.query<{ status: string }>(
+      `SELECT cockpit_deployment_status AS status FROM sys.sys_cockpit_deployments WHERE cockpit_deployment_id = $1`, [d.id]);
+    expect(ora.rows[0]?.status).toBe(d.status);
+    const dopo = await pool.query<{ n: string; by: string }>(
+      `SELECT count(*) AS n, count(DISTINCT e.cockpit_deployment_event_by) FILTER (WHERE u.user_email = $2) AS by
+         FROM sys.sys_cockpit_deployment_events e LEFT JOIN sys.sys_users u ON u.user_id = e.cockpit_deployment_event_by
+        WHERE e.cockpit_deployment_id = $1`, [d.id, PIATTAFORMA]);
+    expect(Number(dopo.rows[0]?.n)).toBe(Number(prima.rows[0]?.n) + 2);
+    expect(Number(dopo.rows[0]?.by)).toBe(1);
   });
 });

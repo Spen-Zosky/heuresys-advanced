@@ -147,3 +147,45 @@ export const CockpitTodayResponseSchema = z.object({
   interventions: z.array(CockpitInterventionSchema),
 });
 export type CockpitTodayResponse = z.infer<typeof CockpitTodayResponseSchema>;
+
+// ── I cockpit dei ruoli ghost in un tenant: modello, stato, approvazione (mig 000544) ─────────
+
+export const COCKPIT_DEPLOYMENT_STATUS_VALUES = ["PROTOTIPO", "IN_PROVA", "APPROVATO", "RITIRATO"] as const;
+export type CockpitDeploymentStatus = (typeof COCKPIT_DEPLOYMENT_STATUS_VALUES)[number];
+
+/** Un ruolo ghost del tenant con il suo cockpit; senza cockpit agganciato lo stato è DA_PREPARARE. */
+export const CockpitRoleSchema = z.object({
+  ghostCode: z.string(),
+  ghostName: z.string(),
+  ghostKind: z.enum(["VERTICE", "DIVISIONE", "DIREZIONE", "FILIALE"]),
+  ghostLevel: z.number().int(),
+  deploymentId: z.uuid().nullable(),
+  modelCode: z.string().nullable(),
+  modelName: z.string().nullable(),
+  modelNameEn: z.string().nullable(),
+  status: z.enum([...COCKPIT_DEPLOYMENT_STATUS_VALUES, "DA_PREPARARE"]),
+  changedAt: z.string().nullable(),
+  /** Chi ha fatto l'ultimo passaggio, «Cognome, Nome»; vuoto se il cockpit è nato dalla catena. */
+  changedBy: z.string().nullable(),
+});
+export type CockpitRole = z.infer<typeof CockpitRoleSchema>;
+
+export const CockpitRolesResponseSchema = z.object({
+  tenantId: z.uuid(),
+  items: z.array(CockpitRoleSchema),
+  total: z.number().int(),
+  /** Se chi guarda può approvare, rimettere in prova o ritirare (permesso cockpit:approve). */
+  canDecide: z.boolean(),
+});
+export type CockpitRolesResponse = z.infer<typeof CockpitRolesResponseSchema>;
+
+export const COCKPIT_DECISION_VALUES = ["APPROVA", "RIPROVA", "RITIRA"] as const;
+
+export const CockpitDecisionParamsSchema = z.object({ deploymentId: z.uuid() });
+export const CockpitDecisionBodySchema = z.object({
+  decision: z.enum(COCKPIT_DECISION_VALUES),
+  /** Lo stato che la persona ha visto quando ha deciso: se nel frattempo è cambiato, la decisione non passa. */
+  expectedStatus: z.enum(COCKPIT_DEPLOYMENT_STATUS_VALUES),
+  note: z.string().trim().max(1000).optional(),
+});
+export type CockpitDecisionBody = z.infer<typeof CockpitDecisionBodySchema>;

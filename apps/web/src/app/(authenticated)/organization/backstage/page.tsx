@@ -40,6 +40,7 @@ import { addettiDelRuolo, CHIAVE_GHOST, chiaveDeriva, chiaveGhost, ghostABlocchi
 import { NomeGhost, SchedeGhostProvider, useSchedaGhost, valoreTratto, type DatiBackstage } from "./_components/scheda-ghost";
 import { GuidaBackstage } from "./_components/guida";
 import { CockpitOggi } from "./_components/cockpit";
+import { CockpitRuoli } from "./_components/cockpit-ruoli";
 
 export default function BackstagePage() {
   const { t } = useTranslation("admin");
@@ -190,12 +191,12 @@ function Backstage({ tenantId }: { tenantId: string | null }) {
           <SchedePagina
             schede={[
               // Chi vede il cockpit (oggi il solo mandato di piattaforma, che lo deve approvare) lo trova per primo.
-              ...(vedeCockpit ? [{ id: "cockpit", titolo: t("backstage.schede.cockpit"), contenuto: <CockpitOggi tenantId={tenantId} cliente={org.data?.cliente ?? ""} /> }] : []),
+              ...(vedeCockpit ? [{ id: "cockpit", titolo: t("backstage.schede.cockpit"), contenuto: <div className="space-y-3"><CockpitRuoli tenantId={tenantId} /><CockpitOggi tenantId={tenantId} cliente={org.data?.cliente ?? ""} /></div> }] : []),
               { id: "albero", titolo: t("backstage.schede.albero"), contenuto: <Albero dati={dati} /> },
               { id: "elenco", titolo: t("backstage.schede.elenco"), conteggio: attive.length, contenuto: <Elenco dati={dati} /> },
               { id: "storia", titolo: t("backstage.schede.storia"), conteggio: dati.storia.length, contenuto: <Storia dati={dati} isError={st.isError} error={st.error} /> },
               { id: "deriva", titolo: t("backstage.schede.deriva"), conteggio: dati.deriva.length, contenuto: <Deriva dati={dati} tenantId={tenantId} isError={dr.isError} error={dr.error} /> },
-              ...(vedeCockpit ? [{ id: "cockpit", titolo: t("backstage.schede.cockpit"), contenuto: <CockpitOggi tenantId={tenantId} cliente={org.data?.cliente ?? ""} /> }] : []),
+              ...(vedeCockpit ? [{ id: "cockpit", titolo: t("backstage.schede.cockpit"), contenuto: <div className="space-y-3"><CockpitRuoli tenantId={tenantId} /><CockpitOggi tenantId={tenantId} cliente={org.data?.cliente ?? ""} /></div> }] : []),
             ]}
           />
         )}

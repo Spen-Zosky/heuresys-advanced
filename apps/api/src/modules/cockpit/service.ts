@@ -9,8 +9,9 @@
 
 import { pool } from "../../db/client.js";
 import { puoVedereCliente, type ActorContext } from "../../lib/actor.js";
-import { ForbiddenError, NotFoundError } from "../../errors/index.js";
-import type { CockpitHeadcount, CockpitIndicator, CockpitIntervention, CockpitLight, CockpitThreshold, CockpitTodayResponse } from "@heuresys/shared";
+import { ConflictError, ForbiddenError, NotFoundError } from "../../errors/index.js";
+import { userHasPermission } from "../../middleware/rbac.js";
+import type { CockpitDecisionBody, CockpitDeploymentStatus, CockpitRole, CockpitRolesResponse, CockpitHeadcount, CockpitIndicator, CockpitIntervention, CockpitLight, CockpitThreshold, CockpitTodayResponse } from "@heuresys/shared";
 import * as repo from "./repository.js";
 
 async function resolveTenant(actor: ActorContext, requested?: string): Promise<string> {
@@ -110,4 +111,48 @@ export const cockpitService = {
       computedCount: items.filter((i) => i.computed).length,
     };
   },
+  /** I ruoli ghost del tenant con il loro cockpit e lo stato (000544). */
+  async roles(actor: ActorContext, tenantId?: string): Promise<CockpitRolesResponse> {
+    const t = await resolveTenant(actor, tenantId);
+    const rows = await repo.loadCockpitRoles(pool, t);
+    const items: CockpitRole[] = rows.map((r) => ({
+      ghostCode: r.ghost_code,
+      ghostName: r.ghost_name,
+      ghostKind: r.ghost_kind as CockpitRole["ghostKind"],
+      ghostLevel: r.ghost_level,
+      deploymentId: r.deployment_id,
+      modelCode: r.model_code,
+      modelName: r.model_name,
+      modelNameEn: r.model_name_en,
+      status: (r.status ?? "DA_PREPARARE") as CockpitRole["status"],
+      changedAt: r.changed_at ? r.changed_at.toISOString() : null,
+      changedBy: r.changed_by,
+    }));
+    return { tenantId: t, items, total: items.length, canDecide: userHasPermission(actor, "cockpit:approve") };
+  },
+
+  /**
+   * Approva, rimette in prova o ritira il cockpit di un ruolo nel tenant. Decide la persona
+   * collegata (actor.userId), mai un agente per conto suo; la decisione passa solo se lo stato è
+   * ancora quello che la persona ha visto.
+   */
+  async decide(actor: ActorContext, deploymentId: string, body: CockpitDecisionBody): Promise<CockpitRolesResponse> {
+    if (actor.agente) throw new ForbiddenError("An agent cannot decide on a cockpit", "PERMISSION_DENIED");
+    const d = await repo.findDeployment(pool, deploymentId);
+    if (!d || !puoVedereCliente(actor, d.tenant_id)) throw new NotFoundError("Cockpit");
+    const to = PASSAGGI[body.decision][body.expectedStatus];
+    if (!to) {
+      throw new ConflictError(`A cockpit in ${body.expectedStatus} cannot take ${body.decision}`, "COCKPIT_PASSAGGIO_NON_AMMESSO");
+    }
+    const ok = await repo.changeDeploymentStatus(pool, deploymentId, body.expectedStatus, to, actor.userId, body.note ?? null);
+    if (!ok) throw new ConflictError("The cockpit changed state in the meantime", "COCKPIT_STATO_CAMBIATO");
+    return this.roles(actor, d.tenant_id);
+  },
+};
+
+/** I passaggi ammessi, gli stessi del trigger di 000544. */
+const PASSAGGI: Record<CockpitDecisionBody["decision"], Partial<Record<CockpitDeploymentStatus, CockpitDeploymentStatus>>> = {
+  APPROVA: { IN_PROVA: "APPROVATO" },
+  RIPROVA: { PROTOTIPO: "IN_PROVA", APPROVATO: "IN_PROVA" },
+  RITIRA: { PROTOTIPO: "RITIRATO", IN_PROVA: "RITIRATO", APPROVATO: "RITIRATO" },
 };

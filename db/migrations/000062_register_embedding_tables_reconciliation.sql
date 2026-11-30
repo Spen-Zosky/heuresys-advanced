@@ -264,7 +264,13 @@ VALUES
   ('sys_headcount_plans', 'D', 'EXCLUDE', NULL,
    '[sign-off: EXCLUDE — piano dell''organico (ADR-0063 D3, mig 000530): righe scritte e approvate dalla persona, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000530.]'),
   ('sys_cockpit_interventions', 'D', 'EXCLUDE', NULL,
-   '[sign-off: EXCLUDE — interventi del cockpit (ADR-0063 D3, mig 000530): preparati dall''agente e confermati dalla persona, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000530.]')
+   '[sign-off: EXCLUDE — interventi del cockpit (ADR-0063 D3, mig 000530): preparati dall''agente e confermati dalla persona, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000530.]'),
+  ('sys_cockpit_models', 'D', 'EXCLUDE', NULL,
+   '[sign-off: EXCLUDE — modelli di cockpit della piattaforma (ADR-0063 D2, mig 000544): catalogo scritto dalla catena, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000544.]'),
+  ('sys_cockpit_deployments', 'D', 'EXCLUDE', NULL,
+   '[sign-off: EXCLUDE — stato del cockpit di un tenant (ADR-0063 D3, mig 000544): deciso dal mandato di piattaforma, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000544.]'),
+  ('sys_cockpit_deployment_events', 'D', 'EXCLUDE', NULL,
+   '[sign-off: EXCLUDE — storia degli stati del cockpit (ADR-0063 D3, mig 000544): scritta dal database a ogni passaggio, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000544.]')
 ON CONFLICT (reconciliation_registry_table_name) DO NOTHING;
 
 DO $$

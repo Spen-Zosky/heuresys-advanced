@@ -20,20 +20,16 @@
 -- La sentinella dei titoli fuori forma arriva con una migrazione successiva, dopo la correzione.
 -- Filiale: il titolo resta «Direttore di Filiale» senza la sede, che è il nome dell'unità; così le regole
 -- della storia che riconoscono «lo stesso mestiere» dal titolo (C5g) restano vere.
--- POST-CONDIZIONE: righe e impronta di unità e posizioni invariate, tranne le colonne nuove.
+-- POST-CONDIZIONE: nessuna sul contenuto di unità e posizioni. Un ADD COLUMN non può cambiare le altre
+-- colonne, e un confronto d'impronta prima e dopo potrebbe solo dare falsi rossi a ogni deploy, quando una
+-- scrittura dell'API cade fra le due letture (revisione della #606, rilievo N1, 2026-11-29: tolto).
 -- IDEMPOTENTE: IF NOT EXISTS ovunque, vincoli solo se assenti, stato dichiarato sui sette tipi.
 -- Authored: 2026-11-28.
 -- ============================================================================
 BEGIN;
 
 DO $$
-DECLARE u_h text; u_h2 text; p_h text; p_h2 text;
 BEGIN
-  SELECT coalesce(md5(string_agg((to_jsonb(t) - 'organization_unit_control_function')::text, '|' ORDER BY t.organization_unit_id)), '')
-    INTO u_h FROM sys.sys_organization_units t;
-  SELECT coalesce(md5(string_agg((to_jsonb(t) - 'position_title_original')::text, '|' ORDER BY t.position_id)), '')
-    INTO p_h FROM sys.sys_positions t;
-
   ALTER TABLE sys.sys_organization_unit_types ADD COLUMN IF NOT EXISTS organization_unit_type_head_title_it varchar(160);
   ALTER TABLE sys.sys_organization_unit_types ADD COLUMN IF NOT EXISTS organization_unit_type_head_title_en varchar(160);
   ALTER TABLE sys.sys_organization_unit_types ADD COLUMN IF NOT EXISTS organization_unit_type_head_title_synonyms_it text[] NOT NULL DEFAULT '{}';
@@ -47,14 +43,6 @@ BEGIN
   END IF;
 
   ALTER TABLE sys.sys_positions ADD COLUMN IF NOT EXISTS position_title_original varchar(255);
-
-  SELECT coalesce(md5(string_agg((to_jsonb(t) - 'organization_unit_control_function')::text, '|' ORDER BY t.organization_unit_id)), '')
-    INTO u_h2 FROM sys.sys_organization_units t;
-  SELECT coalesce(md5(string_agg((to_jsonb(t) - 'position_title_original')::text, '|' ORDER BY t.position_id)), '')
-    INTO p_h2 FROM sys.sys_positions t;
-  IF u_h <> u_h2 OR p_h <> p_h2 THEN
-    RAISE EXCEPTION '000532: unità o posizioni cambiate oltre le colonne nuove';
-  END IF;
 END $$;
 
 COMMENT ON COLUMN sys.sys_organization_unit_types.organization_unit_type_head_title_it IS

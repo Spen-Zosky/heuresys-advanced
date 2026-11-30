@@ -70,3 +70,36 @@ test.describe("Backstage — dati vivi", () => {
     }
   });
 });
+
+test.describe("Backstage — il cockpit, in prova", () => {
+  test.describe("il mandato di piattaforma, che lo approva", () => {
+    test.use({ storageState: storageStateFor("platformAdmin") });
+    test("la vista Oggi ha gli strumenti del catalogo e i valori dell'API", async ({ page, request }) => {
+      await page.goto("/organization/backstage");
+      await expect(page.getByTestId("backstage")).toBeVisible();
+      const tenantId = await page.getByTestId("backstage-cliente").inputValue();
+      const api = await request.get(`/api/v1/cockpit/oggi?tenantId=${tenantId}`);
+      expect(api.ok()).toBeTruthy();
+      const body = (await api.json()) as { total: number; computedCount: number; items: { code: string; isPrimary: boolean; value: number | null }[] };
+      await page.getByTestId("scheda-cockpit").click();
+      await expect(page.getByTestId("cockpit")).toBeVisible();
+      await expect(page.getByTestId("cockpit-prova")).toBeVisible();
+      await expect(page.getByTestId("cockpit-riga")).toHaveCount(body.total);
+      const principali = body.items.filter((i) => i.isPrimary);
+      await expect(page.getByTestId("cockpit-strumento")).toHaveCount(principali.length);
+      // Ogni strumento principale apre la sua scheda con la definizione.
+      await page.getByTestId("cockpit-strumento").first().click();
+      await expect(page.getByTestId("cockpit-scheda")).toBeVisible();
+    });
+  });
+
+  test.describe("HRMS_MANAGER, finché il cockpit non è approvato", () => {
+    test.use({ storageState: storageStateFor("hrManager") });
+    test("non vede la scheda del cockpit", async ({ page }) => {
+      await page.goto("/organization/backstage");
+      await expect(page.getByTestId("backstage")).toBeVisible();
+      await expect(page.getByTestId("scheda-elenco")).toBeVisible();
+      await expect(page.getByTestId("scheda-cockpit")).toHaveCount(0);
+    });
+  });
+});

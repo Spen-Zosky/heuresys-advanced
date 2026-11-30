@@ -264,7 +264,16 @@ VALUES
   ('sys_headcount_plans', 'D', 'EXCLUDE', NULL,
    '[sign-off: EXCLUDE — piano dell''organico (ADR-0063 D3, mig 000530): righe scritte e approvate dalla persona, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000530.]'),
   ('sys_cockpit_interventions', 'D', 'EXCLUDE', NULL,
-   '[sign-off: EXCLUDE — interventi del cockpit (ADR-0063 D3, mig 000530): preparati dall''agente e confermati dalla persona, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000530.]')
+   '[sign-off: EXCLUDE — interventi del cockpit (ADR-0063 D3, mig 000530): preparati dall''agente e confermati dalla persona, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000530.]'),
+  ('sys_assistant_knowledge_sources', 'D', 'EXCLUDE', NULL,
+   '[sign-off: EXCLUDE — fonti della biblioteca dellassistente con la chiave daccesso (ADR-0065, mig 000546): righe scritte solo dall''applicazione, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000546.]'),
+  ('sys_assistant_knowledge_texts', 'D', 'EXCLUDE', NULL,
+   '[sign-off: EXCLUDE — testi distinti della biblioteca dellassistente con vettore e indice testuale'),
+('sys_assistant_knowledge_chunks','pezzi della biblioteca dellassistente (ADR-0065, mig 000546): righe scritte solo dall''applicazione, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000546.]'),
+  ('sys_assistant_knowledge_refresh_queue', 'D', 'EXCLUDE', NULL,
+   '[sign-off: EXCLUDE — registro dei pezzi da rifare della biblioteca dellassistente'),
+('sys_content_document_audiences','pubblico dichiarato di un documento aziendale'),
+('sys_assistant_tenant_settings','scelte del tenant sullassistente (interruttore della ricerca web) (ADR-0065, mig 000546): righe scritte solo dall''applicazione, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000546.]')
 ON CONFLICT (reconciliation_registry_table_name) DO NOTHING;
 
 DO $$

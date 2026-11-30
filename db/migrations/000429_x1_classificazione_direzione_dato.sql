@@ -397,7 +397,13 @@ VALUES
   ('sys_employment_exit_assessments', 'nativo', 'EMENDATO per la mig 000529 (ADR-0063 D3): giudizi sulle uscite, proposti dall''agente e confermati dalla persona'),
   ('sys_attrition_forecasts', 'nativo', 'EMENDATO per la mig 000529 (ADR-0063 D2): stime delle uscite, scritte dal modello di previsione'),
   ('sys_headcount_plans', 'nativo', 'EMENDATO per la mig 000530 (ADR-0063 D3): piano dell''organico per unità e periodo, scritto e approvato dalla persona'),
-  ('sys_cockpit_interventions', 'nativo', 'EMENDATO per la mig 000530 (ADR-0063 D3): interventi del cockpit preparati dall''agente e confermati dalla persona');
+  ('sys_cockpit_interventions', 'nativo', 'EMENDATO per la mig 000530 (ADR-0063 D3): interventi del cockpit preparati dall''agente e confermati dalla persona'),
+  ('sys_assistant_knowledge_sources', 'nativo', 'EMENDATO per la mig 000546 (ADR-0065): fonti della biblioteca dellassistente, scritte solo dal caricatore della biblioteca, nessuno scrittore di importazione'),
+('sys_assistant_knowledge_texts','nativo','testi distinti e vettori della biblioteca dellassistente, scritti solo dal caricatore'),
+  ('sys_assistant_knowledge_chunks', 'nativo', 'EMENDATO per la mig 000546 (ADR-0065): pezzi della biblioteca dellassistente, scritti solo dal caricatore'),
+('sys_assistant_knowledge_refresh_queue','infrastruttura','registro dei pezzi da rifare, scritto al cambio del dato e svuotato dal giro della biblioteca'),
+('sys_content_document_audiences','nativo','pubblico dichiarato di un documento aziendale, scritto solo dallAPI'),
+  ('sys_assistant_tenant_settings', 'nativo', 'EMENDATO per la mig 000546 (ADR-0065): scelte del tenant sullassistente, scritte solo dallAPI');
 
 INSERT INTO sys.sys_classificazione_direzione_dato (tabella, stato, motivo)
 SELECT tabella, stato, motivo FROM _classificazione_000429

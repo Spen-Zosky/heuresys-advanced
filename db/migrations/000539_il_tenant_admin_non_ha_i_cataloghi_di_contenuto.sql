@@ -15,10 +15,12 @@
 --   - Il file che crea la concessione (000210, allowlist) è emendato (ADR-0035: la catena si
 --     riapplica a ogni deploy): qui la revoca è esplicita e idempotente, a prova di ordine.
 --   - Due voci di menu: Catalogo dei KPI (si apre con `process_kpi_template:read`, che il TENANT_ADMIN
---     non ha più) e Tassonomie (si apre con `operating_model:update`, che il TENANT_ADMIN non ha più:
---     chi arriva alla pagina dall'indirizzo la trova come già era: il TENANT_ADMIN conserva i permessi
---     di tipizzazione (`enterprise_typing:*`) e la pagina può mostrargli comandi che il servizio
---     poi nega — comportamento preesistente, da proporre a Enzo, fuori da questa migrazione).
+--     non ha più) e Tassonomie. Tassonomie si apre con `tenant:create`, la porta del solo
+--     PLATFORM_ADMIN (precedente: 000178), perché il servizio accetta le scritture sulle tassonomie
+--     soltanto da lui: una voce che porta a comandi che rispondono 403 è un difetto. Così la voce non
+--     compare a HRMS_MANAGER né a BLUEPRINT_MANAGER, che hanno `operating_model:update` ma non possono
+--     scrivere. I comandi di scrittura della pagina si mostrano solo al PLATFORM_ADMIN (frontend).
+--     TENANT_ADMIN conserva `enterprise_typing:*`: serve alla tipizzazione del proprio tenant.
 --   Nessun permesso nuovo. Per ruolo, mai per persona.
 --
 -- ROLLBACK: rimettere le cinque righe nell'allowlist della 000210 e togliere le due voci per codice
@@ -58,7 +60,7 @@ SELECT v.codice, v.etichetta, v.rotta, v.icona, 'configuration', 'GOVERNANCE',
        v.risorsa, v.azione, false, v.ord, true
   FROM (VALUES
     ('process-kpi-catalog', 'Catalogo dei KPI', '/admin/catalogo-kpi', 'ListChecks', 'process_kpi_template', 'read',   974),
-    ('taxonomies',          'Tassonomie',       '/admin/tassonomie',   'Tags',       'operating_model',      'update', 975)
+    ('taxonomies',          'Tassonomie',       '/admin/tassonomie',   'Tags',       'tenant',               'create', 975)
   ) AS v(codice, etichetta, rotta, icona, risorsa, azione, ord)
  WHERE NOT EXISTS (SELECT 1 FROM sys.sys_ui_interfaces i
                     WHERE i.ui_interface_code = v.codice OR i.ui_interface_route = v.rotta)

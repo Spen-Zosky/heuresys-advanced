@@ -50,6 +50,9 @@ WITH atteso AS (
       ('DEPARTMENT','GENERAL_MANAGEMENT'),
       ('AREA','DIVISION'),
       ('BRANCH','AREA'),                 ('BRANCH','DIVISION'),
+      -- le filiali di una banca regionale dipendono da una Direzione della rete commerciale, senza il livello di Area
+      -- (RTL, decisione di Enzo del 2026-11-29: le filiali stanno sotto la Direzione Rete Commerciale)
+      ('BRANCH','DEPARTMENT'),
       ('OFFICE','DEPARTMENT'),           ('OFFICE','DIVISION'),
       ('OFFICE','BRANCH'),               ('OFFICE','AREA'),
       ('TEAM','HEADQUARTERS'),           ('TEAM','DIVISION'), ('TEAM','DEPARTMENT'),

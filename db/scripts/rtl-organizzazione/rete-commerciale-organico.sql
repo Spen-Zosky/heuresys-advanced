@@ -44,9 +44,9 @@ SELECT * FROM (VALUES
  ('DIR-COORD', 'Direzione Rete Commerciale: coordina le dieci filiali, che riportano al suo responsabile, e risponde alla Divisione Retail Banking (catena: capo divisione, capo direzione, capo filiale). Organico della direzione: il responsabile, i due coordinatori territoriali (Milano e Provincia, Brescia-Bergamo) e lo staff di direzione; le persone delle filiali sono contate nelle filiali.'),
  ('DIR-RETE', 'Direzione Governo e Supporto Rete: direzione di servizio alla rete commerciale (governo, controlli e supporto operativo alle filiali) nella Divisione Retail Banking. Non ha filiali sotto di sé: dipendono dalla Direzione Rete Commerciale.'),
  ('DIV-RETAIL', 'Divisione Retail Banking: livello di coordinamento (capo divisione) della Direzione Rete Commerciale e della Direzione Governo e Supporto Rete; le filiali dipendono dalla Direzione Rete Commerciale. Team di divisione ridotto: lo staff operativo è nelle direzioni sottostanti.'),
- ('FIL-MI-PRO', 'Filiale Milano Porta Romana: unità periferica della rete commerciale, risponde alla Direzione Rete Commerciale (Divisione Retail Banking). Organico: il direttore di filiale e il suo team (vice, consulenti, gestori, cassieri).'),
- ('FIL-MI-SEM', 'Filiale Milano Sempione: unità periferica della rete commerciale, risponde alla Direzione Rete Commerciale (Divisione Retail Banking). Organico: il direttore di filiale e il suo team (vice, consulenti, gestori, cassieri).'),
- ('FIL-VA-CEN', 'Filiale Varese: unità periferica della rete commerciale, risponde alla Direzione Rete Commerciale (Divisione Retail Banking). Organico: il direttore di filiale e il suo team (vice, consulenti, gestori, cassieri).')
+ ('FIL-MI-PRO', 'Filiale Milano Porta Romana: unità periferica della rete commerciale, risponde alla Direzione Rete Commerciale (Divisione Retail Banking). Organico: il direttore di filiale e le persone della filiale.'),
+ ('FIL-MI-SEM', 'Filiale Milano Sempione: unità periferica della rete commerciale, risponde alla Direzione Rete Commerciale (Divisione Retail Banking). Organico: il direttore di filiale e le persone della filiale.'),
+ ('FIL-VA-CEN', 'Filiale Varese: unità periferica della rete commerciale, risponde alla Direzione Rete Commerciale (Divisione Retail Banking). Organico: il direttore di filiale e le persone della filiale.')
 ) AS v(codice, nota);
 
 CREATE TEMP TABLE sel ON COMMIT DROP AS
@@ -73,6 +73,11 @@ BEGIN
    WHERE u.organization_unit_headcount_note ~ 'Divisione Commerciale'
       OR (s.codice = 'DIR-RETE' AND u.organization_unit_headcount_note LIKE 'Direzione Rete Commerciale: funzione di coordinamento%');
   IF n <> 6 THEN RAISE EXCEPTION 'guardia: attese 6 note con il testo vecchio, trovate %; niente scritto', n; END IF;
+  -- le note affermano che le 10 filiali stanno sotto la Direzione Rete Commerciale: il riordino deve essere già applicato
+  SELECT count(*) INTO n FROM sys.sys_organization_units f
+   WHERE f.organization_unit_parent_id = (SELECT id FROM sel WHERE codice = 'DIR-COORD') AND f.organization_unit_is_active
+     AND f.organization_unit_type = 'BRANCH';
+  IF n <> 10 THEN RAISE EXCEPTION 'guardia: sotto DIR-COORD attese 10 filiali (riordino non applicato?), trovate %; niente scritto', n; END IF;
 END $$;
 
 INSERT INTO staging.rtl_rete_commerciale_organico_undo (run_id, chiave, riga_prima)

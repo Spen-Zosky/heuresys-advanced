@@ -637,11 +637,11 @@ BEGIN
     FROM sys.sys_visualization_edges e
     JOIN sys.sys_visualization_nodes s ON s.node_id = e.edge_source_node_id
     JOIN sys.sys_visualization_nodes t ON t.node_id = e.edge_target_node_id
-    JOIN sys.sys_positions p ON p.position_id = s.node_source_entity_id
+    JOIN sys.sys_positions pz ON pz.position_id = s.node_source_entity_id
    WHERE e.edge_graph_id IN (SELECT graph_id FROM grafo) AND e.edge_type = 'REPORTS_TO'
-     AND (p.position_id IN (SELECT position_id FROM sys.sys_positions WHERE position_code IN ('POS-FIL-MI-CEN-CONS-9', 'POS-DIR-RETE-GCPA-1'))
-          OR p.position_id IN (SELECT id FROM posizioni_toccate))
-     AND t.node_source_entity_id IS DISTINCT FROM p.position_reports_to_position_id;
+     AND (pz.position_id IN (SELECT position_id FROM sys.sys_positions WHERE position_code IN ('POS-FIL-MI-CEN-CONS-9', 'POS-DIR-RETE-GCPA-1'))
+          OR pz.position_id IN (SELECT id FROM posizioni_toccate))
+     AND t.node_source_entity_id IS DISTINCT FROM pz.position_reports_to_position_id;
   IF n <> 0 THEN RAISE EXCEPTION 'post-condizione: % archi del grafo non concordano con il riporto delle posizioni', n; END IF;
 
   -- La forma nuova dell'albero.

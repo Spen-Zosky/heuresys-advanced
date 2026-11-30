@@ -8,6 +8,7 @@
 -- dell'organigramma e bacini di successione; riattiva il ruolo TEAM_LEADER e revoca il MANAGER concesso dalla
 -- corsa; rimette chiave e bersaglio degli obiettivi di carriera ri-derivati; toglie la storia scritta dalla corsa; rimette le traduzioni inglesi sovrascritte e toglie quelle nuove.
 -- La riga aggiunta a staging.rtl_allinea_org_undo (se c'era da aggiungerla) resta: descrive il riporto di prima.
+-- GRAFO: i nodi e gli archi dei due posti vacanti creati dalla corsa si tolgono; gli archi di prima tornano.
 -- IMPRONTE: dopo l'inversa le righe tornano identiche salvo updated_at (i trigger di sys_positions e sys_user_target_positions lo
 -- riscrivono a ogni UPDATE: si escluda dal confronto) e salvo: le due posizioni vacanti restano
 -- spente con il loro codice insieme ai requisiti di competenza che la derivazione 000096 ha loro dato (dato derivato dalla
@@ -30,7 +31,7 @@ BEGIN;
 SELECT set_config('rtl.run_id', :'run_id', true);
 
 DO $$
-DECLARE v_run uuid := current_setting('rtl.run_id')::uuid; n int; r record;
+DECLARE v_run uuid := current_setting('rtl.run_id')::uuid; n int; nn int; r record;
 BEGIN
   SELECT count(*) INTO n FROM staging.rtl_rete_commerciale_undo WHERE run_id = v_run AND annullato_il IS NULL;
   IF n = 0 THEN RAISE EXCEPTION 'guardia: nessuna riga aperta nel giornale per il run_id %', v_run; END IF;
@@ -41,6 +42,19 @@ BEGIN
                   WHERE u.organization_unit_name = 'Direzione Rete Commerciale') THEN
     RAISE EXCEPTION 'guardia: la direzione non si chiama più «Direzione Rete Commerciale»; niente scritto';
   END IF;
+
+  -- guardia: nessun titolare attivo sui posti vacanti creati dalla corsa; se qualcuno ci è stato assegnato nel frattempo
+  -- l'inversa non li spegne (spegnerebbe il posto di una persona)
+  SELECT count(*) INTO n FROM sys.sys_user_position_assignments a
+   WHERE a.user_position_assignment_status = 'ACTIVE'
+     AND a.user_position_assignment_position_id IN (SELECT chiave FROM staging.rtl_rete_commerciale_undo
+                                                     WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'INSERT' AND tabella = 'sys_positions');
+  IF n <> 0 THEN RAISE EXCEPTION 'guardia: % assegnazioni attive sui posti vacanti della corsa; niente scritto', n; END IF;
+  -- guardia: il giornale ha le righe attese (2 posti vacanti)
+  SELECT count(*) INTO n FROM staging.rtl_rete_commerciale_undo
+   WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'INSERT' AND tabella = 'sys_positions';
+  IF n <> 2 THEN RAISE EXCEPTION 'guardia: attesi 2 posti vacanti nel giornale, trovati %; niente scritto', n; END IF;
+  SELECT count(*) INTO n FROM staging.rtl_rete_commerciale_undo WHERE run_id = v_run AND annullato_il IS NULL;
 
   -- unità: nome e padre di prima (le filiali tornano sotto la divisione prima di ogni altra cosa)
   FOR r IN SELECT chiave, riga_prima FROM staging.rtl_rete_commerciale_undo
@@ -97,6 +111,14 @@ BEGIN
      WHERE edge_id = r.chiave;
   END LOOP;
 
+  -- archi e nodi creati dalla corsa per i posti vacanti (dopo aver rimesso gli archi di prima)
+  DELETE FROM sys.sys_visualization_edges
+   WHERE edge_id IN (SELECT chiave FROM staging.rtl_rete_commerciale_undo
+                      WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'INSERT' AND tabella = 'sys_visualization_edges');
+  DELETE FROM sys.sys_visualization_nodes
+   WHERE node_id IN (SELECT chiave FROM staging.rtl_rete_commerciale_undo
+                      WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'INSERT' AND tabella = 'sys_visualization_nodes');
+
   -- ruoli: il MANAGER concesso dalla corsa si revoca; il TEAM_LEADER revocato dalla corsa torna attivo
   UPDATE sys.sys_user_auth_roles SET user_auth_role_revoked_at = clock_timestamp()
    WHERE user_auth_role_revoked_at IS NULL
@@ -126,6 +148,13 @@ BEGIN
          AND field = r.riga_prima->>'field' AND locale = 'en';
     END IF;
   END LOOP;
+
+  -- post-condizione: i posti vacanti sono spenti e senza titolari; nessun nodo del grafo li ricorda
+  SELECT count(*) INTO nn FROM sys.sys_positions x
+   WHERE x.position_id IN (SELECT chiave FROM staging.rtl_rete_commerciale_undo
+                            WHERE run_id = v_run AND annullato_il IS NULL AND azione = 'INSERT' AND tabella = 'sys_positions')
+     AND (x.position_is_active OR EXISTS (SELECT 1 FROM sys.sys_visualization_nodes g WHERE g.node_source_entity_id = x.position_id));
+  IF nn <> 0 THEN RAISE EXCEPTION 'post-condizione: % posti vacanti ancora attivi o con un nodo nel grafo', nn; END IF;
 
   UPDATE staging.rtl_rete_commerciale_undo SET annullato_il = clock_timestamp()
    WHERE run_id = v_run AND annullato_il IS NULL;

@@ -71,7 +71,6 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
     "tabelle": [
       "sys_agent_signals",
       "sys_auth_roles",
-      "sys_critical_positions",
       "sys_organization_units",
       "sys_positions",
       "sys_succession_pools",
@@ -297,6 +296,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_capability_score_lineage",
       "sys_capability_scores",
       "sys_compensation_bands",
+      "sys_critical_positions",
       "sys_organization_units",
       "sys_position_compensation_profiles",
       "sys_position_skill_requirements",
@@ -1003,6 +1003,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
     ],
     "tabelle": [
       "sys_branches",
+      "sys_critical_positions",
       "sys_kpi_definitions",
       "sys_learning_modules",
       "sys_learning_paths",
@@ -1304,6 +1305,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_succession_scores",
       "sys_successor_candidates",
       "sys_talent_scores",
+      "sys_user_position_assignments",
       "sys_users"
     ]
   },

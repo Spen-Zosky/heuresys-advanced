@@ -1,6 +1,6 @@
 # ATLAS — mappa cross-layer heuresys-advanced (GENERATO)
 
-> Generato da `docs/kb/tools/build_atlas.py` @ commit `dd1257809` (2026-11-30T05:08:59+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
+> Generato da `docs/kb/tools/build_atlas.py` @ commit `d279869a0` (2026-11-30T05:37:17+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
 
 ## Conteggi
 
@@ -24,7 +24,7 @@
 | agent-capabilities | /v1/agent-capabilities | 7 | 0 | 5 | 1 |
 | agent-conversations | /v1/agent-conversations | 10 | 0 | 4 | 1 |
 | agent-requests | /v1/agent-requests | 5 | 0 | 3 | 1 |
-| agent-signals | /v1/agent-signals | 1 | 1 | 11 | 1 |
+| agent-signals | /v1/agent-signals | 1 | 1 | 10 | 1 |
 | agent-tokens | /v1/auth/agent-tokens | 1 | 0 | 2 | 0 |
 | agent-weekly-summary | /v1/agent-weekly-summary | 1 | 1 | 8 | 1 |
 | analytics | /v1/analytics | 10 | 1 | 15 | 6 |
@@ -42,7 +42,7 @@
 | calibration-sessions | /v1/calibration-sessions | 3 | 1 | 4 | 1 |
 | candidate-applications | /v1/candidate-applications | 4 | 2 | 5 | 1 |
 | candidates | /v1/candidates | 4 | 2 | 6 | 3 |
-| capability-composition | /v1/capability | 5 | 2 | 15 | 2 |
+| capability-composition | /v1/capability | 5 | 2 | 16 | 2 |
 | capability-maturity | /v1/capability | 3 | 2 | 8 | 2 |
 | career-path-steps | /v1/career-path-steps | 5 | 4 | 3 | 1 |
 | career-paths | /v1/career-paths | 5 | 4 | 2 | 2 |
@@ -96,7 +96,7 @@
 | platform-tenant-assignments | /v1/platform-tenant-assignments | 3 | 1 | 3 | 1 |
 | position-career-paths | /v1/position-career-paths | 4 | 3 | 3 | 1 |
 | position-succession-relevance | /v1/position-succession-relevance | 4 | 3 | 2 | 1 |
-| positions | /v1/positions | 16 | 4 | 16 | 4 |
+| positions | /v1/positions | 16 | 4 | 17 | 4 |
 | predictions | /v1/predictions | 4 | 1 | 2 | 3 |
 | process-kpi-templates | /v1/process-kpi-templates | 4 | 3 | 3 | 1 |
 | processes | /v1/processes | 3 | 1 | 18 | 5 |
@@ -124,7 +124,7 @@
 | successor-candidates | /v1/successor-candidates | 6 | 4 | 3 | 2 |
 | successor-readiness | /v1/successor-readiness | 3 | 2 | 2 | 2 |
 | surveys | /v1/surveys | 12 | 4 | 3 | 4 |
-| talent-review | /v1/talent-review | 6 | 1 | 9 | 2 |
+| talent-review | /v1/talent-review | 6 | 1 | 10 | 2 |
 | teams | /v1/teams | 6 | 3 | 3 | 2 |
 | tenant-blueprints | /v1/tenant-blueprints | 20 | 2 | 15 | 1 |
 | tenant-consolidation | /v1/consolidation-runs, /v1/consolidation-vocabulary, /v1/tenant-consolidations | 29 | 3 | 65 | 2 |

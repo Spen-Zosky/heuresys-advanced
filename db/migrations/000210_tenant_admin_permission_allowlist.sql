@@ -268,6 +268,9 @@ ON CONFLICT (auth_role_id, auth_permission_id) DO NOTHING;
 --    qui sotto si comporta come prima (revocata e rimessa), e la guardia
 --    rbac-tenant-admin-allowlist continua a confrontare il vivo con base U estensioni.
 DROP TABLE IF EXISTS _ta_conserva;
+--    PER TOGLIERE UN PERMESSO a TENANT_ADMIN che compare qui sotto: va tolto ANCHE da questo elenco,
+--    altrimenti questa revoca non lo toglie piu' (e la guardia rbac-tenant-admin-allowlist, che legge
+--    anche queste righe, resta verde).
 CREATE TEMP TABLE _ta_conserva(code text PRIMARY KEY);
 INSERT INTO _ta_conserva(code) VALUES
     ('agent_capability:read'),

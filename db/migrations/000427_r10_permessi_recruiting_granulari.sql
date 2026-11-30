@@ -192,6 +192,7 @@ BEGIN
            'candidate:read', 'candidate:write',
            'interview:feedback', 'offer:manage'
          )
+     AND r.auth_role_code IN ('PLATFORM_ADMIN', 'TENANT_ADMIN', 'HRMS_MANAGER')
      AND rp.revoked_at IS NULL;
   IF n_grant <> 18 THEN
     RAISE EXCEPTION '000427: attese 18 concessioni (6 permessi x 3 plenipotenziari), trovate %', n_grant;

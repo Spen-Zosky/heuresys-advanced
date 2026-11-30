@@ -2561,12 +2561,12 @@ BEGIN
                                   -- il riordino e' posteriore alla scelta dell'obiettivo (revisione Fable, 2026-11-30)
                                   AND h.organization_unit_history_effective_at > t.created_at)))
           AND NOT (EXISTS (SELECT 1 FROM sys.sys_positions r
-                            WHERE r.position_reports_to_position_id = p_meta.position_id
+                            WHERE r.position_reports_to_position_id = p_meta.position_id AND r.position_is_active
                               AND EXISTS (SELECT 1 FROM sys.sys_user_position_assignments rt
                                            WHERE rt.user_position_assignment_position_id = r.position_id
                                              AND rt.user_position_assignment_kind = 'PRIMARY'
                                              AND rt.user_position_assignment_status = 'ACTIVE'))
-                   AND NOT EXISTS (SELECT 1 FROM sys.sys_positions r WHERE r.position_reports_to_position_id = p_ora.position_id)
+                   AND NOT EXISTS (SELECT 1 FROM sys.sys_positions r WHERE r.position_reports_to_position_id = p_ora.position_id AND r.position_is_active)
                    -- l'eccezione vale solo se l'unita' dell'obiettivo ha avuto un riordino autorizzato dopo la scelta (revisione Fable, 2026-11-30)
                    AND EXISTS (SELECT 1 FROM sys.sys_organization_unit_history h
                                 WHERE h.organization_unit_history_unit_id = p_meta.position_organization_unit_id

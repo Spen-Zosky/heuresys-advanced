@@ -180,9 +180,13 @@ SELECT
   (SELECT md5(string_agg(to_jsonb(t)::text, '|' ORDER BY t.user_position_assignment_id)) FROM sys.sys_user_position_assignments t
     WHERE t.user_position_assignment_user_id NOT IN (SELECT persona FROM persone_toccate)) AS assegnazioni,
   (SELECT md5(string_agg(to_jsonb(t)::text, '|' ORDER BY t.organization_unit_id)) FROM sys.sys_organization_units t
-    WHERE t.organization_unit_id NOT IN (SELECT id FROM un WHERE c IN ('DIV-HR', 'UFF-ORG', 'UFF-PERS'))) AS unita,
+    WHERE t.organization_unit_id NOT IN (SELECT id FROM un WHERE c IN ('DIV-HR', 'UFF-ORG', 'UFF-PERS'))
+      -- la direzione spenta da una inversa precedente esiste già: la corsa la riaccende, non è «fuori perimetro»
+      AND NOT (t.organization_unit_tenant_id = (SELECT tenant FROM ctx) AND t.organization_unit_code = 'DIR-HR')) AS unita,
   (SELECT md5(string_agg(to_jsonb(t)::text, '|' ORDER BY t.position_id)) FROM sys.sys_positions t
-    WHERE t.position_id NOT IN (SELECT id FROM po WHERE c IN ('POS-CMD-UFF-PERS', 'POS-UFF-ORG-SPFO-1'))) AS posizioni,
+    WHERE t.position_id NOT IN (SELECT id FROM po WHERE c IN ('POS-CMD-UFF-PERS', 'POS-UFF-ORG-SPFO-1'))
+      AND NOT (t.position_tenant_id = (SELECT tenant FROM ctx)
+               AND t.position_code IN ('POS-CMD-DIR-HR', 'POS-UFF-PERS-ADPE-2', 'POS-UFF-ORG-SPFO-2'))) AS posizioni,
   (SELECT md5(string_agg(to_jsonb(t)::text, '|' ORDER BY t.user_auth_role_id)) FROM sys.sys_user_auth_roles t
     WHERE t.user_auth_role_user_id NOT IN (SELECT persona FROM persone_toccate)) AS concessioni,
   (SELECT md5(string_agg(to_jsonb(t)::text, '|' ORDER BY t.tenant_process_id)) FROM sys.sys_tenant_processes t) AS processi;
@@ -311,6 +315,7 @@ WITH ins AS (
     JOIN sys.sys_positions po_o ON po_o.position_code = m.origine
      AND po_o.position_tenant_id = (SELECT tenant FROM ctx)
     JOIN sys.sys_position_career_paths c ON c.position_id = po_o.position_id
+  ON CONFLICT DO NOTHING
   RETURNING position_career_path_id
 ) SELECT * FROM ins;
 

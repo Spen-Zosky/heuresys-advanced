@@ -112,7 +112,7 @@ VALUES
   ('sys_content_media', 'nativo', 'solo rotta API trovata, 0 righe, nessun writer di importazione'),
   ('sys_content_versions', 'ibrido', 'RATIFICATA X-1 (2026-09-19, regola ''il secondo scrittore conta solo se continua a scrivere''): regola meccanica: scrittori API multipli e scrittore di importazione coesistono'),
   ('sys_continuous_feedback', 'importato', 'nessuna rotta API di scrittura trovata; righe_con_provenienza combacia esattamente con righe'),
-  ('sys_critical_positions', 'importato', 'talent-review/repository.ts:382,390 la legge soltanto (catalogo, nessuna riga persona)'),
+  ('sys_critical_positions', 'ibrido', 'EMENDATO per la mig 000533 (2026-11-29): le righe nascono dall''importazione e dall''anagrafica: marcare o smarcare critica una posizione (rotte del modulo positions) le iscrive o le toglie tramite trigger, e il modulo ne scrive la motivazione; in precedenza solo importata'),
   ('sys_critical_role_coverage_status', 'importato', 'nessuna rotta API di scrittura trovata'),
   ('sys_dashboard_block_data_classes', 'importato', 'dashboard/repository.ts:328 la legge soltanto; popolata da INSERT calcolato dentro la migrazione 000316'),
   ('sys_dashboard_blocks', 'importato', 'dashboard/repository.ts:324 la legge soltanto'),
@@ -453,14 +453,15 @@ BEGIN
   -- 92 nativo da 000530: piano dell'organico e interventi del cockpit.
   -- 78 ibrido e 130 importato da 000448: sys_user_position_assignments e' ibrido gia' qui, prima
   --   della sentinella 000447 (altrimenti ogni deploy la riportava a importato fino alla 000448).
-  IF n_ibrido <> 78 OR n_nativo <> 92 OR n_importato <> 130 OR n_infra <> 46 THEN
-    RAISE EXCEPTION '000429: conteggio inatteso — ibrido=% nativo=% importato=% infrastruttura=% (attesi 78/92/130/46)',
+  -- 79 ibrido e 129 importato da 000533: sys_critical_positions passa da importato a ibrido.
+  IF n_ibrido <> 79 OR n_nativo <> 92 OR n_importato <> 129 OR n_infra <> 46 THEN
+    RAISE EXCEPTION '000429: conteggio inatteso — ibrido=% nativo=% importato=% infrastruttura=% (attesi 79/92/129/46)',
       n_ibrido, n_nativo, n_importato, n_infra;
   END IF;
 
   SELECT count(*) INTO n_tot FROM sys.sys_classificazione_direzione_dato;
   n_altre := n_tot - n_proprie;
-  RAISE NOTICE '000429: 346 tabelle classificate (78 ibrido, 92 nativo, 130 importato, 46 infrastruttura); altre righe gia'' presenti, di altri file: %; v_tabelle_non_classificate a zero.', n_altre;
+  RAISE NOTICE '000429: 346 tabelle classificate (79 ibrido, 92 nativo, 129 importato, 46 infrastruttura); altre righe gia'' presenti, di altri file: %; v_tabelle_non_classificate a zero.', n_altre;
 END $$;
 
 COMMIT;

@@ -5,6 +5,7 @@
  * tabella in cui si scrive è `sys.sys_agent_signals` (000522), la cui guardia nel database
  * rifiuta ogni destinatario fuori perimetro.
  */
+import { nelRegistroCritiche } from "../../lib/posizioni-critiche.js";
 import type { Pool, PoolClient } from "pg";
 import { HR_MANDATED_ROLES } from "../../lib/scope/resolver.js";
 
@@ -24,15 +25,14 @@ export interface PosizioneCriticaSenzaSuccessore {
   holder_ids: string[];
 }
 
-/** Posizioni attive critiche (colonna o registro delle critiche) senza un successore pronto ora. */
+/** Posizioni critiche (attive e nel registro) senza un successore pronto ora. */
 export async function posizioniCriticheSenzaSuccessore(db: Db): Promise<PosizioneCriticaSenzaSuccessore[]> {
   const r = await db.query<PosizioneCriticaSenzaSuccessore>(
     `WITH crit AS (
        SELECT p.position_id, p.position_tenant_id, p.position_title, p.position_organization_unit_id
          FROM sys.sys_positions p
         WHERE p.position_is_active
-          AND (p.position_criticality = 'CRITICAL'
-               OR EXISTS (SELECT 1 FROM sys.sys_critical_positions c WHERE c.critical_position_position_id = p.position_id))
+          AND ${nelRegistroCritiche("p.position_id")}
      ), cand AS (
        SELECT sp.succession_pool_position_id AS position_id,
               count(*)::int AS candidates,

@@ -317,7 +317,7 @@ describe("/v1/positions/* integration", () => {
         "x-csrf-token": managerS.csrfToken,
         "content-type": "application/json",
       },
-      payload: { criticality: "CRITICAL" },
+      payload: { aiHints: { prova: "aggiornata dal responsabile" } },
     });
     expect(ok.statusCode).toBe(200);
 

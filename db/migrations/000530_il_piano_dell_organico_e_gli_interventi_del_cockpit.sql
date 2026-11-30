@@ -192,6 +192,10 @@ COMMENT ON TABLE sys.sys_cockpit_interventions IS
 --   · una decisione presa non si riscrive: dopo la conferma restano liberi solo lo stato verso
 --     l'esecuzione e, dopo l'esecuzione, la misura dell'esito; un piano approvato si ritira
 --     soltanto. Il confronto dei campi è sys.sys_cockpit_campi_cambiati (000528).
+--   · emendato il 2026-11-29 (PR #623, revisione indipendente): chi approva, conferma, scarta o
+--     mette in coda è una persona in forza (sys.sys_cockpit_persona_in_forza, 000528); nel passaggio
+--     alla decisione cambiano solo stato, chi decide, quando e il motivo dello scarto; chi ha messo
+--     in coda un intervento non si riscrive.
 CREATE OR REPLACE FUNCTION sys.sys_cockpit_azione_guardia() RETURNS trigger
 LANGUAGE plpgsql AS $$
 DECLARE v_tenant uuid; v_persone uuid[]; v_altro uuid; v_altro_ind uuid; v_campi text[];
@@ -220,6 +224,15 @@ BEGIN
         IF v_nuovo = 'APPROVATO' THEN
           IF NEW.headcount_plan_approved_by IS NULL THEN
             RAISE EXCEPTION 'cockpit: un piano si approva solo con la persona che lo approva' USING ERRCODE = 'check_violation';
+          END IF;
+          IF NOT sys.sys_cockpit_persona_in_forza(NEW.headcount_plan_approved_by) THEN
+            RAISE EXCEPTION 'cockpit: un piano lo approva una persona in forza, non un''utenza di servizio' USING ERRCODE = 'check_violation';
+          END IF;
+          v_campi := sys.sys_cockpit_campi_cambiati(to_jsonb(NEW), to_jsonb(OLD),
+            ARRAY['headcount_plan_status', 'headcount_plan_approved_by', 'headcount_plan_approved_at'], ARRAY[]::text[]);
+          IF cardinality(v_campi) > 0 THEN
+            RAISE EXCEPTION 'cockpit: l''approvazione di un piano non ne cambia il contenuto (%)', array_to_string(v_campi, ', ')
+              USING ERRCODE = 'check_violation';
           END IF;
           NEW.headcount_plan_approved_at := now();
         ELSIF NEW.headcount_plan_approved_by IS NOT NULL OR NEW.headcount_plan_approved_at IS NOT NULL THEN
@@ -262,6 +275,9 @@ BEGIN
         RAISE EXCEPTION 'cockpit: un intervento nasce preparato o in coda, senza nessuna decisione' USING ERRCODE = 'check_violation';
       END IF;
       IF v_nuovo = 'IN_CODA' THEN
+        IF NOT sys.sys_cockpit_persona_in_forza(NEW.cockpit_intervention_queued_by) THEN
+          RAISE EXCEPTION 'cockpit: un intervento lo mette in coda una persona in forza' USING ERRCODE = 'check_violation';
+        END IF;
         NEW.cockpit_intervention_queued_at := now();
       ELSIF NEW.cockpit_intervention_queued_by IS NOT NULL OR NEW.cockpit_intervention_queued_at IS NOT NULL THEN
         RAISE EXCEPTION 'cockpit: un intervento preparato non è in coda' USING ERRCODE = 'check_violation';
@@ -278,6 +294,19 @@ BEGIN
             RAISE EXCEPTION 'cockpit: un intervento si conferma o si scarta solo con la persona che decide'
               USING ERRCODE = 'check_violation';
           END IF;
+          IF NOT sys.sys_cockpit_persona_in_forza(NEW.cockpit_intervention_decided_by) THEN
+            RAISE EXCEPTION 'cockpit: un intervento lo decide una persona in forza, non un''utenza di servizio'
+              USING ERRCODE = 'check_violation';
+          END IF;
+          -- la decisione vale per ciò che la persona ha visto: nel passaggio cambiano solo stato,
+          -- chi decide, quando e, per lo scarto, il motivo
+          v_campi := sys.sys_cockpit_campi_cambiati(to_jsonb(NEW), to_jsonb(OLD),
+            ARRAY['cockpit_intervention_status', 'cockpit_intervention_decided_by', 'cockpit_intervention_decided_at',
+                  'cockpit_intervention_queued_at', 'cockpit_intervention_reject_reason'], ARRAY[]::text[]);
+          IF cardinality(v_campi) > 0 THEN
+            RAISE EXCEPTION 'cockpit: la decisione su un intervento non ne cambia il contenuto (%)', array_to_string(v_campi, ', ')
+              USING ERRCODE = 'check_violation';
+          END IF;
           NEW.cockpit_intervention_decided_at := now();
           IF OLD.cockpit_intervention_queued_at IS NULL THEN
             NEW.cockpit_intervention_queued_at := now();
@@ -289,8 +318,18 @@ BEGIN
           RAISE EXCEPTION 'cockpit: un intervento non deciso non ha chi l''ha deciso' USING ERRCODE = 'check_violation';
         ELSIF v_nuovo = 'IN_CODA' THEN
           IF v_vecchio = 'PREPARATO' THEN
+            IF NOT sys.sys_cockpit_persona_in_forza(NEW.cockpit_intervention_queued_by) THEN
+              RAISE EXCEPTION 'cockpit: un intervento lo mette in coda una persona in forza' USING ERRCODE = 'check_violation';
+            END IF;
             NEW.cockpit_intervention_queued_at := now();
           ELSE
+            -- resta in coda: chi l'ha messo in coda non si riscrive; diventa vuoto solo se la persona
+            -- non c'è più (ON DELETE SET NULL)
+            IF NEW.cockpit_intervention_queued_by IS DISTINCT FROM OLD.cockpit_intervention_queued_by
+               AND NOT (NEW.cockpit_intervention_queued_by IS NULL
+                        AND NOT EXISTS (SELECT 1 FROM sys.sys_users WHERE user_id = OLD.cockpit_intervention_queued_by)) THEN
+              RAISE EXCEPTION 'cockpit: chi ha messo in coda un intervento non cambia' USING ERRCODE = 'check_violation';
+            END IF;
             NEW.cockpit_intervention_queued_at := OLD.cockpit_intervention_queued_at;
           END IF;
         ELSE

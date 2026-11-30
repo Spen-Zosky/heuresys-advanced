@@ -106,8 +106,9 @@ COMMENT ON TABLE sys.sys_employment_exit_assessments IS
   'ADR-0063 D3, mig 000529: giudizio su un''uscita (categoria, rimpianta), proposto dall''agente e confermato dalla persona.';
 
 -- ── 2. La copertura dei ruoli critici dal vivo ──────────────────────────────────────────────
--- Stessa regola di listCriticalCoverage (talent-review/repository.ts): candidati distinti dei pool
--- della posizione critica, solo persone in forza (personaInForza in lib/scope/persone.ts).
+-- Stessa regola di listCriticalCoverage (talent-review/repository.ts, dopo la PR #614): posizioni
+-- critiche la cui posizione è attiva, candidati distinti dei pool della posizione critica, solo
+-- persone in forza (personaInForza in lib/scope/persone.ts). Emendata il 2026-11-29 (PR #623).
 CREATE OR REPLACE VIEW sys.v_critical_role_coverage_live AS
 SELECT cp.critical_position_tenant_id   AS tenant_id,
        cp.critical_position_id          AS critical_position_id,
@@ -141,10 +142,12 @@ SELECT cp.critical_position_tenant_id   AS tenant_id,
                        AND NOT EXISTS (SELECT 1 FROM sys.sys_user_employment ue
                                         WHERE ue.user_employment_user_id = su.user_id
                                           AND ue.user_employment_termination_date <= current_date))
+ WHERE EXISTS (SELECT 1 FROM sys.sys_positions attiva
+                WHERE attiva.position_id = cp.critical_position_position_id AND attiva.position_is_active)
  GROUP BY cp.critical_position_tenant_id, cp.critical_position_id, cp.critical_position_position_id;
 
 COMMENT ON VIEW sys.v_critical_role_coverage_live IS
-  'ADR-0063 D2, mig 000529: copertura dei ruoli critici dal vivo, una riga per posizione critica; non maschera, la maschera dei piccoli numeri resta all''API.';
+  'ADR-0063 D2, mig 000529: copertura dei ruoli critici dal vivo, una riga per posizione critica la cui posizione è attiva; non maschera, la maschera dei piccoli numeri resta all''API.';
 
 -- ── 3. La stima delle uscite ────────────────────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS sys.sys_attrition_forecasts (
@@ -192,6 +195,8 @@ COMMENT ON TABLE sys.sys_attrition_forecasts IS
 -- collegamento si controlla da sé, e un giudizio sull'uscita nasce proposto. Diventa confermato
 -- solo per un aggiornamento che porta chi giudica, e il quando lo scrive il database; un giudizio
 -- confermato non si riscrive. Il confronto dei campi è sys.sys_cockpit_campi_cambiati (000528).
+-- Emendato il 2026-11-29 (PR #623): chi conferma un giudizio è una persona in forza, e la
+-- conferma non cambia il contenuto del giudizio.
 CREATE OR REPLACE FUNCTION sys.sys_cockpit_talenti_guardia_tenant() RETURNS trigger
 LANGUAGE plpgsql AS $$
 DECLARE v_tenant uuid; v_altro uuid; v_campi text[];
@@ -221,6 +226,15 @@ BEGIN
       IF NEW.exit_assessment_status = 'CONFERMATA' THEN
         IF NEW.exit_assessment_judged_by IS NULL THEN
           RAISE EXCEPTION 'cockpit: un giudizio sull''uscita si conferma solo con la persona che giudica' USING ERRCODE = 'check_violation';
+        END IF;
+        IF NOT sys.sys_cockpit_persona_in_forza(NEW.exit_assessment_judged_by) THEN
+          RAISE EXCEPTION 'cockpit: un giudizio sull''uscita lo conferma una persona in forza, non un''utenza di servizio' USING ERRCODE = 'check_violation';
+        END IF;
+        v_campi := sys.sys_cockpit_campi_cambiati(to_jsonb(NEW), to_jsonb(OLD),
+          ARRAY['exit_assessment_status', 'exit_assessment_judged_by', 'exit_assessment_judged_at'], ARRAY[]::text[]);
+        IF cardinality(v_campi) > 0 THEN
+          RAISE EXCEPTION 'cockpit: la conferma di un giudizio non ne cambia il contenuto (%)', array_to_string(v_campi, ', ')
+            USING ERRCODE = 'check_violation';
         END IF;
         NEW.exit_assessment_judged_at := now();
       ELSIF NEW.exit_assessment_judged_by IS NOT NULL OR NEW.exit_assessment_judged_at IS NOT NULL THEN
@@ -270,18 +284,20 @@ ON CONFLICT (gdpr_map_table_schema, gdpr_map_table_name, gdpr_map_subject_fk) DO
 DO $$
 DECLARE n_viste int; n_critiche int;
 BEGIN
-  -- la vista ha una riga per posizione critica, né una di più né una di meno
+  -- la vista ha una riga per posizione critica la cui posizione è attiva, né una di più né una di meno
   SELECT count(*) INTO n_viste FROM sys.v_critical_role_coverage_live;
-  SELECT count(*) INTO n_critiche FROM sys.sys_critical_positions;
+  SELECT count(*) INTO n_critiche FROM sys.sys_critical_positions cp
+   WHERE EXISTS (SELECT 1 FROM sys.sys_positions attiva
+                  WHERE attiva.position_id = cp.critical_position_position_id AND attiva.position_is_active);
   IF n_viste <> n_critiche THEN
-    RAISE EXCEPTION '000529: la copertura dal vivo ha % righe per % posizioni critiche', n_viste, n_critiche;
+    RAISE EXCEPTION '000529: la copertura dal vivo ha % righe per % posizioni critiche attive', n_viste, n_critiche;
   END IF;
   IF NOT EXISTS (SELECT 1 FROM sys.sys_gdpr_data_map
                   WHERE gdpr_map_table_name = 'sys_employment_exit_assessments'
                     AND gdpr_map_subject_fk = 'exit_assessment_user_id') THEN
     RAISE EXCEPTION '000529: il giudizio sulle uscite non è nel registro GDPR';
   END IF;
-  RAISE NOTICE '000529: copertura dal vivo su % posizioni critiche; giudizi sulle uscite %, stime %.',
+  RAISE NOTICE '000529: copertura dal vivo su % posizioni critiche attive; giudizi sulle uscite %, stime %.',
     n_critiche, (SELECT count(*) FROM sys.sys_employment_exit_assessments),
     (SELECT count(*) FROM sys.sys_attrition_forecasts);
 END $$;

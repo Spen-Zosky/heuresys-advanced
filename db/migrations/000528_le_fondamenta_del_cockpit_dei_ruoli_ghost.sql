@@ -271,28 +271,49 @@ CREATE INDEX IF NOT EXISTS sys_cockpit_alert_acks_indicator_idx
 COMMENT ON TABLE sys.sys_cockpit_alert_acks IS
   'ADR-0063 D3, mig 000528: registro solo in aggiunta dei riconoscimenti e degli accantonamenti degli allarmi del cockpit (ISA-18.2).';
 
--- il registro non si riscrive: l'unica modifica ammessa è quella delle cancellazioni a valle
--- (la persona cancellata diventa vuota, la fotografia cancellata pure)
+-- Emendato il 2026-11-29 (PR #623, revisione indipendente): chi decide nel cockpit è una persona in
+-- forza, la regola di personaInForza (apps/api/src/lib/scope/persone.ts): non SERVICE, non
+-- DEACTIVATED, non cessata. La usano le guardie di questo file, della 000529 e della 000530.
+CREATE OR REPLACE FUNCTION sys.sys_cockpit_persona_in_forza(p_user uuid) RETURNS boolean
+LANGUAGE sql STABLE AS $$
+  SELECT EXISTS (
+    SELECT 1 FROM sys.sys_users u
+     WHERE u.user_id = p_user
+       AND u.user_type IS DISTINCT FROM 'SERVICE'
+       AND u.user_status IS DISTINCT FROM 'DEACTIVATED'
+       AND NOT EXISTS (SELECT 1 FROM sys.sys_user_employment ue
+                        WHERE ue.user_employment_user_id = u.user_id
+                          AND ue.user_employment_termination_date <= current_date))
+$$;
+COMMENT ON FUNCTION sys.sys_cockpit_persona_in_forza(uuid) IS
+  '000528 (PR #623): vero se l''utenza è una persona in forza oggi (non SERVICE, non DEACTIVATED, non cessata). Chi approva, conferma, giudica, mette in coda o riconosce nel cockpit deve esserlo.';
+
+-- il registro non si riscrive e non si cancella a mano: le sole modifiche ammesse sono quelle delle
+-- cancellazioni a valle (la persona o la fotografia che se ne vanno diventano vuote; il tenant o lo
+-- strumento che se ne vanno portano via la riga, da un vincolo dentro un altro trigger)
 CREATE OR REPLACE FUNCTION sys.sys_cockpit_alert_acks_solo_aggiunta() RETURNS trigger
 LANGUAGE plpgsql AS $$
+DECLARE v_campi text[];
 BEGIN
-  IF NEW.cockpit_alert_ack_tenant_id     IS DISTINCT FROM OLD.cockpit_alert_ack_tenant_id
-  OR NEW.cockpit_alert_ack_indicator_id  IS DISTINCT FROM OLD.cockpit_alert_ack_indicator_id
-  OR NEW.cockpit_alert_ack_action        IS DISTINCT FROM OLD.cockpit_alert_ack_action
-  OR NEW.cockpit_alert_ack_reason        IS DISTINCT FROM OLD.cockpit_alert_ack_reason
-  OR NEW.cockpit_alert_ack_shelved_until IS DISTINCT FROM OLD.cockpit_alert_ack_shelved_until
-  OR NEW.created_at                      IS DISTINCT FROM OLD.created_at
-  OR (NEW.cockpit_alert_ack_user_id     IS DISTINCT FROM OLD.cockpit_alert_ack_user_id     AND NEW.cockpit_alert_ack_user_id     IS NOT NULL)
-  OR (NEW.cockpit_alert_ack_snapshot_id IS DISTINCT FROM OLD.cockpit_alert_ack_snapshot_id AND NEW.cockpit_alert_ack_snapshot_id IS NOT NULL)
-  THEN
-    RAISE EXCEPTION 'sys_cockpit_alert_acks: il registro dei riconoscimenti non si riscrive (riga %)', OLD.cockpit_alert_ack_id
-      USING ERRCODE = 'check_violation';
+  IF TG_OP = 'DELETE' THEN
+    IF pg_trigger_depth() <= 1 THEN
+      RAISE EXCEPTION 'sys_cockpit_alert_acks: il registro dei riconoscimenti non si cancella (riga %)', OLD.cockpit_alert_ack_id
+        USING ERRCODE = 'check_violation';
+    END IF;
+    RETURN OLD;
+  END IF;
+  v_campi := sys.sys_cockpit_campi_cambiati(to_jsonb(NEW), to_jsonb(OLD), ARRAY[]::text[],
+    ARRAY['cockpit_alert_ack_user_id=sys_users.user_id',
+          'cockpit_alert_ack_snapshot_id=sys_cockpit_indicator_snapshots.cockpit_snapshot_id']);
+  IF cardinality(v_campi) > 0 THEN
+    RAISE EXCEPTION 'sys_cockpit_alert_acks: il registro dei riconoscimenti non si riscrive (riga %: %)',
+      OLD.cockpit_alert_ack_id, array_to_string(v_campi, ', ') USING ERRCODE = 'check_violation';
   END IF;
   RETURN NEW;
 END $$;
 
 DROP TRIGGER IF EXISTS sys_cockpit_alert_acks_solo_aggiunta ON sys.sys_cockpit_alert_acks;
-CREATE TRIGGER sys_cockpit_alert_acks_solo_aggiunta BEFORE UPDATE ON sys.sys_cockpit_alert_acks
+CREATE TRIGGER sys_cockpit_alert_acks_solo_aggiunta BEFORE UPDATE OR DELETE ON sys.sys_cockpit_alert_acks
   FOR EACH ROW EXECUTE FUNCTION sys.sys_cockpit_alert_acks_solo_aggiunta();
 
 -- ── 5. Le guardie del tenant (I5) e della decisione (ADR-0063 D3) ─────────────────────────────
@@ -335,6 +356,8 @@ COMMENT ON FUNCTION sys.sys_cockpit_campi_cambiati(jsonb, jsonb, text[], text[])
 -- Una soglia nasce PROPOSTA: diventa APPROVATA solo per un aggiornamento che porta chi approva,
 -- e il quando lo scrive il database. Una soglia approvata non cambia più valori, autore o data:
 -- si ritira soltanto; una soglia ritirata non cambia più.
+-- Emendato il 2026-11-29 (PR #623): chi approva una soglia o riconosce un allarme è una persona in
+-- forza; un riconoscimento nasce sempre con la sua persona; l'approvazione non cambia la soglia.
 CREATE OR REPLACE FUNCTION sys.sys_cockpit_guardia_tenant() RETURNS trigger
 LANGUAGE plpgsql AS $$
 DECLARE v_tenant uuid; v_indicatore uuid; v_altro uuid; v_altro_ind uuid; v_campi text[];
@@ -382,9 +405,23 @@ BEGIN
         IF NEW.cockpit_threshold_approved_by IS NULL THEN
           RAISE EXCEPTION 'cockpit: una soglia si approva solo con la persona che la approva' USING ERRCODE = 'check_violation';
         END IF;
+        IF NOT sys.sys_cockpit_persona_in_forza(NEW.cockpit_threshold_approved_by) THEN
+          RAISE EXCEPTION 'cockpit: una soglia la approva una persona in forza, non un''utenza di servizio' USING ERRCODE = 'check_violation';
+        END IF;
         NEW.cockpit_threshold_approved_at := now();
       ELSIF NEW.cockpit_threshold_approved_by IS NOT NULL OR NEW.cockpit_threshold_approved_at IS NOT NULL THEN
         RAISE EXCEPTION 'cockpit: una soglia non approvata non ha chi l''ha approvata' USING ERRCODE = 'check_violation';
+      END IF;
+      -- la decisione vale per ciò che la persona ha visto: nel passaggio cambiano solo stato,
+      -- chi decide, quando e la fine della validità
+      IF NEW.cockpit_threshold_status <> 'PROPOSTA' THEN
+        v_campi := sys.sys_cockpit_campi_cambiati(to_jsonb(NEW), to_jsonb(OLD),
+          ARRAY['cockpit_threshold_status', 'cockpit_threshold_approved_by', 'cockpit_threshold_approved_at',
+                'cockpit_threshold_valid_to'], ARRAY[]::text[]);
+        IF cardinality(v_campi) > 0 THEN
+          RAISE EXCEPTION 'cockpit: la decisione su una soglia non ne cambia il contenuto (%)', array_to_string(v_campi, ', ')
+            USING ERRCODE = 'check_violation';
+        END IF;
       END IF;
     ELSE
       IF OLD.cockpit_threshold_status = 'RITIRATA' AND NEW.cockpit_threshold_status <> 'RITIRATA' THEN
@@ -405,10 +442,17 @@ BEGIN
 
   ELSIF TG_TABLE_NAME = 'sys_cockpit_alert_acks' THEN
     v_tenant := NEW.cockpit_alert_ack_tenant_id;
+    -- un riconoscimento nasce con la persona che lo dà: senza, non è un riconoscimento
+    IF TG_OP = 'INSERT' AND NEW.cockpit_alert_ack_user_id IS NULL THEN
+      RAISE EXCEPTION 'cockpit: un allarme si riconosce solo con la persona che lo riconosce' USING ERRCODE = 'check_violation';
+    END IF;
     IF NEW.cockpit_alert_ack_user_id IS NOT NULL THEN
       SELECT user_tenant_id INTO v_altro FROM sys.sys_users WHERE user_id = NEW.cockpit_alert_ack_user_id;
       IF v_altro IS DISTINCT FROM v_tenant THEN
         RAISE EXCEPTION 'cockpit: la persona che riconosce l''allarme è di un altro tenant' USING ERRCODE = 'check_violation';
+      END IF;
+      IF TG_OP = 'INSERT' AND NOT sys.sys_cockpit_persona_in_forza(NEW.cockpit_alert_ack_user_id) THEN
+        RAISE EXCEPTION 'cockpit: un allarme lo riconosce una persona in forza, non un''utenza di servizio' USING ERRCODE = 'check_violation';
       END IF;
     END IF;
     IF NEW.cockpit_alert_ack_snapshot_id IS NOT NULL THEN
@@ -777,6 +821,12 @@ UPDATE sys.sys_cockpit_thresholds x
 DO $$
 DECLARE n_cat int; n_dich int; n_trad int; n_soglie_dich int; n_buchi int; n_tenant int;
 BEGIN
+  -- il registro dei riconoscimenti ha la guardia anche sulla cancellazione
+  IF NOT EXISTS (SELECT 1 FROM pg_trigger t JOIN pg_class c ON c.oid = t.tgrelid
+                  WHERE c.relname = 'sys_cockpit_alert_acks' AND t.tgname = 'sys_cockpit_alert_acks_solo_aggiunta'
+                    AND (t.tgtype & 8) <> 0 AND NOT t.tgisinternal) THEN
+    RAISE EXCEPTION '000528: il registro dei riconoscimenti non ha la guardia sulla cancellazione';
+  END IF;
   -- ciò che doveva cambiare: il catalogo coincide con il file, uno per uno
   SELECT count(*) INTO n_dich FROM _strumenti_000528;
   IF n_dich <> 39 THEN

@@ -210,6 +210,7 @@ export const TITOLI_EN: Readonly<Record<string, string>> = {
   // Assistente e agenti
   "Conversazioni con l'assistente": "Assistant conversations",
   "Segnalibri della biblioteca dell'assistente": "Assistant library bookmarks",
+  "Pezzi dei segnalibri della biblioteca dell'assistente": "Passages of the assistant library bookmarks",
   "Scelte sulla ricerca web dell'assistente": "Assistant web search choices",
   "Attività dell'assistente": "Assistant activity",
   "Capacità degli agenti": "Agent capabilities",

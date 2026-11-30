@@ -241,6 +241,7 @@ const TABELLE: Record<string, Riga> = {
   // (scaffale 3). Classe EVALUATION, la più stretta fra quelle dei testi indicizzati (valutazioni,
   // feedback): il faldone ne dà l'indice con la regola della classe, mai il testo.
   "sys.sys_assistant_knowledge_sources": ["EVALUATION", "Assistente e agenti", "Segnalibri della biblioteca dell'assistente"],
+  "sys.sys_assistant_knowledge_chunks": ["EVALUATION", "Assistente e agenti", "Pezzi dei segnalibri della biblioteca dell'assistente"],
   // La persona vi compare come autrice della scelta sull'interruttore della ricerca web del tenant.
   "sys.sys_assistant_tenant_settings": ["ACTIVITY", "Assistente e agenti", "Scelte sulla ricerca web dell'assistente"],
   "sys.sys_agent_activities": ["ACTIVITY", "Assistente e agenti", "Attività dell'assistente"],

@@ -278,7 +278,7 @@ export interface HeadcountRow {
 /**
  * La striscia dell'organico: persone in forza ed ex dipendenti, posizioni attive e vacanti, unità e
  * livelli dell'albero, riporti diretti per responsabile, età e anzianità medie, genere, contratti a
- * termine. Una query sola, tutta sul tenant.
+ * termine (contratti attivi di tipo `fixed_term`, la stessa regola di `sys.v_quota_contratti_a_termine`). Una query sola, tutta sul tenant.
  */
 export async function loadHeadcount(q: Queryable, t: string): Promise<HeadcountRow> {
   const r = await q.query<HeadcountRow>(
@@ -326,10 +326,13 @@ export async function loadHeadcount(q: Queryable, t: string): Promise<HeadcountR
        SELECT upper(btrim(d.user_demographics_gender)) AS genere, d.user_demographics_birth_date AS nascita
          FROM persone pe JOIN sys.sys_user_demographics d ON d.user_demographics_user_id = pe.user_id),
      rapporti AS (
-       SELECT DISTINCT ON (e.user_employment_user_id) e.user_employment_hire_date AS assunto,
-              e.user_employment_contract_end_date AS fine_contratto
+       SELECT DISTINCT ON (e.user_employment_user_id) e.user_employment_hire_date AS assunto
          FROM persone pe JOIN sys.sys_user_employment e ON e.user_employment_user_id = pe.user_id
-        ORDER BY e.user_employment_user_id, e.user_employment_hire_date DESC NULLS LAST)
+        ORDER BY e.user_employment_user_id, e.user_employment_hire_date DESC NULLS LAST),
+     contratti AS (
+       SELECT c.user_contract_type AS tipo FROM persone pe
+         JOIN sys.sys_user_contracts c ON c.user_contract_user_id = pe.user_id
+        WHERE c.user_contract_status = 'ACTIVE')
      SELECT (SELECT count(*) FROM persone) AS active_people,
             (SELECT c FROM ex) AS former_employees,
             (SELECT count(*) FROM pos) AS active_positions,
@@ -346,8 +349,8 @@ export async function loadHeadcount(q: Queryable, t: string): Promise<HeadcountR
             (SELECT count(*) FROM anagrafica WHERE genere IN ('MALE', 'M')) AS gender_male,
             (SELECT count(*) FROM anagrafica WHERE genere IN ('FEMALE', 'F')) AS gender_female,
             (SELECT count(*) FROM anagrafica WHERE genere IS NOT NULL AND genere <> '' AND genere NOT IN ('MALE', 'M', 'FEMALE', 'F')) AS gender_other,
-            (SELECT count(*) FROM rapporti WHERE fine_contratto IS NOT NULL AND fine_contratto >= current_date) AS fixed_term,
-            (SELECT count(*) FROM rapporti) AS employments`,
+            (SELECT count(*) FROM contratti WHERE tipo = 'fixed_term') AS fixed_term,
+            (SELECT count(*) FROM contratti) AS employments`,
     [t],
   );
   const row = r.rows[0];

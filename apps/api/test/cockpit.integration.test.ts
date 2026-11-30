@@ -138,6 +138,29 @@ describe("/v1/cockpit integration", () => {
     expect(overdue.denominator).toBe(Number(goals.rows[0]?.den));
   });
 
+  it("ORGANICO: la striscia conta le persone in forza e le posizioni attive del tenant, e le parti tornano al tutto", async () => {
+    const h = oggi.headcount;
+    const pos = await pool.query<{ n: string }>(
+      `SELECT count(*) AS n FROM sys.sys_positions WHERE position_tenant_id = $1 AND position_is_active`, [s.tenantId]);
+    expect(h.activePositions).toBe(Number(pos.rows[0]?.n));
+    expect(h.activePositions).toBe(per("HR.ORG.POSITIONS_FILLED").denominator);
+    expect(h.vacantPositions).toBe(h.activePositions - (per("HR.ORG.POSITIONS_FILLED").numerator ?? 0));
+    expect(h.vacantOver90Days).toBeLessThanOrEqual(h.vacantPositions);
+    expect(h.activePeople).toBeGreaterThan(0);
+    expect(h.genderMale + h.genderFemale + h.genderOther).toBeLessThanOrEqual(h.activePeople);
+    expect(h.fixedTerm).toBeLessThanOrEqual(h.employments);
+    if (h.reportsMax !== null && h.reportsAvg !== null) expect(h.reportsAvg).toBeLessThanOrEqual(h.reportsMax);
+    expect(h.unitLevels).toBeLessThanOrEqual(h.activeUnits);
+  });
+
+  it("INTERVENTI: in testa vanno solo quelli preparati o in coda del proprio tenant", async () => {
+    const r = await pool.query<{ id: string }>(
+      `SELECT cockpit_intervention_id AS id FROM sys.sys_cockpit_interventions
+        WHERE cockpit_intervention_tenant_id = $1 AND cockpit_intervention_status IN ('PREPARATO', 'IN_CODA')`, [s.tenantId]);
+    expect(oggi.interventions.map((x) => x.interventionId).sort()).toEqual(r.rows.map((x) => x.id).sort());
+    for (const x of oggi.interventions) expect(["PREPARATO", "IN_CODA"]).toContain(x.status);
+  });
+
   it("CALCOLO: una quota sta fra 0 e 100 e torna con la sua base; il clima sta fra 0 e 10", () => {
     for (const c of PRINCIPALI.filter((x) => x !== "HR.ORG.CLIMATE_SCORE")) {
       const i = per(c);

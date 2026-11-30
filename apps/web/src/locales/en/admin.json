@@ -2556,40 +2556,107 @@
       "posizioniValore_other": "{{posizioni}} positions in the branches served, vacant: {{scoperte}}"
     },
     "cockpit": {
-      "titolo": "Cockpit of the Human Resources and Organization Head",
-      "prova": "Trial view: until it is approved, the cockpit is used by the agent. It is shown here for approval, read-only.",
-      "calcolato": "Computed live on {{quando}}: {{calcolati}} of {{totale}} indicators already have their calculation.",
-      "aggiorna": "Refresh",
-      "aggiornando": "Refreshing",
-      "caricamento": "Computing the indicators on the tenant's data",
-      "errore": "The cockpit could not be computed",
+      "titolo": "Human Resources and Organization division cockpit",
+      "sottotitolo": "Backstage agent Head, twin role of the HR Director · {{cliente}}",
+      "prova": "Trial · agent only · nothing is written from here",
+      "maestre": {
+        "AVVISO": "Warning",
+        "ATTENZIONE": "Caution",
+        "AVVISO_one": "{{count}} warning",
+        "AVVISO_other": "{{count}} warnings",
+        "ATTENZIONE_one": "{{count}} caution",
+        "ATTENZIONE_other": "{{count}} cautions",
+        "vai": "Go to the alerts"
+      },
+      "viste": {
+        "oggi": "Today",
+        "mese": "Month",
+        "trimestre": "Quarter",
+        "prossimamente": "Comes with the nightly snapshot of the indicators"
+      },
+      "misurato": "Data measured on {{quando}}",
+      "striscia": {
+        "aria": "Headcount",
+        "persone": "Active people",
+        "exDipendenti_one": "{{count}} former employee",
+        "exDipendenti_other": "{{count}} former employees",
+        "posizioni": "Active positions",
+        "vacanti_one": "{{count}} vacant",
+        "vacanti_other": "{{count}} vacant",
+        "unita": "Units and layers",
+        "livelli_one": "on {{count}} layer",
+        "livelli_other": "on {{count}} layers",
+        "riporti": "Reports per manager",
+        "riportiDettaglio": "median {{mediana}}, max {{massimo}}",
+        "eta": "Average age",
+        "anzianita_one": "tenure {{count}} year",
+        "anzianita_other": "tenure {{count}} years",
+        "genere": "Gender",
+        "genereDettaglio": "men · women · other",
+        "termine": "Fixed-term contracts",
+        "termineDettaglio_one": "of {{count}} contract",
+        "termineDettaglio_other": "of {{count}} contracts"
+      },
+      "volo": {
+        "titolo": "Flight parameters",
+        "proposte": "primary measures, proposed thresholds",
+        "approvate": "primary measures, approved thresholds",
+        "obiettivo": "target {{v}}"
+      },
+      "allarmi": {
+        "titolo": "Alerts and lights",
+        "avvisi": "Warnings: act now",
+        "attenzioni": "Cautions: act soon",
+        "nessuno": "No light on: every measured indicator is normal."
+      },
+      "squadraDi": {
+        "TALENTI": "Team: talent and succession specialist",
+        "COMPETENZE": "Team: skills and learning specialist",
+        "OBIETTIVI": "Team: goals and reviews specialist",
+        "SELEZIONE": "Team: recruiting specialist",
+        "ORGANIZZAZIONE": "Team: organization, change and climate specialist",
+        "PROCESSI": "Team: processes and projects specialist",
+        "AMMINISTRAZIONE": "Team: administration and pay specialist"
+      },
+      "forme": {
+        "POSITIVO": "Positive",
+        "NEUTRO": "Neutral",
+        "NEGATIVO": "Negative",
+        "MANCA": "Missing"
+      },
+      "interventi": {
+        "titolo": "Prepared actions",
+        "sottotitolo": "awaiting confirmation",
+        "vuoto": "No action queued. The agent prepares actions on the alerts, and they start only when the person holding the role confirms.",
+        "stati": {
+          "PREPARATO": "Prepared",
+          "IN_CODA": "Awaiting confirmation",
+          "CONFERMATO": "Confirmed",
+          "SCARTATO": "Discarded",
+          "ESEGUITO": "Done",
+          "FALLITO": "Failed"
+        },
+        "toccaPersone": "Affects people: carries the fairness check"
+      },
+      "mancanti": {
+        "titolo": "Missing instruments and stale data",
+        "sottotitolo": "what is missing and why",
+        "colonne": {
+          "strumento": "Indicator",
+          "squadra": "Team",
+          "perche": "Why it is missing",
+          "stato": "State"
+        },
+        "caption_one": "{{count}} indicator without a value",
+        "caption_other": "{{count}} indicators without a value",
+        "nessuno": "Every indicator has a value."
+      },
+      "nota": "Data read live from the {{cliente}} database. The green, amber and red thresholds are agent proposals until the role holder approves them. Shapes tell the state without color: filled circle positive, ring neutral, triangle negative, hatching missing instrument.",
       "spie": {
         "NORMALE": "Normal",
         "ATTENZIONE": "Attention",
         "AVVISO": "Alert",
         "NON_MISURATO": "Not measured"
-      },
-      "principali": "Primary indicators",
-      "tutti": "All indicators in the catalog",
-      "caption_one": "{{count}} indicator in the catalog",
-      "caption_other": "{{count}} indicators in the catalog",
-      "colonne": {
-        "squadra": "Squad",
-        "strumento": "Indicator",
-        "valore": "Value",
-        "base": "Base",
-        "cadenza": "Cadence",
-        "soglia": "Threshold",
-        "stato": "Light"
-      },
-      "squadre": {
-        "TALENTI": "Talent",
-        "COMPETENZE": "Skills",
-        "OBIETTIVI": "Goals and reviews",
-        "SELEZIONE": "Recruitment",
-        "ORGANIZZAZIONE": "Organization",
-        "PROCESSI": "Processes",
-        "AMMINISTRAZIONE": "Personnel administration"
       },
       "cadenze": {
         "GIORNALIERA": "Daily",
@@ -2632,6 +2699,19 @@
         "perche": "Why the value is missing",
         "cadenza": "Cadence",
         "chiudi": "Close"
+      },
+      "aggiorna": "Refresh",
+      "aggiornando": "Refreshing",
+      "caricamento": "Computing the indicators on the tenant's data",
+      "errore": "The cockpit could not be computed",
+      "squadre": {
+        "TALENTI": "Talent and succession",
+        "COMPETENZE": "Skills and learning",
+        "OBIETTIVI": "Goals and reviews",
+        "SELEZIONE": "Recruiting",
+        "ORGANIZZAZIONE": "Organization, change and climate",
+        "PROCESSI": "Processes and projects",
+        "AMMINISTRAZIONE": "Administration and pay"
       }
     }
   }

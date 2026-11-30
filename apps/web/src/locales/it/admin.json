@@ -2556,40 +2556,107 @@
       "posizioniValore_other": "{{posizioni}} posizioni nelle filiali servite, scoperte: {{scoperte}}"
     },
     "cockpit": {
-      "titolo": "Cockpit del Capo Risorse Umane e Organizzazione",
-      "prova": "Vista di prova: finché non è approvato, il cockpit lo usa l'agente. Qui si mostra per l'approvazione, in sola lettura.",
-      "calcolato": "Calcolato dal vivo il {{quando}}: {{calcolati}} strumenti su {{totale}} hanno già il loro calcolo.",
-      "aggiorna": "Aggiorna",
-      "aggiornando": "Aggiornamento in corso",
-      "caricamento": "Calcolo degli strumenti sui dati del tenant",
-      "errore": "Non è stato possibile calcolare il cockpit",
+      "titolo": "Cockpit della divisione Risorse Umane e Organizzazione",
+      "sottotitolo": "Capo agente del Backstage, ruolo gemello del Responsabile Direzione HR · {{cliente}}",
+      "prova": "Prova · lo usa solo l'agente · nessuna scrittura parte da qui",
+      "maestre": {
+        "AVVISO": "Avviso",
+        "ATTENZIONE": "Attenzione",
+        "AVVISO_one": "{{count}} avviso",
+        "AVVISO_other": "{{count}} avvisi",
+        "ATTENZIONE_one": "{{count}} attenzione",
+        "ATTENZIONE_other": "{{count}} attenzioni",
+        "vai": "Vai agli allarmi"
+      },
+      "viste": {
+        "oggi": "Oggi",
+        "mese": "Mese",
+        "trimestre": "Trimestre",
+        "prossimamente": "Arriva con la fotografia notturna degli strumenti"
+      },
+      "misurato": "Dato misurato il {{quando}}",
+      "striscia": {
+        "aria": "Organico",
+        "persone": "Persone attive",
+        "exDipendenti_one": "{{count}} ex dipendente",
+        "exDipendenti_other": "{{count}} ex dipendenti",
+        "posizioni": "Posizioni attive",
+        "vacanti_one": "{{count}} vacante",
+        "vacanti_other": "{{count}} vacanti",
+        "unita": "Unità e livelli",
+        "livelli_one": "su {{count}} livello",
+        "livelli_other": "su {{count}} livelli",
+        "riporti": "Riporti per responsabile",
+        "riportiDettaglio": "mediana {{mediana}}, massimo {{massimo}}",
+        "eta": "Età media",
+        "anzianita_one": "anzianità {{count}} anno",
+        "anzianita_other": "anzianità {{count}} anni",
+        "genere": "Genere",
+        "genereDettaglio": "uomini · donne · altro",
+        "termine": "Contratti a termine",
+        "termineDettaglio_one": "su {{count}} rapporto",
+        "termineDettaglio_other": "su {{count}} rapporti"
+      },
+      "volo": {
+        "titolo": "Parametri di volo",
+        "proposte": "misure principali, soglie proposte",
+        "approvate": "misure principali, soglie approvate",
+        "obiettivo": "obiettivo {{v}}"
+      },
+      "allarmi": {
+        "titolo": "Allarmi e spie",
+        "avvisi": "Avvisi: azione immediata",
+        "attenzioni": "Attenzioni: azione nel breve",
+        "nessuno": "Nessuna spia accesa: tutti gli strumenti misurati sono nella norma."
+      },
+      "squadraDi": {
+        "TALENTI": "Squadra: specialista di talenti e rimpiazzo",
+        "COMPETENZE": "Squadra: specialista di competenze e formazione",
+        "OBIETTIVI": "Squadra: specialista di obiettivi e valutazioni",
+        "SELEZIONE": "Squadra: specialista di selezione",
+        "ORGANIZZAZIONE": "Squadra: specialista di organizzazione, cambiamento e clima",
+        "PROCESSI": "Squadra: specialista di processi e progetti",
+        "AMMINISTRAZIONE": "Squadra: specialista di amministrazione e retribuzioni"
+      },
+      "forme": {
+        "POSITIVO": "Positivo",
+        "NEUTRO": "Neutro",
+        "NEGATIVO": "Negativo",
+        "MANCA": "Manca"
+      },
+      "interventi": {
+        "titolo": "Interventi preparati",
+        "sottotitolo": "in attesa di conferma",
+        "vuoto": "Nessun intervento in coda. Gli interventi li prepara l'agente sugli allarmi, e partono solo con la conferma della persona del ruolo.",
+        "stati": {
+          "PREPARATO": "Preparato",
+          "IN_CODA": "In attesa di conferma",
+          "CONFERMATO": "Confermato",
+          "SCARTATO": "Scartato",
+          "ESEGUITO": "Eseguito",
+          "FALLITO": "Fallito"
+        },
+        "toccaPersone": "Tocca persone: porta il controllo di equità"
+      },
+      "mancanti": {
+        "titolo": "Strumenti mancanti e dati fermi",
+        "sottotitolo": "che cosa manca e perché",
+        "colonne": {
+          "strumento": "Strumento",
+          "squadra": "Squadra",
+          "perche": "Perché manca",
+          "stato": "Stato"
+        },
+        "caption_one": "{{count}} strumento senza valore",
+        "caption_other": "{{count}} strumenti senza valore",
+        "nessuno": "Tutti gli strumenti hanno un valore."
+      },
+      "nota": "Dati letti dal vivo dal database di {{cliente}}. Le soglie verde, ambra e rosso sono proposte dell'agente finché il titolare del ruolo non le approva. Le forme dicono lo stato anche senza colore: cerchio pieno positivo, anello neutro, triangolo negativo, tratteggio strumento mancante.",
       "spie": {
         "NORMALE": "Nella norma",
         "ATTENZIONE": "Attenzione",
         "AVVISO": "Avviso",
         "NON_MISURATO": "Non misurato"
-      },
-      "principali": "Gli strumenti principali",
-      "tutti": "Tutti gli strumenti del catalogo",
-      "caption_one": "{{count}} strumento del catalogo",
-      "caption_other": "{{count}} strumenti del catalogo",
-      "colonne": {
-        "squadra": "Squadra",
-        "strumento": "Strumento",
-        "valore": "Valore",
-        "base": "Base",
-        "cadenza": "Cadenza",
-        "soglia": "Soglia",
-        "stato": "Spia"
-      },
-      "squadre": {
-        "TALENTI": "Talenti",
-        "COMPETENZE": "Competenze",
-        "OBIETTIVI": "Obiettivi e valutazioni",
-        "SELEZIONE": "Selezione",
-        "ORGANIZZAZIONE": "Organizzazione",
-        "PROCESSI": "Processi",
-        "AMMINISTRAZIONE": "Amministrazione del personale"
       },
       "cadenze": {
         "GIORNALIERA": "Giornaliera",
@@ -2632,6 +2699,19 @@
         "perche": "Perché manca il valore",
         "cadenza": "Cadenza",
         "chiudi": "Chiudi"
+      },
+      "aggiorna": "Aggiorna",
+      "aggiornando": "Aggiornamento in corso",
+      "caricamento": "Calcolo degli strumenti sui dati del tenant",
+      "errore": "Non è stato possibile calcolare il cockpit",
+      "squadre": {
+        "TALENTI": "Talenti e rimpiazzo",
+        "COMPETENZE": "Competenze e formazione",
+        "OBIETTIVI": "Obiettivi e valutazioni",
+        "SELEZIONE": "Selezione",
+        "ORGANIZZAZIONE": "Organizzazione, cambiamento e clima",
+        "PROCESSI": "Processi e progetti",
+        "AMMINISTRAZIONE": "Amministrazione e retribuzioni"
       }
     }
   }

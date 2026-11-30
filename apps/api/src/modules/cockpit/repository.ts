@@ -266,3 +266,114 @@ export const CALCULATORS: Readonly<Record<string, Calculator>> = {
   "HR.ORG.POSITIONS_FILLED": positionsFilled,
   "HR.ORG.CLIMATE_SCORE": climateScore,
 };
+
+export interface HeadcountRow {
+  active_people: string; former_employees: string; active_positions: string; vacant_positions: string;
+  vacant_over_90: string; active_units: string; unit_levels: string | null; managers: string;
+  reports_avg: string | null; reports_median: string | null; reports_max: string | null;
+  age_avg: string | null; tenure_avg: string | null; gender_male: string; gender_female: string;
+  gender_other: string; fixed_term: string; employments: string;
+}
+
+/**
+ * La striscia dell'organico: persone in forza ed ex dipendenti, posizioni attive e vacanti, unità e
+ * livelli dell'albero, riporti diretti per responsabile, età e anzianità medie, genere, contratti a
+ * termine. Una query sola, tutta sul tenant.
+ */
+export async function loadHeadcount(q: Queryable, t: string): Promise<HeadcountRow> {
+  const r = await q.query<HeadcountRow>(
+    `WITH RECURSIVE persone AS (
+       SELECT u.user_id FROM sys.sys_users u WHERE u.user_tenant_id = $1 AND ${IN_FORZA}),
+     ex AS (
+       SELECT count(*) AS c FROM sys.sys_users u
+        WHERE u.user_tenant_id = $1 AND u.user_type IS DISTINCT FROM 'SERVICE'
+          AND (u.user_status = 'DEACTIVATED'
+               OR EXISTS (SELECT 1 FROM sys.sys_user_employment ce
+                           WHERE ce.user_employment_user_id = u.user_id
+                             AND ce.user_employment_termination_date <= current_date))),
+     pos AS (
+       SELECT p.position_id, p.position_reports_to_position_id AS sopra,
+              COALESCE(p.position_effective_from, p.created_at::date) AS dal
+         FROM sys.sys_positions p WHERE p.position_tenant_id = $1 AND p.position_is_active),
+     titolari AS (
+       SELECT DISTINCT a.user_position_assignment_position_id AS position_id
+         FROM sys.sys_user_position_assignments a
+         JOIN persone pe ON pe.user_id = a.user_position_assignment_user_id
+        WHERE a.user_position_assignment_status = 'ACTIVE'
+          AND a.user_position_assignment_start_date <= current_date
+          AND (a.user_position_assignment_end_date IS NULL OR a.user_position_assignment_end_date >= current_date)),
+     vacanti AS (
+       SELECT p.position_id,
+              COALESCE((SELECT max(a.user_position_assignment_end_date) FROM sys.sys_user_position_assignments a
+                         WHERE a.user_position_assignment_position_id = p.position_id
+                           AND a.user_position_assignment_end_date < current_date), p.dal) AS vacante_dal
+         FROM pos p WHERE NOT EXISTS (SELECT 1 FROM titolari ti WHERE ti.position_id = p.position_id)),
+     riporti AS (
+       SELECT p.sopra, count(*) AS n FROM pos p
+        WHERE p.sopra IS NOT NULL AND EXISTS (SELECT 1 FROM pos s WHERE s.position_id = p.sopra)
+        GROUP BY p.sopra),
+     unita AS (
+       SELECT o.organization_unit_id AS id, o.organization_unit_parent_id AS sopra
+         FROM sys.sys_organization_units o
+        WHERE o.organization_unit_tenant_id = $1 AND o.organization_unit_is_active
+          AND (o.organization_unit_effective_to IS NULL OR o.organization_unit_effective_to >= current_date)),
+     albero AS (
+       SELECT x.id, 1 AS livello FROM unita x
+        WHERE x.sopra IS NULL OR NOT EXISTS (SELECT 1 FROM unita y WHERE y.id = x.sopra)
+       UNION ALL
+       SELECT x.id, a.livello + 1 FROM unita x JOIN albero a ON x.sopra = a.id WHERE a.livello < 50),
+     anagrafica AS (
+       SELECT upper(btrim(d.user_demographics_gender)) AS genere, d.user_demographics_birth_date AS nascita
+         FROM persone pe JOIN sys.sys_user_demographics d ON d.user_demographics_user_id = pe.user_id),
+     rapporti AS (
+       SELECT DISTINCT ON (e.user_employment_user_id) e.user_employment_hire_date AS assunto,
+              e.user_employment_contract_end_date AS fine_contratto
+         FROM persone pe JOIN sys.sys_user_employment e ON e.user_employment_user_id = pe.user_id
+        ORDER BY e.user_employment_user_id, e.user_employment_hire_date DESC NULLS LAST)
+     SELECT (SELECT count(*) FROM persone) AS active_people,
+            (SELECT c FROM ex) AS former_employees,
+            (SELECT count(*) FROM pos) AS active_positions,
+            (SELECT count(*) FROM vacanti) AS vacant_positions,
+            (SELECT count(*) FROM vacanti WHERE vacante_dal <= current_date - 90) AS vacant_over_90,
+            (SELECT count(*) FROM unita) AS active_units,
+            (SELECT max(livello) FROM albero) AS unit_levels,
+            (SELECT count(*) FROM riporti) AS managers,
+            (SELECT round(avg(n), 1) FROM riporti) AS reports_avg,
+            (SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY n) FROM riporti) AS reports_median,
+            (SELECT max(n) FROM riporti) AS reports_max,
+            (SELECT round(avg(extract(year FROM age(current_date, nascita)))::numeric, 1) FROM anagrafica WHERE nascita IS NOT NULL) AS age_avg,
+            (SELECT round(avg(extract(epoch FROM age(current_date, assunto)) / 31557600.0)::numeric, 1) FROM rapporti WHERE assunto IS NOT NULL) AS tenure_avg,
+            (SELECT count(*) FROM anagrafica WHERE genere IN ('MALE', 'M')) AS gender_male,
+            (SELECT count(*) FROM anagrafica WHERE genere IN ('FEMALE', 'F')) AS gender_female,
+            (SELECT count(*) FROM anagrafica WHERE genere IS NOT NULL AND genere <> '' AND genere NOT IN ('MALE', 'M', 'FEMALE', 'F')) AS gender_other,
+            (SELECT count(*) FROM rapporti WHERE fine_contratto IS NOT NULL AND fine_contratto >= current_date) AS fixed_term,
+            (SELECT count(*) FROM rapporti) AS employments`,
+    [t],
+  );
+  const row = r.rows[0];
+  if (!row) throw new Error("loadHeadcount: nessuna riga");
+  return row;
+}
+
+export interface InterventionRow {
+  id: string; indicator_id: string; title: string; plan: string; expected_effect: string; sources: string;
+  affects_people: boolean; equity_check: string | null; alert_level: string | null; status: string;
+  created_at: Date; queued_at: Date | null;
+}
+
+/** Gli interventi aperti del tenant: preparati dall'agente o in coda per la conferma di una persona. */
+export async function loadOpenInterventions(q: Queryable, t: string): Promise<InterventionRow[]> {
+  const r = await q.query<InterventionRow>(
+    `SELECT cockpit_intervention_id AS id, cockpit_intervention_indicator_id AS indicator_id,
+            cockpit_intervention_title AS title, cockpit_intervention_plan AS plan,
+            cockpit_intervention_expected_effect AS expected_effect, cockpit_intervention_sources AS sources,
+            cockpit_intervention_affects_people AS affects_people, cockpit_intervention_equity_check AS equity_check,
+            cockpit_intervention_alert_level AS alert_level, cockpit_intervention_status AS status,
+            created_at, cockpit_intervention_queued_at AS queued_at
+       FROM sys.sys_cockpit_interventions
+      WHERE cockpit_intervention_tenant_id = $1 AND cockpit_intervention_status IN ('PREPARATO', 'IN_CODA')
+      ORDER BY created_at DESC`,
+    [t],
+  );
+  return r.rows;
+}

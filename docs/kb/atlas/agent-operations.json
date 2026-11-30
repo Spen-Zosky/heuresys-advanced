@@ -754,6 +754,20 @@
    },
    "solaLettura": false
   },
+  "cockpit": {
+   "base": "/cockpit",
+   "data": "2026-11-05",
+   "decisione": "ADR-0040 §5 (#254, piano interfacce L10 A-13): l'agente legge cio' che legge la persona, senza mandati; le scritture restano dei soli perimetri decisi",
+   "operations": {
+    "get_oggi": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/oggi",
+     "permission": "ghost_unit:read"
+    }
+   },
+   "solaLettura": true
+  },
   "compensation": {
    "base": "/compensation",
    "data": "2026-11-26",

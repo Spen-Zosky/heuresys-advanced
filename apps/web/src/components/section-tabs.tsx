@@ -127,7 +127,7 @@ const PERMESSI_SCHEDE: Readonly<Record<string, string>> = {
   "/assessments": "assessment:read",
   "/admin/gdpr": "gdpr:read",
   "/admin/catalogo-kpi": "process_kpi_template:read",
-  "/admin/tassonomie": "occupation_classification:read",
+  "/admin/tassonomie": "tenant:create", // come la voce di registro (000539): la pagina è del solo mandato di piattaforma
   "/admin/dati-di-riferimento": "reference_sync:read",
   "/admin/agent-capabilities": "agent_capability:read",
   "/admin/agent-requests": "agent_request:read:all",

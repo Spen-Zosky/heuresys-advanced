@@ -66,6 +66,13 @@ SELECT v.codice, v.etichetta, v.rotta, v.icona, 'configuration', 'GOVERNANCE',
                     WHERE i.ui_interface_code = v.codice OR i.ui_interface_route = v.rotta)
 ON CONFLICT (ui_interface_code) DO NOTHING;
 
+-- Chi ha già applicato una versione precedente ha la voce `taxonomies` con la coppia vecchia: la si
+-- corregge (idempotente, tocca solo la coppia di permesso di questa voce).
+UPDATE sys.sys_ui_interfaces
+   SET ui_interface_required_resource = 'tenant', ui_interface_required_action = 'create'
+ WHERE ui_interface_code = 'taxonomies'
+   AND (ui_interface_required_resource, ui_interface_required_action) IS DISTINCT FROM ('tenant', 'create');
+
 INSERT INTO sys.sys_reference_translations (entity_table, entity_id, field, locale, text, source)
 SELECT 'sys_ui_interfaces', i.ui_interface_id, 'ui_interface_label', 'en', v.en, 'MANUAL'
   FROM (VALUES ('process-kpi-catalog', 'KPI catalog'), ('taxonomies', 'Taxonomies')) AS v(codice, en)
@@ -125,6 +132,13 @@ BEGIN
       OR i.ui_interface_is_active <> p.attiva;
   IF n <> 0 THEN
     RAISE EXCEPTION '000539: % voci di menu esistenti sono cambiate', n;
+  END IF;
+
+  SELECT count(*) INTO n FROM sys.sys_ui_interfaces
+   WHERE ui_interface_code = 'taxonomies'
+     AND ui_interface_required_resource = 'tenant' AND ui_interface_required_action = 'create';
+  IF n <> 1 THEN
+    RAISE EXCEPTION '000539: la voce Tassonomie deve aprirsi con tenant:create, trovate % voci corrette', n;
   END IF;
 
   RAISE NOTICE '000539: TENANT_ADMIN senza cataloghi di contenuto, operating_model:read mantenuto, 2 voci di menu';

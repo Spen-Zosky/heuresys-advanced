@@ -97,8 +97,8 @@ export interface PermessiDelleSchede {
  * Le sole schede che la guardia chiude per un permesso proprio, con i permessi che la pagina
  * esige davvero (basta uno). Non è `permessoDellaScheda` di section-tabs.tsx, che decide solo se
  * mostrare la scheda: lì /admin/agent-requests chiede `agent_request:read:all`, mentre la pagina
- * funziona anche con `agent_conversation:use:self` (le proprie richieste), e /admin/tassonomie
- * con uno qualunque di tre permessi. Una scheda entra qui solo dopo aver letto i permessi di
+ * funziona anche con `agent_conversation:use:self` (le proprie richieste). (/admin/tassonomie
+ * non è più un caso: scheda e voce di registro chiedono lo stesso `tenant:create`, 000539.) Una scheda entra qui solo dopo aver letto i permessi di
  * tutte le letture della sua pagina.
  *  - /mentorship: ogni GET di /v1/mentorship/* chiede `mentorship:read` (modules/mentorship/routes.ts).
  */

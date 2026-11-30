@@ -238,7 +238,7 @@ export async function registraCorsa(
         blueprint_run_description, blueprint_run_executed_from, blueprint_run_executed_to,
         blueprint_run_variant_version_id, blueprint_run_model_label, blueprint_run_model_loaded_at, created_by)
      SELECT $1, $2, $3, $4, $5, $6, $7, vv.blueprint_variant_version_id,
-            -- il nome della variante del datastore è la descrizione intera: basta la parte prima dei due punti
+            -- il nome della variante del datastore può contenere dei due punti: basta la parte che li precede
             left(format('%s — versione %s', coalesce(nullif(trim(split_part(v.blueprint_variant_name, ':', 1)), ''), v.blueprint_variant_code),
                         vv.blueprint_variant_version_number), 250),
             vv.created_at, $9

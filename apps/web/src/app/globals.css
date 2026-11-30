@@ -190,12 +190,14 @@ body {
 
 /* Un menu a tendina non esce mai dal bordo del suo contenitore: un'opzione lunga si accorcia con i puntini
    invece di allargare il menu (difetto del riquadro Attivazioni di /blueprints, 2026-11-30; vale per tutti). */
-select {
-  max-width: 100%;
-  min-width: 0;
-  text-overflow: ellipsis;
-}
-label:has(> select) {
-  min-width: 0;
-  max-width: 100%;
+@layer base {
+  select {
+    max-width: 100%;
+    min-width: 0;
+    text-overflow: ellipsis;
+  }
+  label:has(> select) {
+    min-width: 0;
+    max-width: 100%;
+  }
 }

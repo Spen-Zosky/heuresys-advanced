@@ -25,10 +25,18 @@
 --     RESOURCE_SENZA_DATI_DI_PERSONA con la ragione scritta (come `leads`), e non dichiarano classi.
 --
 -- IL CONTEGGIO TOTALE DELLE DICHIARAZIONI si sposta qui da 000394 (la regola che quel file lascia
--- scritta): 43 + 2 = 45. 000394 tiene la sola guardia della propria riga.
+-- scritta): 43 + 2 = 45. 000394 tiene la sola guardia della propria riga. Allo stesso modo si
+-- sposta qui da 000317 il totale delle esenzioni (classi aperte al tenant): 2 + 1 = 3.
+--
+-- PERCHÉ L'ESENZIONE DI hierarchy-levels NON È UNA DECISIONE NUOVA: la decisione #193 di Enzo
+-- (2026-08-16) riguarda la materia `organization_unit` (nomi e collocazione nelle unità), e
+-- domains-f7.integration.test.ts la applica a OGNI voce attiva con quella resource: esige che
+-- dichiari PERSONAL aperta con la ragione #193, e che le esenzioni stiano solo su quella resource.
+-- Una voce su `organization_unit` senza esenzione farebbe rosso quel test.
 --
 -- I GRUPPI DEL REGISTRO sono quelli esistenti (people, analytics, organization); i rami li decide
--- il frontend (apps/web/src/lib/menu-albero.ts, RAMO_DI). Icone presenti in ICON_MAP del layout.
+-- il frontend (apps/web/src/lib/menu-albero.ts, RAMO_DI). Icone uguali a ICONA_VOCE di menu-albero.ts e presenti in ICON_MAP del layout; l'ordine
+-- qui è quello del gruppo del registro, l'ordine nel ramo lo decide PERCORSO del frontend.
 --
 -- IDEMPOTENTE. NESSUNA CANCELLAZIONE. Rollback: togliere le quattro righe per codice (con le loro
 -- traduzioni e dichiarazioni) emendando questo file (ADR-0035).
@@ -50,10 +58,10 @@ INSERT INTO sys.sys_ui_interfaces
 SELECT v.codice, v.etichetta, v.rotta, v.icona, v.gruppo, v.prospettiva,
        v.risorsa, v.azione, false, v.ord, true
   FROM (VALUES
-    ('recruiting-interviews', 'Colloqui',           '/recruiting/interviews',         'CalendarCheck', 'people',       'WORKFORCE',    'interview',         'feedback', 441),
-    ('recruiting-offers',     'Offerte',            '/recruiting/offers',             'Handshake',     'people',       'WORKFORCE',    'offer',             'manage',   442),
-    ('predictions',           'Previsioni',         '/analytics/predictions',         'Telescope',     'analytics',    'INTELLIGENCE', 'predictions',       'read',     705),
-    ('hierarchy-levels',      'Livelli gerarchici', '/organization/hierarchy-levels', 'ListChecks',    'organization', 'GOVERNANCE',   'organization_unit', 'update',   205)
+    ('recruiting-interviews', 'Colloqui',           '/recruiting/interviews',         'MessagesSquare', 'people',       'WORKFORCE',    'interview',         'feedback', 441),
+    ('recruiting-offers',     'Offerte',            '/recruiting/offers',             'FileSignature' 'people',       'WORKFORCE',    'offer',             'manage',   442),
+    ('predictions',           'Previsioni',         '/analytics/predictions',         'TrendingUpDown' 'analytics',    'INTELLIGENCE', 'predictions',       'read',     705),
+    ('hierarchy-levels',      'Livelli gerarchici', '/organization/hierarchy-levels', 'ChartGantt',    'organization', 'GOVERNANCE',   'organization_unit', 'update',   205)
   ) AS v(codice, etichetta, rotta, icona, gruppo, prospettiva, risorsa, azione, ord)
  WHERE NOT EXISTS (SELECT 1 FROM sys.sys_ui_interfaces i
                     WHERE i.ui_interface_route = v.rotta AND i.ui_interface_code <> v.codice)
@@ -70,7 +78,9 @@ SELECT 'sys_ui_interfaces', i.ui_interface_id, 'ui_interface_label', 'en', v.en,
   ) AS v(codice, en)
   JOIN sys.sys_ui_interfaces i ON i.ui_interface_code = v.codice
 ON CONFLICT (entity_table, entity_id, field, locale)
-  DO UPDATE SET text = EXCLUDED.text, source = 'MANUAL', updated_at = now();
+  DO UPDATE SET text = EXCLUDED.text, source = 'MANUAL', updated_at = now()
+  WHERE (sys_reference_translations.text, sys_reference_translations.source)
+        IS DISTINCT FROM (EXCLUDED.text, 'MANUAL');
 
 -- Le classi di dato delle due voci che mostrano persone dell'organico.
 INSERT INTO sys.sys_ui_interface_data_classes (ui_interface_id, data_class)
@@ -90,10 +100,12 @@ SELECT i.ui_interface_id, 'PERSONAL', true,
  WHERE i.ui_interface_code = 'hierarchy-levels'
 ON CONFLICT ON CONSTRAINT sys_ui_interface_data_classes_uq DO UPDATE
   SET data_class_open_to_tenant = EXCLUDED.data_class_open_to_tenant,
-      data_class_open_reason    = EXCLUDED.data_class_open_reason;
+      data_class_open_reason    = EXCLUDED.data_class_open_reason
+  WHERE (sys_ui_interface_data_classes.data_class_open_to_tenant, sys_ui_interface_data_classes.data_class_open_reason)
+        IS DISTINCT FROM (EXCLUDED.data_class_open_to_tenant, EXCLUDED.data_class_open_reason);
 
 DO $$
-DECLARE n int; v_cambiate int; n_totale int;
+DECLARE n int; v_cambiate int; n_totale int; n_aperte int; n_fuori int;
 BEGIN
   -- 1. I permessi dichiarati esistono: una coppia che non corrisponde a nulla nasconde la voce a tutti.
   SELECT count(*) INTO n FROM sys.sys_auth_permissions
@@ -149,6 +161,23 @@ BEGIN
   IF n_totale <> 45 THEN
     RAISE EXCEPTION '000543: le dichiarazioni di classe totali sono % invece di 45 — chi ne aggiunge '
                     'sposta questo conteggio nel proprio file', n_totale;
+  END IF;
+
+  -- 6. Le esenzioni (classi aperte al tenant): il totale si sposta qui da 000317, 2 + 1 = 3, e
+  --    stanno tutte sulla materia della decisione #193 (`organization_unit`), come esige
+  --    domains-f7.integration.test.ts. Chi ne aggiunge un'altra sposta questo conteggio nel
+  --    proprio file, con la sua decisione.
+  SELECT count(*) INTO n_aperte FROM sys.sys_ui_interface_data_classes WHERE data_class_open_to_tenant;
+  IF n_aperte <> 3 THEN
+    RAISE EXCEPTION '000543: le classi aperte al tenant sono % invece di 3 (ORG_CHART, org, hierarchy-levels) — '
+                    'chi ha aggiunto un''altra esenzione, e con quale decisione?', n_aperte;
+  END IF;
+  SELECT count(*) INTO n_fuori
+    FROM sys.sys_ui_interface_data_classes dc
+    JOIN sys.sys_ui_interfaces i ON i.ui_interface_id = dc.ui_interface_id
+   WHERE dc.data_class_open_to_tenant AND i.ui_interface_required_resource <> 'organization_unit';
+  IF n_fuori <> 0 THEN
+    RAISE EXCEPTION '000543: % esenzioni su una resource diversa da organization_unit', n_fuori;
   END IF;
 
   RAISE NOTICE '000543: 4 voci (Colloqui, Offerte, Previsioni, Livelli gerarchici), 2 dichiarazioni di classe, 0 voci cambiate';

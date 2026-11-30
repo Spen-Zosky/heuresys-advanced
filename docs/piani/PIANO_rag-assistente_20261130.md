@@ -2,6 +2,8 @@
 
 Stato: **sostanza approvata da Enzo il 2026-11-30 alle 19:14 ora di Roma** (scheda «Approvi la proposta RAG con le quattro raccomandazioni?», risposta «Sì, anche testi sulle persone»), nel thread «Progettare il RAG vettoriale dell'assistente». Le decisioni sono in [ADR-0065](../architecture/adr/0065_la_biblioteca_dell_assistente_rag.md), ACCETTATO da Enzo il 2026-11-30 alle 19:24 ora di Roma («confermo, puoi partire»). R0 è fatta; l'attuazione riparte da R1 in un thread suo.
 
+Metro ADR-0063: asse 2, 5, 10, 11; criterio 1, 7.
+
 ## 1. Che cosa non si chiude con questo piano
 
 - Questa sessione scrive solo la voce R-Z (questo piano e l'ADR). Ogni altra voce parte in un thread suo, con la sua PR, le sue prove e la sua dimostrazione dal vivo su RTL con una persona reale del tenant (ADR-0026).

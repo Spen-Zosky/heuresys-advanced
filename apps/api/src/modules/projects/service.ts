@@ -96,7 +96,11 @@ export const projectsService = {
    *  finestra: e' deliberatamente tutto cio' che l'asse funzionale concede (I18). */
   async getById(a: ActorContext, id: string): Promise<ProjectDetail> {
     const p = await progettoVisibile(a, id);
-    return { ...p, members: await repo.loadProjectMembers(pool, id) };
+    const [members, canManage] = await Promise.all([
+      repo.loadProjectMembers(pool, id),
+      puoGestire(a, id).then(() => true, () => false),
+    ]);
+    return { ...p, members, canManage };
   },
 
   async create(a: ActorContext, body: ProjectCreateBody): Promise<ProjectDetail> {

@@ -21,6 +21,7 @@ import { StatusPill } from "@/components/status-pill";
 import { useEnumLabel } from "@/lib/enum-labels";
 import { useFormat } from "@/lib/format";
 import { Leggibile } from "@/lib/leggibile";
+import { usePuoAprire } from "@/lib/pagina-aperta";
 import { LavoroInCorso } from "@/components/lavoro-in-corso";
 import { incoerenzaDelPiano, titoloIncoerenza } from "@/lib/blueprint-testi";
 
@@ -56,6 +57,7 @@ export default function TenantBlueprintBuildPage({
   const fmt = useFormat();
   const enumLabel = useEnumLabel();
   const qc = useQueryClient();
+  const puoApriRegistro = usePuoAprire("/generated-origins");
 
   /**
    * L'errore dell'API, riconosciuto per FORMA e non con `instanceof`.
@@ -338,13 +340,15 @@ export default function TenantBlueprintBuildPage({
       <section className="rounded-lg border border-border bg-card p-4" data-testid="build-registry">
         <h2 className="text-sm font-semibold text-foreground">{t("dossier.build.registry")}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{t("dossier.build.registryHint")}</p>
-        <Link
-          href="/generated-origins"
-          className="mt-2 inline-block text-sm text-muted-foreground underline-offset-2 hover:underline"
-          data-testid="build-to-registry"
-        >
-          {t("dossier.build.toRegistry")}
-        </Link>
+        {puoApriRegistro && (
+          <Link
+            href="/generated-origins"
+            className="mt-2 inline-block text-sm text-muted-foreground underline-offset-2 hover:underline"
+            data-testid="build-to-registry"
+          >
+            {t("dossier.build.toRegistry")}
+          </Link>
+        )}
       </section>
     </div>
   );

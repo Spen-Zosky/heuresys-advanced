@@ -10,6 +10,7 @@ import type { KpiDefinition } from "@heuresys/shared";
 import { usePaginatedList } from "@/lib/hooks/use-paginated-list";
 import { apiFetch } from "@/lib/api/fetch";
 import { DataTablePanel, type DataColumn } from "@/components/data-table-panel";
+import { useHaMandatoPiattaforma } from "@/lib/scrive-in-piattaforma";
 import { StatusPill } from "@/components/status-pill";
 import { useEnumLabel, type EnumLabelFn } from "@/lib/enum-labels";
 import { KpiMetrologyPanel } from "@/components/kpi-metrology-panel";
@@ -20,6 +21,7 @@ function buildColumns(
   t: TFunction,
   enumLabel: EnumLabelFn,
   onEdit: (id: string) => void,
+  puoGlobali: boolean,
 ): DataColumn<KpiDefinition>[] {
   return [
     { header: t("shared.name"), cell: (k) => <span className="font-medium text-foreground">{k.name}</span> },
@@ -37,11 +39,12 @@ function buildColumns(
     },
     {
       header: t("common:table.actions"),
-      cell: (k) => (
+      // Le voci globali le modifica solo il mandato di piattaforma: altrimenti il comando darebbe 403.
+      cell: (k) => (k.isGlobal && !puoGlobali ? null : (
         <Button type="button" variant="outline" data-testid={`kpi-edit-${k.code}`} onClick={() => onEdit(k.kpiDefinitionId)}>
           {t("kpis.form.edit")}
         </Button>
-      ),
+      )),
     },
   ];
 }
@@ -53,7 +56,8 @@ export default function KpisCataloguePage() {
   // appena definito finisce oltre la prima pagina e non si può correggere (#43).
   const [editingId, setEditingId] = useState<string | null>(null);
   const [cerca, setCerca] = useState("");
-  const columns = useMemo(() => buildColumns(t, enumLabel, setEditingId), [t, enumLabel]);
+  const puoGlobali = useHaMandatoPiattaforma();
+  const columns = useMemo(() => buildColumns(t, enumLabel, setEditingId, puoGlobali), [t, enumLabel, puoGlobali]);
   // C4 (#42): server-side pagination (was `?limit=200`).
   const kpis = usePaginatedList<KpiDefinition>({
     queryKey: ["kpi-definitions", "list"],

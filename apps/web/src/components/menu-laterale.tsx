@@ -90,12 +90,12 @@ function RamoMenu({
         // `nav-link`: con la barra ridotta alle sole icone il pulsante si centra e l'etichetta
         // (`nav-label`) sparisce, invece di andare a capo lettera per lettera («Str utt ura»).
         title={titolo}
-        className="nav-link flex w-full items-center gap-1.5 rounded-control py-1.5 pr-2 text-left text-xs font-medium text-muted-foreground transition hover:text-foreground"
+        className="nav-link flex w-full items-center gap-2 rounded-control py-1.5 pr-2 text-left text-sm text-foreground transition hover:bg-accent"
         style={{ paddingLeft: `${rientro(livello)}px` }}
       >
-        <ChevronRight className={`h-3 w-3 shrink-0 transition-transform ${visibile ? "rotate-90" : ""}`} aria-hidden />
         {iconaRamo?.(ramo.chiave) ? <span className={`shrink-0 ${coloreIcona(livello)}`} aria-hidden>{iconaRamo(ramo.chiave)}</span> : null}
-        <span className="nav-label min-w-0 whitespace-normal break-words leading-snug">{titolo}</span>
+        <span className="nav-label min-w-0 flex-1 whitespace-normal break-words leading-snug">{titolo}</span>
+        <ChevronRight className={`nav-label h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform ${visibile ? "rotate-90" : ""}`} aria-hidden />
       </button>
       {visibile ? <ContenutoRamo ramo={ramo} idPadre={id} attiva={attiva} icone={icone} iconaRamo={iconaRamo} livello={livello + 1} /> : null}
     </li>
@@ -127,7 +127,7 @@ export function CorpoGruppo(props: { id: string; albero: Ramo; attiva: string | 
   }, [albero, id, attiva]);
   return (
     <li className="list-none">
-      <ContenutoRamo ramo={albero} idPadre={id} attiva={attiva} icone={props.icone} livello={0} />
+      <ContenutoRamo ramo={albero} idPadre={id} attiva={attiva} icone={props.icone} iconaRamo={props.iconaRamo} livello={0} />
     </li>
   );
 }

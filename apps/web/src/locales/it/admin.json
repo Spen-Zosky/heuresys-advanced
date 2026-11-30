@@ -2758,7 +2758,8 @@
         "annulla": "Annulla",
         "inCorso": "Registrazione in corso…",
         "errore": "La decisione non è passata"
-      }
+      },
+      "unitaChiusa": "unità non più aperta"
     }
   }
 }

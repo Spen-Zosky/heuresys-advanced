@@ -733,6 +733,7 @@ export interface CockpitRoleRow {
   ghost_name: string;
   ghost_kind: string;
   ghost_level: number;
+  ghost_open: boolean;
   deployment_id: string | null;
   model_code: string | null;
   model_name: string | null;
@@ -745,12 +746,14 @@ export interface CockpitRoleRow {
 /**
  * Le unità ghost aperte del tenant con il cockpit vivo agganciato (quello non RITIRATO; se c'è
  * solo uno ritirato, si mostra l'ultimo ritirato). Il legame è il codice dell'unità, che resta
- * uguale quando l'unità si chiude e si riapre (000523).
+ * uguale quando l'unità si chiude e si riapre (000523). Un cockpit vivo il cui codice non ha più
+ * un'unità aperta (l'unità è uscita o ha cambiato codice) resta in elenco, con i dati dell'ultima
+ * unità di quel codice e ghost_open falso, così si può ritirare.
  */
 export async function loadCockpitRoles(q: Queryable, t: string): Promise<CockpitRoleRow[]> {
   const r = await q.query<CockpitRoleRow>(
     `SELECT g.ghost_unit_code AS ghost_code, g.ghost_unit_name AS ghost_name,
-            g.ghost_unit_kind AS ghost_kind, g.ghost_unit_level AS ghost_level,
+            g.ghost_unit_kind AS ghost_kind, g.ghost_unit_level AS ghost_level, g.aperta AS ghost_open,
             d.cockpit_deployment_id AS deployment_id, m.cockpit_model_code AS model_code,
             m.cockpit_model_name AS model_name, tn.text AS model_name_en,
             d.cockpit_deployment_status AS status, d.cockpit_deployment_changed_at AS changed_at,
@@ -758,7 +761,16 @@ export async function loadCockpitRoles(q: Queryable, t: string): Promise<Cockpit
                  WHEN u.user_last_name IS NOT NULL AND u.user_first_name IS NOT NULL
                    THEN u.user_last_name || ', ' || u.user_first_name
                  ELSE u.user_display_name END AS changed_by
-       FROM sys.sys_ghost_units g
+       FROM (
+         SELECT DISTINCT ON (u.ghost_unit_code) u.*, (u.ghost_unit_valid_to IS NULL) AS aperta
+           FROM sys.sys_ghost_units u
+          WHERE u.ghost_unit_tenant_id = $1
+            AND (u.ghost_unit_valid_to IS NULL OR EXISTS (
+                 SELECT 1 FROM sys.sys_cockpit_deployments v
+                  WHERE v.cockpit_deployment_tenant_id = u.ghost_unit_tenant_id
+                    AND v.cockpit_deployment_ghost_code = u.ghost_unit_code
+                    AND v.cockpit_deployment_status <> 'RITIRATO'))
+          ORDER BY u.ghost_unit_code, (u.ghost_unit_valid_to IS NULL) DESC, u.ghost_unit_valid_from DESC) g
        LEFT JOIN LATERAL (
          SELECT x.* FROM sys.sys_cockpit_deployments x
           WHERE x.cockpit_deployment_tenant_id = g.ghost_unit_tenant_id
@@ -770,17 +782,22 @@ export async function loadCockpitRoles(q: Queryable, t: string): Promise<Cockpit
               ON tn.entity_table = 'sys_cockpit_models' AND tn.entity_id = m.cockpit_model_id
              AND tn.field = 'name' AND tn.locale = 'en'
        LEFT JOIN sys.sys_users u ON u.user_id = d.cockpit_deployment_changed_by
-      WHERE g.ghost_unit_tenant_id = $1 AND g.ghost_unit_valid_to IS NULL
-      ORDER BY g.ghost_unit_level, g.ghost_unit_kind DESC, g.ghost_unit_code`,
+      ORDER BY g.aperta DESC, g.ghost_unit_level, g.ghost_unit_kind DESC, g.ghost_unit_code`,
     [t],
   );
   return r.rows;
 }
 
-export async function findDeployment(q: Queryable, id: string): Promise<{ tenant_id: string; status: string } | null> {
-  const r = await q.query<{ tenant_id: string; status: string }>(
-    `SELECT cockpit_deployment_tenant_id AS tenant_id, cockpit_deployment_status AS status
-       FROM sys.sys_cockpit_deployments WHERE cockpit_deployment_id = $1`,
+export interface DeploymentRow { tenant_id: string; status: string; ghost_open: boolean }
+
+export async function findDeployment(q: Queryable, id: string): Promise<DeploymentRow | null> {
+  const r = await q.query<DeploymentRow>(
+    `SELECT d.cockpit_deployment_tenant_id AS tenant_id, d.cockpit_deployment_status AS status,
+            EXISTS (SELECT 1 FROM sys.sys_ghost_units g
+                     WHERE g.ghost_unit_tenant_id = d.cockpit_deployment_tenant_id
+                       AND g.ghost_unit_code = d.cockpit_deployment_ghost_code
+                       AND g.ghost_unit_valid_to IS NULL) AS ghost_open
+       FROM sys.sys_cockpit_deployments d WHERE d.cockpit_deployment_id = $1`,
     [id],
   );
   return r.rows[0] ?? null;

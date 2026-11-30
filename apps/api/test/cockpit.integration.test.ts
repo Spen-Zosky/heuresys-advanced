@@ -252,8 +252,10 @@ describe("/v1/cockpit integration", () => {
       `SELECT ghost_unit_code AS code FROM sys.sys_ghost_units
         WHERE ghost_unit_tenant_id = $1 AND ghost_unit_valid_to IS NULL ORDER BY ghost_unit_code`, [s.tenantId]);
     expect(b.tenantId).toBe(s.tenantId);
-    expect(b.items.map((i) => i.ghostCode).sort()).toEqual(aperte.rows.map((x) => x.code));
-    expect(b.total).toBe(aperte.rows.length);
+    expect(b.items.filter((i) => i.ghostOpen).map((i) => i.ghostCode).sort()).toEqual(aperte.rows.map((x) => x.code));
+    // Un cockpit vivo su un'unità non più aperta resta in elenco, per poterlo ritirare.
+    for (const i of b.items.filter((x) => !x.ghostOpen)) expect(i.status).not.toBe("RITIRATO");
+    expect(b.total).toBe(b.items.length);
     // HRMS_MANAGER legge ma non decide (scelta B di Enzo, 30/11/2026).
     expect(b.canDecide).toBe(false);
     const vivi = await pool.query<{ code: string; status: string }>(
@@ -275,8 +277,27 @@ describe("/v1/cockpit integration", () => {
       `SELECT cockpit_deployment_id AS id, cockpit_deployment_status AS status FROM sys.sys_cockpit_deployments
         WHERE cockpit_deployment_tenant_id = $1 AND cockpit_deployment_status IN ('IN_PROVA', 'APPROVATO')
         ORDER BY cockpit_deployment_changed_at LIMIT 1`, [s.tenantId]);
-    const d = vivo.rows[0];
-    if (!d) throw new Error("nel tenant HR di prova non c'è un cockpit in prova o approvato (000544 ne crea uno)");
+    let d = vivo.rows[0];
+    if (!d) {
+      // Il cockpit HR di RTL nasce da 000544 solo dove c'è l'unità ghost DIV-HRO: altrimenti la
+      // prova ne aggancia uno in prova alla prima unità aperta senza cockpit (la transazione del
+      // file lo porta via alla fine).
+      const nuovo = await pool.query<{ id: string; status: string }>(
+        `INSERT INTO sys.sys_cockpit_deployments
+           (cockpit_deployment_tenant_id, cockpit_deployment_ghost_code, cockpit_deployment_model_id, cockpit_deployment_status)
+         SELECT g.ghost_unit_tenant_id, g.ghost_unit_code, m.cockpit_model_id, 'IN_PROVA'
+           FROM sys.sys_ghost_units g CROSS JOIN sys.sys_cockpit_models m
+          WHERE g.ghost_unit_tenant_id = $1 AND g.ghost_unit_valid_to IS NULL
+            AND m.cockpit_model_code = 'RISORSE_UMANE_ORGANIZZAZIONE'
+            AND NOT EXISTS (SELECT 1 FROM sys.sys_cockpit_deployments x
+                             WHERE x.cockpit_deployment_tenant_id = g.ghost_unit_tenant_id
+                               AND x.cockpit_deployment_ghost_code = g.ghost_unit_code
+                               AND x.cockpit_deployment_status <> 'RITIRATO')
+          ORDER BY g.ghost_unit_level, g.ghost_unit_code LIMIT 1
+         RETURNING cockpit_deployment_id AS id, cockpit_deployment_status AS status`, [s.tenantId]);
+      d = nuovo.rows[0];
+    }
+    if (!d) throw new Error("il tenant HR di prova non ha unità ghost aperte: la prova della decisione non ha su cosa decidere");
     const url = `/v1/cockpit/ruoli/${d.id}/decisione`;
 
     // HRMS_MANAGER non ha cockpit:approve: il middleware nega.

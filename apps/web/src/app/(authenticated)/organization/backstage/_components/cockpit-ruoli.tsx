@@ -73,7 +73,10 @@ export function CockpitRuoli({ tenantId }: { tenantId: string | null }) {
   const c = (k: string) => t(`backstage.cockpitRuoli.colonne.${k}`);
   const puoDecidere = q.data?.canDecide ?? false;
   const colonne: DataColumn<CockpitRole>[] = [
-    { header: c("ruolo"), cell: (r) => r.ghostName },
+    {
+      header: c("ruolo"),
+      cell: (r) => r.ghostOpen ? r.ghostName : <span>{r.ghostName} <span className="text-xs text-muted-foreground">({t("backstage.cockpitRuoli.unitaChiusa")})</span></span>,
+    },
     { header: c("tipo"), cell: (r) => t(`backstage.tipi.${r.ghostKind}`) },
     { header: c("modello"), cell: (r) => (inglese ? r.modelNameEn ?? r.modelName : r.modelName) ?? t("backstage.cockpitRuoli.nessunModello") },
     {
@@ -86,7 +89,7 @@ export function CockpitRuoli({ tenantId }: { tenantId: string | null }) {
       header: c("decisioni"),
       cell: (r: CockpitRole) => (
         <div className="flex flex-wrap gap-1.5">
-          {DECISIONI[r.status].map((d) => (
+          {DECISIONI[r.status].filter((d) => r.ghostOpen || d === "RITIRA").map((d) => (
             <Button key={d} type="button" size="sm" variant={d === "APPROVA" ? "default" : "outline"}
               onClick={() => { decidi.reset(); setScelta({ ruolo: r, decisione: d }); }}
               disabled={decidi.isPending} data-testid={`cockpit-ruolo-${d}`}>

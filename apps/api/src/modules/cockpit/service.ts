@@ -120,6 +120,7 @@ export const cockpitService = {
       ghostName: r.ghost_name,
       ghostKind: r.ghost_kind as CockpitRole["ghostKind"],
       ghostLevel: r.ghost_level,
+      ghostOpen: r.ghost_open,
       deploymentId: r.deployment_id,
       modelCode: r.model_code,
       modelName: r.model_name,
@@ -144,7 +145,22 @@ export const cockpitService = {
     if (!to) {
       throw new ConflictError(`A cockpit in ${body.expectedStatus} cannot take ${body.decision}`, "COCKPIT_PASSAGGIO_NON_AMMESSO");
     }
-    const ok = await repo.changeDeploymentStatus(pool, deploymentId, body.expectedStatus, to, actor.userId, body.note ?? null);
+    if (d.ghost_open === false && to !== "RITIRATO") {
+      throw new ConflictError("The ghost unit of this cockpit is no longer open: it can only be withdrawn", "COCKPIT_UNITA_CHIUSA");
+    }
+    let ok: boolean;
+    try {
+      ok = await repo.changeDeploymentStatus(pool, deploymentId, body.expectedStatus, to, actor.userId, body.note ?? null);
+    } catch (e) {
+      // Le guardie di 000544 parlano con un codice in testa al messaggio: chi decide non è una
+      // persona in forza o non è del tenant (403), il passaggio non è ammesso (409).
+      const m = e instanceof Error ? e.message : "";
+      if (m.startsWith("COCKPIT_DECIDE_UNA_PERSONA") || m.startsWith("COCKPIT_ALTRO_TENANT")) {
+        throw new ForbiddenError("Only a person in force of the tenant, or with the platform mandate, decides on a cockpit", "PERMISSION_DENIED");
+      }
+      if (m.startsWith("COCKPIT_")) throw new ConflictError(m, "COCKPIT_PASSAGGIO_NON_AMMESSO");
+      throw e;
+    }
     if (!ok) throw new ConflictError("The cockpit changed state in the meantime", "COCKPIT_STATO_CAMBIATO");
     return this.roles(actor, d.tenant_id);
   },

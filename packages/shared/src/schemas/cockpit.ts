@@ -159,6 +159,8 @@ export const CockpitRoleSchema = z.object({
   ghostName: z.string(),
   ghostKind: z.enum(["VERTICE", "DIVISIONE", "DIREZIONE", "FILIALE"]),
   ghostLevel: z.number().int(),
+  /** Falso se l'unità ghost non è più aperta (uscita o con un altro codice): il cockpit si può solo ritirare. */
+  ghostOpen: z.boolean(),
   deploymentId: z.uuid().nullable(),
   modelCode: z.string().nullable(),
   modelName: z.string().nullable(),
@@ -186,6 +188,6 @@ export const CockpitDecisionBodySchema = z.object({
   decision: z.enum(COCKPIT_DECISION_VALUES),
   /** Lo stato che la persona ha visto quando ha deciso: se nel frattempo è cambiato, la decisione non passa. */
   expectedStatus: z.enum(COCKPIT_DEPLOYMENT_STATUS_VALUES),
-  note: z.string().trim().max(1000).optional(),
+  note: z.string().trim().max(1000).transform((v) => (v === "" ? undefined : v)).optional(),
 });
 export type CockpitDecisionBody = z.infer<typeof CockpitDecisionBodySchema>;

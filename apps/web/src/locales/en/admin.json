@@ -2758,7 +2758,8 @@
         "annulla": "Cancel",
         "inCorso": "Saving…",
         "errore": "The decision did not go through"
-      }
+      },
+      "unitaChiusa": "unit no longer open"
     }
   }
 }

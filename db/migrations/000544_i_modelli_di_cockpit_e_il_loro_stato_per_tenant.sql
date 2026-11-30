@@ -95,6 +95,18 @@ ON CONFLICT (cockpit_model_code) DO UPDATE
        IS DISTINCT FROM
        (EXCLUDED.cockpit_model_name, EXCLUDED.cockpit_model_description, EXCLUDED.cockpit_model_holder_role_id);
 
+-- l'inglese, nel registro dei campi tradotti e nelle traduzioni (ADR-0029, ADR-0062), come 000528
+INSERT INTO sys.sys_translatable_field (entity_table, entity_pk_column, field, entity_field_column, note)
+VALUES
+  ('sys_cockpit_models', 'cockpit_model_id', 'name',        'cockpit_model_name',        'modelli di cockpit'),
+  ('sys_cockpit_models', 'cockpit_model_id', 'description', 'cockpit_model_description', 'modelli di cockpit')
+ON CONFLICT (entity_table, field) DO UPDATE
+  SET entity_pk_column = EXCLUDED.entity_pk_column,
+      entity_field_column = EXCLUDED.entity_field_column,
+      note = EXCLUDED.note
+WHERE (sys_translatable_field.entity_pk_column, sys_translatable_field.entity_field_column, sys_translatable_field.note)
+      IS DISTINCT FROM (EXCLUDED.entity_pk_column, EXCLUDED.entity_field_column, EXCLUDED.note);
+
 INSERT INTO sys.sys_reference_translations (entity_table, entity_id, field, locale, text, source)
 SELECT 'sys_cockpit_models', m.cockpit_model_id, t.field, 'en', t.text, 'MANUAL'
   FROM sys.sys_cockpit_models m
@@ -157,7 +169,9 @@ COMMENT ON TABLE sys.sys_cockpit_deployments IS
 -- ── 4. La storia ───────────────────────────────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS sys.sys_cockpit_deployment_events (
   cockpit_deployment_event_id     uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  cockpit_deployment_id           uuid NOT NULL REFERENCES sys.sys_cockpit_deployments(cockpit_deployment_id) ON DELETE RESTRICT,
+  -- CASCADE solo per la cancellazione del tenant, che porta via cockpit e storia insieme: a mano
+  -- né il cockpit né la storia si cancellano (guardie del §5).
+  cockpit_deployment_id           uuid NOT NULL REFERENCES sys.sys_cockpit_deployments(cockpit_deployment_id) ON DELETE CASCADE,
   cockpit_deployment_event_tenant_id uuid NOT NULL REFERENCES sys.sys_tenancies(tenant_id) ON DELETE CASCADE,
   cockpit_deployment_event_from   varchar(16),
   cockpit_deployment_event_to     varchar(16) NOT NULL,
@@ -178,7 +192,30 @@ LANGUAGE plpgsql AS $$
 DECLARE
   v_tenant uuid;
 BEGIN
+  -- a mano un cockpit non si cancella: si ritira. Passa solo la cancellazione del tenant, che
+  -- arriva da un vincolo, cioè da dentro un altro trigger.
+  IF TG_OP = 'DELETE' THEN
+    IF pg_trigger_depth() <= 1 THEN
+      RAISE EXCEPTION 'COCKPIT_SI_RITIRA: il cockpit di un tenant non si cancella, si ritira (riga %)', OLD.cockpit_deployment_id
+        USING ERRCODE = 'check_violation';
+    END IF;
+    RETURN OLD;
+  END IF;
+  -- un cockpit nasce prototipo o in prova: approvarlo o ritirarlo è un passaggio, con la sua storia
+  IF TG_OP = 'INSERT' AND NEW.cockpit_deployment_status NOT IN ('PROTOTIPO', 'IN_PROVA') THEN
+    RAISE EXCEPTION 'COCKPIT_NASCE_IN_PROVA: un cockpit nasce PROTOTIPO o IN_PROVA, non %', NEW.cockpit_deployment_status
+      USING ERRCODE = 'check_violation';
+  END IF;
   IF TG_OP = 'UPDATE' THEN
+    -- a stato invariato chi ha deciso, quando e la nota non si riscrivono: la riga dice l'ultimo
+    -- passaggio, ed è lo stesso della storia
+    IF NEW.cockpit_deployment_status IS NOT DISTINCT FROM OLD.cockpit_deployment_status
+       AND (NEW.cockpit_deployment_changed_by IS DISTINCT FROM OLD.cockpit_deployment_changed_by
+         OR NEW.cockpit_deployment_changed_at IS DISTINCT FROM OLD.cockpit_deployment_changed_at
+         OR NEW.cockpit_deployment_note IS DISTINCT FROM OLD.cockpit_deployment_note) THEN
+      RAISE EXCEPTION 'COCKPIT_DECISIONE_IMMUTABILE: chi ha deciso, quando e la nota cambiano solo con un passaggio di stato'
+        USING ERRCODE = 'check_violation';
+    END IF;
     IF NEW.cockpit_deployment_tenant_id <> OLD.cockpit_deployment_tenant_id
        OR NEW.cockpit_deployment_ghost_code <> OLD.cockpit_deployment_ghost_code
        OR NEW.cockpit_deployment_model_id <> OLD.cockpit_deployment_model_id THEN
@@ -197,7 +234,7 @@ BEGIN
     END IF;
   END IF;
   IF NEW.cockpit_deployment_changed_by IS NOT NULL
-     AND (TG_OP = 'INSERT' OR NEW.cockpit_deployment_changed_by IS DISTINCT FROM OLD.cockpit_deployment_changed_by) THEN
+     AND (TG_OP = 'INSERT' OR NEW.cockpit_deployment_status IS DISTINCT FROM OLD.cockpit_deployment_status) THEN
     IF NOT sys.sys_cockpit_persona_in_forza(NEW.cockpit_deployment_changed_by) THEN
       RAISE EXCEPTION 'COCKPIT_DECIDE_UNA_PERSONA: chi cambia lo stato è una persona in forza';
     END IF;
@@ -211,16 +248,16 @@ BEGIN
       RAISE EXCEPTION 'COCKPIT_ALTRO_TENANT: chi decide è del tenant o ha il mandato di piattaforma';
     END IF;
   END IF;
-  NEW.updated_at := now();
   IF TG_OP = 'INSERT' OR NEW.cockpit_deployment_status IS DISTINCT FROM OLD.cockpit_deployment_status THEN
     NEW.cockpit_deployment_changed_at := now();
+    NEW.updated_at := now();
   END IF;
   RETURN NEW;
 END $$;
 
 DROP TRIGGER IF EXISTS sys_cockpit_deployments_guardia ON sys.sys_cockpit_deployments;
 CREATE TRIGGER sys_cockpit_deployments_guardia
-  BEFORE INSERT OR UPDATE ON sys.sys_cockpit_deployments
+  BEFORE INSERT OR UPDATE OR DELETE ON sys.sys_cockpit_deployments
   FOR EACH ROW EXECUTE FUNCTION sys.sys_cockpit_deployment_guardia();
 
 CREATE OR REPLACE FUNCTION sys.sys_cockpit_deployment_storia() RETURNS trigger
@@ -245,12 +282,18 @@ CREATE TRIGGER sys_cockpit_deployments_storia
 CREATE OR REPLACE FUNCTION sys.sys_cockpit_deployment_events_immutabili() RETURNS trigger
 LANGUAGE plpgsql AS $$
 BEGIN
-  RAISE EXCEPTION 'COCKPIT_STORIA_IMMUTABILE: la storia dei passaggi non si modifica e non si cancella';
+  -- la storia la scrive solo il trigger del cockpit, e la porta via solo la cancellazione del
+  -- tenant (da un vincolo): a mano non si aggiunge, non si modifica e non si cancella
+  IF TG_OP IN ('INSERT', 'DELETE') AND pg_trigger_depth() > 1 THEN
+    RETURN CASE WHEN TG_OP = 'INSERT' THEN NEW ELSE OLD END;
+  END IF;
+  RAISE EXCEPTION 'COCKPIT_STORIA_IMMUTABILE: la storia dei passaggi la scrive il database, non si aggiunge, non si modifica e non si cancella'
+    USING ERRCODE = 'check_violation';
 END $$;
 
 DROP TRIGGER IF EXISTS sys_cockpit_deployment_events_immutabili ON sys.sys_cockpit_deployment_events;
 CREATE TRIGGER sys_cockpit_deployment_events_immutabili
-  BEFORE UPDATE OR DELETE ON sys.sys_cockpit_deployment_events
+  BEFORE INSERT OR UPDATE OR DELETE ON sys.sys_cockpit_deployment_events
   FOR EACH ROW EXECUTE FUNCTION sys.sys_cockpit_deployment_events_immutabili();
 
 -- ── 6. Il permesso di approvare, al solo mandato di piattaforma ────────────────────────────
@@ -341,6 +384,25 @@ BEGIN
               WHERE NOT EXISTS (SELECT 1 FROM sys.sys_cockpit_deployment_events e
                                  WHERE e.cockpit_deployment_id = d.cockpit_deployment_id)) THEN
     RAISE EXCEPTION '000544: un cockpit di tenant senza storia';
+  END IF;
+END $$;
+
+-- Le tabelle nuove sono classificate (000429, I23) e registrate (000062) prima che questo file
+-- le crei: si controlla qui, dove la tabella nasce, come in 000528.
+DO $$
+DECLARE attese text[] := ARRAY['sys_cockpit_models', 'sys_cockpit_deployments', 'sys_cockpit_deployment_events']; n int;
+BEGIN
+  SELECT count(*) INTO n FROM sys.sys_classificazione_direzione_dato WHERE tabella = ANY (attese);
+  IF n <> 3 THEN
+    RAISE EXCEPTION '000544: le tre tabelle nuove non sono tutte classificate in 000429 (%)', n;
+  END IF;
+  SELECT count(*) INTO n FROM sys.sys_reconciliation_registry WHERE reconciliation_registry_table_name = ANY (attese);
+  IF n <> 3 THEN
+    RAISE EXCEPTION '000544: le tre tabelle nuove non sono tutte registrate in 000062 (%)', n;
+  END IF;
+  SELECT count(*) INTO n FROM sys.v_tabelle_non_classificate WHERE tabella = ANY (attese);
+  IF n <> 0 THEN
+    RAISE EXCEPTION '000544: % tabelle nuove in v_tabelle_non_classificate', n;
   END IF;
 END $$;
 

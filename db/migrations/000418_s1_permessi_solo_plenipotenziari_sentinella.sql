@@ -227,6 +227,15 @@ SELECT v.code, 'Enzo 2026-11-28: il Backstage e'' per ora dei soli ruoli PLATFOR
   ) AS v(code)
 ON CONFLICT (permission_code) DO NOTHING;
 
+-- [pennino «Modifica» della barra laterale, mig 000542] la struttura della barra, uguale per tutti, la gestisce
+-- il solo ruolo PLATFORM_ADMIN, per decisione di Enzo del 2026-11-29 e del 2026-11-30. È la regola, non un debito.
+INSERT INTO sys.sys_permessi_plenipotenziari_ammessi (permission_code, motivo, data)
+SELECT v.code, 'Enzo 2026-11-29/30: la struttura della barra laterale, uguale per tutti, la gestisce il solo ruolo PLATFORM_ADMIN. E'' la regola, non un debito.', DATE '2026-11-30'
+  FROM (VALUES
+  ('ui_structure:manage')
+  ) AS v(code)
+ON CONFLICT (permission_code) DO NOTHING;
+
 CREATE OR REPLACE VIEW sys.v_permessi_solo_plenipotenziari AS
 WITH titolari AS (
   SELECT p.auth_permission_code AS permission_code,

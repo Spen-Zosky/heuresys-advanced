@@ -209,6 +209,8 @@ export const TITOLI_EN: Readonly<Record<string, string>> = {
   "Richieste sulla privacy": "Privacy requests",
   // Assistente e agenti
   "Conversazioni con l'assistente": "Assistant conversations",
+  "Segnalibri della biblioteca dell'assistente": "Assistant library bookmarks",
+  "Scelte sulla ricerca web dell'assistente": "Assistant web search choices",
   "Attività dell'assistente": "Assistant activity",
   "Capacità degli agenti": "Agent capabilities",
   "Attivazioni delle capacità": "Capability activations",

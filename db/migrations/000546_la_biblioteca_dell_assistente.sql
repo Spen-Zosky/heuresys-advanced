@@ -38,10 +38,17 @@
 -- I CANCELLI CHE STANNO GIA' QUI (il resto è nell'API, R2-R5b):
 --   · lo scaffale 1 non ha tenant, gli scaffali 2 e 3 sì; un pezzo dello scaffale 3 porta sempre la
 --     persona a cui si riferisce, e nessun altro scaffale la porta;
---   · le segnalazioni whistleblowing e le risposte ai questionari anonimi non entrano mai (D12);
+--   · non entrano mai (D12), per nome della tabella: le segnalazioni whistleblowing; le tabelle
+--     anonime per costruzione (questionari, rilevazioni lampo, segnalazioni di clima, feedback a 360
+--     gradi: le stesse che il faldone tratta come `anonima`); i punteggi e le previsioni calcolate
+--     (talento, rischio di uscita, prontezza, successione, aderenza, stime delle uscite), che restano
+--     letture dal vivo. Una tabella nuova di questi generi va aggiunta qui;
 --   · le classi CREDENTIAL e SPECIAL_CATEGORY non entrano mai;
---   · un testo e il pezzo che lo usa stanno nello stesso tenant (vincolo sul pezzo, non fidato al
---     caricatore): la ricerca filtrata per tenant non incontra mai un testo di un altro tenant.
+--   · un testo, la fonte e il pezzo stanno nello stesso tenant (FK composta più trigger, non fidato
+--     al caricatore), e il tenant di una fonte o di un testo non cambia dopo la nascita: la ricerca
+--     filtrata per tenant non incontra mai un testo di un altro tenant;
+--   · la persona e l'unità di una fonte sono del tenant della fonte; una fonte della piattaforma
+--     non porta né unità né persona.
 --
 -- NIENTE RLS (I5): il filtro per tenant, permesso e perimetro lo fa l'API prima del calcolo di
 -- vicinanza (ADR-0065 D3a).
@@ -121,12 +128,22 @@ ALTER TABLE sys.sys_assistant_knowledge_sources DROP CONSTRAINT IF EXISTS sys_as
 ALTER TABLE sys.sys_assistant_knowledge_sources ADD CONSTRAINT sys_assistant_knowledge_sources_row_ck
   CHECK ((knowledge_source_table IS NULL) = (knowledge_source_row_id IS NULL)
          AND (knowledge_source_table IS NULL OR knowledge_source_table ~ '^sys_[a-z0-9_]+$'));
--- D12: whistleblowing e questionari anonimi non entrano mai. Le risposte ai sondaggi di clima
--- entrano solo da un sondaggio non anonimo, e quel controllo lo fa il caricatore (R4c).
+-- D12: whistleblowing, tabelle anonime per costruzione, punteggi e previsioni calcolate non entrano
+-- mai (elenco nell'intestazione).
 ALTER TABLE sys.sys_assistant_knowledge_sources DROP CONSTRAINT IF EXISTS sys_assistant_knowledge_sources_excluded_ck;
 ALTER TABLE sys.sys_assistant_knowledge_sources ADD CONSTRAINT sys_assistant_knowledge_sources_excluded_ck
   CHECK (knowledge_source_table IS NULL
-         OR knowledge_source_table NOT IN ('sys_whistleblowing_reports', 'sys_survey_responses'));
+         OR knowledge_source_table NOT IN (
+           'sys_whistleblowing_reports',
+           'sys_survey_responses', 'sys_engagement_survey_responses', 'sys_pulse_checks',
+           'sys_engagement_feedback', 'sys_feedback_360_responses',
+           'sys_talent_scores', 'sys_flight_risk_scores', 'sys_model_predictions', 'sys_readiness_scores',
+           'sys_succession_scores', 'sys_succession_readiness_scores', 'sys_employee_position_fit_scores',
+           'sys_attrition_forecasts'));
+-- una fonte della piattaforma non ha perimetro di tenant: niente unità
+ALTER TABLE sys.sys_assistant_knowledge_sources DROP CONSTRAINT IF EXISTS sys_assistant_knowledge_sources_unit_ck;
+ALTER TABLE sys.sys_assistant_knowledge_sources ADD CONSTRAINT sys_assistant_knowledge_sources_unit_ck
+  CHECK (knowledge_source_shelf <> 'PIATTAFORMA' OR knowledge_source_unit_id IS NULL);
 ALTER TABLE sys.sys_assistant_knowledge_sources DROP CONSTRAINT IF EXISTS sys_assistant_knowledge_sources_kind_ck;
 ALTER TABLE sys.sys_assistant_knowledge_sources ADD CONSTRAINT sys_assistant_knowledge_sources_kind_ck
   CHECK (knowledge_source_kind ~ '^[a-z][a-z0-9_]*$');
@@ -208,6 +225,51 @@ CREATE INDEX IF NOT EXISTS sys_assistant_knowledge_texts_tsv_idx
 CREATE INDEX IF NOT EXISTS sys_assistant_knowledge_texts_pending_idx
   ON sys.sys_assistant_knowledge_texts (knowledge_text_created_at)
   WHERE knowledge_text_embedding IS NULL;
+
+-- Il tenant di una fonte o di un testo nasce e non cambia: un UPDATE che lo spostasse renderebbe un
+-- pezzo della piattaforma, visibile a tutti, un segnalibro su un testo di un tenant (la FK composta
+-- del pezzo non vede le righe con il tenant NULL). La persona e l'unità di una fonte stanno nel suo
+-- tenant (I5): un perimetro di un altro tenant non è un perimetro.
+CREATE OR REPLACE FUNCTION sys.sys_assistant_knowledge_sources_guard()
+RETURNS trigger LANGUAGE plpgsql AS $fn$
+DECLARE v uuid;
+BEGIN
+  IF TG_OP = 'UPDATE' AND NEW.knowledge_source_tenant_id IS DISTINCT FROM OLD.knowledge_source_tenant_id THEN
+    RAISE EXCEPTION 'biblioteca dell''assistente: il tenant di una fonte non cambia' USING ERRCODE = 'check_violation';
+  END IF;
+  IF NEW.knowledge_source_subject_user_id IS NOT NULL THEN
+    SELECT user_tenant_id INTO v FROM sys.sys_users WHERE user_id = NEW.knowledge_source_subject_user_id;
+    IF v IS DISTINCT FROM NEW.knowledge_source_tenant_id THEN
+      RAISE EXCEPTION 'biblioteca dell''assistente: la persona della fonte non è del suo tenant' USING ERRCODE = 'check_violation';
+    END IF;
+  END IF;
+  IF NEW.knowledge_source_unit_id IS NOT NULL THEN
+    SELECT organization_unit_tenant_id INTO v FROM sys.sys_organization_units WHERE organization_unit_id = NEW.knowledge_source_unit_id;
+    IF v IS DISTINCT FROM NEW.knowledge_source_tenant_id THEN
+      RAISE EXCEPTION 'biblioteca dell''assistente: l''unità della fonte non è del suo tenant' USING ERRCODE = 'check_violation';
+    END IF;
+  END IF;
+  RETURN NEW;
+END;
+$fn$;
+DROP TRIGGER IF EXISTS sys_assistant_knowledge_sources_guard_trg ON sys.sys_assistant_knowledge_sources;
+CREATE TRIGGER sys_assistant_knowledge_sources_guard_trg
+  BEFORE INSERT OR UPDATE ON sys.sys_assistant_knowledge_sources
+  FOR EACH ROW EXECUTE FUNCTION sys.sys_assistant_knowledge_sources_guard();
+
+CREATE OR REPLACE FUNCTION sys.sys_assistant_knowledge_texts_guard()
+RETURNS trigger LANGUAGE plpgsql AS $fn$
+BEGIN
+  IF NEW.knowledge_text_tenant_id IS DISTINCT FROM OLD.knowledge_text_tenant_id THEN
+    RAISE EXCEPTION 'biblioteca dell''assistente: il tenant di un testo non cambia' USING ERRCODE = 'check_violation';
+  END IF;
+  RETURN NEW;
+END;
+$fn$;
+DROP TRIGGER IF EXISTS sys_assistant_knowledge_texts_guard_trg ON sys.sys_assistant_knowledge_texts;
+CREATE TRIGGER sys_assistant_knowledge_texts_guard_trg
+  BEFORE UPDATE ON sys.sys_assistant_knowledge_texts
+  FOR EACH ROW EXECUTE FUNCTION sys.sys_assistant_knowledge_texts_guard();
 
 -- ── ③ i pezzi: una fonte, un testo, una posizione ───────────────────────────────────────
 CREATE UNIQUE INDEX IF NOT EXISTS sys_assistant_knowledge_sources_tenant_uq
@@ -490,12 +552,13 @@ BEGIN
      AND p.auth_permission_code = 'assistant_web_search:use';
   IF n_trad <> 1 THEN RAISE EXCEPTION '000546: la traduzione EN del permesso manca (%)', n_trad; END IF;
 
-  -- PLATFORM_ADMIN e HRMS_MANAGER lo hanno sempre; USER mai
+  -- PLATFORM_ADMIN e HRMS_MANAGER hanno la concessione (una revoca successiva resta una scelta
+  -- legittima e non fa cadere il deploy: si conta la riga, non il suo stato); USER mai
   SELECT count(*) INTO n_grant
     FROM sys.sys_auth_role_permissions rp
     JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
     JOIN sys.sys_auth_permissions p ON p.auth_permission_id = rp.auth_permission_id
-   WHERE p.auth_permission_code = 'assistant_web_search:use' AND rp.revoked_at IS NULL
+   WHERE p.auth_permission_code = 'assistant_web_search:use'
      AND r.auth_role_code IN ('PLATFORM_ADMIN', 'HRMS_MANAGER');
   IF n_grant <> 2 THEN RAISE EXCEPTION '000546: assistant_web_search:use a PLATFORM_ADMIN e HRMS_MANAGER: % su 2', n_grant; END IF;
   SELECT count(*) INTO n_grant
@@ -504,6 +567,14 @@ BEGIN
     JOIN sys.sys_auth_permissions p ON p.auth_permission_id = rp.auth_permission_id
    WHERE p.auth_permission_code = 'assistant_web_search:use' AND r.auth_role_code = 'USER';
   IF n_grant <> 0 THEN RAISE EXCEPTION '000546: USER non deve avere assistant_web_search:use'; END IF;
+
+  -- D5: l'interruttore della ricerca web di RTL esiste (acceso alla nascita; poi lo decide il tenant)
+  IF EXISTS (SELECT 1 FROM sys.sys_tenancies WHERE tenant_code = 'RTL_BANK')
+     AND NOT EXISTS (SELECT 1 FROM sys.sys_assistant_tenant_settings st
+                       JOIN sys.sys_tenancies t ON t.tenant_id = st.assistant_setting_tenant_id
+                      WHERE t.tenant_code = 'RTL_BANK') THEN
+    RAISE EXCEPTION '000546: manca l''interruttore della ricerca web di RTL';
+  END IF;
 
   -- R1 crea strutture vuote: il caricamento è dei passi R2-R5
   SELECT (SELECT count(*) FROM sys.sys_assistant_knowledge_sources)

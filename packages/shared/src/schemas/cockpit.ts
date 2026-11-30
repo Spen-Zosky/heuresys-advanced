@@ -87,6 +87,54 @@ export const CockpitIndicatorSchema = z.object({
 });
 export type CockpitIndicator = z.infer<typeof CockpitIndicatorSchema>;
 
+/**
+ * La striscia dell'organico in testa al cockpit: le grandezze che danno il contesto agli strumenti.
+ * Le persone contano come personaInForza; un dato che il tenant non ha resta vuoto, non zero.
+ */
+export const CockpitHeadcountSchema = z.object({
+  activePeople: z.number().int(),
+  formerEmployees: z.number().int(),
+  activePositions: z.number().int(),
+  vacantPositions: z.number().int(),
+  /** Posizioni attive senza titolare da oltre 90 giorni (o mai coperte e aperte da oltre 90 giorni). */
+  vacantOver90Days: z.number().int(),
+  activeUnits: z.number().int(),
+  unitLevels: z.number().int(),
+  /** Responsabili con almeno un riporto diretto, e i loro riporti: media, mediana, massimo. */
+  managers: z.number().int(),
+  reportsAvg: z.number().nullable(),
+  reportsMedian: z.number().nullable(),
+  reportsMax: z.number().int().nullable(),
+  ageAvg: z.number().nullable(),
+  tenureAvg: z.number().nullable(),
+  genderMale: z.number().int(),
+  genderFemale: z.number().int(),
+  genderOther: z.number().int(),
+  fixedTerm: z.number().int(),
+  /** I rapporti di lavoro delle persone in forza, base dei contratti a termine. */
+  employments: z.number().int(),
+});
+export type CockpitHeadcount = z.infer<typeof CockpitHeadcountSchema>;
+
+export const COCKPIT_INTERVENTION_STATUS_VALUES = ["PREPARATO", "IN_CODA", "CONFERMATO", "SCARTATO", "ESEGUITO", "FALLITO"] as const;
+
+/** Un intervento preparato dall'agente e non ancora deciso: lo conferma o lo scarta una persona. */
+export const CockpitInterventionSchema = z.object({
+  interventionId: z.uuid(),
+  indicatorId: z.uuid(),
+  title: z.string(),
+  plan: z.string(),
+  expectedEffect: z.string(),
+  sources: z.string(),
+  affectsPeople: z.boolean(),
+  equityCheck: z.string().nullable(),
+  alertLevel: z.string().nullable(),
+  status: z.enum(COCKPIT_INTERVENTION_STATUS_VALUES),
+  createdAt: z.string(),
+  queuedAt: z.string().nullable(),
+});
+export type CockpitIntervention = z.infer<typeof CockpitInterventionSchema>;
+
 export const CockpitTodayResponseSchema = z.object({
   tenantId: z.uuid(),
   computedAt: z.string(),
@@ -94,5 +142,8 @@ export const CockpitTodayResponseSchema = z.object({
   total: z.number().int(),
   /** Quanti strumenti l'API calcola oggi, su quanti il catalogo ne dichiara. */
   computedCount: z.number().int(),
+  headcount: CockpitHeadcountSchema,
+  /** Gli interventi aperti (preparati o in coda per la conferma), i più recenti prima. */
+  interventions: z.array(CockpitInterventionSchema),
 });
 export type CockpitTodayResponse = z.infer<typeof CockpitTodayResponseSchema>;

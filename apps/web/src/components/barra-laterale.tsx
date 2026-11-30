@@ -275,7 +275,7 @@ function GruppoBarra({ group, icona, titolo, aperto, onCambia, maniglia, trascin
           <svg data-group-chevron className="h-3 w-3 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9" />
           </svg>
-          {icona ? <span className="shrink-0 text-palette-2" aria-hidden>{icona}</span> : null}
+          {icona ? <span className="shrink-0 text-palette-1 [&_svg]:stroke-[1.6]" aria-hidden>{icona}</span> : null}
           <span>{titolo}</span>
         </button>
         {maniglia ? <button

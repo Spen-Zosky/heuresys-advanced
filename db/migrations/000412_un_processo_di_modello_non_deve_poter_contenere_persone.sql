@@ -141,54 +141,62 @@ BEGIN
       INTO p_id, descr_pre, owner_pre
       FROM sys.sys_blueprint_process_registry ORDER BY blueprint_process_id LIMIT 1;
 
-    -- ② prima il testo libero
-    UPDATE sys.sys_blueprint_process_registry
-       SET blueprint_process_description =
-             coalesce(blueprint_process_description, '') || ' __PROVA_000412__ mario.rossi@example.org'
-     WHERE blueprint_process_id = p_id;
-    SELECT count(*) INTO n_persone
-      FROM sys.v_processo_di_modello_con_dato_di_persona WHERE porta = 'descrizione';
-    IF n_persone = 0 THEN
-      RAISE EXCEPTION
-        '000412: la sentinella NON vede un indirizzo di posta iniettato in '
-        '`blueprint_process_description` — e'' cieca sul testo libero';
-    END IF;
-    -- il ripristino rimette il valore SALVATO: '' e NULL sono due valori diversi.
-    UPDATE sys.sys_blueprint_process_registry
-       SET blueprint_process_description = descr_pre
-     WHERE blueprint_process_id = p_id;
+    BEGIN
+      -- ② prima il testo libero
+      UPDATE sys.sys_blueprint_process_registry
+         SET blueprint_process_description =
+               coalesce(blueprint_process_description, '') || ' __PROVA_000412__ mario.rossi@example.org'
+       WHERE blueprint_process_id = p_id;
+      SELECT count(*) INTO n_persone
+        FROM sys.v_processo_di_modello_con_dato_di_persona WHERE porta = 'descrizione';
+      IF n_persone = 0 THEN
+        RAISE EXCEPTION
+          '000412: la sentinella NON vede un indirizzo di posta iniettato in '
+          '`blueprint_process_description` — e'' cieca sul testo libero';
+      END IF;
+      -- il ripristino rimette il valore SALVATO: '' e NULL sono due valori diversi.
+      UPDATE sys.sys_blueprint_process_registry
+         SET blueprint_process_description = descr_pre
+       WHERE blueprint_process_id = p_id;
 
-    -- ① poi il JSONB
-    UPDATE sys.sys_blueprint_process_registry
-       SET blueprint_process_metadata =
-             coalesce(blueprint_process_metadata, '{}'::jsonb)
-             || '{"__prova_000412_referente": "mario.rossi@example.org"}'::jsonb
-     WHERE blueprint_process_id = p_id;
-    SELECT count(*) INTO n_persone
-      FROM sys.v_processo_di_modello_con_dato_di_persona WHERE porta = 'metadata';
-    IF n_persone = 0 THEN
-      RAISE EXCEPTION
-        '000412: la sentinella NON vede un referente iniettato in '
-        '`blueprint_process_metadata` — e'' cieca sul JSONB';
-    END IF;
-    UPDATE sys.sys_blueprint_process_registry
-       SET blueprint_process_metadata = blueprint_process_metadata - '__prova_000412_referente'
-     WHERE blueprint_process_metadata ? '__prova_000412_referente';
+      -- ① poi il JSONB
+      UPDATE sys.sys_blueprint_process_registry
+         SET blueprint_process_metadata =
+               coalesce(blueprint_process_metadata, '{}'::jsonb)
+               || '{"__prova_000412_referente": "mario.rossi@example.org"}'::jsonb
+       WHERE blueprint_process_id = p_id;
+      SELECT count(*) INTO n_persone
+        FROM sys.v_processo_di_modello_con_dato_di_persona WHERE porta = 'metadata';
+      IF n_persone = 0 THEN
+        RAISE EXCEPTION
+          '000412: la sentinella NON vede un referente iniettato in '
+          '`blueprint_process_metadata` — e'' cieca sul JSONB';
+      END IF;
+      UPDATE sys.sys_blueprint_process_registry
+         SET blueprint_process_metadata = blueprint_process_metadata - '__prova_000412_referente'
+       WHERE blueprint_process_metadata ? '__prova_000412_referente';
 
-    -- ③ infine il codice della posizione proprietaria
-    UPDATE sys.sys_blueprint_process_registry
-       SET blueprint_process_owner_position_code = 'mario.rossi@example.org'
-     WHERE blueprint_process_id = p_id;
-    SELECT count(*) INTO n_persone
-      FROM sys.v_processo_di_modello_con_dato_di_persona WHERE porta = 'proprietario';
-    IF n_persone = 0 THEN
-      RAISE EXCEPTION
-        '000412: la sentinella NON vede un indirizzo di posta iniettato in '
-        '`blueprint_process_owner_position_code` — e'' cieca sul codice della posizione';
-    END IF;
-    UPDATE sys.sys_blueprint_process_registry
-       SET blueprint_process_owner_position_code = owner_pre
-     WHERE blueprint_process_id = p_id;
+      -- ③ infine il codice della posizione proprietaria
+      UPDATE sys.sys_blueprint_process_registry
+         SET blueprint_process_owner_position_code = 'mario.rossi@example.org'
+       WHERE blueprint_process_id = p_id;
+      SELECT count(*) INTO n_persone
+        FROM sys.v_processo_di_modello_con_dato_di_persona WHERE porta = 'proprietario';
+      IF n_persone = 0 THEN
+        RAISE EXCEPTION
+          '000412: la sentinella NON vede un indirizzo di posta iniettato in '
+          '`blueprint_process_owner_position_code` — e'' cieca sul codice della posizione';
+      END IF;
+      UPDATE sys.sys_blueprint_process_registry
+         SET blueprint_process_owner_position_code = owner_pre
+       WHERE blueprint_process_id = p_id;
+
+      -- le iniezioni si disfano con il rollback del blocco: le UPDATE di ripristino qui sopra
+      -- riscrivevano la riga vera e muovevano updated_at a ogni rilascio (la catena si riapplica).
+      RAISE EXCEPTION 'rollback-selftest-000412';
+    EXCEPTION WHEN OTHERS THEN
+      IF SQLERRM <> 'rollback-selftest-000412' THEN RAISE; END IF;
+    END;
 
     -- 3. …e dopo le tre prove la sentinella e' tornata a zero.
     SELECT count(*) INTO n_persone FROM sys.v_processo_di_modello_con_dato_di_persona;

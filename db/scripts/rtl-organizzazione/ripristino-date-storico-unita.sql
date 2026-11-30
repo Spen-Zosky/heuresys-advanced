@@ -14,7 +14,7 @@
 --      Si aggiornano PER ID: la riga di DIR-COMPL (f56cbfbd...) e' nata come DIV-LEGAL::RENAMED e il
 --      seed di oggi ne calcolerebbe un'altra (dc8023a8...): rilanciare il seed la duplicherebbe.
 --   B. 3 spostamenti FIL-BG-CEN, FIL-BS-CEN, FIL-MI-CEN dell'11/11 (rtl-allinea/I_coerenza_storia.sql,
---      #228) -> 2026-08-04 23:59:59+02 (la differenza e' di un secondo: ora sono alle 00:00).
+--      #228) -> 2026-08-04 23:59:59+02 (ora sono alle 00:00 del 2026-08-04 Roma, cioe' 22:00 UTC del 3 agosto).
 -- NON TOCCA le 20 righe di agosto (migrazione 000280) ne' le 3 del 2026-11-28, che sono corrette.
 -- GUARDIE: tutte e 9 le righe esistono e hanno la data attuale attesa (altrimenti niente e' scritto);
 -- nessuna corsa aperta. POST-CONDIZIONI: le 9 righe hanno la data dovuta; totale e impronta delle
@@ -34,6 +34,7 @@ CREATE TABLE IF NOT EXISTS staging.rtl_ripristino_date_storico_undo (
   run_id       uuid        NOT NULL,
   chiave       uuid        NOT NULL,
   data_prima   timestamptz NOT NULL,
+  data_dopo    timestamptz NOT NULL,
   eseguito_il  timestamptz NOT NULL DEFAULT clock_timestamp(),
   annullato_il timestamptz
 );
@@ -59,9 +60,9 @@ SELECT v.id::uuid AS id, v.prima::timestamptz AS prima, v.dopo::timestamptz AS d
     ('33c96f97-1377-588e-9206-242b25d16413', '2026-08-03 22:00:00+00', '2025-03-01 08:00:00+00', true),
     ('ec793305-ef2e-58d3-8310-2c0c99a46fc7', '2026-08-03 22:00:00+00', '2025-03-01 08:00:00+00', true),
     ('5430f6da-1192-5281-8484-85168dba0f01', '2026-08-03 22:00:00+00', '2025-03-01 08:00:00+00', true),
-    ('fff61e41-dbd8-4fa8-9c73-f88db0572a25', '2026-08-03 22:00:00+00', '2026-08-03 21:59:59+00', false),
-    ('0ed5cdbc-5aa2-4efa-b34d-ffb2f96caea9', '2026-08-03 22:00:00+00', '2026-08-03 21:59:59+00', false),
-    ('3643f99b-87e3-477c-b28f-e0282dc7777e', '2026-08-03 22:00:00+00', '2026-08-03 21:59:59+00', false)
+    ('fff61e41-dbd8-4fa8-9c73-f88db0572a25', '2026-08-03 22:00:00+00', '2026-08-04 21:59:59+00', false),
+    ('0ed5cdbc-5aa2-4efa-b34d-ffb2f96caea9', '2026-08-03 22:00:00+00', '2026-08-04 21:59:59+00', false),
+    ('3643f99b-87e3-477c-b28f-e0282dc7777e', '2026-08-03 22:00:00+00', '2026-08-04 21:59:59+00', false)
   ) AS v(id, prima, dopo, fam_a);
 
 CREATE TEMP TABLE misura_prima ON COMMIT DROP AS
@@ -75,6 +76,7 @@ SELECT count(*) AS totale,
 DO $$
 DECLARE n int;
 BEGIN
+  RAISE NOTICE 'run_id: %', (SELECT run_id FROM ctx);
   SELECT count(*) INTO n FROM bersagli b JOIN sys.sys_organization_unit_history h ON h.organization_unit_history_id = b.id
    WHERE h.organization_unit_history_tenant_id = (SELECT tenant FROM ctx)
      AND h.organization_unit_history_effective_at = b.prima;
@@ -83,8 +85,8 @@ BEGIN
   END IF;
 END $$;
 
-INSERT INTO staging.rtl_ripristino_date_storico_undo (run_id, chiave, data_prima)
-SELECT (SELECT run_id FROM ctx), id, prima FROM bersagli;
+INSERT INTO staging.rtl_ripristino_date_storico_undo (run_id, chiave, data_prima, data_dopo)
+SELECT (SELECT run_id FROM ctx), id, prima, dopo FROM bersagli;
 
 
 UPDATE sys.sys_organization_unit_history h

@@ -48,6 +48,11 @@ PSQL = ["psql", "-h", os.environ.get("PGHOST", "localhost"),
 # Viste `v_*` che NON sono sentinelle: contano stato, non anomalie. Una vista
 # elencata qui non fa mai fallire il cruscotto — e senza motivo non e' una deroga.
 INFORMATIVE = {
+    "v_titoli_responsabili_fuori_forma":
+        "mig 000537, decisione di Enzo del 2026-11-28: i titoli dei responsabili fuori dalla forma del "
+        "tipo d'unita'. RTL e' a zero dal 2026-11-29; le 2 righe di Heuresys System (HS-PROD, HS-MGMT) "
+        "sono fuori da quella decisione e aspettano Enzo. Quando il tenant di piattaforma e' deciso, "
+        "si toglie da qui e deve stare a zero",
     "v_critical_role_coverage_live":
         "cockpit dei ruoli ghost, mig 000529: la copertura dei ruoli critici calcolata dal vivo, "
         "una riga per posizione critica attiva (candidati in forza per orizzonte di prontezza). "

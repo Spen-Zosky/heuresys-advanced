@@ -32,6 +32,25 @@ ALTER DEFAULT PRIVILEGES FOR ROLE heuresys IN SCHEMA sys, audit, staging, refere
 ALTER DEFAULT PRIVILEGES FOR ROLE heuresys IN SCHEMA sys, audit, staging, reference_sync
   GRANT USAGE, SELECT ON SEQUENCES TO heuresys_agenti;
 
+-- Le eccezioni: le tabelle delle decisioni del cockpit (ADR-0063 D3, mig 000528-000530). Gli
+-- agenti preparano e non decidono: niente UPDATE e DELETE, e sui riconoscimenti degli allarmi
+-- nemmeno INSERT. Le stesse revoche le fanno le migrazioni che creano le tabelle, a ogni deploy:
+-- qui servono perche' il GRANT qui sopra, rilanciato, le rimetterebbe.
+DO $$
+DECLARE r record;
+BEGIN
+  FOR r IN SELECT * FROM (VALUES
+      ('sys.sys_cockpit_thresholds', 'UPDATE, DELETE'),
+      ('sys.sys_cockpit_alert_acks', 'INSERT, UPDATE, DELETE'),
+      ('sys.sys_employment_exit_assessments', 'UPDATE, DELETE'),
+      ('sys.sys_headcount_plans', 'UPDATE, DELETE'),
+      ('sys.sys_cockpit_interventions', 'UPDATE, DELETE')) AS v(tabella, privilegi)
+  LOOP
+    IF to_regclass(r.tabella) IS NOT NULL THEN
+      EXECUTE format('REVOKE %s ON %s FROM heuresys_agenti', r.privilegi, r.tabella);
+    END IF;
+  END LOOP;
+END $$;
 -- Post-condizione: verifica cio' che il ruolo NON deve poter fare.
 DO $$
 DECLARE n int;

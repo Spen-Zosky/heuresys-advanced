@@ -59,8 +59,8 @@ SELECT v.codice, v.etichetta, v.rotta, v.icona, v.gruppo, v.prospettiva,
        v.risorsa, v.azione, false, v.ord, true
   FROM (VALUES
     ('recruiting-interviews', 'Colloqui',           '/recruiting/interviews',         'MessagesSquare', 'people',       'WORKFORCE',    'interview',         'feedback', 441),
-    ('recruiting-offers',     'Offerte',            '/recruiting/offers',             'FileSignature' 'people',       'WORKFORCE',    'offer',             'manage',   442),
-    ('predictions',           'Previsioni',         '/analytics/predictions',         'TrendingUpDown' 'analytics',    'INTELLIGENCE', 'predictions',       'read',     705),
+    ('recruiting-offers',     'Offerte',            '/recruiting/offers',             'FileSignature', 'people',       'WORKFORCE',    'offer',             'manage',   442),
+    ('predictions',           'Previsioni',         '/analytics/predictions',         'TrendingUpDown', 'analytics',    'INTELLIGENCE', 'predictions',       'read',     705),
     ('hierarchy-levels',      'Livelli gerarchici', '/organization/hierarchy-levels', 'ChartGantt',    'organization', 'GOVERNANCE',   'organization_unit', 'update',   205)
   ) AS v(codice, etichetta, rotta, icona, gruppo, prospettiva, risorsa, azione, ord)
  WHERE NOT EXISTS (SELECT 1 FROM sys.sys_ui_interfaces i

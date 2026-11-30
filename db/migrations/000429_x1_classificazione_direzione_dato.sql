@@ -427,15 +427,15 @@ BEGIN
   -- database vuoto le due misure coincidono (315); su uno gia' popolato le righe in piu'
   -- appartengono ad altri file e non sono un errore di questo.
   SELECT count(*) INTO n_dich FROM _classificazione_000429;
-  IF n_dich <> 346 THEN
-    RAISE EXCEPTION '000429: il file dichiara % righe di classificazione, attese 346', n_dich;
+  IF n_dich <> 352 THEN
+    RAISE EXCEPTION '000429: il file dichiara % righe di classificazione, attese 352', n_dich;
   END IF;
 
   SELECT count(*) INTO n_proprie
     FROM _classificazione_000429 d
     JOIN sys.sys_classificazione_direzione_dato c ON c.tabella = d.tabella AND c.stato = d.stato;
-  IF n_proprie <> 346 THEN
-    RAISE EXCEPTION '000429: attese 346 righe di classificazione di questo file, trovate %', n_proprie;
+  IF n_proprie <> 352 THEN
+    RAISE EXCEPTION '000429: attese 352 righe di classificazione di questo file, trovate %', n_proprie;
   END IF;
 
   SELECT count(*) INTO n_non_class FROM sys.v_tabelle_non_classificate;
@@ -460,14 +460,16 @@ BEGIN
   -- 78 ibrido e 130 importato da 000448: sys_user_position_assignments e' ibrido gia' qui, prima
   --   della sentinella 000447 (altrimenti ogni deploy la riportava a importato fino alla 000448).
   -- 79 ibrido e 129 importato da 000533: sys_critical_positions passa da importato a ibrido.
-  IF n_ibrido <> 79 OR n_nativo <> 92 OR n_importato <> 129 OR n_infra <> 46 THEN
-    RAISE EXCEPTION '000429: conteggio inatteso — ibrido=% nativo=% importato=% infrastruttura=% (attesi 79/92/129/46)',
+  -- 97 nativo e 47 infrastruttura da 000546: le cinque tabelle della biblioteca dell'assistente
+  --   e la coda dei rinfreschi (ADR-0065).
+  IF n_ibrido <> 79 OR n_nativo <> 97 OR n_importato <> 129 OR n_infra <> 47 THEN
+    RAISE EXCEPTION '000429: conteggio inatteso — ibrido=% nativo=% importato=% infrastruttura=% (attesi 79/97/129/47)',
       n_ibrido, n_nativo, n_importato, n_infra;
   END IF;
 
   SELECT count(*) INTO n_tot FROM sys.sys_classificazione_direzione_dato;
   n_altre := n_tot - n_proprie;
-  RAISE NOTICE '000429: 346 tabelle classificate (79 ibrido, 92 nativo, 129 importato, 46 infrastruttura); altre righe gia'' presenti, di altri file: %; v_tabelle_non_classificate a zero.', n_altre;
+  RAISE NOTICE '000429: 352 tabelle classificate (79 ibrido, 97 nativo, 129 importato, 47 infrastruttura); altre righe gia'' presenti, di altri file: %; v_tabelle_non_classificate a zero.', n_altre;
 END $$;
 
 COMMIT;

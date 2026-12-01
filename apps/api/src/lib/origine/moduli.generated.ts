@@ -180,8 +180,11 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
     ],
     "tabelle": [
       "sys_assistant_knowledge_chunks",
+      "sys_assistant_knowledge_proposals",
       "sys_assistant_knowledge_sources",
-      "sys_assistant_knowledge_texts"
+      "sys_assistant_knowledge_texts",
+      "sys_assistant_question_routes",
+      "sys_users"
     ]
   },
   "auth": {

@@ -1,18 +1,18 @@
 # ATLAS — mappa cross-layer heuresys-advanced (GENERATO)
 
-> Generato da `docs/kb/tools/build_atlas.py` @ commit `b7d3beff9` (2026-12-01T12:16:09+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
+> Generato da `docs/kb/tools/build_atlas.py` @ commit `4f5bc7d15` (2026-12-01T13:39:21+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
 
 ## Conteggi
 
 | Layer | Valore |
 |---|---|
 | Moduli API | 136 |
-| Route API | 791 |
+| Route API | 795 |
 | Pagine web | 171 |
 | Schemi shared | 151 |
 | Tabelle DB | 476 (vuote: 50) |
 | Viste / matview | 102 / 0 |
-| Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 361 |
+| Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 362 |
 
 ## Moduli API
 
@@ -33,7 +33,7 @@
 | assessment-methods | /v1/assessment-methods | 1 | 1 | 1 | 1 |
 | assessment-results | /v1/assessment-results | 3 | 2 | 2 | 2 |
 | assessments | /v1/assessments | 4 | 3 | 2 | 2 |
-| assistant-knowledge | /v1/assistant-knowledge | 3 | 1 | 3 | 1 |
+| assistant-knowledge | /v1/assistant-knowledge | 7 | 1 | 6 | 2 |
 | auth | /v1/auth, /v1/auth/mfa | 35 | 3 | 16 | 8 |
 | blueprint-activations | /v1/blueprint-activations | 5 | 3 | 4 | 1 |
 | blueprint-families | /v1/blueprint-families | 5 | 4 | 4 | 1 |

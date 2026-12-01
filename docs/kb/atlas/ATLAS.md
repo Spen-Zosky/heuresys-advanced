@@ -1,18 +1,18 @@
 # ATLAS — mappa cross-layer heuresys-advanced (GENERATO)
 
-> Generato da `docs/kb/tools/build_atlas.py` @ commit `7dfd0b656` (2026-12-01T02:15:27+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
+> Generato da `docs/kb/tools/build_atlas.py` @ commit `94f8676fd` (2026-12-01T04:00:35+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
 
 ## Conteggi
 
 | Layer | Valore |
 |---|---|
 | Moduli API | 131 |
-| Route API | 776 |
+| Route API | 779 |
 | Pagine web | 151 |
 | Schemi shared | 145 |
 | Tabelle DB | 467 (vuote: 48) |
 | Viste / matview | 102 / 0 |
-| Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 359 |
+| Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 362 |
 
 ## Moduli API
 
@@ -46,7 +46,7 @@
 | capability-maturity | /v1/capability | 3 | 2 | 8 | 2 |
 | career-path-steps | /v1/career-path-steps | 5 | 4 | 3 | 1 |
 | career-paths | /v1/career-paths | 5 | 4 | 2 | 2 |
-| cockpit | /v1/cockpit | 1 | 1 | 50 | 1 |
+| cockpit | /v1/cockpit | 3 | 2 | 53 | 1 |
 | compensation | /v1/compensation | 14 | 2 | 15 | 5 |
 | content | /v1/content | 20 | 5 | 5 | 5 |
 | content-blueprint-links | /v1/content-blueprint-links | 5 | 4 | 4 | 1 |
@@ -135,7 +135,7 @@
 | tenants | /v1/tenants | 8 | 4 | 10 | 1 |
 | time-off | /v1/time-off | 3 | 1 | 7 | 2 |
 | training-initiatives | /v1/training-initiatives | 4 | 4 | 3 | 1 |
-| ui-structure | /v1/ui-structure | 7 | 0 | 3 | 1 |
+| ui-structure | /v1/ui-structure | 8 | 0 | 3 | 1 |
 | user-career-plans | /v1/user-career-plans | 5 | 4 | 4 | 2 |
 | user-position-assignments | /v1/user-position-assignments | 5 | 4 | 6 | 0 |
 | user-target-positions | /v1/user-target-positions | 6 | 4 | 3 | 1 |

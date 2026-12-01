@@ -111,7 +111,11 @@ describe("/v1/compensation/benefits — welfare e benefit", () => {
     expect(r.statusCode).toBe(200);
     const tlB = r.json() as BenefitsResponse;
     const hrB = (await get("/v1/compensation/benefits", hr)).json() as BenefitsResponse;
-    expect(tlB.enrollments.length).toBeLessThanOrEqual(hrB.enrollments.length);
-    expect(tlB.totals.peopleUnderContract).toBeLessThanOrEqual(hrB.totals.peopleUnderContract);
+    const diHr = new Set(hrB.enrollments.map((e) => e.userId));
+    for (const e of tlB.enrollments) expect(diHr.has(e.userId)).toBe(true);
+    // il capo di una squadra non vede l'intero tenant: le sue persone sotto contratto sono meno di quelle di HR
+    if (hrB.totals.peopleUnderContract > 1) expect(tlB.totals.peopleUnderContract).toBeLessThan(hrB.totals.peopleUnderContract);
+    const persone = new Set(tlB.enrollments.map((e) => e.userId));
+    if (diHr.size > 1) expect(persone.size).toBeLessThan(diHr.size);
   });
 });

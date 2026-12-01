@@ -470,7 +470,8 @@ export const compensationService = {
    * Welfare e benefit (piano pagine mancanti, gruppo 4c, migrazione 000553): il catalogo del tenant, le adesioni
    * del perimetro e le segnalazioni dell'agente. L'asse organizzativo decide quali persone; la maschera della paga
    * decide quali importi: un'adesione mascherata resta nei conteggi, esce dalle somme ed è contata in `maskedRows`.
-   * Il costo di un'adesione conta solo se è ATTIVA.
+   * Il costo di un'adesione conta solo se è ATTIVA; un piano in percentuale su un contratto senza retribuzione
+   * annua non ha costo calcolabile: l'adesione resta fra le attive e fuori dalle somme.
    */
   async benefits(actor: ActorContext): Promise<BenefitsResponse> {
     const filtro = await orgFilter(actor);

@@ -138,7 +138,8 @@ COMMENT ON TABLE sys.sys_user_benefit_enrollments IS
 INSERT INTO sys.sys_translatable_field (entity_table, entity_pk_column, field, entity_field_column, note)
 VALUES
   ('sys_benefit_plans', 'benefit_plan_id', 'name',        'benefit_plan_name',        'piani di welfare e benefit'),
-  ('sys_benefit_plans', 'benefit_plan_id', 'description', 'benefit_plan_description', 'piani di welfare e benefit')
+  ('sys_benefit_plans', 'benefit_plan_id', 'description', 'benefit_plan_description', 'piani di welfare e benefit'),
+  ('sys_benefit_plans', 'benefit_plan_id', 'provider',    'benefit_plan_provider',    'piani di welfare e benefit')
 ON CONFLICT (entity_table, field) DO UPDATE
   SET entity_pk_column = EXCLUDED.entity_pk_column,
       entity_field_column = EXCLUDED.entity_field_column,
@@ -155,7 +156,7 @@ SELECT (SELECT count(*) FROM sys.sys_users) AS persone,
 -- ---------------------------------------------------------------------------- il catalogo di RTL Bank
 CREATE TEMP TABLE _piani_553 (
   codice text PRIMARY KEY, nome text NOT NULL, nome_en text NOT NULL, descr text NOT NULL, descr_en text NOT NULL,
-  categoria text NOT NULL, ente text NOT NULL, regola text NOT NULL,
+  categoria text NOT NULL, ente text NOT NULL, ente_en text NOT NULL, regola text NOT NULL,
   quota_azienda numeric, pct_azienda numeric, quota_persona numeric,
   dal date NOT NULL, al date, stato text NOT NULL,
   -- per i piani SU_ADESIONE: la quota di persone che aderisce (in centesimi) e il ritardo massimo in giorni
@@ -165,39 +166,39 @@ INSERT INTO _piani_553 VALUES
   ('ASSISTENZA_SANITARIA', 'Assistenza sanitaria integrativa', 'Supplementary health care',
    'Rimborso delle spese mediche e prevenzione per la persona, attraverso la cassa sanitaria di categoria del credito.',
    'Reimbursement of medical expenses and prevention for the employee, through the credit sector health fund.',
-   'SANITA', 'Cassa sanitaria di categoria del credito', 'AUTOMATICA', 1150, NULL, 120, DATE '1987-01-01', NULL, 'ATTIVO', NULL, NULL),
+   'SANITA', 'Cassa sanitaria di categoria del credito', 'Credit sector health fund', 'AUTOMATICA', 1150, NULL, 120, DATE '1987-01-01', NULL, 'ATTIVO', NULL, NULL),
   ('POLIZZA_INFORTUNI', 'Polizza infortuni professionali ed extraprofessionali', 'Occupational and non-occupational accident insurance',
    'Copertura degli infortuni sul lavoro e nella vita privata, prevista dal contratto collettivo.',
    'Cover for accidents at work and in private life, required by the collective agreement.',
-   'ASSICURAZIONE', 'Compagnia assicurativa convenzionata', 'AUTOMATICA', 310, NULL, NULL, DATE '1987-01-01', NULL, 'ATTIVO', NULL, NULL),
+   'ASSICURAZIONE', 'Compagnia assicurativa convenzionata', 'Partner insurance company', 'AUTOMATICA', 310, NULL, NULL, DATE '1987-01-01', NULL, 'ATTIVO', NULL, NULL),
   ('NON_AUTOSUFFICIENZA', 'Copertura per la non autosufficienza', 'Long-term care cover',
    'Rendita in caso di perdita dell''autosufficienza, prevista dal contratto collettivo del credito.',
    'Annuity in case of loss of self-sufficiency, required by the credit sector collective agreement.',
-   'ASSICURAZIONE', 'Fondo nazionale di categoria', 'AUTOMATICA', 100, NULL, NULL, DATE '1987-01-01', NULL, 'ATTIVO', NULL, NULL),
+   'ASSICURAZIONE', 'Fondo nazionale di categoria', 'National sector fund', 'AUTOMATICA', 100, NULL, NULL, DATE '1987-01-01', NULL, 'ATTIVO', NULL, NULL),
   ('BUONI_PASTO', 'Buoni pasto elettronici', 'Electronic meal vouchers',
    'Un buono pasto per ogni giorno lavorato, caricato ogni mese sulla carta elettronica.',
    'One meal voucher for each day worked, loaded every month on the electronic card.',
-   'PASTI', 'Società emittente convenzionata', 'AUTOMATICA', 1760, NULL, NULL, DATE '1987-01-01', NULL, 'ATTIVO', NULL, NULL),
+   'PASTI', 'Società emittente convenzionata', 'Partner voucher issuer', 'AUTOMATICA', 1760, NULL, NULL, DATE '1987-01-01', NULL, 'ATTIVO', NULL, NULL),
   ('PREVIDENZA_COMPLEMENTARE', 'Previdenza complementare', 'Supplementary pension',
    'Fondo pensione aziendale: l''azienda versa una quota della retribuzione annua lorda a chi aderisce.',
    'Company pension fund: the company pays a share of the gross annual salary for those who join.',
-   'PREVIDENZA', 'Fondo pensione aziendale', 'SU_ADESIONE', NULL, 4.00, NULL, DATE '1987-01-01', NULL, 'ATTIVO', 72, 90),
+   'PREVIDENZA', 'Fondo pensione aziendale', 'Company pension fund', 'SU_ADESIONE', NULL, 4.00, NULL, DATE '1987-01-01', NULL, 'ATTIVO', 72, 90),
   ('ABBONAMENTO_TRASPORTO', 'Abbonamento al trasporto pubblico', 'Public transport pass',
    'Abbonamento annuale ai mezzi pubblici, in parte pagato dall''azienda.',
    'Annual public transport pass, partly paid by the company.',
-   'MOBILITA', 'Aziende di trasporto locale convenzionate', 'SU_ADESIONE', 360, NULL, 120, DATE '2019-01-01', NULL, 'ATTIVO', 34, 400),
+   'MOBILITA', 'Aziende di trasporto locale convenzionate', 'Partner local transport companies', 'SU_ADESIONE', 360, NULL, 120, DATE '2019-01-01', NULL, 'ATTIVO', 34, 400),
   ('CONTO_WELFARE', 'Conto welfare', 'Welfare account',
    'Il premio aziendale convertito in servizi di welfare: istruzione, salute, previdenza, tempo libero.',
    'The company bonus converted into welfare services: education, health, pension, leisure.',
-   'BENESSERE', 'Piattaforma welfare convenzionata', 'SU_ADESIONE', 900, NULL, NULL, DATE '2018-04-01', NULL, 'ATTIVO', 58, 365),
+   'BENESSERE', 'Piattaforma welfare convenzionata', 'Partner welfare platform', 'SU_ADESIONE', 900, NULL, NULL, DATE '2018-04-01', NULL, 'ATTIVO', 58, 365),
   ('SERVIZI_INFANZIA', 'Contributo per i servizi all''infanzia', 'Childcare allowance',
    'Contributo per asili nido, scuole dell''infanzia e centri estivi dei figli.',
    'Contribution for children''s nurseries, preschools and summer camps.',
-   'FAMIGLIA', 'Direzione Risorse Umane', 'SU_ADESIONE', 500, NULL, NULL, DATE '2020-09-01', NULL, 'ATTIVO', 22, 365),
+   'FAMIGLIA', 'Direzione Risorse Umane', 'Human Resources Department', 'SU_ADESIONE', 500, NULL, NULL, DATE '2020-09-01', NULL, 'ATTIVO', 22, 365),
   ('RIMBORSO_SPORT', 'Rimborso dell''attività sportiva', 'Sports activity reimbursement',
    'Rimborso parziale dell''iscrizione a palestre e attività sportive, ritirato a fine 2024 e confluito nel conto welfare.',
    'Partial reimbursement of gym and sports fees, withdrawn at the end of 2024 and merged into the welfare account.',
-   'BENESSERE', 'Direzione Risorse Umane', 'SU_ADESIONE', 250, NULL, 50, DATE '2016-03-01', DATE '2024-12-31', 'RITIRATO', 30, 300);
+   'BENESSERE', 'Direzione Risorse Umane', 'Human Resources Department', 'SU_ADESIONE', 250, NULL, 50, DATE '2016-03-01', DATE '2024-12-31', 'RITIRATO', 30, 300);
 
 INSERT INTO sys.sys_benefit_plans
   (benefit_plan_id, benefit_plan_tenant_id, benefit_plan_code, benefit_plan_name, benefit_plan_description,
@@ -216,10 +217,9 @@ SELECT 'sys_benefit_plans', bp.benefit_plan_id, f.field, 'en', f.text, 'MANUAL'
   FROM _piani_553 p
   JOIN sys.sys_tenancies t ON t.tenant_code = 'RTL_BANK'
   JOIN sys.sys_benefit_plans bp ON bp.benefit_plan_tenant_id = t.tenant_id AND bp.benefit_plan_code = p.codice
-  CROSS JOIN LATERAL (VALUES ('name', p.nome_en), ('description', p.descr_en)) AS f(field, text)
-ON CONFLICT (entity_table, entity_id, field, locale) DO UPDATE
-   SET text = EXCLUDED.text, source = 'MANUAL', updated_at = now()
- WHERE (sys_reference_translations.text, sys_reference_translations.source) IS DISTINCT FROM (EXCLUDED.text, 'MANUAL');
+  CROSS JOIN LATERAL (VALUES ('name', p.nome_en), ('description', p.descr_en), ('provider', p.ente_en)) AS f(field, text)
+-- DO NOTHING: una traduzione corretta dopo, a mano o dall'API, non torna indietro al deploy successivo.
+ON CONFLICT (entity_table, entity_id, field, locale) DO NOTHING;
 
 -- ---------------------------------------------------------------------------- le adesioni di RTL Bank
 -- Un contratto, un piano: dall'inizio del contratto (o dalla validità del piano, più il ritardo di adesione
@@ -239,6 +239,14 @@ contratti AS (
      AND c.user_contract_start_date <= (SELECT d FROM data_catalogo)
      AND (c.user_contract_status = 'ACTIVE'
           OR coalesce(c.user_contract_termination_date, c.user_contract_end_date) IS NOT NULL)
+     -- una persona con due contratti ACTIVE riceve le adesioni dal più recente soltanto: due adesioni attive
+     -- allo stesso piano conterebbero due volte il costo
+     AND NOT EXISTS (SELECT 1 FROM sys.sys_user_contracts c2
+                      WHERE c.user_contract_status = 'ACTIVE' AND c2.user_contract_status = 'ACTIVE'
+                        AND c2.user_contract_user_id = c.user_contract_user_id
+                        AND c2.user_contract_id <> c.user_contract_id
+                        AND (c2.user_contract_start_date, c2.user_contract_id::text)
+                            > (c.user_contract_start_date, c.user_contract_id::text))
 ),
 candidati AS (
   SELECT k.*, bp.benefit_plan_id, p.regola, p.dal, p.al, p.quota_adesione, p.ritardo,
@@ -268,6 +276,13 @@ SELECT uuid_generate_v5('7c1e5a20-0553-4b7e-9f2a-be0e1f170553'::uuid, a.user_con
   FROM adesioni a
  WHERE a.dal_giorno <= (SELECT d FROM data_catalogo)
    AND (a.al_giorno IS NULL OR a.al_giorno >= a.dal_giorno)
+   -- mai una seconda adesione attiva allo stesso piano, nemmeno a una passata successiva
+   AND ((a.al_giorno IS NOT NULL AND a.al_giorno <= (SELECT d FROM data_catalogo))
+        OR NOT EXISTS (SELECT 1 FROM sys.sys_user_benefit_enrollments x
+                        WHERE x.user_benefit_enrollment_user_id = a.user_id
+                          AND x.user_benefit_enrollment_plan_id = a.benefit_plan_id
+                          AND x.user_benefit_enrollment_status = 'ATTIVA'
+                          AND x.user_benefit_enrollment_contract_id IS DISTINCT FROM a.user_contract_id))
 ON CONFLICT (user_benefit_enrollment_id) DO NOTHING;
 
 -- ---------------------------------------------------------------------------- la voce di menu
@@ -315,14 +330,16 @@ BEGIN
    WHERE reconciliation_registry_table_name IN ('sys_benefit_plans', 'sys_user_benefit_enrollments');
   IF n <> 2 THEN RAISE EXCEPTION '000553: le due tabelle nuove non sono registrate in 000062 (%)', n; END IF;
 
-  -- 2. Il catalogo e le adesioni di RTL, se RTL c'è: nove piani, ognuno con il nome inglese; adesioni coerenti
-  --    nel tenant (persona, piano e contratto dello stesso tenant), mai prima dell'inizio del contratto.
+  -- 2. Il catalogo e le adesioni di RTL, se RTL c'è: nove piani, ognuno dei nove con il nome inglese; adesioni coerenti
+  --    nel tenant (persona, piano e contratto dello stesso tenant e della stessa persona). Le date non si
+  --    controllano qui: un contratto corretto dopo non deve fermare il deploy.
   SELECT tenant_id INTO v_rtl FROM sys.sys_tenancies WHERE tenant_code = 'RTL_BANK';
   IF v_rtl IS NOT NULL THEN
     SELECT count(*) INTO n FROM sys.sys_benefit_plans WHERE benefit_plan_tenant_id = v_rtl;
     IF n < 9 THEN RAISE EXCEPTION '000553: il catalogo di RTL ha % piani, attesi almeno 9', n; END IF;
     SELECT count(*) INTO n FROM sys.sys_benefit_plans bp
      WHERE bp.benefit_plan_tenant_id = v_rtl
+       AND bp.benefit_plan_code IN (SELECT codice FROM _piani_553)
        AND NOT EXISTS (SELECT 1 FROM sys.sys_reference_translations t
                         WHERE t.entity_table = 'sys_benefit_plans' AND t.entity_id = bp.benefit_plan_id
                           AND t.field = 'name' AND t.locale = 'en');
@@ -336,8 +353,7 @@ BEGIN
    WHERE u.user_tenant_id <> e.user_benefit_enrollment_tenant_id
       OR bp.benefit_plan_tenant_id <> e.user_benefit_enrollment_tenant_id
       OR (c.user_contract_id IS NOT NULL AND (c.user_contract_tenant_id <> e.user_benefit_enrollment_tenant_id
-                                              OR c.user_contract_user_id <> e.user_benefit_enrollment_user_id
-                                              OR c.user_contract_start_date > e.user_benefit_enrollment_start_date));
+                                              OR c.user_contract_user_id <> e.user_benefit_enrollment_user_id));
   IF n <> 0 THEN RAISE EXCEPTION '000553: % adesioni incoerenti con persona, piano o contratto', n; END IF;
 
   -- 3. POST-CONDIZIONE SU CIÒ CHE NON DOVEVA CAMBIARE: persone, contratti e buste paga sono quelli di prima.

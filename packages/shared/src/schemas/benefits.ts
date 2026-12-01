@@ -35,6 +35,7 @@ export const BenefitPlanSchema = z.object({
   nameEn: z.string().nullable(),
   category: z.enum(BENEFIT_CATEGORIES),
   provider: z.string().nullable(),
+  providerEn: z.string().nullable(),
   enrollmentRule: z.enum(BENEFIT_ENROLLMENT_RULES),
   /** Quota annua fissa a carico dell'azienda, per persona. */
   employerAnnualEur: z.number().nullable(),

@@ -112,7 +112,7 @@ export default function BenefitsPage() {
                               {p.validTo ? <span className="block text-xs text-muted-foreground">{t("benefits.until", { date: fmt.data(p.validTo) })}</span> : null}
                             </td>
                             <td className={TD}>{t(`benefits.categories.${p.category}`)}</td>
-                            <td className={TD}>{p.provider ?? "—"}</td>
+                            <td className={TD}>{(inglese ? p.providerEn ?? p.provider : p.provider) ?? "—"}</td>
                             <td className={TD}>{t(`benefits.rules.${p.enrollmentRule}`)}</td>
                             <td className={`${TD} text-right tabular-nums`}>{quota(p)}</td>
                             <td className={`${TD} text-right tabular-nums`}>{euro(p.employeeAnnualEur)}</td>

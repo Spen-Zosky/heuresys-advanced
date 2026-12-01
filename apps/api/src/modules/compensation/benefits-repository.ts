@@ -47,12 +47,12 @@ const ATTIVI = `attivi AS (
 
 export async function piani(db: Db, tenantId: string) {
   const r = await db.query<{
-    plan_id: string; name: string; name_en: string | null; category: BenefitCategory; provider: string | null;
+    plan_id: string; name: string; name_en: string | null; category: BenefitCategory; provider: string | null; provider_en: string | null;
     rule: BenefitEnrollmentRule; employer_eur: string | null; employer_pct: string | null; employee_eur: string | null;
     valid_from: Date | string; valid_to: Date | string | null; status: BenefitPlanState;
   }>(
     `SELECT bp.benefit_plan_id AS plan_id, bp.benefit_plan_name AS name, tn.text AS name_en,
-            bp.benefit_plan_category AS category, bp.benefit_plan_provider AS provider,
+            bp.benefit_plan_category AS category, bp.benefit_plan_provider AS provider, tp.text AS provider_en,
             bp.benefit_plan_enrollment_rule AS rule,
             bp.benefit_plan_employer_annual_eur AS employer_eur, bp.benefit_plan_employer_salary_pct AS employer_pct,
             bp.benefit_plan_employee_annual_eur AS employee_eur,
@@ -61,12 +61,15 @@ export async function piani(db: Db, tenantId: string) {
        LEFT JOIN sys.sys_reference_translations tn
               ON tn.entity_table = 'sys_benefit_plans' AND tn.entity_id = bp.benefit_plan_id
              AND tn.field = 'name' AND tn.locale = 'en'
+       LEFT JOIN sys.sys_reference_translations tp
+              ON tp.entity_table = 'sys_benefit_plans' AND tp.entity_id = bp.benefit_plan_id
+             AND tp.field = 'provider' AND tp.locale = 'en'
       WHERE bp.benefit_plan_tenant_id = $1
       ORDER BY (bp.benefit_plan_status = 'ATTIVO') DESC, bp.benefit_plan_enrollment_rule, bp.benefit_plan_category, bp.benefit_plan_name`,
     [tenantId],
   );
   return r.rows.map((x) => ({
-    planId: x.plan_id, name: x.name, nameEn: x.name_en, category: x.category, provider: x.provider,
+    planId: x.plan_id, name: x.name, nameEn: x.name_en, category: x.category, provider: x.provider, providerEn: x.provider_en,
     enrollmentRule: x.rule, employerAnnualEur: num(x.employer_eur), employerSalaryPct: num(x.employer_pct),
     employeeAnnualEur: num(x.employee_eur), validFrom: toDateOnly(x.valid_from)!, validTo: toDateOnly(x.valid_to),
     status: x.status,
@@ -114,7 +117,8 @@ export async function personeSottoContratto(db: Db, p: Perimetro): Promise<numbe
 
 /**
  * Le segnalazioni dell'agente, dal confronto fra adesioni e contratti:
- *  · SENZA_PIANO_SPETTANTE: contratto attivo oggi e nessuna adesione ATTIVA a un piano AUTOMATICA in vigore;
+ *  · SENZA_PIANO_SPETTANTE: contratto attivo oggi e nessuna adesione ATTIVA (né una rinuncia della persona) a un
+ *    piano AUTOMATICA in vigore;
  *  · ADESIONE_DOPO_CESSAZIONE: adesione ATTIVA e nessun contratto attivo oggi.
  */
 export async function segnalazioni(db: Db, p: Perimetro) {
@@ -135,10 +139,10 @@ export async function segnalazioni(db: Db, p: Perimetro) {
           AND NOT EXISTS (SELECT 1 FROM sys.sys_user_benefit_enrollments e
                            WHERE e.user_benefit_enrollment_user_id = a.user_id
                              AND e.user_benefit_enrollment_plan_id = bp.benefit_plan_id
-                             AND e.user_benefit_enrollment_status = 'ATTIVA')
+                             AND e.user_benefit_enrollment_status IN ('ATTIVA', 'RINUNCIATA'))
      ),
      sopravvissute AS (
-       SELECT 'ADESIONE_DOPO_CESSAZIONE'::text AS kind, e.user_benefit_enrollment_user_id AS user_id,
+       SELECT DISTINCT 'ADESIONE_DOPO_CESSAZIONE'::text AS kind, e.user_benefit_enrollment_user_id AS user_id,
               e.user_benefit_enrollment_plan_id AS plan_id,
               (SELECT max(coalesce(c.user_contract_termination_date, c.user_contract_end_date))
                  FROM sys.sys_user_contracts c

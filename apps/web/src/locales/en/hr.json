@@ -2157,6 +2157,132 @@
       "postingNotVisible": "Posting not visible"
     }
   },
+  "mandatoryTraining": {
+    "title": "Mandatory training",
+    "description": "The mandatory courses and paths assigned to people, with their deadline and status as of today: what is due first comes first.",
+    "error": "Mandatory training could not be read.",
+    "view": "Items",
+    "views": {
+      "open": "To be completed",
+      "all": "All, including completed and waived"
+    },
+    "allStates": "All",
+    "count_one": "{{n}} item",
+    "count_other": "{{n}} items",
+    "emptyTitle": "No items",
+    "emptyDesc": "With these choices there is no mandatory training to show.",
+    "noDeadline": "No deadline",
+    "days_one": "{{n}} day",
+    "days_other": "{{n}} days",
+    "stats": {
+      "overdue": "Overdue",
+      "overdueDesc": "Past the deadline and not completed",
+      "dueSoon": "Due soon",
+      "dueSoonDesc": "Within 30 days",
+      "completed": "Completed",
+      "completedDesc": "Out of {{totale}} mandatory assignments",
+      "people": "People",
+      "peopleDesc": "With at least one mandatory training"
+    },
+    "fields": {
+      "person": "Person",
+      "unit": "Unit",
+      "training": "Training",
+      "kind": "Type",
+      "deadline": "Deadline",
+      "daysLeft": "Days to deadline",
+      "status": "Status"
+    },
+    "kinds": {
+      "MODULO": "Course",
+      "PERCORSO": "Path"
+    },
+    "states": {
+      "COMPLETATA": "Completed",
+      "ESONERATA": "Waived",
+      "SCADUTA": "Overdue",
+      "IN_SCADENZA": "Due soon",
+      "IN_CORSO": "In progress",
+      "DA_INIZIARE": "Not started"
+    }
+  },
+  "meritCycles": {
+    "title": "Merit cycles",
+    "description": "Raise proposals by cycle, with their outcome and amounts. A new proposal is recorded from the compensation page.",
+    "error": "Merit cycles could not be read.",
+    "emptyTitle": "No proposals",
+    "emptyDesc": "There are no salary review proposals in your scope.",
+    "cycle": "Cycle",
+    "hidden": "Hidden for your profile",
+    "closed": "Closed",
+    "open_one": "{{n}} to decide",
+    "open_other": "{{n}} to decide",
+    "maskedRows_one": "{{n}} hidden amount, left out of the total",
+    "maskedRows_other": "{{n}} hidden amounts, left out of the total",
+    "tabs": {
+      "cycles": "Cycles",
+      "proposals": "Proposals"
+    },
+    "signals": {
+      "PROPOSED": "To decide",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected",
+      "ADJUSTED": "Adjusted, to decide",
+      "SUPPRESSED_BY_GATE": "Stopped by a gate"
+    },
+    "fields": {
+      "period": "Cycle",
+      "people": "People",
+      "proposals": "Proposals",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "approvedAmount": "Approved amount",
+      "proposedAmount": "Proposed amount",
+      "person": "Person",
+      "position": "Position",
+      "unit": "Unit",
+      "amount": "Amount",
+      "status": "Status"
+    }
+  },
+  "shifts": {
+    "title": "Shifts and schedules",
+    "description": "Recurring shifts and each person's schedule, derived from recorded attendance with clock-in and clock-out rounded to the half hour. Shift planning does not exist yet: this shows how people actually work.",
+    "error": "Shifts and schedules could not be read.",
+    "window": "Period",
+    "windowOption_one": "Last month",
+    "windowOption_other": "Last {{count}} months",
+    "period": "From {{da}} to {{a}}",
+    "emptyTitle": "No attendance",
+    "emptyDesc": "There is no recorded attendance in your scope for the chosen period.",
+    "hours_one": "{{n}} hour",
+    "hours_other": "{{n}} hours",
+    "remote_one": "of which {{n}} remote",
+    "remote_other": "of which {{n}} remote",
+    "regular": "Always the same shift",
+    "variable_one": "{{n}} day on another shift",
+    "variable_other": "{{n}} days on another shift",
+    "tabs": {
+      "people": "People's schedules",
+      "patterns": "Recurring shifts"
+    },
+    "fields": {
+      "person": "Person",
+      "unit": "Unit",
+      "usualShift": "Usual shift",
+      "daysWorked": "Days worked",
+      "averageHours": "Average hours per day",
+      "overtime": "Overtime",
+      "night": "Night hours",
+      "holiday": "Holiday hours",
+      "status": "Status",
+      "start": "Clock-in",
+      "end": "Clock-out",
+      "people": "People",
+      "days": "Days",
+      "share": "Share of days"
+    }
+  },
   "workforcePlanning": {
     "title": "Workforce planning",
     "description": "For each unit: positions filled and vacant today, people employed and the movements of the period, the starting point for headcount scenarios.",

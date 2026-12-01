@@ -101,6 +101,9 @@ export const PERSONAS = {
   tenantAdmin: {
     email: "federica.marchetti@rtl-bank.org",
     expectedLandingPath: "/dashboard",
+    // Sul database di collaudo porta CEO e TENANT_ADMIN (db/scripts/ruoli-dei-test.json):
+    // questa persona serve come amministratore del tenant (ADR-0066).
+    profilo: "TENANT_ADMIN",
   },
   // Repertorio interfacce (10/11/2026): chi ha davvero il mandato HR del tenant (TENANT_ADMIN +
   // HRMS_MANAGER) e quindi vede tutte le pagine con tabelle. `tenantAdmin` (federica.marchetti)

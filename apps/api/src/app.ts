@@ -33,6 +33,7 @@ import { COOKIES } from "./config/constants.js";
 import { metricsStore } from "./modules/observability/metrics-store.js";
 import { observeHttp, enablePrometheus, registry } from "./modules/observability/prometheus.js";
 import { authRoutes } from "./modules/auth/routes.js";
+import { impostaInterruttoreTenant } from "./lib/secondo-fattore-tenant.js";
 import { mfaRoutes } from "./modules/auth/mfa-routes.js";
 import { mfaPolicyRoutes } from "./modules/mfa-policy/routes.js";
 import { makeMailer } from "./modules/auth/smtp-mailer.js";
@@ -212,6 +213,11 @@ export interface BuildAppOptions {
    */
   mfaEnforcement?: boolean;
   /**
+   * ADR-0050 D9: legge l'interruttore del secondo fattore per tenant (default true). buildTestApp
+   * lo spegne: le prove non dipendono dal valore che RTL ha nel database su cui girano.
+   */
+  interruttoreTenant?: boolean;
+  /**
    * F0-3: il registro del valore scrive dopo la risposta. Con `true` ogni richiesta aspetta
    * che le scritture del registro ancora in volo siano finite. buildTestApp lo accende: le
    * prove girano su UNA connessione in una transazione (D-52), e una scrittura tardiva che
@@ -274,6 +280,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
   //     read route on a SENSITIVE data-class resource lacks a config.orgGate declaration.
   registerOrgGateAssertion(app);
   // ADR-0050 D5: acceso con il secondo fattore al login (stessa leva, stesso valore).
+  impostaInterruttoreTenant(options.interruttoreTenant ?? true);
   registerConfermaD5(app, options.mfaEnforcement ?? env.MFA_ENFORCEMENT_ENABLED);
   // 1a-bis. S-10: raccoglie le rotte senza permesso (la prova le confronta con il loro elenco).
   registraGuardiaRotte(app);

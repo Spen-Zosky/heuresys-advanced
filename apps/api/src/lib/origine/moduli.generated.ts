@@ -184,6 +184,14 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_assistant_knowledge_sources",
       "sys_assistant_knowledge_texts",
       "sys_assistant_question_routes",
+      "sys_job_families",
+      "sys_job_roles",
+      "sys_kpi_definitions",
+      "sys_organization_units",
+      "sys_positions",
+      "sys_tenancies",
+      "sys_tenant_process_steps",
+      "sys_tenant_processes",
       "sys_users"
     ]
   },

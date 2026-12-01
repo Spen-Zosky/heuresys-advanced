@@ -82,21 +82,6 @@ const parametriDel = (l: Lettore): unknown[] => [
   l.pubblici, l.scaffali, l.tenantId, l.permessi, l.perimetroTenant, l.unita, ...parametriDelPubblico(l.pubblico),
 ];
 
-/** Quanti pezzi il lettore vede, per scaffale, genere e pubblico: la misura della prova dal vivo (R4, R4b). */
-export async function contoVisibili(db: Db, lettore: Lettore): Promise<{ shelf: string; kind: string; audience: string; tenant_id: string | null; permission: string | null; fonti: number; pezzi: number }[]> {
-  const { rows } = await db.query<{ shelf: string; kind: string; audience: string; tenant_id: string | null; permission: string | null; fonti: number; pezzi: number }>(
-    `SELECT s.knowledge_source_shelf AS shelf, s.knowledge_source_kind AS kind, s.knowledge_source_audience AS audience,
-            s.knowledge_source_tenant_id::text AS tenant_id, s.knowledge_source_permission_code AS permission,
-            count(DISTINCT s.knowledge_source_id)::int AS fonti, count(*)::int AS pezzi
-       FROM (${VISIBILI}) v
-       JOIN sys.sys_assistant_knowledge_sources s ON s.knowledge_source_id = v.knowledge_source_id
-      GROUP BY 1, 2, 3, 4, 5
-      ORDER BY 1, 2, 3, 4, 5`,
-    parametriDel(lettore),
-  );
-  return rows;
-}
-
 export interface RigaRisultato {
   source_id: string;
   shelf: KnowledgeShelf;

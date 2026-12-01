@@ -37,9 +37,22 @@ export const HierarchyLevelsCheckQuerySchema = z.object({
 });
 export type HierarchyLevelsCheckQuery = z.infer<typeof HierarchyLevelsCheckQuerySchema>;
 
+/** Un livello della scala come il contratto collettivo lo chiama: il codice resta per i confronti, a video va il nome. */
+export const LivelloDellaScalaSchema = z.object({
+  codice: z.string(),
+  nome: z.string().nullable(),
+  minimoAnnuo: z.number().nullable(),
+});
+export type LivelloDellaScala = z.infer<typeof LivelloDellaScalaSchema>;
+
 export const HierarchyLevelsCheckResponseSchema = z.object({
   oggetto: z.enum(["MODELLO", "TENANT"]),
-  scala: z.object({ fonte: z.enum(SCALA_FONTE_VALUES), livelli: z.array(z.string()) }),
+  scala: z.object({
+    fonte: z.enum(SCALA_FONTE_VALUES),
+    livelli: z.array(z.string()),
+    /** Gli stessi livelli di `livelli`, nello stesso ordine, con nome e minimo annuo (pagina Livelli gerarchici). */
+    dettagli: z.array(LivelloDellaScalaSchema),
+  }),
   unitaControllate: z.number().int(),
   avvisi: z.array(AvvisoGerarchiaSchema),
   nonValutabili: z.array(LivelloNonValutabileSchema),

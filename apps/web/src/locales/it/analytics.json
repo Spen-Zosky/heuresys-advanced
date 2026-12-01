@@ -246,5 +246,38 @@
     "tableTitle": "Mostra i dati in tabella",
     "colStatus": "Stato",
     "colType": "Tipo"
+  },
+  "predictions": {
+    "title": "Previsioni",
+    "description": "Le previsioni dei modelli del cliente sulle persone del tuo perimetro (rischio di uscita, prestazione attesa) e i modelli che le producono. Gli agenti le leggono per segnalare; chi decide è la persona.",
+    "tabs": {
+      "predictions": "Previsioni",
+      "models": "Modelli"
+    },
+    "all": "Tutti",
+    "count_one": "{{n}} previsione su {{totale}}",
+    "count_other": "{{n}} previsioni su {{totale}}",
+    "emptyTitle": "Nessuna previsione",
+    "emptyDesc": "I modelli non hanno ancora calcolato previsioni per le persone del tuo perimetro.",
+    "modelsEmptyTitle": "Nessun modello",
+    "modelsEmptyDesc": "Il cliente non ha modelli di previsione registrati.",
+    "masked": "non visibile con il tuo mandato",
+    "valid": "Valida",
+    "expired": "Scaduta",
+    "fields": {
+      "person": "Persona",
+      "type": "Tipo di previsione",
+      "model": "Modello",
+      "value": "Valore",
+      "label": "Esito",
+      "confidence": "Affidabilità",
+      "computedAt": "Calcolata il",
+      "validUntil": "Valida fino al",
+      "status": "Stato",
+      "modelType": "Tipo di modello",
+      "version": "Versione",
+      "algorithm": "Algoritmo",
+      "target": "Che cosa prevede"
+    }
   }
 }

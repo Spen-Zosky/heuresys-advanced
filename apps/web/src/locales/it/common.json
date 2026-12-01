@@ -909,6 +909,34 @@
       "ON_HOLD": "Sospeso",
       "COMPLETED": "Concluso",
       "CANCELLED": "Annullato"
+    },
+    "predictionType": {
+      "TURNOVER": "Rischio di uscita",
+      "PERFORMANCE": "Prestazione attesa",
+      "GENERIC": "Altra previsione"
+    },
+    "predictionLabel": {
+      "low": "Basso",
+      "medium": "Medio",
+      "high": "Alto",
+      "critical": "Critico",
+      "low_risk": "Rischio basso",
+      "medium_risk": "Rischio medio",
+      "high_risk": "Rischio alto",
+      "critical_risk": "Rischio critico"
+    },
+    "predictiveModelType": {
+      "classification": "Classificazione",
+      "regression": "Regressione",
+      "clustering": "Raggruppamento",
+      "timeseries": "Serie storica",
+      "other": "Altro"
+    },
+    "predictiveModelStatus": {
+      "draft": "Bozza",
+      "active": "Attivo",
+      "archived": "Archiviato",
+      "deprecated": "Superato"
     }
   },
   "masked": "nascosto per il tuo profilo",

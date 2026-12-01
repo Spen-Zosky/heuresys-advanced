@@ -32,6 +32,10 @@
     "/tenant-blueprints": [],
     "/skill-taxonomy": [],
     "/process-owner": [],
-    "/consolidation": []
+    "/consolidation": [],
+    "/recruiting/interviews": [],
+    "/recruiting/offers": [],
+    "/analytics/predictions": [],
+    "/organization/hierarchy-levels": []
   }
 }

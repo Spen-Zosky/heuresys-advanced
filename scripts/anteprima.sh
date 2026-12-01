@@ -122,7 +122,11 @@ togli() { sed -i "/^$2=/d" "$1"; }
 
 prepara_env() {
   local h="$1" e="$BASE/.env"
-  if [ -f "$e" ] && [ "${RIFAI_ENV:-0}" != 1 ]; then say ".env dell'anteprima gia' presente (RIFAI_ENV=1 per rifarlo)"; return 0; fi
+  if [ -f "$e" ] && [ "${RIFAI_ENV:-0}" != 1 ]; then
+    # correzioni idempotenti che non toccano i segreti (le sessioni aperte restano valide)
+    imposta "$e" WEBAUTHN_RP_NAME "\"Heuresys anteprima\""
+    say ".env dell'anteprima gia' presente, riallineato (RIFAI_ENV=1 per rifarlo)"; return 0
+  fi
   [ -f "$SORGENTE/.env" ] || ferma "manca $SORGENTE/.env da cui partire"
   install -m 600 "$SORGENTE/.env" "$e"
   imposta "$e" POSTGRES_DB "$DB"

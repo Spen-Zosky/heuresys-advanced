@@ -438,7 +438,9 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
   // di un'altra pagina che ne e' solo il prefisso (/insights/skill-gap non e' «Rischio di abbandono»).
   const gruppoScheda = SECTION_TAB_GROUPS.find((g) => g.includes(pathname));
   const principale = gruppoScheda?.[0];
-  const activeRoute = principale && principale !== pathname && allRoutes.includes(principale) ? principale : perPrefisso;
+  // Una pagina che ha la sua voce nel registro accende la sua voce, anche se è anche una scheda del gruppo
+  // (Colloqui, Offerte: voci dalla 000543): la voce principale si accende solo per le schede senza voce propria.
+  const activeRoute = principale && principale !== pathname && !allRoutes.includes(pathname) && allRoutes.includes(principale) ? principale : perPrefisso;
 
   // C6 (piano interfaccia sistematica): voci con Link di Next e rami più profondi, vedi
   // components/menu-laterale.tsx e lib/menu-albero.ts. I gruppi di primo livello restano quelli

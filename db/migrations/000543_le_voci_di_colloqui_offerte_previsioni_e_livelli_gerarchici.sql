@@ -105,7 +105,7 @@ ON CONFLICT ON CONSTRAINT sys_ui_interface_data_classes_uq DO UPDATE
         IS DISTINCT FROM (EXCLUDED.data_class_open_to_tenant, EXCLUDED.data_class_open_reason);
 
 DO $$
-DECLARE n int; v_cambiate int; n_totale int; n_aperte int; n_fuori int;
+DECLARE n int; v_cambiate int; n_aperte int; n_fuori int;
 BEGIN
   -- 1. I permessi dichiarati esistono: una coppia che non corrisponde a nulla nasconde la voce a tutti.
   SELECT count(*) INTO n FROM sys.sys_auth_permissions
@@ -148,7 +148,7 @@ BEGIN
     RAISE EXCEPTION '000543: attese 4 traduzioni EN, trovate %', n;
   END IF;
 
-  -- 5. Le dichiarazioni di classe: le due di questo file, e il totale (spostato qui da 000394).
+  -- 5. Le dichiarazioni di classe: le due di questo file.
   SELECT count(*) INTO n
     FROM sys.sys_ui_interface_data_classes dc
     JOIN sys.sys_ui_interfaces i ON i.ui_interface_id = dc.ui_interface_id
@@ -157,11 +157,8 @@ BEGIN
   IF n <> 2 THEN
     RAISE EXCEPTION '000543: attese 2 dichiarazioni di classe, trovate %', n;
   END IF;
-  SELECT count(*) INTO n_totale FROM sys.sys_ui_interface_data_classes;
-  IF n_totale <> 45 THEN
-    RAISE EXCEPTION '000543: le dichiarazioni di classe totali sono % invece di 45 — chi ne aggiunge '
-                    'sposta questo conteggio nel proprio file', n_totale;
-  END IF;
+  -- Il totale delle dichiarazioni (45 qui) si è spostato in 000544 il 2026-11-30 e poi in 000545: chi ne aggiunge
+  -- lo sposta nel proprio file.
 
   -- 6. Le esenzioni (classi aperte al tenant): il totale si sposta qui da 000317, 2 + 1 = 3, e
   --    stanno tutte sulla materia della decisione #193 (`organization_unit`), come esige

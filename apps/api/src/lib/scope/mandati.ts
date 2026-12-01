@@ -265,3 +265,14 @@ export function mandatoIncompatibileCon(ruolo: RoleCode, portati: readonly RoleC
   }
   return null;
 }
+
+/**
+ * Chi legge la conoscenza tecnica della piattaforma nella biblioteca dell'assistente: wiki, ADR,
+ * guide tecniche (ADR-0065 D8, decisione di Enzo del 2026-11-30). Il pubblico TECNICO delle fonti
+ * della piattaforma si apre solo a questi ruoli; gli altri vedono le fonti per TUTTI.
+ */
+export const KNOWLEDGE_TECH_MANDATE_ROLES: ReadonlySet<RoleCode> = new Set<RoleCode>(["PLATFORM_ADMIN", "HRMS_MANAGER"]);
+
+export function haMandatoConoscenzaTecnica(actor: ActorContext): boolean {
+  return actor.roles.some((r) => KNOWLEDGE_TECH_MANDATE_ROLES.has(r));
+}

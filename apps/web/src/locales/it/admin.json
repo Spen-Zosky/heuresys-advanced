@@ -945,7 +945,8 @@
       "performance_review": "Valutazioni delle prestazioni",
       "review_cycle": "Cicli di valutazione",
       "ghost_unit": "Backstage",
-      "cockpit": "Cockpit dei ruoli"
+      "cockpit": "Cockpit dei ruoli",
+      "ui_structure": "Struttura della barra laterale"
     },
     "actions": {
       "activate": "attivare",

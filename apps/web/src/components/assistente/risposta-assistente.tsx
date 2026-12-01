@@ -12,7 +12,7 @@
 import dynamic from "next/dynamic";
 import { isValidElement, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Copy, Check, Expand, Database, FileText, Scale } from "lucide-react";
+import { Copy, Check, Expand, Database, FileText, Scale, BookOpen } from "lucide-react";
 import { MarkdownView } from "@heuresys/ui";
 import type { ContenutoIspezionabile } from "./ispettore-assistente";
 import { leggiFonti, type Fonte } from "@/lib/agente/fonti";
@@ -81,7 +81,9 @@ function TabellaRisposta({ onApri, ...props }: { onApri: Apri } & React.TableHTM
   );
 }
 
-const ICONE_FONTE = { dato: Database, pagina: FileText, regola: Scale } as const;
+export const ETICHETTA_FONTE = { dato: "agente.fonteDato", pagina: "agente.fontePagina", regola: "agente.fonteRegola", documento: "agente.fonteDocumento" } as const;
+
+const ICONE_FONTE = { dato: Database, pagina: FileText, regola: Scale, documento: BookOpen } as const;
 
 function FontiRisposta({ fonti, onApri }: { fonti: Fonte[]; onApri: Apri }) {
   const { t } = useTranslation("common");
@@ -97,7 +99,7 @@ function FontiRisposta({ fonti, onApri }: { fonti: Fonte[]; onApri: Apri }) {
             onClick={() => onApri({ tipo: "fonte", fonte: f })}
             data-testid="agente-fonte"
             data-tipo={f.tipo}
-            title={t(f.tipo === "dato" ? "agente.fonteDato" : f.tipo === "regola" ? "agente.fonteRegola" : "agente.fontePagina")}
+            title={t(ETICHETTA_FONTE[f.tipo])}
             className="inline-flex max-w-full items-center gap-1 rounded-2xl border border-border px-2.5 py-1 text-xs hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Icona className="h-3.5 w-3.5 shrink-0" aria-hidden />

@@ -28,8 +28,12 @@ export const LivelloNonValutabileSchema = z.object({
 });
 export type LivelloNonValutabile = z.infer<typeof LivelloNonValutabileSchema>;
 
-/** Da dove viene l'ordine dei livelli: dal contratto collettivo caricato in un modello. ASSENTE = nessun contratto caricato, nulla da dire. */
-export const SCALA_FONTE_VALUES = ["MODELLO", "ATTIVAZIONI", "ASSENTE"] as const;
+/**
+ * Da dove viene l'ordine dei livelli: dal contratto collettivo caricato in un modello. ATTIVAZIONI = i modelli che il tenant ha
+ * attivi; CORSA = il modello più recente caricato per il tenant (registro delle corse), usato solo quando i modelli attivi non
+ * portano il contratto; ASSENTE = nessun contratto caricato, nulla da dire.
+ */
+export const SCALA_FONTE_VALUES = ["MODELLO", "ATTIVAZIONI", "CORSA", "ASSENTE"] as const;
 
 export const HierarchyLevelsCheckQuerySchema = z.object({
   /** Un modello (versione di variante) non ancora attivato: se manca, si controlla l'organigramma del tenant. */

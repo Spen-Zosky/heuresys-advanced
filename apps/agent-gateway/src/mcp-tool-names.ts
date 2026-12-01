@@ -90,6 +90,8 @@ export const READ_TOOL_NAMES = [
   "hrx_matching_my_job_roles",
   "hrx_matching_my_occupations",
   "hrx_tenant_consolidations_list",
+  // ADR-0065 R2: la ricerca nella biblioteca dell'assistente.
+  "hrx_conoscenza_cerca",
 ] as const;
 
 /** Write tools (allowlisted, but still routed through the HITL approval round-trip). */

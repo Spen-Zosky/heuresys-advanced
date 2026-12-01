@@ -1010,5 +1010,11 @@
       "soloConDati": "Solo le sezioni con dati",
       "aggiorna": "Aggiorna"
     }
+  },
+  "notificationsPage": {
+    "title": "Notifiche",
+    "description": "Come ti arrivano le notifiche, tipo per tipo: nella Posta in arrivo, per email o in tutti e due i modi.",
+    "inboxHint": "Le notifiche che hai ricevuto sono nella",
+    "inboxLink": "Posta in arrivo"
   }
 }

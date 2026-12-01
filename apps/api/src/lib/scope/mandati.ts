@@ -225,6 +225,8 @@ export const MANDATE_ROLES: ReadonlySet<RoleCode> = new Set<RoleCode>([
   ...HR_MANDATED_ROLES,
   ...TENANT_WIDE_MASKED_ROLES,
   ...PLATFORM_MANDATE_ROLES,
+  // ADR-0067 D4: fuori dai mandati HR, TENANT_ADMIN resta un mandato forte (atto a due persone).
+  "TENANT_ADMIN",
   "SECURITY_ADMIN",
   "WHISTLEBLOWING_CUSTODIAN",
 ]);

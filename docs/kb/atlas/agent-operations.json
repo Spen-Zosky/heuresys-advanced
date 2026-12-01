@@ -764,6 +764,12 @@
      "method": "GET",
      "path": "/oggi",
      "permission": "ghost_unit:read"
+    },
+    "get_ruoli": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/ruoli",
+     "permission": "ghost_unit:read"
     }
    },
    "solaLettura": true

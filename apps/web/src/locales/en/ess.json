@@ -1010,5 +1010,11 @@
       "soloConDati": "Only sections with data",
       "aggiorna": "Refresh"
     }
+  },
+  "notificationsPage": {
+    "title": "Notifications",
+    "description": "How notifications reach you, type by type: in the Inbox, by email or both.",
+    "inboxHint": "The notifications you received are in the",
+    "inboxLink": "Inbox"
   }
 }

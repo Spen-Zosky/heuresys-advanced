@@ -36,6 +36,19 @@
     "/recruiting/interviews": [],
     "/recruiting/offers": [],
     "/analytics/predictions": [],
-    "/organization/hierarchy-levels": []
+    "/organization/hierarchy-levels": [],
+    "/organization/branches": [],
+    "/organization/teams": [],
+    "/scenarios": [],
+    "/learning/paths": [],
+    "/agents/signals": [],
+    "/agents/conversations": [],
+    "/lifecycle/onboarding": [],
+    "/lifecycle/changes": [],
+    "/lifecycle/offboarding": [],
+    "/recruiting/internal-candidates": [],
+    "/recruiting/internal-mobility": [],
+    "/analytics/workforce-planning": [],
+    "/agents/tokens": []
   }
 }

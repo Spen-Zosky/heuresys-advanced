@@ -312,6 +312,11 @@
       "heuresys-source": "./src/schemas/hierarchy-levels.ts",
       "default": "./dist/schemas/hierarchy-levels.js"
     },
+    "./schemas/lifecycle": {
+      "types": "./dist/schemas/lifecycle.d.ts",
+      "heuresys-source": "./src/schemas/lifecycle.ts",
+      "default": "./dist/schemas/lifecycle.js"
+    },
     "./schemas/organization-unit-history": {
       "types": "./dist/schemas/organization-unit-history.d.ts",
       "heuresys-source": "./src/schemas/organization-unit-history.ts",
@@ -721,6 +726,11 @@
       "types": "./dist/schemas/agent-weekly-summary.d.ts",
       "heuresys-source": "./src/schemas/agent-weekly-summary.ts",
       "default": "./dist/schemas/agent-weekly-summary.js"
+    },
+    "./schemas/agent-access": {
+      "types": "./dist/schemas/agent-access.d.ts",
+      "heuresys-source": "./src/schemas/agent-access.ts",
+      "default": "./dist/schemas/agent-access.js"
     },
     "./schemas/agent-conversations": {
       "types": "./dist/schemas/agent-conversations.d.ts",

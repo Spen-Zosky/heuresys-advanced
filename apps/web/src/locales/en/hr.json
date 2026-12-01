@@ -859,6 +859,10 @@
     "tabs": {
       "modules": "Modules",
       "paths": "Paths"
+    },
+    "pathsPage": {
+      "title": "Learning paths",
+      "description": "The ordered sequences of courses that lead to an outcome, from the company and the platform."
     }
   },
   "training": {
@@ -1812,6 +1816,7 @@
     "noTenantDesc": "The check runs on a client's org chart, and your access is not tied to any client.",
     "noScaleTitle": "No level scale",
     "noScaleDesc": "The client has no active collective agreement to derive the level order from, so there is nothing to compare.",
+    "scaleFromRun": "The scale comes from the latest model loaded for the client, because the active model does not carry the collective agreement.",
     "noWarningsTitle": "No warnings",
     "noWarningsDesc": "Every head has a level equal to or higher than the people in their unit.",
     "allAssessableTitle": "Everyone can be assessed",
@@ -1846,6 +1851,406 @@
     "why": {
       "LIVELLO_ASSENTE": "The contract does not state the level",
       "LIVELLO_FUORI_SCALA": "The level is not in the collective agreement's scale"
+    }
+  },
+  "branches": {
+    "title": "Branches and sites",
+    "description": "The company's sites: the unit each one hosts, who runs it, the address and the status.",
+    "error": "Branches could not be loaded",
+    "emptyTitle": "No branches",
+    "emptyDesc": "The company has no registered sites yet.",
+    "allCities": "All cities",
+    "count_one": "{{n}} branch of {{totale}}",
+    "count_other": "{{n}} branches of {{totale}}",
+    "unitNotVisible": "Unit not visible",
+    "open": "Active",
+    "closed": "Closed",
+    "fields": {
+      "branch": "Branch",
+      "head": "Head",
+      "address": "Address",
+      "postalCode": "Postcode",
+      "city": "City",
+      "status": "Status"
+    }
+  },
+  "teams": {
+    "title": "Teams",
+    "description": "The teams in your scope: the unit they come from, who leads them, how many people and the status. Open a team to see who is in it.",
+    "error": "Teams could not be loaded",
+    "emptyTitle": "No teams",
+    "emptyDesc": "There are no teams in your scope.",
+    "noneTitle": "No teams with this filter",
+    "noneDesc": "Change the selected status to see the other teams.",
+    "count_one": "{{n}} team of {{totale}}",
+    "count_other": "{{n}} teams of {{totale}}",
+    "filter": {
+      "all": "All",
+      "active": "Active",
+      "inactive": "Closed"
+    },
+    "active": "Active",
+    "inactive": "Closed",
+    "noMembers": "The team has no members.",
+    "roleLead": "Lead",
+    "roleMember": "Member",
+    "fields": {
+      "team": "Team",
+      "unit": "Unit",
+      "lead": "Lead",
+      "members": "People",
+      "status": "Status"
+    }
+  },
+  "scenarios": {
+    "title": "What-if scenarios",
+    "description": "The \"what happens if…\" questions opened in the company, by people or by agents. Open a scenario to compare the computed options: you decide here, nothing is applied from here.",
+    "error": "Scenarios could not be loaded",
+    "emptyTitle": "No scenarios",
+    "emptyDesc": "Nobody has opened a scenario in this company yet.",
+    "noneTitle": "No scenarios in this area",
+    "noneDesc": "Pick another area to see the other scenarios.",
+    "allDomains": "All areas",
+    "count_one": "{{n}} scenario of {{totale}}",
+    "count_other": "{{n}} scenarios of {{totale}}",
+    "noOptions": "The scenario has no computed options yet.",
+    "noResults": "No computed results for this option.",
+    "versionLine": "Version {{n}}, {{stato}}",
+    "computedAt": "computed on {{data}}",
+    "baseline": "No action",
+    "recommended": "Recommended",
+    "band": "from {{low}} to {{high}}",
+    "fields": {
+      "scenario": "Scenario",
+      "domain": "Area",
+      "family": "Kind of analysis",
+      "openedBy": "Opened by",
+      "updatedAt": "Updated on",
+      "status": "Status"
+    },
+    "domain": {
+      "TALENTI": "Talent",
+      "COMPETENZE": "Skills",
+      "KPI": "Indicators",
+      "SELEZIONE": "Recruiting",
+      "ORGANIZZAZIONE": "Organization",
+      "CAMBIAMENTO": "Change",
+      "PROCESSI": "Processes",
+      "PERSONE": "People",
+      "COMBINATO": "Several areas"
+    },
+    "family": {
+      "EFFETTO_DIRETTO": "Direct effect",
+      "CASCATA": "Cascade",
+      "NEL_TEMPO": "Over time",
+      "SOTTO_VINCOLI": "Under constraints",
+      "COMBINATO": "Combined"
+    },
+    "origin": {
+      "PERSONA": "A person",
+      "ASSISTENTE": "The assistant",
+      "SEGNALATORE": "A signalling agent"
+    },
+    "status": {
+      "APERTO": "Open",
+      "CHIUSO": "Closed"
+    },
+    "versionStatus": {
+      "BOZZA": "draft",
+      "CALCOLATA": "computed",
+      "ARCHIVIATA": "archived"
+    }
+  },
+  "agentSignals": {
+    "title": "Agent signals",
+    "description": "What the agents of the ghost organization found and sent to you, through your chain or your mandate. Agents only signal: open the position or the unit to decide.",
+    "error": "Signals could not be loaded",
+    "emptyTitle": "No signals",
+    "emptyDesc": "There are no signals for you in this status.",
+    "count_one": "{{n}} signal",
+    "count_other": "{{n}} signals",
+    "fields": {
+      "what": "Signal",
+      "subject": "About",
+      "why": "Why",
+      "severity": "Severity",
+      "basis": "You get it because",
+      "lastSeen": "Last seen",
+      "expires": "Expires on",
+      "status": "Status"
+    },
+    "signaler": {
+      "POSIZIONE_CRITICA_SENZA_SUCCESSORE": "Critical position without a successor",
+      "AMPIEZZA_DI_CONTROLLO": "Span of control over the threshold",
+      "POSIZIONE_SCOPERTA": "Position without a holder"
+    },
+    "basis": {
+      "CATENA": "You run the unit or one above it",
+      "MANDATO_HR": "You hold the HR mandate"
+    },
+    "status": {
+      "APERTA": "Open",
+      "RISOLTA": "Resolved",
+      "SCADUTA": "Expired",
+      "RITIRATA": "Withdrawn"
+    }
+  },
+  "agentConversations": {
+    "title": "Agent conversations",
+    "description": "Your conversations with the assistant: what you asked, what it answered and which proposals still wait for your confirmation. Proposals are confirmed in the assistant window.",
+    "error": "Conversations could not be loaded",
+    "emptyTitle": "No conversations",
+    "emptyDesc": "You have not talked to the assistant yet.",
+    "count_one": "{{n}} conversation",
+    "count_other": "{{n}} conversations",
+    "noActivity": "No requests",
+    "pending_one": "{{n}} proposal waits for your confirmation",
+    "pending_other": "{{n}} proposals wait for your confirmation",
+    "agent": {
+      "assistente-hr": "HR assistant",
+      "other": "Agent"
+    },
+    "fields": {
+      "title": "Conversation",
+      "agent": "Agent",
+      "startedAt": "Started on",
+      "updatedAt": "Last activity",
+      "status": "Status"
+    },
+    "activityStatus": {
+      "IN_CORSO": "Running",
+      "IN_ATTESA": "Waiting for your confirmation",
+      "FATTA": "Completed",
+      "FALLITA": "Failed",
+      "INTERROTTA": "Interrupted"
+    }
+  },
+  "recruitingMatching": {
+    "title": "Internal matching",
+    "description": "For a person in the company, the positions and roles their skills profile is closest to. The agent proposes, the choice stays yours.",
+    "searchLabel": "Person",
+    "searchPlaceholder": "Type at least {{n}} letters of the surname or the name",
+    "chooseTitle": "Choose a person",
+    "chooseDesc": "Search for a person to see the positions and roles closest to their profile.",
+    "forPerson": "Matches for",
+    "untitled": "Untitled",
+    "error": "Matches could not be loaded",
+    "emptyTitle": "No matches",
+    "emptyDesc": "No position or role is close enough to this person's profile.",
+    "noEvidenceTitle": "Empty skills profile",
+    "noEvidenceDesc": "The person has no recorded skills: without a profile there is nothing to compare.",
+    "tabs": {
+      "positions": "Positions",
+      "jobRoles": "Roles"
+    },
+    "fields": {
+      "position": "Position",
+      "jobRole": "Role",
+      "score": "Similarity"
+    }
+  },
+  "lifecycle": {
+    "window": "Period",
+    "windowOption_one": "Last month",
+    "windowOption_other": "Last {{count}} months",
+    "period": "from {{da}} to {{a}}",
+    "error": "The people movements could not be read",
+    "emptyDesc": "There are no movements in your scope for the chosen period: try a longer period.",
+    "inForce": "Employed",
+    "left": "Left",
+    "current": "Current assignment",
+    "superseded": "Assignment ended",
+    "sameUnit": "Same unit",
+    "years_one": "{{n}} year",
+    "years_other": "{{n}} years",
+    "fields": {
+      "person": "Person",
+      "position": "Position",
+      "lastPosition": "Last position",
+      "unit": "Unit",
+      "startDate": "Start",
+      "endDate": "Last day",
+      "tenure": "Tenure",
+      "accountStatus": "Account status",
+      "status": "Status",
+      "fromPosition": "Previous position",
+      "fromUnit": "Previous unit",
+      "toPosition": "New position",
+      "toUnit": "New unit",
+      "changeDate": "Effective from"
+    },
+    "onboarding": {
+      "title": "Onboarding",
+      "description": "Who joined the company in the period: the first assignment, the starting position and unit, and whether they are still employed.",
+      "count_one": "{{n}} new hire",
+      "count_other": "{{n}} new hires",
+      "emptyTitle": "No new hires"
+    },
+    "changes": {
+      "title": "Role changes",
+      "description": "Who moved from one position to another in the period, on the primary assignment: from where, to where and since when.",
+      "kind": "Kind of change",
+      "kindAll": "All",
+      "kindSame": "Within the same unit",
+      "kindOther": "To another unit",
+      "count_one": "{{n}} change of {{totale}}",
+      "count_other": "{{n}} changes of {{totale}}",
+      "emptyTitle": "No role changes"
+    },
+    "offboarding": {
+      "title": "Offboarding",
+      "description": "Who left the company in the period: the last position, the last day, the years in the company and the account status.",
+      "count_one": "{{n}} leaver",
+      "count_other": "{{n}} leavers",
+      "emptyTitle": "No leavers"
+    }
+  },
+  "internalMobility": {
+    "title": "Internal mobility",
+    "description": "People moving from one unit to another in the period: where internal recruiting filled roles with the company's own people.",
+    "toUnit": "Destination unit",
+    "allUnits": "All units",
+    "count_one": "{{n}} move",
+    "count_other": "{{n}} moves",
+    "emptyTitle": "No moves between units"
+  },
+  "internalCandidates": {
+    "title": "Internal applications",
+    "description": "Internal recruiting from both sides: employees' applications to open postings and the positions people are aiming at, with who holds them today and the review status.",
+    "error": "The internal candidates could not be read",
+    "emptyTitle": "No internal candidates",
+    "emptyDesc": "In your scope nobody has a target position with these filters.",
+    "all": "All",
+    "count_one": "{{n}} candidacy of {{totale}}",
+    "count_other": "{{n}} candidacies of {{totale}}",
+    "positionNotVisible": "Position not visible",
+    "vacant": "Vacant",
+    "fields": {
+      "person": "Person",
+      "target": "Target position",
+      "unit": "Unit",
+      "holder": "Current holder",
+      "horizon": "Horizon",
+      "reviewer": "Reviewer",
+      "status": "Status"
+    },
+    "horizon": {
+      "SHORT_TERM": "Short term",
+      "MEDIUM_TERM": "Medium term",
+      "LONG_TERM": "Long term"
+    },
+    "status": {
+      "PENDING_REVIEW": "Awaiting review",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected",
+      "WITHDRAWN": "Withdrawn"
+    },
+    "tabs": {
+      "applications": "Applications to postings",
+      "targets": "Target positions"
+    },
+    "applications": {
+      "count_one": "{{n}} internal application",
+      "count_other": "{{n}} internal applications",
+      "emptyTitle": "No internal applications",
+      "emptyDesc": "No employee has applied to the postings you can see.",
+      "postingNotVisible": "Posting not visible"
+    }
+  },
+  "workforcePlanning": {
+    "title": "Workforce planning",
+    "description": "For each unit: positions filled and vacant today, people employed and the movements of the period, the starting point for headcount scenarios.",
+    "show": "Show",
+    "showAll": "All units",
+    "showVacant": "With vacant positions",
+    "showShrinking": "Shrinking in the period",
+    "count_one": "{{n}} unit of {{totale}}",
+    "count_other": "{{n}} units of {{totale}}",
+    "emptyTitle": "No units",
+    "emptyDesc": "There are no active organizational units in your scope.",
+    "emptyFilter": "No unit matches this filter",
+    "stats": {
+      "vacant": "Vacant positions",
+      "vacantDesc": "of {{totale}} active positions",
+      "entries": "New hires",
+      "exits": "Leavers",
+      "transfers": "Moves between units",
+      "inWindow": "in the chosen period"
+    },
+    "fields": {
+      "unit": "Unit",
+      "positions": "Positions",
+      "vacant": "Vacant",
+      "headcount": "Employed",
+      "entries": "New hires",
+      "exits": "Leavers",
+      "transfersIn": "Arrivals from other units",
+      "transfersOut": "Departures to other units",
+      "net": "Net change",
+      "coverage": "Coverage"
+    },
+    "coverage": {
+      "full": "Filled",
+      "partial": "With vacancies",
+      "none": "No holders",
+      "noPositions": "No positions"
+    }
+  },
+  "agentAccess": {
+    "title": "Agent access",
+    "description": "What the agents did on behalf of people: every tool they call goes through the gate, which lets it through or stops it. Per person the reads and writes let through and those stopped; per decision the operation, the reason and the outcome.",
+    "windowOption_one": "Last day",
+    "windowOption_other": "Last {{count}} days",
+    "totals_one": "{{n}} decision: {{passate}} let through, {{fermate}} stopped, {{persone}} people",
+    "totals_other": "{{n}} decisions: {{passate}} let through, {{fermate}} stopped, {{persone}} people",
+    "error": "The agent access could not be read",
+    "emptyTitle": "No agent access",
+    "emptyDesc": "In the chosen period no agent worked on behalf of the people in your scope.",
+    "emptyFilter": "No decision matches this filter",
+    "all": "All",
+    "unknownPerson": "Unrecognized person",
+    "operationWithoutName": "Operation without a name in the catalog",
+    "allowed": "Let through",
+    "refused": "Stopped",
+    "truncated": "Showing the {{n}} most recent decisions of {{totale}}",
+    "tabs": {
+      "people": "By person",
+      "decisions": "Decisions"
+    },
+    "fields": {
+      "person": "Person",
+      "tenant": "Company",
+      "reads": "Reads",
+      "writes": "Writes",
+      "conversations": "Conversations",
+      "lastAt": "Last access",
+      "refused": "Stopped",
+      "at": "When",
+      "kind": "Kind",
+      "operation": "Operation",
+      "reason": "Reason",
+      "outcome": "Outcome"
+    },
+    "kind": {
+      "READ": "Read",
+      "WRITE": "Write",
+      "VIEW": "View command",
+      "REFUSED": "Tool not allowed"
+    },
+    "reason": {
+      "READ_AUTO_ALLOW": "Read within the person's scope",
+      "READ_OVER_THRESHOLD_APPROVED": "Read over the threshold, approved",
+      "READ_OVER_THRESHOLD_CONSENTED": "Read over the threshold, with the person's consent",
+      "READ_OVER_THRESHOLD_DENIED": "Read over the threshold, denied",
+      "READ_OVER_THRESHOLD_EXPIRED": "Read over the threshold, no answer in time",
+      "WRITE_HUMAN_APPROVED": "Write confirmed by the person",
+      "WRITE_DENIED_OR_TIMEOUT": "Write denied or unanswered",
+      "WRITE_CAPABILITY_LIBERA": "Write carried out on its own",
+      "VIEW_COMMAND": "Command on the open page",
+      "TOOL_NOT_ALLOWLISTED": "Tool outside the allowed list",
+      "OPERATION_UNRESOLVED": "Operation not recognized",
+      "ACTION_CLASS_UNKNOWN": "Kind of action not recognized",
+      "OTHER": "Other reason"
     }
   }
 }

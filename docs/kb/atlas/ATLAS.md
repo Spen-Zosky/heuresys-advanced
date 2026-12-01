@@ -1,6 +1,6 @@
 # ATLAS — mappa cross-layer heuresys-advanced (GENERATO)
 
-> Generato da `docs/kb/tools/build_atlas.py` @ commit `545b024c` (2026-12-01T19:39:59+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
+> Generato da `docs/kb/tools/build_atlas.py` @ commit `2fb71d9b` (2026-12-01T20:43:19+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
 
 ## Conteggi
 
@@ -230,7 +230,7 @@
 - roles: **24**
 - permissions: **259**
 - role_permission_mappings: **1363**
-- ui_interfaces_active: **106**
+- ui_interfaces_active: **107**
 - skills: **14032**
 
 ## Anomalie shared exports

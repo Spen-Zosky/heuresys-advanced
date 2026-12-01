@@ -64,7 +64,16 @@ Il gruppo 4 ha tabelle nuove e una revisione Fable per ciascuna migrazione: può
 
 | gruppo | PR | unita | in produzione | voce visibile |
 |---|---|---|---|---|
-| 1 | #689 | — | — | — |
-| 2 | ramo locale, PR dopo l'unione di #689 | — | — | — |
-| 3 (con gli accessi degli agenti) | ramo locale con il gruppo 2, PR dopo l'unione di #689 | — | — | — |
-| 4 | — | — | — | — |
+| 1 | #689 | sì | sì (2026-12-01) | sì |
+| 2 | #707 | sì | si legge con `scripts/verifica-deploy.sh` | dopo la verifica dal vivo |
+| 3 (con gli accessi degli agenti) | #707 | sì | si legge con `scripts/verifica-deploy.sh` | dopo la verifica dal vivo |
+| 4a (Turni e orari, Cicli di revisione salariale, Formazione obbligatoria; migrazione 000550, nessuna tabella nuova) | PR del ramo `claude/project-thread-kardwe` | — | — | — |
+| 4b (Benefit, Le mie richieste: tabelle nuove) | — | — | — | — |
+
+### Gruppo 4a, senza tabelle nuove
+
+- Turni e orari `/shifts`: GET `/v1/shifts?months=1|3|6|12` (`leave:read`, perimetro organizzativo), dalle presenze con entrata e uscita: orario abituale per persona (moda arrotondata alla mezz'ora), giorni lavorati, lavoro da remoto, ore medie, straordinario, notturno, festivo, e i turni ricorrenti del periodo.
+- Cicli di revisione salariale `/compensation/merit-cycles`: GET `/v1/compensation/merit-cycles` (`compensation_intelligence:read`), dalle raccomandazioni retributive raggruppate per periodo, con lo stato dell'approvazione; gli importi mascherati con la regola della paga del modulo (`mascheraPaga`) escono dalle somme e si contano a parte.
+- Formazione obbligatoria `/learning/mandatory`: GET `/v1/mandatory-training?view=open|all` (`learning:read`), dalle assegnazioni obbligatorie, con lo stato di scadenza calcolato a oggi (in scadenza entro 30 giorni).
+- Voci nella 000550 (classi PERSONAL, COMPENSATION, SKILL; il conteggio delle dichiarazioni passa a 58). Prove: tre file di integrazione e `pagine-mancanti-g4.spec.ts`.
+- Serve Enzo: no. Distruttiva: no.

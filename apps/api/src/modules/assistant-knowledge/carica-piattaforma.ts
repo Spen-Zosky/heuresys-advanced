@@ -166,13 +166,32 @@ export function guidaBackstage(radice: string): FonteDaCaricare[] {
   return x ? [x] : [];
 }
 
+/**
+ * I concetti dell'assistente. R3 (ADR-0065 D11 livello 1): il testo apre con la descrizione in
+ * italiano del mestiere (`docs/kb/agent-concetti-descrizioni.json`) e prosegue con il testo
+ * meccanico dell'atlante (`concepts-corpus.jsonl`, ADR-0033), così la stessa cosa detta con altre
+ * parole trova il concetto. Sono i concetti dell'atlante più quelli della mappa delle operazioni
+ * (`agent-operations.json`) che l'atlante non ha ancora.
+ */
 export function concetti(radice: string): FonteDaCaricare[] {
+  const leggiJson = <T>(rel: string, vuoto: T): T => {
+    const p = join(radice, rel);
+    return existsSync(p) ? (JSON.parse(readFileSync(p, "utf8")) as T) : vuoto;
+  };
+  const descrizioni = leggiJson<{ descrizioni?: Record<string, string> }>("docs/kb/agent-concetti-descrizioni.json", {}).descrizioni ?? {};
+  const mappa = Object.keys(leggiJson<{ concepts?: Record<string, unknown> }>("docs/kb/atlas/agent-operations.json", {}).concepts ?? {});
   const p = join(radice, "docs/kb/atlas/concepts-corpus.jsonl");
-  if (!existsSync(p)) return [];
-  return readFileSync(p, "utf8").split("\n").filter(Boolean).flatMap((riga) => {
-    const c = JSON.parse(riga) as { id?: string; text?: string };
-    if (!c.id || !c.text) return [];
-    const x = fonte("concetto", `concetto:${c.id}`, `Concetto: ${c.id}`, null, c.text, [{ titolo: null, testo: c.text }]);
+  const meccanico = new Map<string, string>();
+  if (existsSync(p)) {
+    for (const riga of readFileSync(p, "utf8").split("\n").filter(Boolean)) {
+      const c = JSON.parse(riga) as { id?: string; text?: string };
+      if (c.id && c.text) meccanico.set(c.id, c.text);
+    }
+  }
+  const ids = [...new Set([...meccanico.keys(), ...mappa])].sort();
+  return ids.flatMap((id) => {
+    const testo = [descrizioni[id] ? `${id}: ${descrizioni[id]}` : `${id}.`, meccanico.get(id) ?? ""].filter(Boolean).join(" ");
+    const x = fonte("concetto", `concetto:${id}`, `Concetto: ${id}`, null, testo, [{ titolo: null, testo }]);
     return x ? [x] : [];
   });
 }

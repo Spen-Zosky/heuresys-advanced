@@ -22,8 +22,7 @@
 -- delle persone, la carriera e successione). agent_capability sta fra le resource senza dati di persona
 -- (data-classes.ts), come il riepilogo settimanale degli agenti: la voce degli accessi non dichiara classi. Nessuna esenzione: le esenzioni aperte restano 3, in 000543.
 --
--- IL CONTEGGIO TOTALE DELLE DICHIARAZIONI si sposta qui da 000544: 49 + 6 = 55. Chi ne aggiunge
--- dopo lo sposta nel proprio file e lascia qui la guardia delle sole righe di questo.
+-- IL CONTEGGIO TOTALE DELLE DICHIARAZIONI era qui (49 + 6 = 55) e dal 2026-12-01 sta in 000550.
 --
 -- I GRUPPI E GLI ORDINI stanno dentro gli intervalli dei gruppi della 000484 (people dopo 443,
 -- analytics dopo 705); i rami e l'ordine nel ramo li decide il frontend
@@ -95,7 +94,7 @@ SELECT i.ui_interface_id, v.classe
 ON CONFLICT ON CONSTRAINT sys_ui_interface_data_classes_uq DO NOTHING;
 
 DO $$
-DECLARE n int; v_cambiate int; n_totale int;
+DECLARE n int; v_cambiate int;
 BEGIN
   -- 1. I permessi dichiarati esistono: una coppia che non corrisponde a nulla nasconde la voce a tutti.
   SELECT count(*) INTO n FROM sys.sys_auth_permissions
@@ -157,11 +156,8 @@ BEGIN
   IF n <> 0 THEN
     RAISE EXCEPTION '000545: % classi sulla voce degli accessi degli agenti, che non ne dichiara', n;
   END IF;
-  SELECT count(*) INTO n_totale FROM sys.sys_ui_interface_data_classes;
-  IF n_totale <> 55 THEN
-    RAISE EXCEPTION '000545: le dichiarazioni di classe totali sono % invece di 55 — chi ne aggiunge '
-                    'sposta questo conteggio nel proprio file', n_totale;
-  END IF;
+  -- Il totale delle dichiarazioni (55 qui) si è spostato in 000550 il 2026-12-01: chi ne aggiunge
+  -- lo sposta nel proprio file.
 
   RAISE NOTICE '000545: 7 voci (inserimento, cambi di ruolo, uscite, candidature interne, mobilità interna, organico, accessi degli agenti), 6 dichiarazioni di classe, 0 voci cambiate';
 END $$;

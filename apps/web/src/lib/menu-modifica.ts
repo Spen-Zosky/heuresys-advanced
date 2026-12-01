@@ -75,9 +75,10 @@ export const nascondi = (nodi: readonly Nodo[], nodeKey: string, nascosto: boole
   nodi.map((x) => (x.nodeKey === nodeKey ? { ...x, hidden: nascosto } : x));
 
 const chiaveLibera = (usate: Set<string>, base: string): string => {
+  // Lo schema condiviso ammette lettere, cifre e . _ : - (niente «~»): le copie portano il suffisso «.c<N>».
   let k = 1;
-  while (usate.has(`${base}~${k}`)) k += 1;
-  return `${base}~${k}`;
+  while (usate.has(`${base}.c${k}`)) k += 1;
+  return `${base}.c${k}`;
 };
 
 /** Copia un ramo con le sue voci subito dopo l'originale, nello stesso padre. Le voci copiate puntano alla stessa pagina. */
@@ -89,7 +90,7 @@ export function copiaRamo(nodi: readonly Nodo[], nodeKey: string, suffissoIt = "
   const nuoveChiavi = new Map<string, string>();
   for (const n of nodi) {
     if (!insieme.has(n.nodeKey)) continue;
-    const nk = chiaveLibera(usate, n.nodeKey.replace(/~\d+$/, ""));
+    const nk = chiaveLibera(usate, n.nodeKey.replace(/\.c\d+$/, ""));
     usate.add(nk);
     nuoveChiavi.set(n.nodeKey, nk);
   }
@@ -137,7 +138,7 @@ export function bozzaDaCodice(pagine: readonly UiStructureInterface[], it: Tradu
   }
   const nodi: Nodo[] = [];
   const usate = new Set<string>();
-  const unica = (base: string) => { let k = base; for (let i = 2; usate.has(k); i += 1) k = `${base}~${i}`; usate.add(k); return k; };
+  const unica = (base: string) => { let k = base; for (let i = 2; usate.has(k); i += 1) k = `${base}.c${i}`; usate.add(k); return k; };
   const nomeVoce = (v: VoceMenu) => en(`nav.voci.${v.href.replace(/^\//, "").replace(/\//g, "_")}`, v.label);
   const scendi = (r: Ramo, padre: string, gruppo: string) => {
     let pos = 0;

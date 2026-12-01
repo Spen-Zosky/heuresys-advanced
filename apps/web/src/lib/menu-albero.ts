@@ -157,7 +157,12 @@ export function costruisciDaStruttura(
         r.voci.push({ ...v, label: nome(f) || v.label, icona: f.icon ?? v.icona, ordine: f.position });
       } else {
         const c = costruisci(f, f.position);
-        if (c && (c.voci.length > 0 || c.rami.length > 0)) r.rami.push(c);
+        if (!c || (c.voci.length === 0 && c.rami.length === 0)) continue;
+        // Come nella struttura del codice: un ramo con una sola voce e nessun sotto-ramo non raggruppa niente
+        // (per questo ruolo), quindi la voce sale al livello sopra. Senza questa regola la barra pubblicata
+        // mostrerebbe intestazioni in più rispetto a quella standard.
+        if (c.rami.length === 0 && c.voci.length === 1) r.voci.push({ ...c.voci[0]!, ordine: f.position });
+        else r.rami.push(c);
       }
     }
     r.voci.sort((a, b) => a.ordine - b.ordine);
@@ -253,14 +258,17 @@ export const PERCORSO: Record<string, { gruppo: string; ramo: string[]; ordine: 
   "/scenarios": { gruppo: "organization", ramo: ["org_scenari"], ordine: 280 },
   "/users": { gruppo: "people", ramo: [], ordine: 300 },
   "/analytics/attendance": { gruppo: "people", ramo: ["persone_tempo"], ordine: 310 },
+  "/shifts": { gruppo: "people", ramo: ["persone_tempo"], ordine: 315 },
   "/time-off": { gruppo: "people", ramo: ["persone_tempo"], ordine: 320 },
   "/analytics/compensation": { gruppo: "people", ramo: ["persone_retribuzioni"], ordine: 350 },
+  "/compensation/merit-cycles": { gruppo: "people", ramo: ["persone_retribuzioni"], ordine: 355 },
   "/skills": { gruppo: "people", ramo: ["comp_mappa"], ordine: 390 },
   "/skill-taxonomy": { gruppo: "people", ramo: ["comp_mappa"], ordine: 400 },
   "/analytics/skills": { gruppo: "people", ramo: ["comp_mappa"], ordine: 410 },
   "/learning": { gruppo: "people", ramo: ["comp_formazione"], ordine: 460 },
   "/learning/training-initiatives": { gruppo: "people", ramo: ["comp_formazione"], ordine: 470 },
   "/learning/paths": { gruppo: "people", ramo: ["comp_formazione"], ordine: 475 },
+  "/learning/mandatory": { gruppo: "people", ramo: ["comp_formazione"], ordine: 478 },
   "/recruiting": { gruppo: "people", ramo: ["persone_anagrafica"], ordine: 500 },
   "/recruiting/interviews": { gruppo: "people", ramo: ["persone_anagrafica"], ordine: 510 },
   "/recruiting/offers": { gruppo: "people", ramo: ["persone_anagrafica"], ordine: 520 },
@@ -473,6 +481,9 @@ export const ICONA_VOCE: Record<string, string> = {
   "/organization/teams": "UsersRound",
   "/scenarios": "Split",
   "/learning/paths": "Route",
+  "/learning/mandatory": "BadgeAlert",
+  "/compensation/merit-cycles": "CalendarSync",
+  "/shifts": "CalendarClock",
   "/recruiting/matching": "Combine",
   "/recruiting/internal-candidates": "UserSearch",
   "/recruiting/internal-mobility": "ArrowLeftRight",

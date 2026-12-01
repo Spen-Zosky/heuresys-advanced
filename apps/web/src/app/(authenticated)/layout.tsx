@@ -175,6 +175,8 @@ import { BarraLaterale } from "../../components/barra-laterale";
 import { applicaOrdine, inizialeMaiuscola } from "@/lib/menu-testi";
 import { ReteDiPagina } from "../../lib/leggibile";
 import { alberoDelGruppo, costruisciDaStruttura, ICONA_GRUPPO, ICONA_RAMO, ICONA_VOCE, ramoDi, type VoceMenu } from "../../lib/menu-albero";
+import { ModificaBarra } from "@/components/modifica-barra";
+import { useHaMandatoPiattaforma } from "@/lib/scrive-in-piattaforma";
 import { useStrutturaPubblicata } from "../../lib/api/ui-structure";
 
 const ICON = "h-4 w-4 shrink-0";
@@ -386,6 +388,7 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
   const me = useCurrentUser();
   const ifaces = useMyInterfaces();
   const struttura = useStrutturaPubblicata();
+  const puoModificare = useHaMandatoPiattaforma();
   const permessiPersona = useCurrentUserPermissions();
   const logout = useLogout();
   const updatePrefs = useUpdateMyPreferences();
@@ -520,7 +523,8 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
 
   // L'ordine dei gruppi scelto dalla persona (preferenze sul server) vale anche per il menu mobile e
   // per la ricerca Ctrl+K, non solo per la barra a sinistra (che lo applica da sé, in `BarraLaterale`).
-  const puoRiordinare = (user.roles ?? []).includes("PLATFORM_ADMIN");
+  // Con una struttura pubblicata l'ordine dei gruppi è quello della struttura, per tutti.
+  const puoRiordinare = (user.roles ?? []).includes("PLATFORM_ADMIN") && !pubblicata;
   const ordinePersonale = applicaOrdine(groups.map((g) => g.id), puoRiordinare ? (prefs.data?.sidebarOrder ?? null) : null);
   const gruppiPersonali = ordinePersonale.map((id) => groups.find((g) => g.id === id)).filter((g): g is NavGroup => !!g);
 
@@ -645,6 +649,7 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
           iconeGruppi={iconeGruppi}
           ordineSalvato={prefs.data?.sidebarOrder ?? null}
           riordinabile={puoRiordinare}
+          {...(puoModificare ? { modifica: { contenuto: <ModificaBarra />, aprire: t("shell:nav.modifica.apri"), chiudere: t("shell:nav.modifica.chiudi") } } : {})}
           onCambiaOrdine={(sidebarOrder) => updatePrefs.mutate({ sidebarOrder })}
           etichettaManiglia={(gruppo) => t("shell:ui.moveGroup", { gruppo })}
           suggerimentoManiglia={t("shell:ui.moveGroupHint")}

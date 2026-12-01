@@ -274,7 +274,19 @@ VALUES
   ('sys_cockpit_deployments', 'D', 'EXCLUDE', NULL,
    '[sign-off: EXCLUDE — stato del cockpit di un tenant (ADR-0063 D3, mig 000548): deciso dal mandato di piattaforma, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000548.]'),
   ('sys_cockpit_deployment_events', 'D', 'EXCLUDE', NULL,
-   '[sign-off: EXCLUDE — storia degli stati del cockpit (ADR-0063 D3, mig 000548): scritta dal database a ogni passaggio, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000548.]')
+   '[sign-off: EXCLUDE — storia degli stati del cockpit (ADR-0063 D3, mig 000548): scritta dal database a ogni passaggio, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000548.]'),
+  ('sys_assistant_knowledge_sources', 'D', 'EXCLUDE', NULL,
+   '[sign-off: EXCLUDE — fonti della biblioteca dell''assistente con la chiave d''accesso (ADR-0065, mig 000546): righe scritte solo dall''applicazione, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000546.]'),
+  ('sys_assistant_knowledge_texts', 'D', 'EXCLUDE', NULL,
+   '[sign-off: EXCLUDE — testi distinti della biblioteca dell''assistente con vettore e indice testuale (ADR-0065, mig 000546): righe scritte solo dall''applicazione, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000546.]'),
+  ('sys_assistant_knowledge_chunks', 'D', 'EXCLUDE', NULL,
+   '[sign-off: EXCLUDE — pezzi della biblioteca dell''assistente (ADR-0065, mig 000546): righe scritte solo dall''applicazione, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000546.]'),
+  ('sys_assistant_knowledge_refresh_queue', 'D', 'EXCLUDE', NULL,
+   '[sign-off: EXCLUDE — registro dei pezzi da rifare della biblioteca dell''assistente (ADR-0065, mig 000546): righe scritte solo dall''applicazione, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000546.]'),
+  ('sys_content_document_audiences', 'D', 'EXCLUDE', NULL,
+   '[sign-off: EXCLUDE — pubblico dichiarato di un documento aziendale (ADR-0065, mig 000546): righe scritte solo dall''applicazione, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000546.]'),
+  ('sys_assistant_tenant_settings', 'D', 'EXCLUDE', NULL,
+   '[sign-off: EXCLUDE — scelte del tenant sull''assistente (interruttore della ricerca web) (ADR-0065, mig 000546): righe scritte solo dall''applicazione, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000546.]')
 ON CONFLICT (reconciliation_registry_table_name) DO NOTHING;
 
 DO $$

@@ -237,6 +237,13 @@ const TABELLE: Record<string, Riga> = {
   "sys.sys_gdpr_requests": ["PERSONAL", "Privacy e consensi", "Richieste sulla privacy"],
   // ── Assistente e agenti
   "sys.sys_agent_conversations": ["ACTIVITY", "Assistente e agenti", "Conversazioni con l'assistente"],
+  // Biblioteca dell'assistente (000546, ADR-0065): segnalibri dei testi che parlano della persona
+  // (scaffale 3). Classe EVALUATION, la più stretta fra quelle dei testi indicizzati (valutazioni,
+  // feedback): il faldone ne dà l'indice con la regola della classe, mai il testo.
+  "sys.sys_assistant_knowledge_sources": ["EVALUATION", "Assistente e agenti", "Segnalibri della biblioteca dell'assistente"],
+  "sys.sys_assistant_knowledge_chunks": ["EVALUATION", "Assistente e agenti", "Pezzi dei segnalibri della biblioteca dell'assistente"],
+  // La persona vi compare come autrice della scelta sull'interruttore della ricerca web del tenant.
+  "sys.sys_assistant_tenant_settings": ["ACTIVITY", "Assistente e agenti", "Scelte sulla ricerca web dell'assistente"],
   "sys.sys_agent_activities": ["ACTIVITY", "Assistente e agenti", "Attività dell'assistente"],
   "sys.sys_agent_capabilities": ["ACTIVITY", "Assistente e agenti", "Capacità degli agenti"],
   "sys.sys_agent_capability_activations": ["ACTIVITY", "Assistente e agenti", "Attivazioni delle capacità"],
@@ -387,6 +394,7 @@ const SOGGETTO: ReadonlySet<string> = new Set([
   "audit.overtime_exempt_archive.overtime_subject_user_id",
   "audit.chiavi_idempotenza.chiave_idempotenza_user_id",
   "sys.sys_agent_conversations.agent_conversation_user_id",
+  "sys.sys_assistant_knowledge_sources.knowledge_source_subject_user_id",
   "sys.sys_agent_requests.agent_request_requester_id",
   "sys.sys_agent_call_log.agent_call_user_id",
   "sys.sys_scenarios.scenario_owner_user_id",

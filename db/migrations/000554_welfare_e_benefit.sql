@@ -106,7 +106,8 @@ COMMENT ON TABLE sys.sys_benefit_plans IS
 CREATE TABLE IF NOT EXISTS sys.sys_user_benefit_enrollments (
   user_benefit_enrollment_id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_benefit_enrollment_tenant_id   uuid NOT NULL REFERENCES sys.sys_tenancies(tenant_id) ON DELETE RESTRICT,
-  user_benefit_enrollment_user_id     uuid NOT NULL REFERENCES sys.sys_users(user_id) ON DELETE CASCADE,
+  user_benefit_enrollment_user_id     uuid NOT NULL
+    CONSTRAINT sys_user_benefit_enrollments_user_fk REFERENCES sys.sys_users(user_id) ON DELETE CASCADE,
   user_benefit_enrollment_plan_id     uuid NOT NULL REFERENCES sys.sys_benefit_plans(benefit_plan_id) ON DELETE RESTRICT,
   user_benefit_enrollment_contract_id uuid REFERENCES sys.sys_user_contracts(user_contract_id) ON DELETE SET NULL,
   user_benefit_enrollment_start_date  date NOT NULL,
@@ -343,6 +344,13 @@ BEGIN
   SELECT count(*) INTO n FROM sys.sys_reconciliation_registry
    WHERE reconciliation_registry_table_name IN ('sys_benefit_plans', 'sys_user_benefit_enrollments');
   IF n <> 2 THEN RAISE EXCEPTION '000554: le due tabelle nuove non sono registrate in 000062 (%)', n; END IF;
+  -- La FK verso la persona è CASCADE come il contratto, e sta nell'allowlist della sentinella di 000303
+  -- (emendata): una seconda passata della catena la riconosce. Il nome è fissato qui perché quello
+  -- generato supererebbe i 63 caratteri.
+  IF EXISTS (SELECT 1 FROM sys.v_history_cascade_to_users) THEN
+    RAISE EXCEPTION '000554: la sentinella di 000303 vede FK CASCADE fuori allowlist: %',
+      (SELECT string_agg(constraint_name, ', ') FROM sys.v_history_cascade_to_users);
+  END IF;
   IF NOT EXISTS (SELECT 1 FROM sys.sys_gdpr_data_map
                   WHERE gdpr_map_table_name = 'sys_user_benefit_enrollments'
                     AND gdpr_map_subject_fk = 'user_benefit_enrollment_user_id') THEN

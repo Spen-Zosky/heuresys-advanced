@@ -39,7 +39,7 @@ export function rendiGenerica(domanda: string, nomi: ReadonlySet<string>): strin
     if (nomi.has(k)) return;
     // un nome dentro una parola composta (D'Angelo, dell'Orto, mario.rossi, mario-rossi):
     // si guarda ogni pezzo fra apostrofi, punti, trattini e virgole
-    if (k.split(/['’.,\-]+/u).some((x) => x && nomi.has(x))) return;
+    if (k.split(/['’.,-]+/u).some((x) => x && nomi.has(x))) return;
     tenute.push(p.toLowerCase());
   });
   if (tenute.length < 2) return null;

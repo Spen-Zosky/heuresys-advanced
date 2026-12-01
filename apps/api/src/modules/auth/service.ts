@@ -29,6 +29,7 @@ import {
   sharedEmailRateLimiter,
 } from "./email-rate-limit.js";
 import { type MfaService, sharedMfaService } from "./mfa-service.js";
+import { tenantRichiedeSecondoFattore } from "../../lib/secondo-fattore-tenant.js";
 
 /* === Public types ======================================================== */
 
@@ -267,7 +268,7 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
   const resetBaseUrl = deps.resetBaseUrl ?? env.ADMIN_ORIGIN;
   const emailRateLimiter = deps.emailRateLimiter ?? sharedEmailRateLimiter;
   const mfaService = deps.mfaService ?? sharedMfaService;
-  const mfaEnforcement = deps.mfaEnforcement ?? env.MFA_ENFORCEMENT_ENABLED;
+  const mfaEnforcementGlobale = deps.mfaEnforcement ?? env.MFA_ENFORCEMENT_ENABLED;
 
   /** ADR-0050 D1/D2: la persona porta un mandato forte (letto dalle sue concessioni attive). */
   async function portaMandato(userId: string): Promise<boolean> {
@@ -468,6 +469,9 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
       //     keeps it true (default); enrolled factors + the per-tenant policy
       //     are untouched, only login-time enforcement is suspended.
       // ADR-0050 D1/D2: letto una volta, serve sia all'esenzione sia all'iscrizione obbligatoria.
+      // ADR-0050 D9: un tenant che dichiara di non richiedere il secondo fattore (tenant demo)
+      // salta l'intero cancello, mandato forte compreso; per tutti gli altri nulla cambia.
+      const mfaEnforcement = mfaEnforcementGlobale && (await tenantRichiedeSecondoFattore(candidate.userTenantId));
       const mandato = mfaEnforcement && !input.challengeToken ? await portaMandato(candidate.userId) : false;
       if (mfaEnforcement && input.challengeToken) {
         if (!input.mfaCode) {

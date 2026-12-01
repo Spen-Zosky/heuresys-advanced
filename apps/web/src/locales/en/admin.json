@@ -943,7 +943,8 @@
       "me": "Personal area",
       "performance_review": "Performance reviews",
       "review_cycle": "Review cycles",
-      "ghost_unit": "Backstage"
+      "ghost_unit": "Backstage",
+      "ui_structure": "Sidebar structure"
     },
     "actions": {
       "activate": "activate",

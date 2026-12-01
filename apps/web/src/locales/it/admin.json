@@ -943,7 +943,8 @@
       "me": "Area personale",
       "performance_review": "Valutazioni delle prestazioni",
       "review_cycle": "Cicli di valutazione",
-      "ghost_unit": "Backstage"
+      "ghost_unit": "Backstage",
+      "ui_structure": "Struttura della barra laterale"
     },
     "actions": {
       "activate": "attivare",

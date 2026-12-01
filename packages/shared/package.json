@@ -322,6 +322,11 @@
       "heuresys-source": "./src/schemas/mandatory-training.ts",
       "default": "./dist/schemas/mandatory-training.js"
     },
+    "./schemas/me-requests": {
+      "types": "./dist/schemas/me-requests.d.ts",
+      "heuresys-source": "./src/schemas/me-requests.ts",
+      "default": "./dist/schemas/me-requests.js"
+    },
     "./schemas/merit-cycles": {
       "types": "./dist/schemas/merit-cycles.d.ts",
       "heuresys-source": "./src/schemas/merit-cycles.ts",

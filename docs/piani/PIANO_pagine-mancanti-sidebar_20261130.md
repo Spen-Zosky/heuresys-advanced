@@ -67,8 +67,9 @@ Il gruppo 4 ha tabelle nuove e una revisione Fable per ciascuna migrazione: può
 | 1 | #689 | sì | sì (2026-12-01) | sì |
 | 2 | #707 | sì | si legge con `scripts/verifica-deploy.sh` | dopo la verifica dal vivo |
 | 3 (con gli accessi degli agenti) | #707 | sì | si legge con `scripts/verifica-deploy.sh` | dopo la verifica dal vivo |
-| 4a (Turni e orari, Cicli di revisione salariale, Formazione obbligatoria; migrazione 000550, nessuna tabella nuova) | PR del ramo `claude/project-thread-kardwe` | — | — | — |
-| 4b (Benefit, Le mie richieste: tabelle nuove) | — | — | — | — |
+| 4a (Turni e orari, Cicli di revisione salariale, Formazione obbligatoria; migrazione 000550, nessuna tabella nuova) | #719 | sì | in rilascio | dopo la verifica dal vivo |
+| 4b (Le mie richieste: nessuna tabella nuova) | PR del ramo `claude/project-thread-kardwe` | — | — | — |
+| 4c (Welfare e benefit: tabelle nuove) | — | — | — | — |
 
 ### Gruppo 4a, senza tabelle nuove
 
@@ -77,3 +78,15 @@ Il gruppo 4 ha tabelle nuove e una revisione Fable per ciascuna migrazione: può
 - Formazione obbligatoria `/learning/mandatory`: GET `/v1/mandatory-training?view=open|all` (`learning:read`), dalle assegnazioni obbligatorie, con lo stato di scadenza calcolato a oggi (in scadenza entro 30 giorni).
 - Voci nella 000550 (classi PERSONAL, COMPENSATION, SKILL; il conteggio delle dichiarazioni passa a 58). Prove: tre file di integrazione e `pagine-mancanti-g4.spec.ts`.
 - Serve Enzo: no. Distruttiva: no.
+
+### Gruppo 4b, Le mie richieste, senza tabelle nuove
+
+- Che cosa deve già essere vero: il motore delle approvazioni (`modules/approvals`, migrazione 000132) accetta un `resource_type` libero e, senza un effetto registrato, l'applicazione è un semplice segno; le ferie lo usano già (`TIME_OFF_REQUEST`, `modules/time-off`). Quindi una richiesta della persona è una richiesta di approvazione, e non serve una tabella.
+- Tre tipi, `resource_type = 'EMPLOYEE_REQUEST'` con il tipo nei metadati: certificato (di servizio, retributivo, Certificazione Unica), nota spese (data, categoria, importo, descrizione), richiesta generica (oggetto, testo). La nota spese va al responsabile diretto (stessa regola delle ferie); certificati e richieste generiche vanno ai responsabili della Direzione HR del tenant (`HRMS_MANAGER` attivi), con la regola «basta uno» (`ANY_OF`).
+- API in `modules/me`: GET `/v1/me/requests` (`user_profile:read:self`: le proprie richieste, comprese le ferie, con stato e chi deve decidere) e POST `/v1/me/requests` (`user_profile:update:self`, con CSRF). La decisione si prende dove già si fa, in Approvazioni.
+- Pagina `/me/requests` con due schede: le richieste, e il modulo della nuova richiesta con la conferma della persona. Voce nella 000551, gruppo `me`, prospettiva PERSONAL, nessuna classe (area personale, I17).
+- Prove: integrazione (crea, elenca, il responsabile la vede in approvazione, un altro non la vede), e2e. Serve Enzo: no. Distruttiva: no.
+
+### Gruppo 4c, Welfare e benefit
+
+Tabelle nuove (catalogo dei piani del tenant e adesioni delle persone), con i dati di RTL generati dalla catena relazionale, revisione indipendente e prova della catena dal thread dei rilasci. Si apre dopo il 4b.

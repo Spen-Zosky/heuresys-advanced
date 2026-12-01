@@ -1011,6 +1011,69 @@
       "aggiorna": "Refresh"
     }
   },
+  "meRequests": {
+    "title": "My requests",
+    "description": "Certificates, expense claims and requests to the company, together with leave: where they stand and who decides.",
+    "error": "Your requests could not be loaded.",
+    "tabs": {
+      "list": "Requests",
+      "new": "New request"
+    },
+    "emptyTitle": "No requests",
+    "emptyDesc": "You have not made any requests yet. You can make one from the New request tab.",
+    "count_one": "{{n}} request, {{aperte}} pending",
+    "count_other": "{{n}} requests, {{aperte}} pending",
+    "fields": {
+      "request": "Request",
+      "kind": "Type",
+      "sent": "Sent on",
+      "amount": "Amount",
+      "decides": "Who decides",
+      "status": "Status",
+      "certificate": "Certificate",
+      "expenseDate": "Expense date",
+      "category": "Category",
+      "amountEur": "Amount in euros",
+      "subject": "Subject",
+      "note": "Notes (optional)",
+      "description": "Description"
+    },
+    "kinds": {
+      "CERTIFICATO": "Certificate",
+      "NOTA_SPESE": "Expense claim",
+      "RICHIESTA_GENERICA": "General request",
+      "FERIE_PERMESSI": "Leave"
+    },
+    "routing": {
+      "CERTIFICATO": "The request goes to the HR Department: one approval from the people in charge is enough, and it is rejected only if all of them reject it.",
+      "NOTA_SPESE": "The expense claim goes to your direct manager.",
+      "RICHIESTA_GENERICA": "The request goes to the HR Department: one approval from the people in charge is enough, and it is rejected only if all of them reject it."
+    },
+    "certificates": {
+      "SERVIZIO": "Certificate of employment",
+      "RETRIBUZIONE": "Salary certificate",
+      "CERTIFICAZIONE_UNICA": "Annual tax statement (Certificazione Unica)"
+    },
+    "categories": {
+      "TRASFERTA": "Business trip",
+      "VITTO": "Meals",
+      "ALLOGGIO": "Accommodation",
+      "TRASPORTO": "Transport",
+      "ALTRO": "Other"
+    },
+    "manyApprovers_one": "{{first}} and one other person",
+    "manyApprovers_other": "{{first}} and {{n}} other people",
+    "submit": "Send the request",
+    "submitting": "Sending…",
+    "submitted": "Request sent. Decides: {{approvers}}.",
+    "trackLink": "Follow it in approvals",
+    "submitError": "The request could not be sent. Please try again.",
+    "noApprover": "There is nobody to send this request to: your direct manager or the HR Department could not be found. Please tell the HR office.",
+    "expenseOf": "{{category}} on {{date}}",
+    "leaveOf": "{{type}} from {{from}} to {{to}}",
+    "timeOffHint": "Leave is requested from its own page:",
+    "timeOffLink": "Leave"
+  },
   "notificationsPage": {
     "title": "Notifications",
     "description": "How notifications reach you, type by type: in the Inbox, by email or both.",

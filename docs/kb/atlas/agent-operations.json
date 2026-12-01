@@ -2355,6 +2355,12 @@
      "path": "/quadro",
      "permission": "user_profile:read:self"
     },
+    "get_requests": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/requests",
+     "permission": "user_profile:read:self"
+    },
     "get_risk": {
      "classe": "A",
      "method": "GET",
@@ -2474,6 +2480,12 @@
      "method": "POST",
      "path": "/learning/enrollments",
      "permission": "learning:enroll:self"
+    },
+    "post_requests": {
+     "classe": "C",
+     "method": "POST",
+     "path": "/requests",
+     "permission": "user_profile:update:self"
     },
     "post_skills_self_assessments": {
      "classe": "C",

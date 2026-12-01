@@ -223,6 +223,8 @@ export const TITOLI_EN: Readonly<Record<string, string>> = {
   "Soglie del cockpit approvate": "Cockpit thresholds approved",
   "Allarmi del cockpit riconosciuti": "Cockpit alarms acknowledged",
   "Interventi del cockpit decisi": "Cockpit interventions decided",
+  "Cockpit dei ruoli decisi": "Role cockpits decided",
+  "Passaggi di stato dei cockpit": "Cockpit status changes",
   "Piani dell'organico approvati": "Headcount plans approved",
   // Modelli e configurazione
   "Attivazioni dei modelli": "Blueprint activations",

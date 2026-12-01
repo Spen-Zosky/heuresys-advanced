@@ -18,6 +18,17 @@ export const senzaAccenti = (s: string): string => s.normalize("NFD").replace(/\
 /** La forma con cui si confrontano due parole: minuscola, senza accenti, senza apostrofi in coda. */
 export const chiave = (s: string): string => senzaAccenti(s).toLowerCase().replace(/['’]+$/u, "");
 
+const LETTERA = /\p{L}/u;
+/** Toglie ciò che non è lettera in testa e ciò che non è lettera né apostrofo in coda, senza regex ripetute (CodeQL). */
+function spunta(p: string): string {
+  const c = [...p];
+  let i = 0;
+  while (i < c.length && !LETTERA.test(c[i]!)) i++;
+  let j = c.length;
+  while (j > i && !LETTERA.test(c[j - 1]!) && c[j - 1] !== "'" && c[j - 1] !== "’") j--;
+  return c.slice(i, j).join("");
+}
+
 /**
  * La domanda resa generica, o null. `nomi` sono nomi e cognomi delle persone del tenant già in
  * forma `chiave` (anche le singole parole di un cognome composto).
@@ -28,7 +39,7 @@ export function rendiGenerica(domanda: string, nomi: ReadonlySet<string>): strin
     .replace(/[\p{C}]/gu, " ")
     .replace(/[“”«»"`]/gu, " ")
     .split(/\s+/u)
-    .map((p) => p.replace(/^[^\p{L}]+|[^\p{L}'’]+$/gu, ""))
+    .map(spunta)
     .filter(Boolean);
   const tenute: string[] = [];
   parole.forEach((p, i) => {

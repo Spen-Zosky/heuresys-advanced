@@ -91,6 +91,27 @@ test.describe("Backstage — il cockpit, in prova", () => {
       await page.getByTestId("cockpit-strumento").first().click();
       await expect(page.getByTestId("cockpit-scheda")).toBeVisible();
     });
+
+    test("i cockpit dei ruoli: una riga per ruolo ghost, lo stato dell'API e le decisioni con la conferma", async ({ page, request }) => {
+      await page.goto("/organization/backstage");
+      await expect(page.getByTestId("backstage")).toBeVisible();
+      const tenantId = await page.getByTestId("backstage-cliente").inputValue();
+      const api = await request.get(`/api/v1/cockpit/ruoli?tenantId=${tenantId}`);
+      expect(api.ok()).toBeTruthy();
+      const body = (await api.json()) as { total: number; canDecide: boolean; items: { status: string }[] };
+      expect(body.canDecide).toBe(true);
+      await page.getByTestId("scheda-cockpit").click();
+      await expect(page.getByTestId("cockpit-ruoli")).toBeVisible();
+      await expect(page.getByTestId("cockpit-ruolo")).toHaveCount(body.total);
+      // Le decisioni si aprono con una conferma; qui si annulla, così la prova non cambia lo stato.
+      const decidibili = body.items.filter((i) => ["PROTOTIPO", "IN_PROVA", "APPROVATO"].includes(i.status)).length;
+      if (decidibili > 0) {
+        await page.getByTestId("cockpit-ruolo-RITIRA").first().click();
+        await expect(page.getByTestId("cockpit-ruolo-conferma")).toBeVisible();
+        await page.getByRole("button", { name: /Annulla|Cancel/ }).click();
+        await expect(page.getByTestId("cockpit-ruolo-conferma")).toHaveCount(0);
+      }
+    });
   });
 
   test.describe("HRMS_MANAGER, finché il cockpit non è approvato", () => {

@@ -944,7 +944,8 @@
       "me": "Personal area",
       "performance_review": "Performance reviews",
       "review_cycle": "Review cycles",
-      "ghost_unit": "Backstage"
+      "ghost_unit": "Backstage",
+      "cockpit": "Role cockpits"
     },
     "actions": {
       "activate": "activate",
@@ -2714,6 +2715,52 @@
         "PROCESSI": "Processes and projects",
         "AMMINISTRAZIONE": "Administration and pay"
       }
+    },
+    "cockpitRuoli": {
+      "titolo": "Role cockpits",
+      "legendaDecide": "Every role of the ghost organization with its cockpit and status. An approved cockpit is used by the role holder; while in trial only the agent uses it. You make the decisions, with a confirmation, and they stay in the history.",
+      "legendaLegge": "Every role of the ghost organization with its cockpit and status. Approving, putting back in trial and withdrawing a cockpit belong to the platform mandate.",
+      "colonne": {
+        "ruolo": "Role",
+        "tipo": "Type",
+        "modello": "Cockpit model",
+        "ultimoPassaggio": "Last change",
+        "decisioni": "Decisions",
+        "stato": "Status"
+      },
+      "nessunModello": "No model yet",
+      "dallaCatena": "set by the platform",
+      "caption_one": "{{count}} role",
+      "caption_other": "{{count}} roles",
+      "vuoto": "No roles in this tenant's ghost organization",
+      "stati": {
+        "DA_PREPARARE": "To prepare",
+        "PROTOTIPO": "Prototype",
+        "IN_PROVA": "In trial",
+        "APPROVATO": "Approved",
+        "RITIRATO": "Withdrawn"
+      },
+      "decisioni": {
+        "APPROVA": "Approve",
+        "RIPROVA": "Put back in trial",
+        "RITIRA": "Withdraw"
+      },
+      "conferma": {
+        "titolo": {
+          "APPROVA": "Approve the cockpit?",
+          "RIPROVA": "Put the cockpit back in trial?",
+          "RITIRA": "Withdraw the cockpit?"
+        },
+        "testo": {
+          "APPROVA": "The cockpit of the role “{{ruolo}}” becomes approved for this tenant: from now on the role holder uses it. You can always put it back in trial.",
+          "RIPROVA": "The cockpit of the role “{{ruolo}}” goes back to trial: only the agent uses it until you approve it again.",
+          "RITIRA": "The cockpit of the role “{{ruolo}}” is withdrawn for this tenant and nobody uses it anymore. To have it back it will need to be prepared again."
+        },
+        "annulla": "Cancel",
+        "inCorso": "Saving…",
+        "errore": "The decision did not go through"
+      },
+      "unitaChiusa": "unit no longer open"
     }
   }
 }

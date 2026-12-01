@@ -2157,6 +2157,130 @@
       "postingNotVisible": "Annuncio non visibile"
     }
   },
+  "mandatoryTraining": {
+    "title": "Formazione obbligatoria",
+    "description": "I corsi e i percorsi obbligatori assegnati alle persone, con la scadenza e lo stato a oggi: prima ciò che scade prima.",
+    "error": "Non è stato possibile leggere la formazione obbligatoria.",
+    "view": "Voci",
+    "views": {
+      "open": "Da completare",
+      "all": "Tutte, anche completate ed esonerate"
+    },
+    "allStates": "Tutti",
+    "count_one": "{{n}} voce",
+    "count_other": "{{n}} voci",
+    "emptyTitle": "Nessuna voce",
+    "emptyDesc": "Con queste scelte non c'è formazione obbligatoria da mostrare.",
+    "noDeadline": "Senza scadenza",
+    "days_one": "{{n}} giorno",
+    "days_other": "{{n}} giorni",
+    "stats": {
+      "overdue": "Scadute",
+      "overdueDesc": "Scadenza passata e non completate",
+      "dueSoon": "In scadenza",
+      "dueSoonDesc": "Entro 30 giorni",
+      "completed": "Completate",
+      "completedDesc": "Su {{totale}} assegnazioni obbligatorie",
+      "people": "Persone",
+      "peopleDesc": "Con almeno una formazione obbligatoria"
+    },
+    "fields": {
+      "person": "Persona",
+      "unit": "Unità",
+      "training": "Formazione",
+      "kind": "Tipo",
+      "deadline": "Scadenza",
+      "daysLeft": "Giorni alla scadenza",
+      "status": "Stato"
+    },
+    "kinds": {
+      "MODULO": "Corso",
+      "PERCORSO": "Percorso"
+    },
+    "states": {
+      "COMPLETATA": "Completata",
+      "ESONERATA": "Esonerata",
+      "SCADUTA": "Scaduta",
+      "IN_SCADENZA": "In scadenza",
+      "IN_CORSO": "In corso",
+      "DA_INIZIARE": "Da iniziare"
+    }
+  },
+  "meritCycles": {
+    "title": "Cicli di revisione salariale",
+    "description": "Le proposte di aumento per ciclo, con il loro esito e gli importi. Una proposta nuova si registra dalla pagina delle retribuzioni.",
+    "error": "Non è stato possibile leggere i cicli di revisione salariale.",
+    "emptyTitle": "Nessuna proposta",
+    "emptyDesc": "Nel tuo perimetro non ci sono proposte di revisione salariale.",
+    "cycle": "Ciclo",
+    "hidden": "Nascosto per il tuo profilo",
+    "closed": "Chiuso",
+    "open_one": "{{n}} da decidere",
+    "open_other": "{{n}} da decidere",
+    "maskedRows_one": "{{n}} importo nascosto, escluso dalla somma",
+    "maskedRows_other": "{{n}} importi nascosti, esclusi dalla somma",
+    "tabs": {
+      "cycles": "Cicli",
+      "proposals": "Proposte"
+    },
+    "signals": {
+      "PROPOSED": "Da decidere",
+      "APPROVED": "Approvata",
+      "REJECTED": "Respinta"
+    },
+    "fields": {
+      "period": "Ciclo",
+      "people": "Persone",
+      "proposals": "Proposte",
+      "approved": "Approvate",
+      "rejected": "Respinte",
+      "approvedAmount": "Importo approvato",
+      "proposedAmount": "Importo proposto",
+      "person": "Persona",
+      "position": "Posizione",
+      "unit": "Unità",
+      "amount": "Importo",
+      "status": "Stato"
+    }
+  },
+  "shifts": {
+    "title": "Turni e orari",
+    "description": "I turni ricorrenti e l'orario di ogni persona, ricavati dalle presenze registrate con entrata e uscita arrotondate alla mezz'ora. La pianificazione dei turni non c'è ancora: qui si vede come si lavora davvero.",
+    "error": "Non è stato possibile leggere turni e orari.",
+    "window": "Periodo",
+    "windowOption_one": "Ultimo mese",
+    "windowOption_other": "Ultimi {{count}} mesi",
+    "period": "Dal {{da}} al {{a}}",
+    "emptyTitle": "Nessuna presenza",
+    "emptyDesc": "Nel periodo scelto non ci sono presenze registrate nel tuo perimetro.",
+    "hours_one": "{{n}} ora",
+    "hours_other": "{{n}} ore",
+    "remote_one": "di cui {{n}} da remoto",
+    "remote_other": "di cui {{n}} da remoto",
+    "regular": "Sempre lo stesso turno",
+    "variable_one": "{{n}} giorno con un altro turno",
+    "variable_other": "{{n}} giorni con un altro turno",
+    "tabs": {
+      "people": "Orari delle persone",
+      "patterns": "Turni ricorrenti"
+    },
+    "fields": {
+      "person": "Persona",
+      "unit": "Unità",
+      "usualShift": "Turno abituale",
+      "daysWorked": "Giorni lavorati",
+      "averageHours": "Ore medie al giorno",
+      "overtime": "Straordinari",
+      "night": "Ore notturne",
+      "holiday": "Ore festive",
+      "status": "Stato",
+      "start": "Entrata",
+      "end": "Uscita",
+      "people": "Persone",
+      "days": "Giorni",
+      "share": "Quota dei giorni"
+    }
+  },
   "workforcePlanning": {
     "title": "Pianificazione dell'organico",
     "description": "Per ogni unità: le posizioni coperte e vacanti oggi, le persone in forza e i movimenti del periodo, punto di partenza degli scenari sull'organico.",

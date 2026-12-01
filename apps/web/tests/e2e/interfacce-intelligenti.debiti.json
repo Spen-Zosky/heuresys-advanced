@@ -49,6 +49,9 @@
     "/recruiting/internal-candidates": [],
     "/recruiting/internal-mobility": [],
     "/analytics/workforce-planning": [],
-    "/agents/tokens": []
+    "/agents/tokens": [],
+    "/shifts": [],
+    "/compensation/merit-cycles": [],
+    "/learning/mandatory": []
   }
 }

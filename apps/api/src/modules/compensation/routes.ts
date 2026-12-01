@@ -33,6 +33,7 @@ import {
   PayrollHandoffRecordListResponseSchema,
   CompensationBandListQuerySchema,
   CompensationBandListResponseSchema,
+  MeritCyclesResponseSchema,
 } from "@heuresys/shared";
 import { compensationService } from "./service.js";
 import { requirePermission } from "../../middleware/rbac.js";
@@ -124,6 +125,14 @@ export const compensationRoutes: FastifyPluginAsyncZod = async (app) => {
       response: { 200: CompensationRecommendationListResponseSchema },
     },
   }, async (req) => compensationService.listRecommendations(actor(req), req.query));
+
+  // Cicli di revisione salariale (piano pagine mancanti, gruppo 4): le proposte per periodo, con l'asse
+  // organizzativo e la maschera della paga di /recommendations. Sola lettura.
+  app.get("/merit-cycles", {
+    config: { orgGate: "service", tenantGate: "service" },
+    preHandler: [requirePermission("compensation_intelligence:read")],
+    schema: { response: { 200: MeritCyclesResponseSchema } },
+  }, async (req) => compensationService.meritCycles(actor(req)));
 
   app.get("/bonus-pools", {
     config: { orgGate: "catalog", tenantGate: "service" },

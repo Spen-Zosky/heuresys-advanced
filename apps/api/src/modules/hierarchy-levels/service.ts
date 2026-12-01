@@ -15,7 +15,7 @@ export type { ActorContext };
 
 function esito(
   oggetto: "MODELLO" | "TENANT",
-  fonte: "MODELLO" | "ATTIVAZIONI" | "ASSENTE",
+  fonte: "MODELLO" | "ATTIVAZIONI" | "CORSA" | "ASSENTE",
   scala: Scala,
   unita: Unita[],
   nomi: Map<string, { nome: string | null; minimoAnnuo: number | null }> = new Map(),
@@ -48,16 +48,15 @@ export const hierarchyLevelsService = {
         scala.ordine.length > 0 ? await repo.dettagliDeiLivelli(pool, [query.modelVersionId]) : new Map());
     }
     if (!actor.tenantId) throw new ForbiddenError("Tenant context required", "TENANT_ID_REQUIRED");
-    const versioni = await repo.versioniAttiveDelTenant(pool, actor.tenantId);
-    const scala = await repo.scalaDaVersioni(pool, versioni);
-    return esito("TENANT", "ATTIVAZIONI", scala, await repo.unitaDelTenant(pool, actor.tenantId),
+    const { fonte, versioni, scala } = await repo.scalaDelTenant(pool, actor.tenantId);
+    return esito("TENANT", fonte, scala, await repo.unitaDelTenant(pool, actor.tenantId),
       scala.ordine.length > 0 ? await repo.dettagliDeiLivelli(pool, versioni) : new Map());
   },
 };
 
 /** Gli avvisi dell'organigramma del tenant adesso. Vuoto se il tenant non ha un contratto collettivo da cui ricavare l'ordine. */
 async function avvisiDelTenant(tenantId: string): Promise<{ avvisi: Avviso[]; scala: Scala; unita: Unita[] }> {
-  const scala = await repo.scalaDaVersioni(pool, await repo.versioniAttiveDelTenant(pool, tenantId));
+  const { scala } = await repo.scalaDelTenant(pool, tenantId);
   if (scala.ordine.length === 0) return { avvisi: [], scala, unita: [] };
   const unita = await repo.unitaDelTenant(pool, tenantId);
   return { avvisi: verifica(unita, scala).avvisi, scala, unita };

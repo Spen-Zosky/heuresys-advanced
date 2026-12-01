@@ -1816,6 +1816,7 @@
     "noTenantDesc": "The check runs on a client's org chart, and your access is not tied to any client.",
     "noScaleTitle": "No level scale",
     "noScaleDesc": "The client has no active collective agreement to derive the level order from, so there is nothing to compare.",
+    "scaleFromRun": "The scale comes from the latest model loaded for the client, because the active model does not carry the collective agreement.",
     "noWarningsTitle": "No warnings",
     "noWarningsDesc": "Every head has a level equal to or higher than the people in their unit.",
     "allAssessableTitle": "Everyone can be assessed",

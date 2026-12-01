@@ -114,7 +114,7 @@ describe.skipIf(!schemaPresente)("/v1/hierarchy-levels integration", () => {
     expect(r.statusCode).toBe(200);
     const b = r.json() as { oggetto: string; scala: { fonte: string }; unitaControllate: number };
     expect(b.oggetto).toBe("TENANT");
-    expect(["ATTIVAZIONI", "ASSENTE"]).toContain(b.scala.fonte);
+    expect(["ATTIVAZIONI", "CORSA", "ASSENTE"]).toContain(b.scala.fonte);
     expect(b.unitaControllate).toBeGreaterThan(0);
   });
 });

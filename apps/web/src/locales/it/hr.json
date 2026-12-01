@@ -1816,6 +1816,7 @@
     "noTenantDesc": "Il controllo si calcola sull'organigramma di un cliente, e il tuo accesso non è legato a nessun cliente.",
     "noScaleTitle": "Nessuna scala dei livelli",
     "noScaleDesc": "Il cliente non ha un contratto collettivo attivo da cui ricavare l'ordine dei livelli, quindi non c'è niente da confrontare.",
+    "scaleFromRun": "La scala viene dall'ultimo modello caricato per il cliente, perché il modello attivo non porta il contratto collettivo.",
     "noWarningsTitle": "Nessun avviso",
     "noWarningsDesc": "Ogni responsabile ha un livello pari o superiore a quello delle persone della sua unità.",
     "allAssessableTitle": "Tutte le persone sono valutabili",

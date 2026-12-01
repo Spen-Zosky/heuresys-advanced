@@ -64,6 +64,45 @@ export async function versioniAttiveDelTenant(q: DbConnector, tenantId: string):
 }
 
 /**
+ * La versione di modello dell'ultima corsa caricata per il tenant (registro `sys_blueprint_runs`, corse non superate) che porta i
+ * livelli di un contratto collettivo. Serve quando i modelli attivi non hanno il contratto: la scala è un fatto del contratto
+ * (minimi annui), non una scelta del tenant, e la corsa è il modello che il tenant sta consolidando. Vuoto se non ce n'è.
+ */
+export async function versioneDellUltimaCorsa(q: DbConnector, tenantId: string): Promise<string[]> {
+  const presente = await q.query<{ ok: boolean }>(
+    `SELECT to_regclass('sys.sys_blueprint_runs') IS NOT NULL AND to_regclass('sys.sys_blueprint_content_ccnl_levels') IS NOT NULL AS ok`,
+  );
+  if (!presente.rows[0]?.ok) return [];
+  const r = await q.query<{ id: string }>(
+    `SELECT r.blueprint_run_variant_version_id AS id
+       FROM sys.sys_blueprint_runs r
+      WHERE r.blueprint_run_tenant_id = $1
+        AND r.blueprint_run_status <> 'SUPERATA'
+        AND r.blueprint_run_variant_version_id IS NOT NULL
+        AND EXISTS (SELECT 1 FROM sys.sys_blueprint_content_ccnl_levels l
+                     WHERE l.blueprint_content_ccnl_level_version_id = r.blueprint_run_variant_version_id
+                       AND l.blueprint_content_ccnl_level_annual_minimum_eur IS NOT NULL)
+      ORDER BY r.blueprint_run_model_loaded_at DESC, r.blueprint_run_id
+      LIMIT 1`,
+    [tenantId],
+  );
+  return r.rows.map((x) => x.id);
+}
+
+/** La scala del tenant: dai modelli attivi; se non portano il contratto, dall'ultima corsa caricata (fonte dichiarata). */
+export async function scalaDelTenant(
+  q: DbConnector,
+  tenantId: string,
+): Promise<{ fonte: "ATTIVAZIONI" | "CORSA"; versioni: string[]; scala: Scala }> {
+  const attive = await versioniAttiveDelTenant(q, tenantId);
+  const scala = await scalaDaVersioni(q, attive);
+  if (scala.ordine.length > 0) return { fonte: "ATTIVAZIONI", versioni: attive, scala };
+  const corsa = await versioneDellUltimaCorsa(q, tenantId);
+  if (corsa.length === 0) return { fonte: "ATTIVAZIONI", versioni: attive, scala };
+  return { fonte: "CORSA", versioni: corsa, scala: await scalaDaVersioni(q, corsa) };
+}
+
+/**
  * Un modello come albero di unità. Il responsabile di un'unità è la posizione marcata `is_unit_head` (più d'una: la prima per codice);
  * le altre posizioni dell'unità sono le sue persone. Il livello è quello contrattuale della posizione, nel vocabolario del contratto.
  */

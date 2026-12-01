@@ -656,6 +656,8 @@ export const mfaRoutes: FastifyPluginAsyncZod<MfaRoutesOptions> = async (app, op
       jti: randomUUID(),
       fam: sessione.familyId,
       sua: Math.floor(adesso.getTime() / 1000),
+      // ADR-0066 D3: la conferma non cambia il profilo della sessione.
+      ...(req.user!.activeRole ? { ar: req.user!.activeRole } : {}),
     });
     setAccessCookie(reply, accessJwt, secureCookies);
     await authRepo.insertLoginEvent(pool, {

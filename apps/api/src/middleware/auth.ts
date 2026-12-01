@@ -51,6 +51,8 @@ export interface AuthUser {
   activeRole?: RoleCode;
   /** ADR-0066 D2: sessione di sola scelta del profilo (claim `psel`), roles []. */
   roleSelectionPending?: boolean;
+  /** Emissione del gettone di accesso (claim `iat`, secondi epoch). */
+  issuedAt?: number;
   /** A-1: presente solo se chi chiama è un agente per conto di `userId` (claim `agt`). */
   agente?: AgenteDelGettone;
 }
@@ -198,6 +200,7 @@ const plugin: FastifyPluginAsync = async (app) => {
         sua?: number;
         ar?: RoleCode;
         psel?: boolean;
+        iat?: number;
         agt?: { cod: string; cmp: string };
         scp?: string[];
         rl?: RoleCode[];
@@ -223,6 +226,7 @@ const plugin: FastifyPluginAsync = async (app) => {
         ...(stepUpAt !== undefined ? { stepUpAt } : {}),
         ...(typeof payload.ar === "string" ? { activeRole: payload.ar } : {}),
         ...(payload.psel === true ? { roleSelectionPending: true } : {}),
+        ...(typeof payload.iat === "number" ? { issuedAt: payload.iat } : {}),
         ...(agt
           ? {
               agente: {

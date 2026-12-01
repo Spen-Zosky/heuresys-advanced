@@ -319,6 +319,33 @@ export async function lastChosenRole(q: DbConnector, userId: string): Promise<Ro
   return (rows[0]?.to as RoleCode | null | undefined) ?? null;
 }
 
+/** ADR-0066: vero se la famiglia ha già righe di rinnovo (una sessione di scelta si usa una volta). */
+export async function familyExists(q: DbConnector, familyId: string): Promise<boolean> {
+  const { rowCount } = await q.query(
+    `SELECT 1 FROM sys.sys_auth_refresh_tokens WHERE auth_refresh_token_family_id = $1 LIMIT 1`,
+    [familyId],
+  );
+  return (rowCount ?? 0) > 0;
+}
+
+/**
+ * ADR-0066: vero se dopo `since` le sessioni della persona sono state chiuse d'autorità (revoca
+ * dell'amministratore, reset o cambio della password, blocco). Una sessione di sola scelta nata
+ * prima non deve poter diventare una sessione piena.
+ */
+export async function sessionsInvalidatedSince(q: DbConnector, userId: string, since: Date): Promise<boolean> {
+  const { rowCount } = await q.query(
+    `SELECT 1 FROM sys.sys_auth_login_events
+      WHERE auth_login_event_user_id = $1
+        AND auth_login_event_type IN ('REVOKED_BY_ADMIN', 'PASSWORD_RESET_COMPLETED',
+                                      'PASSWORD_CHANGED_BY_USER', 'ACCOUNT_LOCKED')
+        AND created_at >= $2
+      LIMIT 1`,
+    [userId, since],
+  );
+  return (rowCount ?? 0) > 0;
+}
+
 /**
  * Atomically marks a refresh token used. Returns true on success, false if
  * the token was already used or revoked (race-condition safe via RETURNING).

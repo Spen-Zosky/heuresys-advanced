@@ -182,6 +182,9 @@ export const authRoutes: FastifyPluginAsyncZod<AuthRoutesOptions> = async (app, 
         userId: req.user.userId,
         roleCode: req.body.roleCode,
         currentFamilyId: pending ? null : (req.user.familyId ?? null),
+        selection: pending
+          ? { familyId: req.user.familyId ?? null, issuedAt: req.user.issuedAt ?? null }
+          : null,
         fromRole: req.user.activeRole ?? null,
         stepUpAt: req.user.stepUpAt ?? null,
         ip: req.ip ?? null,

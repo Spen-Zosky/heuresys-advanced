@@ -22,7 +22,7 @@
  */
 import { pool } from "../../src/db/client.js";
 import { isRealPerson } from "../../scripts/derive-access.mjs";
-import { ricordaProfilo } from "./profili-di-prova.js";
+import { presePerAltriRuoli, ricordaProfilo, ricordaProfiloSeLibero } from "./profili-di-prova.js";
 
 export interface Actor {
   userId: string;
@@ -97,8 +97,9 @@ export async function userWithRole(
           AND ur.user_auth_role_revoked_at IS NULL
           AND ($2::uuid IS NULL OR u.user_tenant_id = $2::uuid)
           AND ${IMPERSONABLE}
-        ORDER BY u.user_email`,
-      [roleCode, tenantId ?? null],
+        -- ADR-0066: prima chi la prova non ha già preso per un altro ruolo (una sessione, un profilo).
+        ORDER BY (lower(u.user_email) = ANY($3::text[])), u.user_email`,
+      [roleCode, tenantId ?? null, presePerAltriRuoli(roleCode)],
     );
     return requireRow(
       rows,
@@ -110,6 +111,27 @@ export async function userWithRole(
   ricordaProfilo(actor.email, roleCode);
   return actor;
 }
+
+/**
+ * ADR-0066: chi una prova prende per la sua posizione nell'organigramma entra, se ha più profili,
+ * con il primo dei ruoli gerarchici indicati che possiede (non con il profilo predefinito, che
+ * per alcune persone è un ruolo funzionale). Se non ne possiede nessuno, resta il predefinito.
+ */
+async function profiloGerarchico(actor: Actor, ruoli: readonly string[]): Promise<Actor> {
+  const { rows } = await pool.query<{ code: string }>(
+    `SELECT r.auth_role_code AS code
+       FROM sys.sys_user_auth_roles ur
+       JOIN sys.sys_auth_roles r ON r.auth_role_id = ur.user_auth_role_role_id
+      WHERE ur.user_auth_role_user_id = $1 AND ur.user_auth_role_revoked_at IS NULL`,
+    [actor.userId],
+  );
+  const posseduti = new Set(rows.map((r) => r.code));
+  const scelto = ruoli.find((r) => posseduti.has(r));
+  if (scelto) ricordaProfiloSeLibero(actor.email, scelto);
+  return actor;
+}
+
+const RUOLI_DI_GUIDA = ["MANAGER", "CEO", "TEAM_LEADER"] as const;
 
 export const platformAdmin = (opts: { tenantId?: string } = {}): Promise<Actor> =>
   userWithRole("PLATFORM_ADMIN", opts);
@@ -141,7 +163,7 @@ export async function managerAndReport(): Promise<{ manager: Actor; report: Acto
     );
   }
   return {
-    manager: toActor(pair),
+    manager: await profiloGerarchico(toActor(pair), RUOLI_DI_GUIDA),
     report: { userId: pair.r_user_id, email: pair.r_user_email, tenantId: pair.r_tenant },
   };
 }
@@ -267,8 +289,11 @@ export async function functionalPeers(): Promise<{ a: Actor; b: Actor }> {
     );
   }
   return {
-    a: toActor(pair),
-    b: { userId: pair.b_id, email: pair.b_email, tenantId: pair.b_tenant },
+    a: await profiloGerarchico(toActor(pair), ["TEAM_LEADER", "TEAM_MEMBER", "MANAGER"]),
+    b: await profiloGerarchico(
+      { userId: pair.b_id, email: pair.b_email, tenantId: pair.b_tenant },
+      ["TEAM_LEADER", "TEAM_MEMBER", "MANAGER"],
+    ),
   };
 }
 
@@ -336,8 +361,8 @@ export async function hierarchyChain(): Promise<{ top: Actor; middle: Actor; bot
     );
   }
   return {
-    top: { userId: chain.t_id, email: chain.t_email, tenantId: chain.t_tenant },
-    middle: { userId: chain.m_id, email: chain.m_email, tenantId: chain.m_tenant },
+    top: await profiloGerarchico({ userId: chain.t_id, email: chain.t_email, tenantId: chain.t_tenant }, RUOLI_DI_GUIDA),
+    middle: await profiloGerarchico({ userId: chain.m_id, email: chain.m_email, tenantId: chain.m_tenant }, RUOLI_DI_GUIDA),
     bottom: { userId: chain.b_id, email: chain.b_email, tenantId: chain.b_tenant },
   };
 }

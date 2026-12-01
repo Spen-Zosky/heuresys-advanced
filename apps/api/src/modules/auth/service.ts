@@ -220,7 +220,10 @@ export interface AuthService {
   selectActiveRole(input: {
     userId: string;
     roleCode: RoleCode;
+    /** Sessione piena da cui si cambia profilo: la sua famiglia deve essere ancora viva. */
     currentFamilyId: string | null;
+    /** Sessione di sola scelta: si usa una volta, e non sopravvive a una revoca d'autorità. */
+    selection: { familyId: string | null; issuedAt: number | null } | null;
     fromRole: RoleCode | null;
     stepUpAt: number | null;
     ip: string | null;
@@ -702,7 +705,10 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
       // chi ha più profili), la sessione si chiude e si riparte dal login e dalla scelta: mai un
       // profilo scelto da sé, mai l'unione dei ruoli.
       const { profilo, daScegliere } = profiloEffettivo(grants, row.activeRoleCode);
-      if (daScegliere) {
+      // Anche quando resta un solo altro profilo: la sessione era di quel profilo, e non passa
+      // da sé a un altro (D3).
+      const perso = row.activeRoleCode !== null && profilo !== row.activeRoleCode;
+      if (daScegliere || perso) {
         await repo.revokeRefreshFamily(pool, row.familyId, "ROLE_UNAVAILABLE");
         throw new UnauthorizedError(
           "The session profile is no longer available: choose a profile again",
@@ -743,9 +749,31 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
       if (!profiliDi(grants).includes(input.roleCode)) {
         throw new ForbiddenError("This profile is not among your roles", "ROLE_NOT_GRANTED");
       }
-      // D4: il cambio chiude la sessione di prima, e con lei i gettoni d'agente nati da lei.
+      // Un gettone di accesso non deve mai diventare una sessione di 30 giorni se la sessione da
+      // cui viene non c'è più (revoca dell'amministratore, uscita, reset della password).
+      let familyId: string | null = null;
       if (input.currentFamilyId) {
-        await repo.revokeRefreshFamily(pool, input.currentFamilyId, "ROLE_SWITCH");
+        // D4: il cambio chiude la sessione di prima, e con lei i gettoni d'agente nati da lei.
+        // La revoca è legata alla persona e deve trovare la famiglia viva: 0 righe = già chiusa.
+        const chiuse = await repo.revokeRefreshFamilyForUser(
+          pool, input.currentFamilyId, input.userId, "ROLE_SWITCH",
+        );
+        if (chiuse === 0) throw new UnauthorizedError("Session no longer active", "SESSION_REVOKED");
+      } else {
+        // D2: la sessione di sola scelta si usa una volta (la famiglia nuova prende il suo `fam`,
+        // e un secondo uso la trova già esistente) e cade se dopo la sua emissione le sessioni
+        // della persona sono state chiuse d'autorità.
+        const sel = input.selection;
+        if (!sel?.familyId || sel.issuedAt === null) {
+          throw new UnauthorizedError("Profile selection session required", "ROLE_SELECTION_REQUIRED");
+        }
+        if (await repo.familyExists(pool, sel.familyId)) {
+          throw new UnauthorizedError("Profile selection already used", "SESSION_REVOKED");
+        }
+        if (await repo.sessionsInvalidatedSince(pool, input.userId, new Date(sel.issuedAt * 1000))) {
+          throw new UnauthorizedError("Session no longer active", "SESSION_REVOKED");
+        }
+        familyId = sel.familyId;
       }
       const bundle = await issueLoginBundle({
         userId: me.userId,
@@ -753,7 +781,7 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
         userTenantId: me.userTenantId,
         grants,
         activeRole: input.roleCode,
-        familyId: null,
+        familyId,
         previousRefreshId: null,
         ip: input.ip,
         userAgent: input.userAgent,

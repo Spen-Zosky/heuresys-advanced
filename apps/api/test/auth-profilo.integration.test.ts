@@ -9,6 +9,7 @@
  *   - scelto un profilo, /me e i permessi sono quelli del solo profilo;
  *   - il rinnovo porta avanti il profilo;
  *   - il cambio di profilo chiude la sessione di prima e scrive il registro;
+ *   - la sessione di scelta si usa una volta, e da una sessione chiusa non si cambia profilo;
  *   - chi ha un solo profilo entra come prima.
  */
 
@@ -186,6 +187,31 @@ describe("ADR-0066 — un profilo alla volta", () => {
       [multi.email],
     );
     expect(rows[0]).toEqual({ from: primo, to: secondo });
+  });
+
+  it("la sessione di sola scelta si usa una volta", async () => {
+    const r = await entra(multi.email);
+    const primo = await scegli(r, multi.profili[0]!);
+    expect(primo.statusCode).toBe(200);
+    const secondo = await scegli(r, multi.profili[1]!);
+    expect(secondo.statusCode).toBe(401);
+    expect((secondo.json() as { error: { code: string } }).error.code).toBe("SESSION_REVOKED");
+  });
+
+  it("da una sessione già chiusa non si cambia profilo", async () => {
+    const s1 = await scegli(await entra(multi.email), multi.profili[0]!);
+    const jar1 = biscotti(s1);
+    const esci = await t.app.inject({
+      method: "POST",
+      url: "/v1/auth/logout",
+      cookies: jar1,
+      headers: { "x-csrf-token": jar1[COOKIES.CSRF] ?? "" },
+    });
+    expect(esci.statusCode).toBeLessThan(300);
+    // Il gettone di accesso è ancora nel biscotto: non deve diventare una sessione nuova.
+    const s2 = await scegli(s1, multi.profili[1]!, jar1);
+    expect(s2.statusCode).toBe(401);
+    expect((s2.json() as { error: { code: string } }).error.code).toBe("SESSION_REVOKED");
   });
 
   it("chi ha un solo profilo entra come prima, senza scelta", async () => {

@@ -29,9 +29,34 @@ export const PROFILO_PREDEFINITO: Readonly<Record<string, string>> = {
 
 const intenzione = new Map<string, string>();
 
-/** `userWithRole` registra il ruolo per cui ha scelto la persona. */
+/**
+ * `userWithRole` registra il ruolo per cui ha scelto la persona. L'intenzione è per persona: se
+ * la stessa persona servisse a una prova per due ruoli diversi, il secondo login entrerebbe con il
+ * profilo sbagliato e risponderebbe con 403 difficili da leggere. Per questo `userWithRole` evita
+ * le persone già prese per un altro ruolo, e qui un conflitto rimasto si dichiara nel log.
+ */
 export function ricordaProfilo(email: string, ruolo: string): void {
-  intenzione.set(email.toLowerCase(), ruolo);
+  const k = email.toLowerCase();
+  const prima = intenzione.get(k);
+  if (prima && prima !== ruolo) {
+    // Non si ferma la prova: può darsi che usi solo uno dei due attori. Lo si dice, perché un 403
+    // che ne segue nasce da qui.
+    console.warn(
+      `ADR-0066: ${email} serve alla prova sia come ${prima} sia come ${ruolo}, ma una sessione ` +
+        `porta un profilo solo: entrerà come ${ruolo}. Se serve l'altro, passa il profilo a loginRaw.`,
+    );
+  }
+  intenzione.set(k, ruolo);
+}
+
+/** Le persone già prese per un ruolo diverso da `ruolo`: `userWithRole` le evita. */
+export function presePerAltriRuoli(ruolo: string): string[] {
+  return [...intenzione.entries()].filter(([, r]) => r !== ruolo).map(([e]) => e);
+}
+
+/** Registra un profilo solo se la prova non ne ha già intenzione per la persona. */
+export function ricordaProfiloSeLibero(email: string, ruolo: string): void {
+  if (!intenzione.has(email.toLowerCase())) intenzione.set(email.toLowerCase(), ruolo);
 }
 
 /** Il profilo con cui la prova vuole la persona, se lo si sa. */

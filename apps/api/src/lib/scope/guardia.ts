@@ -46,6 +46,8 @@ export const ROTTE_SENZA_PERMESSO: Readonly<Record<string, string>> = {
     "catalogo di tassonomia comune (ADR-0039, catalogGate): lettura aperta a ogni utente autenticato, nessun dato di persona",
   "GET /v1/job-families/:id":
     "catalogo di tassonomia comune (ADR-0039, catalogGate): lettura aperta a ogni utente autenticato, nessun dato di persona",
+  "GET /v1/ui-structure":
+    "struttura pubblicata della barra laterale (stessa per tutti): richiede l'autenticazione, descrive solo voci di menu e nessun dato di persona; le note di lavoro non escono",
   "GET /v1/me/interfaces":
     "dati della propria sessione: richiede l'autenticazione e risponde solo sull'utente che chiama",
   "GET /v1/me/permissions":

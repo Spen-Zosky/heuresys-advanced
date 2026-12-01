@@ -322,6 +322,11 @@
       "heuresys-source": "./src/schemas/cockpit.ts",
       "default": "./dist/schemas/cockpit.js"
     },
+    "./schemas/ui-structure": {
+      "types": "./dist/schemas/ui-structure.d.ts",
+      "heuresys-source": "./src/schemas/ui-structure.ts",
+      "default": "./dist/schemas/ui-structure.js"
+    },
     "./schemas/ghost-units": {
       "types": "./dist/schemas/ghost-units.d.ts",
       "heuresys-source": "./src/schemas/ghost-units.ts",

@@ -2085,6 +2085,32 @@
     "ragione": "iniziative di formazione: impegnano spesa e persone"
    }
   },
+  "ui-structure": {
+   "post_draft_discard": {
+    "fuori": "piattaforma",
+    "metodo": "POST",
+    "percorso": "/draft/discard",
+    "ragione": "la struttura della barra laterale, uguale per tutti, la decide il solo ruolo PLATFORM_ADMIN dalla pagina (bozza, Pubblica, Ripristina): non è un atto dell'agente (Enzo 2026-11-29/30)"
+   },
+   "post_draft_publish": {
+    "fuori": "piattaforma",
+    "metodo": "POST",
+    "percorso": "/draft/publish",
+    "ragione": "la struttura della barra laterale, uguale per tutti, la decide il solo ruolo PLATFORM_ADMIN dalla pagina (bozza, Pubblica, Ripristina): non è un atto dell'agente (Enzo 2026-11-29/30)"
+   },
+   "post_restore_standard": {
+    "fuori": "piattaforma",
+    "metodo": "POST",
+    "percorso": "/restore-standard",
+    "ragione": "la struttura della barra laterale, uguale per tutti, la decide il solo ruolo PLATFORM_ADMIN dalla pagina (bozza, Pubblica, Ripristina): non è un atto dell'agente (Enzo 2026-11-29/30)"
+   },
+   "put_draft": {
+    "fuori": "piattaforma",
+    "metodo": "PUT",
+    "percorso": "/draft",
+    "ragione": "la struttura della barra laterale, uguale per tutti, la decide il solo ruolo PLATFORM_ADMIN dalla pagina (bozza, Pubblica, Ripristina): non è un atto dell'agente (Enzo 2026-11-29/30)"
+   }
+  },
   "user-career-plans": {
    "delete_by_id": {
     "fuori": "cancellazione-fisica",

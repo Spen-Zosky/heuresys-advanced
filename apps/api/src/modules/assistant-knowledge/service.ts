@@ -10,7 +10,7 @@
  * matching semantico. Se Voyage non risponde, o la chiave manca, la ricerca resta per parole e lo
  * dichiara (`semantic: false`): una ricerca che fallisce in silenzio sembrerebbe «niente trovato».
  */
-import type { KnowledgeHit, KnowledgeSearchQuery, KnowledgeSearchResult, KnowledgeSource } from "@heuresys/shared";
+import type { KnowledgeConceptsQuery, KnowledgeConceptsResult, KnowledgeHit, KnowledgeSearchQuery, KnowledgeSearchResult, KnowledgeSource } from "@heuresys/shared";
 import { pool } from "../../db/client.js";
 import type { ActorContext } from "../../lib/actor.js";
 import { NotFoundError } from "../../errors/index.js";
@@ -62,6 +62,20 @@ export const assistantKnowledgeService = {
       matchedBy: r.per_parole && r.per_significato ? "ENTRAMBI" : r.per_significato ? "SIGNIFICATO" : "PAROLE",
     }));
     return { query: q.q, semantic: vettore !== null, hits };
+  },
+
+  /** R3: i concetti per parole e per significato, per ogni persona che usa l'assistente (solo id). */
+  async concetti(q: KnowledgeConceptsQuery, deps: AssistantKnowledgeDeps = defaultDeps): Promise<KnowledgeConceptsResult> {
+    const vettore = await vettoreDellaDomanda(q.q, deps);
+    const righe = await repo.cercaConcetti(pool, q.q, vettore, q.limit ?? 10);
+    return {
+      query: q.q,
+      semantic: vettore !== null,
+      concepts: righe.map((r) => ({
+        conceptId: r.concept_id,
+        matchedBy: r.per_parole && r.per_significato ? "ENTRAMBI" : r.per_significato ? "SIGNIFICATO" : "PAROLE",
+      })),
+    };
   },
 
   async fonte(a: ActorContext, id: string): Promise<KnowledgeSource> {

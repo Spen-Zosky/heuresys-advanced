@@ -23,7 +23,7 @@
  */
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import type { NavGroup } from "@heuresys/ui";
-import { ChevronsDownUp, ChevronsUpDown } from "lucide-react";
+import { ChevronsDownUp, ChevronsUpDown, Pencil } from "lucide-react";
 import { applicaOrdine, spostaPrima } from "@/lib/menu-testi";
 import { CHIAVE_GRUPPI, eAperto, impostaTutti, iscrivi, istantanea, leggiMemoria, scrivi } from "@/lib/menu-aperture";
 
@@ -63,6 +63,8 @@ export interface BarraLateraleProps {
   /** Suggerimento di quello che fa la maniglia (tooltip). */
   suggerimentoManiglia: string;
   footerSlot?: ReactNode;
+  /** Il pennino «Modifica» (solo mandato di piattaforma): il contenuto dell'editor e i testi dei comandi. */
+  modifica?: { contenuto: ReactNode; aprire: string; chiudere: string };
 }
 
 interface Trascinamento {
@@ -90,6 +92,7 @@ export function BarraLaterale(p: BarraLateraleProps) {
   const chiudiOApriTutti = () => scrivi(CHIAVE_GRUPPI, (m) => impostaTutti(m, ordine, tuttiChiusi));
   const etichettaTutti = tuttiChiusi ? p.etichettaApriTutti : p.etichettaChiudiTutti;
 
+  const [inModifica, setInModifica] = useState(false);
   const [drag, setDrag] = useState<Trascinamento | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
 
@@ -167,6 +170,19 @@ export function BarraLaterale(p: BarraLateraleProps) {
         <div className="flex h-11 shrink-0 items-center justify-between border-b border-border px-3">
           <span className="sidebar-section-label text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{p.title}</span>
           <div className="flex items-center gap-0.5">
+          {p.modifica ? (
+            <button
+              type="button"
+              data-testid="menu-modifica"
+              aria-pressed={inModifica}
+              aria-label={inModifica ? p.modifica.chiudere : p.modifica.aprire}
+              title={inModifica ? p.modifica.chiudere : p.modifica.aprire}
+              onClick={() => setInModifica((x) => !x)}
+              className={`sidebar-tutti inline-flex h-8 w-8 items-center justify-center rounded-control transition hover:bg-accent hover:text-foreground ${inModifica ? "bg-accent text-foreground" : "text-muted-foreground"}`}
+            >
+              <Pencil className="h-4 w-4" aria-hidden />
+            </button>
+          ) : null}
           <button
             type="button"
             data-testid="menu-chiudi-apri-tutti"
@@ -199,7 +215,8 @@ export function BarraLaterale(p: BarraLateraleProps) {
           </div>
         </div>
         <nav ref={navRef} className="min-h-0 flex-1 overflow-y-auto px-2 py-3" data-trascinamento={drag ? "" : undefined}>
-          {ordine.map((id) => {
+          {inModifica && p.modifica ? p.modifica.contenuto : null}
+          {!(inModifica && p.modifica) && ordine.map((id) => {
             const g = perId.get(id);
             if (!g) return null;
             const titolo = typeof g.label === "string" ? g.label : id;

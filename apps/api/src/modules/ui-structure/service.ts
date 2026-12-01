@@ -13,6 +13,7 @@ import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from ".
 import type {
   UiStructureDiscardResponse,
   UiStructureDraftResponse,
+  UiStructureInterfacesResponse,
   UiStructurePublishedResponse,
   UiStructurePutDraftBody,
   UiStructureRestoreResponse,
@@ -43,6 +44,12 @@ export const uiStructureService = {
       repo.summaryByStatus(pool, "PUBLISHED"),
     ]);
     return { draft, published };
+  },
+
+  async interfaces(actor: ActorContext): Promise<UiStructureInterfacesResponse> {
+    soloPiattaforma(actor);
+    const items = await repo.activeInterfaces(pool);
+    return { items, total: items.length };
   },
 
   async versions(actor: ActorContext): Promise<UiStructureVersionsResponse> {

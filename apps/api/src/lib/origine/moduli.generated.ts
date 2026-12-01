@@ -31,6 +31,15 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_advisor_suggestions"
     ]
   },
+  "agent-access": {
+    "prefissi": [
+      "/v1/agent-access"
+    ],
+    "tabelle": [
+      "sys_tenancies",
+      "sys_users"
+    ]
+  },
   "agent-capabilities": {
     "prefissi": [
       "/v1/agent-capabilities"
@@ -636,6 +645,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_blueprint_content_ccnl_levels",
       "sys_blueprint_content_positions",
       "sys_blueprint_content_units",
+      "sys_blueprint_runs",
       "sys_blueprint_variant_versions",
       "sys_organization_units",
       "sys_positions",
@@ -807,6 +817,17 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
     "tabelle": [
       "sys_learning_path_steps",
       "sys_learning_paths"
+    ]
+  },
+  "lifecycle": {
+    "prefissi": [
+      "/v1/lifecycle"
+    ],
+    "tabelle": [
+      "sys_organization_units",
+      "sys_positions",
+      "sys_user_position_assignments",
+      "sys_users"
     ]
   },
   "mandate-acts": {

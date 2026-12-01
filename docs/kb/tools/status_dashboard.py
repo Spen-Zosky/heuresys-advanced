@@ -368,11 +368,11 @@ def sec_db(no_db):
     s.add(DOT, f"utenti {users} · posizioni {positions} · OU {ou} · team {teams} · tenant ACTIVE {tenants}")
     s.add(DOT, f"RBAC {roles} ruoli · {perms} permessi · {maps} mapping · skill {skills}")
     # ADR-0065 R3b: quante domande all'assistente hanno trovato risposta nella settimana scorsa e in questa
-    # (dati, biblioteca, web) e quante no. Prima della migrazione 000551 la tabella non c'è.
+    # (dati, biblioteca, web) e quante no. Prima della migrazione 000552 la tabella non c'è.
     cop = q("SELECT count(*), count(*) FILTER (WHERE question_route_route = 'NON_COPERTA') "
             "FROM sys.sys_assistant_question_routes WHERE question_route_week >= date_trunc('week', now())::date - 7")
     if cop is None:
-        s.add(UNK, "assistente  copertura delle domande non valutabile (000551 non applicata?)")
+        s.add(UNK, "assistente  copertura delle domande non valutabile (000552 non applicata?)")
     else:
         try:
             tot, scoperte = (int(v) for v in cop.replace("\n", "|").split("|")[:2])

@@ -1,5 +1,5 @@
 -- ============================================================================================
--- 000551 — Le domande che l'assistente non copre: il registro delle strade e le proposte
+-- 000552 — Le domande che l'assistente non copre: il registro delle strade e le proposte
 --          settimanali (ADR-0065 D11 livello 4; piano docs/piani/PIANO_rag-assistente_20261130.md,
 --          voce R3b).
 --
@@ -82,7 +82,7 @@ CREATE INDEX IF NOT EXISTS sys_assistant_question_routes_tenant_idx
   ON sys.sys_assistant_question_routes (question_route_tenant_id, question_route_week);
 
 COMMENT ON TABLE sys.sys_assistant_question_routes IS
-  'ADR-0065 D11 (mig 000551): la strada di ogni giro dell''assistente, senza la persona; la domanda resa generica solo per le non coperte.';
+  'ADR-0065 D11 (mig 000552): la strada di ogni giro dell''assistente, senza la persona; la domanda resa generica solo per le non coperte.';
 
 -- ── ② le proposte della settimana ─────────────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS sys.sys_assistant_knowledge_proposals (
@@ -125,7 +125,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS sys_assistant_knowledge_proposals_dedupe_uq
   ON sys.sys_assistant_knowledge_proposals (knowledge_proposal_week, knowledge_proposal_dedupe_key);
 
 COMMENT ON TABLE sys.sys_assistant_knowledge_proposals IS
-  'ADR-0065 D11 (mig 000551): proposte settimanali per la mappa dei concetti e la biblioteca, decise dal mandato di piattaforma.';
+  'ADR-0065 D11 (mig 000552): proposte settimanali per la mappa dei concetti e la biblioteca, decise dal mandato di piattaforma.';
 COMMENT ON COLUMN sys.sys_assistant_knowledge_proposals.knowledge_proposal_concept_id IS
   'Identificativo di un concetto della mappa dell''assistente (docs/kb/atlas/agent-operations.json), non una riga del database: senza FK di proposito.';
 
@@ -137,7 +137,7 @@ DECLARE n_tab int; n_ck int; n_class int; n_reg int;
 BEGIN
   SELECT count(*) INTO n_tab FROM information_schema.tables
    WHERE table_schema = 'sys' AND table_name IN ('sys_assistant_question_routes', 'sys_assistant_knowledge_proposals');
-  IF n_tab <> 2 THEN RAISE EXCEPTION '000551: tabelle presenti % su 2', n_tab; END IF;
+  IF n_tab <> 2 THEN RAISE EXCEPTION '000552: tabelle presenti % su 2', n_tab; END IF;
 
   SELECT count(*) INTO n_ck FROM pg_constraint
    WHERE conrelid IN ('sys.sys_assistant_question_routes'::regclass, 'sys.sys_assistant_knowledge_proposals'::regclass)
@@ -145,20 +145,20 @@ BEGIN
                      'sys_assistant_question_routes_page_ck', 'sys_assistant_question_routes_question_ck',
                      'sys_assistant_knowledge_proposals_kind_ck', 'sys_assistant_knowledge_proposals_status_ck',
                      'sys_assistant_knowledge_proposals_text_ck', 'sys_assistant_knowledge_proposals_counts_ck');
-  IF n_ck <> 8 THEN RAISE EXCEPTION '000551: vincoli presenti % su 8', n_ck; END IF;
+  IF n_ck <> 8 THEN RAISE EXCEPTION '000552: vincoli presenti % su 8', n_ck; END IF;
 
   -- nessuna colonna verso la persona: il registro non deve poter dire chi ha chiesto
   IF EXISTS (SELECT 1 FROM information_schema.columns
               WHERE table_schema = 'sys'
                 AND table_name IN ('sys_assistant_question_routes', 'sys_assistant_knowledge_proposals')
                 AND (column_name LIKE '%user%' OR column_name LIKE '%conversation%' OR column_name LIKE '%subject%')) THEN
-    RAISE EXCEPTION '000551: una colonna lega il registro a una persona';
+    RAISE EXCEPTION '000552: una colonna lega il registro a una persona';
   END IF;
   -- e nessun istante più fine della settimana nel registro delle strade
   IF EXISTS (SELECT 1 FROM information_schema.columns
               WHERE table_schema = 'sys' AND table_name = 'sys_assistant_question_routes'
                 AND data_type LIKE 'timestamp%') THEN
-    RAISE EXCEPTION '000551: il registro delle strade tiene un istante più fine della settimana';
+    RAISE EXCEPTION '000552: il registro delle strade tiene un istante più fine della settimana';
   END IF;
 
   SELECT count(*) INTO n_class FROM sys.sys_classificazione_direzione_dato
@@ -166,8 +166,8 @@ BEGIN
   SELECT count(*) INTO n_reg FROM sys.sys_reconciliation_registry
    WHERE reconciliation_registry_table_name IN ('sys_assistant_question_routes', 'sys_assistant_knowledge_proposals');
   IF n_class <> 2 OR n_reg <> 2 THEN
-    RAISE EXCEPTION '000551: tabelle classificate in 000429: % su 2; registrate in 000062: % su 2', n_class, n_reg;
+    RAISE EXCEPTION '000552: tabelle classificate in 000429: % su 2; registrate in 000062: % su 2', n_class, n_reg;
   END IF;
 
-  RAISE NOTICE '000551 ok: 2 tabelle, 8 vincoli, nessun legame con la persona';
+  RAISE NOTICE '000552 ok: 2 tabelle, 8 vincoli, nessun legame con la persona';
 END $$;

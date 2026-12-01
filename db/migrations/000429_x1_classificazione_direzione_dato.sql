@@ -409,8 +409,8 @@ VALUES
   ('sys_assistant_knowledge_refresh_queue', 'infrastruttura', 'EMENDATO per la mig 000546 (ADR-0065): registro dei pezzi da rifare della biblioteca dell''assistente, scritto al cambio del dato e svuotato dal giro'),
   ('sys_content_document_audiences', 'nativo', 'EMENDATO per la mig 000546 (ADR-0065): pubblico dichiarato di un documento aziendale, scritto solo dall''API'),
   ('sys_assistant_tenant_settings', 'nativo', 'EMENDATO per la mig 000546 (ADR-0065): scelte del tenant sull''assistente, scritte solo dall''API'),
-  ('sys_assistant_question_routes', 'infrastruttura', 'EMENDATO per la mig 000551 (ADR-0065 D11): strade delle risposte dell''assistente, telemetria senza la persona, scritta solo dall''API'),
-  ('sys_assistant_knowledge_proposals', 'infrastruttura', 'EMENDATO per la mig 000551 (ADR-0065 D11): proposte settimanali per la mappa dei concetti, della piattaforma, scritte dal giro settimanale');
+  ('sys_assistant_question_routes', 'infrastruttura', 'EMENDATO per la mig 000552 (ADR-0065 D11): strade delle risposte dell''assistente, telemetria senza la persona, scritta solo dall''API'),
+  ('sys_assistant_knowledge_proposals', 'infrastruttura', 'EMENDATO per la mig 000552 (ADR-0065 D11): proposte settimanali per la mappa dei concetti, della piattaforma, scritte dal giro settimanale');
 
 INSERT INTO sys.sys_classificazione_direzione_dato (tabella, stato, motivo)
 SELECT tabella, stato, motivo FROM _classificazione_000429
@@ -470,7 +470,7 @@ BEGIN
   -- 79 ibrido e 129 importato da 000533: sys_critical_positions passa da importato a ibrido.
   -- 48 infrastruttura da 000542: le due tabelle della struttura della barra laterale.
   -- 100 nativo e 49 infrastruttura con la 000548 (tre tabelle del cockpit, native) e la 000546.
-  -- 51 infrastruttura da 000551: le strade delle risposte e le proposte settimanali dell'assistente.
+  -- 51 infrastruttura da 000552: le strade delle risposte e le proposte settimanali dell'assistente.
   IF n_ibrido <> 79 OR n_nativo <> 100 OR n_importato <> 129 OR n_infra <> 51 THEN
     RAISE EXCEPTION '000429: conteggio inatteso — ibrido=% nativo=% importato=% infrastruttura=% (attesi 79/100/129/51)',
       n_ibrido, n_nativo, n_importato, n_infra;

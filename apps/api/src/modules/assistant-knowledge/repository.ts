@@ -290,7 +290,7 @@ export async function scriviVettore(db: Db, id: string, vettore: number[], model
   );
 }
 
-// ── R3b: le strade delle risposte e le proposte della settimana (mig 000551, ADR-0065 D11) ──
+// ── R3b: le strade delle risposte e le proposte della settimana (mig 000552, ADR-0065 D11) ──
 
 /** Nomi e cognomi delle persone del tenant, per togliere dal registro ogni nome (anche in minuscolo). */
 export async function nomiDelTenant(db: Db, tenantId: string): Promise<(string | null)[]> {

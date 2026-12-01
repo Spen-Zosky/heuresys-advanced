@@ -45,7 +45,7 @@ export function rendiGenerica(domanda: string, nomi: ReadonlySet<string>): strin
   if (tenute.length < 2) return null;
   const testo = tenute.join(" ");
   const tagliata = testo.length > MAX_DOMANDA ? testo.slice(0, MAX_DOMANDA).replace(/\s+\S*$/u, "") : testo;
-  // dopo il taglio deve restare una domanda di almeno due parole, come vuole il CHECK di 000551
+  // dopo il taglio deve restare una domanda di almeno due parole, come vuole il CHECK di 000552
   return tagliata.split(" ").length >= 2 ? tagliata : null;
 }
 

@@ -219,8 +219,9 @@ export function lotti<T extends { text: string }>(testi: T[], max = CARATTERI_PE
   return out;
 }
 
-async function vettorizza(embedder: Embedder, log: (o: object) => void): Promise<number> {
-  const daFare = await repo.testiDaVettorizzare(pool, embedder.modelId);
+/** I vettori dei testi di uno scaffale (`tenantId` null = la piattaforma) che non lo hanno ancora. */
+export async function vettorizza(embedder: Embedder, log: (o: object) => void, tenantId: string | null = null): Promise<number> {
+  const daFare = await repo.testiDaVettorizzare(pool, embedder.modelId, tenantId);
   let fatti = 0;
   for (const lotto of lotti(daFare)) {
     let vettori: number[][] | null = null;
@@ -236,7 +237,7 @@ async function vettorizza(embedder: Embedder, log: (o: object) => void): Promise
     }
     for (let i = 0; i < lotto.length; i++) await repo.scriviVettore(pool, lotto[i]!.id, vettori[i]!, embedder.modelId);
     fatti += lotto.length;
-    log({ fase: "vettori", fatti, totale: daFare.length });
+    log({ fase: "vettori", ...(tenantId ? { tenantId } : {}), fatti, totale: daFare.length });
   }
   return fatti;
 }

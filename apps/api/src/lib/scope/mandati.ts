@@ -204,6 +204,13 @@ export function haMandatoDisegnoProcessi(actor: ActorContext): boolean {
 export const RUOLO_DI_OGNI_UTENTE: RoleCode = "USER";
 
 /**
+ * Chi decide le richieste della persona all'azienda (certificati e richieste generiche, pagina
+ * Le mie richieste, piano pagine mancanti gruppo 4b): i responsabili della Direzione HR del
+ * tenant. Sta qui perché il nome di un ruolo che decide una capacità vive in `lib/scope/` (S-5).
+ */
+export const RUOLO_CHE_DECIDE_LE_RICHIESTE_HR: RoleCode = "HRMS_MANAGER";
+
+/**
  * I mandati funzionali che aprono le PROPRIE superfici amministrative nel menu (analisi
  * interfacce del 2026-10-31, D-17; ADR-0050, «il ruolo segue il lavoro»): DPO e
  * SECURITY_ADMIN non hanno un dominio organizzativo, per costruzione, e la voce compare

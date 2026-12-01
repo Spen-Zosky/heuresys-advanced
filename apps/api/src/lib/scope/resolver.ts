@@ -26,10 +26,11 @@ import { serveConferma, confermaRichiesta } from "./conferma.js";
  * role is axis-scoped (organizational sub-tree). Change this set, not scattered role checks.
  */
 export const HR_MANDATED_ROLES: ReadonlySet<RoleCode> = new Set<RoleCode>([
-  "TENANT_ADMIN",
+  // ADR-0064 B3 (Enzo, 2026-12-01): TENANT_ADMIN è un mandato tecnico della Divisione IT e non ha
+  // alcun ruolo sui contenuti HR, quindi non sta fra i mandati HR.
   "HRMS_MANAGER",
   // Mandato K, R-6 (2026-09-19, mig. 000432): stesso perimetro organizzativo di
-  // TENANT_ADMIN/HRMS_MANAGER (I18, tutto il tenant) — i permessi RBAC restano
+  // HRMS_MANAGER (I18, tutto il tenant) — i permessi RBAC restano
   // piu' stretti (scrittura solo su nativo/ibrido, mai GDPR/avviamento/recruiting/
   // tassonomia/whistleblowing), ma l'asse organizzativo non li distingue: dice
   // SU CHI, non COSA (ADR-0036).

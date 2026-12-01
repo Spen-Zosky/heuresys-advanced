@@ -68,7 +68,7 @@ export const MASKED_UNDER_PLATFORM_MANDATE: ReadonlySet<DataClass> =
  * Three ways the answer is no, in order of precedence:
  *  1. the row is the actor's own — **I17**, the universal ESS floor: self-scope
  *     overrides every axis, and a person always sees their own pay;
- *  2. the actor holds an HR mandate (`TENANT_ADMIN`, `HRMS_MANAGER`) — **I20**
+ *  2. the actor holds an HR mandate (`HR_MANDATED_ROLES`) — **I20**
  *     keeps those tenant-wide by explicit mandate, and holding one alongside
  *     PLATFORM_ADMIN means the read is authorized by the HR mandate, not by the
  *     platform one;
@@ -188,7 +188,7 @@ export function maskFields<T extends Record<string, unknown>>(
  */
 const VEDONO_I_CANDIDATI_IMPORTATI_IN_CHIARO: ReadonlySet<ActorContext["roles"][number]> = new Set([
   "PLATFORM_ADMIN",
-  "TENANT_ADMIN",
+  // ADR-0064 B3: TENANT_ADMIN vede lo stato delle importazioni, non le persone che portano.
   "HRMS_MANAGER",
   "IMPLEMENTATION_CONSULTANT",
 ]);

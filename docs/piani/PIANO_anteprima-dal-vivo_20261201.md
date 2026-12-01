@@ -15,7 +15,7 @@ Non si chiude in questa sessione: l'accettazione formale di ADR-0068 (è di Enzo
 | AN-5 | prima pubblicazione (questo ramo) e prova dal vivo | Claude | `/readyz` e `/login` rispondono su 8023/3023; login con una persona di RTL; tempi misurati | IN CORSO: readyz 200, /login 200, 364 s; login di una persona RTL dal browser di Enzo |
 | AN-6 | seconda pubblicazione con web invariato, per misurare la via veloce | Claude | tempo misurato nel registro | FATTO 2026-12-01 (39 s) |
 | AN-7 | prova del ritorno indietro: `torna` | Claude | la copia di prima torna in servizio e risponde | FATTO 2026-12-01 (5 s) |
-| AN-9 | la copia non collega copie di `.env`, blocchi del deploy, giornali e artefatti di sessione | Claude | riga «collegamenti alla produzione tolti» nella pubblicazione, elenco dei rimasti | ACTIVE |
+| AN-9 | la copia collega alla sorgente solo db/, apps/, docs/, graphify-out/ (elenco di ammessi), mai copie di `.env` né credenziali di prova | Claude | elenco dei collegamenti rimasti dopo la pubblicazione | ACTIVE |
 | AN-8 | PR del ramo in bozza, regole in `CLAUDE.md` | Claude | PR aperta, link nel thread | ACTIVE |
 
 ## Simulazione delle voci che cambiano la VM

@@ -279,13 +279,19 @@ ricollega() {  # i percorsi fuori da git che in anteprima devono essere dell'ant
   # i file fuori da git che non servono a far girare l'applicazione e che appartengono alla produzione o
   # alle sessioni non si collegano affatto: copie di .env, blocchi e stati del deploy, giornali di sessione,
   # artefatti di prova, credenziali dei test (misurato sulla prima pubblicazione del 2026-12-01: 220 link)
-  local tolti=0
+  local tolti=0 rel
+  # Elenco di ammessi, non di esclusi: restano collegati solo i dati in sola lettura che l'applicazione
+  # legge (db/, apps/, docs/, graphify-out/), e anche li' mai copie di .env, credenziali di prova o
+  # stati di sessione. Tutto il resto (.zp, .programmi, qa_artifacts, audit, .handoff, .codex*, .agents,
+  # archivi, ...) si scollega: misurato il 2026-12-01, un elenco di esclusi ne lasciava 135 su 160.
   while IFS= read -r l; do
+    rel="${l#"$albero"/}"
+    case "$rel" in
+      */.env*|*/.auth|*/.auth/*|*/.e2e-*|*/.commit_msg*|*/.scratch_*) ;;
+      db/*|apps/*|docs/*|graphify-out|graphify-out/*) continue ;;
+    esac
     unlink "$l" && tolti=$((tolti + 1))
-  done < <(find "$albero" -name node_modules -prune -o -type l -lname "$SORGENTE/*" \( \
-      -name '.env*' -o -name '.deploy-watch*' -o -name '.commit_msg*' -o -name '.scratch_*' -o -name '.e2e-*' \
-      -o -name '.handoff' -o -name '.zp' -o -name '.programmi' -o -name '.auth' -o -name 'tmp' \
-      -o -name 'qa_artifacts' -o -name 'audit' -o -name '.turno' -o -name '.session-align.marker' \) -print)
+  done < <(find "$albero" -name node_modules -prune -o -type l -lname "$SORGENTE/*" -print)
   ln -sfn "$BASE/.env" "$albero/.env"
   say "collegamenti alla produzione tolti dalla copia: $tolti"
   # nessun collegamento che scrive puo' restare verso la produzione: si elencano quelli rimasti

@@ -162,6 +162,11 @@ BEGIN
                                                -- derivazione CATALOGO sale verso i genitori e non scende ai
                                                -- figli di un catalogo, e nessuno referenzia le operazioni.
                                                -- E' il catalogo stesso, non il dato di un tenant.
+    ,
+    ('sys_ui_structure_versions'),             -- versioni della struttura della barra laterale (mig 000542):
+                                               -- uguale per tutti i tenant, nessuna FK verso tenant o persone
+                                               -- (chi l'ha scritta e' un uuid nudo, come in sys_mandate_act_audit).
+    ('sys_ui_structure_nodes')                 -- i nodi di una versione: la loro unica FK sale alla versione.
   ),
   alltab AS (
     SELECT c.relname AS tbl

@@ -57,7 +57,7 @@ export default function BackstagePage() {
   );
   const [scelto, setScelto] = useState("");
   // Come l'organigramma: un mandato di piattaforma parte dal primo cliente, non dalla piattaforma.
-  const predefinito = clienti.length > 1 && me.data ? (clienti.find((x) => x.tenantId !== me.data?.tenantId)?.tenantId ?? null) : null;
+  const predefinito = clienti.length > 1 && me.data ? (clienti.find((x) => x.tenantId !== (me.data?.tenantId ?? me.data?.homeTenantId))?.tenantId ?? null) : null;
   const tenantId = richiesto ?? (scelto || predefinito);
   const [guida, setGuida] = useState(false);
   const permessi = useCurrentUserPermissions();
@@ -189,11 +189,12 @@ function Backstage({ tenantId }: { tenantId: string | null }) {
         ) : (
           <SchedePagina
             schede={[
+              // Chi vede il cockpit (oggi il solo mandato di piattaforma, che lo deve approvare) lo trova per primo.
+              ...(vedeCockpit ? [{ id: "cockpit", titolo: t("backstage.schede.cockpit"), contenuto: <CockpitOggi tenantId={tenantId} cliente={org.data?.cliente ?? ""} /> }] : []),
               { id: "albero", titolo: t("backstage.schede.albero"), contenuto: <Albero dati={dati} /> },
               { id: "elenco", titolo: t("backstage.schede.elenco"), conteggio: attive.length, contenuto: <Elenco dati={dati} /> },
               { id: "storia", titolo: t("backstage.schede.storia"), conteggio: dati.storia.length, contenuto: <Storia dati={dati} isError={st.isError} error={st.error} /> },
               { id: "deriva", titolo: t("backstage.schede.deriva"), conteggio: dati.deriva.length, contenuto: <Deriva dati={dati} tenantId={tenantId} isError={dr.isError} error={dr.error} /> },
-              ...(vedeCockpit ? [{ id: "cockpit", titolo: t("backstage.schede.cockpit"), contenuto: <CockpitOggi tenantId={tenantId} /> }] : []),
             ]}
           />
         )}

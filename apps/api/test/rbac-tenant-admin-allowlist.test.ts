@@ -46,8 +46,33 @@ function codesFromValuesRows(text: string): string[] {
   return out;
 }
 
+const CONSERVA_MARKER = "CREATE TEMP TABLE _ta_conserva";
+
+/** 000210 porta due elenchi: la base (`_ta_allowlist`) e i codici di estensione che la
+ *  revoca deny-by-default SALVA (`_ta_conserva`, #700). Il parser li leggerebbe insieme e
+ *  un'estensione ritirata dimenticata in `_ta_conserva` resterebbe verde: si separano. */
+function splitAllowlistFile(): { base: string; conserva: string } {
+  const text = readFileSync(join(MIGRATIONS_DIR, ALLOWLIST_FILE), "utf8");
+  const at = text.indexOf(CONSERVA_MARKER);
+  expect(at).toBeGreaterThan(-1);
+  const end = text.indexOf("DELETE FROM sys.sys_auth_role_permissions", at);
+  return { base: text.slice(0, at) + text.slice(end), conserva: text.slice(at, end) };
+}
+
+function extensionCodes(): Set<string> {
+  const out = new Set<string>();
+  for (const f of readdirSync(MIGRATIONS_DIR).sort()) {
+    if (!f.endsWith(".sql") || f <= ALLOWLIST_FILE) continue;
+    const text = readFileSync(join(MIGRATIONS_DIR, f), "utf8");
+    const at = text.indexOf(EXTEND_MARKER);
+    if (at === -1) continue;
+    for (const code of codesFromValuesRows(text.slice(at))) out.add(code);
+  }
+  return out;
+}
+
 function expectedAllowlist(): Set<string> {
-  const base = readFileSync(join(MIGRATIONS_DIR, ALLOWLIST_FILE), "utf8");
+  const base = splitAllowlistFile().base;
   const expected = new Set(codesFromValuesRows(base));
   expect(expected.size).toBeGreaterThan(100); // sanity: the frozen list parsed
 
@@ -65,6 +90,14 @@ function expectedAllowlist(): Set<string> {
 describe("TENANT_ADMIN allowlist (D-57 deny-by-default)", () => {
   afterAll(async () => {
     await closePool();
+  });
+
+  it("000210 _ta_conserva coincide con i codici dei marcatori di estensione (no deriva)", () => {
+    const { base, conserva } = splitAllowlistFile();
+    const baseCodes = new Set(codesFromValuesRows(base));
+    const salvati = new Set(codesFromValuesRows(conserva));
+    const attesi = new Set([...extensionCodes()].filter((c) => !baseCodes.has(c)));
+    expect([...salvati].sort()).toEqual([...attesi].sort());
   });
 
   it("live TENANT_ADMIN audience equals the explicit allowlist (no silent absorption)", async () => {

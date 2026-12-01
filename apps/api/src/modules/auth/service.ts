@@ -198,6 +198,7 @@ export interface AuthService {
     email: string;
     roles: RoleCode[];
     tenantId: string | null;
+    homeTenantId: string | null;
     firstName: string | null;
     lastName: string | null;
     displayName: string | null;
@@ -667,6 +668,7 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
         email: me.email,
         roles,
         tenantId,
+        homeTenantId: me.userTenantId,
         firstName: me.firstName,
         lastName: me.lastName,
         displayName: me.displayName,

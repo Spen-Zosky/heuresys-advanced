@@ -350,21 +350,56 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "/v1/cockpit"
     ],
     "tabelle": [
+      "sys_agent_activities",
+      "sys_agent_conversations",
+      "sys_agent_proposals",
+      "sys_agent_signals",
+      "sys_approval_requests",
+      "sys_attendance",
+      "sys_calibration_sessions",
+      "sys_candidate_applications",
       "sys_cockpit_indicators",
+      "sys_cockpit_interventions",
       "sys_cockpit_thresholds",
+      "sys_compensation_bands",
+      "sys_critical_role_coverage_status",
+      "sys_flight_risk_scores",
+      "sys_gdpr_requests",
       "sys_goals",
+      "sys_job_offers",
+      "sys_job_requisitions",
+      "sys_kpi_measurements",
+      "sys_kpi_targets",
+      "sys_okrs",
+      "sys_organization_units",
       "sys_performance_reviews",
+      "sys_position_compensation_profiles",
       "sys_positions",
+      "sys_process_kpi_templates",
+      "sys_project_phases",
+      "sys_projects",
       "sys_reference_translations",
       "sys_review_cycles",
+      "sys_scenarios",
       "sys_survey_questions",
       "sys_survey_responses",
       "sys_surveys",
       "sys_tenancies",
+      "sys_tenant_processes",
+      "sys_time_off_requests",
+      "sys_user_certifications",
+      "sys_user_contracts",
+      "sys_user_demographics",
       "sys_user_employment",
+      "sys_user_learning_assignments",
       "sys_user_position_assignments",
       "sys_users",
-      "v_critical_role_coverage_live"
+      "v_critical_role_coverage_live",
+      "v_mandato_da_riconfermare",
+      "v_payslip_contract_mismatch",
+      "v_persona_senza_secondo_fattore",
+      "v_positions_with_critical_skill_gap",
+      "v_straordinari_non_autorizzati"
     ]
   },
   "compensation": {
@@ -1535,6 +1570,16 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_learning_modules",
       "sys_training_initiatives",
       "sys_users"
+    ]
+  },
+  "ui-structure": {
+    "prefissi": [
+      "/v1/ui-structure"
+    ],
+    "tabelle": [
+      "sys_ui_interfaces",
+      "sys_ui_structure_nodes",
+      "sys_ui_structure_versions"
     ]
   },
   "user-career-plans": {

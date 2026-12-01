@@ -141,42 +141,50 @@ BEGIN
     SELECT job_role_id, job_role_description INTO r_id, descr_pre
       FROM sys.sys_job_roles ORDER BY job_role_id LIMIT 1;
 
-    -- ② prima il testo libero
-    UPDATE sys.sys_job_roles
-       SET job_role_description =
-             coalesce(job_role_description, '') || ' __PROVA_000408__ mario.rossi@example.org'
-     WHERE job_role_id = r_id;
-    SELECT count(*) INTO n_persone
-      FROM sys.v_ruolo_con_dato_di_persona WHERE porta = 'descrizione';
-    IF n_persone = 0 THEN
-      RAISE EXCEPTION
-        '000408: la sentinella NON vede un indirizzo di posta iniettato in '
-        '`job_role_description` — e'' cieca sul testo libero, e una guardia cieca e'' peggio '
-        'di nessuna guardia';
-    END IF;
-    -- il ripristino rimette il valore SALVATO, non uno ricostruito: '' e NULL sono due
-    -- valori diversi — l'impronta al passo 4 lo vedrebbe.
-    UPDATE sys.sys_job_roles
-       SET job_role_description = descr_pre
-     WHERE job_role_id = r_id;
+    BEGIN
+      -- ② prima il testo libero
+      UPDATE sys.sys_job_roles
+         SET job_role_description =
+               coalesce(job_role_description, '') || ' __PROVA_000408__ mario.rossi@example.org'
+       WHERE job_role_id = r_id;
+      SELECT count(*) INTO n_persone
+        FROM sys.v_ruolo_con_dato_di_persona WHERE porta = 'descrizione';
+      IF n_persone = 0 THEN
+        RAISE EXCEPTION
+          '000408: la sentinella NON vede un indirizzo di posta iniettato in '
+          '`job_role_description` — e'' cieca sul testo libero, e una guardia cieca e'' peggio '
+          'di nessuna guardia';
+      END IF;
+      -- il ripristino rimette il valore SALVATO, non uno ricostruito: '' e NULL sono due
+      -- valori diversi — l'impronta al passo 4 lo vedrebbe.
+      UPDATE sys.sys_job_roles
+         SET job_role_description = descr_pre
+       WHERE job_role_id = r_id;
 
-    -- ① poi il JSONB — per AGGIUNTA di una chiave, cosi' le chiavi ereditate restano dove
-    --    sono e il ripristino le lascia intatte (l'impronta lo verifica).
-    UPDATE sys.sys_job_roles
-       SET job_role_metadata =
-             coalesce(job_role_metadata, '{}'::jsonb)
-             || '{"__prova_000408_referente": "mario.rossi@example.org"}'::jsonb
-     WHERE job_role_id = r_id;
-    SELECT count(*) INTO n_persone
-      FROM sys.v_ruolo_con_dato_di_persona WHERE porta = 'metadata';
-    IF n_persone = 0 THEN
-      RAISE EXCEPTION
-        '000408: la sentinella NON vede un referente iniettato in `job_role_metadata` — '
-        'e'' cieca sul JSONB, e una guardia cieca e'' peggio di nessuna guardia';
-    END IF;
-    UPDATE sys.sys_job_roles
-       SET job_role_metadata = job_role_metadata - '__prova_000408_referente'
-     WHERE job_role_metadata ? '__prova_000408_referente';
+      -- ① poi il JSONB — per AGGIUNTA di una chiave, cosi' le chiavi ereditate restano dove
+      --    sono e il ripristino le lascia intatte (l'impronta lo verifica).
+      UPDATE sys.sys_job_roles
+         SET job_role_metadata =
+               coalesce(job_role_metadata, '{}'::jsonb)
+               || '{"__prova_000408_referente": "mario.rossi@example.org"}'::jsonb
+       WHERE job_role_id = r_id;
+      SELECT count(*) INTO n_persone
+        FROM sys.v_ruolo_con_dato_di_persona WHERE porta = 'metadata';
+      IF n_persone = 0 THEN
+        RAISE EXCEPTION
+          '000408: la sentinella NON vede un referente iniettato in `job_role_metadata` — '
+          'e'' cieca sul JSONB, e una guardia cieca e'' peggio di nessuna guardia';
+      END IF;
+      UPDATE sys.sys_job_roles
+         SET job_role_metadata = job_role_metadata - '__prova_000408_referente'
+       WHERE job_role_metadata ? '__prova_000408_referente';
+
+      -- le iniezioni si disfano con il rollback del blocco, non con UPDATE di ripristino:
+      -- riscrivere la riga vera muoveva updated_at a ogni rilascio (la catena si riapplica).
+      RAISE EXCEPTION 'rollback-selftest-000408';
+    EXCEPTION WHEN OTHERS THEN
+      IF SQLERRM <> 'rollback-selftest-000408' THEN RAISE; END IF;
+    END;
 
     -- 3. …e dopo le due prove la sentinella e' tornata a zero: le iniezioni sono disfatte.
     SELECT count(*) INTO n_persone FROM sys.v_ruolo_con_dato_di_persona;

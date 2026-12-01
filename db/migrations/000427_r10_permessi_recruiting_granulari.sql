@@ -110,7 +110,11 @@ DELETE FROM sys.sys_auth_role_permissions rp
        )
    AND rp.auth_permission_id = p.auth_permission_id
    AND rp.auth_role_id = r.auth_role_id
-   AND r.auth_role_code NOT IN ('PLATFORM_ADMIN', 'TENANT_ADMIN', 'HRMS_MANAGER');
+   AND r.auth_role_code NOT IN ('PLATFORM_ADMIN', 'TENANT_ADMIN', 'HRMS_MANAGER',
+                                -- i due ruoli che la 000428 crea e a cui concede (parte di) questi permessi:
+                                -- senza di loro la catena li toglieva qui e li rimetteva subito dopo,
+                                -- con un granted_at nuovo a ogni rilascio
+                                'RECRUITER', 'HIRING_MANAGER');
 
 DROP TABLE _ta_extend_000427;
 
@@ -188,6 +192,7 @@ BEGIN
            'candidate:read', 'candidate:write',
            'interview:feedback', 'offer:manage'
          )
+     AND r.auth_role_code IN ('PLATFORM_ADMIN', 'TENANT_ADMIN', 'HRMS_MANAGER')
      AND rp.revoked_at IS NULL;
   IF n_grant <> 18 THEN
     RAISE EXCEPTION '000427: attese 18 concessioni (6 permessi x 3 plenipotenziari), trovate %', n_grant;

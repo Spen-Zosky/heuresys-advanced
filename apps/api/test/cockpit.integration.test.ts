@@ -69,17 +69,39 @@ describe("/v1/cockpit integration", () => {
     expect(oggi.total).toBe(cat.rows.length);
   });
 
-  it("OGGI: la fase 1 calcola i sei strumenti principali, e gli altri dicono che il calcolo manca", async () => {
-    expect(oggi.items.filter((i) => i.computed).map((i) => i.code).sort()).toEqual([...PRINCIPALI].sort());
-    expect(oggi.computedCount).toBe(PRINCIPALI.length);
-    for (const i of oggi.items.filter((x) => !x.computed)) {
-      expect(i.value, i.code).toBeNull();
-      expect(i.light, i.code).toBe("NON_MISURATO");
-      expect(i.missingReason, i.code).toBe("CALCOLO_NON_DISPONIBILE");
+  it("OGGI: tutti gli strumenti del catalogo hanno un calcolo, e un valore che manca dice perché", async () => {
+    expect(oggi.items.every((i) => i.computed)).toBe(true);
+    expect(oggi.computedCount).toBe(oggi.total);
+    for (const i of oggi.items) {
+      expect(i.missingReason, i.code).not.toBe("CALCOLO_NON_DISPONIBILE");
+      // un valore c'è o manca con il suo perché, mai tutti e due e mai nessuno dei due
+      expect(i.value === null, i.code).toBe(i.missingReason !== null);
+      if (i.value !== null && i.unit === "PERCENTUALE" && i.code !== "HR.AMM.GENDER_PAY_GAP") {
+        expect(i.value, i.code).toBeGreaterThanOrEqual(0);
+        expect(i.value, i.code).toBeLessThanOrEqual(100);
+      }
+      if (i.value !== null && i.unit === "CONTEGGIO") expect(Number.isInteger(i.value), i.code).toBe(true);
     }
-    // un valore c'è o manca con il suo perché, mai tutti e due e mai nessuno dei due
-    for (const i of oggi.items) expect(i.value === null, i.code).toBe(i.missingReason !== null);
     for (const c of PRINCIPALI) expect(per(c).isPrimary, c).toBe(true);
+  });
+
+  it("CALCOLO: le richieste approvate e mai applicate, le assenze in attesa già cominciate e gli scenari aperti tornano con un conteggio fatto qui", async () => {
+    const ap = await pool.query<{ n: string }>(
+      `SELECT count(*) AS n FROM sys.sys_approval_requests
+        WHERE approval_request_tenant_id = $1 AND approval_request_status = 'APPROVED' AND approval_request_applied_at IS NULL`, [s.tenantId]);
+    expect(per("HR.AMM.APPROVED_NOT_APPLIED").value).toBe(Number(ap.rows[0]?.n));
+    const fe = await pool.query<{ n: string }>(
+      `SELECT count(*) AS n FROM sys.sys_time_off_requests
+        WHERE request_tenant_id = $1 AND request_status = 'PENDING' AND request_start_date < current_date`, [s.tenantId]);
+    expect(per("HR.AMM.LEAVE_PENDING_STARTED").value).toBe(Number(fe.rows[0]?.n));
+    const sc = await pool.query<{ n: string }>(
+      `SELECT count(*) AS n FROM sys.sys_scenarios WHERE scenario_tenant_id = $1 AND scenario_status = 'APERTO'`, [s.tenantId]);
+    expect(per("HR.ORG.OPEN_SCENARIOS").value).toBe(Number(sc.rows[0]?.n));
+  });
+
+  it("CALCOLO: i due strumenti che vengono dalla striscia dicono lo stesso numero della striscia", () => {
+    expect(per("HR.SEL.VACANT_OVER_90D").value).toBe(oggi.headcount.vacantOver90Days);
+    expect(per("HR.ORG.SPAN_OF_CONTROL").value).toBe(oggi.headcount.reportsAvg);
   });
 
   it("SPIA: nasce dal valore e dalla soglia in vigore, e la soglia è quella del tenant", async () => {
@@ -136,6 +158,29 @@ describe("/v1/cockpit integration", () => {
     const overdue = per("HR.OBV.GOALS_OVERDUE");
     expect(overdue.numerator).toBe(Number(goals.rows[0]?.num));
     expect(overdue.denominator).toBe(Number(goals.rows[0]?.den));
+  });
+
+  it("ORGANICO: la striscia conta le persone in forza e le posizioni attive del tenant, e le parti tornano al tutto", async () => {
+    const h = oggi.headcount;
+    const pos = await pool.query<{ n: string }>(
+      `SELECT count(*) AS n FROM sys.sys_positions WHERE position_tenant_id = $1 AND position_is_active`, [s.tenantId]);
+    expect(h.activePositions).toBe(Number(pos.rows[0]?.n));
+    expect(h.activePositions).toBe(per("HR.ORG.POSITIONS_FILLED").denominator);
+    expect(h.vacantPositions).toBe(h.activePositions - (per("HR.ORG.POSITIONS_FILLED").numerator ?? 0));
+    expect(h.vacantOver90Days).toBeLessThanOrEqual(h.vacantPositions);
+    expect(h.activePeople).toBeGreaterThan(0);
+    expect(h.genderMale + h.genderFemale + h.genderOther).toBeLessThanOrEqual(h.activePeople);
+    expect(h.fixedTerm).toBeLessThanOrEqual(h.employments);
+    if (h.reportsMax !== null && h.reportsAvg !== null) expect(h.reportsAvg).toBeLessThanOrEqual(h.reportsMax);
+    expect(h.unitLevels).toBeLessThanOrEqual(h.activeUnits);
+  });
+
+  it("INTERVENTI: in testa vanno solo quelli preparati o in coda del proprio tenant", async () => {
+    const r = await pool.query<{ id: string }>(
+      `SELECT cockpit_intervention_id AS id FROM sys.sys_cockpit_interventions
+        WHERE cockpit_intervention_tenant_id = $1 AND cockpit_intervention_status IN ('PREPARATO', 'IN_CODA')`, [s.tenantId]);
+    expect(oggi.interventions.map((x) => x.interventionId).sort()).toEqual(r.rows.map((x) => x.id).sort());
+    for (const x of oggi.interventions) expect(["PREPARATO", "IN_CODA"]).toContain(x.status);
   });
 
   it("CALCOLO: una quota sta fra 0 e 100 e torna con la sua base; il clima sta fra 0 e 10", () => {

@@ -10,7 +10,7 @@
 import { pool } from "../../db/client.js";
 import { puoVedereCliente, type ActorContext } from "../../lib/actor.js";
 import { ForbiddenError, NotFoundError } from "../../errors/index.js";
-import type { CockpitIndicator, CockpitLight, CockpitThreshold, CockpitTodayResponse } from "@heuresys/shared";
+import type { CockpitHeadcount, CockpitIndicator, CockpitIntervention, CockpitLight, CockpitThreshold, CockpitTodayResponse } from "@heuresys/shared";
 import * as repo from "./repository.js";
 
 async function resolveTenant(actor: ActorContext, requested?: string): Promise<string> {
@@ -81,9 +81,30 @@ export const cockpitService = {
         light: spia(m.value, s),
       };
     }));
+    const [h, aperti] = await Promise.all([repo.loadHeadcount(pool, t), repo.loadOpenInterventions(pool, t)]);
+    const i = (v: string) => Number(v);
+    const headcount: CockpitHeadcount = {
+      activePeople: i(h.active_people), formerEmployees: i(h.former_employees),
+      activePositions: i(h.active_positions), vacantPositions: i(h.vacant_positions),
+      vacantOver90Days: i(h.vacant_over_90), activeUnits: i(h.active_units), unitLevels: i(h.unit_levels ?? "0"),
+      managers: i(h.managers), reportsAvg: num(h.reports_avg), reportsMedian: num(h.reports_median),
+      reportsMax: h.reports_max === null ? null : i(h.reports_max),
+      ageAvg: num(h.age_avg), tenureAvg: num(h.tenure_avg),
+      genderMale: i(h.gender_male), genderFemale: i(h.gender_female), genderOther: i(h.gender_other),
+      fixedTerm: i(h.fixed_term), employments: i(h.employments),
+    };
+    const interventions: CockpitIntervention[] = aperti.map((x) => ({
+      interventionId: x.id, indicatorId: x.indicator_id, title: x.title, plan: x.plan,
+      expectedEffect: x.expected_effect, sources: x.sources, affectsPeople: x.affects_people,
+      equityCheck: x.equity_check, alertLevel: x.alert_level,
+      status: x.status as CockpitIntervention["status"],
+      createdAt: x.created_at.toISOString(), queuedAt: x.queued_at ? x.queued_at.toISOString() : null,
+    }));
     return {
       tenantId: t,
       computedAt: new Date().toISOString(),
+      headcount,
+      interventions,
       items,
       total: items.length,
       computedCount: items.filter((i) => i.computed).length,

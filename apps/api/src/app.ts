@@ -73,6 +73,7 @@ import { learningGapsRoutes } from "./modules/learning-gaps/routes.js";
 import { delegationsRoutes } from "./modules/delegations/routes.js";
 import { consolidationRunRoutes, consolidationVocabularyRoutes, tenantConsolidationRoutes } from "./modules/tenant-consolidation/routes.js";
 import { agentCapabilitiesRoutes } from "./modules/agent-capabilities/routes.js";
+import { uiStructureRoutes } from "./modules/ui-structure/routes.js";
 import { agentWeeklySummaryRoutes } from "./modules/agent-weekly-summary/routes.js";
 import { agentSignalsRoutes } from "./modules/agent-signals/routes.js";
 import { scenariRoutes } from "./modules/scenari/routes.js";
@@ -531,6 +532,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
   await app.register(tenantConsolidationRoutes, { prefix: "/v1/tenant-consolidations" });
   // ADR-0053 A1/A3/D4, piano dei principi agentici T3c: il registro delle capacità degli agenti.
   await app.register(agentCapabilitiesRoutes, { prefix: "/v1/agent-capabilities" });
+  await app.register(uiStructureRoutes, { prefix: "/v1/ui-structure" });
   await app.register(agentWeeklySummaryRoutes, { prefix: "/v1/agent-weekly-summary" });
   await app.register(agentSignalsRoutes, { prefix: "/v1/agent-signals" });
   await app.register(scenariRoutes, { prefix: "/v1/scenari" });

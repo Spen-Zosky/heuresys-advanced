@@ -4,7 +4,7 @@
 > Le descrizioni gia' curate sono preservate a ogni rigenerazione; per gli ADR che non
 > ne avevano una, la colonna riporta il titolo ed e' marcata *(dal titolo)*.
 
-**60 ADR** in `docs/architecture/adr/`.
+**61 ADR** in `docs/architecture/adr/`.
 
 | # | Titolo | Status | Descrizione | Data |
 |---|---|---|---|---|
@@ -68,8 +68,9 @@
 | [0061](adr/0061_tassonomia_e_metamodel_dei_processi.md) | Tassonomia multidimensionale e metamodel dei processi | ACCETTATO il 2026-11-22 da Enzo Spenuso, alle 03:21 UTC | Tassonomia multidimensionale e metamodel dei processi *(dal titolo)* | 2026-11-22 |
 | [0062](adr/0062_traduzione_del_dato_nella_risposta.md) | Traduzione del dato nella risposta dell'API | ACCETTATO il 2026-11-26 da Enzo Spenuso, che ha risposto «sì» alla domanda «Lo segno ACCETTATO?» del coordinatore del progetto | Traduzione del dato nella risposta dell'API *(dal titolo)* | 2026-11-26 |
 | [0063](adr/0063_heuresys_ai_driven_l_organizzazione_ghost.md) | Heuresys è AI-driven: un'organizzazione ghost di agenti lavora con le persone del tenant | ACCETTATO il 2026-11-26 da Enzo Spenuso | Heuresys è AI-driven: un'organizzazione ghost di agenti lavora con le persone del tenant *(dal titolo)* | 2026-11-26 |
+| [0065](adr/0065_la_biblioteca_dell_assistente_rag.md) | La biblioteca dell'assistente: ricerca per significato con i permessi di chi chiede | ACCETTATO il 2026-11-30 da Enzo Spenuso, alle 18:24 UTC | La biblioteca dell'assistente: ricerca per significato con i permessi di chi chiede *(dal titolo)* | 2026-11-30 |
 
-Numeri mai usati (nessun file, nessuna decisione): 0019, 0022, 0058.
+Numeri mai usati (nessun file, nessuna decisione): 0019, 0022, 0058, 0064.
 
 ## Conventions
 

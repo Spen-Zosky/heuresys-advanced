@@ -7,6 +7,7 @@
 import type { Pool, PoolClient } from "pg";
 import type {
   UiNodeKind,
+  UiStructureInterface,
   UiStructureNode,
   UiStructureVersion,
   UiStructureVersionSummary,
@@ -177,6 +178,21 @@ export async function setStatus(
     `UPDATE sys.sys_ui_structure_versions SET ui_structure_version_status = $2 WHERE ui_structure_version_id = $1`,
     [versionId, status],
   );
+}
+
+export async function activeInterfaces(q: DbConnector): Promise<UiStructureInterface[]> {
+  const res = await q.query<UiStructureInterface>(
+    `SELECT ui_interface_code          AS code,
+            ui_interface_route         AS route,
+            ui_interface_label         AS label,
+            ui_interface_icon          AS icon,
+            ui_interface_sidebar_group AS "sidebarGroup",
+            ui_interface_order         AS "order"
+       FROM sys.sys_ui_interfaces
+      WHERE ui_interface_is_active
+      ORDER BY ui_interface_order, ui_interface_code`,
+  );
+  return res.rows;
 }
 
 export async function activeInterfaceCodes(q: DbConnector): Promise<Set<string>> {

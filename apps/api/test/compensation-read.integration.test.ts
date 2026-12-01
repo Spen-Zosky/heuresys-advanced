@@ -93,14 +93,14 @@ describe("#32 A/L7 compensation & reward read", () => {
     await grantCeoToPaolo(PAOLO_EMAIL);
 
     admin = await login(suite, "platform-test-admin@collaudo.invalid");
-    federica = await login(suite, "governo@collaudo.invalid"); // TENANT_ADMIN (HR mandate)
+    federica = await login(suite, "responsabile-hr@collaudo.invalid"); // HRMS_MANAGER (HR mandate)
     // ADR-0066: paolo entra con il profilo CEO che la prova gli concede.
     paolo = await login(suite, PAOLO_EMAIL, "CEO"); // CEO granted → org sub-tree
     tommaso = await login(suite, "tommaso.fiore@rtl-bank.org"); // USER (no compensation_intelligence:read)
 
     const t = await pool.query<{ user_tenant_id: string }>(
       `SELECT user_tenant_id FROM sys.sys_users WHERE user_email = $1`,
-      ["governo@collaudo.invalid"]);
+      ["responsabile-hr@collaudo.invalid"]);
     rtlTenantId = t.rows[0]!.user_tenant_id;
     paoloSubtree = await orgSubtreeUserIds(pool, await userId(PAOLO_EMAIL));
   });
@@ -125,7 +125,7 @@ describe("#32 A/L7 compensation & reward read", () => {
     expect(body.items.length).toBe(1);
   });
 
-  it("variable-pay: TENANT_ADMIN (HR mandate) total == own-tenant count (live-derived)", async () => {
+  it("variable-pay: HRMS_MANAGER (HR mandate) total == own-tenant count (live-derived)", async () => {
     const live = await liveCount(
       `SELECT count(*)::text AS n FROM sys.sys_variable_pay_calculations WHERE variable_pay_calculation_tenant_id = $1`,
       [rtlTenantId]);
@@ -410,7 +410,7 @@ describe("#32 A/L7 compensation & reward read", () => {
            FROM sys.sys_compensation_bands b
            JOIN sys.sys_users u ON u.user_tenant_id = b.compensation_band_tenant_id
           WHERE u.user_email = $1 AND b.compensation_band_mid_eur IS NULL`,
-        ["governo@collaudo.invalid"],
+        ["responsabile-hr@collaudo.invalid"],
       );
       const senzaImporti = Number(rows[0]!.senza);
 
@@ -501,7 +501,7 @@ describe("#32 A/L7 compensation & reward read", () => {
       const items = (r.json() as { items: Array<{ tenantId: string | null }> }).items;
       const { rows } = await pool.query<{ t: string }>(
         `SELECT user_tenant_id AS t FROM sys.sys_users WHERE user_email = $1`,
-        ["governo@collaudo.invalid"],
+        ["responsabile-hr@collaudo.invalid"],
       );
       for (const b of items) {
         if (b.tenantId !== null) expect(b.tenantId).toBe(rows[0]!.t);

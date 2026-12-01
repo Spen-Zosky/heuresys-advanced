@@ -26,7 +26,7 @@
 --   G1 il destinatario è una persona dello stesso tenant della segnalazione (I5);
 --   G2 il soggetto esiste nel tenant della segnalazione;
 --   G3 PERIMETRO: con CATENA il destinatario dirige l'unità del soggetto o una sua antenata
---      attiva (I16-I22); con MANDATO_HR ha un ruolo attivo fra TENANT_ADMIN, HRMS_MANAGER e
+--      attiva (I16-I22); con MANDATO_HR ha un ruolo attivo fra HRMS_MANAGER e
 --      PEOPLE_MANAGER (lo stesso insieme di HR_MANDATED_ROLES in apps/api/src/lib/scope/resolver.ts);
 --   G4 la successione non si comunica a chi la riguarda: una segnalazione di successione non va
 --      mai a chi è titolare della posizione (classe EVALUATION «nonASe» del faldone);
@@ -170,7 +170,7 @@ BEGIN
        WHERE ur.user_auth_role_user_id = p_recipient
          AND ur.user_auth_role_revoked_at IS NULL
          AND (ur.user_auth_role_tenant_id IS NULL OR ur.user_auth_role_tenant_id = p_tenant)
-         AND r.auth_role_code IN ('TENANT_ADMIN', 'HRMS_MANAGER', 'PEOPLE_MANAGER')) INTO v_ok;
+         AND r.auth_role_code IN ('HRMS_MANAGER', 'PEOPLE_MANAGER')) INTO v_ok;
     IF NOT v_ok THEN
       RETURN 'G3: il destinatario non ha un mandato HR attivo sul tenant';
     END IF;

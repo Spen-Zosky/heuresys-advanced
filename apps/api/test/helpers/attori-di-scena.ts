@@ -45,7 +45,7 @@
  */
 import { pool } from "../../src/db/client.js";
 
-import { platformAdmin, tenantAdmin } from "./actors.js";
+import { platformAdmin, mandatoHr } from "./actors.js";
 import {
   unCapoConSottoposti,
   unEstraneoOrganizzativo,
@@ -60,7 +60,7 @@ export interface AttoriDiScena {
   readonly sottoposto: Attore;
   /** Stesso tenant, fuori da quell'albero, senza mandato proprio (I19). */
   readonly estraneo: Attore;
-  /** TENANT_ADMIN — mandato HR, ampiezza di tenant (I20). */
+  /** HRMS_MANAGER — mandato HR, ampiezza di tenant (I20; ADR-0067: non più TENANT_ADMIN). */
   readonly hr: Attore;
   /** PLATFORM_ADMIN — mandato tecnico, cross-tenant (ADR-0032). */
   readonly piattaforma: Attore;
@@ -73,7 +73,7 @@ async function risolvi(): Promise<AttoriDiScena> {
   const [sottoposto, estraneo, hr, piattaforma] = await Promise.all([
     unSottopostoOrganizzativo(pool, capo.userId),
     unEstraneoOrganizzativo(pool, capo.userId),
-    tenantAdmin(),
+    mandatoHr(),
     platformAdmin(),
   ]);
   return {

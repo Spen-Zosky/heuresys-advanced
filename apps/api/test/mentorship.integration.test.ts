@@ -19,14 +19,14 @@ async function login(t: TestApp, email: string): Promise<S> {
 
 let suite: TestApp;
 let admin: S;        // PLATFORM_ADMIN — sees all
-let tenantAdmin: S;  // TENANT_ADMIN RTL — read + write in tenant
+let tenantAdmin: S;  // HRMS_MANAGER RTL, il mandato HR (ADR-0067) — read + write in tenant
 let plainUser: S;    // USER — no mentorship perms
 const createdProgramIds: string[] = [];
 
 beforeAll(async () => {
   suite = await buildTestApp();
   admin = await login(suite, "platform-test-admin@collaudo.invalid");
-  tenantAdmin = await login(suite, "governo@collaudo.invalid");
+  tenantAdmin = await login(suite, "responsabile-hr@collaudo.invalid");
   plainUser = await login(suite, "tommaso.fiore@rtl-bank.org");
 });
 
@@ -46,7 +46,7 @@ describe("mentorship API", () => {
     expect(body.items.length).toBe(63);
   });
 
-  it("GET /pairings — TENANT_ADMIN sees only its own tenant (also 63, single-tenant RTL)", async () => {
+  it("GET /pairings — HRMS_MANAGER sees only its own tenant (also 63, single-tenant RTL)", async () => {
     const r = await suite.app.inject({ method: "GET", url: "/v1/mentorship/pairings?limit=200", headers: { cookie: ch(tenantAdmin.cookies) } });
     expect(r.statusCode).toBe(200);
     expect((r.json() as { total: number }).total).toBe(63);

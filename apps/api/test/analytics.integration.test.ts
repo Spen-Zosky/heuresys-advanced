@@ -73,7 +73,7 @@ describe("GET /v1/analytics/* integration", () => {
   beforeAll(async () => {
     suite = await buildTestApp();
     platformS = await login(suite, "platform-test-admin@collaudo.invalid");
-    tenantS = await login(suite, "governo@collaudo.invalid");
+    tenantS = await login(suite, "responsabile-hr@collaudo.invalid");
     employeeS = await login(suite, "tommaso.fiore@rtl-bank.org");
   });
 
@@ -136,7 +136,7 @@ describe("GET /v1/analytics/* integration", () => {
     expect(body.byJobRole.length).toBe(titoli);
   });
 
-  it("workforce: TENANT_ADMIN sees TENANT scope filtered to own tenant", async () => {
+  it("workforce: HRMS_MANAGER sees TENANT scope filtered to own tenant", async () => {
     const body = await getJson<WorkforceBody>("/v1/analytics/workforce", tenantS);
     expect(body.scope.kind).toBe("TENANT");
     expect(body.scope.tenantId).not.toBeNull();
@@ -247,7 +247,7 @@ describe("GET /v1/analytics/* integration", () => {
     expect(new Date(body.generatedAt).getTime()).toBeGreaterThan(0);
   });
 
-  it("attendance: TENANT_ADMIN sees TENANT scope (equals platform when the source is single-tenant)", async () => {
+  it("attendance: HRMS_MANAGER sees TENANT scope (equals platform when the source is single-tenant)", async () => {
     const platformBody = await getJson<AttendanceBody>("/v1/analytics/attendance", platformS);
     const body = await getJson<AttendanceBody>("/v1/analytics/attendance", tenantS);
     expect(body.scope.kind).toBe("TENANT");
@@ -333,7 +333,7 @@ describe("GET /v1/analytics/* integration", () => {
     expect(tecnico.totalProfiles).toBe(expectedProfilesTecnico);
     expect(tecnico.scatter).toBeUndefined();
 
-    // tenantS e' governo@collaudo.invalid (L3 del piano interfacce, 2026-11-04): mandato
+    // tenantS e' responsabile-hr@collaudo.invalid (L3 del piano interfacce, 2026-11-04): mandato
     // HR senza posizione, quindi la stessa soglia di catena del mandato tecnico. Il
     // conteggio grezzo con il vertice resta solo come limite superiore.
     const body = await getJson<CompensationBody>("/v1/analytics/compensation", tenantS);
@@ -366,7 +366,7 @@ describe("GET /v1/analytics/* integration", () => {
     expect(new Date(body.generatedAt).getTime()).toBeGreaterThan(0);
   });
 
-  it("compensation: TENANT_ADMIN sees TENANT scope (equals platform when single-tenant)", async () => {
+  it("compensation: HRMS_MANAGER sees TENANT scope (equals platform when single-tenant)", async () => {
     const platformBody = await getJson<CompensationBody>("/v1/analytics/compensation", platformS);
     const body = await getJson<CompensationBody>("/v1/analytics/compensation", tenantS);
     expect(body.scope.kind).toBe("TENANT");
@@ -470,7 +470,7 @@ describe("GET /v1/analytics/* integration", () => {
     expect(new Date(body.generatedAt).getTime()).toBeGreaterThan(0);
   });
 
-  it("skills: TENANT_ADMIN sees TENANT scope (equals platform when single-tenant)", async () => {
+  it("skills: HRMS_MANAGER sees TENANT scope (equals platform when single-tenant)", async () => {
     const platformBody = await getJson<SkillsBody>("/v1/analytics/skills", platformS);
     const body = await getJson<SkillsBody>("/v1/analytics/skills", tenantS);
     expect(body.scope.kind).toBe("TENANT");
@@ -563,7 +563,7 @@ describe("GET /v1/analytics/* integration", () => {
     expect(new Date(body.generatedAt).getTime()).toBeGreaterThan(0);
   });
 
-  it("skills-by-category: TENANT_ADMIN sees TENANT scope (equals platform when single-tenant)", async () => {
+  it("skills-by-category: HRMS_MANAGER sees TENANT scope (equals platform when single-tenant)", async () => {
     const platformBody = await getJson<SkillsByCategoryBody>("/v1/analytics/skills-by-category", platformS);
     const body = await getJson<SkillsByCategoryBody>("/v1/analytics/skills-by-category", tenantS);
     expect(body.scope.kind).toBe("TENANT");
@@ -661,7 +661,7 @@ describe("GET /v1/analytics/* integration", () => {
     expect(new Date(body.generatedAt).getTime()).toBeGreaterThan(0);
   });
 
-  it("org-network: TENANT_ADMIN sees TENANT scope (positions filtered to own tenant)", async () => {
+  it("org-network: HRMS_MANAGER sees TENANT scope (positions filtered to own tenant)", async () => {
     const body = await getJson<OrgNetworkBody>("/v1/analytics/org-network", tenantS);
     expect(body.scope.kind).toBe("TENANT");
     expect(body.scope.tenantId).not.toBeNull();
@@ -809,7 +809,7 @@ describe("GET /v1/analytics/* integration", () => {
     expect(new Date(body.generatedAt).getTime()).toBeGreaterThan(0);
   });
 
-  it("overtime: TENANT_ADMIN sees TENANT scope (equals platform when single-tenant)", async () => {
+  it("overtime: HRMS_MANAGER sees TENANT scope (equals platform when single-tenant)", async () => {
     const platformBody = await getJson<OvertimeBody>("/v1/analytics/overtime", platformS);
     const body = await getJson<OvertimeBody>("/v1/analytics/overtime", tenantS);
     expect(body.scope.kind).toBe("TENANT");
@@ -895,7 +895,7 @@ describe("GET /v1/analytics/* integration", () => {
     expect(new Date(body.generatedAt).getTime()).toBeGreaterThan(0);
   });
 
-  it("skills-group-share: TENANT_ADMIN sees its own perimeter — the skills its people hold (I21)", async () => {
+  it("skills-group-share: HRMS_MANAGER sees its own perimeter — the skills its people hold (I21)", async () => {
     const platformBody = await getJson<SkillsGroupShareBody>("/v1/analytics/skills-group-share", platformS);
     const body = await getJson<SkillsGroupShareBody>("/v1/analytics/skills-group-share", tenantS);
     expect(body.scope.kind).toBe("TENANT");

@@ -107,7 +107,7 @@ describe("GET /v1/me/quadro", () => {
       `SELECT u.user_tenant_id AS tenant_id FROM sys.sys_users u WHERE u.user_email = 'federica.marchetti@rtl-bank.org'`,
     );
     const tenantId = t0.rows[0]!.tenant_id;
-    const hr = { userId: "00000000-0000-0000-0000-000000000000", tenantId, roles: ["TENANT_ADMIN"] } as ActorContext;
+    const hr = { userId: "00000000-0000-0000-0000-000000000000", tenantId, roles: ["HRMS_MANAGER"] } as ActorContext;
     // l'atteso si ricava dal registro delle posizioni
     const attesi = await pool.query<{ c: string; scoperte: number; senza: number }>(
       `SELECT CASE WHEN EXISTS (SELECT 1 FROM sys.sys_critical_positions r WHERE r.critical_position_position_id = p.position_id)

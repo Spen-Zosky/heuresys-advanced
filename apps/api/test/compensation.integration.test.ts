@@ -43,7 +43,7 @@ describe("/v1/compensation/* integration", () => {
   beforeAll(async () => {
     suite = await buildTestApp();
     platformS = await login(suite, "platform-test-admin@collaudo.invalid");
-    tenantS = await login(suite, "governo@collaudo.invalid");
+    tenantS = await login(suite, "responsabile-hr@collaudo.invalid");
     employeeS = await login(suite, "tommaso.fiore@rtl-bank.org");
 
     // Resolve tenant + position + user from the seed.
@@ -182,7 +182,7 @@ describe("/v1/compensation/* integration", () => {
     await closePool();
   });
 
-  it("GET /profiles/:positionId as TENANT_ADMIN → 200 with band", async () => {
+  it("GET /profiles/:positionId as HRMS_MANAGER → 200 with band", async () => {
     const r = await suite.app.inject({
       method: "GET", url: `/v1/compensation/profiles/${testPositionId}`,
       headers: { cookie: ch(tenantS.cookies) },
@@ -234,7 +234,7 @@ describe("/v1/compensation/* integration", () => {
     expect(ours!.latestResult!.status).toBe("PASSED");
   });
 
-  it("POST /recommendations as TENANT_ADMIN → 201 with PROPOSED signal", async () => {
+  it("POST /recommendations as HRMS_MANAGER → 201 with PROPOSED signal", async () => {
     const r = await suite.app.inject({
       method: "POST", url: `/v1/compensation/recommendations`,
       headers: {
@@ -258,7 +258,7 @@ describe("/v1/compensation/* integration", () => {
     expect(body.tenantId).toBe(testTenantId);
   });
 
-  it("POST /handoff-records as TENANT_ADMIN → 201 PENDING", async () => {
+  it("POST /handoff-records as HRMS_MANAGER → 201 PENDING", async () => {
     const r = await suite.app.inject({
       method: "POST", url: `/v1/compensation/handoff-records`,
       headers: {
@@ -298,7 +298,7 @@ describe("/v1/compensation/* integration", () => {
     expect((r.json() as { error: { code: string } }).error.code).toBe("FORBIDDEN");
   });
 
-  it("GET /distribution as TENANT_ADMIN → 200 with PASSED bucket from seeded gate", async () => {
+  it("GET /distribution as HRMS_MANAGER → 200 with PASSED bucket from seeded gate", async () => {
     const r = await suite.app.inject({
       method: "GET", url: `/v1/compensation/distribution`,
       headers: { cookie: ch(tenantS.cookies) },

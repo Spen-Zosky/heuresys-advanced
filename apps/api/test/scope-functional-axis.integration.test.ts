@@ -216,7 +216,7 @@ describe("ADR-0027 F4 — functional (team/process) axis", () => {
     expect(lead.kind).toBe("functional");
     if (lead.kind === "functional") expect(lead.userIdAllowList).toContain(ids.tommaso);
 
-    const hr = await resolveActivityScope(pool, actor(ids.federica, ["TENANT_ADMIN"]));
+    const hr = await resolveActivityScope(pool, actor(ids.federica, ["HRMS_MANAGER"]));
     expect(hr.kind).toBe("tenant");
 
     const plain = await resolveActivityScope(pool, actor(ids.antonio, ["USER"]));

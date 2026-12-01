@@ -19,7 +19,7 @@ import { randomUUID } from "node:crypto";
 import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { loginRaw } from "./helpers/login.js";
 import { pool, closePool } from "../src/db/client.js";
-import { hierarchyChain, functionalPeers, tenantAdmin } from "./helpers/actors.js";
+import { hierarchyChain, functionalPeers, mandatoHr } from "./helpers/actors.js";
 
 let t: TestApp;
 
@@ -130,7 +130,7 @@ describe("GET /v1/users/:userId/dossier", () => {
   });
 
   it("un ruolo con mandato HR lo vede su tutto il proprio tenant", async () => {
-    const admin = await tenantAdmin();
+    const admin = await mandatoHr();
     const { bottom } = await hierarchyChain();
     const s = await login(admin.email);
 
@@ -139,7 +139,7 @@ describe("GET /v1/users/:userId/dossier", () => {
   });
 
   it("un utente inesistente è 404", async () => {
-    const admin = await tenantAdmin();
+    const admin = await mandatoHr();
     const s = await login(admin.email);
 
     const res = await dossier(s, randomUUID());

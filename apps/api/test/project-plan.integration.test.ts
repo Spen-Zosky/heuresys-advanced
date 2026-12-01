@@ -28,7 +28,7 @@ async function scrivi(method: "POST" | "PATCH" | "DELETE", url: string, body?: u
 
 beforeAll(async () => {
   t = await buildTestApp();
-  hr = await login("governo@collaudo.invalid");
+  hr = await login("responsabile-hr@collaudo.invalid");
   const me = await t.app.inject({ method: "GET", url: "/v1/projects?limit=1", headers: { cookie: hr.cookies } });
   const p = (me.json() as { items: Array<{ projectId: string }> }).items[0];
   if (!p) throw new Error("il tenant del mandato HR non ha progetti: il caso da provare non c'è");

@@ -44,7 +44,7 @@ Misurato in produzione il 2026-12-01 alle 03:30 ora di Roma (lettura con l'utent
 - Le sessioni aperte prima del rilascio non hanno un profilo: al primo rinnovo chi ha più profili passa dalla scelta. Nessuna sessione resta con l'unione dei ruoli.
 - Il web perde la precedenza dei ruoli come criterio di autorizzazione visibile: l'intestazione mostra il profilo attivo, non il «più rappresentativo».
 - Chi ha più profili fa una scelta in più a ogni login. È il costo voluto.
-- Fuori da questo ADR: quali ruoli debba avere ciascuna persona e che cosa veda TENANT_ADMIN (ADR-0064, proposto); oggi TENANT_ADMIN sta fra i mandati HR in `HR_MANDATED_ROLES`.
+- Fuori da questo ADR: quali ruoli debba avere ciascuna persona e che cosa veda TENANT_ADMIN (ADR-0064, proposto); dal 2026-12-01 TENANT_ADMIN non sta più fra i mandati HR in `HR_MANDATED_ROLES` (ADR-0067).
 
 ## §4 — Prova
 

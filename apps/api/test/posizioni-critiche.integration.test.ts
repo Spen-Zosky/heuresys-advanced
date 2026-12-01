@@ -31,7 +31,7 @@ describe("«posizione critica» = posizione attiva nel registro, allineato all'a
       `SELECT user_tenant_id AS tenant_id, user_id FROM sys.sys_users WHERE user_email = 'federica.marchetti@rtl-bank.org'`,
     );
     tenantId = u.rows[0]!.tenant_id;
-    hr = { userId: u.rows[0]!.user_id, tenantId, roles: ["TENANT_ADMIN"] } as ActorContext;
+    hr = { userId: u.rows[0]!.user_id, tenantId, roles: ["HRMS_MANAGER"] } as ActorContext;
     await pulisci();
   });
   afterAll(pulisci);

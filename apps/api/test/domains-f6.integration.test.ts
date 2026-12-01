@@ -89,12 +89,12 @@ beforeAll(async () => {
                         AND ur.user_auth_role_revoked_at IS NULL
                         -- PEOPLE_MANAGER aggiunto qui il 2026-09-19: mandato K, R-6 (mig
                         -- 000432) lo ha messo in HR_MANDATED_ROLES (lib/scope/resolver.ts) —
-                        -- stesso perimetro organizzativo I18 di TENANT_ADMIN/HRMS_MANAGER.
+                        -- stesso perimetro organizzativo I18 di HRMS_MANAGER (ADR-0067: non più TENANT_ADMIN).
                         -- Senza questa riga il "prima" resta congelato a prima di R-6 e il
                         -- confronto vede un falso "+1" per ogni titolare di PEOPLE_MANAGER,
                         -- collaudo o reale — non e' una regressione, e' l'oracolo rimasto
                         -- indietro rispetto a un cambiamento gia' chiuso e verificato altrove.
-                        AND r.auth_role_code IN ('HRMS_MANAGER','TENANT_ADMIN','PLATFORM_ADMIN','PEOPLE_MANAGER'))
+                        AND r.auth_role_code IN ('HRMS_MANAGER','PLATFORM_ADMIN','PEOPLE_MANAGER'))
         )`,
   );
 }, 120_000);

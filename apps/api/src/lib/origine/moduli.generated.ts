@@ -174,6 +174,16 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_users"
     ]
   },
+  "assistant-knowledge": {
+    "prefissi": [
+      "/v1/assistant-knowledge"
+    ],
+    "tabelle": [
+      "sys_assistant_knowledge_chunks",
+      "sys_assistant_knowledge_sources",
+      "sys_assistant_knowledge_texts"
+    ]
+  },
   "auth": {
     "prefissi": [
       "/v1/auth",

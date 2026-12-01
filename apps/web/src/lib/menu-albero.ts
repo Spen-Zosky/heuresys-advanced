@@ -157,7 +157,12 @@ export function costruisciDaStruttura(
         r.voci.push({ ...v, label: nome(f) || v.label, icona: f.icon ?? v.icona, ordine: f.position });
       } else {
         const c = costruisci(f, f.position);
-        if (c && (c.voci.length > 0 || c.rami.length > 0)) r.rami.push(c);
+        if (!c || (c.voci.length === 0 && c.rami.length === 0)) continue;
+        // Come nella struttura del codice: un ramo con una sola voce e nessun sotto-ramo non raggruppa niente
+        // (per questo ruolo), quindi la voce sale al livello sopra. Senza questa regola la barra pubblicata
+        // mostrerebbe intestazioni in più rispetto a quella standard.
+        if (c.rami.length === 0 && c.voci.length === 1) r.voci.push({ ...c.voci[0]!, ordine: f.position });
+        else r.rami.push(c);
       }
     }
     r.voci.sort((a, b) => a.ordine - b.ordine);

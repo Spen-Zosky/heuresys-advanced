@@ -84,6 +84,17 @@ describe("/v1/ui-structure (000542)", () => {
     }
   });
 
+  it("le chiavi che il pennino produce per le copie e le aggiunte («.c1») il server le accetta", async () => {
+    const nodi: Nodo[] = [
+      ...nodiValidi,
+      { nodeKey: "ramo-prova", kind: "BRANCH", parentKey: "gruppo-prova", position: nodiValidi.length, labelIt: "Ramo", labelEn: "Branch", icon: null, hidden: false, interfaceCode: null },
+      { nodeKey: "ramo-prova.c1", kind: "BRANCH", parentKey: "gruppo-prova", position: nodiValidi.length + 1, labelIt: "Ramo (copia)", labelEn: "Branch (copy)", icon: null, hidden: false, interfaceCode: null },
+    ];
+    const put = await scrivi(admin, "PUT", "/v1/ui-structure/draft", { nodes: nodi });
+    expect(put.statusCode, put.body).toBe(200);
+    expect((await scrivi(admin, "POST", "/v1/ui-structure/draft/discard")).json()).toEqual({ discarded: true });
+  });
+
   it("una struttura che fa sparire una pagina attiva, o che porta una pagina inesistente, si rifiuta con 400", async () => {
     const senzaUna = nodiValidi.slice(0, -1);
     const a = await scrivi(admin, "PUT", "/v1/ui-structure/draft", { nodes: senzaUna });

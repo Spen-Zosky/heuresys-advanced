@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { aggiungiVoce, bozzaDaCodice, copiaRamo, destinazioni, muoviIn, nascondi, rinomina, sposta, type Nodo } from "./menu-modifica";
+import { UiStructureNodeSchema } from "@heuresys/shared/schemas/ui-structure";
+import { aggiungiRamo, aggiungiVoce, bozzaDaCodice, copiaRamo, destinazioni, muoviIn, nascondi, rinomina, sposta, type Nodo } from "./menu-modifica";
 
 const n = (nodeKey: string, kind: Nodo["kind"], parentKey: string | null, position: number, interfaceCode: string | null = null): Nodo =>
   ({ nodeKey, kind, parentKey, position, labelIt: nodeKey, labelEn: `${nodeKey}-en`, icon: null, hidden: false, interfaceCode });
@@ -34,10 +35,10 @@ describe("operazioni del pennino", () => {
   it("copiaRamo duplica il ramo con le voci, stesse pagine, chiavi nuove, subito dopo l'originale", () => {
     const c = copiaRamo(NODI, "b1");
     expect(c).toHaveLength(NODI.length + 3);
-    const nuovo = c.find((x) => x.nodeKey === "b1~1")!;
+    const nuovo = c.find((x) => x.nodeKey === "b1.c1")!;
     expect(nuovo).toMatchObject({ parentKey: "g1", labelIt: "b1 (copia)" });
     expect(nuovo.position).toBe(1);
-    expect(c.filter((x) => x.parentKey === "b1~1").map((x) => x.interfaceCode)).toEqual(["p1", "p2"]);
+    expect(c.filter((x) => x.parentKey === "b1.c1").map((x) => x.interfaceCode)).toEqual(["p1", "p2"]);
     expect(new Set(c.map((x) => x.nodeKey)).size).toBe(c.length);
     expect(c.find((x) => x.nodeKey === "i3")!.position).toBe(2);
     expect(copiaRamo(NODI, "i1")).toEqual(NODI);
@@ -55,5 +56,20 @@ describe("operazioni del pennino", () => {
     expect(b.filter((x) => x.kind === "ITEM").map((x) => x.interfaceCode).sort()).toEqual(["dash", "uten"]);
     expect(b.filter((x) => x.kind === "GROUP")).toHaveLength(2);
     for (const x of b) if (x.parentKey) expect(b.some((p) => p.nodeKey === x.parentKey)).toBe(true);
+  });
+  it("ogni nodo prodotto, anche le copie e le aggiunte, passa lo schema che il server applica", () => {
+    let n = copiaRamo(NODI, "b1");
+    n = copiaRamo(n, "b1");
+    n = copiaRamo(n, "b1.c1");
+    n = aggiungiRamo(n, "g2", "Nuovo", "New");
+    n = aggiungiVoce(n, "g2", { code: "p9", route: "/x", label: "Nove", icon: null, sidebarGroup: "g", order: 1 });
+    n = aggiungiVoce(n, "g1", { code: "p9", route: "/x", label: "Nove", icon: null, sidebarGroup: "g", order: 1 });
+    for (const x of n) expect(UiStructureNodeSchema.safeParse(x).success, x.nodeKey).toBe(true);
+    expect(new Set(n.map((x) => x.nodeKey)).size).toBe(n.length);
+    const b = bozzaDaCodice(
+      [{ code: "a", route: "/dashboard/company", label: "A", icon: null, sidebarGroup: "dashboards", order: 1 }, { code: "b", route: "/dashboard/org", label: "B", icon: null, sidebarGroup: "dashboards", order: 2 }],
+      (_k, d) => d, (_k, d) => d,
+    );
+    for (const x of b) expect(UiStructureNodeSchema.safeParse(x).success, x.nodeKey).toBe(true);
   });
 });

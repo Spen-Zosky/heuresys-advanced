@@ -114,13 +114,22 @@ test.describe("Backstage — il cockpit, in prova", () => {
     });
   });
 
-  test.describe("HRMS_MANAGER, finché il cockpit non è approvato", () => {
+  // Enzo, 2026-12-01: il Responsabile HRMS vede il cockpit (anche in prova); approvare, rimettere
+  // in prova e ritirare restano a chi ha cockpit:approve.
+  test.describe("HRMS_MANAGER, che lo legge e non lo decide", () => {
     test.use({ storageState: storageStateFor("hrManager") });
-    test("non vede la scheda del cockpit", async ({ page }) => {
+    test("vede la scheda del cockpit, senza le decisioni", async ({ page, request }) => {
       await page.goto("/organization/backstage");
       await expect(page.getByTestId("backstage")).toBeVisible();
-      await expect(page.getByTestId("scheda-elenco")).toBeVisible();
-      await expect(page.getByTestId("scheda-cockpit")).toHaveCount(0);
+      // Un solo tenant: niente scelta del cliente, l'API legge il tenant della persona.
+      const api = await request.get("/api/v1/cockpit/ruoli");
+      expect(api.ok()).toBeTruthy();
+      const body = (await api.json()) as { total: number; canDecide: boolean };
+      expect(body.canDecide).toBe(false);
+      await page.getByTestId("scheda-cockpit").click();
+      await expect(page.getByTestId("cockpit")).toBeVisible();
+      await expect(page.getByTestId("cockpit-ruolo")).toHaveCount(body.total);
+      await expect(page.getByTestId("cockpit-ruolo-RITIRA")).toHaveCount(0);
     });
   });
 });

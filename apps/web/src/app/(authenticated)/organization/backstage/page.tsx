@@ -124,13 +124,15 @@ function Backstage({ tenantId }: { tenantId: string | null }) {
   const letture = [g, st, dr, org];
   const fatte = letture.filter((q) => !q.isLoading).length;
   const inCorso = letture.some((q) => q.isFetching);
-  // Il cockpit, finché non è approvato, lo usa l'agente (Enzo, 28/11/2026): la scheda la vede il solo
-  // mandato di piattaforma, che lo approva. L'API lo dà anche a HRMS_MANAGER per l'agente del suo ruolo.
+  // Il cockpit lo vedono i due ruoli del Backstage, come l'API (ghost_unit:read, 000526): Enzo il
+  // 2026-12-01 lo vuole vedere entrando come Responsabile HRMS. Approvare, rimettere in prova e
+  // ritirare restano a chi ha cockpit:approve (`canDecide` di /v1/cockpit/ruoli).
   const ruoli = useCurrentUserPermissions();
-  const vedeCockpit = ruoli.data?.roles.includes("PLATFORM_ADMIN") ?? false;
+  const mandatoPiattaforma = ruoli.data?.roles.includes("PLATFORM_ADMIN") ?? false;
+  const vedeCockpit = mandatoPiattaforma || (ruoli.data?.roles.includes("HRMS_MANAGER") ?? false);
   // R3b del piano RAG: la conoscenza dell'assistente, come l'API: la copertura al mandato di
   // conoscenza (PLATFORM_ADMIN, HRMS_MANAGER), le proposte al solo mandato di piattaforma.
-  const vedeConoscenza = vedeCockpit || (ruoli.data?.roles.includes("HRMS_MANAGER") ?? false);
+  const vedeConoscenza = vedeCockpit;
 
   const vive = useMemo(() => new Map<string, UnitaViva>((org.data?.unita ?? []).map((u) => [u.id, u])), [org.data]);
   const dati: DatiBackstage = useMemo(() => ({
@@ -200,7 +202,7 @@ function Backstage({ tenantId }: { tenantId: string | null }) {
               { id: "elenco", titolo: t("backstage.schede.elenco"), conteggio: attive.length, contenuto: <Elenco dati={dati} /> },
               { id: "storia", titolo: t("backstage.schede.storia"), conteggio: dati.storia.length, contenuto: <Storia dati={dati} isError={st.isError} error={st.error} /> },
               { id: "deriva", titolo: t("backstage.schede.deriva"), conteggio: dati.deriva.length, contenuto: <Deriva dati={dati} tenantId={tenantId} isError={dr.isError} error={dr.error} /> },
-              ...(vedeConoscenza ? [{ id: "conoscenza", titolo: t("backstage.schede.conoscenza"), contenuto: <ConoscenzaAssistente decide={vedeCockpit} /> }] : []),
+              ...(vedeConoscenza ? [{ id: "conoscenza", titolo: t("backstage.schede.conoscenza"), contenuto: <ConoscenzaAssistente decide={mandatoPiattaforma} /> }] : []),
             ]}
           />
         )}

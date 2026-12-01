@@ -408,7 +408,9 @@ VALUES
   ('sys_assistant_knowledge_chunks', 'nativo', 'EMENDATO per la mig 000546 (ADR-0065): pezzi della biblioteca dell''assistente, scritti solo dal caricatore'),
   ('sys_assistant_knowledge_refresh_queue', 'infrastruttura', 'EMENDATO per la mig 000546 (ADR-0065): registro dei pezzi da rifare della biblioteca dell''assistente, scritto al cambio del dato e svuotato dal giro'),
   ('sys_content_document_audiences', 'nativo', 'EMENDATO per la mig 000546 (ADR-0065): pubblico dichiarato di un documento aziendale, scritto solo dall''API'),
-  ('sys_assistant_tenant_settings', 'nativo', 'EMENDATO per la mig 000546 (ADR-0065): scelte del tenant sull''assistente, scritte solo dall''API');
+  ('sys_assistant_tenant_settings', 'nativo', 'EMENDATO per la mig 000546 (ADR-0065): scelte del tenant sull''assistente, scritte solo dall''API'),
+  ('sys_assistant_question_routes', 'infrastruttura', 'EMENDATO per la mig 000551 (ADR-0065 D11): strade delle risposte dell''assistente, telemetria senza la persona, scritta solo dall''API'),
+  ('sys_assistant_knowledge_proposals', 'infrastruttura', 'EMENDATO per la mig 000551 (ADR-0065 D11): proposte settimanali per la mappa dei concetti, della piattaforma, scritte dal giro settimanale');
 
 INSERT INTO sys.sys_classificazione_direzione_dato (tabella, stato, motivo)
 SELECT tabella, stato, motivo FROM _classificazione_000429
@@ -432,15 +434,15 @@ BEGIN
   -- database vuoto le due misure coincidono (315); su uno gia' popolato le righe in piu'
   -- appartengono ad altri file e non sono un errore di questo.
   SELECT count(*) INTO n_dich FROM _classificazione_000429;
-  IF n_dich <> 357 THEN
-    RAISE EXCEPTION '000429: il file dichiara % righe di classificazione, attese 357', n_dich;
+  IF n_dich <> 359 THEN
+    RAISE EXCEPTION '000429: il file dichiara % righe di classificazione, attese 359', n_dich;
   END IF;
 
   SELECT count(*) INTO n_proprie
     FROM _classificazione_000429 d
     JOIN sys.sys_classificazione_direzione_dato c ON c.tabella = d.tabella AND c.stato = d.stato;
-  IF n_proprie <> 357 THEN
-    RAISE EXCEPTION '000429: attese 357 righe di classificazione di questo file, trovate %', n_proprie;
+  IF n_proprie <> 359 THEN
+    RAISE EXCEPTION '000429: attese 359 righe di classificazione di questo file, trovate %', n_proprie;
   END IF;
 
   SELECT count(*) INTO n_non_class FROM sys.v_tabelle_non_classificate;
@@ -468,8 +470,9 @@ BEGIN
   -- 79 ibrido e 129 importato da 000533: sys_critical_positions passa da importato a ibrido.
   -- 48 infrastruttura da 000542: le due tabelle della struttura della barra laterale.
   -- 100 nativo e 49 infrastruttura con la 000548 (tre tabelle del cockpit, native) e la 000546.
-  IF n_ibrido <> 79 OR n_nativo <> 100 OR n_importato <> 129 OR n_infra <> 49 THEN
-    RAISE EXCEPTION '000429: conteggio inatteso — ibrido=% nativo=% importato=% infrastruttura=% (attesi 79/100/129/49)',
+  -- 51 infrastruttura da 000551: le strade delle risposte e le proposte settimanali dell'assistente.
+  IF n_ibrido <> 79 OR n_nativo <> 100 OR n_importato <> 129 OR n_infra <> 51 THEN
+    RAISE EXCEPTION '000429: conteggio inatteso — ibrido=% nativo=% importato=% infrastruttura=% (attesi 79/100/129/51)',
       n_ibrido, n_nativo, n_importato, n_infra;
   END IF;
 

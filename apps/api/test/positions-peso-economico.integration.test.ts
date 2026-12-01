@@ -20,10 +20,10 @@ import { loginRaw } from "./helpers/login.js";
 import { pool, closePool } from "../src/db/client.js";
 
 const PLATFORM_EMAIL = "platform-test-admin@collaudo.invalid";
-// Un collaudo con TENANT_ADMIN che esiste sia nella CI sia in produzione (data-steward lo usa
+// Un collaudo con HRMS_MANAGER (ADR-0067: TENANT_ADMIN non è più un mandato HR; data-steward usava governo@
 // gia'): una persona vera puo' perdere il mandato, e allora la prova HR cadrebbe per la ragione
 // sbagliata — e' successo il 2026-10-31 con la Direttrice HR di RTL.
-const HR_MANDATE_EMAIL = "governo@collaudo.invalid";
+const HR_MANDATE_EMAIL = "responsabile-hr@collaudo.invalid";
 const MANAGER_EMAIL = "paolo.caputo@rtl-bank.org";
 
 type Riga = {

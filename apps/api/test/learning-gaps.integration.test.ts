@@ -30,7 +30,7 @@ const createdGapIds: string[] = [];
 describe("/v1/learning-gaps integration", () => {
   beforeAll(async () => {
     suite = await buildTestApp();
-    tenantS = await login(suite, "governo@collaudo.invalid");
+    tenantS = await login(suite, "responsabile-hr@collaudo.invalid");
     managerS = await login(suite, "paolo.caputo@rtl-bank.org");
   });
 
@@ -43,7 +43,7 @@ describe("/v1/learning-gaps integration", () => {
     await closePool();
   });
 
-  it("CREATE / LIST / GET happy path as HRMS_MANAGER-equivalent (TENANT_ADMIN)", async () => {
+  it("CREATE / LIST / GET happy path as HRMS_MANAGER", async () => {
     const c = await suite.app.inject({
       method: "POST", url: "/v1/learning-gaps",
       headers: { cookie: ch(tenantS.cookies), "x-csrf-token": tenantS.csrfToken, "content-type": "application/json" },

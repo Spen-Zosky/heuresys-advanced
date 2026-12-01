@@ -28,12 +28,15 @@ export const COLLAUDO_PATH = join(REPO, ".secrets", "collaudo-access.key");
  */
 // ADR-0050 D2 (accettato il 2026-11-03): chi porta un mandato forte non è esentabile dal
 // secondo fattore, nemmeno un'utenza di collaudo. Le cinque identità con un ruolo di
-// MANDATE_ROLES (piattaforma@, governo@, dpo@, security-admin@, people-manager@) portano quindi
+// MANDATE_ROLES (piattaforma@, governo@, responsabile-hr@, dpo@, security-admin@, people-manager@) portano quindi
 // `mfaExempt: false` come platform-test-admin@: un fattore 'derived-access' e la sfida vera.
 // Il database rifiuta comunque l'esenzione per loro (migrazione 000473).
 export const COLLAUDO_IDENTITIES = [
   { email: "piattaforma@collaudo.invalid", displayName: "Collaudo Piattaforma",  tenantCode: "HEURESYS", roleCode: "PLATFORM_ADMIN", mfaExempt: false },
   { email: "governo@collaudo.invalid",     displayName: "Collaudo Governo",      tenantCode: "RTL_BANK", roleCode: "TENANT_ADMIN", mfaExempt: false },
+  // ADR-0067 (Enzo, 2026-12-01): TENANT_ADMIN non è più un mandato HR. Il mandato HR dei test,
+  // senza posizione come governo@, è un HRMS_MANAGER di RTL.
+  { email: "responsabile-hr@collaudo.invalid", displayName: "Collaudo Responsabile HR", tenantCode: "RTL_BANK", roleCode: "HRMS_MANAGER", mfaExempt: false },
   { email: "persona@collaudo.invalid",     displayName: "Collaudo Persona",      tenantCode: "RTL_BANK", roleCode: "USER" },
   { email: "platform-operator@collaudo.invalid", displayName: "Collaudo Platform Operator", tenantCode: "HEURESYS", roleCode: "PLATFORM_OPERATOR" },
   { email: "sales@collaudo.invalid",             displayName: "Collaudo Sales",             tenantCode: "HEURESYS", roleCode: "SALES" },

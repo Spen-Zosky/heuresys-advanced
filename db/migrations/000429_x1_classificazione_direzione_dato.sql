@@ -402,7 +402,13 @@ VALUES
   ('sys_cockpit_interventions', 'nativo', 'EMENDATO per la mig 000530 (ADR-0063 D3): interventi del cockpit preparati dall''agente e confermati dalla persona'),
   ('sys_cockpit_models', 'nativo', 'EMENDATO per la mig 000548 (ADR-0063 D2): modelli di cockpit della piattaforma, uno per tipo di ruolo ghost'),
   ('sys_cockpit_deployments', 'nativo', 'EMENDATO per la mig 000548 (ADR-0063 D3): stato del cockpit di un tenant, deciso dal mandato di piattaforma'),
-  ('sys_cockpit_deployment_events', 'nativo', 'EMENDATO per la mig 000548 (ADR-0063 D3): storia degli stati del cockpit, scritta dal database');
+  ('sys_cockpit_deployment_events', 'nativo', 'EMENDATO per la mig 000548 (ADR-0063 D3): storia degli stati del cockpit, scritta dal database'),
+  ('sys_assistant_knowledge_sources', 'nativo', 'EMENDATO per la mig 000546 (ADR-0065): fonti della biblioteca dell''assistente, scritte solo dal caricatore della biblioteca, nessuno scrittore di importazione'),
+  ('sys_assistant_knowledge_texts', 'nativo', 'EMENDATO per la mig 000546 (ADR-0065): testi distinti e vettori della biblioteca dell''assistente, scritti solo dal caricatore'),
+  ('sys_assistant_knowledge_chunks', 'nativo', 'EMENDATO per la mig 000546 (ADR-0065): pezzi della biblioteca dell''assistente, scritti solo dal caricatore'),
+  ('sys_assistant_knowledge_refresh_queue', 'infrastruttura', 'EMENDATO per la mig 000546 (ADR-0065): registro dei pezzi da rifare della biblioteca dell''assistente, scritto al cambio del dato e svuotato dal giro'),
+  ('sys_content_document_audiences', 'nativo', 'EMENDATO per la mig 000546 (ADR-0065): pubblico dichiarato di un documento aziendale, scritto solo dall''API'),
+  ('sys_assistant_tenant_settings', 'nativo', 'EMENDATO per la mig 000546 (ADR-0065): scelte del tenant sull''assistente, scritte solo dall''API');
 
 INSERT INTO sys.sys_classificazione_direzione_dato (tabella, stato, motivo)
 SELECT tabella, stato, motivo FROM _classificazione_000429
@@ -426,15 +432,15 @@ BEGIN
   -- database vuoto le due misure coincidono (315); su uno gia' popolato le righe in piu'
   -- appartengono ad altri file e non sono un errore di questo.
   SELECT count(*) INTO n_dich FROM _classificazione_000429;
-  IF n_dich <> 351 THEN
-    RAISE EXCEPTION '000429: il file dichiara % righe di classificazione, attese 351', n_dich;
+  IF n_dich <> 357 THEN
+    RAISE EXCEPTION '000429: il file dichiara % righe di classificazione, attese 357', n_dich;
   END IF;
 
   SELECT count(*) INTO n_proprie
     FROM _classificazione_000429 d
     JOIN sys.sys_classificazione_direzione_dato c ON c.tabella = d.tabella AND c.stato = d.stato;
-  IF n_proprie <> 351 THEN
-    RAISE EXCEPTION '000429: attese 351 righe di classificazione di questo file, trovate %', n_proprie;
+  IF n_proprie <> 357 THEN
+    RAISE EXCEPTION '000429: attese 357 righe di classificazione di questo file, trovate %', n_proprie;
   END IF;
 
   SELECT count(*) INTO n_non_class FROM sys.v_tabelle_non_classificate;
@@ -461,14 +467,15 @@ BEGIN
   --   della sentinella 000447 (altrimenti ogni deploy la riportava a importato fino alla 000448).
   -- 79 ibrido e 129 importato da 000533: sys_critical_positions passa da importato a ibrido.
   -- 48 infrastruttura da 000542: le due tabelle della struttura della barra laterale.
-  IF n_ibrido <> 79 OR n_nativo <> 95 OR n_importato <> 129 OR n_infra <> 48 THEN
-    RAISE EXCEPTION '000429: conteggio inatteso — ibrido=% nativo=% importato=% infrastruttura=% (attesi 79/95/129/48)',
+  -- 100 nativo e 49 infrastruttura con la 000548 (tre tabelle del cockpit, native) e la 000546.
+  IF n_ibrido <> 79 OR n_nativo <> 100 OR n_importato <> 129 OR n_infra <> 49 THEN
+    RAISE EXCEPTION '000429: conteggio inatteso — ibrido=% nativo=% importato=% infrastruttura=% (attesi 79/100/129/49)',
       n_ibrido, n_nativo, n_importato, n_infra;
   END IF;
 
   SELECT count(*) INTO n_tot FROM sys.sys_classificazione_direzione_dato;
   n_altre := n_tot - n_proprie;
-  RAISE NOTICE '000429: 351 tabelle classificate (79 ibrido, 95 nativo, 129 importato, 48 infrastruttura); altre righe gia'' presenti, di altri file: %; v_tabelle_non_classificate a zero.', n_altre;
+  RAISE NOTICE '000429: 357 tabelle classificate (79 ibrido, 100 nativo, 129 importato, 49 infrastruttura); altre righe gia'' presenti, di altri file: %; v_tabelle_non_classificate a zero.', n_altre;
 END $$;
 
 COMMIT;

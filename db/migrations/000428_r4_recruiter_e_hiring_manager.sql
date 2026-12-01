@@ -108,7 +108,9 @@ DELETE FROM sys.sys_auth_role_permissions rp
      'me:content:read', 'me:preferences:read', 'me:preferences:update',
      'me:sessions:manage', 'surveys:respond:self', 'team:read:self',
      -- EMENDATO per la mig 000483 (ADR-0056 D4): le proprie conversazioni con l'assistente.
-     'agent_conversation:use:self'
+     'agent_conversation:use:self',
+     -- EMENDATO per la mig 000546 (ADR-0065): la ricerca web dell'assistente, filtrata in uscita.
+     'assistant_web_search:use'
    );
 
 DELETE FROM sys.sys_auth_role_permissions rp

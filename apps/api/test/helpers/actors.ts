@@ -139,6 +139,19 @@ export const tenantAdmin = (opts: { tenantId?: string } = {}): Promise<Actor> =>
   userWithRole("TENANT_ADMIN", opts);
 
 /**
+ * ADR-0067 (Enzo, 2026-12-01): il mandato HR dei test è HRMS_MANAGER di RTL. TENANT_ADMIN è un
+ * mandato tecnico della Divisione IT e non vede più tutto il tenant in chiaro: una prova che
+ * chiedeva «il mandato HR» con `tenantAdmin()` o con governo@collaudo.invalid passa da qui.
+ */
+export async function mandatoHr(): Promise<Actor> {
+  const { rows: [rtl] } = await pool.query<{ id: string }>(
+    `SELECT tenant_id AS id FROM sys.sys_tenancies WHERE tenant_code = 'RTL_BANK'`,
+  );
+  if (!rtl) throw new Error("il tenant RTL_BANK non esiste: la prova del mandato HR non ha dati veri");
+  return userWithRole("HRMS_MANAGER", { tenantId: rtl.id });
+}
+
+/**
  * Una coppia gerarchica REALE: chi possiede una posizione con almeno un riporto,
  * e chi possiede quella posizione subordinata. È la relazione su cui poggia
  * l'asse organizzativo (I16/I18): senza una coppia vera non si può provare che

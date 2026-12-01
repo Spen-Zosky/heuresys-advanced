@@ -123,7 +123,9 @@ beforeAll(async () => {
   // `HRMS_MANAGER` avrebbe `hr_mandate`, cioè `COMPENSATION = edit`, e il caso da provare
   // sparirebbe. È l'errore in cui questo file è caduto alla prima stesura: il test era rosso
   // e il codice aveva ragione.
-  const mandati = [...HR_MANDATED_ROLES, "WHISTLEBLOWING_CUSTODIAN"];
+  // TENANT_ADMIN non è più un mandato HR (ADR-0067) ma resta un mandato forte, con permessi di
+  // contenuto ancora da togliere (ADR-0064 §4): non è un ruolo neutro.
+  const mandati = [...HR_MANDATED_ROLES, "TENANT_ADMIN", "WHISTLEBLOWING_CUSTODIAN"];
   for (const v of voci) {
     if (v.resource === null || v.action === null) continue;
     const { rows } = await pool.query<{ code: string }>(

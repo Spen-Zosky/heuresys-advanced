@@ -73,7 +73,7 @@ describe("#143 F3 — le squadre seguono l'asse FUNZIONALE, non quello organizza
                                         AND ur.user_auth_role_revoked_at IS NULL
          JOIN sys.sys_auth_roles r ON r.auth_role_id = ur.user_auth_role_role_id
         WHERE u.user_status = 'ACTIVE'
-          AND r.auth_role_code IN ('TENANT_ADMIN', 'HRMS_MANAGER')
+          AND r.auth_role_code IN ('HRMS_MANAGER', 'PEOPLE_MANAGER')
         ORDER BY u.user_email LIMIT 1`,
     );
     mandatoHr = hr.rows[0]?.email;

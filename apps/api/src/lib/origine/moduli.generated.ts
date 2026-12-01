@@ -184,6 +184,8 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_assistant_knowledge_sources",
       "sys_assistant_knowledge_texts",
       "sys_assistant_question_routes",
+      "sys_content_documents",
+      "sys_content_media",
       "sys_job_families",
       "sys_job_roles",
       "sys_kpi_definitions",
@@ -468,9 +470,11 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
     ],
     "tabelle": [
       "sys_content_categories",
+      "sys_content_document_audiences",
       "sys_content_documents",
       "sys_content_media",
       "sys_content_versions",
+      "sys_organization_units",
       "sys_users"
     ]
   },

@@ -1,18 +1,18 @@
 # ATLAS — mappa cross-layer heuresys-advanced (GENERATO)
 
-> Generato da `docs/kb/tools/build_atlas.py` @ commit `21c3410` (2026-12-01T18:02:41+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
+> Generato da `docs/kb/tools/build_atlas.py` @ commit `545b024c` (2026-12-01T19:39:59+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
 
 ## Conteggi
 
 | Layer | Valore |
 |---|---|
 | Moduli API | 137 |
-| Route API | 798 |
+| Route API | 800 |
 | Pagine web | 173 |
 | Schemi shared | 153 |
 | Tabelle DB | 479 (vuote: 50) |
 | Viste / matview | 102 / 0 |
-| Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 362 |
+| Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 363 |
 
 ## Moduli API
 
@@ -33,8 +33,8 @@
 | assessment-methods | /v1/assessment-methods | 1 | 1 | 1 | 1 |
 | assessment-results | /v1/assessment-results | 3 | 2 | 2 | 2 |
 | assessments | /v1/assessments | 4 | 3 | 2 | 2 |
-| assistant-knowledge | /v1/assistant-knowledge | 7 | 1 | 14 | 3 |
-| auth | /v1/auth, /v1/auth/mfa | 35 | 3 | 16 | 8 |
+| assistant-knowledge | /v1/assistant-knowledge | 7 | 1 | 16 | 4 |
+| auth | /v1/auth, /v1/auth/mfa | 35 | 3 | 16 | 9 |
 | blueprint-activations | /v1/blueprint-activations | 5 | 3 | 4 | 1 |
 | blueprint-families | /v1/blueprint-families | 5 | 4 | 4 | 1 |
 | blueprint-overrides | /v1/blueprint-overrides | 4 | 3 | 3 | 1 |
@@ -50,7 +50,7 @@
 | career-paths | /v1/career-paths | 5 | 4 | 2 | 2 |
 | cockpit | /v1/cockpit | 3 | 2 | 53 | 1 |
 | compensation | /v1/compensation | 16 | 2 | 20 | 5 |
-| content | /v1/content | 20 | 5 | 5 | 5 |
+| content | /v1/content | 22 | 5 | 7 | 5 |
 | content-blueprint-links | /v1/content-blueprint-links | 5 | 4 | 4 | 1 |
 | dashboard | /v1/dashboard | 4 | 1 | 28 | 5 |
 | data-classification | /v1/data-classification | 1 | 1 | 1 | 1 |
@@ -83,7 +83,7 @@
 | lifecycle | /v1/lifecycle | 4 | 1 | 4 | 1 |
 | mandate-acts | /v1/mandate-acts | 6 | 1 | 5 | 0 |
 | mandatory-training | /v1/mandatory-training | 1 | 1 | 8 | 1 |
-| me | /v1/me | 78 | 32 | 64 | 57 |
+| me | /v1/me | 78 | 32 | 64 | 58 |
 | me-requests | — | 0 | 0 | 5 | 1 |
 | mentorship | /v1/mentorship | 17 | 4 | 5 | 3 |
 | mfa-policy | /v1/mfa-policy | 4 | 2 | 4 | 1 |

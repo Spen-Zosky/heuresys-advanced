@@ -694,6 +694,12 @@
     "metodo": "POST",
     "percorso": "/categories",
     "ragione": "struttura del tenant, non una singola persona"
+   },
+   "put_by_id_audience": {
+    "classe": "C",
+    "metodo": "PUT",
+    "percorso": "/:id/audience",
+    "ragione": "cambia chi legge un documento aziendale: un pubblico allargato rivela un documento riservato"
    }
   },
   "content-blueprint-links": {

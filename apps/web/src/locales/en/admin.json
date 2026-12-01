@@ -1477,6 +1477,37 @@
     "tabs": {
       "documents": "Documents",
       "categories": "Categories"
+    },
+    "audience": {
+      "title": "Who reads the document",
+      "description": "The audience decides who reads the document in the personal area and who finds it with the assistant. Content managers always see it.",
+      "whoReads": "Audience",
+      "mode": {
+        "TUTTI_I_LETTORI": "As today",
+        "TENANT": "The whole company",
+        "SCELTO": "Chosen roles or units",
+        "RISERVATO": "Reserved"
+      },
+      "modeHelp": {
+        "TUTTI_I_LETTORI": "No declared audience: whoever reads published documents reads it.",
+        "TENANT": "Everyone in the company.",
+        "SCELTO": "Only those holding one of the roles or working in one of the chosen units.",
+        "RISERVATO": "Only content managers."
+      },
+      "roles": "Roles",
+      "units": "Organisational units",
+      "withDescendants": "including the units below",
+      "removeUnit": "Remove",
+      "addUnit": "Add unit",
+      "chooseUnit": "Choose a unit",
+      "unitUnknown": "Unit not visible",
+      "noUnitsPermission": "Your profile does not read organisational units.",
+      "emptyChoice": "Choose at least one role or unit.",
+      "save": "Save the audience",
+      "saving": "Saving…",
+      "saved": "Audience saved.",
+      "saveError": "The audience was not saved.",
+      "loadError": "The document audience could not be read."
     }
   },
   "insights": {

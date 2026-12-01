@@ -130,7 +130,7 @@ export default function ContentEditPage() {
   const perms = useCurrentUserPermissions();
   const can = useMemo(() => {
     const set = new Set(perms.data?.permissions ?? []);
-    return { update: set.has("content:update"), delete: set.has("content:delete"), publish: set.has("content:publish") };
+    return { update: set.has("content:update"), delete: set.has("content:delete"), publish: set.has("content:publish"), readUnits: set.has("organization_unit:read") };
   }, [perms.data]);
 
   const invalidateDoc = () => {
@@ -397,6 +397,7 @@ export default function ContentEditPage() {
       </Card>
 
       <ContentMediaPanel documentId={id} canEdit={can.update} />
+      {can.update && <PubblicoDocumentoPanel documentId={id} canReadUnits={can.readUnits} />}
 
       <Card data-testid="content-links">
         <CardHeader>
@@ -486,5 +487,6 @@ export default function ContentEditPage() {
   );
 }
 import { ContentMediaPanel } from "../../../../components/ContentMediaPanel";
+import { PubblicoDocumentoPanel } from "@/components/PubblicoDocumentoPanel";
 import { useFormat } from "@/lib/format";
 import { NomePersona } from "@/components/nome-persona";

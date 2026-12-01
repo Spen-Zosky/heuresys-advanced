@@ -209,3 +209,22 @@ export type ListContentMediaResponse = z.infer<typeof ListContentMediaResponseSc
 export const ContentMediaDocParamSchema = z.object({ id: z.uuid() });
 export const ContentMediaIdParamSchema = z.object({ mediaId: z.uuid() });
 export const ContentMediaDeleteResponseSchema = z.object({ deleted: z.literal(true) });
+
+/* --- R4b (ADR-0065 D6): il pubblico dichiarato di un documento -------------------------- */
+export const ContentAudienceKindSchema = z.enum(["TENANT", "RUOLO", "UNITA", "RISERVATO"]);
+export type ContentAudienceKind = z.infer<typeof ContentAudienceKindSchema>;
+export const ContentAudienceEntrySchema = z
+  .object({
+    kind: ContentAudienceKindSchema,
+    roleCode: z.string().regex(/^[A-Z][A-Z0-9_]*$/).max(64).nullable(),
+    unitId: z.uuid().nullable(),
+    withDescendants: z.boolean(),
+  })
+  .refine((v) => (v.kind === "RUOLO") === (v.roleCode !== null) && (v.kind === "UNITA") === (v.unitId !== null), {
+    message: "RUOLO wants a roleCode, UNITA a unitId, the others neither",
+  });
+export type ContentAudienceEntry = z.infer<typeof ContentAudienceEntrySchema>;
+/** Vuoto = come prima: il documento lo legge chi legge i contenuti del tenant. */
+export const ContentAudienceSetSchema = z.object({ items: z.array(ContentAudienceEntrySchema).max(50) });
+export const ContentAudienceResponseSchema = z.object({ items: z.array(ContentAudienceEntrySchema) });
+export type ContentAudienceResponse = z.infer<typeof ContentAudienceResponseSchema>;

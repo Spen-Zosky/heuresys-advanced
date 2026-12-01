@@ -4,7 +4,8 @@
  * cap④ CMS P2 — LIVE DATA E2E for the publish workflow (in_review chain) + the ESS
  * knowledge base. A TENANT_ADMIN authors a document, submits it for review, publishes
  * it; an employee (same tenant) then reads it in /me/handbook. Drafts never appear in
- * the handbook. Two real browser contexts (author + reader); all data is live.
+ * the handbook. A reserved audience (R4b, ADR-0065 D6) hides it again from the employee.
+ * Two real browser contexts (author + reader); all data is live.
  */
 
 import { test, expect } from "@playwright/test";
@@ -74,6 +75,19 @@ test("admin submits → publishes; employee reads it in the handbook; draft stay
     await emp.getByTestId("handbook-row").filter({ hasText: title }).getByTestId("handbook-row-link").click();
     await expect(emp.getByTestId("handbook-detail-page")).toBeVisible({ timeout: 30_000 });
     await expect(emp.getByTestId("handbook-body")).toContainText("Read me in the handbook.");
+
+    // --- R4b (ADR-0065 D6): the admin reserves the document; the employee no longer finds it ---
+    await expect(admin.getByTestId("content-audience")).toBeVisible({ timeout: 30_000 });
+    await admin.getByTestId("content-audience-mode-RISERVATO").check();
+    await Promise.all([
+      admin.waitForResponse((r) => r.url().endsWith("/audience") && r.request().method() === "PUT" && r.ok()),
+      admin.getByTestId("content-audience-save").click(),
+    ]);
+    await expect(admin.getByTestId("content-audience-saved")).toBeVisible();
+    await emp.goto("/me/handbook", { waitUntil: "domcontentloaded", timeout: 60_000 });
+    await expect(emp.getByTestId("handbook-page")).toBeVisible({ timeout: 45_000 });
+    await emp.getByTestId("handbook-search").fill(title);
+    await expect(emp.getByTestId("handbook-row").filter({ hasText: title })).toHaveCount(0, { timeout: 10_000 });
 
     // --- cleanup: unpublish → draft → hard-delete both docs ---
     await Promise.all([

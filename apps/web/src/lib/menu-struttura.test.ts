@@ -21,8 +21,9 @@ describe("costruisciDaStruttura", () => {
   it("mostra solo ciò che il ruolo può aprire e usa il nome della struttura", () => {
     const g = costruisciDaStruttura(NODI, visibili("a", "b"), "it");
     expect(g).toHaveLength(1);
-    expect(g[0]!.albero.rami.map((r) => r.chiave)).toEqual(["b:aree"]); // «vuoto»: c non è permessa
-    expect(g[0]!.albero.rami[0]!.voci.map((x) => [x.id, x.label])).toEqual([["a", "Alfa"]]); // b è nascosta
+    // «vuoto» sparisce (c non è permessa); b è nascosta, quindi «aree» ha una sola voce e la fa salire
+    expect(g[0]!.albero.rami).toEqual([]);
+    expect(g[0]!.albero.voci.map((x) => [x.id, x.label])).toEqual([["a", "Alfa"]]);
   });
   it("sceglie la lingua", () => {
     const g = costruisciDaStruttura(NODI, visibili("a"), "en");
@@ -34,14 +35,20 @@ describe("costruisciDaStruttura", () => {
   it("un ramo nascosto toglie anche le sue voci", () => {
     const nodi = NODI.map((x) => (x.nodeKey === "b:aree" ? { ...x, hidden: true } : x));
     const g = costruisciDaStruttura(nodi, visibili("a", "c"), "it");
-    expect(g[0]!.albero.rami.map((r) => r.chiave)).toEqual(["b:vuoto"]);
+    expect(g[0]!.albero.rami).toEqual([]);
+    expect(g[0]!.albero.voci.map((x) => x.id)).toEqual(["c"]); // «aree» nascosto; «vuoto» ha una sola voce e la fa salire
   });
   it("una voce permessa che la struttura non conosce resta visibile nel suo gruppo", () => {
     const g = costruisciDaStruttura(NODI, visibili("a", "nuova"), "it");
-    expect(g[0]!.albero.voci.map((x) => x.id)).toEqual(["nuova"]);
+    expect(g[0]!.albero.voci.map((x) => x.id).sort()).toEqual(["a", "nuova"]);
   });
   it("una voce nascosta apposta non rientra come orfana", () => {
     const g = costruisciDaStruttura(NODI, visibili("b"), "it");
     expect(g).toEqual([]);
+  });
+  it("un ramo con una sola voce permessa e nessun sotto-ramo non fa intestazione: la voce sale, come nella struttura del codice", () => {
+    const g = costruisciDaStruttura(NODI, visibili("a", "c"), "it");
+    expect(g[0]!.albero.rami.map((r) => r.chiave)).toEqual([]);
+    expect(g[0]!.albero.voci.map((x) => x.id).sort()).toEqual(["a", "c"]);
   });
 });

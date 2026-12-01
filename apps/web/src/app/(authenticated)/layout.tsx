@@ -174,7 +174,8 @@ import { CorpoGruppo, useScorrimentoMenu } from "../../components/menu-laterale"
 import { BarraLaterale } from "../../components/barra-laterale";
 import { applicaOrdine, inizialeMaiuscola } from "@/lib/menu-testi";
 import { ReteDiPagina } from "../../lib/leggibile";
-import { alberoDelGruppo, ICONA_GRUPPO, ICONA_RAMO, ICONA_VOCE, ramoDi, type VoceMenu } from "../../lib/menu-albero";
+import { alberoDelGruppo, costruisciDaStruttura, ICONA_GRUPPO, ICONA_RAMO, ICONA_VOCE, ramoDi, type VoceMenu } from "../../lib/menu-albero";
+import { useStrutturaPubblicata } from "../../lib/api/ui-structure";
 
 const ICON = "h-4 w-4 shrink-0";
 
@@ -384,6 +385,7 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
   const pathname = usePathname() ?? "";
   const me = useCurrentUser();
   const ifaces = useMyInterfaces();
+  const struttura = useStrutturaPubblicata();
   const permessiPersona = useCurrentUserPermissions();
   const logout = useLogout();
   const updatePrefs = useUpdateMyPreferences();
@@ -395,7 +397,7 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
   const idratato = useSyncExternalStore(nienteDaAscoltare, () => true, () => false);
   useScorrimentoMenu(pathname, idratato && !!me.data && !!ifaces.data);
 
-  if (!idratato || me.isLoading || ifaces.isLoading) {
+  if (!idratato || me.isLoading || ifaces.isLoading || struttura.isLoading) {
     return (
       <main className="min-h-screen flex items-center justify-center">
         <span data-testid="app-loading" className="text-sm text-muted-foreground">{t("loading")}</span>
@@ -477,17 +479,44 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
   }
   const minOrder = (items: Array<{ ordine: number }>) => Math.min(...items.map((i) => i.ordine));
   const iconaDi = (v: VoceMenu) => ICON_MAP[v.icona ?? ""] ?? FALLBACK_ICON;
-  const iconaRamoDi = (chiave: string): ReactNode => ICON_MAP[ICONA_RAMO[chiave] ?? ""] ?? null;
+  const iconaRamoDi = (chiave: string, icona?: string | null): ReactNode => ICON_MAP[icona ?? ICONA_RAMO[chiave] ?? ""] ?? null;
   const iconeGruppi: Record<string, ReactNode> = Object.fromEntries(
     [...byGroup.keys()].map((sub) => [`nav-${sub}`, ICON_MAP[ICONA_GRUPPO[sub] ?? ""] ?? FALLBACK_ICON]),
   );
-  const groups: NavGroup[] = [...byGroup.entries()]
+  const groupsDelCodice: NavGroup[] = [...byGroup.entries()]
     .sort(([, a], [, b]) => minOrder(a) - minOrder(b))
     .map(([sub, items]) => ({
       id: `nav-${sub}`,
       label: t(`shell:nav.groups.${sub === "me" ? "me_area" : sub}`, { defaultValue: sub }),
       customContent: <CorpoGruppo id={`nav-${sub}`} albero={alberoDelGruppo(items)} attiva={activeRoute} icone={iconaDi} iconaRamo={iconaRamoDi} />,
     }));
+
+  // Passo 2 del pennino: se esiste una struttura pubblicata nel database vale per tutti; senza,
+  // resta quella del codice. La struttura non dà accesso: le voci sono quelle che il ruolo può aprire.
+  const pubblicata = struttura.data?.published ?? null;
+  let groups: NavGroup[] = groupsDelCodice;
+  if (pubblicata) {
+    const visibili = new Map<string, VoceMenu & { gruppoCodice: string }>();
+    for (const section of sections) {
+      for (const i of section.interfaces) {
+        const etichetta = i18n.language === "en"
+          ? t(`shell:nav.voci.${i.route.replace(/^\//, "").replace(/\//g, "_")}`, { defaultValue: i.label })
+          : i.label;
+        visibili.set(i.code, {
+          id: i.code, label: inizialeMaiuscola(etichetta), href: i.route, icona: ICONA_VOCE[i.route] ?? i.icon ?? null,
+          ordine: i.order, gruppoCodice: ramoDi(i.route, i.sidebarGroup).gruppo,
+          ...(NAV_TESTID[i.code] ? { testId: NAV_TESTID[i.code] } : {}),
+        });
+      }
+    }
+    const daStruttura = costruisciDaStruttura(pubblicata.nodes, visibili, i18n.language);
+    groups = daStruttura.map((g) => ({
+      id: `nav-${g.id}`,
+      label: g.etichetta,
+      customContent: <CorpoGruppo id={`nav-${g.id}`} albero={g.albero} attiva={activeRoute} icone={iconaDi} iconaRamo={iconaRamoDi} />,
+    }));
+    for (const g of daStruttura) iconeGruppi[`nav-${g.id}`] = ICON_MAP[g.icona ?? ""] ?? FALLBACK_ICON;
+  }
 
   // L'ordine dei gruppi scelto dalla persona (preferenze sul server) vale anche per il menu mobile e
   // per la ricerca Ctrl+K, non solo per la barra a sinistra (che lo applica da sé, in `BarraLaterale`).

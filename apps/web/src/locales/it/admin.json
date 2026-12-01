@@ -927,6 +927,7 @@
       "tenant_materialization": "Costruzione del tenant",
       "timeline": "Cronologia",
       "training_initiative": "Iniziative di formazione",
+      "ui_structure": "Struttura della barra laterale",
       "user": "Utenti",
       "user_position_assignment": "Assegnazioni alle posizioni",
       "user_profile": "Profili delle persone",
@@ -944,6 +945,7 @@
       "performance_review": "Valutazioni delle prestazioni",
       "review_cycle": "Cicli di valutazione",
       "ghost_unit": "Backstage",
+      "cockpit": "Cockpit dei ruoli",
       "ui_structure": "Struttura della barra laterale"
     },
     "actions": {
@@ -2714,6 +2716,52 @@
         "PROCESSI": "Processi e progetti",
         "AMMINISTRAZIONE": "Amministrazione e retribuzioni"
       }
+    },
+    "cockpitRuoli": {
+      "titolo": "Cockpit dei ruoli",
+      "legendaDecide": "Ogni ruolo dell'organizzazione ghost con il suo cockpit e lo stato. Un cockpit approvato lo usa chi tiene il ruolo; finché è in prova lo usa solo l'agente. Le decisioni le prendi tu, con una conferma, e restano nella storia.",
+      "legendaLegge": "Ogni ruolo dell'organizzazione ghost con il suo cockpit e lo stato. Approvare, rimettere in prova e ritirare un cockpit spetta al mandato di piattaforma.",
+      "colonne": {
+        "ruolo": "Ruolo",
+        "tipo": "Tipo",
+        "modello": "Modello di cockpit",
+        "ultimoPassaggio": "Ultimo passaggio",
+        "decisioni": "Decisioni",
+        "stato": "Stato"
+      },
+      "nessunModello": "Nessun modello ancora",
+      "dallaCatena": "impostato dalla piattaforma",
+      "caption_one": "{{count}} ruolo",
+      "caption_other": "{{count}} ruoli",
+      "vuoto": "Nessun ruolo nell'organizzazione ghost di questo tenant",
+      "stati": {
+        "DA_PREPARARE": "Da preparare",
+        "PROTOTIPO": "Prototipo",
+        "IN_PROVA": "In prova",
+        "APPROVATO": "Approvato",
+        "RITIRATO": "Ritirato"
+      },
+      "decisioni": {
+        "APPROVA": "Approva",
+        "RIPROVA": "Rimetti in prova",
+        "RITIRA": "Ritira"
+      },
+      "conferma": {
+        "titolo": {
+          "APPROVA": "Approvare il cockpit?",
+          "RIPROVA": "Rimettere in prova il cockpit?",
+          "RITIRA": "Ritirare il cockpit?"
+        },
+        "testo": {
+          "APPROVA": "Il cockpit del ruolo «{{ruolo}}» diventa approvato per questo tenant: da adesso lo usa chi tiene il ruolo. Puoi sempre rimetterlo in prova.",
+          "RIPROVA": "Il cockpit del ruolo «{{ruolo}}» torna in prova: lo usa solo l'agente finché non lo approvi di nuovo.",
+          "RITIRA": "Il cockpit del ruolo «{{ruolo}}» viene ritirato per questo tenant e non lo usa più nessuno. Per riaverlo servirà prepararlo di nuovo."
+        },
+        "annulla": "Annulla",
+        "inCorso": "Registrazione in corso…",
+        "errore": "La decisione non è passata"
+      },
+      "unitaChiusa": "unità non più aperta"
     }
   }
 }

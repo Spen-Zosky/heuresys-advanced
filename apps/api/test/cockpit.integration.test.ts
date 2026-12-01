@@ -19,7 +19,7 @@ import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { loginRaw } from "./helpers/login.js";
 import { pool, closePool } from "../src/db/client.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
-import { spia } from "../src/modules/cockpit/service.js";
+import { cockpitService, spia } from "../src/modules/cockpit/service.js";
 import type { CockpitIndicator, CockpitRolesResponse, CockpitTodayResponse } from "@heuresys/shared";
 
 interface S { cookies: Map<string, string>; tenantId: string }
@@ -326,29 +326,38 @@ describe("/v1/cockpit integration", () => {
     expect(vietato.statusCode).toBe(409);
     expect((vietato.json() as { error: { code: string } }).error.code).toBe("COCKPIT_PASSAGGIO_NON_AMMESSO");
 
-    // Andata e ritorno: lo stato torna com'era, e la storia ha due righe in più con chi ha deciso.
+    // Le utenze di collaudo sono SERVICE: hanno il permesso ma non sono persone, e la guardia di
+    // 000544 non le lascia decidere. Il servizio lo dice con un 403, non con un 500, e niente cambia.
+    const servizio = await suite.app.inject({ method: "POST", url, headers: h,
+      payload: { decision: d.status === "IN_PROVA" ? "APPROVA" : "RIPROVA", expectedStatus: d.status } });
+    expect(servizio.statusCode).toBe(403);
+    expect((servizio.json() as { error: { code: string } }).error.code).toBe("PERMISSION_DENIED");
+
+    // Andata e ritorno con una persona in forza del tenant, attraverso il servizio (la rotta la
+    // ammette solo con cockpit:approve, provato sopra): lo stato torna com'era e la storia ha due
+    // righe in più con chi ha deciso. Le persone vere non si impersonano, quindi niente login.
+    const persona = await pool.query<{ id: string }>(
+      `SELECT user_id AS id FROM sys.sys_users
+        WHERE user_tenant_id = $1 AND sys.sys_cockpit_persona_in_forza(user_id)
+        ORDER BY user_email LIMIT 1`, [s.tenantId]);
+    const chi = persona.rows[0]?.id;
+    if (!chi) throw new Error("nel tenant HR di prova non c'è una persona in forza");
+    const attore = { userId: chi, tenantId: s.tenantId, roles: ["HRMS_MANAGER" as const] };
     const prima = await pool.query<{ n: string }>(
       `SELECT count(*) AS n FROM sys.sys_cockpit_deployment_events WHERE cockpit_deployment_id = $1`, [d.id]);
-    const andata = d.status === "IN_PROVA" ? { decision: "APPROVA", to: "APPROVATO" } : { decision: "RIPROVA", to: "IN_PROVA" };
-    const ritorno = d.status === "IN_PROVA" ? "RIPROVA" : "APPROVA";
-    try {
-      const a = await suite.app.inject({ method: "POST", url, headers: h, payload: { decision: andata.decision, expectedStatus: d.status } });
-      expect(a.statusCode).toBe(200);
-      const b = a.json() as CockpitRolesResponse;
-      expect(b.canDecide).toBe(true);
-      expect(b.items.find((i) => i.deploymentId === d.id)?.status).toBe(andata.to);
-    } finally {
-      const r = await suite.app.inject({ method: "POST", url, headers: h, payload: { decision: ritorno, expectedStatus: andata.to } });
-      expect(r.statusCode).toBe(200);
-    }
+    const andata = d.status === "IN_PROVA"
+      ? { decision: "APPROVA" as const, to: "APPROVATO" as const } : { decision: "RIPROVA" as const, to: "IN_PROVA" as const };
+    const ritorno = d.status === "IN_PROVA" ? "RIPROVA" as const : "APPROVA" as const;
+    const a = await cockpitService.decide(attore, d.id, { decision: andata.decision, expectedStatus: d.status as "IN_PROVA" | "APPROVATO" });
+    expect(a.items.find((i) => i.deploymentId === d.id)?.status).toBe(andata.to);
+    await cockpitService.decide(attore, d.id, { decision: ritorno, expectedStatus: andata.to });
     const ora = await pool.query<{ status: string }>(
       `SELECT cockpit_deployment_status AS status FROM sys.sys_cockpit_deployments WHERE cockpit_deployment_id = $1`, [d.id]);
     expect(ora.rows[0]?.status).toBe(d.status);
     const dopo = await pool.query<{ n: string; by: string }>(
-      `SELECT count(*) AS n, count(DISTINCT e.cockpit_deployment_event_by) FILTER (WHERE u.user_email = $2) AS by
-         FROM sys.sys_cockpit_deployment_events e LEFT JOIN sys.sys_users u ON u.user_id = e.cockpit_deployment_event_by
-        WHERE e.cockpit_deployment_id = $1`, [d.id, PIATTAFORMA]);
+      `SELECT count(*) AS n, count(*) FILTER (WHERE cockpit_deployment_event_by = $2) AS by
+         FROM sys.sys_cockpit_deployment_events WHERE cockpit_deployment_id = $1`, [d.id, chi]);
     expect(Number(dopo.rows[0]?.n)).toBe(Number(prima.rows[0]?.n) + 2);
-    expect(Number(dopo.rows[0]?.by)).toBe(1);
+    expect(Number(dopo.rows[0]?.by)).toBeGreaterThanOrEqual(2);
   });
 });

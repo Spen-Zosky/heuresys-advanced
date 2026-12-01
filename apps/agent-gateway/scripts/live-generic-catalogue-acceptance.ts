@@ -21,10 +21,13 @@ import { createHmac } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { passwordDiProva, segretoTotp } from "./live-accesso.js";
+import { conProfilo } from "./profilo-di-accesso.js";
 
 const API = (process.env.HEURESYS_API ?? "http://localhost:3001").replace(/\/$/, "");
 const GATEWAY = (process.env.AGENT_GATEWAY ?? "http://localhost:8790").replace(/\/$/, "");
 const EMAIL = process.env.ACC_EMAIL ?? "valentina.conti@rtl-bank.org";
+// ADR-0066: chi ha più ruoli entra con un profilo solo, dichiarato qui.
+const PROFILO = process.env.ACC_PROFILO ?? "HRMS_MANAGER";
 // Lo stesso default di FileAuditSink (audit-sink.ts:90). Scriverne uno diverso qui
 // sembra innocuo e non lo e': il lettore guarderebbe un file che nessuno scrive, non
 // troverebbe niente, e un diario «vuoto» verrebbe scambiato per «nessuna decisione».
@@ -64,6 +67,7 @@ async function login(): Promise<string> {
   });
   const j1 = (await r1.json()) as { status: string; challengeToken?: string };
   if (j1.status === "success") return cookiesFrom(r1);
+  if (j1.status === "role_selection_required") return cookiesFrom(await conProfilo(API, r1, j1, PROFILO));
   const secret = await segretoTotp(EMAIL);
   if (j1.status !== "mfa_required" || !j1.challengeToken || !secret) {
     throw new Error(`login inatteso: ${JSON.stringify(j1)}`);
@@ -73,6 +77,7 @@ async function login(): Promise<string> {
     body: JSON.stringify({ email: EMAIL, password, challengeToken: j1.challengeToken, mfaCode: totp(secret) }),
   });
   const j2 = (await r2.json()) as { status: string };
+  if (j2.status === "role_selection_required") return cookiesFrom(await conProfilo(API, r2, j2, PROFILO));
   if (j2.status !== "success") throw new Error(`secondo fattore fallito: ${JSON.stringify(j2)}`);
   return cookiesFrom(r2);
 }

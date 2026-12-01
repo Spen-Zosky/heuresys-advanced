@@ -74,7 +74,7 @@ import {
 } from "./webauthn-service.js";
 import { ConsoleMailer, type IMailer } from "./mailer.js";
 import { createAuthService, type AuthService } from "./service.js";
-import { setAccessCookie, setAuthCookies } from "./tokens.js";
+import { setAccessCookie, setAuthCookies, setSelectionCookies } from "./tokens.js";
 import { env } from "../../config/env.js";
 import { pool } from "../../db/client.js";
 
@@ -580,6 +580,16 @@ export const mfaRoutes: FastifyPluginAsyncZod<MfaRoutesOptions> = async (app, op
         ip: req.ip ?? null,
         userAgent: typeof ua === "string" ? ua.slice(0, 1024) : null,
       });
+      if (result.status === "role_selection_required") {
+        setSelectionCookies(reply, { accessJwt: result.accessJwt, csrfToken: result.csrfToken, secure: secureCookies });
+        return {
+          status: "role_selection_required" as const,
+          user: result.user,
+          profiles: result.profiles,
+          lastRoleCode: result.lastRoleCode,
+          csrfToken: result.csrfToken,
+        };
+      }
       setAuthCookies(reply, {
         accessJwt: result.accessJwt,
         refreshToken: result.refreshToken,
@@ -646,6 +656,8 @@ export const mfaRoutes: FastifyPluginAsyncZod<MfaRoutesOptions> = async (app, op
       jti: randomUUID(),
       fam: sessione.familyId,
       sua: Math.floor(adesso.getTime() / 1000),
+      // ADR-0066 D3: la conferma non cambia il profilo della sessione.
+      ...(req.user!.activeRole ? { ar: req.user!.activeRole } : {}),
     });
     setAccessCookie(reply, accessJwt, secureCookies);
     await authRepo.insertLoginEvent(pool, {

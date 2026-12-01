@@ -42,8 +42,8 @@ const PAOLO_EMAIL = "paolo.caputo@rtl-bank.org";
 
 interface S { cookies: Map<string, string>; csrfToken: string }
 function ch(c: Map<string, string>) { return [...c.entries()].map(([n, v]) => `${n}=${v}`).join("; "); }
-async function login(t: TestApp, email: string): Promise<S> {
-  const r = await loginRaw(t.app, email, PWD);
+async function login(t: TestApp, email: string, profilo?: string): Promise<S> {
+  const r = await loginRaw(t.app, email, PWD, profilo ? { profilo } : {});
   const cookies = new Map<string, string>();
   for (const c of r.cookies) cookies.set(c.name, c.value);
   return { cookies, csrfToken: (r.json() as { csrfToken: string }).csrfToken };
@@ -94,7 +94,8 @@ describe("#32 A/L7 compensation & reward read", () => {
 
     admin = await login(suite, "platform-test-admin@collaudo.invalid");
     federica = await login(suite, "governo@collaudo.invalid"); // TENANT_ADMIN (HR mandate)
-    paolo = await login(suite, PAOLO_EMAIL); // MANAGER (+CEO granted) → org sub-tree
+    // ADR-0066: paolo entra con il profilo CEO che la prova gli concede.
+    paolo = await login(suite, PAOLO_EMAIL, "CEO"); // CEO granted → org sub-tree
     tommaso = await login(suite, "tommaso.fiore@rtl-bank.org"); // USER (no compensation_intelligence:read)
 
     const t = await pool.query<{ user_tenant_id: string }>(

@@ -455,9 +455,11 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
     ],
     "tabelle": [
       "sys_content_categories",
+      "sys_content_document_audiences",
       "sys_content_documents",
       "sys_content_media",
       "sys_content_versions",
+      "sys_organization_units",
       "sys_users"
     ]
   },

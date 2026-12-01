@@ -2420,7 +2420,68 @@
       "elenco": "Elenco",
       "storia": "Storia",
       "deriva": "Deriva",
-      "cockpit": "Cockpit"
+      "cockpit": "Cockpit",
+      "conoscenza": "Conoscenza dell'assistente"
+    },
+    "conoscenza": {
+      "copertura": {
+        "titolo": "Copertura delle domande",
+        "legendaPiattaforma": "Per ogni settimana, da dove è arrivata la risposta dell'assistente, in tutti i clienti insieme. Una domanda non coperta non ha trovato né dati né documenti.",
+        "legendaTenant": "Per ogni settimana, da dove è arrivata la risposta dell'assistente nel tuo cliente. Una domanda non coperta non ha trovato né dati né documenti.",
+        "caption_one": "{{count}} settimana",
+        "caption_other": "{{count}} settimane",
+        "vuoto": "Nessuna domanda all'assistente nelle ultime otto settimane."
+      },
+      "proposte": {
+        "titolo": "Proposte della settimana",
+        "legenda": "Ogni lunedì le domande non coperte della settimana prima si raggruppano in proposte: un sinonimo per un concetto che esiste, un documento da scrivere, un concetto nuovo. Niente entra nella mappa senza la tua approvazione; il lavoro approvato passa da una modifica con le sue prove.",
+        "caption_one": "{{count}} proposta",
+        "caption_other": "{{count}} proposte",
+        "vuoto": "Nessuna proposta: le domande non coperte non si sono ripetute."
+      },
+      "colonne": {
+        "settimana": "Settimana dal",
+        "concetto": "Dai dati",
+        "biblioteca": "Dalla biblioteca",
+        "web": "Dal web",
+        "nonCoperta": "Non coperte",
+        "totale": "Domande",
+        "coperta": "Coperte",
+        "tipo": "Tipo",
+        "proposta": "Proposta e domande",
+        "domande": "Domande",
+        "clienti": "Clienti",
+        "decisioni": "Decisione",
+        "stato": "Stato"
+      },
+      "tipi": {
+        "SINONIMO": "Sinonimo",
+        "DOCUMENTO": "Documento",
+        "CONCETTO": "Concetto nuovo"
+      },
+      "sinonimoDi": "«{{termini}}» per il concetto {{concetto}}",
+      "decisioni": {
+        "APPROVATA": "Approva",
+        "RIFIUTATA": "Rifiuta"
+      },
+      "stati": {
+        "PROPOSTA": "Da decidere",
+        "APPROVATA": "Approvata",
+        "RIFIUTATA": "Rifiutata"
+      },
+      "conferma": {
+        "titolo": {
+          "APPROVATA": "Approvare la proposta?",
+          "RIFIUTATA": "Rifiutare la proposta?"
+        },
+        "testo": {
+          "APPROVATA": "La proposta «{{termini}}» diventa lavoro da fare: una descrizione, un documento o un concetto, con le sue prove.",
+          "RIFIUTATA": "La proposta «{{termini}}» si chiude senza lavoro; se le domande tornano, il giro di lunedì ne farà una nuova."
+        },
+        "errore": "La decisione non è stata registrata",
+        "annulla": "Annulla",
+        "inCorso": "Registrazione in corso…"
+      }
     },
     "legendaAlbero": "Il Backstage dal vertice in giù, con le persone di ogni unità reale (il responsabile in grassetto). Doppio clic su un riquadro per aprirne la scheda.",
     "legendaDeriva": "I riquadri bordati di colore sono in deriva rispetto all'albero vivo.",

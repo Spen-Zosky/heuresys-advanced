@@ -41,6 +41,7 @@ import { NomeGhost, SchedeGhostProvider, useSchedaGhost, valoreTratto, type Dati
 import { GuidaBackstage } from "./_components/guida";
 import { CockpitOggi } from "./_components/cockpit";
 import { CockpitRuoli } from "./_components/cockpit-ruoli";
+import { ConoscenzaAssistente } from "./_components/conoscenza";
 
 export default function BackstagePage() {
   const { t } = useTranslation("admin");
@@ -127,6 +128,9 @@ function Backstage({ tenantId }: { tenantId: string | null }) {
   // mandato di piattaforma, che lo approva. L'API lo dà anche a HRMS_MANAGER per l'agente del suo ruolo.
   const ruoli = useCurrentUserPermissions();
   const vedeCockpit = ruoli.data?.roles.includes("PLATFORM_ADMIN") ?? false;
+  // R3b del piano RAG: la conoscenza dell'assistente, come l'API: la copertura al mandato di
+  // conoscenza (PLATFORM_ADMIN, HRMS_MANAGER), le proposte al solo mandato di piattaforma.
+  const vedeConoscenza = vedeCockpit || (ruoli.data?.roles.includes("HRMS_MANAGER") ?? false);
 
   const vive = useMemo(() => new Map<string, UnitaViva>((org.data?.unita ?? []).map((u) => [u.id, u])), [org.data]);
   const dati: DatiBackstage = useMemo(() => ({
@@ -196,6 +200,7 @@ function Backstage({ tenantId }: { tenantId: string | null }) {
               { id: "elenco", titolo: t("backstage.schede.elenco"), conteggio: attive.length, contenuto: <Elenco dati={dati} /> },
               { id: "storia", titolo: t("backstage.schede.storia"), conteggio: dati.storia.length, contenuto: <Storia dati={dati} isError={st.isError} error={st.error} /> },
               { id: "deriva", titolo: t("backstage.schede.deriva"), conteggio: dati.deriva.length, contenuto: <Deriva dati={dati} tenantId={tenantId} isError={dr.isError} error={dr.error} /> },
+              ...(vedeConoscenza ? [{ id: "conoscenza", titolo: t("backstage.schede.conoscenza"), contenuto: <ConoscenzaAssistente decide={vedeCockpit} /> }] : []),
             ]}
           />
         )}

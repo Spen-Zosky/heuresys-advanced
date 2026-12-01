@@ -10,14 +10,19 @@
  * matching semantico. Se Voyage non risponde, o la chiave manca, la ricerca resta per parole e lo
  * dichiara (`semantic: false`): una ricerca che fallisce in silenzio sembrerebbe «niente trovato».
  */
-import type { KnowledgeConceptsQuery, KnowledgeConceptsResult, KnowledgeHit, KnowledgeSearchQuery, KnowledgeSearchResult, KnowledgeSource } from "@heuresys/shared";
+import type {
+  DecideKnowledgeProposalBody, KnowledgeConceptsQuery, KnowledgeConceptsResult, KnowledgeCoverageQuery, KnowledgeCoverageResult,
+  KnowledgeHit, KnowledgeProposal, KnowledgeProposalList, KnowledgeProposalsQuery, KnowledgeSearchQuery, KnowledgeSearchResult,
+  KnowledgeSource, RecordQuestionRouteBody, RecordQuestionRouteResult,
+} from "@heuresys/shared";
 import { pool } from "../../db/client.js";
 import type { ActorContext } from "../../lib/actor.js";
-import { NotFoundError } from "../../errors/index.js";
+import { ConflictError, ForbiddenError, NotFoundError } from "../../errors/index.js";
 import { makeEmbedder, type Embedder } from "../semantic-matching/voyage-client.js";
 import { withQueryCache } from "../semantic-matching/query-embedding-cache.js";
 import * as repo from "./repository.js";
-import { haMandatoConoscenzaTecnica } from "../../lib/scope/mandati.js";
+import { haMandatoConoscenzaTecnica, haMandatoPiattaforma } from "../../lib/scope/mandati.js";
+import { lunedi, paginaModello, paroleDeiNomi, rendiGenerica } from "./domande.js";
 
 export const LIMITE_PREDEFINITO = 6;
 
@@ -78,6 +83,58 @@ export const assistantKnowledgeService = {
     };
   },
 
+  /**
+   * R3b (D11 livello 4): la strada di un giro. La scrive solo il gettone dell'agente, per la
+   * persona e il tenant del gettone; la domanda si rende generica qui, con i nomi del tenant.
+   */
+  async registraStrada(a: ActorContext, body: RecordQuestionRouteBody): Promise<RecordQuestionRouteResult> {
+    if (!a.agente) throw new ForbiddenError("Only an agent token records a question route", "QUESTION_ROUTE_AGENT_ONLY");
+    if (!a.tenantId) throw new ForbiddenError("A question route belongs to a tenant", "QUESTION_ROUTE_NO_TENANT");
+    const week = lunedi(new Date());
+    let genericQuestion: string | null = null;
+    if (body.route === "NON_COPERTA" && body.question) {
+      genericQuestion = rendiGenerica(body.question, paroleDeiNomi(await repo.nomiDelTenant(pool, a.tenantId)));
+    }
+    await repo.scriviStrada(pool, {
+      tenantId: a.tenantId, week, route: body.route, roles: [...a.roles].sort(),
+      page: paginaModello(body.page), genericQuestion,
+    });
+    return { route: body.route, week, genericQuestion };
+  },
+
+  /** R3b: la copertura per settimana. Il mandato di piattaforma vede tutti i tenant, HRMS_MANAGER il suo. */
+  async copertura(a: ActorContext, q: KnowledgeCoverageQuery): Promise<KnowledgeCoverageResult> {
+    if (!haMandatoConoscenzaTecnica(a)) throw new ForbiddenError("Coverage is for the knowledge mandate", "PERMISSION_DENIED");
+    const piattaforma = haMandatoPiattaforma(a);
+    if (!piattaforma && !a.tenantId) throw new ForbiddenError("Coverage belongs to a tenant", "PERMISSION_DENIED");
+    const righe = await repo.copertura(pool, piattaforma ? null : a.tenantId, q.weeks ?? 8);
+    return {
+      scope: piattaforma ? "PIATTAFORMA" : "TENANT",
+      weeks: righe.map((r) => {
+        const totale = r.concetto + r.biblioteca + r.web + r.non_coperta;
+        return {
+          week: r.week, concetto: r.concetto, biblioteca: r.biblioteca, web: r.web, nonCoperta: r.non_coperta, totale,
+          coperta: totale === 0 ? 0 : Math.round(((totale - r.non_coperta) / totale) * 1000) / 1000,
+        };
+      }),
+    };
+  },
+
+  /** R3b: le proposte della settimana, al solo mandato di piattaforma (D11: «al ruolo di Enzo»). */
+  async proposte(a: ActorContext, q: KnowledgeProposalsQuery): Promise<KnowledgeProposalList> {
+    if (!haMandatoPiattaforma(a)) throw new ForbiddenError("Proposals are for the platform mandate", "PERMISSION_DENIED");
+    return { items: (await repo.proposte(pool, q.status ?? null)).map(daRigaProposta) };
+  },
+
+  async decidiProposta(a: ActorContext, id: string, body: DecideKnowledgeProposalBody): Promise<KnowledgeProposal> {
+    if (!haMandatoPiattaforma(a)) throw new ForbiddenError("Proposals are for the platform mandate", "PERMISSION_DENIED");
+    const r = await repo.decidiProposta(pool, id, body.status);
+    if (r) return daRigaProposta(r);
+    const esiste = (await repo.proposte(pool, null)).some((p) => p.id === id);
+    if (!esiste) throw new NotFoundError("Knowledge proposal", "KNOWLEDGE_PROPOSAL_NOT_FOUND");
+    throw new ConflictError("The proposal is already decided", "KNOWLEDGE_PROPOSAL_DECIDED");
+  },
+
   async fonte(a: ActorContext, id: string): Promise<KnowledgeSource> {
     const trovata = await repo.fonte(pool, lettoreDi(a), id);
     // Una fonte che la persona non può vedere non esiste per lei: 404, non 403.
@@ -85,3 +142,10 @@ export const assistantKnowledgeService = {
     return { ...trovata.fonte, chunks: trovata.pezzi };
   },
 };
+
+function daRigaProposta(r: repo.RigaProposta): KnowledgeProposal {
+  return {
+    id: r.id, week: r.week, kind: r.kind, conceptId: r.concept_id, terms: r.terms, questions: r.questions,
+    occurrences: r.occurrences, tenants: r.tenants, status: r.status, decidedAt: r.decided_at,
+  };
+}

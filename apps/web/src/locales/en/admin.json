@@ -2420,7 +2420,68 @@
       "elenco": "List",
       "storia": "History",
       "deriva": "Drift",
-      "cockpit": "Cockpit"
+      "cockpit": "Cockpit",
+      "conoscenza": "Assistant knowledge"
+    },
+    "conoscenza": {
+      "copertura": {
+        "titolo": "Question coverage",
+        "legendaPiattaforma": "For each week, where the assistant's answer came from, across all clients. An uncovered question found neither data nor documents.",
+        "legendaTenant": "For each week, where the assistant's answer came from in your client. An uncovered question found neither data nor documents.",
+        "caption_one": "{{count}} week",
+        "caption_other": "{{count}} weeks",
+        "vuoto": "No questions to the assistant in the last eight weeks."
+      },
+      "proposte": {
+        "titolo": "Weekly proposals",
+        "legenda": "Every Monday the previous week's uncovered questions are grouped into proposals: a synonym for an existing concept, a document to write, a new concept. Nothing enters the map without your approval; approved work goes through a change with its tests.",
+        "caption_one": "{{count}} proposal",
+        "caption_other": "{{count}} proposals",
+        "vuoto": "No proposals: uncovered questions did not repeat."
+      },
+      "colonne": {
+        "settimana": "Week from",
+        "concetto": "From data",
+        "biblioteca": "From the library",
+        "web": "From the web",
+        "nonCoperta": "Uncovered",
+        "totale": "Questions",
+        "coperta": "Covered",
+        "tipo": "Type",
+        "proposta": "Proposal and questions",
+        "domande": "Questions",
+        "clienti": "Clients",
+        "decisioni": "Decision",
+        "stato": "Status"
+      },
+      "tipi": {
+        "SINONIMO": "Synonym",
+        "DOCUMENTO": "Document",
+        "CONCETTO": "New concept"
+      },
+      "sinonimoDi": "“{{termini}}” for the concept {{concetto}}",
+      "decisioni": {
+        "APPROVATA": "Approve",
+        "RIFIUTATA": "Reject"
+      },
+      "stati": {
+        "PROPOSTA": "To decide",
+        "APPROVATA": "Approved",
+        "RIFIUTATA": "Rejected"
+      },
+      "conferma": {
+        "titolo": {
+          "APPROVATA": "Approve the proposal?",
+          "RIFIUTATA": "Reject the proposal?"
+        },
+        "testo": {
+          "APPROVATA": "The proposal “{{termini}}” becomes work to do: a description, a document or a concept, with its tests.",
+          "RIFIUTATA": "The proposal “{{termini}}” closes with no work; if the questions come back, Monday's run will make a new one."
+        },
+        "errore": "The decision was not recorded",
+        "annulla": "Cancel",
+        "inCorso": "Recording…"
+      }
     },
     "legendaAlbero": "Backstage from the apex down, with the people of each real unit (the head in bold). Double-click a box to open its card.",
     "legendaDeriva": "Boxes with a colored border are drifting from the live tree.",

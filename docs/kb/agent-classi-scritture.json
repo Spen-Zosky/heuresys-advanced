@@ -226,6 +226,20 @@
     "ragione": "valutazione di una persona (ADR-0036 §5: EVALUATION)"
    }
   },
+  "assistant-knowledge": {
+   "post_proposals_by_id_decision": {
+    "fuori": "piattaforma",
+    "metodo": "POST",
+    "percorso": "/proposals/:id/decision",
+    "ragione": "la decisione sulle proposte della mappa dei concetti è del mandato di piattaforma, dal Backstage (ADR-0065 D11)"
+   },
+   "post_question_routes": {
+    "fuori": "governo-agenti",
+    "metodo": "POST",
+    "percorso": "/question-routes",
+    "ragione": "la strada del giro la scrive il gateway col gettone d'agente a fine giro, non è uno strumento dell'agente (ADR-0065 D11, come il registro delle chiamate)"
+   }
+  },
   "auth": {
    "delete_factors_by_factorid": {
     "fuori": "accessi",

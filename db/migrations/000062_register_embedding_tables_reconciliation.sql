@@ -286,7 +286,11 @@ VALUES
   ('sys_content_document_audiences', 'D', 'EXCLUDE', NULL,
    '[sign-off: EXCLUDE — pubblico dichiarato di un documento aziendale (ADR-0065, mig 000546): righe scritte solo dall''applicazione, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000546.]'),
   ('sys_assistant_tenant_settings', 'D', 'EXCLUDE', NULL,
-   '[sign-off: EXCLUDE — scelte del tenant sull''assistente (interruttore della ricerca web) (ADR-0065, mig 000546): righe scritte solo dall''applicazione, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000546.]')
+   '[sign-off: EXCLUDE — scelte del tenant sull''assistente (interruttore della ricerca web) (ADR-0065, mig 000546): righe scritte solo dall''applicazione, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000546.]'),
+  ('sys_assistant_question_routes', 'D', 'EXCLUDE', NULL,
+   '[sign-off: EXCLUDE — strade delle risposte dell''assistente, senza la persona (ADR-0065 D11, mig 000552): righe scritte solo dall''applicazione, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000552.]'),
+  ('sys_assistant_knowledge_proposals', 'D', 'EXCLUDE', NULL,
+   '[sign-off: EXCLUDE — proposte settimanali per la mappa dei concetti e la biblioteca (ADR-0065 D11, mig 000552): righe scritte solo dal giro settimanale, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000552.]')
 ON CONFLICT (reconciliation_registry_table_name) DO NOTHING;
 
 DO $$

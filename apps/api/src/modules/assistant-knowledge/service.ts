@@ -10,6 +10,7 @@
  * matching semantico. Se Voyage non risponde, o la chiave manca, la ricerca resta per parole e lo
  * dichiara (`semantic: false`): una ricerca che fallisce in silenzio sembrerebbe «niente trovato».
  */
+import { pubblicoDi } from "../content/pubblico.js";
 import type {
   DecideKnowledgeProposalBody, KnowledgeConceptsQuery, KnowledgeConceptsResult, KnowledgeCoverageQuery, KnowledgeCoverageResult,
   KnowledgeHit, KnowledgeProposal, KnowledgeProposalList, KnowledgeProposalsQuery, KnowledgeSearchQuery, KnowledgeSearchResult,
@@ -49,7 +50,9 @@ const defaultDeps: AssistantKnowledgeDeps = { makeEmbedder: () => withQueryCache
 export async function lettoreDi(a: ActorContext): Promise<repo.Lettore> {
   const tecnico = haMandatoConoscenzaTecnica(a);
   const base = { pubblici: tecnico ? (["TUTTI", "TECNICO"] as const) : (["TUTTI"] as const) };
-  if (!a.tenantId) return { ...base, scaffali: ["PIATTAFORMA"], tenantId: null, permessi: [], perimetroTenant: false, unita: [] };
+  if (!a.tenantId) {
+    return { ...base, scaffali: ["PIATTAFORMA"], tenantId: null, permessi: [], perimetroTenant: false, unita: [], pubblico: { gestore: false, ruoli: [], unita: [], antenati: [] } };
+  }
   const scope = await resolveOrgReadScope(pool, a);
   const perimetroTenant = scope.kind === "all" || scope.kind === "tenant";
   return {
@@ -59,6 +62,7 @@ export async function lettoreDi(a: ActorContext): Promise<repo.Lettore> {
     permessi: userPermissionCodes(a),
     perimetroTenant,
     unita: perimetroTenant ? [] : await ownUnitIds(pool, a.userId),
+    pubblico: await pubblicoDi(pool, a),
   };
 }
 
@@ -69,6 +73,9 @@ export const ROTTE_DI_RILETTURA: Readonly<Record<string, (id: string) => string>
   unita: (id) => `/organization-units/${id}`,
   ruolo: (id) => `/job-roles/${id}`,
   kpi: (id) => `/kpi-definitions/${id}`,
+  // R4b: la pagina dell'area personale applica pubblico, stato e finestra del documento; il gateway
+  // la usa come verifica e tiene il testo del pezzo (pagina e paragrafo del PDF), che la pagina non ha.
+  documento: (id) => `/me/content/${id}`,
 };
 
 export function percorsoDiRilettura(shelf: string, kind: string, rowId: string | null): string | null {

@@ -7,12 +7,20 @@
  * sessione, con perimetro, {omissis}, 403 e secondo fattore come nelle pagine. Un pezzo che la
  * rilettura nega (NON_AUTORIZZATO), chiede la conferma del secondo fattore, o non trova più (404 o
  * altro errore) esce dal risultato: l'indice da solo non mostra mai un testo del tenant.
+ *
+ * I DOCUMENTI AZIENDALI (R4b). Per un pezzo di genere `documento` la rilettura è la verifica: la
+ * pagina dell'area personale risponde solo se il documento è pubblicato, nella sua finestra e la
+ * persona sta nel suo pubblico. Il testo resta quello del pezzo, perché porta la pagina e il
+ * paragrafo del PDF che la pagina non ha; il documento intero si apre dalla sua pagina.
  */
 
 /** Oltre questa misura la risposta viva si tronca: il modello ha già la fonte da aprire. */
 export const RILETTURA_MAX = 4000;
 
-interface Pezzo { livePath?: string | null; text?: unknown; [k: string]: unknown }
+interface Pezzo { livePath?: string | null; kind?: unknown; text?: unknown; [k: string]: unknown }
+
+/** I generi la cui rilettura verifica l'accesso e lascia il testo del pezzo. */
+export const GENERI_VERIFICATI: ReadonlySet<string> = new Set(["documento"]);
 
 const negata = (v: unknown): boolean => {
   const esito = (v as { esito?: unknown } | null)?.esito;
@@ -39,6 +47,7 @@ export async function rileggiPezzi(risposta: unknown, leggi: (percorso: string) 
       continue;
     }
     if (negata(vivo)) { tolti += 1; continue; }
+    if (typeof h.kind === "string" && GENERI_VERIFICATI.has(h.kind)) { tenuti.push({ ...h, riletto: true }); continue; }
     const testo = JSON.stringify(vivo);
     tenuti.push({ ...h, text: testo.length > RILETTURA_MAX ? `${testo.slice(0, RILETTURA_MAX)}…` : testo, riletto: true });
   }

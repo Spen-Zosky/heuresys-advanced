@@ -316,14 +316,14 @@ export function buildHeuresysMcp(
       rdQ("hrx_matching_my_job_roles", "I ruoli più vicini al profilo della persona", "/matching/me/job-roles"),
       rdQ("hrx_matching_my_occupations", "Le professioni (ESCO) più vicine al profilo della persona", "/matching/me/occupations"),
       rdQ("hrx_tenant_consolidations_list", "Le consolidazioni del tenant e il loro stato", "/tenant-consolidations"),
-      // ADR-0065 R2 e R4: la biblioteca dell'assistente. Cerca per parole e per significato nei
-      // documenti della piattaforma e nell'organizzazione del tenant che la persona può leggere
+      // ADR-0065 R2, R4 e R4b: la biblioteca dell'assistente. Cerca per parole e per significato nei
+      // documenti della piattaforma, nell'organizzazione e nei documenti aziendali del tenant che la persona può leggere
       // (l'API filtra per scaffale, pubblico, tenant, permesso e perimetro). I pezzi del tenant si
       // rileggono dal vivo con la sessione della persona (D3b, rilettura.ts): il modello riceve la
       // risposta viva, e un pezzo che la persona non può più leggere esce.
       tool(
         "hrx_conoscenza_cerca",
-        "Cerca nella biblioteca (guide, wiki, decisioni di architettura della piattaforma; processi, posizioni, unità, ruoli e KPI del tenant) i pezzi di testo che rispondono alla domanda, per parole e per significato. Usalo per le domande su come si fa, che cosa significa, quale regola vale, e per trovare un processo, una posizione o un KPI quando non sai come si chiama. Ritorna al più 8 pezzi con titolo, testo e `path` da citare come fonte `documento`; i pezzi del tenant hanno il testo riletto ora dalla pagina (`riletto: true`).",
+        "Cerca nella biblioteca (guide, wiki, decisioni di architettura della piattaforma; processi, posizioni, unità, ruoli e KPI del tenant; documenti aziendali pubblicati, con i PDF allegati) i pezzi di testo che rispondono alla domanda, per parole e per significato. Usalo per le domande su come si fa, che cosa significa, quale regola vale, che cosa dice un regolamento, e per trovare un processo, una posizione o un KPI quando non sai come si chiama. Ritorna al più 8 pezzi con titolo, testo e `path` da citare come fonte `documento`; per un documento aziendale `locator` dice pagina e paragrafo, da citare. I pezzi del tenant sono verificati ora con la pagina (`riletto: true`): processi, posizioni e simili con il testo della pagina, i documenti con il loro testo dopo il controllo del pubblico.",
         { q: z.string().min(2).max(500), limit: z.number().int().min(1).max(8).optional() },
         async (a: { q: string; limit?: number }) => {
           const trovati = await client.call("GET", conQuery("/assistant-knowledge/search", { q: a.q, ...(a.limit ? { limit: a.limit } : {}) }));

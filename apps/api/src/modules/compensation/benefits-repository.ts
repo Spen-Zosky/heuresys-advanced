@@ -1,6 +1,6 @@
 /**
  * apps/api/src/modules/compensation/benefits-repository.ts — welfare e benefit del tenant (piano pagine mancanti,
- * gruppo 4c, migrazione 000553). Sola lettura, SQL parametrizzato, ogni riga filtrata sul tenant (I5: FK più
+ * gruppo 4c, migrazione 000554). Sola lettura, SQL parametrizzato, ogni riga filtrata sul tenant (I5: FK più
  * filtro, mai RLS) e, fuori dal mandato HR, sulle persone del perimetro organizzativo (`userIds`, dal risolutore
  * dell'asse, I16-I20).
  *

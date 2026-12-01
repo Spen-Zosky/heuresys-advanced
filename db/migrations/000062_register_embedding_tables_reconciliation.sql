@@ -292,9 +292,9 @@ VALUES
   ('sys_assistant_knowledge_proposals', 'D', 'EXCLUDE', NULL,
    '[sign-off: EXCLUDE — proposte settimanali per la mappa dei concetti e la biblioteca (ADR-0065 D11, mig 000552): righe scritte solo dal giro settimanale, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000552.]'),
   ('sys_benefit_plans', 'D', 'EXCLUDE', NULL,
-   '[sign-off: EXCLUDE — catalogo dei piani di welfare e benefit del tenant (piano pagine mancanti 4c, mig 000553): scritto dalla catena per RTL, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000553.]'),
+   '[sign-off: EXCLUDE — catalogo dei piani di welfare e benefit del tenant (piano pagine mancanti 4c, mig 000554): scritto dalla catena per RTL, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000554.]'),
   ('sys_user_benefit_enrollments', 'D', 'EXCLUDE', NULL,
-   '[sign-off: EXCLUDE — adesioni delle persone ai piani di welfare (piano pagine mancanti 4c, mig 000553): ricavate dai contratti dalla catena, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000553.]')
+   '[sign-off: EXCLUDE — adesioni delle persone ai piani di welfare (piano pagine mancanti 4c, mig 000554): ricavate dai contratti dalla catena, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000554.]')
 ON CONFLICT (reconciliation_registry_table_name) DO NOTHING;
 
 DO $$

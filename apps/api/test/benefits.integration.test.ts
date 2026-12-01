@@ -1,7 +1,7 @@
 /**
  * apps/api/test/benefits.integration.test.ts — /v1/compensation/benefits (piano pagine mancanti, gruppo 4c).
  *
- * Welfare e benefit di RTL_BANK (migrazione 000553). Le prove: i conteggi di ogni piano tornano con le sue
+ * Welfare e benefit di RTL_BANK (migrazione 000554). Le prove: i conteggi di ogni piano tornano con le sue
  * adesioni e con la tabella; un'adesione mascherata o non attiva non ha costo e resta fuori dalle somme; ogni
  * segnalazione è vera sul database; fuori dal mandato HR il perimetro non va oltre il proprio.
  */

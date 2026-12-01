@@ -1,5 +1,5 @@
 -- ============================================================================
--- 000553 — Welfare e benefit: il catalogo dei piani del tenant, le adesioni delle persone, la voce di menu.
+-- 000554 — Welfare e benefit: il catalogo dei piani del tenant, le adesioni delle persone, la voce di menu.
 --
 -- Piano docs/piani/PIANO_pagine-mancanti-sidebar_20261130.md, gruppo 4c: la pagina /compensation/benefits
 -- della barra laterale approvata da Enzo (2026-11-28). Fino a oggi il database non aveva nessuna tabella di
@@ -100,7 +100,7 @@ CREATE TRIGGER sys_benefit_plans_set_updated_at BEFORE UPDATE ON sys.sys_benefit
   FOR EACH ROW EXECUTE FUNCTION sys.sys_set_updated_at();
 
 COMMENT ON TABLE sys.sys_benefit_plans IS
-  'Piano pagine mancanti 4c, mig 000553: il catalogo dei piani di welfare e benefit di un tenant; nome e descrizione in italiano, inglese in sys_reference_translations.';
+  'Piano pagine mancanti 4c, mig 000554: il catalogo dei piani di welfare e benefit di un tenant; nome e descrizione in italiano, inglese in sys_reference_translations.';
 
 CREATE TABLE IF NOT EXISTS sys.sys_user_benefit_enrollments (
   user_benefit_enrollment_id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -132,7 +132,7 @@ CREATE TRIGGER sys_user_benefit_enrollments_set_updated_at BEFORE UPDATE ON sys.
   FOR EACH ROW EXECUTE FUNCTION sys.sys_set_updated_at();
 
 COMMENT ON TABLE sys.sys_user_benefit_enrollments IS
-  'Piano pagine mancanti 4c, mig 000553: le adesioni delle persone ai piani di welfare e benefit, una per persona, piano e contratto.';
+  'Piano pagine mancanti 4c, mig 000554: le adesioni delle persone ai piani di welfare e benefit, una per persona, piano e contratto.';
 
 -- ---------------------------------------------------------------------------- l'inglese dei nomi dei piani
 INSERT INTO sys.sys_translatable_field (entity_table, entity_pk_column, field, entity_field_column, note)
@@ -148,13 +148,13 @@ WHERE (sys_translatable_field.entity_pk_column, sys_translatable_field.entity_fi
       IS DISTINCT FROM (EXCLUDED.entity_pk_column, EXCLUDED.entity_field_column, EXCLUDED.note);
 
 -- ---------------------------------------------------------------------------- la misura prima
-CREATE TEMP TABLE _pop_prima_553 ON COMMIT DROP AS
+CREATE TEMP TABLE _pop_prima_554 ON COMMIT DROP AS
 SELECT (SELECT count(*) FROM sys.sys_users) AS persone,
        (SELECT count(*) FROM sys.sys_user_contracts) AS contratti,
        (SELECT count(*) FROM sys.sys_user_pay_slips) AS buste;
 
 -- ---------------------------------------------------------------------------- il catalogo di RTL Bank
-CREATE TEMP TABLE _piani_553 (
+CREATE TEMP TABLE _piani_554 (
   codice text PRIMARY KEY, nome text NOT NULL, nome_en text NOT NULL, descr text NOT NULL, descr_en text NOT NULL,
   categoria text NOT NULL, ente text NOT NULL, ente_en text NOT NULL, regola text NOT NULL,
   quota_azienda numeric, pct_azienda numeric, quota_persona numeric,
@@ -162,7 +162,7 @@ CREATE TEMP TABLE _piani_553 (
   -- per i piani SU_ADESIONE: la quota di persone che aderisce (in centesimi) e il ritardo massimo in giorni
   quota_adesione int, ritardo int
 ) ON COMMIT DROP;
-INSERT INTO _piani_553 VALUES
+INSERT INTO _piani_554 VALUES
   ('ASSISTENZA_SANITARIA', 'Assistenza sanitaria integrativa', 'Supplementary health care',
    'Rimborso delle spese mediche e prevenzione per la persona, attraverso la cassa sanitaria di categoria del credito.',
    'Reimbursement of medical expenses and prevention for the employee, through the credit sector health fund.',
@@ -208,13 +208,13 @@ INSERT INTO sys.sys_benefit_plans
 SELECT uuid_generate_v5('7c1e5a20-0553-4b7e-9f2a-be0e1f170553'::uuid, t.tenant_id::text || '|' || p.codice),
        t.tenant_id, p.codice, p.nome, p.descr, p.categoria, p.ente, p.regola,
        p.quota_azienda, p.pct_azienda, p.quota_persona, p.dal, p.al, p.stato
-  FROM _piani_553 p
+  FROM _piani_554 p
   JOIN sys.sys_tenancies t ON t.tenant_code = 'RTL_BANK'
 ON CONFLICT (benefit_plan_id) DO NOTHING;
 
 INSERT INTO sys.sys_reference_translations (entity_table, entity_id, field, locale, text, source)
 SELECT 'sys_benefit_plans', bp.benefit_plan_id, f.field, 'en', f.text, 'MANUAL'
-  FROM _piani_553 p
+  FROM _piani_554 p
   JOIN sys.sys_tenancies t ON t.tenant_code = 'RTL_BANK'
   JOIN sys.sys_benefit_plans bp ON bp.benefit_plan_tenant_id = t.tenant_id AND bp.benefit_plan_code = p.codice
   CROSS JOIN LATERAL (VALUES ('name', p.nome_en), ('description', p.descr_en), ('provider', p.ente_en)) AS f(field, text)
@@ -253,7 +253,7 @@ candidati AS (
          ('x' || substr(md5(k.user_id::text || '|' || p.codice), 1, 8))::bit(32)::bigint AS impronta
     FROM contratti k
     JOIN sys.sys_benefit_plans bp ON bp.benefit_plan_tenant_id = k.tenant_id
-    JOIN _piani_553 p ON p.codice = bp.benefit_plan_code
+    JOIN _piani_554 p ON p.codice = bp.benefit_plan_code
 ),
 adesioni AS (
   SELECT c.*,
@@ -286,7 +286,7 @@ SELECT uuid_generate_v5('7c1e5a20-0553-4b7e-9f2a-be0e1f170553'::uuid, a.user_con
 ON CONFLICT (user_benefit_enrollment_id) DO NOTHING;
 
 -- ---------------------------------------------------------------------------- la voce di menu
-CREATE TEMP TABLE _menu_prima_553 ON COMMIT DROP AS
+CREATE TEMP TABLE _menu_prima_554 ON COMMIT DROP AS
 SELECT ui_interface_code AS codice, ui_interface_sidebar_group AS gruppo,
        ui_interface_order AS ord, ui_interface_is_active AS attiva
   FROM sys.sys_ui_interfaces
@@ -325,10 +325,10 @@ BEGIN
   -- 1. Le due tabelle sono classificate (000429) e registrate (000062), come ogni tabella nuova.
   SELECT count(*) INTO n FROM sys.sys_classificazione_direzione_dato
    WHERE tabella IN ('sys_benefit_plans', 'sys_user_benefit_enrollments');
-  IF n <> 2 THEN RAISE EXCEPTION '000553: le due tabelle nuove non sono classificate in 000429 (%)', n; END IF;
+  IF n <> 2 THEN RAISE EXCEPTION '000554: le due tabelle nuove non sono classificate in 000429 (%)', n; END IF;
   SELECT count(*) INTO n FROM sys.sys_reconciliation_registry
    WHERE reconciliation_registry_table_name IN ('sys_benefit_plans', 'sys_user_benefit_enrollments');
-  IF n <> 2 THEN RAISE EXCEPTION '000553: le due tabelle nuove non sono registrate in 000062 (%)', n; END IF;
+  IF n <> 2 THEN RAISE EXCEPTION '000554: le due tabelle nuove non sono registrate in 000062 (%)', n; END IF;
 
   -- 2. Il catalogo e le adesioni di RTL, se RTL c'è: nove piani, ognuno dei nove con il nome inglese; adesioni coerenti
   --    nel tenant (persona, piano e contratto dello stesso tenant e della stessa persona). Le date non si
@@ -336,14 +336,14 @@ BEGIN
   SELECT tenant_id INTO v_rtl FROM sys.sys_tenancies WHERE tenant_code = 'RTL_BANK';
   IF v_rtl IS NOT NULL THEN
     SELECT count(*) INTO n FROM sys.sys_benefit_plans WHERE benefit_plan_tenant_id = v_rtl;
-    IF n < 9 THEN RAISE EXCEPTION '000553: il catalogo di RTL ha % piani, attesi almeno 9', n; END IF;
+    IF n < 9 THEN RAISE EXCEPTION '000554: il catalogo di RTL ha % piani, attesi almeno 9', n; END IF;
     SELECT count(*) INTO n FROM sys.sys_benefit_plans bp
      WHERE bp.benefit_plan_tenant_id = v_rtl
-       AND bp.benefit_plan_code IN (SELECT codice FROM _piani_553)
+       AND bp.benefit_plan_code IN (SELECT codice FROM _piani_554)
        AND NOT EXISTS (SELECT 1 FROM sys.sys_reference_translations t
                         WHERE t.entity_table = 'sys_benefit_plans' AND t.entity_id = bp.benefit_plan_id
                           AND t.field = 'name' AND t.locale = 'en');
-    IF n <> 0 THEN RAISE EXCEPTION '000553: % piani di RTL senza il nome inglese', n; END IF;
+    IF n <> 0 THEN RAISE EXCEPTION '000554: % piani di RTL senza il nome inglese', n; END IF;
   END IF;
   SELECT count(*) INTO n
     FROM sys.sys_user_benefit_enrollments e
@@ -354,50 +354,50 @@ BEGIN
       OR bp.benefit_plan_tenant_id <> e.user_benefit_enrollment_tenant_id
       OR (c.user_contract_id IS NOT NULL AND (c.user_contract_tenant_id <> e.user_benefit_enrollment_tenant_id
                                               OR c.user_contract_user_id <> e.user_benefit_enrollment_user_id));
-  IF n <> 0 THEN RAISE EXCEPTION '000553: % adesioni incoerenti con persona, piano o contratto', n; END IF;
+  IF n <> 0 THEN RAISE EXCEPTION '000554: % adesioni incoerenti con persona, piano o contratto', n; END IF;
 
   -- 3. POST-CONDIZIONE SU CIÒ CHE NON DOVEVA CAMBIARE: persone, contratti e buste paga sono quelli di prima.
-  SELECT count(*) INTO n FROM _pop_prima_553 p
+  SELECT count(*) INTO n FROM _pop_prima_554 p
    WHERE p.persone <> (SELECT count(*) FROM sys.sys_users)
       OR p.contratti <> (SELECT count(*) FROM sys.sys_user_contracts)
       OR p.buste <> (SELECT count(*) FROM sys.sys_user_pay_slips);
-  IF n <> 0 THEN RAISE EXCEPTION '000553: le popolazioni di persone, contratti o buste paga sono cambiate'; END IF;
+  IF n <> 0 THEN RAISE EXCEPTION '000554: le popolazioni di persone, contratti o buste paga sono cambiate'; END IF;
 
   -- 4. La voce di menu: il permesso esiste, una rotta una voce, attiva, con l'inglese e la sua classe.
   SELECT count(*) INTO n FROM sys.sys_auth_permissions WHERE auth_permission_code = 'compensation_intelligence:read';
-  IF n <> 1 THEN RAISE EXCEPTION '000553: il permesso compensation_intelligence:read non c''è'; END IF;
+  IF n <> 1 THEN RAISE EXCEPTION '000554: il permesso compensation_intelligence:read non c''è'; END IF;
   SELECT count(*) INTO n FROM sys.sys_ui_interfaces
    WHERE ui_interface_route = '/compensation/benefits' AND ui_interface_is_active AND NOT ui_interface_requires_admin;
-  IF n <> 1 THEN RAISE EXCEPTION '000553: attesa 1 voce attiva per /compensation/benefits, trovate %', n; END IF;
+  IF n <> 1 THEN RAISE EXCEPTION '000554: attesa 1 voce attiva per /compensation/benefits, trovate %', n; END IF;
   SELECT count(*) INTO n
     FROM sys.sys_reference_translations t
     JOIN sys.sys_ui_interfaces i ON i.ui_interface_id = t.entity_id
    WHERE t.entity_table = 'sys_ui_interfaces' AND t.locale = 'en' AND t.field = 'ui_interface_label'
      AND i.ui_interface_code = 'compensation-benefits';
-  IF n <> 1 THEN RAISE EXCEPTION '000553: manca la traduzione EN della voce'; END IF;
+  IF n <> 1 THEN RAISE EXCEPTION '000554: manca la traduzione EN della voce'; END IF;
 
   -- 5. POST-CONDIZIONE: nessuna voce preesistente si è mossa.
   SELECT count(*) INTO v_cambiate
-    FROM _menu_prima_553 p
+    FROM _menu_prima_554 p
     JOIN sys.sys_ui_interfaces i ON i.ui_interface_code = p.codice
    WHERE i.ui_interface_sidebar_group <> p.gruppo OR i.ui_interface_order <> p.ord
       OR i.ui_interface_is_active <> p.attiva;
-  IF v_cambiate <> 0 THEN RAISE EXCEPTION '000553: % voci di menu esistenti sono cambiate', v_cambiate; END IF;
+  IF v_cambiate <> 0 THEN RAISE EXCEPTION '000554: % voci di menu esistenti sono cambiate', v_cambiate; END IF;
 
   -- 6. Le dichiarazioni di classe: quella di questo file e il totale (spostato qui da 000550).
   SELECT count(*) INTO n
     FROM sys.sys_ui_interface_data_classes dc
     JOIN sys.sys_ui_interfaces i ON i.ui_interface_id = dc.ui_interface_id
    WHERE i.ui_interface_code = 'compensation-benefits' AND dc.data_class = 'COMPENSATION';
-  IF n <> 1 THEN RAISE EXCEPTION '000553: attesa 1 dichiarazione di classe COMPENSATION, trovate %', n; END IF;
+  IF n <> 1 THEN RAISE EXCEPTION '000554: attesa 1 dichiarazione di classe COMPENSATION, trovate %', n; END IF;
   SELECT count(*) INTO n_totale FROM sys.sys_ui_interface_data_classes;
   IF n_totale <> 59 THEN
-    RAISE EXCEPTION '000553: le dichiarazioni di classe totali sono % invece di 59 — chi ne aggiunge '
+    RAISE EXCEPTION '000554: le dichiarazioni di classe totali sono % invece di 59 — chi ne aggiunge '
                     'sposta questo conteggio nel proprio file', n_totale;
   END IF;
 
   SELECT count(*) INTO n FROM sys.sys_user_benefit_enrollments;
-  RAISE NOTICE '000553: piani %, adesioni %, 1 voce di menu, 0 voci cambiate',
+  RAISE NOTICE '000554: piani %, adesioni %, 1 voce di menu, 0 voci cambiate',
     (SELECT count(*) FROM sys.sys_benefit_plans), n;
 END $$;
 

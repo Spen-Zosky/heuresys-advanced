@@ -16,7 +16,7 @@
 -- LE CLASSI DI DATO (cancello di domains-f7.integration.test.ts, RESOURCE_DATA_CLASS): leave → PERSONAL,
 -- compensation_intelligence → COMPENSATION, learning → SKILL, come le altre voci delle stesse resource.
 --
--- IL CONTEGGIO TOTALE DELLE DICHIARAZIONI era qui (55 + 3 = 58) e si è spostato in 000553, che ne aggiunge
+-- IL CONTEGGIO TOTALE DELLE DICHIARAZIONI era qui (55 + 3 = 58) e si è spostato in 000554, che ne aggiunge
 -- una: qui resta la guardia delle sole righe di questo file.
 --
 -- I GRUPPI E GLI ORDINI stanno dentro gli intervalli dei gruppi della 000484 (people fra 400 e 499, dopo

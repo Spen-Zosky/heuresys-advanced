@@ -411,8 +411,8 @@ VALUES
   ('sys_assistant_tenant_settings', 'nativo', 'EMENDATO per la mig 000546 (ADR-0065): scelte del tenant sull''assistente, scritte solo dall''API'),
   ('sys_assistant_question_routes', 'infrastruttura', 'EMENDATO per la mig 000552 (ADR-0065 D11): strade delle risposte dell''assistente, telemetria senza la persona, scritta solo dall''API'),
   ('sys_assistant_knowledge_proposals', 'infrastruttura', 'EMENDATO per la mig 000552 (ADR-0065 D11): proposte settimanali per la mappa dei concetti, della piattaforma, scritte dal giro settimanale'),
-  ('sys_benefit_plans', 'nativo', 'EMENDATO per la mig 000553 (piano pagine mancanti 4c): catalogo dei piani di welfare e benefit del tenant, scritto dalla catena per RTL e in futuro dall''API'),
-  ('sys_user_benefit_enrollments', 'nativo', 'EMENDATO per la mig 000553 (piano pagine mancanti 4c): adesioni delle persone ai piani di welfare, ricavate dai contratti dalla catena per RTL e in futuro scritte dall''API');
+  ('sys_benefit_plans', 'nativo', 'EMENDATO per la mig 000554 (piano pagine mancanti 4c): catalogo dei piani di welfare e benefit del tenant, scritto dalla catena per RTL e in futuro dall''API'),
+  ('sys_user_benefit_enrollments', 'nativo', 'EMENDATO per la mig 000554 (piano pagine mancanti 4c): adesioni delle persone ai piani di welfare, ricavate dai contratti dalla catena per RTL e in futuro scritte dall''API');
 
 INSERT INTO sys.sys_classificazione_direzione_dato (tabella, stato, motivo)
 SELECT tabella, stato, motivo FROM _classificazione_000429

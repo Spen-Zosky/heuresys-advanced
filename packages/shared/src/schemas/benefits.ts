@@ -3,7 +3,7 @@
  * (piano docs/piani/PIANO_pagine-mancanti-sidebar_20261130.md, gruppo 4c).
  *
  * Il catalogo dei piani sta in `sys.sys_benefit_plans` e le adesioni delle persone in
- * `sys.sys_user_benefit_enrollments` (migrazione 000553). La pagina legge i piani con le adesioni e il costo
+ * `sys.sys_user_benefit_enrollments` (migrazione 000554). La pagina legge i piani con le adesioni e il costo
  * per l'azienda, le adesioni persona per persona e le segnalazioni che l'agente ricava dal confronto con i
  * contratti: chi ha un contratto attivo e non ha un piano che spetta a tutti, chi ha un'adesione attiva e il
  * contratto cessato. Gli importi seguono la maschera della retribuzione (classe COMPENSATION).

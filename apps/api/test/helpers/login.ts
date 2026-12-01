@@ -22,6 +22,7 @@ import { E2E_FIXTURE_LABEL, FIXTURE_TOTP_SECRETS } from "./mfa-fixture-secrets.j
 import { passwordFor, TEST_PERSONA_PASSWORD } from "./personas.js";
 import { contaLoginVero, leggiSessione, salvaSessione } from "./session-cache.js";
 import { profiloPer } from "./profili-di-prova.js";
+import { userPermissionCodes } from "../../src/middleware/rbac.js";
 
 /** Anything with a Fastify-style inject() (the TestApp's instance). */
 interface Injectable {
@@ -116,22 +117,29 @@ export async function loginRaw<A extends Injectable>(
   const scegli = async (r: InjectResponse): Promise<InjectResponse> => {
     const b = r.json() as { status?: string; profiles?: string[]; csrfToken?: string };
     if (b.status !== "role_selection_required") return r;
-    if (!profilo || !b.profiles?.includes(profilo)) {
-      throw new Error(
-        `login ${email}: la persona ha più profili (${(b.profiles ?? []).join(", ")}) e la prova ` +
-          `non ne ha scelto uno valido (${profilo ?? "nessuno"}): passalo a loginRaw o in profili-di-prova.ts`,
-      );
-    }
+    const profili = b.profiles ?? [];
+    // Una prova scritta prima di ADR-0066 che non dichiara il profilo entrava con l'unione dei
+    // ruoli: qui entra con il profilo che porta più permessi, il più vicino a quello che
+    // intendeva. Solo nelle prove: nel prodotto la scelta resta alla persona.
+    const scelto =
+      profilo && profili.includes(profilo)
+        ? profilo
+        : [...profili].sort(
+            (x, y) =>
+              userPermissionCodes({ roles: [y, "USER"] }).length - userPermissionCodes({ roles: [x, "USER"] }).length ||
+              x.localeCompare(y),
+          )[0];
+    if (!scelto) throw new Error(`login ${email}: sessione di scelta senza profili`);
     const cookies: Record<string, string> = {};
     for (const c of r.cookies) cookies[c.name] = c.value;
     const s = await app.inject({
       method: "POST",
       url: "/v1/auth/active-role",
-      payload: { roleCode: profilo },
+      payload: { roleCode: scelto },
       cookies,
       headers: { "x-csrf-token": b.csrfToken ?? "" },
     });
-    if (s.statusCode !== 200) throw new Error(`login ${email}: scelta del profilo ${profilo} → ${s.statusCode} ${s.body}`);
+    if (s.statusCode !== 200) throw new Error(`login ${email}: scelta del profilo ${scelto} → ${s.statusCode} ${s.body}`);
     return s;
   };
 

@@ -304,6 +304,7 @@ export const PERCORSO: Record<string, { gruppo: string; ramo: string[]; ordine: 
   "/me/delegations": { gruppo: "me", ramo: ["me_lavoro"], ordine: 940 },
   "/me/approvals": { gruppo: "me", ramo: ["me_lavoro"], ordine: 950 },
   "/me/notifications": { gruppo: "me", ramo: ["me_lavoro"], ordine: 960 },
+  "/me/requests": { gruppo: "me", ramo: ["me_lavoro"], ordine: 961 },
   "/me/profile": { gruppo: "me", ramo: ["me_profilo"], ordine: 980 },
   "/me/time-off": { gruppo: "me", ramo: ["me_profilo"], ordine: 990 },
   "/me/documents": { gruppo: "me", ramo: ["me_profilo", "me_docs"], ordine: 1000 },
@@ -495,4 +496,5 @@ export const ICONA_VOCE: Record<string, string> = {
   "/agents/tokens": "KeySquare",
   "/agents/conversations": "MessageSquareText",
   "/me/notifications": "BellRing",
+  "/me/requests": "Ticket",
 };

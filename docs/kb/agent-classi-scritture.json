@@ -1199,6 +1199,12 @@
     "percorso": "/surveys/:surveyId/responses",
     "ragione": "dati della persona stessa (self-service): effetto su un singolo lavoratore"
    },
+   "post_requests": {
+    "classe": "C",
+    "metodo": "POST",
+    "percorso": "/requests",
+    "ragione": "richiesta della persona stessa (certificato, nota spese, richiesta generica): apre una richiesta di approvazione per un singolo lavoratore, e la nota spese impegna un rimborso"
+   },
    "post_time_off_requests": {
     "classe": "C",
     "metodo": "POST",

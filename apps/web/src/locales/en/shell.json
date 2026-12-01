@@ -132,6 +132,7 @@
       "agents_signals": "Agent signals",
       "agents_conversations": "Agent conversations",
       "me_notifications": "Notifications",
+      "me_requests": "My requests",
       "lifecycle_onboarding": "Onboarding",
       "lifecycle_changes": "Role changes",
       "lifecycle_offboarding": "Offboarding",

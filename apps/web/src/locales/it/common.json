@@ -1685,7 +1685,10 @@
       "constraints": "Vincoli",
       "maxMoves": "Numero massimo di spostamenti",
       "maxReadinessMonths": "Prontezza massima in mesi",
-      "protectCritical": "Proteggi le posizioni critiche"
+      "protectCritical": "Proteggi le posizioni critiche",
+      "certificate": "Certificato",
+      "expenseDate": "Data della spesa",
+      "criticalityRationale": "Motivazione della criticità"
     },
     "valori": {
       "ACCEPTED": "Accettata",
@@ -1973,7 +1976,15 @@
       "XL": "Molto grande",
       "XS": "Micro",
       "YEARLY": "Annuale",
-      "YES": "Sì"
+      "YES": "Sì",
+      "SERVIZIO": "Certificato di servizio",
+      "RETRIBUZIONE": "Certificato di retribuzione",
+      "CERTIFICAZIONE_UNICA": "Certificazione Unica",
+      "TRASFERTA": "Trasferta",
+      "VITTO": "Vitto",
+      "ALLOGGIO": "Alloggio",
+      "TRASPORTO": "Trasporto",
+      "ALTRO": "Altro"
     }
   },
   "dettaglio": {

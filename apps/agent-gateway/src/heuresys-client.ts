@@ -236,8 +236,12 @@ export class HeuresysClient {
    * del tenant, quindi non conta fra le letture del giro (né riuscite né negate) e non passa dal
    * contatore delle persone. Senza, una ricerca dei concetti vietati non farebbe più scattare il
    * rifiuto fisso, perché la consultazione del catalogo sembrerebbe una lettura riuscita.
+   *
+   * `opzioni.rilettura` (R4 del piano RAG): la rilettura di un pezzo della biblioteca. Conta fra le
+   * letture e passa dal contatore delle persone come ogni lettura di dati, ma non cambia la strada
+   * del giro: la risposta è arrivata dalla biblioteca, e la ricerca l'ha già contata.
    */
-  async call<T = unknown>(method: string, path: string, body?: unknown, opzioni: { catalogo?: boolean } = {}): Promise<T> {
+  async call<T = unknown>(method: string, path: string, body?: unknown, opzioni: { catalogo?: boolean; rilettura?: boolean } = {}): Promise<T> {
     const esiti = opzioni.catalogo ? undefined : this.esiti;
     const url = `${this.baseUrl}/v1${path}`;
     const doFetch = () =>
@@ -268,7 +272,7 @@ export class HeuresysClient {
         return letturaDaConfermare() as T;
       }
       esiti?.negata();
-      if (!opzioni.catalogo) this.strada?.lettura(path, null, true);
+      if (!opzioni.catalogo && !opzioni.rilettura) this.strada?.lettura(path, null, true);
       return letturaNegata() as T;
     }
     if (!res.ok) {
@@ -291,7 +295,7 @@ export class HeuresysClient {
     if (lettura) esiti?.riuscita();
     else this.scrittureFallite.length = 0; // una scrittura riuscita dopo un rifiuto lo supera
     const grezzi = (await res.json()) as unknown;
-    if (lettura && !opzioni.catalogo) this.strada?.lettura(path, grezzi);
+    if (lettura && !opzioni.catalogo && !opzioni.rilettura) this.strada?.lettura(path, grezzi);
     // A-14: l'origine del dato del modulo che ha risposto (nativo, importato, ibrido, misto),
     // legata alla risposta stessa: chi la passa all'agente la ritrova senza indovinarla.
     // I campi che l'API ha tolto tornano al loro posto come {omissis} (omissis.ts).

@@ -10,10 +10,11 @@
  */
 
 import type { RoleCode } from "../../config/constants.js";
+import { RUOLO_DI_OGNI_UTENTE } from "../../lib/scope/mandati.js";
 import type { UserRoleGrant } from "./repository.js";
 
 /** Il ruolo che accompagna ogni profilo: l'area personale `/me` è di tutti (I17). */
-export const RUOLO_DI_TUTTI: RoleCode = "USER";
+export const RUOLO_DI_TUTTI: RoleCode = RUOLO_DI_OGNI_UTENTE;
 
 /**
  * I profili della persona: i suoi ruoli attivi, escluso USER, senza ripetizioni (ADR-0066 D1).

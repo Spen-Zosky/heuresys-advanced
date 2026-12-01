@@ -11,7 +11,7 @@
 > **In parole semplici.**
 > 1. Chi ha un solo ruolo (oltre a «Dipendente», che hanno tutti) entra come oggi.
 > 2. Chi ne ha più d'uno, dopo password e secondo fattore, sceglie il profilo. Lavora con quello e con nient'altro: permessi, perimetro, barra laterale, cockpit, assistente e agenti.
-> 3. Può cambiare profilo quando vuole dall'intestazione, senza ridigitare la password: la sessione vecchia si chiude, ne nasce una nuova con il nuovo profilo, e il cambio resta nel registro.
+> 3. Per cambiare profilo esce e rientra (fase 1, scelta di Enzo del 2026-12-01). Il cambio dall'intestazione senza ridigitare la password è la fase 2: l'API lo sa già fare (D4), manca il comando nel web.
 > 4. Non esiste più un caso in cui i permessi di due ruoli si sommano.
 
 ## §1 — Contesto
@@ -35,6 +35,8 @@ Misurato in produzione il 2026-12-01 alle 03:30 ora di Roma (lettura con l'utent
 **D6 — Tutto ciò che legge i ruoli legge il profilo.** Permessi, perimetro, mascheratura, barra laterale, cockpit, Backstage, assistente e agenti leggono già i ruoli della sessione: con D1-D4 seguono il profilo senza un secondo meccanismo. Restano sulle concessioni complete della persona, perché riguardano la persona e non la sessione: l'obbligo del secondo fattore per chi porta un mandato forte (ADR-0050 D1/D2), la regola «mai più di quanto abbia chi delega» delle deleghe (ADR-0051) e la revoca amministrativa.
 
 **D7 — Il registro.** Ogni scelta e ogni cambio di profilo scrivono una riga in `sys.sys_auth_login_events` (tipi nuovi `ROLE_SELECTED` e `ROLE_SWITCHED`, con il profilo di prima e quello di dopo). Il registro di accesso ai perimetri (la riga `scope.access` del log, `apps/api/src/lib/scope/audit.ts`) porta il profilo attivo, così ogni lettura si spiega con il profilo con cui è avvenuta.
+
+**Attuazione in due fasi** (decisione di Enzo del 2026-12-01 alle 04:23 UTC, sulla scheda «Procedo con la fase 1, solo la scelta del profilo al login?»: «Sì, fase 1 ora»). La fase 1 porta in produzione D1, D2, D3, D5, D6, D7 e la parte di D4 che sta nell'API (`POST /v1/auth/active-role` da una sessione piena); nel web, per cambiare profilo si esce e si rientra. La fase 2 aggiunge il comando di cambio nell'intestazione.
 
 ## §3 — Conseguenze
 

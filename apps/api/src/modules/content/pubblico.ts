@@ -15,6 +15,7 @@
  */
 import type { Pool, PoolClient } from "pg";
 import type { ActorContext } from "../../lib/actor.js";
+import { haMandatoPiattaforma } from "../../lib/scope/mandati.js";
 import { ownUnitIds } from "../../lib/scope/org.js";
 import { userPermissionCodes } from "../../middleware/rbac.js";
 
@@ -50,7 +51,7 @@ export async function unitaAntenate(db: Db, unita: readonly string[]): Promise<s
 }
 
 export async function pubblicoDi(db: Db, a: ActorContext): Promise<Pubblico> {
-  if (a.roles.includes("PLATFORM_ADMIN") || userPermissionCodes(a).includes("content:update")) return PUBBLICO_GESTORE;
+  if (haMandatoPiattaforma(a) || userPermissionCodes(a).includes("content:update")) return PUBBLICO_GESTORE;
   const unita = await ownUnitIds(db, a.userId);
   return { gestore: false, ruoli: [...a.roles], unita, antenati: await unitaAntenate(db, unita) };
 }

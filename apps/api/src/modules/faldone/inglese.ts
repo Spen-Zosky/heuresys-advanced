@@ -209,6 +209,9 @@ export const TITOLI_EN: Readonly<Record<string, string>> = {
   "Richieste sulla privacy": "Privacy requests",
   // Assistente e agenti
   "Conversazioni con l'assistente": "Assistant conversations",
+  "Segnalibri della biblioteca dell'assistente": "Assistant library bookmarks",
+  "Pezzi dei segnalibri della biblioteca dell'assistente": "Passages of the assistant library bookmarks",
+  "Scelte sulla ricerca web dell'assistente": "Assistant web search choices",
   "Attività dell'assistente": "Assistant activity",
   "Capacità degli agenti": "Agent capabilities",
   "Attivazioni delle capacità": "Capability activations",
@@ -220,6 +223,8 @@ export const TITOLI_EN: Readonly<Record<string, string>> = {
   "Soglie del cockpit approvate": "Cockpit thresholds approved",
   "Allarmi del cockpit riconosciuti": "Cockpit alarms acknowledged",
   "Interventi del cockpit decisi": "Cockpit interventions decided",
+  "Cockpit dei ruoli decisi": "Role cockpits decided",
+  "Passaggi di stato dei cockpit": "Cockpit status changes",
   "Piani dell'organico approvati": "Headcount plans approved",
   // Modelli e configurazione
   "Attivazioni dei modelli": "Blueprint activations",

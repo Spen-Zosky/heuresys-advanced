@@ -70,7 +70,7 @@ describe("/v1/ui-structure (000542)", () => {
 
   it("bozza, versioni, salvataggio, pubblicazione e ripristino: ogni gesto è del solo PLATFORM_ADMIN (UI_STRUCTURE_ADMIN_ONLY)", async () => {
     for (const s of [hr, utente]) {
-      for (const [m, u] of [["GET", "/v1/ui-structure/draft"], ["GET", "/v1/ui-structure/versions"]] as const) {
+      for (const [m, u] of [["GET", "/v1/ui-structure/draft"], ["GET", "/v1/ui-structure/versions"], ["GET", "/v1/ui-structure/interfaces"]] as const) {
         const r = await get(s, u);
         expect(r.statusCode, `${m} ${u}`).toBe(403);
         expect(r.json().error.code).toBe("UI_STRUCTURE_ADMIN_ONLY");
@@ -128,6 +128,12 @@ describe("/v1/ui-structure (000542)", () => {
     expect((await scrivi(admin, "PUT", "/v1/ui-structure/draft", { nodes: nodiValidi })).statusCode).toBe(200);
     expect((await scrivi(admin, "POST", "/v1/ui-structure/draft/discard")).json()).toEqual({ discarded: true });
     expect((await get(utente, "/v1/ui-structure")).json().published.versionId).toBe(put.json().versionId);
+
+    // l'elenco di tutte le pagine attive, per costruire la bozza di partenza
+    const tutte = await get(admin, "/v1/ui-structure/interfaces");
+    expect(tutte.statusCode).toBe(200);
+    expect(tutte.json().total).toBe(tutte.json().items.length);
+    expect(tutte.json().total).toBeGreaterThan(0);
 
     const stati = (await get(admin, "/v1/ui-structure/versions")).json().items.map((v: { status: string }) => v.status);
     expect(stati).toContain("PUBLISHED");

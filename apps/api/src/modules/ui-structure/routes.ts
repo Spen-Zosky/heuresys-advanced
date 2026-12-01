@@ -1,6 +1,6 @@
 /**
  * apps/api/src/modules/ui-structure/routes.ts
- * 7 endpoint sotto /v1/ui-structure (mig. 000542, passo 1 del pennino «Modifica»).
+ * 8 endpoint sotto /v1/ui-structure (mig. 000542, passo 1 del pennino «Modifica»).
  * Lettura della struttura pubblicata: ogni persona con una sessione (la barra è di tutti).
  * Tutto il resto: `ui_structure:manage`, che ha solo PLATFORM_ADMIN.
  */
@@ -11,6 +11,7 @@ import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import {
   UiStructureDiscardResponseSchema,
   UiStructureDraftResponseSchema,
+  UiStructureInterfacesResponseSchema,
   UiStructurePublishedResponseSchema,
   UiStructurePutDraftBodySchema,
   UiStructureRestoreResponseSchema,
@@ -32,6 +33,11 @@ export const uiStructureRoutes: FastifyPluginAsyncZod = async (app) => {
     preHandler: [GESTISCE],
     schema: { response: { 200: UiStructureDraftResponseSchema } },
   }, async (req) => uiStructureService.draft(actor(req)));
+
+  app.get("/interfaces", {
+    preHandler: [GESTISCE],
+    schema: { response: { 200: UiStructureInterfacesResponseSchema } },
+  }, async (req) => uiStructureService.interfaces(actor(req)));
 
   app.get("/versions", {
     preHandler: [GESTISCE],

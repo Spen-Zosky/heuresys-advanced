@@ -275,6 +275,7 @@ CREATE TEMP TABLE _ta_conserva(code text PRIMARY KEY);
 INSERT INTO _ta_conserva(code) VALUES
     ('agent_capability:read'),
     ('agent_conversation:use:self'),
+    ('assistant_web_search:use'),
     ('branch:list'),
     ('branch:read'),
     ('calibration:manage'),

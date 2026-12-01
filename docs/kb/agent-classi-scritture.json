@@ -580,6 +580,14 @@
     "ragione": "struttura del tenant, non una singola persona"
    }
   },
+  "cockpit": {
+   "post_ruoli_by_deploymentid_decisione": {
+    "fuori": "atto-riservato",
+    "metodo": "POST",
+    "percorso": "/ruoli/:deploymentId/decisione",
+    "ragione": "approvare, rimettere in prova o ritirare il cockpit di un ruolo in un tenant è una decisione di Enzo (scelta B del 2026-11-30) che si prende dal pulsante della scheda Cockpit, con cockpit:approve: un agente non approva il proprio cockpit"
+   }
+  },
   "compensation": {
    "post_handoff_records": {
     "classe": "C",

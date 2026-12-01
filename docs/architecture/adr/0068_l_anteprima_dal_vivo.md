@@ -1,6 +1,6 @@
 # ADR-0068 — L'anteprima dal vivo: si prova prima, la CI alla fine
 
-- **Status**: PROPOSTO il 2026-12-01. Enzo ha chiesto di scriverlo e di attuarlo («direi che puoi scriverla ed anche implementarla», thread «Flusso anteprima dal vivo prima di CI», 2026-12-01 alle 15:27 ora di Roma); l'accettazione formale resta sua.
+- **Status**: ACCETTATO il 2026-12-01 da Enzo Spenuso, alle 15:54 UTC (16:54 ora di Roma), nel progetto «ENZO: heuresys ecosystem»: «sì», dopo aver provato l'anteprima sulla VM. Enzo aveva chiesto di scriverlo e di attuarlo nel thread «Flusso anteprima dal vivo prima di CI» alle 14:27 UTC.
 - **Date**: 2026-12-01
 - **Redatto da**: Claude Code, thread «Flusso anteprima dal vivo prima di CI» del progetto «ENZO: heuresys ecosystem».
 - **Richiesta**: Enzo Spenuso, 2026-12-01: verificare e sperimentare dal vivo ogni correzione o integrazione subito, senza passare da PR e CI a ogni modifica; CI e coda dei rilasci alla fine, solo quando approva un blocco di cose già verificate. Alle 15:34 ha aggiunto: un registro, governato e aggiornato di continuo, che tiene traccia di ogni azione messa in anteprima, del suo stato (in test, approvato) e, una volta approvata, della catena di passi che la formalizza fino all'etichetta «applicato».

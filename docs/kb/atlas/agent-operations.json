@@ -837,6 +837,12 @@
      "path": "/bands",
      "permission": "compensation_intelligence:read"
     },
+    "get_benefits": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/benefits",
+     "permission": "compensation_intelligence:read"
+    },
     "get_bonus_pools": {
      "classe": "A",
      "method": "GET",

@@ -32,6 +32,7 @@ export const PAGINE_IDONEE_AGENTE: readonly string[] = [
   "/blueprints/[variantId]",
   "/career-succession",
   "/compensation-intelligence",
+  "/compensation/benefits",
   "/compensation/merit-cycles",
   "/consolidation",
   "/content",

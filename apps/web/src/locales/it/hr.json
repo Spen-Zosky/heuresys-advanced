@@ -2245,6 +2245,78 @@
       "status": "Stato"
     }
   },
+  "benefits": {
+    "title": "Welfare e benefit",
+    "description": "I piani di welfare del tenant con le adesioni e il costo per l'azienda, le adesioni persona per persona e ciò che l'agente segnala confrontandole con i contratti.",
+    "error": "Non è stato possibile leggere welfare e benefit",
+    "emptyTitle": "Nessun piano di welfare",
+    "emptyDesc": "Il tenant non ha ancora un catalogo di piani di welfare e benefit.",
+    "all": "Tutti",
+    "hidden": "Riservato",
+    "until": "fino al {{date}}",
+    "salaryPct": "{{pct}}% della retribuzione",
+    "maskedRows_one": "{{n}} adesione con importo riservato, fuori dalle somme",
+    "maskedRows_other": "{{n}} adesioni con importo riservato, fuori dalle somme",
+    "noEnrollments": "Nessuna adesione",
+    "noEnrollmentsDesc": "Nessuna adesione corrisponde ai filtri scelti.",
+    "noSignals": "Nessuna segnalazione",
+    "noSignalsDesc": "Ogni persona sotto contratto ha i piani che le spettano, e nessuna adesione sopravvive a un contratto cessato.",
+    "signalsIntro": "L'agente confronta le adesioni con i contratti: chi ha un contratto attivo e non ha un piano che spetta a tutti, chi ha un'adesione ancora attiva dopo la cessazione. Le segnalazioni si chiudono registrando o chiudendo l'adesione nell'amministrazione del personale.",
+    "tabs": {
+      "plans": "Piani",
+      "enrollments": "Adesioni",
+      "signals": "Segnalazioni"
+    },
+    "totals": {
+      "underContract": "Persone sotto contratto",
+      "enrolled": "Persone con almeno un'adesione",
+      "activeEnrollments": "Adesioni attive",
+      "cost": "Costo annuo per l'azienda"
+    },
+    "fields": {
+      "plan": "Piano",
+      "category": "Natura",
+      "provider": "Ente erogatore",
+      "rule": "Adesione",
+      "employerShare": "Quota dell'azienda",
+      "employeeShare": "Quota della persona",
+      "enrolled": "Aderenti",
+      "cost": "Costo annuo",
+      "status": "Stato",
+      "person": "Persona",
+      "unit": "Unità",
+      "from": "Dal",
+      "to": "Al",
+      "since": "Dal",
+      "signal": "Segnalazione"
+    },
+    "categories": {
+      "SANITA": "Sanità integrativa",
+      "PREVIDENZA": "Previdenza complementare",
+      "PASTI": "Pasti",
+      "ASSICURAZIONE": "Assicurazione",
+      "MOBILITA": "Mobilità",
+      "BENESSERE": "Benessere",
+      "FAMIGLIA": "Famiglia"
+    },
+    "rules": {
+      "AUTOMATICA": "Spetta a tutti",
+      "SU_ADESIONE": "Su adesione"
+    },
+    "planStates": {
+      "ATTIVO": "In vigore",
+      "RITIRATO": "Ritirato"
+    },
+    "enrollmentStates": {
+      "ATTIVA": "Attiva",
+      "CESSATA": "Cessata",
+      "RINUNCIATA": "Rinunciata"
+    },
+    "signalKinds": {
+      "SENZA_PIANO_SPETTANTE": "Contratto attivo senza il piano che spetta",
+      "ADESIONE_DOPO_CESSAZIONE": "Adesione attiva dopo la cessazione"
+    }
+  },
   "shifts": {
     "title": "Turni e orari",
     "description": "I turni ricorrenti e l'orario di ogni persona, ricavati dalle presenze registrate con entrata e uscita arrotondate alla mezz'ora. La pianificazione dei turni non c'è ancora: qui si vede come si lavora davvero.",

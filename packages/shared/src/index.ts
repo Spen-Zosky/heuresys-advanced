@@ -63,6 +63,7 @@ export * from "./schemas/hierarchy-levels.js";
 export * from "./schemas/lifecycle.js";
 export * from "./schemas/mandatory-training.js";
 export * from "./schemas/me-requests.js";
+export * from "./schemas/benefits.js";
 export * from "./schemas/merit-cycles.js";
 export * from "./schemas/shifts.js";
 export * from "./schemas/succession-pools.js";

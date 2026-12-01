@@ -86,6 +86,7 @@ const TABELLE: Record<string, Riga> = {
   "sys.sys_user_delegations": ["ACTIVITY", "Rapporto di lavoro", "Deleghe"],
   // ── Retribuzione
   "sys.sys_user_pay_slips": ["COMPENSATION", "Retribuzione", "Buste paga"],
+  "sys.sys_user_benefit_enrollments": ["COMPENSATION", "Retribuzione", "Adesioni a welfare e benefit"],
   "sys.sys_compensation_recommendations": ["COMPENSATION", "Retribuzione", "Proposte retributive"],
   "sys.sys_variable_pay_calculations": ["COMPENSATION", "Retribuzione", "Retribuzione variabile"],
   "sys.sys_reward_gates": ["COMPENSATION", "Retribuzione", "Cancelli del premio"],
@@ -483,6 +484,7 @@ const SOGGETTO: ReadonlySet<string> = new Set([
   "sys.sys_user_kpi_evidence.user_kpi_evidence_user_id",
   "sys.sys_user_learning_assignments.user_learning_assignment_user_id",
   "sys.sys_user_learning_evidence.user_learning_evidence_user_id",
+  "sys.sys_user_benefit_enrollments.user_benefit_enrollment_user_id",
   "sys.sys_user_pay_slips.user_pay_slip_user_id",
   "sys.sys_user_position_assignments.user_position_assignment_user_id",
   "sys.sys_user_preferences.user_preference_user_id",

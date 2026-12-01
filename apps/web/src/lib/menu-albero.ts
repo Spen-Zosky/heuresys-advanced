@@ -105,6 +105,82 @@ export interface Ramo {
   voci: VoceMenu[];
   rami: Ramo[];
   ordine: number;
+  /** Solo per i rami che vengono dalla struttura salvata: nome già nella lingua scelta. */
+  etichetta?: string;
+  /** Solo per i rami che vengono dalla struttura salvata: icona (nome lucide). */
+  icona?: string | null;
+}
+
+/** Un gruppo di primo livello costruito dalla struttura salvata nel database. */
+export interface GruppoDaStruttura {
+  id: string;
+  etichetta: string;
+  icona: string | null;
+  albero: Ramo;
+  ordine: number;
+}
+
+/**
+ * Costruisce i gruppi della barra dalla struttura pubblicata (tabella `ui_structure_*`, passo 2 del
+ * pennino). Per ogni voce vale ciò che il ruolo può aprire (`visibili`, da `/v1/me/interfaces`): la
+ * struttura non dà né toglie l'accesso. Nodi nascosti, voci non permesse e rami o gruppi rimasti vuoti
+ * non compaiono. Le voci permesse che la struttura non conosce (pagine nate dopo la pubblicazione) non
+ * spariscono: finiscono nel loro gruppo di sempre, se la struttura lo ha, altrimenti in un gruppo a sé.
+ */
+export function costruisciDaStruttura(
+  nodi: ReadonlyArray<{
+    nodeKey: string; kind: "GROUP" | "BRANCH" | "ITEM"; parentKey: string | null; position: number;
+    labelIt: string; labelEn: string; icon: string | null; hidden: boolean; interfaceCode: string | null;
+  }>,
+  visibili: ReadonlyMap<string, VoceMenu & { gruppoCodice: string }>,
+  lingua: string,
+): GruppoDaStruttura[] {
+  const figli = new Map<string | null, typeof nodi[number][]>();
+  for (const n of nodi) {
+    const k = n.parentKey;
+    const a = figli.get(k);
+    if (a) a.push(n);
+    else figli.set(k, [n]);
+  }
+  for (const a of figli.values()) a.sort((x, y) => x.position - y.position);
+  const nome = (n: typeof nodi[number]) => (lingua === "en" ? n.labelEn : n.labelIt);
+  const conosciute = new Set(nodi.flatMap((n) => (n.interfaceCode ? [n.interfaceCode] : [])));
+  const costruisci = (n: typeof nodi[number], livelloOrdine: number): Ramo | null => {
+    if (n.hidden) return null;
+    const r: Ramo = { chiave: n.nodeKey, voci: [], rami: [], ordine: livelloOrdine, etichetta: nome(n), icona: n.icon };
+    // L'ordine fra voci e rami fratelli è quello della struttura: le voci portano `ordine` = posizione.
+    const sotto = figli.get(n.nodeKey) ?? [];
+    for (const f of sotto) {
+      if (f.kind === "ITEM") {
+        const v = f.interfaceCode ? visibili.get(f.interfaceCode) : undefined;
+        if (f.hidden || !v) continue;
+        r.voci.push({ ...v, label: nome(f) || v.label, icona: f.icon ?? v.icona, ordine: f.position });
+      } else {
+        const c = costruisci(f, f.position);
+        if (c && (c.voci.length > 0 || c.rami.length > 0)) r.rami.push(c);
+      }
+    }
+    r.voci.sort((a, b) => a.ordine - b.ordine);
+    r.rami.sort((a, b) => a.ordine - b.ordine);
+    return r;
+  };
+  const gruppi: GruppoDaStruttura[] = [];
+  for (const g of figli.get(null) ?? []) {
+    if (g.kind !== "GROUP" || g.hidden) continue;
+    const albero = costruisci(g, g.position);
+    if (albero && (albero.voci.length > 0 || albero.rami.length > 0)) gruppi.push({ id: g.nodeKey, etichetta: nome(g), icona: g.icon, albero, ordine: g.position });
+  }
+  // Voci permesse che la struttura non conosce: restano visibili (nascondere è un'azione esplicita).
+  const orfane = [...visibili.entries()].filter(([codice]) => !conosciute.has(codice)).map(([, v]) => v);
+  for (const v of orfane) {
+    const g = gruppi.find((x) => x.id === v.gruppoCodice || x.id === `g:${v.gruppoCodice}`) ?? (() => {
+      const nuovo: GruppoDaStruttura = { id: v.gruppoCodice, etichetta: v.gruppoCodice, icona: null, albero: { chiave: "", voci: [], rami: [], ordine: 0 }, ordine: 9999 };
+      gruppi.push(nuovo);
+      return nuovo;
+    })();
+    g.albero.voci.push(v);
+  }
+  return gruppi.sort((a, b) => a.ordine - b.ordine);
 }
 
 /** Costruisce l'albero di un gruppo: le voci senza ramo in testa, poi i rami in ordine. */

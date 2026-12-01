@@ -22,21 +22,48 @@ export const toVectorLiteral = (v: number[]): string => `[${v.join(",")}]`;
 export interface Lettore {
   /** I pubblici dello scaffale 1 che la persona vede: sempre TUTTI, TECNICO per i mandati (D8). */
   pubblici: readonly ("TUTTI" | "TECNICO")[];
-  /** R2: si cerca solo nello scaffale della piattaforma; gli scaffali 2 e 3 arrivano con R4. */
+  /** Gli scaffali in cui si cerca. Lo scaffale PERSONE resta escluso dal SQL fino a R4c. */
   scaffali: readonly KnowledgeShelf[];
+  /** R4: il tenant della persona; senza tenant lo scaffale TENANT non si vede. */
+  tenantId: string | null;
+  /** R4: i permessi della persona (per un agente quelli del gettone): la fonte chiede il suo. */
+  permessi: readonly string[];
+  /** R4, pubblico PERIMETRO: true per i mandati che vedono tutto il tenant. */
+  perimetroTenant: boolean;
+  /** R4, pubblico PERIMETRO: le unità del perimetro (la catena diretta e la propria unità). */
+  unita: readonly string[];
 }
 
-/** I pezzi che `$1` (pubblici) e `$2` (scaffali) lasciano vedere. Unica definizione del filtro. */
+/**
+ * I pezzi che il lettore (`$1`…`$6`, vedi `parametriDel`) lascia vedere. Unica definizione del filtro.
+ *  · scaffale 1: niente tenant, pubblico fra quelli della persona;
+ *  · scaffale 2 (R4): il tenant della persona, il permesso della fonte fra i suoi, e per il pubblico
+ *    PERIMETRO l'unità della fonte nel suo perimetro. Una fonte senza permesso non si vede mai.
+ *  · scaffale 3: escluso qui, qualunque cosa chieda il servizio, finché non arriva R4c.
+ * Le fonti `concetto` restano fuori: hanno la loro ricerca (`cercaConcetti`), e mescolate ai
+ * documenti li spingevano in fondo (prova del 2026-12-01 su «ciclo di valutazione»).
+ */
 const VISIBILI = `
   SELECT c.knowledge_chunk_id, c.knowledge_chunk_text_id, s.knowledge_source_id
     FROM sys.sys_assistant_knowledge_chunks c
     JOIN sys.sys_assistant_knowledge_sources s ON s.knowledge_source_id = c.knowledge_chunk_source_id
    WHERE s.knowledge_source_shelf = ANY($2::text[])
-     -- R2: finché il filtro per tenant, permesso e perimetro degli scaffali 2 e 3 non c'è (R4),
-     -- è il SQL stesso a escluderli, qualunque cosa chieda il servizio.
-     AND s.knowledge_source_shelf = 'PIATTAFORMA'
-     AND s.knowledge_source_tenant_id IS NULL
-     AND s.knowledge_source_audience = ANY($1::text[])`;
+     AND s.knowledge_source_kind <> 'concetto'
+     AND (
+       (s.knowledge_source_shelf = 'PIATTAFORMA'
+          AND s.knowledge_source_tenant_id IS NULL
+          AND s.knowledge_source_audience = ANY($1::text[]))
+       OR
+       (s.knowledge_source_shelf = 'TENANT'
+          AND $3::uuid IS NOT NULL
+          AND s.knowledge_source_tenant_id = $3::uuid
+          AND s.knowledge_source_permission_code = ANY($4::text[])
+          AND (s.knowledge_source_audience = 'TUTTI'
+               OR (s.knowledge_source_audience = 'PERIMETRO'
+                   AND ($5::boolean OR s.knowledge_source_unit_id = ANY($6::uuid[])))))
+     )`;
+
+const parametriDel = (l: Lettore): unknown[] => [l.pubblici, l.scaffali, l.tenantId, l.permessi, l.perimetroTenant, l.unita];
 
 export interface RigaRisultato {
   source_id: string;
@@ -47,6 +74,9 @@ export interface RigaRisultato {
   page: number | null;
   text: string;
   date: string | null;
+  /** R4: la pagina dell'oggetto (scaffale TENANT) e la sua riga, da cui il servizio ricava la rilettura. */
+  link: string | null;
+  row_id: string | null;
   per_parole: boolean;
   per_significato: boolean;
 }
@@ -55,8 +85,8 @@ export async function cerca(db: Db, lettore: Lettore, domanda: string, vettore: 
   const { rows } = await db.query<RigaRisultato>(
     `WITH visibili AS (${VISIBILI}),
      domanda AS (
-       SELECT CASE WHEN numnode(plainto_tsquery('italian', $3)) = 0 THEN NULL
-                   ELSE replace(plainto_tsquery('italian', $3)::text, ' & ', ' | ')::tsquery END AS q
+       SELECT CASE WHEN numnode(plainto_tsquery('italian', $7)) = 0 THEN NULL
+                   ELSE replace(plainto_tsquery('italian', $7)::text, ' & ', ' | ')::tsquery END AS q
      ),
      parole AS (
        SELECT v.knowledge_chunk_id,
@@ -70,11 +100,11 @@ export async function cerca(db: Db, lettore: Lettore, domanda: string, vettore: 
      ),
      significato AS (
        SELECT v.knowledge_chunk_id,
-              row_number() OVER (ORDER BY t.knowledge_text_embedding <=> $4::vector, v.knowledge_chunk_id) AS r
+              row_number() OVER (ORDER BY t.knowledge_text_embedding <=> $8::vector, v.knowledge_chunk_id) AS r
          FROM visibili v
          JOIN sys.sys_assistant_knowledge_texts t ON t.knowledge_text_id = v.knowledge_chunk_text_id
-        WHERE $4::vector IS NOT NULL AND t.knowledge_text_embedding IS NOT NULL
-        ORDER BY t.knowledge_text_embedding <=> $4::vector, v.knowledge_chunk_id
+        WHERE $8::vector IS NOT NULL AND t.knowledge_text_embedding IS NOT NULL
+        ORDER BY t.knowledge_text_embedding <=> $8::vector, v.knowledge_chunk_id
         LIMIT 40
      ),
      fusi AS (
@@ -87,14 +117,15 @@ export async function cerca(db: Db, lettore: Lettore, domanda: string, vettore: 
             src.knowledge_source_kind AS kind, src.knowledge_source_title AS title,
             c.knowledge_chunk_locator AS locator, c.knowledge_chunk_page AS page,
             t.knowledge_text_content AS text, to_char(src.knowledge_source_date, 'YYYY-MM-DD') AS date,
+            src.knowledge_source_link AS link, src.knowledge_source_row_id AS row_id,
             f.per_parole, f.per_significato
        FROM fusi f
        JOIN sys.sys_assistant_knowledge_chunks c ON c.knowledge_chunk_id = f.chunk_id
        JOIN sys.sys_assistant_knowledge_sources src ON src.knowledge_source_id = c.knowledge_chunk_source_id
        JOIN sys.sys_assistant_knowledge_texts t ON t.knowledge_text_id = c.knowledge_chunk_text_id
       ORDER BY f.punteggio DESC, c.knowledge_chunk_id
-      LIMIT $5`,
-    [lettore.pubblici, lettore.scaffali, domanda, vettore ? toVectorLiteral(vettore) : null, limite],
+      LIMIT $9`,
+    [...parametriDel(lettore), domanda, vettore ? toVectorLiteral(vettore) : null, limite],
   );
   return rows;
 }
@@ -164,9 +195,9 @@ export async function fonte(db: Db, lettore: Lettore, id: string): Promise<{ fon
             s.knowledge_source_title AS title, s.knowledge_source_ref AS ref,
             to_char(s.knowledge_source_date, 'YYYY-MM-DD') AS date
        FROM sys.sys_assistant_knowledge_sources s
-      WHERE s.knowledge_source_id = $3
+      WHERE s.knowledge_source_id = $7
         AND EXISTS (SELECT 1 FROM visibili v WHERE v.knowledge_source_id = s.knowledge_source_id)`,
-    [lettore.pubblici, lettore.scaffali, id],
+    [...parametriDel(lettore), id],
   );
   const f = rows[0];
   if (!f) return null;
@@ -182,7 +213,7 @@ export async function fonte(db: Db, lettore: Lettore, id: string): Promise<{ fon
   return { fonte: f, pezzi: pezzi.rows };
 }
 
-// ── scritture del caricatore (scaffale 1) ─────────────────────────────────────────────
+// ── scritture dei caricatori (scaffale 1, R2; scaffale 2, R4) ─────────────────────────
 
 export interface FonteDaCaricare {
   kind: string;
@@ -191,92 +222,122 @@ export interface FonteDaCaricare {
   link: string | null;
   date: string | null;
   hash: string;
-  audience: "TUTTI" | "TECNICO";
+  audience: "TUTTI" | "TECNICO" | "PERIMETRO";
   pezzi: { ord: number; locator: string | null; text: string; hash: string }[];
+  /** R4: presente solo per lo scaffale TENANT; senza, la fonte è della piattaforma. */
+  tenant?: {
+    tenantId: string;
+    table: string;
+    rowId: string;
+    permission: string;
+    unitId: string | null;
+  };
 }
 
-/** Le impronte delle fonti di piattaforma già caricate, per saltare ciò che non è cambiato. */
-export async function impronteDellaPiattaforma(db: Db): Promise<Map<string, { id: string; hash: string; audience: string }>> {
+/**
+ * Le impronte delle fonti già caricate di un tenant (`null` = la piattaforma), per saltare ciò che
+ * non è cambiato. La chiave è tipo + riferimento; il pubblico conta come l'impronta.
+ */
+export async function impronteDelloScaffale(db: Db, tenantId: string | null): Promise<Map<string, { id: string; hash: string; audience: string }>> {
   const { rows } = await db.query<{ kind: string; ref: string; id: string; hash: string; audience: string }>(
     `SELECT knowledge_source_kind AS kind, knowledge_source_ref AS ref, knowledge_source_id AS id,
             knowledge_source_hash AS hash, knowledge_source_audience AS audience
-       FROM sys.sys_assistant_knowledge_sources WHERE knowledge_source_tenant_id IS NULL`,
+       FROM sys.sys_assistant_knowledge_sources
+      WHERE knowledge_source_tenant_id IS NOT DISTINCT FROM $1::uuid
+        AND knowledge_source_shelf = CASE WHEN $1::uuid IS NULL THEN 'PIATTAFORMA' ELSE 'TENANT' END`,
+    [tenantId],
   );
   return new Map(rows.map((r) => [`${r.kind}\u0000${r.ref}`, { id: r.id, hash: r.hash, audience: r.audience }]));
 }
 
+/** Le impronte delle fonti di piattaforma già caricate (R2). */
+export const impronteDellaPiattaforma = (db: Db) => impronteDelloScaffale(db, null);
+
 /**
- * Scrive (o riscrive) una fonte di piattaforma e i suoi pezzi, nella transazione del chiamante.
- * I pezzi della versione vecchia escono nello stesso giro (D6); i testi restano, condivisi, e
- * quelli rimasti senza pezzi li toglie `togliTestiOrfani`.
+ * Scrive (o riscrive) una fonte e i suoi pezzi, nella transazione del chiamante: della
+ * piattaforma senza `tenant`, dello scaffale TENANT con. I pezzi della versione vecchia escono
+ * nello stesso giro (D6); i testi restano, condivisi nel loro tenant, e quelli rimasti senza
+ * pezzi li toglie `togliTestiOrfani`.
  */
 export async function scriviFonte(db: PoolClient, f: FonteDaCaricare): Promise<string> {
+  const t = f.tenant ?? null;
   const { rows } = await db.query<{ id: string }>(
     `INSERT INTO sys.sys_assistant_knowledge_sources
        (knowledge_source_tenant_id, knowledge_source_shelf, knowledge_source_kind, knowledge_source_ref,
         knowledge_source_title, knowledge_source_link, knowledge_source_date, knowledge_source_hash,
-        knowledge_source_audience)
-     VALUES (NULL, 'PIATTAFORMA', $1, $2, $3, $4, $5::date, $6, $7)
+        knowledge_source_audience, knowledge_source_table, knowledge_source_row_id,
+        knowledge_source_permission_code, knowledge_source_unit_id)
+     VALUES ($8::uuid, CASE WHEN $8::uuid IS NULL THEN 'PIATTAFORMA' ELSE 'TENANT' END,
+             $1, $2, $3, $4, $5::date, $6, $7, $9, $10::uuid, $11, $12::uuid)
      ON CONFLICT (knowledge_source_tenant_id, knowledge_source_kind, knowledge_source_ref)
      DO UPDATE SET knowledge_source_title = EXCLUDED.knowledge_source_title,
                    knowledge_source_link = EXCLUDED.knowledge_source_link,
                    knowledge_source_date = EXCLUDED.knowledge_source_date,
                    knowledge_source_hash = EXCLUDED.knowledge_source_hash,
                    knowledge_source_audience = EXCLUDED.knowledge_source_audience,
+                   knowledge_source_table = EXCLUDED.knowledge_source_table,
+                   knowledge_source_row_id = EXCLUDED.knowledge_source_row_id,
+                   knowledge_source_permission_code = EXCLUDED.knowledge_source_permission_code,
+                   knowledge_source_unit_id = EXCLUDED.knowledge_source_unit_id,
                    knowledge_source_indexed_at = now()
      RETURNING knowledge_source_id AS id`,
-    [f.kind, f.ref, f.title, f.link, f.date, f.hash, f.audience],
+    [f.kind, f.ref, f.title, f.link, f.date, f.hash, f.audience,
+     t?.tenantId ?? null, t?.table ?? null, t?.rowId ?? null, t?.permission ?? null, t?.unitId ?? null],
   );
   const id = rows[0]!.id;
   await db.query(`DELETE FROM sys.sys_assistant_knowledge_chunks WHERE knowledge_chunk_source_id = $1`, [id]);
   for (const p of f.pezzi) {
-    const t = await db.query<{ id: string }>(
+    const tx = await db.query<{ id: string }>(
       `INSERT INTO sys.sys_assistant_knowledge_texts (knowledge_text_tenant_id, knowledge_text_content, knowledge_text_hash)
-       VALUES (NULL, $1, $2)
+       VALUES ($3::uuid, $1, $2)
        ON CONFLICT (knowledge_text_tenant_id, knowledge_text_hash) DO UPDATE SET knowledge_text_hash = EXCLUDED.knowledge_text_hash
        RETURNING knowledge_text_id AS id`,
-      [p.text, p.hash],
+      [p.text, p.hash, t?.tenantId ?? null],
     );
     await db.query(
       `INSERT INTO sys.sys_assistant_knowledge_chunks
          (knowledge_chunk_source_id, knowledge_chunk_text_id, knowledge_chunk_tenant_id, knowledge_chunk_ord, knowledge_chunk_locator)
-       VALUES ($1, $2, NULL, $3, $4)`,
-      [id, t.rows[0]!.id, p.ord, p.locator],
+       VALUES ($1, $2, $5::uuid, $3, $4)`,
+      [id, tx.rows[0]!.id, p.ord, p.locator, t?.tenantId ?? null],
     );
   }
   return id;
 }
 
-/** Toglie le fonti di piattaforma che non esistono più nel corpus. Elenco esplicito di id. */
-export async function togliFonti(db: PoolClient, ids: readonly string[]): Promise<number> {
+/**
+ * Toglie le fonti che non esistono più nel corpus, della piattaforma (`tenantId` null) o di un
+ * tenant. Elenco esplicito di id, e solo dentro lo scaffale indicato.
+ */
+export async function togliFonti(db: PoolClient, ids: readonly string[], tenantId: string | null = null): Promise<number> {
   if (ids.length === 0) return 0;
   const r = await db.query(
     `DELETE FROM sys.sys_assistant_knowledge_sources
-      WHERE knowledge_source_tenant_id IS NULL AND knowledge_source_id = ANY($1::uuid[])`,
-    [ids],
+      WHERE knowledge_source_tenant_id IS NOT DISTINCT FROM $2::uuid AND knowledge_source_id = ANY($1::uuid[])`,
+    [ids, tenantId],
   );
   return r.rowCount ?? 0;
 }
 
-/** Toglie i testi di piattaforma che nessun pezzo usa più: un testo senza pezzi non si trova, e occupa. */
-export async function togliTestiOrfani(db: PoolClient): Promise<number> {
+/** Toglie i testi (della piattaforma o di un tenant) che nessun pezzo usa più: un testo senza pezzi non si trova, e occupa. */
+export async function togliTestiOrfani(db: PoolClient, tenantId: string | null = null): Promise<number> {
   const r = await db.query(
     `DELETE FROM sys.sys_assistant_knowledge_texts t
-      WHERE t.knowledge_text_tenant_id IS NULL
+      WHERE t.knowledge_text_tenant_id IS NOT DISTINCT FROM $1::uuid
         AND NOT EXISTS (SELECT 1 FROM sys.sys_assistant_knowledge_chunks c WHERE c.knowledge_chunk_text_id = t.knowledge_text_id)`,
+    [tenantId],
   );
   return r.rowCount ?? 0;
 }
 
-/** I testi di piattaforma senza vettore, o con un vettore di un altro modello. */
-export async function testiDaVettorizzare(db: Db, modelId: string): Promise<{ id: string; text: string }[]> {
+/** I testi (della piattaforma o di un tenant) senza vettore, o con un vettore di un altro modello. */
+export async function testiDaVettorizzare(db: Db, modelId: string, tenantId: string | null = null): Promise<{ id: string; text: string }[]> {
   const { rows } = await db.query<{ id: string; text: string }>(
     `SELECT knowledge_text_id AS id, knowledge_text_content AS text
        FROM sys.sys_assistant_knowledge_texts
-      WHERE knowledge_text_tenant_id IS NULL
+      WHERE knowledge_text_tenant_id IS NOT DISTINCT FROM $2::uuid
         AND (knowledge_text_embedding IS NULL OR knowledge_text_model_id IS DISTINCT FROM $1)
       ORDER BY knowledge_text_created_at, knowledge_text_id`,
-    [modelId],
+    [modelId, tenantId],
   );
   return rows;
 }

@@ -1,6 +1,6 @@
 /**
  * apps/api/src/modules/assistant-knowledge/service.ts — la biblioteca dell'assistente (ADR-0065,
- * piano del RAG voce R2: lo scaffale della piattaforma).
+ * piano del RAG voci R2, lo scaffale della piattaforma, e R4, lo scaffale dell'organizzazione del tenant).
  *
  * CHI VEDE CHE COSA (D8). Le guide d'uso (pubblico TUTTI) le vede ogni persona che usa
  * l'assistente; ADR e documenti tecnici (pubblico TECNICO) solo PLATFORM_ADMIN e HRMS_MANAGER.
@@ -22,6 +22,9 @@ import { makeEmbedder, type Embedder } from "../semantic-matching/voyage-client.
 import { withQueryCache } from "../semantic-matching/query-embedding-cache.js";
 import * as repo from "./repository.js";
 import { haMandatoConoscenzaTecnica, haMandatoPiattaforma } from "../../lib/scope/mandati.js";
+import { resolveOrgReadScope } from "../../lib/scope/resolver.js";
+import { ownUnitIds } from "../../lib/scope/org.js";
+import { userPermissionCodes } from "../../middleware/rbac.js";
 import { lunedi, paginaModello, paroleDeiNomi, rendiGenerica } from "./domande.js";
 
 export const LIMITE_PREDEFINITO = 6;
@@ -35,10 +38,42 @@ export interface AssistantKnowledgeDeps {
 
 const defaultDeps: AssistantKnowledgeDeps = { makeEmbedder: () => withQueryCache(makeEmbedder()) };
 
-export function lettoreDi(a: ActorContext): repo.Lettore {
-  // ADR-0065 D8: il pubblico TECNICO lo apre il mandato, definito in lib/scope/mandati.ts.
+/**
+ * Chi chiede, ridotto a ciò che decide la visibilità (D3a). Scaffale 1: il pubblico TECNICO lo
+ * apre il mandato (D8, lib/scope/mandati.ts). Scaffale 2 (R4): il tenant della persona (anche per
+ * il mandato di piattaforma: la biblioteca gli mostra solo il suo, più stretta delle pagine), i
+ * suoi permessi (per un agente quelli del gettone) e, per il pubblico PERIMETRO, il perimetro
+ * organizzativo letto dal resolver unico: tutto il tenant per i mandati, altrimenti le unità della
+ * catena diretta e la propria (`ownUnitIds`).
+ */
+export async function lettoreDi(a: ActorContext): Promise<repo.Lettore> {
   const tecnico = haMandatoConoscenzaTecnica(a);
-  return { pubblici: tecnico ? ["TUTTI", "TECNICO"] : ["TUTTI"], scaffali: ["PIATTAFORMA"] };
+  const base = { pubblici: tecnico ? (["TUTTI", "TECNICO"] as const) : (["TUTTI"] as const) };
+  if (!a.tenantId) return { ...base, scaffali: ["PIATTAFORMA"], tenantId: null, permessi: [], perimetroTenant: false, unita: [] };
+  const scope = await resolveOrgReadScope(pool, a);
+  const perimetroTenant = scope.kind === "all" || scope.kind === "tenant";
+  return {
+    ...base,
+    scaffali: ["PIATTAFORMA", "TENANT"],
+    tenantId: a.tenantId,
+    permessi: userPermissionCodes(a),
+    perimetroTenant,
+    unita: perimetroTenant ? [] : await ownUnitIds(pool, a.userId),
+  };
+}
+
+/** R4 (D3b): la rotta di lettura di una riga dello scaffale TENANT, da rileggere con la sessione della persona. */
+export const ROTTE_DI_RILETTURA: Readonly<Record<string, (id: string) => string>> = {
+  processo: (id) => `/processes/${id}/scheda`,
+  posizione: (id) => `/positions/${id}`,
+  unita: (id) => `/organization-units/${id}`,
+  ruolo: (id) => `/job-roles/${id}`,
+  kpi: (id) => `/kpi-definitions/${id}`,
+};
+
+export function percorsoDiRilettura(shelf: string, kind: string, rowId: string | null): string | null {
+  if (shelf !== "TENANT" || !rowId) return null;
+  return ROTTE_DI_RILETTURA[kind]?.(rowId) ?? null;
 }
 
 async function vettoreDellaDomanda(q: string, deps: AssistantKnowledgeDeps): Promise<number[] | null> {
@@ -53,7 +88,7 @@ async function vettoreDellaDomanda(q: string, deps: AssistantKnowledgeDeps): Pro
 export const assistantKnowledgeService = {
   async cerca(a: ActorContext, q: KnowledgeSearchQuery, deps: AssistantKnowledgeDeps = defaultDeps): Promise<KnowledgeSearchResult> {
     const vettore = await vettoreDellaDomanda(q.q, deps);
-    const righe = await repo.cerca(pool, lettoreDi(a), q.q, vettore, q.limit ?? LIMITE_PREDEFINITO);
+    const righe = await repo.cerca(pool, await lettoreDi(a), q.q, vettore, q.limit ?? LIMITE_PREDEFINITO);
     const hits: KnowledgeHit[] = righe.map((r) => ({
       sourceId: r.source_id,
       shelf: r.shelf,
@@ -62,7 +97,9 @@ export const assistantKnowledgeService = {
       locator: r.locator,
       page: r.page,
       text: r.text,
-      path: percorsoFonte(r.source_id),
+      // Scaffale 1: la pagina della biblioteca; scaffale 2: la pagina dell'oggetto, se c'è.
+      path: r.shelf === "TENANT" && r.link ? r.link : percorsoFonte(r.source_id),
+      livePath: percorsoDiRilettura(r.shelf, r.kind, r.row_id),
       date: r.date,
       matchedBy: r.per_parole && r.per_significato ? "ENTRAMBI" : r.per_significato ? "SIGNIFICATO" : "PAROLE",
     }));
@@ -136,7 +173,7 @@ export const assistantKnowledgeService = {
   },
 
   async fonte(a: ActorContext, id: string): Promise<KnowledgeSource> {
-    const trovata = await repo.fonte(pool, lettoreDi(a), id);
+    const trovata = await repo.fonte(pool, await lettoreDi(a), id);
     // Una fonte che la persona non può vedere non esiste per lei: 404, non 403.
     if (!trovata) throw new NotFoundError("Fonte della biblioteca", "KNOWLEDGE_SOURCE_NOT_FOUND");
     return { ...trovata.fonte, chunks: trovata.pezzi };

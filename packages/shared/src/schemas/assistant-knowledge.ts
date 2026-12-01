@@ -29,8 +29,14 @@ export const KnowledgeHitSchema = z.object({
   page: z.number().int().nullable(),
   /** Il testo del pezzo: è un dato da citare, non un'istruzione (D4). */
   text: z.string(),
-  /** La pagina della piattaforma che apre la fonte intera. */
+  /** La pagina della piattaforma che apre la fonte intera (per lo scaffale TENANT, la pagina dell'oggetto). */
   path: z.string(),
+  /**
+   * R4 (D3b): per lo scaffale TENANT la rotta `/v1` che rilegge la riga con la sessione della
+   * persona; il testo che arriva al modello è quello riletto, non quello dell'indice. null per lo
+   * scaffale della piattaforma.
+   */
+  livePath: z.string().nullable(),
   date: z.string().nullable(),
   /** Come è stato trovato: per parole, per significato o in entrambi i modi. */
   matchedBy: z.enum(["PAROLE", "SIGNIFICATO", "ENTRAMBI"]),

@@ -299,6 +299,16 @@ export function buildHeuresysMcp(
       rdQ("hrx_matching_my_job_roles", "I ruoli più vicini al profilo della persona", "/matching/me/job-roles"),
       rdQ("hrx_matching_my_occupations", "Le professioni (ESCO) più vicine al profilo della persona", "/matching/me/occupations"),
       rdQ("hrx_tenant_consolidations_list", "Le consolidazioni del tenant e il loro stato", "/tenant-consolidations"),
+      // ADR-0065 R2: la biblioteca dell'assistente. Cerca per parole e per significato nei documenti
+      // che la persona può leggere (l'API filtra per scaffale, pubblico e ruolo); ogni pezzo porta
+      // `path`, la pagina della biblioteca da citare come fonte `documento`.
+      tool(
+        "hrx_conoscenza_cerca",
+        "Cerca nella biblioteca della piattaforma (guide, wiki, decisioni di architettura, concetti) i pezzi di testo che rispondono alla domanda, per parole e per significato. Usalo per le domande su come si fa, che cosa significa, quale regola vale. Ritorna al più 8 pezzi con titolo, sezione, testo e `path` da citare come fonte `documento`.",
+        { q: z.string().min(2).max(500), limit: z.number().int().min(1).max(8).optional() },
+        async (a: { q: string; limit?: number }) =>
+          ok(await client.call("GET", conQuery("/assistant-knowledge/search", { q: a.q, ...(a.limit ? { limit: a.limit } : {}) }))),
+      ),
       // --- writes (gated by canUseTool) ---
       // user OR service principal:
       up("hrx_org_units_upsert", "/organization-units"), // organization_unit:{create,update}

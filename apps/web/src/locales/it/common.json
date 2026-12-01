@@ -1141,6 +1141,23 @@
       "MATERIALIZZAZIONE": "Materializzata"
     }
   },
+  "biblioteca": {
+    "nonTrovato": "Documento non trovato o non visibile per te",
+    "descrizione": "Documento della biblioteca dell'assistente, nelle parti che l'assistente legge e cita.",
+    "contesto": "Documento della biblioteca «{{titolo}}»",
+    "scaffale": {
+      "PIATTAFORMA": "Piattaforma",
+      "TENANT": "Organizzazione",
+      "PERSONE": "Persone"
+    },
+    "tipo": {
+      "wiki": "Wiki",
+      "adr": "Decisione di architettura",
+      "guida": "Guida",
+      "concetto": "Concetto",
+      "altro": "Documento"
+    }
+  },
   "agente": {
     "nome": "Assistente",
     "cronologia": "Conversazioni",
@@ -1177,6 +1194,7 @@
     "fonti": "Fonti",
     "fonteDato": "Dato letto",
     "fonteRegola": "Regola applicata",
+    "fonteDocumento": "Documento della biblioteca",
     "fontePagina": "Pagina",
     "fonteSenzaDettaglio": "Nessun dettaglio ulteriore per questa fonte.",
     "fonteApriPagina": "Apri la pagina",

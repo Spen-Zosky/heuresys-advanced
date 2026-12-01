@@ -111,6 +111,7 @@ export * from "./schemas/tenant-consolidation.js";
 export * from "./schemas/agent-capabilities.js";
 export * from "./schemas/agent-weekly-summary.js";
 export * from "./schemas/agent-signals.js";
+export * from "./schemas/assistant-knowledge.js";
 export * from "./schemas/agent-conversations.js";
 export * from "./schemas/agent-requests.js";
 export * from "./schemas/scenari.js";

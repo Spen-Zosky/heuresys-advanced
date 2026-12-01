@@ -76,6 +76,7 @@ import { agentCapabilitiesRoutes } from "./modules/agent-capabilities/routes.js"
 import { uiStructureRoutes } from "./modules/ui-structure/routes.js";
 import { agentWeeklySummaryRoutes } from "./modules/agent-weekly-summary/routes.js";
 import { agentSignalsRoutes } from "./modules/agent-signals/routes.js";
+import { assistantKnowledgeRoutes } from "./modules/assistant-knowledge/routes.js";
 import { scenariRoutes } from "./modules/scenari/routes.js";
 import { agentConversationsRoutes } from "./modules/agent-conversations/routes.js";
 import { agentRequestsRoutes } from "./modules/agent-requests/routes.js";
@@ -535,6 +536,8 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
   await app.register(uiStructureRoutes, { prefix: "/v1/ui-structure" });
   await app.register(agentWeeklySummaryRoutes, { prefix: "/v1/agent-weekly-summary" });
   await app.register(agentSignalsRoutes, { prefix: "/v1/agent-signals" });
+  // ADR-0065, piano del RAG R2: la biblioteca dell'assistente (ricerca per parole e significato, con i permessi di chi chiede).
+  await app.register(assistantKnowledgeRoutes, { prefix: "/v1/assistant-knowledge" });
   await app.register(scenariRoutes, { prefix: "/v1/scenari" });
   // ADR-0056 D4, piano dei principi agentici T6a: le conversazioni dell'assistente della persona.
   await app.register(agentConversationsRoutes, { prefix: "/v1/agent-conversations" });

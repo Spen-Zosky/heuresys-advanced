@@ -133,7 +133,7 @@ prepara_env() {
   imposta "$e" TRUST_PROXY false
   imposta "$e" WEBAUTHN_ORIGINS "http://$h:$WEB_PORT"
   imposta "$e" WEBAUTHN_RP_ID "$h"
-  imposta "$e" WEBAUTHN_RP_NAME "Heuresys anteprima"
+  imposta "$e" WEBAUTHN_RP_NAME "\"Heuresys anteprima\""  # tra virgolette: migrate-if-pending.sh carica il .env con la shell
   imposta "$e" MEDIA_STORAGE_DIR "$BASE/dati/media"
   imposta "$e" PROM_METRICS_ENABLED false
   imposta "$e" AGENT_GATEWAY_PORT "$GATEWAY_PORT"

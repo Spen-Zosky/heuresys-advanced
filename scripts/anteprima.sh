@@ -202,35 +202,52 @@ installa() {
 ultimo_dump() { ls -1t "$DUMP_DIR"/*.dump 2>/dev/null | head -1; }
 
 db_rinfresca() {
-  local dump esiste com proprietario
+  local dump esiste com proprietario vuoto=0
   blocca db-rinfresca
   [ -x "$HOME/.claude/tools/backup-verificato.sh" ] && { bash "$HOME/.claude/tools/backup-verificato.sh" "$PROD_DB" >/dev/null \
     || ferma "backup di $PROD_DB non verificato (meno di 24 ore): non ricreo la copia da un backup incerto"; }
   dump="$(ultimo_dump)"; [ -n "$dump" ] || ferma "nessun dump in $DUMP_DIR"
   sudo -n -u postgres test -r "$dump" 2>/dev/null || [ -r "$dump" ] || ferma "dump illeggibile: $dump"
+  proprietario="$(pg -d postgres -c "SELECT pg_get_userbyid(datdba) FROM pg_database WHERE datname='$PROD_DB'")"
   esiste="$(pg -d postgres -c "SELECT count(*) FROM pg_database WHERE datname='$DB'")"
   if [ "$esiste" = 1 ]; then
-    guardia_db
-    sudo -n systemctl stop heuresys-anteprima-api 2>/dev/null || true
-    say "tolgo la copia precedente $DB (segnata COPIA anteprima)"
-    pg -d postgres -c "DROP DATABASE \"$DB\" WITH (FORCE)" >/dev/null || ferma "non riesco a togliere $DB"
+    com="$(pg -d postgres -c "SELECT coalesce(shobj_description(oid,'pg_database'),'') FROM pg_database WHERE datname='$DB'")"
+    if [ -z "$com" ] && [ "$(pg -d "$DB" -c "SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname NOT IN ('pg_catalog','information_schema') AND n.nspname NOT LIKE 'pg_toast%'")" = 0 ]; then
+      # un database con quel nome, vuoto e senza segno: lo ha lasciato un tentativo interrotto prima del
+      # commento. Non si toglie (niente DROP su un database non segnato): si adotta e ci si ripristina dentro.
+      say "adotto $DB, vuoto e senza segno (tentativo interrotto)"; vuoto=1
+    else
+      guardia_db
+      sudo -n systemctl stop heuresys-anteprima-api 2>/dev/null || true
+      say "tolgo la copia precedente $DB (segnata COPIA anteprima)"
+      pg -d postgres -c "DROP DATABASE \"$DB\" WITH (FORCE)" >/dev/null || ferma "non riesco a togliere $DB"
+    fi
   fi
-  proprietario="$(pg -d postgres -c "SELECT pg_get_userbyid(datdba) FROM pg_database WHERE datname='$PROD_DB'")"
-  pg -d postgres -c "CREATE DATABASE \"$DB\" OWNER \"$proprietario\"" >/dev/null || ferma "CREATE DATABASE non riuscito"
-  com="COPIA anteprima di $PROD_DB dal dump $(basename "$dump"), creata il $(date -u +%FT%TZ): non e' la produzione"
-  pg -d postgres -c "COMMENT ON DATABASE \"$DB\" IS '$com'" >/dev/null
-  # i permessi di connessione sono quelli della produzione
-  pg -d postgres -c "REVOKE CONNECT ON DATABASE \"$DB\" FROM PUBLIC" >/dev/null
-  pg -d postgres -c "DO \$\$DECLARE r record; BEGIN FOR r IN SELECT CASE WHEN a.grantee=0 THEN 'PUBLIC' ELSE quote_ident(pg_get_userbyid(a.grantee)) END g FROM pg_database d, aclexplode(d.datacl) a WHERE d.datname='$PROD_DB' AND a.privilege_type='CONNECT' LOOP EXECUTE format('GRANT CONNECT ON DATABASE %I TO %s', '$DB', r.g); END LOOP; END\$\$" >/dev/null \
-    || err "permessi di connessione non copiati: li controllo dopo"
+  [ "$vuoto" = 1 ] || pg -d postgres -c "CREATE DATABASE \"$DB\" OWNER \"$proprietario\"" >/dev/null || ferma "CREATE DATABASE non riuscito"
+  # il segno si mette SUBITO, prima del ripristino: un ripristino interrotto lascia una copia riconoscibile
+  segna "COPIA anteprima di $PROD_DB dal dump $(basename "$dump"), creata il $(date -u +%FT%TZ): non e' la produzione"
+  connessioni_come_produzione
   say "ripristino $(basename "$dump") ($(du -h "$dump" | cut -f1)) in $DB ..."
   local t0=$SECONDS
-  sudo -n -u postgres pg_restore -X -d "$DB" --exit-on-error < "$dump" || ferma "pg_restore non riuscito: $DB e' INCOMPLETO (rilancia db-rinfresca)"
+  sudo -n -u postgres pg_restore -d "$DB" --exit-on-error < "$dump" || ferma "pg_restore non riuscito: $DB e' INCOMPLETO (rilancia db-rinfresca)"
   say "ripristino concluso in $((SECONDS - t0)) s; dimensione $(pg -d postgres -c "SELECT pg_size_pretty(pg_database_size('$DB'))")"
   rm -f "$BASE"/istantanee/*.dump
   guardia_db "$BASE/.env"
   [ -L "$LINK" ] && sudo -n systemctl restart heuresys-anteprima-api
+  mkdir -p "$BASE/registro"
   printf '%s\t%s\n' "$(date -u +%FT%TZ)" "$(basename "$dump")" >> "$BASE/registro/db-rinfreschi.tsv"
+}
+
+# segna <testo>: il commento COPIA sul database dell'anteprima (apostrofi raddoppiati per SQL)
+segna() {
+  local t="$1"; t="${t//\'/\'\'}"
+  pg -d postgres -c "COMMENT ON DATABASE \"$DB\" IS '$t'" >/dev/null || ferma "non riesco a segnare $DB come copia"
+}
+
+connessioni_come_produzione() {
+  pg -d postgres -c "REVOKE CONNECT ON DATABASE \"$DB\" FROM PUBLIC" >/dev/null
+  pg -d postgres -c "DO \$\$DECLARE r record; BEGIN FOR r IN SELECT CASE WHEN a.grantee=0 THEN 'PUBLIC' ELSE quote_ident(pg_get_userbyid(a.grantee)) END g FROM pg_database d, aclexplode(d.datacl) a WHERE d.datname='$PROD_DB' AND a.privilege_type='CONNECT' LOOP EXECUTE format('GRANT CONNECT ON DATABASE %I TO %s', '$DB', r.g); END LOOP; END\$\$" >/dev/null \
+    || ferma "permessi di connessione non copiati dalla produzione"
 }
 
 # ── pubblica ───────────────────────────────────────────────────────────────────────────────
@@ -369,9 +386,9 @@ torna() {
     sudo -n systemctl stop heuresys-anteprima-api heuresys-anteprima-web
     pg -d postgres -c "DROP DATABASE \"$DB\" WITH (FORCE)" >/dev/null || ferma "non riesco a togliere $DB"
     pg -d postgres -c "CREATE DATABASE \"$DB\" OWNER \"$(pg -d postgres -c "SELECT pg_get_userbyid(datdba) FROM pg_database WHERE datname='$PROD_DB'")\"" >/dev/null
-    pg -d postgres -c "COMMENT ON DATABASE \"$DB\" IS 'COPIA anteprima ripristinata dall istantanea $(basename "$ist") il $(date -u +%FT%TZ): non e'' la produzione'" >/dev/null
-    pg -d postgres -c "DO \$\$DECLARE r record; BEGIN FOR r IN SELECT CASE WHEN a.grantee=0 THEN 'PUBLIC' ELSE quote_ident(pg_get_userbyid(a.grantee)) END g FROM pg_database d, aclexplode(d.datacl) a WHERE d.datname='$PROD_DB' AND a.privilege_type='CONNECT' LOOP EXECUTE format('GRANT CONNECT ON DATABASE %I TO %s', '$DB', r.g); END LOOP; END\$\$" >/dev/null
-    sudo -n -u postgres pg_restore -X -d "$DB" --exit-on-error < "$ist" || ferma "ripristino dell'istantanea non riuscito: usa db-rinfresca"
+    segna "COPIA anteprima ripristinata dall'istantanea $(basename "$ist") il $(date -u +%FT%TZ): non e' la produzione"
+    connessioni_come_produzione
+    sudo -n -u postgres pg_restore -d "$DB" --exit-on-error < "$ist" || ferma "ripristino dell'istantanea non riuscito: usa db-rinfresca"
     say "database riportato a prima delle migrazioni di ${ist##*prima-di-}"
   fi
   bash "$SORGENTE/scripts/rilascio-copia.sh" punta "$LINK" "$prev" || ferma "collegamento non spostato"

@@ -60,6 +60,20 @@ Si scrive qui, voce per voce, quando il thread che la prende la apre: che cosa d
 - Chi porta il risultato in produzione: il thread dei rilasci (PR senza migrazioni), poi il caricatore sulla VM e la prova dal vivo con due persone di RTL di ruolo diverso.
 - Serve Enzo: no.
 
+### R4b — documenti aziendali con il loro pubblico (thread «Costruire il RAG dell'assistente», 2026-12-01)
+
+- Deve già essere vero: R4 unito (fatto, #733); 000546 ha già `sys_content_document_audiences` (TENANT, RUOLO, UNITA con le sottostanti, RISERVATO) e il pubblico DOCUMENTO delle fonti, la colonna della pagina dei pezzi e il permesso `me:content:read` di tutti i ruoli (000089): R4b non ha migrazioni.
+- Si divide in due, dichiarato qui: **R4b-1** (questa PR) pubblico, estrazione, caricamento, filtro e rilettura; **R4b-2** il caricamento di un file dall'assistente con la conferma della persona, oggi `fuori: caricamento-file` nel registro delle classi, nella PR che segue.
+- Il pubblico (D6), una regola sola in `apps/api/src/modules/content/pubblico.ts`, letta da tre strade: le pagine di gestione dei contenuti (elenco, ricerca, scheda, versioni, file), l'area personale (`/me/content`, i suoi file) e la biblioteca. Un documento senza righe resta com'era. Chi gestisce i contenuti (`content:update` e la piattaforma) li vede tutti, perché li cura; RISERVATO vuol dire solo loro e sta da solo. La regola UNITA comprende chi lavora nell'unità o la dirige e, con le sottostanti, chi sta sotto. Il pubblico si dichiara dalla scheda del documento (riquadro «Chi legge il documento», `PUT /v1/content/:id/audience`, classe C nel registro: allargare un pubblico rivela un documento).
+- Che cosa entra nella biblioteca: i documenti pubblicati nella loro finestra di validità, il testo del documento e quello dei PDF allegati, estratto sulla macchina che carica con `pdftotext` (poppler, già sul container della CI e da verificare sulla VM: senza, il PDF si salta e si conta), pagina per pagina. Ogni pezzo dice dove sta: «pagina 3, paragrafi 2-4». Le bozze e i documenti in revisione non entrano.
+- Il filtro (D3a): per il pubblico DOCUMENTO la ricerca controlla, adesso e non al caricamento, che il documento sia pubblicato, nella finestra e con un pubblico che comprende la persona; cambiare il pubblico cambia subito chi lo trova.
+- La rilettura (D3b): il pezzo porta `livePath` `/me/content/<id>`; il gateway la usa come verifica e tiene il testo del pezzo, che porta pagina e paragrafo che la pagina non ha.
+- La batteria avversaria (D3c), in CI (`assistant-knowledge-documenti.integration.test.ts`): un regolamento PDF riservato al ruolo HRMS_MANAGER si trova con pagina e paragrafo da chi tiene il ruolo; il capo di un'altra unità non lo trova nella biblioteca, nell'area personale né nella gestione; un documento per un'unità con le sottostanti arriva al capo e al sottoposto e non all'estraneo; un riservato solo a chi gestisce; una bozza a nessuno; il cambio di pubblico vale subito.
+- «Una bozza resta bozza senza conferma»: la pubblicazione è classe C nel registro (conferma della persona collegata, LIBERA spenta), e il caricatore non legge le bozze. La prova dal vivo lo mostra con l'assistente che prepara un documento.
+- Chi la carica: lo stesso `pnpm assistant-knowledge:carica-tenant`, che ora ha il sesto genere e nell'esito il conto dei documenti e dei PDF saltati con il perché.
+- Chi porta il risultato in produzione: il thread dei rilasci, poi sulla VM la verifica di `pdftotext`, il caricatore e la prova dal vivo su RTL con un regolamento PDF creato nel passo (R0: RTL non ha allegati).
+- Serve Enzo: no.
+
 ## 4. Oltre R6: la visione d'arrivo (ADR-0065 D13)
 
 Non fa parte di questo ciclo: ogni blocco diventa un programma suo, aperto con Enzo dopo R6. V1 grafo della conoscenza unico di advanced e datastore; V2 memoria per persona e memoria organizzativa; V3 agenti proattivi dei Capi ghost sulla biblioteca; V4 valutazione continua notturna che ferma i rilasci in peggioramento; V5 documenti ricchi (scansioni, tabelle, immagini).

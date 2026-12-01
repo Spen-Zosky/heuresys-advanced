@@ -7,6 +7,7 @@
  * from the actor. create = head + version 1 (one transaction); edit = append a new
  * version + repoint the head (one transaction); the version table is append-only.
  */
+import { predicatoPubblico, type Pubblico } from "./pubblico.js";
 import { randomUUID } from "node:crypto";
 import type { PoolClient } from "pg";
 import { pool } from "../../db/client.js";
@@ -17,6 +18,8 @@ export type DbConnector = typeof pool | PoolClient;
 export interface ScopeFilter {
   tenantId: string | null;
   isPlatform: boolean;
+  /** R4b (ADR-0065 D6): il pubblico di chi legge; assente nelle scritture, che sono dei gestori. */
+  pubblico?: Pubblico | undefined;
 }
 
 export interface ActorRef {
@@ -248,6 +251,7 @@ export async function listDocuments(
   if (f.excludeStatus) { params.push(f.excludeStatus); clauses.push(`document_status <> $${params.length}`); }
   if (f.categoryId) { params.push(f.categoryId); clauses.push(`document_category_id = $${params.length}`); }
   if (f.q) { params.push(`%${f.q}%`); clauses.push(`document_title ILIKE $${params.length}`); }
+  if (scope.pubblico) clauses.push(predicatoPubblico("document_id", scope.pubblico, params));
   const where = clauses.length ? `WHERE ${clauses.join(" AND ")}` : "";
   const totalRes = await q.query<{ n: string }>(`SELECT count(*)::text AS n FROM sys.sys_content_documents ${where}`, params);
   params.push(f.limit, f.offset);
@@ -262,6 +266,7 @@ export async function findDocumentById(q: DbConnector, scope: ScopeFilter, id: s
   const params: unknown[] = [id];
   let tenant = "";
   if (!scope.isPlatform) { params.push(scope.tenantId); tenant = ` AND document_tenant_id = $2`; }
+  if (scope.pubblico) tenant += ` AND ${predicatoPubblico("document_id", scope.pubblico, params)}`;
   const res = await q.query(`SELECT ${DOC_COLS} FROM sys.sys_content_documents WHERE document_id = $1${tenant}`, params);
   return res.rows[0] ? mapDocument(res.rows[0]) : null;
 }
@@ -291,6 +296,7 @@ export async function searchDocuments(
   const clauses: string[] = [`document_search_tsv @@ websearch_to_tsquery('simple', $1)`];
   if (!scope.isPlatform) { params.push(scope.tenantId); clauses.push(`document_tenant_id = $${params.length}`); }
   if (status) { params.push(status); clauses.push(`document_status = $${params.length}`); }
+  if (scope.pubblico) clauses.push(predicatoPubblico("document_id", scope.pubblico, params));
   params.push(limit);
   const res = await q.query(
     `SELECT document_id, document_tenant_id, document_title, document_slug, document_kind,
@@ -532,7 +538,7 @@ export async function setDocumentStatusById(
 export interface PublishedFilter { q?: string | undefined; categoryId?: string | undefined; limit: number; offset: number }
 
 /** ESS read: published documents of a tenant, within the effective/expiry window. */
-export async function listPublishedForTenant(q: DbConnector, tenantId: string, filter: PublishedFilter): Promise<{ items: DocumentRow[]; total: number }> {
+export async function listPublishedForTenant(q: DbConnector, tenantId: string, filter: PublishedFilter, pubblico?: Pubblico): Promise<{ items: DocumentRow[]; total: number }> {
   const params: unknown[] = [tenantId];
   const clauses = [
     "document_tenant_id = $1",
@@ -542,6 +548,7 @@ export async function listPublishedForTenant(q: DbConnector, tenantId: string, f
   ];
   if (filter.categoryId) { params.push(filter.categoryId); clauses.push(`document_category_id = $${params.length}`); }
   if (filter.q) { params.push(`%${filter.q}%`); clauses.push(`document_title ILIKE $${params.length}`); }
+  if (pubblico) clauses.push(predicatoPubblico("document_id", pubblico, params));
   const where = clauses.join(" AND ");
   const totalRes = await q.query<{ n: number }>(`SELECT count(*)::int AS n FROM sys.sys_content_documents WHERE ${where}`, params);
   params.push(filter.limit); const limPos = params.length;
@@ -550,13 +557,15 @@ export async function listPublishedForTenant(q: DbConnector, tenantId: string, f
   return { items: res.rows.map(mapDocument), total: totalRes.rows[0]!.n };
 }
 
-export async function findPublishedByIdForTenant(q: DbConnector, tenantId: string, id: string): Promise<DocumentRow | null> {
+export async function findPublishedByIdForTenant(q: DbConnector, tenantId: string, id: string, pubblico?: Pubblico): Promise<DocumentRow | null> {
+  const params: unknown[] = [id, tenantId];
+  const delPubblico = pubblico ? ` AND ${predicatoPubblico("document_id", pubblico, params)}` : "";
   const res = await q.query(
     `SELECT ${DOC_COLS} FROM sys.sys_content_documents
       WHERE document_id = $1 AND document_tenant_id = $2 AND document_status = 'published'
         AND (document_effective_date IS NULL OR document_effective_date <= CURRENT_DATE)
-        AND (document_expires_date IS NULL OR document_expires_date >= CURRENT_DATE)`,
-    [id, tenantId],
+        AND (document_expires_date IS NULL OR document_expires_date >= CURRENT_DATE)${delPubblico}`,
+    params,
   );
   return res.rows[0] ? mapDocument(res.rows[0]) : null;
 }

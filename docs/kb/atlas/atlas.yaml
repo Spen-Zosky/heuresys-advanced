@@ -4308,11 +4308,45 @@ api:
                 type: string
                 optional: false
                 format: uuid
+      - method: GET
+        path: "/:id/audience"
+        permission: "content:update"
+        csrf: false
+        orgGate: null
+        params:
+          params:
+            schema: ContentIdParamSchema
+            fields:
+              - name: id
+                type: string
+                optional: false
+                format: uuid
+      - method: PUT
+        path: "/:id/audience"
+        permission: "content:update"
+        csrf: true
+        orgGate: null
+        params:
+          params:
+            schema: ContentIdParamSchema
+            fields:
+              - name: id
+                type: string
+                optional: false
+                format: uuid
+          body:
+            schema: ContentAudienceSetSchema
+            fields:
+              - name: items
+                type: array
+                optional: false
     tables:
       - sys.sys_content_categories
+      - sys.sys_content_document_audiences
       - sys.sys_content_documents
       - sys.sys_content_media
       - sys.sys_content_versions
+      - sys.sys_organization_units
       - sys.sys_users
     schemas:
       - content
@@ -4322,7 +4356,7 @@ api:
       - content-search.integration.test.ts
       - content.integration.test.ts
       - me-content-media.integration.test.ts
-    files: 7
+    files: 8
   content-blueprint-links:
     prefixes:
       - /v1/content-blueprint-links

@@ -1007,6 +1007,12 @@
      "path": "/:id",
      "permission": "content:read"
     },
+    "get_by_id_audience": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/:id/audience",
+     "permission": "content:update"
+    },
     "get_by_id_media": {
      "classe": "A",
      "method": "GET",
@@ -1090,6 +1096,12 @@
      "method": "POST",
      "path": "/categories",
      "permission": "content:create"
+    },
+    "put_by_id_audience": {
+     "classe": "C",
+     "method": "PUT",
+     "path": "/:id/audience",
+     "permission": "content:update"
     }
    },
    "solaLettura": false

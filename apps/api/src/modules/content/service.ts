@@ -9,7 +9,7 @@ import { pool } from "../../db/client.js";
 import type { ActorContext } from "../../lib/actor.js";
 
 export type { ActorContext };
-import { NotFoundError, ForbiddenError, ConflictError } from "../../errors/index.js";
+import { NotFoundError, ForbiddenError, ConflictError, ValidationError } from "../../errors/index.js";
 import type {
   ContentBodyFormat,
   ContentCategory,
@@ -25,10 +25,17 @@ import type {
   ContentVersionListResponse,
 } from "@heuresys/shared";
 import * as repo from "./repository.js";
+import { withTransaction } from "../../db/client.js";
+import { leggiPubblico, pubblicoDi, scriviPubblico, type VocePubblico } from "./pubblico.js";
 
 function buildScope(a: ActorContext): repo.ScopeFilter {
   const isPlatform = a.roles.includes("PLATFORM_ADMIN");
   return { isPlatform, tenantId: isPlatform ? null : a.tenantId };
+}
+
+/** Le letture: in più il pubblico del documento (R4b, ADR-0065 D6). Chi gestisce lo vede tutto. */
+async function scopeDiLettura(a: ActorContext): Promise<repo.ScopeFilter> {
+  return { ...buildScope(a), pubblico: await pubblicoDi(pool, a) };
 }
 
 /**
@@ -65,7 +72,7 @@ const toCat = (r: repo.CategoryRow): ContentCategory => r;
 export const contentService = {
   /* --- documents --- */
   async listDocuments(a: ActorContext, filter: ContentDocumentFilter): Promise<ContentDocumentListResponse> {
-    const { items, total } = await repo.listDocuments(pool, buildScope(a), filter);
+    const { items, total } = await repo.listDocuments(pool, await scopeDiLettura(a), filter);
     return { items: items.map(toDoc), total };
   },
 
@@ -73,12 +80,12 @@ export const contentService = {
   async searchDocuments(a: ActorContext, query: string, status?: string): Promise<ContentSearchResponse> {
     const trimmed = query.trim();
     if (!trimmed) return { query: trimmed, items: [], total: 0 };
-    const items = await repo.searchDocuments(pool, buildScope(a), trimmed, 50, status);
+    const items = await repo.searchDocuments(pool, await scopeDiLettura(a), trimmed, 50, status);
     return { query: trimmed, items, total: items.length };
   },
 
   async getDocument(a: ActorContext, id: string): Promise<ContentDocumentDetailResponse> {
-    const doc = await repo.findDocumentById(pool, buildScope(a), id);
+    const doc = await repo.findDocumentById(pool, await scopeDiLettura(a), id);
     if (!doc) throw new NotFoundError("Content document");
     const currentVersion = doc.currentVersionId ? await repo.findVersionById(pool, doc.currentVersionId) : null;
     return { document: toDoc(doc), currentVersion: currentVersion ? toVer(currentVersion) : null };
@@ -155,26 +162,47 @@ export const contentService = {
 
   /* --- P2: ESS read surface (published-only, tenant-scoped; consumed by /v1/me/content) --- */
 
-  async listPublishedForMe(tenantId: string | null, filter: { q?: string; categoryId?: string; limit: number; offset: number }): Promise<ContentDocumentListResponse> {
+  async listPublishedForMe(a: ActorContext, filter: { q?: string; categoryId?: string; limit: number; offset: number }): Promise<ContentDocumentListResponse> {
+    const tenantId = a.tenantId;
     if (!tenantId) throw new ForbiddenError("Tenant context required", "TENANT_REQUIRED");
-    const { items, total } = await repo.listPublishedForTenant(pool, tenantId, filter);
+    const { items, total } = await repo.listPublishedForTenant(pool, tenantId, filter, await pubblicoDi(pool, a));
     return { items: items.map(toDoc), total };
   },
 
-  async getPublishedForMe(tenantId: string | null, id: string): Promise<ContentDocumentDetailResponse> {
+  async getPublishedForMe(a: ActorContext, id: string): Promise<ContentDocumentDetailResponse> {
+    const tenantId = a.tenantId;
     if (!tenantId) throw new ForbiddenError("Tenant context required", "TENANT_REQUIRED");
-    const doc = await repo.findPublishedByIdForTenant(pool, tenantId, id);
+    const doc = await repo.findPublishedByIdForTenant(pool, tenantId, id, await pubblicoDi(pool, a));
     if (!doc) throw new NotFoundError("Content document");
     const currentVersion = doc.currentVersionId ? await repo.findVersionById(pool, doc.currentVersionId) : null;
     return { document: toDoc(doc), currentVersion: currentVersion ? toVer(currentVersion) : null };
   },
 
   async listVersions(a: ActorContext, id: string): Promise<ContentVersionListResponse> {
-    // scope-check the parent first (404 cross-tenant, no leak)
-    const doc = await repo.findDocumentById(pool, buildScope(a), id);
+    // scope-check the parent first (404 cross-tenant or outside its audience, no leak)
+    const doc = await repo.findDocumentById(pool, await scopeDiLettura(a), id);
     if (!doc) throw new NotFoundError("Content document");
     const items = (await repo.listVersions(pool, id)).map(toVer);
     return { items, total: items.length };
+  },
+
+  /* --- R4b: il pubblico del documento (ADR-0065 D6), dichiarato da chi gestisce i contenuti --- */
+
+  async getAudience(a: ActorContext, id: string): Promise<{ items: VocePubblico[] }> {
+    const doc = await repo.findDocumentById(pool, buildScope(a), id);
+    if (!doc) throw new NotFoundError("Content document");
+    return { items: await leggiPubblico(pool, id) };
+  },
+
+  /** Sostituisce il pubblico. RISERVATO sta da solo: insieme a un altro pubblico non vorrebbe dire niente. */
+  async setAudience(a: ActorContext, id: string, voci: VocePubblico[]): Promise<{ items: VocePubblico[] }> {
+    const doc = await repo.findDocumentById(pool, buildScope(a), id);
+    if (!doc) throw new NotFoundError("Content document");
+    if (voci.some((v) => v.kind === "RISERVATO") && voci.length > 1) {
+      throw new ValidationError({ reason: "AUDIENCE_RESERVED_ALONE" }, "A reserved document has no other audience");
+    }
+    await withTransaction(async (c) => scriviPubblico(c, id, doc.tenantId, voci));
+    return { items: await leggiPubblico(pool, id) };
   },
 
   /* --- categories --- */

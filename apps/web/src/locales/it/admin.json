@@ -1477,6 +1477,37 @@
     "tabs": {
       "documents": "Documenti",
       "categories": "Categorie"
+    },
+    "audience": {
+      "title": "Chi legge il documento",
+      "description": "Il pubblico decide chi legge il documento nell'area personale e chi lo trova con l'assistente. Chi gestisce i contenuti lo vede sempre.",
+      "whoReads": "Pubblico",
+      "mode": {
+        "TUTTI_I_LETTORI": "Come oggi",
+        "TENANT": "Tutta l'azienda",
+        "SCELTO": "Ruoli o unità scelti",
+        "RISERVATO": "Riservato"
+      },
+      "modeHelp": {
+        "TUTTI_I_LETTORI": "Nessun pubblico dichiarato: lo legge chi legge i documenti pubblicati.",
+        "TENANT": "Tutte le persone dell'azienda.",
+        "SCELTO": "Solo chi tiene uno dei ruoli o lavora in una delle unità scelte.",
+        "RISERVATO": "Solo chi gestisce i contenuti."
+      },
+      "roles": "Ruoli",
+      "units": "Unità organizzative",
+      "withDescendants": "anche le unità sottostanti",
+      "removeUnit": "Togli",
+      "addUnit": "Aggiungi unità",
+      "chooseUnit": "Scegli un'unità",
+      "unitUnknown": "Unità non visibile",
+      "noUnitsPermission": "Il tuo profilo non legge le unità organizzative.",
+      "emptyChoice": "Scegli almeno un ruolo o un'unità.",
+      "save": "Salva il pubblico",
+      "saving": "Salvataggio in corso…",
+      "saved": "Pubblico salvato.",
+      "saveError": "Il pubblico non è stato salvato.",
+      "loadError": "Il pubblico del documento non si è potuto leggere."
     }
   },
   "insights": {

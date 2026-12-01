@@ -13,6 +13,7 @@
  */
 import type { Pool, PoolClient } from "pg";
 import type { KnowledgeShelf } from "@heuresys/shared";
+import { parametriDelPubblico, sqlPubblico, type Pubblico } from "../content/pubblico.js";
 
 type Db = Pool | PoolClient;
 
@@ -32,13 +33,18 @@ export interface Lettore {
   perimetroTenant: boolean;
   /** R4, pubblico PERIMETRO: le unità del perimetro (la catena diretta e la propria unità). */
   unita: readonly string[];
+  /** R4b, pubblico DOCUMENTO: chi legge, per la regola del pubblico dei documenti aziendali. */
+  pubblico: Pubblico;
 }
 
 /**
- * I pezzi che il lettore (`$1`…`$6`, vedi `parametriDel`) lascia vedere. Unica definizione del filtro.
+ * I pezzi che il lettore (`$1`…`$10`, vedi `parametriDel`) lascia vedere. Unica definizione del filtro.
  *  · scaffale 1: niente tenant, pubblico fra quelli della persona;
  *  · scaffale 2 (R4): il tenant della persona, il permesso della fonte fra i suoi, e per il pubblico
  *    PERIMETRO l'unità della fonte nel suo perimetro. Una fonte senza permesso non si vede mai.
+ *    Per il pubblico DOCUMENTO (R4b) il documento dev'essere pubblicato, nella sua finestra, e il
+ *    suo pubblico deve comprendere la persona, con la regola delle pagine (`content/pubblico.ts`):
+ *    letto adesso, non al caricamento.
  *  · scaffale 3: escluso qui, qualunque cosa chieda il servizio, finché non arriva R4c.
  * Le fonti `concetto` restano fuori: hanno la loro ricerca (`cercaConcetti`), e mescolate ai
  * documenti li spingevano in fondo (prova del 2026-12-01 su «ciclo di valutazione»).
@@ -60,10 +66,21 @@ const VISIBILI = `
           AND s.knowledge_source_permission_code = ANY($4::text[])
           AND (s.knowledge_source_audience = 'TUTTI'
                OR (s.knowledge_source_audience = 'PERIMETRO'
-                   AND ($5::boolean OR s.knowledge_source_unit_id = ANY($6::uuid[])))))
+                   AND ($5::boolean OR s.knowledge_source_unit_id = ANY($6::uuid[])))
+               OR (s.knowledge_source_audience = 'DOCUMENTO'
+                   AND s.knowledge_source_table = 'sys_content_documents'
+                   AND EXISTS (SELECT 1 FROM sys.sys_content_documents d
+                                WHERE d.document_id = s.knowledge_source_row_id
+                                  AND d.document_tenant_id = s.knowledge_source_tenant_id
+                                  AND d.document_status = 'published'
+                                  AND (d.document_effective_date IS NULL OR d.document_effective_date <= CURRENT_DATE)
+                                  AND (d.document_expires_date IS NULL OR d.document_expires_date >= CURRENT_DATE)
+                                  AND ${sqlPubblico("d.document_id", { gestore: 7, ruoli: 8, unita: 9, antenati: 10 })}))))
      )`;
 
-const parametriDel = (l: Lettore): unknown[] => [l.pubblici, l.scaffali, l.tenantId, l.permessi, l.perimetroTenant, l.unita];
+const parametriDel = (l: Lettore): unknown[] => [
+  l.pubblici, l.scaffali, l.tenantId, l.permessi, l.perimetroTenant, l.unita, ...parametriDelPubblico(l.pubblico),
+];
 
 export interface RigaRisultato {
   source_id: string;
@@ -85,8 +102,8 @@ export async function cerca(db: Db, lettore: Lettore, domanda: string, vettore: 
   const { rows } = await db.query<RigaRisultato>(
     `WITH visibili AS (${VISIBILI}),
      domanda AS (
-       SELECT CASE WHEN numnode(plainto_tsquery('italian', $7)) = 0 THEN NULL
-                   ELSE replace(plainto_tsquery('italian', $7)::text, ' & ', ' | ')::tsquery END AS q
+       SELECT CASE WHEN numnode(plainto_tsquery('italian', $11)) = 0 THEN NULL
+                   ELSE replace(plainto_tsquery('italian', $11)::text, ' & ', ' | ')::tsquery END AS q
      ),
      parole AS (
        SELECT v.knowledge_chunk_id,
@@ -100,11 +117,11 @@ export async function cerca(db: Db, lettore: Lettore, domanda: string, vettore: 
      ),
      significato AS (
        SELECT v.knowledge_chunk_id,
-              row_number() OVER (ORDER BY t.knowledge_text_embedding <=> $8::vector, v.knowledge_chunk_id) AS r
+              row_number() OVER (ORDER BY t.knowledge_text_embedding <=> $12::vector, v.knowledge_chunk_id) AS r
          FROM visibili v
          JOIN sys.sys_assistant_knowledge_texts t ON t.knowledge_text_id = v.knowledge_chunk_text_id
-        WHERE $8::vector IS NOT NULL AND t.knowledge_text_embedding IS NOT NULL
-        ORDER BY t.knowledge_text_embedding <=> $8::vector, v.knowledge_chunk_id
+        WHERE $12::vector IS NOT NULL AND t.knowledge_text_embedding IS NOT NULL
+        ORDER BY t.knowledge_text_embedding <=> $12::vector, v.knowledge_chunk_id
         LIMIT 40
      ),
      fusi AS (
@@ -124,7 +141,7 @@ export async function cerca(db: Db, lettore: Lettore, domanda: string, vettore: 
        JOIN sys.sys_assistant_knowledge_sources src ON src.knowledge_source_id = c.knowledge_chunk_source_id
        JOIN sys.sys_assistant_knowledge_texts t ON t.knowledge_text_id = c.knowledge_chunk_text_id
       ORDER BY f.punteggio DESC, c.knowledge_chunk_id
-      LIMIT $9`,
+      LIMIT $13`,
     [...parametriDel(lettore), domanda, vettore ? toVectorLiteral(vettore) : null, limite],
   );
   return rows;
@@ -195,7 +212,7 @@ export async function fonte(db: Db, lettore: Lettore, id: string): Promise<{ fon
             s.knowledge_source_title AS title, s.knowledge_source_ref AS ref,
             to_char(s.knowledge_source_date, 'YYYY-MM-DD') AS date
        FROM sys.sys_assistant_knowledge_sources s
-      WHERE s.knowledge_source_id = $7
+      WHERE s.knowledge_source_id = $11
         AND EXISTS (SELECT 1 FROM visibili v WHERE v.knowledge_source_id = s.knowledge_source_id)`,
     [...parametriDel(lettore), id],
   );
@@ -222,8 +239,9 @@ export interface FonteDaCaricare {
   link: string | null;
   date: string | null;
   hash: string;
-  audience: "TUTTI" | "TECNICO" | "PERIMETRO";
-  pezzi: { ord: number; locator: string | null; text: string; hash: string }[];
+  audience: "TUTTI" | "TECNICO" | "PERIMETRO" | "DOCUMENTO";
+  /** `page`: la pagina del file da cui viene il pezzo (R4b, PDF), quando c'è. */
+  pezzi: { ord: number; locator: string | null; page?: number | null; text: string; hash: string }[];
   /** R4: presente solo per lo scaffale TENANT; senza, la fonte è della piattaforma. */
   tenant?: {
     tenantId: string;
@@ -296,9 +314,10 @@ export async function scriviFonte(db: PoolClient, f: FonteDaCaricare): Promise<s
     );
     await db.query(
       `INSERT INTO sys.sys_assistant_knowledge_chunks
-         (knowledge_chunk_source_id, knowledge_chunk_text_id, knowledge_chunk_tenant_id, knowledge_chunk_ord, knowledge_chunk_locator)
-       VALUES ($1, $2, $5::uuid, $3, $4)`,
-      [id, tx.rows[0]!.id, p.ord, p.locator, t?.tenantId ?? null],
+         (knowledge_chunk_source_id, knowledge_chunk_text_id, knowledge_chunk_tenant_id, knowledge_chunk_ord,
+          knowledge_chunk_locator, knowledge_chunk_page)
+       VALUES ($1, $2, $5::uuid, $3, $4, $6::int)`,
+      [id, tx.rows[0]!.id, p.ord, p.locator, t?.tenantId ?? null, p.page ?? null],
     );
   }
   return id;

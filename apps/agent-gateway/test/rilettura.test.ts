@@ -42,6 +42,20 @@ describe("rilettura dal vivo dei pezzi del tenant", () => {
     expect(out.hits[0]!.text.length).toBeLessThanOrEqual(RILETTURA_MAX + 1);
   });
 
+  it("un documento aziendale: la rilettura verifica e il testo del pezzo resta, con pagina e paragrafo", async () => {
+    const doc = { sourceId: "f", shelf: "TENANT", kind: "documento", locator: "pagina 3, paragrafo 2", text: "art. 12 del regolamento", livePath: "/me/content/f" };
+    const tolto = { ...doc, sourceId: "g", livePath: "/me/content/g" };
+    const out = (await rileggiPezzi({ hits: [doc, tolto] }, async (p) => {
+      if (p === "/me/content/f") return { document: { documentId: "f", status: "published" } };
+      throw new Error("GET /me/content/g -> 404");
+    })) as { hits: { sourceId: string; text: string; locator: string; riletto?: boolean }[]; pezziTolti?: number };
+    expect(out.hits.map((h) => h.sourceId)).toEqual(["f"]);
+    expect(out.hits[0]!.text).toBe("art. 12 del regolamento");
+    expect(out.hits[0]!.locator).toBe("pagina 3, paragrafo 2");
+    expect(out.hits[0]!.riletto).toBe(true);
+    expect(out.pezziTolti).toBe(1);
+  });
+
   it("una risposta senza pezzi resta com'è", async () => {
     expect(await rileggiPezzi({ errore: 1 }, async () => ({}))).toEqual({ errore: 1 });
   });

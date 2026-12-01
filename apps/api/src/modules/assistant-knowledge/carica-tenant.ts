@@ -6,16 +6,18 @@
  *   pnpm assistant-knowledge:carica-tenant --tenant <uuid>    un tenant solo
  *   pnpm assistant-knowledge:carica-tenant --prova            dice che cosa farebbe, senza scrivere
  *
- * CHE COSA ENTRA. Cinque generi, ognuno con il permesso della sua pagina (letto nelle rotte):
+ * CHE COSA ENTRA. Sei generi, ognuno con il permesso della sua pagina (letto nelle rotte):
  *   processo   processi del tenant con le loro attività      organization_unit_processes:read
  *   posizione  posizioni attive                              position:read
  *   unita      unità organizzative attive                    organization_unit:read
  *   ruolo      ruoli del tenant                              job_role:read
  *   kpi        definizioni dei KPI del tenant                kpi:read
+ *   documento  documenti aziendali pubblicati, con i PDF     me:content:read, pubblico DOCUMENTO (R4b,
+ *              allegati estratti pagina per pagina           regola e limiti in `documenti.ts`)
  * Il testo descrive l'oggetto e non porta mai una persona: titolari, responsabili e pesi economici
  * restano fuori. Arrivano, se la persona li può vedere, con la rilettura dal vivo del gateway (D3b),
  * che passa dalla rotta della pagina con le sue maschere. I cataloghi globali (righe senza tenant)
- * e i documenti del modulo `content` (voce R4b) non entrano.
+ * non entrano.
  *
  * IL PUBBLICO. Le pagine di questi cinque generi li mostrano a tutto il tenant con il permesso
  * (letto nei servizi): pubblico TUTTI, così la biblioteca non vede né più né meno delle pagine.
@@ -31,6 +33,7 @@ import { makeEmbedder, type Embedder } from "../semantic-matching/voyage-client.
 import * as repo from "./repository.js";
 import type { FonteDaCaricare } from "./repository.js";
 import { sha256, spezza, vettorizza } from "./carica-piattaforma.js";
+import { fontiDeiDocumenti, type ContoDocumenti, type OpzioniDocumenti } from "./documenti.js";
 
 type Db = Parameters<typeof repo.impronteDelloScaffale>[0];
 
@@ -198,18 +201,24 @@ async function kpi(db: Db, tenantId: string): Promise<Oggetto[]> {
   }));
 }
 
-export async function corpusDelTenant(db: Db, tenantId: string): Promise<FonteDaCaricare[]> {
+export async function corpusDelTenant(db: Db, tenantId: string, opts: OpzioniDocumenti = {}): Promise<{ fonti: FonteDaCaricare[]; documenti: ContoDocumenti }> {
   const gruppi = await Promise.all([processi, posizioni, unita, ruoli, kpi].map((f) => f(db, tenantId)));
-  return gruppi.flat().map((o) => fonteDi(tenantId, o));
+  const doc = await fontiDeiDocumenti(db, tenantId, opts);
+  return { fonti: [...gruppi.flat().map((o) => fonteDi(tenantId, o)), ...doc.fonti], documenti: doc.conto };
 }
 
 // ── il giro ────────────────────────────────────────────────────────────────────────
 
-export interface EsitoTenant { tenantId: string; fonti: number; nuove: number; cambiate: number; uguali: number; tolte: number; pezzi: number; perGenere: Record<string, number> }
+export interface EsitoTenant {
+  tenantId: string; fonti: number; nuove: number; cambiate: number; uguali: number; tolte: number; pezzi: number;
+  perGenere: Record<string, number>;
+  /** R4b: i documenti letti e i PDF saltati, con il perché */
+  documenti: ContoDocumenti;
+}
 export interface EsitoCaricaTenant { tenant: EsitoTenant[]; vettori: number | null }
 
-export async function caricaTenant(tenantId: string, opts: { prova?: boolean } = {}): Promise<EsitoTenant> {
-  const fonti = await corpusDelTenant(pool, tenantId);
+export async function caricaTenant(tenantId: string, opts: { prova?: boolean } & OpzioniDocumenti = {}): Promise<EsitoTenant> {
+  const { fonti, documenti } = await corpusDelTenant(pool, tenantId, opts);
   const chiavi = new Set(fonti.map((f) => `${f.kind}\u0000${f.ref}`));
   const esistenti = await repo.impronteDelloScaffale(pool, tenantId);
   const daScrivere = fonti.filter((f) => {
@@ -228,6 +237,7 @@ export async function caricaTenant(tenantId: string, opts: { prova?: boolean } =
     tolte: daTogliere.length,
     pezzi: fonti.reduce((n, f) => n + f.pezzi.length, 0),
     perGenere,
+    documenti,
   };
   if (opts.prova) return esito;
   for (const f of daScrivere) await withTransaction((c) => repo.scriviFonte(c, f));

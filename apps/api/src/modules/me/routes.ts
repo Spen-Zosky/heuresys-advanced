@@ -613,12 +613,12 @@ export const meRoutes: FastifyPluginAsyncZod = async (app) => {
   app.get("/content", {
     preHandler: [requirePermission("me:content:read")],
     schema: { querystring: MeContentFilterSchema, response: { 200: ContentDocumentListResponseSchema } },
-  }, async (req) => contentService.listPublishedForMe(selfActor(req).tenantId, req.query));
+  }, async (req) => contentService.listPublishedForMe(actorFromRequest(req), req.query));
 
   app.get("/content/:id", {
     preHandler: [requirePermission("me:content:read")],
     schema: { params: ContentIdParamSchema, response: { 200: ContentDocumentDetailResponseSchema } },
-  }, async (req) => contentService.getPublishedForMe(selfActor(req).tenantId, req.params.id));
+  }, async (req) => contentService.getPublishedForMe(actorFromRequest(req), req.params.id));
 
   // ESS media serve (cap④ CMS P3 close, S982): the media of PUBLISHED documents
   // in the caller's tenant. Same blob store as the admin surface; the guard is
@@ -635,7 +635,7 @@ export const meRoutes: FastifyPluginAsyncZod = async (app) => {
   app.get("/content/:id/media", {
     preHandler: [requirePermission("me:content:read")],
     schema: { params: ContentMediaDocParamSchema, response: { 200: ListContentMediaResponseSchema } },
-  }, async (req) => meMediaService.listForPublishedDocument(meTenant(req), req.params.id));
+  }, async (req) => meMediaService.listForPublishedDocument(meTenant(req), req.params.id, actorFromRequest(req)));
 
   // Binary stream — no zod response schema (passthrough). Images are served
   // INLINE (handbook embeds render them); everything else stays attachment.
@@ -658,6 +658,7 @@ export const meRoutes: FastifyPluginAsyncZod = async (app) => {
     const { row, stream } = await meMediaService.resolveForDownloadPublished(
       meTenant(req),
       req.params.mediaId,
+      actorFromRequest(req),
     );
     const safeName = row.filename.replace(/[^\w.\- ]+/g, "_");
     const disposition = row.mime.startsWith("image/") ? "inline" : "attachment";

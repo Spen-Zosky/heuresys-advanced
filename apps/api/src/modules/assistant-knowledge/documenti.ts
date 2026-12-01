@@ -36,20 +36,56 @@ const eseguiFile = promisify(execFile);
 /** Il pezzo che si carica, con la pagina del PDF quando c'è. */
 export type Pezzo = FonteDaCaricare["pezzi"][number];
 
+const BLOCCHI = new Set(["p", "div", "h1", "h2", "h3", "h4", "h5", "h6", "li", "tr", "section", "article", "blockquote"]);
+const ENTITA: Record<string, string> = { nbsp: " ", amp: "&", quot: '"', "#39": "'" };
+
+/**
+ * Il testo di un corpo html, letto carattere per carattere e non con sostituzioni: il testo va
+ * all'indice e al modello, mai in una pagina. Tutto ciò che sta fra «<» e «>» si salta (un «<»
+ * senza chiusura chiude il testo), il corpo di script e style si salta fino alla sua chiusura,
+ * le chiusure dei blocchi diventano righe vuote, le entità si sciolgono in un passo solo e
+ * nessun «<» o «>» arriva all'uscita, nemmeno da un'entità.
+ */
+function testoDellHtml(html: string): string {
+  const out: string[] = [];
+  const basso = html.toLowerCase();
+  let i = 0;
+  while (i < html.length) {
+    const c = html[i]!;
+    if (c === "<") {
+      const fine = html.indexOf(">", i + 1);
+      if (fine < 0) break;
+      const nome = (/^\/?\s*([a-z0-9]+)/.exec(basso.slice(i + 1, fine)) ?? [])[1] ?? "";
+      const chiusura = basso[i + 1] === "/";
+      i = fine + 1;
+      if (!chiusura && (nome === "script" || nome === "style")) {
+        const fineCorpo = basso.indexOf(`</${nome}`, i);
+        if (fineCorpo < 0) break;
+        const fineTag = html.indexOf(">", fineCorpo);
+        i = fineTag < 0 ? html.length : fineTag + 1;
+      } else if (nome === "br") out.push("\n");
+      else if (chiusura && BLOCCHI.has(nome)) out.push("\n\n");
+      continue;
+    }
+    if (c === "&") {
+      const m = /^&(nbsp|amp|lt|gt|quot|#39);/.exec(html.slice(i, i + 6));
+      if (m) {
+        out.push(ENTITA[m[1]!] ?? "");
+        i += m[0].length;
+        continue;
+      }
+    }
+    if (c !== ">") out.push(c);
+    i += 1;
+  }
+  return out.join("");
+}
+
 /** Il testo leggibile di un corpo markdown o html: niente marcatori, paragrafi separati da righe vuote. */
 export function testoPiano(corpo: string, formato: string): string {
   let t = corpo.replace(/\r\n?/g, "\n");
   if (formato === "html") {
-    // Il testo va all'indice e al modello, mai in una pagina: basta toglierne i marcatori. Le
-    // sostituzioni si ripetono finché il testo non cambia più (un marcatore spezzato in due non
-    // si ricompone), le entità si sciolgono in un passo solo (niente doppio scioglimento), e alla
-    // fine non resta nessun «<» o «>»: un marcatore non può sopravvivere in nessuna forma.
-    const finoAFermo = (x: string, f: (y: string) => string): string => { let prima; do { prima = x; x = f(x); } while (x !== prima); return x; };
-    t = finoAFermo(t, (x) => x.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ""));
-    t = t.replace(/<\s*br\s*\/?>/gi, "\n").replace(/<\/(p|div|h[1-6]|li|tr|section|article|blockquote)\s*>/gi, "\n\n");
-    t = finoAFermo(t, (x) => x.replace(/<[^<>]*>/g, ""));
-    const ENTITA: Record<string, string> = { nbsp: " ", amp: "&", lt: "", gt: "", quot: '"', "#39": "'" };
-    t = t.replace(/&(nbsp|amp|lt|gt|quot|#39);/g, (_m, e: string) => ENTITA[e] ?? "").replace(/[<>]/g, "");
+    t = testoDellHtml(t);
   } else {
     t = t
       .replace(/```[\s\S]*?```/g, (m) => m.replace(/```\w*/g, ""))

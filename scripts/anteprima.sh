@@ -13,7 +13,8 @@
 #             segnato COPIA; le migrazioni del ramo si applicano SOLO li', dopo un'istantanea
 #   segreti   .env e chiavi JWT proprie (un gettone dell'anteprima non vale in produzione), niente posta,
 #             niente SMS, niente Voyage, niente gateway degli agenti della produzione
-#   servizi   heuresys-anteprima-{api,web,registro}, porte 8023/3023/3024, solo sull'indirizzo Tailscale;
+#   servizi   heuresys-anteprima-{api,web,registro}, porte 8023/3023/3024; web e registro solo sull'indirizzo
+#             Tailscale, l'API su 0.0.0.0 come in produzione (UFW la chiude al pubblico);
 #             nessun timer: i lavori pianificati girano solo in produzione
 #   CI        nessuna: un ramo spinto senza PR non fa partire nessun workflow (on: push su main e pull_request)
 #
@@ -98,6 +99,20 @@ guardia_db() {
   fi
 }
 
+# risolvi <rif>: uno sha. Un ramo si prende fresco da origin; uno sha (o FETCH_HEAD) si risolve
+# PRIMA di qualunque fetch, perche' un fetch fallito svuota FETCH_HEAD (misurato il 2026-12-01).
+risolvi() {
+  local r="$1" s
+  case "$r" in
+    FETCH_HEAD|[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]*)
+      s="$(git -C "$SORGENTE" rev-parse -q --verify "$r^{commit}")" && { printf '%s' "$s"; return 0; } ;;
+  esac
+  if git -C "$SORGENTE" fetch -q origin "refs/heads/$r:refs/remotes/origin/$r" 2>/dev/null; then
+    git -C "$SORGENTE" rev-parse -q --verify "refs/remotes/origin/$r^{commit}"; return $?
+  fi
+  git -C "$SORGENTE" rev-parse -q --verify "$r^{commit}"
+}
+
 # ── installa ───────────────────────────────────────────────────────────────────────────────
 imposta() {  # imposta <file> <CHIAVE> <valore>: sostituisce o aggiunge
   local f="$1" k="$2" v="$3"
@@ -151,8 +166,7 @@ installa() {
   [ -n "$rif" ] || uso
   blocca installa
   h="$(host_pub)"
-  git -C "$SORGENTE" fetch -q origin "$rif" 2>/dev/null && rif="$(git -C "$SORGENTE" rev-parse FETCH_HEAD)"
-  git -C "$SORGENTE" rev-parse -q --verify "$rif^{commit}" >/dev/null || ferma "riferimento $rif sconosciuto"
+  rif="$(risolvi "$rif")" || ferma "riferimento sconosciuto"
   mkdir -p "$BASE/bin" "$BASE/dati/media" "$BASE/istantanee" "$BASE/pg_dump_snapshots" "$BASE/pubblico" "$RILASCI"
   tmp="$(mktemp -d)"
   git -C "$SORGENTE" archive "$rif" scripts/anteprima.sh scripts/anteprima deploy/anteprima | tar -x -C "$tmp" \
@@ -238,6 +252,15 @@ ricollega() {  # i percorsi fuori da git che in anteprima devono essere dell'ant
   ln -sfn "$BASE/.secrets" "$albero/.secrets"
   ln -sfn "$BASE/dati" "$albero/.data"
   ln -sfn "$BASE/pg_dump_snapshots" "$albero/pg_dump_snapshots"
+  # anche le .data annidate (apps/api/.data con i media, apps/agent-gateway/.data, ...): ognuna ha la sua
+  # cartella nell'anteprima, mai quella della produzione
+  local l rel
+  while IFS= read -r l; do
+    rel="${l#"$albero"/}"; [ "$rel" = .data ] && continue
+    mkdir -p "$BASE/dati-annidate/$rel" && ln -sfn "$BASE/dati-annidate/$rel" "$l"
+  done < <(find "$albero" -name node_modules -prune -o -type l -name .data -print)
+  # nessun collegamento che scrive puo' restare verso la produzione: si elencano quelli rimasti
+  say "collegamenti alla sorgente rimasti (sola lettura attesa): $(find "$albero" -name node_modules -prune -o -type l -lname "$SORGENTE/*" -print | wc -l)"
 }
 
 prova_viva() {
@@ -259,8 +282,7 @@ pubblica() {
   blocca "pubblica $rif ($chi)"
   [ -f "$BASE/.env" ] || ferma "anteprima non installata: prima bash scripts/anteprima.sh installa --da <rif>"
   h="$(host_pub)"
-  if git -C "$SORGENTE" fetch -q origin "$rif" 2>/dev/null; then sha="$(git -C "$SORGENTE" rev-parse FETCH_HEAD)"
-  else sha="$(git -C "$SORGENTE" rev-parse -q --verify "$rif^{commit}")" || ferma "$rif non si trova ne' su origin ne' in locale"; fi
+  sha="$(risolvi "$rif")" || ferma "$rif non si trova ne' su origin ne' in locale"
   # un'anteprima e' una sola: chi pubblica sopra il ramo di un altro thread lo dice
   if [ -f "$BASE/in-servizio" ]; then
     local chi_prima rif_prima

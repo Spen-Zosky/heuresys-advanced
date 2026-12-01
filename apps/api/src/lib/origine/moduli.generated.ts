@@ -852,6 +852,21 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_users"
     ]
   },
+  "mandatory-training": {
+    "prefissi": [
+      "/v1/mandatory-training"
+    ],
+    "tabelle": [
+      "sys_learning_modules",
+      "sys_learning_paths",
+      "sys_organization_units",
+      "sys_positions",
+      "sys_training_initiatives",
+      "sys_user_learning_assignments",
+      "sys_user_position_assignments",
+      "sys_users"
+    ]
+  },
   "me": {
     "prefissi": [
       "/v1/me"
@@ -1285,6 +1300,18 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_skills",
       "sys_user_profile_embeddings",
       "sys_user_skill_evidence",
+      "sys_users"
+    ]
+  },
+  "shifts": {
+    "prefissi": [
+      "/v1/shifts"
+    ],
+    "tabelle": [
+      "sys_attendance",
+      "sys_organization_units",
+      "sys_positions",
+      "sys_user_position_assignments",
       "sys_users"
     ]
   },

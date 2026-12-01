@@ -1674,7 +1674,10 @@
       "constraints": "Constraints",
       "maxMoves": "Maximum number of moves",
       "maxReadinessMonths": "Maximum readiness in months",
-      "protectCritical": "Protect critical positions"
+      "protectCritical": "Protect critical positions",
+      "certificate": "Certificate",
+      "expenseDate": "Expense date",
+      "criticalityRationale": "Criticality rationale"
     },
     "valori": {
       "ACCEPTED": "Accepted",
@@ -1962,7 +1965,15 @@
       "XL": "Very large",
       "XS": "Micro",
       "YEARLY": "Yearly",
-      "YES": "Yes"
+      "YES": "Yes",
+      "SERVIZIO": "Employment certificate",
+      "RETRIBUZIONE": "Salary certificate",
+      "CERTIFICAZIONE_UNICA": "Annual tax certificate",
+      "TRASFERTA": "Business trip",
+      "VITTO": "Meals",
+      "ALLOGGIO": "Accommodation",
+      "TRASPORTO": "Transport",
+      "ALTRO": "Other"
     }
   },
   "dettaglio": {

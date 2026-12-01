@@ -62,7 +62,7 @@ export default function MeRequestsPage() {
     if (tipo === "CERTIFICATO") return { kind: "CERTIFICATO", certificate: certificato, ...(testo.trim() ? { note: testo.trim() } : {}) };
     if (tipo === "NOTA_SPESE") {
       const n = Number(importo.replace(",", "."));
-      if (!(n > 0) || testo.trim().length < 3 || !data) return null;
+      if (!(n > 0) || n > 10_000 || testo.trim().length < 3 || !data || data > oggi()) return null;
       return { kind: "NOTA_SPESE", expenseDate: data, category: categoria, amountEur: n, description: testo.trim() };
     }
     if (oggetto.trim().length < 3 || testo.trim().length < 3) return null;

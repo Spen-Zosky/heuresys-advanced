@@ -2,8 +2,8 @@
  * apps/api/src/modules/me-requests/service.ts — le richieste della persona (piano pagine mancanti, gruppo 4b).
  *
  * Una richiesta nasce come richiesta di approvazione (`approvalService.createRequest`, che applica I5): la nota
- * spese va al responsabile diretto, certificati e richieste generiche ai responsabili della Direzione HR, e basta
- * uno di loro. Nessun effetto registrato: l'approvazione chiude la richiesta, il lavoro (il certificato, il
+ * spese va al responsabile diretto, certificati e richieste generiche ai responsabili della Direzione HR: basta
+ * che uno di loro approvi, ed è respinta solo se la respingono tutti (ANY_OF di `deriveChain`). Nessun effetto registrato: l'approvazione chiude la richiesta, il lavoro (il certificato, il
  * rimborso) lo fa chi decide. Chi chiede vede solo le proprie richieste (I17).
  */
 import {
@@ -17,7 +17,7 @@ import {
 } from "@heuresys/shared";
 import { pool } from "../../db/client.js";
 import type { ActorContext } from "../../lib/actor.js";
-import { ConflictError, ForbiddenError } from "../../errors/index.js";
+import { ConflictError, ForbiddenError, ValidationError } from "../../errors/index.js";
 import { approvalService } from "../approvals/service.js";
 import { findDirectManagerUserId } from "../time-off/repository.js";
 import { TIME_OFF_REQUEST } from "../approvals/effects/time-off-request.js";
@@ -47,6 +47,10 @@ function titoloETesto(b: CreateMeRequestBody): { title: string; body: string | n
 export const meRequestsService = {
   async submit(actor: ActorContext, body: CreateMeRequestBody): Promise<MeRequestSubmitted> {
     if (!actor.tenantId) throw new ForbiddenError("A personal request needs a tenant", "TENANT_ID_REQUIRED");
+    // Un giorno di margine sull'ora UTC: in Italia, subito dopo mezzanotte, «oggi» è già il giorno dopo.
+    if (body.kind === "NOTA_SPESE" && body.expenseDate > new Date(Date.now() + 86_400_000).toISOString().slice(0, 10)) {
+      throw new ValidationError({ expenseDate: "an expense cannot be in the future" }, "Future expense date");
+    }
     let approvatori: string[];
     if (body.kind === "NOTA_SPESE") {
       const manager = await findDirectManagerUserId(pool, actor.userId);

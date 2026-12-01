@@ -71,6 +71,8 @@ describe("/v1/me/requests — le richieste della persona", () => {
   it("rifiuta un corpo sbagliato e la richiesta senza CSRF", async () => {
     const bad = await post(richiedente, { kind: "NOTA_SPESE", expenseDate: "2026-11-30", category: "VITTO", amountEur: -5, description: "pranzo" });
     expect(bad.statusCode).toBe(400);
+    const futura = await post(richiedente, { kind: "NOTA_SPESE", expenseDate: "2099-01-01", category: "VITTO", amountEur: 5, description: "pranzo" });
+    expect(futura.statusCode).toBe(400);
     const noCsrf = await post(richiedente, { kind: "RICHIESTA_GENERICA", subject: "Badge", description: "Il badge non funziona" }, false);
     expect(noCsrf.statusCode).toBe(403);
   });
@@ -90,13 +92,6 @@ describe("/v1/me/requests — le richieste della persona", () => {
   });
 
   it("il certificato va ai responsabili della Direzione HR, e basta uno di loro", async () => {
-    const r = await post(richiedente, { kind: "CERTIFICATO", certificate: "SERVIZIO" });
-    if (r.statusCode === 409) {
-      expect((r.json() as { error: { code: string } }).error.code).toBe("NO_APPROVER_RESOLVABLE");
-      return;
-    }
-    expect(r.statusCode).toBe(200);
-    const b = r.json() as MeRequestSubmitted;
     const hr = await pool.query<{ n: string }>(
       `SELECT count(DISTINCT u.user_id)::text AS n
          FROM sys.sys_user_auth_roles uar
@@ -106,6 +101,15 @@ describe("/v1/me/requests — le richieste della persona", () => {
           AND u.user_type <> 'SERVICE' AND u.user_id <> $2`,
       [tenantId, richiedente.userId],
     );
+    const r = await post(richiedente, { kind: "CERTIFICATO", certificate: "SERVIZIO" });
+    if (Number(hr.rows[0]?.n) === 0) {
+      // Nessun altro responsabile HR nel tenant: allora, e solo allora, la richiesta non ha destinatari.
+      expect(r.statusCode).toBe(409);
+      expect((r.json() as { error: { code: string } }).error.code).toBe("NO_APPROVER_RESOLVABLE");
+      return;
+    }
+    expect(r.statusCode).toBe(200);
+    const b = r.json() as MeRequestSubmitted;
     expect(b.approverNames.length).toBe(Number(hr.rows[0]?.n));
     const pol = await pool.query<{ p: string }>(
       `SELECT DISTINCT approval_step_level_policy AS p FROM sys.sys_approval_steps WHERE approval_step_request_id = $1`,

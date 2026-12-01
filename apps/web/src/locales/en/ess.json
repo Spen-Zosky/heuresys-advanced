@@ -1045,9 +1045,9 @@
       "FERIE_PERMESSI": "Leave"
     },
     "routing": {
-      "CERTIFICATO": "The request goes to the HR Department: one of the people in charge is enough to decide.",
+      "CERTIFICATO": "The request goes to the HR Department: one approval from the people in charge is enough, and it is rejected only if all of them reject it.",
       "NOTA_SPESE": "The expense claim goes to your direct manager.",
-      "RICHIESTA_GENERICA": "The request goes to the HR Department: one of the people in charge is enough to decide."
+      "RICHIESTA_GENERICA": "The request goes to the HR Department: one approval from the people in charge is enough, and it is rejected only if all of them reject it."
     },
     "certificates": {
       "SERVIZIO": "Certificate of employment",

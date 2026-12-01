@@ -23,6 +23,7 @@ export const PAGINE_IDONEE_AGENTE: readonly string[] = [
   "/approvals",
   "/approvals/[id]",
   "/assessments",
+  "/assistente/biblioteca/[id]",
   "/blueprints",
   "/blueprints/[variantId]",
   "/career-succession",

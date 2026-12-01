@@ -64,7 +64,8 @@ export async function versioniAttiveDelTenant(q: DbConnector, tenantId: string):
 }
 
 /**
- * La versione di modello dell'ultima corsa caricata per il tenant (registro `sys_blueprint_runs`, corse non superate) che porta i
+ * La versione di modello della corsa del tenant (registro `sys_blueprint_runs`, corse non superate; prima la definitiva, poi quella
+ * in consolidamento, poi l'ultima solo caricata, e a parità la più recente) che porta i
  * livelli di un contratto collettivo. Serve quando i modelli attivi non hanno il contratto: la scala è un fatto del contratto
  * (minimi annui), non una scelta del tenant, e la corsa è il modello che il tenant sta consolidando. Vuoto se non ce n'è.
  */
@@ -82,7 +83,8 @@ export async function versioneDellUltimaCorsa(q: DbConnector, tenantId: string):
         AND EXISTS (SELECT 1 FROM sys.sys_blueprint_content_ccnl_levels l
                      WHERE l.blueprint_content_ccnl_level_version_id = r.blueprint_run_variant_version_id
                        AND l.blueprint_content_ccnl_level_annual_minimum_eur IS NOT NULL)
-      ORDER BY r.blueprint_run_model_loaded_at DESC, r.blueprint_run_id
+      ORDER BY CASE r.blueprint_run_status WHEN 'DEFINITIVA' THEN 0 WHEN 'IN_CONSOLIDAMENTO' THEN 1 ELSE 2 END,
+               r.blueprint_run_model_loaded_at DESC, r.blueprint_run_id
       LIMIT 1`,
     [tenantId],
   );

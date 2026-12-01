@@ -58,8 +58,8 @@ SELECT v.codice, v.etichetta, v.rotta, v.icona, v.gruppo, v.prospettiva,
     ('scenarios',             'Scenari what-if',              '/scenarios',             'Split',             'organization',  'INTELLIGENCE', 'scenario',           'read',     208),
     ('recruiting-matching',   'Abbinamento interno',          '/recruiting/matching',   'Combine',           'people',        'WORKFORCE',    'matching',           'read',     443),
     ('learning-paths',        'Percorsi formativi',           '/learning/paths',        'Route',             'skills',        'WORKFORCE',    'learning',           'read',     641),
-    ('agent-signals',         'Segnalazioni degli agenti',    '/agents/signals',        'Siren',             'configuration', 'GOVERNANCE',   'notification',       'read:self', 974),
-    ('agent-conversations',   'Conversazioni con gli agenti', '/agents/conversations',  'MessageSquareText', 'configuration', 'GOVERNANCE',   'agent_conversation', 'use:self',  975),
+    ('agent-signals',         'Segnalazioni degli agenti',    '/agents/signals',        'Siren',             'configuration', 'GOVERNANCE',   'notification',       'read:self', 977),
+    ('agent-conversations',   'Conversazioni con gli agenti', '/agents/conversations',  'MessageSquareText', 'configuration', 'GOVERNANCE',   'agent_conversation', 'use:self',  978),
     ('me-notifications',      'Notifiche',                    '/me/notifications',      'BellRing',          'me',            'PERSONAL',     'notification',       'read:self', 1061)
   ) AS v(codice, etichetta, rotta, icona, gruppo, prospettiva, risorsa, azione, ord)
  WHERE NOT EXISTS (SELECT 1 FROM sys.sys_ui_interfaces i

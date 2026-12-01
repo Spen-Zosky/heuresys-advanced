@@ -56,7 +56,9 @@ export const hierarchyLevelsService = {
 
 /** Gli avvisi dell'organigramma del tenant adesso. Vuoto se il tenant non ha un contratto collettivo da cui ricavare l'ordine. */
 async function avvisiDelTenant(tenantId: string): Promise<{ avvisi: Avviso[]; scala: Scala; unita: Unita[] }> {
-  const { scala } = await repo.scalaDelTenant(pool, tenantId);
+  // Solo i modelli attivi: il ripiego sull'ultima corsa (scalaDelTenant) vale per la pagina Livelli gerarchici, che dichiara la
+  // fonte; gli avvisi sulle modifiche all'organigramma e sulle assegnazioni restano legati al contratto del modello attivo.
+  const scala = await repo.scalaDaVersioni(pool, await repo.versioniAttiveDelTenant(pool, tenantId));
   if (scala.ordine.length === 0) return { avvisi: [], scala, unita: [] };
   const unita = await repo.unitaDelTenant(pool, tenantId);
   return { avvisi: verifica(unita, scala).avvisi, scala, unita };

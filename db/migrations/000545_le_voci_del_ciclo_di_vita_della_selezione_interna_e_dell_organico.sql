@@ -2,7 +2,7 @@
 -- 000545 — Le voci di menu di Inserimento, Cambi di ruolo, Uscite, Candidature interne,
 --          Mobilità interna, Pianificazione dell'organico e Accessi degli agenti.
 --
--- Piano docs/piani/PIANO_pagine-mancanti-sidebar_20261130.md, gruppo 3: sei pagine che la barra
+-- Piano docs/piani/PIANO_pagine-mancanti-sidebar_20261130.md, gruppo 3: sette pagine che la barra
 -- laterale approvata da Enzo (2026-11-28) nomina e che fino a oggi non esistevano. Le pagine e le
 -- letture che le alimentano (/v1/lifecycle/*) nascono nella stessa PR.
 --
@@ -56,7 +56,7 @@ SELECT v.codice, v.etichetta, v.rotta, v.icona, v.gruppo, v.prospettiva,
     ('lifecycle-changes',              'Cambi di ruolo',               '/lifecycle/changes',              'Shuffle',        'people',    'WORKFORCE',    'user',              'list', 447),
     ('lifecycle-offboarding',          'Uscite',                       '/lifecycle/offboarding',          'DoorClosed',     'people',    'WORKFORCE',    'user',              'list', 448),
     ('workforce-planning',             'Pianificazione dell''organico', '/analytics/workforce-planning',  'ClipboardList',  'analytics', 'INTELLIGENCE', 'user',              'list', 706),
-    ('agent-access',                   'Accessi degli agenti',         '/agents/tokens',                  'KeySquare',      'configuration', 'GOVERNANCE', 'agent_capability', 'activate', 976)
+    ('agent-access',                   'Accessi degli agenti',         '/agents/tokens',                  'KeySquare',      'configuration', 'GOVERNANCE', 'agent_capability', 'activate', 979)
   ) AS v(codice, etichetta, rotta, icona, gruppo, prospettiva, risorsa, azione, ord)
  WHERE NOT EXISTS (SELECT 1 FROM sys.sys_ui_interfaces i
                     WHERE i.ui_interface_route = v.rotta AND i.ui_interface_code <> v.codice)
@@ -80,7 +80,7 @@ ON CONFLICT (entity_table, entity_id, field, locale)
   WHERE (sys_reference_translations.text, sys_reference_translations.source)
         IS DISTINCT FROM (EXCLUDED.text, 'MANUAL');
 
--- Le classi di dato delle sei voci: tutte hanno una resource person-level.
+-- Le classi di dato delle sei voci con una resource person-level (Accessi degli agenti non ne dichiara: agent_capability non porta dati di persona).
 INSERT INTO sys.sys_ui_interface_data_classes (ui_interface_id, data_class)
 SELECT i.ui_interface_id, v.classe
   FROM (VALUES
@@ -104,7 +104,7 @@ BEGIN
     RAISE EXCEPTION '000545: attesi 3 permessi, trovati %', n;
   END IF;
 
-  -- 2. Le sei voci ci sono, attive, ognuna con la sua rotta: una rotta, una voce.
+  -- 2. Le sette voci ci sono, attive, ognuna con la sua rotta: una rotta, una voce.
   SELECT count(*) INTO n FROM sys.sys_ui_interfaces
    WHERE ui_interface_route IN ('/lifecycle/onboarding', '/lifecycle/changes', '/lifecycle/offboarding',
                                 '/recruiting/internal-candidates', '/recruiting/internal-mobility',

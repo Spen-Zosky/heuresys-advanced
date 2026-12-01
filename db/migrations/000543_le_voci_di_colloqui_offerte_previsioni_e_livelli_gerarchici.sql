@@ -157,7 +157,7 @@ BEGIN
   IF n <> 2 THEN
     RAISE EXCEPTION '000543: attese 2 dichiarazioni di classe, trovate %', n;
   END IF;
-  -- Il totale delle dichiarazioni (45 qui) si è spostato in 000544 il 2026-11-30: chi ne aggiunge
+  -- Il totale delle dichiarazioni (45 qui) si è spostato in 000544 il 2026-11-30 e poi in 000545: chi ne aggiunge
   -- lo sposta nel proprio file.
 
   -- 6. Le esenzioni (classi aperte al tenant): il totale si sposta qui da 000317, 2 + 1 = 3, e

@@ -241,7 +241,9 @@ INSERT INTO _pm_concessi_altrove(code, migrazione) VALUES
   ('user_position_assignment:list', '000448'), ('user_position_assignment:read', '000448'),
   ('user_position_assignment:update', '000448'),
   -- EMENDATO per la mig 000483 (ADR-0056 D4): le proprie conversazioni con l'assistente, a ogni ruolo.
-  ('agent_conversation:use:self', '000483');
+  ('agent_conversation:use:self', '000483'),
+  -- EMENDATO per la mig 000546 (ADR-0065): la ricerca web dell'assistente, filtrata in uscita.
+  ('assistant_web_search:use', '000546');
 
 DO $$
 DECLARE

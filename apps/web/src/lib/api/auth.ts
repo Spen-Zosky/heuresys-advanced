@@ -26,7 +26,16 @@ export interface AuthMeUser {
   tenantId: string | null;
   /** Il tenant della persona anche con un mandato di piattaforma (`tenantId` vuoto); assente nel login. */
   homeTenantId?: string | null;
+  /** ADR-0066: i ruoli della SESSIONE (il profilo scelto e USER). */
   roles: string[];
+  /** ADR-0066 D3: il profilo con cui lavora la sessione; assente nel login. */
+  activeRole?: string | null;
+  /** ADR-0066 D1: i profili fra cui la persona può scegliere; assente nel login. */
+  profiles?: string[];
+  /** ADR-0066 D2: la sessione aspetta la scelta del profilo. */
+  roleSelectionPending?: boolean;
+  /** ADR-0066 D2: il profilo usato l'ultima volta, solo mentre si sceglie. */
+  lastRoleCode?: string | null;
 }
 
 export interface LoginSuccessResponse {
@@ -53,11 +62,24 @@ export interface LoginEnrollmentRequiredResponse {
   allowedKinds: string[];
 }
 
-/** /login 200 body — success, MFA challenge, or mandatory-MFA enrollment gate. */
+/** ADR-0066 D2: la persona ha più profili; la sessione aspetta la scelta. */
+export interface LoginRoleSelectionRequiredResponse {
+  status: "role_selection_required";
+  user: { userId: string; email: string };
+  profiles: string[];
+  lastRoleCode: string | null;
+  csrfToken: string;
+}
+
+/** /login 200 body — success, MFA challenge, mandatory-MFA enrollment gate, or profile choice. */
 export type LoginResult =
   | LoginSuccessResponse
   | LoginMfaRequiredResponse
-  | LoginEnrollmentRequiredResponse;
+  | LoginEnrollmentRequiredResponse
+  | LoginRoleSelectionRequiredResponse;
+
+/** ADR-0066 D2: dove va chi deve scegliere il profilo (il `next` resta per dopo la scelta). */
+export const PAGINA_SCELTA_PROFILO = "/scegli-profilo";
 
 export interface LoginBody {
   email: string;
@@ -206,7 +228,7 @@ export function useLogin() {
         body,
       });
       // MFA-required: no tokens issued yet — caller drives the second step.
-      if (res.status === "success" || res.status === "mfa_enrollment_required") {
+      if (res.status === "success" || res.status === "mfa_enrollment_required" || res.status === "role_selection_required") {
         // The enrollment gate also returns a csrfToken: the restricted session
         // must be able to POST the (CSRF-protected) enrollment endpoints.
         csrfStore.set(res.csrfToken);
@@ -224,6 +246,30 @@ export function useLogin() {
       // S-01: il login non porta il nome della persona; /v1/auth/me sì. Si rilegge subito,
       // così l'intestazione scrive «Cognome, Nome» e non l'email.
       void qc.invalidateQueries({ queryKey: AUTH_ME_QUERY_KEY });
+    },
+  });
+}
+
+/**
+ * ADR-0066 D2: sceglie il profilo della sessione (POST /v1/auth/active-role). La risposta è
+ * quella di un login riuscito: nuovi cookie, nuovo CSRF; le copie della sessione di prima si
+ * buttano, perché sidebar, permessi e cockpit dipendono dal profilo.
+ */
+export function useSelectProfile() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationKey: ["auth", "active-role"],
+    mutationFn: async (roleCode: string) => {
+      const res = await apiFetch<LoginSuccessResponse>("/v1/auth/active-role", {
+        method: "POST",
+        body: { roleCode },
+      });
+      csrfStore.set(res.csrfToken);
+      return res;
+    },
+    onSuccess: () => {
+      svuotaCopiaDiSessione();
+      qc.clear();
     },
   });
 }

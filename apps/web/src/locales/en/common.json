@@ -98,6 +98,17 @@
     },
     "logout": {
       "title": "Sign out"
+    },
+    "profilo": {
+      "titolo": "Choose your profile",
+      "sottotitolo": "You hold more than one role: choose the one you want to work with in this session.",
+      "caricamento": "Loading profiles…",
+      "ultimo": "Used last time",
+      "attivo": "Current profile",
+      "inCorso": "Signing in with the chosen profile…",
+      "errore": "The session could not be opened with this profile. Please try again.",
+      "nota": "You will see the pages, data and tools of the chosen profile only. To change it, sign out and sign in again.",
+      "esci": "Sign out"
     }
   },
   "semanticSearch": {

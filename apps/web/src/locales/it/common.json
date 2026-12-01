@@ -98,6 +98,17 @@
     },
     "logout": {
       "title": "Esci"
+    },
+    "profilo": {
+      "titolo": "Scegli il profilo",
+      "sottotitolo": "Hai più ruoli: scegli con quale vuoi lavorare in questa sessione.",
+      "caricamento": "Caricamento dei profili…",
+      "ultimo": "Usato l'ultima volta",
+      "attivo": "Profilo attuale",
+      "inCorso": "Accesso con il profilo scelto in corso…",
+      "errore": "Non è stato possibile aprire la sessione con questo profilo. Riprova.",
+      "nota": "Vedrai pagine, dati e strumenti del solo profilo scelto. Per cambiarlo, esci e rientra.",
+      "esci": "Esci"
     }
   },
   "semanticSearch": {

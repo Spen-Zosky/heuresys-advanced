@@ -162,7 +162,7 @@ import {
   KeySquare,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useCurrentUser, useCurrentUserPermissions, useLogout, useMyInterfaces, useMyPreferences, useUpdateMyPreferences } from "../../lib/api/auth";
+import { PAGINA_SCELTA_PROFILO, useCurrentUser, useCurrentUserPermissions, useLogout, useMyInterfaces, useMyPreferences, useUpdateMyPreferences } from "../../lib/api/auth";
 import { isApiError, SessionExpiredError } from "../../lib/api/errors";
 import { setLocale } from "../../lib/i18n";
 import { primaryRoleOf } from "../../lib/role-precedence";
@@ -434,6 +434,12 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
   const user = me.data;
   if (!user) {
     router.replace("/login");
+    return null;
+  }
+  // ADR-0066 D2: una sessione che aspetta la scelta del profilo non entra nelle pagine: va alla
+  // scelta, e il `next` riporta qui dopo.
+  if (user.roleSelectionPending) {
+    router.replace(`${PAGINA_SCELTA_PROFILO}?next=${encodeURIComponent(pathname)}`);
     return null;
   }
 

@@ -75,6 +75,7 @@ import { consolidationRunRoutes, consolidationVocabularyRoutes, tenantConsolidat
 import { agentCapabilitiesRoutes } from "./modules/agent-capabilities/routes.js";
 import { uiStructureRoutes } from "./modules/ui-structure/routes.js";
 import { agentWeeklySummaryRoutes } from "./modules/agent-weekly-summary/routes.js";
+import { agentAccessRoutes } from "./modules/agent-access/routes.js";
 import { agentSignalsRoutes } from "./modules/agent-signals/routes.js";
 import { assistantKnowledgeRoutes } from "./modules/assistant-knowledge/routes.js";
 import { scenariRoutes } from "./modules/scenari/routes.js";
@@ -145,6 +146,7 @@ import { dataClassificationRoutes } from "./modules/data-classification/routes.j
 import { evidenceRoutes } from "./modules/evidence/routes.js";
 import { timeOffRoutes } from "./modules/time-off/routes.js";
 import { userPositionAssignmentsRoutes } from "./modules/user-position-assignments/routes.js";
+import { lifecycleRoutes } from "./modules/lifecycle/routes.js";
 import { userTimelineRoutes } from "./modules/user-timeline/routes.js";
 import { talentReviewRoutes } from "./modules/talent-review/routes.js";
 import { reviewCyclesRoutes } from "./modules/review-cycles/routes.js";
@@ -535,6 +537,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
   await app.register(agentCapabilitiesRoutes, { prefix: "/v1/agent-capabilities" });
   await app.register(uiStructureRoutes, { prefix: "/v1/ui-structure" });
   await app.register(agentWeeklySummaryRoutes, { prefix: "/v1/agent-weekly-summary" });
+  await app.register(agentAccessRoutes, { prefix: "/v1/agent-access" });
   await app.register(agentSignalsRoutes, { prefix: "/v1/agent-signals" });
   // ADR-0065, piano del RAG R2: la biblioteca dell'assistente (ricerca per parole e significato, con i permessi di chi chiede).
   await app.register(assistantKnowledgeRoutes, { prefix: "/v1/assistant-knowledge" });
@@ -624,6 +627,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
   await app.register(timeOffRoutes, { prefix: "/v1/time-off" }); // A/L8 (#33) time-off/leave read
   // Mandato K, G-1 (D4=B) — assegna/termina/trasferisci persona<->posizione via approvazioni.
   await app.register(userPositionAssignmentsRoutes, { prefix: "/v1/user-position-assignments" });
+  await app.register(lifecycleRoutes, { prefix: "/v1/lifecycle" });
   await app.register(userTimelineRoutes, { prefix: "/v1/user-timeline" }); // D5 (#49) storia della persona
   await app.register(talentReviewRoutes, { prefix: "/v1/talent-review" }); // A/L3 (#29) talent-review 9-box
   await app.register(reviewCyclesRoutes, { prefix: "/v1/review-cycles" }); // #92 passo 3/7

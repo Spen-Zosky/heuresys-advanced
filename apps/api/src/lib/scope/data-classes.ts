@@ -224,6 +224,13 @@ export const RESOURCE_SENZA_DATI_DI_PERSONA: Readonly<Record<string, string>> = 
   // mascherato al mandato tecnico dal service (job-offers, ADR-0036 quarta modalità).
   interview: "colloqui con candidati ESTERNI all'organico (come `leads`): la tassonomia delle classi descrive i dati dei dipendenti",
   offer: "offerte a candidati ESTERNI all'organico (come `leads`); l'importo è mascherato al mandato tecnico dal service",
+  notification:
+    "le notifiche e le segnalazioni degli agenti della persona che guarda (`:self`, 000544): nominano " +
+    "posizioni e unità con i numeri che reggono l'avviso, non persone; ognuno legge solo le proprie",
+  agent_conversation:
+    "le conversazioni della persona con l'assistente (`:self`, 000544): l'assistente vi riporta solo " +
+    "ciò che la persona già legge con i propri permessi, con {omissis} sul resto (ADR-0040); la pagina " +
+    "non apre dati di altri oltre a quelli",
   leads: "contatti commerciali esterni: non sono la forza lavoro del tenant, e la tassonomia delle classi descrive i dati DEI DIPENDENTI",
   // ✅ `surveys` NON È PIÙ QUI (#235, S1085): la riga che stava in questo elenco diceva che la
   // resource non porta dati di persona, ed era falsa — 862 risposte su 862 portano

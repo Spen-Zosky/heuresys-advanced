@@ -945,7 +945,8 @@
       "performance_review": "Performance reviews",
       "review_cycle": "Review cycles",
       "ghost_unit": "Backstage",
-      "cockpit": "Role cockpits"
+      "cockpit": "Role cockpits",
+      "ui_structure": "Sidebar structure"
     },
     "actions": {
       "activate": "activate",

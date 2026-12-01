@@ -37,6 +37,25 @@ Piattaforma agentica (ADR-0063): ogni pagina interroga `/v1/*` ed è una vista d
 - Serve Enzo: no.
 - Distruttiva: no.
 
+## Simulazione del gruppo 2
+
+- Già vero: le API e i loro permessi (`branch:list`, `team:list`/`team:read`, `scenario:read`, `learning:read`, `matching:read`, `notification:read:self`, `agent_conversation:use:self`). `/learning/paths` riusa il pannello dei percorsi che vive come scheda di `/learning`; `/me/notifications` riusa le preferenze di notifica della pagina Sicurezza.
+- Effetto: otto pagine, i testi in italiano e in inglese, la migrazione 000544 con otto voci di registro e quattro dichiarazioni di classe (team ACTIVITY, scenari EVALUATION, percorsi e abbinamento SKILL); `notification` e `agent_conversation` entrano fra le resource senza dati di persona con la ragione scritta; il conteggio totale delle dichiarazioni si sposta da 000543 a 000544.
+- `/agents/tokens` esce dal gruppo 2: i gettoni degli agenti non si salvano (la rotta emette e basta), quindi una lettura chiede prima di decidere che cosa mostrare (il diario `audit.agent_gateway_decisions`?). È una mini-milestone API a sé, dopo il gruppo 3.
+- Serve Enzo: no. Distruttiva: no.
+
+## Simulazione del gruppo 3
+
+- Già vero: la storia degli incarichi (`sys_user_position_assignments`, stati ACTIVE e ENDED), le posizioni attive con la loro unità, gli obiettivi di carriera con la loro API (`/v1/user-target-positions`, `career_succession:read`), il risolutore dell'asse organizzativo (`resolveOrgReadScope`).
+- Effetto: il modulo API `lifecycle` con quattro letture (`/v1/lifecycle/onboarding`, `/changes`, `/offboarding`, `/plan`) sotto `user:list` e il perimetro organizzativo, con la prova di integrazione (un trasferimento e un'uscita costruiti nella transazione del file); sei pagine (Inserimento, Cambi di ruolo, Uscite, Candidature interne (candidature agli annunci e posizioni obiettivo), Mobilità interna, Pianificazione dell'organico) con i testi nelle due lingue; la migrazione 000545 con sei voci e sei dichiarazioni di classe (user PERSONAL, career_succession EVALUATION); il conteggio totale delle dichiarazioni si sposta da 000544 a 000545 (55).
+- `sys_organization_unit_history` non serve: la mobilità fra unità si legge dall'unità della posizione di prima e di dopo.
+- Serve Enzo: no. Distruttiva: no.
+
+## Accessi degli agenti (/agents/tokens)
+
+- Lettura scelta: un gettone d'agente non si salva, quindi la pagina mostra le decisioni del cancello (`audit.agent_gateway_decisions`), che sono la traccia di ogni accesso. Nuova rotta `/v1/agent-access?days=7|30|90` (`agent_capability:read`, perimetro del riepilogo settimanale), prova di integrazione con righe del diario scritte nella transazione; voce nella 000545 (`agent_capability:activate` come le voci sorelle della 000538, nessuna classe).
+- Serve Enzo: no. Distruttiva: no.
+
 ## Che cosa non si chiude in questa sessione
 
 Il gruppo 4 ha tabelle nuove e una revisione Fable per ciascuna migrazione: può chiudersi in una sessione successiva. Lo stato si legge dalla tabella qui sotto.
@@ -45,7 +64,7 @@ Il gruppo 4 ha tabelle nuove e una revisione Fable per ciascuna migrazione: può
 
 | gruppo | PR | unita | in produzione | voce visibile |
 |---|---|---|---|---|
-| 1 | — | — | — | — |
-| 2 | — | — | — | — |
-| 3 | — | — | — | — |
+| 1 | #689 | — | — | — |
+| 2 | ramo locale, PR dopo l'unione di #689 | — | — | — |
+| 3 (con gli accessi degli agenti) | ramo locale con il gruppo 2, PR dopo l'unione di #689 | — | — | — |
 | 4 | — | — | — | — |

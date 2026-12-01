@@ -63,6 +63,7 @@ export const UserTargetPositionListResponseSchema = z.object({
   items: z.array(UserTargetPositionSchema),
   total: z.number().int().min(0),
 });
+export type UserTargetPositionListResponse = z.infer<typeof UserTargetPositionListResponseSchema>;
 
 export const CreateUserTargetPositionBodySchema = z.object({
   userId: z.uuid(),

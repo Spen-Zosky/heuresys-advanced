@@ -78,6 +78,11 @@ function Esito({ d }: { d: HierarchyLevelsCheckResponse }) {
 
   return (
     <div className="space-y-6">
+      {d.scala.fonte === "CORSA" ? (
+        <p className="rounded-card border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground" data-testid="hierarchy-levels-from-run">
+          {t("hierarchyLevels.scaleFromRun")}
+        </p>
+      ) : null}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {riquadri.map((r) => (
           <Card key={r.id} data-testid={`hierarchy-levels-tile-${r.id}`}>

@@ -34,11 +34,15 @@ test.describe("pagine mancanti della barra, gruppo 4 — con il mandato HR", () 
 
   test("i turni: il periodo più lungo rilegge le presenze", async ({ page }) => {
     await page.goto("/shifts");
-    await expect(page.getByTestId("shifts-person-row").first()).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator('[data-testid="shifts-people"], [data-testid="shifts-empty"]').first()).toBeVisible({ timeout: 30_000 });
     const risposta = page.waitForResponse((r) => r.url().includes("/v1/shifts?months=12") && r.status() === 200);
     await page.getByTestId("shifts-window").selectOption("12");
-    await risposta;
-    await expect(page.getByTestId("shifts-person-row").first()).toBeVisible();
+    const corpo = (await (await risposta).json()) as { people: unknown[] };
+    if (corpo.people.length > 0) {
+      await expect(page.getByTestId("shifts-person-row").first()).toBeVisible({ timeout: 15_000 });
+    } else {
+      await expect(page.getByTestId("shifts-empty")).toBeVisible({ timeout: 15_000 });
+    }
   });
 
   test("la formazione obbligatoria: la vista di tutte rilegge le assegnazioni", async ({ page }) => {
@@ -46,8 +50,13 @@ test.describe("pagine mancanti della barra, gruppo 4 — con il mandato HR", () 
     await expect(page.getByTestId("mandatory-training-stats")).toBeVisible({ timeout: 30_000 });
     const risposta = page.waitForResponse((r) => r.url().includes("/v1/mandatory-training?view=all") && r.status() === 200);
     await page.getByTestId("mandatory-training-view").selectOption("all");
-    await risposta;
-    await expect(page.getByTestId("mandatory-training-row").first()).toBeVisible();
+    const corpo = (await (await risposta).json()) as { items: unknown[] };
+    // Il database della prova può non avere assegnazioni obbligatorie: allora la pagina mostra lo stato vuoto.
+    if (corpo.items.length > 0) {
+      await expect(page.getByTestId("mandatory-training-row")).toHaveCount(corpo.items.length, { timeout: 15_000 });
+    } else {
+      await expect(page.getByTestId("mandatory-training-empty")).toBeVisible({ timeout: 15_000 });
+    }
   });
 });
 

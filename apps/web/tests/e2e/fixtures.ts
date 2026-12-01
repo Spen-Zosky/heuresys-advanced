@@ -118,6 +118,8 @@ export const PERSONAS = {
   manager: {
     email: "paolo.caputo@rtl-bank.org",
     expectedLandingPath: "/dashboard",
+    // ADR-0066: sul database di collaudo porta anche TEAM_LEADER e TEAM_MEMBER; qui serve da capo.
+    profilo: "MANAGER",
   },
   // S1044 (#116): `tommaso.fiore` era tornato su /me. La riga S1043 che lo mandava
   // sul cruscotto descriveva il difetto, non una scelta: `landingForRoles` mandava
@@ -139,6 +141,8 @@ export const PERSONAS = {
   employee: {
     email: "tommaso.fiore@rtl-bank.org",
     expectedLandingPath: "/dashboard",
+    // ADR-0066: porta anche TEAM_LEADER e TEAM_MEMBER; qui serve da capo filiale.
+    profilo: "BRANCH_MANAGER",
   },
   outsider: {
     email: "antonio.parisi@rtl-bank.org",
@@ -163,9 +167,16 @@ export const PERSONAS = {
  * fallisce sull'attesa della pagina iniziale, come deve.
  */
 export async function chooseProfileIfAsked(page: Page, persona: PersonaKey): Promise<void> {
-  const p = PERSONAS[persona] as { profilo?: string };
+  const p = PERSONAS[persona] as { profilo?: string; expectedLandingPath: string };
   if (!p.profilo) return;
-  await page.waitForURL("**/scegli-profilo**", { timeout: 45_000 });
+  // I database di collaudo non sono uguali fra runner: dove la persona ha un solo profilo il login
+  // porta dritto alla pagina iniziale, e lì non c'è niente da scegliere.
+  const landing = p.expectedLandingPath;
+  await page.waitForURL(
+    (u) => u.pathname.startsWith("/scegli-profilo") || u.pathname === landing || u.pathname.startsWith(`${landing}/`),
+    { timeout: 45_000 },
+  );
+  if (!new URL(page.url()).pathname.startsWith("/scegli-profilo")) return;
   await page.getByTestId(`profilo-${p.profilo}`).click();
 }
 

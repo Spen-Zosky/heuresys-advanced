@@ -85,3 +85,83 @@ export const KnowledgeConceptsResultSchema = z.object({
   concepts: z.array(KnowledgeConceptHitSchema),
 });
 export type KnowledgeConceptsResult = z.infer<typeof KnowledgeConceptsResultSchema>;
+
+/**
+ * R3b (ADR-0065 D11 livello 4): la strada di ogni giro dell'assistente e le proposte della
+ * settimana. La strada la scrive solo il gettone dell'agente, a fine giro; la domanda arriva come
+ * l'ha cercata l'agente e l'API la rende generica prima di salvarla (niente cifre, «@», nomi e
+ * cognomi delle persone del tenant). Il registro non porta la persona.
+ */
+export const QuestionRouteSchema = z.enum(["CONCETTO", "BIBLIOTECA", "WEB", "NON_COPERTA"]);
+export type QuestionRoute = z.infer<typeof QuestionRouteSchema>;
+
+export const RecordQuestionRouteBodySchema = z.object({
+  route: QuestionRouteSchema,
+  /** Il percorso della pagina da cui si chiedeva: l'API lo riduce a modello. */
+  page: z.string().max(500).optional(),
+  /** La ricerca dei concetti dell'ultimo giro, solo per NON_COPERTA: l'API la rende generica. */
+  question: z.string().max(500).optional(),
+});
+export type RecordQuestionRouteBody = z.infer<typeof RecordQuestionRouteBodySchema>;
+
+export const RecordQuestionRouteResultSchema = z.object({
+  route: QuestionRouteSchema,
+  week: z.string(),
+  /** La domanda come è stata salvata (null se non resta niente di generico, o se non serve). */
+  genericQuestion: z.string().nullable(),
+});
+export type RecordQuestionRouteResult = z.infer<typeof RecordQuestionRouteResultSchema>;
+
+export const KnowledgeCoverageQuerySchema = z.object({
+  weeks: z.coerce.number().int().min(1).max(26).optional(),
+});
+export type KnowledgeCoverageQuery = z.infer<typeof KnowledgeCoverageQuerySchema>;
+
+export const KnowledgeCoverageWeekSchema = z.object({
+  week: z.string(),
+  concetto: z.number().int(),
+  biblioteca: z.number().int(),
+  web: z.number().int(),
+  nonCoperta: z.number().int(),
+  totale: z.number().int(),
+  /** Quota delle domande con una risposta (concetto, biblioteca o web), da 0 a 1. */
+  coperta: z.number(),
+});
+export type KnowledgeCoverageWeek = z.infer<typeof KnowledgeCoverageWeekSchema>;
+
+export const KnowledgeCoverageResultSchema = z.object({
+  /** TENANT: le domande del tenant di chi chiede; PIATTAFORMA: di tutti i tenant. */
+  scope: z.enum(["TENANT", "PIATTAFORMA"]),
+  weeks: z.array(KnowledgeCoverageWeekSchema),
+});
+export type KnowledgeCoverageResult = z.infer<typeof KnowledgeCoverageResultSchema>;
+
+export const KnowledgeProposalKindSchema = z.enum(["SINONIMO", "CONCETTO", "DOCUMENTO"]);
+export const KnowledgeProposalStatusSchema = z.enum(["PROPOSTA", "APPROVATA", "RIFIUTATA"]);
+
+export const KnowledgeProposalSchema = z.object({
+  id: z.uuid(),
+  week: z.string(),
+  kind: KnowledgeProposalKindSchema,
+  conceptId: z.string().nullable(),
+  terms: z.string(),
+  questions: z.array(z.string()),
+  occurrences: z.number().int(),
+  tenants: z.number().int(),
+  status: KnowledgeProposalStatusSchema,
+  decidedAt: z.string().nullable(),
+});
+export type KnowledgeProposal = z.infer<typeof KnowledgeProposalSchema>;
+
+export const KnowledgeProposalsQuerySchema = z.object({
+  status: KnowledgeProposalStatusSchema.optional(),
+});
+export type KnowledgeProposalsQuery = z.infer<typeof KnowledgeProposalsQuerySchema>;
+
+export const KnowledgeProposalListSchema = z.object({ items: z.array(KnowledgeProposalSchema) });
+export type KnowledgeProposalList = z.infer<typeof KnowledgeProposalListSchema>;
+
+export const DecideKnowledgeProposalBodySchema = z.object({
+  status: z.enum(["APPROVATA", "RIFIUTATA"]),
+});
+export type DecideKnowledgeProposalBody = z.infer<typeof DecideKnowledgeProposalBodySchema>;

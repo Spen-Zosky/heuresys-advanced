@@ -1,18 +1,18 @@
 # ATLAS — mappa cross-layer heuresys-advanced (GENERATO)
 
-> Generato da `docs/kb/tools/build_atlas.py` @ commit `3fb69ba` (2026-12-01T11:18:42+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
+> Generato da `docs/kb/tools/build_atlas.py` @ commit `1399cda` (2026-12-01T12:35:24+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
 
 ## Conteggi
 
 | Layer | Valore |
 |---|---|
 | Moduli API | 137 |
-| Route API | 793 |
+| Route API | 797 |
 | Pagine web | 172 |
 | Schemi shared | 152 |
-| Tabelle DB | 476 (vuote: 53) |
+| Tabelle DB | 476 (vuote: 50) |
 | Viste / matview | 102 / 0 |
-| Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 361 |
+| Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 362 |
 
 ## Moduli API
 
@@ -33,7 +33,7 @@
 | assessment-methods | /v1/assessment-methods | 1 | 1 | 1 | 1 |
 | assessment-results | /v1/assessment-results | 3 | 2 | 2 | 2 |
 | assessments | /v1/assessments | 4 | 3 | 2 | 2 |
-| assistant-knowledge | /v1/assistant-knowledge | 3 | 1 | 3 | 1 |
+| assistant-knowledge | /v1/assistant-knowledge | 7 | 1 | 6 | 2 |
 | auth | /v1/auth, /v1/auth/mfa | 35 | 3 | 16 | 8 |
 | blueprint-activations | /v1/blueprint-activations | 5 | 3 | 4 | 1 |
 | blueprint-families | /v1/blueprint-families | 5 | 4 | 4 | 1 |
@@ -177,10 +177,7 @@
 - `sys.sys_agent_capability_operations`
 - `sys.sys_agent_requests`
 - `sys.sys_alignment_decisions`
-- `sys.sys_assistant_knowledge_chunks`
 - `sys.sys_assistant_knowledge_refresh_queue`
-- `sys.sys_assistant_knowledge_sources`
-- `sys.sys_assistant_knowledge_texts`
 - `sys.sys_attrition_forecasts`
 - `sys.sys_auth_mfa_otp_challenges`
 - `sys.sys_auth_mfa_webauthn_credentials`
@@ -233,7 +230,7 @@
 - roles: **24**
 - permissions: **259**
 - role_permission_mappings: **1363**
-- ui_interfaces_active: **103**
+- ui_interfaces_active: **106**
 - skills: **14032**
 
 ## Anomalie shared exports

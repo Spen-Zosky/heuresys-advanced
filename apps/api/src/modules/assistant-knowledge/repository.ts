@@ -289,3 +289,125 @@ export async function scriviVettore(db: Db, id: string, vettore: number[], model
     [id, toVectorLiteral(vettore), modelId],
   );
 }
+
+// ── R3b: le strade delle risposte e le proposte della settimana (mig 000552, ADR-0065 D11) ──
+
+/** Nomi e cognomi delle persone del tenant, per togliere dal registro ogni nome (anche in minuscolo). */
+export async function nomiDelTenant(db: Db, tenantId: string): Promise<(string | null)[]> {
+  const { rows } = await db.query<{ n: string | null }>(
+    `SELECT user_first_name AS n FROM sys.sys_users WHERE user_tenant_id = $1
+     UNION
+     SELECT user_last_name FROM sys.sys_users WHERE user_tenant_id = $1`,
+    [tenantId],
+  );
+  return rows.map((r) => r.n);
+}
+
+export interface StradaDaScrivere {
+  tenantId: string;
+  week: string;
+  route: string;
+  roles: readonly string[];
+  page: string | null;
+  genericQuestion: string | null;
+}
+
+export async function scriviStrada(db: Db, s: StradaDaScrivere): Promise<void> {
+  await db.query(
+    `INSERT INTO sys.sys_assistant_question_routes
+       (question_route_tenant_id, question_route_week, question_route_route, question_route_roles,
+        question_route_page, question_route_generic_question)
+     VALUES ($1, $2::date, $3, $4::varchar(64)[], $5, $6)`,
+    [s.tenantId, s.week, s.route, s.roles, s.page, s.genericQuestion],
+  );
+}
+
+export interface RigaCopertura { week: string; concetto: number; biblioteca: number; web: number; non_coperta: number }
+
+/** Le ultime `settimane` settimane con almeno un giro, per il tenant o (null) per tutti. */
+export async function copertura(db: Db, tenantId: string | null, settimane: number): Promise<RigaCopertura[]> {
+  const { rows } = await db.query<RigaCopertura>(
+    `SELECT to_char(question_route_week, 'YYYY-MM-DD') AS week,
+            count(*) FILTER (WHERE question_route_route = 'CONCETTO')::int    AS concetto,
+            count(*) FILTER (WHERE question_route_route = 'BIBLIOTECA')::int  AS biblioteca,
+            count(*) FILTER (WHERE question_route_route = 'WEB')::int         AS web,
+            count(*) FILTER (WHERE question_route_route = 'NON_COPERTA')::int AS non_coperta
+       FROM sys.sys_assistant_question_routes
+      WHERE ($1::uuid IS NULL OR question_route_tenant_id = $1::uuid)
+        AND question_route_week >= (date_trunc('week', now())::date - ($2::int - 1) * 7)
+      GROUP BY question_route_week
+      ORDER BY question_route_week DESC`,
+    [tenantId, settimane],
+  );
+  return rows;
+}
+
+export async function domandeNonCoperte(db: Db, week: string): Promise<{ question: string; tenant_id: string }[]> {
+  const { rows } = await db.query<{ question: string; tenant_id: string }>(
+    `SELECT question_route_generic_question AS question, question_route_tenant_id AS tenant_id
+       FROM sys.sys_assistant_question_routes
+      WHERE question_route_week = $1::date AND question_route_route = 'NON_COPERTA'
+        AND question_route_generic_question IS NOT NULL
+      ORDER BY question_route_generic_question, question_route_tenant_id`,
+    [week],
+  );
+  return rows;
+}
+
+export interface PropostaDaScrivere {
+  week: string;
+  kind: "SINONIMO" | "CONCETTO" | "DOCUMENTO";
+  conceptId: string | null;
+  terms: string;
+  questions: string[];
+  occurrences: number;
+  tenants: number;
+  dedupeKey: string;
+}
+
+/** Scrive la proposta se la stessa settimana non ne ha già una con la stessa chiave. true se nuova. */
+export async function scriviProposta(db: Db, p: PropostaDaScrivere): Promise<boolean> {
+  const { rowCount } = await db.query(
+    `INSERT INTO sys.sys_assistant_knowledge_proposals
+       (knowledge_proposal_week, knowledge_proposal_kind, knowledge_proposal_concept_id, knowledge_proposal_terms,
+        knowledge_proposal_questions, knowledge_proposal_occurrences, knowledge_proposal_tenants, knowledge_proposal_dedupe_key)
+     VALUES ($1::date, $2, $3, $4, $5::jsonb, $6, $7, $8)
+     ON CONFLICT (knowledge_proposal_week, knowledge_proposal_dedupe_key) DO NOTHING`,
+    [p.week, p.kind, p.conceptId, p.terms, JSON.stringify(p.questions), p.occurrences, p.tenants, p.dedupeKey],
+  );
+  return (rowCount ?? 0) > 0;
+}
+
+export interface RigaProposta {
+  id: string; week: string; kind: "SINONIMO" | "CONCETTO" | "DOCUMENTO"; concept_id: string | null; terms: string;
+  questions: string[]; occurrences: number; tenants: number; status: "PROPOSTA" | "APPROVATA" | "RIFIUTATA"; decided_at: string | null;
+}
+
+const COLONNE_PROPOSTA = `knowledge_proposal_id AS id, to_char(knowledge_proposal_week, 'YYYY-MM-DD') AS week,
+  knowledge_proposal_kind AS kind, knowledge_proposal_concept_id AS concept_id, knowledge_proposal_terms AS terms,
+  knowledge_proposal_questions AS questions, knowledge_proposal_occurrences AS occurrences,
+  knowledge_proposal_tenants AS tenants, knowledge_proposal_status AS status,
+  to_char(knowledge_proposal_decided_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS decided_at`;
+
+export async function proposte(db: Db, stato: string | null): Promise<RigaProposta[]> {
+  const { rows } = await db.query<RigaProposta>(
+    `SELECT ${COLONNE_PROPOSTA} FROM sys.sys_assistant_knowledge_proposals
+      WHERE ($1::text IS NULL OR knowledge_proposal_status = $1)
+      ORDER BY knowledge_proposal_week DESC, knowledge_proposal_occurrences DESC, knowledge_proposal_terms
+      LIMIT 200`,
+    [stato],
+  );
+  return rows;
+}
+
+/** Decide una proposta ancora aperta. null se non esiste o è già decisa. */
+export async function decidiProposta(db: Db, id: string, stato: "APPROVATA" | "RIFIUTATA"): Promise<RigaProposta | null> {
+  const { rows } = await db.query<RigaProposta>(
+    `UPDATE sys.sys_assistant_knowledge_proposals
+        SET knowledge_proposal_status = $2, knowledge_proposal_decided_at = now()
+      WHERE knowledge_proposal_id = $1 AND knowledge_proposal_status = 'PROPOSTA'
+      RETURNING ${COLONNE_PROPOSTA}`,
+    [id, stato],
+  );
+  return rows[0] ?? null;
+}

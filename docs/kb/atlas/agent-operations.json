@@ -381,6 +381,18 @@
      "path": "/concepts",
      "permission": "agent_conversation:use:self"
     },
+    "get_coverage": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/coverage",
+     "permission": "agent_conversation:use:self"
+    },
+    "get_proposals": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/proposals",
+     "permission": "agent_conversation:use:self"
+    },
     "get_search": {
      "classe": "A",
      "method": "GET",

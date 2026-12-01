@@ -6,7 +6,7 @@
 - **Richiesta**: Enzo Spenuso, 2026-12-01: verificare e sperimentare dal vivo ogni correzione o integrazione subito, senza passare da PR e CI a ogni modifica; CI e coda dei rilasci alla fine, solo quando approva un blocco di cose già verificate. Alle 15:34 ha aggiunto: un registro, governato e aggiornato di continuo, che tiene traccia di ogni azione messa in anteprima, del suo stato (in test, approvato) e, una volta approvata, della catena di passi che la formalizza fino all'etichetta «applicato».
 - **Piano di attuazione**: [`docs/piani/PIANO_anteprima-dal-vivo_20261201.md`](../../piani/PIANO_anteprima-dal-vivo_20261201.md).
 - **Builds on**: ADR-0026 (un solo ambiente di produzione, dimostrazione dal vivo), ADR-0028 (il rilascio parte da `refs/heads/prod` a CI verde), ADR-0035 (ritirare non è cancellare), ADR-0052 (copia ripristinabile), D1 del piano dei turni del 2026-11-10 (la produzione gira da una copia rilasciata), regola «CI una sola volta» del 2026-11-19.
-- **Metro ADR-0063**: asse della consegna (tempo dalla modifica alla prova di Enzo) e asse della sicurezza (nessuna scrittura sulla produzione fuori dal rilascio); criterio «niente passa senza conferma di Enzo», qui applicato alle modifiche stesse.
+- **Metro ADR-0063**: asse nessuno (infrastruttura di consegna, non una funzione HR); criterio 7 (qualità misurata: ogni modifica si vede dal vivo prima del rilascio, e il registro dice dove si trova)
 - **Non tocca**: la produzione (`heuresys_advanced`, `~/heuresys-servizio/advanced-produzione`, le unità `heuresys-advanced-*`, i timer), `refs/heads/prod`, `scripts/rilascia.sh`, la guardia G5, la CI e i runner, gli invarianti I1-I23.
 
 > **In parole semplici.**

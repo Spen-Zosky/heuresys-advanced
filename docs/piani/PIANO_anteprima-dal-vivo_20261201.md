@@ -2,6 +2,8 @@
 
 Stato: IN CORSO. Richiesta di Enzo del 2026-12-01 (thread «Flusso anteprima dal vivo prima di CI»): scrivere e attuare il flusso «si prova prima in anteprima, PR e CI alla fine», con il registro delle voci.
 
+Metro ADR-0063: asse nessuno (infrastruttura di consegna, non una funzione HR); criterio 7 (qualità misurata: ogni modifica si vede dal vivo prima del rilascio, e il registro dice dove si trova).
+
 Non si chiude in questa sessione: l'accettazione formale di ADR-0068 (è di Enzo) e i quattro punti del §4 dell'ADR.
 
 | id | cosa | chi | fatta quando | stato |

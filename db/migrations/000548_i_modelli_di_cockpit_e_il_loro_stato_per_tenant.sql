@@ -1,5 +1,5 @@
 -- ============================================================================================
--- 000544 — I modelli di cockpit e il loro stato in ogni tenant: Prototipo, In prova, Approvato,
+-- 000548 — I modelli di cockpit e il loro stato in ogni tenant: Prototipo, In prova, Approvato,
 --          Ritirato, con la storia di ogni passaggio.
 --          (ADR-0063 D2-D3; documento «Cockpit dei ruoli ghost: come si preparano, si vedono, si
 --          approvano e si portano nei tenant», scelte A e B approvate da Enzo il 2026-11-30)
@@ -74,12 +74,12 @@ ALTER TABLE sys.sys_cockpit_models ADD CONSTRAINT sys_cockpit_models_code_check
   CHECK (cockpit_model_code ~ '^[A-Z][A-Z0-9_]{1,63}$');
 
 COMMENT ON TABLE sys.sys_cockpit_models IS
-  'ADR-0063 D2, mig 000544: i modelli di cockpit della piattaforma, uno per tipo di ruolo ghost; nome e descrizione in italiano, inglese in sys_reference_translations.';
+  'ADR-0063 D2, mig 000548: i modelli di cockpit della piattaforma, uno per tipo di ruolo ghost; nome e descrizione in italiano, inglese in sys_reference_translations.';
 
 DO $$
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM sys.sys_auth_roles WHERE auth_role_code = 'HRMS_MANAGER') THEN
-    RAISE EXCEPTION '000544: manca il ruolo HRMS_MANAGER, che tiene il primo modello';
+    RAISE EXCEPTION '000548: manca il ruolo HRMS_MANAGER, che tiene il primo modello';
   END IF;
 END $$;
 
@@ -168,7 +168,7 @@ CREATE INDEX IF NOT EXISTS sys_cockpit_deployments_tenant_idx
   ON sys.sys_cockpit_deployments (cockpit_deployment_tenant_id, cockpit_deployment_status);
 
 COMMENT ON TABLE sys.sys_cockpit_deployments IS
-  'ADR-0063 D2-D3, mig 000544: il cockpit di un tenant, un modello agganciato a un''unità ghost per codice; stato PROTOTIPO, IN_PROVA, APPROVATO, RITIRATO deciso dal mandato di piattaforma.';
+  'ADR-0063 D2-D3, mig 000548: il cockpit di un tenant, un modello agganciato a un''unità ghost per codice; stato PROTOTIPO, IN_PROVA, APPROVATO, RITIRATO deciso dal mandato di piattaforma.';
 
 -- ── 4. La storia ───────────────────────────────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS sys.sys_cockpit_deployment_events (
@@ -188,7 +188,7 @@ CREATE INDEX IF NOT EXISTS sys_cockpit_deployment_events_dep_idx
   ON sys.sys_cockpit_deployment_events (cockpit_deployment_id, cockpit_deployment_event_at);
 
 COMMENT ON TABLE sys.sys_cockpit_deployment_events IS
-  'ADR-0063 D3, mig 000544: la storia degli stati del cockpit di un tenant, scritta dal database a ogni passaggio; non si modifica e non si cancella.';
+  'ADR-0063 D3, mig 000548: la storia degli stati del cockpit di un tenant, scritta dal database a ogni passaggio; non si modifica e non si cancella.';
 
 -- ── 5. Le guardie ──────────────────────────────────────────────────────────────────────────
 CREATE OR REPLACE FUNCTION sys.sys_cockpit_deployment_guardia() RETURNS trigger
@@ -331,14 +331,14 @@ BEGIN
   IF v_tenant IS NULL OR NOT EXISTS (
        SELECT 1 FROM sys.sys_ghost_units g
         WHERE g.ghost_unit_tenant_id = v_tenant AND g.ghost_unit_code = 'DIV-HRO' AND g.ghost_unit_valid_to IS NULL) THEN
-    RAISE NOTICE '000544: RTL o la sua unità ghost DIV-HRO non ci sono: il cockpit HR di RTL non nasce qui';
+    RAISE NOTICE '000548: RTL o la sua unità ghost DIV-HRO non ci sono: il cockpit HR di RTL non nasce qui';
     RETURN;
   END IF;
   INSERT INTO sys.sys_cockpit_deployments
     (cockpit_deployment_tenant_id, cockpit_deployment_ghost_code, cockpit_deployment_model_id,
      cockpit_deployment_status, cockpit_deployment_note)
   SELECT v_tenant, 'DIV-HRO', m.cockpit_model_id, 'IN_PROVA',
-         'Nasce in prova (000544): le approvazioni del 28/11 non valgono, Enzo 30/11.'
+         'Nasce in prova (000548): le approvazioni del 28/11 non valgono, Enzo 30/11.'
     FROM sys.sys_cockpit_models m
    WHERE m.cockpit_model_code = 'RISORSE_UMANE_ORGANIZZAZIONE'
      AND NOT EXISTS (SELECT 1 FROM sys.sys_cockpit_deployments d
@@ -368,7 +368,7 @@ DECLARE
 BEGIN
   SELECT count(*) INTO n_senza FROM sys.sys_cockpit_indicators WHERE cockpit_indicator_model_id IS NULL;
   IF n_senza > 0 THEN
-    RAISE EXCEPTION '000544: % strumenti senza modello', n_senza;
+    RAISE EXCEPTION '000548: % strumenti senza modello', n_senza;
   END IF;
   SELECT count(*) INTO n_altri
     FROM sys.sys_auth_role_permissions rp
@@ -376,18 +376,18 @@ BEGIN
     JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
    WHERE p.auth_permission_code = 'cockpit:approve' AND r.auth_role_code <> 'PLATFORM_ADMIN';
   IF n_altri > 0 THEN
-    RAISE EXCEPTION '000544: cockpit:approve concesso a un ruolo diverso da PLATFORM_ADMIN';
+    RAISE EXCEPTION '000548: cockpit:approve concesso a un ruolo diverso da PLATFORM_ADMIN';
   END IF;
   SELECT count(*) INTO n_trad FROM sys.sys_reference_translations t
     JOIN sys.sys_cockpit_models m ON m.cockpit_model_id = t.entity_id
    WHERE t.entity_table = 'sys_cockpit_models' AND t.locale = 'en';
   IF n_trad < 2 * (SELECT count(*) FROM sys.sys_cockpit_models) THEN
-    RAISE EXCEPTION '000544: un modello senza nome o descrizione in inglese';
+    RAISE EXCEPTION '000548: un modello senza nome o descrizione in inglese';
   END IF;
   IF EXISTS (SELECT 1 FROM sys.sys_cockpit_deployments d
               WHERE NOT EXISTS (SELECT 1 FROM sys.sys_cockpit_deployment_events e
                                  WHERE e.cockpit_deployment_id = d.cockpit_deployment_id)) THEN
-    RAISE EXCEPTION '000544: un cockpit di tenant senza storia';
+    RAISE EXCEPTION '000548: un cockpit di tenant senza storia';
   END IF;
 END $$;
 
@@ -398,15 +398,15 @@ DECLARE attese text[] := ARRAY['sys_cockpit_models', 'sys_cockpit_deployments', 
 BEGIN
   SELECT count(*) INTO n FROM sys.sys_classificazione_direzione_dato WHERE tabella = ANY (attese);
   IF n <> 3 THEN
-    RAISE EXCEPTION '000544: le tre tabelle nuove non sono tutte classificate in 000429 (%)', n;
+    RAISE EXCEPTION '000548: le tre tabelle nuove non sono tutte classificate in 000429 (%)', n;
   END IF;
   SELECT count(*) INTO n FROM sys.sys_reconciliation_registry WHERE reconciliation_registry_table_name = ANY (attese);
   IF n <> 3 THEN
-    RAISE EXCEPTION '000544: le tre tabelle nuove non sono tutte registrate in 000062 (%)', n;
+    RAISE EXCEPTION '000548: le tre tabelle nuove non sono tutte registrate in 000062 (%)', n;
   END IF;
   SELECT count(*) INTO n FROM sys.v_tabelle_non_classificate WHERE tabella = ANY (attese);
   IF n <> 0 THEN
-    RAISE EXCEPTION '000544: % tabelle nuove in v_tabelle_non_classificate', n;
+    RAISE EXCEPTION '000548: % tabelle nuove in v_tabelle_non_classificate', n;
   END IF;
 END $$;
 

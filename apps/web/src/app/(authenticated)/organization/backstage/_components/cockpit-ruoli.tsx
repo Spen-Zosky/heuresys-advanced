@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * I cockpit dei ruoli ghost del tenant (ADR-0063 D2, mig 000544, scelte A e B di Enzo del
+ * I cockpit dei ruoli ghost del tenant (ADR-0063 D2, mig 000548, scelte A e B di Enzo del
  * 30/11/2026): per ogni ruolo ghost il modello di cockpit agganciato e il suo stato (Da preparare,
  * Prototipo, In prova, Approvato, Ritirato). Chi ha cockpit:approve (oggi il solo mandato di
  * piattaforma) lo approva, lo rimette in prova o lo ritira, con una conferma; gli altri vedono
@@ -34,7 +34,7 @@ const TONO: Record<Stato, StatusTone> = {
   RITIRATO: "neutral",
 };
 
-/** Le decisioni possibili da ogni stato: le stesse del servizio e del trigger di 000544. */
+/** Le decisioni possibili da ogni stato: le stesse del servizio e del trigger di 000548. */
 const DECISIONI: Record<Stato, Decisione[]> = {
   DA_PREPARARE: [],
   PROTOTIPO: ["RIPROVA", "RITIRA"],

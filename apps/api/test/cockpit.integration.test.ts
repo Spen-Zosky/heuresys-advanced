@@ -9,7 +9,7 @@
  * Il cockpit sta nel Backstage e ne segue l'accesso (ghost_unit:read, 000526): legge come
  * HRMS_MANAGER (valentina.conti@), un TENANT_ADMIN senza Backstage (governo@) riceve un diniego.
  *
- * I cockpit dei ruoli (000544): l'elenco dei ruoli ghost con lo stato del loro cockpit, e la
+ * I cockpit dei ruoli (000548): l'elenco dei ruoli ghost con lo stato del loro cockpit, e la
  * decisione (approva, rimetti in prova, ritira) che spetta al solo cockpit:approve, cioè a
  * PLATFORM_ADMIN (platform-test-admin@). La prova che decide riporta lo stato a com'era.
  */
@@ -236,7 +236,7 @@ describe("/v1/cockpit integration", () => {
     const anonimo = await suite.app.inject({ method: "GET", url: "/v1/cockpit/oggi" });
     expect(anonimo.statusCode).toBe(401);
   });
-  // ── I cockpit dei ruoli (000544) ──────────────────────────────────────────────────────────
+  // ── I cockpit dei ruoli (000548) ──────────────────────────────────────────────────────────
 
   const PIATTAFORMA = "platform-test-admin@collaudo.invalid";
   async function csrfLogin(email: string): Promise<{ cookie: string; csrf: string }> {
@@ -279,7 +279,7 @@ describe("/v1/cockpit integration", () => {
         ORDER BY cockpit_deployment_changed_at LIMIT 1`, [s.tenantId]);
     let d = vivo.rows[0];
     if (!d) {
-      // Il cockpit HR di RTL nasce da 000544 solo dove c'è l'unità ghost DIV-HRO: altrimenti la
+      // Il cockpit HR di RTL nasce da 000548 solo dove c'è l'unità ghost DIV-HRO: altrimenti la
       // prova ne aggancia uno in prova alla prima unità aperta senza cockpit (la transazione del
       // file lo porta via alla fine).
       const nuovo = await pool.query<{ id: string; status: string }>(
@@ -327,7 +327,7 @@ describe("/v1/cockpit integration", () => {
     expect((vietato.json() as { error: { code: string } }).error.code).toBe("COCKPIT_PASSAGGIO_NON_AMMESSO");
 
     // Le utenze di collaudo sono SERVICE: hanno il permesso ma non sono persone, e la guardia di
-    // 000544 non le lascia decidere. Il servizio lo dice con un 403, non con un 500, e niente cambia.
+    // 000548 non le lascia decidere. Il servizio lo dice con un 403, non con un 500, e niente cambia.
     const servizio = await suite.app.inject({ method: "POST", url, headers: h,
       payload: { decision: d.status === "IN_PROVA" ? "APPROVA" : "RIPROVA", expectedStatus: d.status } });
     expect(servizio.statusCode).toBe(403);

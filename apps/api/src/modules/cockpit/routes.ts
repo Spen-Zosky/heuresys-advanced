@@ -31,7 +31,7 @@ export const cockpitRoutes: FastifyPluginAsyncZod = async (app) => {
     },
   }, async (req) => cockpitService.roles(actor(req), req.query.tenantId));
 
-  // Approva, rimette in prova o ritira il cockpit di un ruolo nel tenant (000544): solo chi ha
+  // Approva, rimette in prova o ritira il cockpit di un ruolo nel tenant (000548): solo chi ha
   // cockpit:approve, oggi il solo PLATFORM_ADMIN (scelta B di Enzo, 30/11/2026).
   app.post("/ruoli/:deploymentId/decisione", {
     preHandler: [app.verifyCsrf, requirePermission("cockpit:approve")],

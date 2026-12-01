@@ -148,7 +148,7 @@ export const CockpitTodayResponseSchema = z.object({
 });
 export type CockpitTodayResponse = z.infer<typeof CockpitTodayResponseSchema>;
 
-// ── I cockpit dei ruoli ghost in un tenant: modello, stato, approvazione (mig 000544) ─────────
+// ── I cockpit dei ruoli ghost in un tenant: modello, stato, approvazione (mig 000548) ─────────
 
 export const COCKPIT_DEPLOYMENT_STATUS_VALUES = ["PROTOTIPO", "IN_PROVA", "APPROVATO", "RITIRATO"] as const;
 export type CockpitDeploymentStatus = (typeof COCKPIT_DEPLOYMENT_STATUS_VALUES)[number];

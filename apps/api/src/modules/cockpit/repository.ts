@@ -726,7 +726,7 @@ export async function loadOpenInterventions(q: Queryable, t: string): Promise<In
   return r.rows;
 }
 
-// ── I cockpit dei ruoli ghost del tenant (mig 000544) ──────────────────────────────────────────
+// ── I cockpit dei ruoli ghost del tenant (mig 000548) ──────────────────────────────────────────
 
 export interface CockpitRoleRow {
   ghost_code: string;
@@ -805,7 +805,7 @@ export async function findDeployment(q: Queryable, id: string): Promise<Deployme
 
 /**
  * Il passaggio di stato, solo se lo stato è ancora quello che la persona ha visto. Il trigger di
- * 000544 ricontrolla il passaggio e la persona, e scrive la storia. Restituisce false se lo stato
+ * 000548 ricontrolla il passaggio e la persona, e scrive la storia. Restituisce false se lo stato
  * era cambiato nel frattempo.
  */
 export async function changeDeploymentStatus(

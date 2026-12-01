@@ -32,7 +32,7 @@ ALTER DEFAULT PRIVILEGES FOR ROLE heuresys IN SCHEMA sys, audit, staging, refere
 ALTER DEFAULT PRIVILEGES FOR ROLE heuresys IN SCHEMA sys, audit, staging, reference_sync
   GRANT USAGE, SELECT ON SEQUENCES TO heuresys_agenti;
 
--- Le eccezioni: le tabelle delle decisioni del cockpit (ADR-0063 D3, mig 000528-000530 e 000544). Gli
+-- Le eccezioni: le tabelle delle decisioni del cockpit (ADR-0063 D3, mig 000528-000530 e 000548). Gli
 -- agenti preparano e non decidono: niente UPDATE e DELETE, e sui riconoscimenti degli allarmi
 -- nemmeno INSERT. Le stesse revoche le fanno le migrazioni che creano le tabelle, a ogni deploy:
 -- qui servono perche' il GRANT qui sopra, rilanciato, le rimetterebbe.

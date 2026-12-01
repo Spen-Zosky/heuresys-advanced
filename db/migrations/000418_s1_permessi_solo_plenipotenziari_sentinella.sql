@@ -236,7 +236,7 @@ SELECT v.code, 'Enzo 2026-11-29/30: la struttura della barra laterale, uguale pe
   ) AS v(code)
 ON CONFLICT (permission_code) DO NOTHING;
 
--- [Cockpit dei ruoli ghost, mig 000544] approvare o ritirare il cockpit di un ruolo ghost in un tenant
+-- [Cockpit dei ruoli ghost, mig 000548] approvare o ritirare il cockpit di un ruolo ghost in un tenant
 -- è del solo mandato di piattaforma (scelta B approvata da Enzo il 2026-11-30: il cockpit lo approva
 -- lui tenant per tenant, le soglie chi tiene il ruolo). È la regola, non un debito.
 INSERT INTO sys.sys_permessi_plenipotenziari_ammessi (permission_code, motivo, data)

@@ -111,7 +111,7 @@ export const cockpitService = {
       computedCount: items.filter((i) => i.computed).length,
     };
   },
-  /** I ruoli ghost del tenant con il loro cockpit e lo stato (000544). */
+  /** I ruoli ghost del tenant con il loro cockpit e lo stato (000548). */
   async roles(actor: ActorContext, tenantId?: string): Promise<CockpitRolesResponse> {
     const t = await resolveTenant(actor, tenantId);
     const rows = await repo.loadCockpitRoles(pool, t);
@@ -152,7 +152,7 @@ export const cockpitService = {
     try {
       ok = await repo.changeDeploymentStatus(pool, deploymentId, body.expectedStatus, to, actor.userId, body.note ?? null);
     } catch (e) {
-      // Le guardie di 000544 parlano con un codice in testa al messaggio: chi decide non è una
+      // Le guardie di 000548 parlano con un codice in testa al messaggio: chi decide non è una
       // persona in forza o non è del tenant (403), il passaggio non è ammesso (409).
       const m = e instanceof Error ? e.message : "";
       if (m.startsWith("COCKPIT_DECIDE_UNA_PERSONA") || m.startsWith("COCKPIT_ALTRO_TENANT")) {
@@ -166,7 +166,7 @@ export const cockpitService = {
   },
 };
 
-/** I passaggi ammessi, gli stessi del trigger di 000544. */
+/** I passaggi ammessi, gli stessi del trigger di 000548. */
 const PASSAGGI: Record<CockpitDecisionBody["decision"], Partial<Record<CockpitDeploymentStatus, CockpitDeploymentStatus>>> = {
   APPROVA: { IN_PROVA: "APPROVATO" },
   RIPROVA: { PROTOTIPO: "IN_PROVA", APPROVATO: "IN_PROVA" },

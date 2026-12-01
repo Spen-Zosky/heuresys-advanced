@@ -367,6 +367,19 @@ def sec_db(no_db):
             s.add(UNK, f"i18n dati: output psql inatteso: {i18n!r}")
     s.add(DOT, f"utenti {users} · posizioni {positions} · OU {ou} · team {teams} · tenant ACTIVE {tenants}")
     s.add(DOT, f"RBAC {roles} ruoli · {perms} permessi · {maps} mapping · skill {skills}")
+    # ADR-0065 R3b: quante domande all'assistente hanno trovato risposta nella settimana scorsa e in questa
+    # (dati, biblioteca, web) e quante no. Prima della migrazione 000552 la tabella non c'è.
+    cop = q("SELECT count(*), count(*) FILTER (WHERE question_route_route = 'NON_COPERTA') "
+            "FROM sys.sys_assistant_question_routes WHERE question_route_week >= date_trunc('week', now())::date - 7")
+    if cop is None:
+        s.add(UNK, "assistente  copertura delle domande non valutabile (000552 non applicata?)")
+    else:
+        try:
+            tot, scoperte = (int(v) for v in cop.replace("\n", "|").split("|")[:2])
+            s.add(DOT, f"assistente  domande da lunedì scorso {tot} · coperte {tot - scoperte} · non coperte {scoperte}"
+                       + (f" ({(tot - scoperte) * 100 // tot}% coperte)" if tot else ""))
+        except (ValueError, IndexError):
+            s.add(UNK, f"assistente: output psql inatteso: {cop!r}")
     # Scarto d'orologio fra QUESTA macchina e il database.
     # Perché è qui (S1037): il PC era indietro di 10 ore e 21 minuti e nessuno se
     # n'era accorto. Il sintomo è arrivato molto dopo e travestito — 14 test rossi

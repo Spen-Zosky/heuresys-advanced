@@ -1,0 +1,27 @@
+# Template — placeholders (@@...@@) are rendered by scripts/vm-bootstrap.sh.
+# Do NOT install this file directly; run the bootstrap script instead.
+#
+# ADR-0065 D11 level 4 (RAG plan, item R3b): a ONE-SHOT weekly round of the assistant's
+# uncovered questions. It reads last week's NON_COPERTA routes (already made generic by the API),
+# groups them and writes proposals (synonym, document, new concept) for the Backstage, where the
+# platform mandate approves or rejects them. Deterministic: no model is called (the Voyage
+# embedding of each group's terms, if the key is set, only tells whether a concept is found by
+# meaning). Writes nothing but sys.sys_assistant_knowledge_proposals. Re-run: no duplicates.
+# Activated by heuresys-advanced-assistant-proposals.timer.
+[Unit]
+Description=Heuresys Advanced — proposte settimanali dell'assistente (R3b, one-shot)
+Documentation=https://github.com/Spen-Zosky/heuresys-advanced
+OnFailure=heuresys-unit-failure@%n.service
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=@@REPO_DIR@@/apps/api
+Environment=PATH=@@NODE_BIN@@:/usr/local/bin:/usr/bin:/bin
+Environment=NODE_ENV=production
+Environment=HEURESYS_REPO_ROOT=@@REPO_DIR@@
+ExecStart=@@NODE_BIN@@/pnpm assistant-knowledge:proposte
+TimeoutStartSec=600

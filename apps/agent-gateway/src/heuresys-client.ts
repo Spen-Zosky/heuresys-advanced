@@ -13,6 +13,7 @@
  * fetchImpl is injectable so the client is unit-testable without live heuresys.
  */
 
+import type { StradaDelGiro } from "./strada-del-giro.js";
 import { conOmissis, letturaDaConfermare, letturaNegata, type EsitiLetture } from "./omissis.js";
 
 /** ADR-0050 D5: lo stesso codice di `packages/shared/src/schemas/mfa.ts` (il gateway non dipende da shared). */
@@ -125,6 +126,12 @@ export class HeuresysClient {
 
   /** Le letture del giro in corso, riuscite e negate (omissis.ts): servono al rifiuto deterministico. */
   private esiti: EsitiLetture | undefined;
+  private strada: StradaDelGiro | undefined;
+
+  /** R3b del piano RAG: le letture del giro dicono da quale strada è arrivata la risposta. */
+  collegaStrada(strada: StradaDelGiro): void {
+    this.strada = strada;
+  }
 
   collegaEsiti(esiti: EsitiLetture): void {
     this.esiti = esiti;
@@ -261,6 +268,7 @@ export class HeuresysClient {
         return letturaDaConfermare() as T;
       }
       esiti?.negata();
+      if (!opzioni.catalogo) this.strada?.lettura(path, null, true);
       return letturaNegata() as T;
     }
     if (!res.ok) {
@@ -283,6 +291,7 @@ export class HeuresysClient {
     if (lettura) esiti?.riuscita();
     else this.scrittureFallite.length = 0; // una scrittura riuscita dopo un rifiuto lo supera
     const grezzi = (await res.json()) as unknown;
+    if (lettura && !opzioni.catalogo) this.strada?.lettura(path, grezzi);
     // A-14: l'origine del dato del modulo che ha risposto (nativo, importato, ibrido, misto),
     // legata alla risposta stessa: chi la passa all'agente la ritrova senza indovinarla.
     // I campi che l'API ha tolto tornano al loro posto come {omissis} (omissis.ts).

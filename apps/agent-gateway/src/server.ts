@@ -26,6 +26,7 @@
  */
 // DEVE restare il primo import: neutralizza le credenziali API prima che
 // qualunque altro modulo del grafo (incl. l'SDK) possa leggerle.
+import { StradaDelGiro } from "./strada-del-giro.js";
 import { rigaLingua } from "./istruzioni.js";
 import "./subscription-auth.js";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
@@ -519,6 +520,9 @@ const server = createServer(async (req, res) => {
         // Le letture del giro (omissis.ts): se sono tutte negate, la risposta è il messaggio fisso.
         const esitiLetture = new EsitiLetture();
         client.collegaEsiti(esitiLetture);
+        // R3b del piano RAG: da quale strada è arrivata la risposta (strada-del-giro.ts).
+        const stradaGiro = new StradaDelGiro();
+        client.collegaStrada(stradaGiro);
 
         // ADR-0056 D4 (T6b): la conversazione e il giro stanno nel database, attraverso l'API.
         // Se non si riesce a salvarli il giro non parte: una conversazione che la persona non
@@ -620,6 +624,17 @@ const server = createServer(async (req, res) => {
             }),
         });
         if (!res.writableEnded && !res.destroyed) res.end();
+        // La strada del giro va nel registro delle domande. Col gettone d'agente (l'API non la
+        // accetta da altri); la domanda la rende generica l'API. Un guasto qui non tocca la risposta.
+        try {
+          await clientRegistro.call("POST", "/assistant-knowledge/question-routes", {
+            route: stradaGiro.strada(),
+            ...(pagina?.percorso ? { page: pagina.percorso.slice(0, 500) } : {}),
+            question: prompt.slice(0, 500),
+          });
+        } catch (e) {
+          console.error(JSON.stringify({ level: "warn", phase: "agent-gateway", msg: "strada del giro non registrata", error: String(e).slice(0, 300) }));
+        }
       } finally {
         fermaBattitoGiro();
         posto.esci();

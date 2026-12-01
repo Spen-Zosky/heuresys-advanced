@@ -4,16 +4,17 @@
  * Nessuna tabella propria: una richiesta è una riga di `sys.sys_approval_requests` (migrazione 000132) con
  * `resource_type` EMPLOYEE_REQUEST, oppure TIME_OFF_REQUEST per le ferie. SQL parametrizzato, filtro sul tenant.
  */
+import { RUOLO_CHE_DECIDE_LE_RICHIESTE_HR } from "../../lib/scope/mandati.js";
 import type { DbConnector } from "../tenant-materialization/build-source.js";
 
 const NOME = `COALESCE(NULLIF(concat_ws(', ', NULLIF(trim(u.user_last_name), ''), NULLIF(trim(u.user_first_name), '')), ''), u.user_display_name, u.user_email)`;
 
-/** I responsabili della Direzione HR del tenant (mandato HRMS_MANAGER), persone vere e attive. */
+/** I responsabili della Direzione HR del tenant (RUOLO_CHE_DECIDE_LE_RICHIESTE_HR in lib/scope/mandati.ts), persone vere e attive. */
 export async function hrManagersOf(q: DbConnector, tenantId: string, escludi: string): Promise<string[]> {
   const r = await q.query<{ id: string }>(
     `SELECT DISTINCT u.user_id AS id, u.user_last_name, u.user_first_name
        FROM sys.sys_user_auth_roles uar
-       JOIN sys.sys_auth_roles r ON r.auth_role_id = uar.user_auth_role_role_id AND r.auth_role_code = 'HRMS_MANAGER'
+       JOIN sys.sys_auth_roles r ON r.auth_role_id = uar.user_auth_role_role_id AND r.auth_role_code = $3
        JOIN sys.sys_users u ON u.user_id = uar.user_auth_role_user_id
       WHERE uar.user_auth_role_revoked_at IS NULL
         AND u.user_tenant_id = $1
@@ -21,7 +22,7 @@ export async function hrManagersOf(q: DbConnector, tenantId: string, escludi: st
         AND u.user_type <> 'SERVICE'
         AND u.user_id <> $2
       ORDER BY u.user_last_name, u.user_first_name, u.user_id`,
-    [tenantId, escludi],
+    [tenantId, escludi, RUOLO_CHE_DECIDE_LE_RICHIESTE_HR],
   );
   return r.rows.map((x) => x.id);
 }

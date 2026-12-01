@@ -218,6 +218,10 @@ describe("l'estrazione del testo dei documenti", () => {
   it("il testo di un corpo markdown e html perde i marcatori e tiene i paragrafi", () => {
     expect(testoPiano("# Titolo\n\nUn **testo** con [un rimando](/x).\n\n- voce", "markdown")).toBe("Titolo\n\nUn testo con un rimando.\n\n- voce");
     expect(testoPiano("<h1>Titolo</h1><p>Primo &amp; secondo</p><p>Terzo</p>", "html")).toBe("Titolo\n\nPrimo & secondo\n\nTerzo");
+    // nessun marcatore sopravvive, nemmeno spezzato o scritto come entità (rilievi CodeQL di #738)
+    for (const sporco of ["<scr<script>ipt>alert(1)</script>", "&lt;script&gt;x", "a <b<i>>c", "&amp;lt;script&amp;gt;"]) {
+      expect(testoPiano(sporco, "html")).not.toMatch(/[<>]/);
+    }
   });
 
   it("i pezzi dicono pagina e paragrafi", () => {

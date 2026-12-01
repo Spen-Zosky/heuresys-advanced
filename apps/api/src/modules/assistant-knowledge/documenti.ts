@@ -40,12 +40,16 @@ export type Pezzo = FonteDaCaricare["pezzi"][number];
 export function testoPiano(corpo: string, formato: string): string {
   let t = corpo.replace(/\r\n?/g, "\n");
   if (formato === "html") {
-    t = t
-      .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, "")
-      .replace(/<\s*br\s*\/?>/gi, "\n")
-      .replace(/<\/(p|div|h[1-6]|li|tr|section|article|blockquote)>/gi, "\n\n")
-      .replace(/<[^>]+>/g, "")
-      .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+    // Il testo va all'indice e al modello, mai in una pagina: basta toglierne i marcatori. Le
+    // sostituzioni si ripetono finché il testo non cambia più (un marcatore spezzato in due non
+    // si ricompone), le entità si sciolgono in un passo solo (niente doppio scioglimento), e alla
+    // fine non resta nessun «<» o «>»: un marcatore non può sopravvivere in nessuna forma.
+    const finoAFermo = (x: string, f: (y: string) => string): string => { let prima; do { prima = x; x = f(x); } while (x !== prima); return x; };
+    t = finoAFermo(t, (x) => x.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ""));
+    t = t.replace(/<\s*br\s*\/?>/gi, "\n").replace(/<\/(p|div|h[1-6]|li|tr|section|article|blockquote)\s*>/gi, "\n\n");
+    t = finoAFermo(t, (x) => x.replace(/<[^<>]*>/g, ""));
+    const ENTITA: Record<string, string> = { nbsp: " ", amp: "&", lt: "", gt: "", quot: '"', "#39": "'" };
+    t = t.replace(/&(nbsp|amp|lt|gt|quot|#39);/g, (_m, e: string) => ENTITA[e] ?? "").replace(/[<>]/g, "");
   } else {
     t = t
       .replace(/```[\s\S]*?```/g, (m) => m.replace(/```\w*/g, ""))

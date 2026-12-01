@@ -196,7 +196,7 @@ function Backstage({ tenantId }: { tenantId: string | null }) {
         ) : (
           <SchedePagina
             schede={[
-              // Chi vede il cockpit (oggi il solo mandato di piattaforma, che lo deve approvare) lo trova per primo.
+              // Chi vede il cockpit (il mandato di piattaforma, che lo approva, e il Responsabile HRMS) lo trova per primo.
               ...(vedeCockpit ? [{ id: "cockpit", titolo: t("backstage.schede.cockpit"), contenuto: <div className="space-y-3"><CockpitRuoli tenantId={tenantId} /><CockpitOggi tenantId={tenantId} cliente={org.data?.cliente ?? ""} /></div> }] : []),
               { id: "albero", titolo: t("backstage.schede.albero"), contenuto: <Albero dati={dati} /> },
               { id: "elenco", titolo: t("backstage.schede.elenco"), conteggio: attive.length, contenuto: <Elenco dati={dati} /> },

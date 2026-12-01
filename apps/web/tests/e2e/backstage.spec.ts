@@ -25,6 +25,8 @@ test.describe("Backstage — dati vivi", () => {
       return;
     }
     await expect(page.getByTestId("backstage")).toBeVisible();
+    // Il Responsabile HRMS vede per prima la scheda Cockpit: l'albero si apre dalla sua scheda.
+    await page.getByTestId("scheda-albero").click();
     // La società è l'etichetta del disegno, non un riquadro (regola degli organigrammi): il primo
     // riquadro unisce il vertice e la Direzione Generale, e il doppio clic apre il vertice ghost.
     const riquadri = page.getByTestId("backstage-albero-area").locator("g[data-unita][role=button]");

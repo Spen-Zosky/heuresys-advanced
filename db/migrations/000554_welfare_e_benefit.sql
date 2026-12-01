@@ -44,6 +44,7 @@
 --     AND entity_id IN (SELECT benefit_plan_id FROM sys.sys_benefit_plans
 --                       UNION ALL SELECT ui_interface_id FROM sys.sys_ui_interfaces WHERE ui_interface_code = 'compensation-benefits');
 --   DELETE FROM sys.sys_ui_interfaces WHERE ui_interface_code = 'compensation-benefits';
+--   DELETE FROM sys.sys_gdpr_data_map WHERE gdpr_map_table_name = 'sys_user_benefit_enrollments';
 --   DELETE FROM sys.sys_translatable_field WHERE entity_table = 'sys_benefit_plans';
 --   DROP TABLE sys.sys_user_benefit_enrollments, sys.sys_benefit_plans;
 --   e le righe delle due tabelle in 000429 e 000062, emendando quei file (ADR-0035).
@@ -318,6 +319,19 @@ SELECT i.ui_interface_id, 'COMPENSATION'
  WHERE i.ui_interface_code = 'compensation-benefits'
 ON CONFLICT ON CONSTRAINT sys_ui_interface_data_classes_uq DO NOTHING;
 
+-- ---------------------------------------------------------------------------- GDPR
+-- L'adesione parla della persona: è un dato economico del rapporto di lavoro, conservato come i contratti
+-- e le buste paga (000186, FINANCIAL_LEGAL, RETAIN). Il catalogo dei piani non nomina nessuno.
+INSERT INTO sys.sys_gdpr_data_map (
+  gdpr_map_table_schema, gdpr_map_table_name, gdpr_map_subject_fk,
+  gdpr_map_data_class, gdpr_map_erasure_strategy, gdpr_map_reference_kind,
+  gdpr_map_retention_days, gdpr_map_age_column, gdpr_map_legal_basis
+) VALUES
+  ('sys', 'sys_user_benefit_enrollments', 'user_benefit_enrollment_user_id',
+   'FINANCIAL_LEGAL', 'RETAIN', 'SUBJECT', NULL, NULL,
+   'Adesione della persona a un piano di welfare (piano pagine mancanti 4c, mig 000554): trattamento economico del rapporto di lavoro, conservato come i contratti (000186).')
+ON CONFLICT (gdpr_map_table_schema, gdpr_map_table_name, gdpr_map_subject_fk) DO NOTHING;
+
 -- ---------------------------------------------------------------------------- guardie e post-condizioni
 DO $$
 DECLARE n int; v_cambiate int; n_totale int; v_rtl uuid;
@@ -329,6 +343,11 @@ BEGIN
   SELECT count(*) INTO n FROM sys.sys_reconciliation_registry
    WHERE reconciliation_registry_table_name IN ('sys_benefit_plans', 'sys_user_benefit_enrollments');
   IF n <> 2 THEN RAISE EXCEPTION '000554: le due tabelle nuove non sono registrate in 000062 (%)', n; END IF;
+  IF NOT EXISTS (SELECT 1 FROM sys.sys_gdpr_data_map
+                  WHERE gdpr_map_table_name = 'sys_user_benefit_enrollments'
+                    AND gdpr_map_subject_fk = 'user_benefit_enrollment_user_id') THEN
+    RAISE EXCEPTION '000554: le adesioni non sono nel registro GDPR';
+  END IF;
 
   -- 2. Il catalogo e le adesioni di RTL, se RTL c'è: nove piani, ognuno dei nove con il nome inglese; adesioni coerenti
   --    nel tenant (persona, piano e contratto dello stesso tenant e della stessa persona). Le date non si

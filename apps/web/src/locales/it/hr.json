@@ -1411,14 +1411,18 @@
       "stage": "Stadio",
       "appliedOn": "Candidato il",
       "rejectReason": "Motivo del rifiuto",
-      "grossAnnualSalary": "RAL lorda",
+      "grossAnnualSalary": "Retribuzione annua lorda",
       "contractType": "Tipo di contratto",
       "chooseInterviewer": "Intervistatore…",
       "interviewKind": "Tipo di colloquio",
       "scheduledAt": "Data e ora del colloquio",
       "durationMin": "Durata in minuti",
       "interviewer": "Intervistatore",
-      "startDate": "Data di inizio"
+      "startDate": "Data di inizio",
+      "candidate": "Candidato",
+      "kind": "Tipo",
+      "sentOn": "Inviata il",
+      "respondedOn": "Risposta il"
     },
     "requisitions": {
       "title": "Richieste di personale",
@@ -1495,6 +1499,28 @@
       "raccomandazione": "Raccomandazione",
       "voto": "Voto (0-10)",
       "annulla": "Annulla"
+    },
+    "filters": {
+      "all": "Tutti",
+      "noneTitle": "Nessun risultato con questi filtri",
+      "noneDesc": "Cambia o togli un filtro per vedere le altre righe."
+    },
+    "interviews": {
+      "title": "Colloqui",
+      "description": "Tutti i colloqui della selezione, dal più recente. Si programmano e si valutano nella candidatura, che si apre dal nome.",
+      "emptyTitle": "Nessun colloquio",
+      "emptyDesc": "I colloqui nascono dentro una candidatura: quando se ne programma uno, compare qui.",
+      "count_one": "{{n}} colloquio su {{totale}}",
+      "count_other": "{{n}} colloqui su {{totale}}",
+      "openApplication": "Apri la candidatura"
+    },
+    "offers": {
+      "title": "Offerte",
+      "description": "Le offerte di lavoro fatte ai candidati, con importo, contratto e risposta. Si preparano e si aggiornano nella candidatura, che si apre dal nome.",
+      "emptyTitle": "Nessuna offerta",
+      "emptyDesc": "Un'offerta si prepara dentro una candidatura: quando ne esiste una, compare qui.",
+      "count_one": "{{n}} offerta su {{totale}}",
+      "count_other": "{{n}} offerte su {{totale}}"
     }
   },
   "mentorship": {
@@ -1777,5 +1803,49 @@
       "PREREQUISITE_OF": "Prerequisito di"
     },
     "apriEsco": "Apri la voce nel catalogo ESCO"
+  },
+  "hierarchyLevels": {
+    "title": "Livelli gerarchici",
+    "description": "Chi sta sopra non ha mai un livello contrattuale inferiore a chi sta sotto. Qui la scala dei livelli del contratto collettivo e gli avvisi dell'organigramma di oggi: sono segnalazioni da verificare, non blocchi.",
+    "error": "Non è stato possibile calcolare il controllo dei livelli.",
+    "noTenantTitle": "Il controllo riguarda un cliente",
+    "noTenantDesc": "Il controllo si calcola sull'organigramma di un cliente, e il tuo accesso non è legato a nessun cliente.",
+    "noScaleTitle": "Nessuna scala dei livelli",
+    "noScaleDesc": "Il cliente non ha un contratto collettivo attivo da cui ricavare l'ordine dei livelli, quindi non c'è niente da confrontare.",
+    "noWarningsTitle": "Nessun avviso",
+    "noWarningsDesc": "Ogni responsabile ha un livello pari o superiore a quello delle persone della sua unità.",
+    "allAssessableTitle": "Tutte le persone sono valutabili",
+    "allAssessableDesc": "Ogni persona ha un livello contrattuale che sta nella scala.",
+    "toCheck": "Da verificare",
+    "tiles": {
+      "levels": "Livelli nella scala",
+      "units": "Unità controllate",
+      "warnings": "Avvisi",
+      "unassessable": "Persone non valutabili"
+    },
+    "tabs": {
+      "warnings": "Avvisi",
+      "scale": "Scala dei livelli",
+      "unassessable": "Non valutabili"
+    },
+    "fields": {
+      "unit": "Unità",
+      "head": "Responsabile",
+      "headLevel": "Livello del responsabile",
+      "subordinate": "Persona dell'unità",
+      "subordinateLevel": "Livello della persona",
+      "reason": "Motivazione",
+      "status": "Stato",
+      "rank": "Posizione nella scala",
+      "level": "Livello",
+      "annualMinimum": "Minimo annuo",
+      "person": "Persona",
+      "post": "Posto",
+      "why": "Perché"
+    },
+    "why": {
+      "LIVELLO_ASSENTE": "Il contratto non indica il livello",
+      "LIVELLO_FUORI_SCALA": "Il livello non sta nella scala del contratto collettivo"
+    }
   }
 }

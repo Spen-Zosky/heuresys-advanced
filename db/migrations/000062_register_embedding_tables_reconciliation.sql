@@ -268,7 +268,13 @@ VALUES
   ('sys_ui_structure_versions', 'D', 'EXCLUDE', NULL,
    '[sign-off: EXCLUDE — versioni della struttura della barra laterale (mig 000542): scritte dall''API da PLATFORM_ADMIN, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000542.]'),
   ('sys_ui_structure_nodes', 'D', 'EXCLUDE', NULL,
-   '[sign-off: EXCLUDE — nodi della struttura della barra laterale (mig 000542): scritti dall''API da PLATFORM_ADMIN, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000542.]')
+   '[sign-off: EXCLUDE — nodi della struttura della barra laterale (mig 000542): scritti dall''API da PLATFORM_ADMIN, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000542.]'),
+  ('sys_cockpit_models', 'D', 'EXCLUDE', NULL,
+   '[sign-off: EXCLUDE — modelli di cockpit della piattaforma (ADR-0063 D2, mig 000548): catalogo scritto dalla catena, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000548.]'),
+  ('sys_cockpit_deployments', 'D', 'EXCLUDE', NULL,
+   '[sign-off: EXCLUDE — stato del cockpit di un tenant (ADR-0063 D3, mig 000548): deciso dal mandato di piattaforma, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000548.]'),
+  ('sys_cockpit_deployment_events', 'D', 'EXCLUDE', NULL,
+   '[sign-off: EXCLUDE — storia degli stati del cockpit (ADR-0063 D3, mig 000548): scritta dal database a ogni passaggio, nessuna sorgente nel legacy (ADR-0038). Registrata qui e non in 000548.]')
 ON CONFLICT (reconciliation_registry_table_name) DO NOTHING;
 
 DO $$

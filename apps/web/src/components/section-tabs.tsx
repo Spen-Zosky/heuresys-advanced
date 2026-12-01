@@ -93,6 +93,8 @@ const MERGE_GROUPS: ReadonlyArray<Group> = [
     { href: "/recruiting/requisitions", key: "recruiting.requisitions" },
     { href: "/recruiting/postings", key: "recruiting.postings" },
     { href: "/recruiting/candidates", key: "recruiting.candidates" },
+    { href: "/recruiting/interviews", key: "recruiting.interviews" },
+    { href: "/recruiting/offers", key: "recruiting.offers" },
   ] },
 ];
 
@@ -132,6 +134,8 @@ const PERMESSI_SCHEDE: Readonly<Record<string, string>> = {
   "/admin/dati-di-riferimento": "reference_sync:read",
   "/admin/agent-capabilities": "agent_capability:read",
   "/admin/agent-requests": "agent_request:read:all",
+  "/recruiting/interviews": "interview:feedback",
+  "/recruiting/offers": "offer:manage",
 };
 
 export function SectionTabs() {

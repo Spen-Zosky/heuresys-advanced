@@ -258,6 +258,9 @@ const TABELLE: Record<string, Riga> = {
   "sys.sys_cockpit_alert_acks": ["ACTIVITY", "Assistente e agenti", "Allarmi del cockpit riconosciuti"],
   // Interventi del cockpit e piano dell'organico (000530): la persona li mette in coda, li conferma o li approva.
   "sys.sys_cockpit_interventions": ["ACTIVITY", "Assistente e agenti", "Interventi del cockpit decisi"],
+  // I cockpit dei ruoli in un tenant e la loro storia (000548): la persona li approva, li rimette in prova o li ritira.
+  "sys.sys_cockpit_deployments": ["ACTIVITY", "Assistente e agenti", "Cockpit dei ruoli decisi"],
+  "sys.sys_cockpit_deployment_events": ["ACTIVITY", "Assistente e agenti", "Passaggi di stato dei cockpit"],
   "sys.sys_headcount_plans": ["ACTIVITY", "Posizione e organizzazione", "Piani dell'organico approvati"],
   // ── Modelli e configurazione (la persona vi compare come autrice o approvatrice)
   "sys.sys_blueprint_activations": ["ACTIVITY", "Modelli e configurazione", "Attivazioni dei modelli"],

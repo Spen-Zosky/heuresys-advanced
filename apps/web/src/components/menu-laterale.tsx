@@ -70,7 +70,7 @@ function Voce({ v, attiva, icona, livello }: { v: VoceMenu; attiva: boolean; ico
 
 function RamoMenu({
   ramo, idPadre, attiva, icone, iconaRamo, livello,
-}: { ramo: Ramo; idPadre: string; attiva: string | null; icone: (v: VoceMenu) => ReactNode; iconaRamo?: (chiave: string) => ReactNode; livello: number }) {
+}: { ramo: Ramo; idPadre: string; attiva: string | null; icone: (v: VoceMenu) => ReactNode; iconaRamo?: (chiave: string, icona?: string | null) => ReactNode; livello: number }) {
   const { t } = useTranslation();
   const id = `${idPadre}/${ramo.chiave}`;
   const memoria = useSyncExternalStore(iscrivi, memoriaRami, () => "{}");
@@ -80,7 +80,7 @@ function RamoMenu({
   const cambia = useCallback(() => {
     scrivi(CHIAVE_RAMI, (m) => ({ ...m, [id]: !eAperto(m, id) }));
   }, [id]);
-  const titolo = t(`shell:nav.rami.${ramo.chiave}`, { defaultValue: ramo.chiave });
+  const titolo = ramo.etichetta ?? t(`shell:nav.rami.${ramo.chiave}`, { defaultValue: ramo.chiave });
   return (
     <li>
       <button
@@ -93,7 +93,7 @@ function RamoMenu({
         className="nav-link flex w-full items-center gap-2 rounded-control py-1.5 pr-2 text-left text-sm text-foreground transition hover:bg-accent"
         style={{ paddingLeft: `${rientro(livello)}px` }}
       >
-        {iconaRamo?.(ramo.chiave) ? <span className={`shrink-0 ${coloreIcona(livello)}`} aria-hidden>{iconaRamo(ramo.chiave)}</span> : null}
+        {iconaRamo?.(ramo.chiave, ramo.icona) ? <span className={`shrink-0 ${coloreIcona(livello)}`} aria-hidden>{iconaRamo(ramo.chiave, ramo.icona)}</span> : null}
         <span className="nav-label min-w-0 flex-1 whitespace-normal break-words leading-snug">{titolo}</span>
         <ChevronRight className={`nav-label h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform ${visibile ? "rotate-90" : ""}`} aria-hidden />
       </button>
@@ -104,7 +104,7 @@ function RamoMenu({
 
 function ContenutoRamo({
   ramo, idPadre, attiva, icone, iconaRamo, livello,
-}: { ramo: Ramo; idPadre: string; attiva: string | null; icone: (v: VoceMenu) => ReactNode; iconaRamo?: (chiave: string) => ReactNode; livello: number }) {
+}: { ramo: Ramo; idPadre: string; attiva: string | null; icone: (v: VoceMenu) => ReactNode; iconaRamo?: (chiave: string, icona?: string | null) => ReactNode; livello: number }) {
   return (
     // La linea verticale del prototipo: una sottile guida che ricalca la gerarchia dei rami.
     <ul className="menu-figli space-y-0.5" style={{ ["--g" as string]: `${rientro(livello - 1) + 8}px` }}>
@@ -119,7 +119,7 @@ function ContenutoRamo({
 }
 
 /** Il corpo di un gruppo della barra laterale, da passare a `NavGroup.customContent`. */
-export function CorpoGruppo(props: { id: string; albero: Ramo; attiva: string | null; icone: (v: VoceMenu) => ReactNode; iconaRamo?: (chiave: string) => ReactNode }) {
+export function CorpoGruppo(props: { id: string; albero: Ramo; attiva: string | null; icone: (v: VoceMenu) => ReactNode; iconaRamo?: (chiave: string, icona?: string | null) => ReactNode }) {
   const { id, albero, attiva } = props;
   useEffect(() => {
     const catena = catenaVersoPagina(albero, id, attiva);

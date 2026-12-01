@@ -246,5 +246,38 @@
     "tableTitle": "Show the data as a table",
     "colStatus": "Status",
     "colType": "Type"
+  },
+  "predictions": {
+    "title": "Forecasts",
+    "description": "The client's model forecasts on the people in your scope (attrition risk, expected performance) and the models that produce them. Agents read them to flag; the person decides.",
+    "tabs": {
+      "predictions": "Forecasts",
+      "models": "Models"
+    },
+    "all": "All",
+    "count_one": "{{n}} forecast of {{totale}}",
+    "count_other": "{{n}} forecasts of {{totale}}",
+    "emptyTitle": "No forecasts",
+    "emptyDesc": "The models have not yet computed forecasts for the people in your scope.",
+    "modelsEmptyTitle": "No models",
+    "modelsEmptyDesc": "The client has no forecasting models registered.",
+    "masked": "not visible with your mandate",
+    "valid": "Valid",
+    "expired": "Expired",
+    "fields": {
+      "person": "Person",
+      "type": "Forecast type",
+      "model": "Model",
+      "value": "Value",
+      "label": "Outcome",
+      "confidence": "Confidence",
+      "computedAt": "Computed on",
+      "validUntil": "Valid until",
+      "status": "Status",
+      "modelType": "Model type",
+      "version": "Version",
+      "algorithm": "Algorithm",
+      "target": "What it forecasts"
+    }
   }
 }

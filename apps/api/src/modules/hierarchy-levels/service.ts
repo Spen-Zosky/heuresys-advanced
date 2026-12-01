@@ -18,12 +18,14 @@ function esito(
   fonte: "MODELLO" | "ATTIVAZIONI" | "ASSENTE",
   scala: Scala,
   unita: Unita[],
+  nomi: Map<string, { nome: string | null; minimoAnnuo: number | null }> = new Map(),
 ): HierarchyLevelsCheckResponse {
   if (scala.ordine.length === 0) {
-    return { oggetto, scala: { fonte: "ASSENTE", livelli: [] }, unitaControllate: unita.length, avvisi: [], nonValutabili: [] };
+    return { oggetto, scala: { fonte: "ASSENTE", livelli: [], dettagli: [] }, unitaControllate: unita.length, avvisi: [], nonValutabili: [] };
   }
   const r = verifica(unita, scala);
-  return { oggetto, scala: { fonte, livelli: [...scala.ordine] }, unitaControllate: unita.length, avvisi: r.avvisi, nonValutabili: r.nonValutabili };
+  const dettagli = scala.ordine.map((codice) => ({ codice, nome: nomi.get(codice)?.nome ?? null, minimoAnnuo: nomi.get(codice)?.minimoAnnuo ?? null }));
+  return { oggetto, scala: { fonte, livelli: [...scala.ordine], dettagli }, unitaControllate: unita.length, avvisi: r.avvisi, nonValutabili: r.nonValutabili };
 }
 
 /** Gli avvisi di un modello che si sta per attivare: l'ordine viene dal contratto caricato nel modello stesso. */
@@ -42,12 +44,14 @@ export const hierarchyLevelsService = {
       );
       if (esiste.rowCount === 0) throw new NotFoundError("Versione di modello non trovata");
       const scala = await repo.scalaDaVersioni(pool, [query.modelVersionId]);
-      return esito("MODELLO", "MODELLO", scala, await repo.unitaDelModello(pool, query.modelVersionId));
+      return esito("MODELLO", "MODELLO", scala, await repo.unitaDelModello(pool, query.modelVersionId),
+        scala.ordine.length > 0 ? await repo.dettagliDeiLivelli(pool, [query.modelVersionId]) : new Map());
     }
     if (!actor.tenantId) throw new ForbiddenError("Tenant context required", "TENANT_ID_REQUIRED");
     const versioni = await repo.versioniAttiveDelTenant(pool, actor.tenantId);
     const scala = await repo.scalaDaVersioni(pool, versioni);
-    return esito("TENANT", "ATTIVAZIONI", scala, await repo.unitaDelTenant(pool, actor.tenantId));
+    return esito("TENANT", "ATTIVAZIONI", scala, await repo.unitaDelTenant(pool, actor.tenantId),
+      scala.ordine.length > 0 ? await repo.dettagliDeiLivelli(pool, versioni) : new Map());
   },
 };
 

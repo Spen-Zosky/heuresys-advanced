@@ -399,7 +399,10 @@ VALUES
   ('sys_employment_exit_assessments', 'nativo', 'EMENDATO per la mig 000529 (ADR-0063 D3): giudizi sulle uscite, proposti dall''agente e confermati dalla persona'),
   ('sys_attrition_forecasts', 'nativo', 'EMENDATO per la mig 000529 (ADR-0063 D2): stime delle uscite, scritte dal modello di previsione'),
   ('sys_headcount_plans', 'nativo', 'EMENDATO per la mig 000530 (ADR-0063 D3): piano dell''organico per unità e periodo, scritto e approvato dalla persona'),
-  ('sys_cockpit_interventions', 'nativo', 'EMENDATO per la mig 000530 (ADR-0063 D3): interventi del cockpit preparati dall''agente e confermati dalla persona');
+  ('sys_cockpit_interventions', 'nativo', 'EMENDATO per la mig 000530 (ADR-0063 D3): interventi del cockpit preparati dall''agente e confermati dalla persona'),
+  ('sys_cockpit_models', 'nativo', 'EMENDATO per la mig 000548 (ADR-0063 D2): modelli di cockpit della piattaforma, uno per tipo di ruolo ghost'),
+  ('sys_cockpit_deployments', 'nativo', 'EMENDATO per la mig 000548 (ADR-0063 D3): stato del cockpit di un tenant, deciso dal mandato di piattaforma'),
+  ('sys_cockpit_deployment_events', 'nativo', 'EMENDATO per la mig 000548 (ADR-0063 D3): storia degli stati del cockpit, scritta dal database');
 
 INSERT INTO sys.sys_classificazione_direzione_dato (tabella, stato, motivo)
 SELECT tabella, stato, motivo FROM _classificazione_000429
@@ -423,15 +426,15 @@ BEGIN
   -- database vuoto le due misure coincidono (315); su uno gia' popolato le righe in piu'
   -- appartengono ad altri file e non sono un errore di questo.
   SELECT count(*) INTO n_dich FROM _classificazione_000429;
-  IF n_dich <> 348 THEN
-    RAISE EXCEPTION '000429: il file dichiara % righe di classificazione, attese 348', n_dich;
+  IF n_dich <> 351 THEN
+    RAISE EXCEPTION '000429: il file dichiara % righe di classificazione, attese 351', n_dich;
   END IF;
 
   SELECT count(*) INTO n_proprie
     FROM _classificazione_000429 d
     JOIN sys.sys_classificazione_direzione_dato c ON c.tabella = d.tabella AND c.stato = d.stato;
-  IF n_proprie <> 348 THEN
-    RAISE EXCEPTION '000429: attese 348 righe di classificazione di questo file, trovate %', n_proprie;
+  IF n_proprie <> 351 THEN
+    RAISE EXCEPTION '000429: attese 351 righe di classificazione di questo file, trovate %', n_proprie;
   END IF;
 
   SELECT count(*) INTO n_non_class FROM sys.v_tabelle_non_classificate;
@@ -453,18 +456,19 @@ BEGIN
   -- 88 nativo da 000528: le quattro tabelle del cockpit dei ruoli ghost.
   -- 90 nativo da 000529: giudizi sulle uscite e stime delle uscite.
   -- 92 nativo da 000530: piano dell'organico e interventi del cockpit.
+  -- 95 nativo da 000548: modelli di cockpit, cockpit dei ruoli in un tenant e la loro storia.
   -- 78 ibrido e 130 importato da 000448: sys_user_position_assignments e' ibrido gia' qui, prima
   --   della sentinella 000447 (altrimenti ogni deploy la riportava a importato fino alla 000448).
   -- 79 ibrido e 129 importato da 000533: sys_critical_positions passa da importato a ibrido.
   -- 48 infrastruttura da 000542: le due tabelle della struttura della barra laterale.
-  IF n_ibrido <> 79 OR n_nativo <> 92 OR n_importato <> 129 OR n_infra <> 48 THEN
-    RAISE EXCEPTION '000429: conteggio inatteso — ibrido=% nativo=% importato=% infrastruttura=% (attesi 79/92/129/48)',
+  IF n_ibrido <> 79 OR n_nativo <> 95 OR n_importato <> 129 OR n_infra <> 48 THEN
+    RAISE EXCEPTION '000429: conteggio inatteso — ibrido=% nativo=% importato=% infrastruttura=% (attesi 79/95/129/48)',
       n_ibrido, n_nativo, n_importato, n_infra;
   END IF;
 
   SELECT count(*) INTO n_tot FROM sys.sys_classificazione_direzione_dato;
   n_altre := n_tot - n_proprie;
-  RAISE NOTICE '000429: 348 tabelle classificate (79 ibrido, 92 nativo, 129 importato, 48 infrastruttura); altre righe gia'' presenti, di altri file: %; v_tabelle_non_classificate a zero.', n_altre;
+  RAISE NOTICE '000429: 351 tabelle classificate (79 ibrido, 95 nativo, 129 importato, 48 infrastruttura); altre righe gia'' presenti, di altri file: %; v_tabelle_non_classificate a zero.', n_altre;
 END $$;
 
 COMMIT;

@@ -60,3 +60,28 @@ export const KnowledgeSourceSchema = z.object({
   })),
 });
 export type KnowledgeSource = z.infer<typeof KnowledgeSourceSchema>;
+
+/**
+ * R3 (ADR-0065 D4, D11 livello 1): i concetti dell'assistente cercati per parole e per significato.
+ * `GET /v1/assistant-knowledge/concepts?q=…` restituisce solo identificativi di concetto in ordine
+ * di rango, mai testi: la mappa dei concetti la vede già ogni persona che usa l'assistente
+ * (`hrx_concepts_search`), quindi la ricerca vale per tutti, a differenza dei pezzi TECNICO.
+ */
+export const KnowledgeConceptsQuerySchema = z.object({
+  q: z.string().trim().min(2).max(500),
+  limit: z.coerce.number().int().min(1).max(20).optional(),
+});
+export type KnowledgeConceptsQuery = z.infer<typeof KnowledgeConceptsQuerySchema>;
+
+export const KnowledgeConceptHitSchema = z.object({
+  conceptId: z.string(),
+  matchedBy: z.enum(["PAROLE", "SIGNIFICATO", "ENTRAMBI"]),
+});
+export type KnowledgeConceptHit = z.infer<typeof KnowledgeConceptHitSchema>;
+
+export const KnowledgeConceptsResultSchema = z.object({
+  query: z.string(),
+  semantic: z.boolean(),
+  concepts: z.array(KnowledgeConceptHitSchema),
+});
+export type KnowledgeConceptsResult = z.infer<typeof KnowledgeConceptsResultSchema>;

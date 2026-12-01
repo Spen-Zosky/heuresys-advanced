@@ -99,6 +99,54 @@ export async function cerca(db: Db, lettore: Lettore, domanda: string, vettore: 
   return rows;
 }
 
+export interface RigaConcetto { concept_id: string; per_parole: boolean; per_significato: boolean }
+
+/**
+ * R3 (D4, D11 livello 1): i concetti dell'assistente in ordine di rango, per parole e per
+ * significato fusi come in `cerca`. Si cerca solo fra le fonti `concetto` della piattaforma e si
+ * restituisce solo l'identificativo: il pubblico del testo non conta, perché il testo non esce.
+ */
+export async function cercaConcetti(db: Db, domanda: string, vettore: number[] | null, limite: number): Promise<RigaConcetto[]> {
+  const { rows } = await db.query<RigaConcetto>(
+    `WITH concetti AS (
+       SELECT s.knowledge_source_ref AS ref, c.knowledge_chunk_text_id AS text_id
+         FROM sys.sys_assistant_knowledge_sources s
+         JOIN sys.sys_assistant_knowledge_chunks c ON c.knowledge_chunk_source_id = s.knowledge_source_id
+        WHERE s.knowledge_source_shelf = 'PIATTAFORMA' AND s.knowledge_source_tenant_id IS NULL
+          AND s.knowledge_source_kind = 'concetto'
+     ),
+     domanda AS (
+       SELECT CASE WHEN numnode(plainto_tsquery('italian', $1)) = 0 THEN NULL
+                   ELSE replace(plainto_tsquery('italian', $1)::text, ' & ', ' | ')::tsquery END AS q
+     ),
+     parole AS (
+       SELECT x.ref, min(x.r) AS r FROM (
+         SELECT k.ref, row_number() OVER (ORDER BY ts_rank_cd(t.knowledge_text_tsv, d.q) DESC, k.ref) AS r
+           FROM concetti k
+           JOIN sys.sys_assistant_knowledge_texts t ON t.knowledge_text_id = k.text_id
+           CROSS JOIN domanda d
+          WHERE d.q IS NOT NULL AND t.knowledge_text_tsv @@ d.q) x
+        GROUP BY x.ref ORDER BY min(x.r) LIMIT 40
+     ),
+     significato AS (
+       SELECT x.ref, min(x.r) AS r FROM (
+         SELECT k.ref, row_number() OVER (ORDER BY t.knowledge_text_embedding <=> $2::vector, k.ref) AS r
+           FROM concetti k
+           JOIN sys.sys_assistant_knowledge_texts t ON t.knowledge_text_id = k.text_id
+          WHERE $2::vector IS NOT NULL AND t.knowledge_text_embedding IS NOT NULL) x
+        GROUP BY x.ref ORDER BY min(x.r) LIMIT 40
+     )
+     SELECT substr(coalesce(p.ref, s.ref), length('concetto:') + 1) AS concept_id,
+            p.r IS NOT NULL AS per_parole, s.r IS NOT NULL AS per_significato
+       FROM parole p FULL JOIN significato s ON s.ref = p.ref
+      WHERE coalesce(p.ref, s.ref) LIKE 'concetto:%'
+      ORDER BY coalesce(1.0 / (60 + p.r), 0) + coalesce(1.0 / (60 + s.r), 0) DESC, coalesce(p.ref, s.ref)
+      LIMIT $3`,
+    [domanda, vettore ? toVectorLiteral(vettore) : null, limite],
+  );
+  return rows;
+}
+
 export interface RigaFonte {
   id: string;
   shelf: KnowledgeShelf;

@@ -16,7 +16,7 @@ import { z } from "zod";
 import type { HeuresysClient } from "./heuresys-client.js";
 import type { AtlasOperationResolver } from "./atlas-resolver.js";
 import type { PonteVista } from "./comandi-vista.js";
-import { caricaEsclusi, concettiPer } from "./concetti-esclusi.js";
+import { caricaEsclusi, concettiPer, ordinaConcetti, punteggiConcetti } from "./concetti-esclusi.js";
 import { letturaNegata } from "./omissis.js";
 import { riduciElenco } from "./elenco-grande.js";
 import { contaBooleani } from "./conteggi.js";
@@ -124,7 +124,8 @@ export function buildHeuresysMcp(
         tool(
           "hrx_concepts_search",
           "Elenca i concetti di dominio che l'agente puo' interrogare. Filtro testuale facoltativo, " +
-            "anche in italiano (retribuzione, ferie, persone, segnalazioni…). Ritorna id e operazioni; " +
+            "anche in italiano e con parole tue (retribuzione, ferie, chi rischia di dimettersi…): i concetti " +
+            "escono in ordine di pertinenza, per parole e per significato, e i primi sono i piu' adatti. Ritorna id e operazioni; " +
             "i concetti vietati alla persona compaiono con accesso NON_AUTORIZZATO. Senza corrispondenze " +
             "ritorna l'elenco completo degli id.",
           { query: z.string().optional() },
@@ -134,8 +135,23 @@ export function buildHeuresysMcp(
             // domanda in italiano concludeva che i dati «non si possono leggere».
             const testoDi = (id: string) =>
               Object.values(operations.operationsOf(id)).map((o) => `${o.path} ${o.permission ?? ""}`).join(" ");
-            const trovati = concettiPer(a.query ?? "", tutti, testoDi);
-            const vietati = (a.query ?? "").trim() === "" ? [] : concettiPer(a.query ?? "", Object.keys(esclusi));
+            // R3 del piano RAG (ADR-0065 D4, D11): ai concetti trovati per sinonimi e parole si
+            // fondono per rango quelli che la biblioteca trova per significato, così «chi rischia di
+            // dimettersi» trova le previsioni anche senza la parola giusta. Se la biblioteca non
+            // risponde resta la ricerca di prima, nello stesso ordine per punteggio.
+            const q = (a.query ?? "").trim();
+            let daBiblioteca: string[] = [];
+            if (q.length >= 2) {
+              try {
+                const r = await client.call<{ concepts?: { conceptId: string }[] }>(
+                  "GET", conQuery("/assistant-knowledge/concepts", { q: q.slice(0, 500), limit: 10 }), undefined, { catalogo: true });
+                daBiblioteca = (r?.concepts ?? []).map((c) => c.conceptId).filter((id) => !Object.prototype.hasOwnProperty.call(esclusi, id));
+              } catch {
+                daBiblioteca = [];
+              }
+            }
+            const trovati = q ? ordinaConcetti(punteggiConcetti(q, tutti, testoDi), daBiblioteca, tutti) : concettiPer("", tutti, testoDi);
+            const vietati = q === "" ? [] : concettiPer(q, Object.keys(esclusi));
             // Una ricerca che porta SOLO a concetti vietati è una lettura negata: il rifiuto fisso
             // lo decide il gateway (omissis.ts), non il modello.
             if (vietati.length > 0 && trovati.length === 0) client.segnaLetturaNegata();

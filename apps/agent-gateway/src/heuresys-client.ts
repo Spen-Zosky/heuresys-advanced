@@ -224,7 +224,14 @@ export class HeuresysClient {
     return this.scrittureFallite.splice(0);
   }
 
-  async call<T = unknown>(method: string, path: string, body?: unknown): Promise<T> {
+  /**
+   * `opzioni.catalogo` (R3 del piano RAG): la chiamata legge il catalogo dell'assistente, non dati
+   * del tenant, quindi non conta fra le letture del giro (né riuscite né negate) e non passa dal
+   * contatore delle persone. Senza, una ricerca dei concetti vietati non farebbe più scattare il
+   * rifiuto fisso, perché la consultazione del catalogo sembrerebbe una lettura riuscita.
+   */
+  async call<T = unknown>(method: string, path: string, body?: unknown, opzioni: { catalogo?: boolean } = {}): Promise<T> {
+    const esiti = opzioni.catalogo ? undefined : this.esiti;
     const url = `${this.baseUrl}/v1${path}`;
     const doFetch = () =>
       this.fetchImpl(url, {
@@ -250,10 +257,10 @@ export class HeuresysClient {
         /* nessun corpo leggibile: resta il diniego */
       }
       if (codice === STEP_UP_REQUIRED_CODE) {
-        this.esiti?.daConfermareSecondoFattore();
+        esiti?.daConfermareSecondoFattore();
         return letturaDaConfermare() as T;
       }
-      this.esiti?.negata();
+      esiti?.negata();
       return letturaNegata() as T;
     }
     if (!res.ok) {
@@ -273,7 +280,7 @@ export class HeuresysClient {
       this.scrittureFallite.push(perLaPersona);
       throw new Error(`${method} ${path} -> ${res.status} (scrittura NON eseguita). La piattaforma lo scrive da sé alla persona: «${perLaPersona}»${motivo}`);
     }
-    if (lettura) this.esiti?.riuscita();
+    if (lettura) esiti?.riuscita();
     else this.scrittureFallite.length = 0; // una scrittura riuscita dopo un rifiuto lo supera
     const grezzi = (await res.json()) as unknown;
     // A-14: l'origine del dato del modulo che ha risposto (nativo, importato, ibrido, misto),
@@ -286,7 +293,7 @@ export class HeuresysClient {
     // il contatore non vede mai un campo che l'utente non poteva vedere. `aggiungi` non alza
     // per contratto, ma il `try` resta: un contatore rotto non deve poter negare una lettura.
     try {
-      this.contatore?.aggiungi(grezzi);
+      if (!opzioni.catalogo) this.contatore?.aggiungi(grezzi);
     } catch {
       /* contare non è la lettura: un guasto del contatore non cambia l'esito della chiamata */
     }

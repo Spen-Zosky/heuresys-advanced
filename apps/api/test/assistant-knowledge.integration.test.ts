@@ -24,6 +24,10 @@ let platform: string;
 let tenantAdmin: string;
 let idTutti = "";
 let idTecnico = "";
+let idConcettoSi = "";
+let idConcettoNo = "";
+const CONCETTO_SI = `prova-r3-${segno}-si`;
+const CONCETTO_NO = `prova-r3-${segno}-no`;
 
 async function login(email: string): Promise<string> {
   const r = await loginRaw(t.app, email, passwordFor(email));
@@ -50,12 +54,19 @@ beforeAll(async () => {
       hash: sha(testo("tecnico")), audience: "TECNICO",
       pezzi: [{ ord: 1, locator: "Decisione", text: testo("tecnico"), hash: sha(testo("tecnico")) }],
     });
+    // R3: due concetti, uno solo con la parola della domanda nella descrizione.
+    const concetto = (id: string, testoC: string) => scriviFonte(c, {
+      kind: "concetto", ref: `concetto:${id}`, title: `Concetto: ${id}`, link: null, date: null,
+      hash: sha(testoC), audience: "TECNICO", pezzi: [{ ord: 1, locator: null, text: testoC, hash: sha(testoC) }],
+    });
+    idConcettoSi = await concetto(CONCETTO_SI, `${CONCETTO_SI}: ferie e permessi ${PAROLA}.`);
+    idConcettoNo = await concetto(CONCETTO_NO, `${CONCETTO_NO}: organigramma delle unità.`);
   });
 });
 
 afterAll(async () => {
   await withTransaction(async (c) => {
-    await togliFonti(c, [idTutti, idTecnico].filter(Boolean));
+    await togliFonti(c, [idTutti, idTecnico, idConcettoSi, idConcettoNo].filter(Boolean));
     await togliTestiOrfani(c);
   });
   await t.app.close();
@@ -104,5 +115,30 @@ describe("assistant-knowledge — la biblioteca dell'assistente (ADR-0065 R2)", 
 
   it("un identificativo che non è un uuid è 400", async () => {
     expect((await get(platform, "/v1/assistant-knowledge/sources/non-un-id")).status).toBe(400);
+  });
+});
+
+describe("assistant-knowledge — i concetti per parole e per significato (ADR-0065 R3)", () => {
+  it("senza sessione la ricerca dei concetti è 401", async () => {
+    expect((await get(null, `/v1/assistant-knowledge/concepts?q=${PAROLA}`)).status).toBe(401);
+  });
+
+  it("trova il concetto dalla sua descrizione e restituisce solo identificativi", async () => {
+    const r = await get(platform, `/v1/assistant-knowledge/concepts?q=${PAROLA}`);
+    expect(r.status).toBe(200);
+    const b = r.body as { semantic: boolean; concepts: Record<string, unknown>[] };
+    const ids = b.concepts.map((x) => x.conceptId);
+    expect(ids[0]).toBe(CONCETTO_SI);
+    expect(ids).not.toContain(CONCETTO_NO);
+    for (const x of b.concepts) expect(Object.keys(x).sort()).toEqual(["conceptId", "matchedBy"]);
+  });
+
+  it("la ricerca dei concetti vale anche per chi non vede i testi tecnici", async () => {
+    const r = await get(tenantAdmin, `/v1/assistant-knowledge/concepts?q=${PAROLA}`);
+    expect(r.status).toBe(200);
+    expect((r.body as { concepts: { conceptId: string }[] }).concepts.map((x) => x.conceptId)).toContain(CONCETTO_SI);
+    // il testo del concetto resta TECNICO: dalla ricerca dei pezzi non esce
+    const pezzi = await get(tenantAdmin, `/v1/assistant-knowledge/search?q=${PAROLA}`);
+    expect((pezzi.body as { hits: { sourceId: string }[] }).hits.map((h) => h.sourceId)).not.toContain(idConcettoSi);
   });
 });

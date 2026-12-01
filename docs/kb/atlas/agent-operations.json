@@ -375,6 +375,12 @@
    "data": "2026-11-05",
    "decisione": "ADR-0040 §5 (#254, piano interfacce L10 A-13): l'agente legge cio' che legge la persona, senza mandati; le scritture restano dei soli perimetri decisi",
    "operations": {
+    "get_concepts": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/concepts",
+     "permission": "agent_conversation:use:self"
+    },
     "get_search": {
      "classe": "A",
      "method": "GET",
@@ -835,6 +841,12 @@
      "classe": "A",
      "method": "GET",
      "path": "/handoff-records",
+     "permission": "compensation_intelligence:read"
+    },
+    "get_merit_cycles": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/merit-cycles",
      "permission": "compensation_intelligence:read"
     },
     "get_objective_reward_rules": {
@@ -2026,6 +2038,20 @@
      "method": "GET",
      "path": "/:id",
      "permission": "role:assign"
+    }
+   },
+   "solaLettura": true
+  },
+  "mandatory-training": {
+   "base": "/mandatory-training",
+   "data": "2026-11-05",
+   "decisione": "ADR-0040 §5 (#254, piano interfacce L10 A-13): l'agente legge cio' che legge la persona, senza mandati; le scritture restano dei soli perimetri decisi",
+   "operations": {
+    "get": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/",
+     "permission": "learning:read"
     }
    },
    "solaLettura": true
@@ -3479,6 +3505,20 @@
     }
    },
    "solaLettura": false
+  },
+  "shifts": {
+   "base": "/shifts",
+   "data": "2026-11-05",
+   "decisione": "ADR-0040 §5 (#254, piano interfacce L10 A-13): l'agente legge cio' che legge la persona, senza mandati; le scritture restano dei soli perimetri decisi",
+   "operations": {
+    "get": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/",
+     "permission": "leave:read"
+    }
+   },
+   "solaLettura": true
   },
   "skill-aliases": {
    "base": "/skill-aliases",

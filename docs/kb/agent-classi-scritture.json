@@ -247,6 +247,12 @@
     "percorso": "/factors/:factorId",
     "ragione": "superficie di autenticazione: login, fattori e codici li gestisce la persona, mai l'agente (L9, A-3)"
    },
+   "post_active_role": {
+    "fuori": "accessi",
+    "metodo": "POST",
+    "percorso": "/active-role",
+    "ragione": "superficie di autenticazione: il profilo della sessione lo sceglie la persona, mai l'agente (ADR-0066 D2-D4, L9, A-3)"
+   },
    "post_admin_revoke_user_by_userid": {
     "fuori": "accessi",
     "metodo": "POST",

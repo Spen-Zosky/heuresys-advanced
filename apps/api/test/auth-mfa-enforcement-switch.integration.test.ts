@@ -47,7 +47,21 @@ describe("/v1/auth/login MFA enforcement kill-switch (S989, mfaEnforcement=false
   let albertoUserId: string;
 
   async function login(payload: Record<string, unknown>) {
-    return app.app.inject({ method: "POST", url: "/v1/auth/login", payload });
+    const r = await app.app.inject({ method: "POST", url: "/v1/auth/login", payload });
+    // ADR-0066: se la persona ha più profili, la porta è la scelta; qui la prova entra come
+    // READ_ONLY, il ruolo per cui la usa. Il cancello del secondo fattore viene PRIMA della scelta,
+    // quindi ciò che la prova misura non cambia.
+    const b = r.json() as { status?: string; csrfToken?: string };
+    if (b.status !== "role_selection_required") return r;
+    const cookies: Record<string, string> = {};
+    for (const c of r.cookies) cookies[c.name] = c.value;
+    return app.app.inject({
+      method: "POST",
+      url: "/v1/auth/active-role",
+      payload: { roleCode: "READ_ONLY" },
+      cookies,
+      headers: { "x-csrf-token": b.csrfToken ?? "" },
+    });
   }
   function cookieHeader(resp: { cookies: Array<{ name: string; value: string }> }): string {
     return resp.cookies.map((c) => `${c.name}=${c.value}`).join("; ");

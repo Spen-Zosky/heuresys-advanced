@@ -101,14 +101,19 @@ export const PERSONAS = {
   tenantAdmin: {
     email: "federica.marchetti@rtl-bank.org",
     expectedLandingPath: "/dashboard",
+    // Sul database di collaudo porta CEO e TENANT_ADMIN (db/scripts/ruoli-dei-test.json):
+    // questa persona serve come amministratore del tenant (ADR-0066).
+    profilo: "TENANT_ADMIN",
   },
   // Repertorio interfacce (10/11/2026): chi ha davvero il mandato HR del tenant (TENANT_ADMIN +
   // HRMS_MANAGER) e quindi vede tutte le pagine con tabelle. `tenantAdmin` (federica.marchetti)
   // dopo ADR-0050 è CEO senza TENANT_ADMIN nei dati di produzione: con lei 12 pagine su 27
   // rispondono «Non hai accesso» e il cricchetto non misurerebbe niente.
+  // ADR-0066: chi ha più ruoli sceglie il profilo dopo il login; `profilo` dice quale.
   hrManager: {
     email: "valentina.conti@rtl-bank.org",
     expectedLandingPath: "/dashboard",
+    profilo: "HRMS_MANAGER",
   },
   manager: {
     email: "paolo.caputo@rtl-bank.org",
@@ -148,8 +153,21 @@ export const PERSONAS = {
   custodian: {
     email: "andrea.martino@rtl-bank.org",
     expectedLandingPath: "/me",
+    profilo: "WHISTLEBLOWING_CUSTODIAN",
   },
-} as const satisfies Record<string, { email: string; expectedLandingPath: string }>;
+} as const satisfies Record<string, { email: string; expectedLandingPath: string; profilo?: string }>;
+
+/**
+ * ADR-0066 D2: se la persona ha più profili, dopo il login arriva alla scelta; qui si sceglie il
+ * profilo dichiarato nella persona. Senza un profilo dichiarato la scelta resta aperta e il test
+ * fallisce sull'attesa della pagina iniziale, come deve.
+ */
+export async function chooseProfileIfAsked(page: Page, persona: PersonaKey): Promise<void> {
+  const p = PERSONAS[persona] as { profilo?: string };
+  if (!p.profilo) return;
+  await page.waitForURL("**/scegli-profilo**", { timeout: 45_000 });
+  await page.getByTestId(`profilo-${p.profilo}`).click();
+}
 
 export type PersonaKey = keyof typeof PERSONAS;
 
@@ -164,6 +182,7 @@ export async function loginAs(page: Page, persona: PersonaKey) {
   await fillLoginForm(page, email, passwordFor(email));
   await page.getByTestId("login-submit").click();
   await completeMfaIfChallenged(page, email);
+  await chooseProfileIfAsked(page, persona);
   await page.waitForURL(`**${expectedLandingPath}`);
 }
 

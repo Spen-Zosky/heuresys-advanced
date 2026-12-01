@@ -30,10 +30,13 @@
  */
 import { createHmac } from "node:crypto";
 import { passwordDiProva, segretoTotp } from "./live-accesso.js";
+import { conProfilo } from "./profilo-di-accesso.js";
 
 const API = (process.env.HEURESYS_API ?? "http://localhost:3001").replace(/\/$/, "");
 const GATEWAY = (process.env.AGENT_GATEWAY ?? "http://localhost:8790").replace(/\/$/, "");
 const EMAIL = process.env.ACC_EMAIL ?? "valentina.conti@rtl-bank.org";
+// ADR-0066: chi ha più ruoli entra con un profilo solo, dichiarato qui.
+const PROFILO = process.env.ACC_PROFILO ?? "HRMS_MANAGER";
 
 /** The 3 pinned skills + a prompt designed to route the model into each skill. */
 interface SkillCase {
@@ -117,6 +120,7 @@ async function login(): Promise<string> {
   const j1 = (await r1.json()) as { status: string; challengeToken?: string };
   console.log(`[login] step1 → ${r1.status} status=${j1.status}`);
   if (j1.status === "success") return cookiesFrom(r1);
+  if (j1.status === "role_selection_required") return cookiesFrom(await conProfilo(API, r1, j1, PROFILO));
   if (j1.status !== "mfa_required" || !j1.challengeToken) {
     throw new Error(`unexpected login state: ${JSON.stringify(j1)}`);
   }
@@ -129,6 +133,7 @@ async function login(): Promise<string> {
   });
   const j2 = (await r2.json()) as { status: string };
   console.log(`[login] step2 (TOTP) → ${r2.status} status=${j2.status}`);
+  if (j2.status === "role_selection_required") return cookiesFrom(await conProfilo(API, r2, j2, PROFILO));
   if (j2.status !== "success") throw new Error(`MFA step failed: ${JSON.stringify(j2)}`);
   return cookiesFrom(r2);
 }

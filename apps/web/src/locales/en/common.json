@@ -1141,6 +1141,23 @@
       "MATERIALIZZAZIONE": "Materialized"
     }
   },
+  "biblioteca": {
+    "nonTrovato": "Document not found or not visible to you",
+    "descrizione": "Assistant library document, in the parts the assistant reads and cites.",
+    "contesto": "Library document «{{titolo}}»",
+    "scaffale": {
+      "PIATTAFORMA": "Platform",
+      "TENANT": "Organization",
+      "PERSONE": "People"
+    },
+    "tipo": {
+      "wiki": "Wiki",
+      "adr": "Architecture decision",
+      "guida": "Guide",
+      "concetto": "Concept",
+      "altro": "Document"
+    }
+  },
   "agente": {
     "nome": "Assistant",
     "cronologia": "Conversations",
@@ -1177,6 +1194,7 @@
     "fonti": "Sources",
     "fonteDato": "Data read",
     "fonteRegola": "Rule applied",
+    "fonteDocumento": "Library document",
     "fontePagina": "Page",
     "fonteSenzaDettaglio": "No further detail for this source.",
     "fonteApriPagina": "Open the page",

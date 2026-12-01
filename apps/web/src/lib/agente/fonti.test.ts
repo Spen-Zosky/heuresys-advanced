@@ -41,3 +41,16 @@ describe("leggiFonti", () => {
     expect(leggiFonti('{"a":1}')).toBeNull();
   });
 });
+
+describe("fonte documento (ADR-0065 R2)", () => {
+  const id = "8a1c0000-0000-4000-8000-000000000000";
+  it("si apre solo sulla pagina della biblioteca con un identificativo", () => {
+    const [f] = leggiFonti(JSON.stringify([{ tipo: "documento", titolo: "Guida", percorso: `/assistente/biblioteca/${id}` }])) ?? [];
+    expect(f?.percorso).toBe(`/assistente/biblioteca/${id}`);
+  });
+  it("scarta un documento senza percorso valido o con un percorso d'altro", () => {
+    for (const percorso of [undefined, "/approvals", `/assistente/biblioteca/${id}/x`, `/assistente/biblioteca/${id}?a=1`, "//evil"]) {
+      expect(leggiFonti(JSON.stringify([{ tipo: "documento", titolo: "Guida", percorso }]))).toEqual([]);
+    }
+  });
+});

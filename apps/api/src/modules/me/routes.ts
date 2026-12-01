@@ -10,7 +10,7 @@
  *   - Routes here use `requirePermission(":self")` perms from the seed.
  */
 import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
-import { QuadroQuerySchema, QuadroResponseSchema, RubricaResponseSchema } from "@heuresys/shared";
+import { QuadroQuerySchema, QuadroResponseSchema, RubricaResponseSchema, CreateMeRequestBodySchema, MeRequestListResponseSchema, MeRequestSubmittedSchema } from "@heuresys/shared";
 import { areeDa, leggiQuadro } from "../quadro/service.js";
 import { leggiRubrica } from "../rubrica/repository.js";
 import { organigrammaDi } from "../organigramma/service.js";
@@ -69,6 +69,7 @@ import { meService, type SelfActor } from "./service.js";
 import { gdprService } from "../gdpr/service.js";
 import { actorFromRequest } from "../../lib/actor.js";
 import { timeOffService } from "../time-off/service.js";
+import { meRequestsService } from "../me-requests/service.js";
 import { userTimelineService } from "../user-timeline/service.js";
 import { teamsService } from "../teams/service.js";
 import { delegationsService } from "../delegations/service.js";
@@ -163,6 +164,18 @@ export const meRoutes: FastifyPluginAsyncZod = async (app) => {
     preHandler: [app.verifyCsrf, requirePermission("leave:request:self")],
     schema: { body: CreateMeTimeOffRequestBodySchema, response: { 200: MeTimeOffRequestSubmittedSchema } },
   }, async (req) => timeOffService.submitOwnRequest(actorFromRequest(req), req.body));
+
+  // Gruppo 4b delle pagine mancanti: le richieste della persona (certificati, note spese, richieste
+  // generiche) come richieste di approvazione, e il loro elenco con le ferie. Pavimento I17: solo le proprie.
+  app.get("/requests", {
+    preHandler: [requirePermission("user_profile:read:self")],
+    schema: { response: { 200: MeRequestListResponseSchema } },
+  }, async (req) => meRequestsService.listOwn(actorFromRequest(req)));
+
+  app.post("/requests", {
+    preHandler: [app.verifyCsrf, requirePermission("user_profile:update:self")],
+    schema: { body: CreateMeRequestBodySchema, response: { 200: MeRequestSubmittedSchema } },
+  }, async (req) => meRequestsService.submit(actorFromRequest(req), req.body));
 
   // D5 (#49): la propria storia. Pavimento I17 — il filtro e' l'identita' di
   // chi chiede, non il suo posto nell'organigramma.

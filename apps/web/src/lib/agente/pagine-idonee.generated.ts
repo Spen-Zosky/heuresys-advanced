@@ -78,6 +78,7 @@ export const PAGINE_IDONEE_AGENTE: readonly string[] = [
   "/me/performance",
   "/me/positions",
   "/me/profile",
+  "/me/requests",
   "/me/security",
   "/me/skills",
   "/me/skills/self-assessment",

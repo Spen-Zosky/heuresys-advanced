@@ -1011,6 +1011,69 @@
       "aggiorna": "Aggiorna"
     }
   },
+  "meRequests": {
+    "title": "Le mie richieste",
+    "description": "Certificati, note spese e richieste all'azienda, con le ferie e i permessi: a che punto sono e chi deve decidere.",
+    "error": "Non è stato possibile leggere le tue richieste.",
+    "tabs": {
+      "list": "Richieste",
+      "new": "Nuova richiesta"
+    },
+    "emptyTitle": "Nessuna richiesta",
+    "emptyDesc": "Non hai ancora fatto richieste. Puoi farne una dalla scheda Nuova richiesta.",
+    "count_one": "{{n}} richiesta, {{aperte}} in attesa",
+    "count_other": "{{n}} richieste, {{aperte}} in attesa",
+    "fields": {
+      "request": "Richiesta",
+      "kind": "Tipo",
+      "sent": "Inviata il",
+      "amount": "Importo",
+      "decides": "Chi decide",
+      "status": "Stato",
+      "certificate": "Certificato",
+      "expenseDate": "Data della spesa",
+      "category": "Categoria",
+      "amountEur": "Importo in euro",
+      "subject": "Oggetto",
+      "note": "Note (facoltative)",
+      "description": "Descrizione"
+    },
+    "kinds": {
+      "CERTIFICATO": "Certificato",
+      "NOTA_SPESE": "Nota spese",
+      "RICHIESTA_GENERICA": "Richiesta generica",
+      "FERIE_PERMESSI": "Ferie e permessi"
+    },
+    "routing": {
+      "CERTIFICATO": "La richiesta va alla Direzione Risorse Umane: basta che la approvi una delle persone responsabili, ed è respinta solo se la respingono tutte.",
+      "NOTA_SPESE": "La nota spese va al tuo responsabile diretto.",
+      "RICHIESTA_GENERICA": "La richiesta va alla Direzione Risorse Umane: basta che la approvi una delle persone responsabili, ed è respinta solo se la respingono tutte."
+    },
+    "certificates": {
+      "SERVIZIO": "Certificato di servizio",
+      "RETRIBUZIONE": "Certificato retributivo",
+      "CERTIFICAZIONE_UNICA": "Certificazione Unica"
+    },
+    "categories": {
+      "TRASFERTA": "Trasferta",
+      "VITTO": "Vitto",
+      "ALLOGGIO": "Alloggio",
+      "TRASPORTO": "Trasporto",
+      "ALTRO": "Altro"
+    },
+    "manyApprovers_one": "{{first}} e un'altra persona",
+    "manyApprovers_other": "{{first}} e altre {{n}} persone",
+    "submit": "Invia la richiesta",
+    "submitting": "Invio in corso…",
+    "submitted": "Richiesta inviata. Decide: {{approvers}}.",
+    "trackLink": "Seguila nelle approvazioni",
+    "submitError": "Non è stato possibile inviare la richiesta. Riprova.",
+    "noApprover": "Non c'è nessuno a cui inviare questa richiesta: il tuo responsabile diretto o la Direzione Risorse Umane non risultano. Avvisa l'ufficio del personale.",
+    "expenseOf": "{{category}} del {{date}}",
+    "leaveOf": "{{type}} dal {{from}} al {{to}}",
+    "timeOffHint": "Le ferie e i permessi si chiedono dalla loro pagina:",
+    "timeOffLink": "Ferie e permessi"
+  },
   "notificationsPage": {
     "title": "Notifiche",
     "description": "Come ti arrivano le notifiche, tipo per tipo: nella Posta in arrivo, per email o in tutti e due i modi.",

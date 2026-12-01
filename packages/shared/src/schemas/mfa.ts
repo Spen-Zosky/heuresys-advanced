@@ -12,7 +12,7 @@
  */
 
 import { z } from "zod";
-import { LoginResponseSchema } from "./auth.js";
+import { LoginResponseSchema, LoginRoleSelectionRequiredResponseSchema } from "./auth.js";
 
 /* --- Factor kinds (mirrors sys_auth_mfa_factors_kind_check) ---------- */
 
@@ -393,7 +393,11 @@ export type WebauthnAuthenticationVerifyBody = z.infer<
  * the challengeToken was the proof of the password step, the assertion is the
  * second factor, so there is nothing left to exchange.
  */
-export const WebauthnAuthenticationVerifyResponseSchema = LoginResponseSchema;
+export const WebauthnAuthenticationVerifyResponseSchema = z.discriminatedUnion("status", [
+  LoginResponseSchema,
+  // ADR-0066 D2: chi ha più profili riceve la sessione di sola scelta, come da POST /login.
+  LoginRoleSelectionRequiredResponseSchema,
+]);
 export type WebauthnAuthenticationVerifyResponse = z.infer<
   typeof WebauthnAuthenticationVerifyResponseSchema
 >;

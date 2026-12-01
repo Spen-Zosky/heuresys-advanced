@@ -207,6 +207,8 @@ export interface RefreshTokenRow {
   expiresAt: Date;
   /** ADR-0050 D5: ultima verifica del secondo fattore della sessione, portata avanti. */
   stepUpAt: Date | null;
+  /** ADR-0066 D3: il profilo con cui la sessione lavora (null = sessione nata prima, o con un solo profilo). */
+  activeRoleCode: RoleCode | null;
 }
 
 export interface InsertRefreshTokenParams {
@@ -220,6 +222,8 @@ export interface InsertRefreshTokenParams {
   userAgent: string | null;
   /** ADR-0050 D5: ultima verifica del secondo fattore della sessione (null = nessuna). */
   secondoFattoreAt?: Date | null;
+  /** ADR-0066 D3: il profilo della sessione (null = la persona ha un solo profilo). */
+  activeRoleCode?: RoleCode | null;
 }
 
 export async function insertRefreshToken(
@@ -235,8 +239,8 @@ export async function insertRefreshToken(
         auth_refresh_token_family_id, auth_refresh_token_previous_id,
         auth_refresh_token_hash, auth_refresh_token_expires_at,
         auth_refresh_token_ip, auth_refresh_token_user_agent,
-        auth_refresh_token_step_up_at)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+        auth_refresh_token_step_up_at, auth_refresh_token_active_role_code)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
      RETURNING auth_refresh_token_id, auth_refresh_token_issued_at`,
     [
       params.userId,
@@ -248,6 +252,7 @@ export async function insertRefreshToken(
       params.ip,
       params.userAgent,
       params.secondoFattoreAt ?? null,
+      params.activeRoleCode ?? null,
     ],
   );
   return {
@@ -270,12 +275,13 @@ export async function findRefreshTokenByHash(
     auth_refresh_token_revoked_at: Date | null;
     auth_refresh_token_expires_at: Date;
     auth_refresh_token_step_up_at: Date | null;
+    auth_refresh_token_active_role_code: string | null;
   }>(
     `SELECT auth_refresh_token_id, auth_refresh_token_user_id,
             auth_refresh_token_tenant_id, auth_refresh_token_family_id,
             auth_refresh_token_previous_id, auth_refresh_token_used_at,
             auth_refresh_token_revoked_at, auth_refresh_token_expires_at,
-            auth_refresh_token_step_up_at
+            auth_refresh_token_step_up_at, auth_refresh_token_active_role_code
        FROM sys.sys_auth_refresh_tokens
       WHERE auth_refresh_token_hash = $1`,
     [tokenHash],
@@ -292,7 +298,25 @@ export async function findRefreshTokenByHash(
     revokedAt: r.auth_refresh_token_revoked_at,
     expiresAt: r.auth_refresh_token_expires_at,
     stepUpAt: r.auth_refresh_token_step_up_at,
+    activeRoleCode: (r.auth_refresh_token_active_role_code as RoleCode | null) ?? null,
   };
+}
+
+/**
+ * ADR-0066 D2: il profilo che la persona ha scelto l'ultima volta, letto dal registro degli
+ * accessi. Serve solo a proporlo in cima alla scelta: non si sceglie mai da sé.
+ */
+export async function lastChosenRole(q: DbConnector, userId: string): Promise<RoleCode | null> {
+  const { rows } = await q.query<{ to: string | null }>(
+    `SELECT auth_login_event_details->>'to' AS to
+       FROM sys.sys_auth_login_events
+      WHERE auth_login_event_user_id = $1
+        AND auth_login_event_type IN ('ROLE_SELECTED', 'ROLE_SWITCHED')
+      ORDER BY created_at DESC
+      LIMIT 1`,
+    [userId],
+  );
+  return (rows[0]?.to as RoleCode | null | undefined) ?? null;
 }
 
 /**

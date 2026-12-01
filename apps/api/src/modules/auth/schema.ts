@@ -12,6 +12,8 @@ export {
   LoginResponseSchema,
   LoginMfaRequiredResponseSchema,
   LoginResultResponseSchema,
+  LoginRoleSelectionRequiredResponseSchema,
+  ActiveRoleBodySchema,
   MeResponseSchema,
   PasswordResetRequestBodySchema,
   PasswordResetCompleteBodySchema,

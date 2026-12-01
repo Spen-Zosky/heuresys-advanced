@@ -120,7 +120,11 @@ ALTER TABLE sys.sys_auth_refresh_tokens
 ALTER TABLE sys.sys_auth_refresh_tokens
   ADD CONSTRAINT sys_auth_refresh_tokens_revoke_reason_check
   CHECK (auth_refresh_token_revoke_reason IS NULL OR auth_refresh_token_revoke_reason IN
-    ('LOGOUT', 'REPLAY_DETECTED', 'REVOKED_BY_ADMIN', 'PASSWORD_CHANGED', 'EXPIRED', 'TENANT_SUSPENDED'));
+    ('LOGOUT', 'REPLAY_DETECTED', 'REVOKED_BY_ADMIN', 'PASSWORD_CHANGED', 'EXPIRED', 'TENANT_SUSPENDED',
+     -- ADR-0066 D3/D4 (2026-12-01): il cambio di profilo chiude la sessione vecchia; un profilo
+     -- revocato chiude la sessione al rinnovo. Emendato qui (ADR-0035) perché questo file
+     -- riafferma il vincolo a ogni passata: aggiungerlo in un file successivo oscillerebbe.
+     'ROLE_SWITCH', 'ROLE_UNAVAILABLE'));
 
 CREATE UNIQUE INDEX IF NOT EXISTS sys_auth_refresh_tokens_hash_uq
   ON sys.sys_auth_refresh_tokens (auth_refresh_token_hash);

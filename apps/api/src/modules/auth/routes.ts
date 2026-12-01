@@ -26,10 +26,11 @@ import {
   ListActiveSessionsParamsSchema,
   ListActiveSessionsResponseSchema,
   CurrentSessionResponseSchema,
+  ActiveRoleBodySchema,
 } from "./schema.js";
 import { createAuthService, type AuthService } from "./service.js";
 import { ConsoleMailer, type IMailer } from "./mailer.js";
-import { setAuthCookies, clearAuthCookies, setEnrollmentCookies } from "./tokens.js";
+import { setAuthCookies, clearAuthCookies, setEnrollmentCookies, setSelectionCookies } from "./tokens.js";
 import { COOKIES } from "../../config/constants.js";
 import { env, loginRateLimitMax } from "../../config/env.js";
 import { requirePermission, userPermissionCodes } from "../../middleware/rbac.js";
@@ -125,6 +126,67 @@ export const authRoutes: FastifyPluginAsyncZod<AuthRoutesOptions> = async (app, 
           allowedKinds: result.allowedKinds,
         };
       }
+      if (result.status === "role_selection_required") {
+        // ADR-0066 D2: sessione di sola scelta del profilo, senza token di rinnovo.
+        setSelectionCookies(reply, {
+          accessJwt: result.accessJwt,
+          csrfToken: result.csrfToken,
+          secure: secureCookies,
+        });
+        return {
+          status: "role_selection_required" as const,
+          user: result.user,
+          profiles: result.profiles,
+          lastRoleCode: result.lastRoleCode,
+          csrfToken: result.csrfToken,
+        };
+      }
+      setAuthCookies(reply, {
+        accessJwt: result.accessJwt,
+        refreshToken: result.refreshToken,
+        csrfToken: result.csrfToken,
+        secure: secureCookies,
+      });
+      return {
+        status: "success" as const,
+        user: result.user,
+        roles: result.roles,
+        permissions: userPermissionCodes({ roles: result.roles }),
+        csrfToken: result.csrfToken,
+      };
+    },
+  );
+
+  /* --- POST /active-role (ADR-0066 D2/D4) ---------------------------- */
+  // Sceglie il profilo da una sessione di sola scelta, oppure lo cambia da una sessione piena.
+  // Il cambio revoca la famiglia di prima (`ROLE_SWITCH`) e ne apre una nuova: niente del profilo
+  // di prima sopravvive, nemmeno i gettoni d'agente. La password non si richiede: la persona è già
+  // autenticata, e il profilo nuovo è una sua concessione, ricontrollata qui.
+  app.post(
+    "/active-role",
+    {
+      preHandler: [app.verifyCsrf],
+      schema: {
+        body: ActiveRoleBodySchema,
+        response: { 200: LoginResponseSchema },
+      },
+      config: { rateLimit: { max: 30, timeWindow: 5 * 60 * 1000 } },
+    },
+    async (req, reply) => {
+      if (!req.user) throw new UnauthorizedError("Authentication required");
+      if (req.user.enrollmentOnly) {
+        throw new UnauthorizedError("MFA enrollment required before this session can be used", "MFA_ENROLLMENT_ONLY");
+      }
+      const pending = req.user.roleSelectionPending === true;
+      const result = await service.selectActiveRole({
+        userId: req.user.userId,
+        roleCode: req.body.roleCode,
+        currentFamilyId: pending ? null : (req.user.familyId ?? null),
+        fromRole: req.user.activeRole ?? null,
+        stepUpAt: req.user.stepUpAt ?? null,
+        ip: req.ip ?? null,
+        userAgent: getUa(req),
+      });
       setAuthCookies(reply, {
         accessJwt: result.accessJwt,
         refreshToken: result.refreshToken,
@@ -208,7 +270,12 @@ export const authRoutes: FastifyPluginAsyncZod<AuthRoutesOptions> = async (app, 
       if (!req.user) {
         throw new UnauthorizedError("Authentication required");
       }
-      return service.getMe(req.user.userId);
+      return service.getMe(req.user.userId, {
+        roles: req.user.roles,
+        tenantId: req.user.tenantId,
+        activeRole: req.user.activeRole ?? null,
+        pending: req.user.roleSelectionPending === true,
+      });
     },
   );
 

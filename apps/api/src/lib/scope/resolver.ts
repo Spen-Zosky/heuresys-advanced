@@ -124,7 +124,7 @@ async function isManagerial(q: DbConnector, actor: ActorContext): Promise<boolea
 /** Resolve the actor's organizational read scope (ADR-0027 F1). Records the authorizing axis (F6). */
 export async function resolveOrgReadScope(q: DbConnector, actor: ActorContext): Promise<OrgReadScope> {
   const audit = (axis: ScopeAxis, tenantId: string | null) =>
-    recordScopeAccess({ op: "resolve", actorUserId: actor.userId, tenantId, granted: true, axis });
+    recordScopeAccess({ op: "resolve", actorUserId: actor.userId, ...(actor.activeRole ? { activeRole: actor.activeRole } : {}), tenantId, granted: true, axis });
   if (actor.roles.includes("PLATFORM_ADMIN")) {
     audit("platform", actor.tenantId);
     return { kind: "all" };
@@ -135,7 +135,7 @@ export async function resolveOrgReadScope(q: DbConnector, actor: ActorContext): 
     // ADR-0050 D5: un elenco del tenant per mandato su retribuzione o valutazioni chiede una
     // conferma recente del secondo fattore (sulle sole rotte marcate: `actor.classeD5`).
     if (await serveConferma(q, actor, actor.classeD5, null)) {
-      recordScopeAccess({ op: "resolve", actorUserId: actor.userId, tenantId, granted: false, axis: "hr_mandate" });
+      recordScopeAccess({ op: "resolve", actorUserId: actor.userId, ...(actor.activeRole ? { activeRole: actor.activeRole } : {}), tenantId, granted: false, axis: "hr_mandate" });
       throw confermaRichiesta(actor.classeD5!);
     }
     audit("hr_mandate", tenantId);
@@ -189,7 +189,7 @@ export async function resolveActivityScope(
   actor: ActorContext,
 ): Promise<ActivityScope> {
   const audit = (axis: ScopeAxis, tenantId: string | null) =>
-    recordScopeAccess({ op: "resolve", actorUserId: actor.userId, tenantId, granted: true, axis });
+    recordScopeAccess({ op: "resolve", actorUserId: actor.userId, ...(actor.activeRole ? { activeRole: actor.activeRole } : {}), tenantId, granted: true, axis });
 
   if (actor.roles.includes("PLATFORM_ADMIN")) {
     audit("platform", actor.tenantId);
@@ -248,7 +248,7 @@ export async function canReadOrgTarget(
   targetTenantId: string | null,
 ): Promise<boolean> {
   const audit = (granted: boolean, axis: ScopeAxis): boolean => {
-    recordScopeAccess({ op: "target", actorUserId: actor.userId, tenantId: actor.tenantId, targetUserId, granted, axis });
+    recordScopeAccess({ op: "target", actorUserId: actor.userId, ...(actor.activeRole ? { activeRole: actor.activeRole } : {}), tenantId: actor.tenantId, targetUserId, granted, axis });
     return granted;
   };
   if (actor.roles.includes("PLATFORM_ADMIN")) return audit(true, "platform");

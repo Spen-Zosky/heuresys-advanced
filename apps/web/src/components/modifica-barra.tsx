@@ -29,10 +29,11 @@ function Riga({ n, livello, nodi, lingua, applica, pagine }: {
   const nome = lingua === "en" ? n.labelEn : n.labelIt;
   return (
     <li>
-      <div className={`flex items-center gap-1 rounded-control py-0.5 pr-1 text-sm ${n.hidden ? "opacity-50" : ""}`} style={{ paddingLeft: `${8 + livello * 12}px` }} data-nodo={n.nodeKey}>
-        <span className={`min-w-0 flex-1 truncate ${n.kind === "GROUP" ? "text-xs font-semibold uppercase tracking-wider" : n.kind === "BRANCH" ? "font-medium" : ""}`}>
+      <div className={`rounded-control py-0.5 pr-1 text-sm ${n.hidden ? "opacity-50" : ""}`} style={{ paddingLeft: `${8 + livello * 12}px` }} data-nodo={n.nodeKey}>
+        <span className={`block whitespace-normal break-words leading-snug ${n.kind === "GROUP" ? "text-xs font-semibold uppercase tracking-wider" : n.kind === "BRANCH" ? "font-medium" : ""}`}>
           {nome}{n.hidden ? <em className="ml-1 text-xs text-muted-foreground">({t("shell:nav.modifica.nascosto")})</em> : null}
         </span>
+        <div className="flex items-center gap-1 pt-0.5">
         <button type="button" className={pulsante} aria-label={t("shell:nav.modifica.su")} title={t("shell:nav.modifica.su")} onClick={() => applica(sposta(nodi, n.nodeKey, -1))}><ArrowUp className="h-3.5 w-3.5" /></button>
         <button type="button" className={pulsante} aria-label={t("shell:nav.modifica.giu")} title={t("shell:nav.modifica.giu")} onClick={() => applica(sposta(nodi, n.nodeKey, 1))}><ArrowDown className="h-3.5 w-3.5" /></button>
         <button type="button" className={pulsante} aria-label={t("shell:nav.modifica.rinomina")} title={t("shell:nav.modifica.rinomina")} onClick={() => { setIt(n.labelIt); setEn(n.labelEn); setInModifica((x) => !x); }}><PencilLine className="h-3.5 w-3.5" /></button>
@@ -42,6 +43,7 @@ function Riga({ n, livello, nodi, lingua, applica, pagine }: {
         <button type="button" className={pulsante} aria-label={n.hidden ? t("shell:nav.modifica.ripristina") : t("shell:nav.modifica.elimina")} title={n.hidden ? t("shell:nav.modifica.ripristina") : t("shell:nav.modifica.elimina")} onClick={() => applica(nascondi(nodi, n.nodeKey, !n.hidden))}>
           {n.hidden ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
         </button>
+        </div>
       </div>
       {inModifica ? (
         <form

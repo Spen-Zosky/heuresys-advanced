@@ -1,6 +1,6 @@
 # ATLAS — mappa cross-layer heuresys-advanced (GENERATO)
 
-> Generato da `docs/kb/tools/build_atlas.py` @ commit `8894c9b` (2026-12-01T16:17:55+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
+> Generato da `docs/kb/tools/build_atlas.py` @ commit `21c3410` (2026-12-01T18:02:41+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
 
 ## Conteggi
 
@@ -10,7 +10,7 @@
 | Route API | 798 |
 | Pagine web | 173 |
 | Schemi shared | 153 |
-| Tabelle DB | 476 (vuote: 50) |
+| Tabelle DB | 479 (vuote: 50) |
 | Viste / matview | 102 / 0 |
 | Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 362 |
 
@@ -33,7 +33,7 @@
 | assessment-methods | /v1/assessment-methods | 1 | 1 | 1 | 1 |
 | assessment-results | /v1/assessment-results | 3 | 2 | 2 | 2 |
 | assessments | /v1/assessments | 4 | 3 | 2 | 2 |
-| assistant-knowledge | /v1/assistant-knowledge | 7 | 1 | 6 | 2 |
+| assistant-knowledge | /v1/assistant-knowledge | 7 | 1 | 14 | 3 |
 | auth | /v1/auth, /v1/auth/mfa | 35 | 3 | 16 | 8 |
 | blueprint-activations | /v1/blueprint-activations | 5 | 3 | 4 | 1 |
 | blueprint-families | /v1/blueprint-families | 5 | 4 | 4 | 1 |
@@ -177,7 +177,9 @@
 - `sys.sys_agent_capability_operations`
 - `sys.sys_agent_requests`
 - `sys.sys_alignment_decisions`
+- `sys.sys_assistant_knowledge_proposals`
 - `sys.sys_assistant_knowledge_refresh_queue`
+- `sys.sys_assistant_question_routes`
 - `sys.sys_attrition_forecasts`
 - `sys.sys_auth_mfa_otp_challenges`
 - `sys.sys_auth_mfa_webauthn_credentials`
@@ -205,8 +207,6 @@
 - `sys.sys_employment_exit_assessments`
 - `sys.sys_generated_record_origins`
 - `sys.sys_headcount_plans`
-- `sys.sys_mandate_act_audit`
-- `sys.sys_mandate_acts`
 - `sys.sys_notification_preferences`
 - `sys.sys_occupation_classification_mappings`
 - `sys.sys_platform_user_tenant_assignments`

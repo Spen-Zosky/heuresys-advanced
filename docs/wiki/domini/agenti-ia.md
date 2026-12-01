@@ -2,7 +2,7 @@
 dominio: agenti-ia
 natura: riferimento
 stato: vivo
-aggiornato_il: 2026-11-26
+aggiornato_il: 2026-12-01
 sintesi: Agenti e assistente con l'abbonamento di Enzo, dentro i permessi di chi chiede
 fonti: [CLAUDE.md, docs/architecture/adr/0063_heuresys_ai_driven_l_organizzazione_ghost.md, docs/architecture/adr/0053_gli_agenti_agiscono_senza_conferma_una_capacita_alla_volta.md, docs/architecture/adr/0056_i_principi_agentici_dottrina_comune_degli_agenti.md, apps/agent-gateway]
 concetti: [agente, assistente, applet]
@@ -17,6 +17,7 @@ concetti: [agente, assistente, applet]
 - L'agente legge ciò che legge la persona (ADR-0040). Il meccanismo per agire senza conferma, una capacità alla volta, esiste (ADR-0053), ma il modo `LIBERA` resta spento: ogni scrittura parte solo con la conferma della persona collegata che la chiede (ADR-0063 D3, D4).
 - ADR-0063 è il metro: un'organizzazione ghost di agenti, un Capo per divisione e direzione con la sua squadra, lavora con tutte le persone del tenant su tutte le funzioni dell'HR manager e sugli scenari what-if; il piano è [PIANO_heuresys-ai-driven_20261126.md](../../piani/PIANO_heuresys-ai-driven_20261126.md).
 - Le applet dell'assistente lavorano entro i permessi di chi le chiede (ADR-0060); i principi agentici sono comuni ad advanced e datastore (ADR-0056).
+- La biblioteca dell'assistente (ADR-0065, piano [PIANO_rag-assistente_20261130.md](../../piani/PIANO_rag-assistente_20261130.md)) cerca per parole e per significato in due scaffali. Il primo è la piattaforma: wiki, ADR in vigore, guida del Backstage, che si caricano con `pnpm assistant-knowledge:carica`. Il secondo è l'organizzazione del tenant: processi, posizioni, unità, ruoli e KPI, che si caricano con `pnpm assistant-knowledge:carica-tenant`. Il database filtra prima di cercare per tenant, permesso e perimetro (`apps/api/src/modules/assistant-knowledge/repository.ts`). Il gateway rilegge dal vivo i pezzi del tenant con la sessione della persona (`apps/agent-gateway/src/rilettura.ts`).
 
 ## Decisioni in vigore
 

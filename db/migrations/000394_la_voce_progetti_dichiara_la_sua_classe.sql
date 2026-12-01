@@ -20,7 +20,7 @@ SELECT i.ui_interface_id, 'ACTIVITY'
 ON CONFLICT (ui_interface_id, data_class) DO NOTHING;
 
 DO $$
-DECLARE n_projects int; n_totale int;
+DECLARE n_projects int;
 BEGIN
   -- responsabilità propria: la riga di projects c'è ed è una sola
   SELECT count(*) INTO n_projects
@@ -31,16 +31,9 @@ BEGIN
     RAISE EXCEPTION '000394: projects ha % dichiarazioni, ne era attesa 1', n_projects;
   END IF;
 
-  -- IL TOTALE ESATTO, raccolto dalla 000366 (che l'aveva raccolto dalla 000326, che
-  -- l'aveva raccolto dalla 000317): 42 + 1 (projects) = 43. Chi aggiungerà righe dopo
-  -- di me deve spostare QUESTO conteggio nel proprio file, e ridurre questa guardia
-  -- alla propria sola responsabilità — come questo file ha appena fatto a 000366.
-  SELECT count(*) INTO n_totale FROM sys.sys_ui_interface_data_classes;
-  IF n_totale <> 43 THEN
-    RAISE EXCEPTION '000394: le dichiarazioni di classe totali sono % invece di 43 — se è '
-                    'un''aggiunta legittima, il conteggio esatto va spostato nella '
-                    'migrazione che la introduce', n_totale;
-  END IF;
+  -- IL TOTALE ESATTO stava qui (43) fino al 2026-11-30: lo ha spostato la 000543, che aggiunge
+  -- due dichiarazioni, come questo file aveva fatto con la 000366. Qui resta la sola guardia
+  -- della propria riga.
 END $$;
 
 COMMIT;

@@ -85,7 +85,7 @@ ON CONFLICT ON CONSTRAINT sys_ui_interface_data_classes_uq DO UPDATE
 
 DO $$
 DECLARE
-  n_org int; n_aperte int; n_senza_ragione int; n_personal int; n_dich int;
+  n_org int; n_senza_ragione int; n_personal int; n_dich int;
 BEGIN
   -- 1. la dichiarazione esiste, ed e' aperta
   SELECT count(*) INTO n_org
@@ -97,16 +97,12 @@ BEGIN
     RAISE EXCEPTION '000317: le voci della struttura che dichiarano PERSONAL aperta sono % invece di 2 (ORG_CHART + org)', n_org;
   END IF;
 
-  -- 2. ⚠ POST-CONDIZIONE CHE PROTEGGE CIO' CHE NON DOVEVA CAMBIARE, ed e' la piu'
-  --    importante: le esenzioni devono restare DUE — le due voci della struttura, e nessuna
-  --    altra. Se domani ne comparisse una terza senza passare da una decisione, M1 verrebbe
-  --    svuotata un pezzo per volta, in silenzio — che e' il modo in cui i cancelli muoiono
-  --    davvero. Il numero non e' sacro: cambiarlo deve costare una riga e una ragione.
-  SELECT count(*) INTO n_aperte
-    FROM sys.sys_ui_interface_data_classes WHERE data_class_open_to_tenant;
-  IF n_aperte <> 2 THEN
-    RAISE EXCEPTION '000317: le classi aperte al tenant sono % invece di 2 — chi ha aggiunto la terza, e con quale decisione?', n_aperte;
-  END IF;
+  -- 2. IL TOTALE DELLE ESENZIONI SE N'E' ANDATO DA QUI il 2026-11-30 (000543), con la stessa
+  --    regola del totale delle dichiarazioni (sezione 5): una guardia con un numero esatto in un
+  --    file di numero MINORE ferma la seconda passata della catena appena un file successivo
+  --    aggiunge una riga. Il conteggio, e la condizione che le esenzioni stiano solo su
+  --    `organization_unit` (la materia della decisione #193), vivono nell'ultimo file che ne
+  --    aggiunge una; chi ne aggiunge un'altra li sposta nel proprio, con la sua ragione.
 
   -- 3. nessuna esenzione muta (il CHECK lo impedisce; qui si verifica che l'abbia impedito)
   SELECT count(*) INTO n_senza_ragione
@@ -140,5 +136,5 @@ BEGIN
     RAISE EXCEPTION '000317: le dichiarazioni sono % e devono essere almeno le mie 26', n_dich;
   END IF;
 
-  RAISE NOTICE '000317 ok — % dichiarazioni totali, 2 aperte al tenant (ORG_CHART + org)', n_dich;
+  RAISE NOTICE '000317 ok — % dichiarazioni totali (il totale delle esenzioni sta nell''ultimo file che ne aggiunge una)', n_dich;
 END $$;

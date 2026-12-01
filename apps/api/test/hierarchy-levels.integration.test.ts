@@ -95,6 +95,10 @@ describe.skipIf(!schemaPresente)("/v1/hierarchy-levels integration", () => {
     const b = r.json() as { oggetto: string; scala: { fonte: string; livelli: string[] }; avvisi: Array<{ sottopostoId: string; motivazione: string }> };
     expect(b.oggetto).toBe("MODELLO");
     expect(b.scala.livelli).toEqual(["CCNL_T_QD1", "CCNL_T_QD2", "CCNL_T_QD3"]);
+    // la pagina Livelli gerarchici mostra il nome del livello e il suo minimo annuo, non il codice
+    const d = (r.json() as { scala: { dettagli: Array<{ codice: string; nome: string | null; minimoAnnuo: number | null }> } }).scala.dettagli;
+    expect(d.map((x) => x.codice)).toEqual(b.scala.livelli);
+    expect(d[2]).toEqual({ codice: "CCNL_T_QD3", nome: "Livello CCNL_T_QD3", minimoAnnuo: 60000 });
     expect(b.avvisi).toHaveLength(1);
     expect(b.avvisi[0]!.sottopostoId).toBe("P_SOPRA");
     expect(b.avvisi[0]!.motivazione).toContain("CCNL_T_QD2");

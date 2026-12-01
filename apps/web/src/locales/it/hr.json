@@ -2226,7 +2226,9 @@
     "signals": {
       "PROPOSED": "Da decidere",
       "APPROVED": "Approvata",
-      "REJECTED": "Respinta"
+      "REJECTED": "Respinta",
+      "ADJUSTED": "Rettificata, da decidere",
+      "SUPPRESSED_BY_GATE": "Fermata da un cancello"
     },
     "fields": {
       "period": "Ciclo",

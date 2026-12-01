@@ -43,10 +43,10 @@ describe("/v1/compensation/merit-cycles — i cicli di revisione salariale", () 
     expect(r.statusCode).toBe(200);
     const b = r.json() as MeritCyclesResponse;
     for (const c of b.cycles) {
-      const sue = b.proposals.filter((p) => p.periodStart === c.periodStart);
+      const sue = b.proposals.filter((p) => p.periodStart === c.periodStart && p.periodEnd === c.periodEnd);
       expect(sue.length).toBe(c.proposals);
       expect(new Set(sue.map((p) => p.userId)).size).toBe(c.people);
-      expect(c.approved + c.rejected + c.pending).toBeLessThanOrEqual(c.proposals);
+      expect(c.approved + c.rejected + c.pending).toBe(c.proposals);
       const visibili = sue.filter((p) => !p.masked && p.amountEur !== null);
       const somma = visibili.reduce((n, p) => n + (p.amountEur ?? 0), 0);
       if (visibili.length > 0) expect(c.proposedAmountEur).toBeCloseTo(somma, 2);

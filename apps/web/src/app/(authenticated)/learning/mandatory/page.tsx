@@ -123,7 +123,7 @@ export default function MandatoryTrainingPage() {
                       <td className={TD}>{t(`mandatoryTraining.kinds.${r.kind}`)}</td>
                       <td className={`${TD} tabular-nums`}>{r.deadline ? fmt.data(r.deadline) : t("mandatoryTraining.noDeadline")}</td>
                       <td className={`${TD} text-right tabular-nums`}>
-                        {r.daysLeft === null ? "—" : t("mandatoryTraining.days", { count: r.daysLeft, n: fmt.numero(r.daysLeft) })}
+                        {r.daysLeft === null || r.state === "COMPLETATA" || r.state === "ESONERATA" ? "—" : t("mandatoryTraining.days", { count: r.daysLeft, n: fmt.numero(r.daysLeft) })}
                       </td>
                       <td className={TD}><Badge variant={VARIANTE[r.state]}>{t(`mandatoryTraining.states.${r.state}`)}</Badge></td>
                     </tr>

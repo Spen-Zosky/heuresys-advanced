@@ -23,7 +23,7 @@ import { SELECT_CLASS, TD, TH } from "../../lifecycle/_comune";
  * (`/v1/compensation/merit-cycles`, `compensation_intelligence:read`, perimetro organizzativo e maschera della
  * paga). Due schede: i cicli, e le proposte del ciclo scelto. Una proposta nuova si registra da Retribuzioni.
  */
-const SEGNALI = ["PROPOSED", "APPROVED", "REJECTED"] as const;
+const SEGNALI = ["PROPOSED", "ADJUSTED", "APPROVED", "REJECTED", "SUPPRESSED_BY_GATE"] as const;
 
 function etichettaSegnale(t: (k: string) => string, s: string) {
   return (SEGNALI as readonly string[]).includes(s) ? t(`meritCycles.signals.${s}`) : s;
@@ -42,8 +42,11 @@ export default function MeritCyclesPage() {
   });
   const cicli = q.data?.cycles ?? [];
   const [ciclo, setCiclo] = useState<string>("");
-  const scelto = ciclo || cicli[0]?.periodStart || "";
-  const proposte = useMemo(() => (q.data?.proposals ?? []).filter((p) => p.periodStart === scelto), [q.data, scelto]);
+  const chiave = (x: { periodStart: string; periodEnd: string }) => `${x.periodStart}|${x.periodEnd}`;
+  const scelto = ciclo || (cicli[0] ? chiave(cicli[0]) : "");
+  const proposte = useMemo(() => (q.data?.proposals ?? []).filter((p) => chiave(p) === scelto), [q.data, scelto]);
+  const periodo = (c: { periodStart: string; periodEnd: string }) =>
+    c.periodStart === c.periodEnd ? fmt.data(c.periodStart) : `${fmt.data(c.periodStart)} – ${fmt.data(c.periodEnd)}`;
   const euro = (v: number | null) => (v === null ? "—" : fmt.importo(v, "EUR", 0));
 
   return (
@@ -81,10 +84,8 @@ export default function MeritCyclesPage() {
                     </thead>
                     <tbody className="divide-y divide-border">
                       {cicli.map((c) => (
-                        <tr key={c.periodStart} data-testid="merit-cycles-row">
-                          <td className={`${TD} font-medium tabular-nums`}>
-                            {c.periodStart === c.periodEnd ? fmt.data(c.periodStart) : `${fmt.data(c.periodStart)} – ${fmt.data(c.periodEnd)}`}
-                          </td>
+                        <tr key={chiave(c)} data-testid="merit-cycles-row">
+                          <td className={`${TD} font-medium tabular-nums`}>{periodo(c)}</td>
                           <td className={`${TD} text-right tabular-nums`}>{fmt.numero(c.people)}</td>
                           <td className={`${TD} text-right tabular-nums`}>{fmt.numero(c.proposals)}</td>
                           <td className={`${TD} text-right tabular-nums`}>{fmt.numero(c.approved)}</td>
@@ -117,7 +118,7 @@ export default function MeritCyclesPage() {
                   <label className="space-y-1 text-sm">
                     <span className="block">{t("meritCycles.cycle")}</span>
                     <select data-testid="merit-cycles-cycle" className={SELECT_CLASS} value={scelto} onChange={(e) => setCiclo(e.target.value)}>
-                      {cicli.map((c) => <option key={c.periodStart} value={c.periodStart}>{fmt.data(c.periodStart)}</option>)}
+                      {cicli.map((c) => <option key={chiave(c)} value={chiave(c)}>{periodo(c)}</option>)}
                     </select>
                   </label>
                   {proposte.length === 0 ? (
@@ -142,7 +143,7 @@ export default function MeritCyclesPage() {
                               <td className={TD}>{p.unitId ? <Riferimento tipo="unita" id={p.unitId}>{p.unitName ?? "—"}</Riferimento> : "—"}</td>
                               <td className={`${TD} text-right tabular-nums`}>{p.masked ? t("meritCycles.hidden") : euro(p.amountEur)}</td>
                               <td className={TD}>
-                                <Badge variant={p.signal === "APPROVED" ? "default" : p.signal === "REJECTED" ? "destructive" : "secondary"}>
+                                <Badge variant={p.signal === "APPROVED" ? "default" : p.signal === "REJECTED" || p.signal === "SUPPRESSED_BY_GATE" ? "destructive" : "secondary"}>
                                   {etichettaSegnale(t, p.signal)}
                                 </Badge>
                               </td>

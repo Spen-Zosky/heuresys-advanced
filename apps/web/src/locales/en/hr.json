@@ -2226,7 +2226,9 @@
     "signals": {
       "PROPOSED": "To decide",
       "APPROVED": "Approved",
-      "REJECTED": "Rejected"
+      "REJECTED": "Rejected",
+      "ADJUSTED": "Adjusted, to decide",
+      "SUPPRESSED_BY_GATE": "Stopped by a gate"
     },
     "fields": {
       "period": "Cycle",

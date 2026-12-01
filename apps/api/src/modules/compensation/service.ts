@@ -268,9 +268,9 @@ export const compensationService = {
     const proposals = righe.map((r) => {
       const masked = maschera(r.userId);
       return {
-        recommendationId: r.recommendationId, periodStart: r.periodStart, userId: r.userId, userName: r.userName,
+        recommendationId: r.recommendationId, periodStart: r.periodStart, periodEnd: r.periodEnd, userId: r.userId, userName: r.userName,
         positionId: r.positionId, positionTitle: r.positionTitle, unitId: r.unitId, unitName: r.unitName,
-        amountEur: masked ? null : r.amountEur, masked, signal: r.signal, approvalStatus: r.approvalStatus,
+        amountEur: masked ? null : r.amountEur, masked, signal: r.signal,
       };
     });
     const perCiclo = new Map<string, MeritCycle & { persone: Set<string> }>();
@@ -285,8 +285,8 @@ export const compensationService = {
       c.persone.add(r.userId);
       c.proposals += 1;
       if (r.signal === "APPROVED") c.approved += 1;
-      else if (r.signal === "REJECTED") c.rejected += 1;
-      else if (r.signal === "PROPOSED") c.pending += 1;
+      else if (r.signal === "REJECTED" || r.signal === "SUPPRESSED_BY_GATE") c.rejected += 1;
+      else c.pending += 1; // PROPOSED e ADJUSTED: ancora da decidere
       if (maschera(r.userId)) { c.maskedRows += 1; continue; }
       if (r.amountEur !== null) {
         c.proposedAmountEur = (c.proposedAmountEur ?? 0) + r.amountEur;

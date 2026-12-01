@@ -1170,12 +1170,10 @@ export interface MeritProposalRow {
   unitName: string | null;
   amountEur: number | null;
   signal: string;
-  approvalStatus: string | null;
 }
 
 /**
- * Le raccomandazioni del perimetro con posizione, unità e l'ultima richiesta di approvazione collegata
- * (`approval_request_resource_type = 'COMPENSATION_RECOMMENDATION'`, stesso tenant). Filtro sul tenant e,
+ * Le raccomandazioni del perimetro con posizione e unità. Filtro sul tenant e,
  * fuori dal mandato HR, sulle persone del perimetro (I5, I16-I20).
  */
 export async function listMeritProposals(
@@ -1186,7 +1184,7 @@ export async function listMeritProposals(
   const r = await q.query<{
     id: string; period_start: Date | string; period_end: Date | string; user_id: string; user_name: string | null;
     position_id: string | null; position_title: string | null; unit_id: string | null; unit_name: string | null;
-    amount: string | null; signal: string; approval_status: string | null;
+    amount: string | null; signal: string;
   }>(
     `SELECT c.compensation_recommendation_id AS id,
             c.compensation_recommendation_period_start AS period_start,
@@ -1196,12 +1194,7 @@ export async function listMeritProposals(
             c.compensation_recommendation_position_id AS position_id, p.position_title,
             o.organization_unit_id AS unit_id, o.organization_unit_name AS unit_name,
             c.compensation_recommendation_amount_eur::text AS amount,
-            c.compensation_recommendation_signal AS signal,
-            (SELECT ar.approval_request_status FROM sys.sys_approval_requests ar
-              WHERE ar.approval_request_tenant_id = c.compensation_recommendation_tenant_id
-                AND ar.approval_request_resource_type = 'COMPENSATION_RECOMMENDATION'
-                AND ar.approval_request_resource_id = c.compensation_recommendation_id
-              ORDER BY ar.created_at DESC LIMIT 1) AS approval_status
+            c.compensation_recommendation_signal AS signal
        FROM sys.sys_compensation_recommendations c
        JOIN sys.sys_users u ON u.user_id = c.compensation_recommendation_user_id
                            AND u.user_tenant_id = c.compensation_recommendation_tenant_id
@@ -1225,6 +1218,5 @@ export async function listMeritProposals(
     unitName: x.unit_name,
     amountEur: x.amount === null ? null : Number(x.amount),
     signal: x.signal,
-    approvalStatus: x.approval_status,
   }));
 }

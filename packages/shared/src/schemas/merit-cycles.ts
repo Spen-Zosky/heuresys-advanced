@@ -31,6 +31,7 @@ export type MeritCycle = z.infer<typeof MeritCycleSchema>;
 export const MeritCycleProposalSchema = z.object({
   recommendationId: z.uuid(),
   periodStart: z.iso.date(),
+  periodEnd: z.iso.date(),
   userId: z.uuid(),
   /** «Cognome, Nome», ordine fatto dall'API (R1). */
   userName: z.string().nullable(),
@@ -41,10 +42,11 @@ export const MeritCycleProposalSchema = z.object({
   /** null quando l'importo è nascosto al profilo di chi guarda (`masked`), o non c'è. */
   amountEur: z.number().nullable(),
   masked: z.boolean(),
-  /** Segnale della proposta, testo libero del dato (PROPOSED, APPROVED, REJECTED): la pagina lo traduce. */
+  /**
+   * Segnale della proposta, dal CHECK della 000019: PROPOSED, ADJUSTED (da decidere), APPROVED, REJECTED,
+   * SUPPRESSED_BY_GATE (fermata da un cancello: conta fra le respinte). La pagina lo traduce.
+   */
   signal: z.string(),
-  /** Stato della richiesta di approvazione collegata, se c'è (APPROVED, REJECTED, APPLIED…). */
-  approvalStatus: z.string().nullable(),
 });
 export type MeritCycleProposal = z.infer<typeof MeritCycleProposalSchema>;
 

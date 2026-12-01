@@ -237,6 +237,7 @@ export interface AuthService {
     activeRole: RoleCode | null;
     profiles: RoleCode[];
     roleSelectionPending: boolean;
+    lastRoleCode: RoleCode | null;
     tenantId: string | null;
     homeTenantId: string | null;
     firstName: string | null;
@@ -363,15 +364,21 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
       ...(args.secondoFattoreAt ? { sua: Math.floor(args.secondoFattoreAt.getTime() / 1000) } : {}),
     });
     const profili = profiliDi(args.grants);
-    const ultimo = await repo.lastChosenRole(pool, args.userId);
+    const ultimo = await ultimoProfiloValido(args.userId, profili);
     return {
       status: "role_selection_required",
       accessJwt,
       csrfToken: generateOpaqueToken(),
       user: { userId: args.userId, email: args.userEmail },
       profiles: profili,
-      lastRoleCode: ultimo && profili.includes(ultimo) ? ultimo : null,
+      lastRoleCode: ultimo,
     };
+  }
+
+  /** ADR-0066 D2: il profilo usato l'ultima volta, se la persona lo ha ancora. */
+  async function ultimoProfiloValido(userId: string, profili: readonly RoleCode[]): Promise<RoleCode | null> {
+    const ultimo = await repo.lastChosenRole(pool, userId);
+    return ultimo && profili.includes(ultimo) ? ultimo : null;
   }
 
   return {
@@ -798,6 +805,7 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
         activeRole: session.activeRole,
         profiles: profiliDi(grants),
         roleSelectionPending: session.pending,
+        lastRoleCode: session.pending ? await ultimoProfiloValido(userId, profiliDi(grants)) : null,
         tenantId: session.tenantId,
         homeTenantId: me.userTenantId,
         firstName: me.firstName,

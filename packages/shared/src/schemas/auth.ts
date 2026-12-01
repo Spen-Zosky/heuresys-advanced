@@ -180,6 +180,8 @@ export const MeResponseSchema = z.object({
   profiles: z.array(RoleCodeSchema),
   /** ADR-0066 D2: la sessione è di sola scelta e aspetta il profilo. */
   roleSelectionPending: z.boolean(),
+  /** ADR-0066 D2: il profilo usato l'ultima volta, valorizzato solo mentre si sceglie. */
+  lastRoleCode: RoleCodeSchema.nullable(),
   tenantId: z.uuid().nullable(),
   /**
    * Il tenant a cui la persona appartiene, anche quando `tenantId` è vuoto perché il mandato è di

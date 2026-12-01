@@ -260,6 +260,7 @@ async function entra(db: Db, ctx: any, p: Persona): Promise<string> {
   if (r1.status() !== 200) return `rifiutato al primo passo (${r1.status()})`;
   const b1 = await r1.json();
   if (b1.status === "success" || b1.status === undefined) return "ok";
+  if (b1.status === "role_selection_required") return scegliProfilo(ctx, p, b1, "ok");
   if (b1.status !== "mfa_required") return `stato inatteso ${b1.status}`;
   const [f] = await db.q<{ s: string }>(
     `select f.auth_mfa_factor_secret s from sys.sys_auth_mfa_factors f
@@ -274,7 +275,24 @@ async function entra(db: Db, ctx: any, p: Persona): Promise<string> {
     data: { email: p.email, password, challengeToken: b1.challengeToken, mfaCode: codice },
   });
   const b2 = await r2.json().catch(() => ({}));
+  if (r2.status() === 200 && b2.status === "role_selection_required") return scegliProfilo(ctx, p, b2, "ok (secondo fattore)");
   return r2.status() === 200 && b2.status === "success" ? "ok (secondo fattore)" : `rifiutato al secondo passo (${r2.status()})`;
+}
+
+// ADR-0066 D2: chi ha più ruoli sceglie il profilo; il giro entra con il ruolo per cui ha scelto
+// la persona, mai con un altro.
+async function scegliProfilo(
+  ctx: any,
+  p: Persona,
+  b: { profiles?: string[]; csrfToken?: string },
+  esito: string,
+): Promise<string> {
+  if (!b.profiles?.includes(p.ruolo)) return `la persona ha più profili (${(b.profiles ?? []).join(", ")}) e nessuno è ${p.ruolo}`;
+  const r = await ctx.request.post(`${BASE}/api/v1/auth/active-role`, {
+    data: { roleCode: p.ruolo },
+    headers: { "x-csrf-token": b.csrfToken ?? "" },
+  });
+  return r.status() === 200 ? `${esito} (profilo ${p.ruolo})` : `scelta del profilo rifiutata (${r.status()})`;
 }
 
 // ---------------------------------------------------------------- classificazione

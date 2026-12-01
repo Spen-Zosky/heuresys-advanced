@@ -22,6 +22,7 @@
  */
 import { pool } from "../../src/db/client.js";
 import { isRealPerson } from "../../scripts/derive-access.mjs";
+import { ricordaProfilo } from "./profili-di-prova.js";
 
 export interface Actor {
   userId: string;
@@ -86,7 +87,7 @@ export async function userWithRole(
   opts: { tenantId?: string } = {},
 ): Promise<Actor> {
   const { tenantId } = opts;
-  return once(`role:${roleCode}:${tenantId ?? "*"}`, async () => {
+  const actor = await once(`role:${roleCode}:${tenantId ?? "*"}`, async () => {
     const { rows } = await pool.query<Row>(
       `SELECT u.user_id, u.user_email, u.user_tenant_id
          FROM sys.sys_user_auth_roles ur
@@ -105,6 +106,9 @@ export async function userWithRole(
       `Assegna ${roleCode} a un utente attivo, oppure aggiorna il test se il ruolo è stato ritirato.`,
     );
   });
+  // ADR-0066: la prova ha cercato la persona per questo ruolo, e con questo profilo entrerà.
+  ricordaProfilo(actor.email, roleCode);
+  return actor;
 }
 
 export const platformAdmin = (opts: { tenantId?: string } = {}): Promise<Actor> =>

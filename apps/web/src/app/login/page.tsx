@@ -9,11 +9,18 @@ import { useTranslation } from "react-i18next";
 import { startRegistration, startAuthentication } from "@simplewebauthn/browser";
 import { QRCodeSVG } from "qrcode.react";
 import { Button, Card, CardContent, CardHeader, CardTitle, HeuresysWordmark, Input } from "@heuresys/ui";
-import { useCurrentUserPermissions, useLogin, type LoginSuccessResponse } from "../../lib/api/auth";
+import {
+  PAGINA_SCELTA_PROFILO,
+  useCurrentUserPermissions,
+  useLogin,
+  type LoginRoleSelectionRequiredResponse,
+  type LoginSuccessResponse,
+} from "../../lib/api/auth";
 import { apiFetch } from "../../lib/api/fetch";
 import { csrfStore } from "../../lib/api/csrf-store";
 import { isApiError } from "../../lib/api/errors";
 import { landingForPermissions } from "../../lib/landing";
+import { readNextParam } from "../../lib/next-param";
 
 const LoginFormSchema = z.object({
   email: z.string().email(),
@@ -21,15 +28,6 @@ const LoginFormSchema = z.object({
 });
 type LoginFormValues = z.infer<typeof LoginFormSchema>;
 
-function readNextParam(): string | null {
-  if (typeof window === "undefined") return null;
-  const next = new URLSearchParams(window.location.search).get("next");
-  // Same-origin absolute path only: a single leading slash, never protocol-relative
-  // ("//evil.com") nor backslash-smuggled ("/\evil.com") — browsers resolve those to a
-  // foreign origin, so an unvalidated `next` is an open redirect. F-002.
-  if (!next || next[0] !== "/" || next[1] === "/" || next[1] === "\\") return null;
-  return next;
-}
 
 // Stable no-op subscribe for useSyncExternalStore reads of immutable browser
 // capabilities (same pattern as /me/security). Server snapshot = false.
@@ -123,6 +121,15 @@ export default function LoginPage() {
     router.replace(dest);
   }
 
+  /**
+   * ADR-0066 D2: chi ha più profili sceglie con quale lavorare prima di entrare. La pagina di
+   * scelta riceve il `next` originale, così dopo la scelta si arriva dove si voleva andare.
+   */
+  function vaiAllaScelta() {
+    const next = readNextParam();
+    router.replace(next ? `${PAGINA_SCELTA_PROFILO}?next=${encodeURIComponent(next)}` : PAGINA_SCELTA_PROFILO);
+  }
+
   function handleError(e: unknown) {
     if (isApiError(e)) {
       if (e.code === "MFA_TOTP_INVALID" || e.code === "MFA_CODE_REQUIRED" || e.code === "MFA_INVALID") {
@@ -172,6 +179,10 @@ export default function LoginPage() {
         });
         return;
       }
+      if (res.status === "role_selection_required") {
+        vaiAllaScelta();
+        return;
+      }
       redirectFor(res.permissions);
     } catch (e) {
       handleError(e);
@@ -191,6 +202,10 @@ export default function LoginPage() {
       });
       if (res.status === "success") {
         redirectFor(res.permissions);
+        return;
+      }
+      if (res.status === "role_selection_required") {
+        vaiAllaScelta();
         return;
       }
       if (res.status === "mfa_required") {
@@ -242,13 +257,17 @@ export default function LoginPage() {
         { method: "POST", body: { challengeToken: mfa.challengeToken } },
       );
       const assertion = await startAuthentication({ optionsJSON: opt.options });
-      const res = await apiFetch<LoginSuccessResponse>(
+      const res = await apiFetch<LoginSuccessResponse | LoginRoleSelectionRequiredResponse>(
         "/v1/auth/mfa/webauthn/authentication/verify",
         { method: "POST", body: { challengeToken: mfa.challengeToken, response: assertion } },
       );
       // Review fix S981: the verify rotated the CSRF cookie — seed the store like
       // useLogin does, or the first SPA mutation after a passkey login 403s.
       csrfStore.set(res.csrfToken);
+      if (res.status === "role_selection_required") {
+        vaiAllaScelta();
+        return;
+      }
       redirectFor(res.permissions);
     } catch {
       // A failed/aborted ceremony consumed the challenge token — re-mint it by
@@ -260,6 +279,9 @@ export default function LoginPage() {
         } else if (fresh.status === "success") {
           // Factor removed in the window — the re-login succeeded outright.
           redirectFor(fresh.permissions);
+          return;
+        } else if (fresh.status === "role_selection_required") {
+          vaiAllaScelta();
           return;
         } else {
           // Back to the enrollment gate (factor gone + policy still on).
@@ -404,6 +426,10 @@ export default function LoginPage() {
     }
     if (res.status === "success") {
       redirectFor(res.permissions);
+      return;
+    }
+    if (res.status === "role_selection_required") {
+      vaiAllaScelta();
       return;
     }
     // Factor vanished in the window (concurrent session / admin op) — restart

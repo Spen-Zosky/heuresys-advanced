@@ -250,7 +250,7 @@ jobs:
             echo "porta 3001 gia' occupata da un processo estraneo:"; ss -ltnp | grep ":3001" || true; exit 1
           fi
           setsid bash -c 'pnpm dev > /tmp/api-integrale.log 2>&1' &
-          for i in $(seq 1 90); do
+          for i in $(seq 1 240); do
             curl -sf http://localhost:3001/readyz > /dev/null && { echo "API su"; break; }
             sleep 1
           done

@@ -11,6 +11,7 @@
  *
  * Reference skeleton — SDK symbol names pinned to @anthropic-ai/claude-agent-sdk.
  */
+import { rileggiPezzi } from "./rilettura.js";
 import { createSdkMcpServer, tool } from "@anthropic-ai/claude-agent-sdk";
 import { z } from "zod";
 import type { HeuresysClient } from "./heuresys-client.js";
@@ -315,15 +316,19 @@ export function buildHeuresysMcp(
       rdQ("hrx_matching_my_job_roles", "I ruoli più vicini al profilo della persona", "/matching/me/job-roles"),
       rdQ("hrx_matching_my_occupations", "Le professioni (ESCO) più vicine al profilo della persona", "/matching/me/occupations"),
       rdQ("hrx_tenant_consolidations_list", "Le consolidazioni del tenant e il loro stato", "/tenant-consolidations"),
-      // ADR-0065 R2: la biblioteca dell'assistente. Cerca per parole e per significato nei documenti
-      // che la persona può leggere (l'API filtra per scaffale, pubblico e ruolo); ogni pezzo porta
-      // `path`, la pagina della biblioteca da citare come fonte `documento`.
+      // ADR-0065 R2 e R4: la biblioteca dell'assistente. Cerca per parole e per significato nei
+      // documenti della piattaforma e nell'organizzazione del tenant che la persona può leggere
+      // (l'API filtra per scaffale, pubblico, tenant, permesso e perimetro). I pezzi del tenant si
+      // rileggono dal vivo con la sessione della persona (D3b, rilettura.ts): il modello riceve la
+      // risposta viva, e un pezzo che la persona non può più leggere esce.
       tool(
         "hrx_conoscenza_cerca",
-        "Cerca nella biblioteca della piattaforma (guide, wiki, decisioni di architettura, concetti) i pezzi di testo che rispondono alla domanda, per parole e per significato. Usalo per le domande su come si fa, che cosa significa, quale regola vale. Ritorna al più 8 pezzi con titolo, sezione, testo e `path` da citare come fonte `documento`.",
+        "Cerca nella biblioteca (guide, wiki, decisioni di architettura della piattaforma; processi, posizioni, unità, ruoli e KPI del tenant) i pezzi di testo che rispondono alla domanda, per parole e per significato. Usalo per le domande su come si fa, che cosa significa, quale regola vale, e per trovare un processo, una posizione o un KPI quando non sai come si chiama. Ritorna al più 8 pezzi con titolo, testo e `path` da citare come fonte `documento`; i pezzi del tenant hanno il testo riletto ora dalla pagina (`riletto: true`).",
         { q: z.string().min(2).max(500), limit: z.number().int().min(1).max(8).optional() },
-        async (a: { q: string; limit?: number }) =>
-          ok(await client.call("GET", conQuery("/assistant-knowledge/search", { q: a.q, ...(a.limit ? { limit: a.limit } : {}) }))),
+        async (a: { q: string; limit?: number }) => {
+          const trovati = await client.call("GET", conQuery("/assistant-knowledge/search", { q: a.q, ...(a.limit ? { limit: a.limit } : {}) }));
+          return ok(await rileggiPezzi(trovati, (percorso) => client.call("GET", percorso, undefined, { rilettura: true })));
+        },
       ),
       // --- writes (gated by canUseTool) ---
       // user OR service principal:

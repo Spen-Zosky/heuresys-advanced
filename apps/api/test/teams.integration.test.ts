@@ -53,7 +53,7 @@ describe("/v1/teams/* + /v1/me/team integration (WS-4 R1b)", () => {
   beforeAll(async () => {
     suite = await buildTestApp();
     adminS = await login(suite, "platform-test-admin@collaudo.invalid");
-    tenantS = await login(suite, "governo@collaudo.invalid");
+    tenantS = await login(suite, "responsabile-hr@collaudo.invalid");
     leaderS = await login(suite, "marco.rinaldi@rtl-bank.org");
     memberS = await login(suite, "antonio.parisi@rtl-bank.org");
 
@@ -233,7 +233,7 @@ describe("/v1/teams/* + /v1/me/team integration (WS-4 R1b)", () => {
       const esistente = await pool.query<{ team_id: string; team_name: string }>(
         `SELECT t.team_id, t.team_name FROM sys.sys_teams t
            JOIN sys.sys_users u ON u.user_tenant_id = t.team_tenant_id
-          WHERE u.user_email = 'governo@collaudo.invalid' ORDER BY t.team_id LIMIT 1`,
+          WHERE u.user_email = 'responsabile-hr@collaudo.invalid' ORDER BY t.team_id LIMIT 1`,
       );
       expect(esistente.rows.length, "nessun team del tenant su cui provare").toBe(1);
       teamId = esistente.rows[0]!.team_id;

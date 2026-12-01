@@ -17,9 +17,7 @@ import { NotFoundError } from "../../errors/index.js";
 import { makeEmbedder, type Embedder } from "../semantic-matching/voyage-client.js";
 import { withQueryCache } from "../semantic-matching/query-embedding-cache.js";
 import * as repo from "./repository.js";
-
-/** I ruoli che vedono la conoscenza tecnica della piattaforma (ADR-0065 D8). */
-export const RUOLI_TECNICI = ["PLATFORM_ADMIN", "HRMS_MANAGER"] as const;
+import { haMandatoConoscenzaTecnica } from "../../lib/scope/mandati.js";
 
 export const LIMITE_PREDEFINITO = 6;
 
@@ -33,7 +31,8 @@ export interface AssistantKnowledgeDeps {
 const defaultDeps: AssistantKnowledgeDeps = { makeEmbedder: () => withQueryCache(makeEmbedder()) };
 
 export function lettoreDi(a: ActorContext): repo.Lettore {
-  const tecnico = a.roles.some((r) => (RUOLI_TECNICI as readonly string[]).includes(r));
+  // ADR-0065 D8: il pubblico TECNICO lo apre il mandato, definito in lib/scope/mandati.ts.
+  const tecnico = haMandatoConoscenzaTecnica(a);
   return { pubblici: tecnico ? ["TUTTI", "TECNICO"] : ["TUTTI"], scaffali: ["PIATTAFORMA"] };
 }
 

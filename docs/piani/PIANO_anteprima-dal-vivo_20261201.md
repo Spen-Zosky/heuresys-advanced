@@ -1,0 +1,28 @@
+# Piano: l'anteprima dal vivo (ADR-0068), 2026-12-01
+
+Stato: IN CORSO. Richiesta di Enzo del 2026-12-01 (thread «Flusso anteprima dal vivo prima di CI»): scrivere e attuare il flusso «si prova prima in anteprima, PR e CI alla fine», con il registro delle voci.
+
+Non si chiude in questa sessione: l'accettazione formale di ADR-0068 (è di Enzo) e i quattro punti del §4 dell'ADR.
+
+| id | cosa | chi | fatta quando | stato |
+|---|---|---|---|---|
+| AN-1 | ADR-0068 e questo piano | Claude | file nel ramo `claude/project-thread-sq6xus` | FATTO |
+| AN-2 | `scripts/anteprima.sh`, `scripts/anteprima/registro.py`, `deploy/anteprima/*.service` | Claude | `bash -n`, prova del registro su una cartella di prova | FATTO |
+| AN-3 | installazione sulla VM: `.env` e chiavi proprie, tre unità, pagina del registro | Claude | `systemctl is-active heuresys-anteprima-registro` attivo, pagina su :3024 | ACTIVE |
+| AN-4 | database `heuresys_advanced_anteprima` dal backup verificato | Claude | `anteprima.sh stato` mostra il database con il commento COPIA anteprima | ACTIVE |
+| AN-5 | prima pubblicazione (questo ramo) e prova dal vivo | Claude | `/readyz` e `/login` rispondono su 8023/3023; login con una persona di RTL; tempi misurati | ACTIVE |
+| AN-6 | seconda pubblicazione con web invariato, per misurare la via veloce | Claude | tempo misurato nel registro | ACTIVE |
+| AN-7 | prova del ritorno indietro: `torna` | Claude | la copia di prima torna in servizio e risponde | ACTIVE |
+| AN-8 | PR del ramo in bozza, regole in `CLAUDE.md` | Claude | PR aperta, link nel thread | ACTIVE |
+
+## Simulazione delle voci che cambiano la VM
+
+**AN-3.** Deve già essere vero: la VM raggiungibile, `sudo -n` per `systemctl` e `install` in `/etc/systemd/system` (lo usa già `vm-deploy.sh`), porte 8023, 3023, 3024 libere (`ss -ltnp` del 2026-12-01, nessuna delle tre). Lo strumento: `bash <(git -C ~/heuresys-advanced show FETCH_HEAD:scripts/anteprima.sh) installa --da FETCH_HEAD` dopo `git -C ~/heuresys-advanced fetch origin claude/project-thread-sq6xus`; da quando è su `main`, `bash scripts/anteprima.sh installa --da origin/main`. Tocca solo `~/heuresys-servizio/anteprima/`, `~/rilasci/advanced-anteprima/` e i tre file `heuresys-anteprima-*.service`. Si disfa con `systemctl disable --now` delle tre unità e la rimozione dei tre file. Nessun intervento di Enzo. Prima del primo avvio si avvisa il thread governatore dei rilasci, perché non coincida con un deploy armato.
+
+**AN-4.** Deve già essere vero: `backup-verificato.sh heuresys_advanced` verde. Scrive solo su `heuresys_advanced_anteprima`; la guardia cancella soltanto un database con quel nome e con il commento `COPIA anteprima`. Circa 1,2 GB di disco. Si disfa togliendo quel database (copia creata dalla sessione).
+
+**AN-5.** La build pesa sulla CPU della VM: si lancia a priorità bassa e mai mentre un deploy della produzione è in volo (lo dice il governatore dei rilasci).
+
+## Registro fuori ciclo
+
+(vuoto)

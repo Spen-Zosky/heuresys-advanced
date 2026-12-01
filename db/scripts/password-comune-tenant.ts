@@ -75,7 +75,8 @@ async function main(): Promise<void> {
     }
 
     const password = process.env.RTL_PASSWORD_COMUNE;
-    if (!password || password.length < 8) throw new Error("RTL_PASSWORD_COMUNE mancante o troppo corta");
+    // Minimo 7: la lunghezza del valore scelto da Enzo per il tenant demo (2026-12-01).
+    if (!password || password.length < 7) throw new Error("RTL_PASSWORD_COMUNE mancante o troppo corta");
 
     const { rows: utenti } = await db.query<{
       user_id: string; user_email: string; identity_id: string; cred_id: string | null; cred_hash: string | null;

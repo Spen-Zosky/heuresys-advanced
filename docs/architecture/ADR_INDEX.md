@@ -4,7 +4,7 @@
 > Le descrizioni gia' curate sono preservate a ogni rigenerazione; per gli ADR che non
 > ne avevano una, la colonna riporta il titolo ed e' marcata *(dal titolo)*.
 
-**62 ADR** in `docs/architecture/adr/`.
+**63 ADR** in `docs/architecture/adr/`.
 
 | # | Titolo | Status | Descrizione | Data |
 |---|---|---|---|---|
@@ -70,6 +70,7 @@
 | [0063](adr/0063_heuresys_ai_driven_l_organizzazione_ghost.md) | Heuresys è AI-driven: un'organizzazione ghost di agenti lavora con le persone del tenant | ACCETTATO il 2026-11-26 da Enzo Spenuso | Heuresys è AI-driven: un'organizzazione ghost di agenti lavora con le persone del tenant *(dal titolo)* | 2026-11-26 |
 | [0065](adr/0065_la_biblioteca_dell_assistente_rag.md) | La biblioteca dell'assistente: ricerca per significato con i permessi di chi chiede | ACCETTATO il 2026-11-30 da Enzo Spenuso, alle 18:24 UTC | La biblioteca dell'assistente: ricerca per significato con i permessi di chi chiede *(dal titolo)* | 2026-11-30 |
 | [0066](adr/0066_un_profilo_alla_volta.md) | Un profilo alla volta: chi ha più ruoli sceglie con quale lavorare | ACCETTATO il 2026-12-01 da Enzo Spenuso, alle 02:34 UTC | Un profilo alla volta: chi ha più ruoli sceglie con quale lavorare *(dal titolo)* | 2026-12-01 |
+| [0067](adr/0067_amministratore_tenant_fuori_dai_mandati_hr.md) | Amministratore tenant fuori dai mandati HR | ACCETTATO il 2026-12-01 da Enzo Spenuso. Alle 13:21 UTC | Amministratore tenant fuori dai mandati HR *(dal titolo)* | 2026-12-01 |
 
 Numeri mai usati (nessun file, nessuna decisione): 0019, 0022, 0058, 0064.
 

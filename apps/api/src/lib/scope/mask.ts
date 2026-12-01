@@ -188,7 +188,7 @@ export function maskFields<T extends Record<string, unknown>>(
  */
 const VEDONO_I_CANDIDATI_IMPORTATI_IN_CHIARO: ReadonlySet<ActorContext["roles"][number]> = new Set([
   "PLATFORM_ADMIN",
-  // ADR-0064 B3: TENANT_ADMIN vede lo stato delle importazioni, non le persone che portano.
+  // ADR-0067 D3: TENANT_ADMIN vede lo stato delle importazioni, non le persone che portano.
   "HRMS_MANAGER",
   "IMPLEMENTATION_CONSULTANT",
 ]);

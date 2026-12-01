@@ -1042,11 +1042,14 @@ BEGIN
     -- pieno non si applica alla prima busta parziale
     AND date_trunc('month', e.user_employment_hire_date) <> date_trunc('month', p.user_pay_slip_period_start)
     AND c.user_contract_ccnl_level IS NOT NULL
-    AND staging.storia36_livello_at(u.user_id, p.user_pay_slip_period_start, c.user_contract_ccnl_level) <> 'Dirigente'
+    -- il livello «alla data» di una busta e' quello in vigore a fine periodo: la busta si emette a mese chiuso,
+    -- col contratto di quel momento. Col periodo d'inizio, il mese a cavallo dell'allineamento (2026-11, allineamento
+    -- dell'11/11) confrontava la retribuzione nuova col livello di prima: 31 falsi rossi il 01/12/2026.
+    AND staging.storia36_livello_at(u.user_id, p.user_pay_slip_period_end, c.user_contract_ccnl_level) <> 'Dirigente'
     -- dicembre = 13a mensilita' (gross doppio): si confronta la mensilita' base
     AND (p.user_pay_slip_gross_pay
          / CASE WHEN extract(month FROM p.user_pay_slip_period_start) = 12 THEN 2 ELSE 1 END) * 13
-        < staging.storia36_floor_at(staging.storia36_livello_at(u.user_id, p.user_pay_slip_period_start, c.user_contract_ccnl_level), p.user_pay_slip_period_start) - 1;
+        < staging.storia36_floor_at(staging.storia36_livello_at(u.user_id, p.user_pay_slip_period_end, c.user_contract_ccnl_level), p.user_pay_slip_period_start) - 1;
   IF v_cnt > 0 THEN
     RAISE EXCEPTION 'C3c: % buste sotto il floor CCNL alla data (es. %)', v_cnt, v_sample;
   END IF;
@@ -1180,8 +1183,9 @@ BEGIN
         -- il VAP deve stare SOPRA la mensilita' base del mese (non basta
         -- gross >= amount: sarebbe vacuo quando base > amount)
         AND p.user_pay_slip_gross_pay >=
-            round(staging.storia36_ral_at(staging.storia36_ral_corrente_at(p.user_pay_slip_user_id, p.user_pay_slip_period_start, c2.user_contract_gross_annual_salary),
-                                          staging.storia36_livello_at(p.user_pay_slip_user_id, p.user_pay_slip_period_start, c2.user_contract_ccnl_level),
+            -- livello e RAL alla fine del periodo della busta, come in C3c
+            round(staging.storia36_ral_at(staging.storia36_ral_corrente_at(p.user_pay_slip_user_id, p.user_pay_slip_period_end, c2.user_contract_gross_annual_salary),
+                                          staging.storia36_livello_at(p.user_pay_slip_user_id, p.user_pay_slip_period_end, c2.user_contract_ccnl_level),
                                           p.user_pay_slip_period_start) / 13.0, 2)
             + v.variable_pay_calculation_amount_eur - 1);
   IF v_cnt > 0 THEN

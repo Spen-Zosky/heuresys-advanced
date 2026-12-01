@@ -14,7 +14,13 @@ case "$azione" in
   *) echo "azione sconosciuta: $azione" >&2; exit 2 ;;
 esac
 if [ "${valore:-}" != "" ]; then
-  n=$(psqlc -c "UPDATE sys.sys_tenancies SET tenant_second_factor_required = $valore, updated_at = now() WHERE tenant_code = :'c' RETURNING 1" -v c="$codice" | wc -l)
+  # psql non sostituisce le variabili dentro -c: la query passa dallo standard input.
+  n=$(psqlc -q -v c="$codice" <<SQL | wc -l
+UPDATE sys.sys_tenancies SET tenant_second_factor_required = $valore, updated_at = now() WHERE tenant_code = :'c' RETURNING 1;
+SQL
+)
   [ "$n" = "1" ] || { echo "tenant $codice non trovato: nessuna modifica" >&2; exit 1; }
 fi
-psqlc -c "SELECT tenant_code, tenant_second_factor_required FROM sys.sys_tenancies WHERE tenant_code = :'c'" -v c="$codice"
+psqlc -v c="$codice" <<'SQL'
+SELECT tenant_code, tenant_second_factor_required FROM sys.sys_tenancies WHERE tenant_code = :'c';
+SQL

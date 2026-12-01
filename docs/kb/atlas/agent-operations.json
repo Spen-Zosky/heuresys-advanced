@@ -764,6 +764,12 @@
      "method": "GET",
      "path": "/oggi",
      "permission": "ghost_unit:read"
+    },
+    "get_ruoli": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/ruoli",
+     "permission": "ghost_unit:read"
     }
    },
    "solaLettura": true
@@ -4250,6 +4256,12 @@
      "classe": "A",
      "method": "GET",
      "path": "/draft",
+     "permission": null
+    },
+    "get_interfaces": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/interfaces",
      "permission": null
     },
     "get_versions": {

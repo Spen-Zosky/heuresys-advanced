@@ -89,3 +89,24 @@ export const UiStructureRestoreResponseSchema = z.object({
   archivedVersionId: z.uuid().nullable(),
 });
 export type UiStructureRestoreResponse = z.infer<typeof UiStructureRestoreResponseSchema>;
+
+/**
+ * Tutte le pagine attive del registro, per chi gestisce la struttura: la bozza di partenza (la struttura
+ * del codice) e la scelta delle voci da aggiungere si costruiscono da qui, non dalle sole voci che il
+ * ruolo di chi gestisce vede.
+ */
+export const UiStructureInterfaceSchema = z.object({
+  code: z.string(),
+  route: z.string(),
+  label: z.string(),
+  icon: z.string().nullable(),
+  sidebarGroup: z.string(),
+  order: z.number().int(),
+});
+export type UiStructureInterface = z.infer<typeof UiStructureInterfaceSchema>;
+
+export const UiStructureInterfacesResponseSchema = z.object({
+  items: z.array(UiStructureInterfaceSchema),
+  total: z.number().int().nonnegative(),
+});
+export type UiStructureInterfacesResponse = z.infer<typeof UiStructureInterfacesResponseSchema>;

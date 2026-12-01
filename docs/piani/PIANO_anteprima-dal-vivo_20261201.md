@@ -10,11 +10,12 @@ Non si chiude in questa sessione: l'accettazione formale di ADR-0068 (è di Enzo
 |---|---|---|---|---|
 | AN-1 | ADR-0068 e questo piano | Claude | file nel ramo `claude/project-thread-sq6xus` | FATTO |
 | AN-2 | `scripts/anteprima.sh`, `scripts/anteprima/registro.py`, `deploy/anteprima/*.service` | Claude | `bash -n`, prova del registro su una cartella di prova | FATTO |
-| AN-3 | installazione sulla VM: `.env` e chiavi proprie, tre unità, pagina del registro | Claude | `systemctl is-active heuresys-anteprima-registro` attivo, pagina su :3024 | ACTIVE |
-| AN-4 | database `heuresys_advanced_anteprima` dal backup verificato | Claude | `anteprima.sh stato` mostra il database con il commento COPIA anteprima | ACTIVE |
-| AN-5 | prima pubblicazione (questo ramo) e prova dal vivo | Claude | `/readyz` e `/login` rispondono su 8023/3023; login con una persona di RTL; tempi misurati | ACTIVE |
-| AN-6 | seconda pubblicazione con web invariato, per misurare la via veloce | Claude | tempo misurato nel registro | ACTIVE |
-| AN-7 | prova del ritorno indietro: `torna` | Claude | la copia di prima torna in servizio e risponde | ACTIVE |
+| AN-3 | installazione sulla VM: `.env` e chiavi proprie, tre unità, pagina del registro | Claude | `systemctl is-active heuresys-anteprima-registro` attivo, pagina su :3024 | FATTO 2026-12-01 (strumento 4d75cb3, pagina 200) |
+| AN-4 | database `heuresys_advanced_anteprima` dal backup verificato | Claude | `anteprima.sh stato` mostra il database con il commento COPIA anteprima | FATTO 2026-12-01 (173 s, 712 MB, dump 20261201T144304Z) |
+| AN-5 | prima pubblicazione (questo ramo) e prova dal vivo | Claude | `/readyz` e `/login` rispondono su 8023/3023; login con una persona di RTL; tempi misurati | IN CORSO: readyz 200, /login 200, 364 s; login di una persona RTL dal browser di Enzo |
+| AN-6 | seconda pubblicazione con web invariato, per misurare la via veloce | Claude | tempo misurato nel registro | FATTO 2026-12-01 (39 s) |
+| AN-7 | prova del ritorno indietro: `torna` | Claude | la copia di prima torna in servizio e risponde | FATTO 2026-12-01 (5 s) |
+| AN-9 | la copia non collega copie di `.env`, blocchi del deploy, giornali e artefatti di sessione | Claude | riga «collegamenti alla produzione tolti» nella pubblicazione, elenco dei rimasti | ACTIVE |
 | AN-8 | PR del ramo in bozza, regole in `CLAUDE.md` | Claude | PR aperta, link nel thread | ACTIVE |
 
 ## Simulazione delle voci che cambiano la VM
@@ -27,4 +28,5 @@ Non si chiude in questa sessione: l'accettazione formale di ADR-0068 (è di Enzo
 
 ## Registro fuori ciclo
 
-(vuoto)
+- Sulla VM restano database di prova di altre sessioni (`heuresys_rehearsal_*`, `prova_trasf_20261129`, circa 3,5 GB) e 43 GB in `~/_da_eliminare`: segnalati al thread dei rilasci.
+- Prima pubblicazione: 220 collegamenti della copia verso la cartella del repo, fra cui copie di `.env`; tolti dal commit che segue (AN-9).

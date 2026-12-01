@@ -276,13 +276,25 @@ ricollega() {  # i percorsi fuori da git che in anteprima devono essere dell'ant
     rel="${l#"$albero"/}"; [ "$rel" = .data ] && continue
     mkdir -p "$BASE/dati-annidate/$rel" && ln -sfn "$BASE/dati-annidate/$rel" "$l"
   done < <(find "$albero" -name node_modules -prune -o -type l -name .data -print)
+  # i file fuori da git che non servono a far girare l'applicazione e che appartengono alla produzione o
+  # alle sessioni non si collegano affatto: copie di .env, blocchi e stati del deploy, giornali di sessione,
+  # artefatti di prova, credenziali dei test (misurato sulla prima pubblicazione del 2026-12-01: 220 link)
+  local tolti=0
+  while IFS= read -r l; do
+    unlink "$l" && tolti=$((tolti + 1))
+  done < <(find "$albero" -name node_modules -prune -o -type l -lname "$SORGENTE/*" \( \
+      -name '.env*' -o -name '.deploy-watch*' -o -name '.commit_msg*' -o -name '.scratch_*' -o -name '.e2e-*' \
+      -o -name '.handoff' -o -name '.zp' -o -name '.programmi' -o -name '.auth' -o -name 'tmp' \
+      -o -name 'qa_artifacts' -o -name 'audit' -o -name '.turno' -o -name '.session-align.marker' \) -print)
+  ln -sfn "$BASE/.env" "$albero/.env"
+  say "collegamenti alla produzione tolti dalla copia: $tolti"
   # nessun collegamento che scrive puo' restare verso la produzione: si elencano quelli rimasti
   say "collegamenti alla sorgente rimasti (sola lettura attesa): $(find "$albero" -name node_modules -prune -o -type l -lname "$SORGENTE/*" -print | wc -l)"
 }
 
 prova_viva() {
   local h="$1" code
-  curl -fsS --retry 45 --retry-delay 1 --retry-connrefused --retry-all-errors -m 8 "http://localhost:$API_PORT/readyz" >/dev/null || return 1
+  curl -fs --retry 45 --retry-delay 1 --retry-connrefused --retry-all-errors -m 8 "http://localhost:$API_PORT/readyz" >/dev/null || return 1
   code="$(curl -s -o /dev/null -m 30 -w '%{http_code}' "http://$h:$WEB_PORT/login" || echo ERR)"
   [ "$code" = 200 ] || { err "il web risponde $code su /login"; return 1; }
 }
@@ -394,7 +406,9 @@ torna() {
   bash "$SORGENTE/scripts/rilascio-copia.sh" punta "$LINK" "$prev" || ferma "collegamento non spostato"
   sudo -n systemctl restart heuresys-anteprima-api heuresys-anteprima-web
   prova_viva "$(host_pub)" || err "la copia di prima non risponde: controlla con stato"
-  sed -i "s/^sha=.*/sha=$(cat "$prev/.rilascio/commit")/" "$BASE/in-servizio" 2>/dev/null
+  printf 'rif=%s\nsha=%s\nchi=%s\nvoci=%s\nil=%s\n' "$(sed -n 's/^rif=//p' "$prev/.rilascio/anteprima" 2>/dev/null)" \
+    "$(cat "$prev/.rilascio/commit")" "$(sed -n 's/^chi=//p' "$prev/.rilascio/anteprima" 2>/dev/null)" \
+    "$(sed -n 's/^voci=//p' "$prev/.rilascio/anteprima" 2>/dev/null)" "$(date -u +%FT%TZ) (torna)" > "$BASE/in-servizio"
   registro anteprima --rif "$(sed -n 's/^rif=//p' "$prev/.rilascio/anteprima" 2>/dev/null)" --sha "$(cat "$prev/.rilascio/commit")" \
     --chi "torna" --esito "copia di prima rimessa in servizio$([ $con_db = 1 ] && echo ', database dall istantanea')" --indirizzo "$(indirizzo)" >/dev/null
   say "in anteprima di nuovo $(cut -c1-8 "$prev/.rilascio/commit")"

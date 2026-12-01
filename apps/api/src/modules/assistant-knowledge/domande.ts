@@ -24,6 +24,8 @@ export const chiave = (s: string): string => senzaAccenti(s).toLowerCase().repla
  */
 export function rendiGenerica(domanda: string, nomi: ReadonlySet<string>): string | null {
   const parole = domanda
+    // caratteri di controllo e invisibili via: in JSON diventerebbero \u0001, con cifre
+    .replace(/[\p{C}]/gu, " ")
     .replace(/[“”«»"`]/gu, " ")
     .split(/\s+/u)
     .map((p) => p.replace(/^[^\p{L}]+|[^\p{L}'’]+$/gu, ""))
@@ -35,14 +37,16 @@ export function rendiGenerica(domanda: string, nomi: ReadonlySet<string>): strin
     if (/\p{Lu}.*\p{Lu}/u.test(p)) return; // sigle e nomi in maiuscolo, anche in testa
     const k = chiave(p);
     if (nomi.has(k)) return;
-    // un nome con l'apostrofo (D'Angelo, dell'Orto): si guarda anche la parte dopo l'apostrofo
-    const dopo = k.split(/['’]/u).pop() ?? "";
-    if (dopo && nomi.has(dopo)) return;
+    // un nome dentro una parola composta (D'Angelo, dell'Orto, mario.rossi, mario-rossi):
+    // si guarda ogni pezzo fra apostrofi, punti, trattini e virgole
+    if (k.split(/['’.,\-]+/u).some((x) => x && nomi.has(x))) return;
     tenute.push(p.toLowerCase());
   });
   if (tenute.length < 2) return null;
   const testo = tenute.join(" ");
-  return testo.length > MAX_DOMANDA ? testo.slice(0, MAX_DOMANDA).replace(/\s+\S*$/u, "") : testo;
+  const tagliata = testo.length > MAX_DOMANDA ? testo.slice(0, MAX_DOMANDA).replace(/\s+\S*$/u, "") : testo;
+  // dopo il taglio deve restare una domanda di almeno due parole, come vuole il CHECK di 000551
+  return tagliata.split(" ").length >= 2 ? tagliata : null;
 }
 
 /** Le parole di nomi e cognomi, in forma `chiave`, comprese le parti dei nomi composti. */

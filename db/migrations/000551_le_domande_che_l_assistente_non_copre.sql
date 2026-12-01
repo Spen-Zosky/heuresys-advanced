@@ -50,10 +50,11 @@ CREATE TABLE IF NOT EXISTS sys.sys_assistant_question_routes (
   -- il lunedì della settimana del giro
   question_route_week              date NOT NULL,
   question_route_route             varchar(16) NOT NULL,
-  question_route_roles             varchar(40)[] NOT NULL DEFAULT '{}',
+  question_route_roles             varchar(64)[] NOT NULL DEFAULT '{}',
   question_route_page              varchar(200),
-  question_route_generic_question  varchar(300),
-  question_route_created_at        timestamptz NOT NULL DEFAULT now()
+  question_route_generic_question  varchar(300)
+  -- Nessun istante più fine della settimana (revisione indipendente del 2026-12-01): un'ora
+  -- esatta, con tenant, ruoli e pagina, si incrocerebbe con le conversazioni e direbbe chi ha chiesto.
 );
 
 ALTER TABLE sys.sys_assistant_question_routes DROP CONSTRAINT IF EXISTS sys_assistant_question_routes_route_ck;
@@ -125,6 +126,8 @@ CREATE UNIQUE INDEX IF NOT EXISTS sys_assistant_knowledge_proposals_dedupe_uq
 
 COMMENT ON TABLE sys.sys_assistant_knowledge_proposals IS
   'ADR-0065 D11 (mig 000551): proposte settimanali per la mappa dei concetti e la biblioteca, decise dal mandato di piattaforma.';
+COMMENT ON COLUMN sys.sys_assistant_knowledge_proposals.knowledge_proposal_concept_id IS
+  'Identificativo di un concetto della mappa dell''assistente (docs/kb/atlas/agent-operations.json), non una riga del database: senza FK di proposito.';
 
 COMMIT;
 
@@ -137,7 +140,8 @@ BEGIN
   IF n_tab <> 2 THEN RAISE EXCEPTION '000551: tabelle presenti % su 2', n_tab; END IF;
 
   SELECT count(*) INTO n_ck FROM pg_constraint
-   WHERE conname IN ('sys_assistant_question_routes_route_ck', 'sys_assistant_question_routes_week_ck',
+   WHERE conrelid IN ('sys.sys_assistant_question_routes'::regclass, 'sys.sys_assistant_knowledge_proposals'::regclass)
+     AND conname IN ('sys_assistant_question_routes_route_ck', 'sys_assistant_question_routes_week_ck',
                      'sys_assistant_question_routes_page_ck', 'sys_assistant_question_routes_question_ck',
                      'sys_assistant_knowledge_proposals_kind_ck', 'sys_assistant_knowledge_proposals_status_ck',
                      'sys_assistant_knowledge_proposals_text_ck', 'sys_assistant_knowledge_proposals_counts_ck');
@@ -149,6 +153,12 @@ BEGIN
                 AND table_name IN ('sys_assistant_question_routes', 'sys_assistant_knowledge_proposals')
                 AND (column_name LIKE '%user%' OR column_name LIKE '%conversation%' OR column_name LIKE '%subject%')) THEN
     RAISE EXCEPTION '000551: una colonna lega il registro a una persona';
+  END IF;
+  -- e nessun istante più fine della settimana nel registro delle strade
+  IF EXISTS (SELECT 1 FROM information_schema.columns
+              WHERE table_schema = 'sys' AND table_name = 'sys_assistant_question_routes'
+                AND data_type LIKE 'timestamp%') THEN
+    RAISE EXCEPTION '000551: il registro delle strade tiene un istante più fine della settimana';
   END IF;
 
   SELECT count(*) INTO n_class FROM sys.sys_classificazione_direzione_dato

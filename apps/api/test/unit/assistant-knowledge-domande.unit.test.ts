@@ -12,6 +12,13 @@ describe("domande rese generiche (R3b del piano RAG)", () => {
   it("toglie i nomi anche in minuscolo e dopo l'apostrofo", () => {
     expect(rendiGenerica("ferie di rinaldi e dell'angelo luca", nomi)).toBe("ferie di e");
   });
+  it("toglie i nomi dentro le parole composte e i caratteri di controllo", () => {
+    expect(rendiGenerica("ferie di marco.rinaldi e marco-rinaldi oggi", nomi)).toBe("ferie di e oggi");
+    expect(rendiGenerica("ferie\u0001 residue", nomi)).toBe("ferie residue");
+  });
+  it("un taglio che lascia una parola sola non salva niente", () => {
+    expect(rendiGenerica(`a ${"x".repeat(400)}`, nomi)).toBeNull();
+  });
   it("una domanda che resta di una parola non si salva", () => {
     expect(rendiGenerica("Rinaldi?", nomi)).toBeNull();
     expect(rendiGenerica("ferie Rinaldi", nomi)).toBeNull();

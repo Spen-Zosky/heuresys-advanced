@@ -317,7 +317,7 @@ export async function scriviStrada(db: Db, s: StradaDaScrivere): Promise<void> {
     `INSERT INTO sys.sys_assistant_question_routes
        (question_route_tenant_id, question_route_week, question_route_route, question_route_roles,
         question_route_page, question_route_generic_question)
-     VALUES ($1, $2::date, $3, $4::varchar(40)[], $5, $6)`,
+     VALUES ($1, $2::date, $3, $4::varchar(64)[], $5, $6)`,
     [s.tenantId, s.week, s.route, s.roles, s.page, s.genericQuestion],
   );
 }

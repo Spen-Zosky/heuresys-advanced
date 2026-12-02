@@ -13,6 +13,8 @@
 --   Se la barra v7 sposta le voci in un sotto-gruppo, la sua migrazione governa gruppo e ordine di queste due
 --   righe (come la 000484 per le voci di prima): qui il gruppo e l'ordine valgono solo per chi nasce ora.
 --
+-- CLASSE. La voce dei progetti dichiara ACTIVITY (la resource `project` è a livello di persona). Il totale delle
+--   dichiarazioni (59 in 000554) passa qui a 60.
 -- GUARDIA / POST-CONDIZIONE / ROLLBACK
 --   Guardia: i due permessi esistono. Post-condizione: due voci attive e nessuna voce preesistente cambia
 --   gruppo, ordine o stato. Rollback: emendare questo file (ADR-0035) e togliere le due righe e le traduzioni.
@@ -53,8 +55,17 @@ SELECT 'sys_ui_interfaces', i.ui_interface_id, 'ui_interface_label', 'en', x.tes
 ON CONFLICT (entity_table, entity_id, field, locale)
   DO UPDATE SET text = EXCLUDED.text, source = 'MANUAL', updated_at = now();
 
+-- La classe di dato della voce dei progetti: la resource `project` è a livello di persona (classe ACTIVITY in
+-- apps/api/src/lib/scope/data-classes.ts: chi lavora a quale progetto). La voce dei processi non ne dichiara
+-- (come 000502: la scheda mostra delle persone solo il nome).
+INSERT INTO sys.sys_ui_interface_data_classes (ui_interface_id, data_class)
+SELECT i.ui_interface_id, 'ACTIVITY'
+  FROM sys.sys_ui_interfaces i
+ WHERE i.ui_interface_code = 'projects-ispeziona'
+ON CONFLICT ON CONSTRAINT sys_ui_interface_data_classes_uq DO NOTHING;
+
 DO $$
-DECLARE n int; v_cambiate int;
+DECLARE n int; v_cambiate int; n_totale int;
 BEGIN
   SELECT count(*) INTO n FROM sys.sys_ui_interfaces
    WHERE ui_interface_code IN ('tenant-processes-ispeziona', 'projects-ispeziona') AND ui_interface_is_active AND NOT ui_interface_requires_admin;
@@ -64,6 +75,19 @@ BEGIN
     JOIN sys.sys_ui_interfaces i ON i.ui_interface_code = p.codice
    WHERE i.ui_interface_sidebar_group IS DISTINCT FROM p.gruppo OR i.ui_interface_order <> p.ord OR i.ui_interface_is_active <> p.attiva;
   IF v_cambiate <> 0 THEN RAISE EXCEPTION '000556: % voci di menu esistenti sono cambiate', v_cambiate; END IF;
+
+  SELECT count(*) INTO n
+    FROM sys.sys_ui_interface_data_classes dc
+    JOIN sys.sys_ui_interfaces i ON i.ui_interface_id = dc.ui_interface_id
+   WHERE i.ui_interface_code = 'projects-ispeziona' AND dc.data_class = 'ACTIVITY';
+  IF n <> 1 THEN RAISE EXCEPTION '000556: attesa 1 dichiarazione di classe ACTIVITY, trovate %', n; END IF;
+  SELECT count(*) INTO n FROM sys.sys_ui_interface_data_classes dc JOIN sys.sys_ui_interfaces i ON i.ui_interface_id = dc.ui_interface_id
+   WHERE i.ui_interface_code = 'tenant-processes-ispeziona';
+  IF n <> 0 THEN RAISE EXCEPTION '000556: la voce dei processi non deve dichiarare classi, trovate %', n; END IF;
+  SELECT count(*) INTO n_totale FROM sys.sys_ui_interface_data_classes;
+  IF n_totale <> 60 THEN
+    RAISE EXCEPTION '000556: le dichiarazioni di classe totali sono % invece di 60 — chi ne aggiunge sposta questo conteggio nel proprio file', n_totale;
+  END IF;
 END $$;
 
 DROP TABLE IF EXISTS pg_temp._menu_prima_556;

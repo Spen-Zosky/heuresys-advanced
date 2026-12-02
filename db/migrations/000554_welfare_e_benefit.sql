@@ -335,7 +335,7 @@ ON CONFLICT (gdpr_map_table_schema, gdpr_map_table_name, gdpr_map_subject_fk) DO
 
 -- ---------------------------------------------------------------------------- guardie e post-condizioni
 DO $$
-DECLARE n int; v_cambiate int; n_totale int; v_rtl uuid;
+DECLARE n int; v_cambiate int; v_rtl uuid;
 BEGIN
   -- 1. Le due tabelle sono classificate (000429) e registrate (000062), come ogni tabella nuova.
   SELECT count(*) INTO n FROM sys.sys_classificazione_direzione_dato
@@ -417,11 +417,8 @@ BEGIN
     JOIN sys.sys_ui_interfaces i ON i.ui_interface_id = dc.ui_interface_id
    WHERE i.ui_interface_code = 'compensation-benefits' AND dc.data_class = 'COMPENSATION';
   IF n <> 1 THEN RAISE EXCEPTION '000554: attesa 1 dichiarazione di classe COMPENSATION, trovate %', n; END IF;
-  SELECT count(*) INTO n_totale FROM sys.sys_ui_interface_data_classes;
-  IF n_totale <> 59 THEN
-    RAISE EXCEPTION '000554: le dichiarazioni di classe totali sono % invece di 59 — chi ne aggiunge '
-                    'sposta questo conteggio nel proprio file', n_totale;
-  END IF;
+  -- Il totale delle dichiarazioni di classe (59 dopo questo file) si è spostato in 000556, che ne aggiunge una:
+  -- la catena si riapplica intera a ogni deploy, e al secondo passaggio qui ne troverebbe 60.
 
   SELECT count(*) INTO n FROM sys.sys_user_benefit_enrollments;
   RAISE NOTICE '000554: piani %, adesioni %, 1 voce di menu, 0 voci cambiate',

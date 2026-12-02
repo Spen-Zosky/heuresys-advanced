@@ -14,7 +14,7 @@
 --   righe (come la 000484 per le voci di prima): qui il gruppo e l'ordine valgono solo per chi nasce ora.
 --
 -- CLASSE. La voce dei progetti dichiara ACTIVITY (la resource `project` è a livello di persona). Il totale delle
---   dichiarazioni (59 in 000554) passa qui a 60.
+--   dichiarazioni (60 in 000555) passa qui a 61.
 -- GUARDIA / POST-CONDIZIONE / ROLLBACK
 --   Guardia: i due permessi esistono. Post-condizione: due voci attive e nessuna voce preesistente cambia
 --   gruppo, ordine o stato. Rollback: emendare questo file (ADR-0035) e togliere le due righe e le traduzioni.
@@ -85,8 +85,8 @@ BEGIN
    WHERE i.ui_interface_code = 'tenant-processes-ispeziona';
   IF n <> 0 THEN RAISE EXCEPTION '000556: la voce dei processi non deve dichiarare classi, trovate %', n; END IF;
   SELECT count(*) INTO n_totale FROM sys.sys_ui_interface_data_classes;
-  IF n_totale <> 60 THEN
-    RAISE EXCEPTION '000556: le dichiarazioni di classe totali sono % invece di 60 — chi ne aggiunge sposta questo conteggio nel proprio file', n_totale;
+  IF n_totale <> 61 THEN
+    RAISE EXCEPTION '000556: le dichiarazioni di classe totali sono % invece di 61 — chi ne aggiunge sposta questo conteggio nel proprio file', n_totale;
   END IF;
 END $$;
 

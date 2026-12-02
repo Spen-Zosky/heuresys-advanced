@@ -28,7 +28,8 @@ import { attoriDiScena } from "./helpers/attori-di-scena.js";
 import { userWithRole } from "./helpers/actors.js";
 import { closePool, pool, withTransaction } from "../src/db/client.js";
 import { scriviFonte } from "../src/modules/assistant-knowledge/repository.js";
-import { fontiDeiDocumenti, pagineDelPdf, paragrafi, pezziDeiParagrafi, testoPiano } from "../src/modules/assistant-knowledge/documenti.js";
+import { pdfDiDuePagine } from "./helpers/pdf.js";
+import { fontiDeiDocumenti, pagineDelPdf, paragrafi, paragrafiDellaPagina, pezziDeiParagrafi, testoPiano } from "../src/modules/assistant-knowledge/documenti.js";
 import { createDocument, setDocumentStatusById } from "../src/modules/content/repository.js";
 import { insertMedia } from "../src/modules/content/media-repository.js";
 import { scriviPubblico, unitaAntenate, type VocePubblico } from "../src/modules/content/pubblico.js";
@@ -230,6 +231,17 @@ describe("l'estrazione del testo dei documenti", () => {
     expect(pezzi.every((p) => p.page === 2 && p.text.startsWith("Documento: R\n\n"))).toBe(true);
   });
 
+  it("i paragrafi di una pagina di PDF senza righe vuote si riconoscono dalle frasi chiuse", () => {
+    // pdftotext non lascia righe vuote: una riga che chiude una frase seguita da una maiuscola o una cifra apre un paragrafo
+    const pagina = "Articolo 4. Ferie\nLe ferie si chiedono con dieci giorni\ndi anticipo.\n4.1 Il responsabile risponde entro tre giorni.\nArticolo 5. Permessi:\nsi chiedono dalla pagina.";
+    expect(paragrafiDellaPagina(pagina)).toEqual([
+      "Articolo 4. Ferie Le ferie si chiedono con dieci giorni di anticipo.",
+      "4.1 Il responsabile risponde entro tre giorni.",
+      "Articolo 5. Permessi: si chiedono dalla pagina.",
+    ]);
+    expect(paragrafiDellaPagina("Uno.\n\nDue")).toEqual(["Uno.", "Due"]);
+  });
+
   const conPdftotext = (() => { try { execFileSync("pdftotext", ["-v"], { stdio: "ignore" }); return true; } catch { return false; } })();
   it.skipIf(!conPdftotext)("da un PDF vero di due pagine, una voce per pagina", async () => {
     const pagine = await pagineDelPdf(pdfDiDuePagine(["Prima pagina del regolamento", "Seconda pagina: articolo 12"]));
@@ -239,25 +251,3 @@ describe("l'estrazione del testo dei documenti", () => {
     expect(pagine![1]).toContain("Seconda pagina: articolo 12");
   });
 });
-
-/** Un PDF minimo e valido, una riga di testo per pagina (Helvetica), con la tabella xref esatta. */
-function pdfDiDuePagine(righe: string[]): Buffer {
-  const oggetti: string[] = [];
-  const pagine = righe.map((_, i) => 3 + i * 2);
-  oggetti.push("<< /Type /Catalog /Pages 2 0 R >>");
-  oggetti.push(`<< /Type /Pages /Kids [${pagine.map((n) => `${n} 0 R`).join(" ")}] /Count ${righe.length} >>`);
-  const font = 3 + righe.length * 2;
-  righe.forEach((r, i) => {
-    const flusso = `BT /F1 18 Tf 72 720 Td (${r.replace(/[()\\]/g, "\\$&")}) Tj ET`;
-    oggetti.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents ${4 + i * 2} 0 R /Resources << /Font << /F1 ${font} 0 R >> >> >>`);
-    oggetti.push(`<< /Length ${flusso.length} >>\nstream\n${flusso}\nendstream`);
-  });
-  oggetti.push("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
-  let out = "%PDF-1.4\n";
-  const posizioni: number[] = [];
-  oggetti.forEach((o, i) => { posizioni.push(out.length); out += `${i + 1} 0 obj\n${o}\nendobj\n`; });
-  const xref = out.length;
-  out += `xref\n0 ${oggetti.length + 1}\n0000000000 65535 f \n${posizioni.map((p) => `${String(p).padStart(10, "0")} 00000 n \n`).join("")}`;
-  out += `trailer\n<< /Size ${oggetti.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
-  return Buffer.from(out, "latin1");
-}

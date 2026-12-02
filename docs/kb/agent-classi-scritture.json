@@ -42,7 +42,7 @@
   },
   "caricamento-file": {
    "di_business": false,
-   "cosa": "caricamento di file in multipart: l'agente non porta file, li carica la persona dalla pagina"
+   "cosa": "caricamento di file in multipart: l'agente non porta file, li carica la persona dalla pagina o dalla finestra dell'assistente, che chiede la sua conferma prima di creare la bozza (ADR-0065 D6, piano del RAG R4b-2); l'agente poi legge il testo del PDF e propone, e ogni sua scrittura passa dalla classe della rotta"
   }
  },
  "scritture": {

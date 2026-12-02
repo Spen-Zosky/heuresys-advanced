@@ -3975,6 +3975,19 @@ api:
                 type: string
                 optional: false
                 format: uuid
+      - method: GET
+        path: "/media/:mediaId/text"
+        permission: "content:read"
+        csrf: false
+        orgGate: null
+        params:
+          params:
+            schema: ContentMediaIdParamSchema
+            fields:
+              - name: mediaId
+                type: string
+                optional: false
+                format: uuid
       - method: DELETE
         path: "/media/:mediaId"
         permission: "content:update"
@@ -4395,7 +4408,7 @@ api:
       - content-search.integration.test.ts
       - content.integration.test.ts
       - me-content-media.integration.test.ts
-    files: 8
+    files: 9
   content-blueprint-links:
     prefixes:
       - /v1/content-blueprint-links
@@ -22178,6 +22191,7 @@ cross:
     - "/v1/content/:param/submit-for-review"
     - "/v1/content/:param/unpublish"
     - "/v1/content/media/:param"
+    - "/v1/content/media/:param/text"
     - "/v1/dashboard/catalog/:param"
     - /v1/data-classification
     - "/v1/delegations/:param"

@@ -7,7 +7,7 @@
 | Layer | Valore |
 |---|---|
 | Moduli API | 137 |
-| Route API | 799 |
+| Route API | 800 |
 | Pagine web | 172 |
 | Schemi shared | 152 |
 | Tabelle DB | 479 (vuote: 50) |
@@ -50,7 +50,7 @@
 | career-paths | /v1/career-paths | 5 | 4 | 2 | 2 |
 | cockpit | /v1/cockpit | 3 | 2 | 53 | 1 |
 | compensation | /v1/compensation | 15 | 2 | 15 | 5 |
-| content | /v1/content | 22 | 5 | 7 | 5 |
+| content | /v1/content | 23 | 5 | 7 | 5 |
 | content-blueprint-links | /v1/content-blueprint-links | 5 | 4 | 4 | 1 |
 | dashboard | /v1/dashboard | 4 | 1 | 28 | 5 |
 | data-classification | /v1/data-classification | 1 | 1 | 1 | 1 |

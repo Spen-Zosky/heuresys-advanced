@@ -1037,6 +1037,12 @@
      "path": "/media/:mediaId",
      "permission": "content:read"
     },
+    "get_media_by_mediaid_text": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/media/:mediaId/text",
+     "permission": "content:read"
+    },
     "get_search": {
      "classe": "A",
      "method": "GET",

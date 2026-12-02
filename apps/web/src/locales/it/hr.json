@@ -1287,7 +1287,17 @@
         "duplicato": "Questa dipendenza c'è già.",
         "dati": "Controlla i dati: la fine non può venire prima dell'inizio, e una tappa ha una data sola.",
         "generico": "Non è stato possibile salvare. Riprova."
-      }
+      },
+      "blocchi": "Blocchi",
+      "corsie": "Corsie per unità",
+      "pianoVuoto": "Il piano del progetto è vuoto, quindi non c’è niente da disegnare. Aggiungi le fasi e le attività dalla scheda Piano; collega ogni attività a un’attività del processo per vederla nella corsia della sua unità."
+    },
+    "viste": {
+      "staff": "Unità di supporto",
+      "staffCorsia": "supporto",
+      "senzaUnita": "Senza unità",
+      "tappe": "Tappe del progetto",
+      "passo": "Passo {{n}}"
     }
   },
   "recruiting": {

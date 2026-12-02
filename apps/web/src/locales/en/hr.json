@@ -1287,7 +1287,17 @@
         "duplicato": "This dependency already exists.",
         "dati": "Check the data: the end cannot come before the start, and a milestone has a single date.",
         "generico": "Saving failed. Try again."
-      }
+      },
+      "blocchi": "Blocks",
+      "corsie": "Swimlanes by unit",
+      "pianoVuoto": "The project plan is empty, so there is nothing to draw. Add phases and activities from the Plan tab; link each activity to a process activity to see it in its unit’s lane."
+    },
+    "viste": {
+      "staff": "Support units",
+      "staffCorsia": "support",
+      "senzaUnita": "No unit",
+      "tappe": "Project milestones",
+      "passo": "Step {{n}}"
     }
   },
   "recruiting": {

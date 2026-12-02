@@ -78,7 +78,7 @@ INSERT INTO sys.sys_ui_interfaces
    ui_interface_sidebar_group, ui_interface_perspective,
    ui_interface_required_resource, ui_interface_required_action,
    ui_interface_requires_admin, ui_interface_order, ui_interface_is_active)
-SELECT 'me-faldone', 'Il mio faldone', '/me/faldone', 'FolderOpen', 'me', 'PERSONAL', NULL, NULL, false, 9, true
+SELECT 'me-faldone', 'Il mio faldone', '/me/faldone', 'FolderOpen', 'me_profile', 'PERSONAL', NULL, NULL, false, 1115, true
  WHERE NOT EXISTS (SELECT 1 FROM sys.sys_ui_interfaces i
                     WHERE i.ui_interface_code = 'me-faldone' OR i.ui_interface_route = '/me/faldone')
 ON CONFLICT (ui_interface_code) DO NOTHING;

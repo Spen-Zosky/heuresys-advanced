@@ -45,6 +45,7 @@ const OCCUPATA = `EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a
 
 export interface Lente {
   chiave: string;
+  /** la prima area è la proprietaria: la lente compare solo nelle pagine che aprono quella (e sul cruscotto, che le apre tutte) */
   aree: AreaQuadro[];
   soloMandatoHR?: boolean;
   /** la lente ha senso solo guardando se stessi (area «personale») */
@@ -89,7 +90,7 @@ export const LENTI: Lente[] = [
   /* ---------------- organizzazione e posizioni ---------------- */
   {
     chiave: "posizioni-critiche-scoperte",
-    aree: ["organizzazione", "posizioni"],
+    aree: ["posizioni", "organizzazione"],
     sql: `WITH ${POS} SELECT count(*)::int AS valore, NULL::int AS prima FROM pos
            WHERE ${nelRegistroCritiche("pos.position_id")} AND NOT ${OCCUPATA}`,
     leggi: (v, _p, L) =>
@@ -104,7 +105,7 @@ export const LENTI: Lente[] = [
   },
   {
     chiave: "alta-criticita-scoperte",
-    aree: ["organizzazione", "posizioni"],
+    aree: ["posizioni", "organizzazione"],
     sql: `WITH ${POS} SELECT count(*)::int AS valore, NULL::int AS prima FROM pos
            WHERE pos.position_criticality = 'HIGH' AND NOT ${nelRegistroCritiche("pos.position_id")} AND NOT ${OCCUPATA}`,
     leggi: (v, _p, L) =>
@@ -122,7 +123,7 @@ export const LENTI: Lente[] = [
   },
   {
     chiave: "posizioni-scoperte",
-    aree: ["organizzazione", "posizioni"],
+    aree: ["posizioni", "organizzazione"],
     sql: `WITH ${POS} SELECT count(*) FILTER (WHERE NOT ${OCCUPATA})::int AS valore, count(*)::int AS prima FROM pos`,
     leggi: (v, tot, L) =>
       v === 0 || !tot
@@ -139,7 +140,7 @@ export const LENTI: Lente[] = [
   },
   {
     chiave: "critiche-senza-successore",
-    aree: ["organizzazione", "posizioni"],
+    aree: ["posizioni", "organizzazione"],
     sql: `WITH ${POS} SELECT count(*)::int AS valore, NULL::int AS prima FROM pos
            WHERE ${nelRegistroCritiche("pos.position_id")}
              AND NOT EXISTS (SELECT 1 FROM sys.sys_succession_pools sp
@@ -157,7 +158,7 @@ export const LENTI: Lente[] = [
   },
   {
     chiave: "alta-criticita-senza-successore",
-    aree: ["organizzazione", "posizioni"],
+    aree: ["posizioni", "organizzazione"],
     sql: `WITH ${POS} SELECT count(*)::int AS valore, NULL::int AS prima FROM pos
            WHERE pos.position_criticality = 'HIGH' AND NOT ${nelRegistroCritiche("pos.position_id")}
              AND NOT EXISTS (SELECT 1 FROM sys.sys_succession_pools sp
@@ -266,7 +267,7 @@ export const LENTI: Lente[] = [
   },
   {
     chiave: "certificazioni-in-scadenza",
-    aree: ["persone", "formazione"],
+    aree: ["formazione", "persone"],
     sql: `WITH ${PP} SELECT count(*)::int AS valore, NULL::int AS prima
             FROM sys.sys_user_certifications c JOIN pp ON pp.user_id = c.user_certification_user_id
            WHERE c.user_certification_expires_date BETWEEN current_date AND current_date + 60`,

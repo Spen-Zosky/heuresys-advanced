@@ -16,6 +16,11 @@
 --   · Il mio faldone             /me/faldone              nessuno: come le altre /me/* (000090), la rotta
 --                                                          è il punto di controllo e ognuno vede il proprio
 --
+-- CHI VEDE COSA (misurato in 000418, 000449, 000501; gating voluto, non un difetto): «Richieste degli agenti»
+-- la vede solo PLATFORM_ADMIN (agent_request:read:all è un potere della sola piattaforma, regola di 000501);
+-- «Dati di riferimento» la vede PLATFORM_ADMIN e DATA_STEWARD (reference_sync:read, 000449), non
+-- TENANT_ADMIN né i ruoli HR. Come «Segnalazioni di illeciti» per il suo custode: la voce c'è per chi ha il mandato.
+--
 -- LE CLASSI DI DATO (cancello di domains-f7.integration.test.ts), decise in apps/api/src/lib/scope/data-classes.ts:
 --   · `gdpr` → senza dati di persona: la mappa dei dati e il registro delle richieste (tipo, stato, date,
 --     identificativo opaco) non portano contenuto di persona; i dati escono solo dall'esportazione (POST).

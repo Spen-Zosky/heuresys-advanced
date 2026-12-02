@@ -526,4 +526,12 @@ export const ICONA_VOCE: Record<string, string> = {
   "/agents/conversations": "MessageSquareText",
   "/me/notifications": "BellRing",
   "/me/requests": "Ticket",
+  "/admin/gdpr": "ShieldCheck",
+  "/recruiting/requisitions": "ClipboardList",
+  "/recruiting/postings": "Megaphone",
+  "/recruiting/candidates": "Users",
+  "/analytics/skills-graph": "Share2",
+  "/admin/dati-di-riferimento": "Database",
+  "/admin/agent-requests": "Cpu",
+  "/me/faldone": "FolderOpen",
 };

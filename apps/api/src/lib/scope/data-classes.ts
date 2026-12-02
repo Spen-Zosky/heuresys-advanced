@@ -204,6 +204,14 @@ export const RESOURCE_SENZA_DATI_DI_PERSONA: Readonly<Record<string, string>> = 
   // `requisition` e `role_matrix` (2026-10-31, analisi interfacce D-07 e INC-10): le voci
   // Recruiting e Ruoli dichiarano ora il permesso che le loro rotte usano davvero.
   requisition: "richiesta di assunzione: una posizione da coprire, non chi la coprira' (permesso nuovo di 000427)",
+  // Sidebar versione 7 (000555, 2026-12-02): tre resource di pagine già esistenti che il registro non
+  // conosceva. `candidate`: i candidati sono persone ESTERNE all'organico, come `leads` e `interview`
+  // (la tassonomia delle classi descrive i dati dei dipendenti). `reference_sync`: tassonomie e dati di
+  // riferimento, nessuna persona. `agent_request`: lavoro e spesa dell'agente; il richiedente è un attore
+  // (paternità, come `created_by`), non il soggetto del dato.
+  candidate: "candidati ESTERNI all'organico (come `leads`, `interview`, `offer`): la tassonomia delle classi descrive i dati dei dipendenti",
+  reference_sync: "dati di riferimento e tassonomie: nessuna persona",
+  agent_request: "richieste dell'agente: testo, perimetro e previsione di spesa; il richiedente è un attore, non il soggetto del dato",
   role: "ruoli RBAC: il permesso, non il titolare",
   role_matrix: "matrice ruoli x permessi: configurazione dell'accesso, non chi lo detiene",
   mfa_policy: "una politica di tenant è configurazione (misurato in 000315: dichiararla CREDENTIAL toglieva la pagina ai due TENANT_ADMIN reali)",
@@ -333,6 +341,8 @@ export const RESOURCE_DATA_CLASS: Readonly<Record<string, DataClass>> = {
   // la prima dice *cosa mostra*, la seconda *a chi è aperto*.
   organization_unit: "PERSONAL",
   user_profile: "PERSONAL",
+  // 000555: la voce Privacy mostra le richieste degli interessati e la mappa dei dati personali.
+  gdpr: "PERSONAL",
   document: "PERSONAL",
   certification: "PERSONAL",
   career: "PERSONAL",

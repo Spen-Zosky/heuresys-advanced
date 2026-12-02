@@ -51,6 +51,10 @@ export const AREE_PER_ROTTA: Array<[string, AreaQuadro[]]> = [
   ["/me", ["personale"]],
   ["/me/time-off", ["personale", "mie-assenze"]],
   ["/admin", ["accessi"]],
+  /* catalogo e dati di riferimento: vuoto di proposito, il prefisso più lungo batte /admin */
+  ["/admin/tassonomie", []],
+  ["/admin/dati-di-riferimento", []],
+  ["/admin/catalogo-kpi", []],
   ["/users", ["accessi"]],
   ["/tenants", GOVERNO],
   ["/system-health", GOVERNO],

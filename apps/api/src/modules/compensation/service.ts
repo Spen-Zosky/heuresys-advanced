@@ -58,8 +58,10 @@ import type {
   CompensationBandListQuery,
   MeritCycle,
   MeritCyclesResponse,
+  BenefitsResponse,
 } from "@heuresys/shared";
 import * as repo from "./repository.js";
+import * as benefitsRepo from "./benefits-repository.js";
 import {
   aggregateGates, payoutFactor, finalFactor,
   type GateOutcome, type PayoutCurveKind,
@@ -462,5 +464,63 @@ export const compensationService = {
     const page = await repo.listPayrollHandoffRecords(pool, catalogTenant(actor), query);
     if (!masksUnderPlatformMandate(actor, "COMPENSATION", null)) return page;
     return { ...page, items: page.items.map((h) => maskFields(h, HANDOFF_MONEY_FIELDS)) };
+  },
+
+  /**
+   * Welfare e benefit (piano pagine mancanti, gruppo 4c, migrazione 000554): il catalogo del tenant, le adesioni
+   * del perimetro e le segnalazioni dell'agente. L'asse organizzativo decide quali persone; la maschera della paga
+   * decide quali importi: un'adesione mascherata resta nei conteggi, esce dalle somme ed è contata in `maskedRows`.
+   * Il costo di un'adesione conta solo se è ATTIVA; un piano in percentuale su un contratto senza retribuzione
+   * annua non ha costo calcolabile: l'adesione resta fra le attive e fuori dalle somme.
+   */
+  async benefits(actor: ActorContext): Promise<BenefitsResponse> {
+    const filtro = await orgFilter(actor);
+    const tenantId = filtro.tenantId ?? actor.tenantId;
+    if (!tenantId) throw new ForbiddenError("Tenant context required", "TENANT_ID_REQUIRED");
+    const perimetro = { tenantId, userIds: filtro.userIdAllowList ?? null };
+    const [piani, righe, sottoContratto, segnali] = await Promise.all([
+      benefitsRepo.piani(pool, tenantId),
+      benefitsRepo.adesioni(pool, perimetro),
+      benefitsRepo.personeSottoContratto(pool, perimetro),
+      benefitsRepo.segnalazioni(pool, perimetro),
+    ]);
+    const maschera = await mascheraPaga(actor, righe.map((r) => r.userId));
+    const perPiano = new Map<string, { attive: number; costo: number | null; mascherate: number }>();
+    const aderenti = new Set<string>();
+    let costoTotale: number | null = null;
+    let mascherateTotali = 0;
+    const enrollments = righe.map((r) => {
+      const masked = maschera(r.userId);
+      const attiva = r.status === "ATTIVA";
+      if (attiva) {
+        aderenti.add(r.userId);
+        const p = perPiano.get(r.planId) ?? { attive: 0, costo: null, mascherate: 0 };
+        p.attive += 1;
+        if (masked) { p.mascherate += 1; mascherateTotali += 1; }
+        else if (r.cost !== null) { p.costo = (p.costo ?? 0) + r.cost; costoTotale = (costoTotale ?? 0) + r.cost; }
+        perPiano.set(r.planId, p);
+      }
+      const { cost, ...resto } = r;
+      return { ...resto, employerCostEur: masked || !attiva ? null : cost, masked };
+    });
+    const tondo = (x: number | null) => (x === null ? null : Math.round(x * 100) / 100);
+    const plans = piani.map((p) => {
+      const m = perPiano.get(p.planId);
+      return { ...p, activeEnrollments: m?.attive ?? 0, employerCostEur: tondo(m?.costo ?? null), maskedRows: m?.mascherate ?? 0 };
+    });
+    return {
+      totals: {
+        plans: plans.length,
+        peopleUnderContract: sottoContratto,
+        enrolledPeople: aderenti.size,
+        activeEnrollments: plans.reduce((s, p) => s + p.activeEnrollments, 0),
+        employerCostEur: tondo(costoTotale),
+        maskedRows: mascherateTotali,
+        signals: segnali.length,
+      },
+      plans,
+      enrollments,
+      signals: segnali,
+    };
   },
 };

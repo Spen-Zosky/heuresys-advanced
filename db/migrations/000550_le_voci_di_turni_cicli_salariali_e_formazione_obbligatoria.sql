@@ -16,8 +16,8 @@
 -- LE CLASSI DI DATO (cancello di domains-f7.integration.test.ts, RESOURCE_DATA_CLASS): leave → PERSONAL,
 -- compensation_intelligence → COMPENSATION, learning → SKILL, come le altre voci delle stesse resource.
 --
--- IL CONTEGGIO TOTALE DELLE DICHIARAZIONI si sposta qui da 000545: 55 + 3 = 58. Chi ne aggiunge dopo lo
--- sposta nel proprio file e lascia qui la guardia delle sole righe di questo.
+-- IL CONTEGGIO TOTALE DELLE DICHIARAZIONI era qui (55 + 3 = 58) e si è spostato in 000554, che ne aggiunge
+-- una: qui resta la guardia delle sole righe di questo file.
 --
 -- I GRUPPI E GLI ORDINI stanno dentro gli intervalli dei gruppi della 000484 (people fra 400 e 499, dopo
 -- 448; skills fra 600 e 699, dopo 641); i rami e l'ordine nel ramo li decide il frontend
@@ -77,7 +77,7 @@ SELECT i.ui_interface_id, v.classe
 ON CONFLICT ON CONSTRAINT sys_ui_interface_data_classes_uq DO NOTHING;
 
 DO $$
-DECLARE n int; v_cambiate int; n_totale int;
+DECLARE n int; v_cambiate int;
 BEGIN
   -- 1. I permessi dichiarati esistono: una coppia che non corrisponde a nulla nasconde la voce a tutti.
   SELECT count(*) INTO n FROM sys.sys_auth_permissions
@@ -119,18 +119,13 @@ BEGIN
     RAISE EXCEPTION '000550: attese 3 traduzioni EN, trovate %', n;
   END IF;
 
-  -- 5. Le dichiarazioni di classe: le tre di questo file, una per voce, e il totale.
+  -- 5. Le dichiarazioni di classe: le tre di questo file, una per voce.
   SELECT count(*) INTO n
     FROM sys.sys_ui_interface_data_classes dc
     JOIN sys.sys_ui_interfaces i ON i.ui_interface_id = dc.ui_interface_id
    WHERE i.ui_interface_code IN ('shifts', 'compensation-merit-cycles', 'learning-mandatory');
   IF n <> 3 THEN
     RAISE EXCEPTION '000550: attese 3 dichiarazioni di classe, trovate %', n;
-  END IF;
-  SELECT count(*) INTO n_totale FROM sys.sys_ui_interface_data_classes;
-  IF n_totale <> 58 THEN
-    RAISE EXCEPTION '000550: le dichiarazioni di classe totali sono % invece di 58 — chi ne aggiunge '
-                    'sposta questo conteggio nel proprio file', n_totale;
   END IF;
 
   RAISE NOTICE '000550: 3 voci (turni e orari, cicli di revisione salariale, formazione obbligatoria), 3 dichiarazioni di classe, 0 voci cambiate';

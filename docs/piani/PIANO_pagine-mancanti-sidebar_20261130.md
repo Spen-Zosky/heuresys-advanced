@@ -67,9 +67,9 @@ Il gruppo 4 ha tabelle nuove e una revisione Fable per ciascuna migrazione: può
 | 1 | #689 | sì | sì (2026-12-01) | sì |
 | 2 | #707 | sì | si legge con `scripts/verifica-deploy.sh` | dopo la verifica dal vivo |
 | 3 (con gli accessi degli agenti) | #707 | sì | si legge con `scripts/verifica-deploy.sh` | dopo la verifica dal vivo |
-| 4a (Turni e orari, Cicli di revisione salariale, Formazione obbligatoria; migrazione 000550, nessuna tabella nuova) | #719 | sì | in rilascio | dopo la verifica dal vivo |
-| 4b (Le mie richieste: nessuna tabella nuova) | PR del ramo `claude/project-thread-kardwe` | — | — | — |
-| 4c (Welfare e benefit: tabelle nuove) | — | — | — | — |
+| 4a (Turni e orari, Cicli di revisione salariale, Formazione obbligatoria; migrazione 000550, nessuna tabella nuova) | #719 | sì | sì (2026-12-01) | sì |
+| 4b (Le mie richieste: nessuna tabella nuova; migrazione 000551) | #725 | sì | si legge con `scripts/verifica-deploy.sh` | dopo la verifica dal vivo |
+| 4c (Welfare e benefit: tabelle nuove; migrazione 000554) | PR del ramo `claude/project-thread-kardwe` | — | — | — |
 
 ### Gruppo 4a, senza tabelle nuove
 
@@ -90,3 +90,9 @@ Il gruppo 4 ha tabelle nuove e una revisione Fable per ciascuna migrazione: può
 ### Gruppo 4c, Welfare e benefit
 
 Tabelle nuove (catalogo dei piani del tenant e adesioni delle persone), con i dati di RTL generati dalla catena relazionale, revisione indipendente e prova della catena dal thread dei rilasci. Si apre dopo il 4b.
+
+- Migrazione 000554 (numero dato dal thread dei rilasci): `sys.sys_benefit_plans` (catalogo per tenant: categoria, regola di adesione automatica o su adesione, quota fissa e percentuale della RAL a carico dell'azienda, quota della persona, validità, stato) e `sys.sys_user_benefit_enrollments` (una adesione per persona, piano e contratto, con stato ATTIVA, CESSATA, RINUNCIATA). Nome, descrizione e fornitore traducibili, inglese in `sys_reference_translations`.
+- Dati di RTL: nove piani del credito; le adesioni si ricavano dai contratti con inizio entro il 2026-11-30, un contratto attivo per persona (il più recente), id deterministici. Le popolazioni di persone, contratti e buste paga restano uguali (post-condizione nella migrazione). Emendate 000062 (registro di riconciliazione) e 000429 (classificazione); il conteggio totale delle dichiarazioni di classe passa da 000550 a 000554 (59).
+- API: GET `/v1/compensation/benefits` (`compensation_intelligence:read`, perimetro organizzativo): piani con adesioni attive e costo per l'azienda, adesioni con «Cognome, Nome» e unità, segnalazioni (persona sotto contratto senza un piano a adesione automatica, adesione attiva dopo la fine del contratto). Gli importi si mascherano con `mascheraPaga`.
+- Pagina `/compensation/benefits` con tre schede (Piani, Adesioni, Segnalazioni). Voce nella 000554, gruppo persone, classe COMPENSATION.
+- Prove: `benefits.integration.test.ts` (conteggi uguali al database, mascheramento, segnalazioni vere, perimetro del responsabile contenuto in quello HR), `pagine-mancanti-g4c.spec.ts`. Serve Enzo: no. Distruttiva: no (tabelle nuove, nessuna riga esistente cambia).

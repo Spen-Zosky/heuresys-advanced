@@ -2245,6 +2245,78 @@
       "status": "Status"
     }
   },
+  "benefits": {
+    "title": "Welfare and benefits",
+    "description": "The tenant's welfare plans with enrollments and cost to the company, enrollments person by person, and what the agent flags by comparing them with contracts.",
+    "error": "Welfare and benefits could not be read",
+    "emptyTitle": "No welfare plans",
+    "emptyDesc": "The tenant does not have a catalog of welfare and benefit plans yet.",
+    "all": "All",
+    "hidden": "Restricted",
+    "until": "until {{date}}",
+    "salaryPct": "{{pct}}% of salary",
+    "maskedRows_one": "{{n}} enrollment with a restricted amount, left out of the totals",
+    "maskedRows_other": "{{n}} enrollments with a restricted amount, left out of the totals",
+    "noEnrollments": "No enrollments",
+    "noEnrollmentsDesc": "No enrollment matches the chosen filters.",
+    "noSignals": "No flags",
+    "noSignalsDesc": "Everyone under contract has the plans they are entitled to, and no enrollment outlives a terminated contract.",
+    "signalsIntro": "The agent compares enrollments with contracts: people with an active contract who lack a plan everyone is entitled to, and enrollments still active after termination. Flags are closed by recording or closing the enrollment in personnel administration.",
+    "tabs": {
+      "plans": "Plans",
+      "enrollments": "Enrollments",
+      "signals": "Flags"
+    },
+    "totals": {
+      "underContract": "People under contract",
+      "enrolled": "People with at least one enrollment",
+      "activeEnrollments": "Active enrollments",
+      "cost": "Annual cost to the company"
+    },
+    "fields": {
+      "plan": "Plan",
+      "category": "Type",
+      "provider": "Provider",
+      "rule": "Enrollment",
+      "employerShare": "Company share",
+      "employeeShare": "Employee share",
+      "enrolled": "Enrolled",
+      "cost": "Annual cost",
+      "status": "Status",
+      "person": "Person",
+      "unit": "Unit",
+      "from": "From",
+      "to": "To",
+      "since": "Since",
+      "signal": "Flag"
+    },
+    "categories": {
+      "SANITA": "Supplementary health care",
+      "PREVIDENZA": "Supplementary pension",
+      "PASTI": "Meals",
+      "ASSICURAZIONE": "Insurance",
+      "MOBILITA": "Mobility",
+      "BENESSERE": "Wellbeing",
+      "FAMIGLIA": "Family"
+    },
+    "rules": {
+      "AUTOMATICA": "Everyone is entitled",
+      "SU_ADESIONE": "Opt-in"
+    },
+    "planStates": {
+      "ATTIVO": "In force",
+      "RITIRATO": "Withdrawn"
+    },
+    "enrollmentStates": {
+      "ATTIVA": "Active",
+      "CESSATA": "Ended",
+      "RINUNCIATA": "Waived"
+    },
+    "signalKinds": {
+      "SENZA_PIANO_SPETTANTE": "Active contract without an entitled plan",
+      "ADESIONE_DOPO_CESSAZIONE": "Enrollment active after termination"
+    }
+  },
   "shifts": {
     "title": "Shifts and schedules",
     "description": "Recurring shifts and each person's schedule, derived from recorded attendance with clock-in and clock-out rounded to the half hour. Shift planning does not exist yet: this shows how people actually work.",

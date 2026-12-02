@@ -442,6 +442,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "/v1/compensation"
     ],
     "tabelle": [
+      "sys_benefit_plans",
       "sys_bonus_pools",
       "sys_compensation_bands",
       "sys_compensation_recommendations",
@@ -452,9 +453,13 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_position_compensation_profiles",
       "sys_position_economic_weight",
       "sys_positions",
+      "sys_reference_translations",
       "sys_reward_gate_catalog",
       "sys_reward_gate_results",
       "sys_reward_gates",
+      "sys_user_benefit_enrollments",
+      "sys_user_contracts",
+      "sys_user_position_assignments",
       "sys_users",
       "sys_variable_pay_calculations"
     ]

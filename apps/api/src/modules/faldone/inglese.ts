@@ -53,6 +53,7 @@ export const TITOLI_EN: Readonly<Record<string, string>> = {
   // Rapporto di lavoro
   "Rapporto di lavoro": "Employment",
   "Contratti": "Contracts",
+  "Adesioni a welfare e benefit": "Welfare and benefit enrolments",
   "Atti di mandato": "Mandate acts",
   "Registro degli atti di mandato": "Mandate act log",
   "Deleghe": "Delegations",

@@ -422,16 +422,20 @@ export const LENTI: Lente[] = [
   {
     chiave: "approvazioni-in-attesa",
     aree: ["approvazioni"],
-    sql: `SELECT count(*)::int AS valore, NULL::int AS prima FROM sys.sys_approval_requests ar
-           WHERE ar.approval_request_status = 'PENDING' AND $2::uuid[] IS NULL
-             AND ($1::uuid[] IS NULL OR ar.approval_request_tenant_id = ANY($1::uuid[]))`,
+    // conta i passi che aspettano un'azione di chi guarda ($1 = [chi guarda]), non le richieste ancora
+    // aperte: dopo la sua decisione l'avviso torna verde anche se la richiesta aspetta un altro approvatore
+    personale: true,
+    sql: `SELECT count(*)::int AS valore, NULL::int AS prima
+            FROM sys.sys_approval_steps s JOIN sys.sys_approval_requests ar ON ar.approval_request_id = s.approval_step_request_id
+           WHERE s.approval_step_status = 'PENDING' AND ar.approval_request_status = 'PENDING'
+             AND s.approval_step_approver_user_id = ($1::uuid[])[1]`,
     leggi: (v, _p, L) =>
       v === 0
         ? null
         : {
             tono: "informazione",
-            titolo: L.t(`${L.n(v)} ${L.p(v, "richiesta aspetta", "richieste aspettano", "", "")} un'approvazione`, `${L.n(v)} ${L.p(v, "", "", "request is", "requests are")} waiting for approval`),
-            dettaglio: L.t("Sono le decisioni ferme nel flusso di approvazione del cliente.", "These are the decisions stalled in the client's approval flow."),
+            titolo: L.t(`${L.n(v)} ${L.p(v, "richiesta aspetta", "richieste aspettano", "", "")} la tua decisione`, `${L.n(v)} ${L.p(v, "", "", "request is", "requests are")} waiting for your decision`),
+            dettaglio: L.t("Sono i passi di approvazione che toccano a te: una volta decisi, l'avviso torna verde.", "These are the approval steps that are yours: once you decide, the alert turns green."),
             azione: { etichetta: L.t("Approvazioni", "Approvals"), href: "/approvals" },
           },
   },

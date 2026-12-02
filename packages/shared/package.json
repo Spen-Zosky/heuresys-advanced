@@ -327,6 +327,11 @@
       "heuresys-source": "./src/schemas/me-requests.ts",
       "default": "./dist/schemas/me-requests.js"
     },
+    "./schemas/benefits": {
+      "types": "./dist/schemas/benefits.d.ts",
+      "heuresys-source": "./src/schemas/benefits.ts",
+      "default": "./dist/schemas/benefits.js"
+    },
     "./schemas/merit-cycles": {
       "types": "./dist/schemas/merit-cycles.d.ts",
       "heuresys-source": "./src/schemas/merit-cycles.ts",

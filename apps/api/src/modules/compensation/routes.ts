@@ -34,6 +34,7 @@ import {
   CompensationBandListQuerySchema,
   CompensationBandListResponseSchema,
   MeritCyclesResponseSchema,
+  BenefitsResponseSchema,
 } from "@heuresys/shared";
 import { compensationService } from "./service.js";
 import { requirePermission } from "../../middleware/rbac.js";
@@ -133,6 +134,14 @@ export const compensationRoutes: FastifyPluginAsyncZod = async (app) => {
     preHandler: [requirePermission("compensation_intelligence:read")],
     schema: { response: { 200: MeritCyclesResponseSchema } },
   }, async (req) => compensationService.meritCycles(actor(req)));
+
+  // Welfare e benefit (piano pagine mancanti, gruppo 4c): catalogo, adesioni e segnalazioni, con l'asse
+  // organizzativo e la maschera della paga dei cicli di revisione salariale. Sola lettura.
+  app.get("/benefits", {
+    config: { orgGate: "service", tenantGate: "service" },
+    preHandler: [requirePermission("compensation_intelligence:read")],
+    schema: { response: { 200: BenefitsResponseSchema } },
+  }, async (req) => compensationService.benefits(actor(req)));
 
   app.get("/bonus-pools", {
     config: { orgGate: "catalog", tenantGate: "service" },

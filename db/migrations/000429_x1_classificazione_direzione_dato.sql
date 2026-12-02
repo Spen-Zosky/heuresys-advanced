@@ -410,7 +410,9 @@ VALUES
   ('sys_content_document_audiences', 'nativo', 'EMENDATO per la mig 000546 (ADR-0065): pubblico dichiarato di un documento aziendale, scritto solo dall''API'),
   ('sys_assistant_tenant_settings', 'nativo', 'EMENDATO per la mig 000546 (ADR-0065): scelte del tenant sull''assistente, scritte solo dall''API'),
   ('sys_assistant_question_routes', 'infrastruttura', 'EMENDATO per la mig 000552 (ADR-0065 D11): strade delle risposte dell''assistente, telemetria senza la persona, scritta solo dall''API'),
-  ('sys_assistant_knowledge_proposals', 'infrastruttura', 'EMENDATO per la mig 000552 (ADR-0065 D11): proposte settimanali per la mappa dei concetti, della piattaforma, scritte dal giro settimanale');
+  ('sys_assistant_knowledge_proposals', 'infrastruttura', 'EMENDATO per la mig 000552 (ADR-0065 D11): proposte settimanali per la mappa dei concetti, della piattaforma, scritte dal giro settimanale'),
+  ('sys_benefit_plans', 'nativo', 'EMENDATO per la mig 000554 (piano pagine mancanti 4c): catalogo dei piani di welfare e benefit del tenant, scritto dalla catena per RTL e in futuro dall''API'),
+  ('sys_user_benefit_enrollments', 'nativo', 'EMENDATO per la mig 000554 (piano pagine mancanti 4c): adesioni delle persone ai piani di welfare, ricavate dai contratti dalla catena per RTL e in futuro scritte dall''API');
 
 INSERT INTO sys.sys_classificazione_direzione_dato (tabella, stato, motivo)
 SELECT tabella, stato, motivo FROM _classificazione_000429
@@ -434,15 +436,15 @@ BEGIN
   -- database vuoto le due misure coincidono (315); su uno gia' popolato le righe in piu'
   -- appartengono ad altri file e non sono un errore di questo.
   SELECT count(*) INTO n_dich FROM _classificazione_000429;
-  IF n_dich <> 359 THEN
-    RAISE EXCEPTION '000429: il file dichiara % righe di classificazione, attese 359', n_dich;
+  IF n_dich <> 361 THEN
+    RAISE EXCEPTION '000429: il file dichiara % righe di classificazione, attese 361', n_dich;
   END IF;
 
   SELECT count(*) INTO n_proprie
     FROM _classificazione_000429 d
     JOIN sys.sys_classificazione_direzione_dato c ON c.tabella = d.tabella AND c.stato = d.stato;
-  IF n_proprie <> 359 THEN
-    RAISE EXCEPTION '000429: attese 359 righe di classificazione di questo file, trovate %', n_proprie;
+  IF n_proprie <> 361 THEN
+    RAISE EXCEPTION '000429: attese 361 righe di classificazione di questo file, trovate %', n_proprie;
   END IF;
 
   SELECT count(*) INTO n_non_class FROM sys.v_tabelle_non_classificate;
@@ -471,14 +473,15 @@ BEGIN
   -- 48 infrastruttura da 000542: le due tabelle della struttura della barra laterale.
   -- 100 nativo e 49 infrastruttura con la 000548 (tre tabelle del cockpit, native) e la 000546.
   -- 51 infrastruttura da 000552: le strade delle risposte e le proposte settimanali dell'assistente.
-  IF n_ibrido <> 79 OR n_nativo <> 100 OR n_importato <> 129 OR n_infra <> 51 THEN
-    RAISE EXCEPTION '000429: conteggio inatteso — ibrido=% nativo=% importato=% infrastruttura=% (attesi 79/100/129/51)',
+  -- 102 nativo da 000554: il catalogo dei piani di welfare e le adesioni delle persone.
+  IF n_ibrido <> 79 OR n_nativo <> 102 OR n_importato <> 129 OR n_infra <> 51 THEN
+    RAISE EXCEPTION '000429: conteggio inatteso — ibrido=% nativo=% importato=% infrastruttura=% (attesi 79/102/129/51)',
       n_ibrido, n_nativo, n_importato, n_infra;
   END IF;
 
   SELECT count(*) INTO n_tot FROM sys.sys_classificazione_direzione_dato;
   n_altre := n_tot - n_proprie;
-  RAISE NOTICE '000429: 359 tabelle classificate (79 ibrido, 100 nativo, 129 importato, 51 infrastruttura); altre righe gia'' presenti, di altri file: %; v_tabelle_non_classificate a zero.', n_altre;
+  RAISE NOTICE '000429: 361 tabelle classificate (79 ibrido, 102 nativo, 129 importato, 51 infrastruttura); altre righe gia'' presenti, di altri file: %; v_tabelle_non_classificate a zero.', n_altre;
 END $$;
 
 COMMIT;

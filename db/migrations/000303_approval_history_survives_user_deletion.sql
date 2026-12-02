@@ -120,6 +120,7 @@ SELECT con.conname   AS constraint_name,
    AND n.nspname = 'sys'
    AND con.confdeltype = 'c'
    AND con.conname NOT IN (
+    'sys_user_benefit_enrollments_user_fk',  -- EMENDATO per la mig 000554 (piano pagine mancanti 4c): l'adesione a un piano di welfare è possesso personale, come il contratto da cui nasce, e si cancella con la persona
     'sys_assistant_knowledge_sources_subject_fk',  -- EMENDATO per la mig 000546 (ADR-0065 D1): il segnalibro di un testo sulla persona si cancella con lei
     'sys_agent_signals_recipient_fk',  -- EMENDATO per la mig 000522 (ADR-0063 E6): la segnalazione è indirizzata alla persona e si cancella con lei
     'sys_agent_conversations_user_fk',  -- EMENDATO per la mig 000483 (ADR-0056 D4): la conversazione con l'assistente è possesso della persona

@@ -521,7 +521,7 @@ export const meRoutes: FastifyPluginAsyncZod = async (app) => {
   // Il percorso di risoluzione di un avviso del quadro (2026-12-02): elementi e azioni eseguibili.
   app.get("/quadro/:chiave/risoluzione", {
     preHandler: [requirePermission("user_profile:read:self")],
-    schema: { params: RisoluzioneParamsSchema, querystring: RisoluzioneQuerySchema, response: { 200: RisoluzioneResponseSchema } },
+    schema: { params: RisoluzioneParamsSchema, querystring: RisoluzioneQuerySchema, response: { 200: RisoluzioneResponseSchema, 404: z.object({ error: z.string() }) } },
   }, async (req, reply) => {
     const r = await leggiRisoluzione(actorFromRequest(req), req.params.chiave, req.query.lingua ?? "it");
     if (!r) return reply.code(404).send({ error: "avviso_sconosciuto" });

@@ -37,7 +37,7 @@
       "job-catalog": "Mansioni",
       "processes": "Catalogo dei processi",
       "approvals": "Approvazioni",
-      "projects": "Progetti",
+      "projects": "Panoramica dei Progetti",
       "users": "Persone",
       "recruiting": "Panoramica della selezione",
       "recruiting_candidates": "Candidati",
@@ -184,7 +184,8 @@
       "conf_privacy": "Privacy e segnalazioni",
       "cfg_piattaforma": "Piattaforma",
       "sel_esterna": "Selezione esterna",
-      "progetti": "Progetti"
+      "progetti": "Progetti",
+      "configuration": "Configurazione"
     },
     "modifica": {
       "apri": "Modifica la struttura della barra",

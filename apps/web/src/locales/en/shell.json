@@ -37,7 +37,7 @@
       "job-catalog": "Job roles",
       "processes": "Process catalog",
       "approvals": "Approvals",
-      "projects": "Projects",
+      "projects": "Projects overview",
       "users": "People",
       "recruiting": "Recruiting overview",
       "recruiting_candidates": "Candidates",
@@ -184,7 +184,8 @@
       "conf_privacy": "Privacy and reports",
       "cfg_piattaforma": "Platform",
       "sel_esterna": "External recruiting",
-      "progetti": "Projects"
+      "progetti": "Projects",
+      "configuration": "Configuration"
     },
     "modifica": {
       "apri": "Edit the sidebar structure",

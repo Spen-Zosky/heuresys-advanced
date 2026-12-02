@@ -10,8 +10,9 @@
  *   - Routes here use `requirePermission(":self")` perms from the seed.
  */
 import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
-import { QuadroQuerySchema, QuadroResponseSchema, RubricaResponseSchema, CreateMeRequestBodySchema, MeRequestListResponseSchema, MeRequestSubmittedSchema } from "@heuresys/shared";
+import { RisoluzioneParamsSchema, RisoluzioneQuerySchema, RisoluzioneResponseSchema, QuadroQuerySchema, QuadroResponseSchema, RubricaResponseSchema, CreateMeRequestBodySchema, MeRequestListResponseSchema, MeRequestSubmittedSchema } from "@heuresys/shared";
 import { areeDa, leggiQuadro } from "../quadro/service.js";
+import { leggiRisoluzione } from "../quadro/risoluzione.js";
 import { leggiRubrica } from "../rubrica/repository.js";
 import { organigrammaDi } from "../organigramma/service.js";
 import { OrganigrammaQuerySchema, OrganigrammaResponseSchema } from "@heuresys/shared";
@@ -516,6 +517,16 @@ export const meRoutes: FastifyPluginAsyncZod = async (app) => {
   }, async (req) =>
     leggiQuadro(actorFromRequest(req), areeDa(req.query.aree), (chiave, errore) =>
       req.log.warn({ chiave, err: errore }, "quadro: lente non calcolata"), req.query.lingua));
+
+  // Il percorso di risoluzione di un avviso del quadro (2026-12-02): elementi e azioni eseguibili.
+  app.get("/quadro/:chiave/risoluzione", {
+    preHandler: [requirePermission("user_profile:read:self")],
+    schema: { params: RisoluzioneParamsSchema, querystring: RisoluzioneQuerySchema, response: { 200: RisoluzioneResponseSchema } },
+  }, async (req, reply) => {
+    const r = await leggiRisoluzione(actorFromRequest(req), req.params.chiave, req.query.lingua ?? "it");
+    if (!r) return reply.code(404).send({ error: "avviso_sconosciuto" });
+    return r;
+  });
 
   app.get("/delegations", {
     preHandler: [requirePermission("approval:read:self")],

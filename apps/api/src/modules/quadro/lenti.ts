@@ -21,14 +21,14 @@ import { pool } from "../../db/client.js";
 import { contaSegnalazioniAperte } from "../whistleblowing/repository.js";
 
 /* Le persone attive del perimetro. */
-const PP = `pp AS (
+export const PP = `pp AS (
   SELECT u.user_id, u.user_tenant_id FROM sys.sys_users u
    WHERE u.user_status = 'ACTIVE' AND u.user_type IS DISTINCT FROM 'SERVICE'
      AND ($1::uuid[] IS NULL OR u.user_tenant_id = ANY($1::uuid[]))
      AND ($2::uuid[] IS NULL OR u.user_id = ANY($2::uuid[])))`;
 
 /* Le posizioni attive del perimetro: tutto il cliente, o le unità in cui lavora il perimetro. */
-const POS = `pos AS (
+export const POS = `pos AS (
   SELECT p.* FROM sys.sys_positions p
    WHERE p.position_is_active
      AND ($1::uuid[] IS NULL OR p.position_tenant_id = ANY($1::uuid[]))

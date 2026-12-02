@@ -1991,6 +1991,13 @@
     "riga": "Dettaglio della riga"
   },
   "organigramma": {
+    "riepilogoStaff": "{{staff}} unità di staff, {{persone}} persone (con il vertice)",
+    "riepilogoDivisioni_one": "{{count}} divisione, {{persone}} persone",
+    "riepilogoDivisioni_other": "{{count}} divisioni, {{persone}} persone",
+    "riepilogoDirezioni_one": "{{count}} direzione di linea, {{persone}} persone; le {{staff}} di staff sono nel diagramma della Direzione Generale",
+    "riepilogoDirezioni_other": "{{count}} direzioni di linea, {{persone}} persone; le {{staff}} di staff sono nel diagramma della Direzione Generale",
+    "riepilogoUffici_one": "{{count}} ufficio, {{persone}} persone",
+    "riepilogoUffici_other": "{{count}} uffici, {{persone}} persone",
     "staffDg": "Staff della Direzione Generale",
     "dgStaff": "Direzione Generale e staff",
     "divisioni": "Divisioni",

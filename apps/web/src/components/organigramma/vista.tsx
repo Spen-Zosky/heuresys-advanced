@@ -28,7 +28,8 @@ import { conVertice, gruppi, type Gruppo, type UnitaBlocco } from "@/lib/organig
 function perLivello(tutte: UnitaBlocco[], livello: "DIVISION" | "DEPARTMENT" | "OFFICE"): UnitaBlocco[] {
   const { unita } = conVertice(tutte);
   const perId = new Map(unita.map((u) => [u.id, u]));
-  const inFiliale = new Set(gruppi(tutte, "").flatMap((g) => (g.chiave === "filiali" ? g.unita.map((u) => u.id) : [])));
+  // Il vertice del gruppo filiali (la direzione da cui dipendono) è una unità di linea, non una filiale.
+  const inFiliale = new Set(gruppi(tutte, "").flatMap((g) => (g.chiave === "filiali" ? g.unita.filter((u) => u.id !== g.vertice?.id).map((u) => u.id) : [])));
   const scelte = unita.filter((u) => u.tipo === livello && !u.staff && !u.filiale && !inFiliale.has(u.id));
   const radice = unita.find((u) => !u.padreId);
   const ids = new Set(scelte.map((u) => u.id));
@@ -99,28 +100,36 @@ export function VistaOrganigramma({
   // con il suo codice del modello, scritto in parole.
   const titolo = (g: Gruppo) => (g.sede ? sedeInParole(g.sede, t) : t(`organigramma.${g.chiave}`));
   // Le unità contate sono i riquadri disegnati: la società, quando è l'etichetta del disegno, non lo è.
-  const quante = (us: UnitaBlocco[]) => conVertice(us).unita.length;
+  // Ogni unità attiva conta, compresa la società (che nel disegno è l'etichetta): i totali coincidono con le altre pagine.
+  const quante = (us: UnitaBlocco[]) => us.length;
   const societa = conVertice(blocchi).etichetta;
 
   // Diagrammi presentati di default, in quest'ordine (Enzo, 2/12/2026): completo, Direzione Generale e
   // staff, sede centrale, divisioni, direzioni, uffici, filiali. Lo staff è sempre un cluster a lato.
-  const centrale = gr.find((g) => g.chiave === "centrale");
-  const altreSedi = gr.filter((g) => g.chiave !== "centrale" && g.chiave !== "filiali");
+  // La sede centrale è tutto ciò che non è una filiale: la sede dichiarata da un'unità (per esempio un'unità
+  // «Ufficio») non crea un diagramma in più fra i sette.
+  const nonFiliali = gr.filter((g) => g.chiave !== "filiali");
+  const centrale: Gruppo | undefined = nonFiliali.length
+    ? { chiave: "centrale", unita: nonFiliali.flatMap((g) => g.unita), vertice: null, sedi: 1, addetti: nonFiliali.reduce((a, g) => a + g.addetti, 0) }
+    : undefined;
   const filiali = gr.find((g) => g.chiave === "filiali");
   const somma = (us: UnitaBlocco[]) => us.reduce((s, u) => s + u.persone.length, 0);
-  const daLista = (chiave: string, titoloX: string, us: UnitaBlocco[], nota?: string): Sezione | null =>
-    us.length > 1 ? { chiave, titolo: titoloX, unita: us, riepilogo: t("organigramma.riepilogo", { unita: us.length, persone: somma(us) }), nota, etichetta: societa } : null;
+  // Il riepilogo di un livello conta le unità di quel livello (le altre, mostrate come intestazione, no).
+  const daLista = (chiave: string, titoloX: string, us: UnitaBlocco[], riepilogo: string, nota?: string): Sezione | null =>
+    us.length > 1 ? { chiave, titolo: titoloX, unita: us, riepilogo, nota, etichetta: societa } : null;
+  const diTipo = (us: UnitaBlocco[], tipo: string) => us.filter((u) => u.tipo === tipo && !u.staff);
+  const dg = soloStaff(blocchi), div = perLivello(blocchi, "DIVISION"), dir = perLivello(blocchi, "DEPARTMENT"), uff = perLivello(blocchi, "OFFICE");
+  const nStaff = dg.filter((u) => u.staff).length;
   const daGruppo = (g: Gruppo): Sezione => ({
     chiave: g.chiave, titolo: titolo(g), unita: g.unita,
     riepilogo: g.chiave === "filiali" ? t("organigramma.riepilogoFiliali", { sedi: g.sedi, unita: g.unita.length - 1, persone: g.addetti }) : t("organigramma.riepilogo", { unita: quante(g.unita), persone: g.addetti }),
   });
   const sezioni: Sezione[] = [
-    daLista("dg-staff", t("organigramma.dgStaff"), soloStaff(blocchi), t("organigramma.dgStaffNota")),
+    daLista("dg-staff", t("organigramma.dgStaff"), dg, t("organigramma.riepilogoStaff", { staff: nStaff, persone: somma(dg) }), t("organigramma.dgStaffNota")),
     centrale ? daGruppo(centrale) : null,
-    daLista("divisioni", t("organigramma.divisioni"), perLivello(blocchi, "DIVISION"), t("organigramma.divisioniNota")),
-    daLista("direzioni", t("organigramma.direzioni"), perLivello(blocchi, "DEPARTMENT"), t("organigramma.direzioniNota")),
-    daLista("uffici", t("organigramma.uffici"), perLivello(blocchi, "OFFICE")),
-    ...altreSedi.map(daGruppo),
+    daLista("divisioni", t("organigramma.divisioni"), div, t("organigramma.riepilogoDivisioni", { count: diTipo(div, "DIVISION").length, persone: somma(diTipo(div, "DIVISION")) }), t("organigramma.divisioniNota")),
+    daLista("direzioni", t("organigramma.direzioni"), dir, t("organigramma.riepilogoDirezioni", { count: diTipo(dir, "DEPARTMENT").length, staff: nStaff, persone: somma(diTipo(dir, "DEPARTMENT")) }), t("organigramma.direzioniNota")),
+    daLista("uffici", t("organigramma.uffici"), uff, t("organigramma.riepilogoUffici", { count: diTipo(uff, "OFFICE").length, persone: somma(diTipo(uff, "OFFICE")) })),
     filiali ? daGruppo(filiali) : null,
   ].filter((x): x is Sezione => x !== null);
 

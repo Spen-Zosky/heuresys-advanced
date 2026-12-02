@@ -1991,6 +1991,13 @@
     "riga": "Row detail"
   },
   "organigramma": {
+    "riepilogoStaff": "{{staff}} staff units, {{persone}} people (including the top)",
+    "riepilogoDivisioni_one": "{{count}} division, {{persone}} people",
+    "riepilogoDivisioni_other": "{{count}} divisions, {{persone}} people",
+    "riepilogoDirezioni_one": "{{count}} line department, {{persone}} people; the {{staff}} staff departments are in the General Management diagram",
+    "riepilogoDirezioni_other": "{{count}} line departments, {{persone}} people; the {{staff}} staff departments are in the General Management diagram",
+    "riepilogoUffici_one": "{{count}} office, {{persone}} people",
+    "riepilogoUffici_other": "{{count}} offices, {{persone}} people",
     "staffDg": "General Management staff",
     "dgStaff": "General Management and staff",
     "divisioni": "Divisions",

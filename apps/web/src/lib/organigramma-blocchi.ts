@@ -95,7 +95,7 @@ export function conVertice<T extends UnitaBlocco>(unita: T[]): { unita: T[]; eti
     ...g, padreId: null, apri: r.id,
     persone: [...r.persone, ...g.persone], addettiTotali: Math.max(r.addettiTotali, g.addettiTotali),
   };
-  const sottoG = unita.filter((u) => u.padreId === g.id).map((u) => (u.tipo === "DEPARTMENT" ? { ...u, staff: true } : u));
+  const sottoG = unita.filter((u) => u.padreId === g.id).map((u) => (u.tipo === "DEPARTMENT" || u.staff ? { ...u, staff: true } : u));
   // Staff della Direzione Generale: le unità sotto la società (oltre alla direzione generale) e le
   // direzioni (DEPARTMENT) appese direttamente alla direzione generale, come Marketing.
   const staff = unita.filter((u) => u.padreId === r.id && u.id !== g.id).map((u) => ({ ...u, padreId: g.id, staff: true }));

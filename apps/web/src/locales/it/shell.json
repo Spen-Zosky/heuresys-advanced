@@ -114,7 +114,7 @@
       "me_performance": "Le mie valutazioni",
       "me_kpis": "I miei indicatori",
       "me_analytics": "Le mie analisi",
-      "tenant-processes": "Processi",
+      "tenant-processes": "Processi del tenant",
       "organization_backstage": "Backstage",
       "admin_agent-weekly-summary": "Riepilogo settimanale",
       "recruiting_interviews": "Colloqui",
@@ -182,7 +182,9 @@
       "comp_analisi": "Analisi delle competenze",
       "me_comunicazioni": "Comunicazioni",
       "conf_privacy": "Privacy e segnalazioni",
-      "cfg_piattaforma": "Piattaforma"
+      "cfg_piattaforma": "Piattaforma",
+      "sel_esterna": "Selezione esterna",
+      "progetti": "Progetti"
     },
     "modifica": {
       "apri": "Modifica la struttura della barra",

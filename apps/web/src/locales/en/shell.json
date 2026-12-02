@@ -114,7 +114,7 @@
       "me_performance": "My reviews",
       "me_kpis": "My indicators",
       "me_analytics": "My analytics",
-      "tenant-processes": "Processes",
+      "tenant-processes": "Tenant processes",
       "organization_backstage": "Backstage",
       "admin_agent-weekly-summary": "Weekly summary",
       "recruiting_interviews": "Interviews",
@@ -182,7 +182,9 @@
       "comp_analisi": "Skills analysis",
       "me_comunicazioni": "Communications",
       "conf_privacy": "Privacy and reports",
-      "cfg_piattaforma": "Platform"
+      "cfg_piattaforma": "Platform",
+      "sel_esterna": "External recruiting",
+      "progetti": "Projects"
     },
     "modifica": {
       "apri": "Edit the sidebar structure",

@@ -24,13 +24,17 @@ BEGIN
   SELECT count(*) INTO n FROM staging.rtl_filiali_sedi_undo g JOIN sys.sys_branches b ON b.branch_id = g.chiave
    WHERE g.run_id = v_run AND g.annullato_il IS NULL AND (to_jsonb(b) - 'updated_at') = (g.riga_dopo - 'updated_at');
   IF n <> 9 THEN RAISE EXCEPTION 'guardia: % righe sede non sono più quelle scritte dalla corsa; niente scritto', 9 - n; END IF;
+  -- Il trigger di updated_at riscriverebbe now(): per un ritorno esatto lo si sospende dentro questa transazione
+  -- (se la transazione finisce in ROLLBACK, anche la sospensione torna com'era).
+  ALTER TABLE sys.sys_branches DISABLE TRIGGER sys_branches_set_updated_at;
   FOR r IN SELECT chiave, azione, riga_prima FROM staging.rtl_filiali_sedi_undo WHERE run_id = v_run AND annullato_il IS NULL LOOP
     IF r.azione = 'INSERT' THEN
       DELETE FROM sys.sys_branches WHERE branch_id = r.chiave;
     ELSE
-      UPDATE sys.sys_branches SET branch_metadata = (r.riga_prima->'branch_metadata'), updated_at = now() WHERE branch_id = r.chiave;
+      UPDATE sys.sys_branches SET branch_metadata = (r.riga_prima->'branch_metadata'), updated_at = (r.riga_prima->>'updated_at')::timestamptz WHERE branch_id = r.chiave;
     END IF;
   END LOOP;
+  ALTER TABLE sys.sys_branches ENABLE TRIGGER sys_branches_set_updated_at;
   UPDATE staging.rtl_filiali_sedi_undo SET annullato_il = clock_timestamp() WHERE run_id = v_run AND annullato_il IS NULL;
 END $$;
 \if :applica

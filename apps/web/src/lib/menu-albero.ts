@@ -255,11 +255,11 @@ export const PERCORSO: Record<string, { gruppo: string; ramo: string[]; ordine: 
   "/organization": { gruppo: "organization", ramo: ["org_diagnosi"], ordine: 190 },
   "/org-director/health": { gruppo: "organization", ramo: ["org_diagnosi"], ordine: 200 },
   "/org-director/vrio": { gruppo: "organization", ramo: ["org_diagnosi"], ordine: 210 },
-  "/projects": { gruppo: "organization", ramo: ["org_scenari"], ordine: 220 },
-  "/dashboard/process": { gruppo: "organization", ramo: ["dash_processi"], ordine: 230 },
-  "/tenant-processes": { gruppo: "organization", ramo: ["dash_processi"], ordine: 240 },
-  "/processes": { gruppo: "organization", ramo: ["dash_processi"], ordine: 250 },
-  "/approvals": { gruppo: "organization", ramo: ["dash_processi"], ordine: 260 },
+  "/projects": { gruppo: "organization", ramo: ["org_scenari", "progetti"], ordine: 270 },
+  "/dashboard/process": { gruppo: "organization", ramo: ["org_scenari", "dash_processi"], ordine: 230 },
+  "/tenant-processes": { gruppo: "organization", ramo: ["org_scenari", "dash_processi"], ordine: 240 },
+  "/processes": { gruppo: "organization", ramo: ["org_scenari", "dash_processi"], ordine: 250 },
+  "/approvals": { gruppo: "organization", ramo: ["org_scenari", "dash_processi"], ordine: 260 },
   "/users": { gruppo: "people", ramo: [], ordine: 270 },
   "/recruiting": { gruppo: "people", ramo: ["persone_anagrafica"], ordine: 280 },
   "/recruiting/requisitions": { gruppo: "people", ramo: ["persone_anagrafica"], ordine: 290 },
@@ -362,7 +362,7 @@ export const PERCORSO: Record<string, { gruppo: string; ramo: string[]; ordine: 
   "/system-health": { gruppo: "configuration", ramo: ["cfg_piattaforma"], ordine: 1260 },
   "/content": { gruppo: "configuration", ramo: ["cfg_piattaforma"], ordine: 1270 },
   "/leads": { gruppo: "configuration", ramo: ["cfg_piattaforma"], ordine: 1280 },
-  "/process-owner": { gruppo: "organization", ramo: ["dash_processi"], ordine: 1290 },
+  "/process-owner": { gruppo: "organization", ramo: ["org_scenari", "dash_processi"], ordine: 1290 },
 };
 
 /** Icone dei gruppi e dei rami (lucide, forma PascalCase, tutte presenti nella mappa del layout). */

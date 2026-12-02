@@ -93,7 +93,7 @@ export function PercorsoAvviso({ chiave, hrefAzione, etichettaAzione, onFatto }:
                 ) : e.azioni.length > 0 ? (
                   <span className="flex gap-1">
                     {e.azioni.map((a) => (
-                      <Button key={a.codice} type="button" size="sm" variant={a.codice === "approva" ? "default" : "outline"} disabled={esegui.isPending}
+                      <Button key={a.codice} type="button" size="sm" variant={a.codice === "approva" ? undefined : "outline"} disabled={esegui.isPending}
                         onClick={() => esegui.mutate({ elemento: e.id, percorso: a.percorso, corpo: a.corpo, codice: a.codice })}>{a.etichetta}</Button>
                     ))}
                   </span>

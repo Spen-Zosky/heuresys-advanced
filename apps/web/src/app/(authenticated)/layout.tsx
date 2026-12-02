@@ -487,11 +487,9 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
   for (const section of sections) {
     for (const i of section.interfaces) {
       const { gruppo, ramo, ordine } = ramoDi(i.route, i.sidebarGroup);
-      // Il registro delle interfacce porta le etichette in italiano: in inglese si traducono per
-      // rotta (`shell:nav.voci.<rotta>`); una rotta senza traduzione tiene l'etichetta del registro.
-      const etichetta = i18n.language === "en"
-        ? t(`shell:nav.voci.${i.route.replace(/^\//, "").replace(/\//g, "_")}`, { defaultValue: i.label })
-        : i.label;
+      // Il registro delle interfacce porta le etichette in italiano; i nomi della struttura scelta da Enzo (2/12)
+      // stanno per rotta in `shell:nav.voci.<rotta>`, in italiano e in inglese; senza traduzione vale il registro.
+      const etichetta = t(`shell:nav.voci.${i.route.replace(/^\//, "").replace(/\//g, "_")}`, { defaultValue: i.label });
       const voce = { id: i.code, label: inizialeMaiuscola(etichetta), href: i.route, icona: ICONA_VOCE[i.route] ?? i.icon ?? null, ordine: ordine ?? i.order, ramo, ...(NAV_TESTID[i.code] ? { testId: NAV_TESTID[i.code] } : {}) };
       const arr = byGroup.get(gruppo);
       if (arr) arr.push(voce);
@@ -520,9 +518,7 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
     const visibili = new Map<string, VoceMenu & { gruppoCodice: string }>();
     for (const section of sections) {
       for (const i of section.interfaces) {
-        const etichetta = i18n.language === "en"
-          ? t(`shell:nav.voci.${i.route.replace(/^\//, "").replace(/\//g, "_")}`, { defaultValue: i.label })
-          : i.label;
+        const etichetta = t(`shell:nav.voci.${i.route.replace(/^\//, "").replace(/\//g, "_")}`, { defaultValue: i.label });
         visibili.set(i.code, {
           id: i.code, label: inizialeMaiuscola(etichetta), href: i.route, icona: ICONA_VOCE[i.route] ?? i.icon ?? null,
           ordine: i.order, gruppoCodice: ramoDi(i.route, i.sidebarGroup).gruppo,

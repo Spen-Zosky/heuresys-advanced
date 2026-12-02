@@ -30,7 +30,8 @@
 --     lavoro e spesa dell'agente, il richiedente è un attore). Non dichiarano classi.
 --   · `requisition` era già classificata (senza dati di persona).
 --
--- IL CONTEGGIO TOTALE DELLE DICHIARAZIONI si sposta qui da 000554, che lo teneva a 59: 59 + 1 = 60.
+-- IL CONTEGGIO TOTALE DELLE DICHIARAZIONI non si controlla più qui né in 000554: lo verifica solo l'ultima
+-- migrazione che ne aggiunge (59 in 000554, più la dichiarazione di questo file).
 -- Il file 000554 è stato emendato per togliere il proprio controllo del totale (ADR-0035: si emenda il file,
 -- niente cancellazioni di dati), perché la catena si riapplica a ogni rilascio e un 59 fisso cadrebbe
 -- appena questo file aggiunge la sua dichiarazione.
@@ -110,7 +111,7 @@ SELECT i.ui_interface_id, v.classe
 ON CONFLICT ON CONSTRAINT sys_ui_interface_data_classes_uq DO NOTHING;
 
 DO $$
-DECLARE n int; v_cambiate int; n_totale int;
+DECLARE n int; v_cambiate int;
 BEGIN
   -- 1. I permessi dichiarati esistono: una coppia che non corrisponde a nulla nasconde la voce a tutti.
   SELECT count(*) INTO n FROM sys.sys_auth_permissions
@@ -149,17 +150,13 @@ BEGIN
                                   '/admin/dati-di-riferimento', '/admin/agent-requests', '/me/faldone');
   IF n <> 8 THEN RAISE EXCEPTION '000555: attese 8 traduzioni EN, trovate %', n; END IF;
 
-  -- 5. Le dichiarazioni di classe: quella di questo file, e il totale (spostato qui da 000554: 59 + 1 = 60).
+  -- 5. Le dichiarazioni di classe: quella di questo file.
   SELECT count(*) INTO n
     FROM sys.sys_ui_interface_data_classes dc
     JOIN sys.sys_ui_interfaces i ON i.ui_interface_id = dc.ui_interface_id
    WHERE i.ui_interface_code = 'analytics-skills-graph' AND dc.data_class = 'SKILL';
   IF n <> 1 THEN RAISE EXCEPTION '000555: attesa 1 dichiarazione di classe, trovate %', n; END IF;
-  SELECT count(*) INTO n_totale FROM sys.sys_ui_interface_data_classes;
-  IF n_totale <> 60 THEN
-    RAISE EXCEPTION '000555: le dichiarazioni di classe totali sono % invece di 60 — chi ne aggiunge '
-                    'sposta questo conteggio nel proprio file', n_totale;
-  END IF;
+  -- Il totale delle dichiarazioni di classe non si controlla qui: lo verifica solo l'ultima migrazione che ne aggiunge.
 
   RAISE NOTICE '000555: 8 voci di menu (7 con permesso, il faldone sempre visibile), 1 dichiarazione di classe, 0 voci cambiate';
 END $$;

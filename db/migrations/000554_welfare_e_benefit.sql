@@ -32,7 +32,7 @@
 -- LA VOCE DI MENU: «Welfare e benefit», /compensation/benefits, gruppo people dopo i cicli di revisione
 -- salariale (451), con il permesso che la rotta esige (compensation_intelligence:read, come le altre pagine
 -- della retribuzione) e la classe COMPENSATION. Il conteggio totale delle dichiarazioni di classe si sposta
--- qui da 000550: 58 + 1 = 59 (poi spostato in 000555).
+-- qui da 000550: 58 + 1 = 59 (poi spostato in 000555: 60).
 --
 -- IDEMPOTENTE: IF NOT EXISTS, vincoli DROP/ADD, ON CONFLICT DO NOTHING con identificativi deterministici
 -- (uuid_generate_v5), quindi una passata successiva non riscrive un'adesione che nel frattempo è cambiata.

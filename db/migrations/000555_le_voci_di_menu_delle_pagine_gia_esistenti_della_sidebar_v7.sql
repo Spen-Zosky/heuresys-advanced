@@ -17,17 +17,18 @@
 --                                                          è il punto di controllo e ognuno vede il proprio
 --
 -- LE CLASSI DI DATO (cancello di domains-f7.integration.test.ts), decise in apps/api/src/lib/scope/data-classes.ts:
---   · `gdpr` → PERSONAL: la voce Privacy la dichiara (le richieste degli interessati nominano persone).
+--   · `gdpr` → senza dati di persona: la mappa dei dati e il registro delle richieste (tipo, stato, date,
+--     identificativo opaco) non portano contenuto di persona; i dati escono solo dall'esportazione (POST).
 --   · `analytics` è multiclasse: il grafo delle competenze dichiara SKILL.
---   · `candidate`, `reference_sync`, `agent_request` → senza dati di persona dell'organico, con la ragione
+--   · `candidate`, `reference_sync`, `agent_request` → pure senza dati di persona dell'organico, con la ragione
 --     scritta nel file di classificazione (candidati esterni come `leads`; tassonomie di riferimento;
 --     lavoro e spesa dell'agente, il richiedente è un attore). Non dichiarano classi.
 --   · `requisition` era già classificata (senza dati di persona).
 --
--- IL CONTEGGIO TOTALE DELLE DICHIARAZIONI si sposta qui da 000554, che lo teneva a 59: 59 + 2 = 61.
+-- IL CONTEGGIO TOTALE DELLE DICHIARAZIONI si sposta qui da 000554, che lo teneva a 59: 59 + 1 = 60.
 -- Il file 000554 è stato emendato per togliere il proprio controllo del totale (ADR-0035: si emenda il file,
 -- niente cancellazioni di dati), perché la catena si riapplica a ogni rilascio e un 59 fisso cadrebbe
--- appena questo file aggiunge le sue due dichiarazioni.
+-- appena questo file aggiunge la sua dichiarazione.
 --
 -- I GRUPPI DEL REGISTRO sono quelli esistenti; i rami li decide il frontend (menu-albero.ts, PERCORSO).
 -- Icone presenti in ICON_MAP del layout; l'ordine qui è quello del gruppo del registro.
@@ -96,10 +97,10 @@ ON CONFLICT (entity_table, entity_id, field, locale)
   WHERE (sys_reference_translations.text, sys_reference_translations.source)
         IS DISTINCT FROM (EXCLUDED.text, 'MANUAL');
 
--- Le classi di dato delle due voci che mostrano persone o competenze.
+-- La classe di dato della voce che mostra competenze.
 INSERT INTO sys.sys_ui_interface_data_classes (ui_interface_id, data_class)
 SELECT i.ui_interface_id, v.classe
-  FROM (VALUES ('privacy', 'PERSONAL'), ('analytics-skills-graph', 'SKILL')) AS v(codice, classe)
+  FROM (VALUES ('analytics-skills-graph', 'SKILL')) AS v(codice, classe)
   JOIN sys.sys_ui_interfaces i ON i.ui_interface_code = v.codice
 ON CONFLICT ON CONSTRAINT sys_ui_interface_data_classes_uq DO NOTHING;
 
@@ -143,20 +144,19 @@ BEGIN
                                   '/admin/dati-di-riferimento', '/admin/agent-requests', '/me/faldone');
   IF n <> 8 THEN RAISE EXCEPTION '000555: attese 8 traduzioni EN, trovate %', n; END IF;
 
-  -- 5. Le dichiarazioni di classe: le due di questo file, e il totale (spostato qui da 000554: 59 + 2 = 61).
+  -- 5. Le dichiarazioni di classe: quella di questo file, e il totale (spostato qui da 000554: 59 + 1 = 60).
   SELECT count(*) INTO n
     FROM sys.sys_ui_interface_data_classes dc
     JOIN sys.sys_ui_interfaces i ON i.ui_interface_id = dc.ui_interface_id
-   WHERE (i.ui_interface_code = 'privacy' AND dc.data_class = 'PERSONAL')
-      OR (i.ui_interface_code = 'analytics-skills-graph' AND dc.data_class = 'SKILL');
-  IF n <> 2 THEN RAISE EXCEPTION '000555: attese 2 dichiarazioni di classe, trovate %', n; END IF;
+   WHERE i.ui_interface_code = 'analytics-skills-graph' AND dc.data_class = 'SKILL';
+  IF n <> 1 THEN RAISE EXCEPTION '000555: attesa 1 dichiarazione di classe, trovate %', n; END IF;
   SELECT count(*) INTO n_totale FROM sys.sys_ui_interface_data_classes;
-  IF n_totale <> 61 THEN
-    RAISE EXCEPTION '000555: le dichiarazioni di classe totali sono % invece di 61 — chi ne aggiunge '
+  IF n_totale <> 60 THEN
+    RAISE EXCEPTION '000555: le dichiarazioni di classe totali sono % invece di 60 — chi ne aggiunge '
                     'sposta questo conteggio nel proprio file', n_totale;
   END IF;
 
-  RAISE NOTICE '000555: 8 voci di menu (7 con permesso, il faldone sempre visibile), 2 dichiarazioni di classe, 0 voci cambiate';
+  RAISE NOTICE '000555: 8 voci di menu (7 con permesso, il faldone sempre visibile), 1 dichiarazione di classe, 0 voci cambiate';
 END $$;
 
 COMMIT;

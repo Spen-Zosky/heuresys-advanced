@@ -209,6 +209,7 @@ export const RESOURCE_SENZA_DATI_DI_PERSONA: Readonly<Record<string, string>> = 
   // (la tassonomia delle classi descrive i dati dei dipendenti). `reference_sync`: tassonomie e dati di
   // riferimento, nessuna persona. `agent_request`: lavoro e spesa dell'agente; il richiedente è un attore
   // (paternità, come `created_by`), non il soggetto del dato.
+  gdpr: "registro di accountability del trattamento: mappa dei dati per tabella e richieste degli interessati con tipo, stato, date e identificativo opaco dell'interessato, nessun contenuto di persona (misurato su listGdprRequests); i dati personali escono solo dall'esportazione (gdpr:export, POST)",
   candidate: "candidati ESTERNI all'organico (come `leads`, `interview`, `offer`): la tassonomia delle classi descrive i dati dei dipendenti",
   reference_sync: "dati di riferimento e tassonomie: nessuna persona",
   agent_request: "richieste dell'agente: testo, perimetro e previsione di spesa; il richiedente è un attore, non il soggetto del dato",
@@ -341,8 +342,6 @@ export const RESOURCE_DATA_CLASS: Readonly<Record<string, DataClass>> = {
   // la prima dice *cosa mostra*, la seconda *a chi è aperto*.
   organization_unit: "PERSONAL",
   user_profile: "PERSONAL",
-  // 000555: la voce Privacy mostra le richieste degli interessati e la mappa dei dati personali.
-  gdpr: "PERSONAL",
   document: "PERSONAL",
   certification: "PERSONAL",
   career: "PERSONAL",

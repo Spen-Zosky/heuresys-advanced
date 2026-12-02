@@ -245,6 +245,8 @@ export const PERCORSO: Record<string, { gruppo: string; ramo: string[]; ordine: 
   "/approvals": { gruppo: "dashboards", ramo: ["dash_aree", "dash_processi"], ordine: 130 },
   "/process-owner": { gruppo: "dashboards", ramo: ["dash_aree", "dash_processi"], ordine: 140 },
   "/projects": { gruppo: "dashboards", ramo: ["dash_aree"], ordine: 160 },
+  "/tenant-processes/ispeziona": { gruppo: "organization", ramo: ["org_scenari", "dash_processi"], ordine: 281 },
+  "/projects/ispeziona": { gruppo: "organization", ramo: ["org_scenari", "progetti"], ordine: 321 },
   "/dashboard/hr": { gruppo: "dashboards", ramo: ["dash_aree"], ordine: 170 },
   "/organization/org-chart": { gruppo: "organization", ramo: ["org_struttura"], ordine: 180 },
   "/organization/hierarchy-levels": { gruppo: "organization", ramo: ["org_struttura"], ordine: 210 },

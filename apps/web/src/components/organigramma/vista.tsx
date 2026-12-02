@@ -23,6 +23,27 @@ import { Button } from "@heuresys/ui";
 import { useFormat } from "@/lib/format";
 import { sedeInParole } from "@/lib/enum-labels";
 import { conVertice, gruppi, type Gruppo, type UnitaBlocco } from "@/lib/organigramma-blocchi";
+
+/** Le unità di un tipo di livello con i padri che le portano, per i diagrammi di livello (Divisioni, Direzioni, Uffici). */
+function perLivello(tutte: UnitaBlocco[], livello: "DIVISION" | "DEPARTMENT" | "OFFICE"): UnitaBlocco[] {
+  const { unita } = conVertice(tutte);
+  const perId = new Map(unita.map((u) => [u.id, u]));
+  const inFiliale = new Set(gruppi(tutte, "").flatMap((g) => (g.chiave === "filiali" ? g.unita.map((u) => u.id) : [])));
+  const scelte = unita.filter((u) => u.tipo === livello && !u.staff && !u.filiale && !inFiliale.has(u.id));
+  const radice = unita.find((u) => !u.padreId);
+  const ids = new Set(scelte.map((u) => u.id));
+  if (livello === "OFFICE") for (const u of scelte) { const p = u.padreId ? perId.get(u.padreId) : undefined; if (p && p !== radice) ids.add(p.id); }
+  if (livello === "DEPARTMENT") for (const u of scelte) { const p = u.padreId ? perId.get(u.padreId) : undefined; if (p && p !== radice) ids.add(p.id); }
+  if (livello === "DIVISION" && radice) ids.add(radice.id);
+  return unita.filter((u) => ids.has(u.id)).map((u) => (u.padreId && ids.has(u.padreId) ? u : { ...u, padreId: null }));
+}
+
+/** Il vertice con il suo staff (Direzione Generale e staff). */
+function soloStaff(tutte: UnitaBlocco[]): UnitaBlocco[] {
+  const { unita } = conVertice(tutte);
+  const radice = unita.find((u) => !u.padreId);
+  return radice ? unita.filter((u) => u.id === radice.id || (u.staff && u.padreId === radice.id)) : [];
+}
 import { useOrganigramma, aBlocchi } from "./dati";
 import { useScheda } from "@/components/scheda-rapida";
 import { SchedePagina } from "@/components/schede-pagina";
@@ -32,6 +53,8 @@ import { OrganigrammaBlocchi } from "./blocchi";
 import { OrganigrammaNodi } from "./nodi";
 
 export { useOrganigramma, aBlocchi };
+
+interface Sezione { chiave: string; titolo: string; unita: UnitaBlocco[]; riepilogo: string; nota?: string | undefined; etichetta?: string | null | undefined }
 
 export function VistaOrganigramma({
   tenantId, evidenzia, testId = "organigramma",
@@ -79,6 +102,28 @@ export function VistaOrganigramma({
   const quante = (us: UnitaBlocco[]) => conVertice(us).unita.length;
   const societa = conVertice(blocchi).etichetta;
 
+  // Diagrammi presentati di default, in quest'ordine (Enzo, 2/12/2026): completo, Direzione Generale e
+  // staff, sede centrale, divisioni, direzioni, uffici, filiali. Lo staff è sempre un cluster a lato.
+  const centrale = gr.find((g) => g.chiave === "centrale");
+  const altreSedi = gr.filter((g) => g.chiave !== "centrale" && g.chiave !== "filiali");
+  const filiali = gr.find((g) => g.chiave === "filiali");
+  const somma = (us: UnitaBlocco[]) => us.reduce((s, u) => s + u.persone.length, 0);
+  const daLista = (chiave: string, titoloX: string, us: UnitaBlocco[], nota?: string): Sezione | null =>
+    us.length > 1 ? { chiave, titolo: titoloX, unita: us, riepilogo: t("organigramma.riepilogo", { unita: us.length, persone: somma(us) }), nota, etichetta: societa } : null;
+  const daGruppo = (g: Gruppo): Sezione => ({
+    chiave: g.chiave, titolo: titolo(g), unita: g.unita,
+    riepilogo: g.chiave === "filiali" ? t("organigramma.riepilogoFiliali", { sedi: g.sedi, unita: g.unita.length - 1, persone: g.addetti }) : t("organigramma.riepilogo", { unita: quante(g.unita), persone: g.addetti }),
+  });
+  const sezioni: Sezione[] = [
+    daLista("dg-staff", t("organigramma.dgStaff"), soloStaff(blocchi), t("organigramma.dgStaffNota")),
+    centrale ? daGruppo(centrale) : null,
+    daLista("divisioni", t("organigramma.divisioni"), perLivello(blocchi, "DIVISION"), t("organigramma.divisioniNota")),
+    daLista("direzioni", t("organigramma.direzioni"), perLivello(blocchi, "DEPARTMENT"), t("organigramma.direzioniNota")),
+    daLista("uffici", t("organigramma.uffici"), perLivello(blocchi, "OFFICE")),
+    ...altreSedi.map(daGruppo),
+    filiali ? daGruppo(filiali) : null,
+  ].filter((x): x is Sezione => x !== null);
+
   const vistaBlocchi = (
     <div className="space-y-6" data-testid={`${testId}-blocchi`}>
       <p className="text-xs text-muted-foreground">{t("organigramma.legenda")}{societa ? ` ${t("organigramma.legendaSocieta", { societa })}` : ""}</p>
@@ -87,17 +132,14 @@ export function VistaOrganigramma({
         <p className="text-xs text-muted-foreground">{t("organigramma.completoNota")}</p>
         <OrganigrammaBlocchi unita={blocchi} conPersone={false} {...(apri ? { onApri: apri } : {})} {...(evidenzia ? { evidenzia } : {})} nomeFile={`organigramma_${nome}`} ariaLabel={t("organigramma.aria", { cliente: d.cliente })} altezzaMax="45vh" />
       </section>
-      {gr.map((g) => (
-        <section key={g.chiave} className="space-y-1" data-testid={`${testId}-gruppo-${g.chiave}`}>
+      {sezioni.map((x) => (
+        <section key={x.chiave} className="space-y-1" data-testid={`${testId}-gruppo-${x.chiave}`}>
           <h3 className="text-sm font-semibold">
-            {titolo(g)}{" "}
-            <span className="font-normal text-muted-foreground">
-              — {g.chiave === "filiali"
-                ? t("organigramma.riepilogoFiliali", { sedi: g.sedi, unita: g.unita.length - 1, persone: g.addetti })
-                : t("organigramma.riepilogo", { unita: quante(g.unita), persone: g.addetti })}
-            </span>
+            {x.titolo}{" "}
+            <span className="font-normal text-muted-foreground">— {x.riepilogo}</span>
           </h3>
-          <OrganigrammaBlocchi unita={g.unita} {...(apri ? { onApri: apri } : {})} {...(evidenzia ? { evidenzia } : {})} nomeFile={`organigramma_${nome}_${g.chiave}`} ariaLabel={titolo(g)} />
+          {x.nota ? <p className="text-xs text-muted-foreground">{x.nota}</p> : null}
+          <OrganigrammaBlocchi unita={x.unita} {...(x.etichetta ? { etichetta: x.etichetta } : {})} {...(apri ? { onApri: apri } : {})} {...(evidenzia ? { evidenzia } : {})} nomeFile={`organigramma_${nome}_${x.chiave}`} ariaLabel={x.titolo} />
         </section>
       ))}
     </div>

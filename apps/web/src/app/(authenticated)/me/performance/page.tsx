@@ -66,11 +66,11 @@ export default function MePerformancePage() {
             ? <MaskedCell />
             : <span className="text-xs">{typeof r.potentialRating === "string" ? enumLabel("potential", r.potentialRating) : r.potentialRating != null ? fmt.numeroFisso(r.potentialRating, 2) : "—"}</span>,
       },
-    ],
       {
         header: t("performance.colStatus"),
         cell: (r) => (r.status ? <EnumStatusBadge domain="status" value={r.status} /> : <span className="text-xs">—</span>),
       },
+    ],
     // `voto` è una closure stabile sui soli argomenti: la dipendenza vera è `t`.
     [t, enumLabel, fmt, voto],
   );

@@ -73,6 +73,8 @@ export const TenantProcessActivitySchema = z.object({
   output: z.string().nullable(),
   unitId: z.uuid().nullable(),
   unitName: z.string().nullable(),
+  /** la relazione dell'unità con l'organizzazione, LINEA o STAFF (convenzione line-staff dell'organigramma) */
+  unitRelation: z.string().nullish(),
   executorKind: TenantProcessExecutorKindSchema.nullable(),
   /** la posizione, il ruolo o l'agente che esegue, scritto per esteso */
   executorName: z.string().nullable(),

@@ -23,7 +23,7 @@ export const toVectorLiteral = (v: number[]): string => `[${v.join(",")}]`;
 export interface Lettore {
   /** I pubblici dello scaffale 1 che la persona vede: sempre TUTTI, TECNICO per i mandati (D8). */
   pubblici: readonly ("TUTTI" | "TECNICO")[];
-  /** Gli scaffali in cui si cerca. Lo scaffale PERSONE resta escluso dal SQL fino a R4c. */
+  /** Gli scaffali in cui si cerca. */
   scaffali: readonly KnowledgeShelf[];
   /** R4: il tenant della persona; senza tenant lo scaffale TENANT non si vede. */
   tenantId: string | null;
@@ -35,17 +35,28 @@ export interface Lettore {
   unita: readonly string[];
   /** R4b, pubblico DOCUMENTO: chi legge, per la regola del pubblico dei documenti aziendali. */
   pubblico: Pubblico;
+  /**
+   * R4c, scaffale PERSONE: su chi legge i testi. `io` sono i propri (I17, sempre); degli altri
+   * `tutto` il tenant (mandati) oppure le persone di `ids` (la catena sotto di sé, I18), e solo
+   * nelle `classiAltri` che la persona legge in chiaro sugli altri (maschere e secondo fattore).
+   */
+  persone: { io: string | null; tutto: boolean; ids: readonly string[]; classiAltri: readonly string[] };
 }
 
+/** Un lettore che non vede nessun testo sulle persone. */
+export const NESSUNA_PERSONA: Lettore["persone"] = { io: null, tutto: false, ids: [], classiAltri: [] };
+
 /**
- * I pezzi che il lettore (`$1`…`$10`, vedi `parametriDel`) lascia vedere. Unica definizione del filtro.
+ * I pezzi che il lettore (`$1`…`$14`, vedi `parametriDel`) lascia vedere. Unica definizione del filtro.
  *  · scaffale 1: niente tenant, pubblico fra quelli della persona;
  *  · scaffale 2 (R4): il tenant della persona, il permesso della fonte fra i suoi, e per il pubblico
  *    PERIMETRO l'unità della fonte nel suo perimetro. Una fonte senza permesso non si vede mai.
  *    Per il pubblico DOCUMENTO (R4b) il documento dev'essere pubblicato, nella sua finestra, e il
  *    suo pubblico deve comprendere la persona, con la regola delle pagine (`content/pubblico.ts`):
  *    letto adesso, non al caricamento.
- *  · scaffale 3: escluso qui, qualunque cosa chieda il servizio, finché non arriva R4c.
+ *  · scaffale 3 (R4c): il tenant della persona, il permesso della fonte fra i suoi, e poi la persona
+ *    del testo: la persona stessa sempre (I17); un'altra solo se sta nel perimetro (tutto il tenant
+ *    o la catena sotto di sé) e la classe del testo è fra quelle che legge in chiaro sugli altri.
  * Le fonti `concetto` restano fuori: hanno la loro ricerca (`cercaConcetti`), e mescolate ai
  * documenti li spingevano in fondo (prova del 2026-12-01 su «ciclo di valutazione»).
  */
@@ -76,10 +87,20 @@ const VISIBILI = `
                                   AND (d.document_effective_date IS NULL OR d.document_effective_date <= CURRENT_DATE)
                                   AND (d.document_expires_date IS NULL OR d.document_expires_date >= CURRENT_DATE)
                                   AND ${sqlPubblico("d.document_id", { gestore: 7, ruoli: 8, unita: 9, antenati: 10 })}))))
+       OR
+       (s.knowledge_source_shelf = 'PERSONE'
+          AND $3::uuid IS NOT NULL
+          AND s.knowledge_source_tenant_id = $3::uuid
+          AND s.knowledge_source_audience = 'PERIMETRO'
+          AND s.knowledge_source_permission_code = ANY($4::text[])
+          AND (s.knowledge_source_subject_user_id = $13::uuid
+               OR (($11::boolean OR s.knowledge_source_subject_user_id = ANY($12::uuid[]))
+                   AND s.knowledge_source_data_class = ANY($14::text[]))))
      )`;
 
 const parametriDel = (l: Lettore): unknown[] => [
   l.pubblici, l.scaffali, l.tenantId, l.permessi, l.perimetroTenant, l.unita, ...parametriDelPubblico(l.pubblico),
+  l.persone.tutto, l.persone.ids, l.persone.io, l.persone.classiAltri,
 ];
 
 /** Quanti pezzi il lettore vede, per scaffale, genere e pubblico: la misura della prova dal vivo (R4, R4b). */
@@ -117,8 +138,8 @@ export async function cerca(db: Db, lettore: Lettore, domanda: string, vettore: 
   const { rows } = await db.query<RigaRisultato>(
     `WITH visibili AS (${VISIBILI}),
      domanda AS (
-       SELECT CASE WHEN numnode(plainto_tsquery('italian', $11)) = 0 THEN NULL
-                   ELSE replace(plainto_tsquery('italian', $11)::text, ' & ', ' | ')::tsquery END AS q
+       SELECT CASE WHEN numnode(plainto_tsquery('italian', $15)) = 0 THEN NULL
+                   ELSE replace(plainto_tsquery('italian', $15)::text, ' & ', ' | ')::tsquery END AS q
      ),
      parole AS (
        SELECT v.knowledge_chunk_id,
@@ -132,11 +153,11 @@ export async function cerca(db: Db, lettore: Lettore, domanda: string, vettore: 
      ),
      significato AS (
        SELECT v.knowledge_chunk_id,
-              row_number() OVER (ORDER BY t.knowledge_text_embedding <=> $12::vector, v.knowledge_chunk_id) AS r
+              row_number() OVER (ORDER BY t.knowledge_text_embedding <=> $16::vector, v.knowledge_chunk_id) AS r
          FROM visibili v
          JOIN sys.sys_assistant_knowledge_texts t ON t.knowledge_text_id = v.knowledge_chunk_text_id
-        WHERE $12::vector IS NOT NULL AND t.knowledge_text_embedding IS NOT NULL
-        ORDER BY t.knowledge_text_embedding <=> $12::vector, v.knowledge_chunk_id
+        WHERE $16::vector IS NOT NULL AND t.knowledge_text_embedding IS NOT NULL
+        ORDER BY t.knowledge_text_embedding <=> $16::vector, v.knowledge_chunk_id
         LIMIT 40
      ),
      fusi AS (
@@ -156,7 +177,7 @@ export async function cerca(db: Db, lettore: Lettore, domanda: string, vettore: 
        JOIN sys.sys_assistant_knowledge_sources src ON src.knowledge_source_id = c.knowledge_chunk_source_id
        JOIN sys.sys_assistant_knowledge_texts t ON t.knowledge_text_id = c.knowledge_chunk_text_id
       ORDER BY f.punteggio DESC, c.knowledge_chunk_id
-      LIMIT $13`,
+      LIMIT $17`,
     [...parametriDel(lettore), domanda, vettore ? toVectorLiteral(vettore) : null, limite],
   );
   return rows;
@@ -227,7 +248,7 @@ export async function fonte(db: Db, lettore: Lettore, id: string): Promise<{ fon
             s.knowledge_source_title AS title, s.knowledge_source_ref AS ref,
             to_char(s.knowledge_source_date, 'YYYY-MM-DD') AS date
        FROM sys.sys_assistant_knowledge_sources s
-      WHERE s.knowledge_source_id = $11
+      WHERE s.knowledge_source_id = $15
         AND EXISTS (SELECT 1 FROM visibili v WHERE v.knowledge_source_id = s.knowledge_source_id)`,
     [...parametriDel(lettore), id],
   );
@@ -257,28 +278,39 @@ export interface FonteDaCaricare {
   audience: "TUTTI" | "TECNICO" | "PERIMETRO" | "DOCUMENTO";
   /** `page`: la pagina del file da cui viene il pezzo (R4b, PDF), quando c'è. */
   pezzi: { ord: number; locator: string | null; page?: number | null; text: string; hash: string }[];
-  /** R4: presente solo per lo scaffale TENANT; senza, la fonte è della piattaforma. */
+  /** R4: presente per gli scaffali TENANT e PERSONE; senza, la fonte è della piattaforma. */
   tenant?: {
     tenantId: string;
     table: string;
     rowId: string;
     permission: string;
     unitId: string | null;
+    /** R4c: la persona a cui il testo si riferisce; con lei la fonte è dello scaffale PERSONE. */
+    subjectUserId?: string;
+    /** R4c: la classe di dati del testo (ADR-0036), obbligatoria per lo scaffale PERSONE. */
+    dataClass?: "PERSONAL" | "SKILL" | "EVALUATION" | "ACTIVITY" | "COMPENSATION";
   };
+}
+
+/** Lo scaffale di una fonte da caricare: la persona fa lo scaffale 3, il tenant lo scaffale 2. */
+export function scaffaleDi(f: FonteDaCaricare): KnowledgeShelf {
+  if (!f.tenant) return "PIATTAFORMA";
+  return f.tenant.subjectUserId ? "PERSONE" : "TENANT";
 }
 
 /**
  * Le impronte delle fonti già caricate di un tenant (`null` = la piattaforma), per saltare ciò che
- * non è cambiato. La chiave è tipo + riferimento; il pubblico conta come l'impronta.
+ * non è cambiato. La chiave è tipo + riferimento; il pubblico conta come l'impronta. Per un tenant
+ * lo scaffale è il 2, oppure il 3 con `scaffale = "PERSONE"` (R4c): ogni giro toglie solo le sue.
  */
-export async function impronteDelloScaffale(db: Db, tenantId: string | null): Promise<Map<string, { id: string; hash: string; audience: string }>> {
+export async function impronteDelloScaffale(db: Db, tenantId: string | null, scaffale: "TENANT" | "PERSONE" = "TENANT"): Promise<Map<string, { id: string; hash: string; audience: string }>> {
   const { rows } = await db.query<{ kind: string; ref: string; id: string; hash: string; audience: string }>(
     `SELECT knowledge_source_kind AS kind, knowledge_source_ref AS ref, knowledge_source_id AS id,
             knowledge_source_hash AS hash, knowledge_source_audience AS audience
        FROM sys.sys_assistant_knowledge_sources
       WHERE knowledge_source_tenant_id IS NOT DISTINCT FROM $1::uuid
-        AND knowledge_source_shelf = CASE WHEN $1::uuid IS NULL THEN 'PIATTAFORMA' ELSE 'TENANT' END`,
-    [tenantId],
+        AND knowledge_source_shelf = CASE WHEN $1::uuid IS NULL THEN 'PIATTAFORMA' ELSE $2 END`,
+    [tenantId, scaffale],
   );
   return new Map(rows.map((r) => [`${r.kind}\u0000${r.ref}`, { id: r.id, hash: r.hash, audience: r.audience }]));
 }
@@ -299,9 +331,9 @@ export async function scriviFonte(db: PoolClient, f: FonteDaCaricare): Promise<s
        (knowledge_source_tenant_id, knowledge_source_shelf, knowledge_source_kind, knowledge_source_ref,
         knowledge_source_title, knowledge_source_link, knowledge_source_date, knowledge_source_hash,
         knowledge_source_audience, knowledge_source_table, knowledge_source_row_id,
-        knowledge_source_permission_code, knowledge_source_unit_id)
-     VALUES ($8::uuid, CASE WHEN $8::uuid IS NULL THEN 'PIATTAFORMA' ELSE 'TENANT' END,
-             $1, $2, $3, $4, $5::date, $6, $7, $9, $10::uuid, $11, $12::uuid)
+        knowledge_source_permission_code, knowledge_source_unit_id,
+        knowledge_source_subject_user_id, knowledge_source_data_class)
+     VALUES ($8::uuid, $15, $1, $2, $3, $4, $5::date, $6, $7, $9, $10::uuid, $11, $12::uuid, $13::uuid, $14)
      ON CONFLICT (knowledge_source_tenant_id, knowledge_source_kind, knowledge_source_ref)
      DO UPDATE SET knowledge_source_title = EXCLUDED.knowledge_source_title,
                    knowledge_source_link = EXCLUDED.knowledge_source_link,
@@ -312,10 +344,13 @@ export async function scriviFonte(db: PoolClient, f: FonteDaCaricare): Promise<s
                    knowledge_source_row_id = EXCLUDED.knowledge_source_row_id,
                    knowledge_source_permission_code = EXCLUDED.knowledge_source_permission_code,
                    knowledge_source_unit_id = EXCLUDED.knowledge_source_unit_id,
+                   knowledge_source_subject_user_id = EXCLUDED.knowledge_source_subject_user_id,
+                   knowledge_source_data_class = EXCLUDED.knowledge_source_data_class,
                    knowledge_source_indexed_at = now()
      RETURNING knowledge_source_id AS id`,
     [f.kind, f.ref, f.title, f.link, f.date, f.hash, f.audience,
-     t?.tenantId ?? null, t?.table ?? null, t?.rowId ?? null, t?.permission ?? null, t?.unitId ?? null],
+     t?.tenantId ?? null, t?.table ?? null, t?.rowId ?? null, t?.permission ?? null, t?.unitId ?? null,
+     t?.subjectUserId ?? null, t?.dataClass ?? null, scaffaleDi(f)],
   );
   const id = rows[0]!.id;
   await db.query(`DELETE FROM sys.sys_assistant_knowledge_chunks WHERE knowledge_chunk_source_id = $1`, [id]);

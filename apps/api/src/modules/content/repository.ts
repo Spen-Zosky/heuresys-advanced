@@ -525,6 +525,8 @@ export async function setDocumentStatusById(
   const params: unknown[] = [status];
   if (status === "published") {
     sets.push("document_published_at = now()");
+    // senza una data di validità dichiarata, il documento vale dal giorno in cui si pubblica (ora italiana)
+    sets.push("document_effective_date = COALESCE(document_effective_date, (now() AT TIME ZONE 'Europe/Rome')::date)");
     params.push(opts.publishedByUserId ?? null);
     sets.push(`document_published_by_user_id = $${params.length}`);
   } else if (opts.clearPublished) {

@@ -33,6 +33,10 @@ import { cognomeNome } from "../../../lib/person-label";
 
 const KINDS = ["ALL", "STANDARD", "SERVICE", "GENERATED_INCUMBENT"] as const; // R6: «Tutte» in testa
 type Kind = (typeof KINDS)[number];
+// F3c: chi è uscito resta nel tenant con la sua storia, ma «158 persone» sono quelle in forza oggi.
+// La scelta vale per le persone; le utenze tecniche non entrano né escono dall'organico.
+const PRESENZE = ["ALL", "IN_FORZA", "USCITI"] as const; // R6: «Tutte» in testa
+type Presenza = (typeof PRESENZE)[number];
 
 const SELECT_CLASS =
   "rounded-control border border-border bg-card px-2 py-1 text-sm text-muted-foreground";
@@ -45,6 +49,8 @@ export default function UsersListPage() {
 
   const [kind, setKind] = useState<Kind>("STANDARD");
   const [tenantId, setTenantId] = useState("");
+  const [presenza, setPresenza] = useState<Presenza>("IN_FORZA");
+  const conPresenza = kind === "STANDARD";
 
   const tenants = useQuery({
     queryKey: ["tenants", "for-users-filter"],
@@ -64,6 +70,7 @@ export default function UsersListPage() {
     path: "/v1/users",
     params: {
       type: kind === "ALL" ? undefined : kind,
+      presenza: conPresenza && presenza !== "ALL" ? presenza : undefined,
       tenantId: vedeTuttiITenant ? tenantId : undefined,
     },
   });
@@ -137,7 +144,11 @@ export default function UsersListPage() {
       countTestId="users-count"
       title={t("users.title")}
       description={t("users.description")}
-      count={total !== undefined ? t(`users.countKind.${kind}`, { count: total }) : undefined}
+      count={
+        total !== undefined
+          ? t(conPresenza && presenza !== "ALL" ? `users.countPresenza.${presenza}` : `users.countKind.${kind}`, { count: total })
+          : undefined
+      }
       isLoading={list.query.isLoading}
       isError={list.query.isError}
       error={list.query.error}
@@ -169,6 +180,23 @@ export default function UsersListPage() {
             ))}
           </select>
         </label>
+        {conPresenza ? (
+          <label className="flex items-center gap-2 text-sm text-muted-foreground">
+            {t("users.filters.presenza")}
+            <select
+              data-testid="users-presenza-filter"
+              className={SELECT_CLASS}
+              value={presenza}
+              onChange={(e) => setPresenza(e.target.value as Presenza)}
+            >
+              {PRESENZE.map((v) => (
+                <option key={v} value={v}>
+                  {t(`users.presenza.${v}`)}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
         {vedeTuttiITenant ? (
           <label className="flex items-center gap-2 text-sm text-muted-foreground">
             {t("users.filters.tenant")}

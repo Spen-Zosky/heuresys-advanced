@@ -8,6 +8,7 @@
  */
 
 import type { Pool, PoolClient } from "pg";
+import { personaInForza, soloPersone } from "../../lib/scope/persone.js";
 import type {
   User,
   UserListItem,
@@ -111,6 +112,11 @@ export async function listUsers(
   if (filter.query.type) {
     params.push(filter.query.type);
     where.push(`user_type = $${params.length}`);
+  }
+  if (filter.query.presenza) {
+    // il predicato chiede l'alias: le colonne di sys.sys_users qui non sono qualificate
+    where.push(filter.query.presenza === "IN_FORZA" ? personaInForza("sys_users")
+      : `(${soloPersone("sys_users")} AND user_type IS DISTINCT FROM 'GENERATED_INCUMBENT' AND NOT ${personaInForza("sys_users")})`); // gli usciti sono persone, non utenze tecniche
   }
   if (filter.query.search) {
     params.push(`%${filter.query.search}%`);

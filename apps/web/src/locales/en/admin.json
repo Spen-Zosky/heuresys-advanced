@@ -1447,6 +1447,7 @@
       "workflowSuccess": "Status updated.",
       "submitReview": "Submit for review",
       "publish": "Publish",
+      "publishNeedsCategory": "To publish it, first choose a category below.",
       "returnToDraft": "Return to draft",
       "unpublish": "Unpublish",
       "restore": "Restore",

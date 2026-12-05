@@ -44,7 +44,7 @@ export function GoalsTab() {
             }
           >
             <Field label={t("career.goals.status")} value={enumLabel("goalStatus", g.status)} testId={i === 0 ? "career-goal-status" : undefined} />
-            <Field label={t("career.goals.progress")} value={g.progressPercent != null ? `${g.progressPercent}%` : null} />
+            <Field label={t("career.goals.progress")} value={g.progressPercent != null ? fmt.percento(g.progressPercent, "0-100", 1) : null} />
             <Field label={t("career.goals.priority")} value={enumLabel("goalPriority", g.priority)} />
             <Field label={t("career.goals.weight")} value={g.weight != null ? fmt.numero(g.weight, 2) : null} />
             <Field label={t("career.goals.type")} value={g.type ? enumLabel("goalType", g.type) : g.category} />

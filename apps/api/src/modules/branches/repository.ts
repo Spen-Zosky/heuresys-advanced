@@ -61,7 +61,13 @@ export async function listBranches(
   tenantId: string | null,
   query: BranchListQuery,
 ): Promise<{ items: Branch[]; total: number }> {
-  const where: string[] = [];
+  // L'elenco delle filiali contiene le sedi ancorate a un'unità di tipo BRANCH: la sede centrale e i centri
+  // operativi (MI-HQ, MI-OPS) sono righe di sys_branches ma non sono filiali, e l'organigramma e questa pagina
+  // devono contare le stesse unità.
+  const where: string[] = [
+    `EXISTS (SELECT 1 FROM sys.sys_organization_units u
+              WHERE u.organization_unit_id = branch_organization_unit_id AND u.organization_unit_type = 'BRANCH')`,
+  ];
   const params: unknown[] = [];
 
   if (tenantId !== null) {

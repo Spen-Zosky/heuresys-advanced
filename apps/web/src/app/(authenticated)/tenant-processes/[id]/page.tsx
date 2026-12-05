@@ -29,6 +29,7 @@ import { SchedePagina } from "@/components/schede-pagina";
 import { Riferimento, useScheda } from "@/components/scheda-rapida";
 import { StatoCaricamento, StatoErrore } from "@/components/stato-pagina";
 import { DiagrammaFasi, FlussoCorsie, GrafoProcesso, attivitaInOrdine } from "@/components/processo/diagrammi";
+import { TempiProcesso } from "@/components/processo/tempi";
 import { NomePersona } from "@/components/nome-persona";
 import { colonneAttivitaVuote, type ColonnaAttivita } from "@/lib/attivita-processo";
 
@@ -308,6 +309,16 @@ export default function TenantProcessPage() {
                 <p className="text-xs text-muted-foreground">{t("processiDelTenant.scheda.grafoNota")}</p>
                 <GrafoProcesso scheda={s} onApriAttivita={setAperta} onApriProcesso={apriProcesso} {...(apriUnita ? { onApriUnita: apriUnita } : {})}
                   nomeFile={`grafo_${p.code}`} ariaLabel={t("processiDelTenant.scheda.ariaGrafo", { nome: p.name })} testId="tenant-process-grafo" />
+              </div>
+            ),
+          },
+          {
+            id: "tempi", titolo: t("processiDelTenant.scheda.tabs.tempi"), nascosta: att.length === 0,
+            contenuto: (
+              <div className="space-y-2">
+                <p className="text-xs text-muted-foreground">{t("processiDelTenant.scheda.tempiNota")}</p>
+                <TempiProcesso scheda={s} onApriAttivita={setAperta} nomeFile={`tempi_${p.code}`}
+                  ariaLabel={t("processiDelTenant.scheda.ariaTempi", { nome: p.name })} testId="tenant-process-tempi" />
               </div>
             ),
           },

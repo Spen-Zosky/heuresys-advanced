@@ -19,19 +19,13 @@
  * 1-3» per il testo del documento. La rilettura dal vivo passa da `/me/content/<id>`, che applica
  * pubblico, stato e finestra come la pagina.
  */
-import { execFile } from "node:child_process";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { promisify } from "node:util";
 import { env } from "../../config/env.js";
 import { LocalDiskStore, type ObjectStore } from "../content/media-store.js";
+import { leggiTutto, pagineDelPdf } from "../content/testo-pdf.js";
 import type { FonteDaCaricare } from "./repository.js";
 import { sha256, PEZZO_MAX } from "./carica-piattaforma.js";
 
 type Db = { query: <R extends object = Record<string, unknown>>(sql: string, params?: unknown[]) => Promise<{ rows: R[] }> };
-
-const eseguiFile = promisify(execFile);
 
 /** Il pezzo che si carica, con la pagina del PDF quando c'è. */
 export type Pezzo = FonteDaCaricare["pezzi"][number];
@@ -101,6 +95,27 @@ export function testoPiano(corpo: string, formato: string): string {
 /** I paragrafi di un testo: separati da righe vuote; quelli di una riga sola si tengono. */
 export const paragrafi = (testo: string): string[] => testo.split(/\n\s*\n/).map((p) => p.replace(/\s*\n\s*/g, " ").trim()).filter(Boolean);
 
+/**
+ * I paragrafi di una pagina di PDF. `pdftotext` non lascia righe vuote fra i paragrafi: una riga
+ * che chiude una frase seguita da una che comincia con una maiuscola o una cifra apre un paragrafo
+ * nuovo (gli articoli di un regolamento, le voci numerate). Le righe vuote, quando ci sono, valgono.
+ */
+export function paragrafiDellaPagina(pagina: string): string[] {
+  const righe = pagina.replace(/\r\n?/g, "\n").split("\n");
+  const blocchi: string[] = [];
+  let cur: string[] = [];
+  const chiudi = () => { if (cur.length) blocchi.push(cur.join("\n")); cur = []; };
+  for (const r of righe) {
+    const t = r.trim();
+    if (!t) { chiudi(); continue; }
+    const prima = cur[cur.length - 1];
+    if (prima !== undefined && /[.:;!?]$/.test(prima.trim()) && /^[A-ZÀ-Ý0-9]/.test(t)) chiudi();
+    cur.push(t);
+  }
+  chiudi();
+  return paragrafi(blocchi.join("\n\n"));
+}
+
 const dove = (pagina: number | null, da: number, a: number): string => {
   const par = da === a ? `paragrafo ${da}` : `paragrafi ${da}-${a}`;
   return pagina === null ? par : `pagina ${pagina}, ${par}`;
@@ -136,29 +151,7 @@ export function pezziDeiParagrafi(titolo: string, pars: string[], pagina: number
   return out;
 }
 
-/** Il testo di un PDF, una voce per pagina (pdftotext separa le pagine con il salto pagina). */
-export async function pagineDelPdf(dati: Buffer): Promise<string[] | null> {
-  const dir = await mkdtemp(join(tmpdir(), "hrx-pdf-"));
-  try {
-    const file = join(dir, "documento.pdf");
-    await writeFile(file, dati);
-    const { stdout } = await eseguiFile("pdftotext", ["-enc", "UTF-8", "-q", file, "-"], { maxBuffer: 64 * 1024 * 1024 });
-    const pagine = stdout.split("\f");
-    if (pagine.length > 1 && pagine[pagine.length - 1]!.trim() === "") pagine.pop();
-    return pagine;
-  } catch (err) {
-    if ((err as NodeJS.ErrnoException).code === "ENOENT") return null;
-    throw err;
-  } finally {
-    await rm(dir, { recursive: true, force: true });
-  }
-}
-
-async function leggiTutto(store: ObjectStore, key: string): Promise<Buffer> {
-  const parti: Buffer[] = [];
-  for await (const c of store.createReadStream(key)) parti.push(Buffer.isBuffer(c) ? c : Buffer.from(c as string));
-  return Buffer.concat(parti);
-}
+export { pagineDelPdf };
 
 export interface ContoDocumenti { documenti: number; pdf: number; pdfSenzaEstrattore: number; pdfSenzaTesto: number; pdfIlleggibili: number }
 
@@ -214,7 +207,7 @@ export async function fontiDeiDocumenti(db: Db, tenantId: string, opts: OpzioniD
       if (!pagine.some((p) => p.trim())) { conto.pdfSenzaTesto += 1; continue; }
       impronte.push(`${m.nome}:${m.sha}`);
       const titoloFile = `${titolo} — ${m.nome}`;
-      pagine.forEach((p, i) => pezzi.push(...pezziDeiParagrafi(titoloFile, paragrafi(p), i + 1, pezzi.length + 1)));
+      pagine.forEach((p, i) => pezzi.push(...pezziDeiParagrafi(titoloFile, paragrafiDellaPagina(p), i + 1, pezzi.length + 1)));
     }
     if (pezzi.length === 0) pezzi.push({ ord: 1, locator: null, page: null, text: titolo, hash: sha256(titolo) });
     fonti.push({

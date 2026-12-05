@@ -588,6 +588,8 @@
       "update_other": "Aggiorna cascata ({{count}} voci)"
     },
     "bulk": {
+      "working_one": "Applico la decisione a {{count}} proposta e alle sue conseguenze…",
+      "working": "Applico la decisione a {{count}} proposte e alle loro conseguenze…",
       "select": "Scegli",
       "selectRow": "Scegli questa proposta",
       "outcome": "Esito",
@@ -1287,7 +1289,17 @@
         "duplicato": "Questa dipendenza c'è già.",
         "dati": "Controlla i dati: la fine non può venire prima dell'inizio, e una tappa ha una data sola.",
         "generico": "Non è stato possibile salvare. Riprova."
-      }
+      },
+      "blocchi": "Blocchi",
+      "corsie": "Corsie per unità",
+      "pianoVuoto": "Il piano del progetto è vuoto, quindi non c’è niente da disegnare. Aggiungi le fasi e le attività dalla scheda Piano; collega ogni attività a un’attività del processo per vederla nella corsia della sua unità."
+    },
+    "viste": {
+      "staff": "Unità di supporto",
+      "staffCorsia": "supporto",
+      "senzaUnita": "Senza unità",
+      "tappe": "Tappe del progetto",
+      "passo": "Passo {{n}}"
     }
   },
   "recruiting": {
@@ -2450,5 +2462,80 @@
       "ACTION_CLASS_UNKNOWN": "Tipo di azione non riconosciuto",
       "OTHER": "Altra ragione"
     }
+  },
+  "ispeziona": {
+    "titolo": {
+      "processo": "Ispeziona processo",
+      "progetto": "Ispeziona progetto"
+    },
+    "descrizione": {
+      "processo": "Scegli un processo e guardalo in quattro viste: blocchi, grafo a nodi, corsie per unità e tempi.",
+      "progetto": "Scegli un progetto e guardalo in quattro viste: blocchi, grafo a nodi, corsie per unità e tempi."
+    },
+    "scegli": {
+      "processo": "Processo",
+      "progetto": "Progetto"
+    },
+    "nessuna": "Scegli dall'elenco…",
+    "scegliPrima": "Scegli un elemento dall'elenco per aprire le sue viste.",
+    "errore": "Non è stato possibile leggere i dati. Riprova.",
+    "senzaUnita": "Senza unità",
+    "linea": "Unità di linea",
+    "supporto": "Unità di supporto",
+    "staffCorsia": "supporto",
+    "tappe": "Tappe del progetto",
+    "passo": "Passo {{n}}",
+    "ore": "{{ore}} ore",
+    "oreNonDichiarate": "ore non dichiarate",
+    "senzaTempo_one": "{{count}} voce senza date non è nel disegno.",
+    "senzaTempo_other": "{{count}} voci senza date non sono nel disegno.",
+    "asse": {
+      "ore": "Ore tipiche per ciclo, in sequenza",
+      "giorni": "Calendario",
+      "passi": "Passi della sequenza"
+    },
+    "viste": {
+      "blocchi": "Diagramma a blocchi",
+      "grafo": "Grafo a nodi",
+      "corsie": "Workflow a corsie",
+      "tempi": "Distribuzione nel tempo"
+    },
+    "nota": {
+      "blocchi": "I blocchi scendono per passo. Le unità di supporto stanno nel gruppo laterale tratteggiato; la freccia spessa è un passaggio fra unità diverse.",
+      "grafo": "Ogni nodo è un'attività e le unità sono distinte dalla trama. Le unità di supporto hanno il gruppo tratteggiato.",
+      "corsie": "Una corsia per unità: la linea sopra, il supporto sotto con il contorno tratteggiato. Le frecce spesse sono i passaggi fra unità.",
+      "tempi": "Le voci nella sequenza corretta delle precedenze, ognuna lunga quanto il suo tempo."
+    },
+    "vuoto": {
+      "processo": "Il processo non ha attività da disegnare.",
+      "progetto": "Il piano del progetto è vuoto, quindi non c'è niente da disegnare. Aggiungi le fasi e le attività dalla scheda Piano del progetto, e collega ogni attività a un'attività di processo per vederla nella corsia della sua unità."
+    },
+    "interazioni": "Interazioni fra le unità",
+    "da": "Da",
+    "a": "A",
+    "passaggi": "Passaggi",
+    "quali": "Quali (numero dell'attività)",
+    "noteVista": "Note su questa vista",
+    "notaSegnaposto": "Scrivi che cosa cambiare in questa vista",
+    "copiaNote": "Copia tutte le note",
+    "copiate": "Copiate.",
+    "nessunaNota": "(nessuna nota)",
+    "voce": "voce",
+    "tappa": "Tappa",
+    "tipo": {
+      "processo": "Attività del processo",
+      "progetto": "Attività del progetto"
+    },
+    "unita": "Unità",
+    "supportoMin": "supporto",
+    "lineaMin": "linea",
+    "esecutore": "Chi la esegue",
+    "fase": "Fase",
+    "tempi": "Tempi",
+    "dopo": "Viene dopo",
+    "prima": "È la prima",
+    "poi": "Poi",
+    "ultima": "È l'ultima",
+    "notaVoce": "Nota su questa voce"
   }
 }

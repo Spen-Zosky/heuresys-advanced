@@ -60,10 +60,6 @@ function colonneRighe(t: TFunction, f: Formati): DataColumn<GeneratedOrigin>[] {
       ),
     },
     {
-      header: t("generatedOrigins.cols.status"),
-      cell: (r) => <StatusPill tone={tonoPerStato(r.status)}>{t(`generatedOrigins.status.${r.status}`)}</StatusPill>,
-    },
-    {
       header: t("generatedOrigins.cols.justification"),
       cell: (r) => (
         <span className="text-xs text-muted-foreground">
@@ -76,6 +72,10 @@ function colonneRighe(t: TFunction, f: Formati): DataColumn<GeneratedOrigin>[] {
       cell: (r) => (
         <span className="tabular-nums text-xs">{f.data(r.createdAt)}</span>
       ),
+    },
+    {
+      header: t("generatedOrigins.cols.status"),
+      cell: (r) => <StatusPill tone={tonoPerStato(r.status)}>{t(`generatedOrigins.status.${r.status}`)}</StatusPill>,
     },
   ];
 }

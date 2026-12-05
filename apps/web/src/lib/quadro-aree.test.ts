@@ -29,3 +29,13 @@ describe("aree del quadro per rotta: le assenze di chi guarda solo dove c'entran
     }
   });
 });
+
+describe("pertinenza: le pagine di catalogo e provenienza non aprono avvisi operativi", () => {
+  it.each(["/admin/tassonomie", "/admin/dati-di-riferimento", "/admin/catalogo-kpi", "/skill-taxonomy", "/provenance", "/generated-origins", "/seed-acquisition"])("%s non apre avvisi", (rotta) => {
+    expect(areeDellaRotta(rotta)).toEqual([]);
+  });
+  it("organizzazione e posizioni non si ripetono a vicenda", () => {
+    expect(areeDellaRotta("/organization")).toEqual(["organizzazione"]);
+    expect(areeDellaRotta("/positions")).toEqual(["posizioni"]);
+  });
+});

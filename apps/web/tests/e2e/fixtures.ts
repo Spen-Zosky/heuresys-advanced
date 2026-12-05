@@ -197,6 +197,42 @@ export async function loginAs(page: Page, persona: PersonaKey) {
   await page.waitForURL(`**${expectedLandingPath}`);
 }
 
+type LoginStepBody = {
+  status?: string;
+  csrfToken?: string;
+  user?: { userId: string };
+  profiles?: string[];
+  lastRoleCode?: string | null;
+};
+
+/**
+ * ADR-0066: chi ha più profili riceve una sessione di sola scelta e sceglie il profilo con
+ * `POST /v1/auth/active-role`. Si sceglie il profilo dichiarato dalla persona in PERSONAS; se la
+ * persona non ne dichiara uno, l'ultimo usato o il primo offerto.
+ */
+async function chooseApiProfile(
+  request: APIRequestContext,
+  email: string,
+  body: LoginStepBody,
+): Promise<{ csrfToken: string; user: { userId: string } }> {
+  const dichiarato = (Object.values(PERSONAS) as Array<{ email: string; profilo?: string }>).find(
+    (p) => p.email === email && p.profilo !== undefined,
+  )?.profilo;
+  const offerti = body.profiles ?? [];
+  const roleCode =
+    dichiarato && offerti.includes(dichiarato) ? dichiarato : (body.lastRoleCode ?? offerti[0]);
+  if (!roleCode) throw new Error(`API login ${email}: scelta del profilo senza profili offerti`);
+  const r = await request.post(`${API_BASE}/v1/auth/active-role`, {
+    headers: { "x-csrf-token": body.csrfToken ?? "" },
+    data: { roleCode },
+  });
+  const b = (await r.json()) as LoginStepBody;
+  if (r.status() !== 200 || b.status !== "success") {
+    throw new Error(`API login ${email}: scelta del profilo ${roleCode} fallita (${r.status()})`);
+  }
+  return { csrfToken: b.csrfToken ?? "", user: b.user! };
+}
+
 /**
  * API-side dual-mode login (S983 WS-E): completes the TOTP step-2 with the
  * fixture secret when the mandatory policy challenges the persona; plain
@@ -223,11 +259,17 @@ export async function completeApiLogin(
       // il chiamante non lo passa, sparendo dal JSON — il server rifiuta il body.
       data: { email, password: pw, challengeToken: b1.challengeToken, mfaCode: totpFor(email) },
     });
-    const b2 = (await step2.json()) as { status?: string; csrfToken?: string; user?: { userId: string } };
+    const b2 = (await step2.json()) as LoginStepBody;
+    if (step2.status() === 200 && b2.status === "role_selection_required") {
+      return chooseApiProfile(request, email, b2);
+    }
     if (step2.status() !== 200 || b2.status !== "success") {
-      throw new Error(`API login ${email}: TOTP step-2 failed (${step2.status()})`);
+      throw new Error(`API login ${email}: TOTP step-2 failed (${step2.status()}, ${b2.status ?? "senza stato"})`);
     }
     return { csrfToken: b2.csrfToken ?? "", user: b2.user! };
+  }
+  if (b1.status === "role_selection_required") {
+    return chooseApiProfile(request, email, b1 as LoginStepBody);
   }
   throw new Error(
     `API login ${email}: unexpected status "${b1.status}" — fixture factor missing? run pnpm db:seed-test-admin`,

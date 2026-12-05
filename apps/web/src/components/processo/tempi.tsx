@@ -27,7 +27,8 @@ export function TempiProcesso({ scheda, onApriAttivita, nomeFile, ariaLabel, tes
   const d = useMemo(() => {
     const att = attivitaInOrdine(scheda);
     let ora = 0;
-    const righe = att.map((a, i) => { const ore = a.typicalHoursPerCycle ?? 0; const r = { a, i, da: ora, ore }; ora += ore; return r; });
+    const righe: { a: (typeof att)[number]; i: number; da: number; ore: number }[] = [];
+    for (const [i, a] of att.entries()) { const ore = a.typicalHoursPerCycle ?? 0; righe.push({ a, i, da: ora, ore }); ora += ore; }
     const tot = Math.max(ora, 1);
     const passo = tot <= 12 ? 1 : tot <= 40 ? 4 : tot <= 100 ? 8 : 20;
     return { righe, tot, passo, larghezza: LW + tot * PX + 160, altezza: TESTA + righe.length * RH + 30, senzaOre: att.filter((a) => a.typicalHoursPerCycle === null).length };

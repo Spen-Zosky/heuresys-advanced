@@ -6,7 +6,7 @@
  * esempio (blocchi, grafo a nodi, corsie per unità con i passaggi, tempi) con i dati vivi dell'API. Le note per
  * vista e per voce restano nel browser e si copiano tutte insieme, per dire che cosa cambiare.
  */
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -76,10 +76,9 @@ export function IspezionaPagina({ tipo }: { tipo: "processo" | "progetto" }) {
 function VisteIspeziona({ soggetto }: { soggetto: Soggetto }) {
   const { t } = useTranslation("hr");
   const fmt = useFormat();
-  const [note, setNote] = useState<Record<string, string>>({});
+  const [note, setNote] = useState<Record<string, string>>(() => leggiNote());
   const [aperta, setAperta] = useState<string | null>(null);
   const [copiate, setCopiate] = useState<"si" | "no" | null>(null);
-  useEffect(() => { setNote(leggiNote()); }, []);
   const imposta = (k: string, v: string) => { const n = { ...note, [k]: v }; setNote(n); try { localStorage.setItem(CHIAVE_NOTE, JSON.stringify(n)); } catch { /* il browser non salva: la nota resta in pagina */ } };
   const voci = soggetto.voci, per = new Map(voci.map((v) => [v.id, v]));
   const nomeFile = `${soggetto.chiave}-${soggetto.titolo.replace(/\W+/g, "-").toLowerCase()}`;

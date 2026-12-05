@@ -24,6 +24,16 @@ export function areeDa(testo: string | undefined): AreaQuadro[] {
   return AREE_QUADRO.filter((a) => chieste.includes(a));
 }
 
+/** Il perimetro di chi guarda (ADR-0027), lo stesso per il quadro e per la risoluzione. */
+export async function perimetroQuadro(actor: ActorContext) {
+  const scope = await resolveOrgReadScope(pool, actor);
+  const perimetro = perimetroClienti(actor);
+  const clienti = scope.kind === "all" ? (perimetro === undefined ? null : [...perimetro]) : [scope.tenantId];
+  const persone = scope.kind === "subtree" || scope.kind === "self" ? scope.userIdAllowList : null;
+  const mandatoHR = scope.kind === "all" || actor.roles.some((r) => HR_MANDATED_ROLES.has(r));
+  return { clienti, persone, mandatoHR, soloSe: scope.kind === "self" };
+}
+
 export async function leggiQuadro(
   actor: ActorContext,
   aree: AreaQuadro[],

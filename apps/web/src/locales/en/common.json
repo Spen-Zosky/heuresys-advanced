@@ -2866,5 +2866,31 @@
       "rank_order": "place in the successor list",
       "confirmed": "confirmed candidacy"
     }
+  },
+  "risoluzione": {
+    "risolvi": "Resolve",
+    "avanzamento": "Resolution progress",
+    "carico": "Loading the path…",
+    "nonDisponibile": "The resolution path is not available.",
+    "chiDecide": "Decides",
+    "errore": "The action failed: nothing was changed.",
+    "approvata": "Approved",
+    "rifiutata": "Rejected",
+    "apri": "Open",
+    "altri": "{{count}} more items where the action is taken.",
+    "chiuso": "Done: the alert recalculates and, if the problem is solved, turns green.",
+    "interventoPronto": "An action is already prepared: it is waiting for confirmation.",
+    "nessunIntervento": "No action has been prepared yet for this indicator.",
+    "passi": {
+      "proponi": "Proposal",
+      "conferma": "Confirmation",
+      "esegui": "Execution",
+      "verifica": "Check",
+      "proponiCockpit": "The role's agent prepares an action on the indicator.",
+      "confermaCockpit": "The person in the right role decides: nothing runs without them.",
+      "eseguiCockpit": "The action becomes assigned work, with a due date.",
+      "verificaCockpit": "The indicator is recalculated: if it is back in range, the light turns green."
+    },
+    "mancanteCockpit": "The function that creates and confirms the action from here is still missing: prepared actions can only be read today."
   }
 }

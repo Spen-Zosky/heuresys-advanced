@@ -4710,7 +4710,13 @@ BEGIN
      ORDER BY v.version_number DESC LIMIT 1) ult ON true
   WHERE d.document_tenant_id = c_rtl AND d.document_status = 'published'
     AND (d.document_current_version_id IS DISTINCT FROM ult.version_id
-      OR d.document_effective_date IS DISTINCT FROM (ult.created_at AT TIME ZONE 'Europe/Rome')::date);
+      -- ogni pubblicato ha una data da cui vale (il prodotto la mette alla pubblicazione, se manca)
+      OR d.document_effective_date IS NULL
+      -- la regola «vale dal giorno della sua ultima revisione» e' la convenzione dei documenti che la
+      -- storia ha scritto (09_content.sql): una persona puo' dichiarare un'altra data, e non e' un errore.
+      -- Prima del 05/12/2026 l'uguaglianza valeva anche per i documenti scritti dalle persone.
+      OR (d.document_metadata->>'storia36' = 'C9'
+          AND d.document_effective_date IS DISTINCT FROM (ult.created_at AT TIME ZONE 'Europe/Rome')::date));
   IF v_cnt > 0 THEN
     BEGIN
       RAISE EXCEPTION 'C9a(v): % documenti che non puntano alla loro ultima revisione (es. %)', v_cnt, v_sample;
@@ -7368,6 +7374,23 @@ BEGIN
     IF NOT v_fired THEN RAISE EXCEPTION 'SELFTEST C9a(v) FALLITO: violazione iniettata non rilevata'; END IF;
     RAISE NOTICE '[OK] SELFTEST C9a(v) (documento fermo a una revisione superata, rollback)';
 
+    -- ST-C9a(v)-data: un pubblicato senza data da cui vale (05/12/2026: la regola copre anche i
+    -- documenti scritti dalle persone, non solo quelli della storia)
+    v_fired := false;
+    BEGIN
+      UPDATE sys.sys_content_documents SET document_effective_date = NULL
+       WHERE ctid = (SELECT d2.ctid FROM sys.sys_content_documents d2
+                      WHERE d2.document_tenant_id = c_rtl8 AND d2.document_status = 'published' LIMIT 1);
+      PERFORM staging.storia36_check_c9a();
+      RAISE EXCEPTION 'ST_NOT_FIRED';
+    EXCEPTION WHEN OTHERS THEN
+      IF SQLERRM LIKE '%C9a(v)%' THEN v_fired := true;
+      ELSIF SQLERRM <> 'ST_NOT_FIRED' THEN RAISE;
+      END IF;
+    END;
+    IF NOT v_fired THEN RAISE EXCEPTION 'SELFTEST C9a(v)-data FALLITO: violazione iniettata non rilevata'; END IF;
+    RAISE NOTICE '[OK] SELFTEST C9a(v)-data (pubblicato senza data di validita'', rollback)';
+
     -- ST-C9b: togliere la categoria a un documento pubblicato
     v_fired := false;
     BEGIN
@@ -7431,8 +7454,13 @@ BEGIN
       -- diventato rosso il 2026-09-05, appena la 000372 ha dato le loro scelte
       -- anche a due account senza assunzione. Un autotest deve scegliere il caso
       -- che mette alla prova il predicato, non uno a caso.
-      UPDATE sys.sys_user_consents SET consent_occurred_at = consent_occurred_at - interval '4000 days'
-       WHERE ctid = (SELECT c2.ctid FROM sys.sys_user_consents c2
+      -- e la scelta si porta al giorno prima dell'assunzione di quella persona: 4000 giorni in meno
+      -- non bastano per chi e' assunto da piu' di undici anni (stessa lotteria di ST-C10d, 05/12/2026)
+      UPDATE sys.sys_user_consents c
+         SET consent_occurred_at = (SELECT min(e.user_employment_hire_date) FROM sys.sys_user_employment e
+                                     WHERE e.user_employment_user_id = c.consent_user_id)::timestamp
+                                   - interval '1 day'
+       WHERE c.ctid = (SELECT c2.ctid FROM sys.sys_user_consents c2
                       WHERE EXISTS (SELECT 1 FROM sys.sys_user_employment e
                                      WHERE e.user_employment_user_id = c2.consent_user_id
                                        AND e.user_employment_hire_date IS NOT NULL)
@@ -7516,9 +7544,20 @@ BEGIN
     -- ST-C10d: un accesso registrato prima dell'assunzione
     v_fired := false;
     BEGIN
-      UPDATE sys.sys_auth_login_events SET created_at = created_at - interval '4000 days'
-       WHERE ctid = (SELECT le2.ctid FROM sys.sys_auth_login_events le2
-                      WHERE le2.auth_login_event_details->>'storia36' = 'C10' LIMIT 1);
+      -- l'accesso si porta al giorno prima dell'assunzione di QUELLA persona. Prima si toglievano
+      -- 4000 giorni a una riga qualsiasi (LIMIT 1 senza ordine): per chi e' assunto da piu' di
+      -- undici anni l'accesso restava dopo l'assunzione e il selftest falliva a seconda della riga
+      -- che il database restituiva per prima (visto il 05/12/2026 su una copia fresca della produzione).
+      UPDATE sys.sys_auth_login_events le
+         SET created_at = (SELECT min(e.user_employment_hire_date) FROM sys.sys_user_employment e
+                            WHERE e.user_employment_user_id = le.auth_login_event_user_id)::timestamp
+                          - interval '1 day'
+       WHERE le.ctid = (SELECT le2.ctid FROM sys.sys_auth_login_events le2
+                         WHERE le2.auth_login_event_details->>'storia36' = 'C10'
+                           AND EXISTS (SELECT 1 FROM sys.sys_user_employment e2
+                                        WHERE e2.user_employment_user_id = le2.auth_login_event_user_id
+                                          AND e2.user_employment_hire_date IS NOT NULL)
+                         LIMIT 1);
       PERFORM staging.storia36_check_c10d();
       RAISE EXCEPTION 'ST_NOT_FIRED';
     EXCEPTION WHEN OTHERS THEN

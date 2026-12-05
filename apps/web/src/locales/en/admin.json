@@ -613,7 +613,6 @@
     }
   },
   "orgChart": {
-    "tuaUnita": "Your unit is highlighted.",
     "title": "Org chart",
     "cliente": "Client",
     "back": "← Organization",

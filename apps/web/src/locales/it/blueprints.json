@@ -470,7 +470,8 @@
         "grafo": "Grafo",
         "indicatori": "Indicatori e competenze",
         "collegati": "Approvazioni e progetti",
-        "classificazione": "Classificazione"
+        "classificazione": "Classificazione",
+        "tempi": "Tempi"
       },
       "scopo": "Scopo",
       "senzaScopo": "Lo scopo del processo non è descritto.",
@@ -528,7 +529,14 @@
       "ariaGrafo": "Grafo del processo {{nome}}",
       "attivita": "Attività",
       "chiudi": "Chiudi",
-      "nessuno": "—"
+      "nessuno": "—",
+      "tempiNota": "Le attività nella loro sequenza, ognuna lunga quanto le ore tipiche per ciclo dichiarate dal modello. Il processo non ha date: è un lavoro per ciclo, non un calendario.",
+      "tempiAsse": "Ore tipiche per ciclo, in sequenza",
+      "tempiSenzaOre_one": "{{count}} attività senza ore dichiarate (segno vuoto)",
+      "tempiSenzaOre_other": "{{count}} attività senza ore dichiarate (segno vuoto)",
+      "tempiNonDichiarate": "ore non dichiarate",
+      "tempiOre": "{{ore}} ore",
+      "ariaTempi": "Distribuzione nel tempo del processo «{{nome}}»"
     },
     "tutti": "Tutti",
     "matrice": {

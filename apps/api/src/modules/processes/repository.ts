@@ -95,6 +95,7 @@ export async function loadActivities(db: Db, ids: string[]): Promise<TenantProce
             st.tenant_process_step_output AS output,
             st.tenant_process_step_org_unit_id AS "unitId",
             ou.organization_unit_name AS "unitName",
+            ou.organization_unit_relation AS "unitRelation",
             st.tenant_process_step_executor_kind AS "executorKind",
             coalesce(pos.position_title, jr.job_role_name, st.tenant_process_step_executor_text) AS "executorName",
             st.tenant_process_step_executor_position_id AS "executorPositionId",

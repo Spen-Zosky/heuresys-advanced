@@ -470,7 +470,8 @@
         "grafo": "Graph",
         "indicatori": "Indicators and skills",
         "collegati": "Approvals and projects",
-        "classificazione": "Classification"
+        "classificazione": "Classification",
+        "tempi": "Timing"
       },
       "scopo": "Purpose",
       "senzaScopo": "The purpose of the process is not described.",
@@ -528,7 +529,14 @@
       "ariaGrafo": "Graph of process {{nome}}",
       "attivita": "Activity",
       "chiudi": "Close",
-      "nessuno": "—"
+      "nessuno": "—",
+      "tempiNota": "Activities in sequence, each as long as the typical hours per cycle declared by the model. A process has no dates: it is work per cycle, not a calendar.",
+      "tempiAsse": "Typical hours per cycle, in sequence",
+      "tempiSenzaOre_one": "{{count}} activity without declared hours (empty mark)",
+      "tempiSenzaOre_other": "{{count}} activities without declared hours (empty mark)",
+      "tempiNonDichiarate": "hours not declared",
+      "tempiOre": "{{ore}} hours",
+      "ariaTempi": "Timing of the process «{{nome}}»"
     },
     "tutti": "All",
     "matrice": {

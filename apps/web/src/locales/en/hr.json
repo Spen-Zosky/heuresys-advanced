@@ -1289,7 +1289,17 @@
         "duplicato": "This dependency already exists.",
         "dati": "Check the data: the end cannot come before the start, and a milestone has a single date.",
         "generico": "Saving failed. Try again."
-      }
+      },
+      "blocchi": "Blocks",
+      "corsie": "Swimlanes by unit",
+      "pianoVuoto": "The project plan is empty, so there is nothing to draw. Add phases and activities from the Plan tab; link each activity to a process activity to see it in its unit’s lane."
+    },
+    "viste": {
+      "staff": "Support units",
+      "staffCorsia": "support",
+      "senzaUnita": "No unit",
+      "tappe": "Project milestones",
+      "passo": "Step {{n}}"
     }
   },
   "recruiting": {
@@ -2452,5 +2462,80 @@
       "ACTION_CLASS_UNKNOWN": "Kind of action not recognized",
       "OTHER": "Other reason"
     }
+  },
+  "ispeziona": {
+    "titolo": {
+      "processo": "Inspect process",
+      "progetto": "Inspect project"
+    },
+    "descrizione": {
+      "processo": "Pick a process and see it in four views: blocks, node graph, swimlanes by unit and timing.",
+      "progetto": "Pick a project and see it in four views: blocks, node graph, swimlanes by unit and timing."
+    },
+    "scegli": {
+      "processo": "Process",
+      "progetto": "Project"
+    },
+    "nessuna": "Pick from the list…",
+    "scegliPrima": "Pick an item from the list to open its views.",
+    "errore": "The data could not be read. Try again.",
+    "senzaUnita": "No unit",
+    "linea": "Line units",
+    "supporto": "Support units",
+    "staffCorsia": "support",
+    "tappe": "Project milestones",
+    "passo": "Step {{n}}",
+    "ore": "{{ore}} hours",
+    "oreNonDichiarate": "hours not declared",
+    "senzaTempo_one": "{{count}} item without dates is not in the drawing.",
+    "senzaTempo_other": "{{count}} items without dates are not in the drawing.",
+    "asse": {
+      "ore": "Typical hours per cycle, in sequence",
+      "giorni": "Calendar",
+      "passi": "Steps of the sequence"
+    },
+    "viste": {
+      "blocchi": "Block diagram",
+      "grafo": "Node graph",
+      "corsie": "Swimlane workflow",
+      "tempi": "Timing"
+    },
+    "nota": {
+      "blocchi": "Blocks go down by step. Support units sit in the dashed side group; a thick arrow is a handoff between different units.",
+      "grafo": "Each node is an activity and units are told apart by pattern. Support units have the dashed group.",
+      "corsie": "One lane per unit: line on top, support below with a dashed outline. Thick arrows are handoffs between units.",
+      "tempi": "Items in the correct order of precedence, each as long as its time."
+    },
+    "vuoto": {
+      "processo": "The process has no activities to draw.",
+      "progetto": "The project plan is empty, so there is nothing to draw. Add phases and activities from the project's Plan tab, and link each activity to a process activity to see it in its unit's lane."
+    },
+    "interazioni": "Interactions between units",
+    "da": "From",
+    "a": "To",
+    "passaggi": "Handoffs",
+    "quali": "Which (activity number)",
+    "noteVista": "Notes on this view",
+    "notaSegnaposto": "Write what to change in this view",
+    "copiaNote": "Copy all notes",
+    "copiate": "Copied.",
+    "nessunaNota": "(no notes)",
+    "voce": "item",
+    "tappa": "Milestone",
+    "tipo": {
+      "processo": "Process activity",
+      "progetto": "Project activity"
+    },
+    "unita": "Unit",
+    "supportoMin": "support",
+    "lineaMin": "line",
+    "esecutore": "Performed by",
+    "fase": "Phase",
+    "tempi": "Timing",
+    "dopo": "Comes after",
+    "prima": "It is the first",
+    "poi": "Then",
+    "ultima": "It is the last",
+    "notaVoce": "Note on this item"
   }
 }

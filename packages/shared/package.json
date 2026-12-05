@@ -92,6 +92,11 @@
       "heuresys-source": "./src/schemas/organigramma.ts",
       "default": "./dist/schemas/organigramma.js"
     },
+    "./schemas/risoluzione": {
+      "types": "./dist/schemas/risoluzione.d.ts",
+      "heuresys-source": "./src/schemas/risoluzione.ts",
+      "default": "./dist/schemas/risoluzione.js"
+    },
     "./schemas/quadro": {
       "types": "./dist/schemas/quadro.d.ts",
       "heuresys-source": "./src/schemas/quadro.ts",

@@ -40,7 +40,16 @@ test.describe("organigramma a blocchi — dati vivi", () => {
     // vuoto torna alla vista adattata.
     const area = vista.locator("[data-area-navigabile]").first();
     const scala = vista.locator("span.tabular-nums").first();
-    const prima = await scala.innerText();
+    // La vista adattata si assesta dopo il caricamento dei dati: si misura a valore stabile.
+    let prima = await scala.innerText();
+    await expect
+      .poll(async () => {
+        const v = await scala.innerText();
+        const stabile = v === prima;
+        prima = v;
+        return stabile;
+      }, { intervals: [600], timeout: 10_000 })
+      .toBe(true);
     const b = (await area.boundingBox())!;
     await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
     await page.mouse.wheel(0, -300);

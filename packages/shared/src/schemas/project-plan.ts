@@ -44,6 +44,10 @@ export const ProjectPhaseSchema = z.object({
   /** l'attività di processo che la fase esegue, se c'è */
   processStepId: z.uuid().nullable(),
   processStepName: z.string().nullable(),
+  /** l'unità che esegue l'attività di processo collegata (le corsie del workflow) e la sua relazione, LINEA o STAFF */
+  unitId: z.uuid().nullable(),
+  unitName: z.string().nullable(),
+  unitRelation: z.string().nullable(),
 });
 export type ProjectPhase = z.infer<typeof ProjectPhaseSchema>;
 

@@ -44,9 +44,9 @@ export default function MePositionsPage() {
           <StatusPill tone={p.isPrimary ? "info" : "neutral"}>{p.isPrimary ? t("positions.primary") : t("positions.alt")}</StatusPill>
         ),
       },
-      { header: t("positions.colStatus"), cell: (p) => <EnumStatusBadge domain="assignmentStatus" value={p.status} /> },
       { header: t("positions.colStart"), cell: (p) => <span className="text-xs text-muted-foreground">{fmt.data(p.startDate)}</span> },
       { header: t("positions.colEnd"), cell: (p) => <span className="text-xs text-muted-foreground">{fmt.data(p.endDate)}</span> },
+      { header: t("positions.colStatus"), cell: (p) => <EnumStatusBadge domain="assignmentStatus" value={p.status} /> },
     ],
     [t, fmt],
   );

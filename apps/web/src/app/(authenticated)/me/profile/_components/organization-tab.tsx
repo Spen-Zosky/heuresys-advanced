@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslation } from "react-i18next";
+import { useFormat } from "@/lib/format";
 import type { MeProfileFull } from "@heuresys/shared";
 import { Field, ProfileSection, fmtDate, fmtDateTime, fmtMoney } from "./field";
 import { useEnumLabel } from "@/lib/enum-labels";
@@ -8,6 +9,7 @@ import { useEnumLabel } from "@/lib/enum-labels";
 /** Organizzazione — role/position, lifecycle, compensation, SAP keys, auth summary. */
 export function OrganizationTab({ data }: { data: MeProfileFull }) {
   const { t } = useTranslation("ess");
+  const fmt = useFormat();
   const enumLabel = useEnumLabel();
   const o = data.organization;
   const e = data.employment;
@@ -47,7 +49,7 @@ export function OrganizationTab({ data }: { data: MeProfileFull }) {
         />
         <Field
           label={t("profile.full.compensation.workSchedulePct")}
-          value={e?.workSchedulePct != null ? `${e.workSchedulePct}%` : null}
+          value={e?.workSchedulePct != null ? fmt.percento(e.workSchedulePct, "0-100", 1) : null}
         />
       </ProfileSection>
 

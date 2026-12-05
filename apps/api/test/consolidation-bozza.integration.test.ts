@@ -247,4 +247,31 @@ describe("decisioni in blocco nella bozza (Enzo, 2026-11-15)", () => {
       `SELECT count(*)::int AS n FROM sys.sys_tenant_consolidation_decisions WHERE tenant_consolidation_decision_proposal_id = $1`, [pU]);
     expect(p.rows[0]!.n).toBeGreaterThan(0);
   });
+
+  it("lo scarto non tocca la storia: catena d1 (bozza) <- d2 (bozza) <- d3 (approvata) non dà errore e resta intera", async () => {
+    const pC = await proposta("ORGANIZATION", "PERSONALIZZAZIONE", [], [unitaTenant]);
+    const ins = async (valore: string, sostituisce: string | null) => (await pool.query<{ id: string }>(
+      `INSERT INTO sys.sys_tenant_consolidation_decisions
+         (tenant_consolidation_decision_proposal_id, tenant_consolidation_decision_tenant_id,
+          tenant_consolidation_decision_value, tenant_consolidation_decision_decided_by,
+          tenant_consolidation_decision_supersedes_id)
+       VALUES ($1, $2, $3, $4, $5) RETURNING tenant_consolidation_decision_id AS id`,
+      [pC, direttore.tenantId, valore, direttore.userId, sostituisce])).rows[0]!.id;
+    const d1 = await ins("RIFIUTATA", null);
+    const d2 = await ins("NON_ADOTTATA", d1);
+    const d3 = await ins("PERSONALIZZAZIONE", d2);
+    const d4 = await ins("RIFIUTATA", d3);
+    // d3 è approvata: ha un legame; d4 è l'unica bozza
+    await pool.query(
+      `INSERT INTO sys.sys_tenant_consolidation_links
+         (tenant_consolidation_link_proposal_id, tenant_consolidation_link_decision_id, tenant_consolidation_link_tenant_id,
+          tenant_consolidation_link_group, tenant_consolidation_link_decision)
+       VALUES ($1, $2, $3, 'ORGANIZATION', 'PERSONALIZZAZIONE')`, [pC, d3, direttore.tenantId]);
+    expect(await svc.discardChanges(direttore, sessione, [pC])).toEqual({ discarded: 1 });
+    const resto = await pool.query<{ id: string }>(
+      `SELECT tenant_consolidation_decision_id AS id FROM sys.sys_tenant_consolidation_decisions
+        WHERE tenant_consolidation_decision_proposal_id = $1`, [pC]);
+    expect(resto.rows.map((r) => r.id).sort()).toEqual([d1, d2, d3].sort());
+    expect(resto.rows.map((r) => r.id)).not.toContain(d4);
+  });
 });

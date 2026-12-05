@@ -281,7 +281,8 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "/v1/branches"
     ],
     "tabelle": [
-      "sys_branches"
+      "sys_branches",
+      "sys_organization_units"
     ]
   },
   "calibration-sessions": {

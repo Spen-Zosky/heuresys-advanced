@@ -186,10 +186,13 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_assistant_question_routes",
       "sys_content_documents",
       "sys_content_media",
+      "sys_goal_check_ins",
+      "sys_goals",
       "sys_job_families",
       "sys_job_roles",
       "sys_kpi_definitions",
       "sys_organization_units",
+      "sys_performance_reviews",
       "sys_positions",
       "sys_tenancies",
       "sys_tenant_process_steps",
@@ -281,7 +284,8 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "/v1/branches"
     ],
     "tabelle": [
-      "sys_branches"
+      "sys_branches",
+      "sys_organization_units"
     ]
   },
   "calibration-sessions": {
@@ -1196,6 +1200,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "/v1/projects"
     ],
     "tabelle": [
+      "sys_organization_units",
       "sys_project_dependencies",
       "sys_project_members",
       "sys_project_phases",

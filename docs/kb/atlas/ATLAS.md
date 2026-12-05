@@ -1,6 +1,6 @@
 # ATLAS — mappa cross-layer heuresys-advanced (GENERATO)
 
-> Generato da `docs/kb/tools/build_atlas.py` @ commit `45890fe6` (2026-12-01T21:44:25+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
+> Generato da `docs/kb/tools/build_atlas.py` @ commit `df01f696e` (2026-12-05T12:38:17+01:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
 
 ## Conteggi
 
@@ -10,9 +10,9 @@
 | Route API | 801 |
 | Pagine web | 173 |
 | Schemi shared | 153 |
-| Tabelle DB | 479 (vuote: 50) |
+| Tabelle DB | 479 (vuote: 47) |
 | Viste / matview | 102 / 0 |
-| Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 363 |
+| Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 364 |
 
 ## Moduli API
 
@@ -40,7 +40,7 @@
 | blueprint-overrides | /v1/blueprint-overrides | 4 | 3 | 3 | 1 |
 | blueprint-processes | /v1/blueprint-processes | 6 | 4 | 6 | 1 |
 | blueprint-variants | /v1/blueprint-variants | 5 | 4 | 3 | 1 |
-| branches | /v1/branches | 2 | 2 | 1 | 2 |
+| branches | /v1/branches | 2 | 2 | 2 | 2 |
 | calibration-sessions | /v1/calibration-sessions | 3 | 1 | 4 | 1 |
 | candidate-applications | /v1/candidate-applications | 4 | 2 | 5 | 1 |
 | candidates | /v1/candidates | 4 | 2 | 6 | 3 |
@@ -179,7 +179,6 @@
 - `sys.sys_alignment_decisions`
 - `sys.sys_assistant_knowledge_proposals`
 - `sys.sys_assistant_knowledge_refresh_queue`
-- `sys.sys_assistant_question_routes`
 - `sys.sys_attrition_forecasts`
 - `sys.sys_auth_mfa_otp_challenges`
 - `sys.sys_auth_mfa_webauthn_credentials`
@@ -202,8 +201,6 @@
 - `sys.sys_cockpit_interventions`
 - `sys.sys_conflitti_ibridi`
 - `sys.sys_content_blueprint_links`
-- `sys.sys_content_document_audiences`
-- `sys.sys_content_media`
 - `sys.sys_employment_exit_assessments`
 - `sys.sys_generated_record_origins`
 - `sys.sys_headcount_plans`

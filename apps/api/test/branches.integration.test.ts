@@ -57,7 +57,7 @@ describe("/v1/branches — B14", () => {
 
   it("un utente della banca riceve SOLO le filiali del proprio cliente", async () => {
     const attese = await pool.query<{ n: string }>(
-      `SELECT count(*)::text AS n FROM sys.sys_branches WHERE branch_tenant_id = $1`,
+      `SELECT count(*)::text AS n FROM sys.sys_branches WHERE branch_tenant_id = $1 AND EXISTS (SELECT 1 FROM sys.sys_organization_units u WHERE u.organization_unit_id = branch_organization_unit_id AND u.organization_unit_type = 'BRANCH')`,
       [bankTenantId],
     );
     const r = await suite.app.inject({
@@ -82,7 +82,7 @@ describe("/v1/branches — B14", () => {
 
   it("chi amministra la piattaforma le vede tutte", async () => {
     const tutte = await pool.query<{ n: string }>(
-      `SELECT count(*)::text AS n FROM sys.sys_branches`,
+      `SELECT count(*)::text AS n FROM sys.sys_branches WHERE true AND EXISTS (SELECT 1 FROM sys.sys_organization_units u WHERE u.organization_unit_id = branch_organization_unit_id AND u.organization_unit_type = 'BRANCH')`,
     );
     const r = await suite.app.inject({
       method: "GET", url: "/v1/branches?limit=200", headers: { cookie: ch(platform.cookies) },

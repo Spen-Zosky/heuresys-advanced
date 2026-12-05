@@ -2003,6 +2003,21 @@
     "riga": "Row detail"
   },
   "organigramma": {
+    "riepilogoStaff": "{{staff}} staff units, {{persone}} people (including the top)",
+    "riepilogoDivisioni_one": "{{count}} division, {{persone}} people",
+    "riepilogoDivisioni_other": "{{count}} divisions, {{persone}} people",
+    "riepilogoDirezioni_one": "{{count}} line department, {{persone}} people; the {{staff}} staff departments are in the General Management diagram",
+    "riepilogoDirezioni_other": "{{count}} line departments, {{persone}} people; the {{staff}} staff departments are in the General Management diagram",
+    "riepilogoUffici_one": "{{count}} office, {{persone}} people",
+    "riepilogoUffici_other": "{{count}} offices, {{persone}} people",
+    "staffDg": "General Management staff",
+    "dgStaff": "General Management and staff",
+    "divisioni": "Divisions",
+    "direzioni": "Departments",
+    "uffici": "Offices",
+    "dgStaffNota": "Staff units sit beside General Management, joined by the dashed connector: they are not part of the line chain.",
+    "divisioniNota": "The line chain: General Management and Divisions.",
+    "direzioniNota": "Line departments under their division; General Management staff is in its own diagram.",
     "senzaCliente": "No client in your scope",
     "senzaClienteMotivo": "Your mandate has no clients assigned yet: the org chart only shows the clients assigned to you.",
     "aggiorna": "Refresh",
@@ -2013,7 +2028,7 @@
       "nodi": "Nodes"
     },
     "legenda": "Double-click a box to open the unit with its sub-units, people and positions. Filled box = top; dashed = branch. The head of the unit is in bold.",
-    "legendaSocieta": "{{societa}} is the company: it is written as the title above the chart; at the top is General Management with the General Manager, and below it first the divisions and then the staff departments.",
+    "legendaSocieta": "{{societa}} is the company: it is written as the title above the chart; at the top is General Management with the General Manager, below it the divisions; staff sits beside it in a dashed cluster, never on the line chain.",
     "legendaNodi": "One node per unit, with the same structure as the boxes. The size of the dot and the number in brackets say how many people work in the unit, including the units below. Double-click a node to open its card; click the dot to collapse or expand the branch.",
     "navigazione": {
       "aiuto": "Mouse wheel or + and − keys to zoom · drag to move · double-click an empty area to fit",

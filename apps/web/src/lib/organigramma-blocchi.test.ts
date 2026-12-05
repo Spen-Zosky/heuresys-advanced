@@ -142,6 +142,21 @@ describe("conVertice (il Direttore Generale al vertice, la società come etichet
     expect(sovrapposti(d)).toBe(false);
   });
 
+  it("lo staff è un cluster a lato del vertice, non allo stesso livello delle divisioni", () => {
+    const d = disponi(rtl, { conPersone: true });
+    const v = d.nodi.find((n) => n.radice)!;
+    const staff = d.nodi.filter((n) => n.staff);
+    expect(staff.map((n) => n.u.id).sort()).toEqual(["STAFF1", "STAFF2"]);
+    const divisioni = d.nodi.filter((n) => n.u.tipo === "DIVISION");
+    for (const s of staff) {
+      expect(s.x).toBeGreaterThan(v.x + v.w); // a lato
+      for (const dv of divisioni) expect(s.y + s.h).toBeLessThanOrEqual(dv.y); // sopra il livello delle divisioni
+    }
+    expect(d.cluster).not.toBeNull();
+    expect(d.lineeStaff).toHaveLength(1);
+    expect(sovrapposti(d)).toBe(false);
+  });
+
   it("senza una direzione generale sotto l'unica radice non cambia niente", () => {
     const albero = [u("R", null), u("A", "R"), u("B", "R")];
     expect(conVertice(albero)).toEqual({ unita: albero, etichetta: null });

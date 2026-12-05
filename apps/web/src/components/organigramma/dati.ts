@@ -25,5 +25,7 @@ export function aBlocchi(r: OrganigrammaResponse | undefined): UnitaBlocco[] {
     id: u.id, nome: u.nome, padreId: u.padreId, filiale: u.filiale, addettiTotali: u.addettiTotali,
     persone: u.persone.map((p) => ({ etichetta: p.etichetta, responsabile: p.responsabile })),
     sede: u.sedeCodice, organicoPrevisto: u.organicoPrevisto, tipo: u.tipo,
+    // La relazione dichiarata dal modello (STAFF/LINEA) è la fonte dello staff; la forma dell'albero è il ripiego.
+    ...(u.relazione === "STAFF" ? { staff: true } : {}),
   }));
 }

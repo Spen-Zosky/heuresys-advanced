@@ -6,6 +6,9 @@
  *   pnpm assistant-knowledge:carica-tenant --tenant <uuid>    un tenant solo
  *   pnpm assistant-knowledge:carica-tenant --prova            dice che cosa farebbe, senza scrivere
  *
+ * LO SCAFFALE 3 (R4c). Dopo lo scaffale 2 lo stesso giro carica i testi sulle persone (`persone.ts`),
+ * ognuno con la sua persona: impronte e sparite si contano per scaffale.
+ *
  * CHE COSA ENTRA. Sei generi, ognuno con il permesso della sua pagina (letto nelle rotte):
  *   processo   processi del tenant con le loro attività      organization_unit_processes:read
  *   posizione  posizioni attive                              position:read
@@ -34,6 +37,7 @@ import * as repo from "./repository.js";
 import type { FonteDaCaricare } from "./repository.js";
 import { sha256, spezza, vettorizza } from "./carica-piattaforma.js";
 import { fontiDeiDocumenti, type ContoDocumenti, type OpzioniDocumenti } from "./documenti.js";
+import { fontiDellePersone } from "./persone.js";
 
 type Db = Parameters<typeof repo.impronteDelloScaffale>[0];
 
@@ -214,13 +218,20 @@ export interface EsitoTenant {
   perGenere: Record<string, number>;
   /** R4b: i documenti letti e i PDF saltati, con il perché */
   documenti: ContoDocumenti;
+  /** R4c: lo scaffale 3, i testi sulle persone, con il suo giro */
+  persone: GiroScaffale;
 }
-export interface EsitoCaricaTenant { tenant: EsitoTenant[]; vettori: number | null }
 
-export async function caricaTenant(tenantId: string, opts: { prova?: boolean } & OpzioniDocumenti = {}): Promise<EsitoTenant> {
-  const { fonti, documenti } = await corpusDelTenant(pool, tenantId, opts);
+/** L'esito di un giro su uno scaffale: che cosa si scrive, che cosa resta, che cosa si toglie. */
+export interface GiroScaffale { fonti: number; nuove: number; cambiate: number; uguali: number; tolte: number; pezzi: number; perGenere: Record<string, number> }
+
+/**
+ * Un giro su uno scaffale di un tenant (D9): impronte, fonti cambiate riscritte, sparite tolte per
+ * elenco di id dentro lo stesso scaffale, testi orfani tolti alla fine.
+ */
+async function giro(tenantId: string, scaffale: "TENANT" | "PERSONE", fonti: FonteDaCaricare[], prova: boolean): Promise<GiroScaffale> {
   const chiavi = new Set(fonti.map((f) => `${f.kind}\u0000${f.ref}`));
-  const esistenti = await repo.impronteDelloScaffale(pool, tenantId);
+  const esistenti = await repo.impronteDelloScaffale(pool, tenantId, scaffale);
   const daScrivere = fonti.filter((f) => {
     const e = esistenti.get(`${f.kind}\u0000${f.ref}`);
     return !e || e.hash !== f.hash || e.audience !== f.audience;
@@ -228,8 +239,7 @@ export async function caricaTenant(tenantId: string, opts: { prova?: boolean } &
   const daTogliere = [...esistenti.entries()].filter(([k]) => !chiavi.has(k)).map(([, v]) => v.id);
   const perGenere: Record<string, number> = {};
   for (const f of fonti) perGenere[f.kind] = (perGenere[f.kind] ?? 0) + 1;
-  const esito: EsitoTenant = {
-    tenantId,
+  const esito: GiroScaffale = {
     fonti: fonti.length,
     nuove: daScrivere.filter((f) => !esistenti.has(`${f.kind}\u0000${f.ref}`)).length,
     cambiate: daScrivere.filter((f) => esistenti.has(`${f.kind}\u0000${f.ref}`)).length,
@@ -237,15 +247,21 @@ export async function caricaTenant(tenantId: string, opts: { prova?: boolean } &
     tolte: daTogliere.length,
     pezzi: fonti.reduce((n, f) => n + f.pezzi.length, 0),
     perGenere,
-    documenti,
   };
-  if (opts.prova) return esito;
+  if (prova) return esito;
   for (const f of daScrivere) await withTransaction((c) => repo.scriviFonte(c, f));
-  await withTransaction(async (c) => {
-    await repo.togliFonti(c, daTogliere, tenantId);
-    await repo.togliTestiOrfani(c, tenantId);
-  });
+  await withTransaction((c) => repo.togliFonti(c, daTogliere, tenantId));
   return esito;
+}
+export interface EsitoCaricaTenant { tenant: EsitoTenant[]; vettori: number | null }
+
+export async function caricaTenant(tenantId: string, opts: { prova?: boolean } & OpzioniDocumenti = {}): Promise<EsitoTenant> {
+  const prova = opts.prova === true;
+  const { fonti, documenti } = await corpusDelTenant(pool, tenantId, opts);
+  const tenant = await giro(tenantId, "TENANT", fonti, prova);
+  const persone = await giro(tenantId, "PERSONE", await fontiDellePersone(pool, tenantId), prova);
+  if (!prova) await withTransaction((c) => repo.togliTestiOrfani(c, tenantId));
+  return { tenantId, ...tenant, documenti, persone };
 }
 
 export async function caricaTenants(opts: { tenantId?: string; prova?: boolean; embedder?: Embedder | null; log?: (o: object) => void } = {}): Promise<EsitoCaricaTenant> {

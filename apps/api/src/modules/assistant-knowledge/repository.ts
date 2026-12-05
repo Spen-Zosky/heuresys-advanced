@@ -40,14 +40,14 @@ export interface Lettore {
    * `tutto` il tenant (mandati) oppure le persone di `ids` (la catena sotto di sé, I18), e solo
    * nelle `classiAltri` che la persona legge in chiaro sugli altri (maschere e secondo fattore).
    */
-  persone: { io: string | null; tutto: boolean; ids: readonly string[]; classiAltri: readonly string[] };
+  persone: { io: string | null; tutto: boolean; ids: readonly string[]; classiAltri: readonly string[]; permessiPropri: readonly string[] };
 }
 
 /** Un lettore che non vede nessun testo sulle persone. */
-export const NESSUNA_PERSONA: Lettore["persone"] = { io: null, tutto: false, ids: [], classiAltri: [] };
+export const NESSUNA_PERSONA: Lettore["persone"] = { io: null, tutto: false, ids: [], classiAltri: [], permessiPropri: [] };
 
 /**
- * I pezzi che il lettore (`$1`…`$14`, vedi `parametriDel`) lascia vedere. Unica definizione del filtro.
+ * I pezzi che il lettore (`$1`…`$15`, vedi `parametriDel`) lascia vedere. Unica definizione del filtro.
  *  · scaffale 1: niente tenant, pubblico fra quelli della persona;
  *  · scaffale 2 (R4): il tenant della persona, il permesso della fonte fra i suoi, e per il pubblico
  *    PERIMETRO l'unità della fonte nel suo perimetro. Una fonte senza permesso non si vede mai.
@@ -92,15 +92,17 @@ const VISIBILI = `
           AND $3::uuid IS NOT NULL
           AND s.knowledge_source_tenant_id = $3::uuid
           AND s.knowledge_source_audience = 'PERIMETRO'
-          AND s.knowledge_source_permission_code = ANY($4::text[])
-          AND (s.knowledge_source_subject_user_id = $13::uuid
-               OR (($11::boolean OR s.knowledge_source_subject_user_id = ANY($12::uuid[]))
+          AND ((s.knowledge_source_subject_user_id = $13::uuid
+                AND s.knowledge_source_permission_code = ANY($15::text[]))
+               OR (s.knowledge_source_subject_user_id IS DISTINCT FROM $13::uuid
+                   AND s.knowledge_source_permission_code = ANY($4::text[])
+                   AND ($11::boolean OR s.knowledge_source_subject_user_id = ANY($12::uuid[]))
                    AND s.knowledge_source_data_class = ANY($14::text[]))))
      )`;
 
 const parametriDel = (l: Lettore): unknown[] => [
   l.pubblici, l.scaffali, l.tenantId, l.permessi, l.perimetroTenant, l.unita, ...parametriDelPubblico(l.pubblico),
-  l.persone.tutto, l.persone.ids, l.persone.io, l.persone.classiAltri,
+  l.persone.tutto, l.persone.ids, l.persone.io, l.persone.classiAltri, l.persone.permessiPropri,
 ];
 
 /** Quanti pezzi il lettore vede, per scaffale, genere e pubblico: la misura della prova dal vivo (R4, R4b). */
@@ -130,6 +132,8 @@ export interface RigaRisultato {
   /** R4: la pagina dell'oggetto (scaffale TENANT) e la sua riga, da cui il servizio ricava la rilettura. */
   link: string | null;
   row_id: string | null;
+  /** R4c: la persona del testo, per scegliere la rotta di rilettura (propria o di un altro). */
+  subject_user_id: string | null;
   per_parole: boolean;
   per_significato: boolean;
 }
@@ -138,8 +142,8 @@ export async function cerca(db: Db, lettore: Lettore, domanda: string, vettore: 
   const { rows } = await db.query<RigaRisultato>(
     `WITH visibili AS (${VISIBILI}),
      domanda AS (
-       SELECT CASE WHEN numnode(plainto_tsquery('italian', $15)) = 0 THEN NULL
-                   ELSE replace(plainto_tsquery('italian', $15)::text, ' & ', ' | ')::tsquery END AS q
+       SELECT CASE WHEN numnode(plainto_tsquery('italian', $16)) = 0 THEN NULL
+                   ELSE replace(plainto_tsquery('italian', $16)::text, ' & ', ' | ')::tsquery END AS q
      ),
      parole AS (
        SELECT v.knowledge_chunk_id,
@@ -153,11 +157,11 @@ export async function cerca(db: Db, lettore: Lettore, domanda: string, vettore: 
      ),
      significato AS (
        SELECT v.knowledge_chunk_id,
-              row_number() OVER (ORDER BY t.knowledge_text_embedding <=> $16::vector, v.knowledge_chunk_id) AS r
+              row_number() OVER (ORDER BY t.knowledge_text_embedding <=> $17::vector, v.knowledge_chunk_id) AS r
          FROM visibili v
          JOIN sys.sys_assistant_knowledge_texts t ON t.knowledge_text_id = v.knowledge_chunk_text_id
-        WHERE $16::vector IS NOT NULL AND t.knowledge_text_embedding IS NOT NULL
-        ORDER BY t.knowledge_text_embedding <=> $16::vector, v.knowledge_chunk_id
+        WHERE $17::vector IS NOT NULL AND t.knowledge_text_embedding IS NOT NULL
+        ORDER BY t.knowledge_text_embedding <=> $17::vector, v.knowledge_chunk_id
         LIMIT 40
      ),
      fusi AS (
@@ -171,13 +175,14 @@ export async function cerca(db: Db, lettore: Lettore, domanda: string, vettore: 
             c.knowledge_chunk_locator AS locator, c.knowledge_chunk_page AS page,
             t.knowledge_text_content AS text, to_char(src.knowledge_source_date, 'YYYY-MM-DD') AS date,
             src.knowledge_source_link AS link, src.knowledge_source_row_id AS row_id,
+            src.knowledge_source_subject_user_id AS subject_user_id,
             f.per_parole, f.per_significato
        FROM fusi f
        JOIN sys.sys_assistant_knowledge_chunks c ON c.knowledge_chunk_id = f.chunk_id
        JOIN sys.sys_assistant_knowledge_sources src ON src.knowledge_source_id = c.knowledge_chunk_source_id
        JOIN sys.sys_assistant_knowledge_texts t ON t.knowledge_text_id = c.knowledge_chunk_text_id
       ORDER BY f.punteggio DESC, c.knowledge_chunk_id
-      LIMIT $17`,
+      LIMIT $18`,
     [...parametriDel(lettore), domanda, vettore ? toVectorLiteral(vettore) : null, limite],
   );
   return rows;
@@ -248,7 +253,7 @@ export async function fonte(db: Db, lettore: Lettore, id: string): Promise<{ fon
             s.knowledge_source_title AS title, s.knowledge_source_ref AS ref,
             to_char(s.knowledge_source_date, 'YYYY-MM-DD') AS date
        FROM sys.sys_assistant_knowledge_sources s
-      WHERE s.knowledge_source_id = $15
+      WHERE s.knowledge_source_id = $16
         AND EXISTS (SELECT 1 FROM visibili v WHERE v.knowledge_source_id = s.knowledge_source_id)`,
     [...parametriDel(lettore), id],
   );

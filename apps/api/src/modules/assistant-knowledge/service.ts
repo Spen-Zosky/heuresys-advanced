@@ -61,11 +61,12 @@ export async function lettoreDi(a: ActorContext): Promise<repo.Lettore> {
   }
   const scope = await resolveOrgReadScope(pool, a);
   const perimetroTenant = scope.kind === "all" || scope.kind === "tenant";
+  const permessi = userPermissionCodes(a);
   return {
     ...base,
     scaffali: ["PIATTAFORMA", "TENANT", "PERSONE"],
     tenantId: a.tenantId,
-    permessi: userPermissionCodes(a),
+    permessi,
     perimetroTenant,
     unita: perimetroTenant ? [] : await ownUnitIds(pool, a.userId),
     pubblico: await pubblicoDi(pool, a),
@@ -75,8 +76,24 @@ export async function lettoreDi(a: ActorContext): Promise<repo.Lettore> {
       // la catena sotto di sé (I18); per chi non è a capo, solo sé stesso, che `io` copre già
       ids: scope.kind === "subtree" ? scope.userIdAllowList.filter((u) => u !== a.userId) : [],
       classiAltri: await classiSugliAltri(a),
+      permessiPropri: permessiSuSeStessi(permessi),
     },
   };
+}
+
+/**
+ * R4c (I17): i propri testi si leggono dall'area personale, con i permessi `:self`. Per ogni
+ * permesso di una fonte dello scaffale 3, quello dell'area personale che apre la stessa riga.
+ */
+export const PERMESSI_DI_SE: Readonly<Record<string, string>> = {
+  "performance-review:read": "assessment:read:self",
+  "goal:read": "goal:read:self",
+};
+
+/** I permessi delle fonti dello scaffale 3 con cui la persona legge i PROPRI testi. */
+export function permessiSuSeStessi(permessi: readonly string[]): string[] {
+  const ha = new Set(permessi);
+  return Object.entries(PERMESSI_DI_SE).filter(([base, se]) => ha.has(base) || ha.has(se)).map(([base]) => base);
 }
 
 /** Le classi dei testi sulle persone che entrano nello scaffale 3 (R4c, `data_class` della 000546). */
@@ -121,13 +138,19 @@ export const ROTTE_DELLE_PERSONE: Readonly<Record<string, (id: string) => string
   valutazione: (id) => `/performance-reviews/${id}`,
   obiettivo: (id) => `/goals/${id}`,
   avanzamento_obiettivo: (id) => `/goals/${id}/check-ins`,
-  commenti_obiettivo: (id) => `/goals/${id}/comments`,
 };
 
-export function percorsoDiRilettura(shelf: string, kind: string, rowId: string | null): string | null {
+/** R4c (I17): i propri testi si rileggono dall'area personale, che apre solo i propri. */
+export const ROTTE_PROPRIE: Readonly<Record<string, (id: string) => string>> = {
+  valutazione: () => `/me/performance`,
+  obiettivo: (id) => `/me/goals/${id}/timeline`,
+  avanzamento_obiettivo: (id) => `/me/goals/${id}/timeline`,
+};
+
+export function percorsoDiRilettura(shelf: string, kind: string, rowId: string | null, propria = false): string | null {
   if (!rowId) return null;
   if (shelf === "TENANT") return ROTTE_DI_RILETTURA[kind]?.(rowId) ?? null;
-  if (shelf === "PERSONE") return ROTTE_DELLE_PERSONE[kind]?.(rowId) ?? null;
+  if (shelf === "PERSONE") return (propria ? ROTTE_PROPRIE : ROTTE_DELLE_PERSONE)[kind]?.(rowId) ?? null;
   return null;
 }
 
@@ -156,7 +179,7 @@ export const assistantKnowledgeService = {
       text: r.shelf === "PERSONE" ? "" : r.text,
       // Scaffale 1: la pagina della biblioteca; scaffali 2 e 3: la pagina dell'oggetto, se c'è.
       path: r.shelf !== "PIATTAFORMA" && r.link ? r.link : percorsoFonte(r.source_id),
-      livePath: percorsoDiRilettura(r.shelf, r.kind, r.row_id),
+      livePath: percorsoDiRilettura(r.shelf, r.kind, r.row_id, r.subject_user_id === a.userId),
       date: r.date,
       matchedBy: r.per_parole && r.per_significato ? "ENTRAMBI" : r.per_significato ? "SIGNIFICATO" : "PAROLE",
     }));

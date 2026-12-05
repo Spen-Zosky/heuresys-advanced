@@ -13,6 +13,10 @@ import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { loginRaw } from "./helpers/login.js";
 import { pool } from "../src/db/client.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
+import { execFileSync } from "node:child_process";
+import { pdfDiDuePagine } from "./helpers/pdf.js";
+
+const CON_PDFTOTEXT = (() => { try { execFileSync("pdftotext", ["-v"], { stdio: "ignore" }); return true; } catch { return false; } })();
 
 const PWD = TEST_PERSONA_PASSWORD;
 const AUTHOR = "federica.marchetti@rtl-bank.org"; // TENANT_ADMIN — content:update
@@ -199,6 +203,45 @@ describe("content media (cap4 CMS P3, object store)", () => {
       headers: { cookie: authorCookie },
     });
     expect((list.json() as { total: number }).total).toBe(0);
+  });
+
+  // R4b-2 (ADR-0065 D6): il testo di un file, per l'assistente che prepara la bozza.
+  it.skipIf(!CON_PDFTOTEXT)("il testo di un PDF allegato, pagina per pagina; il pubblico vale anche qui", async () => {
+    const pdf = pdfDiDuePagine(["Regolamento di prova", "Articolo 4: approva il responsabile"]);
+    const up = await upload({ cookie: authorCookie, "x-csrf-token": authorCsrf }, pdf, "application/pdf", "regolamento.pdf");
+    expect(up.statusCode).toBe(201);
+    const mediaId = (up.json() as { mediaId: string }).mediaId;
+
+    const r = await suite.app.inject({ method: "GET", url: `/v1/content/media/${mediaId}/text`, headers: { cookie: authorCookie } });
+    expect(r.statusCode).toBe(200);
+    const t = r.json() as { extracted: boolean; pages: string[]; truncated: boolean; documentId: string };
+    expect(t.extracted).toBe(true);
+    expect(t.truncated).toBe(false);
+    expect(t.documentId).toBe(documentId);
+    expect(t.pages).toHaveLength(2);
+    expect(t.pages[1]).toContain("Articolo 4");
+
+    // riservato a chi gestisce i contenuti: chi legge soltanto non vede più né il file né il suo testo
+    const pub = await suite.app.inject({
+      method: "PUT",
+      url: `/v1/content/${documentId}/audience`,
+      headers: { cookie: authorCookie, "x-csrf-token": authorCsrf, "content-type": "application/json" },
+      payload: { items: [{ kind: "RISERVATO", roleCode: null, unitId: null, withDescendants: true }] },
+    });
+    expect(pub.statusCode).toBe(200);
+    const fuori = await suite.app.inject({ method: "GET", url: `/v1/content/media/${mediaId}/text`, headers: { cookie: readerCookie } });
+    expect(fuori.statusCode).toBe(404);
+    const ancora = await suite.app.inject({ method: "GET", url: `/v1/content/media/${mediaId}/text`, headers: { cookie: authorCookie } });
+    expect(ancora.statusCode).toBe(200);
+  });
+
+  it("il testo di un file che non è un PDF: nessuna estrazione, nessun errore", async () => {
+    const up = await upload({ cookie: authorCookie, "x-csrf-token": authorCsrf }, PNG);
+    expect(up.statusCode).toBe(201);
+    const mediaId = (up.json() as { mediaId: string }).mediaId;
+    const r = await suite.app.inject({ method: "GET", url: `/v1/content/media/${mediaId}/text`, headers: { cookie: authorCookie } });
+    expect(r.statusCode).toBe(200);
+    expect(r.json()).toMatchObject({ extracted: false, pages: [], truncated: false });
   });
 
   it("unknown document → 404 on upload and list", async () => {

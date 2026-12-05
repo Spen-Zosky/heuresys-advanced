@@ -42,6 +42,7 @@ import { useContestoDichiarato, useVistaAttuale } from "@/lib/agente/contesto";
 import { LavoroInCorso } from "@/components/lavoro-in-corso";
 import { IspettoreAssistente, type ContenutoIspezionabile } from "./ispettore-assistente";
 import { RispostaAssistente } from "./risposta-assistente";
+import { AllegaDocumento, type BozzaPronta } from "./allega-documento";
 
 const LARGHEZZA_DEFAULT = 880;
 const LARGHEZZA_MINIMA = 420;
@@ -127,18 +128,26 @@ function FinestraAssistente({ pathname, idonea }: { pathname: string; idonea: bo
             : {}),
         });
 
-  const invia = (testo: string) => {
+  const invia = (testo: string, pagina?: { percorso: string; titolo: string }) => {
     const domanda = testo.trim();
     if (!domanda || agent.running) return;
-    const v = vistaAttuale();
+    const v = pagina ? null : vistaAttuale();
     percorsoInvio.current = pathname;
     setPrompt("");
     void agent.run(domanda, {
-      percorso: pathname,
-      titolo: contesto,
+      percorso: pagina?.percorso ?? pathname,
+      titolo: pagina?.titolo ?? contesto,
       ...(v ? { vista: v.vista, comandi: v.comandi } : { comandi: [] }),
     });
   };
+
+  // Il documento portato dalla persona è già una bozza con il file allegato: l'assistente lo legge
+  // e propone; ogni sua scrittura passa dalla conferma (registro delle classi, ADR-0065 D6).
+  const bozzaPronta = (b: BozzaPronta) =>
+    invia(t("agente.allegaRichiesta", { file: b.filename }), {
+      percorso: `/content/${b.documentId}`,
+      titolo: t("agente.allegaContesto", { file: b.filename }),
+    });
 
   // Il fondo della conversazione resta in vista mentre arrivano le risposte e mentre tabelle e
   // diagrammi finiscono di disegnarsi, a meno che la persona non sia risalita a leggere.
@@ -359,7 +368,14 @@ function FinestraAssistente({ pathname, idonea }: { pathname: string; idonea: bo
                   )}
                 </div>
               </div>
-              <Composer prompt={prompt} onPrompt={setPrompt} running={agent.running} onInvia={() => invia(prompt)} onFerma={agent.stop} />
+              <Composer
+                prompt={prompt}
+                onPrompt={setPrompt}
+                running={agent.running}
+                onInvia={() => invia(prompt)}
+                onFerma={agent.stop}
+                allega={<AllegaDocumento disabled={agent.running} onPronta={bozzaPronta} />}
+              />
             </div>
           </div>
         </section>
@@ -623,12 +639,15 @@ function Composer({
   running,
   onInvia,
   onFerma,
+  allega,
 }: {
   prompt: string;
   onPrompt: (s: string) => void;
   running: boolean;
   onInvia: () => void;
   onFerma: () => void;
+  /** il pulsante che porta un documento all'assistente, quando la persona può farlo */
+  allega?: React.ReactNode;
 }) {
   const { t } = useTranslation("common");
   const area = useRef<HTMLTextAreaElement>(null);
@@ -649,8 +668,9 @@ function Composer({
     [onInvia],
   );
   return (
-    <div className="border-t border-border bg-background px-4 pb-3 pt-3">
+    <div className="relative border-t border-border bg-background px-4 pb-3 pt-3">
       <div className="mx-auto flex max-w-3xl items-end gap-2 rounded-2xl border border-border bg-background px-3 py-2 shadow-sm focus-within:ring-2 focus-within:ring-ring">
+        {allega}
         <label htmlFor="agente-prompt" className="sr-only">
           {t("agente.domanda")}
         </label>

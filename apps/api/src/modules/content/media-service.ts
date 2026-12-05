@@ -16,6 +16,11 @@ import { findDocumentById, findPublishedByIdForTenant, type ScopeFilter } from "
 import * as mediaRepo from "./media-repository.js";
 import type { ObjectStore } from "./media-store.js";
 import { pubblicoDi } from "./pubblico.js";
+import { leggiTutto, pagineDelPdf } from "./testo-pdf.js";
+
+/** R4b-2: il limite della risposta col testo di un file (pagine e caratteri). */
+export const TESTO_PAGINE_MAX = 40;
+export const TESTO_CARATTERI_MAX = 60_000;
 
 function buildScope(a: ActorContext): ScopeFilter {
   const isPlatform = a.roles.includes("PLATFORM_ADMIN");
@@ -158,6 +163,32 @@ export function createMediaService(store: ObjectStore) {
       const doc = await findDocumentById(pool, await scopeDiLettura(a), row.documentId);
       if (!doc) throw new NotFoundError("Media");
       return { row, stream: store.createReadStream(row.storageKey) };
+    },
+
+    /**
+     * R4b-2: il testo di un PDF allegato, pagina per pagina, con la stessa regola di lettura del
+     * download (documento nel perimetro e nel suo pubblico, altrimenti 404). Non scrive niente.
+     */
+    async testo(a: ActorContext, mediaId: string, estrai: (dati: Buffer) => Promise<string[] | null> = pagineDelPdf) {
+      const row = await mediaRepo.findMediaById(pool, mediaId);
+      if (!row) throw new NotFoundError("Media");
+      const doc = await findDocumentById(pool, await scopeDiLettura(a), row.documentId);
+      if (!doc) throw new NotFoundError("Media");
+      const base = { mediaId: row.mediaId, documentId: row.documentId, filename: row.filename };
+      if (row.mime !== "application/pdf") return { ...base, extracted: false, pages: [], truncated: false };
+      const pagine = await estrai(await leggiTutto(store, row.storageKey));
+      if (pagine === null) return { ...base, extracted: false, pages: [], truncated: false };
+      const pages: string[] = [];
+      let restano = TESTO_CARATTERI_MAX;
+      let truncated = pagine.length > TESTO_PAGINE_MAX;
+      for (const p of pagine.slice(0, TESTO_PAGINE_MAX)) {
+        if (restano <= 0) { truncated = true; break; }
+        const t = p.trim();
+        if (t.length > restano) truncated = true;
+        pages.push(t.slice(0, restano));
+        restano -= t.length;
+      }
+      return { ...base, extracted: true, pages, truncated };
     },
 
     /* --- ESS (published-only) surface — S982 cap④ close ---------------- */

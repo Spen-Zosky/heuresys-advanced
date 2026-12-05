@@ -1447,6 +1447,7 @@
       "workflowSuccess": "Stato aggiornato.",
       "submitReview": "Invia in revisione",
       "publish": "Pubblica",
+      "publishNeedsCategory": "Per pubblicarlo scegli prima una categoria qui sotto.",
       "returnToDraft": "Rimanda in bozza",
       "unpublish": "Rimuovi pubblicazione",
       "restore": "Ripristina",

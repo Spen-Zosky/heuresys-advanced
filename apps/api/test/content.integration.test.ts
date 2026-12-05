@@ -25,6 +25,7 @@ let admin: S;       // PLATFORM_ADMIN — sees all tenants
 let author: S;      // TENANT_ADMIN (RTL) — content author
 let manager: S;     // MANAGER — content:read yes, content:create NO
 let plainUser: S;   // USER — no content perms
+let catId: string;  // categoria di prova: un documento si pubblica solo dentro una categoria (custodia C9b)
 
 beforeAll(async () => {
   suite = await buildTestApp();
@@ -32,6 +33,8 @@ beforeAll(async () => {
   author = await login(suite, "federica.marchetti@rtl-bank.org");
   manager = await login(suite, "paolo.caputo@rtl-bank.org");
   plainUser = await login(suite, "tommaso.fiore@rtl-bank.org");
+  const c = await suite.app.inject({ method: "POST", url: "/v1/content/categories", headers: jhdr(author), payload: { name: `${PFX} Categoria di pubblicazione` } });
+  catId = (c.json() as { categoryId: string }).categoryId;
 });
 
 afterAll(async () => {
@@ -205,7 +208,7 @@ describe("content API (cap④ CMS)", () => {
   });
 
   it("P2 publish-workflow: publish → published, unpublish → draft, double-publish/unpublish → 409", async () => {
-    const id = ((await suite.app.inject({ method: "POST", url: "/v1/content", headers: jhdr(author), payload: { title: `${PFX} Publishable`, body: "x" } })).json() as { documentId: string }).documentId;
+    const id = ((await suite.app.inject({ method: "POST", url: "/v1/content", headers: jhdr(author), payload: { title: `${PFX} Publishable`, body: "x", categoryId: catId } })).json() as { documentId: string }).documentId;
 
     const pub = await suite.app.inject({ method: "POST", url: `/v1/content/${id}/publish`, headers: chdr(author) });
     expect(pub.statusCode).toBe(200);
@@ -229,13 +232,31 @@ describe("content API (cap④ CMS)", () => {
     expect((unp2.json() as { error: { code: string } }).error.code).toBe("NOT_PUBLISHED");
   });
 
+  it("C9b: senza categoria non si pubblica, e un pubblicato non la perde; la pubblicazione data il documento", async () => {
+    const id = ((await suite.app.inject({ method: "POST", url: "/v1/content", headers: jhdr(author), payload: { title: `${PFX} Senza categoria`, body: "x" } })).json() as { documentId: string }).documentId;
+    const no = await suite.app.inject({ method: "POST", url: `/v1/content/${id}/publish`, headers: chdr(author) });
+    expect(no.statusCode).toBe(400);
+    expect((no.json() as { error: { details: { code: string } } }).error.details.code).toBe("CATEGORY_REQUIRED");
+
+    await suite.app.inject({ method: "PATCH", url: `/v1/content/${id}`, headers: jhdr(author), payload: { categoryId: catId } });
+    const si = await suite.app.inject({ method: "POST", url: `/v1/content/${id}/publish`, headers: chdr(author) });
+    expect(si.statusCode).toBe(200);
+    const pubblicato = si.json() as { status: string; effectiveDate: string | null };
+    expect(pubblicato.status).toBe("published");
+    expect(pubblicato.effectiveDate).not.toBeNull();
+
+    const togli = await suite.app.inject({ method: "PATCH", url: `/v1/content/${id}`, headers: jhdr(author), payload: { categoryId: null } });
+    expect(togli.statusCode).toBe(400);
+    expect((togli.json() as { error: { details: { code: string } } }).error.details.code).toBe("CATEGORY_REQUIRED");
+  });
+
   it("P2 publish RBAC: content:publish required — MANAGER (read-only) → 403", async () => {
     const id = ((await suite.app.inject({ method: "POST", url: "/v1/content", headers: jhdr(author), payload: { title: `${PFX} MgrPub`, body: "x" } })).json() as { documentId: string }).documentId;
     expect((await suite.app.inject({ method: "POST", url: `/v1/content/${id}/publish`, headers: chdr(manager) })).statusCode).toBe(403);
   });
 
   it("P2 in_review chain: draft → submit → in_review → publish; reviewer can return-to-draft", async () => {
-    const id = ((await suite.app.inject({ method: "POST", url: "/v1/content", headers: jhdr(author), payload: { title: `${PFX} ReviewFlow`, body: "x" } })).json() as { documentId: string }).documentId;
+    const id = ((await suite.app.inject({ method: "POST", url: "/v1/content", headers: jhdr(author), payload: { title: `${PFX} ReviewFlow`, body: "x", categoryId: catId } })).json() as { documentId: string }).documentId;
 
     const sub = await suite.app.inject({ method: "POST", url: `/v1/content/${id}/submit-for-review`, headers: chdr(author) });
     expect(sub.statusCode).toBe(200);
@@ -263,7 +284,7 @@ describe("content API (cap④ CMS)", () => {
   });
 
   it("P2 ESS: /v1/me/content shows the tenant's PUBLISHED docs, never drafts (no leak)", async () => {
-    const pubId = ((await suite.app.inject({ method: "POST", url: "/v1/content", headers: jhdr(author), payload: { title: `${PFX} ESS Published`, body: "visible" } })).json() as { documentId: string }).documentId;
+    const pubId = ((await suite.app.inject({ method: "POST", url: "/v1/content", headers: jhdr(author), payload: { title: `${PFX} ESS Published`, body: "visible", categoryId: catId } })).json() as { documentId: string }).documentId;
     await suite.app.inject({ method: "POST", url: `/v1/content/${pubId}/publish`, headers: chdr(author) });
     const draftId = ((await suite.app.inject({ method: "POST", url: "/v1/content", headers: jhdr(author), payload: { title: `${PFX} ESS Draft`, body: "hidden" } })).json() as { documentId: string }).documentId;
 

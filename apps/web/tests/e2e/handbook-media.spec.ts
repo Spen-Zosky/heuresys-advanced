@@ -28,9 +28,13 @@ test("employee sees the embedded image inline + the attachment list on the handb
   let documentId = "";
   let mediaId = "";
   try {
+    // senza categoria non si pubblica (custodia C9b): si usa una categoria del tenant
+    const cats = await ctx.get("/v1/content/categories");
+    const categoryId = ((await cats.json()) as { items: { categoryId: string }[] }).items[0]?.categoryId;
+    expect(categoryId).toBeTruthy();
     const doc = await ctx.post("/v1/content", {
       headers: csrf,
-      data: { title: "[hb-media-e2e] Manuale con immagine", body: "placeholder" },
+      data: { title: "[hb-media-e2e] Manuale con immagine", body: "placeholder", categoryId },
     });
     expect(doc.ok()).toBeTruthy();
     documentId = ((await doc.json()) as { documentId: string }).documentId;

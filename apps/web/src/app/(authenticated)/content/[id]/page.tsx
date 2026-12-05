@@ -276,9 +276,14 @@ export default function ContentEditPage() {
             )}
             {doc.status === "in_review" && can.publish && (
               <>
-                <Button type="button" data-testid="content-publish" disabled={transition.isPending} onClick={() => transition.mutate("publish")}>
+                <Button type="button" data-testid="content-publish" disabled={transition.isPending || !doc.categoryId} onClick={() => transition.mutate("publish")}>
                   {t("content.detail.publish")}
                 </Button>
+                {!doc.categoryId && (
+                  <span className="text-sm text-muted-foreground" data-testid="content-publish-needs-category">
+                    {t("content.detail.publishNeedsCategory")}
+                  </span>
+                )}
                 <Button type="button" variant="outline" data-testid="content-return-draft" disabled={transition.isPending} onClick={() => transition.mutate("return-to-draft")}>
                   {t("content.detail.returnToDraft")}
                 </Button>
@@ -332,7 +337,8 @@ export default function ContentEditPage() {
                 {t("content.create.categoryLabel")}
               </label>
               <select id="edit-category-input" data-testid="content-edit-category" className={SELECT_CLASS} {...register("categoryId")}>
-                <option value="">{t("content.detail.noCategory")}</option>
+                {/* un documento pubblicato resta in una categoria: «nessuna» non si offre */}
+                {doc?.status !== "published" && <option value="">{t("content.detail.noCategory")}</option>}
                 {(cats.data?.items ?? []).map((c) => (
                   <option key={c.categoryId} value={c.categoryId}>
                     {c.name}

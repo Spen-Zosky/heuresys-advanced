@@ -135,7 +135,7 @@ export default function SkillsGroupShareAnalyticsPage() {
                   { header: t("skillsGroupShare.colGroup"), cell: (g) => <span className="text-foreground">{g.groupName ?? g.groupCode}</span> },
                   { header: t("skillsGroupShare.colCode"), secondaria: true, cell: (g) => <span className="font-mono text-xs" data-grezzo="">{g.groupCode}</span> },
                   { header: t("skillsGroupShare.colCount"), align: "right", cell: (g) => fmt.numero(g.skillCount) },
-                  { header: t("skillsGroupShare.colShare"), align: "right", cell: (g) => `${fmt.numeroFisso(g.sharePct, 2)}%` },
+                  { header: t("skillsGroupShare.colShare"), align: "right", cell: (g) => fmt.percento(g.sharePct, "0-100", 2) },
                 ]}
               />
             </div>

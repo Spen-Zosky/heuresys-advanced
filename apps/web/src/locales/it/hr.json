@@ -588,6 +588,8 @@
       "update_other": "Aggiorna cascata ({{count}} voci)"
     },
     "bulk": {
+      "working_one": "Applico la decisione a {{count}} proposta e alle sue conseguenze…",
+      "working": "Applico la decisione a {{count}} proposte e alle loro conseguenze…",
       "select": "Scegli",
       "selectRow": "Scegli questa proposta",
       "outcome": "Esito",

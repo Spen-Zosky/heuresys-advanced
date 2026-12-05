@@ -56,10 +56,6 @@ export default function MePerformancePage() {
         ),
       },
       { header: t("performance.colType"), cell: (r) => <span className="text-xs">{enumLabel("perfReviewType", r.type)}</span> },
-      {
-        header: t("performance.colStatus"),
-        cell: (r) => (r.status ? <EnumStatusBadge domain="status" value={r.status} /> : <span className="text-xs">—</span>),
-      },
       { header: t("performance.colOverall"), cell: (r) => voto(r, "overallRating", r.overallRating) },
       { header: t("performance.colGoals"), cell: (r) => voto(r, "goalRating", r.goalRating) },
       { header: t("performance.colCompetency"), cell: (r) => voto(r, "competencyRating", r.competencyRating) },
@@ -69,6 +65,10 @@ export default function MePerformancePage() {
           isMasked(r, "potentialRating")
             ? <MaskedCell />
             : <span className="text-xs">{typeof r.potentialRating === "string" ? enumLabel("potential", r.potentialRating) : r.potentialRating != null ? fmt.numeroFisso(r.potentialRating, 2) : "—"}</span>,
+      },
+      {
+        header: t("performance.colStatus"),
+        cell: (r) => (r.status ? <EnumStatusBadge domain="status" value={r.status} /> : <span className="text-xs">—</span>),
       },
     ],
     // `voto` è una closure stabile sui soli argomenti: la dipendenza vera è `t`.

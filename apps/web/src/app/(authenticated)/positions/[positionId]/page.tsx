@@ -16,6 +16,7 @@ import { PositionEditor } from "./_components/position-editor";
 import { TitolariPosizione } from "./_components/titolari-posizione";
 import { Riferimento } from "@/components/scheda-rapida";
 import { useLeggibile } from "@/lib/leggibile";
+import { useFormat } from "@/lib/format";
 import { nomeOOmissis } from "@/lib/leggibile-nucleo";
 
 interface PositionDetail {
@@ -41,6 +42,7 @@ interface PositionDetail {
 
 export default function PositionDetailPage() {
   const { t } = useTranslation("admin");
+  const fmt = useFormat();
   const leggi = useLeggibile();
   const nome = (id: string) => nomeOOmissis(leggi, id, t("positions.detail.omissis"));
   const params = useParams<{ positionId: string }>();
@@ -114,9 +116,9 @@ export default function PositionDetailPage() {
               { label: t("positions.detail.fields.owner"), value: isMasked(p, "ownerUserId") ? <MaskedCell /> : p.ownerUserId ? <Riferimento tipo="persona" id={p.ownerUserId}>{nome(p.ownerUserId)}</Riferimento> : t("positions.detail.dash") },
               { label: t("positions.detail.fields.reportsTo"), value: p.reportsToPositionId ? <Riferimento tipo="posizione" id={p.reportsToPositionId}>{nome(p.reportsToPositionId)}</Riferimento> : t("positions.detail.dash") },
               { label: t("positions.detail.fields.criticality"), value: <StatusBadge value={p.criticality} /> },
-              { label: t("positions.detail.fields.economicWeight"), value: isMasked(p, "economicWeight") ? <MaskedCell /> : (p.economicWeight ?? t("positions.detail.dash")) },
-              { label: t("positions.detail.fields.effectiveFrom"), value: p.effectiveFrom ?? t("positions.detail.dash") },
-              { label: t("positions.detail.fields.effectiveTo"), value: p.effectiveTo ?? t("positions.detail.dash") },
+              { label: t("positions.detail.fields.economicWeight"), value: isMasked(p, "economicWeight") ? <MaskedCell /> : (p.economicWeight != null ? fmt.numero(Number(p.economicWeight), 2) : t("positions.detail.dash")) },
+              { label: t("positions.detail.fields.effectiveFrom"), value: p.effectiveFrom ? fmt.data(p.effectiveFrom) : t("positions.detail.dash") },
+              { label: t("positions.detail.fields.effectiveTo"), value: p.effectiveTo ? fmt.data(p.effectiveTo) : t("positions.detail.dash") },
             ]}
           />
         </CardContent>

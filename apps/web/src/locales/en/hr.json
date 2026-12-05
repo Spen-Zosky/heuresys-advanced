@@ -588,6 +588,8 @@
       "update_other": "Update cascade ({{count}} items)"
     },
     "bulk": {
+      "working_one": "Applying the decision to {{count}} proposal and its consequences…",
+      "working": "Applying the decision to {{count}} proposals and their consequences…",
       "select": "Pick",
       "selectRow": "Pick this proposal",
       "outcome": "Outcome",

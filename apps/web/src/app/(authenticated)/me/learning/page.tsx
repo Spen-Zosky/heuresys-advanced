@@ -31,7 +31,6 @@ export default function MeLearningPage() {
           </div>
         ),
       },
-      { header: t("learning.colStatus"), cell: (l) => <EnumStatusBadge domain="learningAssignStatus" value={l.status} /> },
       {
         header: t("learning.colMandatory"),
         cell: (l) => (
@@ -48,6 +47,7 @@ export default function MeLearningPage() {
         header: t("learning.colDeadline"),
         cell: (l) => <span className="text-xs text-muted-foreground">{l.deadline ? fmt.data(l.deadline) : "—"}</span>,
       },
+      { header: t("learning.colStatus"), cell: (l) => <EnumStatusBadge domain="learningAssignStatus" value={l.status} /> },
     ],
     [t, fmt],
   );

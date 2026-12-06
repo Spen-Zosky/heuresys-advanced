@@ -120,6 +120,26 @@ export async function contoVisibili(db: Db, lettore: Lettore): Promise<{ shelf: 
   return rows;
 }
 
+/**
+ * R4c: le persone di cui il lettore vede testi dello scaffale 3, con genere, permesso e classe. Serve
+ * alla prova dal vivo (`docs/kb/tools/prova_biblioteca_persone.ts`) per confrontare il filtro con il
+ * perimetro: non entra in nessuna risposta dell'API.
+ */
+export async function personeVisibili(db: Db, lettore: Lettore): Promise<{ subject: string; tenant_id: string | null; kind: string; permission: string | null; data_class: string | null; fonti: number }[]> {
+  const { rows } = await db.query<{ subject: string; tenant_id: string | null; kind: string; permission: string | null; data_class: string | null; fonti: number }>(
+    `SELECT s.knowledge_source_subject_user_id::text AS subject, s.knowledge_source_tenant_id::text AS tenant_id,
+            s.knowledge_source_kind AS kind, s.knowledge_source_permission_code AS permission,
+            s.knowledge_source_data_class AS data_class, count(DISTINCT s.knowledge_source_id)::int AS fonti
+       FROM (${VISIBILI}) v
+       JOIN sys.sys_assistant_knowledge_sources s ON s.knowledge_source_id = v.knowledge_source_id
+      WHERE s.knowledge_source_shelf = 'PERSONE'
+      GROUP BY 1, 2, 3, 4, 5
+      ORDER BY 1, 2, 3, 4, 5`,
+    parametriDel(lettore),
+  );
+  return rows;
+}
+
 export interface RigaRisultato {
   source_id: string;
   shelf: KnowledgeShelf;

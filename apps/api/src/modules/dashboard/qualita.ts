@@ -112,7 +112,6 @@ const COMPLETEZZA: Completezza[] = [
   suPosizioni("posizioni-con-requisiti",
     `EXISTS (SELECT 1 FROM sys.sys_position_skill_requirements r WHERE r.position_id = p.position_id)`, "/positions"),
   suPosizioni("posizioni-con-criticita", "p.position_criticality IS NOT NULL", "/positions"),
-  suPosizioni("posizioni-con-professione", "p.position_esco_occupation_uri IS NOT NULL", "/positions"),
   suPosizioni("posizioni-con-ruolo", "p.position_job_role_id IS NOT NULL", "/job-catalog"),
   suUnita("unita-con-organico-pianificato", "ou.organization_unit_planned_headcount IS NOT NULL"),
   {
@@ -243,15 +242,19 @@ const media = (xs: Array<number | null>): number | null => {
 /* ---------------------------------------------------------------- tenant */
 
 async function risolviTenant(q: Q, actor: ActorContext, richiesto?: string): Promise<{ id: string; nome: string }> {
-  let t = richiesto ?? actor.tenantId ?? null;
+  let t = richiesto ?? null;
   if (!t && isPlatform(actor)) {
-    // Il mandato di piattaforma senza un tenant scelto parte dal primo cliente attivo (come il Backstage).
+    // Il mandato di piattaforma senza un tenant scelto parte dal primo cliente attivo diverso dal
+    // tenant della piattaforma (come il Backstage), non dal tenant di casa.
     const r = await q.query<{ tenant_id: string }>(
-      `SELECT tenant_id FROM sys.sys_tenancies WHERE tenant_status = 'ACTIVE' AND tenant_code <> 'HEURESYS_SYSTEM'
+      `SELECT tenant_id FROM sys.sys_tenancies
+        WHERE tenant_status = 'ACTIVE' AND tenant_id IS DISTINCT FROM $1::uuid
         ORDER BY tenant_name LIMIT 1`,
+      [actor.tenantId ?? null],
     );
-    t = r.rows[0]?.tenant_id ?? null;
+    t = r.rows[0]?.tenant_id ?? actor.tenantId ?? null;
   }
+  t ??= actor.tenantId ?? null;
   if (!t) throw new ForbiddenError("A tenantId is required", "TENANT_ID_REQUIRED");
   if (!puoVedereCliente(actor, t)) throw new ForbiddenError("The data quality of another tenant is not visible", "PERMISSION_DENIED");
   const r = await q.query<{ tenant_name: string }>(`SELECT tenant_name FROM sys.sys_tenancies WHERE tenant_id = $1`, [t]);

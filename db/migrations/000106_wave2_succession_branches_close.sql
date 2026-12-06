@@ -138,7 +138,11 @@ BEGIN
 
   -- Conditional data asserts: hard only when the seeds have run (live DB);
   -- on a fresh rebuild (migrations run before seeds) emit a WARNING instead.
-  SELECT count(*) INTO v_branches FROM sys.sys_branches;
+  -- Le sedi IMPORTATE, non tutte quelle presenti: gli script fuori catena
+  -- (rtl-organizzazione/filiali-sedi.sql, 2026-12-06) aggiungono sedi dimostrative
+  -- che non portano `anchor_rule`, scritta solo dall'import (seed 50). Un conteggio
+  -- totale qui fotografa uno stato (6, poi 13) invece di verificare l'import.
+  SELECT count(*) INTO v_branches FROM sys.sys_branches WHERE branch_metadata ? 'anchor_rule';
   -- [S1048] I bacini IMPORTATI, non tutti quelli presenti — stesso ragionamento
   -- già applicato qui sotto ai candidati, esteso perché lo stato è cambiato di
   -- nuovo. La 000278 (#160) ha rimosso i bacini agganciati a posizioni sbagliate

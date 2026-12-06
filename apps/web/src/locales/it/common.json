@@ -2893,5 +2893,31 @@
       "rank_order": "posizione nella lista dei successori",
       "confirmed": "candidatura confermata"
     }
+  },
+  "risoluzione": {
+    "risolvi": "Risolvi",
+    "avanzamento": "Avanzamento della risoluzione",
+    "carico": "Carico il percorso…",
+    "nonDisponibile": "Il percorso di risoluzione non è disponibile.",
+    "chiDecide": "Decide",
+    "errore": "L'azione non è riuscita: nessuna modifica è stata fatta.",
+    "approvata": "Approvata",
+    "rifiutata": "Rifiutata",
+    "apri": "Apri",
+    "altri": "Altri {{count}} elementi nel punto dove si agisce.",
+    "chiuso": "Fatto: l'avviso si ricalcola e, se il problema è risolto, torna verde.",
+    "interventoPronto": "Un intervento è già preparato: aspetta la conferma.",
+    "nessunIntervento": "Nessun intervento ancora preparato per questo strumento.",
+    "passi": {
+      "proponi": "Proposta",
+      "conferma": "Conferma",
+      "esegui": "Esecuzione",
+      "verifica": "Verifica",
+      "proponiCockpit": "L'agente del ruolo prepara un intervento sullo strumento.",
+      "confermaCockpit": "La persona col ruolo giusto decide: nulla parte senza di lei.",
+      "eseguiCockpit": "L'intervento diventa lavoro assegnato, con scadenza.",
+      "verificaCockpit": "Lo strumento si ricalcola: se rientra, la spia torna verde."
+    },
+    "mancanteCockpit": "Manca ancora la funzione che crea e conferma l'intervento da qui: oggi gli interventi preparati si leggono soltanto."
   }
 }

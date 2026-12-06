@@ -69,6 +69,11 @@ const toDoc = (r: repo.DocumentRow): ContentDocument => ({
 const toVer = (r: repo.VersionRow): ContentVersion => ({ ...r, bodyFormat: r.bodyFormat as ContentBodyFormat });
 const toCat = (r: repo.CategoryRow): ContentCategory => r;
 
+
+/** CATEGORY_REQUIRED: un documento pubblicato sta sempre in una categoria (la web lo traduce). */
+function categoriaObbligatoria(): ValidationError {
+  return new ValidationError({ field: "categoryId", code: "CATEGORY_REQUIRED" }, "A published document must belong to a category");
+}
 export const contentService = {
   /* --- documents --- */
   async listDocuments(a: ActorContext, filter: ContentDocumentFilter): Promise<ContentDocumentListResponse> {
@@ -101,6 +106,11 @@ export const contentService = {
   },
 
   async updateDocument(a: ActorContext, id: string, input: repo.DocUpdateInput): Promise<ContentDocument> {
+    // Un documento pubblicato sta sempre in una categoria (custodia C9b): non gliela si toglie.
+    if (input.categoryId === null) {
+      const cur = await repo.findDocumentById(pool, buildScope(a), id);
+      if (cur && cur.status === "published") throw categoriaObbligatoria();
+    }
     const doc = await repo.updateDocumentAppendVersion(buildScope(a), actorRef(a), id, input);
     if (!doc) throw new NotFoundError("Content document");
     return toDoc(doc);
@@ -125,6 +135,8 @@ export const contentService = {
     const cur = await repo.findDocumentById(pool, buildScope(a), id);
     if (!cur) throw new NotFoundError("Content document");
     if (cur.status === "published") throw new ConflictError("Document is already published", "ALREADY_PUBLISHED");
+    // Si pubblica dentro una categoria: un manuale senza indice è un mucchio di file (custodia C9b).
+    if (!cur.categoryId) throw categoriaObbligatoria();
     const updated = await repo.setDocumentStatusById(pool, id, "published", { publishedByUserId: a.userId });
     if (!updated) throw new NotFoundError("Content document");
     return toDoc(updated);

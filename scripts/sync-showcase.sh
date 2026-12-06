@@ -57,6 +57,10 @@ if [ -d "$WEB/components" ]; then
   echo "sync-showcase: copying apps/web/src/components -> apps/showcase/src/components"
   mkdir -p "$SHOWCASE/components"
   cp -r "$WEB/components/." "$SHOWCASE/components/"
+  # I test non sono primitive della vetrina e importano vitest, che la vetrina non installa
+  # (il test accanto a un componente potato, ad esempio ispeziona/modello.test.ts, restava
+  # orfano e faceva cadere il typecheck di `next build`).
+  find "$SHOWCASE/components" -type f \( -name '*.test.ts' -o -name '*.test.tsx' -o -name '*.spec.ts' -o -name '*.spec.tsx' \) -delete
   # Portability invariant (ADR-0013 R2): the showcase may only depend on @heuresys/ui + react +
   # lucide-react. Some apps/web components are app-specific wrappers that import non-portable
   # modules (@heuresys/shared types, @/lib api, react-i18next/i18next) — e.g. preferences-applier.tsx

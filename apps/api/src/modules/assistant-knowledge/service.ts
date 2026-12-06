@@ -25,6 +25,9 @@ import * as repo from "./repository.js";
 import { haMandatoConoscenzaTecnica, haMandatoPiattaforma } from "../../lib/scope/mandati.js";
 import { resolveOrgReadScope } from "../../lib/scope/resolver.js";
 import { ownUnitIds } from "../../lib/scope/org.js";
+import { masksSensitiveClass } from "../../lib/scope/mask.js";
+import { serveConferma } from "../../lib/scope/conferma.js";
+import type { DataClass } from "../../lib/scope/data-classes.js";
 import { userPermissionCodes } from "../../middleware/rbac.js";
 import { lunedi, paginaModello, paroleDeiNomi, rendiGenerica } from "./domande.js";
 
@@ -51,19 +54,67 @@ export async function lettoreDi(a: ActorContext): Promise<repo.Lettore> {
   const tecnico = haMandatoConoscenzaTecnica(a);
   const base = { pubblici: tecnico ? (["TUTTI", "TECNICO"] as const) : (["TUTTI"] as const) };
   if (!a.tenantId) {
-    return { ...base, scaffali: ["PIATTAFORMA"], tenantId: null, permessi: [], perimetroTenant: false, unita: [], pubblico: { gestore: false, ruoli: [], unita: [], antenati: [] } };
+    return {
+      ...base, scaffali: ["PIATTAFORMA"], tenantId: null, permessi: [], perimetroTenant: false, unita: [],
+      pubblico: { gestore: false, ruoli: [], unita: [], antenati: [] }, persone: repo.NESSUNA_PERSONA,
+    };
   }
   const scope = await resolveOrgReadScope(pool, a);
   const perimetroTenant = scope.kind === "all" || scope.kind === "tenant";
+  const permessi = userPermissionCodes(a);
   return {
     ...base,
-    scaffali: ["PIATTAFORMA", "TENANT"],
+    scaffali: ["PIATTAFORMA", "TENANT", "PERSONE"],
     tenantId: a.tenantId,
-    permessi: userPermissionCodes(a),
+    permessi,
     perimetroTenant,
     unita: perimetroTenant ? [] : await ownUnitIds(pool, a.userId),
     pubblico: await pubblicoDi(pool, a),
+    persone: {
+      io: a.userId,
+      tutto: perimetroTenant,
+      // la catena sotto di sé (I18); per chi non è a capo, solo sé stesso, che `io` copre già
+      ids: scope.kind === "subtree" ? scope.userIdAllowList.filter((u) => u !== a.userId) : [],
+      classiAltri: await classiSugliAltri(a),
+      permessiPropri: permessiSuSeStessi(permessi),
+    },
   };
+}
+
+/**
+ * R4c (I17): i propri testi si leggono dall'area personale, con i permessi `:self`. Per ogni
+ * permesso di una fonte dello scaffale 3, quello dell'area personale che apre la stessa riga.
+ */
+export const PERMESSI_DI_SE: Readonly<Record<string, string>> = {
+  "performance-review:read": "assessment:read:self",
+  "goal:read": "goal:read:self",
+};
+
+/** I permessi delle fonti dello scaffale 3 con cui la persona legge i PROPRI testi. */
+export function permessiSuSeStessi(permessi: readonly string[]): string[] {
+  const ha = new Set(permessi);
+  return Object.entries(PERMESSI_DI_SE).filter(([base, se]) => ha.has(base) || ha.has(se)).map(([base]) => base);
+}
+
+/** Le classi dei testi sulle persone che entrano nello scaffale 3 (R4c, `data_class` della 000546). */
+export const CLASSI_DELLE_PERSONE: readonly DataClass[] = ["PERSONAL", "SKILL", "ACTIVITY", "EVALUATION", "COMPENSATION"];
+
+/**
+ * R4c: le classi dei testi di ALTRE persone che chi chiede legge in chiaro, con le regole delle
+ * pagine. Escono le classi mascherate al suo mandato (piattaforma e DPO: retribuzione e
+ * valutazioni, `mask.ts`) e quelle che chiedono una conferma recente del secondo fattore che la
+ * sessione non ha (ADR-0050 D5). La conferma si chiede come per un elenco del tenant (soggetto
+ * null): anche la catena di un mandato HR la chiede qui, regola più stretta delle pagine e
+ * dichiarata nel piano. I propri testi non passano da qui (I17).
+ */
+export async function classiSugliAltri(a: ActorContext, conferma: typeof serveConferma = serveConferma): Promise<DataClass[]> {
+  const out: DataClass[] = [];
+  for (const c of CLASSI_DELLE_PERSONE) {
+    if (masksSensitiveClass(a, c, null)) continue;
+    if (await conferma(pool, a, c, null)) continue;
+    out.push(c);
+  }
+  return out;
 }
 
 /** R4 (D3b): la rotta di lettura di una riga dello scaffale TENANT, da rileggere con la sessione della persona. */
@@ -78,9 +129,29 @@ export const ROTTE_DI_RILETTURA: Readonly<Record<string, (id: string) => string>
   documento: (id) => `/me/content/${id}`,
 };
 
-export function percorsoDiRilettura(shelf: string, kind: string, rowId: string | null): string | null {
-  if (shelf !== "TENANT" || !rowId) return null;
-  return ROTTE_DI_RILETTURA[kind]?.(rowId) ?? null;
+/**
+ * R4c (D3b): la rotta di lettura di un testo sulla persona. Per lo scaffale 3 la riga della fonte è
+ * quella che la pagina rilegge: la valutazione, oppure l'obiettivo per descrizione, avanzamento e
+ * commenti; la rotta applica perimetro, 404, maschere e secondo fattore.
+ */
+export const ROTTE_DELLE_PERSONE: Readonly<Record<string, (id: string) => string>> = {
+  valutazione: (id) => `/performance-reviews/${id}`,
+  obiettivo: (id) => `/goals/${id}`,
+  avanzamento_obiettivo: (id) => `/goals/${id}/check-ins`,
+};
+
+/** R4c (I17): i propri testi si rileggono dall'area personale, che apre solo i propri. */
+export const ROTTE_PROPRIE: Readonly<Record<string, (id: string) => string>> = {
+  valutazione: () => `/me/performance`,
+  obiettivo: (id) => `/me/goals/${id}/timeline`,
+  avanzamento_obiettivo: (id) => `/me/goals/${id}/timeline`,
+};
+
+export function percorsoDiRilettura(shelf: string, kind: string, rowId: string | null, propria = false): string | null {
+  if (!rowId) return null;
+  if (shelf === "TENANT") return ROTTE_DI_RILETTURA[kind]?.(rowId) ?? null;
+  if (shelf === "PERSONE") return (propria ? ROTTE_PROPRIE : ROTTE_DELLE_PERSONE)[kind]?.(rowId) ?? null;
+  return null;
 }
 
 async function vettoreDellaDomanda(q: string, deps: AssistantKnowledgeDeps): Promise<number[] | null> {
@@ -103,10 +174,12 @@ export const assistantKnowledgeService = {
       title: r.title,
       locator: r.locator,
       page: r.page,
-      text: r.text,
-      // Scaffale 1: la pagina della biblioteca; scaffale 2: la pagina dell'oggetto, se c'è.
-      path: r.shelf === "TENANT" && r.link ? r.link : percorsoFonte(r.source_id),
-      livePath: percorsoDiRilettura(r.shelf, r.kind, r.row_id),
+      // R4c (D3b): l'indice non mostra mai da solo un testo sulla persona; lo mette il gateway
+      // rileggendo `livePath` con la sessione di chi chiede, o il pezzo esce.
+      text: r.shelf === "PERSONE" ? "" : r.text,
+      // Scaffale 1: la pagina della biblioteca; scaffali 2 e 3: la pagina dell'oggetto, se c'è.
+      path: r.shelf !== "PIATTAFORMA" && r.link ? r.link : percorsoFonte(r.source_id),
+      livePath: percorsoDiRilettura(r.shelf, r.kind, r.row_id, r.subject_user_id === a.userId),
       date: r.date,
       matchedBy: r.per_parole && r.per_significato ? "ENTRAMBI" : r.per_significato ? "SIGNIFICATO" : "PAROLE",
     }));
@@ -181,8 +254,9 @@ export const assistantKnowledgeService = {
 
   async fonte(a: ActorContext, id: string): Promise<KnowledgeSource> {
     const trovata = await repo.fonte(pool, await lettoreDi(a), id);
-    // Una fonte che la persona non può vedere non esiste per lei: 404, non 403.
-    if (!trovata) throw new NotFoundError("Fonte della biblioteca", "KNOWLEDGE_SOURCE_NOT_FOUND");
+    // Una fonte che la persona non può vedere non esiste per lei: 404, non 403. Un testo sulla
+    // persona non si apre dalla biblioteca (R4c, D3b): si legge dalla sua pagina.
+    if (!trovata || trovata.fonte.shelf === "PERSONE") throw new NotFoundError("Fonte della biblioteca", "KNOWLEDGE_SOURCE_NOT_FOUND");
     return { ...trovata.fonte, chunks: trovata.pezzi };
   },
 };

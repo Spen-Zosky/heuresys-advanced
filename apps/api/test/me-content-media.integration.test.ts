@@ -54,12 +54,16 @@ describe("ESS media serve (/v1/me/content media)", () => {
     employeeCookie = (await login(EMPLOYEE)).cookie;
     crossCookie = (await login(CROSS_TENANT)).cookie;
 
-    // Author a throwaway document with an attached image (draft for now).
+    // Author a throwaway document with an attached image (draft for now), dentro una categoria
+    // del tenant: senza categoria non si pubblica (custodia C9b).
+    const cats = await suite.app.inject({ method: "GET", url: "/v1/content/categories", headers: { cookie: authorCookie } });
+    const categoryId = (cats.json() as { items: { categoryId: string }[] }).items[0]?.categoryId;
+    expect(categoryId, "il tenant dell'autore ha almeno una categoria di contenuto").toBeTruthy();
     const doc = await suite.app.inject({
       method: "POST",
       url: "/v1/content",
       headers: { cookie: authorCookie, "x-csrf-token": authorCsrf, "content-type": "application/json" },
-      payload: { title: `${PFX} ESS media doc`, body: `${PFX} body` },
+      payload: { title: `${PFX} ESS media doc`, body: `${PFX} body`, categoryId },
     });
     expect(doc.statusCode).toBe(200);
     documentId = (doc.json() as { documentId: string }).documentId;

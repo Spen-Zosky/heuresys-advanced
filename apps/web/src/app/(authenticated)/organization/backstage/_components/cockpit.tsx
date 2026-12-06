@@ -29,6 +29,7 @@ import {
   type CockpitThreshold,
   type CockpitTodayResponse,
 } from "@heuresys/shared";
+import { PassiRisoluzione } from "@/components/percorso-risoluzione";
 import { Button, Dialog, DialogContent, DialogDescription, DialogTitle } from "@heuresys/ui";
 import { apiFetch } from "@/lib/api/fetch";
 import { useFormat } from "@/lib/format";
@@ -214,7 +215,7 @@ export function CockpitOggi({ tenantId, cliente }: { tenantId: string | null; cl
       <p className="text-xs text-muted-foreground">{t("backstage.cockpit.nota", { cliente })}</p>
 
       <Dialog open={aperto !== null} onOpenChange={(o) => { if (!o) setAperto(null); }}>
-        {aperto ? <SchedaStrumento i={aperto} misurato={d.computedAt} onChiudi={() => setAperto(null)} /> : null}
+        {aperto ? <SchedaStrumento i={aperto} misurato={d.computedAt} interventi={d.interventions} onChiudi={() => setAperto(null)} /> : null}
       </Dialog>
     </div>
   );
@@ -513,7 +514,7 @@ function Mancanti({ d, onApri }: { d: CockpitTodayResponse; onApri: (i: CockpitI
   );
 }
 
-function SchedaStrumento({ i, misurato, onChiudi }: { i: CockpitIndicator; misurato: string; onChiudi: () => void }) {
+function SchedaStrumento({ i, misurato, interventi, onChiudi }: { i: CockpitIndicator; misurato: string; interventi: CockpitTodayResponse["interventions"]; onChiudi: () => void }) {
   const { t } = useTranslation("admin");
   const forma = useForma();
   const s = (k: string) => t(`backstage.cockpit.scheda.${k}`);
@@ -542,9 +543,42 @@ function SchedaStrumento({ i, misurato, onChiudi }: { i: CockpitIndicator; misur
           </div>
         ))}
       </dl>
+      {i.light === "AVVISO" || i.light === "ATTENZIONE" ? <RisoluzioneStrumento i={i} interventi={interventi} /> : null}
       <div className="mt-4 flex justify-end">
         <Button type="button" variant="outline" size="sm" onClick={onChiudi}>{s("chiudi")}</Button>
       </div>
     </DialogContent>
+  );
+}
+
+/**
+ * Il percorso di risoluzione di una spia non verde (stesso meccanismo degli avvisi di pagina):
+ * proponi (l'agente prepara un intervento), conferma (la persona col ruolo giusto), esegui,
+ * verifica (lo strumento si ricalcola). Oggi gli interventi preparati si leggono; crearli e
+ * confermarli dal pannello è la funzione che manca, e il pannello lo dice.
+ */
+function RisoluzioneStrumento({ i, interventi }: { i: CockpitIndicator; interventi: CockpitTodayResponse["interventions"] }) {
+  const { t } = useTranslation("common");
+  const mie = interventi.filter((x) => x.indicatorId === i.indicatorId);
+  const passi = [
+    { codice: "proponi", titolo: t("risoluzione.passi.proponi"), dettaglio: t("risoluzione.passi.proponiCockpit") },
+    { codice: "conferma", titolo: t("risoluzione.passi.conferma"), dettaglio: t("risoluzione.passi.confermaCockpit") },
+    { codice: "esegui", titolo: t("risoluzione.passi.esegui"), dettaglio: t("risoluzione.passi.eseguiCockpit") },
+    { codice: "verifica", titolo: t("risoluzione.passi.verifica"), dettaglio: t("risoluzione.passi.verificaCockpit") },
+  ];
+  return (
+    <section className="mt-4 grid gap-2 border-t pt-3" data-testid="cockpit-risoluzione">
+      <h3 className="text-sm font-semibold">{t("risoluzione.risolvi")}</h3>
+      <PassiRisoluzione passi={passi} attuale={mie.length > 0 ? 1 : 0} />
+      {mie.length > 0 ? (
+        <ul className="grid gap-1 text-sm">
+          {mie.map((x) => (
+            <li key={x.interventionId} className="rounded-md border px-2 py-1.5"><span className="font-medium">{x.title}</span><span className="block text-xs text-muted-foreground">{x.plan}</span></li>
+          ))}
+        </ul>
+      ) : null}
+      <p className="text-xs text-muted-foreground">{mie.length > 0 ? t("risoluzione.interventoPronto") : t("risoluzione.nessunIntervento")}</p>
+      <p className="rounded-md bg-muted px-2 py-1.5 text-xs text-muted-foreground" data-testid="risoluzione-mancante">{t("risoluzione.mancanteCockpit")}</p>
+    </section>
   );
 }

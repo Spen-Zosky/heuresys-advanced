@@ -36,6 +36,8 @@ test("admin submits → publishes; employee reads it in the handbook; draft stay
 
     await admin.getByTestId("content-create-title").fill(title);
     await admin.getByTestId("content-create-body").fill("# Policy\n\nRead me in the handbook.");
+    // si pubblica solo dentro una categoria (custodia C9b): la prima del tenant
+    await admin.getByTestId("content-create-category").selectOption({ index: 1 });
     await Promise.all([
       admin.waitForResponse((r) => r.url().includes("/v1/content") && r.request().method() === "POST"),
       admin.getByTestId("content-create-submit").click(),

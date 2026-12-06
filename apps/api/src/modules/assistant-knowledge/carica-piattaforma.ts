@@ -246,7 +246,7 @@ export async function vettorizza(embedder: Embedder, log: (o: object) => void, t
 
 export interface EsitoCarica { fonti: number; nuove: number; cambiate: number; uguali: number; tolte: number; pezzi: number; vettori: number; testiOrfaniTolti: number }
 
-export async function carica(radice: string, opts: { prova?: boolean; embedder?: Embedder; log?: (o: object) => void } = {}): Promise<EsitoCarica> {
+export async function carica(radice: string, opts: { prova?: boolean; embedder?: Embedder | null; log?: (o: object) => void } = {}): Promise<EsitoCarica> {
   const log = opts.log ?? ((o: object) => console.log(JSON.stringify(o)));
   const fonti = corpus(radice);
   const chiavi = new Set(fonti.map((f) => `${f.kind}\u0000${f.ref}`));
@@ -275,7 +275,10 @@ export async function carica(radice: string, opts: { prova?: boolean; embedder?:
     esito.testiOrfaniTolti = await repo.togliTestiOrfani(c);
   });
   log({ fase: "fonti", ...esito });
-  esito.vettori = await vettorizza(opts.embedder ?? makeEmbedder(), log);
+  // R5: il giro automatico passa `null` quando la macchina non ha la chiave, e i vettori si saltano.
+  const embedder = opts.embedder === undefined ? makeEmbedder() : opts.embedder;
+  if (!embedder) { log({ fase: "vettori", saltati: true }); return esito; }
+  esito.vettori = await vettorizza(embedder, log);
   return esito;
 }
 

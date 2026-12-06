@@ -1,0 +1,16 @@
+# Static unit (no placeholders) — installed verbatim by scripts/vm-bootstrap.sh / vm-deploy.sh.
+#
+# ADR-0065 D9 (RAG plan, item R5): the Sunday control round of the assistant's library, after the
+# weekly embeddings reindex (Sun 04:30).
+[Unit]
+Description=Heuresys Advanced — controllo domenicale della biblioteca dell'assistente (R5)
+Documentation=https://github.com/Spen-Zosky/heuresys-advanced
+
+[Timer]
+OnCalendar=Sun *-*-* 05:20:00
+RandomizedDelaySec=300
+Persistent=true
+Unit=heuresys-advanced-assistant-knowledge-check.service
+
+[Install]
+WantedBy=timers.target

@@ -86,8 +86,11 @@ git merge-base --is-ancestor "$PROD" "$SHA" || rosso "G2: origin/prod ($(git rev
 # G3 — CI verde sul commit
 if [ -n "${RILASCIO_CI_STATO:-}" ]; then STATO="$RILASCIO_CI_STATO"
 else
-  STATO="$(gh run list --commit "$SHA" --limit 50 --json status,conclusion \
-    --jq '"\(length) \([.[]|select(.conclusion=="success" or .conclusion=="skipped" or .conclusion=="neutral")]|length) \([.[]|select(.status!="completed")]|length) \([.[]|select(.status=="completed" and .conclusion!="success" and .conclusion!="skipped" and .conclusion!="neutral")]|length)"' 2>/dev/null)" \
+  # Le corse Dependabot (event "dynamic") non sono CI del progetto, come in ci-gate.sh e nel deploy-watch: un loro
+  # rosso (per esempio «security_update_not_needed» dopo che un alert e' stato chiuso da un override) non si
+  # supera con una corsa piu' recente e fermerebbe il rilascio per sempre.
+  STATO="$(gh run list --commit "$SHA" --limit 50 --json status,conclusion,event \
+    --jq '[.[]|select(.event!="dynamic")] as $r | "\($r|length) \([$r[]|select(.conclusion=="success" or .conclusion=="skipped" or .conclusion=="neutral")]|length) \([$r[]|select(.status!="completed")]|length) \([$r[]|select(.status=="completed" and .conclusion!="success" and .conclusion!="skipped" and .conclusion!="neutral")]|length)"' 2>/dev/null)" \
     || rosso "G3: gh non risponde, CI non verificabile"
 fi
 read -r TOT VERDI INCORSO ROSSE <<<"$STATO"

@@ -167,14 +167,6 @@ avanzamento() {
   #        «Rilevazione di clima in corso» era attiva con la finestra finita il
   #        2026-08-07, un mese prima. Aggiunto qui invece di riscrivere la regola
   #        nell'avanzamento: AP-01, una regola in un posto solo.
-  #   04b → le squadre di emergenza seguono le SEDI: due addetti antincendio e
-  #        due di primo soccorso per sede, ricavati dalla vista
-  #        `staging.storia36_sede_personale`, piu' la formazione di chi e' entrato
-  #        o ha cambiato figura (preposto, dirigente). Aggiunto il 2026-12-06:
-  #        alle 03:34 uno script fuori catena (rtl-organizzazione/filiali-sedi.sql)
-  #        ha ri-ancorato 9 sedi, 11 sono rimaste senza squadra e C4h(v) e'
-  #        diventato rosso. Chiunque cambi organigramma o sedi lo cambia per
-  #        tutti: il seed, che possiede la regola, la riapplica ogni notte.
   #   07 → le approvazioni nascono dalle richieste nuove
   # L'ordine conta: 04 e 08 prima di 07, perche' le approvazioni derivano dalle
   # edizioni formative che il 04 puo' aver appena creato e dalle iniziative che
@@ -182,7 +174,6 @@ avanzamento() {
   local derived=(
     "$REPO_ROOT/db/seeds/storia36/01_attendance_timeoff.sql"
     "$REPO_ROOT/db/seeds/storia36/04_learning.sql"
-    "$REPO_ROOT/db/seeds/storia36/04b_safety.sql"
     "$REPO_ROOT/db/seeds/storia36/08_engagement.sql"
     "$appr"
   )
@@ -226,8 +217,32 @@ avanzamento() {
     "${PSQL[@]}" -f "$sel"
   fi
 
+  # La SICUREZZA (04b) segue le SEDI: due addetti antincendio e due di primo
+  # soccorso per sede, ricavati da `staging.storia36_sede_personale`, piu' la
+  # formazione di chi e' entrato o ha cambiato figura (preposto, dirigente).
+  # Aggiunto il 2026-12-06: alle 03:34 uno script fuori catena
+  # (rtl-organizzazione/filiali-sedi.sql) ha ri-ancorato 9 sedi, 11 sono rimaste
+  # senza squadra e C4h(v) e' diventato rosso. Chiunque cambi organigramma o sedi
+  # lo cambia per tutti, quindi il seed che possiede la regola la riapplica ogni
+  # notte. Sta IN FONDO e non ferma la corsa: il seed verifica C4b e C4h alla
+  # fine e, se un controllo cade, la sua transazione torna indietro; i passi
+  # prima (ascolto, contratti, selezioni, approvazioni) sono gia' fatti, e la
+  # custodia dice che cosa manca. L'uscita resta non zero.
+  local sic="$REPO_ROOT/db/seeds/storia36/04b_safety.sql" sic_rc=0
+  if [[ -f "$sic" ]]; then
+    log "avanzamento: riallineo squadre di emergenza e formazione sicurezza (04b)"
+    "${PSQL[@]}" -f "$sic" || {
+      sic_rc=$?
+      log "ATTENZIONE: 04b_safety.sql e' uscito $sic_rc (niente scritto); proseguo con la custodia"
+    }
+  fi
+
   log "avanzamento: verifico con la custodia"
   custodia
+  if (( sic_rc != 0 )); then
+    err "04b_safety.sql non e' andato a buon fine (uscita $sic_rc): vedi il log qui sopra"
+    exit "$sic_rc"
+  fi
 }
 
 # Esegue una batteria di verifica SENZA abortire lo script; ritorna l'exit psql.

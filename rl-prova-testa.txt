@@ -1,0 +1,1 @@
+prova rilascio-libero: file di una PR di prova, da non unire

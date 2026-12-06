@@ -273,7 +273,8 @@ export default function PanoramicaPage() {
     : null;
   const tenantId = piattaforma ? (scelto || predefinito) : null;
   // Il nome del cliente lo dà la lettura della qualità (stessa cache della sezione), così il cockpit lo ha subito.
-  const qualita = useQualita(vedeQualita ? tenantId : null);
+  // Solo chi ha il permesso legge la qualità: per gli altri la chiamata non parte (niente 403 a vuoto).
+  const qualita = useQualita(tenantId, vedeQualita);
   const cliente = vedeQualita ? (qualita.data?.tenantName ?? "") : "";
   const tenantCockpit = piattaforma ? (tenantId ?? qualita.data?.tenantId ?? null) : null;
 

@@ -81,8 +81,9 @@ function Forma({ tone }: { tone: DashboardQualitaTone }) {
   return <span aria-hidden className={`${cls} rounded-full border border-dashed border-current`} />;
 }
 
-export function useQualita(tenantId: string | null) {
+export function useQualita(tenantId: string | null, attiva = true) {
   return useQuery({
+    enabled: attiva,
     queryKey: ["dashboard", "qualita", tenantId],
     queryFn: ({ signal }) =>
       apiFetch<DashboardQualitaResponse>(
@@ -282,8 +283,8 @@ export function SaluteDati({ tenantId }: { tenantId: string | null }) {
         <div className="relative grid gap-4 p-5 lg:grid-cols-[minmax(16rem,22rem)_1fr]">
           <div className="flex flex-col items-center justify-center">
             <p className={ETICHETTA}>{t("dashboard.qualita.indice")}</p>
-            <div className="h-56 w-full" data-testid="qualita-indice">
-              <EChartsCard option={opzione(lancetta)} height="100%" ariaLabel={t("dashboard.qualita.indiceAria", { v: d.indice === null ? "—" : fmt.numero(d.indice, 1) })} />
+            <div className="w-full" data-testid="qualita-indice">
+              <EChartsCard option={opzione(lancetta)} height={230} className="border-0 bg-transparent p-0" ariaLabel={t("dashboard.qualita.indiceAria", { v: d.indice === null ? "—" : fmt.numero(d.indice, 1) })} />
             </div>
             <p className="-mt-2 text-center text-xs text-muted-foreground">
               {t("dashboard.qualita.tenant", { nome: d.tenantName })} · {t("dashboard.qualita.misurato", { quando: fmt.dataOra(d.computedAt) })}
@@ -342,10 +343,11 @@ export function SaluteDati({ tenantId }: { tenantId: string | null }) {
       <div className="grid gap-4 xl:grid-cols-2">
         {/* ---- completezza ---- */}
         <Pannello id="asse-COMPLETEZZA" titolo={nomeAsse("COMPLETEZZA")} sottotitolo={t("dashboard.qualita.assi.COMPLETEZZA.spiega")}>
-          <div style={{ height: Math.max(220, completezzaOrdinata.length * 34) }} data-testid="completezza-barre">
+          <div data-testid="completezza-barre">
             <EChartsCard
               option={opzione(barre)}
-              height="100%"
+              height={Math.max(220, completezzaOrdinata.length * 34)}
+              className="border-0 bg-transparent p-0"
               ariaLabel={nomeAsse("COMPLETEZZA")}
               onEvents={{ click: (p: unknown) => {
                 const m = completezzaOrdinata[(p as { dataIndex: number }).dataIndex];
@@ -401,10 +403,11 @@ export function SaluteDati({ tenantId }: { tenantId: string | null }) {
 
         {/* ---- freschezza ---- */}
         <Pannello id="asse-FRESCHEZZA" titolo={nomeAsse("FRESCHEZZA")} sottotitolo={t("dashboard.qualita.assi.FRESCHEZZA.spiega")}>
-          <div className="h-72" data-testid="freschezza-riquadri">
+          <div data-testid="freschezza-riquadri">
             <EChartsCard
               option={opzione(riquadri)}
-              height="100%"
+              height={288}
+              className="border-0 bg-transparent p-0"
               ariaLabel={nomeAsse("FRESCHEZZA")}
               onEvents={{ click: (p: unknown) => {
                 const link = (p as { data?: { link?: string | null } }).data?.link;
@@ -421,8 +424,8 @@ export function SaluteDati({ tenantId }: { tenantId: string | null }) {
             <p className="py-10 text-center text-sm text-muted-foreground">{t("dashboard.qualita.nessunaSegnalazione")}</p>
           ) : (
             <div className="grid items-center gap-3 sm:grid-cols-[1fr_auto]">
-              <div className="h-64" data-testid="agenti-raggiera">
-                <EChartsCard option={opzione(raggiera)} height="100%" ariaLabel={nomeAsse("AGENTI")} />
+              <div data-testid="agenti-raggiera">
+                <EChartsCard option={opzione(raggiera)} height={256} className="border-0 bg-transparent p-0" ariaLabel={nomeAsse("AGENTI")} />
               </div>
               <div className="space-y-2 text-center sm:text-left">
                 <div>

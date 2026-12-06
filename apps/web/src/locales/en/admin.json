@@ -3075,5 +3075,15 @@
     "titolo": "Cockpit",
     "descrizione": "The ghost organisation's cockpit full page: today's indicators, headcount, parameters, alarms and interventions, and the role cockpit models with their status. Live data of the selected client.",
     "backstage": "Back to Backstage"
+  },
+  "modelliOperativiPagina": {
+    "titolo": "Operating models",
+    "descrizione": "The catalog of operating models that describe how a tenant works."
+  },
+  "approvazioniProgetti": {
+    "titolo": "Project approvals",
+    "descrizione": "Approval requests linked to projects: start, closure, changes.",
+    "vuoto": "No project approvals",
+    "vuotoPerche": "There are no approval requests linked to a project."
   }
 }

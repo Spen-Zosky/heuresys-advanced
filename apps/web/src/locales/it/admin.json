@@ -3075,5 +3075,15 @@
     "titolo": "Cockpit",
     "descrizione": "Il cockpit dell'organizzazione ghost a tutta pagina: spie, organico, parametri, allarmi e interventi di oggi, e i modelli di cockpit dei ruoli con il loro stato. Dati vivi del cliente scelto.",
     "backstage": "Torna al Backstage"
+  },
+  "modelliOperativiPagina": {
+    "titolo": "Modelli operativi",
+    "descrizione": "Il catalogo dei modelli operativi con cui si descrive il funzionamento di un tenant."
+  },
+  "approvazioniProgetti": {
+    "titolo": "Approvazioni dei progetti",
+    "descrizione": "Le richieste di approvazione legate ai progetti: avvio, chiusura, variazioni.",
+    "vuoto": "Nessuna approvazione sui progetti",
+    "vuotoPerche": "Non ci sono richieste di approvazione collegate a un progetto."
   }
 }

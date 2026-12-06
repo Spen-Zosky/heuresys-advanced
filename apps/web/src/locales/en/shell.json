@@ -148,7 +148,16 @@
       "assessments": "People assessments",
       "mentorship": "Mentoring",
       "tenant-processes_ispeziona": "Inspect processes",
-      "projects_ispeziona": "Inspect projects"
+      "projects_ispeziona": "Inspect projects",
+      "performance_cycles": "Review cycles",
+      "performance_calibration": "Calibration",
+      "career-paths": "Career paths",
+      "succession_pools": "Succession pools",
+      "organization_operating-models": "Operating models",
+      "tenant-projects": "Tenant projects",
+      "dashboard_projects": "Project progress",
+      "project-catalog": "Project catalog",
+      "project-approvals": "Project approvals"
     },
     "rami": {
       "dash_aree": "Contexts",

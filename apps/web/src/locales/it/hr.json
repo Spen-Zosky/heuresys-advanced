@@ -752,6 +752,16 @@
       "punteggio": "Punteggio (da -100 a 100)",
       "registra": "Registra",
       "registrata": "Valutazione registrata."
+    },
+    "pagine": {
+      "percorsi": {
+        "titolo": "Percorsi di carriera",
+        "descrizione": "I percorsi fra mansioni, con le loro tappe."
+      },
+      "tavole": {
+        "titolo": "Tavole di rimpiazzo",
+        "descrizione": "I bacini di successione per posizione, con i successori e la loro prontezza."
+      }
     }
   },
   "compensation": {
@@ -1162,6 +1172,16 @@
         "department": "Area",
         "scheduled": "Programmata",
         "status": "Stato"
+      }
+    },
+    "pagine": {
+      "cicli": {
+        "titolo": "Cicli di valutazione",
+        "descrizione": "I cicli di valutazione del tenant: periodo, tipo e stato."
+      },
+      "calibrazione": {
+        "titolo": "Calibrazione",
+        "descrizione": "Le sessioni in cui i giudizi si confrontano fra pari, per unità e data."
       }
     }
   },
@@ -2537,5 +2557,39 @@
     "poi": "Poi",
     "ultima": "È l'ultima",
     "notaVoce": "Nota su questa voce"
+  },
+  "progettiTenant": {
+    "titolo": "Progetti del tenant",
+    "descrizione": "I progetti del tenant con chi li guida, le date, l'avanzamento e lo stato.",
+    "senzaResponsabile": "nessun responsabile in corso",
+    "inRitardo": "in ritardo",
+    "col": {
+      "progetto": "Progetto",
+      "responsabile": "Responsabile",
+      "inizio": "Inizio",
+      "fine": "Fine",
+      "avanzamento": "Avanzamento",
+      "persone": "Persone",
+      "stato": "Stato"
+    }
+  },
+  "panoramicaProgetti": {
+    "titolo": "Andamento dei progetti",
+    "descrizione": "Stato, avanzamento e scadenze dei progetti del tenant.",
+    "perStato": "Progetti per stato",
+    "scadenze": "Scadenze dei prossimi 60 giorni e ritardi",
+    "nessunaScadenza": "Nessun progetto aperto scade nei prossimi 60 giorni",
+    "kpi": {
+      "totale": "Progetti",
+      "aperti": "Aperti",
+      "ritardo": "In ritardo",
+      "medio": "Avanzamento medio",
+      "persone": "Persone nei progetti aperti"
+    }
+  },
+  "catalogoProgetti": {
+    "titolo": "Catalogo dei progetti",
+    "descrizione": "Le schede dei progetti del tenant: scopo e obiettivo di ciascuno.",
+    "obiettivo": "Obiettivo"
   }
 }

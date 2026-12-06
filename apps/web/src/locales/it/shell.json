@@ -148,7 +148,16 @@
       "assessments": "Valutazioni delle persone",
       "mentorship": "Mentoring",
       "tenant-processes_ispeziona": "Ispeziona i processi",
-      "projects_ispeziona": "Ispeziona i progetti"
+      "projects_ispeziona": "Ispeziona i progetti",
+      "performance_cycles": "Cicli di valutazione",
+      "performance_calibration": "Calibrazione",
+      "career-paths": "Percorsi di carriera",
+      "succession_pools": "Tavole di rimpiazzo",
+      "organization_operating-models": "Modelli operativi",
+      "tenant-projects": "Progetti del tenant",
+      "dashboard_projects": "Andamento dei progetti",
+      "project-catalog": "Catalogo dei progetti",
+      "project-approvals": "Approvazioni dei progetti"
     },
     "rami": {
       "dash_aree": "Contesti",

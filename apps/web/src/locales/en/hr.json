@@ -752,6 +752,16 @@
       "punteggio": "Score (-100 to 100)",
       "registra": "Record",
       "registrata": "Assessment recorded."
+    },
+    "pagine": {
+      "percorsi": {
+        "titolo": "Career paths",
+        "descrizione": "The paths between jobs, with their steps."
+      },
+      "tavole": {
+        "titolo": "Succession pools",
+        "descrizione": "Succession pools by position, with successors and their readiness."
+      }
     }
   },
   "compensation": {
@@ -1162,6 +1172,16 @@
         "department": "Area",
         "scheduled": "Scheduled",
         "status": "Status"
+      }
+    },
+    "pagine": {
+      "cicli": {
+        "titolo": "Review cycles",
+        "descrizione": "The tenant review cycles: period, type and status."
+      },
+      "calibrazione": {
+        "titolo": "Calibration",
+        "descrizione": "The sessions where ratings are compared among peers, by unit and date."
       }
     }
   },
@@ -2537,5 +2557,39 @@
     "poi": "Then",
     "ultima": "It is the last",
     "notaVoce": "Note on this item"
+  },
+  "progettiTenant": {
+    "titolo": "Tenant projects",
+    "descrizione": "The tenant projects with who leads them, dates, progress and status.",
+    "senzaResponsabile": "no current lead",
+    "inRitardo": "late",
+    "col": {
+      "progetto": "Project",
+      "responsabile": "Lead",
+      "inizio": "Start",
+      "fine": "End",
+      "avanzamento": "Progress",
+      "persone": "People",
+      "stato": "Status"
+    }
+  },
+  "panoramicaProgetti": {
+    "titolo": "Project progress",
+    "descrizione": "Status, progress and deadlines of the tenant projects.",
+    "perStato": "Projects by status",
+    "scadenze": "Deadlines in the next 60 days and delays",
+    "nessunaScadenza": "No open project is due in the next 60 days",
+    "kpi": {
+      "totale": "Projects",
+      "aperti": "Open",
+      "ritardo": "Late",
+      "medio": "Average progress",
+      "persone": "People in open projects"
+    }
+  },
+  "catalogoProgetti": {
+    "titolo": "Project catalog",
+    "descrizione": "The tenant project sheets: purpose and objective of each.",
+    "obiettivo": "Objective"
   }
 }

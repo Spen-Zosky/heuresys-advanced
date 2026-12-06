@@ -41,16 +41,16 @@ test.describe("organigramma a blocchi — dati vivi", () => {
     const area = vista.locator("[data-area-navigabile]").first();
     const scala = vista.locator("span.tabular-nums").first();
     const b = (await area.boundingBox())!;
-    // La scala iniziale può precedere l'assestamento del contenitore: la base è la vista adattata, ottenuta con un ingrandimento seguito dal doppio clic sul vuoto.
-    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
-    await page.mouse.wheel(0, -300);
-    await page.waitForTimeout(300);
-    await page.mouse.dblclick(b.x + b.width - 4, b.y + b.height - 4);
+    // La scala iniziale si assesta dopo il caricamento; la base è la vista adattata, ottenuta con il pulsante «Adatta».
+    const adatta = vista.locator('[data-testid$="-adatta"]').first();
+    await expect(adatta).toBeVisible();
+    await adatta.click();
     await page.waitForTimeout(500);
     const prima = await scala.innerText();
-    await page.mouse.wheel(0, -300);
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+    await page.mouse.wheel(0, 300);
     await expect(scala).not.toHaveText(prima);
-    await page.mouse.dblclick(b.x + b.width - 4, b.y + b.height - 4);
+    await adatta.click();
     await expect(scala).toHaveText(prima);
 
     // Doppio clic sul riquadro della propria unità → scheda; un'unità della catena → secondo livello.

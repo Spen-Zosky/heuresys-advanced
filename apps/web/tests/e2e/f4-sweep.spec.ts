@@ -48,7 +48,7 @@ const PAGES_PER_PERSONA = {
     "/me/learning", "/me/learning/catalogue", "/me/gaps", "/me/kpis", "/me/career",
     "/me/career/target", "/me/certifications", "/me/documents", "/me/inbox",
     "/me/security", "/me/analytics", "/me/approvals", "/me/handbook", "/me/matching",
-    "/me/org-chart", "/me/surveys", "/me/team",
+    "/me/surveys", "/me/team",
   ],
 } as const satisfies Record<string, readonly string[]>;
 

@@ -3,7 +3,7 @@
  *
  * Live-data E2E for the F5 Personal-area completion pages (S1011):
  *   /me/analytics  — attendance trend chart + KPI summary (tommaso has real data)
- *   /me/org-chart  — personal org-chart highlighting own node (RTL ORG_CHART graph)
+ *   /me/org-chart  — rimanda all'organigramma di Struttura (tolto da Il mio spazio)
  *   /me/approvals  — own approval requests, honest empty-state (0 requests)
  */
 import { test, expect } from "@playwright/test";
@@ -20,11 +20,11 @@ test.describe("/me F5 personal area — live data", () => {
     await expect(page.getByTestId("analytics-trend")).toBeVisible(); // tommaso has attendance
   });
 
-  test("/me/org-chart renders the org graph with the caller's node", async ({ page }) => {
+  test("/me/org-chart porta all'organigramma di Struttura, con la propria unità in risalto", async ({ page }) => {
     await page.goto("/me/org-chart");
-    await expect(page.getByTestId("me-org-chart-page")).toBeVisible();
-    await expect(page.getByTestId("me-org-chart-badge")).toBeVisible();
-    await expect(page.getByTestId("me-org-chart-graph")).toBeVisible(); // RTL ORG_CHART graph has nodes
+    await expect(page).toHaveURL(/\/organization\/org-chart/);
+    await expect(page.getByTestId("org-chart-page")).toBeVisible();
+    await expect(page.getByTestId("org-chart-tua-unita")).toBeVisible({ timeout: 20_000 });
   });
 
   test("/me/approvals — elenco e conteggi dicono la stessa cosa", async ({ page }) => {

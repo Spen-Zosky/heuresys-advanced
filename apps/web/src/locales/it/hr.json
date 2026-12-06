@@ -2590,6 +2590,7 @@
   "catalogoProgetti": {
     "titolo": "Catalogo dei progetti",
     "descrizione": "Le schede dei progetti del tenant: scopo e obiettivo di ciascuno.",
-    "obiettivo": "Obiettivo"
+    "obiettivo": "Obiettivo",
+    "senzaDescrizione": "Scopo e obiettivo non sono ancora descritti: si scrivono dalla scheda del progetto."
   }
 }

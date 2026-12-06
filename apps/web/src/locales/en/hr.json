@@ -2590,6 +2590,7 @@
   "catalogoProgetti": {
     "titolo": "Project catalog",
     "descrizione": "The tenant project sheets: purpose and objective of each.",
-    "obiettivo": "Objective"
+    "obiettivo": "Objective",
+    "senzaDescrizione": "Purpose and objective are not described yet: they are written from the project page."
   }
 }

@@ -236,6 +236,7 @@ export function PanoramicaProgetti() {
 
 export function CatalogoProgetti() {
   const { t } = useTranslation("hr");
+  const fmt = useFormat();
   const q = useProgetti();
   const progetti = [...(q.data?.items ?? [])].sort((a, b) => a.name.localeCompare(b.name, "it"));
   return (
@@ -255,12 +256,24 @@ export function CatalogoProgetti() {
                 <NomeProgetto p={p} />
                 <Stato s={p.status} />
               </div>
-              <dl className="space-y-1 text-sm">
-                <dt className="text-xs font-medium text-muted-foreground">{t("projects.purpose")}</dt>
-                <dd>{p.purpose ?? "—"}</dd>
-                <dt className="text-xs font-medium text-muted-foreground">{t("catalogoProgetti.obiettivo")}</dt>
-                <dd>{p.objective ?? "—"}</dd>
+              <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+                <dt className="text-xs font-medium text-muted-foreground">{t("progettiTenant.col.inizio")}</dt>
+                <dd>{p.startsOn ? fmt.data(p.startsOn) : "—"}</dd>
+                <dt className="text-xs font-medium text-muted-foreground">{t("progettiTenant.col.fine")}</dt>
+                <dd>{p.endsOn ? fmt.data(p.endsOn) : "—"}</dd>
+                <dt className="text-xs font-medium text-muted-foreground">{t("progettiTenant.col.avanzamento")}</dt>
+                <dd>{p.progressPct === null ? t("projects.progressUnset") : fmt.percento(p.progressPct, "0-100")}</dd>
+                <dt className="text-xs font-medium text-muted-foreground">{t("progettiTenant.col.persone")}</dt>
+                <dd>{fmt.numero(p.memberCount)}</dd>
               </dl>
+              {p.purpose || p.objective ? (
+                <dl className="space-y-1 border-t border-border pt-2 text-sm">
+                  {p.purpose && (<><dt className="text-xs font-medium text-muted-foreground">{t("projects.purpose")}</dt><dd>{p.purpose}</dd></>)}
+                  {p.objective && (<><dt className="text-xs font-medium text-muted-foreground">{t("catalogoProgetti.obiettivo")}</dt><dd>{p.objective}</dd></>)}
+                </dl>
+              ) : (
+                <p className="border-t border-border pt-2 text-xs text-muted-foreground">{t("catalogoProgetti.senzaDescrizione")}</p>
+              )}
             </article>
           ))}
         </section>

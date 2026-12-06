@@ -1,6 +1,6 @@
 # ATLAS — mappa cross-layer heuresys-advanced (GENERATO)
 
-> Generato da `docs/kb/tools/build_atlas.py` @ commit `5549bf2a0` (2026-12-05T23:09:40+01:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
+> Generato da `docs/kb/tools/build_atlas.py` @ commit `c39c5c9da` (2026-12-06T07:29:18+01:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
 
 ## Conteggi
 
@@ -10,7 +10,7 @@
 | Route API | 802 |
 | Pagine web | 175 |
 | Schemi shared | 154 |
-| Tabelle DB | 479 (vuote: 47) |
+| Tabelle DB | 484 (vuote: 45) |
 | Viste / matview | 102 / 0 |
 | Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 365 |
 
@@ -208,8 +208,6 @@
 - `sys.sys_occupation_classification_mappings`
 - `sys.sys_platform_user_tenant_assignments`
 - `sys.sys_platform_vocabulary_equivalences`
-- `sys.sys_project_dependencies`
-- `sys.sys_project_phases`
 - `sys.sys_ui_structure_nodes`
 - `sys.sys_ui_structure_versions`
 
@@ -227,7 +225,7 @@
 - roles: **24**
 - permissions: **259**
 - role_permission_mappings: **1363**
-- ui_interfaces_active: **107**
+- ui_interfaces_active: **118**
 - skills: **14032**
 
 ## Anomalie shared exports

@@ -22,26 +22,35 @@ const count = async (sql: string, params: unknown[] = []): Promise<number> => {
 
 describe('reconciliation Wave-2 close — branches + succession (S982)', () => {
   describe('sys_branches (seed 50, D1=anchor-OU)', () => {
+    // Le sedi IMPORTATE si riconoscono da `anchor_rule`, che solo il seed 50 scrive. Un conteggio su
+    // tutta la tabella fotografa uno stato: gli script fuori catena (rtl-organizzazione/filiali-sedi.sql)
+    // aggiungono sedi dimostrative con `fonte` e senza `anchor_rule` (6 diventano 13 in produzione).
+    const IMPORTATE = `branch_metadata ? 'anchor_rule'`;
+
     it('6 branches (5 RTL + 1 HS), 6 distinct anchor OUs, tenant-coherent, country IT', async () => {
-      expect(await count(`SELECT count(*)::int AS n FROM sys.sys_branches`)).toBe(6);
-      expect(await count(`SELECT count(*)::int AS n FROM sys.sys_branches WHERE branch_tenant_id = $1`, [RTL])).toBe(5);
-      expect(await count(`SELECT count(*)::int AS n FROM sys.sys_branches WHERE branch_tenant_id = $1`, [HS])).toBe(1);
-      expect(await count(`SELECT count(DISTINCT branch_organization_unit_id)::int AS n FROM sys.sys_branches`)).toBe(6);
+      expect(await count(`SELECT count(*)::int AS n FROM sys.sys_branches WHERE ${IMPORTATE}`)).toBe(6);
+      expect(await count(`SELECT count(*)::int AS n FROM sys.sys_branches WHERE ${IMPORTATE} AND branch_tenant_id = $1`, [RTL])).toBe(5);
+      expect(await count(`SELECT count(*)::int AS n FROM sys.sys_branches WHERE ${IMPORTATE} AND branch_tenant_id = $1`, [HS])).toBe(1);
+      expect(await count(`SELECT count(DISTINCT branch_organization_unit_id)::int AS n FROM sys.sys_branches WHERE ${IMPORTATE}`)).toBe(6);
       // anchor OU belongs to the branch tenant (I5 coherence)
       expect(await count(
         `SELECT count(*)::int AS n FROM sys.sys_branches b
            JOIN sys.sys_organization_units ou ON ou.organization_unit_id = b.branch_organization_unit_id
           WHERE ou.organization_unit_tenant_id <> b.branch_tenant_id`,
       )).toBe(0);
-      expect(await count(`SELECT count(*)::int AS n FROM sys.sys_branches WHERE branch_country_code <> 'IT'`)).toBe(0);
+      expect(await count(`SELECT count(*)::int AS n FROM sys.sys_branches WHERE ${IMPORTATE} AND branch_country_code <> 'IT'`)).toBe(0);
     });
 
-    it('full provenance: legacy_location_id + anchor rule + name on every row', async () => {
+    it('full provenance: legacy_location_id + name on every imported row; any other row declares its source', async () => {
       expect(await count(
         `SELECT count(*)::int AS n FROM sys.sys_branches
-          WHERE branch_metadata->>'legacy_location_id' IS NULL
-             OR branch_metadata->>'name' IS NULL
-             OR branch_metadata->>'anchor_rule' IS NULL`,
+          WHERE ${IMPORTATE}
+            AND (branch_metadata->>'legacy_location_id' IS NULL OR branch_metadata->>'name' IS NULL)`,
+      )).toBe(0);
+      // una sede senza `anchor_rule` non e' un import: deve dire da dove viene (`fonte`)
+      expect(await count(
+        `SELECT count(*)::int AS n FROM sys.sys_branches
+          WHERE NOT (${IMPORTATE}) AND branch_metadata->>'fonte' IS NULL`,
       )).toBe(0);
     });
   });

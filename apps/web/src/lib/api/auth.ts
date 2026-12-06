@@ -14,6 +14,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { UserPreference, UpdateUserPreferenceBody } from "@heuresys/shared";
 import { apiFetch } from "./fetch";
 import { csrfStore } from "./csrf-store";
+import { haUnaSessioneNota } from "./sessione-nota";
 import { FRESCHEZZA_MS, leggiCopia, scriviCopia, svuotaCopiaDiSessione } from "./session-cache";
 
 export interface AuthMeUser {
@@ -127,11 +128,14 @@ export const ME_PERMISSIONS_QUERY_KEY = ["me", "permissions"] as const;
  * The caller's own flattened RBAC permission codes (GET /v1/me/permissions).
  * Drives per-item sidebar gating so the UI mirrors the API's requirePermission gate.
  */
-export function useCurrentUserPermissions() {
+export function useCurrentUserPermissions(opzioni?: { soloConSessione?: boolean }) {
   return useQuery({
     queryKey: ME_PERMISSIONS_QUERY_KEY,
     queryFn: async ({ signal }) => scriviCopia("me-permissions", await apiFetch<MePermissions>("/v1/me/permissions", { signal })),
     ...daCopia<MePermissions>("me-permissions"),
+    // La pagina di accesso la usa come sonda («ho già una sessione?»): senza traccia di sessione
+    // la richiesta è un 401 sicuro, quindi non parte (stessa regola del rinnovo, fetch.ts L7).
+    enabled: !opzioni?.soloConSessione || haUnaSessioneNota(),
     retry: 0,
   });
 }

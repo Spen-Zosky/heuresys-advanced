@@ -1,0 +1,8 @@
+:HL["/heuresys-advanced/_next/static/chunks/2xey95x-7t0uw.css","style"]
+:HL["/heuresys-advanced/_next/static/media/37253046121f9ac8-s.p.342nhdmq3f7um.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/heuresys-advanced/_next/static/media/3e7212cfb3cf4439-s.p.1igz0qek6uidy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/heuresys-advanced/_next/static/chunks/3guijtf92gaov.css","style"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":"typography","h":96,"c":"$Q3"}]]
+1:[["children",{"s":"showcase","h":96,"c":"$Q2"}]]
+0:{"b":"jAte0WhNN6ZwmslwHCGiO","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

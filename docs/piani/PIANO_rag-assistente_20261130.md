@@ -100,6 +100,16 @@ Si scrive qui, voce per voce, quando il thread che la prende la apre: che cosa d
 - Prova dal vivo in produzione su RTL: si cambia un contenuto (una descrizione di processo o di obiettivo), e entro 15 minuti la biblioteca lo trova nella forma nuova; `--freschezza` e il cruscotto mostrano l'ultimo giro; la durata di un giro si legge nel diario.
 - Serve Enzo: no.
 
+### R5 — i rilievi della revisione (2026-12-06, dopo l'unione di #772)
+
+La revisione indipendente dell'onda #770-#773 non ha trovato rilievi sostanziali su R5 e quattro minori (nota del coordinatore sul ramo `claude/nota-r5-fuori-ciclo`). Si chiudono in una voce sua, dopo il rilascio di #772, senza migrazioni:
+- a. Una famiglia dello scaffale 1 (ADR, wiki, guida, concetti) che in un giro perderebbe più di metà delle sue fonti, con almeno cinque registrate, ferma lo scaffale 1 (`famigliaCheSparisce`): di solito è un formato cambiato, non un ritiro; un ritiro vero passa con `--forza`. Gli scaffali dei tenant proseguono, l'errore va nel diario e nel cruscotto.
+- b. Un PDF che in un giro non si legge (o una macchina senza estrattore) segna il documento letto in parte (`incompleta`): se esiste già non si riscrive senza il suo testo, e il giro lo dice in un avviso.
+- c. I due timer prendono lo stesso blocco (`flock -E 0 -w 540`): chi arriva secondo aspetta e, se non entra, rinuncia senza errore. L'esito della domenica resta in `--freschezza` e nel cruscotto per otto giorni anche dopo un giro dei 15 minuti riuscito.
+- d. Il diario tiene 30 giorni e li pulisce a ogni giro, nello stesso script. Dopo un ritorno a una copia che non ha `aggiorna.ts` le unità si saltano (`ExecCondition`) invece di fallire ogni 15 minuti.
+- Il sospetto della revisione (un giro notturno oltre i 600 secondi con la VM satura) si misura sul diario, che porta inizio e fine di ogni giro, prima di cambiare qualcosa.
+- Prove: `test/assistant-knowledge-aggiorna.integration.test.ts` (quattro casi) e, sul database di prova, l'indice degli ADR tolto da una copia del repository ferma lo scaffale 1 (57 fonti su 57) mentre il tenant prosegue, e il giro dopo con l'indice torna senza errore.
+
 ## 4. Oltre R6: la visione d'arrivo (ADR-0065 D13)
 
 Non fa parte di questo ciclo: ogni blocco diventa un programma suo, aperto con Enzo dopo R6. V1 grafo della conoscenza unico di advanced e datastore; V2 memoria per persona e memoria organizzativa; V3 agenti proattivi dei Capi ghost sulla biblioteca; V4 valutazione continua notturna che ferma i rilasci in peggioramento; V5 documenti ricchi (scansioni, tabelle, immagini).

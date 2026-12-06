@@ -401,6 +401,13 @@ def sec_db(no_db):
                 s.add(OK if minuti <= 45 else BAD, f"assistente  biblioteca aggiornata {minuti} minuti fa (giro ogni 15)")
         except (ValueError, IndexError):
             s.add(UNK, f"assistente freschezza: output psql inatteso: {fr!r}")
+    # R5, rilievo c: l'esito del controllo della domenica resta visibile tutta la settimana, anche se i
+    # giri dei 15 minuti dopo riescono.
+    dom = q("SELECT coalesce(knowledge_refresh_last_error, '') FROM sys.sys_assistant_knowledge_refresh_queue "
+            "WHERE knowledge_refresh_ref = 'giro:domenica' AND knowledge_refresh_processed_at > now() - interval '8 days' "
+            "ORDER BY knowledge_refresh_processed_at DESC LIMIT 1")
+    if dom and dom.strip():
+        s.add(BAD, f"assistente  biblioteca: il controllo della domenica è fallito: {dom.strip()[:80]}")
     # Scarto d'orologio fra QUESTA macchina e il database.
     # Perché è qui (S1037): il PC era indietro di 10 ore e 21 minuti e nessuno se
     # n'era accorto. Il sintomo è arrivato molto dopo e travestito — 14 test rossi

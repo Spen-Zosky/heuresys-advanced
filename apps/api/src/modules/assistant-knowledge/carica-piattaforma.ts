@@ -244,9 +244,28 @@ export async function vettorizza(embedder: Embedder, log: (o: object) => void, t
 
 // ── il giro ────────────────────────────────────────────────────────────────────────
 
+/**
+ * R5, rilievo a: una famiglia di fonti (ADR, wiki, guida, concetti) che in un giro perderebbe più
+ * della metà delle sue fonti, con almeno cinque registrate, ferma il giro: di solito è un formato
+ * cambiato che la lettura non riconosce più, non un ritiro. Un ritiro vero passa con `forza`.
+ */
+export function famigliaCheSparisce(esistenti: Iterable<string>, daTogliere: Iterable<string>): { kind: string; tolte: number; registrate: number } | null {
+  const conta = (chiavi: Iterable<string>) => {
+    const m = new Map<string, number>();
+    for (const k of chiavi) { const kind = k.split("\u0000")[0]!; m.set(kind, (m.get(kind) ?? 0) + 1); }
+    return m;
+  };
+  const registrate = conta(esistenti);
+  for (const [kind, tolte] of conta(daTogliere)) {
+    const n = registrate.get(kind) ?? 0;
+    if (n >= 5 && tolte * 2 > n) return { kind, tolte, registrate: n };
+  }
+  return null;
+}
+
 export interface EsitoCarica { fonti: number; nuove: number; cambiate: number; uguali: number; tolte: number; pezzi: number; vettori: number; testiOrfaniTolti: number }
 
-export async function carica(radice: string, opts: { prova?: boolean; embedder?: Embedder | null; log?: (o: object) => void } = {}): Promise<EsitoCarica> {
+export async function carica(radice: string, opts: { prova?: boolean; forza?: boolean; embedder?: Embedder | null; log?: (o: object) => void } = {}): Promise<EsitoCarica> {
   const log = opts.log ?? ((o: object) => console.log(JSON.stringify(o)));
   const fonti = corpus(radice);
   const chiavi = new Set(fonti.map((f) => `${f.kind}\u0000${f.ref}`));
@@ -256,7 +275,12 @@ export async function carica(radice: string, opts: { prova?: boolean; embedder?:
     const e = esistenti.get(`${f.kind}\u0000${f.ref}`);
     return !e || e.hash !== f.hash || e.audience !== f.audience;
   });
-  const daTogliere = [...esistenti.entries()].filter(([k]) => !chiavi.has(k)).map(([, v]) => v.id);
+  const sparite = [...esistenti.keys()].filter((k) => !chiavi.has(k));
+  const daTogliere = sparite.map((k) => esistenti.get(k)!.id);
+  const sparisce = famigliaCheSparisce(esistenti.keys(), sparite);
+  if (sparisce && !opts.forza) {
+    throw new Error(`giro fermato: la famiglia ${sparisce.kind} perderebbe ${sparisce.tolte} fonti su ${sparisce.registrate} (un ritiro vero passa con --forza)`);
+  }
   const esito: EsitoCarica = {
     fonti: fonti.length,
     nuove: daScrivere.filter((f) => !esistenti.has(`${f.kind}\u0000${f.ref}`)).length,
@@ -285,7 +309,7 @@ export async function carica(radice: string, opts: { prova?: boolean; embedder?:
 const invocato = process.argv[1] ?? "";
 if (invocato.endsWith("carica-piattaforma.ts") || invocato.endsWith("carica-piattaforma.js")) {
   const radice = process.env.HEURESYS_REPO_ROOT ?? join(process.cwd(), "../..");
-  carica(radice, { prova: process.argv.includes("--prova") })
+  carica(radice, { prova: process.argv.includes("--prova"), forza: process.argv.includes("--forza") })
     .then((e) => { console.log(JSON.stringify({ fase: "fatto", ...e })); return pool.end(); })
     .then(() => process.exit(0))
     .catch((err: unknown) => { console.error("caricamento FALLITO:", err); void pool.end().finally(() => process.exit(1)); });

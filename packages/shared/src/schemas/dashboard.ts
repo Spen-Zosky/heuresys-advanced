@@ -269,3 +269,96 @@ export const DashboardDataResponseSchema = z.object({
   generatedAt: z.iso.datetime(),
 });
 export type DashboardDataResponse = z.infer<typeof DashboardDataResponseSchema>;
+
+/* -------------------------------------------------------------------------------------------
+ * La salute dei dati della Panoramica (6/12/2026, richiesta di Enzo: «Outlook» e «Panoramica
+ * azienda» diventano una pagina sola). Quattro assi, ognuno un indice da 0 a 100 calcolato dai
+ * dati del tenant: completezza, coerenza, freschezza, lavoro degli agenti. Ogni misura porta
+ * numeratore e denominatore, così «zero» e «niente da misurare» restano due cose diverse, e una
+ * chiave di dettaglio per aprire le righe che la compongono. Nessun numero è stimato.
+ * ----------------------------------------------------------------------------------------- */
+
+export const DashboardQualitaQuerySchema = z.object({
+  /** Il tenant: chi ha il mandato di piattaforma lo nomina, gli altri leggono il proprio. */
+  tenantId: z.uuid().optional(),
+});
+export type DashboardQualitaQuery = z.infer<typeof DashboardQualitaQuerySchema>;
+
+export const DASHBOARD_QUALITA_ASSI = ["COMPLETEZZA", "COERENZA", "FRESCHEZZA", "AGENTI"] as const;
+export const DashboardQualitaAsseSchema = z.enum(DASHBOARD_QUALITA_ASSI);
+export type DashboardQualitaAsse = z.infer<typeof DashboardQualitaAsseSchema>;
+
+export const DashboardQualitaToneSchema = z.enum(["BUONO", "ATTENZIONE", "CRITICO", "NON_MISURATO"]);
+export type DashboardQualitaTone = z.infer<typeof DashboardQualitaToneSchema>;
+
+/** Una misura: quante righe sono a posto su quante se ne guardano. */
+export const DashboardQualitaMisuraSchema = z.object({
+  code: z.string(),
+  asse: DashboardQualitaAsseSchema,
+  /** Righe a posto (completezza, coerenza) o domini aggiornati (freschezza). */
+  buone: z.number().int().nonnegative(),
+  totale: z.number().int().nonnegative(),
+  /** buone/totale in percento; null quando non c'è niente da misurare. */
+  percento: z.number().nullable(),
+  /** Le righe fuori posto: per la coerenza è il numero che conta, per la completezza è totale − buone. */
+  anomalie: z.number().int().nonnegative(),
+  tone: DashboardQualitaToneSchema,
+  /** Vero se la misura guarda tutta la piattaforma e non solo il tenant (solo per il mandato di piattaforma). */
+  piattaforma: z.boolean(),
+  /** Chiave per GET /v1/dashboard/qualita/dettaglio/:code; null se non ci sono righe da aprire. */
+  dettaglio: z.string().nullable(),
+  /** Pagina della piattaforma dove si corregge, se c'è. */
+  link: z.string().nullable(),
+});
+export type DashboardQualitaMisura = z.infer<typeof DashboardQualitaMisuraSchema>;
+
+export const DashboardQualitaDominioSchema = z.object({
+  code: z.string(),
+  righe: z.number().int().nonnegative(),
+  ultimoAggiornamento: z.iso.datetime().nullable(),
+  giorni: z.number().int().nullable(),
+  tone: DashboardQualitaToneSchema,
+  link: z.string().nullable(),
+});
+export type DashboardQualitaDominio = z.infer<typeof DashboardQualitaDominioSchema>;
+
+export const DashboardQualitaSegnalazioneSchema = z.object({
+  signalerCode: z.string(),
+  status: z.string(),
+  severity: z.string(),
+  n: z.number().int().nonnegative(),
+});
+
+export const DashboardQualitaResponseSchema = z.object({
+  tenantId: z.uuid(),
+  tenantName: z.string(),
+  /** L'indice complessivo: media degli assi misurati. */
+  indice: z.number().nullable(),
+  assi: z.array(z.object({
+    asse: DashboardQualitaAsseSchema,
+    indice: z.number().nullable(),
+    tone: DashboardQualitaToneSchema,
+  })),
+  misure: z.array(DashboardQualitaMisuraSchema),
+  domini: z.array(DashboardQualitaDominioSchema),
+  segnalazioni: z.array(DashboardQualitaSegnalazioneSchema),
+  /** L'ultima volta che un agente ha guardato il tenant (ultimo passaggio dei segnalatori). */
+  ultimoGiroAgenti: z.iso.datetime().nullable(),
+  /** Le righe che compongono la base: persone in forza, posizioni attive, unità attive. */
+  base: z.object({ persone: z.number().int(), posizioni: z.number().int(), unita: z.number().int() }),
+  computedAt: z.iso.datetime(),
+});
+export type DashboardQualitaResponse = z.infer<typeof DashboardQualitaResponseSchema>;
+
+export const DashboardQualitaDettaglioParamsSchema = z.object({ code: z.string().min(1).max(80) });
+export const DashboardQualitaDettaglioResponseSchema = z.object({
+  code: z.string(),
+  /** Le colonne nell'ordine in cui si mostrano; le chiavi sono quelle delle righe. */
+  colonne: z.array(z.string()),
+  righe: z.array(z.record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()]))),
+  /** Le righe in tutto, anche oltre quelle restituite. */
+  totale: z.number().int().nonnegative(),
+  /** Link di ogni riga alla sua pagina, nella stessa posizione delle righe. */
+  link: z.array(z.string().nullable()),
+});
+export type DashboardQualitaDettaglioResponse = z.infer<typeof DashboardQualitaDettaglioResponseSchema>;

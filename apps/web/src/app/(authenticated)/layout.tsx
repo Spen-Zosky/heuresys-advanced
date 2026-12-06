@@ -341,6 +341,9 @@ const ICON_MAP: Record<string, ReactNode> = {
 /** Shown when an entry declares no icon, or one this map does not know yet. */
 const FALLBACK_ICON = <Circle className={ICON} />;
 
+/** Voci entrate nella Panoramica (6/12/2026): non compaiono nel menu di chi ha la Panoramica. */
+const VOCI_ASSORBITE_DALLA_PANORAMICA: ReadonlySet<string> = new Set(["/dashboard/company"]);
+
 /** The 4 nav items the E2E suite targets by stable test-id. */
 const NAV_TESTID: Record<string, string> = {
   dashboard: "nav-dashboard",
@@ -465,7 +468,14 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
   // order: groups are sorted by the smallest `order` of their entries, which the registry
   // declares in blocks of 100 per group. Every group is collapsible (DashboardSidebar keeps
   // the open/closed state per group id).
-  const sections = ifaces.data?.perspectives ?? [];
+  // 6/12/2026 (Enzo): «Panoramica azienda» è entrata nella Panoramica. Chi apre la Panoramica non ha
+  // più la voce dell'azienda; chi ha solo il cruscotto Azienda (nessun permesso sulla Panoramica) la tiene.
+  // (Calcolo semplice e non un hook: sopra ci sono uscite anticipate.)
+  const tutteLeSezioni = ifaces.data?.perspectives ?? [];
+  const conPanoramica = tutteLeSezioni.some((s) => s.interfaces.some((i) => i.route === "/dashboard"));
+  const sections = conPanoramica
+    ? tutteLeSezioni.map((s) => ({ ...s, interfaces: s.interfaces.filter((i) => !VOCI_ASSORBITE_DALLA_PANORAMICA.has(i.route)) }))
+    : tutteLeSezioni;
   // Una voce sola accesa: la rotta più lunga che contiene la pagina. Con la sola regola del
   // prefisso «/dashboard» restava accesa anche su «/dashboard/company», insieme alla sua voce.
   const allRoutes = sections.flatMap((s) => s.interfaces.map((i) => i.route));

@@ -946,8 +946,7 @@
       "performance_review": "Valutazioni delle prestazioni",
       "review_cycle": "Cicli di valutazione",
       "ghost_unit": "Backstage",
-      "cockpit": "Cockpit dei ruoli",
-      "ui_structure": "Struttura della barra laterale"
+      "cockpit": "Cockpit dei ruoli"
     },
     "actions": {
       "activate": "attivare",
@@ -1042,8 +1041,8 @@
     }
   },
   "dashboard": {
-    "title": "Dashboard",
-    "description": "Panoramica cross-modulo del tuo ambito operativo.",
+    "title": "Panoramica",
+    "description": "Lo stato della piattaforma a colpo d'occhio: la salute dei dati, il tuo ambito in cifre e, per chi governa il tenant, il pieno controllo.",
     "error": "Impossibile caricare il dashboard.",
     "scope": "Ambito {{kind}} · {{role}}",
     "trendDesc": "vs settimana prec.",
@@ -1242,6 +1241,175 @@
         "CERTIFICATION_EARNED": "Certificazione conseguita: {{subject}}",
         "HIRE": "Assunto come {{subject}}"
       }
+    },
+    "ambitoTitolo": "Il tuo ambito in cifre",
+    "aziendaTitolo": "L'azienda",
+    "pienoControllo": {
+      "titolo": "Pieno controllo: il cockpit della Direzione HR",
+      "sottotitolo": "Gli strumenti di volo, gli allarmi e gli interventi delle squadre degli agenti, gli stessi del Backstage.",
+      "apri": "Apri il cockpit",
+      "chiudi": "Chiudi il cockpit"
+    },
+    "qualita": {
+      "titolo": "Salute dei dati",
+      "sottotitolo": "Quattro assi misurati dal vivo sui dati del tenant: quanto sono completi, coerenti, aggiornati e quanto lavoro degli agenti è ancora aperto. Ogni numero si apre sulle righe che lo compongono.",
+      "caricamento": "Misura della salute dei dati in corso…",
+      "errore": "Impossibile misurare la salute dei dati.",
+      "indice": "Indice di salute",
+      "indiceSu100": "su 100",
+      "indiceAria": "Indice di salute dei dati: {{v}} su 100",
+      "tenant": "Cliente: {{nome}}",
+      "misurato": "misurato il {{quando}}",
+      "aggiorna": "Rimisura",
+      "aggiornando": "Misura in corso…",
+      "nonMisurato": "Non misurato",
+      "toni": {
+        "BUONO": "Buono",
+        "ATTENZIONE": "Da guardare",
+        "CRITICO": "Critico",
+        "NON_MISURATO": "Non misurato"
+      },
+      "base": {
+        "persone": "Persone in forza",
+        "posizioni": "Posizioni attive",
+        "unita": "Unità attive"
+      },
+      "assi": {
+        "COMPLETEZZA": {
+          "nome": "Completezza",
+          "spiega": "Quante righe hanno ciò che serve. Le barre più corte stanno in alto; un clic apre le righe da completare."
+        },
+        "COERENZA": {
+          "nome": "Coerenza",
+          "spiega": "{{puliti}} controlli puliti su {{n}}: ogni spia è un controllo che il database fa sui propri dati."
+        },
+        "FRESCHEZZA": {
+          "nome": "Freschezza",
+          "spiega": "Da quanto non si aggiorna ciascun dominio. L'area è il peso del dominio; un clic porta alla sua pagina."
+        },
+        "AGENTI": {
+          "nome": "Lavoro degli agenti",
+          "spiega": "Le segnalazioni dei segnalatori, per tipo e stato. Ultimo giro {{quando}}.",
+          "maiGirati": "Gli agenti non hanno ancora guardato questo tenant."
+        }
+      },
+      "misure": {
+        "persone-con-posizione": "Persone con una posizione",
+        "posizioni-con-titolare": "Posizioni con un titolare",
+        "unita-con-responsabile": "Unità con un responsabile",
+        "posizioni-con-requisiti": "Posizioni con requisiti di competenza",
+        "posizioni-con-criticita": "Posizioni con criticità",
+        "posizioni-con-professione": "Posizioni con professione di riferimento",
+        "posizioni-con-ruolo": "Posizioni con un ruolo del catalogo",
+        "unita-con-organico-pianificato": "Unità con organico pianificato",
+        "titolari-valutabili": "Titolari valutabili sulle competenze critiche",
+        "domini-aggiornati": "Domini aggiornati",
+        "segnalazioni-chiuse": "Segnalazioni chiuse"
+      },
+      "controlli": {
+        "v_tenant_industry_incoerente": "Settore del cliente coerente con il profilo",
+        "v_contenuto_fuori_settore": "Contenuti dentro il settore del cliente",
+        "v_valutazione_completata_non_condivisa": "Valutazioni completate e condivise",
+        "v_agent_signals_fuori_perimetro": "Segnalazioni degli agenti nel perimetro giusto",
+        "v_contratto_a_termine_durata_incoerente": "Contratti a termine con durata coerente",
+        "v_contratto_a_termine_fuori_ammissibilita": "Contratti a termine ammissibili",
+        "v_concessioni_fuori_cliente_senza_motivo": "Concessioni di ruolo motivate",
+        "v_revoche_fuori_cliente_senza_traccia": "Revoche di ruolo tracciate",
+        "v_ruoli_fuori_modello": "Ruoli dentro il modello",
+        "v_esenzione_mfa_scaduta_o_senza_autore": "Esenzioni dal secondo fattore valide",
+        "v_mandato_revisione_scaduta": "Mandati con revisione in corso di validità",
+        "v_pavimento_area_personale_mancante": "Area personale completa per tutti",
+        "v_decisioni_consolidamento_fuori_cliente_senza_motivo": "Decisioni di consolidamento motivate",
+        "v_tenant_boundary_violations": "Assegnazioni dentro il proprio cliente",
+        "v_tenant_processes_parent_defects": "Processi con il padre giusto",
+        "v_tenant_process_facets_defects": "Processi con le sfaccettature complete",
+        "v_tenant_process_step_mappings_defects": "Passi dei processi collegati",
+        "v_titoli_responsabili_fuori_forma": "Titoli dei responsabili nella forma giusta",
+        "v_user_census_deviation": "Censimento delle persone allineato",
+        "v_reward_gate_completeness": "Soglie di premio complete",
+        "v_registro_provenienza_orfano": "Registro di provenienza senza righe orfane"
+      },
+      "domini": {
+        "persone": "Persone",
+        "organizzazione": "Organizzazione",
+        "presenze": "Presenze e assenze",
+        "retribuzione": "Retribuzione",
+        "obiettivi": "Obiettivi",
+        "valutazioni": "Valutazioni",
+        "formazione": "Formazione",
+        "competenze": "Competenze",
+        "processi": "Processi",
+        "welfare": "Welfare",
+        "approvazioni": "Approvazioni"
+      },
+      "segnalatori": {
+        "POSIZIONE_CRITICA_SENZA_SUCCESSORE": "Posizioni critiche senza successore",
+        "AMPIEZZA_DI_CONTROLLO": "Ampiezza di controllo",
+        "POSIZIONE_SCOPERTA": "Posizioni scoperte"
+      },
+      "stati": {
+        "APERTA": "Aperte",
+        "RISOLTA": "Risolte",
+        "RITIRATA": "Ritirate",
+        "SCADUTA": "Scadute"
+      },
+      "valori": {
+        "POSIZIONE_CRITICA_SENZA_SUCCESSORE": "Posizione critica senza successore",
+        "AMPIEZZA_DI_CONTROLLO": "Ampiezza di controllo",
+        "POSIZIONE_SCOPERTA": "Posizione scoperta",
+        "CRITICAL": "Critica",
+        "HIGH": "Alta",
+        "MEDIUM": "Media",
+        "LOW": "Bassa",
+        "INFO": "Informativa",
+        "ACTIVE": "Attiva",
+        "DEACTIVATED": "Disattivata"
+      },
+      "colonne": {
+        "persona": "Persona",
+        "stato": "Stato",
+        "posizione": "Posizione",
+        "unita": "Unità",
+        "criticita": "Criticità",
+        "tipo": "Tipo",
+        "titolare": "Titolare",
+        "segnalatore": "Segnalazione",
+        "gravita": "Gravità",
+        "soggetto": "Soggetto",
+        "dal": "Dal",
+        "perche": "Perché",
+        "motivo": "Motivo",
+        "tabella": "Tabella",
+        "nel_registro": "Nel registro",
+        "righe_reali": "Righe reali",
+        "orfani_totale": "Orfani",
+        "orfani_per_riga": "Orfani per riga",
+        "missing_gates": "Soglie mancanti",
+        "tenant_code": "Cliente",
+        "rifiuto": "Rifiuto"
+      },
+      "suggerimentoBarra": "{{nome}}: {{buone}} su {{totale}}",
+      "suggerimentoDominio": "{{dominio}}: {{righe}} righe, aggiornato {{quando}}",
+      "giorniFa_one": "{{count}} giorno fa",
+      "giorniFa_other": "{{count}} giorni fa",
+      "giorniFa_zero": "oggi",
+      "mai": "mai",
+      "daSistemare": "{{nome}}: {{n}} da sistemare",
+      "pulito": "Pulito",
+      "tuttaLaPiattaforma": "Controllo su tutta la piattaforma",
+      "legendaFreschezza": {
+        "BUONO": "Aggiornato negli ultimi 7 giorni",
+        "ATTENZIONE": "Fra 8 e 30 giorni",
+        "CRITICO": "Fermo da oltre 30 giorni"
+      },
+      "nessunaSegnalazione": "Nessuna segnalazione degli agenti per questo tenant.",
+      "aperte": "Aperte",
+      "chiuse": "Chiuse",
+      "vediAperte": "Segnalazioni aperte",
+      "righeDettaglio_one": "{{count}} riga",
+      "righeDettaglio_other": "{{count}} righe",
+      "si": "Sì",
+      "no": "No"
     }
   },
   "visualizations": {

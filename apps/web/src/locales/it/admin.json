@@ -3024,5 +3024,56 @@
       },
       "unitaChiusa": "unità non più aperta"
     }
+  },
+  "cruscottoUnita": {
+    "cliente": "Cliente",
+    "aggiorna": "Aggiorna",
+    "organigramma": "Apri l'organigramma",
+    "senzaResponsabile": "Senza responsabile",
+    "vuotoPerche": "L'organigramma vivo del cliente non ha unità di questo tipo nel tuo perimetro.",
+    "col": {
+      "unita": "Unità",
+      "responsabile": "Responsabile",
+      "dipende": "Dipende da",
+      "persone": "Persone",
+      "posizioni": "Posizioni",
+      "scoperte": "Scoperte",
+      "sotto": "Unità sotto",
+      "stato": "Stato"
+    },
+    "stato": {
+      "senzaGuida": "Senza responsabile",
+      "scoperte": "Con posizioni scoperte",
+      "coperta": "Coperta"
+    },
+    "kpi": {
+      "persone": "Persone",
+      "posizioni": "Posizioni",
+      "scoperte": "Posizioni scoperte",
+      "senzaGuida": "Senza responsabile"
+    },
+    "divisioni": {
+      "titolo": "Divisioni",
+      "descrizione": "Le divisioni del cliente con chi le guida, le persone (comprese quelle delle unità sotto), le posizioni e le scoperte, dall'organigramma vivo.",
+      "quante": "Divisioni",
+      "vuoto": "Nessuna divisione"
+    },
+    "direzioni": {
+      "titolo": "Direzioni",
+      "descrizione": "Le direzioni del cliente con chi le guida, le persone, le posizioni e le scoperte, dall'organigramma vivo.",
+      "quante": "Direzioni",
+      "vuoto": "Nessuna direzione"
+    },
+    "staff": {
+      "titolo": "Staff del vertice",
+      "descrizione": "Le unità a staff del vertice (funzioni di controllo e direzioni a staff) con chi le guida, le persone, le posizioni e le scoperte, dall'organigramma vivo.",
+      "quante": "Unità a staff",
+      "vuoto": "Nessuna unità a staff"
+    }
+  },
+  "cockpitPagina": {
+    "titolo": "Cockpit",
+    "descrizione": "Il cockpit dell'organizzazione ghost a tutta pagina: spie, organico, parametri, allarmi e interventi di oggi, e i modelli di cockpit dei ruoli con il loro stato. Dati vivi del cliente scelto.",
+    "backstage": "Torna al Backstage"
   }
 }

@@ -3024,5 +3024,56 @@
       },
       "unitaChiusa": "unit no longer open"
     }
+  },
+  "cruscottoUnita": {
+    "cliente": "Client",
+    "aggiorna": "Refresh",
+    "organigramma": "Open the org chart",
+    "senzaResponsabile": "No head",
+    "vuotoPerche": "The client's live org chart has no units of this type in your scope.",
+    "col": {
+      "unita": "Unit",
+      "responsabile": "Head",
+      "dipende": "Reports to",
+      "persone": "People",
+      "posizioni": "Positions",
+      "scoperte": "Vacant",
+      "sotto": "Units below",
+      "stato": "Status"
+    },
+    "stato": {
+      "senzaGuida": "No head",
+      "scoperte": "With vacant positions",
+      "coperta": "Covered"
+    },
+    "kpi": {
+      "persone": "People",
+      "posizioni": "Positions",
+      "scoperte": "Vacant positions",
+      "senzaGuida": "No head"
+    },
+    "divisioni": {
+      "titolo": "Divisions",
+      "descrizione": "The client's divisions with their heads, people (including the units below), positions and vacancies, from the live org chart.",
+      "quante": "Divisions",
+      "vuoto": "No divisions"
+    },
+    "direzioni": {
+      "titolo": "Directions",
+      "descrizione": "The client's directions with their heads, people, positions and vacancies, from the live org chart.",
+      "quante": "Directions",
+      "vuoto": "No directions"
+    },
+    "staff": {
+      "titolo": "CEO staff",
+      "descrizione": "The staff units of the top management (control functions and staff directions) with their heads, people, positions and vacancies, from the live org chart.",
+      "quante": "Staff units",
+      "vuoto": "No staff units"
+    }
+  },
+  "cockpitPagina": {
+    "titolo": "Cockpit",
+    "descrizione": "The ghost organisation's cockpit full page: today's indicators, headcount, parameters, alarms and interventions, and the role cockpit models with their status. Live data of the selected client.",
+    "backstage": "Back to Backstage"
   }
 }

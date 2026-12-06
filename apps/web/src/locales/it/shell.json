@@ -141,7 +141,14 @@
       "recruiting_internal-mobility": "Mobilità interna",
       "analytics_workforce-planning": "Pianificazione dell'organico",
       "agents_tokens": "Accessi degli agenti",
-      "dashboard_staff": "CEO Staff"
+      "dashboard_staff": "CEO Staff",
+      "dashboard_divisions": "Divisioni",
+      "dashboard_directions": "Direzioni",
+      "agents_cockpit": "Cockpit",
+      "assessments": "Valutazioni delle persone",
+      "mentorship": "Mentoring",
+      "tenant-processes_ispeziona": "Ispeziona i processi",
+      "projects_ispeziona": "Ispeziona i progetti"
     },
     "rami": {
       "dash_aree": "Contesti",
@@ -214,7 +221,16 @@
       "salva": "Salva",
       "scegli": "Scegli…",
       "errore": "Non è stato possibile salvare la bozza",
-      "copiaSuffisso": "copia"
+      "copiaSuffisso": "copia",
+      "icona": "Icona (nome, es. Boxes)",
+      "esporta": "Esporta",
+      "importa": "Importa",
+      "importato": "Struttura importata nella bozza: {{nodi}} nodi, {{fuori}} voci senza pagina lasciate fuori, {{nascoste}} pagine non citate aggiunte nascoste.",
+      "importatoFuori": "Fuori",
+      "importErrore": "File non importato",
+      "nuovoGruppo": "Nuovo gruppo",
+      "nuovoGruppoIt": "Nome del gruppo in italiano",
+      "nuovoGruppoEn": "Nome del gruppo in inglese"
     }
   },
   "tabs": {

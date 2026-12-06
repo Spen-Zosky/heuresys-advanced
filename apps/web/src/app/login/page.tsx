@@ -107,7 +107,7 @@ export default function LoginPage() {
 
   // V-4 (D-23): chi ha gia' una sessione non resta sul modulo di accesso, va avanti alla sua
   // pagina iniziale. Una sessione di sola iscrizione all'MFA non ha permessi, quindi resta qui.
-  const sessione = useCurrentUserPermissions();
+  const sessione = useCurrentUserPermissions({ soloConSessione: true });
   useEffect(() => {
     const p = sessione.data?.permissions;
     if (p && p.length > 0) router.replace(readNextParam() ?? landingForPermissions(p));

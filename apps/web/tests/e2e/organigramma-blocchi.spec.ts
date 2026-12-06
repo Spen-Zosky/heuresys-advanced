@@ -42,7 +42,7 @@ test.describe("organigramma a blocchi — dati vivi", () => {
     const scala = vista.locator("span.tabular-nums").first();
     const b = (await area.boundingBox())!;
     // La scala iniziale si assesta dopo il caricamento; la base è la vista adattata, ottenuta con il pulsante «Adatta».
-    const adatta = vista.locator('[data-testid$="-adatta"]').first();
+    const adatta = vista.getByRole("button", { name: "Adatta" }).first();
     await expect(adatta).toBeVisible();
     await adatta.click();
     await page.waitForTimeout(500);

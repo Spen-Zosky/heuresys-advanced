@@ -80,7 +80,9 @@ test.describe("organigramma a blocchi — dati vivi", () => {
     const radici = dati.unita.filter((u) => !u.padreId);
     const societaEtichetta = radici.length === 1 && dati.unita.filter((u) => u.padreId === radici[0]!.id && u.tipo === "GENERAL_MANAGEMENT").length === 1;
     await expect(nodi.locator("g[data-livello='0']")).toHaveCount(radici.length);
-    expect(Number(await nodi.getAttribute("data-nodi"))).toBe(dati.unita.length - (societaEtichetta ? 1 : 0));
+    // Lo staff della DG è raccolto sotto un nodo di gruppo sintetico, che si aggiunge alle unità.
+    const nodoStaff = await nodi.locator('g[data-nodo="__staff"]').count();
+    expect(Number(await nodi.getAttribute("data-nodi"))).toBe(dati.unita.length - (societaEtichetta ? 1 : 0) + nodoStaff);
     if (societaEtichetta) await expect(nodi.locator(`g[data-nodo="${radici[0]!.id}"]`)).toHaveCount(0);
 
     // Aggiorna: la richiesta parte di nuovo e la pagina resta coerente.

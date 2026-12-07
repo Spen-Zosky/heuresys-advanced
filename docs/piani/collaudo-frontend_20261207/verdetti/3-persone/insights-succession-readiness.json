@@ -1,0 +1,1200 @@
+{
+ "rotta": "/insights/succession-readiness",
+ "gruppo": "GESTIONE DELLE PERSONE",
+ "sottogruppo": "Prestazioni e talento › Sviluppo",
+ "voce": "Prontezza alla successione",
+ "file": "apps/web/src/app/(authenticated)/insights/succession-readiness/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:113 prontezza calcolata per persona e posizione"
+  },
+  {
+   "criteri": [
+    "PC-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:118 il perimetro è «Ambito {kind}» con il codice grezzo (locales/it/admin.json insightsReadiness.descriptionScoped)",
+   "gravita": "lieve",
+   "classe": "codice-tecnico-a-video",
+   "proposta": "Perimetro in parole"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "sorelle di Sviluppo con ossature diverse: tabelle a pannello, elenchi a mano, carte, riquadri e griglie (tavola delle sorelle nella scheda)",
+   "gravita": "media",
+   "classe": "sottogruppo-sviluppo-disomogeneo",
+   "proposta": "Ossatura comune per Sviluppo: riga di perimetro, sintesi con eccezioni, andamento, dettaglio"
+  },
+  {
+   "criteri": [
+    "PC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:113-140 un elenco ordinato: nessuna sintesi per posizione né eccezione",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Sintesi: posizioni con almeno un pronto, posizioni senza, persone pronte non in bacino"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "conteggio delle valutazioni persona-posizione (locales/it/admin.json insightsReadiness.count)",
+   "misura": "su RTL: righe uguali al total di GET /v1/insights/succession-readiness"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/insights/routes.ts:57-64 `insights:view`; modules/insights/service.ts:520-532 perimetro di catena; modules/insights/service.ts:66 maschera valore, orizzonte e voci"
+  },
+  {
+   "criteri": [
+    "PC-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:118 «Ambito TEAM»",
+   "gravita": "lieve",
+   "classe": "codice-tecnico-a-video",
+   "proposta": "Vedi PC-02"
+  },
+  {
+   "criteri": [
+    "PC-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "la pagina ha un solo contesto"
+  },
+  {
+   "criteri": [
+    "PC-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non è un catalogo di riferimento"
+  },
+  {
+   "criteri": [
+    "VD-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la parola «prontezza» copre tre misure: il livello indicato a mano per i candidati dei bacini (career-succession/_vista.tsx:58-65, locales/it/common.json enums.readinessLevel), il punteggio 0-100 del modello (insights/succession-readiness/page.tsx:79-109, modules/insights/service.ts:301-317) e i valori importati della revisione dei talenti (locales/it/admin.json talentReview.description «I punteggi di prontezza qui sono quelli importati»)",
+   "gravita": "grave",
+   "classe": "stesso-nome-per-concetti-diversi",
+   "proposta": "Tre nomi per tre misure: «livello indicato» (bacini), «prontezza calcolata» (modello), «prontezza importata» (revisione), con un rimando fra loro"
+  },
+  {
+   "criteri": [
+    "VD-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "computedAt delle righe e generatedAt della risposta non si mostrano: non si sa a quando risale il calcolo",
+   "gravita": "media",
+   "classe": "dato-disponibile-non-usato",
+   "proposta": "«Calcolato il …» sotto il titolo"
+  },
+  {
+   "criteri": [
+    "VD-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:98-105 MaskedCell sul valore mascherato"
+  },
+  {
+   "criteri": [
+    "VD-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "modules/insights/service.ts:301-317 pesi 0,5/0,3/0,2 e soglie delle fasce",
+   "misura": "su RTL: distribuzione dei punteggi credibile (non tutti nella stessa fascia)"
+  },
+  {
+   "criteri": [
+    "VD-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:96-105 «Prontezza» con un decimale senza scala",
+   "gravita": "lieve",
+   "classe": "indicatore-senza-glossario",
+   "proposta": "«Prontezza (0–100)»"
+  },
+  {
+   "criteri": [
+    "VD-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "fotografia del calcolo"
+  },
+  {
+   "criteri": [
+    "VD-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "nomi e titoli dal dato",
+   "misura": "su RTL: nomi coerenti con una banca"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:79-109 unità e posizione",
+   "misura": "su RTL: righe senza unità"
+  },
+  {
+   "criteri": [
+    "VD-09"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "righe dal dato",
+   "misura": "su RTL: nessuna riga di prova o di collaudo"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:113 tutte le righe dall'API, pagine nel browser",
+   "misura": "su RTL: numero di righe e tempo della risposta"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna data a video"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "una persona compare una volta per posizione, e la descrizione lo dice (locales/it/admin.json insightsReadiness.description)"
+  },
+  {
+   "criteri": [
+    "VA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/admin.json insightsReadiness.description: quanto ogni persona è pronta per le posizioni più adatte"
+  },
+  {
+   "criteri": [
+    "VA-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "serve a scegliere i successori"
+  },
+  {
+   "criteri": [
+    "VA-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun confronto con i candidati indicati a mano nei bacini",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Accanto al punteggio: «già nel bacino» o no"
+  },
+  {
+   "criteri": [
+    "VA-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun andamento della prontezza",
+   "gravita": "lieve",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Andamento per persona"
+  },
+  {
+   "criteri": [
+    "VA-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le posizioni senza nessuno pronto non emergono",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Eccezioni per posizione"
+  },
+  {
+   "criteri": [
+    "VA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:160-192 la scomposizione porta in superficie le voci del punteggio"
+  },
+  {
+   "criteri": [
+    "VA-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:160-192 scomposizione voce per voce"
+  },
+  {
+   "criteri": [
+    "VA-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/admin.json insightsReadiness.caption: più pronti in cima"
+  },
+  {
+   "criteri": [
+    "VA-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuno scenario «se esce il titolare»",
+   "gravita": "lieve",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Scenario per posizione"
+  },
+  {
+   "criteri": [
+    "VA-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun riquadro"
+  },
+  {
+   "criteri": [
+    "VA-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "colonne usate"
+  },
+  {
+   "criteri": [
+    "VA-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "dal punteggio non si arriva all'azione (aggiungere al bacino)",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Comando «Aggiungi al bacino» con conferma"
+  },
+  {
+   "criteri": [
+    "VA-13"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "vedi VD-02: data del calcolo scartata",
+   "gravita": "lieve",
+   "classe": "dato-disponibile-non-usato",
+   "proposta": "Vedi VD-02"
+  },
+  {
+   "criteri": [
+    "VA-14"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non è un piano con fasi e scadenze"
+  },
+  {
+   "criteri": [
+    "VA-15"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non è una coda di decisioni"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tabella ordinata"
+  },
+  {
+   "criteri": [
+    "RA-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:79-109 persona, posizione «n. X di Y», unità e orizzonte in parole"
+  },
+  {
+   "criteri": [
+    "RA-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "punteggio con un decimale",
+   "misura": "processo A: virgola decimale italiana"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "orizzonte con badge",
+   "misura": "processo A: colori dell'orizzonte costanti"
+  },
+  {
+   "criteri": [
+    "RA-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "un decimale"
+  },
+  {
+   "criteri": [
+    "RA-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun organigramma o grafo"
+  },
+  {
+   "criteri": [
+    "RA-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun legame disegnato"
+  },
+  {
+   "criteri": [
+    "ET-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "locales/it/admin.json insightsReadiness.description rimanda a «Carriere e successione», ma la voce si chiama «Carriera e successione»",
+   "gravita": "lieve",
+   "classe": "etichetta-che-inganna",
+   "proposta": "Nome esatto della voce"
+  },
+  {
+   "criteri": [
+    "ET-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:160-192 la scomposizione dice peso, valore e contributo di ogni voce"
+  },
+  {
+   "criteri": [
+    "ET-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:175 «modello {model}» mostra la versione del modello come codice (locales/it/admin.json insightsReadiness.explainDesc), e «Ambito TEAM» (insights/succession-readiness/page.tsx:118)",
+   "gravita": "lieve",
+   "classe": "codice-tecnico-a-video",
+   "proposta": "«Regola di calcolo del …» con la data"
+  },
+  {
+   "criteri": [
+    "ET-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«TEAM», «TENANT» a video",
+   "gravita": "lieve",
+   "classe": "termine-inglese-a-video",
+   "proposta": "Vedi PC-02"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le fasce si chiamano in tre modi diversi fra le pagine (locales/it/common.json enums.readinessLevel ed enums.horizon, locales/it/admin.json insightsReadiness.horizon)",
+   "gravita": "media",
+   "classe": "un-concetto-molti-nomi",
+   "proposta": "Un insieme di etichette"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:79-87 nome della persona",
+   "misura": "processo A: forma «Cognome, Nome»"
+  },
+  {
+   "criteri": [
+    "ET-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "conteggi con le forme singolare e plurale di i18next"
+  },
+  {
+   "criteri": [
+    "ET-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "titolo «Prontezza alla successione (calcolo del modello)»: la parentesi tecnica",
+   "gravita": "lieve",
+   "classe": "titolo-diverso-dalla-voce",
+   "proposta": "Vedi NV-03"
+  },
+  {
+   "criteri": [
+    "ET-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/admin.json insightsReadiness.emptyDescription dice il passo dopo («Esegui un ricalcolo»)"
+  },
+  {
+   "criteri": [
+    "ET-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "«Prontezza» con la scomposizione del modello"
+  },
+  {
+   "criteri": [
+    "ET-11"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "lib/glossario.ts:45-56 `spiegazioneDi` lega l'aiuto all'intestazione per parola (components/spiegazione.tsx:58-69), components/data-table-panel.tsx:251: «Prontezza» riceve «Fra quanto tempo… ora, entro un anno, entro tre» (locales/it/common.json glossario.concetti.prontezza), ma la colonna è un punteggio 0-100 e le fasce sono ora, 6 mesi, 1 anno, 2 anni (enums.horizon)",
+   "gravita": "media",
+   "classe": "spiegazione-per-omonimia",
+   "proposta": "Aiuto del punteggio di questa pagina; voce del glossario con le fasce vere"
+  },
+  {
+   "criteri": [
+    "ET-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la parola «prontezza» copre tre misure: il livello indicato a mano per i candidati dei bacini (career-succession/_vista.tsx:58-65, locales/it/common.json enums.readinessLevel), il punteggio 0-100 del modello (insights/succession-readiness/page.tsx:79-109, modules/insights/service.ts:301-317) e i valori importati della revisione dei talenti (locales/it/admin.json talentReview.description «I punteggi di prontezza qui sono quelli importati»)",
+   "gravita": "grave",
+   "classe": "stesso-nome-per-concetti-diversi",
+   "proposta": "Tre nomi per tre misure: «livello indicato» (bacini), «prontezza calcolata» (modello), «prontezza importata» (revisione), con un rimando fra loro"
+  },
+  {
+   "criteri": [
+    "TB-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:79-109 persona, posizione, unità, prontezza, orizzonte"
+  },
+  {
+   "criteri": [
+    "TB-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "intestazioni brevi"
+  },
+  {
+   "criteri": [
+    "TB-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+   "misura": "processo A: schermata a 1440 px delle tabelle"
+  },
+  {
+   "criteri": [
+    "TB-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:205-216 sotto md le righe si ripiegano; nessuna tabella più larga della pagina nel codice"
+  },
+  {
+   "criteri": [
+    "TB-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:320 pagine da 25 nel browser"
+  },
+  {
+   "criteri": [
+    "TB-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "ordine dal più pronto"
+  },
+  {
+   "criteri": [
+    "TB-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun filtro per posizione, unità o orizzonte",
+   "gravita": "media",
+   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+   "proposta": "Filtri per posizione, unità, orizzonte"
+  },
+  {
+   "criteri": [
+    "TB-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:106-109 l'orizzonte chiude la riga"
+  },
+  {
+   "criteri": [
+    "TB-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:200-201 una colonna vuota in tutte le righe esce dalla tabella"
+  },
+  {
+   "criteri": [
+    "TB-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:266-271 senza `onRowClick` il clic sulla riga apre la «scheda della riga» e components/data-table-panel.tsx:296-311 la riempie con le stesse colonne già visibili (MODALE.media, lib/modale.ts:25): niente in più",
+   "gravita": "media",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "La riga apre la sua catena (persona, ciclo, posizione) o la scheda ampia con ciò che la riga non mostra"
+  },
+  {
+   "criteri": [
+    "TB-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
+   "misura": "processo A: schermata a 390 px"
+  },
+  {
+   "criteri": [
+    "TB-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna colonna da sommare"
+  },
+  {
+   "criteri": [
+    "SP-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "una tabella"
+  },
+  {
+   "criteri": [
+    "SP-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il primo schermo mostra i più pronti"
+  },
+  {
+   "criteri": [
+    "SP-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:160-192 la scomposizione si apre in fondo alla pagina, sotto la tabella",
+   "gravita": "lieve",
+   "classe": "scheda-che-rimanda-altrove",
+   "proposta": "Scomposizione in una finestra accanto alla riga"
+  },
+  {
+   "criteri": [
+    "SP-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:381-382 PageHeader comune"
+  },
+  {
+   "criteri": [
+    "SP-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:143 e 161 `max-w-7xl`"
+  },
+  {
+   "criteri": [
+    "SP-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "ordine e orizzonte guidano l'occhio"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "SP-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:113-126 il titolo viene prima del comando di ricalcolo"
+  },
+  {
+   "criteri": [
+    "IN-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:266-271 senza `onRowClick` il clic sulla riga apre la «scheda della riga» e components/data-table-panel.tsx:296-311 la riempie con le stesse colonne già visibili (MODALE.media, lib/modale.ts:25): niente in più",
+   "gravita": "media",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "Clic sulla riga verso la catena della riga"
+  },
+  {
+   "criteri": [
+    "IN-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:120-126 Ricalcola agisce"
+  },
+  {
+   "criteri": [
+    "IN-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/insights/routes.ts:57-64 il ricalcolo chiede insights:admin e il comando si mostra a chi lo ha"
+  },
+  {
+   "criteri": [
+    "IN-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:153 esito del ricalcolo a video"
+  },
+  {
+   "criteri": [
+    "IN-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:148 LavoroInCorso durante il ricalcolo"
+  },
+  {
+   "criteri": [
+    "IN-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:160-192 la spiegazione è una carta in fondo alla pagina, non una finestra accanto alla riga",
+   "gravita": "lieve",
+   "classe": "scheda-che-rimanda-altrove",
+   "proposta": "Finestra ampia con la scomposizione"
+  },
+  {
+   "criteri": [
+    "IN-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:259 la riga è cliccabile e lo sembra"
+  },
+  {
+   "criteri": [
+    "IN-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:120-126 «Ricalcola» riscrive i punteggi di tutto il perimetro (modules/insights/service.ts:534-548) senza conferma",
+   "gravita": "media",
+   "classe": "scrittura-senza-conferma",
+   "proposta": "Conferma con il perimetro e il numero di righe"
+  },
+  {
+   "criteri": [
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "riga spiegata e pagina della tabella non sono nell'indirizzo",
+   "gravita": "lieve",
+   "classe": "stato-non-nell-indirizzo",
+   "proposta": "Riga scelta nell'indirizzo"
+  },
+  {
+   "criteri": [
+    "IN-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "dopo il ricalcolo la tabella si rilegge"
+  },
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` mette maiuscola la sola prima lettera: «Prontezza alla successione» ha più parole piene",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "Iniziale maiuscola per ogni parola piena della voce"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "voce «Prontezza alla successione», titolo «Prontezza alla successione (calcolo del modello)» (locales/it/admin.json insightsReadiness.title)",
+   "gravita": "lieve",
+   "classe": "titolo-diverso-dalla-voce",
+   "proposta": "Titolo uguale alla voce, la natura del calcolo nella descrizione"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "modules/insights/routes.ts:57-64 `insights:view`",
+   "misura": "voce visibile con insights:view (migrazione 000093)"
+  },
+  {
+   "criteri": [
+    "NV-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "NV-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "lib/menu-albero.ts:313 voce della barra nel ramo talento_sviluppo"
+  },
+  {
+   "criteri": [
+    "NV-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/section-tabs.tsx:81-87 la pagina è voce della barra laterale e scheda «Prontezza alla successione» del gruppo «career» (app/(authenticated)/layout.tsx:794): due comandi per la stessa cosa",
+   "gravita": "lieve",
+   "classe": "doppio-comando-per-la-stessa-cosa",
+   "proposta": "Una sola navigazione"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "successioni in Sviluppo"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:144-146 (insights/succession-readiness/page.tsx:127); components/stato-pagina.tsx:32-46 StatoCaricamento è una riga con la rotella, non lo scheletro della pagina",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro con la forma della pagina (Skeleton di @heuresys/ui)"
+  },
+  {
+   "criteri": [
+    "ST-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "vuoto con il passo dopo (insightsReadiness.emptyDescription)"
+  },
+  {
+   "criteri": [
+    "ST-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:67 l'errore del ricalcolo mostra `err.message` grezzo",
+   "gravita": "lieve",
+   "classe": "errore-dell-api-grezzo",
+   "proposta": "Messaggio in parole con «Riprova»"
+  },
+  {
+   "criteri": [
+    "ST-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "StatoErrore",
+   "misura": "processo A: ruolo senza insights:view"
+  },
+  {
+   "criteri": [
+    "ST-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "una lettura"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "errori di rete e console si vedono solo dal vivo",
+   "misura": "processo A: console e chiamate /v1/*"
+  },
+  {
+   "criteri": [
+    "AG-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il modello spiega il punteggio (insights/succession-readiness/page.tsx:160-192) e dichiara l'equità (insights/succession-readiness/page.tsx:142-146), ma nessun agente segnala le posizioni senza nessuno pronto né propone di aggiungere la persona al bacino",
+   "gravita": "media",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Dal punteggio alla proposta: «aggiungi <persona> al bacino di <posizione>», da confermare"
+  },
+  {
+   "criteri": [
+    "AG-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:160-192 il punteggio cita la regola (pesi e voci)"
+  },
+  {
+   "criteri": [
+    "AG-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna proposta d'agente a video"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "chi ha lanciato l'ultimo ricalcolo, e quando, non si vede",
+   "gravita": "lieve",
+   "classe": "nessun-registro-delle-modifiche",
+   "proposta": "«Ricalcolato da … il …»"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+  },
+  {
+   "criteri": [
+    "AG-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun testo d'agente a video"
+  },
+  {
+   "criteri": [
+    "AG-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la pagina non apre con una sintesi in frase",
+   "gravita": "media",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Una o due frasi generate sui dati del perimetro: che cosa non torna, dove, che cosa fare"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:121-123 la tabella si dichiara all'assistente (cerca, filtra, ordina) e i dati vengono da rotte /v1/*"
+  },
+  {
+   "criteri": [
+    "AG-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna approvazione di una proposta d'agente"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto e tastiera si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina"
+  },
+  {
+   "criteri": [
+    "AC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "orizzonte in parole"
+  },
+  {
+   "criteri": [
+    "AC-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "collegamenti, filtri e pulsanti con testo"
+  },
+  {
+   "criteri": [
+    "AC-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:247 intestazioni a 11 px in maiuscolo; corpo dei dati `text-sm`/`text-xs`"
+  },
+  {
+   "criteri": [
+    "AC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "PageHeader con il titolo h1 (components/intestazione-pagina)"
+  },
+  {
+   "criteri": [
+    "RS-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "insights/succession-readiness/page.tsx:98-105 MaskedCell; modules/insights/service.ts:66"
+  },
+  {
+   "criteri": [
+    "RS-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun aggregato"
+  },
+  {
+   "criteri": [
+    "RS-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "persone per catena (PC-06)"
+  },
+  {
+   "criteri": [
+    "RS-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "ricalcolo solo con insights:admin"
+  },
+  {
+   "criteri": [
+    "MK-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nel mercato la prontezza si legge dentro il piano della posizione: Workday: rapporti «Find Positions Without Succession Plan», «Succession Plans for Critical Positions», «View Succession Plan for Position» (candidati con la prontezza) e «Succession Pool Membership Tracking» (chi ha aggiunto o tolto, quando) (https://doc.workday.com/admin-guide/en-us/human-capital-management/talent/succession/tre1456350736583.html, letto il 2026-12-07); SAP SuccessFactors: Succession Org Chart e confronto dei successori affiancati (https://help.sap.com/docs/successfactors-succession-and-development/implementing-and-managing-succession/succession-planning-with-sap-successfactors-succession-planning, letto il 2026-12-07); qui il calcolo è trasparente ma staccato dai bacini",
+   "gravita": "lieve",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Vista per posizione: candidati del bacino e candidati calcolati affiancati"
+  },
+  {
+   "criteri": [
+    "MK-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la scomposizione del punteggio e la dichiarazione d'equità reggono il confronto"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "con RTL popolata le righe sono piene",
+   "misura": "su RTL: nessuna colonna vuota per costruzione né testo segnaposto"
+  },
+  {
+   "criteri": [
+    "MK-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna storia della prontezza",
+   "gravita": "lieve",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Andamento"
+  },
+  {
+   "criteri": [
+    "MK-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "DataTablePanel comune"
+  },
+  {
+   "criteri": [
+    "MK-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "ricalcolo a comando",
+   "misura": "su RTL: data dell'ultimo calcolo negli ultimi 30 giorni"
+  },
+  {
+   "criteri": [
+    "MK-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuno strumento di lavorazione interna a video"
+  },
+  {
+   "criteri": [
+    "VD-13",
+    "VD-14",
+    "VA-16",
+    "VA-17",
+    "SP-09",
+    "IN-12",
+    "AG-10",
+    "RS-05",
+    "RS-06",
+    "RS-07"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

@@ -1,0 +1,849 @@
+{
+ "rotta": "/lifecycle/onboarding",
+ "gruppo": "GESTIONE DELLE PERSONE",
+ "sottogruppo": "Ciclo di vita",
+ "voce": "Inserimento",
+ "file": "apps/web/src/app/(authenticated)/lifecycle/onboarding/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «Gestione delle persone» (locales/it/shell.json:7) si legge in maiuscolo"
+  },
+  {
+   "criteri": [
+    "NV-05",
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «Inserimento» (locales/it/shell.json:137) e sottogruppo «Ciclo di vita» (locales/it/shell.json:197) restano con le parole piene in minuscolo",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "Iniziale maiuscola per ogni parola piena della voce e del sottogruppo («Tempo di Lavoro», «Ferie e Permessi»)"
+  },
+  {
+   "criteri": [
+    "NV-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "lib/menu-albero.ts:291 la rotta è una voce della barra nel suo ramo"
+  },
+  {
+   "criteri": [
+    "NV-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina di primo livello della voce: nessun dettaglio da cui tornare"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "lib/agente/pagine-idonee.generated.ts:59 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
+   "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo di filiale)"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina a 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "chiamate e console si leggono solo a pagina aperta",
+   "misura": "processo A: rete e console all'apertura e a ogni comando della pagina"
+  },
+  {
+   "criteri": [
+    "PC-01",
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/lifecycle/repository.ts:22-23 movimenti delle persone del tenant: stanno nel gruppo GESTIONE DELLE PERSONE"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "le tre sorelle del Ciclo di vita condividono finestra, intestazione e tabella (lifecycle/_comune.tsx:25-50)"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/lifecycle/service.ts:20-21 il mandato di piattaforma senza tenant di riferimento riceve TENANT_ID_REQUIRED, che components/stato-pagina.tsx:130 mostra come accesso negato: non può scegliere il tenant né sa perché non vede",
+   "gravita": "media",
+   "classe": "mandato-piattaforma-senza-tenant",
+   "proposta": "Per il mandato di piattaforma: scelta del tenant in testa, oppure voce nascosta"
+  },
+  {
+   "criteri": [
+    "PC-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non è un catalogo"
+  },
+  {
+   "criteri": [
+    "VD-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "lifecycle/_comune.tsx:42-47 una finestra sola, dichiarata in date dall'API (modules/lifecycle/repository.ts:180-187)"
+  },
+  {
+   "criteri": [
+    "VD-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "lifecycle/_comune.tsx:47 periodo «dal … al …» con le date calcolate dal database (modules/lifecycle/repository.ts:180-187)"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/lifecycle/service.ts:31-41 il totale è contato dal server su tutta la finestra"
+  },
+  {
+   "criteri": [
+    "VD-09"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "righe dal dato",
+   "misura": "su RTL: nessuna persona di prova o di collaudo fra le righe della finestra di 36 mesi"
+  },
+  {
+   "criteri": [
+    "VD-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "posizioni e unità dal dato",
+   "misura": "su RTL: posizioni e unità coerenti con una banca (filiali, crediti, operations)"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:69-70 posizione e unità possono mancare e scrivono «—»",
+   "misura": "su RTL: quante righe hanno posizione o unità «—»"
+  },
+  {
+   "criteri": [
+    "VA-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuna sezione superflua"
+  },
+  {
+   "criteri": [
+    "VA-14"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun piano a video"
+  },
+  {
+   "criteri": [
+    "VA-15"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non è una coda di decisioni"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tabella per un elenco di persone"
+  },
+  {
+   "criteri": [
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-09",
+    "RA-10",
+    "RA-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "date con useFormat (fmt.data)"
+  },
+  {
+   "criteri": [
+    "ET-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun codice a video: stati e tipi in parole"
+  },
+  {
+   "criteri": [
+    "ET-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "testi in locales/it e locales/en",
+   "misura": "processo A: pagina in inglese"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/lifecycle/repository.ts:40 il nome è `cognomeNomeSql`, «Cognome, Nome»"
+  },
+  {
+   "criteri": [
+    "ET-02",
+    "ET-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun indicatore da spiegare oltre al conteggio, che la descrizione definisce"
+  },
+  {
+   "criteri": [
+    "ET-09",
+    "ST-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/hr.json:2090 il vuoto dice il motivo e il passo dopo («prova un periodo più lungo»)"
+  },
+  {
+   "criteri": [
+    "TB-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "spazio fra le colonne",
+   "misura": "processo A: a 1280 px nessuna colonna schiacciata"
+  },
+  {
+   "criteri": [
+    "TB-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "stato nell'ultima colonna"
+  },
+  {
+   "criteri": [
+    "TB-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:69-70 «—» dove manca posizione o unità"
+  },
+  {
+   "criteri": [
+    "SP-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "una sola sezione"
+  },
+  {
+   "criteri": [
+    "SP-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "pagina corta"
+  },
+  {
+   "criteri": [
+    "SP-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:34 PageHeader comune (components/intestazione-pagina.tsx:33)"
+  },
+  {
+   "criteri": [
+    "SP-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:33 `max-w-7xl` come le sorelle"
+  },
+  {
+   "criteri": [
+    "SP-08",
+    "IN-04",
+    "IN-08",
+    "IN-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna scrittura nella pagina"
+  },
+  {
+   "criteri": [
+    "IN-02",
+    "IN-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun comando finto né di scrittura: finestra, filtro e riferimenti agiscono"
+  },
+  {
+   "criteri": [
+    "IN-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna attesa che blocca"
+  },
+  {
+   "criteri": [
+    "IN-01",
+    "IN-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/scheda-rapida.tsx:46 posizione e unità sono Riferimenti che aprono la scheda rapida e hanno l'aspetto di collegamenti"
+  },
+  {
+   "criteri": [
+    "IN-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "components/scheda-rapida.tsx:46 la scheda rapida della posizione e dell'unità",
+   "misura": "processo A: la finestra è ampia e spiega posizione e unità"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:28 finestra (e filtro) nello stato del componente: tornando indietro si perdono",
+   "gravita": "lieve",
+   "classe": "filtri-fuori-dall-indirizzo",
+   "proposta": "?mesi= (e ?tipo=) nell'indirizzo"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la pagina e la rotta chiedono `user:list` (modules/lifecycle/routes.ts:21), concesso anche a BLUEPRINT_MANAGER e PROCESS_OWNER (db/migrations/000005_auth_foundation.sql:452, :500); per chi non dirige unità il risolutore dà il perimetro «self» (modules/lifecycle/service.ts:22) e la voce mostra al più sé stesso",
+   "misura": "processo A: con un Responsabile del modello di RTL la voce compare? se sì, la pagina deve dirgli che vede solo sé stesso"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:48 StatoCaricamento è una rotella (components/stato-pagina.tsx:32-46), non la forma della tabella",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro delle righe della tabella"
+  },
+  {
+   "criteri": [
+    "ST-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:50 StatoErrore con il motivo e «Riprova»"
+  },
+  {
+   "criteri": [
+    "ST-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:35-36 StatoNegato con il testo generico (locales/it/common.json:1108-1109)",
+   "misura": "processo A: con un ruolo senza user:list la voce non compare e l'indirizzo diretto dice perché"
+  },
+  {
+   "criteri": [
+    "ST-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "una sola chiamata"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "una chiamata, righe di tutta la finestra senza pagine",
+   "misura": "processo A: tempo alla pagina utilizzabile con la finestra di 36 mesi"
+  },
+  {
+   "criteri": [
+    "AG-02",
+    "AG-03",
+    "AG-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale o proposta d'agente a video"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna scrittura né modifica a video"
+  },
+  {
+   "criteri": [
+    "AG-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun testo d'agente a video"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "rotta /v1/lifecycle/* in sola lettura",
+   "misura": "processo A: l'assistente elenca le righe della finestra con lo stesso perimetro della persona"
+  },
+  {
+   "criteri": [
+    "AC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "lo stato è scritto in parole oltre al colore della pastiglia"
+  },
+  {
+   "criteri": [
+    "AC-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "lifecycle/_comune.tsx:43-45 la scelta della finestra ha la sua etichetta"
+  },
+  {
+   "criteri": [
+    "AC-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "dati in `text-sm`, intestazioni in `text-xs`"
+  },
+  {
+   "criteri": [
+    "AC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/intestazione-pagina.tsx:33 titolo h1"
+  },
+  {
+   "criteri": [
+    "RS-01",
+    "RS-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun dato retributivo, valutativo o di salute: nome, posizione, unità, date"
+  },
+  {
+   "criteri": [
+    "RS-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/lifecycle/service.ts:19-22 persone nel perimetro del risolutore organizzativo"
+  },
+  {
+   "criteri": [
+    "RS-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuna azione"
+  },
+  {
+   "criteri": [
+    "MK-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuno strumento di lavorazione interna a video"
+  },
+  {
+   "criteri": [
+    "PC-02",
+    "PC-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:42-44 il conteggio non dice su quale perimetro è fatto: modules/lifecycle/service.ts:19-22 dà tutto il tenant al mandato HR, il sottoalbero a chi dirige, sé stesso agli altri",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Riga di perimetro accanto al conteggio («nel tuo sottoalbero: Direzione Crediti», «tutto il tenant»)"
+  },
+  {
+   "criteri": [
+    "PC-04",
+    "SP-02",
+    "SP-06",
+    "VA-01",
+    "VA-02",
+    "VA-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:39-86 un conteggio e un elenco: nessuna sintesi per mese o per unità, nessun avanzamento dell'inserimento (prova, piano dei primi giorni), nessuna eccezione; la domanda «i nuovi entrati stanno arrivando in fondo all'inserimento?» resta senza risposta",
+   "gravita": "grave",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Aprire con la sintesi (ingressi per mese a 36 mesi, per unità, quanti ancora in prova, quanti usciti entro l'anno) e solo dopo l'elenco"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:43 il conteggio è il total dell'API, il numero delle righe (modules/lifecycle/service.ts:31)"
+  },
+  {
+   "criteri": [
+    "PC-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "una pagina per gli ingressi; il piano della forza lavoro li conta per unità, che è un altro contesto"
+  },
+  {
+   "criteri": [
+    "VD-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:43 conteggio degli ingressi",
+   "misura": "su RTL: ingressi di 12 mesi uguali alla colonna degli ingressi del piano della forza lavoro (/analytics/workforce-planning) sullo stesso periodo"
+  },
+  {
+   "criteri": [
+    "VD-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:51-52 nessun ingresso dà lo stato vuoto, non uno zero"
+  },
+  {
+   "criteri": [
+    "VD-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "modules/lifecycle/repository.ts:31-38 l'ingresso è il primo incarico registrato, non la data d'assunzione (db/migrations/000164_user_anagraphic_satellites.sql:202)",
+   "misura": "su RTL: con la finestra di 36 mesi, le persone già in forza all'inizio della storia non devono comparire come ingressi (confronto con user_employment_hire_date)"
+  },
+  {
+   "criteri": [
+    "VD-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna misura con unità oltre al conteggio"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:71 data d'ingresso",
+   "misura": "su RTL: nessun ingresso con data futura o precedente alla data d'assunzione"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/lifecycle/repository.ts:32 DISTINCT ON per persona: una riga per persona"
+  },
+  {
+   "criteri": [
+    "VA-03",
+    "VA-04",
+    "VA-07",
+    "VA-09",
+    "MK-02",
+    "MK-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun confronto con il periodo prima, nessuna tendenza mensile anche con 36 mesi di storia, nessuna scomposizione per unità o famiglia di posizione, nessuna proiezione dalle offerte accettate",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Ingressi per mese a 36 mesi contro lo stesso mese dell'anno prima, per unità e famiglia, con gli ingressi attesi dalle offerte accettate"
+  },
+  {
+   "criteri": [
+    "VA-05",
+    "VA-08",
+    "AG-01",
+    "AG-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:15-23 il commento dice che è la lista che il Capo della Direzione Risorse Umane ghost scorre, ma la rotta non è in lib/quadro-aree.ts:21-40, quindi components/quadro-insight.tsx:93 non disegna niente: nessun segnale e nessuna frase di sintesi",
+   "gravita": "media",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Segnali dell'agente: ingresso senza posizione o unità, periodo di prova in scadenza, uscito entro sei mesi; una frase in testa"
+  },
+  {
+   "criteri": [
+    "VA-06",
+    "TB-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "db/migrations/000164_user_anagraphic_satellites.sql:202-204 data d'assunzione e fine del periodo di prova esistono e la pagina non le usa: le colonne (page.tsx:58-62) non servono a seguire l'inserimento",
+   "gravita": "media",
+   "classe": "dato-disponibile-non-usato",
+   "proposta": "Colonne «Assunto il», «Fine della prova», «Responsabile»; ordinamento per fine della prova"
+  },
+  {
+   "criteri": [
+    "VA-12",
+    "TB-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:68 il nome è NomePersona, testo semplice (components/nome-persona.tsx:16-19), mentre posizione e unità aprono la loro scheda (page.tsx:69-70)",
+   "gravita": "media",
+   "classe": "nome-persona-non-apre-la-scheda",
+   "proposta": "Il nome apre la scheda rapida della persona (components/scheda-rapida.tsx:36 ha già il tipo «persona»)"
+  },
+  {
+   "criteri": [
+    "VA-13"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:66-76 a video tutti i campi della risposta (modules/lifecycle/repository.ts:56-65)"
+  },
+  {
+   "criteri": [
+    "RA-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:73-75 stato in parole («In forza», «Uscito»)"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:73 pastiglia piena per «In forza»: la stessa forma dice «Incarico attuale» in lifecycle/_comune.tsx:84 e «utenza ancora attiva» nelle Uscite, dove è un'anomalia",
+   "gravita": "lieve",
+   "classe": "stato-senza-colore-di-significato",
+   "proposta": "Un colore per significato in tutto il Ciclo di vita (in forza verde, uscito grigio, anomalia ambra)"
+  },
+  {
+   "criteri": [
+    "RA-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun decimale"
+  },
+  {
+   "criteri": [
+    "ET-01",
+    "ET-08",
+    "ET-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«Inserimento» (locales/it/shell.json:137, locales/it/hr.json:2115) promette il percorso d'inserimento (piano, prova, compiti); la pagina elenca gli ingressi (locales/it/hr.json:2116)",
+   "gravita": "media",
+   "classe": "etichetta-che-inganna",
+   "proposta": "Voce e titolo «Ingressi», oppure una pagina d'inserimento vera con piano, prova e avanzamento"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "un nome per concetto nella pagina"
+  },
+  {
+   "criteri": [
+    "ET-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "locales/it/hr.json:2092 «Uscito» per ogni persona, anche donna; page.tsx:56 intestazioni in maiuscolo",
+   "gravita": "lieve",
+   "classe": "concordanza-fissa-al-maschile",
+   "proposta": "«Non più in forza» (neutro) e intestazioni in tondo"
+  },
+  {
+   "criteri": [
+    "ET-12",
+    "TB-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "locales/it/hr.json:2107 «Stato» è «In forza / Uscito» qui (page.tsx:73-75) e «Incarico attuale / concluso» in Cambi di ruolo (lifecycle/_comune.tsx:84)",
+   "gravita": "lieve",
+   "classe": "stesso-nome-per-concetti-diversi",
+   "proposta": "«In forza oggi» qui, «Incarico di oggi» nei cambi"
+  },
+  {
+   "criteri": [
+    "TB-04",
+    "TB-05",
+    "TB-06",
+    "TB-07",
+    "TB-11",
+    "MK-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:54-80 tabella scritta a mano: `overflow-x-auto`, nessuna pagina, ordine fisso del server, nessuna ricerca né ordinamento, nessun ripiegamento sotto i 640 px (modules/lifecycle/repository.ts:53 ordina per data)",
+   "gravita": "media",
+   "classe": "tabella-a-mano-senza-paginazione",
+   "proposta": "EntityTable (components/data-table-panel.tsx) con righe prefissate, pagine, ordinamento, ricerca per nome e ripiegamento, come Ferie e permessi"
+  },
+  {
+   "criteri": [
+    "TB-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:43 il totale degli ingressi sopra la tabella"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "voce e titolo «Inserimento» (locales/it/shell.json:137, locales/it/hr.json:2115)"
+  },
+  {
+   "criteri": [
+    "MK-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Workday segue l'inserimento con un indicatore visivo dell'avanzamento dei compiti («a visual progress indicator») e lo porta negli Onboarding Plans (https://doc.workday.com/admin-guide/en-us/human-capital-management/staffing/onboarding/onboarding-dashboard/dan1370797177262.html, letta il 2026-12-07); qui un elenco di nomi",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Piano d'inserimento per persona con avanzamento, compiti in ritardo e fine della prova"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "righe dal dato",
+   "misura": "su RTL: la tabella non è vuota con la finestra predefinita di 12 mesi"
+  },
+  {
+   "criteri": [
+    "MK-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "modules/lifecycle/repository.ts:31-38 gli ingressi vengono dalla storia degli incarichi",
+   "misura": "su RTL: incarichi con inizio negli ultimi 12 mesi che non siano il primo giorno della storia di 36 mesi"
+  },
+  {
+   "criteri": [
+    "VD-13",
+    "VD-14",
+    "VA-16",
+    "VA-17",
+    "SP-09",
+    "IN-12",
+    "AG-10",
+    "RS-05",
+    "RS-06",
+    "RS-07"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

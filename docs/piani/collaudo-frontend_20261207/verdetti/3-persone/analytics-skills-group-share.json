@@ -1,0 +1,668 @@
+{
+ "rotta": "/analytics/skills-group-share",
+ "gruppo": "GESTIONE DELLE PERSONE",
+ "sottogruppo": "Competenze › Analisi delle competenze",
+ "voce": "Quote delle competenze per gruppo",
+ "file": "apps/web/src/app/(authenticated)/analytics/skills-group-share/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+  },
+  {
+   "criteri": [
+    "NV-05",
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+   "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "chiamate e console si leggono solo a pagina aperta",
+   "misura": "processo A: rete e console all'apertura e a ogni comando della pagina"
+  },
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/analytics/repository.ts:1168-1174 il perimetro sono le competenze che le persone del tenant hanno (I21)"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/analytics/service.ts:274-276 chi ha il livello TEAM (un capo filiale con analytics:view, db/migrations/000057_analytics_permission_seed.sql:21-29, e TENANT_ADMIN, che non sta fra i mandati estesi al tenant, lib/scope/domains.ts:267) riceve la ripartizione di tutto il tenant, non della sua catena",
+   "gravita": "media",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "per il livello TEAM filtrare sulle persone della catena, come fa la Panoramica (modules/analytics/service.ts:52-53)"
+  },
+  {
+   "criteri": [
+    "PC-02",
+    "PC-07",
+    "ET-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "analytics/skills-group-share/page.tsx:61-70 la pastiglia «Ambito {{kind}}» con il codice grezzo (locales/it/analytics.json:3) e la descrizione che parla delle persone dell'azienda anche quando chi guarda è un capo",
+   "gravita": "lieve",
+   "classe": "ambito-in-codice",
+   "proposta": "perimetro, persone e data in parole"
+  },
+  {
+   "criteri": [
+    "PC-03",
+    "VD-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le sorelle contano le evidenze dichiarate (modules/analytics/repository.ts:532-541), questa le competenze in `sys_user_skills` (modules/analytics/repository.ts:1168-1174) e conta tipi di competenza, non persone: due fonti e due unità nello stesso sottogruppo",
+   "gravita": "media",
+   "classe": "sottogruppo-competenze-disomogeneo",
+   "proposta": "una fonte unica delle competenze delle persone e la stessa unità (persone o evidenze) in tutte le analisi"
+  },
+  {
+   "criteri": [
+    "PC-04",
+    "SP-02",
+    "SP-06",
+    "VA-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "analytics/skills-group-share/page.tsx:72-97 tre conteggi di catalogo in testa (competenze raggruppate, gruppi distinti, senza gruppo), poi un grafico e una tabella che lo ripete",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "in testa i gruppi in cui la banca è più forte e più scoperta rispetto al fabbisogno"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "analytics/skills-group-share/page.tsx:43-52 e locales/it/analytics.json:134 le barre fuori dai primi 25 si sommano in «Altri» e la nota dice che la quota è sulle competenze raggruppate"
+  },
+  {
+   "criteri": [
+    "PC-08",
+    "PC-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non è un contesto; il catalogo è già ristretto al perimetro del tenant"
+  },
+  {
+   "criteri": [
+    "VD-02",
+    "VA-13"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/analytics/service.ts:286 `generatedAt` arriva e non si mostra",
+   "gravita": "lieve",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "data del dato sotto il titolo"
+  },
+  {
+   "criteri": [
+    "VD-03",
+    "VD-05",
+    "VD-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "analytics/skills-group-share/page.tsx:41 il vuoto è uno stato a sé; le carte dicono che cosa contano; totali e quote dal server (modules/analytics/repository.ts:1227)"
+  },
+  {
+   "criteri": [
+    "VD-04",
+    "VD-07",
+    "VD-09"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "nomi dei gruppi ESCO dal catalogo",
+   "misura": "su RTL: i primi 25 gruppi, coerenti con il credito, con il nome e non il codice"
+  },
+  {
+   "criteri": [
+    "VD-06",
+    "VD-11",
+    "VD-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "misure di consistenza, nessuna data, un gruppo per riga"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "analytics/skills-group-share/page.tsx:46 e :135 il nome del gruppo ripiega sul codice quando manca (modules/analytics/repository.ts:1222-1226)",
+   "misura": "su RTL: quanti dei primi 25 gruppi arrivano senza nome"
+  },
+  {
+   "criteri": [
+    "VA-01",
+    "VA-02",
+    "VA-03",
+    "ET-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la pagina conta quanti tipi di competenza distinti cadono in ogni gruppo (modules/analytics/repository.ts:1168-1174): un gruppo con una competenza posseduta da 100 persone pesa come uno con una competenza posseduta da una; nessun confronto con il fabbisogno o con il periodo prima",
+   "gravita": "grave",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "contare persone (o evidenze) per gruppo e confrontarle col fabbisogno delle posizioni"
+  },
+  {
+   "criteri": [
+    "VA-04",
+    "MK-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/analytics/repository.ts:1132-1239 nessuna dimensione di tempo",
+   "gravita": "media",
+   "classe": "misura-senza-periodo",
+   "proposta": "andamento delle quote sui 36 mesi"
+  },
+  {
+   "criteri": [
+    "VA-05",
+    "VA-06",
+    "VA-08",
+    "AG-01",
+    "AG-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale né frase di sintesi",
+   "gravita": "media",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "segnali dell'agente: gruppi concentrati su poche persone, gruppi chiesti e assenti"
+  },
+  {
+   "criteri": [
+    "VA-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il totale si apre solo per gruppo ESCO: non per unità, ruolo o livello",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "scomposizione per unità con il gruppo scelto"
+  },
+  {
+   "criteri": [
+    "VA-09",
+    "VA-14",
+    "VA-15",
+    "RA-10",
+    "RA-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna proiezione naturale, piano, coda, organigramma o grafo"
+  },
+  {
+   "criteri": [
+    "VA-11",
+    "TB-01",
+    "IN-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "analytics/skills-group-share/page.tsx:120-141 la tabella ripete il grafico (stessi gruppi, stesso conteggio) con in più il codice ESCO e la quota",
+   "gravita": "lieve",
+   "classe": "doppio-comando-per-la-stessa-cosa",
+   "proposta": "una sola vista: barre con la quota al passaggio, tabella nella lettura del grafico"
+  },
+  {
+   "criteri": [
+    "VA-12",
+    "RA-03",
+    "IN-06",
+    "TB-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/_charts-client.tsx:278-341 il grafico non risponde al clic; le righe della tabella aprono la scheda di riga (components/data-table-panel.tsx:297-311)",
+   "gravita": "media",
+   "classe": "grafico-statico",
+   "proposta": "clic su un gruppo → le competenze del gruppo e chi le possiede"
+  },
+  {
+   "criteri": [
+    "RA-01",
+    "RA-02",
+    "RA-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "analytics/skills-group-share/page.tsx:53-57 barre orizzontali ordinate, un gruppo per riga; barre da zero"
+  },
+  {
+   "criteri": [
+    "RA-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "25 nomi di gruppi ESCO lunghi sull'asse delle barre",
+   "misura": "processo A: leggibilità delle etichette a 1280 px"
+  },
+  {
+   "criteri": [
+    "RA-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "analytics/skills-group-share/page.tsx:138 quota con due decimali (`fmt.percento(…, 2)`)",
+   "gravita": "lieve",
+   "classe": "numero-non-formattato",
+   "proposta": "un decimale"
+  },
+  {
+   "criteri": [
+    "RA-05",
+    "RA-06",
+    "RA-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "analytics/skills-group-share/page.tsx:135-137 nome del gruppo, numero con `fmt.numero`; colori della tavolozza"
+  },
+  {
+   "criteri": [
+    "ET-01",
+    "ET-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«Gruppi distinti» descritto come «Gruppi presenti nel catalogo» (locales/it/analytics.json:125) mentre conta i gruppi delle competenze del tenant; il titolo porta la sigla della fonte fra parentesi (analytics.json:119)",
+   "gravita": "lieve",
+   "classe": "etichetta-che-inganna",
+   "proposta": "«Gruppi in cui RTL ha competenze»; titolo senza parentesi tecnica"
+  },
+  {
+   "criteri": [
+    "ET-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "analytics/skills-group-share/page.tsx:72-97 le tre carte senza aiuto: «competenze raggruppate» e «senza gruppo» non si capiscono senza conoscere ESCO",
+   "gravita": "lieve",
+   "classe": "indicatore-senza-glossario",
+   "proposta": "aiuto: che cos'è un gruppo ESCO, che cosa vuol dire senza gruppo"
+  },
+  {
+   "criteri": [
+    "ET-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "modules/analytics/repository.ts:1196-1208 i nomi dei gruppi vengono dal catalogo",
+   "misura": "processo A: pagina in inglese, nomi dei gruppi"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le sorelle contano «evidenze», questa «competenze» per la stessa cosa (locales/it/analytics.json:122 contro :86)",
+   "gravita": "lieve",
+   "classe": "un-concetto-molti-nomi",
+   "proposta": "un'unità per tutte le analisi"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna persona"
+  },
+  {
+   "criteri": [
+    "ET-07",
+    "TB-02",
+    "AC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:247 intestazioni della tabella in maiuscolo a 11 px",
+   "gravita": "lieve",
+   "classe": "intestazioni-tabella-maiuscole-11px",
+   "proposta": "intestazioni in tondo a 12 px"
+  },
+  {
+   "criteri": [
+    "ST-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "analytics/skills-group-share/page.tsx:32-37 errore con StatoErrore; vuoto con il suo testo"
+  },
+  {
+   "criteri": [
+    "ET-11",
+    "ET-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun aiuto aperto e nessuna parola con due concetti in pagina"
+  },
+  {
+   "criteri": [
+    "TB-04",
+    "TB-05",
+    "TB-08",
+    "TB-09",
+    "TB-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "analytics/skills-group-share/page.tsx:134-139 quattro colonne, al più 25 righe, nessuno stato, nessuna cella vuota; la quota somma col resto in «Altri»"
+  },
+  {
+   "criteri": [
+    "TB-03",
+    "TB-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "larghezze e ripiegamento a pagina aperta",
+   "misura": "processo A: 1440 e 390 px"
+  },
+  {
+   "criteri": [
+    "TB-06",
+    "TB-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/analytics/repository.ts:1138 righe ordinate per numero, al più 25: ricerca e filtri non servono"
+  },
+  {
+   "criteri": [
+    "ET-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "analytics/skills-group-share/page.tsx:136 colonna «Codice» con il codice ESCO grezzo (secondaria)",
+   "gravita": "lieve",
+   "classe": "codice-tecnico-a-video",
+   "proposta": "codice solo nella scheda del gruppo"
+  },
+  {
+   "criteri": [
+    "SP-01",
+    "SP-03",
+    "SP-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "sezioni a tutta larghezza, pagina corta, nessun modulo di scrittura"
+  },
+  {
+   "criteri": [
+    "SP-04",
+    "SP-05",
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "analytics/skills-group-share/page.tsx:25-31 in caricamento solo lo spinner senza intestazione, come la Panoramica e diversamente da Competenze per categoria (analytics/skills-by-category/page.tsx:76)",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "intestazione sempre presente e scheletro"
+  },
+  {
+   "criteri": [
+    "IN-02",
+    "IN-03",
+    "IN-04",
+    "IN-05",
+    "IN-08",
+    "IN-10",
+    "IN-11",
+    "RS-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina di sola lettura senza comandi né filtri"
+  },
+  {
+   "criteri": [
+    "IN-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun elemento sembra cliccabile senza esserlo"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "voce «Quote delle competenze per gruppo» (locales/it/shell.json:55) e sottogruppo «Analisi delle competenze» (shell.json:198); app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza solo la prima lettera",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "«Quote delle Competenze per Gruppo»"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "voce «Quote delle competenze per gruppo» (locales/it/shell.json:55), titolo «… (classificazione ESCO)» (analytics.json:119), registro «Quote competenze per gruppo» (db/migrations/000125_skills_group_share_analytics_ui_interface.sql:25)",
+   "gravita": "lieve",
+   "classe": "titolo-diverso-dalla-voce",
+   "proposta": "un solo nome"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "analytics:view a sei ruoli (db/migrations/000057_analytics_permission_seed.sql:21-29)",
+   "misura": "processo A: voce e pagina con un capo filiale"
+  },
+  {
+   "criteri": [
+    "NV-06",
+    "NV-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina senza parametri"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "un'analisi delle competenze delle persone sta nel suo sottogruppo"
+  },
+  {
+   "criteri": [
+    "ST-02",
+    "ET-09",
+    "MK-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "locales/it/analytics.json:139 «Il catalogo competenze non ha ancora gruppi ESCO popolati.»: la causa in termini tecnici, senza il passo dopo",
+   "gravita": "lieve",
+   "classe": "vuoto-senza-motivo",
+   "proposta": "dire in parole che cosa manca e chi lo completa"
+  },
+  {
+   "criteri": [
+    "ST-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "una sola chiamata"
+  },
+  {
+   "criteri": [
+    "ST-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "rotta e voce chiedono lo stesso permesso"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "una chiamata aggregata sul catalogo",
+   "misura": "processo A: tempo di risposta su RTL"
+  },
+  {
+   "criteri": [
+    "AG-02",
+    "AG-03",
+    "AG-04",
+    "AG-06",
+    "AG-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale, proposta, scrittura o testo d'agente"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "pagina di lettura",
+   "misura": "processo A: l'assistente legge le stesse quote con lo stesso perimetro?"
+  },
+  {
+   "criteri": [
+    "AC-02",
+    "AC-03",
+    "AC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "lib/lettura-grafico.ts:32 lettura in frase e tabella del grafico; titoli h2"
+  },
+  {
+   "criteri": [
+    "RS-01",
+    "RS-02",
+    "RS-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "conteggi di tipi di competenza, senza persone"
+  },
+  {
+   "criteri": [
+    "MK-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Workday Skills Cloud lega le competenze ai profili di ruolo («95% dei profili con competenze collegate», dato del fornitore) e dà ai responsabili opportunità e rischi in ordine di priorità (https://www.workday.com/en-us/products/human-resource-management/skills-cloud.html, estratto letto il 2026-12-07); qui la distribuzione del catalogo per gruppo, senza persone né fabbisogno",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "quote di persone per gruppo, confrontate col fabbisogno"
+  },
+  {
+   "criteri": [
+    "MK-02",
+    "MK-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "grafico e tabella che dicono la stessa cosa, con il codice ESCO: impressione di estrazione tecnica",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "frase di sintesi e segnali in testa"
+  },
+  {
+   "criteri": [
+    "MK-06",
+    "MK-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "alimentata dalle competenze delle persone (modules/analytics/repository.ts:1168-1174); nessuno strumento di lavorazione a video"
+  },
+  {
+   "criteri": [
+    "VD-13",
+    "VD-14",
+    "VA-16",
+    "VA-17",
+    "SP-09",
+    "IN-12",
+    "AG-10",
+    "RS-05",
+    "RS-06",
+    "RS-07"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

@@ -44,9 +44,9 @@ Mandato (coordinatore, su richiesta di Enzo del 2026-12-07 01:33 UTC): skill `co
 - Schede: `schede/<n>-<gruppo>/<sottogruppo con trattini>.md`, con i metadati dei documenti vivi in testa (vedi `schede/1-dashboard/azienda.md`): per pagina chi la usa e una tavola sezione, dato, fonte, perimetro, forma, poi il giudizio in breve; in fondo la tavola delle sorelle e il confronto col mercato.
 - Controllo: `python3 scripts/qa-web/registro_collaudo.py docs/piani/collaudo-frontend_20261207 --base ../anteprima-a017` dalla radice del ramo del collaudo (`--base` controlla che ogni citazione file:riga esista nel codice giudicato); le righe `ROSSO` sulle proprie pagine si correggono finché spariscono. Le righe di altre cartelle di `verdetti/` non sono tue: non si toccano.
 
-## Classi di difetto già note (gruppi 1 e 2)
+## Classi di difetto già note (gruppi 1, 2 e 3)
 
-Prima di inventare una classe nuova si guarda `MACROCLASSI.tsv`, che elenca tutte le classi usate finora raggruppate per causa comune: si riusa il nome esistente quando il difetto è lo stesso. Una classe nuova va aggiunta a `MACROCLASSI.tsv` sotto la sua causa, oppure segnalata nel ritorno. I criteri nati dal gruppo 2 (PC-09, VA-13, VA-14, VA-15, RA-11, ET-11, ET-12, SP-08, IN-11, AG-09, MK-06, MK-07) si applicano come gli altri.
+Prima di inventare una classe nuova si guarda `MACROCLASSI.tsv`, che elenca tutte le classi usate finora raggruppate per causa comune: si riusa il nome esistente quando il difetto è lo stesso. Una classe nuova va aggiunta a `MACROCLASSI.tsv` sotto la sua causa, oppure segnalata nel ritorno. I criteri nati dal gruppo 2 (PC-09, VA-13, VA-14, VA-15, RA-11, ET-11, ET-12, SP-08, IN-11, AG-09, MK-06, MK-07) e dal gruppo 3 (VD-13, VD-14, VA-16, VA-17, SP-09, IN-12, AG-10, RS-05, RS-06, RS-07) si applicano come gli altri: la lista attiva è sempre quella di CRITERI.md.
 
 Classi del gruppo 1:
 

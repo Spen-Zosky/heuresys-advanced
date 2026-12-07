@@ -1,0 +1,1192 @@
+{
+ "rotta": "/admin/catalogo-kpi",
+ "gruppo": "GESTIONE DELLE PERSONE",
+ "sottogruppo": "Prestazioni e talento › Risultati",
+ "voce": "Catalogo degli indicatori",
+ "file": "apps/web/src/app/(authenticated)/admin/catalogo-kpi/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:3-11 e locales/it/admin.json catalogoKpi.descrizione: modelli di KPI per processo del modello operativo e per unità, configurazione di piattaforma dentro il gruppo delle persone",
+   "gravita": "media",
+   "classe": "catalogo-del-modello-fra-le-pagine-operative",
+   "proposta": "Portare la configurazione nel gruppo di configurazione; in Risultati il catalogo degli indicatori del tenant"
+  },
+  {
+   "criteri": [
+    "PC-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:220 titolo e descrizione senza perimetro: modules/process-kpi-templates/service.ts:14-16 i processi sono il catalogo di piattaforma, modules/organization-unit-kpi-templates/service.ts:21-24 le unità sono del tenant",
+   "gravita": "media",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Sotto ogni carta: «modello di piattaforma» o «del tenant»"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "sorelle di Risultati con ossature diverse: tabelle a pannello, elenchi a mano, carte, riquadri e griglie (tavola delle sorelle nella scheda)",
+   "gravita": "media",
+   "classe": "sottogruppo-risultati-disomogeneo",
+   "proposta": "Ossatura comune per Risultati: riga di perimetro, sintesi con eccezioni, andamento, dettaglio"
+  },
+  {
+   "criteri": [
+    "PC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:53-210 due elenchi di abbinamenti, nessuna sintesi",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Sintesi: processi e unità senza KPI, KPI senza misura, pesi che non sommano"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:84 conteggio sulle righe lette per intero (leggiTutto, admin/catalogo-kpi/page.tsx:29-37)"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:216-217 permessi di sezione; `process_kpi_template:read` deriva da bpm_process:read (db/migrations/000199_rbac_g2_residual_permissions.sql:75)",
+   "misura": "ruoli di RTL che vedono la pagina e se la voce di Risultati la mostra a chi non governa i processi"
+  },
+  {
+   "criteri": [
+    "PC-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la pagina non dice quali righe sono di piattaforma e quali del tenant, salvo l'etichetta «Modello di unità (vale per tutti i tenant)» (locales/it/admin.json catalogoKpi.unita.daModello)",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Vedi PC-02"
+  },
+  {
+   "criteri": [
+    "PC-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/section-tabs.tsx:58-62 la stessa pagina è voce della barra e scheda «Modelli dei KPI» del gruppo «kpi» (montato in app/(authenticated)/layout.tsx:794): due comandi per la stessa cosa, e la scheda «Catalogo KPI» porta a /kpis, che non è una voce; la voce «Catalogo degli indicatori» porta ai modelli, il catalogo vero (/kpis) si raggiunge solo dalla scheda",
+   "gravita": "media",
+   "classe": "doppio-comando-per-la-stessa-cosa",
+   "proposta": "Una voce per il catalogo (/kpis) e una per i modelli, con le schede solo dove servono"
+  },
+  {
+   "criteri": [
+    "PC-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/process-kpi-templates/service.ts:14-16 la lista dei processi è senza tenant: il tenant vede il catalogo di tutti e non sceglie quali abbinamenti usa; modules/organization-unit-kpi-templates/repository.ts:50 le righe del modello (tenant nullo) non arrivano al tenant",
+   "gravita": "media",
+   "classe": "catalogo-senza-scelta-del-tenant",
+   "proposta": "Il tenant sceglie dal modello gli abbinamenti che adotta e li vede segnati"
+  },
+  {
+   "criteri": [
+    "VD-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:84 conteggio degli abbinamenti",
+   "misura": "su RTL: abbinamenti uguali a GET /v1/process-kpi-templates e /v1/organization-unit-kpi-templates"
+  },
+  {
+   "criteri": [
+    "VD-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna data di aggiornamento né fonte del modello",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Data e origine del modello"
+  },
+  {
+   "criteri": [
+    "VD-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun campo mascherato"
+  },
+  {
+   "criteri": [
+    "VD-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "pesi dal dato",
+   "misura": "su RTL: pesi fra 0 e 1 e somma per processo credibile"
+  },
+  {
+   "criteri": [
+    "VD-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:87 e 166 «Peso» senza scala; la scala «da 0 a 1» è scritta solo nel modulo (locales/it/admin.json catalogoKpi.pesoDa0a1)",
+   "gravita": "lieve",
+   "classe": "indicatore-senza-glossario",
+   "proposta": "Intestazione «Peso (0–1)» o in percentuale"
+  },
+  {
+   "criteri": [
+    "VD-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "configurazione senza periodo"
+  },
+  {
+   "criteri": [
+    "VD-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "nomi e titoli dal dato",
+   "misura": "su RTL: nomi coerenti con una banca"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:39-51 nomi risolti nel browser",
+   "misura": "su RTL: nessun processo o KPI mostrato con l'identificativo al posto del nome"
+  },
+  {
+   "criteri": [
+    "VD-09"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "righe dal dato",
+   "misura": "su RTL: nessuna riga di prova o di collaudo"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:29-37 legge tutte le pagine"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna data a video"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "una riga per abbinamento",
+   "misura": "su RTL: stesso KPI abbinato due volte allo stesso processo"
+  },
+  {
+   "criteri": [
+    "VA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/admin.json catalogoKpi.descrizione: quali KPI misurano un processo o un'unità e con quale peso"
+  },
+  {
+   "criteri": [
+    "VA-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "serve a governare il modello di misura"
+  },
+  {
+   "criteri": [
+    "VA-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina di configurazione"
+  },
+  {
+   "criteri": [
+    "VA-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina di configurazione"
+  },
+  {
+   "criteri": [
+    "VA-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "un processo senza KPI o un peso fuori misura non emergono",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Vedi PC-04"
+  },
+  {
+   "criteri": [
+    "VA-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "i processi e le unità senza abbinamento restano invisibili: l'elenco mostra solo ciò che c'è",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Vedi PC-04"
+  },
+  {
+   "criteri": [
+    "VA-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina di configurazione"
+  },
+  {
+   "criteri": [
+    "VA-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina di configurazione"
+  },
+  {
+   "criteri": [
+    "VA-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina di configurazione"
+  },
+  {
+   "criteri": [
+    "VA-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun riquadro"
+  },
+  {
+   "criteri": [
+    "VA-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "colonne usate"
+  },
+  {
+   "criteri": [
+    "VA-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:108-126 e 187-205 l'abbinamento si aggiunge dalla pagina"
+  },
+  {
+   "criteri": [
+    "VA-13"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "le colonne usano ciò che l'API restituisce"
+  },
+  {
+   "criteri": [
+    "VA-14"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non è un piano con fasi e scadenze"
+  },
+  {
+   "criteri": [
+    "VA-15"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non è una coda di decisioni"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tabelle per abbinamenti"
+  },
+  {
+   "criteri": [
+    "RA-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:39-51 processi, unità e KPI per nome"
+  },
+  {
+   "criteri": [
+    "RA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:95 peso con `fmt.numeroFisso`"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuno stato a colori"
+  },
+  {
+   "criteri": [
+    "RA-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "peso con due decimali"
+  },
+  {
+   "criteri": [
+    "RA-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun organigramma o grafo"
+  },
+  {
+   "criteri": [
+    "RA-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun legame disegnato"
+  },
+  {
+   "criteri": [
+    "ET-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la voce «Catalogo degli indicatori» apre i «Modelli dei KPI» (locales/it/admin.json catalogoKpi.titolo) e il registro delle interfacce la chiama «Catalogo dei KPI» (db/migrations/000539_il_tenant_admin_non_ha_i_cataloghi_di_contenuto.sql:62)",
+   "gravita": "media",
+   "classe": "etichetta-che-inganna",
+   "proposta": "Un nome solo per la pagina: «Modelli degli indicatori»"
+  },
+  {
+   "criteri": [
+    "ET-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:87 «Peso» senza dire come pesa né su che base",
+   "gravita": "lieve",
+   "classe": "indicatore-senza-glossario",
+   "proposta": "Aiuto: quota del KPI nella misura del processo, da 0 a 1"
+  },
+  {
+   "criteri": [
+    "ET-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "sigla «KPI» nel titolo, nelle carte e nelle intestazioni (locales/it/admin.json catalogoKpi.kpi)",
+   "gravita": "lieve",
+   "classe": "codice-tecnico-a-video",
+   "proposta": "«Indicatori»"
+  },
+  {
+   "criteri": [
+    "ET-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "testi in locales/it e locales/en",
+   "misura": "processo A: pagina in inglese"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "lo stesso oggetto si chiama «Catalogo degli indicatori» (voce), «Modelli dei KPI» (titolo), «Catalogo dei KPI» (registro)",
+   "gravita": "media",
+   "classe": "un-concetto-molti-nomi",
+   "proposta": "Un nome"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna persona a video"
+  },
+  {
+   "criteri": [
+    "ET-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "conteggi con le forme singolare e plurale di i18next"
+  },
+  {
+   "criteri": [
+    "ET-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "titolo «Modelli dei KPI»: non è il nome della voce",
+   "gravita": "lieve",
+   "classe": "titolo-diverso-dalla-voce",
+   "proposta": "Vedi NV-03"
+  },
+  {
+   "criteri": [
+    "ET-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:83 e 162 errore leggibile con «Riprova»"
+  },
+  {
+   "criteri": [
+    "ET-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "«Peso» è il peso dell'abbinamento"
+  },
+  {
+   "criteri": [
+    "ET-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:86-88 intestazioni scritte a mano, senza l'aiuto del glossario"
+  },
+  {
+   "criteri": [
+    "ET-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun nome con due significati nella pagina"
+  },
+  {
+   "criteri": [
+    "TB-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "processo o unità, KPI, peso"
+  },
+  {
+   "criteri": [
+    "TB-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "intestazioni brevi"
+  },
+  {
+   "criteri": [
+    "TB-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "larghezze delle tre colonne",
+   "misura": "processo A: schermata a 1440 px"
+  },
+  {
+   "criteri": [
+    "TB-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tre colonne"
+  },
+  {
+   "criteri": [
+    "TB-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:86-105 e 165-185 tabelle a mano con tutte le righe, senza pagine",
+   "gravita": "media",
+   "classe": "tabella-a-mano-senza-paginazione",
+   "proposta": "EntityTable con pagine"
+  },
+  {
+   "criteri": [
+    "TB-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:86-88 intestazioni senza ordinamento; ordine per creazione (modules/process-kpi-templates/repository.ts:51)",
+   "gravita": "lieve",
+   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+   "proposta": "Ordinamento per processo e per KPI"
+  },
+  {
+   "criteri": [
+    "TB-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna ricerca né filtro per processo o KPI",
+   "gravita": "media",
+   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+   "proposta": "Ricerca e filtro per processo, unità e KPI"
+  },
+  {
+   "criteri": [
+    "TB-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:88 l'azione «Togli» chiude la riga; nessuno stato"
+  },
+  {
+   "criteri": [
+    "TB-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna cella vuota per costruzione"
+  },
+  {
+   "criteri": [
+    "TB-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le righe non si aprono: né il processo né il KPI portano alla loro scheda",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Processo e KPI cliccabili verso le loro schede"
+  },
+  {
+   "criteri": [
+    "TB-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "ripiegamento delle tabelle a mano",
+   "misura": "processo A: schermata a 390 px"
+  },
+  {
+   "criteri": [
+    "TB-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna colonna da sommare"
+  },
+  {
+   "criteri": [
+    "SP-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:53-131 e 133-210 due carte una sotto l'altra",
+   "misura": "processo A: due carte affiancate o impilate"
+  },
+  {
+   "criteri": [
+    "SP-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il primo schermo mostra gli abbinamenti"
+  },
+  {
+   "criteri": [
+    "SP-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "due carte corte"
+  },
+  {
+   "criteri": [
+    "SP-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:220 PageHeader"
+  },
+  {
+   "criteri": [
+    "SP-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:219 `max-w-6xl`, le sorelle usano `max-w-7xl` (components/data-table-panel.tsx:381)",
+   "gravita": "lieve",
+   "classe": "larghezze-di-pagina-diverse",
+   "proposta": "`max-w-7xl` come le sorelle"
+  },
+  {
+   "criteri": [
+    "SP-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "titolo della carta, tabella, modulo"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "SP-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:220 il titolo viene prima; i moduli stanno in coda alle carte (admin/catalogo-kpi/page.tsx:108-126)"
+  },
+  {
+   "criteri": [
+    "IN-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun clic sulle righe"
+  },
+  {
+   "criteri": [
+    "IN-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "Registra e Togli agiscono"
+  },
+  {
+   "criteri": [
+    "IN-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:58 i moduli si mostrano a chi scrive in piattaforma (useScriveInPiattaforma); modules/process-kpi-templates/service.ts:23-24 e 29 scrivono solo col mandato di piattaforma",
+   "misura": "processo A: Registra con un ruolo del tenant che vede il modulo delle unità"
+  },
+  {
+   "criteri": [
+    "IN-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:127 errore di scrittura leggibile; la tabella si rilegge dopo la scrittura"
+  },
+  {
+   "criteri": [
+    "IN-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "scritture brevi",
+   "misura": "processo A: il pulsante si blocca durante la scrittura"
+  },
+  {
+   "criteri": [
+    "IN-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna finestra"
+  },
+  {
+   "criteri": [
+    "IN-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "pulsanti con l'aspetto del comando"
+  },
+  {
+   "criteri": [
+    "IN-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:122 e 201 «Registra l'abbinamento» scrive senza conferma; solo «Togli» chiede conferma (admin/catalogo-kpi/page.tsx:99 e 178)",
+   "gravita": "lieve",
+   "classe": "scrittura-senza-conferma",
+   "proposta": "Conferma con il riepilogo dell'abbinamento"
+  },
+  {
+   "criteri": [
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuno stato di vista"
+  },
+  {
+   "criteri": [
+    "IN-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "dopo la scrittura l'abbinamento compare nella tabella della stessa carta"
+  },
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` mette maiuscola la sola prima lettera: «Catalogo degli indicatori» ha più parole piene",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "Iniziale maiuscola per ogni parola piena della voce"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "voce «Catalogo degli indicatori», titolo «Modelli dei KPI»",
+   "gravita": "media",
+   "classe": "titolo-diverso-dalla-voce",
+   "proposta": "Titolo uguale alla voce, o voce che dice «modelli»"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:222 StatoNegato per chi non ha i permessi",
+   "misura": "voce visibile solo a chi legge i modelli (registro delle interfacce)"
+  },
+  {
+   "criteri": [
+    "NV-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "NV-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "lib/menu-albero.ts:304 voce della barra nel ramo talento_risultati"
+  },
+  {
+   "criteri": [
+    "NV-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/section-tabs.tsx:58-62 la stessa pagina è voce della barra e scheda «Modelli dei KPI» del gruppo «kpi» (montato in app/(authenticated)/layout.tsx:794): due comandi per la stessa cosa, e la scheda «Catalogo KPI» porta a /kpis, che non è una voce",
+   "gravita": "lieve",
+   "classe": "doppio-comando-per-la-stessa-cosa",
+   "proposta": "Vedi PC-08"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "configurazione di piattaforma in GESTIONE DELLE PERSONE",
+   "gravita": "media",
+   "classe": "catalogo-del-modello-fra-le-pagine-operative",
+   "proposta": "Vedi PC-01"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:82 e 161; components/stato-pagina.tsx:32-46 StatoCaricamento è una riga con la rotella, non lo scheletro della pagina",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro con la forma della pagina (Skeleton di @heuresys/ui)"
+  },
+  {
+   "criteri": [
+    "ST-02"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "nessun vuoto dedicato",
+   "misura": "processo A: carta senza abbinamenti"
+  },
+  {
+   "criteri": [
+    "ST-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:83 StatoErrore con «Riprova»"
+  },
+  {
+   "criteri": [
+    "ST-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:222 StatoNegato con il motivo (locales/it/admin.json catalogoKpi.negato)"
+  },
+  {
+   "criteri": [
+    "ST-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "due letture indipendenti per carta",
+   "misura": "processo A: una delle due letture in errore e l'altra carta resta"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "errori di rete e console si vedono solo dal vivo",
+   "misura": "processo A: console e chiamate /v1/*"
+  },
+  {
+   "criteri": [
+    "AG-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale degli agenti: processi e unità senza indicatori, pesi che non tornano, indicatori mai misurati",
+   "gravita": "grave",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Segnali del Capo della direzione processi sui buchi del catalogo, con la proposta di abbinamento"
+  },
+  {
+   "criteri": [
+    "AG-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale d'agente a video"
+  },
+  {
+   "criteri": [
+    "AG-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna proposta d'agente a video"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "chi ha aggiunto o tolto un abbinamento, e quando, non si vede",
+   "gravita": "lieve",
+   "classe": "nessun-registro-delle-modifiche",
+   "proposta": "Autore e data dell'abbinamento"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+  },
+  {
+   "criteri": [
+    "AG-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun testo d'agente a video"
+  },
+  {
+   "criteri": [
+    "AG-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la pagina non apre con una sintesi in frase",
+   "gravita": "media",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Una o due frasi generate sui dati del perimetro: che cosa non torna, dove, che cosa fare"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "rotte /v1/process-kpi-templates e /v1/organization-unit-kpi-templates",
+   "misura": "processo A: l'assistente sa aggiungere un abbinamento e chiede conferma"
+  },
+  {
+   "criteri": [
+    "AG-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna approvazione di una proposta d'agente"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto e tastiera si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina"
+  },
+  {
+   "criteri": [
+    "AC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuno stato solo a colore"
+  },
+  {
+   "criteri": [
+    "AC-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:88 colonna delle azioni con nome per i lettori di schermo"
+  },
+  {
+   "criteri": [
+    "AC-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "testo `text-sm`"
+  },
+  {
+   "criteri": [
+    "AC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "PageHeader con il titolo h1 (components/intestazione-pagina)"
+  },
+  {
+   "criteri": [
+    "RS-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun dato sensibile"
+  },
+  {
+   "criteri": [
+    "RS-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun aggregato di persone"
+  },
+  {
+   "criteri": [
+    "RS-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun dato personale"
+  },
+  {
+   "criteri": [
+    "RS-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:58 i moduli compaiono solo a chi scrive"
+  },
+  {
+   "criteri": [
+    "MK-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nel mercato il collegamento obiettivo-misura vive dentro gli obiettivi (Workday Goals: obiettivi d'organizzazione allineati in gerarchia, percentuale di completamento calcolata dagli obiettivi individuali, campi Track By con target, actual, minimo e massimo, peso e tappe (https://doc.workday.com/admin-guide/en-us/human-capital-management/talent/goals/qoe1589316026333.html e https://doc.workday.com/admin-guide/en-us/human-capital-management/talent/goals/dan1370796589483.html, letti il 2026-12-07)); qui una tabella tecnica di abbinamenti nella navigazione delle persone",
+   "gravita": "lieve",
+   "classe": "catalogo-del-modello-fra-le-pagine-operative",
+   "proposta": "Vedi PC-01"
+  },
+  {
+   "criteri": [
+    "MK-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "un valutatore vede una pagina di configurazione con le sigle",
+   "gravita": "lieve",
+   "classe": "catalogo-del-modello-fra-le-pagine-operative",
+   "proposta": "Vedi PC-01"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "con RTL popolata le righe sono piene",
+   "misura": "su RTL: nessuna colonna vuota per costruzione né testo segnaposto"
+  },
+  {
+   "criteri": [
+    "MK-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "configurazione senza storia del tenant"
+  },
+  {
+   "criteri": [
+    "MK-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/catalogo-kpi/page.tsx:86-105 tabelle a mano, diverse dal pannello comune",
+   "gravita": "lieve",
+   "classe": "tabella-a-mano-senza-paginazione",
+   "proposta": "EntityTable"
+  },
+  {
+   "criteri": [
+    "MK-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "abbinamenti dal modello",
+   "misura": "su RTL: almeno un processo e un'unità con indicatori misurati"
+  },
+  {
+   "criteri": [
+    "MK-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuno strumento di lavorazione interna a video"
+  },
+  {
+   "criteri": [
+    "VD-13",
+    "VD-14",
+    "VA-16",
+    "VA-17",
+    "SP-09",
+    "IN-12",
+    "AG-10",
+    "RS-05",
+    "RS-06",
+    "RS-07"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

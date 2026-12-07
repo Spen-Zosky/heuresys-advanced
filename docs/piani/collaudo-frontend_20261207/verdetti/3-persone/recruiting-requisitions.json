@@ -1,0 +1,1201 @@
+{
+ "rotta": "/recruiting/requisitions",
+ "gruppo": "GESTIONE DELLE PERSONE",
+ "sottogruppo": "Selezione",
+ "voce": "Richieste di assunzione",
+ "file": "apps/web/src/app/(authenticated)/recruiting/requisitions/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "le richieste di assunzione stanno nella Selezione, nel gruppo delle persone"
+  },
+  {
+   "criteri": [
+    "PC-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:89 titolo senza perimetro; scope/recruiting.ts:37-53 il capo che assume vede le richieste del suo sotto-albero, la Direzione HR il tenant",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Sotto il titolo: tenant o catena, e la data"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le pagine di Selezione hanno ossature, spaziature e tabelle diverse fra loro e da /users (tavola B5 nella scheda)",
+   "gravita": "media",
+   "classe": "sottogruppo-selezione-disomogeneo",
+   "proposta": "Un'ossatura unica per la Selezione: sintesi in testa, poi DataTablePanel con pagine, ricerca e filtri nell'indirizzo"
+  },
+  {
+   "criteri": [
+    "PC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:154-206 solo il dettaglio: nessuna sintesi per stato, nessuna età, nessuna eccezione",
+   "gravita": "grave",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Testa con richieste per stato, età media delle aperte, richieste oltre soglia"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna scomposizione da ricomporre"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "job-requisitions/service.ts:57-66 il perimetro del server regge (resolveRecruitingOrgScope), ma per il mandato di piattaforma l'elenco non ha filtro di tenant e la tabella non ha la colonna Tenant",
+   "gravita": "lieve",
+   "classe": "mandato-piattaforma-senza-tenant",
+   "proposta": "Per la piattaforma: scelta del tenant"
+  },
+  {
+   "criteri": [
+    "PC-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:89 titolo senza tenant né data",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Perimetro e data in testa"
+  },
+  {
+   "criteri": [
+    "PC-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "una pagina per le richieste"
+  },
+  {
+   "criteri": [
+    "PC-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non è un catalogo comune"
+  },
+  {
+   "criteri": [
+    "VD-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun numero riassuntivo"
+  },
+  {
+   "criteri": [
+    "VD-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:154-206 nessuna data né origine del dato",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Data del dato in testa"
+  },
+  {
+   "criteri": [
+    "VD-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:183 il motivo mancante è «—»"
+  },
+  {
+   "criteri": [
+    "VD-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "posizioni e posti dal dato",
+   "misura": "processo A: elenco con RTL"
+  },
+  {
+   "criteri": [
+    "VD-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:182 i posti sono interi, detti nell'intestazione"
+  },
+  {
+   "criteri": [
+    "VD-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "fotografia di oggi"
+  },
+  {
+   "criteri": [
+    "VD-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "titoli delle posizioni dal dato",
+   "misura": "processo A: titoli coerenti con una banca, con RTL"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:183 la colonna Motivo può essere vuota",
+   "misura": "processo A: quante richieste di RTL hanno il motivo vuoto"
+  },
+  {
+   "criteri": [
+    "VD-09"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "residui di prova si vedono solo nel dato",
+   "misura": "processo A: cercare codici di prova fra le richieste di RTL"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun totale a video (il troncamento è in TB-05)"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna data a video (vedi VA-13)"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "una riga per richiesta"
+  },
+  {
+   "criteri": [
+    "VA-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:33-38 il commento dice che cosa si registra, non chi decide che cosa: «quali richieste aspettano la mia approvazione, quali sono ferme» non ha risposta",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Dichiarare la domanda e rispondere in testa"
+  },
+  {
+   "criteri": [
+    "VA-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:165-168 posizione, posti, motivo e stato: niente per gestire (da quando è aperta, a che punto è) o prevedere",
+   "gravita": "grave",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Colonne di età e avanzamento, sintesi in testa"
+  },
+  {
+   "criteri": [
+    "VA-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun confronto con la soglia di età delle richieste (db/migrations/000528_le_fondamenta_del_cockpit_dei_ruoli_ghost.sql:766-770)",
+   "gravita": "lieve",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Età con la soglia"
+  },
+  {
+   "criteri": [
+    "VA-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun andamento delle richieste nei 36 mesi",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Richieste aperte e chiuse per mese"
+  },
+  {
+   "criteri": [
+    "VA-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna richiesta è segnalata come ferma: la lente delle selezioni lunghe (quadro/lenti.ts:404-422) conta e non indica le righe",
+   "gravita": "grave",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Le richieste oltre 60 giorni evidenziate, con il perché e la proposta"
+  },
+  {
+   "criteri": [
+    "VA-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "db/migrations/000528_le_fondamenta_del_cockpit_dei_ruoli_ghost.sql:575-599 età delle richieste aperte e posti scoperti da oltre 90 giorni sono calcolati per il cockpit e qui non compaiono",
+   "gravita": "grave",
+   "classe": "dato-disponibile-non-usato",
+   "proposta": "Età e scopertura nella tabella"
+  },
+  {
+   "criteri": [
+    "VA-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "job-requisitions/repository.ts:84-94 l'API filtra per stato, posizione e unità; la pagina non offre filtri",
+   "gravita": "media",
+   "classe": "filtri-dell-api-non-esposti",
+   "proposta": "Filtri per stato e unità"
+  },
+  {
+   "criteri": [
+    "VA-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "job-requisitions/repository.ts:96-111 ordine per data di creazione, non per età o urgenza",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Prima le più vecchie fra le aperte"
+  },
+  {
+   "criteri": [
+    "VA-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna proiezione della copertura",
+   "gravita": "lieve",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Data di copertura attesa dal tempo medio"
+  },
+  {
+   "criteri": [
+    "VA-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "elenco senza riquadri"
+  },
+  {
+   "criteri": [
+    "VA-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "colonne tutte pertinenti"
+  },
+  {
+   "criteri": [
+    "VA-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:178 la posizione apre la sua pagina"
+  },
+  {
+   "criteri": [
+    "VA-13"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "job-requisitions/repository.ts:39-57 apertura, inizio previsto, chiusura e note arrivano e non si vedono",
+   "gravita": "media",
+   "classe": "dato-disponibile-non-usato",
+   "proposta": "Apertura, inizio previsto e giorni di apertura in tabella; note nella scheda"
+  },
+  {
+   "criteri": [
+    "VA-14"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "job-requisitions/repository.ts:39-57 l'inizio previsto è il piano della richiesta e non si confronta con oggi: le richieste in ritardo non si vedono",
+   "gravita": "lieve",
+   "classe": "dato-disponibile-non-usato",
+   "proposta": "Inizio previsto con il ritardo sulla data di oggi"
+  },
+  {
+   "criteri": [
+    "VA-15"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:165-168 le richieste in bozza aspettano un'approvazione: nessuna colonna dice chi deve approvare né da quando",
+   "gravita": "media",
+   "classe": "coda-senza-chi-deve-decidere",
+   "proposta": "Per le bozze: approvatore e giorni di attesa; in testa quante aspettano"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tabella per un elenco"
+  },
+  {
+   "criteri": [
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-09",
+    "RA-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:183 e recruiting/requisitions/page.tsx:186 motivo e stato in parole"
+  },
+  {
+   "criteri": [
+    "RA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun numero da formattare oltre i posti interi"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:186 lo stato è un Badge senza variante: aperta, coperta e annullata hanno lo stesso colore",
+   "gravita": "lieve",
+   "classe": "stato-senza-colore-di-significato",
+   "proposta": "Colori dello stato come EnumStatusBadge"
+  },
+  {
+   "criteri": [
+    "RA-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun decimale"
+  },
+  {
+   "criteri": [
+    "RA-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun legame disegnato"
+  },
+  {
+   "criteri": [
+    "ET-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:165-168 Posizione, Posti, Motivo, Stato"
+  },
+  {
+   "criteri": [
+    "ET-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun indicatore"
+  },
+  {
+   "criteri": [
+    "ET-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:180 il codice della richiesta sotto il titolo; recruiting/requisitions/page.tsx:104 il codice si scrive a mano sul modello «REQ-2026-001»; recruiting/requisitions/page.tsx:114 posizioni scelte come «titolo (codice)»",
+   "gravita": "lieve",
+   "classe": "codice-tecnico-a-video",
+   "proposta": "Codice assegnato dal server e tolto dalla vista"
+  },
+  {
+   "criteri": [
+    "ET-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:157 l'errore di caricamento è «Non è stato possibile caricare il recruiting» (locales/it/hr.json recruiting.error)",
+   "gravita": "lieve",
+   "classe": "termine-inglese-nel-testo-italiano",
+   "proposta": "«…la selezione»"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "voce «Richieste di assunzione», titolo «Richieste di personale» (locales/it/hr.json recruiting.requisitions.title)",
+   "gravita": "lieve",
+   "classe": "un-concetto-molti-nomi",
+   "proposta": "Un nome solo"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna persona a video"
+  },
+  {
+   "criteri": [
+    "ET-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "testi con le forme di i18next"
+  },
+  {
+   "criteri": [
+    "ET-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la descrizione dice che cosa si trova (recruiting.requisitions.description)"
+  },
+  {
+   "criteri": [
+    "ET-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:159 vuoto con titolo e motivo (recruiting.requisitions.emptyTitle, emptyDesc)"
+  },
+  {
+   "criteri": [
+    "ET-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna misura"
+  },
+  {
+   "criteri": [
+    "ET-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun aiuto"
+  },
+  {
+   "criteri": [
+    "ET-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun nome usato per due concetti nella pagina"
+  },
+  {
+   "criteri": [
+    "TB-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:165-168 mancano unità, apertura, giorni di apertura, chi la segue e quante candidature ha",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Colonne Unità, Aperta il, Giorni, Candidature"
+  },
+  {
+   "criteri": [
+    "TB-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "intestazioni brevi e parlanti"
+  },
+  {
+   "criteri": [
+    "TB-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+   "misura": "processo A: schermata a 1440 px della tabella"
+  },
+  {
+   "criteri": [
+    "TB-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:161 la tabella sta in un riquadro con scorrimento orizzontale",
+   "misura": "processo A: tabella a 1280 px"
+  },
+  {
+   "criteri": [
+    "TB-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "lib/recruiting.ts:103 al più 200 richieste, senza pagine né avviso",
+   "gravita": "media",
+   "classe": "tabella-a-mano-senza-paginazione",
+   "proposta": "DataTablePanel con paginazione del server"
+  },
+  {
+   "criteri": [
+    "TB-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:165-168 nessuna colonna ordinabile",
+   "gravita": "lieve",
+   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+   "proposta": "Ordinamento per età e stato"
+  },
+  {
+   "criteri": [
+    "TB-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:154-206 nessuna ricerca né filtro",
+   "gravita": "media",
+   "classe": "filtri-dell-api-non-esposti",
+   "proposta": "Ricerca e filtri dell'API"
+  },
+  {
+   "criteri": [
+    "TB-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:168 lo stato chiude la riga"
+  },
+  {
+   "criteri": [
+    "TB-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:183 «—» per il motivo mancante"
+  },
+  {
+   "criteri": [
+    "TB-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:178 la riga apre la posizione, non la richiesta: annunci e candidature della richiesta non si raggiungono",
+   "gravita": "lieve",
+   "classe": "scheda-che-rimanda-altrove",
+   "proposta": "Pagina della richiesta con annunci e candidature"
+  },
+  {
+   "criteri": [
+    "TB-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
+   "misura": "processo A: schermata a 390 px"
+  },
+  {
+   "criteri": [
+    "TB-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna colonna da sommare a video"
+  },
+  {
+   "criteri": [
+    "SP-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "una sola tabella"
+  },
+  {
+   "criteri": [
+    "SP-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:91-152 il primo schermo è il modulo di creazione",
+   "gravita": "media",
+   "classe": "modulo-di-creazione-sopra-il-titolo",
+   "proposta": "Sintesi ed elenco nel primo schermo"
+  },
+  {
+   "criteri": [
+    "SP-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:88-206 modulo ed elenco nella stessa pagina lunga",
+   "gravita": "lieve",
+   "classe": "pagina-lunga-senza-schede",
+   "proposta": "Modulo in una finestra"
+  },
+  {
+   "criteri": [
+    "SP-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:89 PageHeader comune"
+  },
+  {
+   "criteri": [
+    "SP-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:88 spaziatura `space-y-8` contro `space-y-6` delle sorelle Colloqui, Offerte, Selezione interna e di DataTablePanel",
+   "gravita": "lieve",
+   "classe": "sottogruppo-selezione-disomogeneo",
+   "proposta": "Una spaziatura per tutte"
+  },
+  {
+   "criteri": [
+    "SP-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun dato evidenziato: le richieste ferme hanno il peso delle altre",
+   "gravita": "lieve",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Eccezioni in evidenza"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "SP-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:91-152 il modulo di creazione sta fra il titolo e l'elenco, aperto, senza pulsante che lo apra",
+   "gravita": "media",
+   "classe": "modulo-di-creazione-sopra-il-titolo",
+   "proposta": "Pulsante «Nuova richiesta» che apre il modulo in una finestra"
+  },
+  {
+   "criteri": [
+    "IN-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "collegamenti e comandi agiscono"
+  },
+  {
+   "criteri": [
+    "IN-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun comando finto"
+  },
+  {
+   "criteri": [
+    "IN-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "job-requisitions/service.ts:108-117 il server rifiuta solo date incoerenti; la select (recruiting/requisitions/page.tsx:186-198) manda il solo stato"
+  },
+  {
+   "criteri": [
+    "IN-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:76-80 esito a video e elenco aggiornato"
+  },
+  {
+   "criteri": [
+    "IN-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:191 la select si disattiva durante la scrittura; il resto dell'attesa è della barra comune",
+   "misura": "processo A: scrittura lenta, si vede l'attesa?"
+  },
+  {
+   "criteri": [
+    "IN-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna finestra"
+  },
+  {
+   "criteri": [
+    "IN-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:186-198 lo stato compare due volte, come etichetta e come select accanto",
+   "gravita": "lieve",
+   "classe": "doppio-comando-per-la-stessa-cosa",
+   "proposta": "Un solo controllo: l'etichetta che apre il cambio di stato"
+  },
+  {
+   "criteri": [
+    "IN-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:74-83 e recruiting/requisitions/page.tsx:187-195 il cambio di stato scrive alla scelta, senza conferma, anche per «Coperta» e «Annullata»",
+   "gravita": "media",
+   "classe": "scrittura-senza-conferma",
+   "proposta": "Conferma per gli stati che chiudono la richiesta"
+  },
+  {
+   "criteri": [
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun filtro né scheda da ricordare"
+  },
+  {
+   "criteri": [
+    "IN-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "lo stato scritto qui si rilegge nella panoramica e nella lente, che contano «aperte» in due modi (vedi VD-01 della panoramica)",
+   "misura": "processo A: aprire una richiesta e rileggere panoramica e quadro"
+  },
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "locales/it/shell.json nav.voci: «Richieste di assunzione» senza l'iniziale maiuscola su Assunzione (app/(authenticated)/layout.tsx:546)",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "«Richieste di Assunzione»"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "voce «Richieste di assunzione», titolo «Richieste di personale»",
+   "gravita": "lieve",
+   "classe": "titolo-diverso-dalla-voce",
+   "proposta": "Titolo uguale alla voce"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "db/migrations/000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:65-67 la voce chiede `requisition:read`; per il TENANT_ADMIN il perimetro è vuoto salvo che guidi un'unità (scope/recruiting.ts:37-53)",
+   "misura": "processo A: voce e pagina con il TENANT_ADMIN di RTL, con un capo che assume e con la Responsabile Direzione HR"
+  },
+  {
+   "criteri": [
+    "NV-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "NV-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "lib/menu-albero.ts:282-290 voce della Selezione"
+  },
+  {
+   "criteri": [
+    "NV-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la pagina non ha un ritorno alla panoramica; il percorso è del guscio",
+   "misura": "processo A: percorso visibile e ritorno a /recruiting"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "richieste di assunzione nel gruppo delle persone"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:155 StatoCaricamento è una rotella (components/stato-pagina.tsx:32-46)",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro della tabella"
+  },
+  {
+   "criteri": [
+    "ST-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:159 vuoto con il motivo"
+  },
+  {
+   "criteri": [
+    "ST-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:71 e recruiting/requisitions/page.tsx:82 l'errore di scrittura è il messaggio del server così com'è: job-requisitions/service.ts:92-94 «esiste gia'» con l'accento apostrofato",
+   "gravita": "lieve",
+   "classe": "errore-dell-api-grezzo",
+   "proposta": "Messaggi per codice d'errore nei testi della pagina"
+  },
+  {
+   "criteri": [
+    "ST-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "nessun StatoNegato nella pagina",
+   "misura": "processo A: la pagina con una persona senza `requisition:read`"
+  },
+  {
+   "criteri": [
+    "ST-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "una sola vista di dati (le posizioni servono al modulo)"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "errori di rete e console si vedono solo dal vivo",
+   "misura": "processo A: console e chiamate /v1/*"
+  },
+  {
+   "criteri": [
+    "AG-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale degli agenti sulle righe: richieste ferme, posti scoperti da oltre 90 giorni",
+   "gravita": "grave",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Segnali sulle righe con il perché e la proposta"
+  },
+  {
+   "criteri": [
+    "AG-02"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il quadro dell'area «selezione» mostra la lente delle selezioni lunghe (quadro/lenti.ts:404-422)",
+   "misura": "processo A: quadro su /recruiting/requisitions con RTL"
+  },
+  {
+   "criteri": [
+    "AG-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna proposta da confermare"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "job-requisitions/service.ts:119 la modifica registra chi l'ha fatta, ma la pagina non dice chi ha aperto, approvato o chiuso una richiesta né quando",
+   "gravita": "media",
+   "classe": "nessun-registro-delle-modifiche",
+   "proposta": "Ultimo passaggio di stato con chi e quando"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+  },
+  {
+   "criteri": [
+    "AG-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun testo d'agente grezzo"
+  },
+  {
+   "criteri": [
+    "AG-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna sintesi in frase",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "«8 richieste aperte, 2 oltre 60 giorni, 3 bozze da approvare»"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "apps/agent-gateway/src/concetti-esclusi.ts:92 la radice «candidat» porta l'agente ai concetti candidates e candidate-applications; che le azioni della pagina esistano come strumenti con lo stesso permesso non si vede dal codice della pagina",
+   "misura": "python docs/kb/tools/check_concetti_agente.py e una domanda all'assistente sulla stessa vista, con la Responsabile Direzione HR di RTL"
+  },
+  {
+   "criteri": [
+    "AG-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:186-198 chi approva una richiesta sceglie «Approvata» nella select senza vedere note, inizio previsto e costo del posto (job-requisitions/repository.ts:39-57 le note arrivano e non si vedono)",
+   "gravita": "media",
+   "classe": "decisione-senza-vedere-la-proposta",
+   "proposta": "Approvazione in una finestra con la richiesta intera"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto e tastiera si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina"
+  },
+  {
+   "criteri": [
+    "AC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:186 stato a parole"
+  },
+  {
+   "criteri": [
+    "AC-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:188 la select ha `aria-label`"
+  },
+  {
+   "criteri": [
+    "AC-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "intestazioni `text-xs` in maiuscolo; corpo `text-sm`",
+   "misura": "processo A: misura del testo"
+  },
+  {
+   "criteri": [
+    "AC-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "PageHeader con h1; i livelli degli stati si misurano",
+   "misura": "processo A: axe heading-order"
+  },
+  {
+   "criteri": [
+    "RS-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun dato sensibile a video"
+  },
+  {
+   "criteri": [
+    "RS-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun aggregato"
+  },
+  {
+   "criteri": [
+    "RS-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun dato personale a video"
+  },
+  {
+   "criteri": [
+    "RS-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "recruiting/requisitions/page.tsx:51 senza `requisition:manage` modulo e select non compaiono"
+  },
+  {
+   "criteri": [
+    "MK-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "SAP SuccessFactors mostra nella dashboard delle richieste l'età media in giorni (KBA 3291461) e i giorni nello stato (KBA 3494642); Workday i giorni di apertura per richiesta (fonti nella scheda, lette il 2026-12-07): qui nessuna età",
+   "gravita": "grave",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Età, giorni nello stato, avanzamento"
+  },
+  {
+   "criteri": [
+    "MK-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "un modulo e un elenco: impressione di registro, non di gestione",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Vedi MK-01"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "con RTL popolata l'elenco è pieno",
+   "misura": "processo A: /recruiting/requisitions con RTL"
+  },
+  {
+   "criteri": [
+    "MK-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le richieste dei 36 mesi non hanno storia",
+   "gravita": "lieve",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Andamento per mese"
+  },
+  {
+   "criteri": [
+    "MK-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tabella a mano, diversa dalle pagine curate",
+   "gravita": "lieve",
+   "classe": "sottogruppo-selezione-disomogeneo",
+   "proposta": "DataTablePanel"
+  },
+  {
+   "criteri": [
+    "MK-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "db/seeds/storia36/14_selezione.sql:13-21 le richieste vengono dal flusso di selezione"
+  },
+  {
+   "criteri": [
+    "MK-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuno strumento di lavorazione interna"
+  },
+  {
+   "criteri": [
+    "VD-13",
+    "VD-14",
+    "VA-16",
+    "VA-17",
+    "SP-09",
+    "IN-12",
+    "AG-10",
+    "RS-05",
+    "RS-06",
+    "RS-07"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

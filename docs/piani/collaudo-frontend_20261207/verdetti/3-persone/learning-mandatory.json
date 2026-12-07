@@ -1,0 +1,757 @@
+{
+ "rotta": "/learning/mandatory",
+ "gruppo": "GESTIONE DELLE PERSONE",
+ "sottogruppo": "Formazione",
+ "voce": "Formazione obbligatoria",
+ "file": "apps/web/src/app/(authenticated)/learning/mandatory/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+  },
+  {
+   "criteri": [
+    "NV-05",
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+   "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "chiamate e console si leggono solo a pagina aperta",
+   "misura": "processo A: rete e console all'apertura e a ogni comando della pagina"
+  },
+  {
+   "criteri": [
+    "PC-01",
+    "PC-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/mandatory-training/service.ts:17-22 `resolveOrgReadScope`: mandati HR sul tenant, capi sulla loro catena, gli altri su sé stessi; modules/mandatory-training/repository.ts:60 e :67-69 filtro di tenant e di persone"
+  },
+  {
+   "criteri": [
+    "PC-02",
+    "PC-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "learning/mandatory/page.tsx:58 l'intestazione non dice di chi sono le voci (la banca, la mia catena, solo io) né a che data è calcolato lo stato",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "riga in testa: «La tua catena: Filiale di Torino, 9 persone · stato al 07/12/2026»"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "unica pagina del sottogruppo con carte di sintesi e una tabella scritta a mano (learning/mandatory/page.tsx:67-133); le sorelle sono cataloghi su DataTablePanel",
+   "gravita": "media",
+   "classe": "sottogruppo-formazione-disomogeneo",
+   "proposta": "ossatura comune del sottogruppo"
+  },
+  {
+   "criteri": [
+    "PC-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "learning/mandatory/page.tsx:67-133 sintesi in testa (scadute, in scadenza, completate, persone), poi le voci in ordine di scadenza"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/mandatory-training/service.ts:23-27 i conteggi per stato sommano tutte le voci del perimetro, dichiarate «su N assegnazioni» (learning/mandatory/page.tsx:73)"
+  },
+  {
+   "criteri": [
+    "PC-08",
+    "PC-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non è un contesto né un catalogo"
+  },
+  {
+   "criteri": [
+    "VD-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "le scadute e le persone devono coincidere con quanto mostrano le pagine personali e la panoramica di persona",
+   "misura": "su RTL: scadute di /v1/mandatory-training come Responsabile Direzione HR contro la somma delle /v1/me di tre persone"
+  },
+  {
+   "criteri": [
+    "VD-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "lo stato è calcolato a oggi (modules/mandatory-training/repository.ts:17-26) ma la pagina non lo dice; non si legge da dove viene l'assegnazione (campagna, persona, agente)",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "«stato al 07/12/2026» e colonna o dettaglio «Assegnata da»"
+  },
+  {
+   "criteri": [
+    "VD-03",
+    "VD-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "learning/mandatory/page.tsx:59-65 negato, caricamento, errore e dati distinti; i conteggi li fa il server su tutte le voci (modules/mandatory-training/service.ts:23-27)"
+  },
+  {
+   "criteri": [
+    "VD-04",
+    "VD-09"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "titoli, scadenze e stati arrivano dal database",
+   "misura": "su RTL: scadenze plausibili (non tutte scadute da anni), nessuna voce di prova"
+  },
+  {
+   "criteri": [
+    "VD-05",
+    "VA-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "learning/mandatory/page.tsx:72-73 «Completate» è un numero «su N assegnazioni»: manca la percentuale in regola, che è la misura che un regolatore chiede, e manca un termine di confronto (soglia, anno prima)",
+   "gravita": "media",
+   "classe": "indicatore-senza-soglia",
+   "proposta": "«In regola: 87% (soglia 100%)» con il confronto con l'anno prima"
+  },
+  {
+   "criteri": [
+    "VD-07",
+    "VA-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "packages/shared/src/schemas/mandatory-training.ts:25-39 la voce non porta la norma (IVASS, antiriciclaggio, MiFID, sicurezza sul lavoro), le ore richieste né il periodo di validità: la pagina non può dire se la banca è in regola con l'obbligo IVASS di aggiornamento o con l'aggiornamento della sicurezza",
+   "gravita": "grave",
+   "classe": "obbligo-senza-norma",
+   "proposta": "campi norma, ore richieste e periodicità sull'assegnazione obbligatoria; colonna Norma e sintesi per norma"
+  },
+  {
+   "criteri": [
+    "VD-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "lo stato è una fotografia a oggi; i conteggi non sono flussi"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "learning/mandatory/page.tsx:121-122 unità e titolo ripiegano su «—»",
+   "gravita": "lieve",
+   "classe": "colonna-costante-o-vuota-per-costruzione",
+   "proposta": "un'assegnazione senza titolo è un segnale, non una cella vuota"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "learning/mandatory/page.tsx:125 scadenza con `fmt.data`; modules/mandatory-training/repository.ts:57 giorni calcolati dal database",
+   "misura": "su RTL: scadenze prima dell'assegnazione o nel passato remoto"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "modules/mandatory-training/repository.ts:59-69 un'assegnazione per riga; la stessa persona può avere lo stesso corso due volte",
+   "misura": "su RTL: coppie persona e corso ripetute"
+  },
+  {
+   "criteri": [
+    "RS-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "modules/mandatory-training/repository.ts:60 unisce le persone del tenant senza filtrare chi è uscito (nessun filtro di persona in forza)",
+   "misura": "su RTL: righe di persone cessate nella vista «Tutte»"
+  },
+  {
+   "criteri": [
+    "VA-01",
+    "VA-02",
+    "VA-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "risponde a «chi deve completare la formazione obbligatoria e per quando», ordinata per scadenza (modules/mandatory-training/repository.ts:70, locales/it/hr.json:2194)"
+  },
+  {
+   "criteri": [
+    "VA-04",
+    "MK-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun andamento: il tasso di conformità mese per mese sui 36 mesi di RTL non c'è",
+   "gravita": "media",
+   "classe": "misura-senza-periodo",
+   "proposta": "andamento della conformità per norma e per unità"
+  },
+  {
+   "criteri": [
+    "VA-05",
+    "AG-01",
+    "AG-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le scadute si contano ma non si spiegano (chi, perché, che cosa proporre: sollecito, iscrizione a un'edizione)",
+   "gravita": "media",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "frase e segnali dell'agente: «12 scadute, 8 nella Filiale di Torino; proposta: sollecito ai responsabili»"
+  },
+  {
+   "criteri": [
+    "VA-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna scomposizione per unità, norma o ruolo",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "scomposizione per unità e per norma"
+  },
+  {
+   "criteri": [
+    "VA-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna proiezione: le scadenze dei prossimi 3 mesi e il carico per le edizioni non si vedono",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "scadenze per mese nei prossimi 6 mesi"
+  },
+  {
+   "criteri": [
+    "VA-10",
+    "VA-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "learning/mandatory/page.tsx:67-77 quattro carte con descrizione; colonne essenziali"
+  },
+  {
+   "criteri": [
+    "VA-12",
+    "TB-10",
+    "IN-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "learning/mandatory/page.tsx:120 la persona è testo (components/nome-persona.tsx:16-19) e il corso non apre niente: dalla scaduta non si arriva al sollecito o all'iscrizione",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "nome che apre la scheda della persona; azioni «Sollecita» e «Iscrivi a un'edizione» da confermare"
+  },
+  {
+   "criteri": [
+    "VA-13"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "packages/shared/src/schemas/mandatory-training.ts:42-48 i conteggi per stato comprendono IN_CORSO e DA_INIZIARE, che non hanno una carta; la pagina ne mostra quattro su sei",
+   "gravita": "lieve",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "barra di composizione per stato"
+  },
+  {
+   "criteri": [
+    "VA-14",
+    "VA-15",
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-09",
+    "RA-10",
+    "RA-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun piano, coda o grafico"
+  },
+  {
+   "criteri": [
+    "RA-01",
+    "RA-06",
+    "RA-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "learning/mandatory/page.tsx:68-76 conteggi con `fmt.numero`, scadenze con `fmt.data` (learning/mandatory/page.tsx:125)"
+  },
+  {
+   "criteri": [
+    "RA-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "learning/mandatory/page.tsx:126-127 per una voce scaduta la colonna «Giorni alla scadenza» mostra un numero negativo (packages/shared/src/schemas/mandatory-training.ts:36)",
+   "gravita": "lieve",
+   "classe": "periodo-grezzo-a-video",
+   "proposta": "«scaduta da 12 giorni» / «tra 5 giorni»"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "learning/mandatory/page.tsx:68-75 le quattro carte hanno la stessa icona colorata (`text-palette-2`) per scadute e completate",
+   "gravita": "lieve",
+   "classe": "stato-senza-colore-di-significato",
+   "proposta": "rosso per scadute, ambra per in scadenza, verde per completate"
+  },
+  {
+   "criteri": [
+    "ET-01",
+    "ET-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "etichette e plurali italiani (locales/it/hr.json:2203-2208, :2219-2238)"
+  },
+  {
+   "criteri": [
+    "ET-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "learning/mandatory/page.tsx:68-76 le carte non hanno aiuto: «In scadenza» vuol dire entro 30 giorni (modules/mandatory-training/repository.ts:15), scritto solo nella descrizione",
+   "gravita": "lieve",
+   "classe": "indicatore-senza-glossario",
+   "proposta": "aiuto su ogni carta con la regola"
+  },
+  {
+   "criteri": [
+    "ET-03",
+    "ET-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "stati e tipi tradotti (learning/mandatory/page.tsx:123, :128); nessun codice a video"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il corso qui è «Corso» (locales/it/hr.json:2229), nella Panoramica «modulo» (hr.json:806)",
+   "gravita": "lieve",
+   "classe": "un-concetto-molti-nomi",
+   "proposta": "un nome solo"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "packages/shared/src/schemas/mandatory-training.ts:28 «Cognome, Nome» dall'API e ordine per cognome a parità di scadenza (modules/mandatory-training/repository.ts:70)"
+  },
+  {
+   "criteri": [
+    "ET-09",
+    "ST-02",
+    "ST-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "vuoto con il motivo (locales/it/hr.json:2205); accesso negato con StatoNegato (learning/mandatory/page.tsx:59-60)"
+  },
+  {
+   "criteri": [
+    "ET-10",
+    "NV-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "voce e titolo «Formazione obbligatoria» (locales/it/shell.json:128, hr.json:2193); i conteggi dicono che cosa contano"
+  },
+  {
+   "criteri": [
+    "ET-11",
+    "ET-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun aiuto aperto; nessuna parola con due concetti"
+  },
+  {
+   "criteri": [
+    "TB-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "learning/mandatory/page.tsx:105-133 manca la norma; c'è il tipo (Corso, Percorso), che non serve alla decisione",
+   "gravita": "media",
+   "classe": "obbligo-senza-norma",
+   "proposta": "colonne Persona, Unità, Corso, Norma, Scadenza, Stato"
+  },
+  {
+   "criteri": [
+    "TB-02",
+    "ET-07",
+    "AC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "learning/mandatory/page.tsx:106 intestazioni `uppercase` in `text-xs`",
+   "gravita": "lieve",
+   "classe": "intestazioni-tabella-maiuscole-11px",
+   "proposta": "intestazioni in tondo a 12 px"
+  },
+  {
+   "criteri": [
+    "TB-03",
+    "TB-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "larghezze e ripiegamento a pagina aperta",
+   "misura": "processo A: 1440 e 390 px"
+  },
+  {
+   "criteri": [
+    "TB-04",
+    "TB-05",
+    "TB-06",
+    "TB-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "learning/mandatory/page.tsx:104 tabella scritta a mano in `overflow-x-auto`, learning/mandatory/page.tsx:118 tutte le righe senza pagine; ordine fisso per scadenza, nessuna ricerca per nome o unità oltre ai filtri di vista e stato",
+   "gravita": "media",
+   "classe": "tabella-a-mano-senza-paginazione",
+   "proposta": "EntityTable con pagine, ricerca, ordinamento e colonne che si ripiegano"
+  },
+  {
+   "criteri": [
+    "TB-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "learning/mandatory/page.tsx:128 lo stato è l'ultima colonna"
+  },
+  {
+   "criteri": [
+    "TB-09"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "learning/mandatory/page.tsx:121-122 «—» per unità e titolo mancanti",
+   "misura": "su RTL: quante righe hanno «—»"
+  },
+  {
+   "criteri": [
+    "TB-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "le carte in testa fanno da totali"
+  },
+  {
+   "criteri": [
+    "SP-01",
+    "SP-03",
+    "SP-04",
+    "SP-05",
+    "SP-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "learning/mandatory/page.tsx:57-58 intestazione e larghezza comuni; pagina corta; nessun modulo di scrittura"
+  },
+  {
+   "criteri": [
+    "SP-02",
+    "SP-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "learning/mandatory/page.tsx:67-77 il primo schermo sono le scadute e le in scadenza"
+  },
+  {
+   "criteri": [
+    "IN-02",
+    "IN-03",
+    "IN-04",
+    "IN-05",
+    "IN-08",
+    "IN-11",
+    "RS-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina di sola lettura: i soli comandi sono i filtri"
+  },
+  {
+   "criteri": [
+    "IN-06",
+    "IN-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "learning/mandatory/page.tsx:120-121 il nome della persona è testo semplice (components/nome-persona.tsx:16-19) mentre l'unità è un riferimento che si apre (`Riferimento`): due aspetti diversi nella stessa riga",
+   "gravita": "lieve",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "il nome apre la finestra della persona con le sue scadenze"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "learning/mandatory/page.tsx:40-41 vista e stato scelti stanno nello stato del componente",
+   "gravita": "lieve",
+   "classe": "filtri-fuori-dall-indirizzo",
+   "proposta": "`?vista=` e `?stato=` nell'indirizzo"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "voce «Formazione obbligatoria» (locales/it/shell.json:128); app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza solo la prima lettera",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "«Formazione Obbligatoria»"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "voce e rotta chiedono learning:read (db/migrations/000550_le_voci_di_turni_cicli_salariali_e_formazione_obbligatoria.sql:48, modules/mandatory-training/routes.ts:14-15)"
+  },
+  {
+   "criteri": [
+    "NV-06",
+    "NV-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina senza parametri"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la formazione obbligatoria sta nel sottogruppo Formazione"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "learning/mandatory/page.tsx:62 spinner al posto dello scheletro (components/stato-pagina.tsx:32-46)",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "scheletro di carte e righe"
+  },
+  {
+   "criteri": [
+    "ST-03",
+    "ST-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "learning/mandatory/page.tsx:63-64 errore con StatoErrore; una sola chiamata"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "una chiamata con tutte le voci del perimetro, senza pagine",
+   "misura": "processo A: tempo di apertura come Responsabile Direzione HR su tutto il tenant"
+  },
+  {
+   "criteri": [
+    "AG-02",
+    "AG-03",
+    "AG-06",
+    "AG-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale, proposta o testo d'agente"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "non si vede chi ha assegnato l'obbligo né chi ha esonerato una persona",
+   "gravita": "lieve",
+   "classe": "nessun-registro-delle-modifiche",
+   "proposta": "«Assegnata da» ed «Esonerata da» nel dettaglio, persona o agente"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "pagina di lettura",
+   "misura": "processo A: l'assistente elenca le scadute della catena con lo stesso perimetro?"
+  },
+  {
+   "criteri": [
+    "AC-02",
+    "AC-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "stato con testo (learning/mandatory/page.tsx:128); selettori con etichetta (learning/mandatory/page.tsx:80-95)"
+  },
+  {
+   "criteri": [
+    "AC-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "learning/mandatory/page.tsx:105 la tabella scritta a mano non ha didascalia né nome di regione",
+   "gravita": "lieve",
+   "classe": "nome-accessibile-generico",
+   "proposta": "`caption` o `aria-label` della tabella"
+  },
+  {
+   "criteri": [
+    "RS-01",
+    "RS-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuna classe sensibile (retribuzione, valutazione) e nessun aggregato su pochi"
+  },
+  {
+   "criteri": [
+    "MK-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "SAP SuccessFactors Learning dà al responsabile un cruscotto della squadra con le voci in ritardo, i solleciti e un indicatore di conformità del piano (https://userapps.support.sap.com/sap/support/knowledge/en/3574192 e https://userapps.support.sap.com/sap/support/knowledge/en/3692248, estratti letti il 2026-12-07); Workday separa le assegnazioni richieste e ripete la formazione a scadenza (https://hr.wisc.edu/hr-guides/for-hr-professionals/overview-of-the-learning-management-system-in-workday-for-employees/, estratto letto il 2026-12-07). Qui mancano la norma, il sollecito e la ripetizione periodica",
+   "gravita": "grave",
+   "classe": "obbligo-senza-norma",
+   "proposta": "norma e periodicità sull'obbligo, sollecito e iscrizione dalla riga"
+  },
+  {
+   "criteri": [
+    "MK-02",
+    "MK-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "in dieci secondi si legge quante sono scadute e in scadenza (learning/mandatory/page.tsx:67-77)"
+  },
+  {
+   "criteri": [
+    "MK-03",
+    "MK-06",
+    "MK-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "alimentata dalle assegnazioni obbligatorie delle persone (modules/mandatory-training/repository.ts:59-69); nessun segnaposto né strumento di lavorazione"
+  },
+  {
+   "criteri": [
+    "VA-16"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "packages/shared/src/schemas/mandatory-training.ts:25-39 la voce non porta la norma (IVASS, antiriciclaggio, MiFID, sicurezza sul lavoro), le ore richieste né il periodo di validità: la pagina non può dire se la banca è in regola con l'obbligo IVASS di aggiornamento o con l'aggiornamento della sicurezza",
+   "gravita": "grave",
+   "classe": "obbligo-senza-norma",
+   "proposta": "campi norma, ore richieste e periodicità sull'assegnazione obbligatoria; colonna Norma e sintesi per norma"
+  },
+  {
+   "criteri": [
+    "VD-13",
+    "VD-14",
+    "VA-17",
+    "SP-09",
+    "IN-12",
+    "AG-10",
+    "RS-05",
+    "RS-06",
+    "RS-07"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

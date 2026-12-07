@@ -1,0 +1,1253 @@
+{
+ "rotta": "/career-succession",
+ "gruppo": "GESTIONE DELLE PERSONE",
+ "sottogruppo": "Prestazioni e talento › Sviluppo",
+ "voce": "Carriera e successione",
+ "file": "apps/web/src/app/(authenticated)/career-succession/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:85-111 percorsi, bacini e candidati del tenant"
+  },
+  {
+   "criteri": [
+    "PC-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/successor-candidates/service.ts:50-54 il grafico della prontezza conta tutto il tenant per scelta dichiarata, la tabella dei candidati è la catena di chi guarda (modules/successor-candidates/service.ts:32-47): due perimetri affiancati e nessuno dichiarato",
+   "gravita": "media",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Sotto il grafico «tutto RTL Bank», sotto la tabella «la tua catena»"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "sorelle di Sviluppo con ossature diverse: tabelle a pannello, elenchi a mano, carte, riquadri e griglie (tavola delle sorelle nella scheda)",
+   "gravita": "media",
+   "classe": "sottogruppo-sviluppo-disomogeneo",
+   "proposta": "Ossatura comune per Sviluppo: riga di perimetro, sintesi con eccezioni, andamento, dettaglio"
+  },
+  {
+   "criteri": [
+    "PC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:195-210 un grafico di conteggi e gli elenchi: nessuna eccezione (posizioni critiche senza successore pronto)",
+   "gravita": "grave",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Sintesi: posizioni critiche coperte, scoperte, con un solo candidato"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:200 total del grafico",
+   "misura": "su RTL: total di /v1/successor-candidates/readiness-distribution uguale al total dei candidati per un ruolo con perimetro tenant"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/successor-candidates/service.ts:32-47 candidati per catena; modules/succession-pools/service.ts:26-36 bacini per titolare; permessi in db/migrations/000005_auth_foundation.sql:348, 476 e 521"
+  },
+  {
+   "criteri": [
+    "PC-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il perimetro non si legge",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Riga di perimetro"
+  },
+  {
+   "criteri": [
+    "PC-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "career-succession/page.tsx monta le tre schede di career-succession/_vista.tsx; career-paths/page.tsx e succession/pools/page.tsx ne montano una o due: tre voci (lib/menu-albero.ts:310-312) per pezzi della stessa pagina",
+   "gravita": "media",
+   "classe": "pagina-doppione",
+   "proposta": "Una pagina con schede nell'indirizzo e una voce; oppure pagine senza sovrapposizioni"
+  },
+  {
+   "criteri": [
+    "PC-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "la scheda dei percorsi è giudicata nella pagina Percorsi di carriera"
+  },
+  {
+   "criteri": [
+    "VD-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "livello di prontezza indicato a mano",
+   "misura": "su RTL: candidati «pronti ora» uguali alla somma di «Pronti ora» della revisione dei talenti (admin.json talentReview.cols.readyNow)"
+  },
+  {
+   "criteri": [
+    "VD-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna data dei dati",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Data dei dati"
+  },
+  {
+   "criteri": [
+    "VD-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/successor-candidates/service.ts:66-67 sotto il mandato di piattaforma restituisce le barre vuote con `masked`; career-succession/_vista.tsx:200-205 disegna il grafico (total > 0) senza barre e senza dire che è mascherato",
+   "gravita": "media",
+   "classe": "mascherato-come-mancante",
+   "proposta": "Grafico sostituito da «distribuzione mascherata»"
+  },
+  {
+   "criteri": [
+    "VD-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "dati delle successioni",
+   "misura": "su RTL: distribuzione credibile dei livelli di prontezza"
+  },
+  {
+   "criteri": [
+    "VD-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:124-128 conteggi interi"
+  },
+  {
+   "criteri": [
+    "VD-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "fotografia di oggi"
+  },
+  {
+   "criteri": [
+    "VD-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "nomi e titoli dal dato",
+   "misura": "su RTL: nomi coerenti con una banca"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:58-65 colonne dei candidati",
+   "misura": "su RTL: candidati senza livello di prontezza"
+  },
+  {
+   "criteri": [
+    "VD-09"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "righe dal dato",
+   "misura": "su RTL: nessuna riga di prova o di collaudo"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:164, 182 e 217 pagine del server"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna data a video"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "una riga per candidato e bacino",
+   "misura": "su RTL: la stessa persona due volte nello stesso bacino"
+  },
+  {
+   "criteri": [
+    "VA-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la domanda «le posizioni critiche hanno successori pronti?» non ha risposta: bacini senza posizione, candidati in un elenco a parte",
+   "gravita": "grave",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Vista per posizione: titolare, successori, prontezza"
+  },
+  {
+   "criteri": [
+    "VA-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "senza la posizione il bacino non serve a decidere",
+   "gravita": "grave",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Vedi VA-13"
+  },
+  {
+   "criteri": [
+    "VA-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun confronto fra copertura attuale e obiettivo",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Copertura contro obiettivo"
+  },
+  {
+   "criteri": [
+    "VA-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun andamento della copertura delle successioni",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Andamento della copertura sui 36 mesi"
+  },
+  {
+   "criteri": [
+    "VA-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "una posizione critica senza successore non emerge",
+   "gravita": "grave",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Eccezioni in testa"
+  },
+  {
+   "criteri": [
+    "VA-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "candidati «non valutati» (UNASSESSED) restano un numero sull'asse",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Elenco dei candidati da valutare"
+  },
+  {
+   "criteri": [
+    "VA-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna scomposizione per unità o criticità",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Copertura per unità"
+  },
+  {
+   "criteri": [
+    "VA-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/successor-candidates/repository.ts:104 candidati per data di creazione",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Prima i candidati delle posizioni critiche"
+  },
+  {
+   "criteri": [
+    "VA-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuno scenario (uscita del titolare, promozione del candidato)",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Scenario «se esce il titolare»"
+  },
+  {
+   "criteri": [
+    "VA-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun riquadro"
+  },
+  {
+   "criteri": [
+    "VA-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "colonne usate"
+  },
+  {
+   "criteri": [
+    "VA-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "dal bacino non si va alla posizione né dal candidato alla sua scheda",
+   "gravita": "media",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Clic verso posizione e persona"
+  },
+  {
+   "criteri": [
+    "VA-13"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:52-57 il bacino arriva con positionId (packages/shared/src/schemas/succession-pools.ts:14-25) e la tabella lo scarta, mentre locales/it/hr.json career.pagine.tavole.descrizione promette «per posizione»",
+   "gravita": "grave",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Colonna Posizione con titolare e criticità"
+  },
+  {
+   "criteri": [
+    "VA-14"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non è un piano con fasi e scadenze"
+  },
+  {
+   "criteri": [
+    "VA-15"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non è una coda di decisioni"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "grafico a barre per una distribuzione e tabelle per gli elenchi"
+  },
+  {
+   "criteri": [
+    "RA-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:113-137 barre ordinate per livello (career-succession/_vista.tsx:20-24)"
+  },
+  {
+   "criteri": [
+    "RA-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:200-205 grafico senza clic verso i candidati del livello",
+   "gravita": "lieve",
+   "classe": "grafico-statico",
+   "proposta": "Clic sulla barra: candidati del livello"
+  },
+  {
+   "criteri": [
+    "RA-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:121 etichette ruotate di 20 gradi",
+   "misura": "processo A: etichette dell'asse leggibili a 1280 px"
+  },
+  {
+   "criteri": [
+    "RA-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:42-44 i codici interni non si mostrano"
+  },
+  {
+   "criteri": [
+    "RA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun numero grezzo"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "stati con EnumStatusPill",
+   "misura": "processo A: colori di stato costanti"
+  },
+  {
+   "criteri": [
+    "RA-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun decimale"
+  },
+  {
+   "criteri": [
+    "RA-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:125-128 asse da zero con passo intero"
+  },
+  {
+   "criteri": [
+    "RA-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun organigramma o grafo"
+  },
+  {
+   "criteri": [
+    "RA-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun legame disegnato"
+  },
+  {
+   "criteri": [
+    "ET-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "locales/it/hr.json career.description rimanda alla prontezza «in Approfondimenti», sezione che la barra non ha (la prontezza è in Sviluppo, lib/menu-albero.ts:313)",
+   "gravita": "lieve",
+   "classe": "etichetta-che-inganna",
+   "proposta": "Rimando con il nome della voce: «Prontezza alla successione»"
+  },
+  {
+   "criteri": [
+    "ET-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "conteggi senza formula"
+  },
+  {
+   "criteri": [
+    "ET-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/successor-candidates/repository.ts:126-131 il livello mancante diventa «UNASSESSED»; locales/it/common.json enums.readinessLevel non lo traduce e lib/enum-labels.ts:28-32 restituisce il codice grezzo quando non ha «_»: l'asse mostra UNASSESSED",
+   "gravita": "media",
+   "classe": "codice-tecnico-a-video",
+   "proposta": "Etichetta «Non valutato»"
+  },
+  {
+   "criteri": [
+    "ET-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«UNASSESSED» in inglese sull'asse (vedi ET-03)",
+   "gravita": "lieve",
+   "classe": "termine-inglese-a-video",
+   "proposta": "Vedi ET-03"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la stessa fascia ha tre insiemi di nomi: locales/it/common.json enums.readinessLevel «Pronto entro 6 mesi», enums.horizon «Pronto in 6 mesi», locales/it/admin.json insightsReadiness.horizon; e il bacino si chiama «tavola di rimpiazzo», «bacino di successione» e «pool»",
+   "gravita": "media",
+   "classe": "un-concetto-molti-nomi",
+   "proposta": "Un insieme di etichette per le fasce; un nome per il bacino"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/successor-candidates/repository.ts:101 «Cognome, Nome»"
+  },
+  {
+   "criteri": [
+    "ET-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "conteggi con le forme singolare e plurale di i18next"
+  },
+  {
+   "criteri": [
+    "ET-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "titolo uguale alla voce"
+  },
+  {
+   "criteri": [
+    "ET-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "vuoti delle tabelle in parole"
+  },
+  {
+   "criteri": [
+    "ET-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "«Prontezza dei candidati» conta i candidati per livello"
+  },
+  {
+   "criteri": [
+    "ET-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "lib/glossario.ts:45-56 `spiegazioneDi` lega l'aiuto all'intestazione per parola (components/spiegazione.tsx:58-69)",
+   "misura": "processo A: aiuto sulle intestazioni Persona, Bacino, Prontezza, Stato e testo che compare"
+  },
+  {
+   "criteri": [
+    "ET-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la parola «prontezza» copre tre misure: il livello indicato a mano per i candidati dei bacini (career-succession/_vista.tsx:58-65, locales/it/common.json enums.readinessLevel), il punteggio 0-100 del modello (insights/succession-readiness/page.tsx:79-109, modules/insights/service.ts:301-317) e i valori importati della revisione dei talenti (locales/it/admin.json talentReview.description «I punteggi di prontezza qui sono quelli importati»)",
+   "gravita": "grave",
+   "classe": "stesso-nome-per-concetti-diversi",
+   "proposta": "Tre nomi per tre misure: «livello indicato» (bacini), «prontezza calcolata» (modello), «prontezza importata» (revisione), con un rimando fra loro"
+  },
+  {
+   "criteri": [
+    "TB-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:52-57 bacini con nome e stato soltanto: mancano posizione, titolare e numero di successori pronti",
+   "gravita": "grave",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Colonne: posizione, titolare, criticità, successori pronti ora / entro un anno, stato"
+  },
+  {
+   "criteri": [
+    "TB-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "intestazioni brevi"
+  },
+  {
+   "criteri": [
+    "TB-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+   "misura": "processo A: schermata a 1440 px delle tabelle"
+  },
+  {
+   "criteri": [
+    "TB-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:205-216 sotto md le righe si ripiegano; nessuna tabella più larga della pagina nel codice"
+  },
+  {
+   "criteri": [
+    "TB-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:164, 182 e 217 pagine del server"
+  },
+  {
+   "criteri": [
+    "TB-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun ordinamento; percorsi e bacini per nome (modules/career-paths/repository.ts:85, modules/succession-pools/repository.ts:108)",
+   "gravita": "lieve",
+   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+   "proposta": "Ordinamento per criticità della posizione e prontezza"
+  },
+  {
+   "criteri": [
+    "TB-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna ricerca né filtro",
+   "gravita": "media",
+   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+   "proposta": "Ricerca per persona e posizione, filtro per prontezza"
+  },
+  {
+   "criteri": [
+    "TB-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "stato nelle colonne",
+   "misura": "processo A: lo stato chiude la riga"
+  },
+  {
+   "criteri": [
+    "TB-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:200-201 una colonna vuota in tutte le righe esce dalla tabella"
+  },
+  {
+   "criteri": [
+    "TB-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:266-271 senza `onRowClick` il clic sulla riga apre la «scheda della riga» e components/data-table-panel.tsx:296-311 la riempie con le stesse colonne già visibili (MODALE.media, lib/modale.ts:25): niente in più",
+   "gravita": "media",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "La riga apre la sua catena (persona, ciclo, posizione) o la scheda ampia con ciò che la riga non mostra"
+  },
+  {
+   "criteri": [
+    "TB-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
+   "misura": "processo A: schermata a 390 px"
+  },
+  {
+   "criteri": [
+    "TB-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna colonna da sommare"
+  },
+  {
+   "criteri": [
+    "SP-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "tabelle una per scheda"
+  },
+  {
+   "criteri": [
+    "SP-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il primo schermo è la scheda dei percorsi o un elenco",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Sintesi della copertura in testa"
+  },
+  {
+   "criteri": [
+    "SP-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:143-155 schede interne sotto le schede di sezione: due livelli di schede",
+   "gravita": "lieve",
+   "classe": "doppio-comando-per-la-stessa-cosa",
+   "proposta": "Un livello di schede"
+  },
+  {
+   "criteri": [
+    "SP-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:141 PageHeader"
+  },
+  {
+   "criteri": [
+    "SP-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:140 `max-w-7xl`"
+  },
+  {
+   "criteri": [
+    "SP-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le posizioni scoperte non sono in evidenza",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Eccezioni in evidenza"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "SP-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:139-155 titolo e schede vengono prima dei moduli di gestione (career-succession/gestione.tsx)"
+  },
+  {
+   "criteri": [
+    "IN-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:266-271 senza `onRowClick` il clic sulla riga apre la «scheda della riga» e components/data-table-panel.tsx:296-311 la riempie con le stesse colonne già visibili (MODALE.media, lib/modale.ts:25): niente in più",
+   "gravita": "media",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "Clic sulla riga verso la catena della riga"
+  },
+  {
+   "criteri": [
+    "IN-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le tendine dei moduli di gestione scelgono fra le sole righe della pagina corrente (career-succession/gestione.tsx:78, 264 e 382): un percorso, un bacino o un candidato oltre la prima pagina non si può modificare",
+   "gravita": "media",
+   "classe": "nome-risolto-sulla-pagina-corrente",
+   "proposta": "Tendine con ricerca sul server"
+  },
+  {
+   "criteri": [
+    "IN-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "moduli di gestione mostrati nella vista",
+   "misura": "processo A: un ruolo con sola lettura non vede i moduli, o la scrittura non finisce in 403"
+  },
+  {
+   "criteri": [
+    "IN-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "scritture dei moduli",
+   "misura": "processo A: dopo la scrittura la tabella mostra il cambio"
+  },
+  {
+   "criteri": [
+    "IN-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "scritture brevi",
+   "misura": "processo A: pulsanti bloccati durante la scrittura"
+  },
+  {
+   "criteri": [
+    "IN-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:296 la scheda della riga usa MODALE.media (lib/modale.ts:25) e ripete le colonne",
+   "gravita": "lieve",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "Scheda ampia (MODALE.grande) con la catena"
+  },
+  {
+   "criteri": [
+    "IN-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:259 la riga è cliccabile e lo sembra"
+  },
+  {
+   "criteri": [
+    "IN-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "career-succession/gestione.tsx:114-133, 285-294 e 403-416 creazioni e modifiche (POST, PATCH, PUT) partono senza conferma; solo le cancellazioni la chiedono (career-succession/gestione.tsx:235, 365 e 465)",
+   "gravita": "media",
+   "classe": "scrittura-senza-conferma",
+   "proposta": "Conferma con riepilogo per creazioni e modifiche"
+  },
+  {
+   "criteri": [
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:85 la scheda interna è nello stato della pagina, non nell'indirizzo",
+   "gravita": "lieve",
+   "classe": "stato-non-nell-indirizzo",
+   "proposta": "Scheda nell'indirizzo"
+  },
+  {
+   "criteri": [
+    "IN-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "moduli di gestione",
+   "misura": "processo A: il bacino creato compare nella sua tabella"
+  },
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` mette maiuscola la sola prima lettera: «Carriera e successione» ha più parole piene",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "Iniziale maiuscola per ogni parola piena della voce"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "voce e titolo «Carriera e successione» (locales/it/hr.json career.title)"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "permessi delle tre schede",
+   "misura": "voce visibile con i permessi di carriera e successione (migrazioni 000163 e 000484)"
+  },
+  {
+   "criteri": [
+    "NV-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "NV-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "lib/menu-albero.ts:310 voce della barra nel ramo talento_sviluppo"
+  },
+  {
+   "criteri": [
+    "NV-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/section-tabs.tsx:81-87 il gruppo «career» mette Carriera, Prontezza alla successione e Mentoring in una barra di schede (app/(authenticated)/layout.tsx:794), e le stesse pagine sono voci della barra laterale: due comandi per la stessa cosa; in più career-succession/_vista.tsx:143-155 aggiunge la barra delle schede interne: due barre di schede",
+   "gravita": "lieve",
+   "classe": "doppio-comando-per-la-stessa-cosa",
+   "proposta": "Una sola barra di schede, nell'indirizzo"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "sviluppo delle persone in Sviluppo"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:144-146 (tabelle di career-succession/_vista.tsx:159-217); components/stato-pagina.tsx:32-46 StatoCaricamento è una riga con la rotella, non lo scheletro della pagina",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro con la forma della pagina (Skeleton di @heuresys/ui)"
+  },
+  {
+   "criteri": [
+    "ST-02"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "vuoti delle tabelle",
+   "misura": "processo A: scheda senza righe"
+  },
+  {
+   "criteri": [
+    "ST-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:200-210 se la lettura del grafico fallisce compare «Nessun candidato da rappresentare» (locales/it/hr.json career.pipelineEmpty): l'errore si legge come un vuoto",
+   "gravita": "media",
+   "classe": "vuoto-senza-motivo",
+   "proposta": "StatoErrore con «Riprova» per il grafico"
+  },
+  {
+   "criteri": [
+    "ST-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "StatoErrore",
+   "misura": "processo A: ruolo senza i permessi delle successioni"
+  },
+  {
+   "criteri": [
+    "ST-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "grafico e tabella con letture distinte",
+   "misura": "processo A: grafico in errore e tabella presente"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "errori di rete e console si vedono solo dal vivo",
+   "misura": "processo A: console e chiamate /v1/*"
+  },
+  {
+   "criteri": [
+    "AG-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale degli agenti: posizioni critiche senza successore pronto, bacini vuoti, candidati fermi allo stesso livello da anni",
+   "gravita": "grave",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Segnali del Capo HR ghost sulle posizioni critiche scoperte, con la proposta di candidati (dal calcolo della prontezza)"
+  },
+  {
+   "criteri": [
+    "AG-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale d'agente a video"
+  },
+  {
+   "criteri": [
+    "AG-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna proposta d'agente a video"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "chi ha aggiunto o tolto un candidato, e quando, non si vede",
+   "gravita": "media",
+   "classe": "nessun-registro-delle-modifiche",
+   "proposta": "Registro delle modifiche dei bacini (chi, quando, persona o agente)"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+  },
+  {
+   "criteri": [
+    "AG-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun testo d'agente a video"
+  },
+  {
+   "criteri": [
+    "AG-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la pagina non apre con una sintesi in frase",
+   "gravita": "media",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Una o due frasi generate sui dati del perimetro: che cosa non torna, dove, che cosa fare"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "rotte /v1/career-paths, /v1/succession-pools, /v1/successor-candidates",
+   "misura": "processo A: l'assistente aggiunge un candidato e chiede conferma"
+  },
+  {
+   "criteri": [
+    "AG-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna approvazione di una proposta d'agente"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto e tastiera si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina"
+  },
+  {
+   "criteri": [
+    "AC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "barre con il conteggio nel suggerimento"
+  },
+  {
+   "criteri": [
+    "AC-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:204 grafico con ariaLabel"
+  },
+  {
+   "criteri": [
+    "AC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:121 e 127 etichette degli assi a 11 px",
+   "gravita": "lieve",
+   "classe": "testo-sotto-soglia-nei-diagrammi",
+   "proposta": "Etichette ad almeno 12 px"
+  },
+  {
+   "criteri": [
+    "AC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "PageHeader con il titolo h1 (components/intestazione-pagina)"
+  },
+  {
+   "criteri": [
+    "RS-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/successor-candidates/service.ts:29 livello di prontezza mascherato sotto il mandato di piattaforma; la resa è in VD-03"
+  },
+  {
+   "criteri": [
+    "RS-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/successor-candidates/service.ts:56-67 la distribuzione si sopprime sotto il mandato di piattaforma per non svelare i singoli"
+  },
+  {
+   "criteri": [
+    "RS-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "candidati per catena (PC-06)"
+  },
+  {
+   "criteri": [
+    "RS-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "moduli di gestione",
+   "misura": "processo A: i moduli compaiono solo a chi può scrivere"
+  },
+  {
+   "criteri": [
+    "MK-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nel mercato la successione si guarda per posizione critica: Workday: rapporti «Find Positions Without Succession Plan», «Succession Plans for Critical Positions», «View Succession Plan for Position» (candidati con la prontezza) e «Succession Pool Membership Tracking» (chi ha aggiunto o tolto, quando) (https://doc.workday.com/admin-guide/en-us/human-capital-management/talent/succession/tre1456350736583.html, letto il 2026-12-07); SAP SuccessFactors: Succession Org Chart e confronto dei successori affiancati (https://help.sap.com/docs/successfactors-succession-and-development/implementing-and-managing-succession/succession-planning-with-sap-successfactors-succession-planning, letto il 2026-12-07); qui bacini senza posizione e candidati in un elenco a parte",
+   "gravita": "grave",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Vista per posizione critica con successori e prontezza, e elenco delle posizioni senza piano"
+  },
+  {
+   "criteri": [
+    "MK-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "un valutatore non trova la domanda di fondo: chi sostituisce chi",
+   "gravita": "grave",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Vedi MK-01"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "candidati dal dato",
+   "misura": "su RTL: nessun bacino senza candidati"
+  },
+  {
+   "criteri": [
+    "MK-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna storia delle successioni",
+   "gravita": "lieve",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Andamento della copertura"
+  },
+  {
+   "criteri": [
+    "MK-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "due barre di schede una sull'altra e moduli di gestione sotto le tabelle (career-succession/gestione.tsx)",
+   "gravita": "lieve",
+   "classe": "doppio-comando-per-la-stessa-cosa",
+   "proposta": "Una barra di schede"
+  },
+  {
+   "criteri": [
+    "MK-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "/v1/succession-pools e /v1/successor-candidates",
+   "misura": "su RTL: candidati aggiunti o aggiornati negli ultimi 12 mesi"
+  },
+  {
+   "criteri": [
+    "MK-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuno strumento di lavorazione interna a video"
+  },
+  {
+   "criteri": [
+    "RS-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/successor-candidates/service.ts:66-67 sotto il mandato di piattaforma restituisce le barre vuote con `masked`; career-succession/_vista.tsx:200-205 disegna il grafico (total > 0) senza barre e senza dire che è mascherato",
+   "gravita": "media",
+   "classe": "mascherato-come-mancante",
+   "proposta": "Grafico sostituito da «distribuzione mascherata»"
+  },
+  {
+   "criteri": [
+    "VD-13",
+    "VD-14",
+    "VA-16",
+    "VA-17",
+    "SP-09",
+    "IN-12",
+    "AG-10",
+    "RS-06",
+    "RS-07"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

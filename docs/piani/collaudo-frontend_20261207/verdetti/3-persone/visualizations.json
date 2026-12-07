@@ -1,0 +1,1028 @@
+{
+ "rotta": "/visualizations",
+ "gruppo": "GESTIONE DELLE PERSONE",
+ "sottogruppo": "Analisi",
+ "voce": "Visualizzazioni",
+ "file": "apps/web/src/app/(authenticated)/visualizations/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+  },
+  {
+   "criteri": [
+    "NV-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto e tastiera si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "errori di rete e console si vedono solo dal vivo",
+   "misura": "processo A: console e chiamate /v1/*"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le sette pagine di Analisi hanno sette ossature diverse (due grafici; riquadri e tabella a mano; tabella comune con la scomposizione in fondo; tabella comune, grafico ed elenchi; tabella a mano con il dettaglio in riga; due schede di tabelle a mano; tabella comune con una ciambella): vedi la tavola B5 nella scheda",
+   "gravita": "media",
+   "classe": "sottogruppo-analisi-disomogeneo",
+   "proposta": "Ossatura comune di Analisi: domanda di lavoro, sintesi con confronto, andamento su 36 mesi, eccezioni con il perché e la proposta, dettaglio"
+  },
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "visualizations/page.tsx:56-73 i grafi registrati (organigramma, flussi di processo, mappe del modello d'impresa, schemas/visualization-graphs.ts:10-14) e i loro export: strumenti di disegno, non analisi delle persone",
+   "gravita": "media",
+   "classe": "catalogo-del-modello-fra-le-pagine-operative",
+   "proposta": "Spostare la voce fra gli strumenti di Organizzazione o di configurazione"
+  },
+  {
+   "criteri": [
+    "PC-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun perimetro detto: grafi del tenant (modules/visualization-graphs/service.ts:26)",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Riga di perimetro"
+  },
+  {
+   "criteri": [
+    "PC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "elenco con una distribuzione per tipo: nessuna tendenza né eccezione da cercare",
+   "gravita": "media",
+   "classe": "catalogo-del-modello-fra-le-pagine-operative",
+   "proposta": "Vedi PC-01"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/visualization-graphs/repository.ts:58-60 la ciambella conta le sole versioni in uso, come l'elenco (visualizations/page.tsx:61)"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "per il mandato di piattaforma elenco e distribuzione sono di tutti i tenant, senza colonna né filtro Tenant (modules/visualization-graphs/service.ts:26, 30)",
+   "gravita": "lieve",
+   "classe": "mandato-piattaforma-senza-tenant",
+   "proposta": "Filtro Tenant per il mandato di piattaforma"
+  },
+  {
+   "criteri": [
+    "PC-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "visualizations/page.tsx:98-110 in testa il numero dei grafici, non il perimetro né la data",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Riga di perimetro"
+  },
+  {
+   "criteri": [
+    "PC-08",
+    "PC-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non è una pagina di contesto; i grafi sono del tenant"
+  },
+  {
+   "criteri": [
+    "VD-01",
+    "VD-06",
+    "VD-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun numero ripreso altrove, nessuna misura di flusso, nessun contenuto d'industria"
+  },
+  {
+   "criteri": [
+    "VD-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "`updatedAt` e `description` di ogni grafo arrivano (schemas/visualization-graphs.ts:24-30) e non si mostrano",
+   "gravita": "lieve",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Colonna «Aggiornato il» e descrizione al passaggio"
+  },
+  {
+   "criteri": [
+    "VD-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "visualizations/page.tsx:134-140 errore e vuoto della distribuzione dicono entrambi «Nessun dato.»; gli export in errore dicono «Nessun export prodotto finora» (visualizations/page.tsx:150-180)",
+   "gravita": "media",
+   "classe": "errore-mostrato-come-vuoto",
+   "proposta": "Stato d'errore proprio per le due sezioni"
+  },
+  {
+   "criteri": [
+    "VD-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "grafi dal dato",
+   "misura": "su RTL: quanti grafi in uso e di che tipo"
+  },
+  {
+   "criteri": [
+    "VD-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "conteggi di grafici detti (locales/it/admin.json:1417-1418)"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "visualizations/page.tsx:91 la colonna Stato è sempre «Attivo»: l'elenco chiede solo i grafi in uso (visualizations/page.tsx:61)",
+   "gravita": "lieve",
+   "classe": "colonna-costante-o-vuota-per-costruzione",
+   "proposta": "Togliere la colonna o mostrarla solo con «Tutti»"
+  },
+  {
+   "criteri": [
+    "VD-09"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "nomi dei grafi dal dato",
+   "misura": "su RTL: nomi dei grafi senza residui di prova"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "visualizations/page.tsx:56-67 elenco paginato dal server e distribuzione calcolata dal database"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "visualizations/page.tsx:165 date degli export con `fmt.data`"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "visualizations/page.tsx:59-61 solo la versione in uso di ogni grafo"
+  },
+  {
+   "criteri": [
+    "VA-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna domanda di lavoro sulle persone: «Grafici registrati con tipo e stato» (locales/it/admin.json:1416)",
+   "gravita": "grave",
+   "classe": "catalogo-del-modello-fra-le-pagine-operative",
+   "proposta": "Vedi PC-01"
+  },
+  {
+   "criteri": [
+    "VA-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la distribuzione dei grafici per tipo (visualizations/page.tsx:130-141) non serve né a gestire né a prevedere",
+   "gravita": "grave",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Togliere la ciambella"
+  },
+  {
+   "criteri": [
+    "VA-03",
+    "VA-04",
+    "VA-05",
+    "VA-07",
+    "VA-08",
+    "VA-09",
+    "VA-14",
+    "VA-15"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "un registro di grafi: nessun indicatore da confrontare, scomporre o proiettare, nessun piano, nessuna coda"
+  },
+  {
+   "criteri": [
+    "VA-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun dato sommerso",
+   "gravita": "media",
+   "classe": "catalogo-del-modello-fra-le-pagine-operative",
+   "proposta": "Vedi PC-01"
+  },
+  {
+   "criteri": [
+    "VA-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "visualizations/page.tsx:113 un riquadro con la ciambella occupa un terzo della prima schermata per dire quanti grafici ci sono per tipo",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Vedi VA-02"
+  },
+  {
+   "criteri": [
+    "VA-11"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la ciambella dei tipi e la colonna Stato costante non servono a decidere",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Toglierle"
+  },
+  {
+   "criteri": [
+    "VA-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "visualizations/page.tsx:78-86 il nome apre il grafo"
+  },
+  {
+   "criteri": [
+    "VA-13"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "l'API filtra per tipo e cerca per testo (schemas/visualization-graphs.ts:35-37); la pagina non lo offre",
+   "gravita": "lieve",
+   "classe": "filtri-dell-api-non-esposti",
+   "proposta": "Ricerca e filtro per tipo"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "elenco in tabella"
+  },
+  {
+   "criteri": [
+    "RA-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "visualizations/page.tsx:30-45 una ciambella fino a nove parti (schemas/visualization-graphs.ts:10-14): oltre cinque servono barre ordinate",
+   "gravita": "lieve",
+   "classe": "torta-oltre-cinque-parti",
+   "proposta": "Barre ordinate, se la distribuzione resta"
+  },
+  {
+   "criteri": [
+    "RA-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "visualizations/page.tsx:33-34 valore al passaggio e legenda; il clic su un tipo non filtra l'elenco",
+   "gravita": "lieve",
+   "classe": "grafico-statico",
+   "proposta": "Clic sul tipo: filtro dell'elenco"
+  },
+  {
+   "criteri": [
+    "RA-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "visualizations/page.tsx:34 legenda a scorrimento sotto il disegno"
+  },
+  {
+   "criteri": [
+    "RA-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tipi in parole (enumLabel)"
+  },
+  {
+   "criteri": [
+    "RA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "visualizations/page.tsx:162 e 165 dimensioni e date in forma italiana"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "visualizations/page.tsx:91 «Attivo» con il colore di successo"
+  },
+  {
+   "criteri": [
+    "RA-08",
+    "RA-09",
+    "RA-10",
+    "RA-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun decimale, nessuna barra, nessun grafo disegnato in questa pagina"
+  },
+  {
+   "criteri": [
+    "ET-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "colonne comprensibili"
+  },
+  {
+   "criteri": [
+    "ET-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun indicatore"
+  },
+  {
+   "criteri": [
+    "ET-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "visualizations/page.tsx:85 il nome al posto del codice del grafo"
+  },
+  {
+   "criteri": [
+    "ET-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«Browser grafici» (locales/it/admin.json:1423) ed «Export prodotti» (1433)",
+   "gravita": "lieve",
+   "classe": "termine-inglese-nel-testo-italiano",
+   "proposta": "«Elenco dei grafici», «Esportazioni»"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«grafico» nel conteggio e nell'elenco (locales/it/admin.json:1417-1418), «grafo» nel collegamento «Apri il grafo» (1437)",
+   "gravita": "lieve",
+   "classe": "un-concetto-molti-nomi",
+   "proposta": "Una parola sola"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna persona nominata"
+  },
+  {
+   "criteri": [
+    "ET-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "titoli in frase"
+  },
+  {
+   "criteri": [
+    "ET-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«Visualizzazioni» non dice che cosa si trova: un registro di grafi tecnici e delle loro esportazioni",
+   "gravita": "lieve",
+   "classe": "etichetta-che-inganna",
+   "proposta": "Titolo e descrizione che dicono a che cosa serve"
+  },
+  {
+   "criteri": [
+    "ET-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«Nessun dato.» (locales/it/admin.json:1441) per la distribuzione, anche in errore (visualizations/page.tsx:139)",
+   "gravita": "lieve",
+   "classe": "vuoto-senza-motivo",
+   "proposta": "Motivo e passo dopo"
+  },
+  {
+   "criteri": [
+    "ET-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il conteggio dice «N grafici» e conta i grafi in uso"
+  },
+  {
+   "criteri": [
+    "ET-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna intestazione trova una voce di glossario"
+  },
+  {
+   "criteri": [
+    "ET-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuna parola con due significati"
+  },
+  {
+   "criteri": [
+    "TB-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "mancano la data d'aggiornamento e la descrizione; c'è lo Stato costante",
+   "gravita": "lieve",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Colonne: nome, tipo, versione, aggiornato il"
+  },
+  {
+   "criteri": [
+    "TB-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "intestazioni brevi"
+  },
+  {
+   "criteri": [
+    "TB-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+   "misura": "processo A: schermata a 1440 px della tabella"
+  },
+  {
+   "criteri": [
+    "TB-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "quattro colonne"
+  },
+  {
+   "criteri": [
+    "TB-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "visualizations/page.tsx:56-62 paginazione del server"
+  },
+  {
+   "criteri": [
+    "TB-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "colonne non ordinabili",
+   "gravita": "lieve",
+   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+   "proposta": "Colonne ordinabili"
+  },
+  {
+   "criteri": [
+    "TB-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna ricerca né filtro per tipo, che l'API offre (vedi VA-13)",
+   "gravita": "lieve",
+   "classe": "filtri-dell-api-non-esposti",
+   "proposta": "Vedi VA-13"
+  },
+  {
+   "criteri": [
+    "TB-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "visualizations/page.tsx:91 lo stato chiude la riga"
+  },
+  {
+   "criteri": [
+    "TB-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:290 cella vuota «—»"
+  },
+  {
+   "criteri": [
+    "TB-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il nome apre il grafo (visualizations/page.tsx:81); il resto della riga apre la scheda che ripete le quattro colonne (components/data-table-panel.tsx:266-271)",
+   "gravita": "lieve",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "onRowClick verso /visualizations/<id>"
+  },
+  {
+   "criteri": [
+    "TB-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:245 la tabella comune si ripiega"
+  },
+  {
+   "criteri": [
+    "TB-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna colonna da sommare"
+  },
+  {
+   "criteri": [
+    "SP-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "visualizations/page.tsx:113 tabella e riquadro della ciambella affiancati, di altezze diverse",
+   "misura": "processo A: 1440 px"
+  },
+  {
+   "criteri": [
+    "SP-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il primo schermo: elenco e ciambella dei tipi",
+   "gravita": "media",
+   "classe": "catalogo-del-modello-fra-le-pagine-operative",
+   "proposta": "Vedi PC-01"
+  },
+  {
+   "criteri": [
+    "SP-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "una pagina corta"
+  },
+  {
+   "criteri": [
+    "SP-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "visualizations/page.tsx:98 PageHeader comune"
+  },
+  {
+   "criteri": [
+    "SP-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "visualizations/page.tsx:97 `max-w-7xl space-y-6`"
+  },
+  {
+   "criteri": [
+    "SP-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "elenco in primo piano"
+  },
+  {
+   "criteri": [
+    "SP-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun modulo di scrittura"
+  },
+  {
+   "criteri": [
+    "IN-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il clic sulla riga apre una scheda che ripete la riga (vedi TB-10)",
+   "gravita": "lieve",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "Vedi TB-10"
+  },
+  {
+   "criteri": [
+    "IN-02",
+    "IN-03",
+    "IN-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "collegamenti che agiscono, nessuna scrittura, aspetto coerente"
+  },
+  {
+   "criteri": [
+    "IN-04",
+    "IN-05",
+    "IN-08",
+    "IN-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna scrittura"
+  },
+  {
+   "criteri": [
+    "IN-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la scheda della riga è media e ripete le colonne (components/data-table-panel.tsx:299)",
+   "gravita": "lieve",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "Vedi TB-10"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la pagina della tabella sta nello stato del componente (lib/hooks/use-paginated-list.ts non legge l'indirizzo)",
+   "gravita": "lieve",
+   "classe": "stato-non-nell-indirizzo",
+   "proposta": "Pagina nell'indirizzo"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "«Visualizzazioni» è una parola piena con l'iniziale maiuscola (locales/it/shell.json:90)"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "voce (locales/it/shell.json:90) e titolo (locales/it/admin.json:1415) uguali"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "voce registrata con visualization:read (db/migrations/000050_sys_ui_interfaces_registry.sql:81), come le rotte (modules/visualization-graphs/routes.ts:20)"
+  },
+  {
+   "criteri": [
+    "NV-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "rotta della barra; /visualizations/<id> si apre dal nome (visualizations/page.tsx:81)"
+  },
+  {
+   "criteri": [
+    "NV-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina di primo livello"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "un registro di grafi tecnici (organigramma, mappe del modello, flussi di processo) sta fra le analisi delle persone",
+   "gravita": "media",
+   "classe": "catalogo-del-modello-fra-le-pagine-operative",
+   "proposta": "Vedi PC-01"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "visualizations/page.tsx:137 e 152 la rotella al posto dello scheletro",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro"
+  },
+  {
+   "criteri": [
+    "ST-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«Nessun dato.» senza motivo (vedi ET-09)",
+   "gravita": "lieve",
+   "classe": "vuoto-senza-motivo",
+   "proposta": "Vedi ET-09"
+  },
+  {
+   "criteri": [
+    "ST-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "errori della distribuzione e degli export mostrati come vuoti (visualizations/page.tsx:139, 179)",
+   "gravita": "media",
+   "classe": "errore-mostrato-come-vuoto",
+   "proposta": "Vedi VD-03"
+  },
+  {
+   "criteri": [
+    "ST-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "nessuno stato negato proprio",
+   "misura": "processo A: aprire con un ruolo senza visualization:read"
+  },
+  {
+   "criteri": [
+    "ST-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "se la distribuzione o gli export non si leggono, la pagina non dice quale manca",
+   "gravita": "lieve",
+   "classe": "errore-mostrato-come-vuoto",
+   "proposta": "Vedi VD-03"
+  },
+  {
+   "criteri": [
+    "AG-01",
+    "AG-02",
+    "AG-03",
+    "AG-04",
+    "AG-07",
+    "AG-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non è una pagina di sintesi: un registro di grafi, senza segnali, proposte né approvazioni"
+  },
+  {
+   "criteri": [
+    "AG-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun testo d'agente"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:123 la tabella si dichiara all'assistente; le letture sono rotte con visualization:read"
+  },
+  {
+   "criteri": [
+    "AC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "stato con la parola"
+  },
+  {
+   "criteri": [
+    "AC-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "visualizations/page.tsx:135 ciambella con `ariaLabel`"
+  },
+  {
+   "criteri": [
+    "AC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "visualizations/page.tsx:34 legenda della ciambella a 11 px",
+   "gravita": "lieve",
+   "classe": "testo-sotto-soglia-nei-diagrammi",
+   "proposta": "Legenda a 12 px"
+  },
+  {
+   "criteri": [
+    "AC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "PageHeader con h1, sezioni in h2 (visualizations/page.tsx:133, 150)"
+  },
+  {
+   "criteri": [
+    "RS-01",
+    "RS-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun dato di persona nell'elenco"
+  },
+  {
+   "criteri": [
+    "RS-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "dal nome si apre il grafo (/visualizations/<id>), che per le mappe di successione e l'organigramma disegna persone; le rotte non dichiarano un perimetro organizzativo (modules/visualization-graphs/routes.ts:20)",
+   "misura": "su RTL: chi ha visualization:read e che cosa vede un capo filiale in un grafo di successione"
+  },
+  {
+   "criteri": [
+    "RS-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun comando"
+  },
+  {
+   "criteri": [
+    "MK-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun equivalente letto: nei materiali di mercato letti per questo sottogruppo (scheda, B6) le analisi sono misure, previsioni e scenari, non registri di grafici",
+   "gravita": "media",
+   "classe": "catalogo-del-modello-fra-le-pagine-operative",
+   "proposta": "Vedi PC-01"
+  },
+  {
+   "criteri": [
+    "MK-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "in dieci secondi: un elenco di grafici tecnici",
+   "gravita": "media",
+   "classe": "catalogo-del-modello-fra-le-pagine-operative",
+   "proposta": "Vedi PC-01"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "dipende dai grafi registrati",
+   "misura": "su RTL: grafi in uso ed export presenti"
+  },
+  {
+   "criteri": [
+    "MK-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "un registro, non un'analisi nel tempo"
+  },
+  {
+   "criteri": [
+    "MK-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tabella e carte comuni"
+  },
+  {
+   "criteri": [
+    "MK-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "gli export nascono dal dettaglio del grafo; chi crea i grafi non si legge da questa pagina",
+   "misura": "chi crea i grafi in uso: un flusso del prodotto o un seme"
+  },
+  {
+   "criteri": [
+    "MK-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "gli export elencati (formato, peso e data, visualizations/page.tsx:155-166) servono a chi costruisce i disegni, e la riga non dice di quale grafo sono: solo «Apri il grafo» (visualizations/page.tsx:167-173)",
+   "gravita": "lieve",
+   "classe": "catalogo-del-modello-fra-le-pagine-operative",
+   "proposta": "Esportazioni nel dettaglio del grafo"
+  },
+  {
+   "criteri": [
+    "VD-13",
+    "VD-14",
+    "VA-16",
+    "VA-17",
+    "SP-09",
+    "IN-12",
+    "AG-10",
+    "RS-05",
+    "RS-06",
+    "RS-07"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

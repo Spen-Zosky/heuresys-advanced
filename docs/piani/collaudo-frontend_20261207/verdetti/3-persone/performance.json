@@ -1,0 +1,1236 @@
+{
+ "rotta": "/performance",
+ "gruppo": "GESTIONE DELLE PERSONE",
+ "sottogruppo": "Prestazioni e talento › Risultati",
+ "voce": "Valutazioni",
+ "file": "apps/web/src/app/(authenticated)/performance/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "performance/_vista.tsx:80-96 cicli, valutazioni e calibrazioni del tenant"
+  },
+  {
+   "criteri": [
+    "PC-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "performance/_vista.tsx:214-271 sezioni senza perimetro: le valutazioni sono per catena (modules/performance-reviews/service.ts:32-46), i cicli sono il catalogo del tenant (modules/review-cycles/service.ts:22-29)",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Perimetro dichiarato per sezione"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "sorelle di Risultati con ossature diverse: tabelle a pannello, elenchi a mano, carte, riquadri e griglie (tavola delle sorelle nella scheda)",
+   "gravita": "media",
+   "classe": "sottogruppo-risultati-disomogeneo",
+   "proposta": "Ossatura comune per Risultati: riga di perimetro, sintesi con eccezioni, andamento, dettaglio"
+  },
+  {
+   "criteri": [
+    "PC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "performance/_vista.tsx:99-119 conteggi, poi tre tabelle: nessuna eccezione né tendenza",
+   "gravita": "grave",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Ossatura: stato del ciclo in corso, eccezioni (non comunicate, da calibrare), andamento"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "performance/_vista.tsx:99-119 conteggi della striscia",
+   "misura": "su RTL: valutazioni della striscia uguali al total di GET /v1/performance-reviews (548 secondo il commento di {PV}:4-22)"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "modules/performance-reviews/routes.ts:20 `performance-review:read`; modules/performance-reviews/service.ts:32-46 catena; per il perimetro «all» nessun filtro di tenant",
+   "misura": "ruoli con performance-review:read (db/migrations/000558_le_voci_da_creare_della_sidebar_v7.sql:13-16) e, se il mandato di piattaforma lo ha, righe di più tenant senza colonna Tenant"
+  },
+  {
+   "criteri": [
+    "PC-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il perimetro non si legge",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Riga di perimetro"
+  },
+  {
+   "criteri": [
+    "PC-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "performance/page.tsx monta tutte le sezioni di performance/_vista.tsx; performance/cycles/page.tsx e performance/calibration/page.tsx montano la sola sezione dei cicli o delle calibrazioni dello stesso file: tre voci della barra (lib/menu-albero.ts:307-309) per pezzi della stessa pagina",
+   "gravita": "media",
+   "classe": "pagina-doppione",
+   "proposta": "Una pagina «Valutazioni» con schede nell'indirizzo (cicli, valutazioni, calibrazione) e una voce sola; oppure tre pagine senza sovrapposizioni"
+  },
+  {
+   "criteri": [
+    "PC-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non è un catalogo di riferimento"
+  },
+  {
+   "criteri": [
+    "VD-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "performance/_vista.tsx:137-186 giudizio dal campo overallRating",
+   "misura": "su RTL: giudizio uguale qui, nella calibrazione e nella scheda della persona"
+  },
+  {
+   "criteri": [
+    "VD-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna data dei dati",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Data dei dati"
+  },
+  {
+   "criteri": [
+    "VD-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "performance/_vista.tsx:55-58 `voto()` usa MaskedCell per il giudizio mascherato"
+  },
+  {
+   "criteri": [
+    "VD-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "giudizi e stati dal dato",
+   "misura": "su RTL: distribuzione dei giudizi credibile (non tutti uguali)"
+  },
+  {
+   "criteri": [
+    "VD-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "performance/_vista.tsx:55-58 «Giudizio» numerico senza scala",
+   "gravita": "lieve",
+   "classe": "indicatore-senza-glossario",
+   "proposta": "Scala del giudizio nell'intestazione"
+  },
+  {
+   "criteri": [
+    "VD-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "performance/_vista.tsx:137-186 periodo di ogni valutazione"
+  },
+  {
+   "criteri": [
+    "VD-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "nomi di cicli e sessioni",
+   "misura": "su RTL: nomi coerenti con una banca"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "«Comunicata il» o «Non comunicata»",
+   "misura": "su RTL: valutazioni senza data di comunicazione (2 di 548 secondo ADR-0036 §5)"
+  },
+  {
+   "criteri": [
+    "VD-09"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "righe dal dato",
+   "misura": "su RTL: nessuna riga di prova o di collaudo"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "performance/_vista.tsx:80-84 e 92-96 i conteggi di cicli e calibrazioni sono quelli delle righe lette fino al limite",
+   "gravita": "lieve",
+   "classe": "elenco-troncato-in-silenzio",
+   "proposta": "Totale dal server"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "performance/_vista.tsx:122-135 periodi e date",
+   "misura": "su RTL: periodi dei cicli coerenti con le valutazioni"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "una riga per ciclo, valutazione, sessione",
+   "misura": "su RTL: righe doppie per persona e periodo"
+  },
+  {
+   "criteri": [
+    "VA-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la pagina mette in fila cicli, valutazioni e sessioni senza rispondere a «a che punto è il ciclo?»",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Vedi PC-04"
+  },
+  {
+   "criteri": [
+    "VA-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "elenco delle valutazioni senza distribuzione dei giudizi",
+   "gravita": "grave",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Distribuzione per giudizio e per unità"
+  },
+  {
+   "criteri": [
+    "VA-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun confronto fra unità o con il ciclo precedente",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Distribuzione contro ciclo precedente"
+  },
+  {
+   "criteri": [
+    "VA-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun andamento dei giudizi o della chiusura dei cicli",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Andamento per ciclo su 36 mesi"
+  },
+  {
+   "criteri": [
+    "VA-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "performance/_vista.tsx:163-174 l'eccezione si vede come testo sottolineato in una cella, senza elenco né proposta",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Eccezioni in testa con il perché"
+  },
+  {
+   "criteri": [
+    "VA-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/performance-reviews/repository.ts restituisce giudizio calibrato, potenziale e casella della griglia: restano sommersi",
+   "gravita": "media",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Vedi VA-13"
+  },
+  {
+   "criteri": [
+    "VA-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/performance-reviews/repository.ts:95-104 filtri per persona, ciclo, tipo, stato e sole eccezioni non esposti",
+   "gravita": "media",
+   "classe": "filtri-dell-api-non-esposti",
+   "proposta": "Filtri dell'API a video"
+  },
+  {
+   "criteri": [
+    "VA-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/performance-reviews/repository.ts:109 ordine per inizio del periodo",
+   "gravita": "lieve",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Prima le eccezioni"
+  },
+  {
+   "criteri": [
+    "VA-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna proiezione di chiusura del ciclo",
+   "gravita": "lieve",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Proiezione a fine ciclo"
+  },
+  {
+   "criteri": [
+    "VA-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "performance/_vista.tsx:99-119 la striscia conta solo righe (cicli, valutazioni, calibrazioni)",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Striscia: da comunicare, comunicate, calibrate, eccezioni"
+  },
+  {
+   "criteri": [
+    "VA-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "colonne usate"
+  },
+  {
+   "criteri": [
+    "VA-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "dalla valutazione non si va alla persona né alla calibrazione",
+   "gravita": "lieve",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Clic verso la scheda della valutazione"
+  },
+  {
+   "criteri": [
+    "VA-13"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/performance-reviews/repository.ts restituisce calibratedRating, potentialRating e performanceBox, la pagina mostra il solo giudizio; modules/calibration-sessions/routes.ts:37-44 le discussioni di calibrazione non si leggono; packages/shared/src/schemas/calibration.ts:16-33 ciclo, unità, facilitatore e sintesi della sessione restano fuori",
+   "gravita": "media",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Giudizio prima e dopo la calibrazione, potenziale, e la sessione con le sue discussioni"
+  },
+  {
+   "criteri": [
+    "VA-14"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "performance/_vista.tsx:122-135 cicli con periodo e stato, senza avanzamento delle valutazioni del ciclo né linea di oggi",
+   "gravita": "lieve",
+   "classe": "piano-senza-consuntivo",
+   "proposta": "Per ciclo: valutazioni previste, chiuse, comunicate, alla data"
+  },
+  {
+   "criteri": [
+    "VA-15"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non è una coda di decisioni"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tabelle per elenchi"
+  },
+  {
+   "criteri": [
+    "RA-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "performance/_vista.tsx:137-186 persona per nome, «Comunicata il» o «Non comunicata» in parole"
+  },
+  {
+   "criteri": [
+    "RA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "date con useFormat"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "stati con EnumStatusPill",
+   "misura": "processo A: colori di stato costanti fra le tre tabelle"
+  },
+  {
+   "criteri": [
+    "RA-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "performance/_vista.tsx:55-58 giudizio come numero"
+  },
+  {
+   "criteri": [
+    "RA-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun organigramma o grafo"
+  },
+  {
+   "criteri": [
+    "RA-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun legame disegnato"
+  },
+  {
+   "criteri": [
+    "ET-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/hr.json performance.*: etichette in parole"
+  },
+  {
+   "criteri": [
+    "ET-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "performance/_vista.tsx:55-58 «Giudizio» senza scala né regola",
+   "gravita": "lieve",
+   "classe": "indicatore-senza-glossario",
+   "proposta": "Aiuto con la scala"
+  },
+  {
+   "criteri": [
+    "ET-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "performance/_vista.tsx:122-206 stati e tipi in parole"
+  },
+  {
+   "criteri": [
+    "ET-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "testi in locales/it e locales/en",
+   "misura": "processo A: pagina in inglese"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "un nome per concetto, salvo ET-12"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/performance-reviews/repository.ts:12-15 «Cognome, Nome», con l'indirizzo di posta solo se il nome manca"
+  },
+  {
+   "criteri": [
+    "ET-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "conteggi con le forme di i18next"
+  },
+  {
+   "criteri": [
+    "ET-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il titolo della pagina «Valutazioni» è anche il titolo della sua sezione delle valutazioni",
+   "gravita": "lieve",
+   "classe": "doppio-titolo-di-pagina",
+   "proposta": "Titoli di sezione distinti dal titolo"
+  },
+  {
+   "criteri": [
+    "ET-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/hr.json performance.cycles.emptyDescription: sulla pagina completa le valutazioni stanno davvero «qui sotto»"
+  },
+  {
+   "criteri": [
+    "ET-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "«Giudizio» è il giudizio complessivo"
+  },
+  {
+   "criteri": [
+    "ET-11"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "lib/glossario.ts:45-56 `spiegazioneDi` lega l'aiuto all'intestazione per parola (components/spiegazione.tsx:58-69), components/data-table-panel.tsx:251: «Giudizio» riceve «La valutazione espressa su questo punto, con la sua motivazione» (locales/it/common.json glossario.concetti.giudizio), ma la cella è il numero complessivo senza motivazione",
+   "gravita": "lieve",
+   "classe": "spiegazione-per-omonimia",
+   "proposta": "Aiuto con la scala del giudizio complessivo"
+  },
+  {
+   "criteri": [
+    "ET-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "due modelli di valutazione con due voci vicine: «Valutazioni» (sys_performance_reviews, giudizio di periodo, modules/performance-reviews/service.ts:1-11) e «Valutazioni delle persone» (sys_assessments, del responsabile, a 360°, fra pari, di sé ed esterne, locales/it/hr.json assessments.descrizione); la carta di questa pagina si intitola «Valutazioni (N di M)» (locales/it/hr.json assessments.elenco), cioè il nome dell'altra voce",
+   "gravita": "media",
+   "classe": "stesso-nome-per-concetti-diversi",
+   "proposta": "Nomi distinti per i due modelli"
+  },
+  {
+   "criteri": [
+    "TB-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "performance/_vista.tsx:137-186 manca l'unità della persona e il giudizio calibrato",
+   "gravita": "media",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Colonne: persona, unità, periodo, giudizio prima e dopo la calibrazione, comunicata, stato"
+  },
+  {
+   "criteri": [
+    "TB-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "intestazioni brevi"
+  },
+  {
+   "criteri": [
+    "TB-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+   "misura": "processo A: schermata a 1440 px delle tabelle"
+  },
+  {
+   "criteri": [
+    "TB-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:205-216 sotto md le righe si ripiegano; nessuna tabella più larga della pagina nel codice"
+  },
+  {
+   "criteri": [
+    "TB-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "performance/_vista.tsx:80-84 cicli con `limit=50` e performance/_vista.tsx:92-96 calibrazioni con `limit=100`, poi pagine nel browser: oltre il limite le righe spariscono senza avviso (le valutazioni invece hanno le pagine del server, performance/_vista.tsx:86-90)",
+   "gravita": "media",
+   "classe": "elenco-troncato-in-silenzio",
+   "proposta": "Pagine dal server anche per cicli e calibrazioni"
+  },
+  {
+   "criteri": [
+    "TB-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun ordinamento",
+   "gravita": "lieve",
+   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+   "proposta": "Ordinamento per giudizio e unità"
+  },
+  {
+   "criteri": [
+    "TB-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna ricerca né filtro per persona o ciclo",
+   "gravita": "media",
+   "classe": "filtri-dell-api-non-esposti",
+   "proposta": "Vedi VA-07"
+  },
+  {
+   "criteri": [
+    "TB-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "performance/_vista.tsx:122-135 il comando «Avanza» (avanza-ciclo.tsx) sta prima dello stato: lo stato non chiude la riga",
+   "gravita": "lieve",
+   "classe": "stato-non-in-coda",
+   "proposta": "Stato in coda, comando nel menu della riga"
+  },
+  {
+   "criteri": [
+    "TB-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:200-201 una colonna vuota in tutte le righe esce dalla tabella"
+  },
+  {
+   "criteri": [
+    "TB-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:266-271 senza `onRowClick` il clic sulla riga apre la «scheda della riga» e components/data-table-panel.tsx:296-311 la riempie con le stesse colonne già visibili (MODALE.media, lib/modale.ts:25): niente in più",
+   "gravita": "media",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "La riga apre la sua catena (persona, ciclo, posizione) o la scheda ampia con ciò che la riga non mostra"
+  },
+  {
+   "criteri": [
+    "TB-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
+   "misura": "processo A: schermata a 390 px"
+  },
+  {
+   "criteri": [
+    "TB-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna colonna da sommare"
+  },
+  {
+   "criteri": [
+    "SP-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "sezioni impilate"
+  },
+  {
+   "criteri": [
+    "SP-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il primo schermo è una striscia di conteggi e una tabella",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Sintesi del ciclo in corso"
+  },
+  {
+   "criteri": [
+    "SP-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "performance/_vista.tsx:214-271 tre sezioni impilate in una pagina lunga, senza schede",
+   "gravita": "lieve",
+   "classe": "pagina-lunga-senza-schede",
+   "proposta": "Schede nell'indirizzo"
+  },
+  {
+   "criteri": [
+    "SP-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:381-382 PageHeader comune"
+  },
+  {
+   "criteri": [
+    "SP-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:381 `max-w-7xl` delle tabelle"
+  },
+  {
+   "criteri": [
+    "SP-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna eccezione in evidenza",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Eccezioni in evidenza"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "SP-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun modulo di scrittura, solo un comando di riga"
+  },
+  {
+   "criteri": [
+    "IN-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:266-271 senza `onRowClick` il clic sulla riga apre la «scheda della riga» e components/data-table-panel.tsx:296-311 la riempie con le stesse colonne già visibili (MODALE.media, lib/modale.ts:25): niente in più",
+   "gravita": "media",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "Clic sulla riga verso la catena della riga"
+  },
+  {
+   "criteri": [
+    "IN-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "comandi reali"
+  },
+  {
+   "criteri": [
+    "IN-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "avanza-ciclo.tsx:18-26 la macchina a stati è una copia locale di quella del server",
+   "misura": "su RTL: ogni passo offerto dal pulsante è accettato dall'API"
+  },
+  {
+   "criteri": [
+    "IN-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "avanza-ciclo.tsx dopo la scrittura",
+   "misura": "processo A: la tabella mostra il nuovo stato"
+  },
+  {
+   "criteri": [
+    "IN-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "scrittura breve",
+   "misura": "processo A: pulsante bloccato durante la scrittura"
+  },
+  {
+   "criteri": [
+    "IN-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:296 la scheda della riga usa MODALE.media (lib/modale.ts:25) e ripete le colonne",
+   "gravita": "lieve",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "Scheda ampia (MODALE.grande) con la catena"
+  },
+  {
+   "criteri": [
+    "IN-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:259 la riga è cliccabile e lo sembra"
+  },
+  {
+   "criteri": [
+    "IN-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "avanza-ciclo.tsx:46 il passaggio di stato chiede conferma"
+  },
+  {
+   "criteri": [
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "schede e pagine delle tabelle non sono nell'indirizzo",
+   "gravita": "lieve",
+   "classe": "stato-non-nell-indirizzo",
+   "proposta": "Sezione e pagina nell'indirizzo"
+  },
+  {
+   "criteri": [
+    "IN-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "avanza-ciclo.tsx",
+   "misura": "processo A: il ciclo avanzato compare col nuovo stato"
+  },
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/shell.json nav.voci: «Valutazioni» è una sola parola piena con l'iniziale maiuscola"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "voce e titolo «Valutazioni» (locales/it/hr.json performance.title)"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "modules/performance-reviews/routes.ts:20 `performance-review:read`",
+   "misura": "voce visibile con performance-review:read (migrazione 000313)"
+  },
+  {
+   "criteri": [
+    "NV-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "NV-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "lib/menu-albero.ts:307 voce della barra nel ramo talento_risultati"
+  },
+  {
+   "criteri": [
+    "NV-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/section-tabs.tsx:77-80 «Cicli e valutazioni» e «Valutazioni delle persone» sono schede del gruppo «performance» e anche voci della barra (app/(authenticated)/layout.tsx:794): due comandi per la stessa pagina; su questa rotta `matchHref` (components/section-tabs.tsx:112-114) accende per prefisso la scheda «Cicli e valutazioni»",
+   "gravita": "lieve",
+   "classe": "doppio-comando-per-la-stessa-cosa",
+   "proposta": "Una sola navigazione"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "valutazioni in Risultati"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:144-146 (tabelle di performance/_vista.tsx:217-271); components/stato-pagina.tsx:32-46 StatoCaricamento è una riga con la rotella, non lo scheletro della pagina",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro con la forma della pagina (Skeleton di @heuresys/ui)"
+  },
+  {
+   "criteri": [
+    "ST-02"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "vuoti delle tabelle",
+   "misura": "processo A: sezione senza righe"
+  },
+  {
+   "criteri": [
+    "ST-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:147-157 StatoErrore per tabella"
+  },
+  {
+   "criteri": [
+    "ST-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "StatoErrore",
+   "misura": "processo A: ruolo senza performance-review:read"
+  },
+  {
+   "criteri": [
+    "ST-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "performance/_vista.tsx:80-96 tre letture indipendenti",
+   "misura": "processo A: una lettura in errore e le altre sezioni restano"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "errori di rete e console si vedono solo dal vivo",
+   "misura": "processo A: console e chiamate /v1/*"
+  },
+  {
+   "criteri": [
+    "AG-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale degli agenti: valutazioni non comunicate, cicli scaduti ancora aperti, calibrazioni senza esito",
+   "gravita": "grave",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Segnali del Capo HR ghost sul ciclo (chi manca, chi è da comunicare, chi da calibrare) con la proposta"
+  },
+  {
+   "criteri": [
+    "AG-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale d'agente a video"
+  },
+  {
+   "criteri": [
+    "AG-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna proposta d'agente a video"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "chi ha fatto avanzare il ciclo, e quando, non si vede",
+   "gravita": "lieve",
+   "classe": "nessun-registro-delle-modifiche",
+   "proposta": "Autore e data del passaggio di stato"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+  },
+  {
+   "criteri": [
+    "AG-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun testo d'agente a video"
+  },
+  {
+   "criteri": [
+    "AG-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la pagina non apre con una sintesi in frase",
+   "gravita": "media",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Una o due frasi generate sui dati del perimetro: che cosa non torna, dove, che cosa fare"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "rotte /v1/review-cycles",
+   "misura": "processo A: l'assistente fa avanzare un ciclo con conferma"
+  },
+  {
+   "criteri": [
+    "AG-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna approvazione di una proposta d'agente"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto e tastiera si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina"
+  },
+  {
+   "criteri": [
+    "AC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "performance/_vista.tsx:163-174 eccezione in parole"
+  },
+  {
+   "criteri": [
+    "AC-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "collegamenti, filtri e pulsanti con testo"
+  },
+  {
+   "criteri": [
+    "AC-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:247 intestazioni a 11 px in maiuscolo; corpo dei dati `text-sm`/`text-xs`"
+  },
+  {
+   "criteri": [
+    "AC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "PageHeader con il titolo h1 (components/intestazione-pagina)"
+  },
+  {
+   "criteri": [
+    "RS-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le valutazioni non comunicate sono un'eccezione del mandato HR: invisibili finché non comunicate (docs/architecture/adr/0036_hierarchical_and_functional_domains.md:67); modules/performance-reviews/service.ts:9-11 dichiara che il qualificatore non è applicato e il servizio filtra solo per catena (modules/performance-reviews/service.ts:32-46): chi ha il mandato HR vede il giudizio di una valutazione «Non comunicata» (performance/_vista.tsx:163-174)",
+   "gravita": "media",
+   "classe": "valutazione-non-comunicata-visibile",
+   "proposta": "Applicare il qualificatore di ADR-0036 §5 (shared_at o acknowledged_at) a tutte le superfici EVALUATION"
+  },
+  {
+   "criteri": [
+    "RS-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun aggregato a video oltre ai conteggi"
+  },
+  {
+   "criteri": [
+    "RS-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "persone per catena organizzativa"
+  },
+  {
+   "criteri": [
+    "RS-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "avanza-ciclo.tsx:28-30 il comando compare solo con review-cycle:manage"
+  },
+  {
+   "criteri": [
+    "MK-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nel mercato lo stato delle valutazioni della squadra è un rapporto con discesa sul singolo (Workday: «Performance Review Status report» per vedere a che punto sono le valutazioni della squadra e scendere sul singolo (https://doc.workday.com/admin-guide/en-us/human-capital-management/talent/employee-reviews/performance-reviews/ham1552329509919.html, letto il 2026-12-07)) e la calibrazione mostra la distribuzione contro la linea guida (SAP SuccessFactors Calibration: viste Dashboard (distribuzione reale contro la linea guida, barra arancione quando non torna), List (segna «discusso», cambia il giudizio), Bin (trascina fra i livelli) e Matrix Grid a nove caselle (https://help.sap.com/docs/successfactors-performance-and-goals/implementing-and-managing-calibration/calibration-views, letto il 2026-12-07)); qui tre elenchi",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Stato del ciclo con discesa sulla squadra e distribuzione dei giudizi"
+  },
+  {
+   "criteri": [
+    "MK-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "un valutatore vede tre tabelle impilate",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Vedi PC-04"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "con RTL popolata le valutazioni sono 548",
+   "misura": "su RTL: sezione dei cicli non vuota (il commento di performance/_vista.tsx:4-22 la dava vuota)"
+  },
+  {
+   "criteri": [
+    "MK-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna storia dei cicli sui 36 mesi",
+   "gravita": "lieve",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Cicli passati con esiti"
+  },
+  {
+   "criteri": [
+    "MK-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "EntityTable e KPIStrip comuni"
+  },
+  {
+   "criteri": [
+    "MK-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "performance/_vista.tsx:4-22 il commento registra cicli vuoti al 2026-08-15",
+   "misura": "su RTL: righe in sys_review_cycles; se zero, la sezione non ha flusso"
+  },
+  {
+   "criteri": [
+    "MK-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuno strumento di lavorazione interna a video"
+  },
+  {
+   "criteri": [
+    "VD-13",
+    "VD-14",
+    "VA-16",
+    "VA-17",
+    "SP-09",
+    "IN-12",
+    "AG-10",
+    "RS-05",
+    "RS-06",
+    "RS-07"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

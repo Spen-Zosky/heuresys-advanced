@@ -1,0 +1,799 @@
+{
+ "rotta": "/compensation/merit-cycles",
+ "gruppo": "GESTIONE DELLE PERSONE",
+ "sottogruppo": "Retribuzioni",
+ "voce": "Cicli di revisione salariale",
+ "file": "apps/web/src/app/(authenticated)/compensation/merit-cycles/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «Gestione delle persone» (locales/it/shell.json:7) si legge in maiuscolo"
+  },
+  {
+   "criteri": [
+    "NV-05",
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «Cicli di revisione salariale» (locales/it/shell.json:129) e sottogruppo «Retribuzioni» (locales/it/shell.json:170) restano con le parole piene in minuscolo",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "Iniziale maiuscola per ogni parola piena della voce e del sottogruppo («Tempo di Lavoro», «Ferie e Permessi»)"
+  },
+  {
+   "criteri": [
+    "NV-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "lib/menu-albero.ts:298 la rotta è una voce della barra nel suo ramo"
+  },
+  {
+   "criteri": [
+    "NV-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina di primo livello della voce: nessun dettaglio da cui tornare"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "lib/agente/pagine-idonee.generated.ts:36 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
+   "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo di filiale)"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina a 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "chiamate e console si leggono solo a pagina aperta",
+   "misura": "processo A: rete e console all'apertura e a ogni comando della pagina"
+  },
+  {
+   "criteri": [
+    "PC-01",
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "proposte di aumento delle persone: stanno nel gruppo GESTIONE DELLE PERSONE"
+  },
+  {
+   "criteri": [
+    "PC-02",
+    "PC-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:52-62 nessuna riga di perimetro: le proposte sono della catena (modules/compensation/service.ts:268, orgFilter modules/compensation/service.ts:80-93)",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Riga di perimetro"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le quattro sorelle di Retribuzioni non hanno un'ossatura comune: Cicli di revisione e Welfare usano tabelle a mano con lo stato nel componente, Retribuzioni e premi otto schede EntityTable, Analisi retributiva grafici con l'ambito in codice; tre nomi per l'importo nascosto",
+   "gravita": "media",
+   "classe": "rami-sorelli-disarmonici",
+   "proposta": "Ossatura comune per Retribuzioni: riga di perimetro, sintesi con budget e fascia, andamento a 36 mesi, eccezioni, tabella EntityTable, un nome per l'importo nascosto"
+  },
+  {
+   "criteri": [
+    "PC-04",
+    "SP-02",
+    "VA-01",
+    "VA-02",
+    "VA-03",
+    "MK-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:71-108 per ciclo persone, proposte, esiti e importi: nessun budget del ciclo, nessuna percentuale sulla retribuzione, nessuna posizione nella fascia; Workday mostra budget assegnato contro speso, avvisa quando si superano linee guida o budget e calcola il merito dal compa-ratio (https://www.workday.com/en-us/products/human-resource-management/compensation.html, letta il 2026-12-07). La domanda «il ciclo sta nel budget e premia chi deve?» resta senza risposta",
+   "gravita": "grave",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Per ciclo: budget, speso, percentuale media d'aumento, proposte fuori linea guida e fuori fascia; per persona compa-ratio e posizione nella fascia"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/compensation/service.ts:283-296 persone, proposte ed esiti del ciclo sono contati sulle stesse righe delle proposte"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/compensation/service.ts:84-86 per la piattaforma il perimetro «all» non filtra il tenant: cicli e proposte di tutti i tenant mescolati, senza colonna del tenant (page.tsx:131-135)",
+   "gravita": "media",
+   "classe": "mandato-piattaforma-senza-tenant",
+   "proposta": "Scelta del tenant per il mandato di piattaforma"
+  },
+  {
+   "criteri": [
+    "PC-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le proposte dei cicli sono le righe di sys_compensation_recommendations (modules/compensation/repository.ts:1198), le stesse della scheda «Raccomandazioni retributive» di Retribuzioni e premi (compensation-intelligence/page.tsx:857-884)",
+   "gravita": "media",
+   "classe": "pagina-doppione",
+   "proposta": "Una sola casa delle proposte: i cicli con le loro proposte, e in Retribuzioni e premi il rimando al ciclo"
+  },
+  {
+   "criteri": [
+    "PC-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non è un catalogo"
+  },
+  {
+   "criteri": [
+    "VD-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:90 proposte per ciclo",
+   "misura": "su RTL: proposte del ciclo uguali alle raccomandazioni dello stesso periodo nella scheda di Retribuzioni e premi"
+  },
+  {
+   "criteri": [
+    "VD-02",
+    "VA-13"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:36-42 nessuna data dei dati; il ciclo è un periodo ricavato dalle proposte (page.tsx:45), senza scadenza né stato del ciclo",
+   "gravita": "lieve",
+   "classe": "misura-senza-periodo",
+   "proposta": "Data dei dati e scadenza del ciclo"
+  },
+  {
+   "criteri": [
+    "VD-03",
+    "ST-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:50 importo assente «—»; page.tsx:96-98 e 144 righe nascoste contate e dichiarate escluse dalla somma (locales/it/hr.json:2252-2253)"
+  },
+  {
+   "criteri": [
+    "VD-04",
+    "VD-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "importi dal dato",
+   "misura": "su RTL: aumenti proposti coerenti con il CCNL del credito (scatti, percentuali plausibili)"
+  },
+  {
+   "criteri": [
+    "VD-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:50 importi in euro con fmt.importo"
+  },
+  {
+   "criteri": [
+    "VD-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:48-49 ogni ciclo dichiara il suo periodo"
+  },
+  {
+   "criteri": [
+    "VD-08",
+    "VD-09"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "righe dal dato",
+   "misura": "su RTL: nessuna proposta di prova; posizione e unità «—» solo dove l'incarico manca"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/compensation/service.ts:278-300 somme calcolate dal server su tutte le righe del perimetro"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "periodi delle proposte",
+   "misura": "su RTL: nessun periodo con fine prima dell'inizio"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:140 una riga per proposta"
+  },
+  {
+   "criteri": [
+    "VA-04",
+    "VA-07",
+    "VA-09",
+    "MK-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun andamento dei cicli (importo e percentuale per anno a 36 mesi), nessuna scomposizione per unità o genere, nessuna proiezione del costo a regime",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Andamento per ciclo, scomposizione per unità e genere, costo annuo a regime"
+  },
+  {
+   "criteri": [
+    "VA-05",
+    "VA-08",
+    "AG-01",
+    "AG-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la rotta non è in lib/quadro-aree.ts:21-40: nessun segnale (proposte fuori fascia, aumenti a chi è sopra il massimo, ciclo fermo) e nessuna frase",
+   "gravita": "media",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Segnali del Capo HR ghost sul ciclo, con il perché e la proposta"
+  },
+  {
+   "criteri": [
+    "VA-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:131-135 le proposte non portano la retribuzione attuale né la fascia, che la pagina sorella delle fasce ha",
+   "gravita": "lieve",
+   "classe": "dato-disponibile-non-usato",
+   "proposta": "Retribuzione attuale e fascia accanto alla proposta"
+  },
+  {
+   "criteri": [
+    "VA-10",
+    "VA-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "due schede dense"
+  },
+  {
+   "criteri": [
+    "VA-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "locales/it/hr.json:2243 «Una proposta nuova si registra dalla pagina delle retribuzioni», senza collegamento; dalla proposta «da decidere» non si decide e non si apre la raccomandazione",
+   "gravita": "media",
+   "classe": "scheda-che-rimanda-altrove",
+   "proposta": "Dalla proposta, la decisione (o il collegamento all'approvazione) e la raccomandazione"
+  },
+  {
+   "criteri": [
+    "VA-14"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun piano"
+  },
+  {
+   "criteri": [
+    "VA-15"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:101-102 «N da decidere» per ciclo; le proposte da decidere (page.tsx:146-148) non dicono chi decide, da quando né entro quando",
+   "gravita": "media",
+   "classe": "coda-senza-chi-deve-decidere",
+   "proposta": "Colonne «Chi decide», «In attesa da», «Scadenza del ciclo»"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tabelle per elenchi"
+  },
+  {
+   "criteri": [
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-09",
+    "RA-10",
+    "RA-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-05",
+    "ET-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:29 un segnale fuori elenco compare con il suo codice",
+   "gravita": "lieve",
+   "classe": "codice-tecnico-a-video",
+   "proposta": "Etichetta generica e segnalazione del codice mancante"
+  },
+  {
+   "criteri": [
+    "RA-06",
+    "RA-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:49-50 date e importi con useFormat, euro senza decimali"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:146 approvata piena, respinta o fermata rossa, da decidere secondaria"
+  },
+  {
+   "criteri": [
+    "ET-01",
+    "ET-08",
+    "NV-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "voce e titolo «Cicli di revisione salariale» (locales/it/shell.json:129, locales/it/hr.json:2242)"
+  },
+  {
+   "criteri": [
+    "ET-02",
+    "ET-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun indicatore calcolato oltre ai conteggi e alle somme"
+  },
+  {
+   "criteri": [
+    "ET-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "testi in locales/it e locales/en",
+   "misura": "processo A: pagina in inglese"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "l'importo nascosto è «Nascosto per il tuo profilo» qui (locales/it/hr.json:2248), «Riservato» nel Welfare (locales/it/hr.json:2287), «nascosto per il tuo profilo» in Retribuzioni e premi (locales/it/admin.json:2110)",
+   "gravita": "lieve",
+   "classe": "un-concetto-molti-nomi",
+   "proposta": "Un nome solo, con la stessa forma"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/compensation/service.ts:273 nome dalla risposta, «Cognome, Nome» dal repository"
+  },
+  {
+   "criteri": [
+    "ET-07",
+    "TB-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:73 e 129 intestazioni `text-xs uppercase`",
+   "gravita": "lieve",
+   "classe": "intestazioni-tabella-maiuscole-11px",
+   "proposta": "Intestazioni in tondo"
+  },
+  {
+   "criteri": [
+    "ET-10",
+    "ET-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«Respinte» (locales/it/hr.json:2270) conta anche le proposte fermate da un cancello (modules/compensation/service.ts:290), che nessuno ha respinto (locales/it/hr.json:2263)",
+   "gravita": "media",
+   "classe": "etichetta-che-inganna",
+   "proposta": "Colonne separate «Respinte» e «Fermate da un cancello»"
+  },
+  {
+   "criteri": [
+    "ET-09",
+    "ST-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/hr.json:2246 il vuoto dice che nel perimetro non ci sono proposte"
+  },
+  {
+   "criteri": [
+    "TB-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:131-135 persona, posizione, unità, importo, stato: manca la percentuale sulla retribuzione",
+   "gravita": "lieve",
+   "classe": "dato-disponibile-non-usato",
+   "proposta": "Colonna «% sulla retribuzione»"
+  },
+  {
+   "criteri": [
+    "TB-04",
+    "TB-05",
+    "TB-06",
+    "TB-07",
+    "TB-11",
+    "MK-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:71-109 e 127-154 tabelle scritte a mano: `overflow-x-auto`, nessuna pagina, nessun ordinamento né ricerca, nessun ripiegamento sotto i 640 px; tutte le proposte arrivano in una volta (modules/compensation/repository.ts:1179-1206)",
+   "gravita": "media",
+   "classe": "tabella-a-mano-senza-paginazione",
+   "proposta": "EntityTable con righe prefissate, pagine, ordinamento, ricerca per nome e ripiegamento"
+  },
+  {
+   "criteri": [
+    "TB-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "otto colonne dei cicli",
+   "misura": "processo A: a 1280 px nessuna colonna schiacciata"
+  },
+  {
+   "criteri": [
+    "TB-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:100-104 e 145-149 stato in coda"
+  },
+  {
+   "criteri": [
+    "TB-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:142-143 «—» dove manca"
+  },
+  {
+   "criteri": [
+    "TB-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:141 il nome è testo semplice (components/nome-persona.tsx:16-19)",
+   "gravita": "media",
+   "classe": "nome-persona-non-apre-la-scheda",
+   "proposta": "Il nome apre la scheda rapida della persona (components/scheda-rapida.tsx:36)"
+  },
+  {
+   "criteri": [
+    "TB-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:93-95 totali per ciclo calcolati dal server"
+  },
+  {
+   "criteri": [
+    "SP-01",
+    "SP-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:64-159 due schede orizzontali che l'indirizzo ricorda (components/schede-pagina.tsx:28)"
+  },
+  {
+   "criteri": [
+    "SP-04",
+    "SP-05",
+    "SP-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:53-54 intestazione e larghezza comuni"
+  },
+  {
+   "criteri": [
+    "SP-08",
+    "IN-04",
+    "IN-08",
+    "IN-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna scrittura nella pagina"
+  },
+  {
+   "criteri": [
+    "IN-01",
+    "IN-02",
+    "IN-03",
+    "IN-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "scelta del ciclo e riferimenti agiscono (components/scheda-rapida.tsx:46)"
+  },
+  {
+   "criteri": [
+    "IN-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna attesa che blocca"
+  },
+  {
+   "criteri": [
+    "IN-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "components/scheda-rapida.tsx:46 scheda rapida di posizione e unità",
+   "misura": "processo A: finestra ampia che spiega"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:44 il ciclo scelto è nello stato del componente",
+   "gravita": "lieve",
+   "classe": "filtri-fuori-dall-indirizzo",
+   "proposta": "?ciclo= nell'indirizzo"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "`compensation_intelligence:read` (page.tsx:35) a HRMS_MANAGER, PEOPLE_MANAGER, CEO e TENANT_ADMIN (db/migrations/000005_auth_foundation.sql:477, db/migrations/000432_r6_people_manager.sql:69, db/migrations/000045_rbac_role_category_and_ceo.sql:78, db/migrations/000210_tenant_admin_permission_allowlist.sql:88)",
+   "misura": "processo A: con il TENANT_ADMIN di RTL la voce compare e che cosa mostra"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:58 rotella di components/stato-pagina.tsx:32-46",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro delle tabelle"
+  },
+  {
+   "criteri": [
+    "ST-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:60 StatoErrore con «Riprova»"
+  },
+  {
+   "criteri": [
+    "ST-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:55-56 StatoNegato generico",
+   "misura": "processo A: con un ruolo senza il permesso"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "modules/compensation/service.ts:118 un livello di catena per ogni persona distinta, in parallelo (N letture ricorsive), e tutte le proposte senza pagine",
+   "misura": "processo A: tempo alla pagina utilizzabile con il mandato HR di RTL"
+  },
+  {
+   "criteri": [
+    "AG-02",
+    "AG-03",
+    "AG-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale o proposta d'agente a video"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "chi ha registrato la proposta (persona, motore dei premi o agente) e quando non si vede",
+   "gravita": "lieve",
+   "classe": "nessun-registro-delle-modifiche",
+   "proposta": "Colonna «Proposta da» e data"
+  },
+  {
+   "criteri": [
+    "AG-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun testo d'agente"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "rotta /v1/compensation/merit-cycles",
+   "misura": "processo A: l'assistente legge i cicli con lo stesso perimetro e la stessa maschera"
+  },
+  {
+   "criteri": [
+    "AC-02",
+    "AC-03",
+    "AC-04",
+    "AC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "stato in parole, scelta del ciclo con etichetta (page.tsx:118-120), dati in `text-sm`, titolo h1"
+  },
+  {
+   "criteri": [
+    "RS-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "modules/compensation/service.ts:111-122 la maschera della paga copre solo il mandato di piattaforma e i vertici; la matrice dà al capo di catena COMPENSATION «mask», «fascia sì, importo esatto no» (lib/scope/matrix.ts:74-75); i Cicli mostrano gli importi esatti (page.tsx:144) a chi ha il permesso e non è vertice",
+   "misura": "su RTL: con il CEO e con il TENANT_ADMIN, gli importi delle proposte sono in chiaro o nascosti; deciderne la regola"
+  },
+  {
+   "criteri": [
+    "RS-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/compensation/service.ts:292 le righe nascoste escono dalle somme del ciclo"
+  },
+  {
+   "criteri": [
+    "RS-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "pagina di retribuzioni nel perimetro, non una pagina generale"
+  },
+  {
+   "criteri": [
+    "RS-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuna azione"
+  },
+  {
+   "criteri": [
+    "MK-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "in dieci secondi si vedono periodi e importi, non un ciclo da governare",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Vedi PC-04"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "righe dal dato",
+   "misura": "su RTL: almeno un ciclo con proposte"
+  },
+  {
+   "criteri": [
+    "MK-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "proposte da sys_compensation_recommendations",
+   "misura": "su RTL: proposte registrate negli ultimi 12 mesi; se zero, la voce non ha flusso"
+  },
+  {
+   "criteri": [
+    "MK-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuno strumento interno a video"
+  },
+  {
+   "criteri": [
+    "VD-13",
+    "VD-14",
+    "VA-16",
+    "VA-17",
+    "SP-09",
+    "IN-12",
+    "AG-10",
+    "RS-05",
+    "RS-06",
+    "RS-07"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

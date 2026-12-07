@@ -1,0 +1,904 @@
+{
+ "rotta": "/skills",
+ "gruppo": "GESTIONE DELLE PERSONE",
+ "sottogruppo": "Competenze",
+ "voce": "Mappa",
+ "file": "apps/web/src/app/(authenticated)/skills/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+  },
+  {
+   "criteri": [
+    "NV-05",
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+   "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "chiamate e console si leggono solo a pagina aperta",
+   "misura": "processo A: rete e console all'apertura e a ogni comando della pagina"
+  },
+  {
+   "criteri": [
+    "PC-01",
+    "PC-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/skills/service.ts:47-94 e modules/skills/repository.ts:61-102 elencano le competenze globali insieme a quelle del tenant, senza dire quali usano le persone di RTL; il catalogo comune conta 14.031 voci (analytics/skills-graph/page.tsx:46); docs/architecture/adr/0043_separazione_dal_datastore.md:81 vuole liste e ricerca sul solo perimetro del tenant",
+   "gravita": "grave",
+   "classe": "catalogo-senza-scelta-del-tenant",
+   "proposta": "la voce «Mappa» apre le competenze che il tenant usa (tenute da persone o chieste da posizioni) con quante persone e posizioni ciascuna; il catalogo comune va in una scheda «Catalogo comune» da cui si sceglie che cosa adottare"
+  },
+  {
+   "criteri": [
+    "PC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/hr.json:14 la descrizione dichiara «globali e di tenant» e page.tsx:21-28 una colonna «Perimetro» per riga (globale o azienda, locales/it/hr.json:5-7)"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Mappa è una DataTablePanel con ricerca, creazione e modifica dentro (page.tsx:61-106); Tassonomia sono tre schede di tabelle (skill-taxonomy/page.tsx:39-45); le cinque analisi hanno cinque ossature diverse (tavola B5 della scheda)",
+   "gravita": "media",
+   "classe": "sottogruppo-competenze-disomogeneo",
+   "proposta": "un'ossatura comune del sottogruppo: in testa le competenze del tenant con persone e posizioni, poi le analisi, i cataloghi in schede di consultazione"
+  },
+  {
+   "criteri": [
+    "PC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:82-106 la pagina si apre con ricerca semantica, ricerca testuale e modulo di creazione, poi la tabella: niente sintesi, tendenza o eccezioni",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "in testa una sintesi (competenze usate, persone con almeno una competenza, competenze tenute da una sola persona), poi le eccezioni, poi l'elenco"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "la pagina non scompone un totale"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/skills/repository.ts:61-102 legge le righe del tenant di chi guarda più quelle globali: nessuna riga di altri tenant; nessun dato di persona"
+  },
+  {
+   "criteri": [
+    "PC-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "in cima si legge «Catalogo skill» con il conteggio di tutto il catalogo (page.tsx:67, hr.json:15): non si legge quante competenze usa RTL né quante persone le hanno",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "conteggio in testa sul perimetro del tenant («412 competenze in uso a RTL, 158 persone»)"
+  },
+  {
+   "criteri": [
+    "PC-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "criterio dei contesti: la pagina non è un contesto"
+  },
+  {
+   "criteri": [
+    "VD-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il conteggio del catalogo (page.tsx:67, `skills.total`) torna anche nel grafo (analytics/skills-graph/page.tsx:46 scrive 14.031)",
+   "misura": "su RTL: total di /v1/skills senza filtro, confrontato con il numero scritto nel grafo e con la somma delle competenze per categoria"
+  },
+  {
+   "criteri": [
+    "VD-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "packages/shared/src/schemas/skills.ts:22 `escoUri` e skills.ts:25-26 le date arrivano; la pagina non dice la fonte (ESCO o creata dal tenant, e quale versione) né quando la voce è entrata",
+   "gravita": "lieve",
+   "classe": "dato-disponibile-non-usato",
+   "proposta": "colonna o pastiglia «Fonte» (ESCO con versione, Azienda) e data di aggiornamento nella scheda della competenza"
+  },
+  {
+   "criteri": [
+    "VD-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:67 il conteggio compare solo a dati arrivati (`undefined` in attesa): nessuno zero di ripiego"
+  },
+  {
+   "criteri": [
+    "VD-04",
+    "VD-09"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "codici e nomi arrivano dal database",
+   "misura": "su RTL: prime tre pagine di /v1/skills e ricerca di «test», «prova», «e2e», «zzz»: nomi parlanti per un HR e nessun residuo di prova"
+  },
+  {
+   "criteri": [
+    "VD-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/hr.json:15 il conteggio dice che cosa conta («skill visibili»)"
+  },
+  {
+   "criteri": [
+    "VD-06",
+    "VD-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna misura di flusso e nessuna data a video"
+  },
+  {
+   "criteri": [
+    "VD-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il catalogo comune è aperto a tutte le industrie (giusto nel datastore, 0043_separazione_dal_datastore.md:63) ma arriva intero a una banca (modules/skills/service.ts:47-94)",
+   "gravita": "media",
+   "classe": "tassonomie-globali-senza-perimetro-del-tenant",
+   "proposta": "filtrare sul perimetro d'industria del tenant (credito) come vuole I21; il resto solo nella scheda del catalogo comune"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:19-28 codice, nome e perimetro sono sempre valorizzati per costruzione"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:53-57 `usePaginatedList` impagina sul server con il totale dell'API"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "una competenza del tenant può avere lo stesso nome di una globale: nessuna deduplica in modules/skills/repository.ts:61-102",
+   "misura": "su RTL: nomi uguali (lower(name)) fra competenze globali e del tenant"
+  },
+  {
+   "criteri": [
+    "VA-01",
+    "VA-02",
+    "VA-03",
+    "VA-04",
+    "VA-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:17-39 la tabella ha codice, nome, perimetro e un comando: la pagina risponde «quali voci ha il catalogo», non a una domanda di un HR Director; nessun confronto, andamento o scomposizione",
+   "gravita": "grave",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "rispondere a «quali competenze ha la banca, quante persone le hanno e a che livello, dove mancano»: colonne persone, livello medio, posizioni che la chiedono, andamento a 36 mesi delle evidenze"
+  },
+  {
+   "criteri": [
+    "VA-05",
+    "VA-06",
+    "VA-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:61-106 nessun segnale: competenze chieste dalle posizioni e tenute da nessuno, competenze critiche con una sola persona, competenze dichiarate senza prova",
+   "gravita": "media",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "riquadro dei segnali dell'agente delle competenze, ordinati per impatto, con il perché e la proposta"
+  },
+  {
+   "criteri": [
+    "VA-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "un catalogo non si proietta; la proiezione delle competenze spetta alle analisi"
+  },
+  {
+   "criteri": [
+    "VA-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "due caselle di ricerca per la stessa domanda (components/semantic-search-panel.tsx:111-127 e page.tsx:84-95) occupano il primo schermo prima della tabella",
+   "gravita": "lieve",
+   "classe": "doppio-comando-per-la-stessa-cosa",
+   "proposta": "una sola ricerca, con la semantica come modo della stessa casella"
+  },
+  {
+   "criteri": [
+    "VA-11",
+    "ET-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:19 il codice è la prima colonna; components/semantic-search-panel.tsx:73-74 mostra il codice ISCO",
+   "gravita": "lieve",
+   "classe": "codice-tecnico-in-primo-piano",
+   "proposta": "togliere il codice dalla tabella (resta nella scheda) e sostituire ISCO con il nome del gruppo professionale"
+  },
+  {
+   "criteri": [
+    "VA-12",
+    "TB-10",
+    "IN-01",
+    "IN-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le righe non aprono la catena della competenza (persone, posizioni, corsi): senza `onRowClick` la riga apre la scheda di riga che ripete le colonne (components/data-table-panel.tsx:297-311)",
+   "gravita": "media",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "la riga apre una finestra ampia con chi la possiede, a che livello, quali posizioni la chiedono e i corsi che la sviluppano"
+  },
+  {
+   "criteri": [
+    "VA-13"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "packages/shared/src/schemas/skills.ts:30-35 l'API accetta `isGlobal` e `categoryId`; page.tsx:53-57 manda solo `search`; descrizione e categoria arrivano e non si vedono",
+   "gravita": "media",
+   "classe": "filtri-dell-api-non-esposti",
+   "proposta": "filtri Origine e Categoria con «Tutti» in testa, colonna Categoria"
+  },
+  {
+   "criteri": [
+    "VA-14",
+    "VA-15"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun piano e nessuna coda"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la voce promette una mappa e la forma è un tabulato di catalogo (page.tsx:61-80)",
+   "gravita": "lieve",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "una mappa delle competenze del tenant: matrice famiglie per unità con il numero di persone, che si apre sull'elenco"
+  },
+  {
+   "criteri": [
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-09",
+    "RA-10",
+    "RA-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "la pagina non ha grafici né grafi"
+  },
+  {
+   "criteri": [
+    "RA-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/semantic-search-panel.tsx:73-74 il codice ISCO al posto del nome del gruppo professionale",
+   "gravita": "lieve",
+   "classe": "codice-tecnico-a-video",
+   "proposta": "nome del gruppo ISCO, codice al passaggio"
+  },
+  {
+   "criteri": [
+    "RA-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "locales/it/hr.json:15 «{{count}} skill visibili» stampa il numero senza formato: 14031 invece di 14.031",
+   "gravita": "lieve",
+   "classe": "numero-senza-formato",
+   "proposta": "conteggio con `fmt.numero`"
+  },
+  {
+   "criteri": [
+    "RA-07",
+    "RA-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:24 colore della pastiglia legato all'origine e accompagnato dal testo; components/semantic-search-panel.tsx:80 affinità in percento senza decimali"
+  },
+  {
+   "criteri": [
+    "ET-01",
+    "ET-08",
+    "ET-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "voce «Mappa» (locales/it/shell.json:69) su una pagina «Catalogo skill» (hr.json:13): il nome promette chi sa che cosa e la pagina elenca il catalogo",
+   "gravita": "media",
+   "classe": "etichetta-che-inganna",
+   "proposta": "o la pagina diventa la mappa delle competenze del tenant, o la voce si chiama «Catalogo delle Competenze»; la colonna «Perimetro» (hr.json:5) diventa «Origine»"
+  },
+  {
+   "criteri": [
+    "ET-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun indicatore in pagina; il solo numero è il conteggio del catalogo senza spiegazione di che cosa entra (hr.json:15)",
+   "gravita": "lieve",
+   "classe": "indicatore-senza-glossario",
+   "proposta": "aiuto sul conteggio: globali più del tenant, non le competenze usate"
+  },
+  {
+   "criteri": [
+    "ET-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "testi inglesi nella pagina italiana: «skill» e «tenant» in titolo, descrizione e conteggio (hr.json:13-20); «indice live», «embedding AI», «submit» nella ricerca (locales/it/common.json:112)",
+   "gravita": "lieve",
+   "classe": "termine-inglese-nel-testo-italiano",
+   "proposta": "«Competenze», «indice aggiornato», «ricerca per significato», «parte quando premi Cerca»"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "lo stesso oggetto si chiama «skill» nel titolo (hr.json:13), «competenza» nei moduli (hr.json:22) e «Competenze» nel menu (shell.json:173)",
+   "gravita": "lieve",
+   "classe": "un-concetto-molti-nomi",
+   "proposta": "«competenza» ovunque"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna persona in pagina"
+  },
+  {
+   "criteri": [
+    "ET-11"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "l'intestazione «Affinità» della ricerca semantica riceve dal glossario per parola (lib/glossario.ts:45-56) la definizione di somiglianza fra profilo della persona e profilo richiesto (common.json:2225-2227), mentre qui è la vicinanza di significato fra testo cercato e voce del catalogo",
+   "gravita": "lieve",
+   "classe": "spiegazione-per-omonimia",
+   "proposta": "chiave di glossario propria, «somiglianza di significato con il testo cercato»"
+  },
+  {
+   "criteri": [
+    "ET-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuna parola con due concetti nella pagina; la colonna «Perimetro» (locales/it/hr.json:5) indica l'origine della voce, e il suo nome è giudicato in ET-01"
+  },
+  {
+   "criteri": [
+    "TB-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:17-39 mancano categoria, persone che la possiedono e posizioni che la chiedono; c'è il codice",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "colonne Competenza, Categoria, Persone, Posizioni, Origine"
+  },
+  {
+   "criteri": [
+    "TB-02",
+    "ET-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:247 intestazioni in maiuscolo a 11 px",
+   "gravita": "lieve",
+   "classe": "intestazioni-tabella-maiuscole-11px",
+   "proposta": "intestazioni in tondo a 12 px"
+  },
+  {
+   "criteri": [
+    "TB-03",
+    "TB-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "larghezze e ripiegamento si vedono solo a pagina aperta",
+   "misura": "processo A: 1440 e 390 px"
+  },
+  {
+   "criteri": [
+    "TB-04",
+    "TB-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "quattro colonne (page.tsx:17-39) e impaginazione dal server con il totale (page.tsx:53-57)"
+  },
+  {
+   "criteri": [
+    "TB-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'ordine lo decide il server (modules/skills/repository.ts:98); non si legge che le colonne si possano ordinare sul server",
+   "misura": "processo A: ordine predefinito e clic sulle intestazioni con 14.000 righe"
+  },
+  {
+   "criteri": [
+    "TB-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "solo la ricerca testuale (page.tsx:84-95): nessun filtro per origine o categoria benché l'API li accetti",
+   "gravita": "media",
+   "classe": "filtri-dell-api-non-esposti",
+   "proposta": "filtri Origine e Categoria con «Tutti»"
+  },
+  {
+   "criteri": [
+    "TB-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:21-28 il perimetro, unica pastiglia, è l'ultima colonna prima dei comandi"
+  },
+  {
+   "criteri": [
+    "TB-09",
+    "TB-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna colonna che possa restare vuota; nessuna misura da sommare"
+  },
+  {
+   "criteri": [
+    "SP-01",
+    "SP-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "una sola colonna di contenuto; pagina corta con modulo chiuso di default (skills/_components/skill-forms.tsx:92)"
+  },
+  {
+   "criteri": [
+    "SP-02",
+    "SP-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il primo schermo è due ricerche e il pulsante di creazione sopra la tabella del catalogo (page.tsx:82-97)",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "primo schermo con la sintesi delle competenze del tenant e i segnali"
+  },
+  {
+   "criteri": [
+    "SP-04",
+    "SP-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:381-382 intestazione e larghezza comuni"
+  },
+  {
+   "criteri": [
+    "SP-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:97 il modulo di creazione sta dietro un pulsante e si apre chiuso (skills/_components/skill-forms.tsx:92)"
+  },
+  {
+   "criteri": [
+    "IN-03",
+    "RS-04",
+    "IN-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:32-36 «Modifica» compare su ogni competenza del tenant anche a chi ha la sola lettura (skill:read per tutti i ruoli, db/migrations/000005_auth_foundation.sql:448); il pannello che apre è in sola lettura (skills/_components/skill-forms.tsx:258-262)",
+   "gravita": "lieve",
+   "classe": "comando-mostrato-senza-permesso",
+   "proposta": "mostrare «Modifica» solo con skill:update, «Apri» per gli altri"
+  },
+  {
+   "criteri": [
+    "IN-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun gestore vuoto: creazione, modifica, sinonimi e legami chiamano l'API (skills/_components/skill-forms.tsx:99-116 e 230-245)"
+  },
+  {
+   "criteri": [
+    "IN-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "skills/_components/skill-forms.tsx:99-116 dopo la creazione invalida l'elenco e dà l'esito"
+  },
+  {
+   "criteri": [
+    "IN-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun lavoro che blocca: la ricerca semantica parte solo al comando (components/semantic-search-panel.tsx:47-56)"
+  },
+  {
+   "criteri": [
+    "IN-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "sinonimi e legami si cancellano con un clic senza conferma (skills/_components/skill-relations.tsx:115 e 265)",
+   "gravita": "media",
+   "classe": "scrittura-senza-conferma",
+   "proposta": "finestra di conferma con la voce che si cancella"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "ricerca e competenza aperta stanno nello stato del componente (page.tsx:42-50): tornando indietro si perdono",
+   "gravita": "lieve",
+   "classe": "stato-non-nell-indirizzo",
+   "proposta": "`?cerca=` e `?competenza=` nell'indirizzo"
+  },
+  {
+   "criteri": [
+    "IN-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "un sinonimo o un legame scritto qui deve tornare nel grafo delle competenze (analytics/skills-graph/page.tsx:55-60)",
+   "misura": "su RTL: aggiungere un legame a una competenza del tenant e riaprirla nel grafo"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le voci «Competenze» e «Mappa» sono di una parola (locales/it/shell.json:173, 69): regola rispettata; ma la voce sorella «Analisi delle competenze» (shell.json:198) no, e app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza solo la prima lettera",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "«Analisi delle Competenze»"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "voce «Mappa» (shell.json:69), titolo «Catalogo skill» (hr.json:13)",
+   "gravita": "media",
+   "classe": "titolo-diverso-dalla-voce",
+   "proposta": "titolo e voce uguali, dopo aver scelto che cosa è la pagina (vedi ET-01)"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "skill:read a tutti i ruoli (db/migrations/000005_auth_foundation.sql:448, :470, :496, :516, :540, :569) e la rotta lo chiede (modules/skills/routes.ts:37-47)"
+  },
+  {
+   "criteri": [
+    "NV-06",
+    "NV-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina senza parametri e senza dettaglio a sé"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il catalogo comune intero, con i comandi di gestione, sta nel gruppo GESTIONE DELLE PERSONE invece che fra le configurazioni",
+   "gravita": "media",
+   "classe": "catalogo-del-modello-fra-le-pagine-operative",
+   "proposta": "spostare il catalogo comune in amministrazione; qui le competenze del tenant"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:145-146 durante il caricamento la tabella è uno spinner (components/stato-pagina.tsx:32-46), non uno scheletro",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "scheletro delle righe"
+  },
+  {
+   "criteri": [
+    "ST-02",
+    "ET-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "locales/it/hr.json:19 «Non ci sono skill nel catalogo.»: non dice perché né che cosa fare",
+   "gravita": "lieve",
+   "classe": "vuoto-senza-motivo",
+   "proposta": "dire se la ricerca non trova niente o il catalogo è vuoto, con il comando per azzerare la ricerca"
+  },
+  {
+   "criteri": [
+    "ST-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:150-155 l'errore usa StatoErrore con l'errore dell'API"
+  },
+  {
+   "criteri": [
+    "ST-04",
+    "ST-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun accesso negato possibile (skill:read a tutti) e una sola chiamata"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "elenco impaginato a 50 righe dal server (packages/shared/src/schemas/skills.ts:34)",
+   "misura": "processo A: tempo di apertura della pagina su RTL"
+  },
+  {
+   "criteri": [
+    "AG-01",
+    "AG-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:61-106 nessun segnale e nessuna frase di sintesi",
+   "gravita": "media",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "frase in testa («RTL usa 412 competenze; 23 chieste dalle posizioni non le ha nessuno») e segnali dell'agente"
+  },
+  {
+   "criteri": [
+    "AG-02",
+    "AG-03",
+    "AG-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale o proposta di agente in pagina"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le competenze create o corrette dal tenant non dicono chi e quando (createdAt e updatedAt arrivano, skills.ts:25-26, e non si vedono)",
+   "gravita": "lieve",
+   "classe": "nessun-registro-delle-modifiche",
+   "proposta": "chi ha creato o cambiato la voce, persona o agente, e quando"
+  },
+  {
+   "criteri": [
+    "AG-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun testo d'agente"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "creazione e modifica sono rotte /v1/skills; non si legge dalla pagina se esistono come strumenti dell'agente",
+   "misura": "processo A: chiedere all'assistente di creare una competenza con lo stesso ruolo"
+  },
+  {
+   "criteri": [
+    "AC-02",
+    "AC-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:24-26 la pastiglia ha il testo; components/semantic-search-panel.tsx e page.tsx:85-93 etichette associate ai campi"
+  },
+  {
+   "criteri": [
+    "AC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:247 intestazioni a 11 px",
+   "gravita": "lieve",
+   "classe": "intestazioni-tabella-maiuscole-11px",
+   "proposta": "intestazioni a 12 px"
+  },
+  {
+   "criteri": [
+    "AC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:382 PageHeader con il titolo della pagina, sezioni con h2"
+  },
+  {
+   "criteri": [
+    "RS-01",
+    "RS-02",
+    "RS-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "catalogo senza dati di persona"
+  },
+  {
+   "criteri": [
+    "MK-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Workday Skills Cloud dichiara un'ontologia di oltre 73.000 competenze e una matrice a colori delle competenze della forza lavoro con i divari (https://www.workday.com/en-us/products/human-resource-management/skills-cloud.html, estratto letto il 2026-12-07); SAP SuccessFactors separa l'Attributes Library dell'organizzazione dal Growth Portfolio della persona (https://learning.sap.com/courses/sap-successfactors-platform-administration/understanding-talent-intelligence-hub, estratto letto il 2026-12-07). Qui c'è il catalogo comune senza la libreria del tenant né la matrice; in più abbiamo la ricerca per significato su ESCO",
+   "gravita": "grave",
+   "classe": "catalogo-senza-scelta-del-tenant",
+   "proposta": "libreria delle competenze del tenant (scelta dal catalogo comune) e matrice delle competenze per unità, come base delle analisi"
+  },
+  {
+   "criteri": [
+    "MK-02",
+    "MK-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "in dieci secondi si vede un tabulato di 14.000 voci con il codice in prima colonna (page.tsx:19, 61-80): niente dice che la banca ha persone con competenze",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "aprire sulla sintesi delle competenze del tenant"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun segnaposto: la tabella è piena del catalogo"
+  },
+  {
+   "criteri": [
+    "MK-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna storia: il catalogo non ha andamento nel tempo",
+   "gravita": "lieve",
+   "classe": "misura-senza-periodo",
+   "proposta": "competenze adottate e persone che le hanno, mese per mese"
+  },
+  {
+   "criteri": [
+    "MK-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il catalogo è alimentato dal caricamento di ESCO e dalle creazioni del tenant (skills/_components/skill-forms.tsx:99-116)"
+  },
+  {
+   "criteri": [
+    "MK-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "commenti a parte, la descrizione della ricerca a video parla a chi costruisce: «indice live», «embedding AI», «Parte solo al submit» (locales/it/common.json:112)",
+   "gravita": "lieve",
+   "classe": "testo-tecnico-a-video",
+   "proposta": "descrizione per chi usa: «Scrivi che cosa cerchi con parole tue»"
+  },
+  {
+   "criteri": [
+    "VD-13",
+    "VD-14",
+    "VA-16",
+    "VA-17",
+    "SP-09",
+    "IN-12",
+    "AG-10",
+    "RS-05",
+    "RS-06",
+    "RS-07"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

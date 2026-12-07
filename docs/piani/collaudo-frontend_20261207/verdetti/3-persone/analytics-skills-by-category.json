@@ -1,0 +1,659 @@
+{
+ "rotta": "/analytics/skills-by-category",
+ "gruppo": "GESTIONE DELLE PERSONE",
+ "sottogruppo": "Competenze › Analisi delle competenze",
+ "voce": "Competenze per categoria",
+ "file": "apps/web/src/app/(authenticated)/analytics/skills-by-category/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+  },
+  {
+   "criteri": [
+    "NV-05",
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+   "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "chiamate e console si leggono solo a pagina aperta",
+   "misura": "processo A: rete e console all'apertura e a ogni comando della pagina"
+  },
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/analytics/repository.ts:64-80 conta le evidenze delle sole persone del perimetro: dati di persone, coerenti con GESTIONE DELLE PERSONE"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/analytics/service.ts:43-60 `buildScope` (piattaforma, tenant, squadra) e modules/analytics/repository.ts:64-80 il filtro sulle persone del perimetro"
+  },
+  {
+   "criteri": [
+    "PC-08",
+    "PC-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non è un contesto né un catalogo"
+  },
+  {
+   "criteri": [
+    "VD-04",
+    "VD-07",
+    "VD-09"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "i valori arrivano dal database",
+   "misura": "su RTL, come Responsabile Direzione HR: evidenze per persona (totale diviso persone) plausibili, competenze più dichiarate coerenti col credito, nessuna unità o competenza di prova"
+  },
+  {
+   "criteri": [
+    "VD-06",
+    "VD-11",
+    "VD-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "misure di consistenza, non di flusso; nessuna data; aggregati senza righe da ripetere"
+  },
+  {
+   "criteri": [
+    "VD-08",
+    "VD-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "conteggi calcolati dal server su tutto il perimetro (modules/analytics/repository.ts:543-626)"
+  },
+  {
+   "criteri": [
+    "VA-05",
+    "VA-06",
+    "VA-08",
+    "AG-01",
+    "AG-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale: unità senza esperti, competenze tenute solo da principianti, evidenze dichiarate senza prova; nessuna frase di sintesi",
+   "gravita": "media",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "frase in testa e segnali dell'agente delle competenze ordinati per impatto («In 4 filiali nessuno ha un livello Avanzato in Credito ai privati»)"
+  },
+  {
+   "criteri": [
+    "VA-14",
+    "VA-15",
+    "RA-10",
+    "RA-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun piano, nessuna coda, nessun organigramma o grafo"
+  },
+  {
+   "criteri": [
+    "VA-12",
+    "RA-03",
+    "IN-01",
+    "IN-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/_charts-client.tsx:278-341 EChartsCard mostra il valore al passaggio ma non risponde al clic: dalla cella non si arriva alle persone",
+   "gravita": "media",
+   "classe": "grafico-statico",
+   "proposta": "clic sulla cella → finestra con le persone di quell'unità a quel livello, ordinate per cognome"
+  },
+  {
+   "criteri": [
+    "RA-02",
+    "RA-08",
+    "RA-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "mappa di calore per due dimensioni e barre per livello ordinate dalla scala (modules/analytics/repository.ts:500-507); conteggi interi; barre da zero"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "analytics/skills-by-category/page.tsx:122, :130 e :138 colori della tavolozza comune"
+  },
+  {
+   "criteri": [
+    "RA-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "components/indicatori-leggibili.tsx:26-28 passa `String(value)` alla carta: un conteggio oltre 999 esce senza il punto delle migliaia",
+   "misura": "su RTL: totale delle evidenze; se ≥ 1.000, controllare a video"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna persona nominata"
+  },
+  {
+   "criteri": [
+    "ET-02",
+    "ET-11"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«Evidenze totali» e «Persone con evidenze» non trovano voce nel glossario, che conosce solo «evidenza» al singolare (locales/it/common.json:2253-2255, lib/glossario.ts:45-56); la voce dice «un corso finito, una valutazione, un attestato» mentre qui sono competenze dichiarate",
+   "gravita": "lieve",
+   "classe": "indicatore-senza-glossario",
+   "proposta": "voce di glossario «evidenza dichiarata» con chiave della misura, non della parola"
+  },
+  {
+   "criteri": [
+    "ET-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«copertura» è la quota di posizioni con un titolare (locales/it/common.json:2313-2315) e qui il numero di evidenze dichiarate (locales/it/analytics.json:93)",
+   "gravita": "media",
+   "classe": "stesso-nome-per-concetti-diversi",
+   "proposta": "«Competenze dichiarate per …» al posto di «Copertura»"
+  },
+  {
+   "criteri": [
+    "TB-01",
+    "TB-02",
+    "TB-03",
+    "TB-04",
+    "TB-05",
+    "TB-06",
+    "TB-07",
+    "TB-08",
+    "TB-09",
+    "TB-10",
+    "TB-11",
+    "TB-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "la pagina non ha tabelle"
+  },
+  {
+   "criteri": [
+    "SP-01",
+    "SP-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "sezioni a tutta larghezza una sotto l'altra, pagina corta (analytics/skills-by-category/page.tsx:145-179)"
+  },
+  {
+   "criteri": [
+    "SP-08",
+    "IN-02",
+    "IN-03",
+    "IN-04",
+    "IN-05",
+    "IN-08",
+    "IN-10",
+    "IN-11",
+    "RS-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina di sola lettura, senza comandi, filtri né scritture"
+  },
+  {
+   "criteri": [
+    "IN-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun elemento sembra cliccabile senza esserlo: le celle danno solo il valore al passaggio"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "analytics:view a sei ruoli (db/migrations/000057_analytics_permission_seed.sql:21-29)",
+   "misura": "processo A: voce e pagina con un capo filiale (MANAGER) e con TENANT_ADMIN"
+  },
+  {
+   "criteri": [
+    "NV-06",
+    "NV-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina senza parametri"
+  },
+  {
+   "criteri": [
+    "ST-03",
+    "ST-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "errore con StatoErrore e l'errore dell'API; una sola chiamata"
+  },
+  {
+   "criteri": [
+    "ST-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "la rotta chiede analytics:view come la voce"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "una sola chiamata aggregata",
+   "misura": "processo A: tempo di risposta di /v1/analytics su RTL"
+  },
+  {
+   "criteri": [
+    "AG-02",
+    "AG-03",
+    "AG-06",
+    "AG-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale, proposta o testo d'agente"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna scrittura in pagina"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "pagina di lettura: l'agente deve poter leggere lo stesso aggregato con lo stesso perimetro",
+   "misura": "processo A: chiedere all'assistente le evidenze per unità con un capo filiale e confrontare"
+  },
+  {
+   "criteri": [
+    "AC-02",
+    "AC-03",
+    "AC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "lib/lettura-grafico.ts:32 il grafico ha una lettura in frase e tabella; titoli h2 per sezione; colori con valore al passaggio"
+  },
+  {
+   "criteri": [
+    "RS-01",
+    "RS-02",
+    "RS-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "conteggi di competenze dichiarate: nessuna classe sensibile e nessun nome"
+  },
+  {
+   "criteri": [
+    "MK-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "alimentata dalle evidenze di competenza delle persone (modules/analytics/repository.ts:532-541)"
+  },
+  {
+   "criteri": [
+    "PC-02",
+    "PC-07",
+    "ET-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "analytics/skills-by-category/page.tsx:110-114 la pastiglia «Ambito {{kind}}» con il codice grezzo (locales/it/analytics.json:3); non si legge quante persone né a che data",
+   "gravita": "lieve",
+   "classe": "ambito-in-codice",
+   "proposta": "riga in testa con perimetro, persone e data in parole"
+  },
+  {
+   "criteri": [
+    "PC-03",
+    "NV-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/analytics/repository.ts:628-629 «Clone of getSkillsCoverage with the y-axis swapped»: la pagina ripete Panoramica con le categorie al posto delle unità, con le stesse due carte (analytics/skills-by-category/page.tsx:117-142) e la stessa nota",
+   "gravita": "media",
+   "classe": "pagina-doppione",
+   "proposta": "una sola pagina con il selettore «per unità / per categoria»"
+  },
+  {
+   "criteri": [
+    "PC-04",
+    "SP-02",
+    "SP-06",
+    "VA-10",
+    "VA-11"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "analytics/skills-by-category/page.tsx:117-142 tre conteggi in testa (evidenze, persone, categorie toccate), due uguali alla Panoramica",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "in testa le categorie più scoperte rispetto al fabbisogno e il loro andamento"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "la scomposizione per categoria viene dallo stesso calcolo; il confronto col totale della sorella sta in VD-01"
+  },
+  {
+   "criteri": [
+    "VD-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "modules/analytics/repository.ts:630-631 dichiara zero evidenze senza categoria, e la query unisce le categorie senza `LEFT` (repository.ts:662-670): se un'evidenza restasse senza categoria uscirebbe dal totale",
+   "misura": "su RTL: totalEvidence qui e in /v1/analytics/skills con lo stesso ruolo"
+  },
+  {
+   "criteri": [
+    "VD-02",
+    "VA-13"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/analytics/service.ts:192-217 manda `generatedAt`, che la pagina non mostra",
+   "gravita": "lieve",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "data del dato sotto il titolo"
+  },
+  {
+   "criteri": [
+    "VD-03",
+    "VD-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "analytics/skills-by-category/page.tsx:91 il vuoto è uno stato a sé; ogni carta dice che cosa conta (analytics/skills-by-category/page.tsx:117-142)"
+  },
+  {
+   "criteri": [
+    "VA-01",
+    "VA-02",
+    "VA-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "analytics/skills-by-category/page.tsx:160-162 la stessa nota della Panoramica: senza i requisiti delle posizioni la pagina non dice se una categoria è scoperta",
+   "gravita": "grave",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "confronto con il fabbisogno delle posizioni o almeno con il periodo prima"
+  },
+  {
+   "criteri": [
+    "VA-04",
+    "MK-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/analytics/repository.ts:672-684 la query non ha dimensione di tempo",
+   "gravita": "grave",
+   "classe": "misura-senza-periodo",
+   "proposta": "andamento per categoria sui 36 mesi"
+  },
+  {
+   "criteri": [
+    "VA-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "analytics/skills-by-category/page.tsx:146-163 scomposizione per categoria e livello"
+  },
+  {
+   "criteri": [
+    "VA-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "la proiezione delle competenze spetta alla Panoramica (vedi lì)"
+  },
+  {
+   "criteri": [
+    "RA-01",
+    "RA-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "categorie con il nome e livelli con l'etichetta; mappa per due dimensioni e barre ordinate per numero (modules/analytics/repository.ts:724-743)"
+  },
+  {
+   "criteri": [
+    "RA-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "analytics/skills-by-category/page.tsx:40 nomi delle categorie in 160 px, e una riga della mappa per ogni categoria con evidenze",
+   "misura": "processo A: quante categorie compaiono su RTL e se i nomi si leggono"
+  },
+  {
+   "criteri": [
+    "ET-01",
+    "ET-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "voce e titolo «Competenze per categoria» (locales/it/shell.json:54, analytics.json:101) ma le sezioni si chiamano «Copertura per categoria» (analytics.json:111) per un conteggio di evidenze dichiarate",
+   "gravita": "media",
+   "classe": "etichetta-che-inganna",
+   "proposta": "«Competenze dichiarate per categoria e livello»"
+  },
+  {
+   "criteri": [
+    "ET-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "modules/analytics/repository.ts:684 il nome della categoria arriva dal catalogo in una sola lingua",
+   "misura": "processo A: pagina in inglese, nomi delle categorie"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«evidenze» nelle carte e «competenze dichiarate» nella loro descrizione (locales/it/analytics.json:104-105)",
+   "gravita": "lieve",
+   "classe": "un-concetto-molti-nomi",
+   "proposta": "un nome solo"
+  },
+  {
+   "criteri": [
+    "ET-07",
+    "ET-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "titoli di sezione parlanti; vuoto ed errore in italiano (analytics/skills-by-category/page.tsx:81-102)"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "voce «Competenze per categoria» (locales/it/shell.json:54) e sottogruppo «Analisi delle competenze» (shell.json:198); app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza solo la prima lettera",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "«Competenze per Categoria», «Analisi delle Competenze»"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "voce e titolo «Competenze per categoria» (locales/it/shell.json:54, analytics.json:101)"
+  },
+  {
+   "criteri": [
+    "SP-04",
+    "SP-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "analytics/skills-by-category/page.tsx:76 e :84 l'intestazione resta anche in caricamento ed errore; stessa larghezza delle sorelle"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "analytics/skills-by-category/page.tsx:77 spinner al posto dello scheletro (components/stato-pagina.tsx:32-46)",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "scheletro di carte e grafico"
+  },
+  {
+   "criteri": [
+    "ST-02",
+    "ET-09",
+    "MK-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il vuoto non dice che cosa fare (locales/it/analytics.json:116)",
+   "gravita": "lieve",
+   "classe": "vuoto-senza-motivo",
+   "proposta": "chi dichiara le evidenze e dove"
+  },
+  {
+   "criteri": [
+    "AC-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "testo del grafico alla dimensione comune; nessun testo dei dati sotto i 12 px nel file"
+  },
+  {
+   "criteri": [
+    "MK-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "come per la Panoramica: Workday mette in matrice competenze e divari con le priorità (https://www.workday.com/en-us/products/human-resource-management/skills-cloud.html, estratto letto il 2026-12-07); qui una seconda vista dello stesso conteggio",
+   "gravita": "media",
+   "classe": "pagina-doppione",
+   "proposta": "una sola analisi con più assi e il fabbisogno"
+  },
+  {
+   "criteri": [
+    "MK-02",
+    "MK-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "pagina clone della sorella con la stessa nota tecnica: due pagine che dicono la stessa cosa",
+   "gravita": "media",
+   "classe": "pagina-doppione",
+   "proposta": "unire le due pagine"
+  },
+  {
+   "criteri": [
+    "MK-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "analytics/skills-by-category/page.tsx:160-162 nota di lavorazione a video (locales/it/analytics.json:113)",
+   "gravita": "media",
+   "classe": "testo-tecnico-a-video",
+   "proposta": "togliere la nota"
+  },
+  {
+   "criteri": [
+    "VD-13",
+    "VD-14",
+    "VA-16",
+    "VA-17",
+    "SP-09",
+    "IN-12",
+    "AG-10",
+    "RS-05",
+    "RS-06",
+    "RS-07"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

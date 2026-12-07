@@ -104,3 +104,41 @@ M4 Pagine sorelle disarmoniche, doppioni e cloni	cruscotti-tecnici-nel-gruppo-da
 M4 Pagine sorelle disarmoniche, doppioni e cloni	sottogruppo-azienda-disomogeneo
 M5 Etichette, nomi e lingua che non parlano	periodo-grezzo-a-video
 M9 Grafici e disegni poveri o illeggibili	serie-corta
+M1 Pagine-inventario: elencano righe invece di rispondere a una domanda di lavoro	fotografia-senza-andamento
+M1 Pagine-inventario: elencano righe invece di rispondere a una domanda di lavoro	analisi-senza-scomposizione
+M1 Pagine-inventario: elencano righe invece di rispondere a una domanda di lavoro	obbligo-senza-norma
+M2 Agenti assenti: niente segnali, niente storia di chi ha fatto che cosa	segnale-senza-azione-proposta
+M2 Agenti assenti: niente segnali, niente storia di chi ha fatto che cosa	segnale-che-non-apre-il-suo-elenco
+M3 Perimetro non dichiarato e cataloghi di tutti dentro il tenant	utenze-al-posto-delle-persone
+M3 Perimetro non dichiarato e cataloghi di tutti dentro il tenant	perimetro-del-sottogruppo-non-applicato
+M3 Perimetro non dichiarato e cataloghi di tutti dentro il tenant	obiettivi-aziendali-esclusi-dal-perimetro
+M3 Perimetro non dichiarato e cataloghi di tutti dentro il tenant	perimetro-calcolato-e-non-applicato
+M4 Pagine sorelle disarmoniche, doppioni e cloni	sottogruppo-selezione-disomogeneo
+M4 Pagine sorelle disarmoniche, doppioni e cloni	sottogruppo-analisi-disomogeneo
+M4 Pagine sorelle disarmoniche, doppioni e cloni	sottogruppo-competenze-disomogeneo
+M4 Pagine sorelle disarmoniche, doppioni e cloni	sottogruppo-risultati-disomogeneo
+M4 Pagine sorelle disarmoniche, doppioni e cloni	sottogruppo-sviluppo-disomogeneo
+M4 Pagine sorelle disarmoniche, doppioni e cloni	sottogruppo-formazione-disomogeneo
+M4 Pagine sorelle disarmoniche, doppioni e cloni	stessa-misura-da-calcolatori-diversi
+M5 Etichette, nomi e lingua che non parlano	concordanza-fissa-al-maschile
+M6 Dati calcolati e poi persi, troncati o falsati	mascherato-come-mancante
+M6 Dati calcolati e poi persi, troncati o falsati	fonte-importata-al-posto-delle-misure
+M6 Dati calcolati e poi persi, troncati o falsati	raggiungimento-senza-polarita
+M6 Dati calcolati e poi persi, troncati o falsati	raggruppamento-per-nome-non-per-chiave
+M7 Interazioni che non aggiungono niente o non proteggono	nome-persona-non-apre-la-scheda
+M7 Interazioni che non aggiungono niente o non proteggono	rimando-a-una-pagina-che-non-ha-il-dato
+M7 Interazioni che non aggiungono niente o non proteggono	dettaglio-fuori-vista
+M7 Interazioni che non aggiungono niente o non proteggono	schede-che-non-contengono-la-tabella
+M7 Interazioni che non aggiungono niente o non proteggono	comando-che-il-server-rifiuta-sempre
+M8 Attese, vuoti ed errori muti	errore-mostrato-come-vuoto
+M8 Attese, vuoti ed errori muti	voce-con-permesso-diverso-dall-api
+M9 Grafici e disegni poveri o illeggibili	grafo-reso-come-elenco
+M9 Grafici e disegni poveri o illeggibili	torta-oltre-cinque-parti
+M9 Grafici e disegni poveri o illeggibili	scala-non-dichiarata
+M9 Grafici e disegni poveri o illeggibili	grafico-non-adatto-alla-domanda
+M10 Riservatezza	mandato-tecnico-vede-contenuti-hr
+M10 Riservatezza	mandato-non-hr-su-dato-sensibile
+M10 Riservatezza	classe-di-dato-non-dichiarata
+M10 Riservatezza	valutazione-non-comunicata-visibile
+M10 Riservatezza	asse-gerarchico-non-applicato
+M2 Agenti assenti: niente segnali, niente storia di chi ha fatto che cosa	verifica-esclusa-contata-come-fatta

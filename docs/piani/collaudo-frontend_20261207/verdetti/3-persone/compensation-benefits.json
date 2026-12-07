@@ -1,0 +1,815 @@
+{
+ "rotta": "/compensation/benefits",
+ "gruppo": "GESTIONE DELLE PERSONE",
+ "sottogruppo": "Retribuzioni",
+ "voce": "Welfare e benefit",
+ "file": "apps/web/src/app/(authenticated)/compensation/benefits/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «Gestione delle persone» (locales/it/shell.json:7) si legge in maiuscolo"
+  },
+  {
+   "criteri": [
+    "NV-05",
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «Welfare e benefit» (locales/it/shell.json:130) e sottogruppo «Retribuzioni» (locales/it/shell.json:170) restano con le parole piene in minuscolo",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "Iniziale maiuscola per ogni parola piena della voce e del sottogruppo («Tempo di Lavoro», «Ferie e Permessi»)"
+  },
+  {
+   "criteri": [
+    "NV-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "lib/menu-albero.ts:300 la rotta è una voce della barra nel suo ramo"
+  },
+  {
+   "criteri": [
+    "NV-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina di primo livello della voce: nessun dettaglio da cui tornare"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "lib/agente/pagine-idonee.generated.ts:35 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
+   "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo di filiale)"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina a 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "chiamate e console si leggono solo a pagina aperta",
+   "misura": "processo A: rete e console all'apertura e a ogni comando della pagina"
+  },
+  {
+   "criteri": [
+    "PC-01",
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "piani e adesioni delle persone: stanno nel gruppo GESTIONE DELLE PERSONE"
+  },
+  {
+   "criteri": [
+    "PC-02",
+    "PC-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:69-84 i piani sono del tenant, adesioni, costi e segnalazioni della catena (modules/compensation/service.ts:477-486), senza dirlo",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Riga di perimetro"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le quattro sorelle di Retribuzioni non hanno un'ossatura comune: Cicli di revisione e Welfare usano tabelle a mano con lo stato nel componente, Retribuzioni e premi otto schede EntityTable, Analisi retributiva grafici con l'ambito in codice; tre nomi per l'importo nascosto",
+   "gravita": "media",
+   "classe": "rami-sorelli-disarmonici",
+   "proposta": "Ossatura comune per Retribuzioni: riga di perimetro, sintesi con budget e fascia, andamento a 36 mesi, eccezioni, tabella EntityTable, un nome per l'importo nascosto"
+  },
+  {
+   "criteri": [
+    "PC-04",
+    "VA-04",
+    "MK-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:69-81 la sintesi è di oggi: nessun andamento del costo e delle adesioni, anche con 36 mesi di storia",
+   "gravita": "media",
+   "classe": "misura-senza-periodo",
+   "proposta": "Costo e adesioni per anno a 36 mesi"
+  },
+  {
+   "criteri": [
+    "SP-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:69-84 il primo schermo è la sintesi: persone sotto contratto, aderenti, adesioni attive, costo annuo"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/compensation/service.ts:507-517 i totali sono le somme dei piani"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/compensation/service.ts:478-479 senza tenant il mandato di piattaforma riceve TENANT_ID_REQUIRED, mostrato come accesso negato (components/stato-pagina.tsx:130)",
+   "gravita": "media",
+   "classe": "mandato-piattaforma-senza-tenant",
+   "proposta": "Scelta del tenant"
+  },
+  {
+   "criteri": [
+    "PC-08",
+    "PC-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "una pagina per il welfare; il catalogo è quello del tenant"
+  },
+  {
+   "criteri": [
+    "VD-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:73 adesioni attive",
+   "misura": "su RTL: adesioni attive della sintesi uguali alla somma degli aderenti dei piani e alle righe «Attiva» delle adesioni"
+  },
+  {
+   "criteri": [
+    "VD-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna data dei dati; «Costo annuo» non dice a quale anno si riferisce",
+   "gravita": "lieve",
+   "classe": "misura-senza-periodo",
+   "proposta": "Anno e data dei dati"
+  },
+  {
+   "criteri": [
+    "VD-03",
+    "ST-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:41 costo non calcolabile «—», importo nascosto «Riservato» (page.tsx:182), righe nascoste dichiarate fuori dalle somme (page.tsx:82-84, 122-124)"
+  },
+  {
+   "criteri": [
+    "VD-04",
+    "VD-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "piani e quote dal dato",
+   "misura": "su RTL: piani coerenti con il CCNL del credito (fondo pensione e cassa sanitaria di settore)"
+  },
+  {
+   "criteri": [
+    "VD-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:51 quota in euro o in percentuale della retribuzione, dichiarata"
+  },
+  {
+   "criteri": [
+    "VD-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "una sola misura di costo annuo"
+  },
+  {
+   "criteri": [
+    "VD-08",
+    "VD-09"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "righe dal dato",
+   "misura": "su RTL: nessun piano o adesione di prova; ente erogatore «—» solo dove manca davvero"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/compensation/service.ts:488-517 totali del server su tutte le adesioni del perimetro"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:180-181 dal … al …",
+   "misura": "su RTL: nessuna adesione con fine prima dell'inizio"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:176 una riga per adesione"
+  },
+  {
+   "criteri": [
+    "VA-03",
+    "VA-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun costo per persona né confronto con il budget o l'anno prima; nessuna scomposizione per unità (l'unità è solo testo, page.tsx:178)",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Costo per persona, per unità, contro l'anno prima"
+  },
+  {
+   "criteri": [
+    "VA-05",
+    "VA-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le segnalazioni dicono che cosa non torna (locales/it/hr.json:2348-2349) e rimandano all'amministrazione del personale (locales/it/hr.json:2296) senza collegamento né azione per riga",
+   "gravita": "media",
+   "classe": "scheda-che-rimanda-altrove",
+   "proposta": "Azione per riga (registra o chiudi l'adesione, con conferma) o collegamento alla scheda della persona"
+  },
+  {
+   "criteri": [
+    "VA-01",
+    "VA-02",
+    "VA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:196-230 le segnalazioni portano in superficie chi non ha il piano che spetta e le adesioni sopravvissute alla cessazione (modules/compensation/benefits-repository.ts:118-123)"
+  },
+  {
+   "criteri": [
+    "VA-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "modules/compensation/benefits-repository.ts:124 ordine delle segnalazioni dal repository",
+   "misura": "su RTL: le segnalazioni con costo maggiore o più vecchie sono in testa"
+  },
+  {
+   "criteri": [
+    "VA-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna proiezione del costo a fine anno o con le adesioni pendenti",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Costo atteso a fine anno"
+  },
+  {
+   "criteri": [
+    "VA-10",
+    "VA-11",
+    "VA-13"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "sintesi, tre schede, i campi della risposta tutti a video"
+  },
+  {
+   "criteri": [
+    "VA-14",
+    "VA-15"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun piano né coda di decisioni"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "riquadri per la sintesi, tabelle per gli elenchi"
+  },
+  {
+   "criteri": [
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-09",
+    "RA-10",
+    "RA-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:114, 116, 127, 184 natura, regola e stati in parole"
+  },
+  {
+   "criteri": [
+    "RA-06",
+    "RA-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:41 importi in euro senza decimali; date con useFormat"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:127 e 184 pastiglia piena per ciò che è in vigore o attivo"
+  },
+  {
+   "criteri": [
+    "ET-01",
+    "ET-08",
+    "ET-10",
+    "NV-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "voce e titolo «Welfare e benefit» (locales/it/shell.json:130, locales/it/hr.json:2281)"
+  },
+  {
+   "criteri": [
+    "ET-02",
+    "ET-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun indicatore calcolato oltre a conteggi e somme"
+  },
+  {
+   "criteri": [
+    "ET-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun codice a video"
+  },
+  {
+   "criteri": [
+    "ET-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:37-40 nomi inglesi dei piani dove ci sono",
+   "misura": "processo A: pagina in inglese"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«Riservato» (locales/it/hr.json:2287) qui, «Nascosto per il tuo profilo» nei Cicli (locales/it/hr.json:2248)",
+   "gravita": "lieve",
+   "classe": "un-concetto-molti-nomi",
+   "proposta": "Un nome solo"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/compensation/benefits-repository.ts:88 nome «Cognome, Nome»"
+  },
+  {
+   "criteri": [
+    "ET-07",
+    "TB-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:94, 163, 206 intestazioni `text-xs uppercase`",
+   "gravita": "lieve",
+   "classe": "intestazioni-tabella-maiuscole-11px",
+   "proposta": "Intestazioni in tondo"
+  },
+  {
+   "criteri": [
+    "ET-09",
+    "ST-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/hr.json:2285, 2293, 2295 vuoti con il motivo"
+  },
+  {
+   "criteri": [
+    "ET-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«Stato» (locales/it/hr.json:2317) è lo stato del piano (in vigore, ritirato) e quello dell'adesione (attiva, cessata, rinunciata)",
+   "gravita": "lieve",
+   "classe": "stesso-nome-per-concetti-diversi",
+   "proposta": "«In vigore» per i piani"
+  },
+  {
+   "criteri": [
+    "TB-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:96-104 i piani portano quote, aderenti e costo; le adesioni persona, piano, date e costo"
+  },
+  {
+   "criteri": [
+    "TB-04",
+    "TB-05",
+    "TB-06",
+    "TB-07",
+    "TB-11",
+    "MK-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:92-133, 161-190, 204-227 tabelle scritte a mano: `overflow-x-auto`, nessuna pagina, nessun ordinamento né ricerca, nessun ripiegamento sotto i 640 px; nove colonne nei piani; la ricerca per persona manca",
+   "gravita": "media",
+   "classe": "tabella-a-mano-senza-paginazione",
+   "proposta": "EntityTable con righe prefissate, pagine, ordinamento, ricerca per nome e ripiegamento"
+  },
+  {
+   "criteri": [
+    "TB-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "nove colonne dei piani",
+   "misura": "processo A: a 1280 px nessuna colonna schiacciata"
+  },
+  {
+   "criteri": [
+    "TB-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "stato in coda"
+  },
+  {
+   "criteri": [
+    "TB-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "«—» dove manca"
+  },
+  {
+   "criteri": [
+    "TB-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:177 e 218 il nome è testo semplice (components/nome-persona.tsx:16-19) e l'unità non apre la sua scheda (page.tsx:178, 219)",
+   "gravita": "media",
+   "classe": "nome-persona-non-apre-la-scheda",
+   "proposta": "Persona e unità come Riferimenti (components/scheda-rapida.tsx:36, 46)"
+  },
+  {
+   "criteri": [
+    "TB-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:69-81 totali in testa, page.tsx:119-121 per piano"
+  },
+  {
+   "criteri": [
+    "SP-01",
+    "SP-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:85-231 tre schede orizzontali che l'indirizzo ricorda"
+  },
+  {
+   "criteri": [
+    "SP-04",
+    "SP-05",
+    "SP-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:57-58 intestazione e larghezza comuni; sintesi prima delle schede"
+  },
+  {
+   "criteri": [
+    "SP-08",
+    "IN-04",
+    "IN-08",
+    "IN-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna scrittura: le adesioni si registrano altrove"
+  },
+  {
+   "criteri": [
+    "IN-02",
+    "IN-03",
+    "IN-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "filtri e schede agiscono; nessun comando finto"
+  },
+  {
+   "criteri": [
+    "IN-01",
+    "IN-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le righe non si aprono: nessun dettaglio del piano o dell'adesione",
+   "gravita": "lieve",
+   "classe": "scheda-che-rimanda-altrove",
+   "proposta": "La riga del piano apre le adesioni e le condizioni"
+  },
+  {
+   "criteri": [
+    "IN-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna attesa che blocca"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:42-43 piano e stato filtrati nello stato del componente",
+   "gravita": "lieve",
+   "classe": "filtri-fuori-dall-indirizzo",
+   "proposta": "?piano= e ?stato= nell'indirizzo"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "`compensation_intelligence:read` (page.tsx:29) anche al TENANT_ADMIN (db/migrations/000210_tenant_admin_permission_allowlist.sql:88)",
+   "misura": "processo A: con il TENANT_ADMIN di RTL"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:62 rotella di components/stato-pagina.tsx:32-46",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro"
+  },
+  {
+   "criteri": [
+    "ST-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:64 StatoErrore con «Riprova»"
+  },
+  {
+   "criteri": [
+    "ST-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:59-60 StatoNegato generico",
+   "misura": "processo A: con un ruolo senza il permesso"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "modules/compensation/service.ts:481-487 quattro letture in parallelo e la maschera per persona (modules/compensation/service.ts:118)",
+   "misura": "processo A: tempo alla pagina con il mandato HR"
+  },
+  {
+   "criteri": [
+    "AG-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:196-230 le segnalazioni dell'agente in una scheda propria (modules/compensation/service.ts:485)"
+  },
+  {
+   "criteri": [
+    "AG-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/hr.json:2296 e 2348-2349 la regola è detta, page.tsx:221 la data da cui vale"
+  },
+  {
+   "criteri": [
+    "AG-03",
+    "AG-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "l'agente segnala e non propone scritture"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna scrittura a video"
+  },
+  {
+   "criteri": [
+    "AG-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "testi delle segnalazioni dalle traduzioni, non grezzi"
+  },
+  {
+   "criteri": [
+    "AG-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il numero delle segnalazioni sta nel titolo della terza scheda (page.tsx:198): nessuna frase in testa",
+   "gravita": "lieve",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Una frase sotto la sintesi: quante persone senza il piano che spetta, quante adesioni da chiudere"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "rotta /v1/compensation/benefits",
+   "misura": "processo A: l'assistente legge le stesse segnalazioni con lo stesso perimetro"
+  },
+  {
+   "criteri": [
+    "AC-02",
+    "AC-03",
+    "AC-04",
+    "AC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "stati in parole, filtri con etichetta (page.tsx:143-155), dati in `text-sm`, titolo h1"
+  },
+  {
+   "criteri": [
+    "RS-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:182 l'importo nascosto è «Riservato» e modules/compensation/service.ts:499-500 lo toglie dalle somme"
+  },
+  {
+   "criteri": [
+    "RS-02"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "modules/compensation/benefits-repository.ts:90-92 il costo di un piano in percentuale è la percentuale per la retribuzione annua: costo e quota a video (page.tsx:51, 182) ridanno la retribuzione esatta della persona; modules/compensation/service.ts:111-122 la maschera della paga copre solo il mandato di piattaforma e i vertici; la matrice dà al capo di catena COMPENSATION «mask», «fascia sì, importo esatto no» (lib/scope/matrix.ts:74-75)",
+   "misura": "su RTL: con il CEO, la colonna «Costo annuo» di un piano in percentuale è in chiaro? se sì, svela la retribuzione"
+  },
+  {
+   "criteri": [
+    "RS-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "pagina di retribuzioni nel perimetro"
+  },
+  {
+   "criteri": [
+    "RS-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuna azione"
+  },
+  {
+   "criteri": [
+    "MK-01",
+    "MK-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Workday Benefits Insights Hub mostra tasso d'adesione, costo per persona e uso dei piani contro un riferimento («enrollment rate, cost per employee, and plan utilization benchmarks», https://www.workday.com/en-us/products/human-resource-management/benefits.html, letta il 2026-12-07); qui costo e adesioni di oggi senza tasso, costo per persona né riferimento",
+   "gravita": "media",
+   "classe": "misura-senza-periodo",
+   "proposta": "Tasso d'adesione e costo per persona per piano, contro l'anno prima"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "sintesi e tabelle dal dato",
+   "misura": "su RTL: piani e adesioni presenti"
+  },
+  {
+   "criteri": [
+    "MK-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "adesioni da sys_user_benefit_enrollments",
+   "misura": "su RTL: adesioni aperte o chiuse negli ultimi 12 mesi"
+  },
+  {
+   "criteri": [
+    "MK-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuno strumento interno"
+  },
+  {
+   "criteri": [
+    "VD-13",
+    "VD-14",
+    "VA-16",
+    "VA-17",
+    "SP-09",
+    "IN-12",
+    "AG-10",
+    "RS-05",
+    "RS-06",
+    "RS-07"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

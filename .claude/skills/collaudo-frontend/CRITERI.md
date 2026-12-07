@@ -2,7 +2,7 @@
 
 Lista viva dei criteri con cui si giudica ogni pagina, ogni sezione e ogni dato del frontend di heuresys-advanced. La usa la skill `collaudo-frontend` nel processo B (collaudo dal codice) e nel processo C; il processo A ne usa gli identificativi per classificare ciò che trova. La lista non si consulta a campione: nel processo B ogni criterio si applica a ogni pagina del perimetro, e dove non si applica si scrive perché.
 
-Criteri attivi: 130
+Criteri attivi: 140
 
 Ultimo aggiornamento: 2026-12-07 (prima versione, thread «Estendere la skill di collaudo del frontend»).
 
@@ -110,8 +110,8 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 
 ### VD-06 · Il periodo è dichiarato e uguale per le misure affiancate
 - **Domanda:** ogni misura di flusso (uscite, assunzioni, assenze, straordinari) dichiara il periodo, e le misure affiancate usano lo stesso periodo?
-- **Difetto tipico:** uscite degli ultimi 12 mesi accanto alle assunzioni dell'anno in corso, senza che si legga.
-- **Origine:** Claude, 2026-12-07.
+- **Difetto tipico:** uscite degli ultimi 12 mesi accanto alle assunzioni dell'anno in corso, senza che si legga; pagine sorelle con finestre di periodo diverse (il ciclo di vita da 3 a 36 mesi, i turni da 1 a 12 mesi).
+- **Origine:** Claude, 2026-12-07. Affinato dal collaudo B del 2026-12-07 (pagine sorelle di GESTIONE DELLE PERSONE).
 
 ### VD-07 · Coerente con l'industria del tenant
 - **Domanda:** contratti, competenze, ruoli e processi mostrati sono quelli dell'industria del tenant (per RTL Bank: credito)?
@@ -146,6 +146,18 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Nel codice:** `JOIN` senza `DISTINCT` o chiave di raggruppamento; unione di cataloghi globali e del tenant senza deduplicare.
 - **Origine:** giro qa-web del 2026-11-06 (Q-6); classe K11.
 
+### VD-13 · Il raggiungimento rispetta polarità e fonte
+- **Domanda:** una percentuale di raggiungimento di un obiettivo o di un indicatore tiene conto del verso (dove meno è meglio, come assenze, tempi o errori, il calcolo si rovescia) e legge il valore reale dalle misure del periodo, non da un campo importato e fermo?
+- **Difetto tipico:** il raggiungimento degli indicatori è la media di valore reale diviso obiettivo per cento, con il valore reale preso dai metadati di importazione e nessuna polarità: un indicatore di assenze sopra l'obiettivo risulta «raggiunto oltre il 100%» (/analytics/kpi).
+- **Nel codice:** `actual / target * 100` senza una colonna di verso (`polarity`, `direction`, `higher_is_better`); valori letti da `metadata #>> '{legacy,…}'`.
+- **Origine:** collaudo B del 2026-12-07, gruppo GESTIONE DELLE PERSONE › Prestazioni e talento (/analytics/kpi).
+
+### VD-14 · La previsione dichiara metodo, orizzonte, incertezza e base
+- **Domanda:** una previsione o uno scenario dice come è calcolato (metodo o modello), per quale orizzonte, con quale incertezza (intervallo, accuratezza) e su quale base storica, e chi o che cosa l'ha prodotto e quando?
+- **Difetto tipico:** le previsioni si presentano come modelli del cliente letti dagli agenti, ma sono valori importati e congelati, e l'accuratezza che l'API porta non si vede (/analytics/predictions); ipotesi, leve, orizzonte e fonti di uno scenario arrivano dall'API e la pagina li scarta (/scenarios).
+- **Nel codice:** campi `accuracyMetrics`, `horizon`, `assumptions`, `sources` nello schema della risposta e assenti dal componente; previsioni lette da una tabella di importazione senza data di calcolo.
+- **Origine:** collaudo B del 2026-12-07, gruppo GESTIONE DELLE PERSONE › Analisi (/analytics/predictions, /scenarios).
+
 ## VA — Valore e intelligenza
 
 ### VA-01 · La domanda di lavoro
@@ -171,8 +183,8 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 
 ### VA-05 · L'anomalia con il perché e la proposta
 - **Domanda:** quando qualcosa è fuori norma, la pagina dice che cosa è anomalo, perché e che cosa propone di fare?
-- **Difetto tipico:** una cella rossa senza spiegazione né azione.
-- **Origine:** coordinatore, 2026-12-07; ADR-0063.
+- **Difetto tipico:** una cella rossa senza spiegazione né azione; il perché del rischio di una persona dato come numeri normalizzati, con un fattore mancante che diventa 0 e nessuna azione proposta (/insights).
+- **Origine:** coordinatore, 2026-12-07; ADR-0063. Affinato dal collaudo B del 2026-12-07 (/insights).
 
 ### VA-06 · Dati sommersi portati in superficie
 - **Domanda:** la pagina mostra almeno una cosa che non si vedrebbe guardando l'anagrafica (rischi di uscita, posizioni critiche senza successore pronto, concentrazioni di straordinari, scadenze di conformità, carichi squilibrati)?
@@ -226,6 +238,18 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Difetto tipico:** la pagina delle approvazioni è titolo, modulo di creazione, filtri e tabella: non dice chi ha in mano la richiesta né da quanto, mentre il passo dell'approvazione porta la scadenza e i promemoria (/approvals, /project-approvals, /dashboard/process).
 - **Nel codice:** colonne della tabella senza l'assegnatario del passo corrente; `due_at` o i promemoria letti dal modello dei dati e non dalla pagina; nessun conteggio per stato e anzianità.
 - **Origine:** collaudo B del 2026-12-07, gruppo ORGANIZZAZIONE › Processi (/approvals, /project-approvals, /dashboard/process).
+
+### VA-16 · L'obbligo dice la norma
+- **Domanda:** un obbligo (formazione obbligatoria, adempimento, certificazione) dice da quale norma nasce, quante ore o quale periodicità chiede, la scadenza, e il tasso di conformità per norma e per unità?
+- **Difetto tipico:** la formazione obbligatoria di una banca elenca corsi e scadenze per persona ma non dice se è antiriciclaggio, IVASS, MiFID o sicurezza sul lavoro, né le ore né la periodicità, quindi non dice quanto la banca è in regola per ciascuna norma (/learning/mandatory).
+- **Nel codice:** lo schema dell'elemento obbligatorio senza un campo di norma o di riferimento normativo (`regulation`, `norma`, `legal_basis`), ore o periodicità.
+- **Origine:** collaudo B del 2026-12-07, gruppo GESTIONE DELLE PERSONE › Formazione (/learning/mandatory).
+
+### VA-17 · Lo scenario si pone da chi guarda
+- **Domanda:** una pagina di scenari what-if permette a chi la apre di porre la domanda (scegliere leve, ipotesi e orizzonte) o di chiederla all'agente, invece di mostrare soltanto scenari già calcolati?
+- **Difetto tipico:** la pagina «Scenari what-if» elenca scenari esistenti; la rotta che li crea c'è nell'API ma nessuna pagina e nessun agente la chiama (/scenarios).
+- **Nel codice:** rotte `POST` del modulo degli scenari senza nessuna chiamata dal frontend (`apiFetch(..., { method: "POST" })`) né uno strumento dell'agente che le usi.
+- **Origine:** collaudo B del 2026-12-07, gruppo GESTIONE DELLE PERSONE › Analisi (/scenarios).
 
 ## RA — Rappresentazione
 
@@ -466,6 +490,12 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Nel codice:** un `<form>` o un pannello di creazione reso prima dell'intestazione della pagina o del primo elenco; nessuno stato `aperto` che lo nasconda.
 - **Origine:** collaudo B del 2026-12-07, gruppo ORGANIZZAZIONE › Configurazione (/blueprints, /tenant-blueprints, /tenants, /content).
 
+### SP-09 · Le schede contengono ciò che separano
+- **Domanda:** quando una pagina è divisa in schede orizzontali, ogni scheda contiene davvero la sua parte (la tabella, il grafico), e il contenuto non resta fuori, sotto tutte le schede?
+- **Difetto tipico:** nella Panoramica della formazione le schede cambiano solo l'intestazione, mentre la tabella resta sotto, fuori dalle schede (/learning).
+- **Nel codice:** `Tabs` con `TabsContent` vuoti o con il solo titolo, e il pannello dei dati reso dopo il gruppo delle schede.
+- **Origine:** collaudo B del 2026-12-07, gruppo GESTIONE DELLE PERSONE › Formazione (/learning).
+
 ## IN — Interazione onesta
 
 ### IN-01 · Ogni clic aggiunge qualcosa
@@ -481,8 +511,9 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 
 ### IN-03 · Nessun comando che finisce in 403 o in errore
 - **Domanda:** ogni azione mostrata è permessa a chi la vede e funziona?
-- **Difetto tipico:** pulsanti di scrittura visibili a chi ha la sola lettura (/learning, /skills, /organization, /kpis).
-- **Origine:** Q6 del 2026-11-03; voce S-5.
+- **Difetto tipico:** pulsanti di scrittura visibili a chi ha la sola lettura (/learning, /skills, /organization, /kpis); un trascinamento su «Respinto» che il server rifiuta sempre perché manca il motivo (/recruiting).
+- **Nel codice:** comandi di cambio di stato che mandano il solo stato, contro le condizioni del servizio per quella transizione.
+- **Origine:** Q6 del 2026-11-03; voce S-5. Affinato dal collaudo B del 2026-12-07 (/recruiting).
 
 ### IN-04 · Esito visibile e pagina aggiornata
 - **Domanda:** dopo un'azione la pagina mostra l'esito e si aggiorna senza ricaricarla?
@@ -526,6 +557,12 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Nel codice:** l'`INSERT` del repository di una pagina e la `SELECT` del repository della pagina sorella filtrano su colonne diverse dello stesso legame; colonne aggiunte da una migrazione senza trigger o passo che le riempia.
 - **Origine:** collaudo B del 2026-12-07, gruppo ORGANIZZAZIONE › Processi (/process-owner).
 
+### IN-12 · Ogni rimando porta dove il dato c'è
+- **Domanda:** un rimando (l'azione di un segnale degli agenti, un «Vedi…», un testo che nomina un'altra voce) apre una pagina che esiste, che chi guarda può aprire e che mostra proprio il dato nominato?
+- **Difetto tipico:** il segnale sulle ferie accumulate dice «Vedi i saldi» e porta a /time-off, che i saldi non li ha; un segnale sulle persone porta a /users, che apre solo le lenti di accesso; una descrizione rimanda ad «Approfondimenti», una voce che non esiste (/time-off, /users, /talent-review).
+- **Nel codice:** `azione: { href: ... }` nelle lenti del quadro (`modules/quadro/lenti.ts`) confrontato con ciò che la pagina di arrivo legge; testi dei dizionari che nominano voci assenti dal menu.
+- **Origine:** collaudo B del 2026-12-07, gruppo GESTIONE DELLE PERSONE (/time-off, /users, /talent-review).
+
 ## NV — Navigazione e standard
 
 ### NV-01 · Gruppi in maiuscolo
@@ -545,8 +582,9 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 
 ### NV-04 · Ogni voce porta a una pagina completa
 - **Domanda:** ogni voce visibile per il ruolo apre una pagina completa e permessa, mai un 403 o una pagina a metà?
-- **Difetto tipico:** voce di menu che porta a «Non hai accesso».
-- **Origine:** Q1 del 2026-11-03; regola di Enzo sulla barra laterale.
+- **Difetto tipico:** voce di menu che porta a «Non hai accesso»; la voce chiede un permesso e la sua API un altro, così un ruolo vede la voce e riceve un errore (/learning/training-initiatives per PEOPLE_MANAGER).
+- **Nel codice:** confrontare `risorsa` e `azione` della voce nella migrazione del menu con il `requirePermission` della rotta che la pagina chiama.
+- **Origine:** Q1 del 2026-11-03; regola di Enzo sulla barra laterale. Affinato dal collaudo B del 2026-12-07.
 
 ### NV-05 · La barra laterale si comporta bene
 - **Domanda:** la barra conserva lo scorrimento a ogni clic, i gruppi si riordinano, le righe sono sottili, le icone seguono la regola (colorate al secondo livello, monocromatiche dal terzo)?
@@ -654,6 +692,12 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Nel codice:** un pulsante «Approva» o «Applica» accanto a un solo campo di testo (`motivazione`, `rationale`); il confronto prima e dopo calcolato solo da una rotta di prova separata.
 - **Origine:** collaudo B del 2026-12-07, gruppo ORGANIZZAZIONE › Diagnosi (/consolidation, /seed-acquisition/runs).
 
+### AG-10 · Una verifica che non gira non si dichiara fatta
+- **Domanda:** quando la pagina dice «nessuna anomalia» o conta le verifiche fatte dagli agenti, conta solo quelle che per chi guarda sono state davvero eseguite sul suo perimetro?
+- **Difetto tipico:** una lente della selezione si esegue solo sull'intero tenant; per chi guida una catena restituisce zero e il quadro scrive comunque «Nessuna anomalia» contando anche quella verifica (/recruiting).
+- **Nel codice:** il conto `verifiche` che sottrae solo le lenti fallite (`nonCalcolate`) e non quelle che il perimetro esclude (condizioni come `$2::uuid[] IS NULL` nella query della lente).
+- **Origine:** collaudo B del 2026-12-07, gruppo GESTIONE DELLE PERSONE › Selezione (/recruiting).
+
 ## AC — Accessibilità
 
 ### AC-01 · WCAG 2.2 AA
@@ -702,6 +746,24 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Domanda:** la pagina mostra solo i comandi che il ruolo può eseguire?
 - **Difetto tipico:** «Modifica» visibile a chi ha la sola lettura.
 - **Origine:** voce S-5 del piano interfacce del 2026-11-03; Q6.
+
+### RS-05 · Il mascherato si dichiara
+- **Domanda:** un campo nascosto per riservatezza dice di esserlo (per esempio «riservato»), invece di sembrare vuoto o mancante?
+- **Difetto tipico:** il giudizio di una valutazione mascherato compare come «—», lo stesso segno di un dato che non c'è (/assessments).
+- **Nel codice:** campi di `Masked<…>` resi con lo stesso ripiego dei `null` (`?? "—"`), senza leggere l'elenco dei campi mascherati della risposta.
+- **Origine:** collaudo B del 2026-12-07, gruppo GESTIONE DELLE PERSONE › Prestazioni e talento (/assessments).
+
+### RS-06 · La voce dichiara le classi di dato che mostra
+- **Domanda:** la voce di menu (registro delle interfacce) dichiara tutte le classi di dato che la pagina mostra (retribuzione, valutazione, dati personali), così che mascheratura e permessi la trattino per ciò che è?
+- **Difetto tipico:** la voce degli straordinari dichiara solo l'attività, mentre la pagina mostra importi in euro (/analytics/overtime); la voce delle offerte non dichiara nessuna classe (/recruiting/offers).
+- **Nel codice:** la riga della voce nella migrazione del menu con le sole classi di attività, contro importi, giudizi o dati personali letti dal componente.
+- **Origine:** collaudo B del 2026-12-07, gruppo GESTIONE DELLE PERSONE (/analytics/overtime, /recruiting/offers).
+
+### RS-07 · Un mandato tecnico non vede né scrive contenuti HR
+- **Domanda:** un ruolo tecnico (TENANT_ADMIN, BLUEPRINT_MANAGER, PROCESS_OWNER sulla parte tecnica) può leggere o scrivere retribuzioni, offerte, valutazioni o scenari sulle persone solo se il suo asse gerarchico glielo dà, come vuole ADR-0067?
+- **Difetto tipico:** TENANT_ADMIN legge gli importi lordi di tutte le offerte del tenant e può scrivere raccomandazioni retributive, perché il servizio maschera solo il mandato di piattaforma (/recruiting/offers, /compensation-intelligence); un perimetro vuoto toglie ogni filtro, così ruoli senza diritto sulle retribuzioni vedono il compenso di tutto il tenant (/analytics/compensation, /analytics/overtime).
+- **Nel codice:** permessi di lettura o scrittura su dati HR concessi a TENANT_ADMIN nelle migrazioni; servizi che mascherano solo con `masksUnderPlatformMandate`; filtri che si applicano solo se `teamPositionIds.length > 0`.
+- **Origine:** collaudo B del 2026-12-07, gruppo GESTIONE DELLE PERSONE (/recruiting/offers, /compensation-intelligence, /analytics/compensation, /analytics/overtime).
 
 ## MK — Mercato e prima impressione
 
@@ -766,3 +828,17 @@ Una riga per ogni criterio aggiunto, corretto o ritirato dopo la prima versione:
 | 2026-12-07 | MK-06 | aggiunto: nessuna voce senza un flusso che la alimenti | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo ORGANIZZAZIONE | /project-approvals, /tenant-processes |
 | 2026-12-07 | MK-07 | aggiunto: nessuno strumento di lavorazione interna in vetrina | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo ORGANIZZAZIONE | /projects/ispeziona, /tenant-processes/ispeziona |
 | 2026-12-07 | VD-10 | affinato: nel codice anche `total: items.length` dopo un `LIMIT` | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo ORGANIZZAZIONE | /admin/dati-di-riferimento |
+| 2026-12-07 | VD-13 | aggiunto: il raggiungimento rispetta polarità e fonte | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo GESTIONE DELLE PERSONE | /analytics/kpi |
+| 2026-12-07 | VD-14 | aggiunto: la previsione dichiara metodo, orizzonte, incertezza e base | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo GESTIONE DELLE PERSONE | /analytics/predictions, /scenarios |
+| 2026-12-07 | VA-16 | aggiunto: l'obbligo dice la norma | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo GESTIONE DELLE PERSONE | /learning/mandatory |
+| 2026-12-07 | VA-17 | aggiunto: lo scenario si pone da chi guarda | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo GESTIONE DELLE PERSONE | /scenarios |
+| 2026-12-07 | SP-09 | aggiunto: le schede contengono ciò che separano | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo GESTIONE DELLE PERSONE | /learning |
+| 2026-12-07 | IN-12 | aggiunto: ogni rimando porta dove il dato c'è | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo GESTIONE DELLE PERSONE | /time-off, /users, /talent-review |
+| 2026-12-07 | AG-10 | aggiunto: una verifica che non gira non si dichiara fatta | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo GESTIONE DELLE PERSONE | /recruiting |
+| 2026-12-07 | RS-05 | aggiunto: il mascherato si dichiara | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo GESTIONE DELLE PERSONE | /assessments |
+| 2026-12-07 | RS-06 | aggiunto: la voce dichiara le classi di dato che mostra | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo GESTIONE DELLE PERSONE | /analytics/overtime, /recruiting/offers |
+| 2026-12-07 | RS-07 | aggiunto: un mandato tecnico non vede né scrive contenuti HR (ADR-0067) | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo GESTIONE DELLE PERSONE | /recruiting/offers, /compensation-intelligence, /analytics/compensation |
+| 2026-12-07 | VD-06 | affinato: anche pagine sorelle con finestre di periodo diverse | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo GESTIONE DELLE PERSONE | /lifecycle/*, /shifts |
+| 2026-12-07 | VA-05 | affinato: il perché in numeri normalizzati senza azione | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo GESTIONE DELLE PERSONE | /insights |
+| 2026-12-07 | NV-04 | affinato: la voce chiede un permesso e la sua API un altro | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo GESTIONE DELLE PERSONE | /learning/training-initiatives |
+| 2026-12-07 | IN-03 | affinato: transizioni di stato che il server rifiuta sempre | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo GESTIONE DELLE PERSONE | /recruiting |

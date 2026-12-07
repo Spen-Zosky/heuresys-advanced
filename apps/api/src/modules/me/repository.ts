@@ -14,6 +14,7 @@ import type {
   MeKpiTarget, MeCertification, CreateMeCertificationBody, MeDocument,
   MeMentorship, MeProcessParticipation, MeProcessCollaborator, MeProcessActivity, MeProcessRequestCount, MeSkillGapScore,
   UserPreference, UpdateUserPreferenceBody,
+  MeCareerCandidatesResponse, MeLearningCandidatesResponse, MeSkillCandidatesResponse,
 } from "@heuresys/shared";
 import { ME_PREFERENCE_DEFAULTS } from "@heuresys/shared";
 import type { z } from "zod";
@@ -2474,4 +2475,170 @@ export async function listMyPulseChecks(
     satisfactionScore: r.pulse_check_satisfaction_score,
     comment: r.pulse_check_comment,
   }));
+}
+
+/* --- Il mio spazio: gli elenchi da cui si sceglie (Enzo, 7/12/2026, scelta 2B) ---------------
+ * Tutti e tre partono dalla posizione PRIMARIA attiva della persona collegata (lo stesso
+ * criterio di `loadMyCareerPaths`) e restano nella sua azienda (`tenantId` = la sua, anche per
+ * un mandato di piattaforma: in Il mio spazio guarda sé stesso). Senza posizione, gli elenchi
+ * sono vuoti: niente si riempie con il catalogo dell'azienda. */
+
+const MIA_POSIZIONE_SQL = `
+  SELECT a.user_position_assignment_position_id AS pid, p.position_title AS titolo
+    FROM sys.sys_user_position_assignments a
+    JOIN sys.sys_positions p ON p.position_id = a.user_position_assignment_position_id
+   WHERE a.user_position_assignment_user_id = $1
+     AND a.user_position_assignment_kind = 'PRIMARY'
+     AND a.user_position_assignment_status = 'ACTIVE'
+   ORDER BY a.user_position_assignment_start_date DESC NULLS LAST
+   LIMIT 1`;
+
+async function miaPosizione(q: DbConnector, userId: string): Promise<{ pid: string; titolo: string | null } | null> {
+  const r = await q.query<{ pid: string; titolo: string | null }>(MIA_POSIZIONE_SQL, [userId]);
+  return r.rows[0] ?? null;
+}
+
+/** Obiettivo di carriera: i passi dei percorsi della mia posizione, poi le posizioni della mia
+ *  azienda più compatibili con il mio profilo (`limiteCompatibili`). Una posizione con lo stesso
+ *  titolo nella stessa unità compare una volta sola: per chi sceglie sono la stessa meta. */
+export async function listMyCareerCandidates(
+  q: DbConnector, userId: string, tenantId: string, limiteCompatibili: number,
+): Promise<MeCareerCandidatesResponse> {
+  const mia = await miaPosizione(q, userId);
+  const res = await q.query<{
+    position_id: string; position_title: string | null; position_code: string;
+    unit_name: string | null; passo: number | null; percorso: string | null; score: string | null;
+  }>(
+    `WITH prim AS (${MIA_POSIZIONE_SQL}),
+          me AS (SELECT embedding FROM sys.sys_user_profile_embeddings WHERE user_id = $1),
+          passi AS (
+            SELECT DISTINCT ON (s.career_path_step_target_position_id)
+                   s.career_path_step_target_position_id AS pid,
+                   s.career_path_step_ordinal AS passo, cp.career_path_name AS percorso
+              FROM prim
+              JOIN sys.sys_position_career_paths pcp ON pcp.position_id = prim.pid
+              JOIN sys.sys_career_paths cp ON cp.career_path_id = pcp.career_path_id
+              JOIN sys.sys_career_path_steps s ON s.career_path_step_path_id = cp.career_path_id
+             WHERE s.career_path_step_target_position_id IS NOT NULL
+               AND s.career_path_step_target_position_id <> prim.pid
+             ORDER BY s.career_path_step_target_position_id, s.career_path_step_ordinal),
+          compat AS (
+            SELECT p.position_id AS pid
+              FROM sys.sys_positions p
+              JOIN sys.sys_job_role_embeddings jre ON jre.job_role_id = p.position_job_role_id
+             WHERE p.position_is_active AND p.position_tenant_id = $2
+               AND EXISTS (SELECT 1 FROM me)
+               AND p.position_id NOT IN (SELECT pid FROM prim)
+             ORDER BY jre.embedding <=> (SELECT embedding FROM me), p.position_code
+             LIMIT $3)
+     SELECT p.position_id, p.position_title, p.position_code, ou.organization_unit_name AS unit_name,
+            ps.passo, ps.percorso,
+            CASE WHEN jre.embedding IS NULL OR NOT EXISTS (SELECT 1 FROM me) THEN NULL
+                 ELSE (1 - (jre.embedding <=> (SELECT embedding FROM me)))::text END AS score
+       FROM sys.sys_positions p
+       LEFT JOIN passi ps ON ps.pid = p.position_id
+       LEFT JOIN sys.sys_organization_units ou ON ou.organization_unit_id = p.position_organization_unit_id
+       LEFT JOIN sys.sys_job_role_embeddings jre ON jre.job_role_id = p.position_job_role_id
+      WHERE p.position_tenant_id = $2
+        AND (p.position_id IN (SELECT pid FROM passi) OR p.position_id IN (SELECT pid FROM compat))
+      ORDER BY ps.passo NULLS LAST, (1 - (jre.embedding <=> (SELECT embedding FROM me))) DESC NULLS LAST,
+               p.position_title, p.position_code`,
+    [userId, tenantId, limiteCompatibili],
+  );
+  const visti = new Set<string>();
+  const items: MeCareerCandidatesResponse["items"] = [];
+  for (const r of res.rows) {
+    const titolo = r.position_title ?? r.position_code;
+    const chiave = `${titolo}\u0000${r.unit_name ?? ""}`;
+    if (visti.has(chiave)) continue;
+    visti.add(chiave);
+    items.push({
+      positionId: r.position_id,
+      positionTitle: titolo,
+      unitName: r.unit_name,
+      pathStep: r.passo === null ? null : Number(r.passo),
+      pathName: r.percorso,
+      score: r.score === null ? null : Number(r.score),
+    });
+  }
+  return { fromPositionTitle: mia?.titolo ?? null, items, total: items.length };
+}
+
+/** Catalogo dei percorsi: quelli che la mia posizione richiede (obbligatori o consigliati) e
+ *  quelli che sviluppano competenze che la mia posizione chiede. */
+export async function listMyLearningCandidates(
+  q: DbConnector, userId: string, tenantId: string,
+): Promise<MeLearningCandidatesResponse> {
+  const mia = await miaPosizione(q, userId);
+  const res = await q.query<{
+    learning_path_id: string; code: string; name: string; description: string | null;
+    obbligatorio: boolean | null; competenze: string | null;
+  }>(
+    `WITH prim AS (${MIA_POSIZIONE_SQL}),
+          req AS (
+            SELECT plr.learning_path_id AS lpid, bool_or(plr.is_mandatory) AS obbligatorio
+              FROM prim JOIN sys.sys_position_learning_requirements plr ON plr.position_id = prim.pid
+             GROUP BY 1),
+          comp AS (
+            SELECT lps.learning_path_step_path_id AS lpid,
+                   string_agg(DISTINCT s.skill_name, ', ' ORDER BY s.skill_name) AS competenze
+              FROM prim
+              JOIN sys.sys_position_skill_requirements psr ON psr.position_id = prim.pid
+              JOIN sys.sys_skill_learning_mappings slm ON slm.skill_learning_mapping_skill_id = psr.skill_id
+              JOIN sys.sys_learning_path_steps lps ON lps.learning_path_step_module_id = slm.skill_learning_mapping_module_id
+              JOIN sys.sys_skills s ON s.skill_id = psr.skill_id
+             GROUP BY 1)
+     SELECT lp.learning_path_id, lp.learning_path_code AS code, lp.learning_path_name AS name,
+            lp.learning_path_description AS description, req.obbligatorio, comp.competenze
+       FROM sys.sys_learning_paths lp
+       LEFT JOIN req ON req.lpid = lp.learning_path_id
+       LEFT JOIN comp ON comp.lpid = lp.learning_path_id
+      WHERE (req.lpid IS NOT NULL OR comp.lpid IS NOT NULL)
+        AND (lp.learning_path_is_global OR lp.learning_path_tenant_id = $2)
+      ORDER BY req.obbligatorio DESC NULLS LAST, lp.learning_path_name`,
+    [userId, tenantId],
+  );
+  const items = res.rows.map((r) => ({
+    learningPathId: r.learning_path_id, code: r.code, name: r.name, description: r.description,
+    mandatory: r.obbligatorio, skills: r.competenze,
+  }));
+  return { fromPositionTitle: mia?.titolo ?? null, items, total: items.length };
+}
+
+/** Autovalutazione: le competenze che la mia posizione chiede (prima le più critiche) e quelle
+ *  che ho già, visibili alla mia azienda come vuole `skillVisibleToTenant` per l'invio. */
+export async function listMySkillCandidates(
+  q: DbConnector, userId: string, tenantId: string,
+): Promise<MeSkillCandidatesResponse> {
+  const mia = await miaPosizione(q, userId);
+  const res = await q.query<{
+    skill_id: string; skill_code: string; skill_name: string;
+    required_proficiency: string | null; criticality: string | null; current_proficiency: string | null;
+  }>(
+    `WITH prim AS (${MIA_POSIZIONE_SQL}),
+          req AS (
+            SELECT DISTINCT ON (psr.skill_id) psr.skill_id, psr.required_proficiency, psr.criticality
+              FROM prim JOIN sys.sys_position_skill_requirements psr ON psr.position_id = prim.pid
+             ORDER BY psr.skill_id, psr.weight DESC),
+          mie AS (
+            SELECT us.user_skill_skill_id AS skill_id, us.user_skill_proficiency
+              FROM sys.sys_user_skills us WHERE us.user_skill_user_id = $1)
+     SELECT s.skill_id, s.skill_code, s.skill_name,
+            req.required_proficiency, req.criticality, mie.user_skill_proficiency AS current_proficiency
+       FROM sys.sys_skills s
+       LEFT JOIN req ON req.skill_id = s.skill_id
+       LEFT JOIN mie ON mie.skill_id = s.skill_id
+      WHERE (req.skill_id IS NOT NULL OR mie.skill_id IS NOT NULL)
+        AND (s.skill_is_global OR s.skill_tenant_id = $2)
+      ORDER BY (req.skill_id IS NULL),
+               CASE req.criticality WHEN 'CRITICAL' THEN 0 WHEN 'HIGH' THEN 1 WHEN 'MEDIUM' THEN 2 WHEN 'LOW' THEN 3 ELSE 4 END,
+               s.skill_name`,
+    [userId, tenantId],
+  );
+  const items = res.rows.map((r) => ({
+    skillId: r.skill_id, skillCode: r.skill_code, skillName: r.skill_name,
+    requiredProficiency: r.required_proficiency, criticality: r.criticality,
+    currentProficiency: r.current_proficiency,
+  }));
+  return { fromPositionTitle: mia?.titolo ?? null, items, total: items.length };
 }

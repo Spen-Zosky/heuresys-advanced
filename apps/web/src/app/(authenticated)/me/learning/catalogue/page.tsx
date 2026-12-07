@@ -4,35 +4,24 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
-import { Badge, Button, Input } from "@heuresys/ui";
+import { Badge, Button } from "@heuresys/ui";
 import { PageHeader } from "@/components/intestazione-pagina";
-import type { LearningPath, MeLearningResponse } from "@heuresys/shared";
+import type { MeLearningCandidate, MeLearningCandidatesResponse, MeLearningResponse } from "@heuresys/shared";
 import { apiFetch } from "@/lib/api/fetch";
-import { useCurrentUser } from "@/lib/api/auth";
-import { usePaginatedList } from "@/lib/hooks/use-paginated-list";
-import { useDebouncedValue } from "@/lib/hooks/use-debounced-value";
 import { EntityTable, type DataColumn } from "@/components/data-table-panel";
 import { StatusPill } from "@/components/status-pill";
 
 export default function MeLearningCataloguePage() {
   const { t } = useTranslation("ess");
   const qc = useQueryClient();
-  const [filter, setFilter] = useState("");
   const [lastEnrolled, setLastEnrolled] = useState<string | null>(null);
 
-  // C4 (#42): server-side search + pagination. The catalogue holds ~4.7k paths;
-  // the old `?limit=200` + in-browser filter made everything past the first 200
-  // unreachable. `search` does ILIKE on name OR code — the same match.
-  const debouncedFilter = useDebouncedValue(filter, 300);
-  const me = useCurrentUser();
-  const casa = me.data?.tenantId ?? me.data?.homeTenantId ?? undefined;
-  const paths = usePaginatedList<LearningPath>({
-    queryKey: ["learning-paths", "catalogue"],
-    path: "/v1/learning-paths",
-    // Il mio spazio (Enzo, 7/12/2026): il catalogo della mia azienda, anche per un mandato di
-    // piattaforma; si chiede solo quando si sa qual è.
-    params: { search: debouncedFilter, tenantId: casa },
-    enabled: me.isSuccess,
+  // Il mio spazio (Enzo, 7/12/2026, scelta 2B «Solo per te»): i percorsi che la propria posizione
+  // richiede e quelli che sviluppano le competenze che chiede. Niente ricerca nel resto del
+  // catalogo.
+  const paths = useQuery({
+    queryKey: ["me", "learning", "catalogue"],
+    queryFn: () => apiFetch<MeLearningCandidatesResponse>("/v1/me/learning/catalogue"),
   });
 
   // D2-21: un percorso gia' assegnato (anche completato) non si offre come «Iscriviti»
@@ -46,12 +35,13 @@ export default function MeLearningCataloguePage() {
         body: { learningPathId },
       }),
     onSuccess: (_data, learningPathId) => {
-      setLastEnrolled(learningPathId);
+      // Il nome del percorso, non il suo identificativo.
+      setLastEnrolled(paths.data?.items.find((p) => p.learningPathId === learningPathId)?.name ?? learningPathId);
       qc.invalidateQueries({ queryKey: ["me", "learning"] });
     },
   });
 
-  const columns: DataColumn<LearningPath>[] = [
+  const columns: DataColumn<MeLearningCandidate>[] = [
     {
       header: t("catalogue.colPath"),
       cell: (p) => (
@@ -65,16 +55,20 @@ export default function MeLearningCataloguePage() {
     },
     { header: t("catalogue.colCode"), secondaria: true, cell: (p) => <span className="font-mono text-xs text-muted-foreground" data-grezzo="">{p.code}</span> },
     {
-      // Was a MANDATORY/OPTIONAL pill driven by `isMandatoryDefault` — a field the
-      // API never returns, so it read `undefined` and rendered "OPTIONAL" on every
-      // row regardless of truth. Mandatory-ness is a property of a POSITION's
-      // learning requirement, not of the path itself, so the honest column here is
-      // the path's scope (C4 #42: local interfaces had drifted from the contract).
-      header: t("catalogue.colScope"),
+      // Il perché è la ragione per cui il percorso è qui: un requisito della mia posizione
+      // (obbligatorio o consigliato) o le competenze della mia posizione che sviluppa.
+      header: t("catalogue.colWhy"),
       cell: (p) => (
-        <StatusPill tone={p.isGlobal ? "info" : "neutral"}>
-          {p.isGlobal ? t("catalogue.global") : t("catalogue.tenant")}
-        </StatusPill>
+        <div className="space-y-1">
+          {p.mandatory !== null ? (
+            <StatusPill tone={p.mandatory ? "info" : "neutral"}>
+              {p.mandatory ? t("catalogue.whyMandatory") : t("catalogue.whyRecommended")}
+            </StatusPill>
+          ) : null}
+          {p.skills ? (
+            <p className="text-xs text-muted-foreground">{t("catalogue.whySkills", { skills: p.skills })}</p>
+          ) : null}
+        </div>
       ),
     },
     {
@@ -113,28 +107,25 @@ export default function MeLearningCataloguePage() {
         description={t("catalogue.description")}
         badges={
           <Badge variant="secondary" data-testid="learning-catalogue-count">
-            {paths.query.data ? t("catalogue.count", { count: paths.total }) : paths.query.isError ? t("common:stato.nonDisponibile") : t("common:loading")}
+            {paths.data ? t("catalogue.count", { count: paths.data.total }) : paths.isError ? t("common:stato.nonDisponibile") : t("common:loading")}
           </Badge>
         }
       />
 
-      <div className="max-w-md">
-        <Input
-          data-testid="learning-catalogue-filter"
-          placeholder={t("catalogue.filterPlaceholder")}
-          value={filter}
-          onChange={(e) => setFilter(e.target.value)}
-        />
-      </div>
+      <p className="text-sm text-muted-foreground" data-testid="learning-catalogue-per-te">
+        {paths.data?.fromPositionTitle
+          ? t("catalogue.perTeDaPosizione", { posizione: paths.data.fromPositionTitle })
+          : t("catalogue.perTeDesc")}
+      </p>
 
       <div data-testid="learning-catalogue-list">
-        <EntityTable<LearningPath>
-          isLoading={paths.query.isLoading}
-          isError={paths.query.isError}
-          error={paths.query.error}
+        <EntityTable<MeLearningCandidate>
+          isLoading={paths.isLoading}
+          isError={paths.isError}
+          error={paths.error}
           errorMessage={t("catalogue.errorMessage")}
-          rows={paths.rows}
-          server={paths.server}
+          rows={paths.data?.items ?? []}
+          originPath="/v1/me/learning/catalogue"
           rowKey={(p) => p.learningPathId}
           rowTestId="learning-catalogue-row"
           columns={columns}

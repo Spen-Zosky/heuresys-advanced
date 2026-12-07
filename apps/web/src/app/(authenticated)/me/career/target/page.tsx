@@ -1,21 +1,19 @@
 "use client";
 
-import { useState } from "react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useForm } from "react-hook-form";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
-import { Button, Card, CardContent, CardHeader, CardTitle, Input } from "@heuresys/ui";
+import { Button, Card, CardContent, CardHeader, CardTitle } from "@heuresys/ui";
 import { PageHeader } from "@/components/intestazione-pagina";
-import type { CreateMeCareerTargetBody, Position } from "@heuresys/shared";
+import type { CreateMeCareerTargetBody, MeCareerCandidate, MeCareerCandidatesResponse } from "@heuresys/shared";
 import { CAREER_TARGET_HORIZON_VALUES, CareerTargetHorizonSchema, CreateMeCareerTargetBodySchema } from "@heuresys/shared";
 import { StatusPill } from "@/components/status-pill";
-import { usePaginatedList } from "@/lib/hooks/use-paginated-list";
-import { useDebouncedValue } from "@/lib/hooks/use-debounced-value";
+import { EntityTable, type DataColumn } from "@/components/data-table-panel";
+import { useFormat } from "@/lib/format";
 import { apiFetch } from "../../../../../lib/api/fetch";
-import { useCurrentUser } from "@/lib/api/auth";
 
 // Derivato dal contratto (S1101, 2026-09-14). Prima il form aveva `targetDate` e `notes`, che il
 // contratto `CreateMeCareerTargetBodySchema` non dichiara: l'API scartava le due chiavi in silenzio
@@ -29,22 +27,14 @@ type CareerTargetValues = z.infer<typeof CareerTargetSchema>;
 export default function MeCareerTargetPage() {
   const { t } = useTranslation("ess");
   const qc = useQueryClient();
-  const [filter, setFilter] = useState("");
+  const fmt = useFormat();
 
-  // C4 (#42): server-side search. The old `?limit=200` + in-browser filter was
-  // already at 81% of its ceiling (162 positions) and would have started hiding
-  // rows silently as the tenant grew.
-  const debouncedFilter = useDebouncedValue(filter, 300);
-  const me = useCurrentUser();
-  const casa = me.data?.tenantId ?? me.data?.homeTenantId ?? undefined;
-  const positions = usePaginatedList<Position>({
-    queryKey: ["positions", "picker"],
-    path: "/v1/positions",
-    // Il mio spazio (Enzo, 7/12/2026): il catalogo della mia azienda, anche per un mandato di
-    // piattaforma; si chiede solo quando si sa qual è.
-    params: { search: debouncedFilter, tenantId: casa },
-    enabled: me.isSuccess,
-    initialPageSize: 50,
+  // Il mio spazio (Enzo, 7/12/2026, scelta 2B «Solo per te»): si sceglie fra le posizioni dei
+  // percorsi di carriera della propria posizione e quelle della propria azienda più compatibili
+  // con il proprio profilo. Niente ricerca nel resto del catalogo.
+  const candidati = useQuery({
+    queryKey: ["me", "career", "candidates"],
+    queryFn: () => apiFetch<MeCareerCandidatesResponse>("/v1/me/career/target-candidates"),
   });
 
   const create = useMutation({
@@ -58,16 +48,63 @@ export default function MeCareerTargetPage() {
     onSuccess: () => qc.invalidateQueries({ queryKey: ["me", "career"] }),
   });
 
-  const { register, handleSubmit, formState: { isSubmitting, errors } } =
+  const { register, handleSubmit, setValue, control, formState: { isSubmitting, errors } } =
     useForm<CareerTargetValues>({
       resolver: zodResolver(CareerTargetSchema),
       defaultValues: { positionId: "", horizon: "" },
     });
 
   const onSubmit = handleSubmit(async (vals) => { await create.mutateAsync(vals); });
+  const scelta = useWatch({ control, name: "positionId" });
+
+  const columns: DataColumn<MeCareerCandidate>[] = [
+    {
+      header: t("careerTarget.colChoose"),
+      cell: (c) => (
+        <input
+          type="radio"
+          value={c.positionId}
+          aria-label={c.positionTitle}
+          data-testid="career-target-choice"
+          className="h-4 w-4 accent-foreground"
+          {...register("positionId")}
+        />
+      ),
+    },
+    {
+      header: t("careerTarget.colPosition"),
+      cell: (c) => (
+        <div>
+          <p className="font-medium text-foreground">{c.positionTitle}</p>
+          {c.unitName ? <p className="mt-0.5 text-xs text-muted-foreground">{c.unitName}</p> : null}
+        </div>
+      ),
+    },
+    {
+      header: t("careerTarget.colWhy"),
+      cell: (c) => (
+        <StatusPill tone="neutral">
+          {c.pathStep !== null ? t("careerTarget.whyStep", { step: c.pathStep }) : t("careerTarget.whyCompatible")}
+        </StatusPill>
+      ),
+    },
+    {
+      header: t("careerTarget.colScore"),
+      cell: (c) => c.score === null ? (
+        <span className="text-muted-foreground">{t("common:stato.nonDisponibile")}</span>
+      ) : (
+        <span className="inline-flex items-center gap-2">
+          <span aria-hidden="true" className="h-2 w-24 overflow-hidden rounded-full bg-muted">
+            <span className="block h-full bg-foreground/60" style={{ width: `${Math.max(0, Math.min(1, c.score)) * 100}%` }} />
+          </span>
+          <span className="font-medium tabular-nums text-foreground">{fmt.percento(c.score, "0-1", 0)}</span>
+        </span>
+      ),
+    },
+  ];
 
   return (
-    <div data-testid="career-target-page" className="mx-auto max-w-3xl space-y-6 px-6 pb-8">
+    <div data-testid="career-target-page" className="mx-auto max-w-5xl space-y-6 px-6 pb-8">
       <div className="space-y-3">
         <Link
           href="/me/career"
@@ -84,47 +121,35 @@ export default function MeCareerTargetPage() {
       </div>
 
       <Card>
-        <CardHeader><CardTitle as="h2">{t("careerTarget.cardTitle")}</CardTitle></CardHeader>
+        <CardHeader><CardTitle as="h2">{t("careerTarget.perTe")}</CardTitle></CardHeader>
         <CardContent>
           <form
             onSubmit={(e) => { void onSubmit(e); }}
             className="space-y-4"
             data-testid="career-target-form"
           >
-            <div className="space-y-1.5">
-              <label htmlFor="filter" className="text-sm font-medium text-foreground">{t("careerTarget.filterLabel")}</label>
-              <Input
-                id="filter"
-                data-testid="career-target-filter"
-                placeholder={t("careerTarget.filterPlaceholder")}
-                value={filter}
-                onChange={(e) => setFilter(e.target.value)}
+            <div className="space-y-1.5" data-testid="career-target-position">
+              <p className="text-sm text-muted-foreground">
+                {candidati.data?.fromPositionTitle
+                  ? t("careerTarget.perTeDaPosizione", { posizione: candidati.data.fromPositionTitle })
+                  : t("careerTarget.perTeDesc")}
+              </p>
+              <EntityTable<MeCareerCandidate>
+                isLoading={candidati.isLoading}
+                isError={candidati.isError}
+                error={candidati.error}
+                errorMessage={t("careerTarget.errorLoad")}
+                rows={candidati.data?.items ?? []}
+                rowKey={(c) => c.positionId}
+                rowTestId="career-target-row"
+                onRowClick={(c) => setValue("positionId", c.positionId, { shouldValidate: true })}
+                columns={columns}
+                emptyTestId="career-target-empty"
+                emptyTitle={t("careerTarget.emptyTitle")}
+                emptyDescription={t("careerTarget.emptyDesc")}
+                caption={t("careerTarget.caption")}
+                originPath="/v1/me/career/target-candidates"
               />
-            </div>
-
-            <div className="space-y-1.5">
-              <label htmlFor="positionId" className="text-sm font-medium text-foreground">{t("careerTarget.positionLabel")}</label>
-              <select
-                id="positionId"
-                data-testid="career-target-position"
-                className="w-full rounded-control border border-border bg-card px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                {...register("positionId")}
-              >
-                <option value="">{t("careerTarget.selectPlaceholder")}</option>
-                {positions.rows.map((p) => (
-                  <option key={p.positionId} value={p.positionId}>
-                    {p.title} ({p.code})
-                  </option>
-                ))}
-              </select>
-              {positions.total > positions.rows.length && (
-                <p className="mt-1 text-xs text-muted-foreground" data-testid="career-target-position-more">
-                  {t("careerTarget.moreResults", {
-                    shown: positions.rows.length,
-                    total: positions.total,
-                  })}
-                </p>
-              )}
               {errors.positionId && (
                 <p className="mt-1 text-xs text-danger">{t("careerTarget.positionRequired")}</p>
               )}
@@ -161,7 +186,7 @@ export default function MeCareerTargetPage() {
             <Button
               type="submit"
               data-testid="career-target-submit"
-              disabled={isSubmitting || create.isPending}
+              disabled={isSubmitting || create.isPending || !scelta}
             >
               {create.isPending ? t("careerTarget.submitting") : t("careerTarget.submit")}
             </Button>

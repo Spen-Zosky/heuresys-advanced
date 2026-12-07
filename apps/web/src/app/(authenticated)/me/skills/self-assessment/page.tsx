@@ -1,20 +1,17 @@
 "use client";
 
-import { useState } from "react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useForm } from "react-hook-form";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { Button, Card, CardContent, CardHeader, CardTitle, Input } from "@heuresys/ui";
 import { PageHeader } from "@/components/intestazione-pagina";
-import type { Skill } from "@heuresys/shared";
+import type { MeSkillCandidate, MeSkillCandidatesResponse } from "@heuresys/shared";
 import { StatusPill } from "@/components/status-pill";
-import { usePaginatedList } from "@/lib/hooks/use-paginated-list";
-import { useDebouncedValue } from "@/lib/hooks/use-debounced-value";
+import { EntityTable, type DataColumn } from "@/components/data-table-panel";
 import { apiFetch } from "../../../../../lib/api/fetch";
-import { useCurrentUser } from "@/lib/api/auth";
 import { limiteMassimo } from "../../../../../lib/contratto";
 import { CreateMeSelfAssessmentBodySchema } from "@heuresys/shared";
 
@@ -34,24 +31,13 @@ const PROFICIENCY_LEVELS = ["NOVICE", "ADVANCED_BEGINNER", "COMPETENT", "PROFICI
 export default function MeSelfAssessmentPage() {
   const { t } = useTranslation("ess");
   const qc = useQueryClient();
-  const [filter, setFilter] = useState("");
 
-  // C4 (#42): the picker searches SERVER-side. It used to pull `?limit=200` and
-  // filter in the browser, which silently capped the reachable catalogue at the
-  // first 200 rows — unusable now that the ESCO taxonomy is visible to tenants
-  // (migration 000175). The endpoint's `search` does ILIKE on name OR code, the
-  // same match the client filter did.
-  const debouncedFilter = useDebouncedValue(filter, 300);
-  const me = useCurrentUser();
-  const casa = me.data?.tenantId ?? me.data?.homeTenantId ?? undefined;
-  const skills = usePaginatedList<Skill>({
-    queryKey: ["skills", "picker"],
-    path: "/v1/skills",
-    // Il mio spazio (Enzo, 7/12/2026): il catalogo della mia azienda, anche per un mandato di
-    // piattaforma; si chiede solo quando si sa qual è.
-    params: { search: debouncedFilter, tenantId: casa },
-    enabled: me.isSuccess,
-    initialPageSize: 50,
+  // Il mio spazio (Enzo, 7/12/2026, scelta 2B «Solo per te»): si autovalutano le competenze che
+  // la propria posizione chiede (prima le più critiche) e quelle che già si hanno. Niente ricerca
+  // nel resto della tassonomia.
+  const candidati = useQuery({
+    queryKey: ["me", "skills", "candidates"],
+    queryFn: () => apiFetch<MeSkillCandidatesResponse>("/v1/me/skills/candidates"),
   });
 
   const create = useMutation({
@@ -67,16 +53,39 @@ export default function MeSelfAssessmentPage() {
     onSuccess: () => qc.invalidateQueries({ queryKey: ["me", "skills"] }),
   });
 
-  const { register, handleSubmit, formState: { isSubmitting, errors } } =
+  const { register, handleSubmit, setValue, control, formState: { isSubmitting, errors } } =
     useForm<SelfAssessmentValues>({
       resolver: zodResolver(SelfAssessmentSchema),
       defaultValues: { skillId: "", declaredProficiency: "COMPETENT" },
     });
 
   const onSubmit = handleSubmit(async (vals) => { await create.mutateAsync(vals); });
+  const scelta = useWatch({ control, name: "skillId" });
+  const livello = (code: string | null) => code === null
+    ? <span className="text-muted-foreground">{t("selfAssessment.none")}</span>
+    : <span className="text-foreground">{t(`common:enums.proficiency.${code}`, { defaultValue: code })}</span>;
+
+  const columns: DataColumn<MeSkillCandidate>[] = [
+    {
+      header: t("selfAssessment.colChoose"),
+      cell: (c) => (
+        <input
+          type="radio"
+          value={c.skillId}
+          aria-label={c.skillName}
+          data-testid="self-assessment-choice"
+          className="h-4 w-4 accent-foreground"
+          {...register("skillId")}
+        />
+      ),
+    },
+    { header: t("selfAssessment.colSkill"), cell: (c) => <span className="font-medium text-foreground">{c.skillName}</span> },
+    { header: t("selfAssessment.colRequired"), cell: (c) => livello(c.requiredProficiency) },
+    { header: t("selfAssessment.colCurrent"), cell: (c) => livello(c.currentProficiency) },
+  ];
 
   return (
-    <div data-testid="self-assessment-page" className="mx-auto max-w-3xl space-y-6 px-6 pb-8">
+    <div data-testid="self-assessment-page" className="mx-auto max-w-5xl space-y-6 px-6 pb-8">
       <div className="space-y-3">
         <Link
           href="/me/skills"
@@ -93,45 +102,35 @@ export default function MeSelfAssessmentPage() {
       </div>
 
       <Card>
-        <CardHeader><CardTitle as="h2">{t("selfAssessment.cardTitle")}</CardTitle></CardHeader>
+        <CardHeader><CardTitle as="h2">{t("selfAssessment.perTe")}</CardTitle></CardHeader>
         <CardContent>
           <form
             onSubmit={(e) => { void onSubmit(e); }}
             className="space-y-4"
             data-testid="self-assessment-form"
           >
-            <div className="space-y-1.5">
-              <label htmlFor="filter" className="text-sm font-medium text-foreground">{t("selfAssessment.filterLabel")}</label>
-              <Input
-                id="filter"
-                data-testid="self-assessment-filter"
-                placeholder={t("selfAssessment.filterPlaceholder")}
-                value={filter}
-                onChange={(e) => setFilter(e.target.value)}
+            <div className="space-y-1.5" data-testid="self-assessment-skill">
+              <p className="text-sm text-muted-foreground">
+                {candidati.data?.fromPositionTitle
+                  ? t("selfAssessment.perTeDaPosizione", { posizione: candidati.data.fromPositionTitle })
+                  : t("selfAssessment.perTeDesc")}
+              </p>
+              <EntityTable<MeSkillCandidate>
+                isLoading={candidati.isLoading}
+                isError={candidati.isError}
+                error={candidati.error}
+                errorMessage={t("selfAssessment.errorLoad")}
+                rows={candidati.data?.items ?? []}
+                rowKey={(c) => c.skillId}
+                rowTestId="self-assessment-row"
+                onRowClick={(c) => setValue("skillId", c.skillId, { shouldValidate: true })}
+                columns={columns}
+                emptyTestId="self-assessment-empty"
+                emptyTitle={t("selfAssessment.emptyTitle")}
+                emptyDescription={t("selfAssessment.emptyDesc")}
+                caption={t("selfAssessment.caption")}
+                originPath="/v1/me/skills/candidates"
               />
-            </div>
-
-            <div className="space-y-1.5">
-              <label htmlFor="skillId" className="text-sm font-medium text-foreground">{t("selfAssessment.skillLabel")}</label>
-              <select
-                id="skillId"
-                data-testid="self-assessment-skill"
-                className="w-full rounded-control border border-border bg-card px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                {...register("skillId")}
-              >
-                <option value="">{t("selfAssessment.selectPlaceholder")}</option>
-                {skills.rows.map((s) => (
-                  <option key={s.skillId} value={s.skillId}>{s.name}</option>
-                ))}
-              </select>
-              {skills.total > skills.rows.length && (
-                <p className="mt-1 text-xs text-muted-foreground" data-testid="self-assessment-skill-more">
-                  {t("selfAssessment.moreResults", {
-                    shown: skills.rows.length,
-                    total: skills.total,
-                  })}
-                </p>
-              )}
               {errors.skillId && (
                 <p className="mt-1 text-xs text-danger">{t("selfAssessment.skillRequired")}</p>
               )}
@@ -181,7 +180,7 @@ export default function MeSelfAssessmentPage() {
             <Button
               type="submit"
               data-testid="self-assessment-submit"
-              disabled={isSubmitting || create.isPending}
+              disabled={isSubmitting || create.isPending || !scelta}
             >
               {create.isPending ? t("selfAssessment.submitting") : t("selfAssessment.submit")}
             </Button>

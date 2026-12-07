@@ -3,7 +3,7 @@ dominio: frontend
 natura: piano
 stato: in-corso
 aggiornato_il: 2026-12-07
-sintesi: Il mio spazio misurato dal codice pagina per pagina e scheda per scheda contro la regola di Enzo del 7/12 (solo i dati del dominio e del perimetro della persona collegata); correzioni di dato fatte, due scelte visive in bozza.
+sintesi: Il mio spazio misurato dal codice pagina per pagina e scheda per scheda contro la regola di Enzo del 7/12 (solo i dati del dominio e del perimetro della persona collegata); correzioni di dato fatte e le due scelte di Enzo (1B, 2B) costruite.
 ---
 
 # Il mio spazio: solo i dati della persona collegata
@@ -36,27 +36,31 @@ Esiti: DENTRO = tutto ciò che la pagina mostra e gestisce riguarda la persona; 
 | 120 | Le mie competenze | /me/skills | competenze proprie | DENTRO | nessuna |
 | 121 | Le mie certificazioni | /me/certifications | certificazioni proprie | DENTRO | nessuna |
 | 122 | I miei divari di competenze | /me/gaps | lacune proprie | DENTRO | nessuna |
-| 123 | Autovalutazione delle competenze | /me/skills/self-assessment | catalogo `/v1/skills`: per un mandato di piattaforma di tutti i clienti | FUORI | CORRETTO: il catalogo della propria azienda per tutti. Resta la SCELTA 2 (che cosa si offre per primo) |
+| 123 | Autovalutazione delle competenze | /me/skills/self-assessment | ricerca nel catalogo `/v1/skills`: per un mandato di piattaforma di tutti i clienti, per gli altri tutta la tassonomia | FUORI | CORRETTO (scelta 2B): solo le competenze che la propria posizione chiede, prima le più critiche, e quelle che la persona ha già (`GET /v1/me/skills/candidates`); nessuna ricerca nel resto |
 | 124 | La mia formazione | /me/learning | percorsi propri | DENTRO | nessuna |
-| 125 | Catalogo dei percorsi | /me/learning/catalogue | `/v1/learning-paths`: per un mandato di piattaforma di tutti i clienti | FUORI | CORRETTO come la 123. Resta la SCELTA 2 |
+| 125 | Catalogo dei percorsi | /me/learning/catalogue | `/v1/learning-paths`: per un mandato di piattaforma di tutti i clienti, per gli altri tutto il catalogo | FUORI | CORRETTO (scelta 2B): solo i percorsi richiesti dalla propria posizione (obbligatori o consigliati) e quelli che sviluppano le competenze che chiede, con il perché (`GET /v1/me/learning/catalogue`); la conferma d'iscrizione scrive il nome del percorso e non il suo identificativo |
 | 126 | La mia carriera | /me/career | Percorsi dalla propria posizione, Obiettivi propri, Rischio proprio (`me/repository.ts:555`) | DENTRO | il rischio di uscita mostrato alla persona e chiuso nel faldone è una questione di riservatezza (RS-09 del collaudo B): al thread della riservatezza |
 | 127 | Le mie posizioni | /me/positions | posizioni proprie | DENTRO | nessuna |
-| 128 | Occupazioni compatibili | /me/matching | tre liste di compatibilità con la persona; posizioni e ruoli per un mandato di piattaforma di tutti i clienti e dell'intero catalogo; in testa una ricerca libera nell'intero catalogo ESCO (`me/matching/page.tsx:135`) | FUORI | CORRETTO: posizioni e ruoli della propria azienda per tutti (`apps/api/src/modules/semantic-matching/service.ts`). La ricerca libera è la SCELTA 1 |
-| 129 | Obiettivo di carriera | /me/career/target | scelta della posizione da `/v1/positions`: per un mandato di piattaforma di tutti i clienti | FUORI | CORRETTO: le posizioni della propria azienda per tutti. Resta la SCELTA 2 |
+| 128 | Occupazioni compatibili | /me/matching | tre liste di compatibilità con la persona; posizioni e ruoli per un mandato di piattaforma di tutti i clienti e dell'intero catalogo; in testa una ricerca libera nell'intero catalogo ESCO (`me/matching/page.tsx:135`) | FUORI | CORRETTO: posizioni e ruoli della propria azienda per tutti (`apps/api/src/modules/semantic-matching/service.ts`). Scelta 1B: la ricerca resta ma cerca solo fra le occupazioni, posizioni e ruoli compatibili già in pagina, senza chiamate al fornitore di embedding |
+| 129 | Obiettivo di carriera | /me/career/target | scelta della posizione da `/v1/positions`: per un mandato di piattaforma di tutti i clienti, per gli altri tutte le posizioni | FUORI | CORRETTO (scelta 2B): solo i passi dei percorsi di carriera della propria posizione e le dieci posizioni della propria azienda più compatibili con il profilo, con il perché e la compatibilità (`GET /v1/me/career/target-candidates`) |
 | 130 | Le mie valutazioni | /me/performance | valutazioni comunicate | DENTRO | nessuna |
 | 131 | I miei indicatori | /me/kpis | indicatori della posizione e bersagli propri | DENTRO | nessuna |
 | 132 | Le mie analisi | /me/analytics | dati propri; il voto non ancora comunicato è la voce P1.2 della PR #780 | DENTRO | nessuna qui |
 
-## Le scelte per Enzo (cambiano l'aspetto)
+## Le scelte di Enzo (cambiano l'aspetto)
 
 Bozze in scala di grigi, con lo stato di oggi accanto: `/mnt/project-files/il-mio-spazio/bozze/` (rigenerabili con `gen.py` e `shot.js`).
 
-SCELTA 1, Occupazioni compatibili: 1A togliere la ricerca libera nel catalogo (raccomandata); 1B tenere la ricerca ma solo dentro le proprie compatibilità; 1C un rimando al catalogo delle professioni fuori da Il mio spazio. Con la stessa scelta le occupazioni si limitano al settore dell'azienda (PC-09 del collaudo B).
+SCELTA 1, Occupazioni compatibili: proposte 1A togliere la ricerca libera nel catalogo, 1B tenerla ma solo dentro le proprie compatibilità, 1C un rimando al catalogo delle professioni fuori da Il mio spazio. Enzo ha scelto 1B il 2026-12-07 alle 19:23 UTC.
 
-SCELTA 2, elenchi da cui si sceglie (Obiettivo di carriera, Catalogo dei percorsi, Autovalutazione): 2A in testa «Per te» (percorsi e compatibilità; lacune e posizione; competenze della posizione) e il resto del catalogo della propria azienda chiuso a un clic (raccomandata); 2B solo ciò che riguarda la persona; 2C l'elenco intero dell'azienda con le voci della persona in testa.
+SCELTA 2, elenchi da cui si sceglie (Obiettivo di carriera, Catalogo dei percorsi, Autovalutazione): proposte 2A «Per te» in testa e il resto dell'azienda a un clic, 2B solo ciò che riguarda la persona, 2C l'elenco intero con le voci della persona in testa. Enzo ha scelto 2B il 2026-12-07 alle 19:23 UTC.
+
+Fuori da questo ciclo: limitare le occupazioni ESCO compatibili al settore dell'azienda (PC-09 del collaudo B) non è stato fatto qui.
 
 ## Che cosa è cambiato nel codice
 
 - `GET /v1/me/team`: squadre in vigore, membri attivi, `etichetta` e `posizione` per membro; la pagina non chiama più `/v1/me/rubrica`. Prova in `apps/api/test/teams.integration.test.ts`.
 - `GET /v1/matching/me/positions` e `/v1/matching/me/job-roles`: il tenant della persona anche per un mandato di piattaforma.
-- `GET /v1/skills` e `/v1/learning-paths`: accettano `tenantId` come già `/v1/positions` (lo usa solo il mandato di piattaforma; per gli altri è ignorato). Le tre pagine personali passano il tenant della persona.
+- Tre letture nuove, tutte sulla posizione primaria attiva della persona e sulla sua azienda (anche per un mandato di piattaforma): `GET /v1/me/career/target-candidates` (`career_succession:read:self`), `GET /v1/me/learning/catalogue` (`learning:read:self`), `GET /v1/me/skills/candidates` (`skill:read:self`). Contratti in `packages/shared/src/schemas/me.ts`, query in `apps/api/src/modules/me/repository.ts`, prova in `apps/api/test/me-elenchi-per-te.integration.test.ts`. Permessi misurati in produzione il 2026-12-07: USER li ha tutti e tre.
+- Occupazioni compatibili: la ricerca filtra le tre liste già caricate (prova `apps/web/tests/e2e/me-matching-ricerca.spec.ts`); il pannello di ricerca semantica resta solo nel catalogo delle competenze.
+- Il parametro `tenantId` aggiunto a `/v1/skills` e `/v1/learning-paths` nel primo commit è stato tolto: con la scelta 2B nessuna pagina personale lo usa più.

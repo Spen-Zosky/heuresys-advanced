@@ -602,6 +602,69 @@ export const MeCareerResponseSchema = z.object({
   items: z.array(MeCareerTargetSchema), total: z.number().int().min(0),
 });
 
+/* --- Il mio spazio: gli elenchi da cui si sceglie (Enzo, 7/12/2026, scelta 2B) ----------
+ * In IL MIO SPAZIO si mostra solo ciò che riguarda la persona collegata: gli elenchi da cui
+ * sceglie un obiettivo, un percorso o una competenza da valutare non sono più i cataloghi
+ * dell'azienda (o di tutti i clienti), ma ciò che discende dalla sua posizione e dal suo
+ * profilo. Nessuna ricerca nel resto. */
+
+/** Una posizione proponibile come obiettivo: un passo di un percorso della mia posizione, o
+ *  una posizione della mia azienda compatibile con il mio profilo. */
+export const MeCareerCandidateSchema = z.object({
+  positionId: z.uuid(),
+  positionTitle: z.string(),
+  unitName: z.string().nullable(),
+  /** Il passo (1, 2, ...) nel percorso della mia posizione; null se è solo compatibile. */
+  pathStep: z.number().int().nullable(),
+  pathName: z.string().nullable(),
+  /** Compatibilità 0..1 fra il mio profilo e il ruolo della posizione; null se non misurabile. */
+  score: z.number().nullable(),
+});
+export type MeCareerCandidate = z.infer<typeof MeCareerCandidateSchema>;
+export const MeCareerCandidatesResponseSchema = z.object({
+  fromPositionTitle: z.string().nullable(),
+  items: z.array(MeCareerCandidateSchema),
+  total: z.number().int().min(0),
+});
+export type MeCareerCandidatesResponse = z.infer<typeof MeCareerCandidatesResponseSchema>;
+
+/** Un percorso formativo che mi riguarda: richiesto dalla mia posizione, oppure che sviluppa
+ *  competenze che la mia posizione chiede. */
+export const MeLearningCandidateSchema = z.object({
+  learningPathId: z.uuid(),
+  code: z.string(),
+  name: z.string(),
+  description: z.string().nullable(),
+  /** true obbligatorio per la posizione, false consigliato, null se non è un requisito. */
+  mandatory: z.boolean().nullable(),
+  /** Le competenze della mia posizione che il percorso sviluppa, già in elenco. */
+  skills: z.string().nullable(),
+});
+export type MeLearningCandidate = z.infer<typeof MeLearningCandidateSchema>;
+export const MeLearningCandidatesResponseSchema = z.object({
+  fromPositionTitle: z.string().nullable(),
+  items: z.array(MeLearningCandidateSchema),
+  total: z.number().int().min(0),
+});
+export type MeLearningCandidatesResponse = z.infer<typeof MeLearningCandidatesResponseSchema>;
+
+/** Una competenza che posso autovalutare: richiesta dalla mia posizione o già mia. */
+export const MeSkillCandidateSchema = z.object({
+  skillId: z.uuid(),
+  skillCode: z.string(),
+  skillName: z.string(),
+  requiredProficiency: z.string().nullable(),
+  criticality: z.string().nullable(),
+  currentProficiency: z.string().nullable(),
+});
+export type MeSkillCandidate = z.infer<typeof MeSkillCandidateSchema>;
+export const MeSkillCandidatesResponseSchema = z.object({
+  fromPositionTitle: z.string().nullable(),
+  items: z.array(MeSkillCandidateSchema),
+  total: z.number().int().min(0),
+});
+export type MeSkillCandidatesResponse = z.infer<typeof MeSkillCandidatesResponseSchema>;
+
 /** Gli orizzonti ammessi: il CHECK di `sys_user_target_positions.user_target_position_horizon`
  *  (RD-08: varchar + CHECK nel DB, discriminatore TS qui). Il form del portale li offre in una select. */
 export const CAREER_TARGET_HORIZON_VALUES = ["SHORT_TERM", "MEDIUM_TERM", "LONG_TERM"] as const;

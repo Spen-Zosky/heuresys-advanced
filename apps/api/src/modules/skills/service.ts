@@ -87,8 +87,7 @@ export const skillsService = {
   async list(actor: ActorContext, query: SkillListQuery, locale: Locale = "it") {
     // PLATFORM_ADMIN: no tenant filter. Others: tenant filter limits to
     // (global OR own tenant) at SQL level.
-    // Il mio spazio: la piattaforma può chiedere un tenant solo (global OR quel tenant).
-    const tenantId = isPlatform(actor) ? query.tenantId : actor.tenantId ?? undefined;
+    const tenantId = isPlatform(actor) ? undefined : actor.tenantId ?? undefined;
     const res = await repo.listSkills(pool, { tenantId, query });
     await localize(pool, locale, "sys_skills", res.items, (s) => s.skillId, SKILL_I18N);
     return res;

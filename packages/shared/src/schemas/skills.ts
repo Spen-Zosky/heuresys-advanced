@@ -31,9 +31,6 @@ export const SkillListQuerySchema = z.object({
   isGlobal: queryBoolean().optional(),
   categoryId: z.uuid().optional(),
   search: z.string().min(1).max(255).optional(),
-  /** Il mio spazio (Enzo, 7/12/2026), come R5 delle posizioni: il mandato di piattaforma filtra
-   *  per tenant (le pagine personali passano il suo). Per chi ha un tenant è ignorato. */
-  tenantId: z.uuid().optional(),
   ...paginationFields(200, 50),
 });
 export type SkillListQuery = z.infer<typeof SkillListQuerySchema>;

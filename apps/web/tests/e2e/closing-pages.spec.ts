@@ -63,12 +63,18 @@ test.describe("MVP-2a closing pages — live data", () => {
       await expect(page.getByTestId("learning-catalogue-filter")).toHaveCount(0);
     });
 
-    test("/me/career/target offers the person's paths and compatible positions", async ({ page }) => {
+    test("/me/career/target offers only positions that mean growth for the person", async ({ page }) => {
       await page.goto("/me/career/target");
       await expect(page.getByTestId("career-target-page")).toBeVisible();
       await expect(page.getByTestId("career-target-filter")).toHaveCount(0);
       await expect(page.getByTestId("career-target-position")).toBeVisible();
       await expect(page.getByTestId("career-target-row").first().or(page.getByTestId("career-target-empty"))).toBeVisible({ timeout: 15_000 });
+      // PC-12: ogni proposta dice il motivo e il salto di fascia (Enzo, 7/12/2026, scelte A e R2).
+      const righe = await page.getByTestId("career-target-row").count();
+      if (righe > 0) {
+        await expect(page.getByTestId("career-target-why")).toHaveCount(righe);
+        await expect(page.getByTestId("career-target-jump")).toHaveCount(righe);
+      }
       await expect(page.getByTestId("career-target-horizon")).toBeVisible();
       await expect(page.getByTestId("career-target-submit")).toBeVisible();
     });

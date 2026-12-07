@@ -158,7 +158,7 @@
   "careerTarget": {
     "back": "← La mia carriera",
     "title": "Obiettivo di carriera",
-    "description": "Seleziona la posizione che desideri raggiungere; la richiesta sarà revisionata dal tuo manager.",
+    "description": "Le posizioni che per te sono una crescita, professionale e retributiva: scegli quella a cui punti e in quanto tempo, la proposta va al tuo responsabile.",
     "positionRequired": "Posizione richiesta.",
     "errorSubmit": "Errore durante l'invio.",
     "success": "Obiettivo registrato. Sarà revisionato dal tuo manager.",
@@ -172,18 +172,32 @@
       "LONG_TERM": "Lungo termine"
     },
     "perTe": "Per te",
-    "perTeDesc": "Le posizioni dei tuoi percorsi di carriera e quelle della tua azienda più compatibili con il tuo profilo.",
-    "perTeDaPosizione": "Partendo da {{posizione}}: le posizioni dei tuoi percorsi di carriera e quelle della tua azienda più compatibili con il tuo profilo.",
+    "perTeDesc": "Le posizioni che per te sono una crescita: il ruolo a cui riporti, i piani di successione in cui sei candidato, i passi successivi dei tuoi percorsi e le posizioni compatibili di fascia più alta.",
+    "perTeDaPosizione": "Dalla tua posizione: {{posizione}}",
     "colChoose": "Scelta",
     "colPosition": "Posizione",
     "colWhy": "Perché",
-    "colScore": "Compatibilità",
     "whyStep": "passo {{step}} del tuo percorso",
-    "whyCompatible": "compatibile",
+    "whyCompatible": "compatibile con il tuo profilo",
     "errorLoad": "Impossibile caricare le posizioni per te.",
-    "emptyTitle": "Nessuna posizione per te",
-    "emptyDesc": "La tua posizione non ha percorsi di carriera e il tuo profilo non ha ancora compatibilità misurate.",
-    "caption": "Posizioni proponibili come obiettivo"
+    "emptyTitle": "Nessuna crescita per te, per ora",
+    "emptyDesc": "Nella tua azienda non ci sono ancora posizioni di fascia o di ruolo più alto collegate alla tua: né un ruolo superiore, né un piano di successione, né un percorso.",
+    "caption": "Posizioni che per te sono una crescita",
+    "leadership": "Guidi una struttura: ti proponiamo solo il ruolo superiore, i piani di successione e i passi che portano più in alto.",
+    "colJump": "Salto di fascia",
+    "colDistance": "Distanza",
+    "colFirstStep": "Primo passo",
+    "whySuperior": "il tuo responsabile diretto",
+    "whySuccession": "piano di successione",
+    "whySuccessionReady": "piano di successione, {{prontezza}}",
+    "whyStepPath": "passo {{step}} del percorso «{{percorso}}»",
+    "jumpPct": "+{{pct}} sul punto medio della fascia",
+    "jumpRole": "stessa fascia, ruolo di livello più alto",
+    "distance": "{{coperte}} su {{richieste}}",
+    "distanceDesc": "competenze al livello richiesto",
+    "distanceNone": "competenze non dichiarate",
+    "firstStep": "{{competenza}} ({{livello}})",
+    "firstStepNone": "hai già tutte le competenze"
   },
   "certifications": {
     "title": "Le mie certificazioni",
@@ -443,18 +457,18 @@
     },
     "positions": {
       "title": "Posizioni compatibili",
-      "sottotitolo": "Fra le posizioni della tua azienda.",
+      "sottotitolo": "Fra le posizioni della tua azienda, solo quelle che per te sono una crescita di fascia o di ruolo.",
       "colPosition": "Posizione",
       "colScore": "Affinità ruolo",
-      "emptyDesc": "Nessuna posizione corrisponde al tuo profilo al momento."
+      "emptyDesc": "Nessuna posizione di crescita corrisponde al tuo profilo al momento."
     },
     "jobRoles": {
       "title": "Ruoli compatibili",
-      "sottotitolo": "Fra i ruoli professionali usati dalla tua azienda.",
+      "sottotitolo": "Fra i ruoli della tua azienda, solo quelli che portano a una posizione di crescita per te.",
       "colRole": "Ruolo",
       "colSeniority": "Anzianità",
       "colScore": "Affinità",
-      "emptyDesc": "Nessun ruolo corrisponde al tuo profilo al momento."
+      "emptyDesc": "Nessun ruolo di crescita corrisponde al tuo profilo al momento."
     }
   },
   "positions": {

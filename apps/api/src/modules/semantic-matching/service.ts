@@ -104,7 +104,7 @@ export const semanticMatchingService = {
     // Il mio spazio (Enzo, 7/12/2026): le posizioni compatibili con me sono quelle della mia
     // azienda, anche per un mandato di piattaforma (che qui guarda sé stesso, non i clienti).
     const tenantId = a.tenantId ?? (await repo.findUserTenant(pool, a.userId)) ?? ZERO_UUID;
-    return repo.knnPositionsForUser(pool, a.userId, tenantId, q.limit);
+    return repo.knnPositionsForUser(pool, a.userId, tenantId, q.limit, true);
   },
 
   /**
@@ -137,6 +137,7 @@ export const semanticMatchingService = {
       pool, a.userId,
       await perimetroDiCatalogo(pool, { ...a, roles: a.roles.filter((r) => r !== "PLATFORM_ADMIN"), tenantId: casa }, "job_roles"),
       q.limit,
+      true,
     );
   },
 

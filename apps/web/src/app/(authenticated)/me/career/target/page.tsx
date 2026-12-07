@@ -29,9 +29,10 @@ export default function MeCareerTargetPage() {
   const qc = useQueryClient();
   const fmt = useFormat();
 
-  // Il mio spazio (Enzo, 7/12/2026, scelta 2B «Solo per te»): si sceglie fra le posizioni dei
-  // percorsi di carriera della propria posizione e quelle della propria azienda più compatibili
-  // con il proprio profilo. Niente ricerca nel resto del catalogo.
+  // Il mio spazio (Enzo, 7/12/2026, scelta 2B «Solo per te»): si sceglie solo fra le posizioni
+  // che per la persona sono una crescita (PC-12): il ruolo superiore, i piani di successione, i
+  // passi successivi dei suoi percorsi e le posizioni compatibili di fascia più alta. Niente
+  // ricerca nel resto del catalogo.
   const candidati = useQuery({
     queryKey: ["me", "career", "candidates"],
     queryFn: () => apiFetch<MeCareerCandidatesResponse>("/v1/me/career/target-candidates"),
@@ -56,6 +57,23 @@ export default function MeCareerTargetPage() {
 
   const onSubmit = handleSubmit(async (vals) => { await create.mutateAsync(vals); });
   const scelta = useWatch({ control, name: "positionId" });
+
+  // Una proposta di carriera è una crescita (criterio PC-12, Enzo 7/12/2026, scelte A e R2): per
+  // ogni posizione il motivo, il salto di fascia con l'aumento percentuale sul punto medio (mai
+  // gli importi), la distanza in competenze e il primo passo.
+  const fascia = (nome: string | null) => (nome ?? "").replace(/^Fascia\s+/i, "");
+  const perche = (c: MeCareerCandidate) => {
+    switch (c.reason) {
+      case "SUPERIORE": return t("careerTarget.whySuperior");
+      case "SUCCESSIONE": return c.readiness
+        ? t("careerTarget.whySuccessionReady", { prontezza: t(`common:enums.horizon.${c.readiness}`) })
+        : t("careerTarget.whySuccession");
+      case "PASSO": return c.pathName
+        ? t("careerTarget.whyStepPath", { step: c.pathStep, percorso: c.pathName })
+        : t("careerTarget.whyStep", { step: c.pathStep });
+      default: return t("careerTarget.whyCompatible");
+    }
+  };
 
   const columns: DataColumn<MeCareerCandidate>[] = [
     {
@@ -83,28 +101,65 @@ export default function MeCareerTargetPage() {
     {
       header: t("careerTarget.colWhy"),
       cell: (c) => (
-        <StatusPill tone="neutral">
-          {c.pathStep !== null ? t("careerTarget.whyStep", { step: c.pathStep }) : t("careerTarget.whyCompatible")}
-        </StatusPill>
+        <span data-testid="career-target-why" data-reason={c.reason}>
+          <StatusPill tone="neutral">{perche(c)}</StatusPill>
+        </span>
       ),
     },
     {
-      header: t("careerTarget.colScore"),
-      cell: (c) => c.score === null ? (
-        <span className="text-muted-foreground">{t("common:stato.nonDisponibile")}</span>
+      header: t("careerTarget.colJump"),
+      cell: (c) => (
+        <div data-testid="career-target-jump">
+          {c.toBandName ? (
+            <p className="text-foreground">
+              {fascia(candidati.data?.fromBandName ?? null)
+                ? <>{fascia(candidati.data?.fromBandName ?? null)} → </>
+                : null}
+              <span className="font-medium">{fascia(c.toBandName)}</span>
+            </p>
+          ) : null}
+          <p className="mt-0.5 text-xs text-muted-foreground">
+            {c.payIncreasePct !== null && c.payIncreasePct > 0
+              ? t("careerTarget.jumpPct", { pct: fmt.percento(c.payIncreasePct, "0-100", 0) })
+              : t("careerTarget.jumpRole")}
+          </p>
+        </div>
+      ),
+    },
+    {
+      header: t("careerTarget.colDistance"),
+      cell: (c) => c.skillsRequired === 0 ? (
+        <span className="text-muted-foreground">{t("careerTarget.distanceNone")}</span>
       ) : (
-        <span className="inline-flex items-center gap-2">
-          <span aria-hidden="true" className="h-2 w-24 overflow-hidden rounded-full bg-muted">
-            <span className="block h-full bg-foreground/60" style={{ width: `${Math.max(0, Math.min(1, c.score)) * 100}%` }} />
-          </span>
-          <span className="font-medium tabular-nums text-foreground">{fmt.percento(c.score, "0-1", 0)}</span>
+        <div data-testid="career-target-distance">
+          <p className="tabular-nums text-foreground">
+            {t("careerTarget.distance", { coperte: fmt.numero(c.skillsCovered), richieste: fmt.numero(c.skillsRequired) })}
+          </p>
+          <p className="mt-0.5 text-xs text-muted-foreground">{t("careerTarget.distanceDesc")}</p>
+        </div>
+      ),
+    },
+    {
+      header: t("careerTarget.colFirstStep"),
+      cell: (c) => c.firstStepSkill ? (
+        <span data-testid="career-target-first-step" className="text-foreground">
+          {c.firstStepProficiency
+            ? t("careerTarget.firstStep", {
+                competenza: c.firstStepSkill,
+                livello: t(`common:enums.proficiency.${c.firstStepProficiency}`),
+              })
+            : c.firstStepSkill}
+        </span>
+      ) : (
+        <span className="text-muted-foreground">
+          {c.skillsRequired === 0 ? t("careerTarget.distanceNone") : t("careerTarget.firstStepNone")}
         </span>
       ),
     },
   ];
 
   return (
-    <div data-testid="career-target-page" className="mx-auto max-w-5xl space-y-6 px-6 pb-8">
+    <div data-testid="career-target-page" className="mx-auto max-w-6xl space-y-6 px-6 pb-8">
       <div className="space-y-3">
         <Link
           href="/me/career"
@@ -131,9 +186,17 @@ export default function MeCareerTargetPage() {
             <div className="space-y-1.5" data-testid="career-target-position">
               <p className="text-sm text-muted-foreground">
                 {candidati.data?.fromPositionTitle
-                  ? t("careerTarget.perTeDaPosizione", { posizione: candidati.data.fromPositionTitle })
+                  ? t("careerTarget.perTeDaPosizione", {
+                      posizione: [candidati.data.fromPositionTitle, candidati.data.fromBandName]
+                        .filter(Boolean).join(" · "),
+                    })
                   : t("careerTarget.perTeDesc")}
               </p>
+              {candidati.data?.leadership ? (
+                <p className="text-sm text-muted-foreground" data-testid="career-target-leadership">
+                  {t("careerTarget.leadership")}
+                </p>
+              ) : null}
               <EntityTable<MeCareerCandidate>
                 isLoading={candidati.isLoading}
                 isError={candidati.isError}

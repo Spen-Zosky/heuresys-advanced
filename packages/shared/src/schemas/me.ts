@@ -608,21 +608,49 @@ export const MeCareerResponseSchema = z.object({
  * dell'azienda (o di tutti i clienti), ma ciò che discende dalla sua posizione e dal suo
  * profilo. Nessuna ricerca nel resto. */
 
-/** Una posizione proponibile come obiettivo: un passo di un percorso della mia posizione, o
- *  una posizione della mia azienda compatibile con il mio profilo. */
+/** Perché una posizione è proposta come obiettivo: il ruolo a cui riporto, un piano di
+ *  successione in cui sono candidato, un passo successivo di un percorso della mia posizione,
+ *  oppure una posizione compatibile con il mio profilo. */
+export const CAREER_CANDIDATE_REASON = ["SUPERIORE", "SUCCESSIONE", "PASSO", "COMPATIBILE"] as const;
+export const CareerCandidateReasonSchema = z.enum(CAREER_CANDIDATE_REASON);
+export type CareerCandidateReason = z.infer<typeof CareerCandidateReasonSchema>;
+
+/** Una posizione proponibile come obiettivo: solo se per me è una crescita, professionale e
+ *  retributiva (criterio PC-12, regola di Enzo del 7/12/2026). */
 export const MeCareerCandidateSchema = z.object({
   positionId: z.uuid(),
   positionTitle: z.string(),
   unitName: z.string().nullable(),
-  /** Il passo (1, 2, ...) nel percorso della mia posizione; null se è solo compatibile. */
+  reason: CareerCandidateReasonSchema,
+  /** Il passo (1, 2, ...) nel percorso della mia posizione; null se non viene da un percorso. */
   pathStep: z.number().int().nullable(),
   pathName: z.string().nullable(),
+  /** Prontezza dichiarata nel piano di successione (READY_NOW...); null fuori dai piani. */
+  readiness: z.string().nullable(),
   /** Compatibilità 0..1 fra il mio profilo e il ruolo della posizione; null se non misurabile. */
   score: z.number().nullable(),
+  /** Nome della fascia retributiva di arrivo (mai gli importi). */
+  toBandName: z.string().nullable(),
+  /** Aumento percentuale del punto medio della fascia di arrivo su quello della mia. */
+  payIncreasePct: z.number().int().nullable(),
+  /** Livello di ruolo di arrivo (ENTRY...EXECUTIVE) e se è più alto del mio. */
+  toSeniority: z.string().nullable(),
+  seniorityUp: z.boolean(),
+  /** Competenze della posizione che ho già al livello richiesto, sul totale richiesto. */
+  skillsCovered: z.number().int().min(0),
+  skillsRequired: z.number().int().min(0),
+  /** La prima competenza da sviluppare, la più critica che mi manca. */
+  firstStepSkill: z.string().nullable(),
+  firstStepProficiency: z.string().nullable(),
 });
 export type MeCareerCandidate = z.infer<typeof MeCareerCandidateSchema>;
 export const MeCareerCandidatesResponseSchema = z.object({
   fromPositionTitle: z.string().nullable(),
+  /** Nome della mia fascia retributiva. */
+  fromBandName: z.string().nullable(),
+  /** true se guido una divisione, una direzione o sto nello staff della Direzione Generale:
+   *  allora si propongono solo il ruolo superiore, la successione e i passi verso l'alto. */
+  leadership: z.boolean(),
   items: z.array(MeCareerCandidateSchema),
   total: z.number().int().min(0),
 });

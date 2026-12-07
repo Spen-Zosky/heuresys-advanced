@@ -132,7 +132,7 @@
   "careerTarget": {
     "back": "← My career",
     "title": "Career goal",
-    "description": "Select the position you want to reach; the request will be reviewed by your manager.",
+    "description": "The positions that mean growth for you, in role and pay: choose the one you aim for and when, and the proposal goes to your manager.",
     "positionRequired": "Position required.",
     "errorSubmit": "Error during submission.",
     "success": "Goal recorded. It will be reviewed by your manager.",
@@ -146,18 +146,32 @@
       "LONG_TERM": "Long term"
     },
     "perTe": "For you",
-    "perTeDesc": "The positions on your career paths and the positions in your company that best match your profile.",
-    "perTeDaPosizione": "Starting from {{posizione}}: the positions on your career paths and the positions in your company that best match your profile.",
+    "perTeDesc": "The positions that mean growth for you: the role you report to, the succession plans you are a candidate in, the next steps of your paths and compatible positions in a higher band.",
+    "perTeDaPosizione": "From your position: {{posizione}}",
     "colChoose": "Choice",
     "colPosition": "Position",
     "colWhy": "Why",
-    "colScore": "Match",
     "whyStep": "step {{step}} of your path",
-    "whyCompatible": "compatible",
+    "whyCompatible": "compatible with your profile",
     "errorLoad": "Unable to load the positions for you.",
-    "emptyTitle": "No positions for you",
-    "emptyDesc": "Your position has no career paths and your profile has no measured matches yet.",
-    "caption": "Positions you can set as a goal"
+    "emptyTitle": "No growth for you yet",
+    "emptyDesc": "Your company has no position in a higher band or role linked to yours yet: no role above, no succession plan, no path.",
+    "caption": "Positions that mean growth for you",
+    "leadership": "You lead a unit: we only propose the role above, the succession plans and the steps that lead higher.",
+    "colJump": "Band step",
+    "colDistance": "Distance",
+    "colFirstStep": "First step",
+    "whySuperior": "your direct manager",
+    "whySuccession": "succession plan",
+    "whySuccessionReady": "succession plan, {{prontezza}}",
+    "whyStepPath": "step {{step}} of the path “{{percorso}}”",
+    "jumpPct": "+{{pct}} on the band midpoint",
+    "jumpRole": "same band, higher role level",
+    "distance": "{{coperte}} of {{richieste}}",
+    "distanceDesc": "skills at the required level",
+    "distanceNone": "skills not declared",
+    "firstStep": "{{competenza}} ({{livello}})",
+    "firstStepNone": "you already have all the skills"
   },
   "certifications": {
     "title": "My certifications",
@@ -443,18 +457,18 @@
     },
     "positions": {
       "title": "Compatible positions",
-      "sottotitolo": "Among your company's positions.",
+      "sottotitolo": "Among your company's positions, only those that mean a higher band or role for you.",
       "colPosition": "Position",
       "colScore": "Role affinity",
-      "emptyDesc": "No position matches your profile at the moment."
+      "emptyDesc": "No growth position matches your profile at the moment."
     },
     "jobRoles": {
       "title": "Compatible roles",
-      "sottotitolo": "Among the job roles your company uses.",
+      "sottotitolo": "Among your company's roles, only those that lead to a growth position for you.",
       "colRole": "Role",
       "colSeniority": "Seniority",
       "colScore": "Affinity",
-      "emptyDesc": "No role matches your profile at the moment."
+      "emptyDesc": "No growth role matches your profile at the moment."
     }
   },
   "positions": {

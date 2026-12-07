@@ -5,7 +5,7 @@
  * sceglie un obiettivo di carriera, un percorso formativo o una competenza da autovalutare non
  * sono più i cataloghi dell'azienda, ma ciò che discende dalla sua posizione e dal suo profilo.
  *
- *   GET /v1/me/career/target-candidates   passi dei percorsi della mia posizione + compatibili
+ *   GET /v1/me/career/target-candidates   solo crescite: superiore, successione, passi, compatibili
  *   GET /v1/me/learning/catalogue         percorsi richiesti dalla mia posizione o dalle sue competenze
  *   GET /v1/me/skills/candidates          competenze richieste dalla mia posizione + quelle che ho
  *
@@ -39,6 +39,7 @@ const MIA_POSIZIONE = `
 
 let suite: TestApp;
 let paolo: S;
+let alessio: S;
 
 async function get<T>(s: S, url: string): Promise<T> {
   const r = await suite.app.inject({ method: "GET", url, headers: { cookie: ch(s.cookies) } });
@@ -50,6 +51,7 @@ describe("Il mio spazio, scelta 2B: elenchi solo per la persona collegata", () =
   beforeAll(async () => {
     suite = await buildTestApp();
     paolo = await login(suite, "paolo.caputo@rtl-bank.org");
+    alessio = await login(suite, "alessio.costa@rtl-bank.org");
   }, 60_000);
 
   afterAll(async () => {
@@ -86,22 +88,49 @@ describe("Il mio spazio, scelta 2B: elenchi solo per la persona collegata", () =
     for (const r of richiesti.rows) expect(ids.has(r.lpid)).toBe(true);
   });
 
-  it("GET /v1/me/career/target-candidates: solo posizioni della mia azienda, mai la mia", async () => {
-    const body = await get<{ items: Array<{ positionId: string; pathStep: number | null; score: number | null }> }>(
-      paolo, "/v1/me/career/target-candidates");
-    if (body.items.length === 0) return;
-    const ids = body.items.map((i) => i.positionId);
-    const fuori = await pool.query<{ n: number }>(
-      `SELECT count(*)::int AS n FROM sys.sys_positions p, sys.sys_users u
-        WHERE u.user_id = $1 AND p.position_id = ANY($2::uuid[]) AND p.position_tenant_id <> u.user_tenant_id`,
-      [paolo.userId, ids]);
-    expect(fuori.rows[0]!.n).toBe(0);
-    const mia = await pool.query<{ pid: string }>(MIA_POSIZIONE, [paolo.userId]);
-    if (mia.rows[0]) expect(ids).not.toContain(mia.rows[0].pid);
-    // I passi dei miei percorsi vengono prima delle posizioni solo compatibili.
-    const primoSoloCompatibile = body.items.findIndex((i) => i.pathStep === null);
-    if (primoSoloCompatibile >= 0) {
-      expect(body.items.slice(primoSoloCompatibile).every((i) => i.pathStep === null)).toBe(true);
+  it("GET /v1/me/career/target-candidates: solo crescite, nella mia azienda, mai la mia posizione (PC-12)", async () => {
+    for (const s of [paolo, alessio]) {
+      const body = await get<{
+        leadership: boolean;
+        items: Array<{ positionId: string; reason: string; payIncreasePct: number | null; seniorityUp: boolean }>;
+      }>(s, "/v1/me/career/target-candidates");
+      const ids = body.items.map((i) => i.positionId);
+      const fuori = await pool.query<{ n: number }>(
+        `SELECT count(*)::int AS n FROM sys.sys_positions p, sys.sys_users u
+          WHERE u.user_id = $1 AND p.position_id = ANY($2::uuid[])
+            AND (p.position_tenant_id <> u.user_tenant_id OR NOT p.position_is_active)`,
+        [s.userId, ids]);
+      expect(fuori.rows[0]!.n).toBe(0);
+      const mia = await pool.query<{ pid: string }>(MIA_POSIZIONE, [s.userId]);
+      if (mia.rows[0]) expect(ids).not.toContain(mia.rows[0].pid);
+      // Ogni proposta è una crescita: più retribuzione, oppure stessa fascia con un ruolo più alto
+      // e solo per chi non guida una struttura.
+      for (const i of body.items) {
+        if (i.payIncreasePct !== null) {
+          expect(i.payIncreasePct > 0 || (i.payIncreasePct === 0 && i.seniorityUp && !body.leadership)).toBe(true);
+        } else {
+          expect(i.seniorityUp).toBe(true);
+        }
+      }
+      // Chi guida una struttura riceve solo superiore, successione e passi verso l'alto.
+      if (body.leadership) expect(body.items.every((i) => i.reason !== "COMPATIBILE")).toBe(true);
+      // Ordine dei motivi: superiore, successione, passo, compatibile.
+      const ordine = ["SUPERIORE", "SUCCESSIONE", "PASSO", "COMPATIBILE"];
+      const rango = body.items.map((i) => ordine.indexOf(i.reason));
+      expect(rango).toEqual([...rango].sort((x, y) => x - y));
+    }
+  });
+
+  it("GET /v1/me/career-paths: i passi mostrati sono solo crescite, gli stessi dell'obiettivo (PC-12)", async () => {
+    for (const s of [paolo, alessio]) {
+      const percorsi = await get<{ paths: Array<{ steps: Array<{ targetPositionTitle: string | null }> }> }>(
+        s, "/v1/me/career-paths");
+      const obiettivi = await get<{ items: Array<{ positionTitle: string }> }>(s, "/v1/me/career/target-candidates");
+      const titoli = new Set(obiettivi.items.map((i) => i.positionTitle));
+      for (const p of percorsi.paths) {
+        expect(p.steps.length).toBeGreaterThan(0);
+        for (const st of p.steps) expect(titoli.has(st.targetPositionTitle ?? "")).toBe(true);
+      }
     }
   });
 });

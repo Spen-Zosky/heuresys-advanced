@@ -14,13 +14,14 @@ import type {
   MeKpiTarget, MeCertification, CreateMeCertificationBody, MeDocument,
   MeMentorship, MeProcessParticipation, MeProcessCollaborator, MeProcessActivity, MeProcessRequestCount, MeSkillGapScore,
   UserPreference, UpdateUserPreferenceBody,
-  MeCareerCandidatesResponse, MeLearningCandidatesResponse, MeSkillCandidatesResponse,
+  CareerCandidateReason, MeCareerCandidatesResponse, MeLearningCandidatesResponse, MeSkillCandidatesResponse,
 } from "@heuresys/shared";
 import { ME_PREFERENCE_DEFAULTS } from "@heuresys/shared";
 import type { z } from "zod";
 import { toDateOnly } from "../../lib/date-only.js";
 import type { DataClass } from "../../lib/scope/data-classes.js";
 import { normalizzaCompetenze } from "../learning-gaps/repository.js";
+import { CRESCITA_SQL, GUIDA_CARRIERA_SQL, MIA_POSIZIONE_SQL } from "../../lib/carriera/crescita.js";
 import { PARTECIPANTI_OGGI_SQL } from "../../lib/scope/functional.js";
 import { messaggioDellAvviso } from "../../lib/notifications/messaggi.js";
 
@@ -618,14 +619,26 @@ export async function loadMyCareerPaths(q: DbConnector, userId: string): Promise
   const pathIds = pathsRes.rows.map((r) => r.career_path_id);
   const stepsRes = pathIds.length > 0
     ? await q.query<{ path_id: string; ordinal: number; origin_title: string | null; target_title: string | null; duration: number | null }>(
-        `SELECT s.career_path_step_path_id AS path_id, s.career_path_step_ordinal AS ordinal,
+        // Criterio PC-12 (Enzo, 7/12/2026): di un percorso si mostrano solo i passi che per me
+        // sono una crescita, cioè quelli dopo il mio, verso posizioni attive di fascia più alta.
+        // Prima uscivano anche i passi già alle spalle e quelli verso posizioni chiuse (27 su 59).
+        `${GUIDA_CARRIERA_SQL}
+         SELECT s.career_path_step_path_id AS path_id, s.career_path_step_ordinal AS ordinal,
                 po.position_title AS origin_title, pt.position_title AS target_title,
                 s.career_path_step_typical_duration_months AS duration
            FROM sys.sys_career_path_steps s
+           JOIN sys.sys_positions pt ON pt.position_id = s.career_path_step_target_position_id
+           JOIN fasce f ON f.position_id = pt.position_id
+           CROSS JOIN guida g
            LEFT JOIN sys.sys_positions po ON po.position_id = s.career_path_step_origin_position_id
-           LEFT JOIN sys.sys_positions pt ON pt.position_id = s.career_path_step_target_position_id
-          WHERE s.career_path_step_path_id = ANY($1::uuid[])
-          ORDER BY s.career_path_step_path_id, s.career_path_step_ordinal`, [pathIds])
+          WHERE s.career_path_step_path_id = ANY($2::uuid[])
+            AND pt.position_is_active AND pt.position_id <> g.pid
+            AND s.career_path_step_ordinal > COALESCE((
+                  SELECT max(s2.career_path_step_ordinal) FROM sys.sys_career_path_steps s2
+                   WHERE s2.career_path_step_path_id = s.career_path_step_path_id
+                     AND s2.career_path_step_target_position_id = g.pid), 0)
+            AND ${CRESCITA_SQL}
+          ORDER BY s.career_path_step_path_id, s.career_path_step_ordinal`, [userId, pathIds])
     : { rows: [] as Array<{ path_id: string; ordinal: number; origin_title: string | null; target_title: string | null; duration: number | null }> };
 
   // #161 — il piano dichiara un PERCORSO, ed è l'unico dei tre campi che possiede
@@ -646,15 +659,18 @@ export async function loadMyCareerPaths(q: DbConnector, userId: string): Promise
 
   return {
     fromPositionTitle: primary?.position_title ?? null,
-    paths: pathsRes.rows.map((p) => ({
-      careerPathId: p.career_path_id, code: p.code, name: p.name, kind: p.kind,
-      steps: stepsRes.rows
-        .filter((s) => s.path_id === p.career_path_id)
-        .map((s) => ({
-          ordinal: s.ordinal, originPositionTitle: s.origin_title,
-          targetPositionTitle: s.target_title, typicalDurationMonths: s.duration,
-        })),
-    })),
+    // Un percorso senza più passi di crescita non si propone.
+    paths: pathsRes.rows
+      .map((p) => ({
+        careerPathId: p.career_path_id, code: p.code, name: p.name, kind: p.kind,
+        steps: stepsRes.rows
+          .filter((s) => s.path_id === p.career_path_id)
+          .map((s) => ({
+            ordinal: s.ordinal, originPositionTitle: s.origin_title,
+            targetPositionTitle: s.target_title, typicalDurationMonths: s.duration,
+          })),
+      }))
+      .filter((p) => p.steps.length > 0),
     plans: plansRes.rows.map((pl) => ({
       status: pl.status, pathName: pl.path_name,
       targetPositionTitle: pl.target_title, horizonMonths: pl.horizon_months,
@@ -2483,66 +2499,119 @@ export async function listMyPulseChecks(
  * un mandato di piattaforma: in Il mio spazio guarda sé stesso). Senza posizione, gli elenchi
  * sono vuoti: niente si riempie con il catalogo dell'azienda. */
 
-const MIA_POSIZIONE_SQL = `
-  SELECT a.user_position_assignment_position_id AS pid, p.position_title AS titolo
-    FROM sys.sys_user_position_assignments a
-    JOIN sys.sys_positions p ON p.position_id = a.user_position_assignment_position_id
-   WHERE a.user_position_assignment_user_id = $1
-     AND a.user_position_assignment_kind = 'PRIMARY'
-     AND a.user_position_assignment_status = 'ACTIVE'
-   ORDER BY a.user_position_assignment_start_date DESC NULLS LAST
-   LIMIT 1`;
-
 async function miaPosizione(q: DbConnector, userId: string): Promise<{ pid: string; titolo: string | null } | null> {
   const r = await q.query<{ pid: string; titolo: string | null }>(MIA_POSIZIONE_SQL, [userId]);
   return r.rows[0] ?? null;
 }
 
-/** Obiettivo di carriera: i passi dei percorsi della mia posizione, poi le posizioni della mia
- *  azienda più compatibili con il mio profilo (`limiteCompatibili`). Una posizione con lo stesso
- *  titolo nella stessa unità compare una volta sola: per chi sceglie sono la stessa meta. */
+/** Obiettivo di carriera: solo le posizioni che per me sono una crescita, professionale e
+ *  retributiva (criterio PC-12, regola di Enzo del 7/12/2026). Le fonti, in quest'ordine: il
+ *  ruolo a cui riporto, i piani di successione in cui sono candidato, i passi dei percorsi della
+ *  mia posizione che vengono dopo il mio, le posizioni compatibili con il mio profilo.
+ *  Crescita = fascia retributiva di arrivo con il punto medio più alto della mia; nella stessa
+ *  fascia vale solo un livello di ruolo più alto, e solo per chi non guida una struttura. Chi
+ *  guida una divisione, una direzione o sta nello staff della Direzione Generale non riceve
+ *  posizioni compatibili: solo superiore, successione e passi verso l'alto. Le compatibili non
+ *  superano di oltre il 60% il punto medio della mia fascia. Una posizione con lo stesso titolo
+ *  nella stessa unità compare una volta sola: per chi sceglie è la stessa meta. */
 export async function listMyCareerCandidates(
   q: DbConnector, userId: string, tenantId: string, limiteCompatibili: number,
 ): Promise<MeCareerCandidatesResponse> {
-  const mia = await miaPosizione(q, userId);
-  const res = await q.query<{
-    position_id: string; position_title: string | null; position_code: string;
-    unit_name: string | null; passo: number | null; percorso: string | null; score: string | null;
+  const guida = await q.query<{
+    titolo: string | null; fascia: string | null; leadership: boolean;
   }>(
-    `WITH prim AS (${MIA_POSIZIONE_SQL}),
-          me AS (SELECT embedding FROM sys.sys_user_profile_embeddings WHERE user_id = $1),
-          passi AS (
-            SELECT DISTINCT ON (s.career_path_step_target_position_id)
-                   s.career_path_step_target_position_id AS pid,
-                   s.career_path_step_ordinal AS passo, cp.career_path_name AS percorso
-              FROM prim
-              JOIN sys.sys_position_career_paths pcp ON pcp.position_id = prim.pid
-              JOIN sys.sys_career_paths cp ON cp.career_path_id = pcp.career_path_id
-              JOIN sys.sys_career_path_steps s ON s.career_path_step_path_id = cp.career_path_id
-             WHERE s.career_path_step_target_position_id IS NOT NULL
-               AND s.career_path_step_target_position_id <> prim.pid
-             ORDER BY s.career_path_step_target_position_id, s.career_path_step_ordinal),
-          compat AS (
-            SELECT p.position_id AS pid
-              FROM sys.sys_positions p
-              JOIN sys.sys_job_role_embeddings jre ON jre.job_role_id = p.position_job_role_id
-             WHERE p.position_is_active AND p.position_tenant_id = $2
-               AND EXISTS (SELECT 1 FROM me)
-               AND p.position_id NOT IN (SELECT pid FROM prim)
-             ORDER BY jre.embedding <=> (SELECT embedding FROM me), p.position_code
-             LIMIT $3)
+    `${GUIDA_CARRIERA_SQL}
+     SELECT titolo, fascia, leadership FROM guida`,
+    [userId],
+  );
+  const io = guida.rows[0];
+  if (!io) return { fromPositionTitle: null, fromBandName: null, leadership: false, items: [], total: 0 };
+  const res = await q.query<{
+    position_id: string; position_title: string | null; position_code: string; unit_name: string | null;
+    motivo: CareerCandidateReason; passo: number | null; percorso: string | null; prontezza: string | null;
+    score: string | null; fascia: string | null; aumento: string | null; seniority: string | null;
+    seniority_su: boolean; coperte: string; richieste: string; primo: string | null; primo_livello: string | null;
+  }>(
+    `${GUIDA_CARRIERA_SQL},
+     me AS (SELECT embedding FROM sys.sys_user_profile_embeddings WHERE user_id = $1),
+     fonti AS (
+       SELECT g.sup AS pid, 0 AS ordine, 'SUPERIORE' AS motivo, NULL::int AS passo, NULL::text AS percorso,
+              NULL::text AS prontezza
+         FROM guida g WHERE g.sup IS NOT NULL
+       UNION ALL
+       SELECT sp.succession_pool_position_id, 1, 'SUCCESSIONE', NULL, NULL, sc.successor_candidate_readiness_level
+         FROM sys.sys_successor_candidates sc
+         JOIN sys.sys_succession_pools sp ON sp.succession_pool_id = sc.successor_candidate_pool_id
+        WHERE sc.successor_candidate_user_id = $1 AND sc.successor_candidate_tenant_id = $2
+       UNION ALL
+       SELECT s.career_path_step_target_position_id, 2, 'PASSO', s.career_path_step_ordinal, cp.career_path_name, NULL
+         FROM guida g
+         JOIN sys.sys_position_career_paths pcp ON pcp.position_id = g.pid
+         JOIN sys.sys_career_paths cp ON cp.career_path_id = pcp.career_path_id
+         JOIN sys.sys_career_path_steps s ON s.career_path_step_path_id = cp.career_path_id
+        WHERE s.career_path_step_target_position_id IS NOT NULL
+          AND s.career_path_step_ordinal > COALESCE((
+                SELECT max(s2.career_path_step_ordinal) FROM sys.sys_career_path_steps s2
+                 WHERE s2.career_path_step_path_id = cp.career_path_id
+                   AND s2.career_path_step_target_position_id = g.pid), 0)
+       UNION ALL
+       SELECT x.position_id, 3, 'COMPATIBILE', NULL, NULL, NULL
+         FROM guida g CROSS JOIN LATERAL (
+           SELECT p.position_id
+             FROM sys.sys_positions p
+             JOIN sys.sys_job_role_embeddings jre ON jre.job_role_id = p.position_job_role_id
+             JOIN fasce f ON f.position_id = p.position_id
+            WHERE NOT g.leadership AND EXISTS (SELECT 1 FROM me)
+              AND p.position_is_active AND p.position_tenant_id = $2 AND p.position_id <> g.pid
+              AND ${CRESCITA_SQL}
+              AND (f.mid IS NULL OR g.mid IS NULL OR f.mid <= g.mid * 1.6)
+            ORDER BY jre.embedding <=> (SELECT embedding FROM me), p.position_code
+            LIMIT $3) x),
+     cand AS (
+       SELECT DISTINCT ON (fo.pid) fo.*
+         FROM fonti fo
+         JOIN guida g ON true
+         JOIN sys.sys_positions p ON p.position_id = fo.pid
+         JOIN fasce f ON f.position_id = fo.pid
+        WHERE p.position_is_active AND p.position_tenant_id = $2 AND fo.pid <> g.pid
+          AND ${CRESCITA_SQL}
+        ORDER BY fo.pid, fo.ordine, fo.passo)
      SELECT p.position_id, p.position_title, p.position_code, ou.organization_unit_name AS unit_name,
-            ps.passo, ps.percorso,
+            c.motivo, c.passo, c.percorso, c.prontezza,
             CASE WHEN jre.embedding IS NULL OR NOT EXISTS (SELECT 1 FROM me) THEN NULL
-                 ELSE (1 - (jre.embedding <=> (SELECT embedding FROM me)))::text END AS score
-       FROM sys.sys_positions p
-       LEFT JOIN passi ps ON ps.pid = p.position_id
+                 ELSE (1 - (jre.embedding <=> (SELECT embedding FROM me)))::text END AS score,
+            f.nome AS fascia,
+            CASE WHEN f.mid IS NULL OR g.mid IS NULL OR g.mid = 0 THEN NULL
+                 ELSE round(100 * (f.mid - g.mid) / g.mid)::text END AS aumento,
+            f.sen AS seniority, COALESCE(f.sen_r > g.sen_r, false) AS seniority_su,
+            cop.coperte::text, cop.richieste::text, pp.primo, pp.primo_livello
+       FROM cand c
+       JOIN guida g ON true
+       JOIN sys.sys_positions p ON p.position_id = c.pid
+       JOIN fasce f ON f.position_id = c.pid
        LEFT JOIN sys.sys_organization_units ou ON ou.organization_unit_id = p.position_organization_unit_id
        LEFT JOIN sys.sys_job_role_embeddings jre ON jre.job_role_id = p.position_job_role_id
-      WHERE p.position_tenant_id = $2
-        AND (p.position_id IN (SELECT pid FROM passi) OR p.position_id IN (SELECT pid FROM compat))
-      ORDER BY ps.passo NULLS LAST, (1 - (jre.embedding <=> (SELECT embedding FROM me))) DESC NULLS LAST,
-               p.position_title, p.position_code`,
+       CROSS JOIN LATERAL (
+         SELECT count(*) AS richieste,
+                count(*) FILTER (WHERE lu.skill_proficiency_level_rank >= lr.skill_proficiency_level_rank) AS coperte
+           FROM sys.sys_position_skill_requirements psr
+           LEFT JOIN sys.sys_user_skills us ON us.user_skill_skill_id = psr.skill_id AND us.user_skill_user_id = $1
+           LEFT JOIN sys.sys_skill_proficiency_levels lu ON lu.skill_proficiency_level_code = us.user_skill_proficiency
+           LEFT JOIN sys.sys_skill_proficiency_levels lr ON lr.skill_proficiency_level_code = psr.required_proficiency
+          WHERE psr.position_id = c.pid) cop
+       LEFT JOIN LATERAL (
+         SELECT s.skill_name AS primo, psr.required_proficiency AS primo_livello
+           FROM sys.sys_position_skill_requirements psr
+           JOIN sys.sys_skills s ON s.skill_id = psr.skill_id
+           LEFT JOIN sys.sys_user_skills us ON us.user_skill_skill_id = psr.skill_id AND us.user_skill_user_id = $1
+           LEFT JOIN sys.sys_skill_proficiency_levels lu ON lu.skill_proficiency_level_code = us.user_skill_proficiency
+           LEFT JOIN sys.sys_skill_proficiency_levels lr ON lr.skill_proficiency_level_code = psr.required_proficiency
+          WHERE psr.position_id = c.pid
+            AND (lu.skill_proficiency_level_rank IS NULL OR lu.skill_proficiency_level_rank < lr.skill_proficiency_level_rank)
+          ORDER BY CASE psr.criticality WHEN 'CRITICAL' THEN 0 WHEN 'HIGH' THEN 1 WHEN 'MEDIUM' THEN 2 ELSE 3 END,
+                   psr.weight DESC NULLS LAST, s.skill_name
+          LIMIT 1) pp ON true
+      ORDER BY c.ordine, c.passo NULLS LAST, f.mid NULLS LAST, p.position_title, p.position_code`,
     [userId, tenantId, limiteCompatibili],
   );
   const visti = new Set<string>();
@@ -2556,12 +2625,22 @@ export async function listMyCareerCandidates(
       positionId: r.position_id,
       positionTitle: titolo,
       unitName: r.unit_name,
+      reason: r.motivo,
       pathStep: r.passo === null ? null : Number(r.passo),
       pathName: r.percorso,
+      readiness: r.prontezza,
       score: r.score === null ? null : Number(r.score),
+      toBandName: r.fascia,
+      payIncreasePct: r.aumento === null ? null : Number(r.aumento),
+      toSeniority: r.seniority,
+      seniorityUp: r.seniority_su,
+      skillsCovered: Number(r.coperte),
+      skillsRequired: Number(r.richieste),
+      firstStepSkill: r.primo,
+      firstStepProficiency: r.primo_livello,
     });
   }
-  return { fromPositionTitle: mia?.titolo ?? null, items, total: items.length };
+  return { fromPositionTitle: io.titolo, fromBandName: io.fascia, leadership: io.leadership, items, total: items.length };
 }
 
 /** Catalogo dei percorsi: quelli che la mia posizione richiede (obbligatori o consigliati) e

@@ -2,9 +2,11 @@
  * apps/api/src/modules/gdpr/service.ts
  * D-14 F3/F4 — GDPR tooling business logic.
  *
- * Scope model: PLATFORM_ADMIN operates cross-tenant; TENANT_ADMIN and
- * HRMS_MANAGER (the gdpr:* grantees, mig 000186) only within their own tenant
- * — the SUBJECT user must belong to the actor's tenant (I5 via service guard).
+ * Scope model: PLATFORM_ADMIN operates cross-tenant; the tenant grantees of
+ * gdpr:* (DPO from 000423, HRMS_MANAGER without gdpr:erase) only within their
+ * own tenant — the SUBJECT user must belong to the actor's tenant (I5 via
+ * service guard). TENANT_ADMIN keeps gdpr:read only: 000560 retires
+ * gdpr:export and gdpr:erase (ADR-0067, technical mandate).
  * Self-service (ME surface) calls exportForSubject with the actor as subject.
  *
  * Erasure guards: an ACTIVE subject cannot be erased (contract basis prevails

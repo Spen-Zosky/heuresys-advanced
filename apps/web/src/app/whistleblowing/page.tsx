@@ -13,7 +13,8 @@
  *      unknown vs someone-else's-code).
  */
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -37,6 +38,7 @@ const SELECT_CLASS =
   "w-full rounded-control border border-border bg-card px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 const WB_DEFAULTS: WhistleblowingSubmit = {
+  azienda: "",
   category: WHISTLEBLOWING_CATEGORIES[0],
   subject: "",
   body: "",
@@ -44,7 +46,12 @@ const WB_DEFAULTS: WhistleblowingSubmit = {
   website: "",
 };
 
-function SubmitBlock() {
+/**
+ * [collaudo B, P1.1] Ogni azienda ha il suo canale (art. 4 del D.Lgs. 24/2023): l'azienda arriva
+ * dall'indirizzo (`?azienda=<codice>`) e la segnalazione nasce con lei. Senza l'azienda il modulo
+ * non si apre e la pagina dice dove trovare il link giusto; la verifica dello stato resta aperta.
+ */
+function SubmitBlock({ azienda }: { azienda: string }) {
   const { t } = useTranslation("landing");
   const enumLabel = useEnumLabel();
   const [copied, setCopied] = useState(false);
@@ -55,7 +62,7 @@ function SubmitBlock() {
     formState: { errors },
   } = useForm<WhistleblowingSubmit>({
     resolver: zodResolver(WhistleblowingSubmitSchema),
-    defaultValues: WB_DEFAULTS,
+    defaultValues: { ...WB_DEFAULTS, azienda },
   });
 
   const submit = useMutation({
@@ -71,7 +78,9 @@ function SubmitBlock() {
   const errorText = submit.error
     ? isApiError(submit.error) && submit.error.status === 429
       ? t("whistleblowing.form.errorRateLimited")
-      : t("whistleblowing.form.error")
+      : isApiError(submit.error) && submit.error.status === 404
+        ? t("whistleblowing.form.errorChannel")
+        : t("whistleblowing.form.error")
     : null;
 
   if (submit.isSuccess && submit.data) {
@@ -258,6 +267,23 @@ function StatusBlock() {
   );
 }
 
+function SenzaAzienda() {
+  const { t } = useTranslation("landing");
+  return (
+    <Card data-testid="wb-no-company">
+      <CardContent className="space-y-2 p-6">
+        <h2 className="text-xl font-semibold text-foreground">{t("whistleblowing.noCompany.title")}</h2>
+        <p className="text-sm text-muted-foreground">{t("whistleblowing.noCompany.body")}</p>
+      </CardContent>
+    </Card>
+  );
+}
+
+function CanaleDellAzienda() {
+  const azienda = useSearchParams().get("azienda")?.trim() ?? "";
+  return azienda.length >= 2 ? <SubmitBlock azienda={azienda} /> : <SenzaAzienda />;
+}
+
 export default function WhistleblowingPage() {
   const { t } = useTranslation("landing");
 
@@ -276,7 +302,9 @@ export default function WhistleblowingPage() {
       </section>
 
       <div className="mx-auto max-w-2xl space-y-10 px-6 pb-16">
-        <SubmitBlock />
+        <Suspense fallback={null}>
+          <CanaleDellAzienda />
+        </Suspense>
         <StatusBlock />
       </div>
 

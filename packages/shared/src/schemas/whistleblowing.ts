@@ -41,6 +41,13 @@ export const WhistleblowingCategorySchema = z.enum(WHISTLEBLOWING_CATEGORIES);
 
 /* --- PUBLIC submit (no auth) --- */
 export const WhistleblowingSubmitSchema = z.object({
+  /**
+   * [collaudo B, P1.1] L'azienda del canale: il codice del tenant, che il canale riceve
+   * dall'indirizzo (`/whistleblowing?azienda=<codice>`). Ogni azienda ha il suo canale (art. 4
+   * del D.Lgs. 24/2023) e la segnalazione nasce con la sua azienda: prima nasceva senza, e il
+   * custode di un'azienda leggeva quelle di tutte. Non identifica chi segnala.
+   */
+  azienda: z.string().trim().min(2).max(64),
   category: WhistleblowingCategorySchema,
   subject: z.string().min(3).max(255),
   body: z.string().min(10).max(20000),

@@ -673,8 +673,13 @@ export async function loadMyAnalytics(q: DbConnector, userId: string): Promise<M
     q.query<{ n: string }>(`SELECT count(*) AS n FROM sys.sys_goals WHERE goal_subject_user_id = $1`, [userId]),
     q.query<{ n: string }>(`SELECT count(*) AS n FROM sys.sys_user_skills WHERE user_skill_user_id = $1`, [userId]),
     q.query<{ rating: string | null }>(
+      // [collaudo B, P1.2] Lo stesso criterio di «Le mie valutazioni» (loadPerformance qui sopra,
+      // ADR-0036 §5): solo le valutazioni COMUNICATE. Senza il filtro la persona leggeva qui il voto
+      // di una valutazione scritta e non ancora consegnata, prima del colloquio.
       `SELECT review_overall_rating AS rating FROM sys.sys_performance_reviews
-        WHERE review_subject_user_id = $1 ORDER BY review_period_end DESC NULLS LAST LIMIT 1`, [userId]),
+        WHERE review_subject_user_id = $1
+          AND (review_shared_at IS NOT NULL OR review_acknowledged_at IS NOT NULL)
+        ORDER BY review_period_end DESC NULLS LAST LIMIT 1`, [userId]),
     q.query<{ days: string | null }>(
       `SELECT sum(balance_total_days + COALESCE(balance_carryover_days, 0) - COALESCE(balance_used_days, 0)) AS days
          FROM sys.sys_time_off_balances

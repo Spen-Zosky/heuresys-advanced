@@ -6,9 +6,14 @@
  * vengono rimossi e dichiarati (ADR-0032). La riga resta: soggetto, periodo,
  * tipo, stato e le date di workflow.
  *
- * Nota di perimetro dichiarata: il qualificatore «valutazione non comunicata»
- * (ADR-0036 §5, criterio shared_at OR acknowledged_at) e' #99 F5 e si applichera'
- * a TUTTE le superfici EVALUATION insieme, non qui da solo.
+ * Il qualificatore «valutazione non comunicata» (ADR-0036 §5, criterio shared_at OR
+ * acknowledged_at) vale qui per il SOGGETTO (collaudo B, P1.6, 2026-12-07): il perimetro
+ * organizzativo di un responsabile comprende sé stesso (lib/scope/org.ts), e senza questo
+ * filtro il responsabile leggeva qui la propria valutazione, voto compreso, prima del
+ * colloquio in cui gliela si comunica — mentre l'area personale (me/repository.ts,
+ * loadPerformance) gliela nasconde. Lo stesso dato, la stessa regola in ogni pagina.
+ * Se anche il mandato HR debba non vedere le non comunicate è una scelta aperta di Enzo
+ * (il registro delle eccezioni di condivisione, 000396, è costruito proprio per lui).
  */
 import { pool } from "../../db/client.js";
 import type { ActorContext } from "../../lib/actor.js";
@@ -59,13 +64,17 @@ export const performanceReviewsService = {
         !(await canReadOrgTarget(pool, actor, query.subjectUserId, filter.tenantId ?? null))) {
       return { items: [], total: 0 };
     }
-    const page = await repo.listReviews(pool, { ...filter, query });
+    const page = await repo.listReviews(pool, { ...filter, nonComunicateNascosteA: actor.userId, query });
     return { ...page, items: page.items.map((r) => seal(actor, r)) };
   },
 
   async getById(actor: ActorContext, id: string): Promise<Masked<PerformanceReview>> {
     const review = await repo.findReviewById(pool, id);
     if (!review) throw new NotFoundError("PerformanceReview");
+    // [P1.6] La propria valutazione non ancora comunicata: 404, come se non esistesse.
+    if (review.subjectUserId === actor.userId && !review.sharedAt && !review.acknowledgedAt) {
+      throw new NotFoundError("PerformanceReview");
+    }
     // Fuori portata = 404, non 403: un 403 confermerebbe che la valutazione esiste.
     if (review.subjectUserId &&
         !(await canReadOrgTarget(pool, actor, review.subjectUserId, review.tenantId))) {

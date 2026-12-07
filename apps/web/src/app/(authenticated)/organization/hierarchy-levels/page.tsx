@@ -83,6 +83,11 @@ function Esito({ d }: { d: HierarchyLevelsCheckResponse }) {
           {t("hierarchyLevels.scaleFromRun")}
         </p>
       ) : null}
+      {d.fuoriPerimetro ? (
+        <p className="rounded-card border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground" data-testid="hierarchy-levels-outside-scope">
+          {t("hierarchyLevels.outsideScope", { count: d.fuoriPerimetro, n: fmt.numero(d.fuoriPerimetro) })}
+        </p>
+      ) : null}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {riquadri.map((r) => (
           <Card key={r.id} data-testid={`hierarchy-levels-tile-${r.id}`}>

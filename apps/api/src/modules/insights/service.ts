@@ -164,7 +164,7 @@ async function buildScope(
   const isPlatform = kind === "PLATFORM";
   const teamPositionIds = kind === "TEAM" ? await posizioniNelPerimetroOrganizzativo(pool, a.userId) : [];
   const tenantId = isPlatform ? null : a.tenantId;
-  return { kind, tenantId, filter: { tenantId, teamPositionIds, isPlatformScope: isPlatform } };
+  return { kind, tenantId, filter: { tenantId, teamPositionIds, teamOnly: kind === "TEAM", isPlatformScope: isPlatform } };
 }
 
 /**

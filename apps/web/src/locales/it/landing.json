@@ -102,7 +102,8 @@
       "validation": {
         "subjectLength": "L'oggetto deve contenere almeno 3 caratteri.",
         "bodyLength": "La descrizione deve contenere almeno 10 caratteri."
-      }
+      },
+      "errorChannel": "Il canale di questa azienda non è stato trovato: controlla il link che ti ha dato la tua azienda."
     },
     "status": {
       "title": "Verifica lo stato della tua segnalazione",
@@ -116,6 +117,10 @@
       "submittedAt": "Inviata il",
       "lastUpdateAt": "Ultimo aggiornamento",
       "publicMessageLabel": "Messaggio dal gestore"
+    },
+    "noCompany": {
+      "title": "Apri il canale della tua azienda",
+      "body": "Ogni azienda ha il proprio canale di segnalazione: usa il link che la tua azienda ti ha dato (contiene il suo codice). Da qui puoi comunque verificare lo stato di una segnalazione con il codice di tracciamento."
     }
   },
   "footer": {

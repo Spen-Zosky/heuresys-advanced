@@ -85,12 +85,23 @@ function toReview(r: Record<string, unknown>): PerformanceReview {
 
 export async function listReviews(
   q: DbConnector,
-  opts: { tenantId?: string; userIdAllowList?: string[]; query: PerformanceReviewListQuery },
+  opts: {
+    tenantId?: string;
+    userIdAllowList?: string[];
+    /** [collaudo B, P1.6] chi guarda: le SUE valutazioni non comunicate non si elencano (ADR-0036 §5). */
+    nonComunicateNascosteA?: string;
+    query: PerformanceReviewListQuery;
+  },
 ): Promise<{ items: PerformanceReview[]; total: number }> {
-  const { tenantId, userIdAllowList, query } = opts;
+  const { tenantId, userIdAllowList, nonComunicateNascosteA, query } = opts;
   const where: string[] = [];
   const params: unknown[] = [];
   if (tenantId) { params.push(tenantId); where.push(`review_tenant_id = $${params.length}`); }
+  if (nonComunicateNascosteA) {
+    params.push(nonComunicateNascosteA);
+    where.push(`(review_subject_user_id IS DISTINCT FROM $${params.length}::uuid
+                 OR review_shared_at IS NOT NULL OR review_acknowledged_at IS NOT NULL)`);
+  }
   if (userIdAllowList) { params.push(userIdAllowList); where.push(`review_subject_user_id = ANY($${params.length}::uuid[])`); }
   if (query.subjectUserId) { params.push(query.subjectUserId); where.push(`review_subject_user_id = $${params.length}`); }
   if (query.reviewCycleId) { params.push(query.reviewCycleId); where.push(`review_cycle_id = $${params.length}`); }

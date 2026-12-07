@@ -1,5 +1,7 @@
 # Piano: onda 1 del collaudo B, riservatezza (7/12/2026)
 
+Metro ADR-0063: asse 1 (governo e sicurezza: ciò che persone e agenti leggono passa dagli stessi permessi e perimetri); criterio 7 (qualità misurata: ogni divieto ha la sua prova automatica)
+
 Stato: IN CORSO. Mandato: scelta di Enzo «Sì, dall'onda 1» sulla carta «Avvio le correzioni del frontend secondo il piano?» (7/12/2026, 16:55 Roma). Fonte delle voci: `docs/piani/collaudo-frontend_20261207/PIANO.md` (voci P1.1-P1.7) e le righe di causa M10 del registro del collaudo. Il rilascio di advanced è in pausa per decisione di Enzo (7/12, 01:29 Roma): qui si preparano PR, CI e prova G5; il rilascio in produzione aspetta il suo sì.
 
 ## Voci

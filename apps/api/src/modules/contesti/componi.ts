@@ -219,9 +219,10 @@ function scoperte(
   // Un tipo scaduto per quasi tutta l'azienda è più probabilmente un dato da verificare che un'inadempienza:
   // si giudica sull'azienda, non sul contesto (in una filiale di sette persone tutte senza RUI è un fatto).
   const sospetti = conformitaPerTipo.filter((c) => sospettiAzienda.has(c.nome) && c.scadute > 0);
-  for (const c of sospetti) {
+  if (sospetti.length) {
+    const primo = [...sospetti].sort((x, y) => y.scadute - x.scadute)[0]!;
     add({ codice: "DATO_DA_VERIFICARE", gravita: "MEDIA", riquadro: "conformita",
-      parametri: { nome: c.nome, scadute: c.scadute, persone: m.persone }, elenco: null, azione: "certificazioni" });
+      parametri: { primo: primo.nome, primoScadute: primo.scadute, persone: m.persone, altri: sospetti.length - 1 }, elenco: null, azione: "certificazioni" });
   }
   const regAffidabili = regolamentari.filter((c) => !sospetti.includes(c));
   if (regAffidabili.length) {

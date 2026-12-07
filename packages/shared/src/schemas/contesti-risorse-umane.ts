@@ -52,9 +52,10 @@ export const RuUsciteSchema = z.object({
   /** Uscite su organico medio dell'anno, in percentuale. */
   tasso12m: num,
   assunti12m: z.number().int(),
-  aRischio: z.number().int(),
-  talenti: z.number().int(),
-  talentiARischio: z.number().int(),
+  /** Rischio d'uscita e talento sono valutazioni: `null` a chi non le vede. */
+  aRischio: z.number().int().nullable(),
+  talenti: z.number().int().nullable(),
+  talentiARischio: z.number().int().nullable(),
   /** Data dell'ultimo calcolo del rischio d'uscita. */
   rischioCalcolatoIl: z.string().nullable(),
 });
@@ -141,8 +142,8 @@ export const RuUnitaRigaSchema = z.object({
   id: z.string().uuid(),
   nome: z.string(),
   persone: z.number().int(),
-  aRischio: z.number().int(),
-  talentiARischio: z.number().int(),
+  aRischio: z.number().int().nullable(),
+  talentiARischio: z.number().int().nullable(),
   personeObbligScaduti: z.number().int(),
   personeCertCritiche: z.number().int(),
   malattiaPct: num,

@@ -208,6 +208,7 @@ function scoperte(
   posizioni: { critiche: number; senzaProntoOra: number; vacantiOltre90: number; vacanti: number; richiesteAperte: number },
   tempo: { ferieMeno10: number; climaUltimaData: string | null; quotaTop10: number | null },
   mascherati: { retribuzioni: boolean; valutazioni: boolean }, uscite: { dimissioni: number; tasso: number | null; tassoAzienda: number | null },
+  sospettiAzienda: Set<string>,
 ): RuScoperta[] {
   const out: RuScoperta[] = [];
   const add = (s: RuScoperta) => out.push(s);
@@ -215,8 +216,9 @@ function scoperte(
 
   const regolamentari = conformitaPerTipo.filter((c) => c.regolamentare && c.scadute > 0);
   const totReg = regolamentari.reduce((s, c) => s + c.scadute, 0);
-  // Un tipo scaduto per quasi tutti è più probabilmente un dato da verificare che un'inadempienza.
-  const sospetti = conformitaPerTipo.filter((c) => m.persone >= 5 && c.scadute >= 0.6 * m.persone);
+  // Un tipo scaduto per quasi tutta l'azienda è più probabilmente un dato da verificare che un'inadempienza:
+  // si giudica sull'azienda, non sul contesto (in una filiale di sette persone tutte senza RUI è un fatto).
+  const sospetti = conformitaPerTipo.filter((c) => sospettiAzienda.has(c.nome) && c.scadute > 0);
   for (const c of sospetti) {
     add({ codice: "DATO_DA_VERIFICARE", gravita: "MEDIA", riquadro: "conformita",
       parametri: { nome: c.nome, scadute: c.scadute, persone: m.persone }, elenco: null, azione: "certificazioni" });
@@ -236,13 +238,13 @@ function scoperte(
     add({ codice: "SUCCESSIONE", gravita: posizioni.senzaProntoOra === posizioni.critiche ? "ALTA" : "MEDIA", riquadro: "continuita",
       parametri: { critiche: posizioni.critiche, senzaProntoOra: posizioni.senzaProntoOra }, elenco: null, azione: "successione" });
   }
-  if (m.talentiARischio.length > 0) {
+  if (!mascherati.valutazioni && m.talentiARischio.length > 0) {
     add({ codice: "TALENTI_A_RISCHIO", gravita: "ALTA", riquadro: "uscite",
       parametri: { talentiARischio: m.talentiARischio.length, talenti: m.talenti.length }, elenco: "talentiARischio", azione: "talenti" });
   }
 
   // Dove il rischio d'uscita si concentra: l'unità con la quota più alta, se è almeno il doppio dell'azienda.
-  const qAz = pct(az.aRischio.length, az.persone);
+  const qAz = mascherati.valutazioni ? null : pct(az.aRischio.length, az.persone);
   const conc = righe.filter((r) => r.m.persone >= 4 && r.rischioQuota !== null && qAz !== null && r.rischioQuota >= 2 * qAz && r.m.aRischio.length >= 2)
     .sort((a, b) => b.rischioQuota! - a.rischioQuota!)[0];
   if (conc) {
@@ -383,6 +385,9 @@ export function componi(x: Ingressi): RisorseUmaneResponse {
       perTipo.set(c.nome, r);
     }
     const conformitaPerTipo = [...perTipo.values()].sort((x, y) => y.scadute - x.scadute || y.inScadenza - x.inScadenza || x.nome.localeCompare(y.nome, "it"));
+    const scadutePerTipoAzienda = new Map<string, number>();
+    for (const c of datiAz.cert) if (c.scaduta) scadutePerTipoAzienda.set(c.nome, (scadutePerTipoAzienda.get(c.nome) ?? 0) + 1);
+    const sospettiAzienda = new Set([...scadutePerTipoAzienda].filter(([, k]) => az.persone >= 5 && k >= 0.6 * az.persone).map(([nome]) => nome));
 
     const ferieMeno10 = dati.persone.filter((p) => Number(p.ferie_365) < 10 && (n(p.anzianita) ?? 0) >= 1);
     const clima = dati.persone.filter((p) => Number(p.clima_risposte) > 0 && p.umore !== null);
@@ -395,7 +400,19 @@ export function componi(x: Ingressi): RisorseUmaneResponse {
     const oreOrdinate = [...dati.persone].sort((x, y) => Number(y.ore_str_365) - Number(x.ore_str_365));
     const straordinariTop = oreOrdinate.slice(0, Math.max(1, Math.ceil(oreOrdinate.length / 10))).filter((p) => Number(p.ore_str_365) > 0);
 
-    const righe: Riga[] = per.righe
+    // Le righe del confronto: se una sola unità tiene quasi tutte le persone (la Direzione Generale sotto
+    // il tenant), si scende di un livello, altrimenti il confronto sarebbe fra una e le briciole.
+    const personeSotto = (id: string) => { const sotto = discendenti(a, [id]); return persone.filter((p) => p.unita !== null && sotto.has(p.unita) && unitaDentro.has(p.unita)).length; };
+    let idRighe = per.righe;
+    if (q.contesto === "generale" || q.contesto === "sede" || q.contesto === "unita") {
+      for (let i = 0; i < 4; i++) {
+        const tot = idRighe.reduce((s, id) => s + personeSotto(id), 0);
+        const grande = idRighe.find((id) => tot > 0 && personeSotto(id) > 0.6 * tot && (a.figli.get(id) ?? []).some((f) => unitaDentro.has(f)));
+        if (!grande) break;
+        idRighe = [...idRighe.filter((id) => id !== grande), ...(a.figli.get(grande) ?? []).filter((f) => unitaDentro.has(f))];
+      }
+    }
+    const righe: Riga[] = idRighe
       .map((id) => {
         const sotto = discendenti(a, [id]);
         const d = datiDi((u) => u !== null && sotto.has(u) && unitaDentro.has(u));
@@ -456,9 +473,9 @@ export function componi(x: Ingressi): RisorseUmaneResponse {
         ...perTipoUscita,
         tasso12m: tasso,
         assunti12m: assunti(dati),
-        aRischio: m.aRischio.length,
-        talenti: m.talenti.length,
-        talentiARischio: m.talentiARischio.length,
+        aRischio: mascherati.valutazioni ? null : m.aRischio.length,
+        talenti: mascherati.valutazioni ? null : m.talenti.length,
+        talentiARischio: mascherati.valutazioni ? null : m.talentiARischio.length,
         rischioCalcolatoIl: rischioIl,
       },
       continuita: {
@@ -500,7 +517,7 @@ export function componi(x: Ingressi): RisorseUmaneResponse {
       },
       azienda: {
         persone: az.persone,
-        quotaRischio: pct(az.aRischio.length, az.persone),
+        quotaRischio: mascherati.valutazioni ? null : pct(az.aRischio.length, az.persone),
         quotaObbligScaduti: pct(az.obblig.length, az.persone),
         quotaCertCritiche: pct(az.certPersone.size, az.persone),
         malattiaPct: az.malattiaPct,
@@ -513,13 +530,13 @@ export function componi(x: Ingressi): RisorseUmaneResponse {
       },
       scoperte: scoperte(q.contesto, m, az, dati, righe, conformitaPerTipo, posizioniSintesi,
         { ferieMeno10: ferieMeno10.length, climaUltimaData: ultimoClima, quotaTop10: quota10 }, mascherati,
-        { dimissioni: perTipoUscita.dimissioni, tasso, tassoAzienda: tassoAz }),
+        { dimissioni: perTipoUscita.dimissioni, tasso, tassoAzienda: tassoAz }, sospettiAzienda),
       unita: righe.map((r) => ({
         id: r.id,
         nome: r.nome,
         persone: r.m.persone,
-        aRischio: r.m.aRischio.length,
-        talentiARischio: r.m.talentiARischio.length,
+        aRischio: mascherati.valutazioni ? null : r.m.aRischio.length,
+        talentiARischio: mascherati.valutazioni ? null : r.m.talentiARischio.length,
         personeObbligScaduti: r.m.obblig.length,
         personeCertCritiche: r.m.certPersone.size,
         malattiaPct: r.m.malattiaPct,

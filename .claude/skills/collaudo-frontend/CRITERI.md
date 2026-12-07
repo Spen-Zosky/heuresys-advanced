@@ -1,0 +1,676 @@
+# Criteri di giudizio del frontend di Heuresys
+
+Lista viva dei criteri con cui si giudica ogni pagina, ogni sezione e ogni dato del frontend di heuresys-advanced. La usa la skill `collaudo-frontend` nel processo B (collaudo dal codice) e nel processo C; il processo A ne usa gli identificativi per classificare ciò che trova. La lista non si consulta a campione: nel processo B ogni criterio si applica a ogni pagina del perimetro, e dove non si applica si scrive perché.
+
+Criteri attivi: 117
+
+Ultimo aggiornamento: 2026-12-07 (prima versione, thread «Estendere la skill di collaudo del frontend»).
+
+## Come è fatto un criterio
+
+Ogni criterio ha un identificativo `XX-NN` che non si riusa mai (due lettere di famiglia, due cifre), un titolo, e quattro campi:
+
+- **Domanda:** la domanda verificabile, a cui si risponde sì o no guardando il codice, il dato o la pagina.
+- **Difetto tipico:** un esempio concreto, se possibile visto in Heuresys, con la pagina.
+- **Nel codice:** dove facoltativo, il segnale che nel sorgente fa sospettare il difetto (serve al processo B).
+- **Origine:** chi lo ha posto e quando (Enzo, coordinatore, un collaudo, un documento del repo), con la data.
+
+Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb/xtras/INTERFACCE_INTELLIGENTI.md`, Q1-Q10 di `docs/piani/PIANO_interfacce_20261103.md`, C1-C15 di `docs/piani/PIANO_interfaccia-sistematica_20261111.md`, K01-K34 di `docs/piani/forense-frontend_20261123/classi-difetti.md`): la regola resta la fonte, il criterio la rende una domanda da fare a ogni pagina.
+
+## Come la lista impara
+
+1. **Una classe di difetto nuova diventa un criterio.** Ogni collaudo, di qualunque processo, che trova un difetto che nessun criterio copre aggiunge un criterio nella famiglia giusta, con l'esempio e la pagina in cui l'ha visto, e una riga nel registro delle aggiunte in fondo. Se nessuna famiglia va bene, se ne apre una nuova con due lettere nuove.
+2. **Ogni rilievo di Enzo diventa un criterio**, anche quando arriva fuori da un collaudo (in chat, in un thread, su una schermata): chi lo riceve lo scrive qui nella stessa sessione, con la data e le sue parole essenziali nell'origine. Se il rilievo precisa un criterio esistente, si corregge quello e si annota l'origine nuova.
+3. **Un criterio che sbaglia si affina, non si cancella.** Se ha prodotto falsi rilievi, si riscrive la domanda e si annota il perché nel registro. Si ritira solo con il sì di Enzo: si lascia il titolo con «RITIRATO il <data>: <ragione>» e l'identificativo non si riusa.
+4. **La riga «Criteri attivi» si aggiorna a ogni aggiunta**, e il controllo la confronta con il conto vero: `python3 scripts/qa-web/check_criteri.py` esce 0 solo se ogni criterio ha i campi obbligatori, gli identificativi sono unici, il conto coincide e ogni riga del registro nomina un criterio che esiste.
+5. **Le aggiunte si depositano** nella stessa PR del rapporto del collaudo, o in una PR propria `docs(qa): criteri …` se il collaudo non ne apre una. Una aggiunta che resta solo nella sessione è persa.
+
+---
+
+## PC — Perimetro e contesto
+
+### PC-01 · Il gruppo decide il perimetro
+- **Domanda:** ogni dato della pagina appartiene al perimetro che il suo gruppo e sottogruppo della barra laterale dichiarano (DASHBOARD e Contesti: l'azienda o il contesto; La mia area: la persona collegata; Organizzazione: la struttura)?
+- **Difetto tipico:** Panoramica (gruppo DASHBOARD) con il riquadro «Il tuo ambito in cifre», che mescola dati generali e dati della persona collegata.
+- **Nel codice:** chiamate `/v1/me/*` o filtri su `useAuth().user` dentro una pagina del gruppo Dashboard o Contesti.
+- **Origine:** Enzo, 2026-12-07.
+
+### PC-02 · Una sezione, un perimetro dichiarato
+- **Domanda:** ogni sezione dice a quale perimetro si riferisce (tenant, sede, divisione, unità, catena, persona) e tutti i suoi numeri sono di quel perimetro?
+- **Difetto tipico:** un riquadro conta l'organico di tutto il tenant mentre quello accanto calcola le uscite della sola catena di chi guarda, senza dirlo.
+- **Nel codice:** due `useQuery` della stessa sezione con parametri di perimetro diversi (`tenantId` in una, `unitId` o `me` nell'altra).
+- **Origine:** Enzo, 2026-12-07.
+
+### PC-03 · Pagine sorelle armoniche
+- **Domanda:** le pagine dello stesso sottogruppo mostrano contenuti coerenti e strutturati allo stesso modo, ognuna sul proprio perimetro, senza mischiare dati generali e particolari?
+- **Difetto tipico:** «Contesto HRMS» come pagina a sé, mentre gli altri contesti (Generale, Sede Centrale, CEO Staff, Divisioni, Direzioni, Filiali) non hanno una sezione Risorse Umane sul proprio perimetro.
+- **Nel codice:** pagine sorelle che non condividono un componente di ossatura e montano sezioni diverse.
+- **Origine:** Enzo, 2026-12-07.
+
+### PC-04 · Ossatura comune: sintesi, tendenza, eccezioni, dettaglio
+- **Domanda:** le pagine dello stesso gruppo seguono nello stesso ordine la sequenza sintesi, tendenza, eccezioni, dettaglio?
+- **Difetto tipico:** una pagina di contesto si apre con la tabella delle unità, la sorella con i grafici, la terza con un elenco di persone.
+- **Origine:** coordinatore, 2026-12-07.
+
+### PC-05 · Le parti tornano al tutto
+- **Domanda:** quando una pagina scompone un totale (sedi, divisioni, fasce), la somma delle parti coincide con il totale mostrato altrove, oppure la pagina dice che cosa resta fuori e perché?
+- **Difetto tipico:** Sede Centrale 91 e Filiali 67 devono dare le 158 persone del Contesto Generale; se le divisioni sommano 150, le 8 senza unità vanno dichiarate.
+- **Origine:** Claude, 2026-12-07.
+
+### PC-06 · Il perimetro di chi guarda
+- **Domanda:** il numero rispetta il tenant, la catena e il ruolo di chi guarda (invarianti I16-I22: un capo vede la sua catena e non le sorelle, i mandati HR vedono il tenant, un mandato di piattaforma vede i tenant con il filtro Tenant)?
+- **Difetto tipico:** un responsabile di filiale vede il turnover dell'intera banca in una pagina che dovrebbe mostrare la sua filiale.
+- **Nel codice:** repository che non applica lo scope (`apps/api/src/lib/scope/`) o pagina che passa un `tenantId` dalla richiesta.
+- **Origine:** coordinatore, 2026-12-07; CLAUDE.md di advanced, I16-I22.
+
+### PC-07 · Il perimetro si legge a colpo d'occhio
+- **Domanda:** in cima alla pagina o alla sezione si legge di che cosa parla (perimetro, quante persone, a che data), senza dedurlo dai numeri?
+- **Difetto tipico:** una pagina di divisione che non dice quale divisione né quante persone comprende.
+- **Origine:** Claude, 2026-12-07.
+
+### PC-08 · Una pagina per un contesto, un contesto per una pagina
+- **Domanda:** ogni contesto del sottogruppo ha la sua voce e la sua pagina, e nessuna pagina ospita due contesti?
+- **Difetto tipico:** la Sede Centrale (Milano e Centro Operativo di Assago) non aveva una voce: i suoi dati erano dispersi fra Contesto Generale e Divisioni.
+- **Origine:** Enzo, 2026-12-07.
+
+## VD — Verità del dato
+
+### VD-01 · Lo stesso numero ovunque
+- **Domanda:** un numero mostrato in più pagine (organico, posizioni, uscite) è identico ovunque, a parità di perimetro e data?
+- **Difetto tipico:** 158 persone in Panoramica, 167 in Persone, 160 nei Contesti.
+- **Nel codice:** la stessa misura calcolata da query diverse in moduli diversi invece che da un calcolatore unico.
+- **Origine:** coordinatore, 2026-12-07; R5 e R7.
+
+### VD-02 · Data e fonte visibili
+- **Domanda:** chi guarda vede quando è stato calcolato il dato e da dove viene (anagrafica, presenze, agente), e quindi quanto è fresco?
+- **Difetto tipico:** un indicatore di rischio di uscita senza data né fonte: non si sa se è di oggi o di tre mesi fa.
+- **Origine:** coordinatore, 2026-12-07.
+
+### VD-03 · Zero, mancante, rotto: tre cose diverse
+- **Domanda:** uno zero vuol dire davvero zero? Un dato mancante si mostra come mancante con il motivo, e un calcolo fallito come errore?
+- **Difetto tipico:** «0 posizioni critiche» quando la tabella delle successioni non è popolata per quel perimetro.
+- **Nel codice:** `?? 0`, `|| 0`, `Number(x) || 0`, `data?.length ?? 0` su dati che possono non esserci.
+- **Origine:** coordinatore, 2026-12-07.
+
+### VD-04 · Il dato è credibile
+- **Domanda:** il valore è plausibile per il tenant, per l'industria e per chi guarda (giorni, importi, percentuali, età, durate)?
+- **Difetto tipico:** «794 giorni di ferie residui» su /me/analytics; compensi orari implausibili in /analytics/overtime; percentuali oltre 100.
+- **Origine:** QA forense del 2026-11-06 (G-6) e classe K11 del 2026-11-23.
+
+### VD-05 · Unità e base dichiarate
+- **Domanda:** ogni numero dice che cosa conta e in che unità (persone, FTE, euro, giorni, ore), e ogni percentuale dice su quale base?
+- **Difetto tipico:** «Turnover 12» senza dire se sono persone o punti percentuali, né su quale organico medio.
+- **Origine:** Claude, 2026-12-07.
+
+### VD-06 · Il periodo è dichiarato e uguale per le misure affiancate
+- **Domanda:** ogni misura di flusso (uscite, assunzioni, assenze, straordinari) dichiara il periodo, e le misure affiancate usano lo stesso periodo?
+- **Difetto tipico:** uscite degli ultimi 12 mesi accanto alle assunzioni dell'anno in corso, senza che si legga.
+- **Origine:** Claude, 2026-12-07.
+
+### VD-07 · Coerente con l'industria del tenant
+- **Domanda:** contratti, competenze, ruoli e processi mostrati sono quelli dell'industria del tenant (per RTL Bank: credito)?
+- **Difetto tipico:** CCNL Commercio dentro una banca; competenze di altre industrie assegnate a persone di RTL.
+- **Origine:** classe C10 del 2026-11-11; invariante I21.
+
+### VD-08 · Colonne e campi pieni
+- **Domanda:** nessun campo è vuoto in modo sistematico; se il dato non esiste, il campo non si mostra e la lacuna diventa un segnale?
+- **Difetto tipico:** /compensation-intelligence con la motivazione vuota in 116 raccomandazioni su 116; /gaps con posizione e livelli vuoti in tutte le 270 lacune.
+- **Origine:** giro qa-web del 2026-11-06 (Q-2, Q-3); classi C9 e K24.
+
+### VD-09 · Nessun residuo di prova
+- **Domanda:** la pagina è libera da dati di collaudo, utenze di prova e testi tecnici di prova?
+- **Difetto tipico:** «ZZZ Link E2E», «Fascicolo di prova», 37 documenti E2E su 189 in /content.
+- **Origine:** QA forense del 2026-11-06 (G-3, G-5).
+
+### VD-10 · Il totale lo calcola il server su tutto l'insieme
+- **Domanda:** totali, medie e ordinamenti sono calcolati dall'API su tutto l'insieme del perimetro, non dal browser sulle righe caricate?
+- **Difetto tipico:** /positions e /users fermi a 50 righe con 312 e 167 dichiarate; una tendina «Posizione» con 51 voci.
+- **Nel codice:** `.slice(0, 50)`, `limit=50` senza totale, `reduce` o `sort` sulle righe di una pagina.
+- **Origine:** QA forense del 2026-11-06 (G-4); R5.
+
+### VD-11 · Date valide e coerenti
+- **Domanda:** ogni data è valida, in forma italiana, e coerente con le altre (inizio prima della fine, scadenza dopo l'iscrizione)?
+- **Difetto tipico:** «Invalid Date» su /me/career; inizio uguale a fine nelle raccomandazioni retributive; scadenze prima dell'iscrizione nei corsi.
+- **Nel codice:** `new Date(x)` su stringhe non ISO, `toLocaleDateString()` senza `it-IT`, assenza di controllo `isNaN`.
+- **Origine:** giro qa-web del 2026-11-06 (Q-8, Q-2); classe K11.
+
+### VD-12 · Niente righe doppie
+- **Domanda:** nessuna entità compare due volte nello stesso elenco, salvo che la ripetizione abbia un senso dichiarato?
+- **Difetto tipico:** corsi ripetuti in /learning e voci doppie in /job-catalog.
+- **Nel codice:** `JOIN` senza `DISTINCT` o chiave di raggruppamento; unione di cataloghi globali e del tenant senza deduplicare.
+- **Origine:** giro qa-web del 2026-11-06 (Q-6); classe K11.
+
+## VA — Valore e intelligenza
+
+### VA-01 · La domanda di lavoro
+- **Domanda:** si sa scrivere in una riga quale domanda di un HR Director, di un capo o della persona risponde la sezione? Se non si sa, la sezione non serve.
+- **Difetto tipico:** un riquadro «Unità: 42» che non risponde a nessuna domanda di gestione.
+- **Nel codice:** manca il commento in testa alla pagina con chi la usa e che cosa ci decide (rito di progettazione di INTERFACCE_INTELLIGENTI.md).
+- **Origine:** coordinatore, 2026-12-07; rito di progettazione del 2026-11-10.
+
+### VA-02 · Utile per gestire o per prevedere
+- **Domanda:** il dato ha una vera utilità per gestire o per prevedere, o è solo un conteggio che non aggiunge valore?
+- **Difetto tipico:** l'età media dell'organico da sola, senza distribuzione per fasce né pensionamenti attesi.
+- **Origine:** Enzo, 2026-12-07.
+
+### VA-03 · Il confronto che dà senso
+- **Domanda:** accanto al valore c'è un termine di confronto: il periodo prima, la media, la soglia, l'obiettivo, il pari ruolo o la pari unità?
+- **Difetto tipico:** «Assenze: 4,2%» senza dire se è tanto o poco rispetto al trimestre precedente o alle altre filiali.
+- **Origine:** coordinatore, 2026-12-07.
+
+### VA-04 · La tendenza nel tempo
+- **Domanda:** l'indicatore mostra l'andamento? RTL ha 36 mesi di storia: un dato senza andamento la spreca.
+- **Difetto tipico:** l'organico di oggi senza la curva degli ultimi 12 o 36 mesi.
+- **Origine:** coordinatore, 2026-12-07.
+
+### VA-05 · L'anomalia con il perché e la proposta
+- **Domanda:** quando qualcosa è fuori norma, la pagina dice che cosa è anomalo, perché e che cosa propone di fare?
+- **Difetto tipico:** una cella rossa senza spiegazione né azione.
+- **Origine:** coordinatore, 2026-12-07; ADR-0063.
+
+### VA-06 · Dati sommersi portati in superficie
+- **Domanda:** la pagina mostra almeno una cosa che non si vedrebbe guardando l'anagrafica (rischi di uscita, posizioni critiche senza successore pronto, concentrazioni di straordinari, scadenze di conformità, carichi squilibrati)?
+- **Difetto tipico:** una pagina di sintesi che elenca solo conteggi; la piattaforma sembra una scatola vuota.
+- **Origine:** Enzo, 2026-12-07.
+
+### VA-07 · La scomposizione che trova il punto
+- **Domanda:** il totale si apre per le dimensioni che contano (unità, sede, fascia d'età, anzianità, genere, ruolo) per vedere dove sta il problema e quali fattori lo spiegano?
+- **Difetto tipico:** turnover del tenant senza poter vedere che è concentrato in due filiali e nei primi due anni di anzianità.
+- **Origine:** Claude, 2026-12-07; confronto con Workday People Analytics (fattori principali, rischi e opportunità).
+
+### VA-08 · Priorità per impatto
+- **Domanda:** quando la pagina elenca più problemi o segnali, li ordina per impatto e urgenza, e lo dice?
+- **Difetto tipico:** segnali in ordine alfabetico, con la posizione critica scoperta in fondo.
+- **Origine:** Claude, 2026-12-07.
+
+### VA-09 · Proiezione e scenario
+- **Domanda:** dove il tema lo consente (organico, costo, pensionamenti, successioni) la pagina mostra una proiezione o porta a uno scenario what-if sullo stesso perimetro?
+- **Difetto tipico:** pensionamenti dei prossimi 3 anni assenti dalla sintesi dell'organico.
+- **Origine:** Claude, 2026-12-07; ADR-0063 (scenari what-if).
+
+### VA-10 · Densità informativa
+- **Domanda:** lo spazio occupato è proporzionato all'informazione data? Un riquadro grande dice più di un numero?
+- **Difetto tipico:** quattro riquadri che occupano mezzo schermo per mostrare quattro conteggi senza confronto né tendenza.
+- **Origine:** Claude, 2026-12-07.
+
+### VA-11 · Ciò che non serve si toglie
+- **Domanda:** ogni dato a video serve ad almeno una decisione? Quelli che non servono sono stati tolti o spostati nel dettaglio?
+- **Difetto tipico:** colonne con data di creazione e identificativo in una tabella di gestione.
+- **Origine:** Enzo, 2026-12-07; R2.
+
+### VA-12 · Il dato porta all'azione
+- **Domanda:** da un segnale si arriva in un clic al posto dove si agisce (la persona, la posizione, il processo, la richiesta)?
+- **Difetto tipico:** «7 posizioni critiche senza successore» che non si apre sull'elenco delle sette.
+- **Origine:** Claude, 2026-12-07.
+
+## RA — Rappresentazione
+
+### RA-01 · La forma adatta al dato
+- **Domanda:** il dato è presentato nella forma migliore fra quantitativa (numero, grafico), qualitativa (livello, giudizio) e semantica (testo che spiega), e la scelta si sa motivare?
+- **Difetto tipico:** un punteggio 0,83 dove serviva «Rischio alto: due fattori su tre».
+- **Origine:** Enzo, 2026-12-07.
+
+### RA-02 · Il grafico giusto per la domanda
+- **Domanda:** il tipo di grafico risponde alla domanda: andamento con linea, composizione con barre impilate (torta solo fino a cinque parti), confronto con barre ordinate, distribuzione con istogramma, struttura con albero?
+- **Difetto tipico:** una torta con 14 fette; barre di confronto non ordinate.
+- **Origine:** Claude, 2026-12-07.
+
+### RA-03 · Grafici vivi, non statici
+- **Domanda:** il grafico mostra valore e unità al passaggio del mouse, si apre sul dettaglio al clic e lascia accendere o spegnere le serie dalla legenda?
+- **Difetto tipico:** grafici-immagine che non rispondono a niente.
+- **Origine:** Enzo, 2026-12-07.
+
+### RA-04 · Grafici leggibili
+- **Domanda:** assi con unità e forma italiana, legenda leggibile e non sovrapposta, etichette non troncate, colori distinguibili anche in scala di grigi?
+- **Difetto tipico:** legenda a scorrimento sopra il grafico, asse «Mese» sovrapposto alle etichette, migliaia con la virgola.
+- **Origine:** classi C8 del 2026-11-11 e K17 del 2026-11-23.
+
+### RA-05 · Il campo parlante al posto del dato grezzo
+- **Domanda:** un dato grezzo è stato sostituito, dove serve, da un campo più parlante (durata in anni e mesi, livello con il motivo, nome al posto del codice)?
+- **Difetto tipico:** «1157 giorni» invece di «3 anni e 2 mesi»; «0.83» invece di «Alto».
+- **Origine:** Enzo, 2026-12-07.
+
+### RA-06 · Numeri, date e valute in forma italiana
+- **Domanda:** migliaia con il punto, decimali con la virgola, valute con il simbolo, date gg/mm/aaaa, percentuali con al più un decimale?
+- **Difetto tipico:** 883217, 0.5, 60,000, 2026-11-06 a video.
+- **Nel codice:** `toFixed`, `toLocaleString('en-US')`, `String(n)`, date ISO stampate; manca `useFormat()`.
+- **Origine:** Q4 del 2026-11-03; classe C4.
+
+### RA-07 · Colori con significato costante
+- **Domanda:** la stessa misura ha lo stesso colore in tutte le pagine, e il rosso vuol dire sempre la stessa cosa (rischio, sotto soglia)?
+- **Difetto tipico:** l'organico blu in Panoramica e verde nei Contesti; rosso usato come decorazione.
+- **Nel codice:** colori scritti a mano nei componenti invece della tavolozza comune.
+- **Origine:** coordinatore, 2026-12-07.
+
+### RA-08 · Precisione sensata
+- **Domanda:** il numero di decimali è adatto al significato del dato?
+- **Difetto tipico:** «37,456789%»; importi con i centesimi in una sintesi di costo annuo.
+- **Origine:** Claude, 2026-12-07.
+
+### RA-09 · Scala onesta
+- **Domanda:** le barre partono da zero e le scale non esagerano le differenze?
+- **Difetto tipico:** un asse che parte da 150 e fa sembrare un raddoppio un aumento del 3%.
+- **Origine:** Claude, 2026-12-07.
+
+### RA-10 · Organigrammi e grafi leggibili
+- **Domanda:** organigrammi e reti si adattano allo spazio, hanno zoom e spostamento, testi leggibili, doppio clic che apre la scheda e vertice al CEO o DG?
+- **Difetto tipico:** organigramma con nomi a 9 px e nodi fuori dallo schermo.
+- **Origine:** regole di Enzo sugli organigrammi; classe X1 del 2026-11-23.
+
+## ET — Etichette e testi
+
+### ET-01 · Etichette che parlano
+- **Domanda:** una persona HR che non conosce lo schema capisce ogni etichetta e descrizione senza aiuto? Sono chiare, appropriate e parlanti?
+- **Difetto tipico:** «Delta FTE», «Score», «Count», «Engagement idx».
+- **Origine:** Enzo, 2026-12-07.
+
+### ET-02 · Ogni indicatore spiega come si calcola
+- **Domanda:** ogni indicatore ha un aiuto (InfoTip con il glossario) che dice che cosa misura, su quale base e in quale periodo?
+- **Difetto tipico:** «Indice di continuità 72» senza sapere da che cosa nasce.
+- **Nel codice:** indicatore senza voce in `apps/web/src/lib/glossario.ts`.
+- **Origine:** classe C13 del 2026-11-11.
+
+### ET-03 · Niente sigle e codici a video
+- **Domanda:** nessun codice di lavoro, identificativo, UUID o chiave di traduzione compare a video (tabelle, titoli, tendine, pastiglie, grafici)?
+- **Difetto tipico:** `HR_MANAGER`, `POS-00000288`, `common:enums.status.ACTIVE`, UUID nella storia.
+- **Nel codice:** stampa diretta di `.code`, `.status`, `.id`; mancano `useEnumLabel` o il nome del dato.
+- **Origine:** R4 del 2026-11-10; classi C1-C3, K14, K19.
+
+### ET-04 · Tutta la pagina nella lingua scelta
+- **Domanda:** con italiano scelto ogni testo è italiano, con inglese è inglese: guscio, menu, ricerca, messaggi dell'API, dati del tenant?
+- **Difetto tipico:** «NAVIGATION» nel menu italiano; testi italiani fissi in @heuresys/ui sulla pagina inglese; nomi di unità solo italiani nella pagina inglese.
+- **Nel codice:** stringhe letterali in JSX invece di `t()`; chiavi presenti in `locales/it` e assenti in `locales/en`.
+- **Origine:** istruzioni del progetto (interfacce e lingue), lette il 2026-12-07; classi C1, K01, K05, K26, X3.
+
+### ET-05 · Un termine per concetto
+- **Domanda:** la stessa misura ha lo stesso nome e la stessa unità in tutte le pagine?
+- **Difetto tipico:** «Organico», «Dipendenti», «Persone» e «Headcount» per la stessa cosa.
+- **Origine:** R7 del 2026-11-10; coordinatore, 2026-12-07.
+
+### ET-06 · Persone «Cognome, Nome»
+- **Domanda:** ogni persona, in ogni elenco e scheda, è scritta «Cognome, Nome» e gli elenchi sono in ordine di cognome?
+- **Difetto tipico:** email o «Nome Cognome» in un elenco di approvatori.
+- **Nel codice:** manca `cognomeNome()`; ordine fatto nel browser.
+- **Origine:** R1 del 2026-11-10; classe C2.
+
+### ET-07 · Plurali, concordanze e maiuscole
+- **Domanda:** plurali e concordanze sono giusti, le maiuscole coerenti, e nelle pagine non ci sono titoli tutti in maiuscolo (riservati ai gruppi della barra)?
+- **Difetto tipico:** «1 persone», «Nessun richieste».
+- **Nel codice:** testo composto con `+` invece delle forme plurali di i18next.
+- **Origine:** classe K22 del 2026-11-23; piano plurali del 2026-11-15.
+
+### ET-08 · Titoli che dicono che cosa trovo
+- **Domanda:** il titolo di ogni sezione dice che cosa si trova o a che cosa serve, non come è fatta?
+- **Difetto tipico:** «Tabella rischio» invece di «Chi rischia di uscire nei prossimi 6 mesi».
+- **Origine:** Claude, 2026-12-07.
+
+### ET-09 · Testi umani negli stati
+- **Domanda:** messaggi di vuoto, errore e accesso negato spiegano con parole umane perché e che cosa fare, senza percorsi tecnici o codici?
+- **Difetto tipico:** pagine di errore con `NOT_FOUND` e un UUID; accesso negato con il percorso tecnico.
+- **Origine:** classi K06 e K28 del 2026-11-23.
+
+## TB — Tabelle ed elenchi
+
+### TB-01 · Colonne per il lavoro di chi guarda
+- **Domanda:** le colonne sono scelte per la decisione di chi usa la pagina, e il resto sta nella scheda di dettaglio?
+- **Difetto tipico:** email e data di creazione come colonne di un elenco del personale; manca ruolo e sede.
+- **Origine:** R2 del 2026-11-10; classe C11.
+
+### TB-02 · Le migliori etichette di colonna
+- **Domanda:** ogni intestazione di colonna è breve, parlante e porta l'unità?
+- **Difetto tipico:** «Seniority» invece di «Anzianità (anni)».
+- **Origine:** Enzo, 2026-12-07.
+
+### TB-03 · Spazio diviso bene fra le colonne
+- **Domanda:** la larghezza delle colonne è proporzionata al contenuto, senza colonne larghe e vuote né testo che va a capo lettera per lettera; il testo lungo si tronca e si legge al passaggio?
+- **Difetto tipico:** colonna Stato larga un terzo della tabella e colonna Nome spezzata su quattro righe.
+- **Origine:** Enzo, 2026-12-07.
+
+### TB-04 · Niente scorrimento orizzontale
+- **Domanda:** a 1440 px la tabella entra senza barra di scorrimento orizzontale? Se non entra, le colonne si scelgono meglio o vanno nel dettaglio.
+- **Difetto tipico:** tabella di dodici colonne con barra orizzontale.
+- **Nel codice:** `overflow-x-auto` su tabelle di gestione, `min-w-[...]` grandi.
+- **Origine:** Enzo, 2026-12-07.
+
+### TB-05 · Righe prefissate e pagine
+- **Domanda:** la tabella ha un numero di righe fisso e la paginazione con il totale, invece di sezioni lunghissime?
+- **Difetto tipico:** elenco di 270 lacune in una sola colonna da scorrere.
+- **Nel codice:** `.map` su tutto l'array senza paginazione; manca `pageSize`.
+- **Origine:** Enzo, 2026-12-07; R5 e Q3.
+
+### TB-06 · Ordinamento utile
+- **Domanda:** l'ordine predefinito risponde alla domanda della pagina (cognome per le persone, rischio per i segnali, data per gli eventi) e le colonne si possono ordinare?
+- **Difetto tipico:** richieste in ordine di identificativo.
+- **Origine:** Claude, 2026-12-07.
+
+### TB-07 · Ricerca e filtri che parlano
+- **Domanda:** un elenco più lungo di una pagina ha ricerca e filtri, con «Tutti» in testa e descrizioni, e il numero del titolo segue i filtri?
+- **Difetto tipico:** tendina di stato con codici e senza «Tutti».
+- **Origine:** R6 del 2026-11-10.
+
+### TB-08 · Stato in coda
+- **Domanda:** l'etichetta di stato è l'ultima colonna di dati, prima solo delle azioni?
+- **Difetto tipico:** Stato come seconda colonna.
+- **Origine:** R3 del 2026-11-10; istruzioni del progetto.
+
+### TB-09 · Celle vuote con senso
+- **Domanda:** una cella vuota ha un segno e, al passaggio, il motivo; una colonna sempre vuota si toglie?
+- **Difetto tipico:** colonne di «—» ripetuti in tutte le righe.
+- **Origine:** classi C9 del 2026-11-11 e K15 del 2026-11-23.
+
+### TB-10 · Le righe aprono la loro catena
+- **Domanda:** una riga che rappresenta un'entità con una storia (persona, posizione, unità, processo) apre la scheda di sintesi a cascata?
+- **Difetto tipico:** nomi che sembrano collegamenti e non aprono niente.
+- **Origine:** classe C12 del 2026-11-11.
+
+### TB-11 · Tabelle che si ripiegano
+- **Domanda:** a 390 px la tabella diventa schede o elenco leggibile, senza uscire dallo schermo?
+- **Difetto tipico:** tabella che esce a destra sul telefono.
+- **Origine:** classe K18 del 2026-11-23.
+
+### TB-12 · Totali e sottototali dove servono
+- **Domanda:** una tabella numerica ha la riga di totale o di media quando chi guarda ne ha bisogno, coerente con il perimetro?
+- **Difetto tipico:** costi per unità senza il totale della direzione.
+- **Origine:** Claude, 2026-12-07.
+
+## SP — Spazio e impaginazione
+
+### SP-01 · Sezioni affiancate di altezza uniforme
+- **Domanda:** le sezioni affiancate hanno altezze simili, e una sezione lunga scorre al suo interno o va a pagine, invece di costringere a scorrere l'intera dashboard?
+- **Difetto tipico:** un riquadro con 40 righe accanto a uno con tre numeri: metà schermo vuota e scorrimento della pagina intera.
+- **Nel codice:** `grid-cols-2` con una carta che contiene un elenco senza limite d'altezza.
+- **Origine:** Enzo, 2026-12-07.
+
+### SP-02 · Il primo schermo serve a decidere
+- **Domanda:** il primo schermo mostra la sintesi con i segnali, non un tabulato?
+- **Difetto tipico:** una pagina che si apre con una tabella di 50 righe.
+- **Origine:** classe C15 del 2026-11-11.
+
+### SP-03 · Pagine corte, schede orizzontali
+- **Domanda:** una pagina più lunga di circa tre schermate è divisa in schede orizzontali che l'indirizzo ricorda?
+- **Difetto tipico:** pagina di profilo lunga sei schermate.
+- **Origine:** classe C5 del 2026-11-11; istruzioni del progetto (tab orizzontali).
+
+### SP-04 · Intestazione standard
+- **Domanda:** titolo della pagina nella stessa posizione e dimensione di tutte le altre, descrizione su una riga, intestazione compatta, nessuno spazio vuoto prima del contenuto?
+- **Difetto tipico:** titolo più piccolo e spostato in alcune pagine; mezzo schermo vuoto dopo l'intestazione.
+- **Nel codice:** pagine che non usano `IntestazionePagina` o `PageHeader`.
+- **Origine:** Enzo, 2026-12-07; classe C7; istruzioni del progetto (header compatti).
+
+### SP-05 · Griglia e spaziature uniformi
+- **Domanda:** margini, spazi fra le sezioni e forma delle carte sono gli stessi in tutte le pagine?
+- **Difetto tipico:** carte con bordi e spazi diversi fra pagine sorelle.
+- **Origine:** Enzo, 2026-12-07.
+
+### SP-06 · Gerarchia visiva
+- **Domanda:** il dato più importante è il più evidente, e la lettura segue l'ordine di importanza?
+- **Difetto tipico:** il segnale critico in piccolo in fondo, i conteggi banali in grande in alto.
+- **Origine:** Claude, 2026-12-07.
+
+### SP-07 · Nessuna uscita dal guscio
+- **Domanda:** a 1440, 1280 e 390 px nessun elemento esce dalla pagina e niente si sovrappone?
+- **Difetto tipico:** il guscio più largo di 390 px che fa uscire tutta la pagina a destra.
+- **Origine:** classe K04 del 2026-11-23.
+
+## IN — Interazione onesta
+
+### IN-01 · Ogni clic aggiunge qualcosa
+- **Domanda:** ogni clic porta a qualcosa che prima non si vedeva: più dettaglio, la causa, un'azione?
+- **Difetto tipico:** finestre che ripetono gli stessi dati del riquadro su cui si è cliccato.
+- **Origine:** Enzo e coordinatore, 2026-12-07.
+
+### IN-02 · Nessun comando finto
+- **Domanda:** ogni pulsante, voce di menu o collegamento fa davvero qualcosa; quello non ancora pronto si dichiara (disattivo, con il motivo) o non c'è?
+- **Difetto tipico:** comandi che non fanno niente o aprono finestre che non spiegano niente.
+- **Nel codice:** `onClick={() => {}}`, `href="#"`, `TODO`, `toast` di «presto disponibile», `console.log` come gestore, `disabled` fisso senza motivo.
+- **Origine:** Enzo, 2026-12-07.
+
+### IN-03 · Nessun comando che finisce in 403 o in errore
+- **Domanda:** ogni azione mostrata è permessa a chi la vede e funziona?
+- **Difetto tipico:** pulsanti di scrittura visibili a chi ha la sola lettura (/learning, /skills, /organization, /kpis).
+- **Origine:** Q6 del 2026-11-03; voce S-5.
+
+### IN-04 · Esito visibile e pagina aggiornata
+- **Domanda:** dopo un'azione la pagina mostra l'esito e si aggiorna senza ricaricarla?
+- **Difetto tipico:** dopo «Approva» la riga resta «In attesa» finché non si ricarica.
+- **Nel codice:** `useMutation` senza `invalidateQueries` né messaggio di esito.
+- **Origine:** coordinatore, 2026-12-07.
+
+### IN-05 · Attese che bloccano con animazione e barra
+- **Domanda:** ogni lavoro che blocca mostra l'animazione e, se misurabile, la barra di avanzamento dall'API?
+- **Difetto tipico:** pulsante che resta premuto senza segnali durante un giro dell'agente.
+- **Origine:** regola di Enzo del 2026-11-16 (`.claude/rules/attese-bloccanti.md`).
+
+### IN-06 · Finestre a cascata ampie che spiegano
+- **Domanda:** le finestre di dettaglio sono ampie, ridimensionabili, si aprono a cascata sulla catena del dato e spiegano qualcosa in più?
+- **Difetto tipico:** finestra piccola con tre campi già visibili nella riga.
+- **Origine:** istruzioni del progetto (modali a cascata ampie e ridimensionabili), lette il 2026-12-07.
+
+### IN-07 · L'aspetto dice il comportamento
+- **Domanda:** ciò che sembra cliccabile lo è, e ciò che lo è lo sembra?
+- **Difetto tipico:** nomi sottolineati che non aprono niente; elementi dei diagrammi cliccabili senza segno.
+- **Origine:** classi C12 del 2026-11-11 e K10 del 2026-11-23.
+
+### IN-08 · Scritture con conferma
+- **Domanda:** ogni scrittura chiede conferma alla persona con il riepilogo di che cosa cambia, e nessuna proposta di agente scrive senza conferma?
+- **Difetto tipico:** un'azione massiva partita con un solo clic.
+- **Origine:** ADR-0063 (D4), accettato il 2026-11-26; regola del consolidamento (solo il pulsante rosso scrive).
+
+### IN-09 · La ricerca globale funziona
+- **Domanda:** la ricerca in alto trova persone, posizioni, unità e pagine del perimetro?
+- **Difetto tipico:** «Nessun comando configurato».
+- **Origine:** voce M-1 del piano interfacce del 2026-11-03.
+
+### IN-10 · La pagina ricorda dove ero
+- **Domanda:** filtri, scheda aperta e pagina della tabella stanno nell'indirizzo, così tornare indietro o condividere il collegamento riporta allo stesso punto?
+- **Difetto tipico:** tornando indietro i filtri si azzerano.
+- **Origine:** Claude, 2026-12-07.
+
+## NV — Navigazione e standard
+
+### NV-01 · Gruppi in maiuscolo
+- **Domanda:** ogni voce di gruppo della barra laterale è scritta tutta in maiuscolo?
+- **Difetto tipico:** «Dashboard» al posto di «DASHBOARD».
+- **Origine:** istruzioni del progetto; Enzo, 2026-12-07.
+
+### NV-02 · Sottogruppi e voci con l'iniziale di ogni parola maiuscola
+- **Domanda:** le voci di sottogruppo e di pagina hanno l'iniziale maiuscola su ogni parola piena («Contesto Generale», «Sede Centrale»), con articoli e preposizioni minuscoli («Catene di Sicurezza»)?
+- **Difetto tipico:** «Contesto organizzativo» invece di «Contesto Generale».
+- **Origine:** Enzo, 2026-12-07 (precisa la regola «voci con iniziale maiuscola» delle istruzioni del progetto; articoli e preposizioni minuscoli confermati da Enzo il 2026-12-07 alle 01:46 UTC).
+
+### NV-03 · Il titolo è il nome della voce
+- **Domanda:** il titolo della pagina usa le stesse parole della voce di menu che la apre, nella stessa lingua?
+- **Difetto tipico:** voce «Contesto Generale» che apre una pagina intitolata «Organizzazione».
+- **Origine:** Claude, 2026-12-07.
+
+### NV-04 · Ogni voce porta a una pagina completa
+- **Domanda:** ogni voce visibile per il ruolo apre una pagina completa e permessa, mai un 403 o una pagina a metà?
+- **Difetto tipico:** voce di menu che porta a «Non hai accesso».
+- **Origine:** Q1 del 2026-11-03; regola di Enzo sulla barra laterale.
+
+### NV-05 · La barra laterale si comporta bene
+- **Domanda:** la barra conserva lo scorrimento a ogni clic, i gruppi si riordinano, le righe sono sottili, le icone seguono la regola (colorate al secondo livello, monocromatiche dal terzo)?
+- **Difetto tipico:** la barra torna in cima a ogni clic; etichette a capo lettera per lettera.
+- **Origine:** istruzioni del progetto, lette il 2026-12-07; classi C6 del 2026-11-11 e K21 del 2026-11-23.
+
+### NV-06 · Ogni pagina si raggiunge dall'interfaccia
+- **Domanda:** ogni rotta con un parametro ha una strada nell'interfaccia che la apre?
+- **Difetto tipico:** pagine di dettaglio raggiungibili solo scrivendo l'indirizzo.
+- **Origine:** skill qa-web (righe P-NON-RAGGIUNTA), 2026-11-06.
+
+### NV-07 · Si sa dove si è e si torna indietro
+- **Domanda:** in una pagina di dettaglio si capisce da dove si viene e c'è un modo evidente di tornare?
+- **Difetto tipico:** scheda di una posizione senza riferimento all'unità né ritorno all'elenco.
+- **Origine:** Claude, 2026-12-07.
+
+### NV-08 · Il gruppo contiene solo ciò che è del suo perimetro
+- **Domanda:** ogni voce del gruppo è coerente con il perimetro di indagine del gruppo e del sottogruppo?
+- **Difetto tipico:** una pagina personale dentro il gruppo DASHBOARD; una pagina di configurazione dentro un gruppo di analisi.
+- **Origine:** Enzo, 2026-12-07.
+
+## ST — Stati e prestazioni
+
+### ST-01 · Caricamento con la forma della pagina
+- **Domanda:** durante il caricamento si vede uno scheletro della pagina, e nessun segnaposto resta a vita?
+- **Difetto tipico:** «Posizione attuale» che resta «…» dopo 25 secondi con la risposta già arrivata.
+- **Origine:** giro qa-web del 2026-11-06 (Q-29).
+
+### ST-02 · Vuoto con il motivo e il passo dopo
+- **Domanda:** uno stato vuoto dice perché è vuoto e che cosa si può fare?
+- **Difetto tipico:** «Nessun dato» su RTL, che ha 36 mesi di storia.
+- **Origine:** Q5 del 2026-11-03.
+
+### ST-03 · Errore leggibile
+- **Domanda:** un errore dice con parole umane che cosa non ha funzionato, con codice e identificativo della richiesta per chi deve correggerlo?
+- **Difetto tipico:** sezione bianca senza messaggio quando una chiamata fallisce.
+- **Origine:** Q5 del 2026-11-03.
+
+### ST-04 · Accesso negato giusto
+- **Domanda:** l'accesso negato nomina la pagina giusta e dice perché?
+- **Difetto tipico:** accesso negato che nomina un'altra pagina.
+- **Origine:** classe K29 del 2026-11-23.
+
+### ST-05 · Dato parziale dichiarato
+- **Domanda:** se una sezione non riesce a caricare, le altre restano e la pagina dice quale manca?
+- **Difetto tipico:** una chiamata fallita che svuota l'intera dashboard.
+- **Origine:** Claude, 2026-12-07.
+
+### ST-06 · Pagina pronta in pochi secondi
+- **Domanda:** la pagina è utilizzabile entro tre secondi, e le chiamate lente sono note e spiegate?
+- **Difetto tipico:** pagine oltre i secondi attesi.
+- **Nel codice:** `useQuery` a cascata, query N+1 nel repository, calcoli pesanti a ogni richiesta.
+- **Origine:** classe K25 del 2026-11-23.
+
+### ST-07 · Nessun errore di rete o di console
+- **Domanda:** aprendo e usando la pagina nessuna chiamata `/v1/*` fallisce e la console è pulita?
+- **Difetto tipico:** chiamate che falliscono sempre (mentorship, cronologia degli obiettivi); errore React di idratazione al cambio lingua.
+- **Origine:** classe C14 del 2026-11-11; K30, K31, K33.
+
+## AG — Agenti e narrativa agentica
+
+### AG-01 · Che cosa hanno trovato gli agenti
+- **Domanda:** ogni pagina di sintesi mostra i segnali che gli agenti hanno trovato sul suo perimetro, con il perché?
+- **Difetto tipico:** pagine che non danno alcuna sensazione che nella piattaforma ci siano agenti e intelligenza.
+- **Origine:** Enzo, 2026-12-07; ADR-0063.
+
+### AG-02 · Il segnale cita fonte, regola e data
+- **Domanda:** ogni segnale di agente dice da quali dati nasce, con quale regola o soglia, quando, e si apre sulla catena che lo spiega?
+- **Difetto tipico:** «Rischio rilevato» senza dire quale, su chi, da che cosa.
+- **Origine:** Claude, 2026-12-07.
+
+### AG-03 · L'agente prepara, la persona conferma
+- **Domanda:** le proposte degli agenti si presentano come bozze da confermare, con chi deve decidere?
+- **Difetto tipico:** una proposta che sembra già applicata.
+- **Origine:** ADR-0063 (gli agenti preparano e segnalano; D4), accettato il 2026-11-26.
+
+### AG-04 · Si vede chi ha fatto che cosa
+- **Domanda:** a video si distingue ciò che ha fatto una persona da ciò che ha fatto un agente per suo conto?
+- **Difetto tipico:** una modifica senza autore o con l'utenza tecnica.
+- **Origine:** Q9 del 2026-11-03.
+
+### AG-05 · L'assistente sa dove sei
+- **Domanda:** l'assistente di pagina conosce la pagina e il perimetro, risponde su quei dati e mostra {omissis} su ciò che la persona non può vedere?
+- **Difetto tipico:** l'assistente che risponde sul tenant intero da una pagina di filiale.
+- **Origine:** decisioni sull'assistente (rag-assistente) del 2026-11-30.
+
+### AG-06 · Nessun testo d'agente grezzo
+- **Domanda:** nessun marcatore tecnico, prompt, JSON o numero di migrazione dell'agente compare a video?
+- **Difetto tipico:** «Proposta dell'agente (000511)» nella colonna Criterio.
+- **Origine:** classe K08 del 2026-11-23.
+
+### AG-07 · La sintesi si legge come una frase
+- **Domanda:** i segnali principali sono scritti anche come frase che una persona capisce al primo colpo, con numeri, luogo e periodo?
+- **Difetto tipico:** solo numeri dove serviva «Le uscite volontarie a Torino sono raddoppiate in sei mesi: quattro su cinque avevano meno di due anni di anzianità».
+- **Origine:** Claude, 2026-12-07; confronto con le narrazioni automatiche di Workday People Analytics.
+
+### AG-08 · Parità persona e agente
+- **Domanda:** ogni azione della pagina esiste come chiamata API e come strumento dell'agente con lo stesso permesso, e l'agente vede al più ciò che vede la persona?
+- **Difetto tipico:** un'azione disponibile solo dal pulsante e non all'agente.
+- **Origine:** Q8 del 2026-11-03 (ADR-0040, ADR-0050 D6).
+
+## AC — Accessibilità
+
+### AC-01 · WCAG 2.2 AA
+- **Domanda:** contrasto, uso da tastiera e fuoco visibile rispettano il livello AA?
+- **Difetto tipico:** testo grigio chiaro su fondo bianco; menu non raggiungibili da tastiera.
+- **Origine:** Q7 del 2026-11-03.
+
+### AC-02 · Il colore non è l'unico segnale
+- **Domanda:** ogni significato dato dal colore ha anche un'icona o un testo, così regge in scala di grigi e in stampa?
+- **Difetto tipico:** stato rosso e verde senza parola.
+- **Origine:** Claude, 2026-12-07; regola di Enzo sulla scala di grigi dei documenti.
+
+### AC-03 · Nomi accessibili
+- **Domanda:** ogni pulsante, icona e elemento interattivo ha un nome leggibile dal lettore di schermo?
+- **Difetto tipico:** pulsanti a sola icona senza nome; elementi dei diagrammi senza nome.
+- **Origine:** classe K10 del 2026-11-23; controllo E-SENZA-NOME di qa-web.
+
+### AC-04 · Testo dei dati leggibile
+- **Domanda:** il corpo del testo dei dati è di almeno 12 px?
+- **Difetto tipico:** matrice processi per unità a 10-11 px.
+- **Origine:** classe K12 del 2026-11-23.
+
+### AC-05 · Struttura della pagina
+- **Domanda:** un solo `main`, titoli in ordine, regioni con nome?
+- **Difetto tipico:** landmark annidati, titolo h1 mancante.
+- **Origine:** classi K03 e K13 del 2026-11-23.
+
+## RS — Riservatezza e permessi
+
+### RS-01 · Dati sensibili mascherati anche negli aggregati
+- **Domanda:** le classi mascherate per il ruolo restano mascherate in ogni colonna, nei totali, nei grafici e nella storia?
+- **Difetto tipico:** «Salary set to 59143.00 EUR» e «rating 3.88/5» nella storia di una persona senza conferma del secondo fattore.
+- **Origine:** QA forense del 2026-11-06 (G-1, G-2); Q2.
+
+### RS-02 · Nessun aggregato che svela il singolo
+- **Domanda:** una sintesi su un gruppo molto piccolo (una o due persone) non svela il dato del singolo, per esempio la retribuzione o la valutazione?
+- **Difetto tipico:** «retribuzione media» di un'unità con una sola persona.
+- **Origine:** Claude, 2026-12-07.
+
+### RS-03 · Pagine generali senza dati personali di altri
+- **Domanda:** le sintesi di contesto mostrano conteggi e segnali, e i nomi delle persone solo dove il ruolo di chi guarda lo consente e la decisione lo richiede?
+- **Difetto tipico:** elenco nominativo dei rischi di uscita visibile a un ruolo che vede solo aggregati.
+- **Origine:** Claude, 2026-12-07; invarianti I16-I22.
+
+### RS-04 · Mai un'azione che il ruolo non può fare
+- **Domanda:** la pagina mostra solo i comandi che il ruolo può eseguire?
+- **Difetto tipico:** «Modifica» visibile a chi ha la sola lettura.
+- **Origine:** voce S-5 del piano interfacce del 2026-11-03; Q6.
+
+## MK — Mercato e prima impressione
+
+### MK-01 · Accanto alla pagina equivalente del mercato
+- **Domanda:** messa accanto alla pagina equivalente di Workday, SAP SuccessFactors o Oracle HCM, che cosa mostrano loro che noi non mostriamo, e che cosa mostriamo noi che loro non hanno?
+- **Difetto tipico:** una sintesi dell'organico che mostra conteggi dove Workday People Analytics mette in evidenza fattori principali, rischi e opportunità, con narrazioni automatiche su tendenze e indicatori e confronti su indicatori standard (pagina prodotto Workday, https://www.workday.com/en-ca/products/analytics-reporting/augmented-analytics.html, letta il 2026-12-07).
+- **Origine:** coordinatore ed Enzo, 2026-12-07.
+
+### MK-02 · La prova del valutatore
+- **Domanda:** in dieci secondi un potenziale cliente capisce a che cosa serve la pagina e vede intelligenza, non una scatola vuota?
+- **Difetto tipico:** pagine povere e semplificate che danno un'impressione di superficialità e di strumento dilettantistico.
+- **Origine:** Enzo, 2026-12-07.
+
+### MK-03 · Nessun segnaposto in vetrina
+- **Domanda:** nessuna sezione è un segnaposto (tutte «—», «Nessun dato», zeri da calcolo mancante, testi generici) su un tenant popolato come RTL?
+- **Difetto tipico:** sezione Risorse Umane che sembra un semplice segnaposto.
+- **Origine:** Enzo, 2026-12-07.
+
+### MK-04 · La storia del tenant si vede
+- **Domanda:** le pagine che si mostrano a un cliente usano la storia di 36 mesi di RTL (andamenti, eventi, cambiamenti), e non solo la fotografia di oggi?
+- **Difetto tipico:** grafici con un solo punto.
+- **Origine:** Claude, 2026-12-07; storia36.
+
+### MK-05 · Coerenza di prodotto
+- **Domanda:** la pagina ha la stessa cura grafica e la stessa voce delle migliori pagine di Heuresys, così il prodotto sembra uno e non un insieme di prototipi?
+- **Difetto tipico:** pagine nuove rifinite accanto a pagine vecchie con un altro stile.
+- **Origine:** Claude, 2026-12-07.
+
+---
+
+## Registro delle aggiunte
+
+Una riga per ogni criterio aggiunto, corretto o ritirato dopo la prima versione: data, criterio, che cosa è cambiato, origine, pagina dove è stato visto.
+
+| data | criterio | cambiamento | origine | pagina |
+|---|---|---|---|---|
+| 2026-12-07 | PC-01 | prima versione della lista: 117 criteri in 14 famiglie | messaggi di Enzo del 2026-12-07 (00:51 e 01:24 UTC), aggiunte del coordinatore, regole del repo, aggiunte di Claude | Panoramica, Contesti |
+| 2026-12-07 | NV-02 | articoli e preposizioni minuscoli: da lettura adottata a regola confermata | Enzo, 2026-12-07 01:46 UTC: «articoli e preposizioni restano minuscoli, come in «Catene di Sicurezza»» | barra laterale |

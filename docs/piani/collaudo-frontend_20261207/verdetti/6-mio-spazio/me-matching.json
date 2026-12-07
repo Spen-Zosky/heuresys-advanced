@@ -1,0 +1,1062 @@
+{
+  "rotta": "/me/matching",
+  "gruppo": "IL MIO SPAZIO",
+  "sottogruppo": "La mia crescita › Carriera",
+  "voce": "Occupazioni compatibili",
+  "file": "apps/web/src/app/(authenticated)/me/matching/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tre letture del profilo di chi è collegato (me/matching/page.tsx:47-58; semantic-matching/service.ts:73-75)"
+    },
+    {
+      "criteri": [
+        "PC-02",
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tre sezioni con tre perimetri diversi e taciuti: le occupazioni sono tutta ESCO, senza tenant (semantic-matching/service.ts:73-75), le posizioni sono del tenant (semantic-matching/service.ts:103-106), i ruoli del profilo del cliente (semantic-matching/service.ts:130-133)",
+      "gravita": "media",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Sotto ogni titolo: «tra le occupazioni del settore», «tra le posizioni di RTL», «tra i ruoli di RTL»"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tavola B5 Carriera nella scheda: le posizioni compatibili non portano a «Obiettivo di carriera» né ai percorsi di /me/career; quattro voci per una sola domanda (dove posso andare)",
+      "gravita": "media",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Una pagina «Dove posso andare»: compatibili, percorsi, obiettivo"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tre elenchi di percentuali, nessuna sintesi",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "«Il tuo profilo è più vicino a … ; per … ti mancano …»"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scomposizione"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il profilo è quello di chi è collegato (semantic-matching/service.ts:73-75, :103-106, :130-133)"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "un contesto: dove posso andare con le competenze che ho"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le occupazioni compatibili si cercano su tutta ESCO (semantic-matching/repository.ts:169, nessun filtro), non sul settore del tenant (I21)",
+      "gravita": "media",
+      "classe": "tassonomie-globali-senza-perimetro-del-tenant",
+      "proposta": "Occupazioni nel perimetro di industria del tenant"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la stessa affinità persona-ruolo compare in «Posizioni compatibili» e «Ruoli compatibili» (stesso calcolo: semantic-matching/repository.ts:243 e :310)",
+      "misura": "per una persona di RTL, la stessa affinità qui e nell'abbinamento interno di /recruiting/matching"
+    },
+    {
+      "criteri": [
+        "VD-02",
+        "AG-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'affinità non dice da quante competenze nasce né quando il profilo è stato calcolato: `evidenceCount` arriva con ogni risposta ma serve solo a scegliere il testo del vuoto (me/matching/page.tsx:128-130)",
+      "gravita": "media",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "«Calcolata su 14 competenze dichiarate, profilo del 3 dicembre»"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«profilo non ancora analizzabile» distinto da «nessuna corrispondenza» (me/matching/page.tsx:159-160)"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "le occupazioni proposte dipendono dai vettori",
+      "misura": "processo A: le dieci occupazioni proposte a un impiegato di filiale di RTL sono credibili?"
+    },
+    {
+      "criteri": [
+        "ET-02",
+        "ET-10",
+        "VD-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'aiuto di «Affinità ruolo» dice «quanto le competenze della persona coprono quelle del ruolo» (locales/it/common.json:2231) e quello di «Affinità» «più alto vuol dire meno strada da fare» (locales/it/common.json:2227); il numero è la somiglianza del coseno fra la media dei vettori delle competenze con evidenza, livello ignorato (semantic-matching/repository.ts:143-146), e il vettore del ruolo (semantic-matching/repository.ts:243): non è una copertura e non misura la strada",
+      "gravita": "grave",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Chiamarla «somiglianza del profilo» e spiegare il calcolo; la copertura dei requisiti come misura a parte"
+    },
+    {
+      "criteri": [
+        "VD-06",
+        "VD-11",
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun periodo, data o raggiungimento"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "le occupazioni non sono filtrate per settore (semantic-matching/repository.ts:169)",
+      "misura": "quante delle dieci occupazioni proposte a tre persone di RTL sono del credito"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'anzianità del ruolo può mancare (me/matching/page.tsx:115)",
+      "misura": "quota di ruoli di RTL senza livello di anzianità"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "residui di prova si vedono solo nel dato",
+      "misura": "processo A: posizioni e ruoli proposti a tre persone di RTL"
+    },
+    {
+      "criteri": [
+        "VD-10",
+        "ST-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il conteggio accanto al titolo è il numero di righe lette (semantic-matching/routes.ts:49), cioè il taglio a dieci (packages/shared/src/schemas/semantic-matching.ts:9): «10 occupazioni» si legge come il totale delle compatibili",
+      "gravita": "media",
+      "classe": "elenco-troncato-in-silenzio",
+      "proposta": "«Le 10 più vicine»; il conteggio vero o nessun conteggio"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "le posizioni prendono l'affinità del loro ruolo (semantic-matching/repository.ts:243-245): posizioni dello stesso ruolo hanno lo stesso numero e possono riempire l'elenco",
+      "misura": "quante delle dieci posizioni proposte a una persona di RTL condividono il ruolo"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "l'affinità non è una previsione nel tempo: il metodo è giudicato in ET-02"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "domanda: dove posso andare con le competenze che ho"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le posizioni compatibili sono tutte quelle attive (semantic-matching/repository.ts:246), occupate o no, compresa la propria; nessuna dice se è aperta o se ha una ricerca in corso",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Posizioni aperte o con ricerca, esclusa la propria"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun confronto con la posizione di oggi",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Affinità con la propria posizione come riferimento"
+    },
+    {
+      "criteri": [
+        "VA-04",
+        "VA-05",
+        "VA-14",
+        "VA-15",
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "fotografia del profilo: nessuna serie, anomalia, piano, coda o obbligo"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "porta in superficie un abbinamento che nessuna anagrafica mostra"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il numero non si scompone: la persona non sa quali competenze avvicinano un ruolo né quali mancano",
+      "gravita": "media",
+      "classe": "analisi-senza-scomposizione",
+      "proposta": "Per riga: competenze in comune e mancanti, con il percorso"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ordinate per affinità dal server (semantic-matching/repository.ts:247)"
+    },
+    {
+      "criteri": [
+        "VA-09",
+        "VA-17"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuno scenario: che cosa cambia se acquisisco una competenza",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "«Se aggiungi X, salgono …»"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabelle compatte"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Posizioni compatibili» ripete «Ruoli compatibili» posizione per posizione: lo stesso numero (semantic-matching/repository.ts:243 e :310) moltiplicato per le posizioni del ruolo",
+      "gravita": "media",
+      "classe": "pagina-doppione",
+      "proposta": "Ruoli compatibili con il numero di posizioni aperte per ruolo"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "una riga non porta da nessuna parte: né a «Obiettivo di carriera» (me/career/target/page.tsx:50) né a un percorso di formazione",
+      "gravita": "media",
+      "classe": "segnale-senza-azione-proposta",
+      "proposta": "Dalla riga: «Fissalo come obiettivo», «Percorsi per arrivarci»"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il ruolo di ogni posizione arriva dall'API (semantic-matching/repository.ts:242) e non si mostra",
+      "gravita": "lieve",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Colonna Ruolo nelle posizioni"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabelle per elenchi ordinati"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-07",
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico né colore di stato"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'anzianità è il codice del ruolo (me/matching/page.tsx:115; ENTRY…EXECUTIVE, db/migrations/000010_job_role_model.sql:40); la rete di leggibilità riconosce i codici (lib/leggibile-nucleo.ts:16) e potrebbe tradurli",
+      "misura": "processo A: colonna Anzianità con una persona di RTL"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "percentuali con `fmt.percento` (me/matching/page.tsx:79, :98, :121)"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "percentuali senza decimali"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "etichette brevi (locales/it/ess.json:411-413)"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "se manca il nome si mostra l'ultimo pezzo dell'indirizzo ESCO (me/matching/page.tsx:65, me/matching/page.tsx:36-40), il codice della posizione (me/matching/page.tsx:91) o del ruolo (me/matching/page.tsx:110)",
+      "gravita": "lieve",
+      "classe": "codice-tecnico-a-video",
+      "proposta": "«senza nome» e il dato da correggere segnalato"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il riquadro di ricerca dice «indice live di skill … (embedding AI). Parte solo al submit.» (locales/it/common.json:116) e «questa query» (locales/it/common.json:129)",
+      "gravita": "lieve",
+      "classe": "termine-inglese-nel-testo-italiano",
+      "proposta": "«Cerca un'occupazione o una competenza a parole tue»"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la stessa misura si chiama «Affinità ruolo» nelle posizioni (locales/it/ess.json:423) e «Affinità» nei ruoli (locales/it/ess.json:430)",
+      "gravita": "lieve",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Un nome"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna persona elencata"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il conteggio di posizioni e ruoli usa la chiave delle occupazioni (me/matching/page.tsx:172, me/matching/page.tsx:200): «10 occupazioni» accanto a «Posizioni compatibili» (locales/it/ess.json:409)",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Conteggi con il proprio nome"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo e descrizione dicono che cosa si trova (locales/it/ess.json:407-408)"
+    },
+    {
+      "criteri": [
+        "ET-09",
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il vuoto di posizioni e ruoli ha per titolo il titolo della sezione (me/matching/page.tsx:187, me/matching/page.tsx:215) e non dice perché",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "«Nessuna posizione vicina: aggiungi competenze o guarda i ruoli»"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'aiuto si attacca per parola (components/data-table-panel.tsx:251, lib/glossario.ts:45-57): su «Anzianità» spiega «da quanto tempo la persona lavora in azienda» (locales/it/common.json:2427), mentre la colonna è il livello del ruolo",
+      "gravita": "media",
+      "classe": "glossario-per-parola-non-per-concetto",
+      "proposta": "Aiuto per concetto: «livello del ruolo»"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Anzianità» (locales/it/ess.json:429) è il livello del ruolo qui e il tempo in azienda nel glossario (locales/it/common.json:2427)",
+      "gravita": "media",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "«Livello»"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "mancano le colonne che decidono: competenze mancanti, se la posizione è aperta, l'unità",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Colonne Mancano, Aperta, Unità"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazioni brevi"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px della tabella"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "due o tre colonne"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:131 pagine da 25 righe con il totale"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ordinate per affinità"
+    },
+    {
+      "criteri": [
+        "TB-07",
+        "TB-08",
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "dieci righe, nessuno stato né somma"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«—» per ISCO e anzianità mancanti (me/matching/page.tsx:73, me/matching/page.tsx:115)"
+    },
+    {
+      "criteri": [
+        "TB-10",
+        "IN-01",
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:262-299 la riga apre una scheda che ripete le colonne: niente storia né catena",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "La riga apre ciò che spiega: la storia della voce e il passo dopo"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 390 px"
+    },
+    {
+      "criteri": [
+        "SP-01",
+        "SP-08",
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "sezioni in colonna, nessun modulo di scrittura né scheda"
+    },
+    {
+      "criteri": [
+        "SP-02",
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo elemento è il riquadro di ricerca semantica (me/matching/page.tsx:135), sopra il titolo della pagina (me/matching/page.tsx:137)",
+      "gravita": "media",
+      "classe": "modulo-di-creazione-sopra-il-titolo",
+      "proposta": "Titolo, sintesi, poi la ricerca"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ricerca e tre tabelle una sotto l'altra",
+      "gravita": "lieve",
+      "classe": "pagina-lunga-senza-schede",
+      "proposta": "Schede Occupazioni, Ruoli, Posizioni"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tre intestazioni di pagina (me/matching/page.tsx:137, me/matching/page.tsx:166, me/matching/page.tsx:194) senza `senzaQuadro`: tre titoli in h1 con la barra e il quadro ripetuto tre volte (components/intestazione-pagina.tsx:43)",
+      "gravita": "media",
+      "classe": "doppio-titolo-di-pagina",
+      "proposta": "Un PageHeader; titoli di sezione con `senzaQuadro`"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "`max-w-7xl` come le sorelle (me/matching/page.tsx:133)"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "IN-02",
+        "IN-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la ricerca semantica a testo libero è spenta per difetto (apps/api/src/config/env.ts:201): il riquadro si mostra e a ricerca fatta dice «disabilitata su questo ambiente» (components/semantic-search-panel.tsx:130-131)",
+      "misura": "MATCHING_FREETEXT_ENABLED nell'ambiente di produzione e una ricerca dal vivo con una persona di RTL"
+    },
+    {
+      "criteri": [
+        "IN-04",
+        "IN-08",
+        "IN-11",
+        "RS-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non scrive"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "rotella delle tabelle e «Caricamento» sul pulsante di ricerca"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "solo le righe si aprono"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:131 la pagina della tabella sta nello stato del componente, non nell'indirizzo",
+      "gravita": "lieve",
+      "classe": "stato-non-nell-indirizzo",
+      "proposta": "Pagina della tabella nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la lente «I miei obiettivi», in testa a ogni pagina personale, rimanda a /me/performance (modules/quadro/lenti.ts:641), che legge le valutazioni (me/performance/page.tsx:40); gli obiettivi stanno nella scheda Obiettivi di /me/career (career/_components/goals-tab.tsx:23)",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Il rimando porta a /me/career?tab=obiettivi"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/shell.json:112 «Occupazioni compatibili» e il sottogruppo «La mia crescita» (locales/it/shell.json:15): app/(authenticated)/layout.tsx:546 alza solo la prima lettera",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "«Occupazioni Compatibili», «La Mia Crescita»"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «Occupazioni compatibili» (locales/it/shell.json:112, locales/it/ess.json:407)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "le tre letture chiedono `matching:read` (semantic-matching/routes.ts:45), dato al ruolo USER (db/migrations/000060_pgvector_substrate.sql:131)",
+      "misura": "per ogni ruolo che vede la voce, le tre chiamate rispondono 200"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce di menu (000484_la_barra_laterale_per_funzione.sql:154)"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "abbinamento della persona nel suo spazio"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:145-146 durante il caricamento una rotella (components/stato-pagina.tsx:42), non lo scheletro della tabella",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro della tabella"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un errore sulle posizioni o sui ruoli dice «Impossibile caricare le occupazioni compatibili» (me/matching/page.tsx:181, me/matching/page.tsx:209; locales/it/ess.json:414)",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Messaggio per sezione"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "chi non ha `matching:read` vede tre errori e nessun riquadro di ricerca (components/semantic-search-panel.tsx:103)",
+      "misura": "processo A: utenza senza il permesso"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/* con una persona di RTL"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'abbinamento è un lavoro di macchina, ma nessun agente dice che cosa ne ricava",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "«Il ruolo X è a portata: ti mancano due competenze, c'è una posizione aperta»"
+    },
+    {
+      "criteri": [
+        "AG-03",
+        "AG-04",
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta, scrittura o approvazione"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (un impiegato di filiale)"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente grezzo"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna frase di sintesi",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una frase in testa"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "pagina idonea al pannello dell'agente (lib/agente/pagine-idonee.generated.ts:76)",
+      "misura": "python docs/kb/tools/check_concetti_agente.py e una domanda all'assistente: «che cosa mi manca per il ruolo X?»"
+    },
+    {
+      "criteri": [
+        "AG-10",
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lib/quadro-aree.ts:51 ogni rotta /me riceve l'area «personale»: senza segnali il quadro scrive «Nessuna anomalia: N verifiche fatte su questa pagina» (locales/it/common.json:2677-2678) contando le lenti su obiettivi e formazione (modules/quadro/lenti.ts:624-662), nessuna sul tema di questa pagina",
+      "gravita": "media",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "Aree del quadro per pagina (competenze, certificazioni, divari, carriera) e il conto delle sole verifiche sul tema della pagina"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto e tastiera si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "percentuali in cifre"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella con didascalia (me/matching/page.tsx:161)"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:247 intestazioni a 11 px",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "Intestazioni di almeno 12 px"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il titolo del riquadro di ricerca è un h2 (components/semantic-search-panel.tsx:108) che viene prima dell'h1 (components/intestazione-pagina.tsx:33), e gli h1 sono tre",
+      "gravita": "media",
+      "classe": "doppio-titolo-di-pagina",
+      "proposta": "Un h1, poi h2 per sezione"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna classe mascherata: sono i dati di chi è collegato (I17)"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aggregato su altre persone"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la pagina mostra solo dati di chi è collegato (rotte /v1/me/* con `selfActor`, modules/me/routes.ts:193-196)"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "niente di mascherato sui propri dati"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "000315_classi_di_dato_delle_voci_di_menu.sql:24-25 le voci personali restano senza classi apposta: sono `self` (I17)"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "per PLATFORM_ADMIN le posizioni compatibili non hanno filtro di tenant (semantic-matching/service.ts:104)",
+      "misura": "/v1/matching/me/positions con un'utenza PLATFORM_ADMIN: tenant delle righe restituite"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "SAP dice perché un ruolo è raccomandato (competenze che combaciano, famiglia, passo del percorso, posizioni aperte, popolarità) e la prontezza; Workday ordina per forza dell'abbinamento sulle competenze e propone i corsi per le lacune (fonti nella scheda, lette il 2026-12-07); qui l'«Affinità» è una somiglianza fra vettori senza le competenze mancanti, su tutta ESCO e con le posizioni che ripetono i ruoli (scheda, B6)",
+      "gravita": "media",
+      "classe": "percorso-di-crescita-spezzato",
+      "proposta": "il perché di ogni abbinamento (competenze che combaciano e che mancano), nel perimetro d'industria del tenant"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in dieci secondi: tre elenchi di percentuali; non si capisce che cosa manca né che cosa fare",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Ruoli a portata con mancanze e passo dopo"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il riquadro di ricerca può mostrare «disabilitata su questo ambiente» (locales/it/common.json:119)",
+      "misura": "come IN-02"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "abbinamento sul profilo di oggi"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "componenti comuni"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il profilo si ricalcola solo dal lavoro dei vettori (semantic-matching/repository.ts:139, chiamato da semantic-matching/backfill.ts:94), che il timer settimanale lancia (deploy/systemd/heuresys-advanced-reindex.service:14) e che dichiara di non fare niente sulla VM senza la chiave del servizio di vettori (deploy/systemd/heuresys-advanced-reindex.service:8-12)",
+      "misura": "esito dell'ultima corsa di heuresys-advanced-reindex sulla VM e data dell'ultimo profilo derivato per le persone di RTL"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione interna a video"
+    },
+    {
+      "criteri": [
+        "VD-15",
+        "VD-16",
+        "VA-18",
+        "IN-13",
+        "AG-11",
+        "AG-12",
+        "AG-13",
+        "AG-15",
+        "RS-08",
+        "RS-09",
+        "RS-10"
+      ],
+      "verdetto": "RINVIATO",
+      "sezione": "tutte",
+      "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+    }
+  ]
+}

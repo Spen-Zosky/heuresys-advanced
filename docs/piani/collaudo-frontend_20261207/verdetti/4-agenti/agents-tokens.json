@@ -1,0 +1,798 @@
+{
+ "rotta": "/agents/tokens",
+ "gruppo": "AGENTI E ASSISTENTI",
+ "sottogruppo": "Controllo degli agenti",
+ "voce": "Accessi degli agenti",
+ "file": "apps/web/src/app/(authenticated)/agents/tokens/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «AGENTI E ASSISTENTI» (locales/it/shell.json:18)"
+  },
+  {
+   "criteri": [
+    "NV-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "voce «Accessi degli agenti» (locales/it/shell.json:143) e sottogruppo «Controllo degli agenti» (locales/it/shell.json:194): `inizialeMaiuscola` (app/(authenticated)/layout.tsx:546) alza solo la prima lettera",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "«Accessi degli Agenti»"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+   "misura": "processo A: domanda all'assistente su un dato della pagina con il Responsabile Direzione HR di RTL e con un PLATFORM_ADMIN"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina"
+  },
+  {
+   "criteri": [
+    "AC-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "i nomi accessibili dei comandi si leggono a pagina aperta",
+   "misura": "processo A: axe-core, regole button-name e link-name"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "errori di rete e console si vedono solo dal vivo",
+   "misura": "processo A: console e chiamate /v1/*"
+  },
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "che cosa gli agenti hanno fatto per conto delle persone (locales/it/hr.json:2431): controllo degli agenti"
+  },
+  {
+   "criteri": [
+    "PC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "finestra di giorni e tenant si scelgono in testa (agents/tokens/page.tsx:62-78)"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le cinque pagine di Controllo degli agenti hanno cinque ossature diverse: elenco di carte con dettaglio in riga (admin/agent-capabilities/page.tsx:163), due schede di tabelle a mano (agents/tokens/page.tsx:96-185), una tabella a mano (agents/signals/page.tsx:80-120), elenco di carte con filtro (admin/agent-requests/page.tsx:123), riquadri e tabelle a mano (admin/agent-weekly-summary/page.tsx:94-171); nessuna parla con le altre: vedi la tavola B5 nella scheda",
+   "gravita": "media",
+   "classe": "sottogruppo-controllo-agenti-disomogeneo",
+   "proposta": "Ossatura comune del controllo: sintesi con confronto, andamento, eccezioni con l'azione di governo, registro in tabella comune; ogni pagina rimanda alle sorelle sullo stesso agente"
+  },
+  {
+   "criteri": [
+    "PC-04",
+    "VA-03",
+    "VA-04",
+    "MK-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "totali della finestra (agents/tokens/page.tsx:79-87) senza andamento per giorno né confronto con la finestra prima",
+   "gravita": "media",
+   "classe": "fotografia-senza-andamento",
+   "proposta": "Andamento giornaliero di letture, scritture e fermate, con la finestra precedente"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "i totali li dà il server, le righe per persona pure",
+   "misura": "su RTL: somma per persona di letture, scritture e fermate contro i totali in testa"
+  },
+  {
+   "criteri": [
+    "PC-06",
+    "RS-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la voce si apre con `agent_capability:activate` e non la vede TENANT_ADMIN (db/migrations/000545_le_voci_del_ciclo_di_vita_della_selezione_interna_e_dell_organico.sql:17-18, db/migrations/000545_le_voci_del_ciclo_di_vita_della_selezione_interna_e_dell_organico.sql:58), ma rotta e pagina chiedono `agent_capability:read` (modules/agent-access/routes.ts:16, agents/tokens/page.tsx:33), che TENANT_ADMIN ha (db/migrations/000481_chi_decide_le_capacita_degli_agenti.sql:44): dall'indirizzo il mandato tecnico vede per nome le persone del cliente e le operazioni fatte per loro conto (agents/tokens/page.tsx:117, agents/tokens/page.tsx:169-172), contro la decisione di Enzo del 2026-11-29 (db/migrations/000538_le_voci_di_menu_del_backstage_e_della_configurazione_degli_agenti.sql:10-13)",
+   "gravita": "media",
+   "classe": "mandato-tecnico-vede-contenuti-hr",
+   "proposta": "Rotta e pagina con `agent_capability:activate`, come la voce"
+  },
+  {
+   "criteri": [
+    "PC-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "finestra e totali in testa (agents/tokens/page.tsx:62-87)"
+  },
+  {
+   "criteri": [
+    "PC-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "una pagina per il registro del cancello"
+  },
+  {
+   "criteri": [
+    "PC-09",
+    "VD-07",
+    "VD-13",
+    "VD-14"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun catalogo, dato d'industria, raggiungimento o previsione"
+  },
+  {
+   "criteri": [
+    "VD-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "le stesse scritture compaiono nel Riepilogo settimanale",
+   "misura": "su RTL: scritture confermate qui contro il Riepilogo settimanale della stessa settimana"
+  },
+  {
+   "criteri": [
+    "VD-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la finestra è dichiarata e la fonte è il cancello (locales/it/hr.json:2431)"
+  },
+  {
+   "criteri": [
+    "VD-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "vuoto con il motivo e vuoto del filtro distinti (locales/it/hr.json:2437-2439)"
+  },
+  {
+   "criteri": [
+    "VD-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "i conti si giudicano sul dato",
+   "misura": "su RTL: letture e scritture per persona plausibili per l'uso dell'assistente"
+  },
+  {
+   "criteri": [
+    "VD-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "i totali dicono che cosa contano: decisioni, passate, fermate, persone (locales/it/hr.json:2434-2435)"
+  },
+  {
+   "criteri": [
+    "VD-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "una finestra sola per tutte le misure (agents/tokens/page.tsx:62-69)"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "un'operazione può restare «senza nome nel catalogo» (locales/it/hr.json:2442)",
+   "misura": "su RTL: quante decisioni hanno l'operazione senza nome"
+  },
+  {
+   "criteri": [
+    "VD-09"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "residui di prova si vedono solo nel dato",
+   "misura": "su RTL: persone o tenant di prova nel registro"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "totali e conti per persona li calcola il server sulla finestra (modules/agent-access/repository.ts:84-104); le decisioni troncate si dichiarano (agents/tokens/page.tsx:143-147)"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "date con `fmt.dataOra` (agents/tokens/page.tsx:122, agents/tokens/page.tsx:168)"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "una riga per persona e tenant"
+  },
+  {
+   "criteri": [
+    "VA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "«che cosa hanno fatto gli agenti per conto di chi, e che cosa ha fermato il cancello?» (locales/it/hr.json:2431)"
+  },
+  {
+   "criteri": [
+    "VA-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "le fermate dicono dove l'agente chiede troppo"
+  },
+  {
+   "criteri": [
+    "VA-05",
+    "VA-12",
+    "MK-01",
+    "AG-11"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "dalle decisioni fermate e dalle scritture non si arriva a nessuna azione: niente sospensione dell'agente o della capacità, niente revoca, niente apertura della conversazione, che pure arriva dall'API (modules/agent-access/service.ts:63); la pagina non ha comandi (agents/tokens/page.tsx:96-185). Microsoft 365 blocca un agente dal suo dettaglio, Workday lo disattiva (scheda B6)",
+   "gravita": "grave",
+   "classe": "controllo-senza-comandi-di-governo",
+   "proposta": "Dalla riga: apri la conversazione, sospendi la capacità per il cliente, con conferma e motivo"
+  },
+  {
+   "criteri": [
+    "VA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "letture e scritture fermate dal cancello, per persona (agents/tokens/page.tsx:111)"
+  },
+  {
+   "criteri": [
+    "VA-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "per persona e per tipo di decisione (agents/tokens/page.tsx:136-142)"
+  },
+  {
+   "criteri": [
+    "VA-08",
+    "VA-09",
+    "VA-14",
+    "VA-15",
+    "VA-16",
+    "VA-17"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "registro: nessuna priorità, proiezione, piano, coda, obbligo o scenario"
+  },
+  {
+   "criteri": [
+    "VA-10",
+    "VA-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "due schede compatte con le colonne che servono"
+  },
+  {
+   "criteri": [
+    "VA-13"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il registro del cancello porta capacità, versione e classe d'azione (db/migrations/000482_il_registro_per_conto_di.sql:57-61) ma la lettura non le prende (modules/agent-access/repository.ts:59-75); il servizio restituisce metodo, persone lette e conversazione (modules/agent-access/service.ts:61-63) e la tabella non li mostra (agents/tokens/page.tsx:166-176)",
+   "gravita": "media",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Colonne capacità e persone lette; la conversazione come rimando"
+  },
+  {
+   "criteri": [
+    "RA-01",
+    "RA-05",
+    "RA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tabelle con ragioni in parole e numeri formattati (agents/tokens/page.tsx:119-123, agents/tokens/page.tsx:173)"
+  },
+  {
+   "criteri": [
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-08",
+    "RA-09",
+    "RA-10",
+    "RA-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico né decimale"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«Passata» e «Fermata» con lo stesso badge, pieno o vuoto, senza colore di significato (agents/tokens/page.tsx:175)",
+   "gravita": "lieve",
+   "classe": "stato-senza-colore-di-significato",
+   "proposta": "Fermata con il colore d'avviso"
+  },
+  {
+   "criteri": [
+    "ET-01",
+    "ET-03",
+    "ET-04",
+    "ET-08",
+    "ET-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "etichette e ragioni in parole (locales/it/hr.json:2464-2483), operazioni con il nome del catalogo (agents/tokens/page.tsx:172)"
+  },
+  {
+   "criteri": [
+    "ET-02",
+    "ET-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun indicatore né spiegazione del glossario"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la colonna dice «Azienda» (locales/it/hr.json:2452) mentre il filtro delle sorelle dice «Tenant» (locales/it/admin.json:2555) e altre pagine «cliente»",
+   "gravita": "lieve",
+   "classe": "un-concetto-molti-nomi",
+   "proposta": "Un nome solo per il cliente"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il nome della persona arriva dal server",
+   "misura": "su RTL: forma «Cognome, Nome» nelle due tabelle"
+  },
+  {
+   "criteri": [
+    "ET-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "intestazioni `text-xs uppercase` (agents/tokens/page.tsx:103, agents/tokens/page.tsx:154)",
+   "gravita": "lieve",
+   "classe": "intestazioni-tabella-maiuscole-11px",
+   "proposta": "Intestazioni in maiuscolo solo iniziale"
+  },
+  {
+   "criteri": [
+    "ET-09",
+    "ST-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "accesso negato senza motivo (agents/tokens/page.tsx:59): vale il testo generico",
+   "gravita": "lieve",
+   "classe": "accesso-negato-silenzioso",
+   "proposta": "Dire chi vede gli accessi e perché"
+  },
+  {
+   "criteri": [
+    "ET-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "titolo e descrizione dicono il registro delle decisioni del cancello"
+  },
+  {
+   "criteri": [
+    "TB-01",
+    "TB-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "colonne per il controllo: persona, letture, scritture, conversazioni, ultimo accesso, fermate (agents/tokens/page.tsx:105-111)"
+  },
+  {
+   "criteri": [
+    "TB-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "larghezze delle colonne a pagina aperta",
+   "misura": "processo A: tabelle degli Accessi a 1440 px"
+  },
+  {
+   "criteri": [
+    "TB-04",
+    "TB-05",
+    "TB-06",
+    "TB-11",
+    "MK-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "due tabelle scritte a mano in `overflow-x-auto` (agents/tokens/page.tsx:101, agents/tokens/page.tsx:152), tutte le righe senza pagine, senza ordinamento per colonna, senza ripiegamento",
+   "gravita": "media",
+   "classe": "tabella-a-mano-senza-paginazione",
+   "proposta": "Tabella comune con pagine, ordinamento e ripiegamento"
+  },
+  {
+   "criteri": [
+    "TB-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il tenant si filtra nel browser per nome (agents/tokens/page.tsx:45-52), i totali in testa non seguono il filtro (agents/tokens/page.tsx:81-85) e non c'è ricerca per persona",
+   "gravita": "lieve",
+   "classe": "filtri-dell-api-non-esposti",
+   "proposta": "Filtro del tenant per chiave nell'API e totali che lo seguono; ricerca per persona"
+  },
+  {
+   "criteri": [
+    "TB-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "l'esito chiude la riga (agents/tokens/page.tsx:174-176)"
+  },
+  {
+   "criteri": [
+    "TB-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "persona non riconosciuta detta in parole (agents/tokens/page.tsx:117)"
+  },
+  {
+   "criteri": [
+    "TB-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il nome apre la scheda della persona (agents/tokens/page.tsx:117, agents/tokens/page.tsx:169)"
+  },
+  {
+   "criteri": [
+    "TB-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "i totali stanno in testa (agents/tokens/page.tsx:79-87)"
+  },
+  {
+   "criteri": [
+    "SP-01",
+    "SP-08",
+    "IN-04",
+    "IN-05",
+    "IN-06",
+    "IN-08",
+    "IN-11",
+    "IN-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna sezione affiancata, scrittura, lavoro lungo, dettaglio o rimando nella pagina"
+  },
+  {
+   "criteri": [
+    "SP-02",
+    "SP-03",
+    "SP-04",
+    "SP-05",
+    "SP-06",
+    "SP-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "totali in testa, due schede che l'indirizzo ricorda (agents/tokens/page.tsx:96), intestazione e larghezza comuni (agents/tokens/page.tsx:56-57)"
+  },
+  {
+   "criteri": [
+    "IN-01",
+    "IN-02",
+    "IN-03",
+    "IN-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "filtri e schede fanno ciò che dicono; nessun comando finto"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "finestra, tenant e tipo restano nello stato della pagina (agents/tokens/page.tsx:34-36)",
+   "gravita": "lieve",
+   "classe": "filtri-fuori-dall-indirizzo",
+   "proposta": "Filtri nell'indirizzo"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "titolo «Accessi degli agenti» (locales/it/hr.json:2430) uguale alla voce (locales/it/shell.json:143)"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la voce si apre con `agent_capability:activate` (db/migrations/000545_le_voci_del_ciclo_di_vita_della_selezione_interna_e_dell_organico.sql:58): chi la vede legge la pagina"
+  },
+  {
+   "criteri": [
+    "NV-06",
+    "NV-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina di primo livello senza parametri"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il registro del cancello è del controllo degli agenti"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "caricamento con la sola rotella (agents/tokens/page.tsx:90)",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro della tabella"
+  },
+  {
+   "criteri": [
+    "ST-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "vuoto con il motivo (agents/tokens/page.tsx:94)"
+  },
+  {
+   "criteri": [
+    "ST-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "errore con riprova (agents/tokens/page.tsx:92)"
+  },
+  {
+   "criteri": [
+    "ST-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "una sola lettura"
+  },
+  {
+   "criteri": [
+    "AG-01",
+    "AG-02",
+    "AG-03",
+    "AG-08",
+    "AG-09",
+    "AG-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "registro di controllo: nessun segnale, proposta o decisione da approvare nella pagina"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "ogni decisione dice per conto di quale persona ha agito l'agente (agents/tokens/page.tsx:169)"
+  },
+  {
+   "criteri": [
+    "AG-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tipi e ragioni dal dizionario (agents/tokens/page.tsx:171, agents/tokens/page.tsx:173)"
+  },
+  {
+   "criteri": [
+    "AG-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "i totali si leggono come una frase (locales/it/hr.json:2434-2435)"
+  },
+  {
+   "criteri": [
+    "AC-02",
+    "AC-04",
+    "AC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "esiti scritti, testo a 12 px, h1 comune"
+  },
+  {
+   "criteri": [
+    "RS-01",
+    "RS-02",
+    "RS-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun dato mascherato o aggregato di pochi"
+  },
+  {
+   "criteri": [
+    "RS-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "i nomi servono a sapere per chi ha agito l'agente"
+  },
+  {
+   "criteri": [
+    "RS-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun comando nella pagina"
+  },
+  {
+   "criteri": [
+    "RS-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la voce usa `agent_capability`, dichiarata senza dati di persona (lib/scope/data-classes.ts:188), ma la pagina mostra i nomi delle persone e le operazioni fatte per loro conto (agents/tokens/page.tsx:117, agents/tokens/page.tsx:169-172)",
+   "gravita": "lieve",
+   "classe": "classe-di-dato-non-dichiarata",
+   "proposta": "Dichiarare la classe dei dati di persona per la voce"
+  },
+  {
+   "criteri": [
+    "MK-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "in dieci secondi: quante decisioni, quante fermate, per chi"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il registro può essere vuoto",
+   "misura": "su RTL: decisioni del cancello negli ultimi 30 giorni"
+  },
+  {
+   "criteri": [
+    "MK-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il registro lo alimenta l'assistente quando lavora",
+   "misura": "su RTL: decisioni del cancello nell'ultima settimana"
+  },
+  {
+   "criteri": [
+    "MK-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuno strumento di lavorazione interna a video"
+  },
+  {
+   "criteri": [
+    "VD-15",
+    "VD-16",
+    "VA-18",
+    "IN-13",
+    "AG-12",
+    "AG-13",
+    "AG-14",
+    "AG-15",
+    "RS-08",
+    "RS-09",
+    "RS-10"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

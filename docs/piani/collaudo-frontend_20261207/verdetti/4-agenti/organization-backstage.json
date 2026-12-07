@@ -1,0 +1,1185 @@
+{
+ "rotta": "/organization/backstage",
+ "gruppo": "AGENTI E ASSISTENTI",
+ "sottogruppo": "Organizzazione ghost",
+ "voce": "Backstage",
+ "file": "apps/web/src/app/(authenticated)/organization/backstage/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «AGENTI E ASSISTENTI» (locales/it/shell.json:18)"
+  },
+  {
+   "criteri": [
+    "NV-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il sottogruppo «Organizzazione ghost» (locales/it/shell.json:189) passa per `inizialeMaiuscola` (app/(authenticated)/layout.tsx:546), che alza solo la prima lettera",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "«Organizzazione Ghost»"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+   "misura": "processo A: domanda all'assistente su un dato della pagina con il Responsabile Direzione HR di RTL e con un PLATFORM_ADMIN"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina"
+  },
+  {
+   "criteri": [
+    "AC-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "i nomi accessibili dei comandi si leggono a pagina aperta",
+   "misura": "processo A: axe-core, regole button-name e link-name"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "errori di rete e console si vedono solo dal vivo",
+   "misura": "processo A: console e chiamate /v1/*"
+  },
+  {
+   "criteri": [
+    "PC-04",
+    "VA-04",
+    "MK-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il cockpit ha solo la vista Oggi: Mese e Trimestre sono spenti con «Arriva con la fotografia notturna degli strumenti» (backstage/_components/cockpit.tsx:182-189, locales/it/admin.json:2839); la struttura è la forma di oggi e la storia è un registro di periodi, non un andamento: i 36 mesi di RTL non si vedono",
+   "gravita": "media",
+   "classe": "fotografia-senza-andamento",
+   "proposta": "Andamento di ogni strumento sui 36 mesi di RTL con il confronto col mese prima; la vista Oggi resta la prima"
+  },
+  {
+   "criteri": [
+    "VA-12",
+    "AG-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "gli interventi preparati sono «in attesa di conferma» (backstage/_components/cockpit.tsx:471) ma nessun comando li conferma o li scarta; la scheda dello strumento lo dichiara: «Manca ancora la funzione che crea e conferma l'intervento da qui» (backstage/_components/cockpit.tsx:581, locales/it/common.json:2921). ADR-0063 D3 vuole che gli agenti preparino e le persone confermino (0063_heuresys_ai_driven_l_organizzazione_ghost.md:68)",
+   "gravita": "grave",
+   "classe": "proposta-senza-luogo-di-conferma",
+   "proposta": "Conferma e scarto dell'intervento nella sua scheda, con chi deve decidere, il riepilogo di che cosa cambia e il motivo"
+  },
+  {
+   "criteri": [
+    "VA-13",
+    "AG-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "l'intervento arriva con effetto atteso, fonti e controllo di equità (schemas/cockpit.ts:126-130) e la riga ne mostra solo titolo, piano, «Tocca persone» e data (backstage/_components/cockpit.tsx:470-477); anche `computedCount`, quanti strumenti l'API calcola su quanti il catalogo dichiara (schemas/cockpit.ts:142-143), non si mostra. ADR-0063 D6 vuole l'equità dichiarata e le fonti cliccabili (0063_heuresys_ai_driven_l_organizzazione_ghost.md:83-84)",
+   "gravita": "grave",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Nella riga dell'intervento effetto atteso, fonti cliccabili ed esito del controllo di equità; in testa «N strumenti calcolati su M»"
+  },
+  {
+   "criteri": [
+    "VA-13",
+    "AG-11"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Cockpit dei ruoli",
+   "evidenza": "l'API della decisione sul cockpit accetta il motivo (schemas/cockpit.ts:191, modules/cockpit/service.ts:153) ma la conferma non lo chiede (backstage/_components/cockpit-ruoli.tsx:57-62) e la colonna «Ultimo passaggio» dice solo data e persona (backstage/_components/cockpit-ruoli.tsx:83-87); ADR-0063 D7 vuole le decisioni con il motivo (0063_heuresys_ai_driven_l_organizzazione_ghost.md:86)",
+   "gravita": "lieve",
+   "classe": "decisione-senza-motivo",
+   "proposta": "Campo «motivo» nella conferma (obbligatorio per ritirare) e il motivo accanto all'ultimo passaggio"
+  },
+  {
+   "criteri": [
+    "VA-15"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Interventi preparati",
+   "evidenza": "gli interventi in coda mostrano solo la data (backstage/_components/cockpit.tsx:476): non chi deve confermarli, da quanti giorni aspettano né entro quando; in testa non c'è «N in attesa»",
+   "gravita": "media",
+   "classe": "coda-senza-chi-deve-decidere",
+   "proposta": "Per intervento: chi decide (il titolare del ruolo), da quando aspetta, entro quando; in testa quanti attendono"
+  },
+  {
+   "criteri": [
+    "RA-04",
+    "AC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "testo delle barre a `text-[10.5px]` (backstage/_components/cockpit.tsx:344), etichette a 11 px (backstage/_components/cockpit.tsx:59) e riga di «Tocca persone» e data a `text-[11px]` (backstage/_components/cockpit.tsx:475)",
+   "gravita": "lieve",
+   "classe": "testo-sotto-soglia-nei-diagrammi",
+   "proposta": "Almeno 12 px per ogni testo di dato"
+  },
+  {
+   "criteri": [
+    "ET-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la voce sorella descrive «il cockpit dell'organizzazione ghost» (locales/it/admin.json:3076) ma il calcolo legge il catalogo senza distinguere il ruolo (modules/cockpit/repository.ts:79) e il titolo è quello della sola divisione Risorse Umane (locales/it/admin.json:2823); il bollino «Prova · lo usa solo l'agente» è fisso (backstage/_components/cockpit.tsx:174-176) e non legge lo stato del cockpit, che può essere «Approvato» (schemas/cockpit.ts:168)",
+   "gravita": "media",
+   "classe": "etichetta-che-inganna",
+   "proposta": "Titolo «Cockpit della divisione HR» e bollino preso dallo stato del ruolo; un cockpit per ogni Capo quando esiste"
+  },
+  {
+   "criteri": [
+    "AG-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Cockpit dei ruoli",
+   "evidenza": "per approvare, rimettere in prova o ritirare un cockpit la conferma dice solo il nome del ruolo (backstage/_components/cockpit-ruoli.tsx:130-133, locales/it/admin.json:2983): non mostra il modello, i suoi strumenti né le soglie che entrano in uso",
+   "gravita": "media",
+   "classe": "decisione-senza-vedere-la-proposta",
+   "proposta": "Nella conferma il modello di cockpit, gli strumenti e le soglie che si approvano o si ritirano"
+  },
+  {
+   "criteri": [
+    "TB-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Cockpit dei ruoli",
+   "evidenza": "nel Cockpit dei ruoli la colonna Decisioni viene prima dello Stato (backstage/_components/cockpit-ruoli.tsx:88-102)",
+   "gravita": "lieve",
+   "classe": "stato-non-in-coda",
+   "proposta": "Stato come ultima colonna di dati, poi le decisioni"
+  },
+  {
+   "criteri": [
+    "AG-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "«Nessuna spia accesa» vale per gli strumenti misurati (locales/it/admin.json:2874); quelli senza valore sono elencati a parte con il perché (backstage/_components/cockpit.tsx:486-515)"
+  },
+  {
+   "criteri": [
+    "RA-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "barre con soglie e obiettivo per confrontare il valore con la norma (backstage/_components/cockpit.tsx:320-351)"
+  },
+  {
+   "criteri": [
+    "RA-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "ogni barra e ogni allarme aprono la scheda dello strumento (backstage/_components/cockpit.tsx:368, backstage/_components/cockpit.tsx:401)"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "rosso, ambra e verde hanno lo stesso senso in tutto il cockpit (backstage/_components/cockpit.tsx:45-57) e le forme lo ripetono (locales/it/admin.json:2918)"
+  },
+  {
+   "criteri": [
+    "RA-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la scala parte da zero ed è simmetrica solo con un valore negativo (backstage/_components/cockpit.tsx:298-309)"
+  },
+  {
+   "criteri": [
+    "VD-13"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la soglia tiene il verso, «ambra sotto» o «rosso sopra» (locales/it/admin.json:2942-2945), e l'obiettivo segue la polarità dello strumento (backstage/_components/cockpit.tsx:312-318)"
+  },
+  {
+   "criteri": [
+    "VD-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "gli strumenti senza valore hanno il loro elenco con il perché (backstage/_components/cockpit.tsx:486-515)"
+  },
+  {
+   "criteri": [
+    "VD-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "ogni strumento porta la base «N su D» (locales/it/admin.json:2937) e la scala segue l'unità (backstage/_components/cockpit.tsx:298-309)"
+  },
+  {
+   "criteri": [
+    "VA-05",
+    "VA-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "gli allarmi sono divisi in avvisi, azione immediata, e attenzioni, azione nel breve, e aprono la scheda con definizione, soglia e motivazione (backstage/_components/cockpit.tsx:389-429, backstage/_components/cockpit.tsx:517-552)"
+  },
+  {
+   "criteri": [
+    "VA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "le spie del cockpit (posizioni vacanti, riporti oltre soglia, contratti a termine) non si vedono dall'anagrafica (backstage/_components/cockpit.tsx:255-283, backstage/_components/cockpit.tsx:389-429)"
+  },
+  {
+   "criteri": [
+    "VA-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "l'organico si apre per genere, età, anzianità e contratti (backstage/_components/cockpit.tsx:255-283) e gli strumenti per squadra (backstage/_components/cockpit.tsx:431-456)"
+  },
+  {
+   "criteri": [
+    "ET-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "ogni strumento ha la scheda con definizione, fonti, soglia e motivazione (backstage/_components/cockpit.tsx:517-552)"
+  },
+  {
+   "criteri": [
+    "AC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "le forme dicono lo stato anche senza colore: cerchio, anello, triangolo, tratteggio (locales/it/admin.json:2918)"
+  },
+  {
+   "criteri": [
+    "IN-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "Mese e Trimestre sono spenti con il motivo al passaggio (backstage/_components/cockpit.tsx:184-186)"
+  },
+  {
+   "criteri": [
+    "RS-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il cockpit aggrega sull'organico intero del cliente (backstage/_components/cockpit.tsx:255-283)"
+  },
+  {
+   "criteri": [
+    "RS-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il cockpit ha squadre su retribuzioni e valutazioni (locales/it/admin.json:2879, locales/it/admin.json:2883) e lo apre anche il mandato di piattaforma",
+   "misura": "su RTL con un PLATFORM_ADMIN: gli strumenti delle squadre Amministrazione e retribuzioni e Obiettivi e valutazioni escono mascherati"
+  },
+  {
+   "criteri": [
+    "VD-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "i valori degli strumenti si giudicano sul dato",
+   "misura": "su RTL con il Responsabile Direzione HR: età media, riporti per responsabile, contratti a termine e vacanti del cockpit contro l'anagrafica"
+  },
+  {
+   "criteri": [
+    "VD-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la cadenza di ogni strumento sta nella sua scheda (backstage/_components/cockpit.tsx:517-552); dal codice non si sa se la riga dei Parametri di volo dice il periodo",
+   "misura": "su RTL: aprire i Parametri di volo e controllare che ogni misura di flusso dichiari il periodo nella riga"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il modello di cockpit può mancare per costruzione: stato «Da preparare» (schemas/cockpit.ts:168), cella «Nessun modello ancora» (backstage/_components/cockpit-ruoli.tsx:81)",
+   "misura": "su RTL: quanti ruoli del Cockpit dei ruoli hanno «Nessun modello ancora»"
+  },
+  {
+   "criteri": [
+    "RA-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "età media e riporti con un decimale (backstage/_components/cockpit.tsx:265-272); le percentuali degli strumenti si vedono solo dal vivo",
+   "misura": "su RTL: decimali delle percentuali nei Parametri di volo"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "gli strumenti mancanti si elencano con «Calcolo in arrivo» e simili (locales/it/admin.json:2931, backstage/_components/cockpit.tsx:486-515)",
+   "misura": "su RTL: quanti strumenti del cockpit sono fra i mancanti"
+  },
+  {
+   "criteri": [
+    "MK-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "gli interventi si leggono da una tabella (modules/cockpit/repository.ts:713-727); dal codice della pagina non si vede quale corsa li prepara",
+   "misura": "su RTL: quanti interventi preparati esistono e quale agente o regola li ha scritti"
+  },
+  {
+   "criteri": [
+    "SP-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "pannelli affiancati di lunghezza diversa (backstage/_components/cockpit.tsx:353-515)",
+   "misura": "processo A: altezze dei pannelli affiancati del cockpit a 1440 px"
+  },
+  {
+   "criteri": [
+    "TB-03",
+    "TB-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "larghezze delle colonne e ripiegamento si vedono a pagina aperta",
+   "misura": "processo A: Cockpit dei ruoli a 1440 e 390 px"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la decisione sul cockpit è negata all'agente di proposito (modules/cockpit/service.ts:141); se l'agente legga cockpit e Backstage con lo stesso permesso non si vede dalla pagina",
+   "misura": "nel catalogo degli strumenti dell'agente: lettura di /v1/ghost-units e /v1/cockpit con il permesso della persona"
+  },
+  {
+   "criteri": [
+    "AG-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun testo grezzo dell'agente: titoli e piani degli interventi e testi del cockpit vengono dal dizionario e dalle tabelle"
+  },
+  {
+   "criteri": [
+    "IN-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la decisione sul cockpit aggiorna la tabella con la risposta (backstage/_components/cockpit-ruoli.tsx:63-64)"
+  },
+  {
+   "criteri": [
+    "RS-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "le decisioni sul cockpit compaiono solo con `canDecide` (backstage/_components/cockpit-ruoli.tsx:88)"
+  },
+  {
+   "criteri": [
+    "RS-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "TENANT_ADMIN non ha `ghost_unit:read` (db/migrations/000526_i_permessi_del_backstage.sql:36-39)"
+  },
+  {
+   "criteri": [
+    "VD-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "«Dato misurato il» nell'intestazione del cockpit (backstage/_components/cockpit.tsx:190-192) e la fonte di ogni strumento nella sua scheda (backstage/_components/cockpit.tsx:531)"
+  },
+  {
+   "criteri": [
+    "AC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "un h1 dall'intestazione comune (components/intestazione-pagina.tsx:33) e h2 nei pannelli (backstage/_components/cockpit.tsx:172)"
+  },
+  {
+   "criteri": [
+    "MK-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuno strumento di lavorazione interna a video"
+  },
+  {
+   "criteri": [
+    "ET-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il nome inglese del modello di cockpit si usa con l'inglese (backstage/_components/cockpit-ruoli.tsx:81)"
+  },
+  {
+   "criteri": [
+    "ET-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "accesso negato con il motivo e il passo dopo (locales/it/admin.json:2590)"
+  },
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "Albero, Elenco, Storia, Deriva e Cockpit parlano dell'organizzazione ghost del cliente scelto (organization/backstage/page.tsx:197-207); la scheda Conoscenza è giudicata in PC-08"
+  },
+  {
+   "criteri": [
+    "PC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il riepilogo nomina il cliente (organization/backstage/page.tsx:176), il cockpit lo ripete nel sottotitolo (backstage/_components/cockpit.tsx:173), la conoscenza dice se parla di tutti i clienti o del tuo (locales/it/admin.json:2629)"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il sottogruppo ha due pagine e la seconda (agents/cockpit/page.tsx:69-72) ripete la scheda Cockpit del Backstage (organization/backstage/page.tsx:200) con gli stessi due componenti in ordine inverso: vedi la tavola B5 nella scheda",
+   "gravita": "media",
+   "classe": "pagina-doppione",
+   "proposta": "Una sola casa per il cockpit: la voce Cockpit; nel Backstage un rimando"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il riepilogo conta un vertice, le divisioni, le direzioni e i ruoli di Capo filiale sullo stesso insieme di unità (organization/backstage/page.tsx:167-179)"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "`ghost_unit:read` solo a PLATFORM_ADMIN e HRMS_MANAGER (db/migrations/000526_i_permessi_del_backstage.sql:36-39); la pagina lo controlla (organization/backstage/page.tsx:66, organization/backstage/page.tsx:93-96) e il mandato di piattaforma sceglie il cliente (organization/backstage/page.tsx:98-105)"
+  },
+  {
+   "criteri": [
+    "PC-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "cliente, unità, divisioni, direzioni e «Calcolato il» in testa (organization/backstage/page.tsx:175-185)"
+  },
+  {
+   "criteri": [
+    "PC-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il Backstage tiene tre contesti: la struttura ghost, il cockpit, che ha anche la sua voce (organization/backstage/page.tsx:200), e la conoscenza dell'assistente, che parla delle risposte dell'assistente anche di tutti i clienti insieme (backstage/_components/conoscenza.tsx:39-48, locales/it/admin.json:2629)",
+   "gravita": "media",
+   "classe": "pagina-doppione",
+   "proposta": "Il Backstage per la struttura e i Capi; il cockpit nella sua voce; la conoscenza dell'assistente sotto Assistenti"
+  },
+  {
+   "criteri": [
+    "PC-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun catalogo comune: le unità ghost sono ricavate dall'albero del cliente (backstage/_components/dati.ts:85-120)"
+  },
+  {
+   "criteri": [
+    "VD-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "lo stesso organico compare in Panoramica e Organigramma; solo il dato dice se coincide",
+   "misura": "su RTL: persone attive e posizioni del cockpit (backstage/_components/cockpit.tsx:262-263) contro Panoramica e Organigramma alla stessa data"
+  },
+  {
+   "criteri": [
+    "VD-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "le unità ghost vengono dall'albero vivo del cliente (backstage/_components/dati.ts:85-120)"
+  },
+  {
+   "criteri": [
+    "VD-09"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "residui di collaudo si vedono solo nel dato",
+   "misura": "su RTL: unità, persone e posizioni del Backstage senza utenze o unità di prova"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "i conti del riepilogo sono sull'insieme intero delle unità ghost (organization/backstage/page.tsx:167-168) e le persone per unità sull'organigramma intero (backstage/_components/dati.ts:123-127), non su una pagina di righe"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "date con `fmt.data` e `fmt.dataOra` (organization/backstage/page.tsx:185, organization/backstage/page.tsx:254, organization/backstage/page.tsx:282-283)"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il Capo filiale è un ruolo solo per tutte le filiali e la pagina lo dice (locales/it/admin.json:2812)"
+  },
+  {
+   "criteri": [
+    "VD-14"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna previsione nella pagina"
+  },
+  {
+   "criteri": [
+    "VA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "«com'è fatta l'organizzazione ghost del cliente, chi affianca chi, ed è allineata all'albero vivo?» (locales/it/admin.json:2589)"
+  },
+  {
+   "criteri": [
+    "VA-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "deriva e riforma servono a tenere i Capi allineati all'albero vivo (organization/backstage/page.tsx:309-382)"
+  },
+  {
+   "criteri": [
+    "VA-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "deriva contro l'albero vivo (organization/backstage/page.tsx:331), strumenti contro soglia e obiettivo (backstage/_components/cockpit.tsx:320-351)"
+  },
+  {
+   "criteri": [
+    "VA-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "struttura e cockpit di oggi: la proiezione dell'organico è il mestiere degli scenari, fuori da questa voce"
+  },
+  {
+   "criteri": [
+    "VA-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il cockpit concentra spie, organico, parametri e allarmi in un pannello (backstage/_components/cockpit.tsx:170-197)"
+  },
+  {
+   "criteri": [
+    "VA-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il codice dell'unità è colonna secondaria (organization/backstage/page.tsx:255)"
+  },
+  {
+   "criteri": [
+    "VA-14",
+    "VA-16",
+    "VA-17"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun piano, obbligo o scenario nella pagina"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "albero per la struttura, tabelle per elenco e storia, barre per gli strumenti (organization/backstage/page.tsx:214-307, backstage/_components/cockpit.tsx:320-351)"
+  },
+  {
+   "criteri": [
+    "RA-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il livello si dice «Primo livello», «Sotto il secondo livello» (locales/it/admin.json:2756-2760)"
+  },
+  {
+   "criteri": [
+    "RA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "numeri e date passano da useFormat (organization/backstage/page.tsx:178, organization/backstage/page.tsx:185)"
+  },
+  {
+   "criteri": [
+    "RA-10"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'albero usa il disegno comune con altezza 72vh e doppio clic che apre la scheda (organization/backstage/page.tsx:223-231, locales/it/admin.json:2686)",
+   "misura": "processo A: zoom, spostamento e leggibilità dell'albero del Backstage di RTL a 1440 px"
+  },
+  {
+   "criteri": [
+    "RA-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "i legami dell'albero vengono da `sourceParentId` dell'unità reale (schemas/ghost-units.ts:42)"
+  },
+  {
+   "criteri": [
+    "ET-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "etichette spiegate dalla guida della pagina (organization/backstage/page.tsx:74-83) e dalle legende di ogni scheda (locales/it/admin.json:2686)"
+  },
+  {
+   "criteri": [
+    "ET-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la colonna Codice mostra il codice dell'unità ghost (organization/backstage/page.tsx:255)",
+   "misura": "su RTL: forma del codice ghost, codice dell'unità o codice di lavoro"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "lo stesso oggetto è «cliente» nel riepilogo e nel sottotitolo del cockpit (locales/it/admin.json:2824) e «tenant» nel caricamento e nel vuoto del cockpit (locales/it/admin.json:2969, locales/it/admin.json:2997)",
+   "gravita": "lieve",
+   "classe": "un-concetto-molti-nomi",
+   "proposta": "Un nome solo in tutta la pagina"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "responsabile «Cognome, Nome» secondo lo schema (schemas/ghost-units.ts:50-52)",
+   "misura": "su RTL: forma dei nomi in Elenco e nella scheda dell'unità"
+  },
+  {
+   "criteri": [
+    "ET-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "titoli in maiuscolo dentro la pagina: «Cockpit dei ruoli» (backstage/_components/cockpit-ruoli.tsx:108), i titoli dei pannelli del cockpit (backstage/_components/cockpit.tsx:60), le intestazioni di colonna (components/data-table-panel.tsx:247)",
+   "gravita": "lieve",
+   "classe": "intestazioni-tabella-maiuscole-11px",
+   "proposta": "Maiuscolo solo per i gruppi della barra"
+  },
+  {
+   "criteri": [
+    "ET-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "titoli delle schede che dicono che cosa c'è: Albero, Elenco, Storia, Deriva"
+  },
+  {
+   "criteri": [
+    "ET-11"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "l'intestazione «Livello» dell'Elenco (organization/backstage/page.tsx:245) prende dal glossario la spiegazione del livello d'inquadramento del contratto collettivo (locales/it/common.json:2369-2371, lib/glossario.ts:52)",
+   "gravita": "lieve",
+   "classe": "spiegazione-per-omonimia",
+   "proposta": "Voce di glossario propria per il gradino del Backstage, o intestazione che non la richiami"
+  },
+  {
+   "criteri": [
+    "ET-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "qui «Livello» è il gradino del Backstage (locales/it/admin.json:2756-2760), altrove l'inquadramento contrattuale (locales/it/common.json:2369-2371)",
+   "gravita": "lieve",
+   "classe": "stesso-nome-per-concetti-diversi",
+   "proposta": "«Gradino» o «Livello nel Backstage»"
+  },
+  {
+   "criteri": [
+    "TB-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "colonne per capire la struttura: unità, tipo, livello, unità sopra, responsabile, persone (organization/backstage/page.tsx:243-259)"
+  },
+  {
+   "criteri": [
+    "TB-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "intestazioni brevi e parlanti (organization/backstage/page.tsx:243-259)"
+  },
+  {
+   "criteri": [
+    "TB-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "nove colonne nell'Elenco, una secondaria (organization/backstage/page.tsx:243-259)",
+   "misura": "processo A: Elenco e Storia a 1440 px"
+  },
+  {
+   "criteri": [
+    "TB-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tabella comune con 50 righe per pagina (organization/backstage/page.tsx:271)"
+  },
+  {
+   "criteri": [
+    "TB-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le colonne di Elenco, Storia e Cockpit dei ruoli non si ordinano: la tabella comune ordina solo su comando dell'assistente (components/data-table-panel.tsx:121-122)",
+   "gravita": "lieve",
+   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+   "proposta": "Ordinamento per colonna"
+  },
+  {
+   "criteri": [
+    "TB-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'Elenco non ha ricerca (organization/backstage/page.tsx:262-273)",
+   "misura": "su RTL: quante unità ha il Backstage; oltre 50 serve la ricerca"
+  },
+  {
+   "criteri": [
+    "TB-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "trattino nella cella vuota (organization/backstage/page.tsx:246, backstage/_components/cockpit-ruoli.tsx:86)"
+  },
+  {
+   "criteri": [
+    "TB-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "righe e riquadri aprono la scheda a cascata dell'unità ghost (backstage/_components/scheda-ghost.tsx:229-289)"
+  },
+  {
+   "criteri": [
+    "TB-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "l'Elenco è di unità; i totali delle persone stanno nel cockpit (backstage/_components/cockpit.tsx:255-283)"
+  },
+  {
+   "criteri": [
+    "SP-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "chi vede il cockpit lo trova come prima scheda, con le spie (organization/backstage/page.tsx:199-200)"
+  },
+  {
+   "criteri": [
+    "SP-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "schede orizzontali con la scheda nell'indirizzo (components/schede-pagina.tsx:32-38)"
+  },
+  {
+   "criteri": [
+    "SP-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "intestazione comune con guida e rimando (organization/backstage/page.tsx:70-91)"
+  },
+  {
+   "criteri": [
+    "SP-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "`max-w-[96rem]` (organization/backstage/page.tsx:69) contro `max-w-7xl` delle pagine sorelle del gruppo (agents/tokens/page.tsx:56, org-director/advisor/page.tsx:139)",
+   "gravita": "lieve",
+   "classe": "larghezze-di-pagina-diverse",
+   "proposta": "Una larghezza per tutte le pagine del gruppo"
+  },
+  {
+   "criteri": [
+    "SP-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il riepilogo e lo stato della forma vengono prima delle schede"
+  },
+  {
+   "criteri": [
+    "SP-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la riforma sta nella scheda Deriva, dietro un pulsante con conferma (organization/backstage/page.tsx:349-379)"
+  },
+  {
+   "criteri": [
+    "SP-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "ogni scheda porta il suo contenuto (organization/backstage/page.tsx:197-207)"
+  },
+  {
+   "criteri": [
+    "IN-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il doppio clic e la riga aprono la scheda dell'unità; la barra apre lo strumento (backstage/_components/scheda-ghost.tsx:229-289, backstage/_components/cockpit.tsx:368)"
+  },
+  {
+   "criteri": [
+    "IN-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la riforma senza permesso è spenta con il motivo (organization/backstage/page.tsx:349-353, locales/it/admin.json:2718)"
+  },
+  {
+   "criteri": [
+    "IN-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "letture fatte su totali con la barra (organization/backstage/page.tsx:152-163, organization/backstage/page.tsx:191-193)"
+  },
+  {
+   "criteri": [
+    "IN-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "scheda dell'unità a cascata in modale grande (backstage/_components/scheda-ghost.tsx:243)"
+  },
+  {
+   "criteri": [
+    "IN-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la legenda dice che il doppio clic apre la scheda (locales/it/admin.json:2686)"
+  },
+  {
+   "criteri": [
+    "IN-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "riforma con conferma che dice quante differenze si chiudono (organization/backstage/page.tsx:367-379, locales/it/admin.json:2720-2721); decisione sul cockpit con conferma (backstage/_components/cockpit-ruoli.tsx:126-146)"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il cliente scelto resta nello stato della pagina (organization/backstage/page.tsx:101) e non nell'indirizzo, che pure lo legge (organization/backstage/page.tsx:48)",
+   "gravita": "lieve",
+   "classe": "stato-non-nell-indirizzo",
+   "proposta": "Il cliente nell'indirizzo"
+  },
+  {
+   "criteri": [
+    "IN-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la riforma chiude e apre periodi che si rileggono nella Storia (organization/backstage/page.tsx:276-307)"
+  },
+  {
+   "criteri": [
+    "IN-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il rimando «← Organigramma» porta alla pagina dell'albero vivo (organization/backstage/page.tsx:86-90)"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "titolo «Backstage» (locales/it/admin.json:2588) uguale alla voce (locales/it/shell.json:118)"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "voce aperta con `ghost_unit:read` (db/migrations/000538_le_voci_di_menu_del_backstage_e_della_configurazione_degli_agenti.sql:44), lo stesso permesso della pagina (organization/backstage/page.tsx:66)"
+  },
+  {
+   "criteri": [
+    "NV-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "la rotta non ha parametri di percorso"
+  },
+  {
+   "criteri": [
+    "NV-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "rimando all'Organigramma in testa (organization/backstage/page.tsx:86-90)"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la voce è il cuore del sottogruppo Organizzazione ghost"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "caricamento con l'avanzamento delle quattro letture (organization/backstage/page.tsx:152-163)"
+  },
+  {
+   "criteri": [
+    "ST-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "vuoto con il motivo (organization/backstage/page.tsx:194-195)"
+  },
+  {
+   "criteri": [
+    "ST-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "errore con riprova (organization/backstage/page.tsx:165)"
+  },
+  {
+   "criteri": [
+    "ST-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "accesso negato con il motivo (organization/backstage/page.tsx:96, locales/it/admin.json:2590)"
+  },
+  {
+   "criteri": [
+    "ST-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "delle quattro letture (organization/backstage/page.tsx:120-126) solo quella delle unità ha un errore a pagina (organization/backstage/page.tsx:165); se cade l'organigramma vivo le persone diventano «—» (backstage/_components/dati.ts:123-127) senza dirlo",
+   "gravita": "lieve",
+   "classe": "errore-mostrato-come-vuoto",
+   "proposta": "Avviso «persone non disponibili» quando l'organigramma vivo non risponde"
+  },
+  {
+   "criteri": [
+    "AG-01",
+    "MK-02",
+    "AG-13"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la scheda di un'unità ghost mostra l'unità reale: tipo, livello, responsabile, persone, posizioni, storia (backstage/_components/scheda-ghost.tsx:96-186), e del Capo agente solo la frase «Il Capo agente di … affianca …» (locales/it/admin.json:2773); lo schema non porta niente del Capo (schemas/ghost-units.ts:34-57): né versione, istruzioni, strumenti e batteria di prove che ADR-0063 vuole in anagrafe (0063_heuresys_ai_driven_l_organizzazione_ghost.md:55), né la squadra, né che cosa ha trovato o proposto",
+   "gravita": "grave",
+   "classe": "organizzazione-ghost-senza-agenti",
+   "proposta": "Scheda del Capo: versione, istruzioni, strumenti, prove, squadra, segnalazioni e proposte aperte del suo perimetro, consumo e ultima corsa"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la storia dei periodi dice il motivo ma non chi ha fatto la riforma (organization/backstage/page.tsx:280-286); lo schema non ha l'autore (schemas/ghost-units.ts:54-57)",
+   "gravita": "lieve",
+   "classe": "corsa-senza-motivo-ne-autore",
+   "proposta": "Chi ha riformato e quando, in ogni periodo aperto o chiuso"
+  },
+  {
+   "criteri": [
+    "AG-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il riepilogo è una frase con cliente, unità, divisioni e direzioni (organization/backstage/page.tsx:175-181)"
+  },
+  {
+   "criteri": [
+    "RS-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nomi di persone solo nella scheda dell'unità, ai due mandati che aprono la pagina (db/migrations/000526_i_permessi_del_backstage.sql:36-39)"
+  },
+  {
+   "criteri": [
+    "RS-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun campo mascherato nella pagina"
+  },
+  {
+   "criteri": [
+    "RS-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la voce dichiara che `ghost_unit` non porta dati di persona (db/migrations/000538_le_voci_di_menu_del_backstage_e_della_configurazione_degli_agenti.sql:18-19, lib/scope/data-classes.ts:187) ma la scheda mostra persone e posizioni dell'unità (backstage/_components/scheda-ghost.tsx:166-186)",
+   "gravita": "lieve",
+   "classe": "classe-di-dato-non-dichiarata",
+   "proposta": "Dichiarare la classe dei dati di persona della rubrica per la voce"
+  },
+  {
+   "criteri": [
+    "MK-01",
+    "AG-13"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Workday Agent System of Record tiene ogni agente in un registro con stato, profilo, abilità e analisi d'uso e di costo (scheda B6); il Backstage mostra le unità e non gli agenti",
+   "gravita": "media",
+   "classe": "organizzazione-ghost-senza-agenti",
+   "proposta": "Il registro dei Capi e delle squadre accanto all'albero"
+  },
+  {
+   "criteri": [
+    "MK-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il Backstage ha la cura grafica delle pagine migliori: guida, schede, albero comune, conferme"
+  },
+  {
+   "criteri": [
+    "VD-15",
+    "VD-16",
+    "VA-18",
+    "IN-13",
+    "AG-12",
+    "AG-14",
+    "AG-15",
+    "RS-08",
+    "RS-09",
+    "RS-10"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

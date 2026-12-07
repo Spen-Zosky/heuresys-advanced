@@ -1,0 +1,1023 @@
+{
+ "rotta": "/me/delegations",
+ "gruppo": "IL MIO SPAZIO",
+ "sottogruppo": "Il mio lavoro",
+ "voce": "Le mie deleghe",
+ "file": "apps/web/src/app/(authenticated)/me/delegations/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «Il mio spazio» (locales/it/shell.json:13) si legge in maiuscolo"
+  },
+  {
+   "criteri": [
+    "NV-05",
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «Le mie deleghe» (locales/it/shell.json:95) e sottogruppo «Il mio lavoro» (locales/it/shell.json:180) restano con le parole piene in minuscolo",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "Iniziale maiuscola per ogni parola piena della voce e del sottogruppo («Le Mie Deleghe», «Il Mio Lavoro»)"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "lib/agente/pagine-idonee.generated.ts:66 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
+   "misura": "processo A: domanda all'assistente su un dato della pagina con due persone di RTL (un impiegato di filiale e un capo con persone in catena)"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il tempo di risposta delle chiamate non si legge dal codice",
+   "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL, annotando le chiamate /v1/* lente"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "gli errori di rete e di console si vedono solo dal vivo",
+   "misura": "processo A: aprire e usare la pagina con una persona di RTL e leggere rete e console"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "le uscite dal guscio si vedono solo a video",
+   "misura": "processo A: schermate a 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto, tastiera e fuoco si misurano solo dal vivo",
+   "misura": "processo A: axe e giro da tastiera sulla pagina"
+  },
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "page.tsx:54-69 le quattro chiamate sono /v1/me/delegations*, le deleghe e le approvazioni di chi guarda"
+  },
+  {
+   "criteri": [
+    "PC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "ogni blocco dice di chi è: proposte, deleghe conferite, ricevute, da decidere per conto di altri (locales/it/ess.json:898, locales/it/ess.json:937, locales/it/ess.json:944, locales/it/ess.json:950)"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "cinque blocchi a carta in colonna (page.tsx:6-11) contro la tabella con conteggi di Le mie approvazioni (me/approvals/page.tsx:43-88) e la tabella a mano con schede di Le mie richieste (me/requests/page.tsx:108-151): la stessa decisione (approvare) ha una forma qui, un'altra nella posta in arrivo (me/inbox/page.tsx:180-204)",
+   "gravita": "media",
+   "classe": "sottogruppo-lavoro-disomogeneo",
+   "proposta": "Un'ossatura per il sottogruppo e un solo componente per «approva o respingi»"
+  },
+  {
+   "criteri": [
+    "PC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "l'ordine è proposte, modulo, casella, conferite, ricevute (page.tsx:148-311): nessuna sintesi (quante deleghe in vigore, quante richieste aspettano) prima del modulo",
+   "gravita": "lieve",
+   "classe": "modulo-di-creazione-sopra-il-titolo",
+   "proposta": "Sintesi, segnali, poi elenchi; il modulo dietro un pulsante"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun totale scomposto"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la casella per conto di altri legge i passi aperti assegnati al delegante (delegations/repository.ts:306-336) e la regola di ADR-0051 vuole che la delega non dia più di quanto abbia chi delega (0051_attivita_delegate_lungo_la_catena.md:63); il filtro del delegante lo fa il servizio, non letto per intero",
+   "misura": "con un delegato di RTL: aprire la casella per conto e confrontare ogni richiesta con le approvazioni del delegante nella sua posta"
+  },
+  {
+   "criteri": [
+    "PC-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna riga in testa dice quante deleghe ci sono e quali sono in vigore oggi (page.tsx:144-146)",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Una riga di sintesi sotto il titolo"
+  },
+  {
+   "criteri": [
+    "PC-08",
+    "PC-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "un contesto, le deleghe; nessun catalogo"
+  },
+  {
+   "criteri": [
+    "VD-01",
+    "VD-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "«hai N richieste da approvare» nella proposta (delegations/service.ts:319-320) conta i passi aperti di ferie e formazione (delegations/service.ts:302), che la casella della posta conta in un altro modo (me/inbox/page.tsx:128-130)",
+   "misura": "con un capo di RTL: confrontare N della proposta con le approvazioni in attesa della sua posta e della pagina Approvazioni"
+  },
+  {
+   "criteri": [
+    "VD-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la proposta nasce da un'assenza approvata (delegations/repository.ts:355-358) ma non dice quando è stata calcolata; la casella mostra la data della richiesta (page.tsx:244) e non da quanti giorni aspetta",
+   "gravita": "lieve",
+   "classe": "dato-disponibile-non-usato",
+   "proposta": "Giorni d'attesa e ora del calcolo"
+  },
+  {
+   "criteri": [
+    "VD-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "liste vuote con il loro testo (page.tsx:267, page.tsx:296)"
+  },
+  {
+   "criteri": [
+    "VD-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«hai N richieste da approvare» (delegations/service.ts:319-320) non dice di quali tipi (solo ferie e formazione, delegations/service.ts:302)",
+   "gravita": "lieve",
+   "classe": "indicatore-senza-glossario",
+   "proposta": "Nominare i tipi contati"
+  },
+  {
+   "criteri": [
+    "VD-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "ogni delega porta il suo periodo (page.tsx:131-132)"
+  },
+  {
+   "criteri": [
+    "VD-07",
+    "VD-13",
+    "VD-14"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun dato d'industria, raggiungimento o previsione"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il nome del delegato o del delegante cade su «—» (page.tsx:273, page.tsx:302) senza il motivo",
+   "gravita": "lieve",
+   "classe": "colonna-costante-o-vuota-per-costruzione",
+   "proposta": "Il motivo al posto del trattino"
+  },
+  {
+   "criteri": [
+    "VD-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun testo di prova (page.tsx:144-313)"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "proposte, candidati e casella li calcola l'API (delegations/service.ts:300-331)"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la proposta scrive le date dell'assenza come le dà il database, «dal 2026-12-20 al 2026-12-31» (`::text`, delegations/repository.ts:355; frase composta in delegations/service.ts:319)",
+   "gravita": "media",
+   "classe": "data-iso-a-video",
+   "proposta": "Date gg/mm/aaaa composte nella lingua di chi guarda"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "una delega per riga, dall'API (page.tsx:270)",
+   "misura": "query su RTL: deleghe doppie per delegante, delegato, oggetto e periodo"
+  },
+  {
+   "criteri": [
+    "VA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la pagina risponde a «chi può decidere per me quando sono assente, e che cosa devo decidere per altri» (page.tsx:6-11)"
+  },
+  {
+   "criteri": [
+    "VA-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "proposte e casella servono a decidere (page.tsx:148-261)"
+  },
+  {
+   "criteri": [
+    "VA-03",
+    "VA-04",
+    "VA-07",
+    "VA-09",
+    "VA-14",
+    "VA-16",
+    "VA-17"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "elenchi di deleghe e richieste: nessuna misura da confrontare, scomporre o proiettare"
+  },
+  {
+   "criteri": [
+    "VA-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la proposta dice che cosa (assenza in arrivo con richieste aperte), perché e che cosa fare (delegare a chi ha già seguito, delegations/service.ts:318-323)"
+  },
+  {
+   "criteri": [
+    "VA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "porta in superficie le approvazioni che resterebbero ferme durante l'assenza (delegations/service.ts:303-319)"
+  },
+  {
+   "criteri": [
+    "VA-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la casella è ordinata per data di creazione (delegations/repository.ts:337) senza priorità né scadenza (il campo priorità arriva, delegations/repository.ts:342, e non si mostra)",
+   "gravita": "lieve",
+   "classe": "coda-senza-chi-deve-decidere",
+   "proposta": "Ordine per scadenza o attesa, con la priorità"
+  },
+  {
+   "criteri": [
+    "VA-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il modulo aperto occupa il primo schermo (page.tsx:177-230) prima delle deleghe in vigore",
+   "gravita": "lieve",
+   "classe": "modulo-di-creazione-sopra-il-titolo",
+   "proposta": "Modulo dietro un pulsante"
+  },
+  {
+   "criteri": [
+    "VA-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "ogni blocco serve a una decisione (page.tsx:6-11)"
+  },
+  {
+   "criteri": [
+    "VA-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "dalla casella non si apre la richiesta: titolo, per conto di chi, chi la chiede, data e due pulsanti (page.tsx:239-255)",
+   "gravita": "media",
+   "classe": "decisione-senza-vedere-la-proposta",
+   "proposta": "Ogni riga apre la richiesta con il suo contenuto"
+  },
+  {
+   "criteri": [
+    "VA-13"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il testo della richiesta, il tipo e la priorità arrivano (delegations/repository.ts:341-342) e la casella non li mostra (page.tsx:239-245)",
+   "gravita": "lieve",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Mostrarli"
+  },
+  {
+   "criteri": [
+    "VA-15"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la casella per conto di altri dice per chi e da quando (page.tsx:242-244) ma non da quanti giorni aspetta né la scadenza",
+   "gravita": "media",
+   "classe": "coda-senza-chi-deve-decidere",
+   "proposta": "Giorni d'attesa e scadenza per riga"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "elenchi con testo e pastiglie di stato (page.tsx:120-129)"
+  },
+  {
+   "criteri": [
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-08",
+    "RA-09",
+    "RA-10",
+    "RA-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico né numero decimale"
+  },
+  {
+   "criteri": [
+    "RA-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il titolo della richiesta da decidere è quello salvato dall'API (page.tsx:240): per le ferie è «Time off VACATION 2026-… → … (Ng)» (time-off/service.ts:125)",
+   "gravita": "media",
+   "classe": "testo-composto-nel-server",
+   "proposta": "Titolo ricomposto nella lingua di chi guarda dai metadati (tipo, dal, al, giorni), come fa Le mie richieste (me/requests/page.tsx:92-93)"
+  },
+  {
+   "criteri": [
+    "RA-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "date dell'assenza in forma ISO nella proposta (delegations/repository.ts:355; delegations/service.ts:319)",
+   "gravita": "media",
+   "classe": "data-iso-a-video",
+   "proposta": "fmt.data"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "In vigore verde, sospesa d'avviso, revocata e non in vigore secondarie (page.tsx:120-129)"
+  },
+  {
+   "criteri": [
+    "ET-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "«Da decidere per conto di altri», «Deleghe che hai conferito», «Deleghe che hai ricevuto» (locales/it/ess.json:937, locales/it/ess.json:944, locales/it/ess.json:950) si capiscono"
+  },
+  {
+   "criteri": [
+    "ET-02",
+    "ET-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun indicatore"
+  },
+  {
+   "criteri": [
+    "ET-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il titolo delle richieste di ferie porta il codice del tipo, «VACATION» (time-off/service.ts:125), che la casella mostra così com'è (page.tsx:240)",
+   "gravita": "media",
+   "classe": "codice-tecnico-a-video",
+   "proposta": "Nome del tipo d'assenza"
+  },
+  {
+   "criteri": [
+    "ET-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la spiegazione della proposta è composta in italiano dal server (delegations/service.ts:318-323) e arriva tale e quale anche a chi ha scelto l'inglese (page.tsx:154); i titoli delle ferie sono in inglese anche in italiano (time-off/service.ts:125); un errore senza traduzione mostra il messaggio inglese dell'API (page.tsx:44)",
+   "gravita": "media",
+   "classe": "testo-composto-nel-server",
+   "proposta": "Codice e parametri dall'API, frase nella lingua di chi guarda"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "«delega» e «per conto di» usati allo stesso modo in tutta la pagina (locales/it/ess.json:893-964)"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "chi ha chiesto si scrive «Nome Cognome» (delegations/repository.ts:323) mentre delegati e candidati sono «Cognome, Nome» (delegations/repository.ts:239)",
+   "gravita": "lieve",
+   "classe": "persone-non-cognome-nome",
+   "proposta": "«Cognome, Nome» ovunque"
+  },
+  {
+   "criteri": [
+    "ET-07",
+    "ET-08",
+    "ET-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "titoli che dicono che cosa si trova, plurali giusti (locales/it/ess.json:898-952)"
+  },
+  {
+   "criteri": [
+    "ET-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "vuoti con il motivo: «Nessuna persona riporta a te, quindi non hai attività da delegare» (locales/it/ess.json:946)"
+  },
+  {
+   "criteri": [
+    "ET-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "«Sospesa: fuori dalla catena» (locales/it/ess.json:929) dice esattamente il calcolo di inChain (page.tsx:123-124)"
+  },
+  {
+   "criteri": [
+    "TB-01",
+    "TB-02",
+    "TB-03",
+    "TB-04",
+    "TB-06",
+    "TB-07",
+    "TB-08",
+    "TB-09",
+    "TB-10",
+    "TB-11",
+    "TB-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna tabella: elenchi in carte (page.tsx:269-287)"
+  },
+  {
+   "criteri": [
+    "TB-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "elenchi senza pagine (page.tsx:269-308); la lunghezza dipende dalle deleghe di RTL",
+   "misura": "query su RTL: numero massimo di deleghe conferite o ricevute da una persona"
+  },
+  {
+   "criteri": [
+    "SP-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "carte una sotto l'altra, della stessa larghezza (page.tsx:145)"
+  },
+  {
+   "criteri": [
+    "SP-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il primo schermo, dopo le proposte, è il modulo aperto (page.tsx:177-230)",
+   "gravita": "lieve",
+   "classe": "modulo-di-creazione-sopra-il-titolo",
+   "proposta": "Modulo dietro un pulsante"
+  },
+  {
+   "criteri": [
+    "SP-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "pagina di cinque blocchi brevi (page.tsx:6-11)"
+  },
+  {
+   "criteri": [
+    "SP-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "durante il caricamento e in errore l'intestazione non c'è: la pagina rende solo lo stato (page.tsx:134-140)",
+   "gravita": "lieve",
+   "classe": "doppio-titolo-di-pagina",
+   "proposta": "Intestazione sempre, stato sotto"
+  },
+  {
+   "criteri": [
+    "SP-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "larghezza max-w-5xl come le sorelle (page.tsx:145)"
+  },
+  {
+   "criteri": [
+    "SP-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il modulo di creazione è più evidente delle deleghe in vigore e delle richieste da decidere (page.tsx:177-261)",
+   "gravita": "lieve",
+   "classe": "modulo-di-creazione-sopra-il-titolo",
+   "proposta": "Prima ciò che aspetta una decisione"
+  },
+  {
+   "criteri": [
+    "SP-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«Delega una tua attività» è un modulo aperto nella pagina (page.tsx:177-230), non dietro un pulsante",
+   "gravita": "media",
+   "classe": "modulo-di-creazione-sopra-il-titolo",
+   "proposta": "Pulsante «Delega un'attività» che apre la finestra"
+  },
+  {
+   "criteri": [
+    "SP-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna scheda"
+  },
+  {
+   "criteri": [
+    "IN-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "«Usa questa proposta» riempie il modulo con la proposta (page.tsx:159-164)"
+  },
+  {
+   "criteri": [
+    "IN-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "ogni comando chiama una rotta vera (page.tsx:80-99)"
+  },
+  {
+   "criteri": [
+    "IN-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il modulo si offre solo a chi ha persone nella catena (page.tsx:177); revoca solo sulle deleghe di catena attive (page.tsx:278)"
+  },
+  {
+   "criteri": [
+    "IN-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "dopo ogni scrittura la pagina si aggiorna (page.tsx:71, page.tsx:83-86) e l'errore si dice (page.tsx:219-221, page.tsx:236)"
+  },
+  {
+   "criteri": [
+    "IN-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "approva, respingi e revoca disattivano i pulsanti (page.tsx:248, page.tsx:279) senza animazione",
+   "gravita": "lieve",
+   "classe": "attesa-senza-segnale",
+   "proposta": "Animazione sul pulsante premuto"
+  },
+  {
+   "criteri": [
+    "IN-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna finestra di dettaglio"
+  },
+  {
+   "criteri": [
+    "IN-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "pulsanti per i comandi, testo per i dati (page.tsx:247-255)"
+  },
+  {
+   "criteri": [
+    "IN-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "approvare o respingere per conto di altri (page.tsx:248-255) e revocare una delega (page.tsx:279-282) partono con un clic, senza riepilogo né conferma",
+   "gravita": "media",
+   "classe": "scrittura-senza-conferma",
+   "proposta": "Finestra di conferma con che cosa cambia e per conto di chi"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "una proposta usata e il modulo riempito non stanno nell'indirizzo (page.tsx:74-78)",
+   "gravita": "lieve",
+   "classe": "stato-non-nell-indirizzo",
+   "proposta": "Indirizzo che riapre la proposta"
+  },
+  {
+   "criteri": [
+    "IN-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "le proposte leggono le assenze approvate da sys_time_off_requests (delegations/repository.ts:355-358), dove l'approvazione le scrive (approvals/effects/time-off-request.ts:95)"
+  },
+  {
+   "criteri": [
+    "IN-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun rimando ad altre pagine"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "voce «Le mie deleghe» (locales/it/shell.json:95), titolo «Le mie deleghe» (locales/it/ess.json:894)"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la voce non chiede permessi (000468_le_attivita_delegate_lungo_la_catena.sql:97); le rotte chiedono approval:read:self (me/routes.ts:532), dato a PLATFORM_ADMIN, TENANT_ADMIN, READ_ONLY e USER (000168_me_f5_personal_area.sql:34-35)",
+   "misura": "query su RTL: persone attive senza un ruolo che porti approval:read:self; con una di loro aprire la voce"
+  },
+  {
+   "criteri": [
+    "NV-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "lib/menu-albero.ts:351 la rotta è una voce del sottogruppo"
+  },
+  {
+   "criteri": [
+    "NV-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina di primo livello"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "deleghe della persona: perimetro del gruppo"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "attesa con cerchio e testo (page.tsx:135; components/stato-pagina.tsx:42-43)",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro dei blocchi"
+  },
+  {
+   "criteri": [
+    "ST-02",
+    "ST-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "vuoti con il motivo (page.tsx:267, page.tsx:296); il 403 passa da StatoErrore (page.tsx:139; components/stato-pagina.tsx:130-131)"
+  },
+  {
+   "criteri": [
+    "ST-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "un codice d'errore senza traduzione mostra il messaggio inglese dell'API (page.tsx:44)",
+   "gravita": "lieve",
+   "classe": "errore-dell-api-grezzo",
+   "proposta": "Messaggio generico tradotto e codice nella riga tecnica"
+  },
+  {
+   "criteri": [
+    "ST-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "se proposte, candidati o casella falliscono il blocco sparisce senza dirlo (page.tsx:148, page.tsx:177, page.tsx:232): un errore della casella si legge come «niente da decidere»",
+   "gravita": "media",
+   "classe": "errore-mostrato-come-vuoto",
+   "proposta": "Ogni blocco dichiara il proprio errore"
+  },
+  {
+   "criteri": [
+    "AG-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il riquadro degli agenti sta in testa (components/intestazione-pagina.tsx:43) e la proposta d'agente apre la pagina (page.tsx:148-175)"
+  },
+  {
+   "criteri": [
+    "AG-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la proposta dice da quale dato nasce (assenza approvata con le date e le richieste aperte, delegations/service.ts:318-320) e con quale regola (ADR-0051: 0051_attivita_delegate_lungo_la_catena.md:108)"
+  },
+  {
+   "criteri": [
+    "AG-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la proposta riempie il modulo e la delega nasce solo se la persona la conferisce (page.tsx:159-164; locales/it/ess.json:901)"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le deleghe conferite e ricevute (page.tsx:270-306) non dicono quali decisioni il delegato abbia preso per conto del delegante, che ADR-0051 vuole firmate (0051_attivita_delegate_lungo_la_catena.md:80)",
+   "gravita": "lieve",
+   "classe": "autore-agente-non-distinto",
+   "proposta": "Per ogni delega l'elenco delle decisioni prese «per conto di»"
+  },
+  {
+   "criteri": [
+    "AG-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la frase della proposta è testo composto dal server con le date grezze (delegations/service.ts:318-323)",
+   "gravita": "lieve",
+   "classe": "testo-composto-nel-server",
+   "proposta": "Codice e parametri, frase composta dal client"
+  },
+  {
+   "criteri": [
+    "AG-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "«Sarai assente dal … al … e hai N richieste da approvare» (delegations/service.ts:319-320) si legge come frase con numero e periodo"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "le rotte /v1/me/delegations* esistono per la persona (me/routes.ts:531-575); se l'assistente abbia gli stessi strumenti non si legge da qui",
+   "misura": "python docs/kb/tools/check_concetti_agente.py e l'elenco degli strumenti dell'assistente per «delega»"
+  },
+  {
+   "criteri": [
+    "AG-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "chi decide per conto di altri vede solo titolo, delegante, richiedente e data (page.tsx:239-245) e approva o respinge (page.tsx:248-255): non vede le date, i giorni, il saldo né il motivo, che pure arrivano o stanno nei metadati (delegations/repository.ts:341)",
+   "gravita": "grave",
+   "classe": "decisione-senza-vedere-la-proposta",
+   "proposta": "Riga che si apre sulla richiesta: periodo, giorni, saldo della persona, motivo, poi la decisione"
+  },
+  {
+   "criteri": [
+    "AG-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna verifica dichiarata"
+  },
+  {
+   "criteri": [
+    "AC-02",
+    "AC-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "gli stati hanno testo nella pastiglia (page.tsx:120-129); i pulsanti hanno testo (page.tsx:250, page.tsx:254)"
+  },
+  {
+   "criteri": [
+    "AC-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "dati in text-sm e text-xs (page.tsx:239-244)"
+  },
+  {
+   "criteri": [
+    "AC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "titolo di pagina e h2 per blocco (page.tsx:150, page.tsx:234)"
+  },
+  {
+   "criteri": [
+    "RS-01",
+    "RS-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il delegato, che sta sotto il delegante nella catena, vede il titolo delle richieste di ferie dei colleghi, con il tipo (time-off/service.ts:125), malattia compresa fra i tipi ammessi (schemas/me.ts:308-311); ADR-0051 esclude dalla delega COMPENSATION, EVALUATION e SPECIAL_CATEGORY (0051_attivita_delegate_lungo_la_catena.md:65), ma le assenze sono classificate PERSONAL (lib/scope/data-classes.ts:356)",
+   "misura": "decisione da prendere e misura: la malattia e la maternità nel titolo di una richiesta sono categoria particolare (ADR-0036 §5)? Con un delegato di RTL, contare le richieste di malattia visibili nella casella per conto"
+  },
+  {
+   "criteri": [
+    "RS-02",
+    "RS-05",
+    "RS-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun aggregato né campo mascherato"
+  },
+  {
+   "criteri": [
+    "RS-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "comandi offerti solo a chi li può usare (page.tsx:177, page.tsx:278)"
+  },
+  {
+   "criteri": [
+    "RS-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la voce resta senza classi come le pagine self (000315_classi_di_dato_delle_voci_di_menu.sql:24), ma la casella mostra richieste di altre persone (page.tsx:237-245)",
+   "gravita": "lieve",
+   "classe": "classe-di-dato-non-dichiarata",
+   "proposta": "Dichiarare PERSONAL per la casella per conto di altri"
+  },
+  {
+   "criteri": [
+    "MK-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nella posta di Workday l'approvazione delle ferie mostra i saldi della persona e le sue richieste precedenti, con Approva, Rimanda e Nega (scheda di collaudo, B6); qui la decisione per conto ha due pulsanti e un titolo (page.tsx:239-255)",
+   "gravita": "media",
+   "classe": "decisione-senza-vedere-la-proposta",
+   "proposta": "Decisione con saldo e storico della persona"
+  },
+  {
+   "criteri": [
+    "MK-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la proposta dell'agente in cima (page.tsx:148-175) mostra intelligenza al primo sguardo"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun segnaposto: blocchi vuoti con il motivo (page.tsx:267, page.tsx:296)"
+  },
+  {
+   "criteri": [
+    "MK-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna storia delle deleghe e delle decisioni prese per conto (page.tsx:263-311)",
+   "gravita": "lieve",
+   "classe": "fotografia-senza-andamento",
+   "proposta": "Storico delle deleghe"
+  },
+  {
+   "criteri": [
+    "MK-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "approva e respingi hanno due forme nel gruppo: qui «Respingi» (locales/it/ess.json:941), nella posta «Rifiuta» (locales/it/ess.json:344)",
+   "gravita": "lieve",
+   "classe": "doppio-comando-per-la-stessa-cosa",
+   "proposta": "Un componente e una parola"
+  },
+  {
+   "criteri": [
+    "MK-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "le proposte nascono da assenze e passi aperti veri (delegations/service.ts:300-303)"
+  },
+  {
+   "criteri": [
+    "MK-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuno strumento interno"
+  },
+  {
+   "criteri": [
+    "VD-15",
+    "VD-16",
+    "VA-18",
+    "IN-13",
+    "AG-11",
+    "AG-12",
+    "AG-13",
+    "AG-14",
+    "AG-15",
+    "RS-08",
+    "RS-09",
+    "RS-10"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

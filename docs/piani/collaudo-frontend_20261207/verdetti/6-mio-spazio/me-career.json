@@ -1,0 +1,1085 @@
+{
+  "rotta": "/me/career",
+  "gruppo": "IL MIO SPAZIO",
+  "sottogruppo": "La mia crescita › Carriera",
+  "voce": "La mia carriera",
+  "file": "apps/web/src/app/(authenticated)/me/career/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "obiettivi, percorsi e rischio della persona collegata (modules/me/routes.ts:304-323)"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni scheda dice di che cosa parla; i percorsi dicono la posizione di partenza (career/_components/paths-tab.tsx:25-29)"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tavola B5 Carriera nella scheda: quattro pagine sulla carriera con quattro ossature e nessun filo (l'obiettivo dichiarato non compare, l'abbinamento non porta all'obiettivo)",
+      "gravita": "media",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Una pagina «La mia carriera» con schede: dove sono, dove voglio andare, che cosa mi manca, opportunità"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "me/career/page.tsx:20-27 nessuna sintesi della carriera: dove sono, dove voglio andare, che cosa mi manca",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Sintesi in testa con posizione attuale, obiettivo e divario"
+    },
+    {
+      "criteri": [
+        "PC-05",
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scomposizione né catalogo"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/me/routes.ts:304-323 tutto su di sé"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il titolo dice che è la propria carriera"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la scheda «Obiettivi» (career/_components/goals-tab.tsx:21-24) sono gli obiettivi di prestazione, del sottogruppo dei risultati; l'obiettivo di carriera (sys_user_target_positions) qui non c'è (career/_components/paths-tab.tsx:60-65)",
+      "gravita": "media",
+      "classe": "pagina-doppione",
+      "proposta": "Obiettivi di prestazione nei risultati; qui l'obiettivo di carriera con il suo stato"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "rischio e prontezza sono calcoli di modello che l'HR vede altrove",
+      "misura": "per una persona di RTL, rischio di uscita qui e in /insights"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la prontezza alla successione non ha data (career/_components/risk-tab.tsx:53-57), il rischio sì (career/_components/risk-tab.tsx:39)",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Data di calcolo anche per la prontezza"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Nessun dato» quando il rischio non c'è (career/_components/risk-tab.tsx:42)"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "valori di modello",
+      "misura": "processo A: rischio e prontezza plausibili per tre persone di RTL"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Valore 0,73» (career/_components/risk-tab.tsx:36, career/_components/risk-tab.tsx:54) senza scala né verso; il peso degli obiettivi con due decimali senza unità (career/_components/goals-tab.tsx:49)",
+      "gravita": "media",
+      "classe": "indicatore-senza-glossario",
+      "proposta": "Fascia a parole con la scala; peso in percentuale"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "gli obiettivi non dicono il ciclo o il periodo (career/_components/goals-tab.tsx:46-51)",
+      "gravita": "lieve",
+      "classe": "misura-senza-periodo",
+      "proposta": "Ciclo dell'obiettivo nella carta"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "posizioni e percorsi dal dato",
+      "misura": "processo A: percorsi e tappe di tre persone di RTL coerenti con il credito"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "percorsi solo dalla posizione principale",
+      "misura": "quota delle persone di RTL con almeno un percorso dalla propria posizione"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "residui di prova si vedono solo nel dato",
+      "misura": "processo A: obiettivi e piani di tre persone di RTL"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le API restituiscono l'insieme della persona"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "date con `fmtDate` (career/_components/goals-tab.tsx:51, career/_components/risk-tab.tsx:39)"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "carte ripetute possibili per piani e prontezze",
+      "misura": "piani e prontezze ripetuti per persona in RTL"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'avanzamento dell'obiettivo è un campo letto (career/_components/goals-tab.tsx:47)",
+      "misura": "provenienza di `goal_progress_percent` per RTL: aggiornamenti o importazione"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il rischio di uscita mostra versione del modello e data (career/_components/risk-tab.tsx:38-39) ma non orizzonte, incertezza né i fattori; la prontezza mostra l'orizzonte ma non la data (career/_components/risk-tab.tsx:54-56)",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Metodo, orizzonte, incertezza e fattori, come in «Il mio sviluppo» di /me/analytics"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la domanda è dichiarata: obiettivi, percorsi e prontezza (locales/it/ess.json:100)"
+    },
+    {
+      "criteri": [
+        "VA-02",
+        "VA-18"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il proprio rischio (career/_components/risk-tab.tsx:33-40) è mostrato come «Rischio di abbandono» (locales/it/ess.json:131), un numero senza fattori né azione: docs/architecture/adr/0031_ess_self_view_computed_intelligence.md:21-23 vuole i punteggi propri in forma da allenatore, con le evidenze, «mai il framing rischio fuga»",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Forma da allenatore di ADR-0031: titolo sullo sviluppo, fattori e proposta, o rimando a «Il mio sviluppo»"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "percorsi senza confronto fra le competenze che ho e quelle delle tappe",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Scarto per tappa"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "rischio e prontezza senza storia",
+      "gravita": "lieve",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Andamento della prontezza"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un rischio alto o una prontezza bassa non dicono perché né che cosa fare",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Perché e passo proposto"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "percorsi e prontezza non si vedrebbero dall'anagrafica"
+    },
+    {
+      "criteri": [
+        "VA-07",
+        "VA-08",
+        "VA-14",
+        "VA-15",
+        "VA-16",
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scomposizione, elenco di segnali, piano, coda o obbligo"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuno scenario «se scelgo questa tappa, che cosa mi manca»",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Scenario per tappa con divario e corsi"
+    },
+    {
+      "criteri": [
+        "VA-10",
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "carte compatte"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dalla tappa di un percorso (career/_components/paths-tab.tsx:44) non si arriva a dichiararla obiettivo né ai corsi",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Comando «Diventa il mio obiettivo» sulla tappa"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "/v1/me/career (modules/me/routes.ts:289-292), gli obiettivi di carriera con il loro stato, non è letto da nessuna pagina",
+      "gravita": "media",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Scheda «Il mio obiettivo» che la legge"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "carte per obiettivi e percorsi"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-07",
+        "RA-09",
+        "RA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il rischio è un numero con due decimali (career/_components/risk-tab.tsx:36) accanto alla fascia: basta la fascia con il perché",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Fascia e fattori, senza il numero"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "`fmt` e `fmtDate`"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "peso con due decimali (career/_components/goals-tab.tsx:49), valori con due decimali (career/_components/risk-tab.tsx:36, career/_components/risk-tab.tsx:54)",
+      "gravita": "lieve",
+      "classe": "numero-non-formattato",
+      "proposta": "Percentuali intere"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le tappe seguono l'ordinale del dato (career/_components/paths-tab.tsx:44)"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Valore» (locales/it/ess.json:132) non dice di che cosa",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "«Probabilità di uscita», «Prontezza»"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "rischio e prontezza senza aiuto",
+      "gravita": "media",
+      "classe": "indicatore-senza-glossario",
+      "proposta": "Aiuto con metodo e scala"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il nome del modello ricade sul codice se la versione non si legge (career/_components/risk-tab.tsx:16-19); il percorso senza nome mostra il codice (career/_components/paths-tab.tsx:36)",
+      "misura": "processo A: carte di tre persone di RTL"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "testi in locales/it",
+      "misura": "processo A: pagina in italiano e in inglese"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Rischio di abbandono» (locales/it/ess.json:131) contro «rischio di uscita» del glossario (locales/it/common.json:2513)",
+      "gravita": "lieve",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Un nome"
+    },
+    {
+      "criteri": [
+        "ET-06",
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna persona né intestazione di tabella"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Rischio & Successione» con la e commerciale (locales/it/ess.json:113); etichette dei campi in maiuscolo (me/profile/_components/field.tsx:11)",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "«Rischio e successione»; etichette in minuscolo"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titoli delle schede chiari"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Nessun dato» (locales/it/ess.json:129) e «Nessun percorso di carriera dalla tua posizione» (locales/it/ess.json:143) senza passo dopo",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Motivo e passo (a chi chiedere)"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i nomi delle schede dicono ciò che mostrano"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Obiettivi» (locales/it/ess.json:111) sono gli obiettivi di prestazione; la voce sorella «Obiettivo di carriera» è la posizione desiderata, e la sua conferma rimanda qui (modules/me/service.ts:477)",
+      "gravita": "grave",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "«Obiettivi di prestazione» altrove; qui «Il mio obiettivo di carriera»"
+    },
+    {
+      "criteri": [
+        "TB-01",
+        "TB-02",
+        "TB-03",
+        "TB-04",
+        "TB-05",
+        "TB-06",
+        "TB-07",
+        "TB-08",
+        "TB-09",
+        "TB-10",
+        "TB-11",
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna tabella: carte"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "carte affiancate di altezze diverse",
+      "misura": "processo A: schermata a 1440 px delle schede"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo è la prima carta degli obiettivi di prestazione",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Sintesi della carriera in testa"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "schede nell'indirizzo (components/profile-tabs.tsx:23-41)"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "PageHeader comune (me/career/page.tsx:22)"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "`space-y-8` (me/career/page.tsx:21) contro `space-y-6` delle sorelle",
+      "gravita": "lieve",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Spaziatura comune"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo, schede, carte"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni scheda contiene la sua parte (me/career/page.tsx:15-19)"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la cronologia dell'obiettivo si apre (career/_components/goals-tab.tsx:40-43)"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando finto"
+    },
+    {
+      "criteri": [
+        "IN-03",
+        "IN-04",
+        "IN-08",
+        "RS-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non scrive"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le schede caricano con un testo fermo (career/_components/goals-tab.tsx:26, career/_components/paths-tab.tsx:19, career/_components/risk-tab.tsx:27)",
+      "gravita": "lieve",
+      "classe": "attesa-senza-animazione",
+      "proposta": "Scheletro delle carte"
+    },
+    {
+      "criteri": [
+        "IN-06",
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la cronologia si apre in una finestra"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "scheda nell'indirizzo (components/profile-tabs.tsx:37-40)"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'obiettivo dichiarato in /me/career/target non compare qui: la pagina non legge /v1/me/career (modules/me/routes.ts:289-292) e i piani lo escludono apposta (career/_components/paths-tab.tsx:60-65)",
+      "gravita": "grave",
+      "classe": "scritto-e-mai-riletto",
+      "proposta": "Scheda «Il mio obiettivo» con posizione, orizzonte, stato e chi lo rivede"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la notifica di conferma dell'obiettivo porta qui (modules/me/service.ts:477) e l'obiettivo non c'è; la lente «I miei obiettivi» rimanda a /me/performance (modules/quadro/lenti.ts:641), mentre gli obiettivi stanno in questa pagina (career/_components/goals-tab.tsx:23)",
+      "gravita": "grave",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Mostrare l'obiettivo qui; la lente rimanda alla scheda Obiettivi"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/shell.json:110 «La mia carriera» e il sottogruppo «La mia crescita» (locales/it/shell.json:15): app/(authenticated)/layout.tsx:546 alza solo la prima lettera",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "«La Mia Carriera», «La Mia Crescita»"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «La mia carriera» (locales/it/shell.json:110, locales/it/ess.json:99)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "le letture chiedono `goal:read:self` e `career_succession:read:self` (modules/me/routes.ts:305, modules/me/routes.ts:316)",
+      "misura": "per ogni ruolo che vede la voce, le tre chiamate rispondono 200"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce di menu (000484_la_barra_laterale_per_funzione.sql:152)"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "gli obiettivi di prestazione stanno nel sottogruppo della crescita: nessuna voce dei risultati li mostra",
+      "gravita": "lieve",
+      "classe": "perimetro-del-sottogruppo-non-applicato",
+      "proposta": "Voce «I miei obiettivi» nei risultati"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "testo «Caricamento» fermo al posto dello scheletro (career/_components/goals-tab.tsx:26)",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro delle carte"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "vuoti senza il passo dopo (locales/it/ess.json:117, locales/it/ess.json:143)",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Passo dopo nei vuoti"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "gli errori delle schede sono una riga rossa senza riprova né codice (career/_components/goals-tab.tsx:27, career/_components/paths-tab.tsx:20, career/_components/risk-tab.tsx:28)",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "StatoErrore comune con riprova"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "chi non ha i permessi riceve la riga d'errore",
+      "misura": "processo A: utenza senza `career_succession:read:self`"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni scheda cade da sola"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/* con una persona di RTL"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro dà la lente degli obiettivi e quella della formazione (modules/quadro/lenti.ts:624, modules/quadro/lenti.ts:645); nessun segnale su obiettivo di carriera, rischio o percorsi",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Lente sulla carriera: obiettivo, scarto, opportunità"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il rischio cita modello e data (career/_components/risk-tab.tsx:38-39) ma non la regola né i fattori",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Fattori e regola sotto il rischio"
+    },
+    {
+      "criteri": [
+        "AG-03",
+        "AG-04",
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta, modifica o approvazione"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (un impiegato di filiale)"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il modello si dice per versione, non per codice (career/_components/risk-tab.tsx:15-19)"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna frase di sintesi",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "«Dalla tua posizione partono due percorsi; per la prima tappa ti manca …»"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "pagina idonea al pannello dell'agente (lib/agente/pagine-idonee.generated.ts:63)",
+      "misura": "python docs/kb/tools/check_concetti_agente.py e una domanda all'assistente sulla propria carriera"
+    },
+    {
+      "criteri": [
+        "AG-10",
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lib/quadro-aree.ts:51 il quadro conta le verifiche su obiettivi e formazione come «fatte su questa pagina» (locales/it/common.json:2677-2678): nessuna su obiettivo di carriera, percorsi e rischio",
+      "gravita": "lieve",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "Aree del quadro per pagina (competenze, certificazioni, divari, carriera) e il conto delle sole verifiche sul tema della pagina"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto e tastiera si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "fasce e stati in parole"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "schede con nome (me/career/page.tsx:24)"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "etichette dei campi `text-xs` in maiuscolo (me/profile/_components/field.tsx:11)",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "Etichette di almeno 12 px"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "«I miei piani di carriera» e «Prontezza alla successione» sono h3 (career/_components/paths-tab.tsx:54, career/_components/risk-tab.tsx:47) accanto a carte con titolo h2 (me/profile/_components/field.tsx:40)",
+      "misura": "processo A: axe heading-order sulle tre schede"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna classe mascherata: sono i dati di chi è collegato (I17)"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aggregato su altre persone"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la pagina mostra solo dati di chi è collegato (rotte /v1/me/* con `selfActor`, modules/me/routes.ts:193-196)"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "niente di mascherato sui propri dati"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "000315_classi_di_dato_delle_voci_di_menu.sql:24-25 le voci personali restano senza classi apposta: sono `self` (I17)"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la pagina legge solo i dati di chi è collegato: un mandato tecnico vi trova i propri, nessun contenuto HR di altri"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Workday Career Path Builder costruisce i passi verso un ruolo obiettivo con competenze, formazione e opportunità per ogni passo; SAP dà per ogni ruolo la prontezza e il perché della raccomandazione (doc.workday.com …/concept--career-path-builder.html; help.sap.com …/recommended-roles-in-latest-career-worksheet, letti il 2026-12-07); qui la pagina non legge l'obiettivo di carriera, chiama «Obiettivi» quelli di prestazione e mostra il proprio rischio come giudizio (scheda, B6)",
+      "gravita": "media",
+      "classe": "percorso-di-crescita-spezzato",
+      "proposta": "una pagina-percorso: dove sono, l'obiettivo dichiarato, la prontezza, le lacune e i passi, con i fattori del proprio punteggio in forma da allenatore"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in dieci secondi: carte di obiettivi di prestazione, non la carriera",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Sintesi della carriera in testa"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "carte vuote possibili",
+      "misura": "quota delle persone di RTL con percorsi, piani e prontezza"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna storia della carriera (incarichi passati, prontezza nel tempo)",
+      "gravita": "lieve",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Linea della carriera dai 36 mesi"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "carte del profilo e testi di caricamento fatti a mano (career/_components/goals-tab.tsx:26), diversi dalle sorelle a tabella",
+      "gravita": "lieve",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Componenti comuni di stato"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "percorsi, piani e prontezze vengono da tabelle che la pagina non dice come si aggiornano",
+      "misura": "data dell'ultimo aggiornamento di percorsi, piani e prontezze di RTL"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione interna a video"
+    },
+    {
+      "criteri": [
+        "VD-15",
+        "VD-16",
+        "IN-13",
+        "AG-11",
+        "AG-12",
+        "AG-13",
+        "AG-15",
+        "RS-08",
+        "RS-09",
+        "RS-10"
+      ],
+      "verdetto": "RINVIATO",
+      "sezione": "tutte",
+      "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+    }
+  ]
+}

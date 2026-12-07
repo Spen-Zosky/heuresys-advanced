@@ -142,3 +142,42 @@ M10 Riservatezza	classe-di-dato-non-dichiarata
 M10 Riservatezza	valutazione-non-comunicata-visibile
 M10 Riservatezza	asse-gerarchico-non-applicato
 M2 Agenti assenti: niente segnali, niente storia di chi ha fatto che cosa	verifica-esclusa-contata-come-fatta
+M2 Agenti assenti: niente segnali, niente storia di chi ha fatto che cosa	segnali-non-pertinenti-alla-pagina
+M2 Agenti assenti: niente segnali, niente storia di chi ha fatto che cosa	proposta-senza-luogo-di-conferma
+M2 Agenti assenti: niente segnali, niente storia di chi ha fatto che cosa	quadro-per-prefisso-non-per-pagina
+M2 Agenti assenti: niente segnali, niente storia di chi ha fatto che cosa	organizzazione-ghost-senza-agenti
+M2 Agenti assenti: niente segnali, niente storia di chi ha fatto che cosa	decisione-senza-motivo
+M2 Agenti assenti: niente segnali, niente storia di chi ha fatto che cosa	segnale-senza-giudizio-di-utilita
+M2 Agenti assenti: niente segnali, niente storia di chi ha fatto che cosa	segnale-che-ignora-la-decisione
+M1 Pagine-inventario: elencano righe invece di rispondere a una domanda di lavoro	termine-di-legge-assente-dal-modello
+M4 Pagine sorelle disarmoniche, doppioni e cloni	sottogruppo-controllo-agenti-disomogeneo
+M4 Pagine sorelle disarmoniche, doppioni e cloni	sottogruppo-assistenti-disomogeneo
+M4 Pagine sorelle disarmoniche, doppioni e cloni	sottogruppo-mio-profilo-disomogeneo
+M4 Pagine sorelle disarmoniche, doppioni e cloni	sottogruppo-miei-risultati-disomogeneo
+M4 Pagine sorelle disarmoniche, doppioni e cloni	sottogruppo-lavoro-disomogeneo
+M4 Pagine sorelle disarmoniche, doppioni e cloni	sottogruppo-comunicazioni-disomogeneo
+M4 Pagine sorelle disarmoniche, doppioni e cloni	sottogruppo-accessi-disomogeneo
+M4 Pagine sorelle disarmoniche, doppioni e cloni	sottogruppo-registri-disomogeneo
+M4 Pagine sorelle disarmoniche, doppioni e cloni	sottogruppo-privacy-disomogeneo
+M4 Pagine sorelle disarmoniche, doppioni e cloni	voce-ritirata-solo-nel-codice
+M5 Etichette, nomi e lingua che non parlano	etichetta-dal-nome-di-colonna
+M5 Etichette, nomi e lingua che non parlano	regola-chiamata-agente
+M5 Etichette, nomi e lingua che non parlano	plurale-senza-singolare
+M5 Etichette, nomi e lingua che non parlano	regola-del-tenant-non-dichiarata
+M6 Dati calcolati e poi persi, troncati o falsati	configurato-mostrato-come-vigente
+M6 Dati calcolati e poi persi, troncati o falsati	scritto-e-mai-riletto
+M6 Dati calcolati e poi persi, troncati o falsati	calcolo-che-ignora-il-calendario
+M6 Dati calcolati e poi persi, troncati o falsati	scritto-in-una-tabella-letto-in-un-altra
+M6 Dati calcolati e poi persi, troncati o falsati	scrittura-e-lettura-su-chiavi-diverse
+M6 Dati calcolati e poi persi, troncati o falsati	ordine-dell-api-disfatto-dalla-pagina
+M6 Dati calcolati e poi persi, troncati o falsati	date-incoerenti-accettate
+M7 Interazioni che non aggiungono niente o non proteggono	documento-che-non-si-apre
+M7 Interazioni che non aggiungono niente o non proteggono	controllo-senza-comandi-di-governo
+M7 Interazioni che non aggiungono niente o non proteggono	dato-personale-senza-richiesta-di-correzione
+M7 Interazioni che non aggiungono niente o non proteggono	valutazione-senza-presa-visione
+M8 Attese, vuoti ed errori muti	errore-senza-codice-ne-riprova
+M8 Attese, vuoti ed errori muti	errore-generico-che-nasconde-la-causa
+M9 Grafici e disegni poveri o illeggibili	significato-affidato-al-solo-colore
+M10 Riservatezza	canale-pubblico-senza-tenant
+M10 Riservatezza	regola-di-riservatezza-contraddittoria
+M4 Pagine sorelle disarmoniche, doppioni e cloni	percorso-di-crescita-spezzato

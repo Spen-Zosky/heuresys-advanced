@@ -1,0 +1,949 @@
+{
+ "rotta": "/admin/gdpr",
+ "gruppo": "SICUREZZA E CONFORMITÀ",
+ "sottogruppo": "Privacy e segnalazioni",
+ "voce": "Privacy",
+ "file": "apps/web/src/app/(authenticated)/admin/gdpr/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 il nome del gruppo SICUREZZA E CONFORMITÀ è in maiuscolo"
+  },
+  {
+   "criteri": [
+    "NV-05",
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "TB-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la divisione dello spazio fra le colonne si vede solo a schermo",
+   "misura": "processo A: schermata a 1440 px degli elenchi"
+  },
+  {
+   "criteri": [
+    "TB-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il ripiegamento si vede solo a schermo",
+   "misura": "processo A: schermata a 390 px"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a schermo",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il tempo si misura dal vivo",
+   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "gli errori di rete e di console si leggono dal vivo",
+   "misura": "processo A: console e chiamate /v1/*"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la conformità WCAG si misura dal vivo",
+   "misura": "processo A: axe-core sulla pagina"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il contesto dell'assistente si prova dal vivo",
+   "misura": "processo A: domanda all'assistente «quali richieste sui dati personali sono aperte e quando scadono?» con la DPO di RTL"
+  },
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:153-201 diritti sui dati personali: perimetro Privacy (voce «Privacy», 000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:64)"
+  },
+  {
+   "criteri": [
+    "PC-02",
+    "PC-07",
+    "VD-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:154 titolo senza azienda né data; il registro è dell'azienda di chi guarda (modules/gdpr/repository.ts:393), la mappa è della piattaforma: le sezioni non lo dicono",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Perimetro per sezione: «Richieste di RTL», «Mappa dei dati della piattaforma»"
+  },
+  {
+   "criteri": [
+    "PC-03",
+    "MK-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:160 e admin/gdpr/page.tsx:185 elenchi a mano, mentre la sorella Segnalazioni di illeciti usa EntityTable con pagine (whistleblowing-console/page.tsx:175); tavola B5 nella scheda",
+   "gravita": "lieve",
+   "classe": "sottogruppo-privacy-disomogeneo",
+   "proposta": "Registro e mappa con la tabella comune"
+  },
+  {
+   "criteri": [
+    "PC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:153-201 comandi, registro e mappa in fila: nessuna sintesi (richieste aperte, in scadenza, esportazioni e cancellazioni del mese, tabelle oltre il termine di conservazione)",
+   "gravita": "media",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Testa con le richieste aperte e le scadenze di legge"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna scomposizione da ricomporre"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/gdpr/service.ts:47-53 chi non ha il mandato di piattaforma raggiunge solo le persone della propria azienda; modules/gdpr/repository.ts:393 il registro è per azienda"
+  },
+  {
+   "criteri": [
+    "PC-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "una pagina per i diritti sui dati personali"
+  },
+  {
+   "criteri": [
+    "PC-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "la mappa dei dati è il registro dei trattamenti della piattaforma, non un catalogo da scegliere"
+  },
+  {
+   "criteri": [
+    "VD-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:158 il titolo del registro dice «mostrati di totale», col totale del server"
+  },
+  {
+   "criteri": [
+    "VD-03",
+    "ST-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:167 se la lettura del registro fallisce (per esempio TENANT_ID_REQUIRED senza azienda nel contesto, modules/gdpr/service.ts:87-89) la pagina scrive «Nessuna richiesta registrata» (admin.json:2316); admin/gdpr/page.tsx:148 la mappa non ha né stato di caricamento né d'errore",
+   "gravita": "media",
+   "classe": "errore-mostrato-come-vuoto",
+   "proposta": "Stati di caricamento, errore e vuoto distinti per registro e mappa"
+  },
+  {
+   "criteri": [
+    "VD-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la credibilità del registro si vede sui dati",
+   "misura": "processo A: registro delle richieste con la DPO di RTL"
+  },
+  {
+   "criteri": [
+    "VD-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:194 giorni di conservazione con l'unità"
+  },
+  {
+   "criteri": [
+    "VD-06",
+    "VD-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna misura di periodo né dato d'industria"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:194 strategia e giorni per ogni tabella della mappa",
+   "misura": "processo A: righe della mappa senza termine di conservazione"
+  },
+  {
+   "criteri": [
+    "VD-09"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "richieste di prova non si vedono dal codice",
+   "misura": "processo A: richieste di prova nel registro di RTL"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/gdpr/repository.ts:388-396 il totale del registro è contato dal server"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:163 data e ora nel formato comune"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:162 una riga per richiesta"
+  },
+  {
+   "criteri": [
+    "VD-13",
+    "VD-14"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun raggiungimento né previsione"
+  },
+  {
+   "criteri": [
+    "VA-01",
+    "VA-02",
+    "VA-15"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "schemas/gdpr.ts:190-201 il registro conosce solo operazioni eseguite (esportazione, cancellazione, conservazione; stato completata o prova): una richiesta dell'interessato non ha data di ricezione, stato d'attesa né la scadenza di un mese dell'art. 12 del GDPR, quindi la pagina non può dire quali richieste aspettano né entro quando",
+   "gravita": "grave",
+   "classe": "termine-di-legge-assente-dal-modello",
+   "proposta": "Richieste dell'interessato come oggetto: ricevuta il, tipo di diritto, scadenza calcolata, chi la tratta; in testa le aperte e le scadute"
+  },
+  {
+   "criteri": [
+    "VA-16"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "schemas/gdpr.ts:49 la base giuridica del trattamento arriva per ogni tabella e admin/gdpr/page.tsx:194 la mappa mostra solo strategia e giorni",
+   "gravita": "media",
+   "classe": "obbligo-senza-norma",
+   "proposta": "Base giuridica e norma accanto a ogni termine di conservazione"
+  },
+  {
+   "criteri": [
+    "VA-03",
+    "VA-07",
+    "VA-08",
+    "VA-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna misura da confrontare, scomporre, ordinare o proiettare"
+  },
+  {
+   "criteri": [
+    "VA-04",
+    "MK-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:151 le ultime 50 operazioni, senza andamento nel tempo",
+   "gravita": "lieve",
+   "classe": "fotografia-senza-andamento",
+   "proposta": "Richieste ed esecuzioni per mese"
+  },
+  {
+   "criteri": [
+    "VA-05",
+    "AG-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "lib/quadro-aree.ts:53 /admin/gdpr ricade nell'area accessi del quadro (utenze senza ruolo, senza secondo fattore): nessuna lente su richieste in scadenza o tabelle oltre il termine di conservazione",
+   "gravita": "media",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Lenti della privacy: richieste vicine alla scadenza, dati oltre il termine"
+  },
+  {
+   "criteri": [
+    "VA-06",
+    "VA-13",
+    "TB-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "schemas/gdpr.ts:194-198 persona interessata e chi ha chiesto arrivano in ogni riga e admin/gdpr/page.tsx:163-164 la pagina mostra solo tipo, data e stato; schemas/gdpr.ts:204-209 i filtri per persona, tipo e stato non sono offerti",
+   "gravita": "media",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Persona, chi ha eseguito, filtri per tipo e persona"
+  },
+  {
+   "criteri": [
+    "VA-10",
+    "VA-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "pagina densa, niente di superfluo"
+  },
+  {
+   "criteri": [
+    "VA-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:62-71 esportazione e prova di cancellazione accanto alla persona scelta"
+  },
+  {
+   "criteri": [
+    "VA-14",
+    "VA-17"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun piano né scenario"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "elenchi per registro e mappa per classe di dato"
+  },
+  {
+   "criteri": [
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-08",
+    "RA-09",
+    "RA-10",
+    "RA-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico, organigramma, grafo o decimale"
+  },
+  {
+   "criteri": [
+    "RA-05",
+    "ET-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:81 e admin/gdpr/page.tsx:123 negli esiti di cancellazione e conservazione compaiono i nomi fisici delle tabelle; admin.json:2285 la sigla «GDPR» nel titolo",
+   "gravita": "lieve",
+   "classe": "codice-tecnico-a-video",
+   "proposta": "Titoli delle tabelle come nella mappa; «Dati personali»"
+  },
+  {
+   "criteri": [
+    "RA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:163 e admin/gdpr/page.tsx:184 data e numeri nel formato comune"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:164 completata verde, prova neutra"
+  },
+  {
+   "criteri": [
+    "ET-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "etichette in parole"
+  },
+  {
+   "criteri": [
+    "ET-02",
+    "ET-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun indicatore da spiegare"
+  },
+  {
+   "criteri": [
+    "ET-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "testo in italiano"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:64 voce «Privacy», admin.json:2285 titolo «Dati personali (GDPR)», admin/gdpr/page.tsx:7 scheda «Dati personali»: tre nomi per la stessa pagina",
+   "gravita": "lieve",
+   "classe": "un-concetto-molti-nomi",
+   "proposta": "Un nome solo, in voce e titolo"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:59 il selettore della persona legge /v1/users (components/person-picker.tsx:52)",
+   "misura": "processo A: forma dei nomi nel selettore della persona"
+  },
+  {
+   "criteri": [
+    "ET-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin.json:2297-2300 forme singolari e plurali degli esiti"
+  },
+  {
+   "criteri": [
+    "ET-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "titoli delle sezioni che dicono che cosa si trova"
+  },
+  {
+   "criteri": [
+    "ET-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:75 ogni errore diventa «Operazione non riuscita. Riprova.» (admin.json:2296), anche il rifiuto di cancellare una persona ancora attiva (modules/gdpr/service.ts:131-136): chi guarda è invitato a riprovare ciò che non riuscirà mai",
+   "gravita": "media",
+   "classe": "errore-generico-che-nasconde-la-causa",
+   "proposta": "«La persona è ancora attiva: va prima cessata, poi si cancella»"
+  },
+  {
+   "criteri": [
+    "ET-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin.json:2315 «Registro delle richieste» contiene operazioni eseguite, non richieste degli interessati",
+   "gravita": "lieve",
+   "classe": "etichetta-che-inganna",
+   "proposta": "«Registro delle operazioni sui dati personali», o farne davvero un registro delle richieste (VA-15)"
+  },
+  {
+   "criteri": [
+    "ET-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun nome per due concetti"
+  },
+  {
+   "criteri": [
+    "TB-01",
+    "TB-02",
+    "TB-04",
+    "TB-08",
+    "TB-09",
+    "TB-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna tabella: elenchi a righe (admin/gdpr/page.tsx:160, admin/gdpr/page.tsx:185)"
+  },
+  {
+   "criteri": [
+    "TB-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:151 il registro si ferma alle ultime 50 righe e lo dichiara (admin/gdpr/page.tsx:158), ma non c'è modo di vedere le altre",
+   "gravita": "media",
+   "classe": "tabella-senza-pagine",
+   "proposta": "Pagine dal server"
+  },
+  {
+   "criteri": [
+    "TB-06",
+    "TB-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "schemas/gdpr.ts:204-209 persona, tipo e stato accettati dall'API e non offerti",
+   "gravita": "lieve",
+   "classe": "filtri-dell-api-non-esposti",
+   "proposta": "Filtri e ordinamento nel registro"
+  },
+  {
+   "criteri": [
+    "SP-01",
+    "SP-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna sezione affiancata né scheda"
+  },
+  {
+   "criteri": [
+    "SP-02",
+    "SP-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:155-156 il primo schermo sono i comandi di esportazione, cancellazione e conservazione; il registro e la mappa vengono dopo",
+   "gravita": "media",
+   "classe": "modulo-di-creazione-sopra-il-titolo",
+   "proposta": "Prima sintesi e registro; i comandi dietro un pulsante «Nuova operazione»"
+  },
+  {
+   "criteri": [
+    "SP-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:155-201 quattro blocchi in fila",
+   "gravita": "lieve",
+   "classe": "pagina-lunga-senza-schede",
+   "proposta": "Schede: Richieste, Conservazione, Mappa dei dati"
+  },
+  {
+   "criteri": [
+    "SP-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:154 PageHeader"
+  },
+  {
+   "criteri": [
+    "SP-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:153 max-w-7xl"
+  },
+  {
+   "criteri": [
+    "SP-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "gerarchia di titolo, schede di sezione, elenchi"
+  },
+  {
+   "criteri": [
+    "IN-01",
+    "IN-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "ogni comando fa ciò che dice"
+  },
+  {
+   "criteri": [
+    "IN-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:62, admin/gdpr/page.tsx:67, admin/gdpr/page.tsx:155-156 i comandi compaiono solo con il loro permesso"
+  },
+  {
+   "criteri": [
+    "IN-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:47 e admin/gdpr/page.tsx:52 il registro si rinfresca dopo ogni operazione"
+  },
+  {
+   "criteri": [
+    "IN-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:74 attesa con il lavoro in corso descritto"
+  },
+  {
+   "criteri": [
+    "IN-06",
+    "IN-10",
+    "IN-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna finestra, filtro o rimando"
+  },
+  {
+   "criteri": [
+    "IN-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "l'aspetto dei comandi dice il loro comportamento"
+  },
+  {
+   "criteri": [
+    "IN-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:41-49 l'esportazione di tutti i dati di una persona parte con un clic e si registra (la cancellazione invece chiede la parola scritta, admin/gdpr/page.tsx:84-92)",
+   "gravita": "lieve",
+   "classe": "scrittura-senza-conferma",
+   "proposta": "Conferma con il nome della persona e il motivo della richiesta"
+  },
+  {
+   "criteri": [
+    "IN-11",
+    "RS-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/gdpr/service.ts:196 la corsa di conservazione si registra senza azienda, e modules/gdpr/repository.ts:393 il registro legge solo le righe dell'azienda di chi guarda: la corsa non compare mai, mentre la pagina promette che «ogni corsa resta nel registro» (admin/gdpr/page.tsx:11) e lo schema vuole leggibili anche le righe senza azienda (schemas/gdpr.ts:192-193)",
+   "gravita": "grave",
+   "classe": "scrittura-e-lettura-su-chiavi-diverse",
+   "proposta": "Registrare la corsa con l'azienda o leggerla per chi ha il mandato; prova che la corsa ricompare nel registro"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "shell.json:200 il sottogruppo «Privacy e segnalazioni» con «segnalazioni» minuscolo; la voce «Privacy» (000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:64) è corretta; app/(authenticated)/layout.tsx:546",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "«Privacy e Segnalazioni»"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin.json:2285 «Dati personali (GDPR)» contro la voce «Privacy» (000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:64)",
+   "gravita": "lieve",
+   "classe": "titolo-diverso-dalla-voce",
+   "proposta": "Titolo uguale alla voce"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:64 la voce chiede gdpr:read, che hanno PLATFORM_ADMIN, TENANT_ADMIN, HRMS_MANAGER (000186_gdpr_tooling.sql:120-126) e DPO (000423_r2_dpo_nucleo_gdpr.sql:47-53)",
+   "misura": "processo A: voce e pagina con la DPO, il TENANT_ADMIN e la Responsabile Direzione HR di RTL"
+  },
+  {
+   "criteri": [
+    "NV-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:64 la voce è registrata nella barra laterale"
+  },
+  {
+   "criteri": [
+    "NV-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il percorso visibile si vede dal vivo",
+   "misura": "processo A: percorso visibile e ritorno a Sicurezza e conformità"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "i diritti sui dati personali sono del perimetro Privacy"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:167 il registro carica con una riga di testo, admin/gdpr/page.tsx:148 la mappa senza nessun segnale",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro per registro e mappa"
+  },
+  {
+   "criteri": [
+    "ST-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin.json:2316 «Nessuna richiesta registrata.» senza dire perché né che cosa fare",
+   "gravita": "lieve",
+   "classe": "vuoto-senza-motivo",
+   "proposta": "Motivo e passo dopo"
+  },
+  {
+   "criteri": [
+    "ST-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:148 e admin/gdpr/page.tsx:151 le query partono solo con il permesso: chi apre la pagina senza gdpr:read vede il titolo e nient'altro",
+   "misura": "processo A: pagina aperta da un ruolo senza gdpr:read"
+  },
+  {
+   "criteri": [
+    "ST-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:158 «mostrati di totale» dichiara il dato parziale"
+  },
+  {
+   "criteri": [
+    "AG-02",
+    "AG-03",
+    "AG-06",
+    "AG-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale, proposta d'agente, testo d'agente o verifica dichiarata sulla pagina"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "schemas/gdpr.ts:198 chi ha eseguito l'operazione arriva e non si mostra: non si vede chi ha esportato o cancellato i dati di chi",
+   "gravita": "media",
+   "classe": "nessun-registro-delle-modifiche",
+   "proposta": "«Esportazione dei dati di Cognome, Nome, eseguita da Cognome, Nome il …»"
+  },
+  {
+   "criteri": [
+    "AG-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:153-201 nessuna frase di sintesi",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "«N richieste aperte, la più vicina scade il …»"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "parità fra assistente e pagina",
+   "misura": "python docs/kb/tools/check_concetti_agente.py e una domanda all'assistente sul registro con la DPO di RTL"
+  },
+  {
+   "criteri": [
+    "AG-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:76-92 prima di cancellare si vede la prova: righe per tabella, poi la conferma scritta"
+  },
+  {
+   "criteri": [
+    "AC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:164 stato scritto nella pastiglia"
+  },
+  {
+   "criteri": [
+    "AC-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:178 il pulsante dei nomi tecnici ha aria-pressed; admin/gdpr/page.tsx:59 il selettore ha la sua etichetta"
+  },
+  {
+   "criteri": [
+    "AC-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:79 e admin/gdpr/page.tsx:121 esiti in text-xs",
+   "misura": "processo A: misura del testo"
+  },
+  {
+   "criteri": [
+    "AC-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "ordine dei titoli",
+   "misura": "processo A: axe heading-order"
+  },
+  {
+   "criteri": [
+    "RS-01",
+    "RS-02",
+    "RS-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "la pagina non mostra dati sensibili né aggregati: i dati escono solo dal file esportato"
+  },
+  {
+   "criteri": [
+    "RS-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:163 il registro non mostra nomi"
+  },
+  {
+   "criteri": [
+    "RS-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:62, admin/gdpr/page.tsx:67 comandi solo con il permesso"
+  },
+  {
+   "criteri": [
+    "RS-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:24-26 la classe gdpr è dichiarata senza dati di persona con la sua ragione: la pagina non li mostra, li esporta"
+  },
+  {
+   "criteri": [
+    "RS-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "l'Amministratore tenant tiene gdpr:read, gdpr:export e gdpr:erase (000186_gdpr_tooling.sql:120-126, 000210_tenant_admin_permission_allowlist.sql:115-118), non ritirati (la cache esclude solo i ritirati, modules/auth/cache-loader.ts:69-70); modules/gdpr/service.ts:4-13 lo scrive apposta: un mandato tecnico esporta e cancella i dati personali di chiunque nella sua azienda, contro ADR-0067 (docs/architecture/adr/0067_amministratore_tenant_fuori_dai_mandati_hr.md:35)",
+   "gravita": "grave",
+   "classe": "mandato-tecnico-vede-contenuti-hr",
+   "proposta": "Ritirare gdpr:export e gdpr:erase all'Amministratore tenant (ADR-0064 §4) e lasciarli a DPO e Direzione HR"
+  },
+  {
+   "criteri": [
+    "MK-01",
+    "MK-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:155-201 comandi ed elenchi; SAP SuccessFactors gestisce la cancellazione come richiesta in approvazione con anteprima e numero minimo di approvatori, tempi di conservazione per paese e stato, e un rapporto per persona col suo nome (Data Purge, DRTM, Information Report)",
+   "gravita": "media",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Richiesta, approvazione, anteprima, esecuzione; conservazione per paese e persona giuridica"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "segnaposto si vedono dal vivo",
+   "misura": "processo A: pagina con RTL"
+  },
+  {
+   "criteri": [
+    "MK-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:41-53 il registro è alimentato dalle operazioni della pagina stessa"
+  },
+  {
+   "criteri": [
+    "MK-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/gdpr/page.tsx:178-180 i nomi tecnici della mappa si accendono solo a richiesta"
+  },
+  {
+   "criteri": [
+    "VD-15",
+    "VD-16",
+    "VA-18",
+    "IN-13",
+    "AG-11",
+    "AG-12",
+    "AG-13",
+    "AG-14",
+    "AG-15",
+    "RS-09",
+    "RS-10"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

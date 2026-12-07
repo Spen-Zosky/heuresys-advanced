@@ -1,0 +1,1182 @@
+{
+ "rotta": "/me",
+ "gruppo": "IL MIO SPAZIO",
+ "sottogruppo": "",
+ "voce": "La mia panoramica",
+ "file": "apps/web/src/app/(authenticated)/me/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «Il mio spazio» (locales/it/shell.json:13) si legge in maiuscolo"
+  },
+  {
+   "criteri": [
+    "NV-05",
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «La mia panoramica» (locales/it/shell.json:92) restano con le parole piene in minuscolo",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "Iniziale maiuscola per ogni parola piena della voce («La Mia Panoramica»)"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "lib/agente/pagine-idonee.generated.ts:60 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
+   "misura": "processo A: domanda all'assistente su un dato della pagina con due persone di RTL (un impiegato di filiale e un capo con persone in catena)"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il tempo di risposta delle chiamate non si legge dal codice",
+   "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL, annotando le chiamate /v1/* lente"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "gli errori di rete e di console si vedono solo dal vivo",
+   "misura": "processo A: aprire e usare la pagina con una persona di RTL e leggere rete e console"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "le uscite dal guscio si vedono solo a video",
+   "misura": "processo A: schermate a 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto, tastiera e fuoco si misurano solo dal vivo",
+   "misura": "processo A: axe e giro da tastiera sulla pagina"
+  },
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "me/_components/summary-tab.tsx:22-25 e me/_components/attendance-tab.tsx:19: ogni dato viene da /v1/me/*, cioè dalla persona che guarda, come chiede il gruppo"
+  },
+  {
+   "criteri": [
+    "PC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "ogni scheda è della persona: posizione, formazione e divari (me/_components/summary-tab.tsx:22-25), valutazioni (me/_components/performance-tab.tsx:18), presenze (me/_components/attendance-tab.tsx:19), storia (page.tsx:27)"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "voce senza sottogruppo (lib/menu-albero.ts:349, ramo vuoto): l'armonia delle sorelle si giudica in Il mio lavoro e in Comunicazioni"
+  },
+  {
+   "criteri": [
+    "PC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "ci sono sintesi (me/_components/summary-tab.tsx:45-71), eccezioni (il riquadro degli agenti, components/intestazione-pagina.tsx:43) e dettaglio (le schede, page.tsx:17-29), ma nessuna tendenza: l'andamento mensile delle ore che l'API calcola (me/repository.ts:687-689) sta solo in un'altra pagina",
+   "gravita": "lieve",
+   "classe": "fotografia-senza-andamento",
+   "proposta": "Aggiungere al Riepilogo una riga di tendenza (ore e assenze degli ultimi 12 mesi) dalla stessa /v1/me/analytics"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun totale scomposto in parti"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "me/routes.ts:329 le letture personali passano da selfActor(req): chi guarda vede solo sé (I17)"
+  },
+  {
+   "criteri": [
+    "PC-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "me/_components/summary-tab.tsx:36-37 il saluto per nome dice di chi è la pagina"
+  },
+  {
+   "criteri": [
+    "PC-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Prestazione, Presenze",
+   "evidenza": "la scheda Prestazione legge la stessa /v1/me/performance (me/_components/performance-tab.tsx:18) della pagina dei risultati (me/performance/page.tsx:40); la scheda Presenze ripete i saldi di Le mie ferie e permessi con un altro calcolo (me/_components/attendance-tab.tsx:36 contro me/time-off/page.tsx:89): la panoramica ospita tre contesti che hanno già la loro voce",
+   "gravita": "media",
+   "classe": "pagina-doppione",
+   "proposta": "La panoramica tiene una riga di sintesi per contesto (saldo ferie residuo, ultima valutazione, richieste aperte) con il rimando alla pagina che lo possiede; le schede doppione si tolgono"
+  },
+  {
+   "criteri": [
+    "PC-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun catalogo"
+  },
+  {
+   "criteri": [
+    "VD-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Presenze, Riepilogo, Riquadro degli agenti",
+   "evidenza": "il saldo ferie ha cinque calcoli: qui «usati/totale» di ogni anno senza residuo (me/_components/attendance-tab.tsx:36); il riquadro degli agenti somma ferie e permessi con le rettifiche (quadro/lenti.ts:608-613); Le mie ferie e permessi toglie le rettifiche (me/time-off/page.tsx:89); /v1/me/analytics conta le sole ferie senza rettifiche (me/repository.ts:679-684); il server accetta o rifiuta la richiesta con le rettifiche (time-off/repository.ts:384). Lo stesso per la formazione: la carta conta tutto meno i completati, annullati ed esonerati compresi (me/_components/summary-tab.tsx:29-30), il riquadro conta solo assegnati, in corso e scaduti (quadro/lenti.ts:651)",
+   "gravita": "grave",
+   "classe": "stessa-misura-da-calcolatori-diversi",
+   "proposta": "Un solo calcolo del residuo (spettanza + riporto + rettifiche − goduti − in attesa) esposto dall'API e letto da panoramica, riquadro e pagina delle ferie; «da completare» con gli stati della lente"
+  },
+  {
+   "criteri": [
+    "VD-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Presenze",
+   "evidenza": "ogni saldo, timbratura e straordinario arriva con la sua origine (`origineDato`, me/repository.ts:516-518) ma le schede non la mostrano (me/_components/attendance-tab.tsx:33-36), e nessuna sezione dice a che data è il dato",
+   "gravita": "lieve",
+   "classe": "dato-disponibile-non-usato",
+   "proposta": "Una riga «aggiornato al … · fonte» sotto ogni sezione, dall'origine che l'API già manda"
+  },
+  {
+   "criteri": [
+    "VD-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Riepilogo",
+   "evidenza": "se /v1/me/learning o /v1/me/gaps falliscono le carte scrivono 0 (`?? 0`, me/_components/summary-tab.tsx:30-31): il Riepilogo non legge l'errore di nessuna delle quattro chiamate (me/_components/summary-tab.tsx:22-25)",
+   "gravita": "media",
+   "classe": "zero-per-mancante",
+   "proposta": "Carta «non disponibile» con il motivo quando la chiamata fallisce; lo zero solo quando l'API risponde zero"
+  },
+  {
+   "criteri": [
+    "VD-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "giorni, ore e voti vengono dal dato di RTL: la loro plausibilità non si legge dal codice",
+   "misura": "processo A: con una persona di RTL confrontare saldi, ore e voti di questa pagina con la sua scheda in Gestione delle persone"
+  },
+  {
+   "criteri": [
+    "VD-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Prestazione",
+   "evidenza": "i voti si scrivono senza la scala (me/_components/performance-tab.tsx:35-37) e i riquadri della griglia sono numeri nudi (me/_components/performance-tab.tsx:38-39): non si sa su quanto si vota né che cosa vuol dire «3»",
+   "gravita": "lieve",
+   "classe": "indicatore-senza-glossario",
+   "proposta": "Voto con la sua scala («3,4 su 5») e il riquadro della griglia per nome"
+  },
+  {
+   "criteri": [
+    "VD-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Presenze",
+   "evidenza": "«Presenze recenti» e «Straordinari» sono le ultime 30 righe (me/repository.ts:493, me/repository.ts:498) senza dire quale periodo coprono; i saldi mescolano tutti gli anni (me/repository.ts:503-504)",
+   "gravita": "lieve",
+   "classe": "misura-senza-periodo",
+   "proposta": "Dichiarare il periodo («dal … al …») e tenere in primo piano l'anno in corso"
+  },
+  {
+   "criteri": [
+    "VD-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun dato che dipenda dall'industria del tenant"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "me/_components/summary-tab.tsx:56 la posizione mancante si dice con il motivo; i campi nulli delle valutazioni non si riempiono (me/_components/performance-tab.tsx:35-39)"
+  },
+  {
+   "criteri": [
+    "VD-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun testo di prova nei componenti della pagina (me/_components/summary-tab.tsx:36-41)"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Riepilogo",
+   "evidenza": "i percorsi «assegnati» e i completati li conta il browser sugli elementi ricevuti (me/_components/summary-tab.tsx:29-30), non l'API per stato",
+   "gravita": "lieve",
+   "classe": "misure-calcolate-nel-browser",
+   "proposta": "L'API restituisca i conteggi per stato (da fare, completati, scaduti)"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "date nella forma della lingua con fmtDate (me/_components/performance-tab.tsx:40, me/_components/attendance-tab.tsx:51)"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "un saldo per tipo e anno e una timbratura per giorno dipendono dal dato (me/repository.ts:503-504)",
+   "misura": "query su RTL: righe di sys_time_off_balances doppie per persona, tipo e anno, e righe di sys_attendance doppie per persona e giorno"
+  },
+  {
+   "criteri": [
+    "VD-13"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna percentuale di raggiungimento"
+  },
+  {
+   "criteri": [
+    "VD-14"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna previsione"
+  },
+  {
+   "criteri": [
+    "VA-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Riepilogo",
+   "evidenza": "la domanda della persona («quanti giorni di ferie mi restano, che cosa aspetta una risposta, che cosa devo approvare, che cosa scade») non ha risposta nel Riepilogo: tre carte su posizione, percorsi e divari (me/_components/summary-tab.tsx:45-71), nessuna su ferie, richieste aperte o approvazioni da dare",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Riepilogo come cruscotto personale: ferie residue, richieste in attesa con chi le tiene, approvazioni da dare, scadenze (formazione, sondaggi), ognuna con il suo rimando"
+  },
+  {
+   "criteri": [
+    "VA-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Riepilogo",
+   "evidenza": "email e ruoli tecnici (me/_components/summary-tab.tsx:39-41) non servono a gestire né a prevedere niente della persona",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Togliere email e ruoli dal Riepilogo (stanno in Dati personali e in Sicurezza)"
+  },
+  {
+   "criteri": [
+    "VA-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Riepilogo",
+   "evidenza": "le carte danno un numero senza termine di confronto: percorsi senza le scadenze vicine (me/_components/summary-tab.tsx:63), divari senza la gravità (me/_components/summary-tab.tsx:68)",
+   "gravita": "lieve",
+   "classe": "indicatore-senza-soglia",
+   "proposta": "Accanto al numero il confronto che serve: quanti scadono entro 30 giorni, quanti divari sono rilevanti"
+  },
+  {
+   "criteri": [
+    "VA-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna sezione mostra un andamento; la Storia (page.tsx:27) è un elenco di eventi, non una tendenza",
+   "gravita": "lieve",
+   "classe": "fotografia-senza-andamento",
+   "proposta": "Una piccola serie mensile (ore, assenze, voti) nel Riepilogo"
+  },
+  {
+   "criteri": [
+    "VA-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Riepilogo",
+   "evidenza": "la carta dei divari porta l'icona d'allarme (me/_components/summary-tab.tsx:68) ma non dice quali divari, perché contano né che cosa fare",
+   "gravita": "lieve",
+   "classe": "segnale-senza-azione-proposta",
+   "proposta": "La carta nomina il divario più grave e propone il percorso che lo chiude"
+  },
+  {
+   "criteri": [
+    "VA-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Riepilogo",
+   "evidenza": "il Riepilogo porta posizione, email e ruoli (me/_components/summary-tab.tsx:39-51): niente che l'anagrafica non dica già",
+   "gravita": "lieve",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Portare in superficie ciò che la persona non vede altrove: ferie che scadono, richieste ferme, formazione obbligatoria in scadenza"
+  },
+  {
+   "criteri": [
+    "VA-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "dati di una persona: nessun totale da scomporre"
+  },
+  {
+   "criteri": [
+    "VA-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "quadro/service.ts:95 il riquadro degli agenti ordina i segnali per tono, gli avvisi prima"
+  },
+  {
+   "criteri": [
+    "VA-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "il tema della pagina non chiede proiezioni"
+  },
+  {
+   "criteri": [
+    "VA-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Riepilogo",
+   "evidenza": "tre carte grandi per tre numeri (me/_components/summary-tab.tsx:45) e un secondo titolo grande per il saluto (me/_components/summary-tab.tsx:36)",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Una fila compatta di indicatori al posto del saluto e delle tre carte"
+  },
+  {
+   "criteri": [
+    "VA-11"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Riepilogo, Prestazione",
+   "evidenza": "email e ruoli (me/_components/summary-tab.tsx:39-41) e i numeri dei riquadri della griglia (me/_components/performance-tab.tsx:38-39) non servono a nessuna decisione della persona",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Toglierli o spostarli nel dettaglio"
+  },
+  {
+   "criteri": [
+    "VA-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Riepilogo",
+   "evidenza": "le carte dei percorsi e dei divari non aprono niente (me/_components/summary-tab.tsx:63, me/_components/summary-tab.tsx:68): dal numero non si arriva ai percorsi né ai divari",
+   "gravita": "media",
+   "classe": "segnale-che-non-apre-il-suo-elenco",
+   "proposta": "Ogni carta apre la sua pagina (/me/learning, /me/gaps)"
+  },
+  {
+   "criteri": [
+    "VA-13"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Riepilogo, Presenze",
+   "evidenza": "i completati si contano e si scrivono solo per i lettori di schermo (`sr-only`, me/_components/summary-tab.tsx:64); l'origine di saldi e presenze arriva e non si usa (me/repository.ts:516-518)",
+   "gravita": "lieve",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Mostrare i completati accanto ai da fare e l'origine del dato"
+  },
+  {
+   "criteri": [
+    "VA-14"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun piano"
+  },
+  {
+   "criteri": [
+    "VA-15"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "la pagina non mostra code; la loro assenza è giudicata in VA-01"
+  },
+  {
+   "criteri": [
+    "VA-16"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Riquadro degli agenti",
+   "evidenza": "il riquadro degli agenti chiede di pianificare le ferie «prima della fine dell'anno» (quadro/lenti.ts:618) senza dire da quale regola nasce la scadenza né quanti giorni scadono e quando",
+   "gravita": "lieve",
+   "classe": "obbligo-senza-norma",
+   "proposta": "Il segnale nomina la regola (legge o contratto del tenant), i giorni che scadono e la data"
+  },
+  {
+   "criteri": [
+    "VA-17"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuno scenario"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "carte numeriche per i conteggi (me/_components/summary-tab.tsx:63, me/_components/summary-tab.tsx:68), elenchi per presenze e straordinari (me/_components/attendance-tab.tsx:48)"
+  },
+  {
+   "criteri": [
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico nella pagina"
+  },
+  {
+   "criteri": [
+    "RA-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Prestazione",
+   "evidenza": "i riquadri della griglia prestazione-potenziale sono il numero grezzo (`String(r.performanceBox)`, me/_components/performance-tab.tsx:38-39)",
+   "gravita": "lieve",
+   "classe": "codice-tecnico-a-video",
+   "proposta": "Il nome del riquadro al posto del numero"
+  },
+  {
+   "criteri": [
+    "RA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "numeri con fmt.numero e date con fmtDate (me/_components/attendance-tab.tsx:36, me/_components/attendance-tab.tsx:51)"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "l'avviso dei divari usa il colore d'avviso con l'icona (me/_components/summary-tab.tsx:68)"
+  },
+  {
+   "criteri": [
+    "RA-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Prestazione",
+   "evidenza": "voti con due decimali (`numeroFisso(…, 2)`, me/_components/performance-tab.tsx:35-37) su una scala di pochi gradini",
+   "gravita": "lieve",
+   "classe": "numero-non-formattato",
+   "proposta": "Un decimale e la scala"
+  },
+  {
+   "criteri": [
+    "RA-10",
+    "RA-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun organigramma né grafo"
+  },
+  {
+   "criteri": [
+    "ET-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Riepilogo",
+   "evidenza": "«Divari di sviluppo … aperti» (locales/it/ess.json:63-64) quando i divari non hanno uno stato aperto o chiuso (000016_learning_model.sql:176-190)",
+   "gravita": "lieve",
+   "classe": "etichetta-che-inganna",
+   "proposta": "«Divari di competenza rilevati», con la gravità"
+  },
+  {
+   "criteri": [
+    "ET-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna carta né voto ha l'aiuto che dica che cosa misura e come (me/_components/summary-tab.tsx:63, me/_components/summary-tab.tsx:68, me/_components/performance-tab.tsx:35)",
+   "gravita": "lieve",
+   "classe": "indicatore-senza-glossario",
+   "proposta": "InfoTip con la definizione dal glossario"
+  },
+  {
+   "criteri": [
+    "ET-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Riepilogo",
+   "evidenza": "un ruolo senza traduzione esce come codice (`defaultValue: r`, me/_components/summary-tab.tsx:41)",
+   "gravita": "lieve",
+   "classe": "codice-tecnico-a-video",
+   "proposta": "Nessun ripiego sul codice: un ruolo senza nome si segnala e non si mostra"
+  },
+  {
+   "criteri": [
+    "ET-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«Sezioni My HR» (locales/it/ess.json:71) e «Box performance», «Box potenziale» (locales/it/ess.json:82-83) in una pagina italiana",
+   "gravita": "lieve",
+   "classe": "termine-inglese-nel-testo-italiano",
+   "proposta": "«Sezioni della mia panoramica», «Riquadro di prestazione», «Riquadro di potenziale»"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la pagina si chiama «La mia panoramica» nella barra (locales/it/shell.json:92) e «La mia area» nel titolo (locales/it/ess.json:53); le ferie sono «Saldi ferie/permessi» qui (locales/it/ess.json:89), «Le mie assenze» nel riquadro degli agenti (quadro/lenti.ts:620), «Ferie e permessi» nella loro pagina (locales/it/ess.json:252)",
+   "gravita": "media",
+   "classe": "un-concetto-molti-nomi",
+   "proposta": "Un nome per concetto in tutto il gruppo: «Le mie ferie e permessi»"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun elenco di persone nella pagina"
+  },
+  {
+   "criteri": [
+    "ET-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "plurali con _one e _other (locales/it/ess.json:61-62, locales/it/ess.json:65-66); nessun titolo in maiuscolo"
+  },
+  {
+   "criteri": [
+    "ET-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "i titoli delle sezioni dicono il contenuto: «Presenze recenti», «Straordinari» (locales/it/ess.json:92-93)"
+  },
+  {
+   "criteri": [
+    "ET-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Prestazione, Presenze",
+   "evidenza": "saldi e presenze vuoti dicono solo «Nessun dato» (locales/it/ess.json:88); l'errore di una scheda è una riga rossa senza riprova (me/_components/performance-tab.tsx:22)",
+   "gravita": "lieve",
+   "classe": "vuoto-senza-motivo",
+   "proposta": "Vuoto con il perché e il passo dopo; errore con «Riprova» come in StatoErrore"
+  },
+  {
+   "criteri": [
+    "ET-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Riepilogo",
+   "evidenza": "«Percorsi formativi assegnati» conta anche gli annullati e gli esonerati (me/_components/summary-tab.tsx:29-30; stati in 000016_learning_model.sql:157)",
+   "gravita": "media",
+   "classe": "etichetta-che-inganna",
+   "proposta": "Contare i soli assegnati, in corso e scaduti, come fa il riquadro degli agenti"
+  },
+  {
+   "criteri": [
+    "ET-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun aiuto accanto alle misure; la mancanza è giudicata in ET-02"
+  },
+  {
+   "criteri": [
+    "ET-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuna parola con due significati nella pagina (locales/it/ess.json:74-94)"
+  },
+  {
+   "criteri": [
+    "TB-01",
+    "TB-02",
+    "TB-03",
+    "TB-04",
+    "TB-05",
+    "TB-06",
+    "TB-07",
+    "TB-08",
+    "TB-09",
+    "TB-10",
+    "TB-11",
+    "TB-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "la pagina non ha tabelle: carte (me/_components/summary-tab.tsx:45) ed elenchi (me/_components/attendance-tab.tsx:48)"
+  },
+  {
+   "criteri": [
+    "SP-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "carte della stessa forma in griglia (me/_components/summary-tab.tsx:45)"
+  },
+  {
+   "criteri": [
+    "SP-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il primo schermo, dopo titolo e riquadro, è saluto, email e ruoli (me/_components/summary-tab.tsx:35-43): anagrafica, non i segnali per decidere",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "In testa ferie residue, richieste in attesa e approvazioni da dare"
+  },
+  {
+   "criteri": [
+    "SP-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "le parti stanno in schede orizzontali che l'indirizzo ricorda (page.tsx:42; components/profile-tabs.tsx:39-41)"
+  },
+  {
+   "criteri": [
+    "SP-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "sotto il titolo standard (components/intestazione-pagina.tsx:33) il Riepilogo apre un secondo titolo grande di saluto (me/_components/summary-tab.tsx:36)",
+   "gravita": "lieve",
+   "classe": "doppio-titolo-di-pagina",
+   "proposta": "Il saluto diventa la descrizione dell'intestazione"
+  },
+  {
+   "criteri": [
+    "SP-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "/me è larga max-w-7xl (page.tsx:31), le sorelle max-w-5xl (me/time-off/page.tsx:118, me/approvals/page.tsx:34) o max-w-4xl (me/surveys/page.tsx:23)",
+   "gravita": "lieve",
+   "classe": "larghezze-di-pagina-diverse",
+   "proposta": "Una larghezza per tutto il gruppo"
+  },
+  {
+   "criteri": [
+    "SP-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il saluto è il testo più grande della scheda (text-2xl, me/_components/summary-tab.tsx:36), più evidente di ogni dato",
+   "gravita": "lieve",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Il dato più importante (ferie residue o richieste in attesa) prende il posto del saluto"
+  },
+  {
+   "criteri": [
+    "SP-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun modulo di scrittura"
+  },
+  {
+   "criteri": [
+    "SP-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "ogni scheda rende il suo contenuto (page.tsx:18-27)"
+  },
+  {
+   "criteri": [
+    "IN-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "le schede aprono contenuti nuovi (page.tsx:18-27); i filtri della storia per tipo restringono gli eventi (components/timeline-panel.tsx:98-106)"
+  },
+  {
+   "criteri": [
+    "IN-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun comando finto: l'unico comando è il rimando al faldone (page.tsx:36)"
+  },
+  {
+   "criteri": [
+    "IN-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il rimando al faldone (page.tsx:36) si offre a tutti; il permesso della pagina di arrivo non è stato letto",
+   "misura": "processo A: aprire «faldone» da /me con una persona del solo ruolo USER e con un ruolo tecnico"
+  },
+  {
+   "criteri": [
+    "IN-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna azione di scrittura"
+  },
+  {
+   "criteri": [
+    "IN-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Prestazione, Presenze",
+   "evidenza": "le schede Prestazione e Presenze aspettano con il solo testo «Caricamento» (me/_components/performance-tab.tsx:21, me/_components/attendance-tab.tsx:22)",
+   "gravita": "lieve",
+   "classe": "attesa-senza-animazione",
+   "proposta": "StatoCaricamento con l'animazione, come la pagina"
+  },
+  {
+   "criteri": [
+    "IN-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna finestra di dettaglio"
+  },
+  {
+   "criteri": [
+    "IN-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "le carte del Riepilogo (me/_components/summary-tab.tsx:63) non aprono niente; se sembrino cliccabili si vede solo a video",
+   "misura": "processo A: passaggio del mouse sulle carte del Riepilogo (cursore, ombra)"
+  },
+  {
+   "criteri": [
+    "IN-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna scrittura"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la scheda aperta sta nell'indirizzo (`?tab=`, components/profile-tabs.tsx:39-41)"
+  },
+  {
+   "criteri": [
+    "IN-11"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Riquadro degli agenti, Presenze",
+   "evidenza": "la richiesta di ferie della persona nasce come richiesta di approvazione e nient'altro (time-off/service.ts:10-12) e diventa una riga di sys_time_off_requests solo approvata (approvals/effects/time-off-request.ts:95); la lente «mie-richieste» cerca le richieste in attesa proprio lì (quadro/lenti.ts:668-669) e per le richieste fatte dalla persona non ne trova mai; i giorni «in attesa» accanto ai saldi (me/_components/attendance-tab.tsx:36) vengono da balance_pending_days, che nessun modulo dell'API scrive (unico riferimento: la lettura di me/repository.ts:501)",
+   "gravita": "grave",
+   "classe": "scritto-in-una-tabella-letto-in-un-altra",
+   "proposta": "La lente e i saldi leggono le richieste in attesa dove nascono (sys_approval_requests di tipo TIME_OFF_REQUEST in stato PENDING)"
+  },
+  {
+   "criteri": [
+    "IN-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il riquadro rimanda a /me/time-off (quadro/lenti.ts:620) e il faldone a /me/faldone (page.tsx:36): pagine che esistono"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "voce «La mia panoramica» (locales/it/shell.json:92), titolo «La mia area» (locales/it/ess.json:53)",
+   "gravita": "lieve",
+   "classe": "titolo-diverso-dalla-voce",
+   "proposta": "Titolo «La mia panoramica»"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la voce non chiede permessi (000050_sys_ui_interfaces_registry.sql:63) mentre le chiamate chiedono permessi self diversi (me/routes.ts:254-255 per la formazione)",
+   "misura": "processo A: aprire /me con una persona del solo ruolo USER e con TENANT_ADMIN, e contare le chiamate /v1/me/* che rispondono 403"
+  },
+  {
+   "criteri": [
+    "NV-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "lib/menu-albero.ts:349 la rotta è una voce del gruppo"
+  },
+  {
+   "criteri": [
+    "NV-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina di primo livello della voce: nessun dettaglio da cui tornare"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "ogni sezione riguarda la persona che guarda (me/_components/summary-tab.tsx:22-25)"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "l'attesa è un cerchio con «Caricamento» (page.tsx:41; components/stato-pagina.tsx:42-43) o il solo testo nelle schede (me/_components/performance-tab.tsx:21), non lo scheletro della pagina",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro delle carte e delle schede"
+  },
+  {
+   "criteri": [
+    "ST-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Presenze",
+   "evidenza": "saldi e presenze vuoti dicono «Nessun dato» (locales/it/ess.json:88) senza perché né passo dopo",
+   "gravita": "lieve",
+   "classe": "vuoto-senza-motivo",
+   "proposta": "StatoVuoto con il motivo («nessuna timbratura negli ultimi 30 giorni») e il rimando"
+  },
+  {
+   "criteri": [
+    "ST-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il Riepilogo non tratta l'errore di nessuna chiamata (me/_components/summary-tab.tsx:22-31): un errore diventa «—» o 0; le schede dicono «Impossibile caricare…» senza codice né riprova (me/_components/performance-tab.tsx:22, me/_components/attendance-tab.tsx:23)",
+   "gravita": "media",
+   "classe": "errore-mostrato-come-vuoto",
+   "proposta": "StatoErrore con codice, identificativo e «Riprova» in ogni sezione"
+  },
+  {
+   "criteri": [
+    "ST-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Riepilogo",
+   "evidenza": "un 403 su /v1/me/learning o /v1/me/gaps non si dice: diventa 0 (me/_components/summary-tab.tsx:24-25, me/_components/summary-tab.tsx:30-31)",
+   "gravita": "lieve",
+   "classe": "accesso-negato-silenzioso",
+   "proposta": "La carta dice «non visibile per il tuo ruolo»"
+  },
+  {
+   "criteri": [
+    "ST-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Riepilogo",
+   "evidenza": "se una delle quattro chiamate del Riepilogo fallisce le altre carte restano, ma quella mancante si legge 0 e la pagina non dice quale manca (me/_components/summary-tab.tsx:30-31)",
+   "gravita": "media",
+   "classe": "zero-per-mancante",
+   "proposta": "Sezione mancante dichiarata come tale"
+  },
+  {
+   "criteri": [
+    "AG-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il riquadro degli agenti sta in testa (components/intestazione-pagina.tsx:43) e su /me apre le lenti personali e le assenze (lib/quadro-aree.ts:17)"
+  },
+  {
+   "criteri": [
+    "AG-02",
+    "VD-16"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Riquadro degli agenti",
+   "evidenza": "l'avviso «Sono tanti» scatta sopra 20 giorni residui (quadro/lenti.ts:615, quadro/lenti.ts:617) con la stessa soglia a gennaio e a novembre, e la soglia non si dice; nessun segnale porta la data del calcolo (components/quadro-insight.tsx:44-52)",
+   "gravita": "media",
+   "classe": "calcolo-che-ignora-il-calendario",
+   "proposta": "Soglia proporzionata ai mesi che restano (o ai giorni che scadono per regola), scritta nel segnale con la data"
+  },
+  {
+   "criteri": [
+    "AG-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna proposta d'agente da confermare su questa pagina"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la Storia (page.tsx:27) mostra gli eventi della persona; se un evento fatto da un agente per suo conto si distingua non si legge dalla pagina",
+   "misura": "processo A: nella scheda Storia di una persona di RTL, cercare un evento scritto da un agente e vedere se è firmato come tale"
+  },
+  {
+   "criteri": [
+    "AG-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "i testi del riquadro sono frasi composte nella lingua di chi guarda (quadro/lenti.ts:616)"
+  },
+  {
+   "criteri": [
+    "AG-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "«Hai N giorni di ferie e permessi da godere quest'anno» (quadro/lenti.ts:616) si legge come frase con numero e periodo"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna azione nella pagina"
+  },
+  {
+   "criteri": [
+    "AG-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna approvazione nella pagina"
+  },
+  {
+   "criteri": [
+    "AG-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "Riquadro degli agenti",
+   "evidenza": "la lente delle richieste in attesa gira su una tabella dove le richieste fatte dalla persona non sono mai in attesa (quadro/lenti.ts:668-669), torna nulla (quadro/lenti.ts:671-672) e conta fra le verifiche fatte (quadro/service.ts:96): «nessuna anomalia» può contare una verifica che non può trovare niente",
+   "gravita": "media",
+   "classe": "verifica-esclusa-contata-come-fatta",
+   "proposta": "Correggere la fonte della lente; finché non c'è, non contarla fra le verifiche"
+  },
+  {
+   "criteri": [
+    "AC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "l'avviso dei divari ha icona e testo (me/_components/summary-tab.tsx:68)"
+  },
+  {
+   "criteri": [
+    "AC-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "le schede hanno il nome d'accesso (page.tsx:42)"
+  },
+  {
+   "criteri": [
+    "AC-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "i dati sono in text-sm e text-xs (me/_components/attendance-tab.tsx:48, me/_components/attendance-tab.tsx:54)"
+  },
+  {
+   "criteri": [
+    "AC-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "due h1 nella stessa pagina (components/intestazione-pagina.tsx:33 e me/_components/summary-tab.tsx:36)",
+   "gravita": "lieve",
+   "classe": "doppio-titolo-di-pagina",
+   "proposta": "Il saluto non è un titolo"
+  },
+  {
+   "criteri": [
+    "RS-01",
+    "RS-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "dati propri di chi guarda (I17): nessuna classe mascherata verso sé"
+  },
+  {
+   "criteri": [
+    "RS-02",
+    "RS-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun dato di altre persone né aggregati"
+  },
+  {
+   "criteri": [
+    "RS-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il rimando al faldone (page.tsx:36) si mostra a tutti",
+   "misura": "processo A: aprirlo con una persona del solo ruolo USER"
+  },
+  {
+   "criteri": [
+    "RS-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "le voci personali restano senza classi di proposito, perché sono self (000315_classi_di_dato_delle_voci_di_menu.sql:24)"
+  },
+  {
+   "criteri": [
+    "RS-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina personale: nessun contenuto HR di altri"
+  },
+  {
+   "criteri": [
+    "MK-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la pagina «Me» di Workday e la Home di SAP SuccessFactors mettono in testa le cose da fare con la scadenza (scheda di collaudo, B6); qui il Riepilogo è posizione, percorsi e divari (me/_components/summary-tab.tsx:45-71)",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Riepilogo con le cose da fare della persona e la loro scadenza"
+  },
+  {
+   "criteri": [
+    "MK-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "in dieci secondi si vedono un saluto, un'email e tre numeri senza confronto (me/_components/summary-tab.tsx:35-71)",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Un segnale e una proposta in cima"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "le carte scrivono 0 anche quando la chiamata fallisce (me/_components/summary-tab.tsx:30-31); se su RTL compaiano zeri o «—» lo dice il dato",
+   "misura": "processo A: la panoramica di tre persone di RTL (impiegato, capo, HR) e il conto di carte a 0 o «—»"
+  },
+  {
+   "criteri": [
+    "MK-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la storia di 36 mesi c'è (Storia, page.tsx:27) ma il Riepilogo è una fotografia (me/_components/summary-tab.tsx:45-71)",
+   "gravita": "lieve",
+   "classe": "fotografia-senza-andamento",
+   "proposta": "Una tendenza personale nel Riepilogo"
+  },
+  {
+   "criteri": [
+    "MK-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "intestazione con due titoli e schede in testo semplice (me/_components/summary-tab.tsx:36, me/_components/performance-tab.tsx:21) contro StatoCaricamento e StatoErrore delle pagine sorelle (me/approvals/page.tsx:37-40)",
+   "gravita": "lieve",
+   "classe": "doppio-titolo-di-pagina",
+   "proposta": "Gli stessi componenti di stato e d'intestazione delle sorelle"
+  },
+  {
+   "criteri": [
+    "MK-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "ogni sezione legge dati vivi della persona (/v1/me/*, me/_components/summary-tab.tsx:22-25)"
+  },
+  {
+   "criteri": [
+    "MK-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuno strumento di lavorazione interna nella pagina (page.tsx:30-45)"
+  },
+  {
+   "criteri": [
+    "VD-15",
+    "VA-18",
+    "IN-13",
+    "AG-11",
+    "AG-12",
+    "AG-13",
+    "AG-14",
+    "AG-15",
+    "RS-08",
+    "RS-09",
+    "RS-10"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

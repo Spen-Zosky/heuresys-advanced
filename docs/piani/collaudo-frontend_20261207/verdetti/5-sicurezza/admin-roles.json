@@ -1,0 +1,1056 @@
+{
+ "rotta": "/admin/roles",
+ "gruppo": "SICUREZZA E CONFORMITÀ",
+ "sottogruppo": "Accessi",
+ "voce": "Ruoli e permessi",
+ "file": "apps/web/src/app/(authenticated)/admin/roles/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 il nome del gruppo SICUREZZA E CONFORMITÀ è in maiuscolo"
+  },
+  {
+   "criteri": [
+    "NV-05",
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "TB-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la divisione dello spazio fra le colonne si vede solo a schermo",
+   "misura": "processo A: schermata a 1440 px della tabella"
+  },
+  {
+   "criteri": [
+    "TB-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il ripiegamento si vede solo a schermo",
+   "misura": "processo A: schermata a 390 px"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a schermo",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il tempo si misura dal vivo",
+   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "gli errori di rete e di console si leggono dal vivo",
+   "misura": "processo A: console e chiamate /v1/*"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la conformità WCAG si misura dal vivo",
+   "misura": "processo A: axe-core sulla pagina"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il contesto dell'assistente si prova dal vivo",
+   "misura": "processo A: domanda all'assistente su una cella della matrice («che cosa può fare l'Amministratore tenant sui dati personali?») con il TENANT_ADMIN di RTL"
+  },
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:69-160 ruoli, permessi, atti di mandato e deleghe: tutto nel perimetro di Accessi"
+  },
+  {
+   "criteri": [
+    "PC-02",
+    "PC-07",
+    "VD-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin.json:827 la descrizione non dice che la matrice è il catalogo comune della piattaforma, mentre atti di mandato e deleghe sono del tenant (_components/deleghe-amministrazione.tsx:57); admin/roles/page.tsx:74-76 il distintivo conta ruoli, permessi e abbinamenti senza dire di quale perimetro né a che data",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Sotto il titolo: «Catalogo dei ruoli della piattaforma · deleghe e atti di RTL · aggiornato al …»; ogni sezione col suo perimetro"
+  },
+  {
+   "criteri": [
+    "PC-03",
+    "MK-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:69 max-w-7xl e matrice a tabella, mentre la sorella Autenticazione a più fattori ha max-w-4xl ed elenchi a righe (mfa-policy/page.tsx:298, mfa-policy/page.tsx:336); _components/mandate-acts-queue.tsx:89 intestazioni in maiuscolo e admin/roles/page.tsx:107 tabella text-xs: tre stili di tabella nella stessa pagina (tavola B5 nella scheda)",
+   "gravita": "media",
+   "classe": "sottogruppo-accessi-disomogeneo",
+   "proposta": "Un'ossatura sola per Accessi: intestazione, sintesi, schede; tabelle con EntityTable"
+  },
+  {
+   "criteri": [
+    "PC-04",
+    "SP-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:81-157 coda degli atti, poi la matrice intera, poi le deleghe: nessuna sintesi (quanti ruoli in uso, quante persone per ruolo, quali eccedenze) e nessuna eccezione in testa",
+   "gravita": "media",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Testa con la sintesi: ruoli in uso nel tenant e persone per ruolo, eccedenze rispetto al modello dei ruoli, atti in attesa"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna scomposizione da ricomporre"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "_components/mandate-acts-queue.tsx:37 e _components/deleghe-amministrazione.tsx:57 leggono atti e deleghe senza che la pagina mostri il tenant; la matrice è il catalogo comune (modules/auth/repository.ts:726-733)",
+   "misura": "processo A: atti di mandato e deleghe con il TENANT_ADMIN di RTL e con PLATFORM_ADMIN, confronto dei tenant visti"
+  },
+  {
+   "criteri": [
+    "PC-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "una pagina per i ruoli e i loro atti: atti di mandato e deleghe sono parte dello stesso contesto"
+  },
+  {
+   "criteri": [
+    "PC-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/auth/repository.ts:726-733 la matrice legge tutti i ruoli della piattaforma, senza tenant e senza contare le persone che li tengono: chi guarda RTL vede anche i ruoli che RTL non usa",
+   "gravita": "media",
+   "classe": "catalogo-senza-scelta-del-tenant",
+   "proposta": "Scheda «Ruoli in uso» con il numero di persone per ruolo nel tenant; il catalogo intero in una scheda a parte"
+  },
+  {
+   "criteri": [
+    "VD-01",
+    "VD-04",
+    "ET-10",
+    "VD-15"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/auth/repository.ts:726-733 la matrice legge le concessioni senza filtrare i ritiri, mentre l'autorizzazione vera li esclude (modules/auth/cache-loader.ts:69-70); permessi ritirati restano «concesso» a video: gdpr:erase alla Responsabile HRMS (000423_r2_dpo_nucleo_gdpr.sql:58-66), gdpr:retention (000471_s18_pulizia_dati_scaduti_solo_piattaforma.sql:27-34), i ritiri a TENANT_ADMIN (000495_il_modello_dei_ruoli.sql:104-111); colonne di ritiro in 000420_r1_colonne_di_ritiro_e_guardia_gd2.sql:19-23",
+   "gravita": "grave",
+   "classe": "configurato-mostrato-come-vigente",
+   "proposta": "Filtrare rp.revoked_at IS NULL e r.retired_at IS NULL come la cache; i ritiri in una scheda «Ritirati» con data e migrazione"
+  },
+  {
+   "criteri": [
+    "VD-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:141-148 spunta per concesso e puntino con nome accessibile per non concesso; admin/roles/page.tsx:96-104 l'errore ha il suo stato"
+  },
+  {
+   "criteri": [
+    "VD-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin.json:828 ruoli, permessi e abbinamenti: unità dichiarate"
+  },
+  {
+   "criteri": [
+    "VD-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna misura nel tempo"
+  },
+  {
+   "criteri": [
+    "VD-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "catalogo tecnico dei ruoli, non dati dell'industria"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:39-62 le colonne nascono dalle concessioni: nessuna colonna vuota per costruzione"
+  },
+  {
+   "criteri": [
+    "VD-09"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "residui di prova nel catalogo dei ruoli o nelle deleghe non si vedono dal codice",
+   "misura": "processo A: ruoli, permessi e deleghe di prova nella pagina con RTL"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/auth/service.ts:993-996 il totale è calcolato dal server su tutto l'insieme letto"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "_components/deleghe-amministrazione.tsx:150 periodo delle deleghe e _components/mandate-acts-queue.tsx:110-114 date di revisione e di proposta",
+   "misura": "processo A: date delle deleghe e degli atti di RTL"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:42 i permessi sono chiave per codice: nessuna riga doppia"
+  },
+  {
+   "criteri": [
+    "VD-13",
+    "VD-14"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun raggiungimento né previsione"
+  },
+  {
+   "criteri": [
+    "VA-01",
+    "VA-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:107-153 una griglia di spunte: nessuna frase dice che cosa fa ciascun ruolo (shell.json:326 dà solo il nome) né dove un ruolo eccede, per esempio l'Amministratore tenant con permessi su contenuti HR che ADR-0067 lascia aperti (docs/architecture/adr/0067_amministratore_tenant_fuori_dai_mandati_hr.md:35)",
+   "gravita": "grave",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Per ogni ruolo una scheda in parole: che cosa può fare, su quale perimetro, quante persone lo tengono, dove eccede il modello"
+  },
+  {
+   "criteri": [
+    "VA-03",
+    "VA-07",
+    "VA-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:56 ruoli in ordine di codice, nessun confronto fra due ruoli o fra due persone, nessun ordinamento per rischio",
+   "gravita": "media",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Confronto di due ruoli e «perché questa persona può farlo», come Compare Roles e Permission to User di SAP SuccessFactors"
+  },
+  {
+   "criteri": [
+    "VA-04",
+    "MK-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/auth/repository.ts:726-733 si legge solo lo stato di oggi: revoked_at e revoked_by_migration (000420_r1_colonne_di_ritiro_e_guardia_gd2.sql:19-23) non arrivano mai alla pagina",
+   "gravita": "lieve",
+   "classe": "fotografia-senza-andamento",
+   "proposta": "Storia delle modifiche ai ruoli: chi, quando, che cosa (come il Role Change Report di SAP)"
+  },
+  {
+   "criteri": [
+    "VA-05",
+    "AG-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna eccedenza segnalata: l'Amministratore tenant tiene gdpr:read, gdpr:export e gdpr:erase (000210_tenant_admin_permission_allowlist.sql:115-118), contenuto HR che ADR-0067 toglie al mandato tecnico (docs/architecture/adr/0067_amministratore_tenant_fuori_dai_mandati_hr.md:35); la lente degli accessi controlla solo utenze senza ruolo e senza secondo fattore (modules/quadro/lenti.ts:445-481)",
+   "gravita": "grave",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Una lente «ruoli che eccedono il modello» con l'elenco dei permessi di contenuto dei ruoli tecnici e la proposta di ritiro"
+  },
+  {
+   "criteri": [
+    "VA-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "000420_r1_colonne_di_ritiro_e_guardia_gd2.sql:19-23 ritiri datati e motivati, e le assegnazioni delle persone ai ruoli: nessuno dei due arriva alla pagina",
+   "gravita": "media",
+   "classe": "dato-disponibile-non-usato",
+   "proposta": "Mostrare persone per ruolo e ritiri"
+  },
+  {
+   "criteri": [
+    "VA-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:107 una cella per abbinamento: densità piena (la leggibilità è in TB-04)"
+  },
+  {
+   "criteri": [
+    "VA-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "niente di superfluo a video"
+  },
+  {
+   "criteri": [
+    "VA-12",
+    "TB-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:124-153 né la riga del permesso né la colonna del ruolo aprono chi lo tiene o dove si usa",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "La colonna del ruolo apre le persone che lo tengono; la riga del permesso apre le pagine che lo chiedono"
+  },
+  {
+   "criteri": [
+    "VA-13"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:39-47 codice, risorsa e azione arrivano tutti alla pagina; admin/roles/page.tsx:65 anche il totale"
+  },
+  {
+   "criteri": [
+    "VA-09",
+    "VA-14"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna proiezione né piano"
+  },
+  {
+   "criteri": [
+    "VA-15"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "_components/mandate-acts-queue.tsx:68 la coda dice solo quanti atti aspettano; _components/mandate-acts-queue.tsx:110-114 data di revisione e data di proposta, ma non da quanti giorni l'atto aspetta né entro quando va deciso",
+   "gravita": "lieve",
+   "classe": "coda-senza-chi-deve-decidere",
+   "proposta": "Giorni di attesa per atto e una sintesi in testa: in attesa, oltre la soglia, tempo medio"
+  },
+  {
+   "criteri": [
+    "VA-16",
+    "VA-17"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun obbligo normativo né scenario"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "una matrice ruolo per permesso è la forma del dato (la sua ampiezza è in TB-04)"
+  },
+  {
+   "criteri": [
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-09",
+    "RA-10",
+    "RA-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico, organigramma o grafo"
+  },
+  {
+   "criteri": [
+    "RA-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:44-47 il permesso in parole «Area · azione»; admin/roles/page.tsx:118 il ruolo col suo nome"
+  },
+  {
+   "criteri": [
+    "RA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "_components/deleghe-amministrazione.tsx:150 date con il formato comune"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:143 il verde vale solo «concesso»"
+  },
+  {
+   "criteri": [
+    "RA-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun numero con decimali"
+  },
+  {
+   "criteri": [
+    "ET-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:44-47 etichette dei permessi in parole"
+  },
+  {
+   "criteri": [
+    "ET-02",
+    "ET-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun indicatore da spiegare"
+  },
+  {
+   "criteri": [
+    "ET-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "shell.json:328 la Responsabile Direzione HR compare come «Responsabile HRMS», una sigla di prodotto nel nome del ruolo",
+   "gravita": "lieve",
+   "classe": "codice-tecnico-a-video",
+   "proposta": "«Responsabile Direzione HR»"
+  },
+  {
+   "criteri": [
+    "ET-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "shell.json:326 «Amministratore tenant»",
+   "gravita": "lieve",
+   "classe": "termine-inglese-nel-testo-italiano",
+   "proposta": "«Amministratore dell'azienda»"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "un termine per concetto nella pagina"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "_components/mandate-acts-queue.tsx:104 la persona dell'atto è user_display_name (modules/mandate-acts/repository.ts:35), mentre le deleghe della stessa pagina sono «Cognome, Nome»",
+   "gravita": "lieve",
+   "classe": "persone-non-cognome-nome",
+   "proposta": "Cognome, Nome anche negli atti di mandato"
+  },
+  {
+   "criteri": [
+    "ET-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "_components/mandate-acts-queue.tsx:89 intestazioni della coda in maiuscolo text-xs",
+   "gravita": "lieve",
+   "classe": "intestazioni-tabella-maiuscole-11px",
+   "proposta": "Intestazioni con l'iniziale maiuscola, come le tabelle comuni"
+  },
+  {
+   "criteri": [
+    "ET-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin.json:826 «Ruoli e permessi» dice che cosa si trova"
+  },
+  {
+   "criteri": [
+    "ET-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "testi umani negli stati, salvo il diniego (ST-04)"
+  },
+  {
+   "criteri": [
+    "ET-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "common.json:2439 nel glossario «permessi» sono ore di assenza retribuita; qui sono diritti d'accesso (admin.json:831)",
+   "gravita": "media",
+   "classe": "stesso-nome-per-concetti-diversi",
+   "proposta": "«Autorizzazioni» o «diritti d'accesso» in questa pagina; il glossario per concetto, non per parola"
+  },
+  {
+   "criteri": [
+    "TB-01",
+    "TB-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:88 overflow-x-auto e admin/roles/page.tsx:111-120 una colonna per ogni ruolo della piattaforma: la matrice scorre in orizzontale e non si sceglie quali ruoli confrontare",
+   "gravita": "media",
+   "classe": "matrice-larga-senza-filtro",
+   "proposta": "Scegliere i ruoli da affiancare (due o tre), o una vista per ruolo"
+  },
+  {
+   "criteri": [
+    "TB-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:110 «Permesso» e i nomi dei ruoli come intestazioni"
+  },
+  {
+   "criteri": [
+    "TB-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:107-153 tabella a mano con tutte le righe dei permessi; _components/deleghe-amministrazione.tsx:57 deleghe lette a 200",
+   "gravita": "media",
+   "classe": "tabella-a-mano-senza-paginazione",
+   "proposta": "EntityTable con pagine di 25 righe e numero di righe prefissato"
+  },
+  {
+   "criteri": [
+    "TB-06",
+    "TB-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:57-59 ordine alfabetico fisso; nessuna ricerca per permesso o per area",
+   "gravita": "lieve",
+   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+   "proposta": "Ricerca per area e permesso; filtro «solo i concessi a questo ruolo»"
+  },
+  {
+   "criteri": [
+    "TB-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "_components/deleghe-amministrazione.tsx:151-157 nelle deleghe la colonna dei comandi, senza intestazione, sta prima dello Stato",
+   "gravita": "lieve",
+   "classe": "stato-non-in-coda",
+   "proposta": "Stato in coda, comandi in fondo con intestazione"
+  },
+  {
+   "criteri": [
+    "TB-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:146 il puntino ha il suo nome accessibile «non concesso»"
+  },
+  {
+   "criteri": [
+    "TB-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:111-120 nessun totale per ruolo (quanti permessi) né per permesso (quanti ruoli)",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Riga e colonna dei totali"
+  },
+  {
+   "criteri": [
+    "SP-01",
+    "SP-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna sezione affiancata né scheda"
+  },
+  {
+   "criteri": [
+    "SP-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:81, admin/roles/page.tsx:84-157 e admin/roles/page.tsx:160 coda, matrice intera e deleghe in fila: le deleghe stanno sotto tutte le righe della matrice",
+   "gravita": "media",
+   "classe": "pagina-lunga-senza-schede",
+   "proposta": "Tre schede: Ruoli, Atti di mandato, Deleghe"
+  },
+  {
+   "criteri": [
+    "SP-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:70-78 PageHeader con titolo, descrizione e distintivo"
+  },
+  {
+   "criteri": [
+    "SP-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:69 max-w-7xl come le pagine comuni"
+  },
+  {
+   "criteri": [
+    "SP-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "titolo, sezioni e tabella in gerarchia"
+  },
+  {
+   "criteri": [
+    "SP-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "_components/deleghe-amministrazione.tsx:94-135 il modulo per registrare una delega è aperto sopra l'elenco delle deleghe",
+   "gravita": "lieve",
+   "classe": "modulo-di-creazione-sopra-il-titolo",
+   "proposta": "Il modulo dietro un pulsante «Nuova delega»"
+  },
+  {
+   "criteri": [
+    "IN-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun clic vuoto"
+  },
+  {
+   "criteri": [
+    "IN-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun comando finto"
+  },
+  {
+   "criteri": [
+    "IN-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "_components/mandate-acts-queue.tsx:32 la coda compare solo con role:assign, lo stesso permesso delle rotte"
+  },
+  {
+   "criteri": [
+    "IN-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "_components/mandate-acts-queue.tsx:43 la coda si rinfresca dopo la decisione",
+   "misura": "processo A: esito di Registra e Revoca di una delega in anteprima"
+  },
+  {
+   "criteri": [
+    "IN-05",
+    "IN-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna attesa lunga né finestra"
+  },
+  {
+   "criteri": [
+    "IN-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "l'aspetto dei comandi dice il loro comportamento"
+  },
+  {
+   "criteri": [
+    "IN-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "_components/mandate-acts-queue.tsx:148-155 Approva un atto di mandato con un clic; _components/deleghe-amministrazione.tsx:129 Registra la delega senza conferma (solo la revoca chiede conferma, _components/deleghe-amministrazione.tsx:153)",
+   "gravita": "media",
+   "classe": "scrittura-senza-conferma",
+   "proposta": "Conferma con il riassunto dell'atto: persona, ruolo, perimetro, durata"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun filtro né scheda da ricordare"
+  },
+  {
+   "criteri": [
+    "IN-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "_components/deleghe-amministrazione.tsx:57 l'elenco rilegge le deleghe dopo la scrittura",
+   "misura": "processo A: una delega registrata in anteprima compare nell'elenco e nella pagina della persona"
+  },
+  {
+   "criteri": [
+    "IN-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun rimando nella pagina"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "shell.json:73 «Ruoli e permessi» con «permessi» minuscolo; app/(authenticated)/layout.tsx:546 inizialeMaiuscola alza solo la prima lettera",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "«Ruoli e Permessi»"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin.json:826 il titolo è il nome della voce"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "000467_le_voci_di_menu_chiedono_il_permesso_della_loro_pagina.sql:1-24 la voce chiede role_matrix:read, che hanno TENANT_ADMIN, SECURITY_ADMIN e PLATFORM_ADMIN",
+   "misura": "processo A: voce e pagina con il SECURITY_ADMIN e il TENANT_ADMIN di RTL"
+  },
+  {
+   "criteri": [
+    "NV-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "shell.json:73 la voce è nella barra laterale"
+  },
+  {
+   "criteri": [
+    "NV-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il percorso visibile si vede dal vivo",
+   "misura": "processo A: percorso visibile e ritorno a Sicurezza e conformità"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "ruoli e permessi sono del perimetro Accessi"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:95 rotella (StatoCaricamento); _components/mandate-acts-queue.tsx:73 la coda carica con una riga di testo",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro con la forma della matrice"
+  },
+  {
+   "criteri": [
+    "ST-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "il catalogo dei permessi della piattaforma non è vuoto: la matrice non ha un ramo vuoto"
+  },
+  {
+   "criteri": [
+    "ST-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:98-103 StatoErrore con Riprova"
+  },
+  {
+   "criteri": [
+    "ST-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin.json:830 il diniego dice «riservata all'amministrazione della piattaforma», ma la voce la aprono anche TENANT_ADMIN e SECURITY_ADMIN del tenant (000425_r7_security_admin.sql:41-52)",
+   "gravita": "lieve",
+   "classe": "etichetta-che-inganna",
+   "proposta": "«Serve il permesso di lettura dei ruoli (amministrazione o sicurezza)»"
+  },
+  {
+   "criteri": [
+    "ST-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "_components/deleghe-amministrazione.tsx:57 le deleghe si leggono fino a 200 senza dire se ce ne sono altre",
+   "gravita": "lieve",
+   "classe": "elenco-troncato-in-silenzio",
+   "proposta": "Pagine dal server, o «200 di N»"
+  },
+  {
+   "criteri": [
+    "AG-02"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il quadro della pagina viene dalle lenti dell'area accessi (lib/quadro-aree.ts:53)",
+   "misura": "processo A: quadro sulla pagina dei ruoli con il TENANT_ADMIN di RTL"
+  },
+  {
+   "criteri": [
+    "AG-03",
+    "AG-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna proposta né testo d'agente sulla pagina"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/auth/repository.ts:726-733 non legge chi ha concesso o ritirato un permesso né quando; nessuna storia dei ruoli",
+   "gravita": "media",
+   "classe": "nessun-registro-delle-modifiche",
+   "proposta": "Per ogni abbinamento: concesso da, il, ritirato da, il"
+  },
+  {
+   "criteri": [
+    "AG-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:65 il conteggio è l'unica sintesi: nessuna frase",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "«N ruoli; K eccedono il modello; M atti aspettano da più di 7 giorni»"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "parità fra assistente e pagina",
+   "misura": "python docs/kb/tools/check_concetti_agente.py e una domanda all'assistente sulla matrice con il TENANT_ADMIN di RTL"
+  },
+  {
+   "criteri": [
+    "AG-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "_components/mandate-acts-queue.tsx:104-114 accanto ad Approva: persona, atto, ruolo, motivo, revisione, chi propone"
+  },
+  {
+   "criteri": [
+    "AG-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "la pagina non dichiara verifiche fatte"
+  },
+  {
+   "criteri": [
+    "AC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:141-148 spunta e puntino hanno forme e nomi diversi, non solo colore"
+  },
+  {
+   "criteri": [
+    "AC-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:86-90 la regione della matrice ha nome e tabIndex; admin/roles/page.tsx:144 e admin/roles/page.tsx:146 nomi delle celle"
+  },
+  {
+   "criteri": [
+    "AC-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:107 matrice in text-xs",
+   "misura": "processo A: misura del testo"
+  },
+  {
+   "criteri": [
+    "AC-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "ordine dei titoli",
+   "misura": "processo A: axe heading-order"
+  },
+  {
+   "criteri": [
+    "RS-01",
+    "RS-02",
+    "RS-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun dato sensibile né aggregato"
+  },
+  {
+   "criteri": [
+    "RS-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "_components/mandate-acts-queue.tsx:104 nomi solo negli atti che chi guarda deve decidere"
+  },
+  {
+   "criteri": [
+    "RS-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "_components/mandate-acts-queue.tsx:32 e _components/deleghe-amministrazione.tsx:151 i comandi compaiono solo con il permesso"
+  },
+  {
+   "criteri": [
+    "RS-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la pagina non mostra classi di dato HR: catalogo dei permessi, atti e deleghe"
+  },
+  {
+   "criteri": [
+    "RS-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "000210_tenant_admin_permission_allowlist.sql:194 role_matrix:read all'Amministratore tenant è un permesso tecnico: la pagina non mostra contenuti HR"
+  },
+  {
+   "criteri": [
+    "MK-01",
+    "MK-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:107-153 solo la griglia: SAP SuccessFactors (KBA 2321200, 2026-08-26) dice quale ruolo concede un permesso su una persona, confronta due utenti e due ruoli e tiene la storia dei ruoli",
+   "gravita": "media",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Ricerca «chi può fare X su Y e perché», confronto dei ruoli, storia"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "segnaposto si vedono dal vivo",
+   "misura": "processo A: pagina dei ruoli con RTL"
+  },
+  {
+   "criteri": [
+    "MK-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "_components/mandate-acts-queue.tsx:37 e _components/deleghe-amministrazione.tsx:57 atti e deleghe vengono da flussi veri"
+  },
+  {
+   "criteri": [
+    "MK-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/roles/page.tsx:20-23 i codici tecnici restano in attributi data-, non a video"
+  },
+  {
+   "criteri": [
+    "VD-16",
+    "VA-18",
+    "IN-13",
+    "AG-11",
+    "AG-12",
+    "AG-13",
+    "AG-14",
+    "AG-15",
+    "RS-08",
+    "RS-09",
+    "RS-10"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

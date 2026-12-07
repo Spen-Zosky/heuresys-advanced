@@ -1,0 +1,1028 @@
+{
+  "rotta": "/me/positions",
+  "gruppo": "IL MIO SPAZIO",
+  "sottogruppo": "La mia crescita › Carriera",
+  "voce": "Le mie posizioni",
+  "file": "apps/web/src/app/(authenticated)/me/positions/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "me/positions/page.tsx:33 /v1/me/positions: solo gli incarichi di chi è collegato (modules/me/repository.ts:758)"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una tabella, i propri incarichi"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tavola B5 Carriera nella scheda: la storia degli incarichi sta in una voce a sé, staccata dalla carriera e dai percorsi che ne partono",
+      "gravita": "media",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Storia degli incarichi come scheda «Dove sono stato» della carriera"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "solo la tabella: nessuna sintesi (dove sono ora, da quanto)",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "«Oggi: <posizione> da 2 anni e 3 mesi»"
+    },
+    {
+      "criteri": [
+        "PC-05",
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scomposizione né catalogo"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/me/repository.ts:758 solo i propri"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "conteggio accanto al titolo (me/positions/page.tsx:61)"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una pagina per la storia degli incarichi"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la posizione principale compare anche altrove (profilo, organigramma)",
+      "misura": "per una persona di RTL, posizione principale qui e nel profilo"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "date d'inizio e fine su ogni riga"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "date mancanti come «—» (`fmt.data`, me/positions/page.tsx:47-48)"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "date dal dato",
+      "misura": "processo A: incarichi di tre persone di RTL plausibili"
+    },
+    {
+      "criteri": [
+        "VD-05",
+        "VD-06",
+        "VD-13",
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun numero, flusso, raggiungimento o previsione"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "titoli delle posizioni dal dato",
+      "misura": "processo A: titoli coerenti con il credito"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la data d'inizio può mancare",
+      "misura": "quota di incarichi di RTL senza data d'inizio"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "residui di prova si vedono solo nel dato",
+      "misura": "processo A: incarichi di tre persone di RTL"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tutti gli incarichi dal server (modules/me/repository.ts:749-759)"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "nessun controllo a video su inizio e fine",
+      "misura": "incarichi di RTL con fine prima dell'inizio"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "lo stesso incarico può essere ripetuto",
+      "misura": "righe uguali per posizione e date in RTL"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "domanda: dove sono stato assegnato e quando"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "storico senza unità, responsabile né ruolo professionale: la query legge solo la posizione (modules/me/repository.ts:756-757)",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Unità e responsabile per incarico"
+    },
+    {
+      "criteri": [
+        "VA-03",
+        "VA-05",
+        "VA-07",
+        "VA-09",
+        "VA-13",
+        "VA-14",
+        "VA-15",
+        "VA-16",
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "storico personale: nessun confronto, anomalia, scomposizione, scenario, piano, coda o obbligo"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "è una storia per data"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la storia degli incarichi non si vede dall'anagrafica corrente"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "principale prima, poi per data (modules/me/repository.ts:759)"
+    },
+    {
+      "criteri": [
+        "VA-10",
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella compatta, il codice nella scheda della riga"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la posizione non si apre: né la sua unità, né i requisiti, né i percorsi che ne partono",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "La riga apre la posizione con i percorsi"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella per una storia"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-08",
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico né numero"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo al posto del codice (me/positions/page.tsx:38-40)"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "`fmt.data` (me/positions/page.tsx:47-48)"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tipo e stato con toni fissi"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "etichette comprensibili (locales/it/ess.json:439-446)"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il codice resta nella scheda della riga (me/positions/page.tsx:39-40)"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "PROPOSED e CANCELLED (000012_user_position_assignments.sql:40) non hanno nome in locales/it/common.json:501-504; la rete di leggibilità potrebbe tradurli",
+      "misura": "processo A: un incarico proposto o annullato di RTL"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Alternativa» (locales/it/ess.json:443) contro «Secondaria» del dominio (locales/it/common.json:507)",
+      "gravita": "lieve",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Un nome"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna persona elencata"
+    },
+    {
+      "criteri": [
+        "ET-07",
+        "AC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:247 intestazioni in maiuscolo a 11 px",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "Intestazioni in maiuscolo e minuscolo, almeno 12 px"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo e descrizione dicono che cosa si trova (locales/it/ess.json:435-436)"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "vuoto ed errore umani (locales/it/ess.json:447-449)"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tutto ciò che non è principale diventa «Alternativa» (me/positions/page.tsx:44): anche l'incarico ad interim o facente funzione (000012_user_position_assignments.sql:34)",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Tipo dal dato: secondaria, ad interim, facente funzione"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'aiuto delle intestazioni si cerca per parola (components/data-table-panel.tsx:251)",
+      "misura": "processo A: aiuto di «Titolo», «Tipo» e «Stato»"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun nome con due significati"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "mancano unità e responsabile",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Colonne Unità e Responsabile"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazioni brevi"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px della tabella"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "cinque colonne a vista"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:131 pagine da 25 righe con il totale"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ordine utile (modules/me/repository.ts:759), colonne non ordinabili",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Colonne ordinabili"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "storia breve"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "stato in coda (me/positions/page.tsx:49)"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«—» per le date mancanti"
+    },
+    {
+      "criteri": [
+        "TB-10",
+        "IN-01",
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:262-299 la riga apre una scheda che ripete le colonne: niente storia né catena",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "La riga apre ciò che spiega: la storia della voce e il passo dopo"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 390 px"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna colonna da sommare"
+    },
+    {
+      "criteri": [
+        "SP-01",
+        "SP-08",
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una tabella, nessun modulo né scheda"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo è la tabella",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Sintesi in testa"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pagina corta"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "PageHeader comune del pannello"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "griglia del pannello comune"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo per primo"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando finto"
+    },
+    {
+      "criteri": [
+        "IN-03",
+        "IN-04",
+        "IN-08",
+        "IN-11",
+        "RS-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non scrive"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "rotella durante il caricamento"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "solo le righe si aprono"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:131 la pagina della tabella sta nello stato del componente, non nell'indirizzo",
+      "gravita": "lieve",
+      "classe": "stato-non-nell-indirizzo",
+      "proposta": "Pagina della tabella nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la lente «I miei obiettivi», in testa a ogni pagina personale, rimanda a /me/performance (modules/quadro/lenti.ts:641), che legge le valutazioni (me/performance/page.tsx:40); gli obiettivi stanno nella scheda Obiettivi di /me/career (career/_components/goals-tab.tsx:23)",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Il rimando porta a /me/career?tab=obiettivi"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/shell.json:113 «Le mie posizioni» e il sottogruppo «La mia crescita» (locales/it/shell.json:15): app/(authenticated)/layout.tsx:546 alza solo la prima lettera",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "«Le Mie Posizioni», «La Mia Crescita»"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «Le mie posizioni» (locales/it/shell.json:113, locales/it/ess.json:435)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la lettura chiede `user_position_assignment:read:self` (modules/me/routes.ts:194)",
+      "misura": "per ogni ruolo che vede la voce, /v1/me/positions risponde 200"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce di menu (000484_la_barra_laterale_per_funzione.sql:155)"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "storia della persona nel suo spazio"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:145-146 durante il caricamento una rotella (components/stato-pagina.tsx:42), non lo scheletro della tabella",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro della tabella"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Non hai assegnazioni di posizione» (locales/it/ess.json:449) non dice a chi rivolgersi",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Passo dopo: chi gestisce gli incarichi"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "StatoErrore della tabella (components/data-table-panel.tsx:148-157)"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "chi non ha la lettura riceve l'errore della tabella",
+      "misura": "processo A: utenza senza il permesso"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una sola chiamata"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/* con una persona di RTL"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale sugli incarichi (fine vicina, incarico ad interim da troppo tempo)",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Lente sugli incarichi"
+    },
+    {
+      "criteri": [
+        "AG-02",
+        "AG-03",
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale, proposta o approvazione"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "non si vede chi ha disposto l'incarico",
+      "gravita": "lieve",
+      "classe": "nessun-registro-delle-modifiche",
+      "proposta": "Autore e atto dell'incarico"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (un impiegato di filiale)"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente grezzo"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna frase di sintesi",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "«Sei in <posizione> da 2 anni; prima …»"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "pagina idonea al pannello dell'agente (lib/agente/pagine-idonee.generated.ts:79)",
+      "misura": "python docs/kb/tools/check_concetti_agente.py e una domanda all'assistente sui propri incarichi"
+    },
+    {
+      "criteri": [
+        "AG-10",
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lib/quadro-aree.ts:51 ogni rotta /me riceve l'area «personale»: senza segnali il quadro scrive «Nessuna anomalia: N verifiche fatte su questa pagina» (locales/it/common.json:2677-2678) contando le lenti su obiettivi e formazione (modules/quadro/lenti.ts:624-662), nessuna sul tema di questa pagina",
+      "gravita": "media",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "Aree del quadro per pagina (competenze, certificazioni, divari, carriera) e il conto delle sole verifiche sul tema della pagina"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto e tastiera si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tipo e stato in parole"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella con didascalia (me/positions/page.tsx:73)"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "h1 della pagina e stati in h2 (components/data-table-panel.tsx:393)"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna classe mascherata: sono i dati di chi è collegato (I17)"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aggregato su altre persone"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la pagina mostra solo dati di chi è collegato (rotte /v1/me/* con `selfActor`, modules/me/routes.ts:193-196)"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "niente di mascherato sui propri dati"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "000315_classi_di_dato_delle_voci_di_menu.sql:24-25 le voci personali restano senza classi apposta: sono `self` (I17)"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la pagina legge solo i dati di chi è collegato: un mandato tecnico vi trova i propri, nessun contenuto HR di altri"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nel mercato la posizione attuale è il punto di partenza del percorso e dei ruoli raccomandati (Career Worksheet, help.sap.com …/recommended-roles-in-latest-career-worksheet, letto il 2026-12-07); qui la storia è corretta ma isolata: niente unità, responsabile né rimando ai percorsi (scheda, B6)",
+      "gravita": "media",
+      "classe": "percorso-di-crescita-spezzato",
+      "proposta": "unità e responsabile per ogni posizione, e il rimando ai percorsi che partono da qui"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in dieci secondi: un elenco di incarichi",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Linea della carriera"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il valore dipende dagli incarichi di RTL",
+      "misura": "quota delle persone di RTL con più di un incarico"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la storia degli incarichi usa il tempo del tenant"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "componenti comuni"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "gli incarichi nascono dai movimenti di personale",
+      "misura": "data dell'ultimo incarico registrato in RTL"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione interna a video"
+    },
+    {
+      "criteri": [
+        "VD-15",
+        "VD-16",
+        "VA-18",
+        "IN-13",
+        "AG-11",
+        "AG-12",
+        "AG-13",
+        "AG-15",
+        "RS-08",
+        "RS-09",
+        "RS-10"
+      ],
+      "verdetto": "RINVIATO",
+      "sezione": "tutte",
+      "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+    }
+  ]
+}

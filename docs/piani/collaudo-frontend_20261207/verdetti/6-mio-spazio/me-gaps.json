@@ -1,0 +1,1121 @@
+{
+  "rotta": "/me/gaps",
+  "gruppo": "IL MIO SPAZIO",
+  "sottogruppo": "La mia crescita › Competenze",
+  "voce": "I miei divari di competenze",
+  "file": "apps/web/src/app/(authenticated)/me/gaps/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "me/gaps/page.tsx:19 /v1/me/gaps: solo le lacune di chi è collegato (modules/me/repository.ts:1299)"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le lacune non dicono rispetto a quale posizione: `positionId` arriva (modules/me/repository.ts:1306) e non si vede, mentre la notifica che porta qui parla di «gap di competenze per la tua posizione» (lib/notifications/messaggi.ts:56)",
+      "gravita": "media",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Posizione di riferimento in testa e su ogni riga"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tavola B5 Competenze nella scheda: unica sorella a pannello con livelli in numeri; le sorelle usano i livelli a parole",
+      "gravita": "media",
+      "classe": "sottogruppo-competenze-disomogeneo",
+      "proposta": "Divari come scheda della pagina delle competenze, con gli stessi livelli"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "me/gaps/page.tsx:73-92 solo la tabella: nessuna sintesi (quante lacune gravi, su quale posizione, con quale piano)",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Sintesi: lacune per gravità, posizione, piano di chiusura"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun totale da scomporre"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/me/repository.ts:1299 solo le righe della persona"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il titolo non dice posizione né data della rilevazione",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "«rispetto a <posizione>, rilevati il …»"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una pagina per le proprie lacune"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è un catalogo"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la stessa persona ha un «divario» calcolato in /insights/skill-gap (modules/me/repository.ts:2009, sys_skill_gap_scores) e uno importato qui (modules/me/repository.ts:1299, sys_learning_gaps)",
+      "misura": "per una persona di RTL, punteggio di /insights/skill-gap contro le righe di /me/gaps"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "me/gaps/page.tsx:67 «Rilevato» è la data di una fotografia importata (learning-gaps/repository.ts:42-46, i nomi stanno in `metadata.legacy`): la pagina non dice che è un dato importato e fermo",
+      "gravita": "media",
+      "classe": "fonte-importata-al-posto-delle-misure",
+      "proposta": "Dichiarare la fonte; leggere il divario calcolato"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Generale» al posto del nome mancante (me/gaps/page.tsx:36, locales/it/ess.json:239) fa sembrare un dato ciò che manca",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "«competenza non indicata»"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "punteggio numeric(5,2) senza scala dichiarata (000016_learning_model.sql:184)",
+      "misura": "intervallo dei punteggi in sys.sys_learning_gaps per RTL"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Punteggio» (me/gaps/page.tsx:65) senza scala né verso: non si sa se alto è peggio o meglio",
+      "gravita": "media",
+      "classe": "indicatore-senza-glossario",
+      "proposta": "Scala e verso nell'intestazione"
+    },
+    {
+      "criteri": [
+        "VD-06",
+        "VD-13",
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun flusso, raggiungimento o previsione"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "competenze delle lacune dal dato importato",
+      "misura": "processo A: lacune di tre persone di RTL coerenti con il credito"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "posizione e livelli possono mancare nelle righe importate",
+      "misura": "quota di righe di RTL con posizione e livelli vuoti in sys.sys_learning_gaps"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "residui di prova si vedono solo nel dato",
+      "misura": "processo A: lacune di tre persone di RTL"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tutte le righe della persona, totale del server (modules/me/repository.ts:1315)"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "`fmt.data` (me/gaps/page.tsx:67)"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "lacune ripetute per la stessa competenza sono possibili",
+      "misura": "righe con la stessa competenza per persona in RTL"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "domanda: che cosa mi manca"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lacune senza posizione di riferimento né piano: /v1/me/gaps/closure (modules/me/routes.ts:273) esiste e nessuna pagina la chiama",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Posizione e piano di chiusura accanto a ogni lacuna"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "livello attuale contro livello da raggiungere per competenza (me/gaps/page.tsx:47-55)"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna storia: non si vede se la lacuna si sta chiudendo",
+      "gravita": "lieve",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Andamento dello scarto"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la gravità non dice perché né che cosa fare",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Perché e passo proposto (corso, affiancamento)"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le lacune non si vedrebbero dall'anagrafica"
+    },
+    {
+      "criteri": [
+        "VA-07",
+        "VA-09",
+        "VA-14",
+        "VA-15",
+        "VA-16",
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "elenco personale: nessuna scomposizione, scenario, piano, coda o obbligo"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ordine per data di rilevazione (modules/me/repository.ts:1300), non per gravità",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Ordine per gravità e scarto"
+    },
+    {
+      "criteri": [
+        "VA-10",
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella compatta"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dalla lacuna non si arriva ai corsi che la colmano né all'autovalutazione; i piani di chiusura non si leggono",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Comandi sulla riga: «Corsi che la colmano», «Aggiorna il mio livello»"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "non si usano `positionId` (modules/me/repository.ts:1306), /v1/me/gaps/closure (modules/me/routes.ts:273) e /v1/me/skill-gap-scores (modules/me/routes.ts:488); la query non legge i livelli richiesto e attuale (000016_learning_model.sql:182-183), quindi una lacuna creata dall'HR (learning-gaps/repository.ts:243-245) appare «senza nome» e senza livelli",
+      "gravita": "media",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Leggere competenza e livelli dalle colonne, posizione e piano"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "competenze con i livelli in testo"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nomi delle competenze al posto degli identificativi"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "`fmt.numero` e `fmt.data` (me/gaps/page.tsx:50-53, me/gaps/page.tsx:67)"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "gravità con il colore del suo dominio (me/gaps/page.tsx:62)"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "livelli con un decimale («2,0 su 4,0», me/gaps/page.tsx:50-51) e punteggio a decimale fisso (me/gaps/page.tsx:65)",
+      "gravita": "lieve",
+      "classe": "numero-non-formattato",
+      "proposta": "Livelli a parole, punteggio intero"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«livello 2 su 4» (locales/it/ess.json:248) si legge come un voto; «scarto» (locales/it/ess.json:249) senza verso",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "«hai Competente, la posizione chiede Esperto»"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Punteggio» e «Severità» senza spiegazione",
+      "gravita": "media",
+      "classe": "indicatore-senza-glossario",
+      "proposta": "Aiuto con la regola della gravità e la scala"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il nome mancante non mostra l'identificativo (me/gaps/page.tsx:36, components/senza-nome.tsx:13-19)"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«sulle tue skill» (locales/it/ess.json:236)",
+      "gravita": "lieve",
+      "classe": "termine-inglese-nel-testo-italiano",
+      "proposta": "«sulle tue competenze»"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Severità» qui (locales/it/ess.json:241), «Gravità» altrove (locales/it/common.json:1627); «divario», «lacuna» e «gap» per la stessa cosa (voce storica «I miei gap», 000306_nessuna_pagina_irraggiungibile.sql:74)",
+      "gravita": "lieve",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Un solo nome: «divario», «gravità»"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna persona elencata"
+    },
+    {
+      "criteri": [
+        "ET-07",
+        "AC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:247 intestazioni in maiuscolo a 11 px",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "Intestazioni in maiuscolo e minuscolo, almeno 12 px"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo e didascalia dicono che cosa si trova"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "vuoto ed errore umani (locales/it/ess.json:244-246)"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«aperti» (locales/it/ess.json:236-238) promette uno stato che la tabella non ha (000016_learning_model.sql:176-189, nessuna colonna di stato) e la query non filtra (modules/me/repository.ts:1296-1300): sono tutte le lacune registrate",
+      "gravita": "grave",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Togliere «aperti» o leggere lo stato dalle azioni di chiusura"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'aiuto di «Competenza» promette un livello da 1 a 5 (locales/it/common.json:2473-2476); quello di «Punteggio» è generico (locales/it/common.json:2509-2512)",
+      "gravita": "media",
+      "classe": "spiegazione-per-omonimia",
+      "proposta": "Aiuti propri di questa misura"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«divario di competenze» è qui la lacuna importata (sys_learning_gaps) e in /insights/skill-gap il punteggio calcolato per posizione (sys_skill_gap_scores, modules/me/repository.ts:2009); il glossario lo definisce come distanza dal livello che la posizione chiede (locales/it/common.json:2365-2367), che qui non si vede",
+      "gravita": "grave",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "Una sola misura di divario per la persona, la stessa di /insights/skill-gap, con la posizione"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "manca la posizione a cui si riferisce la lacuna e il piano che la chiude",
+      "gravita": "media",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Colonne Posizione e Piano"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Punteggio» e «Rilevato» senza unità né oggetto",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "«Scarto (punti)», «Rilevato il»"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px della tabella"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "quattro colonne"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:131 pagine da 25 righe con il totale"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ordine per data (modules/me/repository.ts:1300), colonne non ordinabili",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ordine per gravità, colonne ordinabili"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "nessun filtro",
+      "misura": "numero massimo di lacune per persona in RTL"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la gravità, che fa da stato, è la seconda colonna (me/gaps/page.tsx:62)",
+      "gravita": "lieve",
+      "classe": "stato-non-in-coda",
+      "proposta": "Gravità in coda"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«—» per livelli e punteggio mancanti (me/gaps/page.tsx:50-51, me/gaps/page.tsx:65)"
+    },
+    {
+      "criteri": [
+        "TB-10",
+        "IN-01",
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:262-299 la riga apre una scheda che ripete le colonne: niente storia né catena",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "La riga apre ciò che spiega: la storia della voce e il passo dopo"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 390 px"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna colonna da sommare"
+    },
+    {
+      "criteri": [
+        "SP-01",
+        "SP-08",
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una tabella, nessun modulo né scheda"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo è la tabella",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Sintesi in testa"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pagina corta"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "DataTablePanel con PageHeader comune (components/data-table-panel.tsx:380-389)"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "griglia del pannello comune"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "competenza per prima"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando finto"
+    },
+    {
+      "criteri": [
+        "IN-03",
+        "IN-04",
+        "IN-08",
+        "IN-11",
+        "RS-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non scrive"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "rotella durante il caricamento"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "solo le righe si aprono"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:131 la pagina della tabella sta nello stato del componente, non nell'indirizzo",
+      "gravita": "lieve",
+      "classe": "stato-non-nell-indirizzo",
+      "proposta": "Pagina della tabella nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il ricalcolo dell'indice di divario avvisa la persona con un rimando a /me/gaps (modules/insights/service.ts:129) e il testo «gap di competenze per la tua posizione» (lib/notifications/messaggi.ts:56), ma la pagina legge le lacune importate (modules/me/repository.ts:1299), non quel punteggio; inoltre la lente «I miei obiettivi», in testa a ogni pagina personale, rimanda a /me/performance (modules/quadro/lenti.ts:641), che legge le valutazioni (me/performance/page.tsx:40); gli obiettivi stanno nella scheda Obiettivi di /me/career (career/_components/goals-tab.tsx:23)",
+      "gravita": "grave",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "La pagina mostra il divario calcolato con la sua posizione, oppure la notifica porta dove c'è"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/shell.json:106 «I miei divari di competenze» e il sottogruppo «La mia crescita» (locales/it/shell.json:15): app/(authenticated)/layout.tsx:546 alza solo la prima lettera",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "«I Miei Divari di Competenze», «La Mia Crescita»"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «I miei divari di competenze» (locales/it/shell.json:106, locales/it/ess.json:235)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la lettura chiede `gap_analysis:read:self` (modules/me/routes.ts:268)",
+      "misura": "per ogni ruolo che vede la voce, /v1/me/gaps risponde 200"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce di menu (000484_la_barra_laterale_per_funzione.sql:148)"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lacune della persona nel suo spazio"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:145-146 durante il caricamento una rotella (components/stato-pagina.tsx:42), non lo scheletro della tabella",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro della tabella"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il vuoto dice il motivo (locales/it/ess.json:245-246)"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "StatoErrore della tabella (components/data-table-panel.tsx:148-157)"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "chi non ha la lettura riceve l'errore della tabella",
+      "misura": "processo A: utenza senza `gap_analysis:read:self`"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una sola chiamata"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/* con una persona di RTL"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale sulle lacune: le lenti personali sono obiettivi e formazione (modules/quadro/lenti.ts:624, modules/quadro/lenti.ts:645)",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Lente sui divari gravi con il corso proposto"
+    },
+    {
+      "criteri": [
+        "AG-02",
+        "AG-03",
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale, proposta o approvazione sulle lacune"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "non si sa chi ha rilevato la lacuna: importazione, responsabile o agente",
+      "gravita": "lieve",
+      "classe": "autore-agente-non-distinto",
+      "proposta": "Autore e regola della rilevazione"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (un impiegato di filiale)"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente grezzo"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna frase di sintesi",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "«Due divari gravi rispetto alla tua posizione: …»"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "pagina idonea al pannello dell'agente (lib/agente/pagine-idonee.generated.ts:69)",
+      "misura": "python docs/kb/tools/check_concetti_agente.py e una domanda all'assistente sui propri divari"
+    },
+    {
+      "criteri": [
+        "AG-10",
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lib/quadro-aree.ts:51 ogni rotta /me riceve l'area «personale»: senza segnali il quadro scrive «Nessuna anomalia: N verifiche fatte su questa pagina» (locales/it/common.json:2677-2678) contando le lenti su obiettivi e formazione (modules/quadro/lenti.ts:624-662), nessuna sul tema di questa pagina",
+      "gravita": "media",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "Aree del quadro per pagina (competenze, certificazioni, divari, carriera) e il conto delle sole verifiche sul tema della pagina"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto e tastiera si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "gravità in parole oltre al colore"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella con didascalia (me/gaps/page.tsx:91)"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "h1 della pagina e stati in h2 (components/data-table-panel.tsx:393)"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna classe mascherata: sono i dati di chi è collegato (I17)"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aggregato su altre persone"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la pagina mostra solo dati di chi è collegato (rotte /v1/me/* con `selfActor`, modules/me/routes.ts:193-196)"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "niente di mascherato sui propri dati"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "000315_classi_di_dato_delle_voci_di_menu.sql:24-25 le voci personali restano senza classi apposta: sono `self` (I17)"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la pagina legge solo i dati di chi è collegato: un mandato tecnico vi trova i propri, nessun contenuto HR di altri"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "SAP mostra le competenze con il divario maggiore rispetto alle attese del ruolo e da ciascuna la formazione per chiuderlo; Workday propone i corsi per le lacune di ogni opportunità (doc.workday.com …/yse1588712338246.html; learning.sap.com …/using-the-latest-career-worksheet, letti il 2026-12-07); qui il divario è una fotografia importata, non la misura dell'HR, e non porta a nessun rimedio (scheda, B6)",
+      "gravita": "media",
+      "classe": "percorso-di-crescita-spezzato",
+      "proposta": "una sola misura del divario per posizione e obiettivo, con il rimedio proposto (piani, corsi) per ogni lacuna"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in dieci secondi: elenco di lacune senza posizione né rimedio",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Divari rispetto alla posizione con il rimedio"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "nomi generici e livelli vuoti possibili nel dato importato",
+      "misura": "quota di righe di RTL che mostrano «Generale» o nessun livello"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna storia della lacuna",
+      "gravita": "lieve",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Andamento dello scarto"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "componenti comuni"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le lacune lette sono la fotografia importata (learning-gaps/repository.ts:42-46) o righe scritte a mano dall'HR (learning-gaps/repository.ts:243-245); il calcolo vivo del divario della persona sta in un'altra tabella (modules/me/repository.ts:2009) che nessuna pagina personale legge",
+      "gravita": "media",
+      "classe": "fonte-importata-al-posto-delle-misure",
+      "proposta": "Alimentare la pagina dal divario calcolato"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione interna a video"
+    },
+    {
+      "criteri": [
+        "VD-15",
+        "VD-16",
+        "VA-18",
+        "IN-13",
+        "AG-11",
+        "AG-12",
+        "AG-13",
+        "AG-15",
+        "RS-08",
+        "RS-09",
+        "RS-10"
+      ],
+      "verdetto": "RINVIATO",
+      "sezione": "tutte",
+      "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+    }
+  ]
+}

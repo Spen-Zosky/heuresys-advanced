@@ -1,0 +1,1049 @@
+{
+  "rotta": "/me/learning/catalogue",
+  "gruppo": "IL MIO SPAZIO",
+  "sottogruppo": "La mia crescita › Formazione",
+  "voce": "Catalogo dei percorsi",
+  "file": "apps/web/src/app/(authenticated)/me/learning/catalogue/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "catalogo da cui la persona si iscrive: serve alla sua formazione"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una tabella, il catalogo"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tavola B5 Formazione nella scheda: il catalogo non sa niente della persona (divari, posizione, obiettivo) e la formazione non vi porta",
+      "gravita": "media",
+      "classe": "sottogruppo-formazione-disomogeneo",
+      "proposta": "Catalogo come scheda della formazione, con i suggerimenti per la persona"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun suggerimento in testa: percorsi per i miei divari o per l'obiettivo di carriera",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "«Consigliati per te» in testa"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun totale da scomporre"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "learning-paths/repository.ts:54-56 percorsi globali e del proprio tenant, mai di un altro"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«N percorsi disponibili» (locales/it/ess.json:387) conta il catalogo di tutti, non ciò che la banca offre",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "«N percorsi offerti da RTL Bank»"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una pagina per il catalogo"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "learning-paths/repository.ts:54-56 tutti i percorsi globali più quelli del tenant; lib/scope/gate.ts:71-76 i percorsi non sono fra i cataloghi con il profilo del cliente: la persona di una banca sfoglia il catalogo di tutte le industrie",
+      "gravita": "media",
+      "classe": "catalogo-senza-scelta-del-tenant",
+      "proposta": "Il tenant sceglie quali percorsi offre; il resto in una scheda a parte o nascosto"
+    },
+    {
+      "criteri": [
+        "VD-01",
+        "VD-02",
+        "VD-04",
+        "VD-05",
+        "VD-06",
+        "VD-11",
+        "VD-13",
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "catalogo: nessun numero, data o misura della persona"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il vuoto della ricerca è detto (locales/it/ess.json:399-400)"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "percorsi globali di ogni industria",
+      "misura": "quota dei percorsi pertinenti al credito fra le prime pagine viste da una persona di RTL"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la descrizione può mancare (me/learning/catalogue/page.tsx:54-56)",
+      "misura": "quota dei percorsi del catalogo senza descrizione"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "residui di prova si vedono solo nel dato",
+      "misura": "processo A: ricerca «test» e «prova» nel catalogo"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "impaginazione e ricerca sul server (me/learning/catalogue/page.tsx:26-30)"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "percorsi con lo stesso nome fra globale e tenant sono possibili",
+      "misura": "nomi ripetuti nel catalogo visto da RTL"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "domanda: quale percorso posso seguire"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun dato per scegliere: durata, moduli, a che cosa porta (`targetOutcome` arriva, schemas/learning-paths.ts:16, e non si vede)",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Durata, moduli e risultato atteso per percorso"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun legame con i miei divari o con la posizione obiettivo",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "«Colma: …» accanto al percorso"
+    },
+    {
+      "criteri": [
+        "VA-04",
+        "VA-05",
+        "VA-07",
+        "VA-09",
+        "VA-14",
+        "VA-15",
+        "VA-16",
+        "VA-17",
+        "MK-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "catalogo: nessun andamento, anomalia, scomposizione, scenario, piano o coda"
+    },
+    {
+      "criteri": [
+        "VA-06",
+        "VA-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "i percorsi che colmano i propri divari non salgono: l'ordine è quello del catalogo",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Ordine per pertinenza alla persona"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella compatta"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il codice sta nella scheda della riga (me/learning/catalogue/page.tsx:60)"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Iscriviti» sulla riga (me/learning/catalogue/page.tsx:80-89)"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "`targetOutcome` (schemas/learning-paths.ts:16) arriva e non si usa; il filtro per ambito dell'API (schemas/learning-paths.ts:25) non è offerto",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Risultato atteso nella riga, filtro per ambito"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella per un catalogo"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-06",
+        "RA-08",
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico, numero o data"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nome e descrizione al posto del codice"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ambito con due toni fissi (me/learning/catalogue/page.tsx:69)"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Ambito: Globale / Azienda» (locales/it/ess.json:392-394) non dice niente a chi si iscrive",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "«Offerto da: RTL Bank / catalogo comune»"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dopo l'iscrizione il messaggio mostra l'identificativo del percorso: me/learning/catalogue/page.tsx:43 conserva `learningPathId` e me/learning/catalogue/page.tsx:149 lo mette in «Iscrizione confermata per {{path}}» (locales/it/ess.json:403)",
+      "gravita": "media",
+      "classe": "codice-tecnico-a-video",
+      "proposta": "Nome del percorso nel messaggio"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "testi in locales/it; descrizioni dal dato",
+      "misura": "processo A: pagina in italiano e in inglese, descrizioni dei percorsi globali"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il ritorno dice «I miei percorsi» (locales/it/ess.json:384), la pagina è «La mia formazione»; «Catalogo percorsi» (locales/it/ess.json:385) contro la voce «Catalogo dei percorsi» (locales/it/shell.json:109)",
+      "gravita": "lieve",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Gli stessi nomi della barra"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna persona elencata"
+    },
+    {
+      "criteri": [
+        "ET-07",
+        "AC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:247 intestazioni in maiuscolo a 11 px",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "Intestazioni in maiuscolo e minuscolo, almeno 12 px"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "descrizione chiara (locales/it/ess.json:386)"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Errore durante l'iscrizione.» (locales/it/ess.json:402) senza motivo",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Motivo in parole"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«percorsi disponibili» conta le righe del catalogo letto (vedi PC-07 per il perimetro)"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'aiuto delle intestazioni si cerca per parola (components/data-table-panel.tsx:251)",
+      "misura": "processo A: aiuto di «Percorso» e «Ambito»"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun nome con due significati"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "mancano durata e risultato atteso",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Colonne Durata e Risultato"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazioni brevi"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px della tabella"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tre colonne a vista"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "impaginazione dal server con il totale (me/learning/catalogue/page.tsx:131)"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "colonne non ordinabili",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ordine per nome, durata, pertinenza"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "c'è la ricerca (me/learning/catalogue/page.tsx:115-122) ma non il filtro per ambito che l'API accetta (schemas/learning-paths.ts:25)",
+      "gravita": "lieve",
+      "classe": "filtri-dell-api-non-esposti",
+      "proposta": "Filtro «offerti dalla mia azienda»"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato: «Già assegnato» sta nella colonna dell'azione"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "descrizione assente senza riga vuota"
+    },
+    {
+      "criteri": [
+        "TB-10",
+        "IN-01",
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:262-299 la riga apre una scheda che ripete le colonne: niente storia né catena",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "La riga apre ciò che spiega: la storia della voce e il passo dopo"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 390 px"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna colonna da sommare"
+    },
+    {
+      "criteri": [
+        "SP-01",
+        "SP-08",
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una tabella, nessun modulo né scheda"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo è il catalogo intero",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Consigliati in testa"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pagina corta, impaginata"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "PageHeader comune (me/learning/catalogue/page.tsx:104-113) con il ritorno sopra"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "`max-w-7xl` (me/learning/catalogue/page.tsx:95)"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'esito dell'iscrizione compare sotto la tabella (me/learning/catalogue/page.tsx:142-151), fuori dalla vista dopo il clic",
+      "gravita": "lieve",
+      "classe": "dettaglio-fuori-vista",
+      "proposta": "Esito accanto alla riga o in un avviso"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando finto"
+    },
+    {
+      "criteri": [
+        "IN-03",
+        "RS-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Iscriviti» si mostra a chi non ha `learning:enroll:self` (db/migrations/000005_auth_foundation.sql:571, READ_ONLY); l'iscrizione lo chiede (modules/me/routes.ts:260)",
+      "gravita": "media",
+      "classe": "comando-mostrato-senza-permesso",
+      "proposta": "Pulsante solo con il permesso"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'esito compare in fondo alla pagina (me/learning/catalogue/page.tsx:147-151) con l'identificativo al posto del nome; durante l'attesa tutti i pulsanti diventano «…» (me/learning/catalogue/page.tsx:85-88, locales/it/ess.json:397)",
+      "gravita": "media",
+      "classe": "dettaglio-fuori-vista",
+      "proposta": "Esito sulla riga iscritta, solo quella in attesa"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«…» è l'unico segno dell'attesa (locales/it/ess.json:397)",
+      "gravita": "lieve",
+      "classe": "attesa-senza-segnale",
+      "proposta": "Rotella e «Iscrizione in corso» sulla riga"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pulsanti dove si agisce"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un clic iscrive (me/learning/catalogue/page.tsx:86), senza riepilogo né modo di annullare",
+      "gravita": "media",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "Conferma con durata e scadenza; ritiro possibile"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ricerca e pagina nello stato della pagina (me/learning/catalogue/page.tsx:19)",
+      "gravita": "lieve",
+      "classe": "filtri-fuori-dall-indirizzo",
+      "proposta": "Ricerca e pagina nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "l'iscrizione si rilegge in /me/learning (stessa chiave, me/learning/catalogue/page.tsx:44) e il pulsante diventa «Già assegnato» (me/learning/catalogue/page.tsx:77-78)"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la lente «I miei obiettivi», in testa a ogni pagina personale, rimanda a /me/performance (modules/quadro/lenti.ts:641), che legge le valutazioni (me/performance/page.tsx:40); gli obiettivi stanno nella scheda Obiettivi di /me/career (career/_components/goals-tab.tsx:23)",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Il rimando porta a /me/career?tab=obiettivi"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/shell.json:109 «Catalogo dei percorsi» e il sottogruppo «La mia crescita» (locales/it/shell.json:15): app/(authenticated)/layout.tsx:546 alza solo la prima lettera",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "«Catalogo dei Percorsi», «La Mia Crescita»"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "titolo «Catalogo percorsi» (locales/it/ess.json:385), voce «Catalogo dei percorsi» (locales/it/shell.json:109)",
+      "gravita": "lieve",
+      "classe": "titolo-diverso-dalla-voce",
+      "proposta": "Titolo uguale alla voce"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la lettura chiede `learning:read` (learning-paths/routes.ts:26)",
+      "misura": "per ogni ruolo che vede la voce, /v1/learning-paths risponde 200"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce di menu (000484_la_barra_laterale_per_funzione.sql:151)"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ritorno a /me/learning (me/learning/catalogue/page.tsx:96-102)"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "catalogo per la propria formazione"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:145-146 durante il caricamento una rotella (components/stato-pagina.tsx:42), non lo scheletro della tabella",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro della tabella"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "vuoto della ricerca con il motivo (locales/it/ess.json:399-400)"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "StatoErrore della tabella (components/data-table-panel.tsx:148-157)"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "chi non ha la lettura riceve l'errore della tabella",
+      "misura": "processo A: utenza senza `learning:read`"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "se /v1/me/learning fallisce (me/learning/catalogue/page.tsx:33-34) ogni percorso torna «Iscriviti», anche quelli già assegnati, senza avviso",
+      "gravita": "lieve",
+      "classe": "errore-mostrato-come-vuoto",
+      "proposta": "Avviso e pulsanti spenti se le assegnazioni non si leggono"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/* con una persona di RTL"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun suggerimento d'agente (percorsi per i divari o per l'obiettivo di carriera)",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Segnale «tre percorsi colmano i tuoi divari»"
+    },
+    {
+      "criteri": [
+        "AG-02",
+        "AG-03",
+        "AG-04",
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale, proposta, modifica d'agente o approvazione"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (un impiegato di filiale)"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente grezzo"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna frase di sintesi",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "«Per la tua posizione obiettivo ti mancano 2 competenze: questi percorsi le coprono»"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "pagina idonea al pannello dell'agente (lib/agente/pagine-idonee.generated.ts:75)",
+      "misura": "python docs/kb/tools/check_concetti_agente.py e una richiesta all'assistente di iscrivermi a un percorso, con conferma"
+    },
+    {
+      "criteri": [
+        "AG-10",
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lib/quadro-aree.ts:51 ogni rotta /me riceve l'area «personale»: senza segnali il quadro scrive «Nessuna anomalia: N verifiche fatte su questa pagina» (locales/it/common.json:2677-2678) contando le lenti su obiettivi e formazione (modules/quadro/lenti.ts:624-662), nessuna sul tema di questa pagina",
+      "gravita": "media",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "Aree del quadro per pagina (competenze, certificazioni, divari, carriera) e il conto delle sole verifiche sul tema della pagina"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto e tastiera si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ambito in parole oltre al colore"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la casella di ricerca ha solo il segnaposto (me/learning/catalogue/page.tsx:116-121); i pulsanti «Iscriviti» non dicono a quale percorso (me/learning/catalogue/page.tsx:80-89)",
+      "gravita": "lieve",
+      "classe": "nome-accessibile-generico",
+      "proposta": "Etichetta della ricerca; «Iscriviti a <percorso>» come nome accessibile"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "un h1 (components/intestazione-pagina.tsx:33)"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna classe mascherata: sono i dati di chi è collegato (I17)"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aggregato su altre persone"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la pagina mostra solo dati di chi è collegato (rotte /v1/me/* con `selfActor`, modules/me/routes.ts:193-196)"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "niente di mascherato sui propri dati"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "000315_classi_di_dato_delle_voci_di_menu.sql:24-25 le voci personali restano senza classi apposta: sono `self` (I17)"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la pagina legge solo i dati di chi è collegato: un mandato tecnico vi trova i propri, nessun contenuto HR di altri"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Workday e SAP propongono i corsi a partire dalle lacune e dal livello della persona («Advance My Proficiency», suggerimenti per opportunità; fonti nella scheda, lette il 2026-12-07); qui il catalogo è quello di tutte le industrie, non sa niente della persona e iscrive con un clic (scheda, B6)",
+      "gravita": "media",
+      "classe": "percorso-di-crescita-spezzato",
+      "proposta": "catalogo del tenant ordinato per le lacune della persona, con conferma prima dell'iscrizione"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in dieci secondi: il catalogo di tutti",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Consigliati per la persona in testa"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il catalogo è popolato",
+      "misura": "processo A: prime pagine del catalogo con una persona di RTL"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "componenti comuni"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "catalogo reale con iscrizione"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione interna a video"
+    },
+    {
+      "criteri": [
+        "VD-15",
+        "VD-16",
+        "VA-18",
+        "IN-13",
+        "AG-11",
+        "AG-12",
+        "AG-13",
+        "AG-15",
+        "RS-08",
+        "RS-09",
+        "RS-10"
+      ],
+      "verdetto": "RINVIATO",
+      "sezione": "tutte",
+      "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+    }
+  ]
+}

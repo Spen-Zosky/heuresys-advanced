@@ -1,0 +1,848 @@
+{
+ "rotta": "/admin/agent-capabilities",
+ "gruppo": "AGENTI E ASSISTENTI",
+ "sottogruppo": "Controllo degli agenti",
+ "voce": "Capacità degli agenti",
+ "file": "apps/web/src/app/(authenticated)/admin/agent-capabilities/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «AGENTI E ASSISTENTI» (locales/it/shell.json:18)"
+  },
+  {
+   "criteri": [
+    "NV-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "voce «Capacità degli agenti» (locales/it/shell.json:74) e sottogruppo «Controllo degli agenti» (locales/it/shell.json:194): `inizialeMaiuscola` (app/(authenticated)/layout.tsx:546) alza solo la prima lettera",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "«Capacità degli Agenti», «Controllo degli Agenti»"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+   "misura": "processo A: domanda all'assistente su un dato della pagina con il Responsabile Direzione HR di RTL e con un PLATFORM_ADMIN"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina"
+  },
+  {
+   "criteri": [
+    "AC-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "i nomi accessibili dei comandi si leggono a pagina aperta",
+   "misura": "processo A: axe-core, regole button-name e link-name"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "errori di rete e console si vedono solo dal vivo",
+   "misura": "processo A: console e chiamate /v1/*"
+  },
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il registro di che cosa gli agenti possono fare e del modo in cui lo fanno: controllo degli agenti"
+  },
+  {
+   "criteri": [
+    "PC-02",
+    "PC-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "l'elenco si legge per il tenant di chi guarda (modules/agent-capabilities/service.ts:77-79) e il modo si decide «per questo tenant» (locales/it/admin.json:2378) senza che la pagina dica quale; il mandato di piattaforma non sceglie il cliente (admin/agent-capabilities/page.tsx:134)",
+   "gravita": "media",
+   "classe": "mandato-piattaforma-senza-tenant",
+   "proposta": "Cliente nominato in testa; per la piattaforma scelta del cliente con «Tutti» e colonna del cliente"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le cinque pagine di Controllo degli agenti hanno cinque ossature diverse: elenco di carte con dettaglio in riga (admin/agent-capabilities/page.tsx:163), due schede di tabelle a mano (agents/tokens/page.tsx:96-185), una tabella a mano (agents/signals/page.tsx:80-120), elenco di carte con filtro (admin/agent-requests/page.tsx:123), riquadri e tabelle a mano (admin/agent-weekly-summary/page.tsx:94-171); nessuna parla con le altre: vedi la tavola B5 nella scheda",
+   "gravita": "media",
+   "classe": "sottogruppo-controllo-agenti-disomogeneo",
+   "proposta": "Ossatura comune del controllo: sintesi con confronto, andamento, eccezioni con l'azione di governo, registro in tabella comune; ogni pagina rimanda alle sorelle sullo stesso agente"
+  },
+  {
+   "criteri": [
+    "PC-04",
+    "SP-02",
+    "VA-03",
+    "VA-04",
+    "MK-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "un elenco di capacità con il solo conteggio (admin/agent-capabilities/page.tsx:158-163): nessuna sintesi per stato e modo, nessun uso nel tempo, nessun confronto, nessuna eccezione in testa",
+   "gravita": "media",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "In testa: pubblicate, in bozza, ritirate, in uso nell'ultimo mese, fermate dal cancello; poi il registro"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la voce si apre con `agent_capability:activate` e non la vede TENANT_ADMIN, per decisione di Enzo del 2026-11-29 (db/migrations/000538_le_voci_di_menu_del_backstage_e_della_configurazione_degli_agenti.sql:10-13), ma la pagina si apre con `agent_capability:read` (admin/agent-capabilities/page.tsx:132), che TENANT_ADMIN ha (db/migrations/000481_chi_decide_le_capacita_degli_agenti.sql:44); il testo di accesso negato nomina ancora «l'amministrazione del cliente» (locales/it/admin.json:2357)",
+   "gravita": "lieve",
+   "classe": "voce-con-permesso-diverso-dall-api",
+   "proposta": "Pagina e rotta con il permesso della voce; testo di accesso negato allineato"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna scomposizione di un totale"
+  },
+  {
+   "criteri": [
+    "PC-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "una pagina per il registro delle capacità"
+  },
+  {
+   "criteri": [
+    "PC-09",
+    "VA-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "per capacità non si vede se e quanto il cliente la usa: le chiamate degli agenti hanno il loro registro (schemas/agent-requests.ts:114-126) e il cancello registra capacità e versione (db/migrations/000482_il_registro_per_conto_di.sql:57-61), ma la carta mostra solo modo e stato (admin/agent-capabilities/page.tsx:60-73)",
+   "gravita": "media",
+   "classe": "dato-disponibile-non-usato",
+   "proposta": "Per capacità: chiamate e rifiuti dell'ultimo mese, ultima volta usata"
+  },
+  {
+   "criteri": [
+    "VD-01",
+    "VD-06",
+    "VD-07",
+    "VD-11",
+    "VD-13",
+    "VD-14"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun numero condiviso, misura di flusso, dato d'industria, data, raggiungimento o previsione a video"
+  },
+  {
+   "criteri": [
+    "VD-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuna capacità: vuoto dichiarato (admin/agent-capabilities/page.tsx:162)"
+  },
+  {
+   "criteri": [
+    "VD-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il limite di righe per giro si giudica sul dato",
+   "misura": "su RTL: limite di righe per giro di ogni capacità pubblicata"
+  },
+  {
+   "criteri": [
+    "VD-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il limite dice l'unità: righe per giro (locales/it/admin.json:2366)"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "operazioni mancanti dichiarate (admin/agent-capabilities/page.tsx:80)",
+   "misura": "su RTL: capacità pubblicate senza operazioni"
+  },
+  {
+   "criteri": [
+    "VD-09"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "residui di prova si vedono solo nel dato",
+   "misura": "su RTL: capacità in bozza con codici di prova"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il conteggio è sull'elenco intero restituito dall'API (admin/agent-capabilities/page.tsx:158)"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "codice e versione distinguono le righe"
+  },
+  {
+   "criteri": [
+    "VA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "«che cosa può fare ogni agente, con quale limite, e chiede conferma?» (locales/it/admin.json:2359)"
+  },
+  {
+   "criteri": [
+    "VA-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "decidere pubblicazione, ritiro e modo serve a governare"
+  },
+  {
+   "criteri": [
+    "VA-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il modo senza conferma ha un'evidenza di avviso (admin/agent-capabilities/page.tsx:66)"
+  },
+  {
+   "criteri": [
+    "VA-07",
+    "VA-08",
+    "VA-09",
+    "VA-14",
+    "VA-15",
+    "VA-16",
+    "VA-17"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "registro di configurazione: nessuna scomposizione, priorità, proiezione, piano, coda, obbligo o scenario"
+  },
+  {
+   "criteri": [
+    "VA-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "carte compatte che si aprono a richiesta"
+  },
+  {
+   "criteri": [
+    "VA-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "rimando al Riepilogo settimanale delle scritture (admin/agent-capabilities/page.tsx:156)"
+  },
+  {
+   "criteri": [
+    "VA-13",
+    "VD-02",
+    "ET-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "l'API porta gruppi di dati e gruppi esclusi (modules/agent-capabilities/repository.ts:29-30), riferimento dell'annullamento (modules/agent-capabilities/repository.ts:32), data di pubblicazione (modules/agent-capabilities/repository.ts:35) e l'attivazione con ragione, chi e quando (modules/agent-capabilities/repository.ts:57-59); la pagina mostra solo limite, meccanismo d'annullamento e modo (admin/agent-capabilities/page.tsx:66-67, admin/agent-capabilities/page.tsx:77), mentre la descrizione promette «su quali dati» (locales/it/admin.json:2359)",
+   "gravita": "media",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Nella carta: dati toccati ed esclusi, come si annulla, pubblicata il, modo deciso da chi, quando e perché"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "carte per un registro corto, con il dettaglio a richiesta"
+  },
+  {
+   "criteri": [
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-08",
+    "RA-09",
+    "RA-10",
+    "RA-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico né numero decimale nella pagina"
+  },
+  {
+   "criteri": [
+    "ET-01",
+    "ET-03",
+    "AG-06",
+    "RA-05",
+    "VA-11",
+    "MK-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "a video l'identità «codice · vN · codice dell'agente» a spaziatura fissa (admin/agent-capabilities/page.tsx:63) e le operazioni come «POST operationId · classe B» (admin/agent-capabilities/page.tsx:78-79); il modulo chiede di scrivere a mano il codice dell'agente, il concetto e l'operazione (admin/agent-capabilities/page.tsx:84-85, admin/agent-capabilities/page.tsx:174)",
+   "gravita": "media",
+   "classe": "codice-tecnico-a-video",
+   "proposta": "Nome dell'agente e dell'operazione in parole, scelta da elenco; il codice solo nel dettaglio"
+  },
+  {
+   "criteri": [
+    "RA-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il limite di righe è stampato così com'è, senza separatore delle migliaia (admin/agent-capabilities/page.tsx:77)",
+   "gravita": "lieve",
+   "classe": "numero-senza-formato",
+   "proposta": "`fmt.numero` sul limite"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il modo senza conferma ha il colore d'avviso, la pubblicata quello di successo (admin/agent-capabilities/page.tsx:66, admin/agent-capabilities/page.tsx:72)"
+  },
+  {
+   "criteri": [
+    "ET-02",
+    "ET-06",
+    "ET-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun indicatore, persona o intestazione del glossario a video"
+  },
+  {
+   "criteri": [
+    "ET-04",
+    "ET-09",
+    "ST-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "un rifiuto mostra il messaggio inglese del server dopo «Rifiutata dall'API» (admin/agent-capabilities/page.tsx:39), per esempio quello del modo senza conferma (modules/agent-capabilities/service.ts:145-148)",
+   "gravita": "lieve",
+   "classe": "errore-dell-api-grezzo",
+   "proposta": "Testo italiano per ogni codice d'errore; il codice resta per chi corregge"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«l'agente» al singolare nel titolo (locales/it/admin.json:2358), «gli agenti» nella voce (locales/it/shell.json:74), «l'assistente» nei testi (locales/it/admin.json:2381, locales/it/admin.json:2409); «tenant» (locales/it/admin.json:2378) accanto a «cliente» delle pagine sorelle",
+   "gravita": "lieve",
+   "classe": "un-concetto-molti-nomi",
+   "proposta": "Un nome per l'agente e uno per il cliente"
+  },
+  {
+   "criteri": [
+    "ET-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun titolo in maiuscolo nella pagina"
+  },
+  {
+   "criteri": [
+    "ET-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "titoli che dicono che cosa c'è: Capacità, Nuova capacità (in bozza)"
+  },
+  {
+   "criteri": [
+    "ET-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuna parola con due significati"
+  },
+  {
+   "criteri": [
+    "TB-01",
+    "TB-02",
+    "TB-03",
+    "TB-04",
+    "TB-09",
+    "TB-11",
+    "TB-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "la pagina è un elenco di carte, non una tabella (admin/agent-capabilities/page.tsx:163)"
+  },
+  {
+   "criteri": [
+    "TB-05",
+    "TB-06",
+    "TB-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "elenco senza pagine, ricerca, filtri per stato o agente e ordinamento (admin/agent-capabilities/page.tsx:163)",
+   "gravita": "lieve",
+   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+   "proposta": "Tabella comune con filtro per stato, agente e modo"
+  },
+  {
+   "criteri": [
+    "TB-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "lo stato chiude la riga (admin/agent-capabilities/page.tsx:72)"
+  },
+  {
+   "criteri": [
+    "TB-10",
+    "IN-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il dettaglio si apre sotto la carta con «Dettagli» (admin/agent-capabilities/page.tsx:69-71, admin/agent-capabilities/page.tsx:75), senza scheda a cascata sulla capacità, le sue operazioni e il suo uso",
+   "gravita": "lieve",
+   "classe": "dettaglio-fuori-vista",
+   "proposta": "Scheda della capacità in modale, con operazioni, dati, attivazioni e uso"
+  },
+  {
+   "criteri": [
+    "SP-01",
+    "SP-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna sezione affiancata né scheda"
+  },
+  {
+   "criteri": [
+    "SP-03",
+    "SP-04",
+    "SP-05",
+    "SP-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "pagina corta con l'intestazione comune e la larghezza delle sorelle (admin/agent-capabilities/page.tsx:154-155)"
+  },
+  {
+   "criteri": [
+    "SP-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il modulo di creazione sta dopo l'elenco (admin/agent-capabilities/page.tsx:167-194)"
+  },
+  {
+   "criteri": [
+    "IN-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "«Dettagli» apre limite e operazioni"
+  },
+  {
+   "criteri": [
+    "IN-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il modo senza conferma è spento con il motivo (admin/agent-capabilities/page.tsx:111-112, locales/it/admin.json:2381)"
+  },
+  {
+   "criteri": [
+    "IN-03",
+    "RS-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "pubblica e ritira solo con `agent_capability:manage`, il modo solo con `agent_capability:activate` (admin/agent-capabilities/page.tsx:48-49, admin/agent-capabilities/page.tsx:97-104)"
+  },
+  {
+   "criteri": [
+    "IN-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "dopo ogni comando l'elenco si ricarica (admin/agent-capabilities/page.tsx:53, admin/agent-capabilities/page.tsx:56)"
+  },
+  {
+   "criteri": [
+    "IN-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun lavoro lungo"
+  },
+  {
+   "criteri": [
+    "IN-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "i comandi sono pulsanti"
+  },
+  {
+   "criteri": [
+    "IN-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il cambio di modo si registra al clic su «Decidi» senza conferma (admin/agent-capabilities/page.tsx:116-117); pubblicazione e ritiro chiedono la conferma del browser senza riepilogo di operazioni e dati toccati (admin/agent-capabilities/page.tsx:97-104)",
+   "gravita": "media",
+   "classe": "scrittura-senza-conferma",
+   "proposta": "Finestra di conferma con che cosa cambia: capacità, operazioni, dati, tenant e modo"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun filtro né scheda da ricordare"
+  },
+  {
+   "criteri": [
+    "IN-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la capacità pubblicata deve comparire fra gli strumenti dell'assistente e nel cancello degli Accessi",
+   "misura": "su RTL: pubblicare una capacità in bozza su una copia e rileggerla negli Accessi degli agenti"
+  },
+  {
+   "criteri": [
+    "IN-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il rimando al Riepilogo settimanale apre la pagina che mostra le scritture (admin/agent-capabilities/page.tsx:156)"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "titolo «Capacità dell'agente» (locales/it/admin.json:2358) contro la voce «Capacità degli agenti» (locales/it/shell.json:74)",
+   "gravita": "lieve",
+   "classe": "titolo-diverso-dalla-voce",
+   "proposta": "Titolo uguale alla voce"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la voce si apre con `agent_capability:activate` (db/migrations/000538_le_voci_di_menu_del_backstage_e_della_configurazione_degli_agenti.sql:45): HRMS_MANAGER e PLATFORM_ADMIN, che leggono la pagina"
+  },
+  {
+   "criteri": [
+    "NV-06",
+    "NV-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina di primo livello senza parametri"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il registro delle capacità è del controllo degli agenti"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "caricamento con la sola rotella (admin/agent-capabilities/page.tsx:144, admin/agent-capabilities/page.tsx:160)",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro delle carte"
+  },
+  {
+   "criteri": [
+    "ST-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«Nessuna capacità registrata» senza motivo né passo dopo (admin/agent-capabilities/page.tsx:162, locales/it/admin.json:2363)",
+   "gravita": "lieve",
+   "classe": "vuoto-senza-motivo",
+   "proposta": "Dire chi crea una capacità e dove"
+  },
+  {
+   "criteri": [
+    "ST-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "accesso negato con il motivo (admin/agent-capabilities/page.tsx:145-152)"
+  },
+  {
+   "criteri": [
+    "ST-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "una sola lettura"
+  },
+  {
+   "criteri": [
+    "AG-01",
+    "AG-02",
+    "AG-07",
+    "AG-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina di configurazione: non mostra segnali né conta verifiche"
+  },
+  {
+   "criteri": [
+    "AG-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il modo senza conferma è spento in pagina e nell'API (admin/agent-capabilities/page.tsx:111-112, modules/agent-capabilities/service.ts:145-150): ogni scrittura dell'agente chiede la conferma"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "chi ha pubblicato, ritirato o deciso il modo e quando non si vede (admin/agent-capabilities/page.tsx:60-80); l'attivazione lo porta (modules/agent-capabilities/repository.ts:57-59)",
+   "gravita": "lieve",
+   "classe": "nessun-registro-delle-modifiche",
+   "proposta": "Storia della capacità: chi, quando, che cosa, perché"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "il governo delle capacità per regola non è uno strumento dell'agente (ADR-0063 D3)"
+  },
+  {
+   "criteri": [
+    "AG-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "chi pubblica vede descrizione, limite e operazioni solo se apre «Dettagli», e non i gruppi di dati che la capacità toccherà (modules/agent-capabilities/repository.ts:29-30); la conferma del browser non li ripete (admin/agent-capabilities/page.tsx:98)",
+   "gravita": "media",
+   "classe": "decisione-senza-vedere-la-proposta",
+   "proposta": "Nella conferma: operazioni, dati toccati ed esclusi, limite, annullamento"
+  },
+  {
+   "criteri": [
+    "AC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modo e stato sono scritti, non solo colorati"
+  },
+  {
+   "criteri": [
+    "AC-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "testo dei dati a 12 px o più"
+  },
+  {
+   "criteri": [
+    "AC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "h1 dall'intestazione comune, h2 per le carte (admin/agent-capabilities/page.tsx:158)"
+  },
+  {
+   "criteri": [
+    "RS-01",
+    "RS-02",
+    "RS-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun dato di persona o mascherato"
+  },
+  {
+   "criteri": [
+    "RS-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun nome di persona a video"
+  },
+  {
+   "criteri": [
+    "RS-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "`agent_capability` è dichiarata senza dati di persona (lib/scope/data-classes.ts:188) e la pagina non ne mostra"
+  },
+  {
+   "criteri": [
+    "RS-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun contenuto HR a video; il permesso diverso dalla voce è in PC-06"
+  },
+  {
+   "criteri": [
+    "MK-01",
+    "AG-11"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Workday ASOR e Microsoft 365 mostrano per agente stato, proprietario, abilità, uso e costo e lo bloccano o lo disattivano dal dettaglio (scheda B6); qui il registro non dice uso né costo e non c'è un comando per sospendere un agente",
+   "gravita": "media",
+   "classe": "controllo-senza-comandi-di-governo",
+   "proposta": "Scheda dell'agente con le sue capacità, l'uso, il costo e il comando per sospenderlo"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il registro può essere vuoto o di sole bozze",
+   "misura": "su RTL: quante capacità pubblicate ha RTL"
+  },
+  {
+   "criteri": [
+    "MK-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "carte a mano diverse dalle tabelle delle sorelle (admin/agent-capabilities/page.tsx:163)",
+   "gravita": "lieve",
+   "classe": "sottogruppo-controllo-agenti-disomogeneo",
+   "proposta": "Tabella comune come le sorelle"
+  },
+  {
+   "criteri": [
+    "MK-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uso di ogni capacità viene dal registro delle chiamate",
+   "misura": "su RTL: capacità pubblicate e chiamate dell'ultimo mese"
+  },
+  {
+   "criteri": [
+    "MK-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuno strumento di lavorazione interna a video"
+  },
+  {
+   "criteri": [
+    "VD-15",
+    "VD-16",
+    "VA-18",
+    "IN-13",
+    "AG-12",
+    "AG-13",
+    "AG-14",
+    "AG-15",
+    "RS-08",
+    "RS-09",
+    "RS-10"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

@@ -1,0 +1,717 @@
+{
+ "rotta": "/agents/conversations",
+ "gruppo": "AGENTI E ASSISTENTI",
+ "sottogruppo": "Assistenti",
+ "voce": "Conversazioni con gli agenti",
+ "file": "apps/web/src/app/(authenticated)/agents/conversations/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «AGENTI E ASSISTENTI» (locales/it/shell.json:18)"
+  },
+  {
+   "criteri": [
+    "NV-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "voce «Conversazioni con gli agenti» (locales/it/shell.json:134) e sottogruppo «Assistenti» (locales/it/shell.json:190): `inizialeMaiuscola` (app/(authenticated)/layout.tsx:546) alza solo la prima lettera",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "«Conversazioni con gli Agenti»"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+   "misura": "processo A: domanda all'assistente su un dato della pagina con il Responsabile Direzione HR di RTL e con un PLATFORM_ADMIN"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina"
+  },
+  {
+   "criteri": [
+    "AC-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "i nomi accessibili dei comandi si leggono a pagina aperta",
+   "misura": "processo A: axe-core, regole button-name e link-name"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "errori di rete e console si vedono solo dal vivo",
+   "misura": "processo A: console e chiamate /v1/*"
+  },
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "le mie conversazioni con l'assistente e i loro giri (locales/it/hr.json:2032)"
+  },
+  {
+   "criteri": [
+    "PC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "ognuno vede le sue: il perimetro è la persona"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le due pagine di Assistenti non si somigliano e non si parlano: il Consulente è una tabella comune di raccomandazioni calcolate da regole (org-director/advisor/page.tsx:153-167), le Conversazioni una tabella a mano dei dialoghi con l'assistente (agents/conversations/page.tsx:58-107); dalla raccomandazione non si apre una conversazione e dalla conversazione non si vede quale consiglio l'ha mossa: vedi la tavola B5 nella scheda",
+   "gravita": "media",
+   "classe": "sottogruppo-assistenti-disomogeneo",
+   "proposta": "Una sola ossatura per gli assistenti: che cosa ho chiesto o che cosa mi si propone, con le fonti, lo stato della proposta e il posto dove la confermo"
+  },
+  {
+   "criteri": [
+    "PC-04",
+    "VA-15",
+    "MK-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le proposte che aspettano la mia conferma si vedono solo aprendo una conversazione, giro per giro (agents/conversations/page.tsx:134-136): in testa non c'è quante proposte aspettano, né da quando",
+   "gravita": "media",
+   "classe": "coda-senza-chi-deve-decidere",
+   "proposta": "In testa: proposte in attesa con la scadenza; colonna «da confermare» nella riga"
+  },
+  {
+   "criteri": [
+    "PC-05",
+    "PC-09",
+    "VD-01",
+    "VD-05",
+    "VD-06",
+    "VD-07",
+    "VD-13",
+    "VD-14"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun totale, catalogo, numero condiviso, unità, flusso, dato d'industria, raggiungimento o previsione"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "ognuno vede solo le sue conversazioni, nel suo tenant (modules/agent-conversations/repository.ts:97)"
+  },
+  {
+   "criteri": [
+    "PC-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il conteggio in testa (agents/conversations/page.tsx:55-57)"
+  },
+  {
+   "criteri": [
+    "PC-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "una pagina per lo storico delle conversazioni"
+  },
+  {
+   "criteri": [
+    "VD-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "inizio e ultimo aggiornamento per conversazione (agents/conversations/page.tsx:87-88)"
+  },
+  {
+   "criteri": [
+    "VD-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "vuoto con il motivo (locales/it/hr.json:2034-2035)"
+  },
+  {
+   "criteri": [
+    "VD-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "titoli e giri si giudicano sul dato",
+   "misura": "su RTL: conversazioni del Responsabile Direzione HR, titoli e giri plausibili"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "lo stato assente si dice (agents/conversations/page.tsx:91)"
+  },
+  {
+   "criteri": [
+    "VD-09"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "residui di prova si vedono solo nel dato",
+   "misura": "su RTL: conversazioni di prova"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la lettura si ferma a 200 conversazioni (modules/agent-conversations/repository.ts:99) e il conteggio conta le righe ricevute (agents/conversations/page.tsx:55-57) senza dirlo",
+   "gravita": "lieve",
+   "classe": "elenco-troncato-in-silenzio",
+   "proposta": "Totale dal server e pagine"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "date con `fmt.dataOra` (agents/conversations/page.tsx:87-88)"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "una riga per conversazione"
+  },
+  {
+   "criteri": [
+    "VA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "«che cosa ho chiesto all'assistente, e che cosa aspetta ancora la mia conferma?» (locales/it/hr.json:2032)"
+  },
+  {
+   "criteri": [
+    "VA-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "ritrovare una conversazione e le sue proposte serve a lavorare"
+  },
+  {
+   "criteri": [
+    "VA-03",
+    "VA-04",
+    "VA-05",
+    "VA-06",
+    "VA-07",
+    "VA-08",
+    "VA-09",
+    "VA-14",
+    "VA-16",
+    "VA-17"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "storico personale di conversazioni: nessun confronto, andamento, anomalia, scomposizione, priorità, proiezione, piano, obbligo o scenario"
+  },
+  {
+   "criteri": [
+    "VA-10",
+    "VA-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "cinque colonne e i giri a richiesta"
+  },
+  {
+   "criteri": [
+    "VA-12",
+    "AG-09",
+    "IN-12",
+    "AG-03",
+    "MK-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«N proposte aspettano la conferma» (agents/conversations/page.tsx:134-136) è testo senza rimando: la proposta non si vede e non si può riaprire la conversazione nella finestra dell'assistente, dove si conferma (locales/it/hr.json:2032). SAP Joule chiude ogni risposta con le fonti e il ragionamento e ogni raccomandazione si conferma lì (scheda B6)",
+   "gravita": "media",
+   "classe": "proposta-senza-luogo-di-conferma",
+   "proposta": "Per giro: che cosa propone l'agente, su quali dati, e «Riprendi nell'assistente» che apre la conversazione sulla proposta"
+  },
+  {
+   "criteri": [
+    "VA-13"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il giro arriva con il motivo di arresto e l'ora di fine (schemas/agent-conversations.ts:68, schemas/agent-conversations.ts:71) e la pagina non li mostra (agents/conversations/page.tsx:125-136)",
+   "gravita": "lieve",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Perché si è fermato e quanto è durato"
+  },
+  {
+   "criteri": [
+    "RA-01",
+    "RA-05",
+    "RA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tabella con i giri in parole e i numeri formattati"
+  },
+  {
+   "criteri": [
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-08",
+    "RA-09",
+    "RA-10",
+    "RA-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico né decimale"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "lo stato dell'ultimo giro è un badge senza colore di significato (agents/conversations/page.tsx:89-93): concluso e fallito hanno lo stesso aspetto",
+   "gravita": "lieve",
+   "classe": "stato-senza-colore-di-significato",
+   "proposta": "Fallito con il colore d'errore, in attesa con quello d'avviso"
+  },
+  {
+   "criteri": [
+    "ET-01",
+    "ET-03",
+    "ET-04",
+    "ET-08",
+    "ET-10",
+    "ET-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "etichette parlanti: titolo, agente, iniziata, ultimo aggiornamento, stato"
+  },
+  {
+   "criteri": [
+    "ET-02",
+    "ET-06",
+    "ET-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun indicatore, nome di persona o spiegazione del glossario"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la voce dice «Conversazioni con gli agenti» (locales/it/shell.json:134), la descrizione e la colonna dicono «l'assistente» (locales/it/hr.json:2032, locales/it/hr.json:2042), e un codice nuovo si legge «Agente» (agents/conversations/page.tsx:15, agents/conversations/page.tsx:40)",
+   "gravita": "lieve",
+   "classe": "un-concetto-molti-nomi",
+   "proposta": "Un nome solo: l'assistente, con il nome dell'agente che risponde"
+  },
+  {
+   "criteri": [
+    "ET-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "intestazioni `text-xs uppercase` (agents/conversations/page.tsx:60)",
+   "gravita": "lieve",
+   "classe": "intestazioni-tabella-maiuscole-11px",
+   "proposta": "Intestazioni in maiuscolo solo iniziale"
+  },
+  {
+   "criteri": [
+    "ET-09",
+    "ST-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "accesso negato senza motivo (agents/conversations/page.tsx:46)",
+   "gravita": "lieve",
+   "classe": "accesso-negato-silenzioso",
+   "proposta": "Dire chi usa l'assistente e perché la pagina è chiusa"
+  },
+  {
+   "criteri": [
+    "TB-01",
+    "TB-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "colonne per ritrovare: titolo, agente, iniziata, aggiornata, stato (agents/conversations/page.tsx:62-66)"
+  },
+  {
+   "criteri": [
+    "TB-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "larghezze delle colonne a pagina aperta",
+   "misura": "processo A: tabella delle Conversazioni a 1440 px"
+  },
+  {
+   "criteri": [
+    "TB-04",
+    "TB-05",
+    "TB-06",
+    "TB-07",
+    "TB-11",
+    "MK-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tabella scritta a mano in `overflow-x-auto` (agents/conversations/page.tsx:58-107): tutte le righe senza pagine, senza ricerca per titolo, senza ordinamento per colonna, senza ripiegamento",
+   "gravita": "media",
+   "classe": "tabella-a-mano-senza-paginazione",
+   "proposta": "Tabella comune con pagine, ricerca e ripiegamento"
+  },
+  {
+   "criteri": [
+    "TB-08",
+    "TB-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "lo stato chiude la riga (agents/conversations/page.tsx:89-93); lo stato assente si dice"
+  },
+  {
+   "criteri": [
+    "TB-10",
+    "IN-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la conversazione si apre in una riga sotto la riga (agents/conversations/page.tsx:95-101), senza scheda né collegamento alla finestra dell'assistente",
+   "gravita": "lieve",
+   "classe": "dettaglio-fuori-vista",
+   "proposta": "Scheda della conversazione con i giri e il rimando all'assistente"
+  },
+  {
+   "criteri": [
+    "TB-12",
+    "SP-01",
+    "SP-08",
+    "SP-09",
+    "IN-04",
+    "IN-05",
+    "IN-08",
+    "IN-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna colonna da sommare, sezione affiancata, scrittura o lavoro lungo"
+  },
+  {
+   "criteri": [
+    "SP-02",
+    "SP-03",
+    "SP-04",
+    "SP-05",
+    "SP-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "conteggio in testa, una tabella, intestazione e larghezza comuni (agents/conversations/page.tsx:43-44)"
+  },
+  {
+   "criteri": [
+    "IN-01",
+    "IN-02",
+    "IN-03",
+    "IN-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il titolo apre i giri ed è un pulsante con lo stato aperto (agents/conversations/page.tsx:76-84)"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la conversazione aperta resta nello stato della pagina (agents/conversations/page.tsx:31)",
+   "gravita": "lieve",
+   "classe": "stato-non-nell-indirizzo",
+   "proposta": "Conversazione aperta nell'indirizzo"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "titolo «Conversazioni con gli agenti» (locales/it/hr.json:2031) uguale alla voce (locales/it/shell.json:134)"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la voce si apre con `agent_conversation:use:self` (db/migrations/000544_le_voci_di_filiali_team_scenari_percorsi_notifiche_agenti_e_abbinamento.sql:62), come la pagina (agents/conversations/page.tsx:30)"
+  },
+  {
+   "criteri": [
+    "NV-06",
+    "NV-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina di primo livello senza parametri"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "le conversazioni con l'assistente stanno fra gli assistenti"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "caricamento con la sola rotella (agents/conversations/page.tsx:48, agents/conversations/page.tsx:118)",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro della tabella"
+  },
+  {
+   "criteri": [
+    "ST-02",
+    "ST-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "vuoto con il motivo (agents/conversations/page.tsx:52) ed errore con riprova (agents/conversations/page.tsx:50)"
+  },
+  {
+   "criteri": [
+    "ST-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il dettaglio ha il suo errore con riprova (agents/conversations/page.tsx:119)"
+  },
+  {
+   "criteri": [
+    "AG-02"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la risposta dell'agente è testo libero (agents/conversations/page.tsx:133): se porta le sue fonti lo dice solo il dato",
+   "misura": "su RTL: risposte dell'assistente con le fonti citate"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "ogni giro dice che cosa si è chiesto, quando e com'è finito (agents/conversations/page.tsx:127-133)"
+  },
+  {
+   "criteri": [
+    "AG-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la risposta è mostrata così com'è (agents/conversations/page.tsx:133)",
+   "misura": "su RTL: risposte senza marcatori, JSON o codici"
+  },
+  {
+   "criteri": [
+    "AG-01",
+    "AG-07",
+    "AG-08",
+    "AG-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "storico di conversazioni: nessun segnale, sintesi o conteggio di verifiche"
+  },
+  {
+   "criteri": [
+    "AC-02",
+    "AC-04",
+    "AC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "stati scritti, testo a 12 px, h1 comune"
+  },
+  {
+   "criteri": [
+    "RS-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "le risposte possono citare dati di altre persone",
+   "misura": "su RTL: una risposta dell'assistente su una persona fuori dal perimetro di chi chiede"
+  },
+  {
+   "criteri": [
+    "RS-02",
+    "RS-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun dato mascherato o aggregato di pochi"
+  },
+  {
+   "criteri": [
+    "RS-03",
+    "RS-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun nome di altre persone a video; nessun comando di scrittura"
+  },
+  {
+   "criteri": [
+    "RS-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la voce è dichiarata nel gruppo di configurazione con `agent_conversation:use:self` (db/migrations/000544_le_voci_di_filiali_team_scenari_percorsi_notifiche_agenti_e_abbinamento.sql:62)"
+  },
+  {
+   "criteri": [
+    "RS-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "ognuno vede solo le sue"
+  },
+  {
+   "criteri": [
+    "MK-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "in dieci secondi: che cosa ho chiesto e com'è andata"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'elenco può essere vuoto",
+   "misura": "su RTL: conversazioni del Responsabile Direzione HR"
+  },
+  {
+   "criteri": [
+    "MK-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "le conversazioni nascono dall'assistente",
+   "misura": "su RTL: conversazioni dell'ultimo mese"
+  },
+  {
+   "criteri": [
+    "MK-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuno strumento di lavorazione interna a video"
+  },
+  {
+   "criteri": [
+    "VD-15",
+    "VD-16",
+    "VA-18",
+    "IN-13",
+    "AG-11",
+    "AG-12",
+    "AG-13",
+    "AG-14",
+    "AG-15",
+    "RS-08",
+    "RS-09",
+    "RS-10"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

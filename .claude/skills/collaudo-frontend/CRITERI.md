@@ -2,7 +2,7 @@
 
 Lista viva dei criteri con cui si giudica ogni pagina, ogni sezione e ogni dato del frontend di heuresys-advanced. La usa la skill `collaudo-frontend` nel processo B (collaudo dal codice) e nel processo C; il processo A ne usa gli identificativi per classificare ciò che trova. La lista non si consulta a campione: nel processo B ogni criterio si applica a ogni pagina del perimetro, e dove non si applica si scrive perché.
 
-Criteri attivi: 140
+Criteri attivi: 152
 
 Ultimo aggiornamento: 2026-12-07 (prima versione, thread «Estendere la skill di collaudo del frontend»).
 
@@ -158,6 +158,18 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Nel codice:** campi `accuracyMetrics`, `horizon`, `assumptions`, `sources` nello schema della risposta e assenti dal componente; previsioni lette da una tabella di importazione senza data di calcolo.
 - **Origine:** collaudo B del 2026-12-07, gruppo GESTIONE DELLE PERSONE › Analisi (/analytics/predictions, /scenarios).
 
+### VD-15 · Vigente è ciò che il server applica
+- **Domanda:** lo stato che la pagina mostra come in vigore (un permesso concesso, una regola accesa, un'impostazione) è quello che il server applica davvero, compresi ritiri, interruttori dell'ambiente e regole di livello superiore, e non solo quello scritto in una tabella di configurazione?
+- **Difetto tipico:** la matrice dei ruoli mostra come concessi anche i permessi ritirati, che la cache dei permessi esclude (/admin/roles); la pagina del secondo fattore mostra la sola regola del tenant, mentre al login decidono tre interruttori insieme (/admin/mfa-policy).
+- **Nel codice:** la query della pagina senza i filtri del servizio che applica (`revoked_at IS NULL`, `retired_at IS NULL` in `modules/auth/cache-loader.ts`); interruttori letti in `config/env.ts` o in una libreria del login che la pagina non legge.
+- **Origine:** collaudo B del 2026-12-07, gruppo SICUREZZA E CONFORMITÀ (/admin/roles, /admin/mfa-policy).
+
+### VD-16 · Il confronto tiene conto del calendario
+- **Domanda:** una soglia, un segnale o un confronto su una grandezza che matura o si consuma durante l'anno (ferie, budget, ore, obiettivi) confronta il dato con la quota attesa a oggi, e non con un numero fisso valido in ogni mese?
+- **Difetto tipico:** il segnale sulle ferie avvisa sopra i venti giorni da godere in qualunque mese, così a gennaio quasi tutti risultano «tanti» e a novembre il segnale arriva tardi (/me/time-off).
+- **Nel codice:** soglie numeriche fisse nelle lenti del quadro (`modules/quadro/lenti.ts`, `v > 20`) senza il mese corrente o la data di maturazione.
+- **Origine:** collaudo B del 2026-12-07, gruppo IL MIO SPAZIO (/me/time-off).
+
 ## VA — Valore e intelligenza
 
 ### VA-01 · La domanda di lavoro
@@ -240,8 +252,8 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Origine:** collaudo B del 2026-12-07, gruppo ORGANIZZAZIONE › Processi (/approvals, /project-approvals, /dashboard/process).
 
 ### VA-16 · L'obbligo dice la norma
-- **Domanda:** un obbligo (formazione obbligatoria, adempimento, certificazione) dice da quale norma nasce, quante ore o quale periodicità chiede, la scadenza, e il tasso di conformità per norma e per unità?
-- **Difetto tipico:** la formazione obbligatoria di una banca elenca corsi e scadenze per persona ma non dice se è antiriciclaggio, IVASS, MiFID o sicurezza sul lavoro, né le ore né la periodicità, quindi non dice quanto la banca è in regola per ciascuna norma (/learning/mandatory).
+- **Domanda:** un obbligo (formazione obbligatoria, adempimento, certificazione, un caso con un termine di legge) dice da quale norma nasce, quante ore o quale periodicità chiede, la scadenza calcolata dalla data in cui l'obbligo è nato, e il tasso di conformità per norma e per unità?
+- **Difetto tipico:** la formazione obbligatoria di una banca elenca corsi e scadenze per persona ma non dice se è antiriciclaggio, IVASS, MiFID o sicurezza sul lavoro, né le ore né la periodicità, quindi non dice quanto la banca è in regola per ciascuna norma (/learning/mandatory); le segnalazioni di illeciti non hanno le scadenze di sette giorni e tre mesi del D.Lgs. 24/2023, e la pagina della privacy non conosce le richieste degli interessati né il loro termine (/whistleblowing-console, /admin/gdpr).
 - **Nel codice:** lo schema dell'elemento obbligatorio senza un campo di norma o di riferimento normativo (`regulation`, `norma`, `legal_basis`), ore o periodicità.
 - **Origine:** collaudo B del 2026-12-07, gruppo GESTIONE DELLE PERSONE › Formazione (/learning/mandatory).
 
@@ -250,6 +262,12 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Difetto tipico:** la pagina «Scenari what-if» elenca scenari esistenti; la rotta che li crea c'è nell'API ma nessuna pagina e nessun agente la chiama (/scenarios).
 - **Nel codice:** rotte `POST` del modulo degli scenari senza nessuna chiamata dal frontend (`apiFetch(..., { method: "POST" })`) né uno strumento dell'agente che le usi.
 - **Origine:** collaudo B del 2026-12-07, gruppo GESTIONE DELLE PERSONE › Analisi (/scenarios).
+
+### VA-18 · Ciò che si calcola su di me me lo dice da allenatore
+- **Domanda:** un punteggio che la piattaforma calcola su una persona e mostra a lei stessa (rischio di uscita, capacità, potenziale) segue ADR-0031: forma da allenatore, i fattori che lo muovono, la data, il modello che lo calcola e che cosa può fare lei, senza parole che la giudicano?
+- **Difetto tipico:** la pagina della carriera mostra alla persona il suo «Rischio di abbandono» come una fascia colorata, senza fattori né passi possibili (/me/career).
+- **Nel codice:** etichette come «rischio», «fuga», «abbandono» nei dizionari dell'area personale (`locales/it/ess.json`); il componente che mostra la fascia senza i fattori che l'API manda.
+- **Origine:** ADR-0031; collaudo B del 2026-12-07, gruppo IL MIO SPAZIO (/me/career, /me/analytics).
 
 ## RA — Rappresentazione
 
@@ -431,8 +449,8 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Origine:** classi C9 del 2026-11-11 e K15 del 2026-11-23.
 
 ### TB-10 · Le righe aprono la loro catena
-- **Domanda:** una riga che rappresenta un'entità con una storia (persona, posizione, unità, processo) apre la scheda di sintesi a cascata?
-- **Difetto tipico:** nomi che sembrano collegamenti e non aprono niente.
+- **Domanda:** una riga che rappresenta un'entità con una storia (persona, posizione, unità, processo) apre la scheda di sintesi a cascata, e un documento elencato si apre o si scarica?
+- **Difetto tipico:** nomi che sembrano collegamenti e non aprono niente; «I miei documenti» elenca titolo e nome del file, ma nessuna rotta apre o scarica il file (/me/documents).
 - **Origine:** classe C12 del 2026-11-11.
 
 ### TB-11 · Tabelle che si ripiegano
@@ -552,8 +570,8 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Origine:** Claude, 2026-12-07.
 
 ### IN-11 · Ciò che scrivo si vede dove lo cerco
-- **Domanda:** quello che la pagina scrive (un'assegnazione, una modifica, un collegamento) si rilegge nelle pagine che mostrano lo stesso oggetto, perché scrittura e lettura usano la stessa chiave e la stessa tabella?
-- **Difetto tipico:** il RACI si assegna sul processo del modello (`org_unit_process_blueprint_process_id`) e le pagine dei processi del tenant lo contano su `org_unit_process_tenant_process_id`, una colonna senza nessun allineamento: ciò che si assegna in una pagina non compare nell'altra (/process-owner, /tenant-processes).
+- **Domanda:** quello che la pagina scrive (un'assegnazione, una modifica, un collegamento) si rilegge nelle pagine che mostrano lo stesso oggetto, perché scrittura e lettura usano la stessa chiave e la stessa tabella, e chi l'ha scritto lo ritrova nelle sue pagine?
+- **Difetto tipico:** il RACI si assegna sul processo del modello (`org_unit_process_blueprint_process_id`) e le pagine dei processi del tenant lo contano su `org_unit_process_tenant_process_id`, una colonna senza nessun allineamento: ciò che si assegna in una pagina non compare nell'altra (/process-owner, /tenant-processes); l'obiettivo di carriera si salva dall'area personale e lo rilegge solo il fascicolo aperto da chi gestisce (/me/career/target).
 - **Nel codice:** l'`INSERT` del repository di una pagina e la `SELECT` del repository della pagina sorella filtrano su colonne diverse dello stesso legame; colonne aggiunte da una migrazione senza trigger o passo che le riempia.
 - **Origine:** collaudo B del 2026-12-07, gruppo ORGANIZZAZIONE › Processi (/process-owner).
 
@@ -562,6 +580,12 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Difetto tipico:** il segnale sulle ferie accumulate dice «Vedi i saldi» e porta a /time-off, che i saldi non li ha; un segnale sulle persone porta a /users, che apre solo le lenti di accesso; una descrizione rimanda ad «Approfondimenti», una voce che non esiste (/time-off, /users, /talent-review).
 - **Nel codice:** `azione: { href: ... }` nelle lenti del quadro (`modules/quadro/lenti.ts`) confrontato con ciò che la pagina di arrivo legge; testi dei dizionari che nominano voci assenti dal menu.
 - **Origine:** collaudo B del 2026-12-07, gruppo GESTIONE DELLE PERSONE (/time-off, /users, /talent-review).
+
+### IN-13 · Un dovere non dipende da un avviso
+- **Domanda:** le decisioni che una persona deve dare (approvazioni, firme, prese visione) si leggono dai passi aperti a suo nome, e né una preferenza di notifica né un avviso già letto le fanno sparire dalla sua coda?
+- **Difetto tipico:** la posta in arrivo ricava le approvazioni da dare dagli avvisi non letti: chi legge l'avviso, o spegne quel tipo di avviso nelle preferenze, non vede più ciò che deve decidere (/me/inbox, /me/notifications).
+- **Nel codice:** la coda delle decisioni costruita filtrando le notifiche (`resourceType === "APPROVAL_STEP" && status === "UNREAD"`) invece dei passi aperti; il filtro delle preferenze in `lib/notifications/emit.ts` che vale anche per gli avvisi di dovere.
+- **Origine:** collaudo B del 2026-12-07, gruppo IL MIO SPAZIO (/me/inbox, /me/notifications).
 
 ## NV — Navigazione e standard
 
@@ -698,6 +722,36 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Nel codice:** il conto `verifiche` che sottrae solo le lenti fallite (`nonCalcolate`) e non quelle che il perimetro esclude (condizioni come `$2::uuid[] IS NULL` nella query della lente).
 - **Origine:** collaudo B del 2026-12-07, gruppo GESTIONE DELLE PERSONE › Selezione (/recruiting).
 
+### AG-11 · Gli agenti si governano dalla pagina che li mostra
+- **Domanda:** una pagina di controllo degli agenti offre i comandi di governo che il suo nome promette (sospendere, ritirare, limitare, approvare), ciascuno con conferma, motivo e traccia, e mostra il motivo delle decisioni già prese?
+- **Difetto tipico:** «Accessi degli agenti» elenca le chiavi senza poterne sospendere o revocare nessuna (/agents/tokens); «Accetta» autorizza la spesa di un agente al primo clic, senza conferma (/admin/agent-requests); il cockpit dei ruoli mostra decisioni senza il motivo che l'API conserva (/organization/backstage).
+- **Nel codice:** pagine di controllo senza nessuna `useMutation`; un pulsante di approvazione che chiama subito `mutate`; il motivo presente nello schema dell'API e assente dal componente.
+- **Origine:** collaudo B del 2026-12-07, gruppo AGENTI E ASSISTENTI (/agents/tokens, /admin/agent-requests, /organization/backstage).
+
+### AG-12 · Regola o agente: l'etichetta dice la verità
+- **Domanda:** ciò che la pagina chiama agente o assistente è qualcosa in cui un modello ragiona, e ciò che fa una regola fissa si chiama regola e dice la sua soglia (ADR-0063 D9)?
+- **Difetto tipico:** «Segnalazioni degli agenti» presenta come lavoro degli agenti tre regole con soglie fisse (/agents/signals); il consulente organizzativo sta sotto «Assistenti» e dichiara lui stesso che niente è generato da un modello (/org-director/advisor).
+- **Nel codice:** commenti come «qui non pensa nessun modello» nel servizio, contro testi dei dizionari che parlano di agenti; voci del gruppo Assistenti il cui servizio non chiama il modello.
+- **Origine:** ADR-0063 D9; collaudo B del 2026-12-07, gruppo AGENTI E ASSISTENTI (/agents/signals, /org-director/advisor).
+
+### AG-13 · Ogni agente ha la sua scheda
+- **Domanda:** dove la pagina nomina un agente (un Capo ghost, uno specialista, un segnalatore) si apre la sua scheda, con mandato, perimetro, versione, istruzioni, strumenti, prove superate, consumo e ultime azioni (ADR-0063 D2, «È in anagrafe»)?
+- **Difetto tipico:** il Backstage mostra le unità dell'organizzazione ghost ma non il Capo di ciascuna né la sua squadra: niente versione, strumenti, prove o consumo (/organization/backstage).
+- **Nel codice:** lo schema delle unità ghost (`schemas/ghost-units.ts`) senza versione, strumenti, prove e consumo dell'agente.
+- **Origine:** ADR-0063 D2; collaudo B del 2026-12-07, gruppo AGENTI E ASSISTENTI (/organization/backstage, /agents/cockpit).
+
+### AG-14 · I segnali parlano di questa pagina
+- **Domanda:** i segnali degli agenti che la pagina mostra riguardano il suo argomento e il suo perimetro, invece di ripetere gli stessi avvisi su ogni pagina di una famiglia?
+- **Difetto tipico:** il quadro sceglie i segnali per prefisso della rotta, così le pagine dell'area personale mostrano gli stessi avvisi anche dove non c'entrano, dal catalogo dei percorsi alla sicurezza dell'account (/me/*).
+- **Nel codice:** la corrispondenza fra rotta e aree del quadro (`lib/quadro-aree.ts`) fatta sul prefisso (`["/me", ["personale"]]`) invece che sulla pagina.
+- **Origine:** collaudo B del 2026-12-07, gruppo IL MIO SPAZIO (/me/*).
+
+### AG-15 · La segnalazione si giudica utile o inutile
+- **Domanda:** chi riceve un segnale o una proposta di un agente può dire se è stato utile, e perché, così che il giudizio torni all'agente (ADR-0063 D7)?
+- **Difetto tipico:** le segnalazioni degli agenti si leggono e basta: nessun «utile», «inutile», «sbagliata perché…» (/agents/signals).
+- **Nel codice:** lo schema della segnalazione senza un campo di giudizio (`useful`, `utile`, `feedback`) e nessuna rotta che lo scriva.
+- **Origine:** ADR-0063 D7; collaudo B del 2026-12-07, gruppo AGENTI E ASSISTENTI (/agents/signals).
+
 ## AC — Accessibilità
 
 ### AC-01 · WCAG 2.2 AA
@@ -764,6 +818,24 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Difetto tipico:** TENANT_ADMIN legge gli importi lordi di tutte le offerte del tenant e può scrivere raccomandazioni retributive, perché il servizio maschera solo il mandato di piattaforma (/recruiting/offers, /compensation-intelligence); un perimetro vuoto toglie ogni filtro, così ruoli senza diritto sulle retribuzioni vedono il compenso di tutto il tenant (/analytics/compensation, /analytics/overtime).
 - **Nel codice:** permessi di lettura o scrittura su dati HR concessi a TENANT_ADMIN nelle migrazioni; servizi che mascherano solo con `masksUnderPlatformMandate`; filtri che si applicano solo se `teamPositionIds.length > 0`.
 - **Origine:** collaudo B del 2026-12-07, gruppo GESTIONE DELLE PERSONE (/recruiting/offers, /compensation-intelligence, /analytics/compensation, /analytics/overtime).
+
+### RS-08 · Ogni riga ha il suo tenant, e ogni lettura lo filtra
+- **Domanda:** ciò che la pagina legge porta il tenant e la query lo filtra, anche quando la riga nasce da un canale pubblico, da un processo di sistema o da una corsa automatica (invariante I5)?
+- **Difetto tipico:** le segnalazioni di illeciti nascono senza tenant e l'elenco del custode non filtra, così un custode le legge tutte, mentre il conteggio del quadro, che filtra per tenant, dice «nessuna segnalazione aperta» (/whistleblowing-console); le corse di conservazione dei dati si registrano con tenant nullo e non si rileggono (/admin/gdpr).
+- **Nel codice:** `tenantId: null` negli `INSERT`; `SELECT … FROM sys.sys_<tabella>` senza il tenant nella clausola `WHERE` in un repository che serve una pagina del tenant.
+- **Origine:** collaudo B del 2026-12-07, gruppo SICUREZZA E CONFORMITÀ (/whistleblowing-console, /admin/gdpr).
+
+### RS-09 · Lo stesso dato ha la stessa regola ovunque
+- **Domanda:** un dato riservato (valutazione, rischio di uscita, retribuzione, successione) segue la stessa regola di visibilità in ogni pagina che lo mostra, compresi i riepiloghi e le copie in un'altra pagina?
+- **Difetto tipico:** la pagina delle valutazioni mostra alla persona solo quelle comunicate, mentre «Le mie analisi» le mostra l'ultima valutazione anche se non è stata comunicata (ADR-0036 §5); il faldone nasconde alla persona il rischio di uscita che le sue analisi e la sua carriera mostrano (/me/analytics, /me/faldone, /me/career).
+- **Nel codice:** due query sulla stessa tabella con filtri diversi (`review_shared_at IS NOT NULL` in una e non nell'altra); regole di chiusura del faldone (`modules/faldone/service.ts`) diverse da quelle dei moduli che mostrano lo stesso dato.
+- **Origine:** collaudo B del 2026-12-07, gruppo IL MIO SPAZIO (/me/analytics, /me/faldone).
+
+### RS-10 · Prima di scrivere si sa chi leggerà
+- **Domanda:** un modulo in cui la persona scrive qualcosa di sé (un sondaggio, un'autovalutazione, una segnalazione, un commento) dice prima dell'invio se la risposta è anonima, chi la leggerà e per quanto tempo si conserva?
+- **Difetto tipico:** il sondaggio riceve dall'API se è anonimo ma non lo dice a chi risponde (/me/surveys).
+- **Nel codice:** un campo `isAnonymous` nello schema della risposta che il componente non legge.
+- **Origine:** collaudo B del 2026-12-07, gruppo IL MIO SPAZIO (/me/surveys).
 
 ## MK — Mercato e prima impressione
 
@@ -842,3 +914,18 @@ Una riga per ogni criterio aggiunto, corretto o ritirato dopo la prima versione:
 | 2026-12-07 | VA-05 | affinato: il perché in numeri normalizzati senza azione | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo GESTIONE DELLE PERSONE | /insights |
 | 2026-12-07 | NV-04 | affinato: la voce chiede un permesso e la sua API un altro | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo GESTIONE DELLE PERSONE | /learning/training-initiatives |
 | 2026-12-07 | IN-03 | affinato: transizioni di stato che il server rifiuta sempre | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo GESTIONE DELLE PERSONE | /recruiting |
+| 2026-12-07 | VD-15 | aggiunto: vigente è ciò che il server applica | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo SICUREZZA E CONFORMITÀ | /admin/roles, /admin/mfa-policy |
+| 2026-12-07 | VD-16 | aggiunto: il confronto tiene conto del calendario | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo IL MIO SPAZIO | /me/time-off |
+| 2026-12-07 | VA-18 | aggiunto: ciò che si calcola su di me me lo dice da allenatore (ADR-0031) | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo IL MIO SPAZIO | /me/career, /me/analytics |
+| 2026-12-07 | IN-13 | aggiunto: un dovere non dipende da un avviso | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo IL MIO SPAZIO | /me/inbox, /me/notifications |
+| 2026-12-07 | AG-11 | aggiunto: gli agenti si governano dalla pagina che li mostra | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo AGENTI E ASSISTENTI | /agents/tokens, /admin/agent-requests, /organization/backstage |
+| 2026-12-07 | AG-12 | aggiunto: regola o agente, l'etichetta dice la verità (ADR-0063 D9) | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo AGENTI E ASSISTENTI | /agents/signals, /org-director/advisor |
+| 2026-12-07 | AG-13 | aggiunto: ogni agente ha la sua scheda (ADR-0063 D2) | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo AGENTI E ASSISTENTI | /organization/backstage, /agents/cockpit |
+| 2026-12-07 | AG-14 | aggiunto: i segnali parlano di questa pagina | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo IL MIO SPAZIO | /me/* |
+| 2026-12-07 | AG-15 | aggiunto: la segnalazione si giudica utile o inutile (ADR-0063 D7) | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo AGENTI E ASSISTENTI | /agents/signals |
+| 2026-12-07 | RS-08 | aggiunto: ogni riga ha il suo tenant, e ogni lettura lo filtra | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo SICUREZZA E CONFORMITÀ | /whistleblowing-console, /admin/gdpr |
+| 2026-12-07 | RS-09 | aggiunto: lo stesso dato ha la stessa regola ovunque | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo IL MIO SPAZIO | /me/analytics, /me/faldone |
+| 2026-12-07 | RS-10 | aggiunto: prima di scrivere si sa chi leggerà | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo IL MIO SPAZIO | /me/surveys |
+| 2026-12-07 | VA-16 | affinato: anche i casi con un termine di legge, con la scadenza calcolata dalla data di nascita | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo SICUREZZA E CONFORMITÀ | /whistleblowing-console, /admin/gdpr |
+| 2026-12-07 | TB-10 | affinato: un documento elencato si apre o si scarica | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo IL MIO SPAZIO | /me/documents |
+| 2026-12-07 | IN-11 | affinato: chi ha scritto lo ritrova nelle sue pagine | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo IL MIO SPAZIO | /me/career/target |

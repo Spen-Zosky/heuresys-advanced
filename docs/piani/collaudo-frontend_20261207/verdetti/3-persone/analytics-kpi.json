@@ -1,0 +1,1441 @@
+{
+ "rotta": "/analytics/kpi",
+ "gruppo": "GESTIONE DELLE PERSONE",
+ "sottogruppo": "Prestazioni e talento › Risultati",
+ "voce": "Indicatori di prestazione",
+ "file": "apps/web/src/app/(authenticated)/analytics/kpi/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:60-62 raggiungimento degli indicatori nel perimetro di chi guarda"
+  },
+  {
+   "criteri": [
+    "PC-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:63-67 il perimetro è un distintivo «Ambito TEAM/TENANT/PLATFORM» (locales/it/analytics.json scope) con il codice grezzo",
+   "gravita": "lieve",
+   "classe": "codice-tecnico-a-video",
+   "proposta": "«Perimetro: la tua catena (<unità>)», «tutto RTL Bank»"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "sorelle di Risultati con ossature diverse: tabelle a pannello, elenchi a mano, carte, riquadri e griglie (tavola delle sorelle nella scheda)",
+   "gravita": "media",
+   "classe": "sottogruppo-risultati-disomogeneo",
+   "proposta": "Ossatura comune per Risultati: riga di perimetro, sintesi con eccezioni, andamento, dettaglio"
+  },
+  {
+   "criteri": [
+    "PC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:70-127 due conteggi, una media e un grafico: nessuna tendenza, nessuna eccezione, nessuna scomposizione",
+   "gravita": "grave",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Ossatura: raggiungimento per periodo, andamento, indicatori sotto soglia con il perché, scomposizione per unità"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:41-44 media nel browser delle medie per indicatore",
+   "misura": "su RTL: media della pagina contro media di tutti i traguardi calcolata nel database",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/analytics/service.ts:47-58 per il perimetro TEAM calcola teamPositionIds, e modules/analytics/repository.ts:9 dichiara che TEAM si filtra sulle posizioni; ma getKpiAchievement (modules/analytics/repository.ts:148-152) filtra solo il tenant, anche se i traguardi hanno posizione e persona (db/migrations/000015_kpi_model.sql:109-110): il capo vede le medie di tutta la banca sotto il distintivo «Ambito TEAM»",
+   "gravita": "grave",
+   "classe": "perimetro-calcolato-e-non-applicato",
+   "proposta": "Filtrare i traguardi su teamPositionIds e sulle persone della catena, come le altre analisi dello stesso modulo"
+  },
+  {
+   "criteri": [
+    "PC-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:63-67 distintivo con il codice del perimetro, e per TEAM falso (vedi PC-06)",
+   "gravita": "media",
+   "classe": "codice-tecnico-a-video",
+   "proposta": "Perimetro in parole e vero"
+  },
+  {
+   "criteri": [
+    "PC-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "la pagina ha un solo contesto"
+  },
+  {
+   "criteri": [
+    "PC-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non è un catalogo di riferimento"
+  },
+  {
+   "criteri": [
+    "VD-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "lo stesso raggiungimento ha due fonti: qui il valore viene dai metadati importati (modules/analytics/repository.ts:163), nella prontezza dalle evidenze KPI per persona (modules/insights/repository.ts:483-487)",
+   "gravita": "media",
+   "classe": "fonte-importata-al-posto-delle-misure",
+   "proposta": "Una fonte: le misure in sys.sys_kpi_measurements"
+  },
+  {
+   "criteri": [
+    "VD-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/analytics/repository.ts:144-146 e 163 il valore reale è `kpi_target_metadata #>> '{legacy,actual_value}'`, non le misure (db/migrations/000015_kpi_model.sql:150); la pagina non dice né fonte né data",
+   "gravita": "grave",
+   "classe": "fonte-importata-al-posto-delle-misure",
+   "proposta": "Leggere le misure; a video fonte e data dell'ultima misura"
+  },
+  {
+   "criteri": [
+    "VD-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:90 quando la media manca il cerchio mostra 0 %: lo zero sta al posto del mancante (il grafico invece li esclude, analytics/kpi/page.tsx:48-49)",
+   "gravita": "media",
+   "classe": "zero-per-mancante",
+   "proposta": "Cerchio vuoto con «nessun indicatore misurato»"
+  },
+  {
+   "criteri": [
+    "VD-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/analytics/repository.ts:163 il raggiungimento è reale/traguardo×100 per ogni indicatore, ma la polarità esiste (db/migrations/000015_kpi_model.sql:19 e 29-32, LOWER_IS_BETTER e TARGET_RANGE): un costo al 120 % del traguardo risulta «superato»",
+   "gravita": "grave",
+   "classe": "raggiungimento-senza-polarita",
+   "proposta": "Calcolo del raggiungimento secondo la polarità dell'indicatore"
+  },
+  {
+   "criteri": [
+    "VD-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:92 unità `%`"
+  },
+  {
+   "criteri": [
+    "VD-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun periodo: la query media tutti i traguardi di tutti i periodi (modules/analytics/repository.ts:160-169), anche se il periodo esiste (db/migrations/000015_kpi_model.sql:111-112)",
+   "gravita": "grave",
+   "classe": "misura-senza-periodo",
+   "proposta": "Scelta del periodo, predefinito l'ultimo chiuso"
+  },
+  {
+   "criteri": [
+    "VD-07"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "nomi e titoli dal dato",
+   "misura": "su RTL: nomi coerenti con una banca",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna tabella"
+  },
+  {
+   "criteri": [
+    "VD-09"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "righe dal dato",
+   "misura": "su RTL: nessuna riga di prova o di collaudo",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:41-44 la media generale è calcolata nel browser come media non pesata delle medie per indicatore",
+   "gravita": "media",
+   "classe": "misure-calcolate-nel-browser",
+   "proposta": "Media pesata sui traguardi calcolata dal server"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna data a video"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "aggregati per indicatore"
+  },
+  {
+   "criteri": [
+    "VA-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la domanda «i miei indicatori raggiungono i traguardi?» non ha né periodo né perimetro vero (VD-06, PC-06)",
+   "gravita": "grave",
+   "classe": "misura-senza-periodo",
+   "proposta": "Vedi PC-04"
+  },
+  {
+   "criteri": [
+    "VA-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "senza periodo, polarità e perimetro il numero non serve a decidere",
+   "gravita": "grave",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Vedi VD-04 e VD-06"
+  },
+  {
+   "criteri": [
+    "VA-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun confronto con il periodo precedente",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Scarto contro il periodo precedente"
+  },
+  {
+   "criteri": [
+    "VA-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna tendenza sui 36 mesi di RTL",
+   "gravita": "grave",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Andamento mensile del raggiungimento"
+  },
+  {
+   "criteri": [
+    "VA-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "gli indicatori sotto traguardo non hanno né perché né proposta",
+   "gravita": "grave",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Elenco delle eccezioni con causa e azione"
+  },
+  {
+   "criteri": [
+    "VA-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "non emerge quali unità tirano giù un indicatore",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Vedi VA-07"
+  },
+  {
+   "criteri": [
+    "VA-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna scomposizione per unità, posizione o persona, anche se il traguardo le porta (db/migrations/000015_kpi_model.sql:109-110)",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Clic sull'indicatore: raggiungimento per unità"
+  },
+  {
+   "criteri": [
+    "VA-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/analytics/repository.ts:169 ordine per numero di traguardi, non per scarto",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Ordine per scarto dal traguardo"
+  },
+  {
+   "criteri": [
+    "VA-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna proiezione",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Proiezione a fine periodo"
+  },
+  {
+   "criteri": [
+    "VA-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:70-84 due dei tre riquadri sono conteggi di servizio (traguardi, indicatori diversi)",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Riquadri: sopra traguardo, sotto traguardo, non misurati"
+  },
+  {
+   "criteri": [
+    "VA-11"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:71-84 «Obiettivi fissati» e «Indicatori diversi» non aiutano a decidere",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Vedi VA-10"
+  },
+  {
+   "criteri": [
+    "VA-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:113-115 le barre non portano all'indicatore né alle unità",
+   "gravita": "media",
+   "classe": "grafico-statico",
+   "proposta": "Clic sulla barra verso la scomposizione"
+  },
+  {
+   "criteri": [
+    "VA-13"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:42-56 la pagina usa medie e conteggi che l'API restituisce"
+  },
+  {
+   "criteri": [
+    "VA-14"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non è un piano con fasi e scadenze"
+  },
+  {
+   "criteri": [
+    "VA-15"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non è una coda di decisioni"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "barre per confrontare indicatori"
+  },
+  {
+   "criteri": [
+    "RA-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:51-54 barre orizzontali, un indicatore per riga"
+  },
+  {
+   "criteri": [
+    "RA-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:113-115 grafico senza clic né scomposizione",
+   "gravita": "lieve",
+   "classe": "grafico-statico",
+   "proposta": "Vedi VA-12"
+  },
+  {
+   "criteri": [
+    "RA-04"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:114 altezza fissa 240 px per qualunque numero di indicatori",
+   "misura": "processo A: con gli indicatori di RTL le etichette si leggono tutte",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "RA-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nomi degli indicatori dal catalogo"
+  },
+  {
+   "criteri": [
+    "RA-06"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "percentuali arrotondate",
+   "misura": "processo A: separatori italiani nel cerchio e nelle etichette",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:45-46 soglie fisse 100 e 70 per ogni indicatore, senza polarità",
+   "gravita": "media",
+   "classe": "indicatore-senza-soglia",
+   "proposta": "Soglie per indicatore e polarità"
+  },
+  {
+   "criteri": [
+    "RA-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:90 arrotondamento all'intero"
+  },
+  {
+   "criteri": [
+    "RA-09"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "asse dal valore",
+   "misura": "processo A: asse delle barre da zero",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "RA-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun organigramma o grafo"
+  },
+  {
+   "criteri": [
+    "RA-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun legame disegnato"
+  },
+  {
+   "criteri": [
+    "ET-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«Obiettivi fissati» (locales/it/analytics.json kpi.stats.targetsLabel) sono i traguardi dei KPI, non gli obiettivi della voce Obiettivi",
+   "gravita": "media",
+   "classe": "etichetta-che-inganna",
+   "proposta": "«Traguardi fissati»"
+  },
+  {
+   "criteri": [
+    "ET-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "locales/it/analytics.json kpi.gaugeLabel «Raggiungimento medio degli indicatori misurati» non dice che è la media non pesata delle medie né come si calcola il raggiungimento",
+   "gravita": "media",
+   "classe": "indicatore-senza-glossario",
+   "proposta": "Aiuto con la formula e la base"
+  },
+  {
+   "criteri": [
+    "ET-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:65 «Ambito TEAM» e titolo «KPI» (locales/it/analytics.json kpi.title): codice e sigla",
+   "gravita": "media",
+   "classe": "codice-tecnico-a-video",
+   "proposta": "Perimetro in parole, titolo «Indicatori di prestazione»"
+  },
+  {
+   "criteri": [
+    "ET-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«TEAM», «TENANT», «PLATFORM» a video nella pagina italiana",
+   "gravita": "lieve",
+   "classe": "termine-inglese-a-video",
+   "proposta": "Vedi ET-03"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "un nome per concetto nella pagina, salvo ET-12"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna persona"
+  },
+  {
+   "criteri": [
+    "ET-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "conteggi con le forme singolare e plurale di i18next"
+  },
+  {
+   "criteri": [
+    "ET-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "titolo «KPI»",
+   "gravita": "lieve",
+   "classe": "titolo-diverso-dalla-voce",
+   "proposta": "Vedi NV-03"
+  },
+  {
+   "criteri": [
+    "ET-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:104-109 vuoto con il motivo; analytics/kpi/page.tsx:120-124 indicatori non misurati dichiarati"
+  },
+  {
+   "criteri": [
+    "ET-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«Raggiungimento» è reale/traguardo anche per gli indicatori in cui meno è meglio (VD-04)",
+   "gravita": "grave",
+   "classe": "raggiungimento-senza-polarita",
+   "proposta": "Vedi VD-04"
+  },
+  {
+   "criteri": [
+    "ET-11"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/indicatori-leggibili.tsx:31 lo StatsCard aggiunge l'aiuto per parola e lib/glossario.ts:54 abbina per inizio: «Obiettivi fissati» riceve la voce «obiettivi» («I risultati concordati per il periodo, ciascuno con un peso…», locales/it/common.json glossario.concetti.obiettivi)",
+   "gravita": "media",
+   "classe": "spiegazione-per-omonimia",
+   "proposta": "Aiuto legato all'indicatore"
+  },
+  {
+   "criteri": [
+    "ET-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«Obiettivi» nomina sia gli obiettivi delle persone (voce Obiettivi) sia i traguardi dei KPI (qui)",
+   "gravita": "media",
+   "classe": "stesso-nome-per-concetti-diversi",
+   "proposta": "«Traguardi»"
+  },
+  {
+   "criteri": [
+    "TB-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna tabella"
+  },
+  {
+   "criteri": [
+    "TB-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna tabella"
+  },
+  {
+   "criteri": [
+    "TB-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna tabella"
+  },
+  {
+   "criteri": [
+    "TB-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna tabella"
+  },
+  {
+   "criteri": [
+    "TB-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna tabella"
+  },
+  {
+   "criteri": [
+    "TB-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna tabella"
+  },
+  {
+   "criteri": [
+    "TB-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna tabella"
+  },
+  {
+   "criteri": [
+    "TB-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna tabella"
+  },
+  {
+   "criteri": [
+    "TB-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna tabella"
+  },
+  {
+   "criteri": [
+    "TB-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna tabella"
+  },
+  {
+   "criteri": [
+    "TB-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna tabella"
+  },
+  {
+   "criteri": [
+    "TB-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna tabella"
+  },
+  {
+   "criteri": [
+    "SP-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:70 tre riquadri nella stessa griglia"
+  },
+  {
+   "criteri": [
+    "SP-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il primo schermo ha due conteggi e una media senza periodo",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Vedi PC-04"
+  },
+  {
+   "criteri": [
+    "SP-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "pagina corta"
+  },
+  {
+   "criteri": [
+    "SP-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:60-68 PageHeader"
+  },
+  {
+   "criteri": [
+    "SP-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:59 `max-w-7xl`"
+  },
+  {
+   "criteri": [
+    "SP-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun dato in evidenza oltre al cerchio",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Eccezioni in evidenza"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "SP-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun modulo di scrittura"
+  },
+  {
+   "criteri": [
+    "IN-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun elemento cliccabile"
+  },
+  {
+   "criteri": [
+    "IN-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun comando"
+  },
+  {
+   "criteri": [
+    "IN-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun comando"
+  },
+  {
+   "criteri": [
+    "IN-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna scrittura"
+  },
+  {
+   "criteri": [
+    "IN-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna scrittura"
+  },
+  {
+   "criteri": [
+    "IN-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna finestra"
+  },
+  {
+   "criteri": [
+    "IN-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun elemento che sembri cliccabile senza esserlo"
+  },
+  {
+   "criteri": [
+    "IN-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna scrittura"
+  },
+  {
+   "criteri": [
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuno stato di vista"
+  },
+  {
+   "criteri": [
+    "IN-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna scrittura"
+  },
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` mette maiuscola la sola prima lettera: «Indicatori di prestazione» ha più parole piene",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "Iniziale maiuscola per ogni parola piena della voce"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "voce «Indicatori di prestazione», titolo «KPI» (locales/it/analytics.json kpi.title)",
+   "gravita": "lieve",
+   "classe": "titolo-diverso-dalla-voce",
+   "proposta": "Titolo uguale alla voce"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "modules/analytics/routes.ts:46-52 `analytics:view`",
+   "misura": "voce visibile solo a chi ha analytics:view (migrazioni 000163 e 000484)",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "NV-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "NV-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "lib/menu-albero.ts:305 voce della barra nel ramo talento_risultati"
+  },
+  {
+   "criteri": [
+    "NV-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/section-tabs.tsx:58-62 la stessa pagina è voce della barra e scheda «Analisi» del gruppo «kpi» (montato in app/(authenticated)/layout.tsx:794): due comandi per la stessa cosa, e la scheda «Catalogo KPI» porta a /kpis, che non è una voce",
+   "gravita": "lieve",
+   "classe": "doppio-comando-per-la-stessa-cosa",
+   "proposta": "Una sola navigazione"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "misure di risultato in Risultati"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:24-27; components/stato-pagina.tsx:32-46 StatoCaricamento è una riga con la rotella, non lo scheletro della pagina",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro con la forma della pagina (Skeleton di @heuresys/ui)"
+  },
+  {
+   "criteri": [
+    "ST-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:104-109 vuoto con il motivo"
+  },
+  {
+   "criteri": [
+    "ST-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:33-34 StatoErrore con «Riprova»"
+  },
+  {
+   "criteri": [
+    "ST-04"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "StatoErrore",
+   "misura": "processo A: ruolo senza analytics:view",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "ST-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:117-124 indicatori senza misura dichiarati"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+   "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "errori di rete e console si vedono solo dal vivo",
+   "misura": "processo A: console e chiamate /v1/*",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "AG-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale degli agenti: indicatori sotto soglia, in calo o mai misurati non hanno un perché né una proposta",
+   "gravita": "grave",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Segnali sugli indicatori sotto traguardo con la causa (unità, periodo) e l'azione proposta"
+  },
+  {
+   "criteri": [
+    "AG-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale d'agente a video"
+  },
+  {
+   "criteri": [
+    "AG-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna proposta d'agente a video"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna modifica a video"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "AG-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun testo d'agente a video"
+  },
+  {
+   "criteri": [
+    "AG-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la pagina non apre con una sintesi in frase",
+   "gravita": "media",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Una o due frasi generate sui dati del perimetro: che cosa non torna, dove, che cosa fare"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "GET /v1/analytics/kpi",
+   "misura": "processo A: l'assistente legge lo stesso numero della pagina",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "AG-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna approvazione di una proposta d'agente"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "contrasto e tastiera si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "AC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:89-95 il cerchio porta il numero oltre al colore"
+  },
+  {
+   "criteri": [
+    "AC-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "analytics/kpi/page.tsx:114 grafico con ariaLabel"
+  },
+  {
+   "criteri": [
+    "AC-04"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "caratteri del grafico dalla libreria",
+   "misura": "processo A: etichette del grafico ad almeno 12 px",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "AC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "PageHeader con il titolo h1 (components/intestazione-pagina)"
+  },
+  {
+   "criteri": [
+    "RS-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun dato sensibile per persona"
+  },
+  {
+   "criteri": [
+    "RS-02"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "modules/analytics/repository.ts:160-169 media per indicatore senza numero minimo di traguardi; i traguardi possono essere per persona (db/migrations/000015_kpi_model.sql:110)",
+   "misura": "su RTL: indicatori con 1-3 traguardi per persona: la media rivela il risultato del singolo, anche fuori catena (PC-06)",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "RS-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun nome di persona"
+  },
+  {
+   "criteri": [
+    "RS-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun comando di scrittura"
+  },
+  {
+   "criteri": [
+    "MK-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il mercato misura i risultati con target, reale, minimo e massimo per obiettivo e calcola il completamento dell'organizzazione (Workday Goals: obiettivi d'organizzazione allineati in gerarchia, percentuale di completamento calcolata dagli obiettivi individuali, campi Track By con target, actual, minimo e massimo, peso e tappe (https://doc.workday.com/admin-guide/en-us/human-capital-management/talent/goals/qoe1589316026333.html e https://doc.workday.com/admin-guide/en-us/human-capital-management/talent/goals/dan1370796589483.html, letti il 2026-12-07)); qui una media senza periodo né polarità",
+   "gravita": "grave",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Vedi PC-04, VD-04, VD-06"
+  },
+  {
+   "criteri": [
+    "MK-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "un valutatore nota subito la media senza periodo e il perimetro in codice",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Vedi PC-04"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "con RTL popolata le righe sono piene",
+   "misura": "su RTL: nessuna colonna vuota per costruzione né testo segnaposto",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "MK-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna storia sui 36 mesi di RTL",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Andamento mensile"
+  },
+  {
+   "criteri": [
+    "MK-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "StatsCard, RadialGauge ed EChartsCard del sistema comune"
+  },
+  {
+   "criteri": [
+    "MK-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/analytics/repository.ts:163 legge un valore importato una volta: nessun flusso di misure alimenta la pagina",
+   "gravita": "media",
+   "classe": "fonte-importata-al-posto-delle-misure",
+   "proposta": "Vedi VD-02"
+  },
+  {
+   "criteri": [
+    "MK-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuno strumento di lavorazione interna a video"
+  },
+  {
+   "criteri": [
+    "VD-13"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "lo stesso raggiungimento ha due fonti: qui il valore viene dai metadati importati (modules/analytics/repository.ts:163), nella prontezza dalle evidenze KPI per persona (modules/insights/repository.ts:483-487)",
+   "gravita": "grave",
+   "classe": "fonte-importata-al-posto-delle-misure",
+   "proposta": "Una fonte: le misure in sys.sys_kpi_measurements"
+  },
+  {
+   "criteri": [
+    "VA-16"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessun obbligo nato da una norma (formazione obbligatoria, adempimento, termine di legge): la pagina tratta il raggiungimento medio dei KPI per indicatore (analytics/kpi/page.tsx:44-60, modules/analytics/repository.ts:139-163)."
+  },
+  {
+   "criteri": [
+    "VA-17"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Non è una pagina di scenari what-if: mostra il raggiungimento medio dei KPI per indicatore (analytics/kpi/page.tsx:44-60, modules/analytics/repository.ts:139-163), senza leve né ipotesi da porre."
+  },
+  {
+   "criteri": [
+    "IN-13"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "La pagina non è una coda di decisioni a nome di chi guarda (approvazioni, firme, prese visione): mostra il raggiungimento medio dei KPI per indicatore (analytics/kpi/page.tsx:44-60, modules/analytics/repository.ts:139-163)."
+  },
+  {
+   "criteri": [
+    "AG-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Non è una pagina di controllo degli agenti: mostra il raggiungimento medio dei KPI per indicatore (analytics/kpi/page.tsx:44-60, modules/analytics/repository.ts:139-163); l'unico elemento degli agenti è il quadro comune montato dall'intestazione (components/intestazione-pagina.tsx:43)."
+  },
+  {
+   "criteri": [
+    "VD-14"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessuna previsione né scenario: la pagina mostra il raggiungimento medio dei KPI per indicatore (analytics/kpi/page.tsx:44-60, modules/analytics/repository.ts:139-163)."
+  },
+  {
+   "criteri": [
+    "VD-15"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "La pagina non mostra un'impostazione, una regola o un permesso come in vigore: mostra il raggiungimento medio dei KPI per indicatore (analytics/kpi/page.tsx:44-60, modules/analytics/repository.ts:139-163)."
+  },
+  {
+   "criteri": [
+    "VD-16"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il colore del raggiungimento usa soglie fisse, 100 e 70 (analytics/kpi/page.tsx:44-45), sulla media del valore importato dei target (modules/analytics/repository.ts:143-163), senza rapportarlo alla parte del periodo del target già trascorsa: lo stesso valore è rosso in ogni mese dell'anno.",
+   "gravita": "lieve",
+   "classe": "calcolo-che-ignora-il-calendario",
+   "proposta": "Confrontare il valore con la quota attesa alla data (pro rata sul periodo del target) oppure dichiarare che è un dato di fine periodo."
+  },
+  {
+   "criteri": [
+    "VA-18"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessun punteggio calcolato dalla piattaforma su chi guarda e mostrato a lui: la pagina mostra il raggiungimento medio dei KPI per indicatore (analytics/kpi/page.tsx:44-60, modules/analytics/repository.ts:139-163), valori dichiarati o registrati da una persona."
+  },
+  {
+   "criteri": [
+    "SP-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "Le schede in testa sono collegamenti fra pagine diverse della famiglia KPI (components/section-tabs.tsx:58-62): ognuna apre una pagina con il suo contenuto, niente resta sotto tutte le schede."
+  },
+  {
+   "criteri": [
+    "IN-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il segnale «obiettivi a rischio», che conta gli obiettivi di sys_goals a rischio, bloccati o scaduti (modules/quadro/lenti.ts:343-361), che la pagina riceve per l'area obiettivi (lib/quadro-aree.ts:34), porta a /goals (modules/quadro/lenti.ts:360), che apre l'elenco intero senza filtro sugli obiettivi a rischio o scaduti (goals/page.tsx:52); e il percorso «Risolvi», che per questa lente non ha una definizione propria, ripiega sulla generica e non elenca gli elementi (modules/quadro/risoluzione.ts:79, modules/quadro/risoluzione.ts:104).",
+   "gravita": "lieve",
+   "classe": "segnale-che-non-apre-il-suo-elenco",
+   "proposta": "Far portare all'azione del segnale il filtro della lente (stato AT_RISK o BLOCKED, scadenza passata) e aprire /goals già filtrato; dare alla lente una definizione di risoluzione con i suoi elementi."
+  },
+  {
+   "criteri": [
+    "AG-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il quadro scrive «Nessuna anomalia: N verifiche fatte su questa pagina» (locales/it/common.json:2677-2678; components/quadro-insight.tsx:94-100), ma N è il numero delle lenti dell'area della rotta (modules/quadro/service.ts:55-60, 96) (lib/quadro-aree.ts:34): qui l'unica verifica è «obiettivi a rischio», che conta gli obiettivi di sys_goals a rischio, bloccati o scaduti (modules/quadro/lenti.ts:343-361), non sul raggiungimento dei KPI. Il conto dichiara fatte «su questa pagina» verifiche che non la riguardano.",
+   "gravita": "lieve",
+   "classe": "segnali-non-pertinenti-alla-pagina",
+   "proposta": "Dire di che cosa sono le verifiche («N verifiche dell'area …») oppure contare solo le lenti sull'argomento della pagina."
+  },
+  {
+   "criteri": [
+    "AG-14"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Le aree della rotta (lib/quadro-aree.ts:34) portano nel quadro la lente «obiettivi a rischio», che conta gli obiettivi di sys_goals a rischio, bloccati o scaduti (modules/quadro/lenti.ts:343-361): un avviso sugli obiettivi individuali sulla pagina del raggiungimento dei KPI, che nessuna lente guarda.",
+   "gravita": "media",
+   "classe": "segnali-non-pertinenti-alla-pagina",
+   "proposta": "Dare alla pagina le lenti del suo argomento (o nessuna) invece di quelle dell'area della famiglia di rotte."
+  },
+  {
+   "criteri": [
+    "AG-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il percorso «Risolvi» del quadro dice «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111), ma i segnali della pagina sono lenti, cioè query SQL fisse che contano righe contro una condizione (modules/quadro/lenti.ts:4-6): nessun modello ragiona, e la regola non dice la sua soglia nel segnale.",
+   "gravita": "media",
+   "classe": "regola-chiamata-agente",
+   "proposta": "Chiamare «regola» ciò che fa una lente e scriverne la condizione nel segnale; riservare «agente» a ciò in cui un modello ragiona (ADR-0063 D9)."
+  },
+  {
+   "criteri": [
+    "AG-13"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il quadro nomina «l'agente di area» (modules/quadro/risoluzione.ts:111) e, come chi decide, «Il responsabile dell'area» (modules/quadro/risoluzione.ts:79), ma né il pannello (components/quadro-insight.tsx:34-77) né il percorso di risoluzione (components/percorso-risoluzione.tsx:47-117) aprono una scheda dell'agente con mandato, perimetro, versione, istruzioni e ultime azioni.",
+   "gravita": "lieve",
+   "classe": "organizzazione-ghost-senza-agenti",
+   "proposta": "Collegare il nome dell'agente alla sua scheda in anagrafe (ADR-0063 D2), oppure non nominare un agente finché la scheda non esiste."
+  },
+  {
+   "criteri": [
+    "AG-15"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Né il pannello dei segnali (components/quadro-insight.tsx:34-77) né il percorso «Risolvi» (components/percorso-risoluzione.tsx:47-117) hanno un comando per dire se il segnale è stato utile o inutile, e perché: il giudizio non torna a chi lo ha prodotto.",
+   "gravita": "media",
+   "classe": "segnale-senza-giudizio-di-utilita",
+   "proposta": "Aggiungere a ogni segnale «utile / inutile» con un motivo facoltativo, registrato per lente e per persona, e usarlo per tarare la condizione della lente (ADR-0063 D7)."
+  },
+  {
+   "criteri": [
+    "RS-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Il servizio non maschera nessun campo (modules/analytics/service.ts:75-85): la pagina mostra solo medie per indicatore."
+  },
+  {
+   "criteri": [
+    "RS-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "La voce /analytics/kpi dichiara EVALUATION (000315_classi_di_dato_delle_voci_di_menu.sql:108), la classe del raggiungimento degli obiettivi."
+  },
+  {
+   "criteri": [
+    "RS-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il TENANT_ADMIN ha analytics:view (000210_tenant_admin_permission_allowlist.sql:53) e negli analytics il suo livello è di squadra, perché non è fra i mandati estesi al tenant (lib/scope/domains.ts:267-271); buildScope calcola le posizioni del suo perimetro (modules/analytics/service.ts:49-60), ma la query del raggiungimento dei KPI filtra solo il tenant e ignora teamPositionIds (modules/analytics/repository.ts:139-151): vede i risultati di tutto il tenant.",
+   "gravita": "media",
+   "classe": "perimetro-calcolato-e-non-applicato",
+   "proposta": "Applicare teamPositionIds in getKpiAchievement, o dichiarare in pagina che il dato è del tenant e toglierlo a chi ha solo il livello di squadra."
+  },
+  {
+   "criteri": [
+    "RS-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "Ciò che la pagina legge porta il tenant e la query lo filtra: modules/analytics/repository.ts:148-151."
+  },
+  {
+   "criteri": [
+    "RS-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessun dato riservato su una persona: la pagina mostra il raggiungimento medio dei KPI per indicatore (analytics/kpi/page.tsx:44-60, modules/analytics/repository.ts:139-163)."
+  },
+  {
+   "criteri": [
+    "RS-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessun modulo in cui la persona scrive di sé (sondaggio, autovalutazione, segnalazione, commento): la pagina mostra il raggiungimento medio dei KPI per indicatore (analytics/kpi/page.tsx:44-60, modules/analytics/repository.ts:139-163)."
+  }
+ ]
+}

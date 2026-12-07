@@ -1,0 +1,1003 @@
+{
+  "rotta": "/insights/skill-gap",
+  "gruppo": "GESTIONE DELLE PERSONE",
+  "sottogruppo": "Competenze › Analisi delle competenze",
+  "voce": "Divario di competenze",
+  "file": "apps/web/src/app/(authenticated)/insights/skill-gap/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-05",
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "chiamate e console si leggono solo a pagina aperta",
+      "misura": "processo A: rete e console all'apertura e a ogni comando della pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "PC-01",
+        "PC-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/insights/service.ts:550-556 perimetro a livelli (`buildScope`) più l'asse organizzativo (`resolveOrgReadScope`): un capo vede la sua catena, i mandati HR il tenant (lib/scope/resolver.ts:28-37, :135-145)"
+    },
+    {
+      "criteri": [
+        "PC-02",
+        "PC-07",
+        "ET-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "insights/skill-gap/page.tsx:99 la descrizione comincia con «Ambito {{kind}}» e il codice grezzo (locales/it/admin.json:1756); non si legge quante persone né la data del calcolo",
+      "gravita": "lieve",
+      "classe": "ambito-in-codice",
+      "proposta": "«La tua catena: 9 persone · calcolo del 05/12/2026»"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "unica pagina del sottogruppo con persone nominate e una tabella; le altre sono carte e grafici (Panoramica), un elenco di catalogo (Grafo) o barre (Quote)",
+      "gravita": "media",
+      "classe": "sottogruppo-competenze-disomogeneo",
+      "proposta": "ossatura comune: sintesi per segmento, tendenza, eccezioni, dettaglio"
+    },
+    {
+      "criteri": [
+        "PC-04",
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "insights/skill-gap/page.tsx:94-120 la pagina si apre con la tabella delle persone: nessuna sintesi per segmento o unità, nessuna tendenza",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "in testa quante persone per segmento e dove (unità), con l'andamento"
+    },
+    {
+      "criteri": [
+        "PC-05",
+        "PC-08",
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun totale scomposto; non è un contesto né un catalogo"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "«{{count}} persone valutate» (locales/it/admin.json:1757) conta le righe calcolate, una per persona e posizione principale (modules/insights/service.ts:557)",
+      "misura": "su RTL, come Responsabile Direzione HR: persone valutate contro le 158 in servizio; la differenza va detta",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-02",
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/insights/service.ts:430-437 ogni punteggio porta `computedAt` e `modelVersion`; la data non si vede, il modello sì e in codice (insights/skill-gap/page.tsx:160)",
+      "gravita": "lieve",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "data del calcolo in testa e nella spiegazione; modello in parole («regola trasparente, versione 1»)"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "insights/skill-gap/page.tsx:78-86 valore e segmento mascherati si dichiarano (`MaskedCell`), non «—»"
+    },
+    {
+      "criteri": [
+        "VD-04",
+        "VD-07",
+        "VD-09"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "i punteggi dipendono dalle evidenze e dall'affinità di ruolo",
+      "misura": "su RTL: distribuzione dei segmenti (se quasi tutti «Divario grande» la regola non distingue), ruoli attuali del credito, nessuna persona di prova",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "insights/skill-gap/page.tsx:81 il divario è un numero con un decimale senza scala né unità; la scala 0-100 si legge solo nel codice (modules/insights/service.ts:379-381)",
+      "gravita": "lieve",
+      "classe": "indicatore-senza-soglia",
+      "proposta": "«72 su 100» e le soglie dei segmenti (25, 45, 65) nell'aiuto"
+    },
+    {
+      "criteri": [
+        "VD-06",
+        "VD-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "un punteggio a una data, non una misura di flusso; nessuna data a video"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "insights/skill-gap/page.tsx:38 il ruolo ripiega sul codice della posizione e poi su «senza nome»",
+      "misura": "su RTL: righe con ruolo senza titolo",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/insights/service.ts:557-560 ordinamento e totale sul server, su tutto il perimetro; oltre 5.000 righe la richiesta fallisce dichiarandolo (lib/result-cap.ts:19-32)"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "una riga per persona e posizione (`rowKey`, insights/skill-gap/page.tsx:113)",
+      "misura": "su RTL: persone che compaiono due volte",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VA-01",
+        "VA-06",
+        "VA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "risponde a «chi è più lontano dal suo ruolo», che l'anagrafica non dice, in ordine di divario (modules/insights/service.ts:557, locales/it/admin.json:1762)"
+    },
+    {
+      "criteri": [
+        "VA-02",
+        "VA-05",
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina dà un indice per persona ma non dice quali competenze mancano né che cosa fare: la spiegazione ha due fattori, distanza dal ruolo e scarsità di evidenze (insights/skill-gap/page.tsx:167-177); le lacune per competenza esistono in /v1/learning-gaps e la loro pagina (gaps/page.tsx:32) non ha una voce di menu",
+      "gravita": "grave",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "nella spiegazione le competenze mancanti con livello chiesto e posseduto (da /v1/learning-gaps) e la proposta (corso, percorso, affiancamento) da confermare"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun termine di confronto: media dell'unità, calcolo precedente",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "colonna «rispetto al calcolo precedente» e media dell'unità"
+    },
+    {
+      "criteri": [
+        "VA-04",
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/insights/service.ts:563-582 il ricalcolo sovrascrive il punteggio: nessuna storia, nessun andamento",
+      "gravita": "media",
+      "classe": "misura-senza-periodo",
+      "proposta": "conservare i calcoli e mostrare l'andamento per persona e per unità"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna scomposizione per unità, ruolo o famiglia di competenze",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "raggruppamento per unità e per ruolo con il divario medio"
+    },
+    {
+      "criteri": [
+        "VA-09",
+        "VA-14",
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "diagnosi del presente; nessun piano né coda"
+    },
+    {
+      "criteri": [
+        "VA-10",
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "insights/skill-gap/page.tsx:66-90 quattro colonne essenziali"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un indice 0-100 dove la decisione chiede le competenze che mancano, con il livello",
+      "gravita": "media",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "accanto all'indice le due o tre competenze più lontane"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico; le barre della spiegazione sono barre di contributo"
+    },
+    {
+      "criteri": [
+        "RA-05",
+        "RA-06",
+        "RA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "insights/skill-gap/page.tsx:81-86 numero in forma italiana con un decimale e segmento in parole"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "insights/skill-gap/page.tsx:25-29 «Divario piccolo» e «Divario medio» hanno la stessa pastiglia grigia; il colore del numero li distingue (insights/skill-gap/page.tsx:31-36)",
+      "gravita": "lieve",
+      "classe": "stato-senza-colore-di-significato",
+      "proposta": "pastiglia di avviso per «Divario medio»"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Segmento» come intestazione (locales/it/admin.json:1766) è gergo",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "«Livello del divario»"
+    },
+    {
+      "criteri": [
+        "ET-02",
+        "ET-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'intestazione «Divario» prende dal glossario per parola (components/data-table-panel.tsx:251, lib/glossario.ts:45-56) la definizione «distanza fra il livello che la posizione chiede e quello che la persona ha» (locales/it/common.json:2365-2367), mentre il valore è 0,7 per la distanza di affinità dal ruolo più 0,3 per la scarsità di evidenze (modules/insights/service.ts:376-381)",
+      "gravita": "media",
+      "classe": "spiegazione-per-omonimia",
+      "proposta": "aiuto con chiave propria che descrive la regola, la scala e le soglie"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "fattori e segmenti tradotti (insights/skill-gap/page.tsx:86, :169)"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la stessa pagina è «Skill gap» nel registro (db/migrations/000093_insights_p2_ui_interfaces.sql:21) e «Divario di competenze» nel menu e nel titolo",
+      "gravita": "lieve",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "un nome solo, italiano"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/insights/repository.ts:715 il nome è composto «Cognome, Nome» dal server; ordine per divario, poi per nome"
+    },
+    {
+      "criteri": [
+        "ET-07",
+        "TB-02",
+        "AC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:247 intestazioni in maiuscolo a 11 px",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "intestazioni in tondo a 12 px"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json:1762 la didascalia dice l'ordine («divario più ampio in cima»)"
+    },
+    {
+      "criteri": [
+        "ET-09",
+        "ST-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "insights/skill-gap/page.tsx:63 l'errore del ricalcolo stampa `err.message` dell'API",
+      "gravita": "lieve",
+      "classe": "errore-dell-api-grezzo",
+      "proposta": "messaggio umano con codice e identificativo della richiesta (StatoErrore)"
+    },
+    {
+      "criteri": [
+        "ET-10",
+        "NV-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il nome «Divario di competenze» promette la distanza fra competenze richieste e possedute; la misura è un indice di affinità e di numero di evidenze (modules/insights/service.ts:370-414), e lo dice solo il codice",
+      "gravita": "grave",
+      "classe": "etichetta-che-inganna",
+      "proposta": "o calcolare il divario sulle competenze richieste dalla posizione (come /v1/learning-gaps), o chiamare la misura «Distanza dal profilo del ruolo»"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«divario» è qui un indice per persona, nel glossario la distanza di livello su una competenza (locales/it/common.json:2365-2367) e nelle lacune di formazione una riga per competenza (gaps/page.tsx:32)",
+      "gravita": "media",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "un nome diverso per l'indice"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "insights/skill-gap/page.tsx:66-90 mancano l'unità e le competenze più lontane",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "colonne Unità e Competenze da colmare"
+    },
+    {
+      "criteri": [
+        "TB-03",
+        "TB-11"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "larghezze e ripiegamento a pagina aperta",
+      "misura": "processo A: 1440 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-04",
+        "TB-05",
+        "TB-06",
+        "TB-08",
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "quattro colonne, impaginazione della DataTablePanel, ordine per divario, segmento in coda, valori mascherati dichiarati (insights/skill-gap/page.tsx:66-90)"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun filtro per segmento, unità o ruolo",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "filtri Segmento e Unità con «Tutti»"
+    },
+    {
+      "criteri": [
+        "TB-10",
+        "IN-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "insights/skill-gap/page.tsx:71 il nome apre la scomposizione del punteggio e insights/skill-gap/page.tsx:163-166 le evidenze della persona"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una media per unità servirebbe solo con la scomposizione (VA-07)"
+    },
+    {
+      "criteri": [
+        "SP-01",
+        "SP-03",
+        "SP-04",
+        "SP-05",
+        "SP-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una colonna, pagina corta, intestazione comune; il ricalcolo è un pulsante nell'intestazione (insights/skill-gap/page.tsx:101-107)"
+    },
+    {
+      "criteri": [
+        "SP-06",
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "insights/skill-gap/page.tsx:141-181 la spiegazione si apre in una carta sotto la tabella e la dichiarazione di equità, fuori dal primo schermo, invece che in una finestra accanto alla riga",
+      "gravita": "media",
+      "classe": "dettaglio-fuori-vista",
+      "proposta": "finestra laterale ampia con spiegazione, competenze mancanti ed evidenze"
+    },
+    {
+      "criteri": [
+        "IN-02",
+        "IN-03",
+        "IN-04",
+        "IN-05",
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "insights/skill-gap/page.tsx:48-49 «Ricalcola» solo con insights:admin, come la rotta (modules/insights/routes.ts:75-78); esito e aggiornamento (insights/skill-gap/page.tsx:56-62); animazione durante il lavoro (insights/skill-gap/page.tsx:129)"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "insights/skill-gap/page.tsx:71 il nome è un pulsante con sottolineatura al passaggio"
+    },
+    {
+      "criteri": [
+        "IN-08",
+        "AG-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "insights/skill-gap/page.tsx:103 un clic ricalcola i punteggi di tutto il perimetro e modules/insights/service.ts:580 manda le notifiche di divario alle persone, senza conferma né riepilogo",
+      "gravita": "grave",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "conferma con il riepilogo (quante persone, notifiche che partiranno)"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "insights/skill-gap/page.tsx:44-45 la persona aperta sta nello stato del componente",
+      "gravita": "lieve",
+      "classe": "stato-non-nell-indirizzo",
+      "proposta": "`?persona=` nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il ricalcolo scrive i punteggi che la stessa tabella rilegge (modules/insights/service.ts:563-582 e :550-560)"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Divario di competenze» (locales/it/shell.json:66) e sottogruppo «Analisi delle competenze» (shell.json:198); app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza solo la prima lettera",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "«Divario di Competenze»"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «Divario di competenze» (locales/it/shell.json:66, admin.json:1754)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "insights:view a sei ruoli (db/migrations/000083_insights_permission_seed.sql:27-28), anche a TENANT_ADMIN (000210_tenant_admin_permission_allowlist.sql:128), che fuori dai mandati HR vede solo sé stesso (lib/scope/resolver.ts:28-37)",
+      "misura": "processo A: pagina con TENANT_ADMIN e con un capo filiale; per TENANT_ADMIN (ADR-0067) la voce dovrebbe sparire",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "NV-06",
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina senza parametri"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:145-146 spinner al posto dello scheletro",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "scheletro delle righe"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json:1761 «Nessun divario calcolato. Esegui un ricalcolo.» anche a chi non ha insights:admin e non vede il pulsante",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "a chi non può ricalcolare dire chi lo fa e quando"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "voce e rotta chiedono insights:view"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "insights/skill-gap/page.tsx:122-127 la dichiarazione di equità compare solo se arriva; la tabella non dipende da lei"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "una chiamata, fino a 5.000 righe",
+      "misura": "processo A: tempo di risposta su RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "insights/skill-gap/page.tsx:122-127 la pagina mostra un segnale calcolato per persona con il suo perché (insights/skill-gap/page.tsx:167-177) e la dichiarazione di equità"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il segnale cita regola e fattori ma non la data del calcolo né le evidenze contate (si aprono a parte)",
+      "gravita": "lieve",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "data e numero di evidenze nella spiegazione"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il ricalcolo non dice chi l'ha lanciato e quando",
+      "gravita": "lieve",
+      "classe": "corsa-senza-motivo-ne-autore",
+      "proposta": "«Calcolo del 05/12/2026 alle 09:12, lanciato da Bianchi, Laura»"
+    },
+    {
+      "criteri": [
+        "AG-06",
+        "MK-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "insights/skill-gap/page.tsx:160 «modello skill-gap-v1» a video (locales/it/admin.json:1782)",
+      "gravita": "lieve",
+      "classe": "codice-tecnico-a-video",
+      "proposta": "nome della regola in parole"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna frase di sintesi",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "«12 persone su 158 hanno un divario grande; 7 sono nelle filiali del Nord»"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "lettura e ricalcolo sono rotte /v1/insights; non si legge se l'agente le ha come strumenti",
+      "misura": "processo A: chiedere all'assistente i divari della propria catena",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna approvazione in pagina"
+    },
+    {
+      "criteri": [
+        "AC-02",
+        "AC-03",
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "segmento con il testo, nome della persona come pulsante, barre della spiegazione nascoste ai lettori con il valore in testo (insights/skill-gap/page.tsx:170-175)"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/insights/service.ts:560 valore e segmento mascherati per il mandato di piattaforma; i nomi seguono il perimetro organizzativo (modules/insights/service.ts:552-556)"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "punteggi per persona, nessun aggregato"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Workday dichiara un'intelligenza che individua divari di competenze, talenti e possibilità di mobilità interna (https://www.workday.com/content/dam/web/en-us/documents/datasheets/workday-skills-cloud-datasheet-enus.pdf, estratto letto il 2026-12-07); qui un indice per persona senza le competenze mancanti né la mobilità; in più abbiamo la regola trasparente e la dichiarazione di equità",
+      "gravita": "media",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "competenze mancanti per persona e proposte (corsi, percorsi, posizioni vicine)"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in dieci secondi: un elenco di nomi con un numero, senza sintesi",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "sintesi per segmento e unità in testa"
+    },
+    {
+      "criteri": [
+        "MK-03",
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella piena se il ricalcolo è stato fatto; stessa ossatura delle tabelle di Heuresys"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "i punteggi nascono dal ricalcolo a mano (modules/insights/service.ts:563-582); dal codice della pagina non si vede un ricalcolo pianificato",
+      "misura": "su RTL: data dell'ultimo calcolo; se vecchia, la voce non è alimentata",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun raggiungimento di obiettivi o di indicatori sulla pagina"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna previsione né scenario sulla pagina"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun obbligo con una norma o un termine sulla pagina"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari what-if"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scheda orizzontale sulla pagina"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina monta il quadro sotto il titolo (components/intestazione-pagina.tsx:43) con le aree persone e valutazioni (lib/quadro-aree.ts:44): «Vedi le persone» dei contratti in scadenza porta a /users (modules/quadro/lenti.ts:246), che mostra nome, ruolo, sede, azienda e stato (app/(authenticated)/users/page.tsx:74-125) e nessun contratto",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Ogni rimando del quadro porta alla pagina che mostra il dato nominato (contratti in scadenza per persona, riporti per responsabile, obblighi in ritardo in /learning/mandatory), oppure si toglie finché quella pagina non c'è"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le lenti delle aree di questa pagina (lib/quadro-aree.ts:44) filtrano sul perimetro di chi guarda (modules/quadro/lenti.ts:24-28) e quelle riservate ai mandati HR non si scelgono per gli altri (modules/quadro/service.ts:55-60): nessuna verifica esclusa dal perimetro entra nel conto (modules/quadro/service.ts:96)"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il valore mascherato si dichiara con la cella apposita, non «—» (insights/skill-gap/page.tsx:77-80 e :156-157)"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce dichiara EVALUATION (db/migrations/000557_le_voci_della_sidebar_v7_che_mancavano.sql:131) e la pagina mostra divari per persona con le evidenze, che sono EVALUATION (lib/scope/data-classes.ts:383)"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il ricalcolo (insights:admin) è dato a TENANT_ADMIN (db/migrations/000083_insights_permission_seed.sql:37); un TENANT_ADMIN che guida una squadra o possiede un processo ha il livello TEAM (lib/scope/domains.ts:109-115), ma le posizioni del suo perimetro vengono solo dalle unità che dirige (modules/dashboard/repository.ts:399-402), e con l'elenco vuoto il filtro si toglie (modules/insights/repository.ts:85): il ricalcolo (modules/insights/service.ts:563-565) riscrive i divari di competenze, con l'avviso alle persone (modules/insights/service.ts:580) di tutto il tenant",
+      "gravita": "media",
+      "classe": "mandato-tecnico-vede-contenuti-hr",
+      "proposta": "Togliere insights:admin a TENANT_ADMIN e far girare il ricalcolo solo sul perimetro calcolato, senza allargarlo quando l'elenco è vuoto"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato di regola, permesso o impostazione mostrato come in vigore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna grandezza che matura o si consuma nell'anno: le soglie del quadro di questa pagina sono finestre di scadenza o conteggi di struttura, contratti in scadenza entro 90 giorni da oggi (modules/quadro/lenti.ts:238)"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il proprio divario resta nell'elenco con il segmento «Divario grande» o «medio» (locales/it/admin.json:1767-1771); la spiegazione con fattori ed evidenze c'è (insights/skill-gap/page.tsx:156-166), ma nessun passo possibile (corso, percorso, affiancamento)",
+      "gravita": "lieve",
+      "classe": "punteggio-su-di-me-senza-forma-da-allenatore",
+      "proposta": "Per la propria riga: i due divari principali in parole e il primo passo proposto"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna coda di decisioni a nome di chi guarda"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "AG-12",
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "gli avvisi del quadro sono query fisse a soglia (per questa pagina, le aree persone e valutazioni: per esempio modules/quadro/lenti.ts:234-247), ma il loro «Risolvi» (components/quadro-insight.tsx:53-68) apre un percorso che dice «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111): una regola chiamata agente, contro ADR-0063 D9 (docs/architecture/adr/0063_heuresys_ai_driven_l_organizzazione_ghost.md:90); l'agente nominato non ha una scheda che si apra, il solo collegamento del percorso è l'azione dell'avviso (components/percorso-risoluzione.tsx:112-114); la spiegazione dice «modello {{model}}» (locales/it/admin.json:1782) per ciò che la descrizione chiama «regola trasparente» (locales/it/admin.json:1755)",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Chiamare «regola» le lenti e dirne la soglia; «agente» solo dove un Capo ghost ragiona, con la sua scheda (mandato, perimetro, versione, strumenti, prove, consumo)"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la rotta prende per prefisso le aree di /insights (lib/quadro-aree.ts:44): contratti, persone senza posizione, rischio d'uscita e valutazioni aperte (modules/quadro/lenti.ts:216-266 e :364-380); nessun segnale sul divario di competenze, che è dell'area formazione (lib/quadro-aree.ts:45)",
+      "gravita": "media",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "Voce propria per /insights/skill-gap con l'area formazione"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le voci del quadro (lib/quadro-aree.ts:44) si leggono e si risolvono (components/quadro-insight.tsx:34-77), ma nessuna si può dire utile o inutile, né sbagliata perché…: il giudizio che ADR-0063 D7 vuole restituire agli agenti (docs/architecture/adr/0063_heuresys_ai_driven_l_organizzazione_ghost.md:86) non ha dove nascere; e il divario di ogni persona non si può contestare: spiegazione ed evidenze (insights/skill-gap/page.tsx:156-166) si leggono e basta",
+      "gravita": "media",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "«Utile», «inutile», «sbagliata perché…» su ogni voce del quadro, registrati per la lente o l'agente che l'ha prodotta (ADR-0063 D7)"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni lettura della pagina filtra il tenant di chi guarda: modules/insights/repository.ts:695-700"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il divario si mostra alla persona nel faldone (modules/faldone/classi.ts:131, senza chiusura) e qui con lo stesso perimetro del rischio (modules/insights/service.ts:551-557): la stessa regola"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo in cui la persona scrive qualcosa di sé"
+    }
+  ]
+}

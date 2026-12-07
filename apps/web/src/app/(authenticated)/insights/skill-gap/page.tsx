@@ -19,6 +19,8 @@ import { useFormat } from "@/lib/format";
 import { NomeOppure } from "@/components/senza-nome";
 import { LavoroInCorso } from "@/components/lavoro-in-corso";
 import { DichiarazioneEquita } from "@/components/dichiarazione-equita";
+import { SezioniPagina } from "@/components/sezioni-pagina";
+import { LacuneFormative } from "./_components/lacune-formative";
 
 // Higher value = larger gap = worse: ALIGNED → success, MAJOR_GAP → destructive.
 // Only confirmed @heuresys/ui Badge variants + registered text tokens.
@@ -37,7 +39,7 @@ const SEGMENT_TEXT: Record<SkillGapSegment, string> = {
 
 const positionLabel = (r: SkillGapScore, senzaNome: string) => r.positionTitle ?? r.positionCode ?? senzaNome;
 
-export default function SkillGapPage() {
+function DivarioCompetenze() {
   const { t } = useTranslation("admin");
   const fmt = useFormat();
   const qc = useQueryClient();
@@ -189,5 +191,24 @@ export default function SkillGapPage() {
         />
       )}
     </div>
+  );
+}
+
+/**
+ * Due sezioni (navigazione A + C, Enzo 2026-12-07): il divario di competenze per posizione e le
+ * lacune formative delle persone con i piani per chiuderle, che erano la pagina /gaps. La seconda
+ * c'è solo per chi legge le lacune (`gap_analysis:read`, come ogni rotta di /v1/learning-gaps).
+ */
+export default function SkillGapPage() {
+  const { t } = useTranslation("admin");
+  const { t: tHr } = useTranslation("hr");
+  const perms = useCurrentUserPermissions().data?.permissions ?? [];
+  return (
+    <SezioniPagina
+      sezioni={[
+        { id: "divario", titolo: t("insightsSkillGap.title"), contenuto: <DivarioCompetenze /> },
+        { id: "lacune", titolo: tHr("gaps.title"), contenuto: <LacuneFormative />, nascosta: !perms.includes("gap_analysis:read") },
+      ]}
+    />
   );
 }

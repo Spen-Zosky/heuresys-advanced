@@ -243,62 +243,7 @@
     }
   },
   "tabs": {
-    "label": "Section navigation",
-    "org": {
-      "overview": "Organization",
-      "network": "Org network"
-    },
-    "attendance": {
-      "main": "Attendance",
-      "overtime": "Overtime"
-    },
-    "skill": {
-      "coverage": "Coverage",
-      "category": "By category",
-      "group": "By group",
-      "catalog": "Catalog",
-      "gap": "Gap",
-      "skillGap": "Skill gap",
-      "graph": "Graph",
-      "navigatore": "Navigator"
-    },
-    "comp": {
-      "analytics": "Analytics",
-      "intelligence": "Compensation"
-    },
-    "kpi": {
-      "analytics": "Analytics",
-      "catalog": "KPI catalog",
-      "templates": "KPI templates"
-    },
-    "career": {
-      "main": "Career",
-      "readiness": "Succession readiness",
-      "mentorship": "Mentoring"
-    },
-    "recruiting": {
-      "pipeline": "Pipeline",
-      "requisitions": "Requisitions",
-      "postings": "Postings",
-      "candidates": "Candidates",
-      "interviews": "Interviews",
-      "offers": "Offers"
-    },
-    "performance": {
-      "cycles": "Cycles and reviews",
-      "assessments": "People assessments"
-    },
-    "dati": {
-      "provenance": "Provenance register",
-      "gdpr": "Personal data (GDPR)",
-      "tassonomie": "Taxonomies",
-      "riferimento": "Official sources"
-    },
-    "permessi": {
-      "roles": "Roles & permissions",
-      "agent": "Agent capabilities",
-      "requests": "Agent requests"
-    }
+    "label": "Section navigation"
   },
   "session": {
     "error": "Your session could not be loaded. Please try again in a moment."
@@ -388,5 +333,11 @@
     "drawerTitle": "Navigation menu",
     "drawerClose": "Close",
     "website": "heuresys.com — open the Heuresys public website (new tab)"
+  },
+  "navigazione": {
+    "filo": "You are here",
+    "tornaA": "Back to {{pagina}}",
+    "tornaIndietro": "Back to the previous page",
+    "sezioni": "Page sections"
   }
 }

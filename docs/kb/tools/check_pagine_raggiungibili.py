@@ -19,8 +19,15 @@ giorno in cui smette di valere.
 
 TRE PORTE AMMESSE, in quest'ordine:
   1. una voce di `sys.sys_ui_interfaces` attiva che punta a quella rotta;
-  2. una scheda in un gruppo di `apps/web/src/components/section-tabs.tsx`;
+  2. un rinvio a una sezione interna della pagina madre, dichiarato in
+     `apps/web/src/lib/rinvio-sezione.ts` (e la pagina e' davvero il rinvio);
   3. una deroga in `pagine_waivers.txt`, **con il motivo sulla stessa riga**.
+
+DAL 2026-12-07 (navigazione A + C, decisione di Enzo) le schede in testa a una pagina sono le voci
+del suo sottogruppo nella barra, generate dalla struttura: non esistono piu' schede senza voce, e
+la vecchia porta «scheda di section-tabs.tsx» non c'e' piu'. Le tre pagine che lo erano senza
+voce (/tassonomie, /gaps, /kpis) sono diventate sezioni della pagina madre, e il loro indirizzo e'
+un rinvio: e' la porta 2.
 Una deroga senza motivo viene ignorata di proposito: non e' una decisione.
 
 ⚠ COSA NON CONTROLLA, e va detto invece di lasciarlo intendere: che la pagina
@@ -48,10 +55,10 @@ import _pg_agenti  # noqa: E402,F401  B2: il database si legge come heuresys_age
 
 REPO = Path(__file__).resolve().parents[3]
 PAGINE_DIR = REPO / "apps" / "web" / "src" / "app" / "(authenticated)"
-SECTION_TABS = REPO / "apps" / "web" / "src" / "components" / "section-tabs.tsx"
+RINVII = REPO / "apps" / "web" / "src" / "lib" / "rinvio-sezione.ts"
 WAIVERS = Path(__file__).resolve().parent / "pagine_waivers.txt"
 
-RE_HREF = re.compile(r"""href:\s*["'](?P<rotta>/[^"']*)["']""")
+RE_RINVIO = re.compile(r"""["'](?P<rotta>/[^"']*)["']\s*:\s*\{\s*madre:""")
 
 
 def rotte_delle_pagine(radice: Path | None = None) -> set[str]:
@@ -96,12 +103,23 @@ def rotte_del_menu(no_db: bool = False) -> tuple[set[str], str]:
         return set(), f"NON MISURABILE ({type(e).__name__})"
 
 
-def rotte_delle_schede(file: Path | None = None) -> set[str]:
-    """Le rotte raggiungibili come scheda dentro un'altra pagina (S1009)."""
-    f = file or SECTION_TABS
+def rotte_dei_rinvii(file: Path | None = None, pagine_dir: Path | None = None) -> set[str]:
+    """Le rotte che rinviano a una sezione della pagina madre (navigazione A + C, 7/12).
+
+    Vale solo se la rotta e' dichiarata in `rinvio-sezione.ts` E la sua `page.tsx` e' davvero il
+    rinvio (chiama `indirizzoSezione`): una dichiarazione senza pagina che rinvia non e' una porta.
+    """
+    f = file or RINVII
+    base = pagine_dir or PAGINE_DIR
     if not f.is_file():
         return set()
-    return {m.group("rotta") for m in RE_HREF.finditer(f.read_text(encoding="utf-8"))}
+    out = set()
+    for m in RE_RINVIO.finditer(f.read_text(encoding="utf-8")):
+        rotta = m.group("rotta")
+        pagina = base.joinpath(*rotta.strip("/").split("/"), "page.tsx")
+        if pagina.is_file() and "indirizzoSezione(" in pagina.read_text(encoding="utf-8"):
+            out.add(rotta)
+    return out
 
 
 def deroghe(file: Path | None = None) -> dict[str, str]:
@@ -123,7 +141,7 @@ def deroghe(file: Path | None = None) -> dict[str, str]:
 def analizza(no_db: bool = False) -> tuple[list[str], dict[str, str], str]:
     pagine = rotte_delle_pagine()
     menu, fonte = rotte_del_menu(no_db)
-    schede = rotte_delle_schede()
+    schede = rotte_dei_rinvii()
     der = deroghe()
     senza_porta = sorted(p for p in pagine if p not in menu and p not in schede and p not in der)
     return senza_porta, der, fonte
@@ -141,7 +159,7 @@ def main() -> int:
 
     pagine = rotte_delle_pagine()
     menu, fonte = rotte_del_menu(a.no_db)
-    schede = rotte_delle_schede()
+    schede = rotte_dei_rinvii()
     der = deroghe()
 
     print("=" * 74)
@@ -149,7 +167,7 @@ def main() -> int:
     print("=" * 74)
     print(f"  pagine autenticate      : {len(pagine)}  (escluse quelle di dettaglio [id])")
     print(f"  nel menu                : {len(pagine & menu)}   ({fonte})")
-    print(f"  schede di un'altra pagina: {len(pagine & schede)}")
+    print(f"  rinvii a una sezione    : {len(pagine & schede)}")
     print(f"  deroghe motivate        : {len(pagine & set(der))}")
 
     if a.elenco:
@@ -158,7 +176,7 @@ def main() -> int:
             if p in menu:
                 porta = "menu"
             elif p in schede:
-                porta = "scheda"
+                porta = "rinvio a una sezione"
             elif p in der:
                 porta = f"deroga — {der[p]}"
             else:
@@ -174,7 +192,7 @@ def main() -> int:
         print(f"  SENZA PORTA: {len(senza)}")
         for p in senza:
             print(f"    - {p}")
-        print("\n  Per ciascuna: metterla nel menu, farne una scheda, oppure motivarla in")
+        print("\n  Per ciascuna: metterla nel menu, farne una sezione della pagina madre, oppure motivarla in")
         print(f"  {WAIVERS.relative_to(REPO)} — una pagina senza porta e senza motivo e' una dimenticanza.")
         return 1
     print("  Ogni pagina autenticata ha una porta.")
@@ -205,12 +223,16 @@ def _selftest() -> int:
         prova("scarta la pagina di dettaglio [id]", "/users/[id]" not in rotte)
         prova("toglie il gruppo di rotta fra parentesi", "/nascosta" in rotte)
 
-        tabs = Path(d) / "section-tabs.tsx"
-        tabs.write_text('const G = [{ href: "/a" , key: "k"}, { href: \'/b\', key: "k2" }];',
-                        encoding="utf-8")
-        s = rotte_delle_schede(tabs)
-        prova("legge le schede con virgolette doppie", "/a" in s)
-        prova("legge le schede con apici singoli", "/b" in s)
+        rinvii = Path(d) / "rinvio-sezione.ts"
+        rinvii.write_text('const R = { "/vecchia": { madre: "/users", sezione: "x" }, '
+                          '"/finta": { madre: "/users", sezione: "y" } };', encoding="utf-8")
+        (base / "vecchia").mkdir()
+        (base / "vecchia" / "page.tsx").write_text('redirect(indirizzoSezione("/vecchia", p));', encoding="utf-8")
+        (base / "finta").mkdir()
+        (base / "finta" / "page.tsx").write_text("una pagina vera, non un rinvio", encoding="utf-8")
+        s = rotte_dei_rinvii(rinvii, base)
+        prova("il rinvio dichiarato e scritto nella pagina e' una porta", "/vecchia" in s)
+        prova("il rinvio dichiarato ma non scritto nella pagina NON e' una porta", "/finta" not in s)
 
         w = Path(d) / "waivers.txt"
         w.write_text("# commento\n/muta\n/parlante   # ha un motivo\n", encoding="utf-8")
@@ -222,6 +244,7 @@ def _selftest() -> int:
         # Il caso che conta: una pagina senza nessuna delle tre porte deve emergere.
         senza = sorted(p for p in rotte_delle_pagine(base)
                        if p not in {"/users"} and p not in s and p not in dd)
+        prova("la pagina che si finge rinvio viene vista", "/finta" in senza)
         prova("una pagina senza porta viene vista", "/nascosta" in senza)
         prova("una pagina nel menu non viene vista", "/users" not in senza)
 

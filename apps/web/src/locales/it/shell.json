@@ -243,62 +243,7 @@
     }
   },
   "tabs": {
-    "label": "Navigazione sezione",
-    "org": {
-      "overview": "Organizzazione",
-      "network": "Rete organizzativa"
-    },
-    "attendance": {
-      "main": "Presenze",
-      "overtime": "Straordinari"
-    },
-    "skill": {
-      "coverage": "Copertura",
-      "category": "Per categoria",
-      "group": "Per gruppo",
-      "catalog": "Catalogo",
-      "gap": "Divari",
-      "skillGap": "Divario di competenze",
-      "graph": "Grafo",
-      "navigatore": "Navigatore"
-    },
-    "comp": {
-      "analytics": "Analisi",
-      "intelligence": "Retribuzioni"
-    },
-    "kpi": {
-      "analytics": "Analisi",
-      "catalog": "Catalogo KPI",
-      "templates": "Modelli dei KPI"
-    },
-    "career": {
-      "main": "Carriera",
-      "readiness": "Prontezza alla successione",
-      "mentorship": "Mentoring"
-    },
-    "recruiting": {
-      "pipeline": "Fasi della selezione",
-      "requisitions": "Richieste",
-      "postings": "Annunci",
-      "candidates": "Candidati",
-      "interviews": "Colloqui",
-      "offers": "Offerte"
-    },
-    "performance": {
-      "cycles": "Cicli e valutazioni",
-      "assessments": "Valutazioni delle persone"
-    },
-    "dati": {
-      "provenance": "Registro di provenienza",
-      "gdpr": "Dati personali (GDPR)",
-      "tassonomie": "Tassonomie",
-      "riferimento": "Fonti ufficiali"
-    },
-    "permessi": {
-      "roles": "Ruoli e permessi",
-      "agent": "Capacità dell'agente",
-      "requests": "Richieste dell'agente"
-    }
+    "label": "Navigazione sezione"
   },
   "session": {
     "error": "Non riesco a caricare la tua sessione. Riprova tra qualche istante."
@@ -388,5 +333,11 @@
     "drawerTitle": "Menu di navigazione",
     "drawerClose": "Chiudi",
     "website": "heuresys.com — apri il sito pubblico di Heuresys (nuova scheda)"
+  },
+  "navigazione": {
+    "filo": "Dove sei",
+    "tornaA": "Torna a {{pagina}}",
+    "tornaIndietro": "Torna alla pagina di prima",
+    "sezioni": "Sezioni della pagina"
   }
 }

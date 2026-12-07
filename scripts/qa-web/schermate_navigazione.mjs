@@ -86,9 +86,22 @@ await foto("4a_sezione_navigatore", "/tassonomie");
 nota(page.url().includes("/skill-taxonomy?sezione=navigatore"), "4a: /tassonomie porta alla sezione Navigatore");
 await foto("4b_sezione_lacune", "/gaps");
 await foto("4c_sezione_catalogo_kpi", "/kpis");
-// 5. Telefono: le schede scorrono, il filo va a capo.
+// 5. Il mio spazio: un collegamento verso un altro sottogruppo si apre nella finestra ampia, la barra resta.
+await foto("5a_panoramica", "/me");
+await page.getByTestId("me-rimando-valutazioni").getByRole("link").click();
+await page.getByTestId("finestra-pagina").waitFor({ timeout: 15_000 });
+await page.frameLocator('[data-testid="finestra-pagina-cornice"]').locator("[data-contenuto-pagina]").waitFor({ timeout: 30_000 });
+nota(new URL(page.url()).pathname === "/me", "5b: la finestra si apre sopra la panoramica, l'indirizzo resta /me");
+await foto("5b_valutazioni_nella_finestra", null);
+await page.getByTestId("finestra-pagina-intera").click();
+await page.waitForURL(/\/me\/performance.*da=/, { timeout: 20_000 });
+nota(await page.getByTestId("torna-a").count() === 1, "5c: la pagina intera mostra «Torna a»");
+await foto("5c_pagina_intera_con_torna_a", null);
+await foto("5d_dati_personali_schede", "/me/profile");
+nota(await page.getByTestId("profile-tab-documenti").count() === 0, "5d: niente scheda «Documenti» doppia nel profilo");
+// 6. Telefono: le schede scorrono, il filo va a capo.
 await page.setViewportSize({ width: 390, height: 844 });
-await foto("5_telefono_carriera", "/career-succession");
+await foto("6_telefono_carriera", "/career-succession");
 
 await browser.close();
 nota(errori.length === 0, `console senza errori (${errori.length})`);

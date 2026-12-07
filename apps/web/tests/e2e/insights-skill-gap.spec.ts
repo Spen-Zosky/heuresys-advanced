@@ -63,7 +63,7 @@ test.describe("cap③ insights /insights/skill-gap — live data", () => {
  * `TENANT_ADMIN` è un mandato HR (I20), e la misura conferma che vede i contributi.
  */
 test.describe("cap③ insights /insights/skill-gap — la spiegazione, a chi la può vedere", () => {
-  test.use({ storageState: storageStateFor("tenantAdmin") });
+  test.use({ storageState: storageStateFor("hrManager") });
 
   test("il mandato HR vede i contributi per-feature", async ({ page }) => {
     await page.goto("/insights/skill-gap", { waitUntil: "domcontentloaded", timeout: 60_000 });

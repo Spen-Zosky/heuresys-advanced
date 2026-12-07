@@ -40,12 +40,12 @@ function pdfMinimo(riga: string): Buffer {
 }
 
 test.describe("R4b-2 — un documento portato all'assistente resta bozza", () => {
-  test.use({ storageState: storageStateFor("tenantAdmin") });
+  test.use({ storageState: storageStateFor("hrManager") });
   test.skip(!ASSISTENTE, "la finestra dell'assistente esiste solo con NEXT_PUBLIC_ENABLE_AGENT_DEV=1");
   test.setTimeout(120_000);
 
   test("annulla non crea niente; conferma crea una bozza con il PDF allegato", async ({ page, request }) => {
-    const { csrfToken } = await completeApiLogin(request, PERSONAS.tenantAdmin.email);
+    const { csrfToken } = await completeApiLogin(request, PERSONAS.hrManager.email);
     const nome = `e2e-allega-${Date.now()}.pdf`;
     const file = { name: nome, mimeType: "application/pdf", buffer: pdfMinimo("Articolo 1. Regola di prova per la bozza.") };
     let documentId: string | null = null;

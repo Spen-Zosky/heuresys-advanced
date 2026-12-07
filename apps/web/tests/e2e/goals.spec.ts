@@ -10,7 +10,7 @@
 import { test, expect } from "@playwright/test";
 import { storageStateFor } from "./fixtures";
 
-test.use({ storageState: storageStateFor("tenantAdmin") });
+test.use({ storageState: storageStateFor("hrManager") });
 test.describe.configure({ retries: 1 });
 
 test.describe("Goals page — live data", () => {
@@ -26,7 +26,7 @@ test.describe("Goals page — live data", () => {
 
 test.describe("OKRs page — live data", () => {
   test("TENANT_ADMIN sees the OKR list populated from live data", async ({ page }) => {
-    // storageState (tenantAdmin) is already applied at file level — just navigate
+    // storageState (hrManager) is already applied at file level — just navigate
     await page.goto("/okrs", { waitUntil: "domcontentloaded", timeout: 60_000 });
     await expect(page.getByTestId("okrs-title")).toBeVisible({ timeout: 45_000 });
     await expect(page.getByTestId("okrs-row").first()).toBeVisible();

@@ -23,7 +23,7 @@ import { pool, closePool } from "../src/db/client.js";
 import { passwordFor } from "./helpers/personas.js";
 
 const PLATFORM_EMAIL = "platform-test-admin@collaudo.invalid";
-const HR_MANDATE_EMAIL = "federica.marchetti@rtl-bank.org"; // TENANT_ADMIN — keeps access by I20
+const HR_MANDATE_EMAIL = "responsabile-hr@collaudo.invalid"; // HRMS_MANAGER di RTL: il mandato HR (ADR-0067; 000560 toglie i contenuti HR a TENANT_ADMIN)
 
 function cookieHeader(c: Map<string, string>): string {
   return [...c.entries()].map(([n, v]) => `${n}=${v}`).join("; ");

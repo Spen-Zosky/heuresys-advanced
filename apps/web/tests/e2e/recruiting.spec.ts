@@ -37,7 +37,7 @@ async function attendiFeedbackOk(page: Page, testid: string): Promise<void> {
 
 test.describe.serial("#54 F4 — recruiting, ciclo intero con login reale", () => {
   test.describe("con un mandato HR (federica.marchetti)", () => {
-    test.use({ storageState: storageStateFor("tenantAdmin") });
+    test.use({ storageState: storageStateFor("hrManager") });
 
     test("la voce di menu esiste e la pipeline si apre vuota o piena, mai rotta", async ({ page }) => {
       await page.goto("/recruiting");

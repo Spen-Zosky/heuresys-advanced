@@ -76,7 +76,8 @@ describe("#51 E1 — whistleblowing (D.Lgs 24/2023)", () => {
     return suite.app.inject({
       method: "POST", url: "/v1/whistleblowing",
       headers: { "content-type": "application/json" }, // NO auth — public channel
-      payload,
+      // [collaudo B, P1.1] il canale è dell'azienda: il codice arriva dall'indirizzo del canale.
+      payload: { azienda: "RTL_BANK", ...payload },
     });
   }
 
@@ -95,6 +96,66 @@ describe("#51 E1 — whistleblowing (D.Lgs 24/2023)", () => {
     expect(row.rows).toHaveLength(1);
     expect(row.rows[0]!.contact).toBeNull();
     expect(row.rows[0]!.assignee).toBeNull();
+  });
+
+  it("P1.1 — the report is born with the company of the channel, and an unknown channel is a 404", async () => {
+    const r = await submit({ category: "OTHER", subject: "Company of the channel", body: "Body long enough to validate the company attribution." });
+    expect(r.statusCode).toBe(200);
+    const code = (r.json() as { trackingCode: string }).trackingCode;
+    const row = await pool.query<{ codice: string | null }>(
+      `SELECT t.tenant_code AS codice
+         FROM sys.sys_whistleblowing_reports w
+         LEFT JOIN sys.sys_tenancies t ON t.tenant_id = w.whistleblowing_report_tenant_id
+        WHERE w.whistleblowing_report_tracking_code = $1`,
+      [code],
+    );
+    expect(row.rows[0]!.codice).toBe("RTL_BANK");
+
+    const ignoto = await submit({ azienda: "NESSUNA_AZIENDA_COSI", category: "OTHER", subject: "Unknown channel", body: "Body long enough for an unknown channel." });
+    expect(ignoto.statusCode).toBe(404);
+    expect((ignoto.json() as { error: { code: string } }).error.code).toBe("WHISTLEBLOWING_CHANNEL_NOT_FOUND");
+  });
+
+  it("P1.1 — the custodian of one company does not read the reports of another company, nor those without a company", async () => {
+    const altro = await pool.query<{ id: string }>(
+      `SELECT tenant_id AS id FROM sys.sys_tenancies WHERE tenant_code <> 'RTL_BANK' ORDER BY tenant_code LIMIT 1`,
+    );
+    const altraAzienda = await pool.query<{ id: string }>(
+      `INSERT INTO sys.sys_whistleblowing_reports
+         (whistleblowing_report_tracking_code, whistleblowing_report_tenant_id, whistleblowing_report_category,
+          whistleblowing_report_subject, whistleblowing_report_body)
+       VALUES ('WB-ALTRAAZIENDA1', $1, 'OTHER', 'Altra azienda', 'Segnalazione di un''altra azienda, per la prova.')
+       RETURNING whistleblowing_report_id AS id`,
+      [altro.rows[0]!.id],
+    );
+    const senzaAzienda = await pool.query<{ id: string }>(
+      `INSERT INTO sys.sys_whistleblowing_reports
+         (whistleblowing_report_tracking_code, whistleblowing_report_tenant_id, whistleblowing_report_category,
+          whistleblowing_report_subject, whistleblowing_report_body)
+       VALUES ('WB-SENZAAZIENDA1', NULL, 'OTHER', 'Senza azienda', 'Segnalazione nata senza azienda, per la prova.')
+       RETURNING whistleblowing_report_id AS id`,
+    );
+    try {
+      const list = (await suite.app.inject({ method: "GET", url: "/v1/whistleblowing/reports", headers: { cookie: ch(custodian.cookies) } })
+        .then((r) => r.json())) as { items: { trackingCode: string }[] };
+      const codici = list.items.map((i) => i.trackingCode);
+      expect(codici).not.toContain("WB-ALTRAAZIENDA1");
+      expect(codici).not.toContain("WB-SENZAAZIENDA1");
+      for (const id of [altraAzienda.rows[0]!.id, senzaAzienda.rows[0]!.id]) {
+        const one = await suite.app.inject({ method: "GET", url: `/v1/whistleblowing/reports/${id}`, headers: { cookie: ch(custodian.cookies) } });
+        expect(one.statusCode).toBe(404);
+        const upd = await suite.app.inject({
+          method: "PATCH", url: `/v1/whistleblowing/reports/${id}`,
+          headers: { cookie: ch(custodian.cookies), "x-csrf-token": custodian.csrfToken, "content-type": "application/json" },
+          payload: { status: "UNDER_REVIEW" },
+        });
+        expect(upd.statusCode).toBe(404);
+      }
+    } finally {
+      await pool.query(
+        `DELETE FROM sys.sys_whistleblowing_reports WHERE whistleblowing_report_tracking_code IN ('WB-ALTRAAZIENDA1','WB-SENZAAZIENDA1')`,
+      );
+    }
   });
 
   it("the reporter follows the case by code — public, and public-safe fields only", async () => {

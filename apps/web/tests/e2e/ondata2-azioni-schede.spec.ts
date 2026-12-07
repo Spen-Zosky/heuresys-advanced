@@ -4,7 +4,7 @@
  *
  * Ogni azione nuova si prova con un giro reversibile sui dati vivi: si cambia, si rilegge dall'API,
  * si rimette com'era e si rilegge di nuovo. Gli identificativi si ricavano dall'API, mai scritti qui.
- * Persona: tenantAdmin (Direttore HR di RTL, mandato su tutto il tenant).
+ * Persona: hrManager (Direttore HR di RTL, mandato su tutto il tenant).
  */
 
 import { test, expect, type APIRequestContext } from "@playwright/test";
@@ -14,7 +14,7 @@ import type {
   PositionListResponse, ProjectDetail, ProjectListResponse,
 } from "@heuresys/shared";
 
-test.use({ storageState: storageStateFor("tenantAdmin") });
+test.use({ storageState: storageStateFor("hrManager") });
 test.describe.configure({ retries: 1 });
 
 async function leggi<T>(request: APIRequestContext, path: string): Promise<T> {

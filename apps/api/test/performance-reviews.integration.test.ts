@@ -38,9 +38,14 @@ beforeAll(async () => {
   cookies.hr = await cookieOf(HR_EMAIL);
   cookies.platform = await cookieOf(PLATFORM_EMAIL);
 
+  // [collaudo B, P1.6] Tutte le valutazioni del tenant tranne le PROPRIE non comunicate: chi legge
+  // l'elenco non vede la propria valutazione prima che gli sia consegnata (ADR-0036 §5).
   dbTotalRtl = Number((await pool.query(
     `SELECT count(*)::int AS n FROM sys.sys_performance_reviews r
-      WHERE r.review_tenant_id = (SELECT user_tenant_id FROM sys.sys_users WHERE user_email = $1)`,
+       JOIN sys.sys_users u ON u.user_email = $1
+      WHERE r.review_tenant_id = u.user_tenant_id
+        AND NOT (r.review_subject_user_id = u.user_id
+                 AND r.review_shared_at IS NULL AND r.review_acknowledged_at IS NULL)`,
     [HR_EMAIL])).rows[0]!.n);
 
   // Un capo di linea autenticabile senza mandato HR/platform (derivato).
@@ -104,13 +109,16 @@ describe("#92 passo 3/7 — /v1/performance-reviews", () => {
          SELECT o.organization_unit_id FROM sys.sys_organization_units o JOIN sue ON o.organization_unit_parent_id = sue.unita
           WHERE o.organization_unit_is_active)
        SELECT count(*)::int AS n FROM sys.sys_performance_reviews r
-        WHERE r.review_subject_user_id = $1
+        WHERE (r.review_subject_user_id = $1
            OR r.review_subject_user_id IN (
              SELECT a.user_position_assignment_user_id
                FROM sue JOIN sys.sys_positions p ON p.position_organization_unit_id = sue.unita
                JOIN sys.sys_user_position_assignments a
                  ON a.user_position_assignment_position_id = p.position_id
-                AND a.user_position_assignment_status = 'ACTIVE')`,
+                AND a.user_position_assignment_status = 'ACTIVE'))
+          -- [collaudo B, P1.6] le proprie valutazioni non comunicate non si leggono (ADR-0036 §5)
+          AND NOT (r.review_subject_user_id = $1
+                   AND r.review_shared_at IS NULL AND r.review_acknowledged_at IS NULL)`,
       [capoId])).rows[0]!.n);
     expect(capoExpected, `${capoEmail}: nessuna valutazione nel sotto-albero — universo vuoto`).toBeGreaterThan(0);
 
@@ -197,6 +205,20 @@ describe("#92 passo 3/7 — /v1/performance-reviews", () => {
       expect(res.statusCode).toBe(200);
       expect((res.json() as { condivisioneEccezione: unknown }).condivisioneEccezione).toBeNull();
     });
+  });
+
+  it("le proprie valutazioni non comunicate non si leggono, né in elenco né per id (P1.6)", async () => {
+    const proprie = await pool.query<{ id: string; comunicata: boolean }>(
+      `SELECT r.review_id AS id, (r.review_shared_at IS NOT NULL OR r.review_acknowledged_at IS NOT NULL) AS comunicata
+         FROM sys.sys_performance_reviews r WHERE r.review_subject_user_id = $1`, [capoId]);
+    const { items } = await listAs("capo", `limit=200&subjectUserId=${capoId}`);
+    const viste = new Set(items.map((r) => String(r["reviewId"])));
+    for (const r of proprie.rows) expect(viste.has(r.id), `${r.id} comunicata=${r.comunicata}`).toBe(r.comunicata);
+    const nascosta = proprie.rows.find((r) => !r.comunicata);
+    if (nascosta) {
+      const res = await t.app.inject({ method: "GET", url: `/v1/performance-reviews/${nascosta.id}`, headers: { cookie: cookies.capo! } });
+      expect(res.statusCode).toBe(404);
+    }
   });
 
   it("un soggetto esplicito fuori portata risponde pagina vuota, non i dati altrui", async () => {

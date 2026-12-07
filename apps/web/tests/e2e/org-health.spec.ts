@@ -15,12 +15,12 @@ import { cifra } from "./cifra";
 import { test, expect } from "@playwright/test";
 import { storageStateFor, PERSONAS, API_BASE, passwordFor, totpFor } from "./fixtures";
 
-test.use({ storageState: storageStateFor("tenantAdmin") });
+test.use({ storageState: storageStateFor("hrManager") });
 test.describe.configure({ retries: 1 });
 
 /** The scorecard as the API computes it — the page is checked against this, not against literals. */
 async function fetchHealth(request: import("@playwright/test").APIRequestContext) {
-  const email = PERSONAS.tenantAdmin.email;
+  const email = PERSONAS.hrManager.email;
   let res = await request.post(`${API_BASE}/v1/auth/login`, {
     data: { email, password: passwordFor(email) },
   });

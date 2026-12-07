@@ -7,7 +7,7 @@
  * The headline profile count + the scope badge are asserted against the SAME
  * live GET /v1/analytics/compensation payload the page fetches at runtime.
  *
- * Persona: **tenantAdmin**, non platformAdmin. Da #124 (S1055) il mandato di
+ * Persona: **hrManager** (dal 2026-12-07, 000560: TENANT_ADMIN non ha i contenuti HR), non platformAdmin. Da #124 (S1055) il mandato di
  * piattaforma e' TECNICO e non apre COMPENSATION (ADR-0032): su questa pagina
  * l'API non serve piu' scatter, boxplot e mediane, perche' 280 posizioni su 299
  * hanno un solo titolare e ogni punto sarebbe la retribuzione di una persona.
@@ -21,7 +21,7 @@ import { storageStateFor } from "./fixtures";
 
 import type { CompensationAnalyticsResponse } from "@heuresys/shared";
 
-test.use({ storageState: storageStateFor("tenantAdmin") });
+test.use({ storageState: storageStateFor("hrManager") });
 
 async function fetchCompensation(request: APIRequestContext): Promise<CompensationAnalyticsResponse> {
   const res = await request.get("/api/v1/analytics/compensation");

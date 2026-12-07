@@ -16,7 +16,7 @@ import { storageStateFor } from "./fixtures";
 test.describe.configure({ retries: 1 });
 
 test.describe("cap④ CMS admin /content — live data", () => {
-  test.use({ storageState: storageStateFor("tenantAdmin") });
+  test.use({ storageState: storageStateFor("hrManager") });
 
   test("author can create, edit (version bump), and delete a document", async ({ page }) => {
     await page.goto("/content", { waitUntil: "domcontentloaded", timeout: 60_000 });

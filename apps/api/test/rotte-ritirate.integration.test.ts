@@ -23,7 +23,7 @@ let plainUser: S;
 
 beforeAll(async () => {
   suite = await buildTestApp();
-  tenantAdmin = await login(suite, "governo@collaudo.invalid");
+  tenantAdmin = await login(suite, "responsabile-hr@collaudo.invalid"); // HRMS_MANAGER: goal:delete (000560 lo toglie a TENANT_ADMIN)
   plainUser = await login(suite, "tommaso.fiore@rtl-bank.org");
 });
 afterAll(async () => { await suite.app.close(); });

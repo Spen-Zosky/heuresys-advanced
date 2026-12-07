@@ -2,14 +2,14 @@
  * apps/web/tests/e2e/complex-domains.spec.ts
  *
  * Live-data E2E for /career-succession and /compensation-intelligence.
- * tenantAdmin storage (compensation_intelligence:read + career_succession
+ * hrManager storage (compensation_intelligence:read + career_succession
  * permissions both granted to TENANT_ADMIN by seed).
  */
 
 import { test, expect } from "@playwright/test";
 import { storageStateFor } from "./fixtures";
 
-test.use({ storageState: storageStateFor("tenantAdmin") });
+test.use({ storageState: storageStateFor("hrManager") });
 
 test.describe("MVP-2a complex domains — live data", () => {
   test("/career-succession switches across 3 tabs", async ({ page }) => {

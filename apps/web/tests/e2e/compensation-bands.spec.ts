@@ -13,13 +13,13 @@
 import { test, expect } from "@playwright/test";
 import { storageStateFor, PERSONAS, API_BASE, passwordFor, totpFor } from "./fixtures";
 
-test.use({ storageState: storageStateFor("tenantAdmin") });
+test.use({ storageState: storageStateFor("hrManager") });
 test.describe.configure({ retries: 1 });
 
 interface Band { compensationBandId: string; name: string; code: string; minEur: string | null; midEur: string | null; maxEur: string | null }
 
 async function fetchBands(request: import("@playwright/test").APIRequestContext) {
-  const email = PERSONAS.tenantAdmin.email;
+  const email = PERSONAS.hrManager.email;
   let res = await request.post(`${API_BASE}/v1/auth/login`, { data: { email, password: passwordFor(email) } });
   let body = await res.json();
   if (body.status === "mfa_required") {

@@ -55,16 +55,16 @@ export function PulsanteAssistente({
         "group fixed bottom-5 right-5 z-40 inline-flex h-12 items-center gap-2 rounded-full text-white",
         "w-12 justify-center sm:w-auto sm:justify-start sm:pl-3 sm:pr-4",
         SFONDO,
-        "shadow-[0_10px_30px_-8px_rgba(91,79,214,0.75)] ring-1 ring-white/25 transition-transform",
+        "shadow-[0_10px_30px_-8px_rgba(91,79,214,0.75)] transition-transform",
         "hover:-translate-y-0.5 hover:shadow-[0_14px_36px_-8px_rgba(91,79,214,0.9)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-        stato === "decisione" ? "ring-2 ring-amber-400" : "",
+        stato === "decisione" ? "ring-2 ring-amber-400" : "ring-1 ring-white/25",
       ].join(" ")}
     >
       {stato !== "riposo" && (
         <span
           aria-hidden
           data-testid="agente-launcher-busy"
-          className={`pointer-events-none absolute inset-0 rounded-full motion-safe:animate-ping ${stato === "decisione" ? "bg-amber-400/25" : "bg-white/20"}`}
+          className={`pointer-events-none absolute inset-0 rounded-full motion-safe:animate-ping motion-reduce:hidden ${stato === "decisione" ? "bg-amber-400/25" : "bg-white/20"}`}
         />
       )}
       <Sparkles aria-hidden className={`relative h-5 w-5 shrink-0 ${stato === "lavoro" ? "motion-safe:animate-spin [animation-duration:2.4s]" : ""}`} />

@@ -286,7 +286,7 @@ describe("/v1/job-roles/* integration", () => {
     );
     expect(voce.rowCount, "nessuna voce comune nel profilo: la prova non discrimina").toBe(1);
     const { id, name } = voce.rows[0]!;
-    const tenantAdmin = await login(suite, "federica.marchetti@rtl-bank.org");
+    const tenantAdmin = await login(suite, "responsabile-hr@collaudo.invalid");
     const res = await suite.app.inject({
       method: "PATCH",
       url: `/v1/job-roles/${id}`,

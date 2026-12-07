@@ -26,7 +26,8 @@ async function cookieHeader(page: Page): Promise<string> {
 }
 
 test.describe("catalogo competenze — creazione e correzione", () => {
-  test.use({ storageState: storageStateFor("tenantAdmin") });
+  // 000561: i cataloghi HR sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
+  test.use({ storageState: storageStateFor("hrManager") });
 
   test("crea una competenza, la ritrova cercandola, la rinomina e rilegge dal database", async ({ page, request }) => {
     const cookie = await cookieHeader(page);

@@ -8,7 +8,9 @@
 import { test, expect } from "@playwright/test";
 import { storageStateFor } from "./fixtures";
 
-test.use({ storageState: storageStateFor("tenantAdmin") });
+// 000561: i cataloghi HR sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
+
+test.use({ storageState: storageStateFor("hrManager") });
 
 async function getFirstPositionId(page: import("@playwright/test").Page): Promise<string> {
   await page.goto("/positions");

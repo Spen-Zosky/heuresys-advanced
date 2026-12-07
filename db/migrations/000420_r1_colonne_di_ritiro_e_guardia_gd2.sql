@@ -89,7 +89,7 @@ VALUES ('HRMS_MANAGER', 'gdpr:erase', 'R-2'),
        ('TENANT_ADMIN', 'content:delete', 'P1.3'),
        ('TENANT_ADMIN', 'agent_capability:read', 'P1.3'),
        -- P1.3b (2026-12-07): quarta eccezione, decisa da Enzo sull'elenco dei permessi rimasti a
-       -- TENANT_ADMIN («ritira anche quelli», gruppo A, dati HR delle persone). I 19 ritiri sono in 000561.
+       -- TENANT_ADMIN («ritira anche quelli», gruppo A, dati HR delle persone). I 19 ritiri del gruppo A e i 32 del gruppo B sono in 000561.
        ('TENANT_ADMIN', 'performance-review:read', 'P1.3b'),
        ('TENANT_ADMIN', 'performance-review:write', 'P1.3b'),
        ('TENANT_ADMIN', 'calibration:manage', 'P1.3b'),
@@ -108,7 +108,40 @@ VALUES ('HRMS_MANAGER', 'gdpr:erase', 'R-2'),
        ('TENANT_ADMIN', 'timeline:read', 'P1.3b'),
        ('TENANT_ADMIN', 'surveys:read', 'P1.3b'),
        ('TENANT_ADMIN', 'insights:view', 'P1.3b'),
-       ('TENANT_ADMIN', 'dashboard_hr:view', 'P1.3b')
+       ('TENANT_ADMIN', 'dashboard_hr:view', 'P1.3b'),
+       -- P1.3b, gruppo B (cataloghi e strumenti HR), scelta di Enzo del 2026-12-07 alle 18:18 ora di Roma.
+       ('TENANT_ADMIN', 'learning:create', 'P1.3b'),
+       ('TENANT_ADMIN', 'learning:read', 'P1.3b'),
+       ('TENANT_ADMIN', 'learning:update', 'P1.3b'),
+       ('TENANT_ADMIN', 'learning:delete', 'P1.3b'),
+       ('TENANT_ADMIN', 'training_initiative:create', 'P1.3b'),
+       ('TENANT_ADMIN', 'training_initiative:list', 'P1.3b'),
+       ('TENANT_ADMIN', 'training_initiative:read', 'P1.3b'),
+       ('TENANT_ADMIN', 'training_initiative:update', 'P1.3b'),
+       ('TENANT_ADMIN', 'surveys:create', 'P1.3b'),
+       ('TENANT_ADMIN', 'surveys:update', 'P1.3b'),
+       ('TENANT_ADMIN', 'surveys:delete', 'P1.3b'),
+       ('TENANT_ADMIN', 'kpi:create', 'P1.3b'),
+       ('TENANT_ADMIN', 'kpi:read', 'P1.3b'),
+       ('TENANT_ADMIN', 'kpi:update', 'P1.3b'),
+       ('TENANT_ADMIN', 'kpi:delete', 'P1.3b'),
+       ('TENANT_ADMIN', 'skill:create', 'P1.3b'),
+       ('TENANT_ADMIN', 'skill:read', 'P1.3b'),
+       ('TENANT_ADMIN', 'skill:update', 'P1.3b'),
+       ('TENANT_ADMIN', 'skill:delete', 'P1.3b'),
+       ('TENANT_ADMIN', 'skill_alias:manage', 'P1.3b'),
+       ('TENANT_ADMIN', 'job_role:create', 'P1.3b'),
+       ('TENANT_ADMIN', 'job_role:read', 'P1.3b'),
+       ('TENANT_ADMIN', 'job_role:update', 'P1.3b'),
+       ('TENANT_ADMIN', 'matching:admin', 'P1.3b'),
+       ('TENANT_ADMIN', 'matching:read', 'P1.3b'),
+       ('TENANT_ADMIN', 'analytics:view', 'P1.3b'),
+       ('TENANT_ADMIN', 'approval:create', 'P1.3b'),
+       ('TENANT_ADMIN', 'approval:read', 'P1.3b'),
+       ('TENANT_ADMIN', 'approval:decide', 'P1.3b'),
+       ('TENANT_ADMIN', 'dashboard_company:view', 'P1.3b'),
+       ('TENANT_ADMIN', 'dashboard_org:view', 'P1.3b'),
+       ('TENANT_ADMIN', 'dashboard_process:view', 'P1.3b')
 ON CONFLICT (role_code, permission_code) DO NOTHING;
 
 -- I 14 ruoli che esistevano ALLA CHIUSURA di F0.3 (baseline del mandato K, misurata
@@ -161,7 +194,7 @@ BEGIN
   IF n_col <> 1 THEN RAISE EXCEPTION '000420: colonna revoked_at non trovata'; END IF;
 
   SELECT count(*) INTO n_ritiri FROM sys.sys_ritiri_ammessi;
-  IF n_ritiri <> 62 THEN RAISE EXCEPTION '000420: sys_ritiri_ammessi ha % righe, attese 62 (R-2, S-18, 41 di P1.3, 19 di P1.3b)', n_ritiri; END IF;
+  IF n_ritiri <> 94 THEN RAISE EXCEPTION '000420: sys_ritiri_ammessi ha % righe, attese 94 (R-2, S-18, 41 di P1.3, 51 di P1.3b)', n_ritiri; END IF;
 
   SELECT count(*) INTO n_guardia FROM sys.v_permessi_ritirati_a_ruoli_preesistenti;
   IF n_guardia <> 0 THEN RAISE EXCEPTION '000420: guardia G-D2 nasce con % righe, attese 0', n_guardia; END IF;

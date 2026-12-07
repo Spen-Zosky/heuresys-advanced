@@ -18,7 +18,9 @@ import { cifra } from "./cifra";
 import { test, expect } from "@playwright/test";
 import { storageStateFor, gotoAuthenticated } from "./fixtures";
 
-test.use({ storageState: storageStateFor("tenantAdmin") });
+// 000561: i cataloghi HR sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
+
+test.use({ storageState: storageStateFor("hrManager") });
 
 test.describe("BI analytics — KPI (live data)", () => {
   test("/analytics/kpi renders live total targets + achievement gauge", async ({ page }) => {

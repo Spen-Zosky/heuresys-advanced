@@ -160,7 +160,9 @@ BEGIN
     FROM sys.sys_auth_role_permissions rp
     JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
     JOIN sys.sys_auth_permissions p ON p.auth_permission_id = rp.auth_permission_id
-   WHERE r.auth_role_code = 'TENANT_ADMIN' AND rp.revoked_at IS NULL
+   WHERE r.auth_role_code = 'TENANT_ADMIN'
+     -- [Emendata il 2026-12-07, P1.3b] la concessione la ritira poi la 000561 (ADR-0067, scelta di Enzo)
+     AND (rp.revoked_at IS NULL OR rp.revoked_by_migration = '000561')
      AND p.auth_permission_code = 'skill_alias:manage';
   IF n_ta <> 1 THEN
     RAISE EXCEPTION '000426: TENANT_ADMIN deve avere skill_alias:manage, trovato %', n_ta;

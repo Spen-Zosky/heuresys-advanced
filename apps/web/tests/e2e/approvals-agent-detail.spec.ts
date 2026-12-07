@@ -17,7 +17,9 @@
 import { test, expect } from "@playwright/test";
 import { storageStateFor, completeApiLogin, gotoAuthenticated, PERSONAS } from "./fixtures";
 
-test.use({ storageState: storageStateFor("tenantAdmin") });
+// 000561: i cataloghi HR sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
+
+test.use({ storageState: storageStateFor("hrManager") });
 test.describe.configure({ retries: 0 });
 
 test.describe("#159 F3 — /approvals/[id] consuma AgentPanel con un contesto vero", () => {
@@ -27,7 +29,7 @@ test.describe("#159 F3 — /approvals/[id] consuma AgentPanel con un contesto ve
   }) => {
     test.setTimeout(300_000); // il modello risponde in 60-100 s: la prova aspetta lo stream, non la pagina
 
-    await completeApiLogin(request, PERSONAS.tenantAdmin.email);
+    await completeApiLogin(request, PERSONAS.hrManager.email);
     const title = `E2E Approval Agent ${Date.now()}`;
 
     await gotoAuthenticated(page, "/approvals");
@@ -39,7 +41,7 @@ test.describe("#159 F3 — /approvals/[id] consuma AgentPanel con un contesto ve
     await page.getByTestId("approval-create-toggle").click();
     await page.getByTestId("approval-create-title").fill(title);
     // V-2: la persona si cerca sul server per nome o email, poi si sceglie dai risultati.
-    await page.getByTestId("approval-create-approvers-input").fill(PERSONAS.tenantAdmin.email);
+    await page.getByTestId("approval-create-approvers-input").fill(PERSONAS.hrManager.email);
     await page.getByTestId("approval-create-approvers-option").first().click();
     await expect(page.getByTestId("approval-create-approvers-selected")).toBeVisible();
     const [createRes] = await Promise.all([

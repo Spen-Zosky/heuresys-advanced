@@ -21,7 +21,9 @@ import { cifra } from "./cifra";
 import { test, expect } from "@playwright/test";
 import { storageStateFor, PERSONAS, API_BASE, passwordFor, totpFor } from "./fixtures";
 
-test.use({ storageState: storageStateFor("tenantAdmin") });
+// 000561: i cataloghi HR sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
+
+test.use({ storageState: storageStateFor("hrManager") });
 test.describe.configure({ retries: 1 });
 
 const DEPTH = 2;
@@ -35,7 +37,7 @@ interface GraphCounts {
 
 /** Login lato API, per interrogare il grafo con la stessa identita' della pagina. */
 async function apiLogin(request: import("@playwright/test").APIRequestContext) {
-  const email = PERSONAS.tenantAdmin.email;
+  const email = PERSONAS.hrManager.email;
   let res = await request.post(`${API_BASE}/v1/auth/login`, {
     data: { email, password: passwordFor(email) },
   });

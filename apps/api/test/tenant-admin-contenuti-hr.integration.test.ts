@@ -8,7 +8,9 @@
  * degli agenti). La migrazione 000560 li ritira con data (ADR-0035), senza cancellare le righe.
  * Dopo aver visto l'elenco dei permessi rimasti, Enzo ha chiesto di ritirare anche i 19 sui dati HR
  * delle persone (valutazioni, talento, candidati, previsioni, assenze, divari, cronologia, risultati
- * dei sondaggi, punteggi, cruscotto HR): li ritira la 000561, nello stesso modo.
+ * dei sondaggi, punteggi, cruscotto HR) e poi anche i 32 sui cataloghi e gli strumenti HR (formazione,
+ * sondaggi, indicatori, competenze, ruoli professionali, ricerca semantica, analisi, approvazioni,
+ * cruscotti aziendale, organizzativo e dei processi): li ritira la 000561, nello stesso modo.
  *
  * E la matrice dei ruoli (/admin/roles) mostrava come concessi anche i permessi ritirati: la lettura
  * non guardava `revoked_at`. Qui si prova che la matrice coincide con le concessioni ATTIVE.
@@ -94,10 +96,13 @@ describe("000560 — l'amministratore del tenant non ha i contenuti HR", () => {
   });
 });
 
-describe("000561 — l'amministratore del tenant non ha i dati HR delle persone", () => {
-  it("la migrazione ha ritirato con data i 19 permessi, e le righe restano", async () => {
-    expect(ritirati561).toHaveLength(19);
-    expect(ritirati561).toEqual(expect.arrayContaining(["performance-review:read", "talent:read", "leave:read", "timeline:read"]));
+describe("000561 — l'amministratore del tenant non ha i dati HR delle persone né i cataloghi HR", () => {
+  it("la migrazione ha ritirato con data i 51 permessi, e le righe restano", async () => {
+    expect(ritirati561).toHaveLength(51);
+    expect(ritirati561).toEqual(expect.arrayContaining([
+      "performance-review:read", "talent:read", "leave:read", "timeline:read",
+      "learning:read", "skill:create", "kpi:read", "approval:decide", "analytics:view",
+    ]));
     const vive = await pool.query<{ n: string }>(
       `SELECT count(*)::text AS n FROM sys.sys_auth_role_permissions rp
          JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
@@ -106,20 +111,35 @@ describe("000561 — l'amministratore del tenant non ha i dati HR delle persone"
     expect(Number(vive.rows[0]!.n)).toBe(0);
   });
 
-  it("la cache non li concede più all'amministratore, e il mandato HR li conserva", () => {
+  it("la cache non li concede più all'amministratore, e restano le tre voci del suo lavoro tecnico", () => {
     const ta = { roles: ["TENANT_ADMIN"] as RoleCode[] };
-    const hr = { roles: ["HRMS_MANAGER"] as RoleCode[] };
-    for (const code of ritirati561) {
-      expect(userHasPermission(ta, code), code).toBe(false);
-      expect(userHasPermission(hr, code), `HRMS_MANAGER ${code}`).toBe(true);
+    for (const code of ritirati561) expect(userHasPermission(ta, code), code).toBe(false);
+    for (const code of ["user:read", "dashboard:view", "dashboard_tenant:view", "user:list", "role:assign"]) {
+      expect(userHasPermission(ta, code), code).toBe(true);
     }
   });
 
-  it("dal servizio: l'amministratore del tenant riceve 403 sui dati HR delle persone", async () => {
+  it("ogni permesso ritirato resta ad almeno un altro ruolo attivo: nessun permesso orfano", async () => {
+    const orfani = await pool.query<{ code: string }>(
+      `SELECT p.auth_permission_code AS code
+         FROM sys.sys_auth_permissions p
+        WHERE p.auth_permission_code = ANY($1::text[])
+          AND NOT EXISTS (SELECT 1 FROM sys.sys_auth_role_permissions rp
+                            JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
+                           WHERE rp.auth_permission_id = p.auth_permission_id
+                             AND rp.revoked_at IS NULL AND r.retired_at IS NULL
+                             AND r.auth_role_code <> 'TENANT_ADMIN')`,
+      [ritirati561],
+    );
+    expect(orfani.rows.map((r) => r.code)).toEqual([]);
+  });
+
+  it("dal servizio: l'amministratore del tenant riceve 403 sui dati HR delle persone e sui cataloghi HR", async () => {
     const rotte = [
       "/v1/performance-reviews?limit=1", "/v1/talent-review/nine-box?limit=1", "/v1/predictions/models?limit=1",
       "/v1/time-off/requests?limit=1", "/v1/learning-gaps?limit=1", "/v1/user-timeline?limit=1",
-      "/v1/engagement/surveys",
+      "/v1/engagement/surveys", "/v1/skills?limit=1", "/v1/kpi-definitions?limit=1",
+      "/v1/learning-modules?limit=1", "/v1/training-initiatives?limit=1",
     ];
     for (const url of rotte) {
       const r = await suite.app.inject({ method: "GET", url, headers: { cookie: cookieTa } });

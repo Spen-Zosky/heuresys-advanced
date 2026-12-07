@@ -10,7 +10,7 @@ import { pool } from "../src/db/client.js";
 import { runApprovalSla, ESCALATE_AFTER } from "../src/modules/approvals/sla.js";
 
 const APPROVER_EMAIL = "paolo.caputo@rtl-bank.org";
-const CREATOR_EMAIL = "federica.marchetti@rtl-bank.org";
+const CREATOR_EMAIL = "responsabile-hr@collaudo.invalid";
 
 describe("approval SLA/escalation scanner (3.3 slice-3b)", () => {
   let tenantId: string;

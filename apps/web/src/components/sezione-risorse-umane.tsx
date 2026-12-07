@@ -25,6 +25,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@heuresys
 import type { ContestoRu, RisorseUmaneResponse, RuScoperta } from "@heuresys/shared";
 import { apiFetch } from "@/lib/api/fetch";
 import { useFormat, type Formati } from "@/lib/format";
+import { useEnumLabel } from "@/lib/enum-labels";
 import { MODALE } from "@/lib/modale";
 import { usePuoAprire } from "@/lib/pagina-aperta";
 import { EntityTable, type DataColumn } from "@/components/data-table-panel";
@@ -78,21 +79,66 @@ function parametriLeggibili(s: RuScoperta, f: Formati): Record<string, string> {
   return out;
 }
 
-function ElencoPersone({ titolo, persone, onChiudi }: { titolo: string; persone: RisorseUmaneResponse["persone"][string]; onChiudi: () => void }) {
+type PersonaRu = RisorseUmaneResponse["persone"][string][number];
+
+/** Il perché di ogni persona dell'elenco, in parole: la finestra deve aggiungere ciò che il numero non dice. */
+function usePercheDi(chiave: string) {
   const { t } = useTranslation("admin");
+  const f = useFormat();
+  const enumLabel = useEnumLabel();
+  return (p: PersonaRu): string => {
+    switch (chiave) {
+      case "aRischio":
+      case "talentiARischio":
+        return t("risorseUmane.elenco.perche.rischio", { fascia: enumLabel("flightRiskBand", p.codice).toLowerCase() });
+      case "obbligScaduti":
+        return t("risorseUmane.elenco.perche.obbligatori", { count: p.valore ?? 0 });
+      case "certCritiche":
+        return t("risorseUmane.elenco.perche.certificazioni", { scadute: f.numero(p.valore), inScadenza: f.numero(p.riferimento), nomi: p.testo ?? "—" });
+      case "ferieMeno10":
+        return t("risorseUmane.elenco.perche.ferie", { giorni: f.numero(p.valore) });
+      case "straordinariTop":
+        return t("risorseUmane.elenco.perche.straordinari", { ore: f.numero(p.valore, 1) });
+      case "altoSottoMediana":
+      case "bassoSopraMediana":
+        return t("risorseUmane.elenco.perche.merito", {
+          voto: f.numeroFisso(p.voto, 1), lordo: f.importo(p.valore, "EUR", 0), mediana: f.importo(p.riferimento, "EUR", 0),
+          scarto: f.numero(p.valore !== null && p.riferimento ? ((p.valore - p.riferimento) / p.riferimento) * 100 : null, 1),
+        });
+      default:
+        return "—";
+    }
+  };
+}
+
+function ElencoPersone({ chiave, titolo, persone, onChiudi }: { chiave: string; titolo: string; persone: PersonaRu[]; onChiudi: () => void }) {
+  const { t } = useTranslation("admin");
+  const perche = usePercheDi(chiave);
   return (
     <Dialog open onOpenChange={(o) => { if (!o) onChiudi(); }}>
       <DialogContent className={MODALE.media} data-testid="ru-elenco-persone">
         <DialogTitle>{titolo}</DialogTitle>
         <DialogDescription>{t("risorseUmane.elenco.descrizione", { count: persone.length })}</DialogDescription>
-        <ul className="mt-2 divide-y divide-border rounded-card border border-border">
-          {persone.map((p) => (
-            <li key={p.id} className="flex items-center justify-between gap-3 px-3 py-2 text-sm">
-              <Riferimento tipo="persona" id={p.id}>{p.etichetta}</Riferimento>
-              <span className="text-xs text-muted-foreground">{p.unita ?? "—"}</span>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-2 max-h-[60vh] overflow-y-auto rounded-card border border-border">
+          <table className="w-full text-sm">
+            <thead className="sticky top-0 bg-muted/80 text-left text-xs text-muted-foreground">
+              <tr>
+                <th className="px-3 py-2 font-semibold">{t("risorseUmane.elenco.col.persona")}</th>
+                <th className="px-3 py-2 font-semibold">{t("risorseUmane.elenco.col.unita")}</th>
+                <th className="px-3 py-2 font-semibold">{t("risorseUmane.elenco.col.perche")}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border">
+              {persone.map((p) => (
+                <tr key={p.id} data-testid="ru-elenco-riga">
+                  <td className="px-3 py-2 align-top"><Riferimento tipo="persona" id={p.id}>{p.etichetta}</Riferimento></td>
+                  <td className="px-3 py-2 align-top text-xs text-muted-foreground">{p.unita ?? "—"}</td>
+                  <td className="px-3 py-2 align-top text-xs">{perche(p)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </DialogContent>
     </Dialog>
   );
@@ -165,7 +211,7 @@ function Scoperte({ dati, apriElenco }: { dati: RisorseUmaneResponse; apriElenco
   );
 }
 
-interface Voce { etichetta: string; valore: string; azienda?: string | null; elenco?: { chiave: string; n: number } | null; segnale?: boolean }
+interface Voce { etichetta: string; valore: string; azienda?: string | null; prima?: string | null; elenco?: { chiave: string; n: number } | null; segnale?: boolean }
 
 function Riquadro({ id, icona, voci, extra, nota, apriElenco }: {
   id: string; icona: ReactNode; voci: Voce[]; extra?: ReactNode; nota?: string | null; apriElenco: (chiave: string, titolo: string) => void;
@@ -189,6 +235,7 @@ function Riquadro({ id, icona, voci, extra, nota, apriElenco }: {
                 <span className={`font-semibold tabular-nums ${v.segnale ? "text-warning" : ""}`}>{v.valore}</span>
               )}
               {v.azienda ? <span className="ml-1.5 text-xs text-muted-foreground">{t("risorseUmane.azienda", { valore: v.azienda })}</span> : null}
+              {v.prima ? <span className="block text-xs text-muted-foreground">{v.prima}</span> : null}
             </dd>
           </div>
         ))}
@@ -249,13 +296,13 @@ export function SezioneRisorseUmane({ contesto, unitaId, tenantId, titolo }: {
         header: t("risorseUmane.unita.col.stato"),
         cell: (r) => {
           const segnali = [
-            r.aRischio !== null && sopra(r.persone > 0 ? (r.aRischio / r.persone) * 100 : null, az.quotaRischio, 2),
-            sopra(r.persone > 0 ? (r.personeObbligScaduti / r.persone) * 100 : null, az.quotaObbligScaduti, 2),
-            sopra(r.malattiaPct, az.malattiaPct),
-            (r.talentiARischio ?? 0) > 0,
-          ].filter(Boolean).length;
-          return segnali > 0
-            ? <span className="text-warning">{t("risorseUmane.unita.stato.daGuardare", { count: segnali })}</span>
+            r.aRischio !== null && sopra(r.persone > 0 ? (r.aRischio / r.persone) * 100 : null, az.quotaRischio, 2) ? t("risorseUmane.unita.segnali.rischio") : null,
+            sopra(r.persone > 0 ? (r.personeObbligScaduti / r.persone) * 100 : null, az.quotaObbligScaduti, 2) ? t("risorseUmane.unita.segnali.obbligatori") : null,
+            sopra(r.malattiaPct, az.malattiaPct) ? t("risorseUmane.unita.segnali.malattia") : null,
+            (r.talentiARischio ?? 0) > 0 ? t("risorseUmane.unita.segnali.talenti") : null,
+          ].filter((x): x is string => x !== null);
+          return segnali.length > 0
+            ? <span className="text-warning">{t("risorseUmane.unita.stato.daGuardare", { cosa: segnali.join(", ") })}</span>
             : <span className="text-success">{t("risorseUmane.unita.stato.inLinea")}</span>;
         },
       },
@@ -273,6 +320,13 @@ export function SezioneRisorseUmane({ contesto, unitaId, tenantId, titolo }: {
   const el = (chiave: string) => ({ chiave, n: d.persone[chiave]?.length ?? 0 });
   const segnale = (v: number | null, rif: number | null, k = 1.5) => confronto && v !== null && rif !== null && rif > 0 && v >= k * rif;
   const quota = (num: number | null, den: number) => (num === null || den === 0 ? null : (num / den) * 100);
+  // La tendenza: il periodo prima, con la direzione in parole (in aumento, in calo, stabile entro il 5 %).
+  const tendenza = (ora: number | null, prima: number | null, primaTesto: string, chiave: string, relativa: boolean) => {
+    if (ora === null || prima === null) return null;
+    const delta = relativa ? (prima === 0 ? (ora === 0 ? 0 : 100) : ((ora - prima) / prima) * 100) : ora - prima;
+    const verso = relativa ? (Math.abs(delta) <= 5 ? "stabile" : delta > 0 ? "su" : "giu") : delta === 0 ? "stabile" : delta > 0 ? "su" : "giu";
+    return t(chiave, { valore: primaTesto, verso: t(`risorseUmane.tendenza.${verso}`) });
+  };
 
   return (
     <section className="space-y-5" data-testid={`ru-sezione-${d.contesto}`}>
@@ -316,7 +370,8 @@ export function SezioneRisorseUmane({ contesto, unitaId, tenantId, titolo }: {
         <Riquadro id="uscite" icona={<TrendingDown className="h-4 w-4 text-palette-1" aria-hidden />} apriElenco={apriElenco}
           nota={d.uscite.rischioCalcolatoIl ? t("risorseUmane.uscite.calcolatoIl", { data: f.data(d.uscite.rischioCalcolatoIl) }) : null}
           voci={[
-            { etichetta: t("risorseUmane.uscite.uscite"), valore: t("risorseUmane.uscite.usciteValore", { n: n(d.uscite.uscite12m), dimissioni: n(d.uscite.dimissioni), pensionamenti: n(d.uscite.pensionamenti) }) },
+            { etichetta: t("risorseUmane.uscite.uscite"), valore: t("risorseUmane.uscite.usciteValore", { n: n(d.uscite.uscite12m), dimissioni: n(d.uscite.dimissioni), pensionamenti: n(d.uscite.pensionamenti) }),
+              prima: tendenza(d.uscite.uscite12m, d.uscite.uscitePrec12m, n(d.uscite.uscitePrec12m), "risorseUmane.tendenza.annoPrima", false) },
             { etichetta: t("risorseUmane.uscite.tasso"), valore: pct(d.uscite.tasso12m), azienda: vsAz(pct(az.tasso12m)), segnale: segnale(d.uscite.tasso12m, az.tasso12m) },
             { etichetta: t("risorseUmane.uscite.assunti"), valore: n(d.uscite.assunti12m) },
             ...(d.uscite.aRischio === null ? [] : [
@@ -378,12 +433,14 @@ export function SezioneRisorseUmane({ contesto, unitaId, tenantId, titolo }: {
         <Riquadro id="tempo" icona={<Clock className="h-4 w-4 text-info" aria-hidden />} apriElenco={apriElenco}
           nota={d.tempo.climaUltimaData ? t("risorseUmane.tempo.climaIl", { data: f.data(d.tempo.climaUltimaData), risposte: n(d.tempo.climaRisposte) }) : t("risorseUmane.tempo.climaMai")}
           voci={[
-            { etichetta: t("risorseUmane.tempo.straordinari"), valore: t("risorseUmane.tempo.straordinariValore", { ore: n(d.tempo.oreStraordinario90), pro: n(d.tempo.oreProCapite90, 1) }), azienda: vsAz(t("risorseUmane.tempo.proCapite", { pro: n(az.oreProCapite90, 1) })), elenco: el("straordinariTop") },
+            { etichetta: t("risorseUmane.tempo.straordinari"), valore: t("risorseUmane.tempo.straordinariValore", { ore: n(d.tempo.oreStraordinario90), pro: n(d.tempo.oreProCapite90, 1) }), azienda: vsAz(t("risorseUmane.tempo.proCapite", { pro: n(az.oreProCapite90, 1) })), elenco: el("straordinariTop"),
+              prima: tendenza(d.tempo.oreProCapite90, d.tempo.oreProCapitePrec90, t("risorseUmane.tempo.proCapite", { pro: n(d.tempo.oreProCapitePrec90, 1) }), "risorseUmane.tendenza.novantaPrima", true) },
             { etichetta: t("risorseUmane.tempo.concentrazione"), valore: pct(d.tempo.quotaTop10), segnale: (d.tempo.quotaTop10 ?? 0) > 40 },
-            { etichetta: t("risorseUmane.tempo.malattia"), valore: pct(d.tempo.malattiaPct), azienda: vsAz(pct(az.malattiaPct)), segnale: segnale(d.tempo.malattiaPct, az.malattiaPct, 1.3) },
+            { etichetta: t("risorseUmane.tempo.malattia"), valore: pct(d.tempo.malattiaPct), azienda: vsAz(pct(az.malattiaPct)), segnale: segnale(d.tempo.malattiaPct, az.malattiaPct, 1.3),
+              prima: tendenza(d.tempo.malattiaPct, d.tempo.malattiaPctPrec, pct(d.tempo.malattiaPctPrec), "risorseUmane.tendenza.annoPrima", true) },
             { etichetta: t("risorseUmane.tempo.remoto"), valore: pct(d.tempo.remotoPct), azienda: vsAz(pct(az.remotoPct)) },
             { etichetta: t("risorseUmane.tempo.ferie"), valore: n(d.tempo.ferieMeno10), elenco: el("ferieMeno10"), segnale: d.tempo.ferieMeno10 > 0 },
-            { etichetta: t("risorseUmane.tempo.clima"), valore: d.tempo.climaUmore === null ? "—" : t("risorseUmane.tempo.climaValore", { umore: f.numeroFisso(d.tempo.climaUmore, 2) }) },
+            { etichetta: t("risorseUmane.tempo.clima"), valore: d.tempo.climaUmore === null ? t("risorseUmane.tempo.climaNessuno") : t("risorseUmane.tempo.climaValore", { umore: f.numeroFisso(d.tempo.climaUmore, 2) }) },
           ]} />
       </div>
 
@@ -405,7 +462,7 @@ export function SezioneRisorseUmane({ contesto, unitaId, tenantId, titolo }: {
       ) : null}
 
       {elenco && d.persone[elenco.chiave] ? (
-        <ElencoPersone titolo={elenco.titolo} persone={d.persone[elenco.chiave]!} onChiudi={() => setElenco(null)} />
+        <ElencoPersone chiave={elenco.chiave} titolo={elenco.titolo} persone={d.persone[elenco.chiave]!} onChiudi={() => setElenco(null)} />
       ) : null}
     </section>
   );
@@ -416,6 +473,8 @@ export function ScoperteInBreve({ tenantId, attiva = true }: { tenantId?: string
   const { t } = useTranslation("admin");
   const f = useFormat();
   const q = useRisorseUmane("generale", { tenantId: tenantId ?? null, attiva });
+  // Il rimando al Contesto Generale compare solo a chi lo può aprire: un link che porta a un divieto è un comando finto.
+  const puoGenerale = usePuoAprire("/org-director");
   if (!attiva) return null;
   if (q.isLoading) return <StatoCaricamento testId="ru-breve-caricamento" />;
   if (q.isError || !q.data) return null;
@@ -425,9 +484,11 @@ export function ScoperteInBreve({ tenantId, attiva = true }: { tenantId?: string
     <section className="space-y-3 rounded-2xl border border-border bg-card p-4 shadow-sm" data-testid="panoramica-scoperte">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="flex items-center gap-2 text-lg font-bold tracking-tight"><Sparkles className="h-5 w-5 text-primary" aria-hidden />{t("risorseUmane.breve.titolo", { cliente: d.cliente })}</h2>
-        <Link href="/org-director" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
-          {t("risorseUmane.breve.vaiAlGenerale")}<ArrowRight className="h-4 w-4" aria-hidden />
-        </Link>
+        {puoGenerale ? (
+          <Link href={tenantId ? `/org-director?tenantId=${encodeURIComponent(tenantId)}` : "/org-director"} className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
+            {t("risorseUmane.breve.vaiAlGenerale")}<ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+        ) : null}
       </div>
       {prime.length === 0 ? (
         <p className="text-sm text-muted-foreground">{t("risorseUmane.scoperte.nessuna")}</p>

@@ -121,6 +121,8 @@ interface Dati {
   cert: repo.CertificazioneRow[];
   posizioni: repo.PosizioneRow[];
   uscite: repo.UscitaRow[];
+  /** Le uscite dell'anno prima (da 24 a 12 mesi fa): solo per la tendenza. */
+  uscitePrec: repo.UscitaRow[];
 }
 
 function misure(d: Dati, mediane: Map<string, number>) {
@@ -135,6 +137,7 @@ function misure(d: Dati, mediane: Map<string, number>) {
   const giorni365 = sum((p) => Number(p.giorni_365));
   const giorni90 = sum((p) => Number(p.giorni_90));
   const ore90 = sum((p) => Number(p.ore_str_90));
+  const orePrec90 = sum((p) => Number(p.ore_str_prec_90));
   const valutati = P.filter((p) => p.voto !== null);
   const conLordo = P.filter((p) => p.lordo !== null);
   return {
@@ -146,9 +149,11 @@ function misure(d: Dati, mediane: Map<string, number>) {
       return pct(g.filter((p) => p.genere === "F" || p.genere === "FEMALE").length, g.length);
     })(),
     malattiaPct: pct(sum((p) => Number(p.malattia_365)), giorni365),
+    malattiaPctPrec: pct(sum((p) => Number(p.malattia_prec_365)), sum((p) => Number(p.giorni_prec_365))),
     remotoPct: pct(sum((p) => Number(p.remoto_90)), giorni90),
     ore90,
     oreProCapite90: persone > 0 ? uno(ore90 / persone) : null,
+    oreProCapitePrec90: persone > 0 ? uno(orePrec90 / persone) : null,
     votoMedio: valutati.length ? Math.round((valutati.reduce((s, p) => s + Number(p.voto), 0) / valutati.length) * 100) / 100 : null,
     altoSotto: valutati.filter((p) => p.lordo !== null && p.livello && Number(p.voto) >= 4
       && mediane.has(p.livello) && Number(p.lordo) < mediane.get(p.livello)!),
@@ -346,7 +351,8 @@ export function componi(x: Ingressi): RisorseUmaneResponse {
         persone: P,
         cert: cert.filter((c) => ids.has(c.chi)),
         posizioni: posizioni.filter((p) => filtro(p.unita)),
-        uscite: uscite.filter((u) => filtro(u.unita)),
+        uscite: uscite.filter((u) => u.recente && filtro(u.unita)),
+        uscitePrec: uscite.filter((u) => !u.recente && filtro(u.unita)),
       };
     };
     const lordiPerLivello = new Map<string, number[]>();
@@ -423,26 +429,42 @@ export function componi(x: Ingressi): RisorseUmaneResponse {
       .filter((r) => r.m.persone > 0)
       .sort((x, y) => y.m.persone - x.m.persone || x.nome.localeCompare(y.nome, "it"));
 
-    const elencoDi = (P: repo.PersonaRow[]) =>
-      [...P].sort((x, y) => x.etichetta.localeCompare(y.etichetta, "it")).map((p) => ({ id: p.id, etichetta: p.etichetta, unita: nomeUnita(p.unita) }));
+    // Ogni persona porta il perché è nell'elenco (Enzo, 7/12/2026: una finestra che ripete il numero non spiega niente).
+    type Dettaglio = { valore?: number | null; riferimento?: number | null; codice?: string | null; testo?: string | null; voto?: number | null };
+    const elencoDi = (P: repo.PersonaRow[], det: (p: repo.PersonaRow) => Dettaglio, ordine?: (x: repo.PersonaRow, y: repo.PersonaRow) => number) =>
+      [...P].sort((x, y) => (ordine ? ordine(x, y) : 0) || x.etichetta.localeCompare(y.etichetta, "it")).map((p) => {
+        const d = det(p);
+        return { id: p.id, etichetta: p.etichetta, unita: nomeUnita(p.unita),
+          valore: d.valore ?? null, riferimento: d.riferimento ?? null, codice: d.codice ?? null, testo: d.testo ?? null, voto: d.voto ?? null };
+      });
+    const gravitaRischio = (b: string | null) => ({ CRITICAL: 0, HIGH: 1, MEDIUM: 2 } as Record<string, number>)[b ?? ""] ?? 3;
+    const certDi = new Map<string, repo.CertificazioneRow[]>();
+    for (const c of dati.cert) certDi.set(c.chi, [...(certDi.get(c.chi) ?? []), c]);
+    const merito = (p: repo.PersonaRow): Dettaglio => ({ valore: n(p.lordo), riferimento: p.livello ? mediane.get(p.livello) ?? null : null, voto: n(p.voto) });
     // I nomi dietro un numero escono solo se la classe del dato è aperta a chi guarda (M1): rischio e
     // talento sono valutazioni, certificazioni e obbligatori competenze, ferie e ore attività.
     const elenchi: Record<string, ReturnType<typeof elencoDi>> = {};
     if (aperte.EVALUATION) {
-      elenchi.aRischio = elencoDi(m.aRischio);
-      elenchi.talentiARischio = elencoDi(m.talentiARischio);
+      const rischio = (p: repo.PersonaRow): Dettaglio => ({ codice: p.rischio });
+      const perGravita = (x: repo.PersonaRow, y: repo.PersonaRow) => gravitaRischio(x.rischio) - gravitaRischio(y.rischio);
+      elenchi.aRischio = elencoDi(m.aRischio, rischio, perGravita);
+      elenchi.talentiARischio = elencoDi(m.talentiARischio, rischio, perGravita);
     }
     if (aperte.SKILL) {
-      elenchi.obbligScaduti = elencoDi(m.obblig);
-      elenchi.certCritiche = elencoDi(dati.persone.filter((p) => m.certPersone.has(p.id)));
+      elenchi.obbligScaduti = elencoDi(m.obblig, (p) => ({ valore: Number(p.obblig_scaduti) }), (x, y) => Number(y.obblig_scaduti) - Number(x.obblig_scaduti));
+      elenchi.certCritiche = elencoDi(dati.persone.filter((p) => m.certPersone.has(p.id)), (p) => {
+        const c = certDi.get(p.id) ?? [];
+        const nomi = [...new Set([...c].sort((x, y) => Number(y.scaduta) - Number(x.scaduta)).map((x) => x.nome))];
+        return { valore: c.filter((x) => x.scaduta).length, riferimento: c.filter((x) => !x.scaduta).length, testo: nomi.join("; ") };
+      }, (x, y) => (certDi.get(y.id)?.filter((c) => c.scaduta).length ?? 0) - (certDi.get(x.id)?.filter((c) => c.scaduta).length ?? 0));
     }
     if (aperte.ACTIVITY) {
-      elenchi.ferieMeno10 = elencoDi(ferieMeno10);
-      elenchi.straordinariTop = elencoDi(straordinariTop);
+      elenchi.ferieMeno10 = elencoDi(ferieMeno10, (p) => ({ valore: Number(p.ferie_365) }), (x, y) => Number(x.ferie_365) - Number(y.ferie_365));
+      elenchi.straordinariTop = elencoDi(straordinariTop, (p) => ({ valore: uno(Number(p.ore_str_365)) }), (x, y) => Number(y.ore_str_365) - Number(x.ore_str_365));
     }
     if (!mascherati.retribuzioni && !mascherati.valutazioni) {
-      elenchi.altoSottoMediana = elencoDi(m.altoSotto);
-      elenchi.bassoSopraMediana = elencoDi(m.bassoSopra);
+      elenchi.altoSottoMediana = elencoDi(m.altoSotto, merito, (x, y) => (n(y.voto) ?? 0) - (n(x.voto) ?? 0));
+      elenchi.bassoSopraMediana = elencoDi(m.bassoSopra, merito, (x, y) => (n(x.voto) ?? 0) - (n(y.voto) ?? 0));
     }
 
     const distribuzione = [1, 2, 3, 4, 5].map((voto) => ({ voto, persone: m.valutati.filter((p) => Math.round(Number(p.voto)) === voto).length }));
@@ -474,6 +496,7 @@ export function componi(x: Ingressi): RisorseUmaneResponse {
         ...perTipoUscita,
         tasso12m: tasso,
         assunti12m: assunti(dati),
+        uscitePrec12m: dati.uscitePrec.length,
         aRischio: mascherati.valutazioni ? null : m.aRischio.length,
         talenti: mascherati.valutazioni ? null : m.talenti.length,
         talentiARischio: mascherati.valutazioni ? null : m.talentiARischio.length,
@@ -509,6 +532,8 @@ export function componi(x: Ingressi): RisorseUmaneResponse {
         oreProCapite90: m.oreProCapite90,
         quotaTop10: quota10,
         malattiaPct: m.malattiaPct,
+        malattiaPctPrec: m.malattiaPctPrec,
+        oreProCapitePrec90: m.oreProCapitePrec90,
         remotoPct: m.remotoPct,
         ferieMeno10: ferieMeno10.length,
         climaUmore: pesata((p) => n(p.umore)),

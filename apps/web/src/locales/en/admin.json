@@ -3181,7 +3181,21 @@
     },
     "elenco": {
       "descrizione_one": "One person, by surname. The name opens their profile.",
-      "descrizione_other": "{{count}} people, by surname. The name opens their profile."
+      "descrizione_other": "{{count}} people, by surname. The name opens their profile.",
+      "col": {
+        "persona": "Person",
+        "unita": "Unit",
+        "perche": "Why they are here"
+      },
+      "perche": {
+        "rischio": "{{fascia}} attrition risk",
+        "obbligatori_one": "one mandatory training overdue",
+        "obbligatori": "{{count}} mandatory trainings overdue",
+        "certificazioni": "{{scadute}} expired, {{inScadenza}} expiring: {{nomi}}",
+        "ferie": "vacation days in the last 12 months: {{giorni}}",
+        "straordinari": "overtime hours in the last 12 months: {{ore}}",
+        "merito": "rating {{voto}}, {{lordo}} gross a year against a grade median of {{mediana}} ({{scarto}} %)"
+      }
     },
     "riquadri": {
       "organico": {
@@ -3263,7 +3277,8 @@
       "clima": "Climate",
       "climaValore": "mood {{umore}} out of 5",
       "climaIl": "Last climate survey on {{data}}, {{risposte}} answers in the previous 90 days.",
-      "climaMai": "Climate has never been surveyed."
+      "climaMai": "Climate has never been surveyed.",
+      "climaNessuno": "no answers in the last 90 days"
     },
     "unita": {
       "titolo": "Units compared",
@@ -3283,13 +3298,25 @@
       },
       "stato": {
         "inLinea": "In line with the company",
-        "daGuardare_one": "To look at: one signal",
-        "daGuardare_other": "To look at: {{count}} signals"
+        "daGuardare": "To look at: {{cosa}}"
+      },
+      "segnali": {
+        "rischio": "attrition risk",
+        "obbligatori": "overdue mandatory training",
+        "malattia": "sick leave",
+        "talenti": "talents at risk"
       }
     },
     "breve": {
       "titolo": "What the agents found in {{cliente}}",
       "vaiAlGenerale": "Open the General context"
+    },
+    "tendenza": {
+      "annoPrima": "12 months earlier: {{valore}}, {{verso}}",
+      "novantaPrima": "90 days earlier: {{valore}}, {{verso}}",
+      "su": "rising",
+      "giu": "falling",
+      "stabile": "stable"
     }
   }
 }

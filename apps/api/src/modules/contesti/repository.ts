@@ -36,7 +36,8 @@ export async function caricaUnita(q: Queryable, t: string): Promise<UnitaRow[]> 
 export interface PersonaRow {
   id: string; etichetta: string; unita: string | null; genere: string | null;
   eta: string | null; anzianita: string | null; assunto_12m: boolean;
-  ore_str_90: string; ore_str_365: string; malattia_365: string; giorni_365: string; remoto_90: string; giorni_90: string; ferie_365: string;
+  ore_str_90: string; ore_str_prec_90: string; ore_str_365: string; malattia_365: string; giorni_365: string;
+  malattia_prec_365: string; giorni_prec_365: string; remoto_90: string; giorni_90: string; ferie_365: string;
   rischio: string | null; rischio_il: string | null; talento: string | null;
   obblig_scaduti: string; lacuna_rilevante: boolean;
   umore: string | null; carico: string | null; clima_risposte: string;
@@ -71,10 +72,19 @@ export async function caricaPersone(q: Queryable, t: string, retribuzioni: boole
          FROM sys.sys_attendance x
         WHERE x.attendance_tenant_id = $1 AND x.attendance_date > current_date - 365 AND x.attendance_date <= current_date
         GROUP BY 1),
+     presenze_prec AS (
+       SELECT x.attendance_subject_user_id AS chi,
+              count(*) AS giorni_prec_365,
+              count(*) FILTER (WHERE x.attendance_status = 'SICK') AS malattia_prec_365
+         FROM sys.sys_attendance x
+        WHERE x.attendance_tenant_id = $1 AND x.attendance_date > current_date - 730 AND x.attendance_date <= current_date - 365
+        GROUP BY 1),
      straordinari AS (
        SELECT o.overtime_subject_user_id AS chi,
               coalesce(sum(o.overtime_hours), 0) AS ore_365,
-              coalesce(sum(o.overtime_hours) FILTER (WHERE o.overtime_date > current_date - 90), 0) AS ore_90
+              coalesce(sum(o.overtime_hours) FILTER (WHERE o.overtime_date > current_date - 90), 0) AS ore_90,
+              coalesce(sum(o.overtime_hours) FILTER (WHERE o.overtime_date > current_date - 180
+                                                       AND o.overtime_date <= current_date - 90), 0) AS ore_prec_90
          FROM sys.sys_overtime o
         WHERE o.overtime_tenant_id = $1 AND o.overtime_status IN ('APPROVED', 'PAID')
           AND o.overtime_date > current_date - 365 AND o.overtime_date <= current_date
@@ -97,8 +107,9 @@ export async function caricaPersone(q: Queryable, t: string, retribuzioni: boole
               ORDER BY e.user_employment_hire_date DESC LIMIT 1) AS anzianita,
             EXISTS (SELECT 1 FROM sys.sys_user_employment e WHERE e.user_employment_user_id = pe.user_id
                      AND e.user_employment_hire_date > current_date - 365) AS assunto_12m,
-            coalesce(s.ore_90, 0) AS ore_str_90, coalesce(s.ore_365, 0) AS ore_str_365,
+            coalesce(s.ore_90, 0) AS ore_str_90, coalesce(s.ore_prec_90, 0) AS ore_str_prec_90, coalesce(s.ore_365, 0) AS ore_str_365,
             coalesce(pr.malattia_365, 0) AS malattia_365, coalesce(pr.giorni_365, 0) AS giorni_365,
+            coalesce(pp.malattia_prec_365, 0) AS malattia_prec_365, coalesce(pp.giorni_prec_365, 0) AS giorni_prec_365,
             coalesce(pr.remoto_90, 0) AS remoto_90, coalesce(pr.giorni_90, 0) AS giorni_90, coalesce(pr.ferie_365, 0) AS ferie_365,
             (SELECT f.flight_risk_score_band FROM sys.sys_flight_risk_scores f WHERE f.flight_risk_score_user_id = pe.user_id
               ORDER BY f.flight_risk_score_computed_at DESC LIMIT 1) AS rischio,
@@ -129,6 +140,7 @@ export async function caricaPersone(q: Queryable, t: string, retribuzioni: boole
                 ORDER BY c.user_contract_start_date DESC NULLS LAST LIMIT 1) END AS livello
        FROM persone pe
        LEFT JOIN presenze pr ON pr.chi = pe.user_id
+       LEFT JOIN presenze_prec pp ON pp.chi = pe.user_id
        LEFT JOIN straordinari s ON s.chi = pe.user_id
        LEFT JOIN clima cl ON cl.chi = pe.user_id
       ORDER BY pe.etichetta`,
@@ -190,12 +202,16 @@ export async function caricaPosizioni(q: Queryable, t: string): Promise<Posizion
   return r.rows;
 }
 
-export interface UscitaRow { chi: string; unita: string | null; motivo: string | null }
+export interface UscitaRow { chi: string; unita: string | null; motivo: string | null; recente: boolean }
 
-/** I rapporti cessati negli ultimi 12 mesi, con l'unità dell'ultimo incarico della persona. */
+/**
+ * I rapporti cessati negli ultimi 24 mesi, con l'unità dell'ultimo incarico della persona: `recente` sono
+ * gli ultimi 12 (le uscite dell'anno), gli altri danno la tendenza (l'anno prima).
+ */
 export async function caricaUscite(q: Queryable, t: string): Promise<UscitaRow[]> {
   const r = await q.query<UscitaRow>(
     `SELECT e.user_employment_user_id AS chi, e.user_employment_termination_reason AS motivo,
+            (e.user_employment_termination_date > current_date - 365) AS recente,
             (SELECT pos.position_organization_unit_id FROM sys.sys_user_position_assignments a
                JOIN sys.sys_positions pos ON pos.position_id = a.user_position_assignment_position_id
               WHERE a.user_position_assignment_user_id = e.user_employment_user_id
@@ -204,7 +220,7 @@ export async function caricaUscite(q: Queryable, t: string): Promise<UscitaRow[]
        FROM sys.sys_user_employment e
        JOIN sys.sys_users u ON u.user_id = e.user_employment_user_id
       WHERE e.user_employment_tenant_id = $1 AND u.user_type IS DISTINCT FROM 'SERVICE'
-        AND e.user_employment_termination_date > current_date - 365
+        AND e.user_employment_termination_date > current_date - 730
         AND e.user_employment_termination_date <= current_date`, [t]);
   return r.rows;
 }

@@ -52,6 +52,8 @@ export const RuUsciteSchema = z.object({
   /** Uscite su organico medio dell'anno, in percentuale. */
   tasso12m: num,
   assunti12m: z.number().int(),
+  /** Le uscite dei 12 mesi prima (da 24 a 12 mesi fa), nello stesso perimetro: la tendenza. */
+  uscitePrec12m: z.number().int(),
   /** Rischio d'uscita e talento sono valutazioni: `null` a chi non le vede. */
   aRischio: z.number().int().nullable(),
   talenti: z.number().int().nullable(),
@@ -98,6 +100,10 @@ export const RuTempoSchema = z.object({
   /** Quota delle ore di straordinario (12 mesi) fatta dal 10% delle persone che ne fa di più. */
   quotaTop10: num,
   malattiaPct: num,
+  /** La malattia dell'anno prima (da 24 a 12 mesi fa), sulle stesse persone: la tendenza. */
+  malattiaPctPrec: num,
+  /** Le ore pro capite dei 90 giorni prima (da 180 a 90 giorni fa), sulle stesse persone. */
+  oreProCapitePrec90: num,
   remotoPct: num,
   ferieMeno10: z.number().int(),
   climaUmore: num,
@@ -151,7 +157,26 @@ export const RuUnitaRigaSchema = z.object({
   votoMedio: num,
 });
 
-export const RuPersonaSchema = z.object({ id: z.string().uuid(), etichetta: z.string(), unita: z.string().nullable() });
+/**
+ * Una persona dietro un numero, con il perché: senza il perché la finestra ripeterebbe solo il numero
+ * (Enzo, 7/12/2026: «finestre che non spiegano niente»). Il significato dei campi dipende dall'elenco:
+ *   aRischio, talentiARischio   codice = fascia di rischio d'uscita (MEDIUM, HIGH, CRITICAL)
+ *   obbligScaduti               valore = formazioni obbligatorie scadute
+ *   certCritiche                valore = scadute, riferimento = in scadenza, testo = i nomi
+ *   ferieMeno10                 valore = giorni di ferie in 12 mesi
+ *   straordinariTop             valore = ore di straordinario in 12 mesi
+ *   altoSottoMediana, bassoSopraMediana  valore = retribuzione annua lorda, riferimento = mediana del livello, voto
+ */
+export const RuPersonaSchema = z.object({
+  id: z.string().uuid(),
+  etichetta: z.string(),
+  unita: z.string().nullable(),
+  valore: z.number().nullable(),
+  riferimento: z.number().nullable(),
+  codice: z.string().nullable(),
+  testo: z.string().nullable(),
+  voto: z.number().nullable(),
+});
 
 export const RisorseUmaneResponseSchema = z.object({
   tenantId: z.string().uuid(),

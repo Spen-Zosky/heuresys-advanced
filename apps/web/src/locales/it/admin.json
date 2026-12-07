@@ -3037,48 +3037,48 @@
       "dipende": "Dipende da",
       "persone": "Persone",
       "posizioni": "Posizioni",
-      "scoperte": "Scoperte",
+      "scoperte": "Vacanti",
       "sotto": "Unità sotto",
       "stato": "Stato"
     },
     "stato": {
       "senzaGuida": "Senza responsabile",
-      "scoperte": "Con posizioni scoperte",
+      "scoperte": "Con posizioni vacanti",
       "coperta": "Coperta"
     },
     "kpi": {
       "persone": "Persone",
       "posizioni": "Posizioni",
-      "scoperte": "Posizioni scoperte",
+      "scoperte": "Posizioni vacanti",
       "senzaGuida": "Senza responsabile"
     },
     "divisioni": {
       "titolo": "Divisioni",
-      "descrizione": "Le divisioni del cliente con chi le guida, le persone (comprese quelle delle unità sotto), le posizioni e le scoperte, dall'organigramma vivo.",
+      "descrizione": "Le divisioni del cliente con chi le guida, le persone (comprese quelle delle unità sotto), le posizioni, anche quelle vacanti, dall'organigramma vivo.",
       "quante": "Divisioni",
       "vuoto": "Nessuna divisione"
     },
     "direzioni": {
       "titolo": "Direzioni",
-      "descrizione": "Le direzioni del cliente con chi le guida, le persone, le posizioni e le scoperte, dall'organigramma vivo.",
+      "descrizione": "Le direzioni del cliente con chi le guida, le persone, le posizioni, anche quelle vacanti, dall'organigramma vivo.",
       "quante": "Direzioni",
       "vuoto": "Nessuna direzione"
     },
     "staff": {
       "titolo": "Staff del vertice",
-      "descrizione": "Le unità a staff del vertice (funzioni di controllo e direzioni a staff) con chi le guida, le persone, le posizioni e le scoperte, dall'organigramma vivo.",
+      "descrizione": "Le unità a staff del vertice (funzioni di controllo e direzioni a staff) con chi le guida, le persone, le posizioni, anche quelle vacanti, dall'organigramma vivo.",
       "quante": "Unità a staff",
       "vuoto": "Nessuna unità a staff"
     },
     "sede": {
       "titolo": "Sede Centrale",
-      "descrizione": "Tutto ciò che non è rete delle filiali: la Direzione Generale con le divisioni, le direzioni a staff e il Centro Operativo, con chi le guida, le persone, le posizioni e le scoperte, dall'organigramma vivo.",
+      "descrizione": "Tutto ciò che non è rete delle filiali: la Direzione Generale con le divisioni, le direzioni a staff e il Centro Operativo, con chi le guida, le persone, le posizioni, anche quelle vacanti, dall'organigramma vivo.",
       "quante": "Unità della sede",
       "vuoto": "Nessuna unità della sede"
     },
     "filiali": {
       "titolo": "Filiali",
-      "descrizione": "Le filiali del cliente con chi le guida, le persone, le posizioni e le scoperte, dall'organigramma vivo.",
+      "descrizione": "Le filiali del cliente con chi le guida, le persone, le posizioni, anche quelle vacanti, dall'organigramma vivo.",
       "quante": "Filiali",
       "vuoto": "Nessuna filiale"
     },
@@ -3181,7 +3181,21 @@
     },
     "elenco": {
       "descrizione_one": "Una persona, in ordine di cognome. Il nome apre la sua scheda.",
-      "descrizione_other": "{{count}} persone, in ordine di cognome. Il nome apre la sua scheda."
+      "descrizione_other": "{{count}} persone, in ordine di cognome. Il nome apre la sua scheda.",
+      "col": {
+        "persona": "Persona",
+        "unita": "Unità",
+        "perche": "Perché è qui"
+      },
+      "perche": {
+        "rischio": "rischio d'uscita {{fascia}}",
+        "obbligatori_one": "una formazione obbligatoria scaduta",
+        "obbligatori": "{{count}} formazioni obbligatorie scadute",
+        "certificazioni": "{{scadute}} scadute, {{inScadenza}} in scadenza: {{nomi}}",
+        "ferie": "giorni di ferie negli ultimi 12 mesi: {{giorni}}",
+        "straordinari": "ore di straordinario negli ultimi 12 mesi: {{ore}}",
+        "merito": "voto {{voto}}, {{lordo}} lordi annui contro una mediana del livello di {{mediana}} ({{scarto}} %)"
+      }
     },
     "riquadri": {
       "organico": {
@@ -3263,7 +3277,8 @@
       "clima": "Clima",
       "climaValore": "umore {{umore}} su 5",
       "climaIl": "Ultima rilevazione del clima il {{data}}, {{risposte}} risposte nei 90 giorni precedenti.",
-      "climaMai": "Il clima non è mai stato rilevato."
+      "climaMai": "Il clima non è mai stato rilevato.",
+      "climaNessuno": "nessuna risposta negli ultimi 90 giorni"
     },
     "unita": {
       "titolo": "Le unità a confronto",
@@ -3283,13 +3298,25 @@
       },
       "stato": {
         "inLinea": "In linea con l'azienda",
-        "daGuardare_one": "Da guardare: un segnale",
-        "daGuardare_other": "Da guardare: {{count}} segnali"
+        "daGuardare": "Da guardare: {{cosa}}"
+      },
+      "segnali": {
+        "rischio": "rischio d'uscita",
+        "obbligatori": "obbligatori scaduti",
+        "malattia": "malattia",
+        "talenti": "talenti a rischio"
       }
     },
     "breve": {
       "titolo": "Cosa hanno trovato gli agenti in {{cliente}}",
       "vaiAlGenerale": "Apri il Contesto Generale"
+    },
+    "tendenza": {
+      "annoPrima": "12 mesi prima: {{valore}}, {{verso}}",
+      "novantaPrima": "90 giorni prima: {{valore}}, {{verso}}",
+      "su": "in aumento",
+      "giu": "in calo",
+      "stabile": "stabile"
     }
   }
 }

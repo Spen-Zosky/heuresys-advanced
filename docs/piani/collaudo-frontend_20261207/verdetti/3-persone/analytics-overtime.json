@@ -1,0 +1,984 @@
+{
+  "rotta": "/analytics/overtime",
+  "gruppo": "GESTIONE DELLE PERSONE",
+  "sottogruppo": "Tempo di lavoro",
+  "voce": "Richieste di straordinario",
+  "file": "apps/web/src/app/(authenticated)/analytics/overtime/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «Gestione delle persone» (locales/it/shell.json:7) si legge in maiuscolo"
+    },
+    {
+      "criteri": [
+        "NV-05",
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «Richieste di straordinario» (locales/it/shell.json:48) e sottogruppo «Tempo di lavoro» (locales/it/shell.json:169) restano con le parole piene in minuscolo",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "Iniziale maiuscola per ogni parola piena della voce e del sottogruppo («Tempo di Lavoro», «Ferie e Permessi»)"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lib/menu-albero.ts:296 la rotta è una voce della barra nel suo ramo"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello della voce: nessun dettaglio da cui tornare"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "lib/agente/pagine-idonee.generated.ts:19 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo di filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina a 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "chiamate e console si leggono solo a pagina aperta",
+      "misura": "processo A: rete e console all'apertura e a ogni comando della pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "PC-01",
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "straordinari delle persone: stanno nel gruppo GESTIONE DELLE PERSONE"
+    },
+    {
+      "criteri": [
+        "PC-02",
+        "PC-07",
+        "ET-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:185 «Ambito {{kind}}» (locales/it/analytics.json:3) con il codice del livello",
+      "gravita": "lieve",
+      "classe": "ambito-in-codice",
+      "proposta": "Perimetro in parole"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le quattro sorelle di Tempo di lavoro non hanno un'ossatura comune: Presenze e Straordinari sono grafici senza finestra con l'ambito in codice, Ferie e permessi tre tabelle EntityTable senza finestra, Turni tabelle a mano con la finestra da 1 a 12 mesi (packages/shared/src/schemas/shifts.ts:12)",
+      "gravita": "media",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Ossatura comune per Tempo di lavoro: riga di perimetro, finestra uguale (da 1 a 36 mesi), sintesi con eccezioni, andamento, tabella EntityTable"
+    },
+    {
+      "criteri": [
+        "PC-04",
+        "VA-01",
+        "VA-02",
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:190-218 richieste, ore e compenso di tutta la storia; quattro grafici di distribuzione e nessuna eccezione (straordinario oltre i limiti del CCNL, richieste in attesa da giorni, unità fuori budget)",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Rispondere a «chi e dove fa troppo straordinario, e quanto costa questo mese?»"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/repository.ts:1032-1039 totali del server con lo stesso filtro delle serie"
+    },
+    {
+      "criteri": [
+        "PC-06",
+        "RS-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/service.ts:52-53 il livello TEAM prende le posizioni del sottoalbero delle unità dirette (modules/dashboard/repository.ts:393-419); chi è TEAM per un dominio funzionale (team_lead, process_owner: lib/scope/domains.ts:109-115) e non dirige unità ha l'elenco vuoto, e modules/analytics/repository.ts:1014 con l'elenco vuoto non filtra: vede richieste, ore e compenso di tutto il tenant, mentre la matrice gli nega la retribuzione (lib/scope/matrix.ts:79-86, COMPENSATION «none»)",
+      "gravita": "grave",
+      "classe": "perimetro-che-si-allarga-se-vuoto",
+      "proposta": "Elenco vuoto vuol dire nessuna riga; il compenso solo a chi ha la classe COMPENSATION"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "VD-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:208-216 il compenso in euro è retribuzione, ma la voce dichiara solo ACTIVITY (db/migrations/000557_le_voci_della_sidebar_v7_che_mancavano.sql:126) e il servizio non maschera niente (modules/analytics/service.ts:237-269): il mandato di piattaforma, che sulla retribuzione ha «mask» (lib/scope/matrix.ts:68), legge il compenso di tutti i tenant",
+      "gravita": "media",
+      "classe": "classe-di-dato-non-dichiarata",
+      "proposta": "Classe COMPENSATION sulla voce e maschera del compenso come in /analytics/compensation"
+    },
+    {
+      "criteri": [
+        "PC-08",
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una pagina per gli straordinari; non è un catalogo"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/analytics.json:198 la nota dice che le ore delle richieste e quelle delle presenze sono le stesse",
+      "misura": "su RTL: ore approvate per mese contro lo straordinario delle presenze",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-02",
+        "VD-06",
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/repository.ts:1032-1039 riquadri di tutta la storia senza dirlo; e le misure affiancate hanno basi diverse: le ore contano anche le richieste respinte e annullate (modules/analytics/repository.ts:1034), il compenso no (modules/analytics/repository.ts:1035)",
+      "gravita": "media",
+      "classe": "misura-senza-periodo",
+      "proposta": "Finestra in testa e la stessa base (approvate) per ore e compenso, dichiarata"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:211-215 un compenso assente è «Non disponibile», non «0 €»"
+    },
+    {
+      "criteri": [
+        "VD-04",
+        "VD-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "richieste dal dato",
+      "misura": "su RTL: straordinario per persona entro i limiti annui del CCNL del credito",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-08",
+        "VD-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna tabella di righe"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "richieste dal dato",
+      "misura": "su RTL: nessuna richiesta di prova",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "totali del server"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/repository.ts:1070 mesi dalle date",
+      "misura": "su RTL: nessun mese futuro",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VA-03",
+        "VA-07",
+        "VA-08",
+        "VA-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun confronto con il mese prima, nessuna scomposizione del compenso per unità, nessuna graduatoria per costo, nessuna proiezione a fine anno",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Compenso per unità ordinato per impatto, contro l'anno prima, con la proiezione"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:273-295 andamento mensile delle ore"
+    },
+    {
+      "criteri": [
+        "VA-05",
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro della pagina è quello delle assenze (lib/quadro-aree.ts:30): ferie, giorni d'assenza, richieste d'assenza in attesa (modules/quadro/lenti.ts:284-338); niente sugli straordinari",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Segnali sugli straordinari: oltre soglia, in attesa da giorni, unità oltre il budget"
+    },
+    {
+      "criteri": [
+        "VA-06",
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/service.ts:247-252 ore e compenso per stato arrivano; la torta usa solo i conteggi (page.tsx:233), e generatedAt (modules/analytics/service.ts:268) non si mostra",
+      "gravita": "media",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Ore e compenso per stato nella tabella della torta; data dei dati"
+    },
+    {
+      "criteri": [
+        "VA-15",
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le richieste in attesa sono una fetta della torta: non si sa chi deve decidere, da quando, né si arriva alle richieste",
+      "gravita": "media",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "Elenco delle richieste in attesa con chi decide e da quando, verso /approvals"
+    },
+    {
+      "criteri": [
+        "VA-10",
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "riquadri e quattro grafici"
+    },
+    {
+      "criteri": [
+        "VA-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano"
+    },
+    {
+      "criteri": [
+        "RA-01",
+        "RA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:33-40 una torta per sei stati (packages/shared/src/schemas/analytics.ts:270-277) con quattro colori di serie (page.tsx:23-28): due stati ripetono il colore di altri",
+      "gravita": "lieve",
+      "classe": "torta-oltre-cinque-parti",
+      "proposta": "Barre orizzontali per stato con i colori di significato"
+    },
+    {
+      "criteri": [
+        "RA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "i grafici non hanno un gestore del clic (app/(authenticated)/_charts-client.tsx:330-339): non si scende dal mese o dall'unità alle persone",
+      "gravita": "lieve",
+      "classe": "grafico-statico",
+      "proposta": "Grafici che portano alle richieste"
+    },
+    {
+      "criteri": [
+        "RA-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:308 altezza 280 per tutte le unità",
+      "misura": "processo A: con il mandato HR tutte le unità leggibili",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "RA-05",
+        "RA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:97 e 290 i mesi «2026-03» sull'asse e nella tabella",
+      "gravita": "lieve",
+      "classe": "periodo-grezzo-a-video",
+      "proposta": "«mar 2026»"
+    },
+    {
+      "criteri": [
+        "RA-07",
+        "AC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:35 gli stati prendono i colori della palette in ordine di frequenza: «Respinta» può essere verde e «Approvata» rossa a seconda dei dati",
+      "gravita": "lieve",
+      "classe": "stato-senza-colore-di-significato",
+      "proposta": "Colore fisso per stato (approvata verde, respinta rossa, in attesa ambra)"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:202 ore arrotondate"
+    },
+    {
+      "criteri": [
+        "RA-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "assi da zero"
+    },
+    {
+      "criteri": [
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun organigramma"
+    },
+    {
+      "criteri": [
+        "ET-01",
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Richieste di straordinario» (locales/it/shell.json:48, locales/it/analytics.json:180) promette la coda delle richieste; la pagina è un'analisi aggregata",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "«Analisi degli straordinari», con la coda in Approvazioni"
+    },
+    {
+      "criteri": [
+        "ET-08",
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «Richieste di straordinario» (locales/it/shell.json:48, locales/it/analytics.json:180)"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/analytics.json:188 il compenso dice che cosa esclude"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/repository.ts:1082 «(senza unità)» scritto nella query",
+      "gravita": "lieve",
+      "classe": "testo-composto-nel-server",
+      "proposta": "Testo dalla traduzione"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/analytics.json:198 rimanda ad «Analisi presenze», che nella barra si chiama «Presenze» (locales/it/shell.json:47)",
+      "gravita": "lieve",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Nome della voce"
+    },
+    {
+      "criteri": [
+        "ET-06",
+        "ET-07",
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun nome di persona; un nome per concetto"
+    },
+    {
+      "criteri": [
+        "ET-09",
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/analytics.json:205 «Non ci sono richieste di straordinario nel tuo ambito al momento.» senza il passo dopo",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Dire dove si registrano"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "aiuto sui riquadri",
+      "misura": "processo A: l'aiuto spiega il compenso stimato",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-01",
+        "TB-02",
+        "TB-03",
+        "TB-04",
+        "TB-05",
+        "TB-06",
+        "TB-07",
+        "TB-08",
+        "TB-09",
+        "TB-10",
+        "TB-11",
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna tabella di righe: le tabelle equivalenti dei grafici sono del componente comune"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:222 due grafici affiancati della stessa altezza (320)"
+    },
+    {
+      "criteri": [
+        "SP-03",
+        "SP-04",
+        "SP-05",
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:178-188 intestazione e larghezza comuni; riquadri, distribuzioni, andamento, unità"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo"
+    },
+    {
+      "criteri": [
+        "IN-01",
+        "IN-02",
+        "IN-03",
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando"
+    },
+    {
+      "criteri": [
+        "IN-04",
+        "IN-05",
+        "IN-06",
+        "IN-08",
+        "IN-10",
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione, finestra o filtro"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "`analytics:view` anche a BLUEPRINT_MANAGER e PROCESS_OWNER (db/migrations/000057_analytics_permission_seed.sql:25, :27)",
+      "misura": "processo A: con un Responsabile del modello la voce compare e che cosa mostra",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:161-167 errore (e caricamento) senza intestazione; rotella di components/stato-pagina.tsx:32-46",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Intestazione e scheletro"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:164 StatoErrore con «Riprova»"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "components/stato-pagina.tsx:130",
+      "misura": "processo A: con un ruolo senza analytics:view",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una chiamata"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/repository.ts:1032-1098 cinque letture su tutta la storia",
+      "misura": "processo A: tempo alla pagina utilizzabile con il mandato HR",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna frase di sintesi sugli straordinari",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una frase in testa"
+    },
+    {
+      "criteri": [
+        "AG-02",
+        "AG-03",
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta d'agente a video"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente grezzo"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "rotta /v1/analytics/overtime",
+      "misura": "processo A: l'assistente legge le stesse misure con lo stesso perimetro",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-03",
+        "AC-04",
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nomi accessibili dei grafici (page.tsx:236, 260), riquadri leggibili, titolo h1 e sezioni h2"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "compenso aggregato per il perimetro",
+      "misura": "su RTL: con un perimetro di una o due persone il compenso totale è la paga di una persona",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "aggregati senza nomi"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione"
+    },
+    {
+      "criteri": [
+        "MK-01",
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Workday governa lo straordinario dentro l'ottimizzazione del lavoro: copertura per ruolo e sede, controllo del costo del lavoro e del rischio di esaurimento («Control labor costs and prevent burnout», https://www.workday.com/en-us/products/workforce-management/scheduling.html, letta il 2026-12-07); qui distribuzioni senza soglie",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Straordinario contro budget e copertura, con gli avvisi"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "grafici dal dato",
+      "misura": "su RTL: grafici pieni",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "EChartsCard e StatsCard comuni"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "sys_overtime",
+      "misura": "su RTL: richieste dell'ultimo mese",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:211-212 il commento tecnico resta nel codice; a video nessuno strumento interno"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:208-216 il compenso in euro è retribuzione, ma la voce dichiara solo ACTIVITY (db/migrations/000557_le_voci_della_sidebar_v7_che_mancavano.sql:126) e il servizio non maschera niente (modules/analytics/service.ts:237-269): il mandato di piattaforma, che sulla retribuzione ha «mask» (lib/scope/matrix.ts:68), legge il compenso di tutti i tenant",
+      "gravita": "media",
+      "classe": "classe-di-dato-non-dichiarata",
+      "proposta": "Classe COMPENSATION sulla voce e maschera del compenso come in /analytics/compensation"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra percentuali di raggiungimento di obiettivi o indicatori"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra regole, permessi o impostazioni come in vigore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro di questa pagina, area «assenze» (lib/quadro-aree.ts:30), porta lo stesso segnale: quadro/lenti.ts:309-311 segnala chi ha più di 20 giorni di ferie da godere in qualunque mese dell'anno, contando anche la quota non ancora maturata: a gennaio quasi tutti, a novembre in ritardo",
+      "gravita": "media",
+      "classe": "calcolo-che-ignora-il-calendario",
+      "proposta": "Confrontare il residuo con la quota attesa alla data (maturato meno goduto rispetto al mese) e con le scadenze di legge, non con un numero fisso"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro di questa pagina porta lo stesso segnale (lib/quadro-aree.ts:30): quadro/lenti.ts:317-318 dice che le ferie accumulate «vanno pianificate» senza la norma da cui nasce l'obbligo (D.Lgs. 66/2003 art. 10: due settimane nell'anno, il resto entro i diciotto mesi successivi) né la scadenza che ne deriva per ciascuna persona",
+      "gravita": "lieve",
+      "classe": "obbligo-senza-norma",
+      "proposta": "Citare la norma nel segnale e contare le persone per scadenza (anno in corso, diciotto mesi)"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra a chi guarda un punteggio calcolato su di lui"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è divisa in schede"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lib/quadro-aree.ts:30 porta qui le lenti delle assenze: «Vedi i saldi» manda a /time-off, che i saldi non li ha (quadro/lenti.ts:320; (authenticated)/time-off/page.tsx:107-173 ha richieste, regole e movimenti), e il percorso delle richieste in attesa elenca i passi d'approvazione di chi guarda, di qualunque tipo (quadro/risoluzione.ts:50-56, :60), non le richieste di assenza che la lente ha contato (quadro/lenti.ts:288-291)",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Portare il segnale sulle ferie a un elenco dei saldi per persona e far elencare al percorso le sole richieste di assenza"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il conto delle richieste in attesa viene dalla tabella delle richieste (quadro/lenti.ts:288-291) e il percorso legge i passi aperti a nome di chi guarda (quadro/risoluzione.ts:50-56), non gli avvisi"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le tre lenti delle assenze contano sul perimetro di chi guarda (quadro/lenti.ts:24-28): nessuna è esclusa e contata come fatta"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lib/quadro-aree.ts:30 dà alla pagina degli straordinari le lenti delle assenze (quadro/lenti.ts:285-339): richieste di ferie, ferie accumulate e giorni di assenza, nessuna sugli straordinari",
+      "gravita": "media",
+      "classe": "segnali-non-pertinenti-alla-pagina",
+      "proposta": "Dare alla pagina lenti sugli straordinari (ore oltre soglia, compensi da approvare)"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha campi mascherati: l'importo non si maschera mai (vedi RS-07)"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "BLUEPRINT_MANAGER e PROCESS_OWNER hanno analytics:view (db/migrations/000057_analytics_permission_seed.sql:22-29) e il livello TENANT delle analisi (scope/domains.ts:267-271, :351-352); il servizio restituisce il compenso degli straordinari senza nessuna maschera, nemmeno quella di piattaforma (analytics/service.ts:237-247), filtrato solo per tenant (analytics/repository.ts:1010-1014), e la pagina lo mostra in euro (page.tsx:213)",
+      "gravita": "grave",
+      "classe": "mandato-non-hr-su-dato-sensibile",
+      "proposta": "Mascherare totalCompensationEur come la retribuzione (piattaforma e vertici) e togliere i mandati non HR dal livello TENANT delle analisi sulle persone"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/repository.ts:1013 filtra il tenant degli straordinari per chi non è di piattaforma"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lo stesso compenso, che nelle retribuzioni passa da mascheraPaga (compensation/service.ts:111-122) e nelle analisi retributive esclude i vertici e si maschera alla piattaforma (analytics/service.ts:125, :142), qui esce intero (analytics/service.ts:237-247)",
+      "gravita": "media",
+      "classe": "regola-di-riservatezza-contraddittoria",
+      "proposta": "Applicare al compenso degli straordinari la stessa regola della retribuzione"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "in questa pagina la persona non scrive niente di sé"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra previsioni né proiezioni"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari: non c'è un'ipotesi da porre"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di governo degli agenti: non c'è un agente da sospendere, riprendere o limitare"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/risoluzione.ts:111 il primo passo del percorso aperto da «Risolvi» (components/quadro-insight.tsx:53-63) dice «L'agente di area elenca che cosa è fuori posto e propone la correzione», ma chi elenca è una query SQL con soglie fisse (quadro/lenti.ts:4-7): una regola presentata come agente",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Chiamare il passo «Regola del quadro» e dire quale query conta, finché un agente con nome e scheda non fa davvero quel lavoro"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/risoluzione.ts:111 nomina «l'agente di area» senza un nome e senza un rimando alla sua scheda: chi guarda non sa quale Capo di divisione (ADR-0063) firma il segnale né dove leggerne il mandato",
+      "gravita": "lieve",
+      "classe": "organizzazione-ghost-senza-agenti",
+      "proposta": "Dare a ogni segnale l'agente che lo produce, con il nome e il collegamento alla sua scheda; finché l'agente non esiste, non nominarlo"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "shared/src/schemas/quadro.ts:39-51 l'insight non ha un campo di giudizio, e la voce del quadro (components/quadro-insight.tsx:34-77) offre solo «Risolvi» o il rimando: chi riceve il segnale non può dire se è stato utile né perché",
+      "gravita": "media",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Aggiungere a ogni voce del quadro «utile / inutile / sbagliato perché…», con una rotta che registri il giudizio e lo restituisca alla lente o all'agente (ADR-0063 D7)"
+    }
+  ]
+}

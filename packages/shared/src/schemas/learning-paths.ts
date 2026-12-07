@@ -24,6 +24,9 @@ export type LearningPath = z.infer<typeof LearningPathSchema>;
 export const LearningPathListQuerySchema = z.object({
   isGlobal: queryBoolean().optional(),
   search: z.string().min(1).max(255).optional(),
+  /** Il mio spazio (Enzo, 7/12/2026), come R5 delle posizioni: il mandato di piattaforma filtra
+   *  per tenant (le pagine personali passano il suo). Per chi ha un tenant è ignorato. */
+  tenantId: z.uuid().optional(),
   ...paginationFields(200, 50),
 });
 export type LearningPathListQuery = z.infer<typeof LearningPathListQuerySchema>;

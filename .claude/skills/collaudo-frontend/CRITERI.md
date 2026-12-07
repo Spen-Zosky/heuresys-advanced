@@ -2,9 +2,9 @@
 
 Lista viva dei criteri con cui si giudica ogni pagina, ogni sezione e ogni dato del frontend di heuresys-advanced. La usa la skill `collaudo-frontend` nel processo B (collaudo dal codice) e nel processo C; il processo A ne usa gli identificativi per classificare ciò che trova. La lista non si consulta a campione: nel processo B ogni criterio si applica a ogni pagina del perimetro, e dove non si applica si scrive perché.
 
-Criteri attivi: 155
+Criteri attivi: 156
 
-Ultimo aggiornamento: 2026-12-07 (prima versione, thread «Estendere la skill di collaudo del frontend»; NV-07 affinato e NV-09, NV-10, NV-11 nuovi dal thread «Proporre una navigazione coerente fra pagine»).
+Ultimo aggiornamento: 2026-12-07 (prima versione, thread «Estendere la skill di collaudo del frontend»; NV-07 affinato e NV-09, NV-10, NV-11 nuovi dal thread «Proporre una navigazione coerente fra pagine»; PC-10 nuovo dal thread «Limitare Il mio spazio ai dati dell'utente»).
 
 ## Come è fatto un criterio
 
@@ -78,6 +78,12 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Difetto tipico:** in Struttura le famiglie di mansione sono quelle di piattaforma, senza tenant, e i ruoli uniscono catalogo comune e ruoli del tenant: chi guarda RTL vede il catalogo di tutti (/job-catalog); i modelli operativi sono l'elenco intero, senza dire quale ha scelto il tenant (/organization/operating-models).
 - **Nel codice:** repository senza filtro `tenant_id` sulla tabella del catalogo, `UNION` fra catalogo comune e righe del tenant senza una colonna d'uso, nessun conteggio delle posizioni collegate.
 - **Origine:** collaudo B del 2026-12-07, gruppo ORGANIZZAZIONE › Struttura (/job-catalog, /organization/operating-models).
+
+### PC-10 · Il mio spazio è solo della persona collegata
+- **Domanda:** in ogni pagina, sottogruppo e scheda del gruppo IL MIO SPAZIO, ogni dato mostrato o gestito riguarda il dominio e il perimetro della persona collegata (i suoi dati, il suo lavoro da fare, le sue squadre, le scelte che fa per sé), e ogni elenco da cui sceglie è quello della sua azienda e non il catalogo di tutti?
+- **Difetto tipico:** «La mia posizione» apre l'organigramma di tutto il cliente (/me/org-chart); «Occupazioni compatibili» ha una ricerca libera in tutto il catalogo ESCO che non parla della persona (/me/matching); un mandato di piattaforma sceglie la posizione obiettivo, il percorso o la competenza fra quelle di tutti i clienti (/me/career/target, /me/learning/catalogue, /me/skills/self-assessment); «Il mio team» scarica la rubrica dell'intera azienda per scrivere i nomi della squadra (/me/team).
+- **Nel codice:** sotto `app/(authenticated)/me/` una chiamata che non è `/v1/me/*` (`/v1/positions`, `/v1/skills`, `/v1/learning-paths`, `/v1/matching/search`), un rimando a una pagina di governo, un componente condiviso che legge il perimetro di chi guarda (`useRubrica`, organigramma), un servizio che per `PLATFORM_ADMIN` toglie il filtro del tenant anche sulle rotte personali.
+- **Origine:** Enzo, 2026-12-07 19:11 UTC, thread «Limitare Il mio spazio ai dati dell'utente»: «in quel gruppo e nei suoi sottogruppi i dati da gestire e presentare sono solo quelli che riguardano il dominio e il perimetro dell'utente loggato, altrimenti non ha senso chiamarlo IL MIO SPAZIO».
 
 ## VD — Verità del dato
 
@@ -952,3 +958,4 @@ Una riga per ogni criterio aggiunto, corretto o ritirato dopo la prima versione:
 | 2026-12-07 | NV-09 | aggiunto: un clic nella pagina non cambia contesto senza dirlo | Enzo, 2026-12-07 17:11 UTC, thread «Proporre una navigazione coerente fra pagine» | /admin/roles, /recruiting/requisitions |
 | 2026-12-07 | NV-10 | aggiunto: schede e barra seguono una regola sola | Enzo, 2026-12-07 17:11 UTC, thread «Proporre una navigazione coerente fra pagine» | /career-succession, /admin/roles |
 | 2026-12-07 | NV-11 | aggiunto: la navigazione si giudica sull'intero sistema | Enzo, 2026-12-07 17:11 UTC, thread «Proporre una navigazione coerente fra pagine» | barra delle schede, tutte le pagine |
+| 2026-12-07 | PC-10 | aggiunto: Il mio spazio mostra e gestisce solo il dominio e il perimetro della persona collegata | Enzo, 2026-12-07 19:11 UTC, thread «Limitare Il mio spazio ai dati dell'utente» | /me/org-chart, /me/matching, /me/team, /me/career/target |

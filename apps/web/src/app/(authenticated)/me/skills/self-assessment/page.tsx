@@ -14,6 +14,7 @@ import { StatusPill } from "@/components/status-pill";
 import { usePaginatedList } from "@/lib/hooks/use-paginated-list";
 import { useDebouncedValue } from "@/lib/hooks/use-debounced-value";
 import { apiFetch } from "../../../../../lib/api/fetch";
+import { useCurrentUser } from "@/lib/api/auth";
 import { limiteMassimo } from "../../../../../lib/contratto";
 import { CreateMeSelfAssessmentBodySchema } from "@heuresys/shared";
 
@@ -41,10 +42,15 @@ export default function MeSelfAssessmentPage() {
   // (migration 000175). The endpoint's `search` does ILIKE on name OR code, the
   // same match the client filter did.
   const debouncedFilter = useDebouncedValue(filter, 300);
+  const me = useCurrentUser();
+  const casa = me.data?.tenantId ?? me.data?.homeTenantId ?? undefined;
   const skills = usePaginatedList<Skill>({
     queryKey: ["skills", "picker"],
     path: "/v1/skills",
-    params: { search: debouncedFilter },
+    // Il mio spazio (Enzo, 7/12/2026): il catalogo della mia azienda, anche per un mandato di
+    // piattaforma; si chiede solo quando si sa qual è.
+    params: { search: debouncedFilter, tenantId: casa },
+    enabled: me.isSuccess,
     initialPageSize: 50,
   });
 

@@ -15,6 +15,7 @@ import { StatusPill } from "@/components/status-pill";
 import { usePaginatedList } from "@/lib/hooks/use-paginated-list";
 import { useDebouncedValue } from "@/lib/hooks/use-debounced-value";
 import { apiFetch } from "../../../../../lib/api/fetch";
+import { useCurrentUser } from "@/lib/api/auth";
 
 // Derivato dal contratto (S1101, 2026-09-14). Prima il form aveva `targetDate` e `notes`, che il
 // contratto `CreateMeCareerTargetBodySchema` non dichiara: l'API scartava le due chiavi in silenzio
@@ -34,10 +35,15 @@ export default function MeCareerTargetPage() {
   // already at 81% of its ceiling (162 positions) and would have started hiding
   // rows silently as the tenant grew.
   const debouncedFilter = useDebouncedValue(filter, 300);
+  const me = useCurrentUser();
+  const casa = me.data?.tenantId ?? me.data?.homeTenantId ?? undefined;
   const positions = usePaginatedList<Position>({
     queryKey: ["positions", "picker"],
     path: "/v1/positions",
-    params: { search: debouncedFilter },
+    // Il mio spazio (Enzo, 7/12/2026): il catalogo della mia azienda, anche per un mandato di
+    // piattaforma; si chiede solo quando si sa qual è.
+    params: { search: debouncedFilter, tenantId: casa },
+    enabled: me.isSuccess,
     initialPageSize: 50,
   });
 

@@ -68,9 +68,11 @@ describe("/v1/teams/* + /v1/me/team integration (WS-4 R1b)", () => {
     const all = await pool.query<{ team_code: string }>(
       `SELECT DISTINCT t.team_code FROM sys.sys_teams t
          JOIN sys.sys_users u ON lower(u.user_email) = 'marco.rinaldi@rtl-bank.org'
-        WHERE t.team_lead_user_id = u.user_id
-           OR EXISTS (SELECT 1 FROM sys.sys_team_members m
-                       WHERE m.team_member_team_id = t.team_id AND m.team_member_user_id = u.user_id)
+        WHERE t.team_is_active
+          AND (t.team_lead_user_id = u.user_id
+               OR EXISTS (SELECT 1 FROM sys.sys_team_members m
+                           WHERE m.team_member_team_id = t.team_id AND m.team_member_user_id = u.user_id
+                             AND m.team_member_is_active))
         ORDER BY t.team_code`,
     );
     leaderTeamCodes = all.rows.map((r) => r.team_code);
@@ -134,6 +136,24 @@ describe("/v1/teams/* + /v1/me/team integration (WS-4 R1b)", () => {
     const lead = cfo!.members.find((m) => m.role === "LEAD");
     expect(lead?.email).toBe("marco.rinaldi@rtl-bank.org");
     expect(cfo!.members.some((m) => m.email === "antonio.parisi@rtl-bank.org" && m.role === "MEMBER")).toBe(true);
+  });
+
+  it("GET /v1/me/team: solo la squadra di oggi, con «Cognome, Nome» e posizione (Il mio spazio, PC-10)", async () => {
+    const r = await suite.app.inject({
+      method: "GET", url: "/v1/me/team", headers: { cookie: ch(memberS.cookies) },
+    });
+    expect(r.statusCode).toBe(200);
+    const body = r.json() as {
+      teams: Array<{ isActive: boolean; memberCount: number; members: Array<{ isActive: boolean; etichetta?: string | null; posizione?: string | null }> }>;
+    };
+    expect(body.teams.length).toBeGreaterThan(0);
+    for (const t of body.teams) {
+      expect(t.isActive).toBe(true);
+      expect(t.members.every((m) => m.isActive)).toBe(true);
+      expect(t.members.length).toBe(t.memberCount);
+      // la pagina non scarica più la rubrica: il nome leggibile arriva con la squadra
+      expect(t.members.every((m) => typeof m.etichetta === "string" && m.etichetta.length > 0)).toBe(true);
+    }
   });
 
   it("GET /v1/me/team returns BOTH of the TEAM_LEADER's teams (lead + member)", async () => {

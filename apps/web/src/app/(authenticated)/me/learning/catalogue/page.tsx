@@ -8,6 +8,7 @@ import { Badge, Button, Input } from "@heuresys/ui";
 import { PageHeader } from "@/components/intestazione-pagina";
 import type { LearningPath, MeLearningResponse } from "@heuresys/shared";
 import { apiFetch } from "@/lib/api/fetch";
+import { useCurrentUser } from "@/lib/api/auth";
 import { usePaginatedList } from "@/lib/hooks/use-paginated-list";
 import { useDebouncedValue } from "@/lib/hooks/use-debounced-value";
 import { EntityTable, type DataColumn } from "@/components/data-table-panel";
@@ -23,10 +24,15 @@ export default function MeLearningCataloguePage() {
   // the old `?limit=200` + in-browser filter made everything past the first 200
   // unreachable. `search` does ILIKE on name OR code — the same match.
   const debouncedFilter = useDebouncedValue(filter, 300);
+  const me = useCurrentUser();
+  const casa = me.data?.tenantId ?? me.data?.homeTenantId ?? undefined;
   const paths = usePaginatedList<LearningPath>({
     queryKey: ["learning-paths", "catalogue"],
     path: "/v1/learning-paths",
-    params: { search: debouncedFilter },
+    // Il mio spazio (Enzo, 7/12/2026): il catalogo della mia azienda, anche per un mandato di
+    // piattaforma; si chiede solo quando si sa qual è.
+    params: { search: debouncedFilter, tenantId: casa },
+    enabled: me.isSuccess,
   });
 
   // D2-21: un percorso gia' assegnato (anche completato) non si offre come «Iscriviti»

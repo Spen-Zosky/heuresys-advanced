@@ -29,7 +29,8 @@ function visible(actor: ActorContext, p: LearningPath): boolean {
 
 export const learningPathsService = {
   async list(actor: ActorContext, query: LearningPathListQuery) {
-    const tenantId = isPlatform(actor) ? undefined : actor.tenantId ?? undefined;
+    // Il mio spazio: la piattaforma può chiedere un tenant solo (globali OR quel tenant).
+    const tenantId = isPlatform(actor) ? query.tenantId : actor.tenantId ?? undefined;
     return repo.listPaths(pool, { tenantId, query });
   },
 

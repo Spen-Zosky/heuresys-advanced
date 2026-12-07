@@ -8,7 +8,7 @@ sintesi: Due regole trasversali per tutta la piattaforma - pertinenza al tipo di
 
 # Dati coerenti con il tenant e proposte di vera crescita
 
-Proposta per Enzo, 7 dicembre 2026. Misure in sola lettura sulla produzione di advanced (VM, database `heuresys_advanced`), alle 21:10-21:40 UTC; le query sono in `misure/` e i risultati in `MISURE.md`. Nessun codice cambiato, nessun rilascio.
+Proposta per Enzo, 7 dicembre 2026. Misure in sola lettura sulla produzione di advanced (VM, database `heuresys_advanced`), fra le 21:05 e le 21:12 UTC; le query sono in `misure/` e i risultati in `MISURE.md`. Nessun codice cambiato, nessun rilascio.
 
 ## In breve
 

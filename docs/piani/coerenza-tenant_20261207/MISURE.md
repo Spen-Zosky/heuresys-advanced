@@ -12,7 +12,7 @@ I numeri qui sotto sono una fotografia e invecchiano: si rifanno con le query di
 
 `ssh oracle-vm-default "cd ~/heuresys-advanced && git fetch -q origin <ramo> && git show FETCH_HEAD:docs/piani/coerenza-tenant_20261207/misure/<file> | (. deploy/postgres/env-agenti.sh >/dev/null && PGOPTIONS='-c default_transaction_read_only=on' psql -h localhost -d heuresys_advanced -XAt -F'|' -f -)"`
 
-Eseguite fra le 21:10 e le 21:40 UTC del 2026-12-07.
+Eseguite fra le 21:05 e le 21:12 UTC del 2026-12-07.
 
 ## Profilo di RTL (`sys.sys_tenancies.tenant_metadata`)
 

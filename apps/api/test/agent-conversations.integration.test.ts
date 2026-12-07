@@ -242,3 +242,51 @@ describe("attività, eventi e proposte", () => {
     expect(codice).toBe("23514");
   });
 });
+
+describe("archiviare, ripristinare ed eliminare (000557)", () => {
+  it("la persona archivia e ripristina, una o tante; l'elenco separa attive e archiviate", async () => {
+    const c1 = await svc.create(anna, { agentCode: "assistente-hr", title: "Da archiviare 1" });
+    const c2 = await svc.create(anna, { agentCode: "assistente-hr", title: "Da archiviare 2" });
+    expect(c1.archivedAt).toBeNull();
+    const r = await svc.manage(anna, { azione: "ARCHIVIA", ids: [c1.id, c2.id] });
+    expect(new Set(r.fatte)).toEqual(new Set([c1.id, c2.id]));
+    expect(r.saltate).toEqual([]);
+    const attive = await svc.list(anna);
+    const archiviate = await svc.list(anna, true);
+    expect(attive.some((x) => x.id === c1.id || x.id === c2.id)).toBe(false);
+    expect(archiviate.filter((x) => x.id === c1.id || x.id === c2.id)).toHaveLength(2);
+    expect(archiviate.every((x) => x.archivedAt !== null)).toBe(true);
+    // archiviare due volte non cambia niente
+    expect((await svc.manage(anna, { azione: "ARCHIVIA", ids: [c1.id] })).fatte).toEqual([]);
+    expect((await svc.manage(anna, { azione: "RIPRISTINA", ids: [c1.id] })).fatte).toEqual([c1.id]);
+    expect((await svc.list(anna)).some((x) => x.id === c1.id)).toBe(true);
+  });
+
+  it("eliminare toglie la conversazione con le sue attività; un'altra persona non tocca niente", async () => {
+    const c = await svc.create(agente, { agentCode: "assistente-hr", title: "Da eliminare" });
+    const a = await svc.createActivity(agente, c.id, { prompt: "prova" });
+    await svc.updateActivity(agente, a.id, { status: "FATTA", result: "fatto" });
+    // Bruno non vede la conversazione di Anna: niente cambia, e non compare in nessuna lista
+    expect(await svc.manage(bruno, { azione: "ELIMINA", ids: [c.id] })).toEqual({ fatte: [], saltate: [] });
+    expect((await svc.get(anna, c.id)).id).toBe(c.id);
+    expect(await svc.manage(anna, { azione: "ELIMINA", ids: [c.id] })).toEqual({ fatte: [c.id], saltate: [] });
+    expect(await codiceDi(svc.get(anna, c.id))).toBe("NOT_FOUND");
+    const figlie = await pool.query(`SELECT 1 FROM sys.sys_agent_activities WHERE agent_activity_id = $1`, [a.id]);
+    expect(figlie.rowCount).toBe(0);
+  });
+
+  it("una conversazione con un giro aperto non si archivia né si elimina; il gettone d'agente non gestisce", async () => {
+    const c = await svc.create(agente, { agentCode: "assistente-hr", title: "Al lavoro" });
+    await svc.createActivity(agente, c.id, { prompt: "lavora" });
+    expect(await svc.manage(anna, { azione: "ELIMINA", ids: [c.id] })).toEqual({ fatte: [], saltate: [c.id] });
+    expect(await svc.manage(anna, { azione: "ARCHIVIA", ids: [c.id] })).toEqual({ fatte: [], saltate: [c.id] });
+    expect(await codiceDi(svc.manage(agente, { azione: "ELIMINA", ids: [c.id] }))).toBe("AGENT_CANNOT_MANAGE_CONVERSATIONS");
+  });
+
+  it("una domanda nuova in una conversazione archiviata la riporta fra le attive", async () => {
+    const c = await svc.create(anna, { agentCode: "assistente-hr", title: "Torna attiva" });
+    await svc.manage(anna, { azione: "ARCHIVIA", ids: [c.id] });
+    await svc.createActivity(agente, c.id, { prompt: "di nuovo" });
+    expect((await svc.get(anna, c.id)).archivedAt).toBeNull();
+  });
+});

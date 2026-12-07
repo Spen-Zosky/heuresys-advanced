@@ -52,6 +52,8 @@ export const AGENT_CONVERSATION_ERRORS = {
   ACTIVITY_CLOSED: "AGENT_ACTIVITY_CLOSED",
   /** La conversazione ha già un giro aperto: uno alla volta (000513). */
   CONVERSATION_BUSY: "AGENT_CONVERSATION_BUSY",
+  /** Un gettone d'agente non archivia né elimina le conversazioni: lo fa solo la persona (000557). */
+  AGENT_CANNOT_MANAGE: "AGENT_CANNOT_MANAGE_CONVERSATIONS",
   /** Il database ha rifiutato la riga (forma, misura, scadenza). */
   RULE: "AGENT_CONVERSATION_RULE",
 } as const;
@@ -82,6 +84,8 @@ export const AgentConversationSummarySchema = z.object({
   updatedAt: z.string(),
   /** Lo stato dell'ultima attività, `null` se non ce n'è ancora una. */
   lastActivityStatus: AgentActivityStatusSchema.nullable(),
+  /** Quando la persona l'ha archiviata; `null` = attiva (000557). */
+  archivedAt: z.string().nullable(),
 });
 export type AgentConversationSummary = z.infer<typeof AgentConversationSummarySchema>;
 
@@ -94,6 +98,30 @@ export const AgentConversationSchema = AgentConversationSummarySchema.extend({
 export type AgentConversation = z.infer<typeof AgentConversationSchema>;
 
 export const AgentConversationListResponseSchema = z.object({ items: z.array(AgentConversationSummarySchema) });
+
+/** L'elenco mostra le attive (predefinito) oppure le archiviate. */
+export const AgentConversationListQuerySchema = z.object({
+  archiviate: z.enum(["true", "false"]).default("false").transform((v) => v === "true"),
+});
+
+/**
+ * Archiviare, ripristinare o eliminare conversazioni, una o tante insieme (richiesta di Enzo del
+ * 2026-12-07). Solo la persona proprietaria; una conversazione con un giro ancora aperto non si
+ * tocca e torna fra le `saltate`.
+ */
+export const AGENT_CONVERSATION_MANAGE_ACTIONS = ["ARCHIVIA", "RIPRISTINA", "ELIMINA"] as const;
+export const ManageAgentConversationsBodySchema = z.object({
+  azione: z.enum(AGENT_CONVERSATION_MANAGE_ACTIONS),
+  ids: z.array(z.uuid()).min(1).max(200),
+});
+export type ManageAgentConversationsBody = z.infer<typeof ManageAgentConversationsBodySchema>;
+export const ManageAgentConversationsResponseSchema = z.object({
+  /** Le conversazioni cambiate (archiviate, ripristinate o eliminate). */
+  fatte: z.array(z.uuid()),
+  /** Quelle con un giro ancora aperto: restano come sono. */
+  saltate: z.array(z.uuid()),
+});
+export type ManageAgentConversationsResponse = z.infer<typeof ManageAgentConversationsResponseSchema>;
 
 export const AgentActivityEventSchema = z.object({
   seq: z.number().int(),

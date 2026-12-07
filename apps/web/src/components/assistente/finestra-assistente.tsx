@@ -21,11 +21,10 @@ import { formati } from "@/lib/format";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useTranslation } from "react-i18next";
-import { History, Lock, Maximize2, Minimize2, PanelLeftClose, SendHorizontal, Square, SquarePen, X } from "lucide-react";
+import { ChevronsRight, History, Lock, Maximize2, Minimize2, PanelLeftClose, SendHorizontal, Square, SquarePen, X } from "lucide-react";
 import { AgentLauncher, AgentSymbol, Button, type AgentActivityStatus } from "@heuresys/ui";
 import { AGENT_DEV_ENABLED, useAgentStream, type PendingApproval } from "@/lib/use-agent-stream";
 import { paginaIdonea } from "@/lib/agente/idoneita";
-import { titoloLeggibile } from "@/lib/agente/risposta";
 import {
   eCodice,
   fase,
@@ -43,6 +42,7 @@ import { LavoroInCorso } from "@/components/lavoro-in-corso";
 import { IspettoreAssistente, type ContenutoIspezionabile } from "./ispettore-assistente";
 import { RispostaAssistente } from "./risposta-assistente";
 import { AllegaDocumento, type BozzaPronta } from "./allega-documento";
+import { ElencoConversazioni } from "./elenco-conversazioni";
 
 const LARGHEZZA_DEFAULT = 880;
 const LARGHEZZA_MINIMA = 420;
@@ -285,41 +285,37 @@ function FinestraAssistente({ pathname, idonea }: { pathname: string; idonea: bo
           </header>
 
           <div className="relative flex min-h-0 flex-1">
-            {cronologia && (
+            {cronologia ? (
               <nav
                 aria-label={t("agente.cronologia")}
                 data-testid="agente-attivita-list"
                 className="absolute inset-y-0 left-0 z-10 flex w-72 max-w-[85%] shrink-0 flex-col border-r border-border bg-background lg:static lg:max-w-none lg:bg-muted/30"
               >
-                <p className="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("agente.cronologia")}</p>
-                <ul className="min-h-0 flex-1 space-y-0.5 overflow-y-auto px-2 pb-3">
-                  {agent.conversations.length === 0 && <li className="px-2 py-2 text-xs text-muted-foreground">{t("agente.attivitaVuota")}</li>}
-                  {agent.conversations.map((c) => {
-                    const scelta = c.id === agent.conversationId;
-                    return (
-                      <li key={c.id}>
-                        <button
-                          type="button"
-                          data-testid="agente-attivita-voce"
-                          aria-current={scelta ? "true" : undefined}
-                          disabled={agent.running}
-                          onClick={() => {
-                            void agent.resume(c.id);
-                            if (!schermoLargo()) setCronologia(false);
-                          }}
-                          className={`w-full rounded-md px-2 py-2 text-left text-sm transition-colors hover:bg-muted disabled:opacity-60 ${scelta ? "bg-muted font-medium" : ""}`}
-                        >
-                          <span className="break-words">{titoloLeggibile(c.title)}</span>
-                          <span className="mt-0.5 block text-xs text-muted-foreground">
-                            {c.lastActivityStatus ? `${stati[c.lastActivityStatus]} · ` : ""}
-                            {quando(c.updatedAt)}
-                          </span>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
+                <ElencoConversazioni
+                  attive={agent.conversations}
+                  onAggiorna={refreshConversations}
+                  attuale={agent.conversationId}
+                  occupato={agent.running}
+                  onRiprendi={(id) => {
+                    void agent.resume(id);
+                    if (!schermoLargo()) setCronologia(false);
+                  }}
+                  onAttualeTolta={agent.startNew}
+                  onComprimi={() => setCronologia(false)}
+                  stati={stati}
+                  quando={quando}
+                />
               </nav>
+            ) : (
+              // Elenco compresso: sugli schermi larghi resta una colonna sottile che lo riapre.
+              <div data-testid="agente-elenco-compresso" className="hidden w-11 shrink-0 flex-col items-center gap-1 border-r border-border bg-muted/30 py-2 lg:flex">
+                <IconButton etichetta={t("agente.espandiElenco")} testId="agente-espandi-elenco" onClick={() => setCronologia(true)}>
+                  <ChevronsRight className="h-4 w-4" aria-hidden />
+                </IconButton>
+                <span className="mt-1 text-[10px] font-medium text-muted-foreground [writing-mode:vertical-rl]">
+                  {t("agente.cronologia")} · {agent.conversations.length}
+                </span>
+              </div>
             )}
 
             <div data-testid="agente-page" className="flex min-w-0 flex-1 flex-col">

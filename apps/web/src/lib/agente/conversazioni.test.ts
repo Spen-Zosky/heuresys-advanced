@@ -3,7 +3,7 @@
  */
 import { describe, it, expect } from "vitest";
 import type { AgentProposal } from "@heuresys/shared/schemas/agent-conversations";
-import { attivitaAperta, propostaDaDecidere, ultimaAttivita } from "./conversazioni";
+import { attivitaAperta, propostaDaDecidere, selezioneVisibile, ultimaAttivita } from "./conversazioni";
 
 const proposta = (id: string, status: AgentProposal["status"], createdAt: string): AgentProposal => ({
   id, activityId: "a", kind: "SCRITTURA", tool: "hrx_x", input: {}, actionClass: null, personsCount: null,
@@ -33,5 +33,15 @@ describe("attività aperta e ultima", () => {
   it("l'ultima è la più recente in ordine di inizio", () => {
     expect(ultimaAttivita({ activities: [{ id: "1" }, { id: "2" }] as never })?.id).toBe("2");
     expect(ultimaAttivita({ activities: [] })).toBeUndefined();
+  });
+});
+
+describe("selezioneVisibile (000557)", () => {
+  it("tiene scelte solo le conversazioni ancora nell'elenco", () => {
+    const r = selezioneVisibile(new Set(["a", "b", "c"]), [{ id: "b" }, { id: "c" }, { id: "d" }]);
+    expect([...r].sort()).toEqual(["b", "c"]);
+  });
+  it("elenco vuoto, selezione vuota", () => {
+    expect(selezioneVisibile(new Set(["a"]), []).size).toBe(0);
   });
 });

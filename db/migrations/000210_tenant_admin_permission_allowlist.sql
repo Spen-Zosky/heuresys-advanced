@@ -48,6 +48,10 @@
 -- IDEMPOTENTE + twice-run safe. Authored: 2026-07-22 (S1027).
 -- ============================================================================
 
+-- RITIRO CON DATA (2026-12-07, P1.3, ADR-0067): 41 codici di questo elenco e di _ta_conserva sono
+-- RITIRATI a TENANT_ADMIN dalla 000560 (revoked_at, la riga resta). Restano qui apposta: il passo 1
+-- li trova gia' presenti e non li riapre (ON CONFLICT DO NOTHING), il passo 2 non li cancella. Toglierli
+-- da qui li cancellerebbe al primo giro (la storia del ritiro sparirebbe). L'elenco e' nella 000560.
 CREATE TEMP TABLE _ta_allowlist(code text PRIMARY KEY);
 INSERT INTO _ta_allowlist(code) VALUES
 ('analytics:view'),

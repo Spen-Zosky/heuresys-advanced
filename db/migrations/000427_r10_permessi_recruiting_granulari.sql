@@ -193,7 +193,9 @@ BEGIN
            'interview:feedback', 'offer:manage'
          )
      AND r.auth_role_code IN ('PLATFORM_ADMIN', 'TENANT_ADMIN', 'HRMS_MANAGER')
-     AND rp.revoked_at IS NULL;
+     -- [Emendata il 2026-12-07, P1.3] quattro concessioni di TENANT_ADMIN le ritira poi la 000560
+     -- (ADR-0067): restano concessioni di QUESTO file, ritirate da quello.
+     AND (rp.revoked_at IS NULL OR rp.revoked_by_migration = '000560');
   IF n_grant <> 18 THEN
     RAISE EXCEPTION '000427: attese 18 concessioni (6 permessi x 3 plenipotenziari), trovate %', n_grant;
   END IF;

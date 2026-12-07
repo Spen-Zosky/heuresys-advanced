@@ -43,7 +43,51 @@ INSERT INTO sys.sys_ritiri_ammessi (role_code, permission_code, voce)
 VALUES ('HRMS_MANAGER', 'gdpr:erase', 'R-2'),
        -- S-18 (2026-11-04): seconda eccezione, decisa da Enzo sulla scheda «Chi puo' lanciare
        -- la pulizia dei dati scaduti?» -> «Solo la piattaforma». Il ritiro e' in 000471.
-       ('HRMS_MANAGER', 'gdpr:retention', 'S-18')
+       ('HRMS_MANAGER', 'gdpr:retention', 'S-18'),
+       -- P1.3 (2026-12-07): terza eccezione, decisa da Enzo con ADR-0067 (TENANT_ADMIN mandato
+       -- tecnico, senza contenuti HR) e con il sì al piano di correzione del collaudo B (voce P1.3).
+       -- I 41 ritiri sono in 000560; l'elenco e le righe del collaudo da cui viene sono lì.
+       ('TENANT_ADMIN', 'gdpr:export', 'P1.3'),
+       ('TENANT_ADMIN', 'gdpr:erase', 'P1.3'),
+       ('TENANT_ADMIN', 'offer:manage', 'P1.3'),
+       ('TENANT_ADMIN', 'requisition:manage', 'P1.3'),
+       ('TENANT_ADMIN', 'candidate:write', 'P1.3'),
+       ('TENANT_ADMIN', 'interview:feedback', 'P1.3'),
+       ('TENANT_ADMIN', 'compensation_intelligence:read', 'P1.3'),
+       ('TENANT_ADMIN', 'compensation_intelligence:update', 'P1.3'),
+       ('TENANT_ADMIN', 'scenario:read', 'P1.3'),
+       ('TENANT_ADMIN', 'scenario:create', 'P1.3'),
+       ('TENANT_ADMIN', 'assessment:create', 'P1.3'),
+       ('TENANT_ADMIN', 'assessment:read', 'P1.3'),
+       ('TENANT_ADMIN', 'assessment:update', 'P1.3'),
+       ('TENANT_ADMIN', 'career_succession:create', 'P1.3'),
+       ('TENANT_ADMIN', 'career_succession:read', 'P1.3'),
+       ('TENANT_ADMIN', 'career_succession:update', 'P1.3'),
+       ('TENANT_ADMIN', 'career_succession:delete', 'P1.3'),
+       ('TENANT_ADMIN', 'org_director:read', 'P1.3'),
+       ('TENANT_ADMIN', 'goal:create', 'P1.3'),
+       ('TENANT_ADMIN', 'goal:read', 'P1.3'),
+       ('TENANT_ADMIN', 'goal:update', 'P1.3'),
+       ('TENANT_ADMIN', 'goal:delete', 'P1.3'),
+       ('TENANT_ADMIN', 'okr:create', 'P1.3'),
+       ('TENANT_ADMIN', 'okr:read', 'P1.3'),
+       ('TENANT_ADMIN', 'okr:update', 'P1.3'),
+       ('TENANT_ADMIN', 'okr:delete', 'P1.3'),
+       ('TENANT_ADMIN', 'review-cycle:manage', 'P1.3'),
+       ('TENANT_ADMIN', 'mentorship:create', 'P1.3'),
+       ('TENANT_ADMIN', 'mentorship:read', 'P1.3'),
+       ('TENANT_ADMIN', 'mentorship:update', 'P1.3'),
+       ('TENANT_ADMIN', 'mentorship:delete', 'P1.3'),
+       ('TENANT_ADMIN', 'engagement_feedback:create', 'P1.3'),
+       ('TENANT_ADMIN', 'engagement_feedback:read', 'P1.3'),
+       ('TENANT_ADMIN', 'engagement_feedback:update', 'P1.3'),
+       ('TENANT_ADMIN', 'engagement_feedback:delete', 'P1.3'),
+       ('TENANT_ADMIN', 'insights:admin', 'P1.3'),
+       ('TENANT_ADMIN', 'content:create', 'P1.3'),
+       ('TENANT_ADMIN', 'content:update', 'P1.3'),
+       ('TENANT_ADMIN', 'content:publish', 'P1.3'),
+       ('TENANT_ADMIN', 'content:delete', 'P1.3'),
+       ('TENANT_ADMIN', 'agent_capability:read', 'P1.3')
 ON CONFLICT (role_code, permission_code) DO NOTHING;
 
 -- I 14 ruoli che esistevano ALLA CHIUSURA di F0.3 (baseline del mandato K, misurata
@@ -96,7 +140,7 @@ BEGIN
   IF n_col <> 1 THEN RAISE EXCEPTION '000420: colonna revoked_at non trovata'; END IF;
 
   SELECT count(*) INTO n_ritiri FROM sys.sys_ritiri_ammessi;
-  IF n_ritiri <> 2 THEN RAISE EXCEPTION '000420: sys_ritiri_ammessi ha % righe, attese 2 (R-2, S-18)', n_ritiri; END IF;
+  IF n_ritiri <> 43 THEN RAISE EXCEPTION '000420: sys_ritiri_ammessi ha % righe, attese 43 (R-2, S-18, 41 di P1.3)', n_ritiri; END IF;
 
   SELECT count(*) INTO n_guardia FROM sys.v_permessi_ritirati_a_ruoli_preesistenti;
   IF n_guardia <> 0 THEN RAISE EXCEPTION '000420: guardia G-D2 nasce con % righe, attese 0', n_guardia; END IF;

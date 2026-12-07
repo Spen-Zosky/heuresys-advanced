@@ -2,7 +2,7 @@
  * apps/api/test/time-off.integration.test.ts — A/L8 (#33).
  *
  * READ-only API over three dormant leave tables. Leave = PERSONAL, org-gated
- * (ADR-0027 F3): PLATFORM_ADMIN → all; TENANT_ADMIN (HR mandate) → whole tenant;
+ * (ADR-0027 F3): PLATFORM_ADMIN → all; HRMS_MANAGER (HR mandate) → whole tenant;
  * MANAGER → transitive org sub-tree; USER → self only (ESS). Accrual rules are
  * tenant policy (no org gate). All expectations derive from the LIVE DB.
  */
@@ -42,12 +42,12 @@ describe("#33 A/L8 time-off / leave read", () => {
   beforeAll(async () => {
     suite = await buildTestApp();
     admin = await login(suite, "platform-test-admin@collaudo.invalid");
-    federica = await login(suite, "federica.marchetti@rtl-bank.org"); // TENANT_ADMIN (HR mandate)
+    federica = await login(suite, "responsabile-hr@collaudo.invalid"); // HRMS_MANAGER (HR mandate; 000561 toglie leave:read a TENANT_ADMIN)
     paolo = await login(suite, "paolo.caputo@rtl-bank.org"); // MANAGER
     tommaso = await login(suite, "tommaso.fiore@rtl-bank.org"); // USER (paolo's report)
     const t = await pool.query<{ user_tenant_id: string }>(
       `SELECT user_tenant_id FROM sys.sys_users WHERE user_email = $1`,
-      ["federica.marchetti@rtl-bank.org"]);
+      ["responsabile-hr@collaudo.invalid"]);
     rtlTenantId = t.rows[0]!.user_tenant_id;
     paoloSubtree = await orgSubtreeUserIds(pool, await userId("paolo.caputo@rtl-bank.org"));
   });
@@ -71,7 +71,7 @@ describe("#33 A/L8 time-off / leave read", () => {
     expect(body.items.length).toBe(1);
   });
 
-  it("TENANT_ADMIN (HR mandate) requests total == own-tenant count (live-derived)", async () => {
+  it("HRMS_MANAGER (HR mandate) requests total == own-tenant count (live-derived)", async () => {
     const live = await liveCount(
       `SELECT count(*)::text AS n FROM sys.sys_time_off_requests WHERE request_tenant_id = $1`,
       [rtlTenantId]);

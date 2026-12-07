@@ -6,6 +6,9 @@
  * ancora 41 permessi su quei contenuti (esportazione e cancellazione dei dati di una persona,
  * selezione, retribuzioni, scenari, valutazioni, successioni, obiettivi, clima, documenti HR, voci
  * degli agenti). La migrazione 000560 li ritira con data (ADR-0035), senza cancellare le righe.
+ * Dopo aver visto l'elenco dei permessi rimasti, Enzo ha chiesto di ritirare anche i 19 sui dati HR
+ * delle persone (valutazioni, talento, candidati, previsioni, assenze, divari, cronologia, risultati
+ * dei sondaggi, punteggi, cruscotto HR): li ritira la 000561, nello stesso modo.
  *
  * E la matrice dei ruoli (/admin/roles) mostrava come concessi anche i permessi ritirati: la lettura
  * non guardava `revoked_at`. Qui si prova che la matrice coincide con le concessioni ATTIVE.
@@ -22,8 +25,9 @@ import type { RoleCode } from "../src/config/constants.js";
 
 const TA = "governo@collaudo.invalid"; // TENANT_ADMIN di RTL (collaudo-access.mjs)
 
-/** I permessi che 000560 ritira: letti dalla migrazione applicata, non ricopiati. */
+/** I permessi che 000560 e 000561 ritirano: letti dalla migrazione applicata, non ricopiati. */
 let ritirati: string[] = [];
+let ritirati561: string[] = [];
 
 let suite: TestApp;
 let cookieTa = "";
@@ -39,6 +43,15 @@ beforeAll(async () => {
       ORDER BY 1`,
   );
   ritirati = r.rows.map((x) => x.code);
+  const r2 = await pool.query<{ code: string }>(
+    `SELECT p.auth_permission_code AS code
+       FROM sys.sys_auth_role_permissions rp
+       JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
+       JOIN sys.sys_auth_permissions p ON p.auth_permission_id = rp.auth_permission_id
+      WHERE r.auth_role_code = 'TENANT_ADMIN' AND rp.revoked_by_migration = '000561'
+      ORDER BY 1`,
+  );
+  ritirati561 = r2.rows.map((x) => x.code);
   suite = await buildTestApp();
   const l = await loginRaw(suite.app, TA);
   cookieTa = l.cookies.map((c: { name: string; value: string }) => `${c.name}=${c.value}`).join("; ");
@@ -73,6 +86,40 @@ describe("000560 — l'amministratore del tenant non ha i contenuti HR", () => {
     const rotte = [
       "/v1/goals?limit=1", "/v1/okrs?limit=1", "/v1/org-health", "/v1/engagement-feedback?limit=1",
       "/v1/succession-pools?limit=1", "/v1/assessments?limit=1", "/v1/agent-capabilities",
+    ];
+    for (const url of rotte) {
+      const r = await suite.app.inject({ method: "GET", url, headers: { cookie: cookieTa } });
+      expect(r.statusCode, `${url}: ${r.body.slice(0, 160)}`).toBe(403);
+    }
+  });
+});
+
+describe("000561 — l'amministratore del tenant non ha i dati HR delle persone", () => {
+  it("la migrazione ha ritirato con data i 19 permessi, e le righe restano", async () => {
+    expect(ritirati561).toHaveLength(19);
+    expect(ritirati561).toEqual(expect.arrayContaining(["performance-review:read", "talent:read", "leave:read", "timeline:read"]));
+    const vive = await pool.query<{ n: string }>(
+      `SELECT count(*)::text AS n FROM sys.sys_auth_role_permissions rp
+         JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
+        WHERE r.auth_role_code = 'TENANT_ADMIN' AND rp.revoked_by_migration = '000561' AND rp.revoked_at IS NULL`,
+    );
+    expect(Number(vive.rows[0]!.n)).toBe(0);
+  });
+
+  it("la cache non li concede più all'amministratore, e il mandato HR li conserva", () => {
+    const ta = { roles: ["TENANT_ADMIN"] as RoleCode[] };
+    const hr = { roles: ["HRMS_MANAGER"] as RoleCode[] };
+    for (const code of ritirati561) {
+      expect(userHasPermission(ta, code), code).toBe(false);
+      expect(userHasPermission(hr, code), `HRMS_MANAGER ${code}`).toBe(true);
+    }
+  });
+
+  it("dal servizio: l'amministratore del tenant riceve 403 sui dati HR delle persone", async () => {
+    const rotte = [
+      "/v1/performance-reviews?limit=1", "/v1/talent-review/nine-box?limit=1", "/v1/predictions/models?limit=1",
+      "/v1/time-off/requests?limit=1", "/v1/learning-gaps?limit=1", "/v1/user-timeline?limit=1",
+      "/v1/engagement/surveys",
     ];
     for (const url of rotte) {
       const r = await suite.app.inject({ method: "GET", url, headers: { cookie: cookieTa } });

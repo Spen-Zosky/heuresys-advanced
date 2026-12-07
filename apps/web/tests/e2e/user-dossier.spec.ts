@@ -18,7 +18,8 @@ import { test, expect } from "@playwright/test";
 import { storageStateFor, gotoAuthenticated, API_BASE } from "./fixtures";
 
 test.describe("scheda persona — il dossier", () => {
-  test.use({ storageState: storageStateFor("tenantAdmin") });
+  // 000561: i dati HR delle persone sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
+  test.use({ storageState: storageStateFor("hrManager") });
 
   test("mostra le sezioni della vita lavorativa, non solo l'anagrafica", async ({ page, request }) => {
     // una persona qualunque del tenant, scelta dall'elenco vero

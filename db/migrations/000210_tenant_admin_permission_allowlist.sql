@@ -52,6 +52,7 @@
 -- RITIRATI a TENANT_ADMIN dalla 000560 (revoked_at, la riga resta). Restano qui apposta: il passo 1
 -- li trova gia' presenti e non li riapre (ON CONFLICT DO NOTHING), il passo 2 non li cancella. Toglierli
 -- da qui li cancellerebbe al primo giro (la storia del ritiro sparirebbe). L'elenco e' nella 000560.
+-- Lo stesso vale per i 19 codici sui dati HR delle persone ritirati dalla 000561 (P1.3b, 2026-12-07).
 CREATE TEMP TABLE _ta_allowlist(code text PRIMARY KEY);
 INSERT INTO _ta_allowlist(code) VALUES
 ('analytics:view'),

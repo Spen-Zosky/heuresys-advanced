@@ -7,7 +7,8 @@ import { test, expect } from "@playwright/test";
 import { storageStateFor } from "./fixtures";
 
 test.describe("Serie-A panels (#30, #31)", () => {
-  test.use({ storageState: storageStateFor("tenantAdmin") });
+  // 000561: i dati HR delle persone sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
+  test.use({ storageState: storageStateFor("hrManager") });
 
   test("#31 KPI metrology panel shows the assessment-method + weighting-rule catalogs", async ({ page }) => {
     await page.goto("/kpis?scheda=metrologia");

@@ -31,6 +31,13 @@ test.describe("MVP-2a pipelines — live data", () => {
   // Se un giorno la pagina tornasse, tornera' col proprio caso: non si tiene in vita questo
   // per tenere il posto.
 
+});
+
+test.describe("MVP-2a pipelines — /gaps, il mandato HR", () => {
+  // 000561 (Enzo, 2026-12-07): i divari di competenze delle persone sono del mandato HR,
+  // non dell'amministratore del tenant (ADR-0067).
+  test.use({ storageState: storageStateFor("hrManager") });
+
   test("/gaps shows severity summary and full list", async ({ page }) => {
     await page.goto("/gaps");
     await expect(page.getByTestId("gaps-page")).toBeVisible();

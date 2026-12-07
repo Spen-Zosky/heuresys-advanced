@@ -38,7 +38,8 @@ async function totale(page: Page, percorso: string): Promise<number> {
 }
 
 test.describe("#92 F7 — il ciclo di valutazione, lato di chi lo conduce", () => {
-  test.use({ storageState: storageStateFor("tenantAdmin") });
+  // 000561: i dati HR delle persone sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
+  test.use({ storageState: storageStateFor("hrManager") });
 
   test("le tre sezioni mostrano esattamente ciò che l'API risponde", async ({ page }) => {
     const totaleValutazioni = await totale(page, "/v1/performance-reviews?limit=1&offset=0");

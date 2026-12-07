@@ -10,7 +10,7 @@ import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { loginRaw } from "./helpers/login.js";
 import { pool, closePool } from "../src/db/client.js";
 
-const HR_EMAIL = "federica.marchetti@rtl-bank.org";
+const HR_EMAIL = "responsabile-hr@collaudo.invalid";
 const PLATFORM_EMAIL = "platform-test-admin@collaudo.invalid";
 
 const JUDGMENT = [

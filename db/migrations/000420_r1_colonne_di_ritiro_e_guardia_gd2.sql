@@ -87,7 +87,28 @@ VALUES ('HRMS_MANAGER', 'gdpr:erase', 'R-2'),
        ('TENANT_ADMIN', 'content:update', 'P1.3'),
        ('TENANT_ADMIN', 'content:publish', 'P1.3'),
        ('TENANT_ADMIN', 'content:delete', 'P1.3'),
-       ('TENANT_ADMIN', 'agent_capability:read', 'P1.3')
+       ('TENANT_ADMIN', 'agent_capability:read', 'P1.3'),
+       -- P1.3b (2026-12-07): quarta eccezione, decisa da Enzo sull'elenco dei permessi rimasti a
+       -- TENANT_ADMIN («ritira anche quelli», gruppo A, dati HR delle persone). I 19 ritiri sono in 000561.
+       ('TENANT_ADMIN', 'performance-review:read', 'P1.3b'),
+       ('TENANT_ADMIN', 'performance-review:write', 'P1.3b'),
+       ('TENANT_ADMIN', 'calibration:manage', 'P1.3b'),
+       ('TENANT_ADMIN', 'talent:read', 'P1.3b'),
+       ('TENANT_ADMIN', 'candidate:read', 'P1.3b'),
+       ('TENANT_ADMIN', 'job-requisition:manage', 'P1.3b'),
+       ('TENANT_ADMIN', 'job-requisition:read', 'P1.3b'),
+       ('TENANT_ADMIN', 'requisition:read', 'P1.3b'),
+       ('TENANT_ADMIN', 'predictions:read', 'P1.3b'),
+       ('TENANT_ADMIN', 'leave:read', 'P1.3b'),
+       ('TENANT_ADMIN', 'evidence:read', 'P1.3b'),
+       ('TENANT_ADMIN', 'gap_analysis:create', 'P1.3b'),
+       ('TENANT_ADMIN', 'gap_analysis:read', 'P1.3b'),
+       ('TENANT_ADMIN', 'gap_analysis:update', 'P1.3b'),
+       ('TENANT_ADMIN', 'gap_analysis:delete', 'P1.3b'),
+       ('TENANT_ADMIN', 'timeline:read', 'P1.3b'),
+       ('TENANT_ADMIN', 'surveys:read', 'P1.3b'),
+       ('TENANT_ADMIN', 'insights:view', 'P1.3b'),
+       ('TENANT_ADMIN', 'dashboard_hr:view', 'P1.3b')
 ON CONFLICT (role_code, permission_code) DO NOTHING;
 
 -- I 14 ruoli che esistevano ALLA CHIUSURA di F0.3 (baseline del mandato K, misurata
@@ -140,7 +161,7 @@ BEGIN
   IF n_col <> 1 THEN RAISE EXCEPTION '000420: colonna revoked_at non trovata'; END IF;
 
   SELECT count(*) INTO n_ritiri FROM sys.sys_ritiri_ammessi;
-  IF n_ritiri <> 43 THEN RAISE EXCEPTION '000420: sys_ritiri_ammessi ha % righe, attese 43 (R-2, S-18, 41 di P1.3)', n_ritiri; END IF;
+  IF n_ritiri <> 62 THEN RAISE EXCEPTION '000420: sys_ritiri_ammessi ha % righe, attese 62 (R-2, S-18, 41 di P1.3, 19 di P1.3b)', n_ritiri; END IF;
 
   SELECT count(*) INTO n_guardia FROM sys.v_permessi_ritirati_a_ruoli_preesistenti;
   IF n_guardia <> 0 THEN RAISE EXCEPTION '000420: guardia G-D2 nasce con % righe, attese 0', n_guardia; END IF;

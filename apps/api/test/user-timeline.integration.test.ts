@@ -27,7 +27,7 @@ async function login(t: TestApp, email: string): Promise<S> {
 }
 
 let suite: TestApp;
-let federica: S;   // TENANT_ADMIN — mandato HR, vede tutto il tenant
+let federica: S;   // HRMS_MANAGER (responsabile-hr) — mandato HR; 000561 toglie timeline:read a TENANT_ADMIN, vede tutto il tenant
 let paolo: S;      // MANAGER — org-scoped sul proprio sotto-albero
 let tommaso: S;    // USER — nessun timeline:read, solo la propria storia
 let tommasoUserId: string;
@@ -36,7 +36,7 @@ let paoloSubtree: string[];
 describe("/v1/user-timeline + /v1/me/timeline (D5 #49)", () => {
   beforeAll(async () => {
     suite = await buildTestApp();
-    federica = await login(suite, "federica.marchetti@rtl-bank.org");
+    federica = await login(suite, "responsabile-hr@collaudo.invalid");
     paolo = await login(suite, "paolo.caputo@rtl-bank.org");
     tommaso = await login(suite, "tommaso.fiore@rtl-bank.org");
 
@@ -133,7 +133,7 @@ async function ensureTimelineFixture(): Promise<void> {
       `SELECT count(*)::text AS n FROM sys.sys_user_timeline_events t
          JOIN sys.sys_users u ON u.user_id = t.user_timeline_event_user_id
         WHERE u.user_tenant_id = (SELECT user_tenant_id FROM sys.sys_users
-                                   WHERE lower(user_email) = lower('federica.marchetti@rtl-bank.org'))`,
+                                   WHERE lower(user_email) = lower('responsabile-hr@collaudo.invalid'))`,
     );
     const r = await suite.app.inject({
       method: "GET", url: "/v1/user-timeline?limit=1",

@@ -338,6 +338,13 @@
     "filo": "You are here",
     "tornaA": "Back to {{pagina}}",
     "tornaIndietro": "Back to the previous page",
-    "sezioni": "Page sections"
+    "sezioni": "Page sections",
+    "finestra": {
+      "cascata": "Pages open in the window",
+      "pagina": "Page",
+      "indietro": "Back",
+      "paginaIntera": "Open the full page",
+      "chiudi": "Close the window"
+    }
   }
 }

@@ -192,6 +192,7 @@ import { cognomeNome } from "../../lib/person-label";
 import { PreferencesApplier } from "../../components/preferences-applier";
 import { StepUpDialog } from "../../components/step-up-dialog";
 import { NavigazionePagina, NavigazioneProvider } from "../../components/navigazione-pagina";
+import { useIncorniciata } from "../../components/finestra-pagina";
 import type { GruppoBarra } from "../../lib/navigazione";
 import { chiaviNomePaginaNegata, pageVerdict } from "../../lib/page-guard";
 import { PannelloAgente } from "../../components/assistente/finestra-assistente";
@@ -454,6 +455,8 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
   // «Caricamento», il primo disegno del client la pagina intera: HTML diverso, idratazione
   // rifiutata. Finché l'idratazione non è finita si disegna ciò che ha disegnato il server.
   const idratato = useSyncExternalStore(nienteDaAscoltare, () => true, () => false);
+  // Navigazione A + C: dentro la finestra ampia di un'altra pagina si disegna solo il contenuto.
+  const incorniciata = useIncorniciata();
   useScorrimentoMenu(pathname, idratato && !!me.data && !!ifaces.data);
 
   if (!idratato || me.isLoading || ifaces.isLoading || struttura.isLoading) {
@@ -675,6 +678,39 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
     updatePrefs.mutate({ locale: next });
   }
 
+  const paginaNegata = (
+        <div data-testid="page-no-access" className="mx-auto w-full min-w-0 max-w-2xl space-y-4 break-words px-6 py-10 [overflow-wrap:anywhere]">
+          <header className="space-y-1">
+            <h1 className="text-2xl font-bold tracking-tight">{t("shell:noAccess.title")}</h1>
+            <p className="text-sm text-muted-foreground">{nomePaginaNegata ? t("shell:noAccess.body", { pagina: nomePaginaNegata }) : t("shell:noAccess.bodyGenerico")}</p>
+          </header>
+          <Button variant="outline" size="sm" onClick={() => router.push("/me")}>
+            {t("shell:noAccess.home")}
+          </Button>
+        </div>
+  );
+
+  // Dentro la finestra ampia (finestra-pagina.tsx) la pagina è ospite di un'altra: niente barra, niente
+  // intestazione, niente ritorno né schede del sottogruppo, niente pannello dell'agente. Restano la guardia,
+  // la lingua e il tema della persona, la rete dei riferimenti e la scheda rapida.
+  if (incorniciata) {
+    return (
+      <main aria-label={t("shell:ui.content")} className="min-h-screen bg-background" data-incorniciata="">
+        <PreferencesApplier />
+        <StepUpDialog />
+        {verdict.kind === "denied" ? paginaNegata : (
+          <ContestoAgenteProvider>
+            <NavigazioneProvider gruppi={gruppiBarra} nomeRamo={nomeRamo} voceAccesa={activeRoute} incorniciata>
+              <SchedeProvider>
+                <div data-contenuto-pagina="" className="pb-6 pt-2"><ReteDiPagina>{children}</ReteDiPagina></div>
+              </SchedeProvider>
+            </NavigazioneProvider>
+          </ContestoAgenteProvider>
+        )}
+      </main>
+    );
+  }
+
   return (
     <DashboardShell
       // K03 (giro forense del 23/11/2026, @heuresys/ui 1.7.1): il landmark main lo dà il guscio, una
@@ -781,15 +817,7 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
       <StepUpDialog />
       {/* Navigazione A + C (7/12): ritorno, filo e schede del sottogruppo, sopra il contenuto (NavigazionePagina). */}
       {verdict.kind === "denied" ? (
-        <div data-testid="page-no-access" className="mx-auto w-full min-w-0 max-w-2xl space-y-4 break-words px-6 py-10 [overflow-wrap:anywhere]">
-          <header className="space-y-1">
-            <h1 className="text-2xl font-bold tracking-tight">{t("shell:noAccess.title")}</h1>
-            <p className="text-sm text-muted-foreground">{nomePaginaNegata ? t("shell:noAccess.body", { pagina: nomePaginaNegata }) : t("shell:noAccess.bodyGenerico")}</p>
-          </header>
-          <Button variant="outline" size="sm" onClick={() => router.push("/me")}>
-            {t("shell:noAccess.home")}
-          </Button>
-        </div>
+        paginaNegata
       ) : (
         <ContestoAgenteProvider>
           <NavigazioneProvider gruppi={gruppiBarra} nomeRamo={nomeRamo} voceAccesa={activeRoute}>

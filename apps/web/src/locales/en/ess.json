@@ -67,7 +67,8 @@
       "overtimeTitle": "Overtime"
     },
     "learningDone": "{{count}} completed",
-    "learningDone_one": "{{count}} completed"
+    "learningDone_one": "{{count}} completed",
+    "rimandoValutazioni": "Your reviews and goals are in"
   },
   "career": {
     "title": "My career",
@@ -624,7 +625,8 @@
         "years_one": "{{count}} year",
         "months": "{{count}} months",
         "months_one": "{{count}} month"
-      }
+      },
+      "rimandoDocumenti": "Your documents are in"
     }
   },
   "security": {

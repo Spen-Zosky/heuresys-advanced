@@ -1,5 +1,6 @@
 "use client";
 
+import { LISTA_SCHEDE_INTERNE, schedaInterna } from "@/lib/stile-schede-interne";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -140,14 +141,15 @@ export function VistaCarriera({
     <div data-testid="career-page" className="mx-auto max-w-7xl space-y-6 px-6 pb-8">
       <PageHeader data-testid="career-title" title={titolo ?? t("career.title")} description={descrizione ?? t("career.description")} />
 
-      {tabs.length > 1 && <nav className="flex gap-1 border-b border-border" data-testid="career-tabs">
+      {tabs.length > 1 && <nav className={LISTA_SCHEDE_INTERNE} data-testid="career-tabs">
         {tabs.map((tabItem) => (
           <button
             key={tabItem.key}
             type="button"
             onClick={() => setTab(tabItem.key)}
             data-testid={`career-tab-${tabItem.key}`}
-            className={`px-3 py-2 text-sm transition-colors ${tab === tabItem.key ? "border-b-2 border-primary font-medium text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+            aria-pressed={tab === tabItem.key}
+            className={schedaInterna(tab === tabItem.key)}
           >
             {tabItem.label}
           </button>

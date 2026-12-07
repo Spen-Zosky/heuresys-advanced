@@ -338,6 +338,13 @@
     "filo": "Dove sei",
     "tornaA": "Torna a {{pagina}}",
     "tornaIndietro": "Torna alla pagina di prima",
-    "sezioni": "Sezioni della pagina"
+    "sezioni": "Sezioni della pagina",
+    "finestra": {
+      "cascata": "Pagine aperte nella finestra",
+      "pagina": "Pagina",
+      "indietro": "Indietro",
+      "paginaIntera": "Apri la pagina intera",
+      "chiudi": "Chiudi la finestra"
+    }
   }
 }

@@ -11,9 +11,11 @@
  * albero che la barra disegna per questo ruolo e in questa lingua. Una scheda c'è solo se c'è la
  * voce: zero 403 per costruzione, una fonte sola per i nomi.
  *
- * Il contesto (`NavigazioneProvider`) mette a disposizione delle pagine l'albero e la posizione,
- * per i collegamenti che cambiano contesto (`LinkContesto`, `useHrefContesto`): verso un altro
- * sottogruppo portano con sé il punto di ritorno (`?da=`), e la pagina d'arrivo mostra «Torna a».
+ * Il contesto (`NavigazioneProvider`) mette a disposizione delle pagine l'albero e la posizione.
+ * Un collegamento del contenuto verso un altro sottogruppo o gruppo apre la pagina d'arrivo nella
+ * finestra ampia (`finestra-pagina.tsx`, esempio 1C scelto il 7/12): la barra non si muove. Da lì,
+ * o dalla scheda rapida, «Apri la pagina intera» porta il punto di ritorno (`?da=`), e la pagina
+ * d'arrivo mostra «Torna a».
  */
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -34,39 +36,56 @@ import {
   type NomeRamo,
   type PosizioneBarra,
 } from "@/lib/navigazione";
+import { chiediFinestra, FinestraPagina, useStatoFinestra } from "@/components/finestra-pagina";
 
 interface ValoreNavigazione {
   gruppi: ReadonlyArray<GruppoBarra>;
   nomeRamo: NomeRamo;
   posizione: PosizioneBarra | null;
+  /** apre una pagina nella finestra ampia (null dentro la cornice: lì si chiede alla pagina che la contiene) */
+  apriInFinestra: ((href: string) => void) | null;
+  incorniciata: boolean;
 }
 
 const Ctx = createContext<ValoreNavigazione | null>(null);
 
-export function NavigazioneProvider({ gruppi, nomeRamo, voceAccesa, children }: {
-  gruppi: ReadonlyArray<GruppoBarra>; nomeRamo: NomeRamo; voceAccesa: string | null; children: ReactNode;
+export function NavigazioneProvider({ gruppi, nomeRamo, voceAccesa, incorniciata = false, children }: {
+  gruppi: ReadonlyArray<GruppoBarra>; nomeRamo: NomeRamo; voceAccesa: string | null; incorniciata?: boolean; children: ReactNode;
 }) {
+  const pathname = usePathname() ?? "";
+  const params = useSearchParams();
+  const [pila, finestra, setPila] = useStatoFinestra();
+  // Cambiando pagina la finestra si chiude: la cascata appartiene alla pagina da cui è partita.
+  useEffect(() => { setPila([]); }, [pathname, setPila]);
   const posizione = useMemo(() => posizioneNellaBarra(gruppi, voceAccesa, nomeRamo), [gruppi, voceAccesa, nomeRamo]);
-  const valore = useMemo(() => ({ gruppi, nomeRamo, posizione }), [gruppi, nomeRamo, posizione]);
+  const apriInFinestra = incorniciata ? null : finestra.apri;
+  const valore = useMemo(() => ({ gruppi, nomeRamo, posizione, apriInFinestra, incorniciata }), [gruppi, nomeRamo, posizione, apriInFinestra, incorniciata]);
   return (
     <Ctx.Provider value={valore}>
       <RitornoAutomatico />
       {children}
+      {incorniciata ? null : (
+        <FinestraPagina pila={pila} setPila={setPila} gruppi={gruppi} nomeRamo={nomeRamo} partenza={percorsoDiPartenza(pathname, params?.toString() ?? "")} />
+      )}
     </Ctx.Provider>
   );
 }
 
-/** Dove un clic su un collegamento porta con sé il ritorno: il contenuto della pagina e le finestre sopra di
- *  essa (scheda rapida, assistente). Non la barra, non l'intestazione: quelle cambiano contesto per scelta. */
+/** Dove un clic su un collegamento che cambia contesto è preso in carico: il contenuto della pagina e le
+ *  finestre sopra di essa (scheda rapida, assistente). Non la barra, non l'intestazione: quelle cambiano
+ *  contesto per scelta. */
 const AREE_CON_RITORNO = '[data-contenuto-pagina], [role="dialog"], [role="alertdialog"]';
 
 /**
- * Il ritorno per ogni collegamento, senza toccare le pagine una a una. Un clic su un collegamento interno
- * nel contenuto (una posizione da una richiesta di assunzione, un avviso del quadro degli agenti, il
- * «Apri la pagina» della scheda rapida) che porta in un altro sottogruppo o gruppo della barra viene
- * fermato prima che il `Link` di Next lo gestisca (`defaultPrevented`, letto da next/link) e rifatto con
- * `?da=<questa pagina>`. Restano al browser i clic con un tasto modificatore, quelli che aprono un'altra
- * scheda del browser o scaricano, e i collegamenti che hanno già un ritorno o lo sono (`data-ritorno`).
+ * La regola A + C per ogni collegamento, senza toccare le pagine una a una. Un clic su un collegamento
+ * interno che porta in un altro sottogruppo o gruppo della barra viene fermato prima che il `Link` di Next
+ * lo gestisca (`defaultPrevented`, letto da next/link) e:
+ * - nel contenuto della pagina (un avviso del quadro, un rimando nel testo) apre la pagina nella finestra;
+ * - in una finestra (il «Apri la posizione» della scheda rapida, l'assistente) va alla pagina intera con
+ *   `?da=<questa pagina>`, perché lì la persona ha chiesto la pagina;
+ * - dentro la cornice della finestra chiede alla finestra di aggiungerla alla cascata.
+ * Restano al browser i clic con un tasto modificatore, quelli che aprono un'altra scheda del browser o
+ * scaricano, e i collegamenti che hanno già un ritorno o lo sono (`data-ritorno`).
  */
 function RitornoAutomatico() {
   const nav = useContext(Ctx);
@@ -93,7 +112,9 @@ function RitornoAutomatico() {
       if (new URLSearchParams(query).has(PARAMETRO_RITORNO)) return;
       if (!cambiaContesto(n.gruppi, qui, percorso ?? href, n.nomeRamo)) return;
       e.preventDefault();
-      router.push(conRitorno(href, percorsoDiPartenza(qui, search)));
+      if (n.incorniciata) chiediFinestra(href);
+      else if (n.apriInFinestra && !a.closest('[role="dialog"], [role="alertdialog"]')) n.apriInFinestra(href);
+      else router.push(conRitorno(href, percorsoDiPartenza(qui, search)));
     };
     // In cattura: prima del gestore di React (delegato alla radice), così next/link vede il clic già preso.
     document.addEventListener("click", alClic, true);

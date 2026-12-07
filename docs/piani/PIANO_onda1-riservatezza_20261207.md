@@ -34,6 +34,8 @@ Stato: IN CORSO. Mandato: scelta di Enzo «Sì, dall'onda 1» sulla carta «Avvi
 
 ## Fuori da questo ciclo (da proporre una volta)
 
-- TENANT_ADMIN tiene ancora permessi che toccano contenuti HR fuori dalle righe del collaudo (per esempio `performance-review:read`, `performance-review:write`, `calibration:manage`, `talent:read`, `candidate:read`, `job-requisition:manage`, `predictions:read`, `leave:read`, `surveys:*`): è la stessa decisione di ADR-0067 estesa ai casi analoghi, e serve il sì di Enzo sull'elenco.
+- ~~TENANT_ADMIN tiene ancora permessi sui contenuti HR~~: portata dentro il ciclo da Enzo il 7/12 (voce P1.3b, migrazione 000563).
 - Il cruscotto (`dashboard`) usa lo stesso schema del perimetro di squadra vuoto corretto in P1.5.
 - Le valutazioni non comunicate lette dal mandato HR (eccezioni di 000396): scelta aperta.
+- RS-09 del collaudo B (segnalato dal thread di Il mio spazio, PR #782): /me/career scheda Rischio e /me/analytics mostrano alla persona il proprio rischio di uscita, che il faldone tratta come talento riservato (`apps/api/src/modules/me/repository.ts` contro `apps/api/src/modules/faldone/service.ts`).
+- RS-03 del collaudo B (NON-VERIFICATO, stessa fonte): nella casella «per conto di» delle deleghe il delegato vede il tipo delle richieste di assenza dei colleghi, malattia compresa.

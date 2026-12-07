@@ -19,6 +19,8 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { loginRaw } from "./helpers/login.js";
 import { pool, closePool } from "../src/db/client.js";
+import { chainLevelOf } from "../src/lib/scope/org.js";
+import { LIVELLO_VERTICE } from "../src/lib/scope/mask.js";
 
 const PLATFORM_EMAIL = "platform-test-admin@collaudo.invalid";
 const HR_MANDATE_EMAIL = "responsabile-hr@collaudo.invalid"; // HRMS_MANAGER di RTL: il mandato HR (ADR-0067; 000560 toglie i contenuti HR a TENANT_ADMIN)
@@ -93,9 +95,20 @@ async function provaEndpoint(
     }
     expect(Object.hasOwn(row, keptField), `${url}: ${keptField} deve RESTARE`).toBe(true);
   }
+  // Il mandato HR legge tutto, salvo l'eccezione di ADR-0036 §5: la paga di chi sta al vertice
+  // della catena (livello <= LIVELLO_VERTICE) resta mascherata a chi non gli sta pari o sopra.
+  // Dal 2026-12-07 (000560) il mandato HR delle prove è HRMS_MANAGER di collaudo, senza posizione:
+  // le righe dei vertici gli arrivano mascherate, ed è giusto. Ogni altra riga resta in chiaro.
+  let inChiaro = 0;
   for (const row of h.items) {
-    expect(row["masked"], `${url}: l'HR non va mascherato`).toBeUndefined();
+    if (row["masked"] === undefined) { inChiaro++; continue; }
+    const soggetto = row["userId"];
+    expect(typeof soggetto, `${url}: riga mascherata all'HR senza soggetto: ${JSON.stringify(row["masked"])}`).toBe("string");
+    const livello = await chainLevelOf(pool, soggetto as string);
+    expect(livello !== null && livello <= LIVELLO_VERTICE,
+      `${url}: l'HR non va mascherato fuori dai vertici (soggetto ${String(soggetto)}, livello ${String(livello)})`).toBe(true);
   }
+  expect(inChiaro, `${url}: l'HR non vede nessuna riga in chiaro`).toBeGreaterThan(0);
   const leaked = trueValues.filter((v) => p.raw.includes(v));
   expect(leaked, `${url}: importi veri nel body del platform`).toEqual([]);
   if (trueValues.length > 0) {

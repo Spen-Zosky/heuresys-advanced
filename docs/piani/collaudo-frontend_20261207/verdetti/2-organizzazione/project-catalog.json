@@ -1,1098 +1,1303 @@
 {
- "rotta": "/project-catalog",
- "gruppo": "ORGANIZZAZIONE",
- "sottogruppo": "Workflows › Progetti",
- "voce": "Catalogo dei progetti",
- "file": "apps/web/src/app/(authenticated)/project-catalog/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:12-14 i progetti visibili a chi guarda, decisi dal server"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:240 una sola fonte"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:3-10 «Tre viste sugli stessi dati di /projects»: /tenant-projects, /dashboard/projects, /project-catalog e /projects (più la tendina di /projects/ispeziona) leggono lo stesso `/v1/projects?limit=200` con nomi diversi",
-   "gravita": "grave",
-   "classe": "ramo-progetti-clonato-dai-processi",
-   "proposta": "Il ramo Progetti si riprogetta sul proprio oggetto: un portafoglio (stato, salute, ritardi, carico delle persone), un Gantt di portafoglio con consuntivo e linea di oggi, le approvazioni vere dei progetti; via le voci che ripetono lo stesso elenco"
-  },
-  {
-   "criteri": [
-    "PC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:243-281 solo schede",
-   "gravita": "lieve",
-   "classe": "ramo-progetti-clonato-dai-processi",
-   "proposta": "Il ramo Progetti si riprogetta sul proprio oggetto: un portafoglio (stato, salute, ritardi, carico delle persone), un Gantt di portafoglio con consuntivo e linea di oggi, le approvazioni vere dei progetti; via le voci che ripetono lo stesso elenco"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun totale"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "projects/service.ts:82-93 un mandato HR vede tutto il tenant, gli altri i progetti a cui partecipano oggi; un mandato di piattaforma vede tutti i tenant senza colonna Tenant",
-   "misura": "login con un membro di progetto e con PLATFORM_ADMIN: che cosa vedono e se il tenant si legge"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il titolo dice «del tenant» ma per chi non ha un mandato HR l'elenco contiene solo i suoi progetti (projects/service.ts:84) e la pagina non lo dice",
-   "gravita": "media",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Sotto il titolo: «Tutti i progetti del tenant» o «I progetti a cui partecipi», dal server"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di oggetti"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun numero aggregato"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "schede descrittive"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:269-276 scopo e obiettivo mancanti sono dichiarati con il passo dopo"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "scopo e obiettivo",
-   "misura": "su RTL: quanti progetti hanno project_purpose e project_objective"
-  },
-  {
-   "criteri": [
-    "VD-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:265-267 percentuale e numero di persone"
-  },
-  {
-   "criteri": [
-    "VD-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna misura di flusso"
-  },
-  {
-   "criteri": [
-    "VD-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "nomi dei progetti",
-   "misura": "su RTL: progetti del credito"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:274-275 «Scopo e obiettivo non sono ancora descritti»",
-   "misura": "su RTL: se è vero per la maggioranza, il catalogo è un segnaposto"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "nomi dei progetti",
-   "misura": "su RTL: nessun progetto di prova"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:42-49 `/v1/projects?limit=200` e l'uso di `items` senza `total`: il catalogo ordina nel browser (:241) le prime 200 voci",
-   "gravita": "lieve",
-   "classe": "elenco-troncato-in-silenzio",
-   "proposta": "Paginazione dal server"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:261-263 fmt.data"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "projects/repository.ts:128-131 una riga per progetto"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il «catalogo» ha senso per i processi (modello riutilizzabile, blueprints.json processes.description); per i progetti non c'è un modello: è lo stesso elenco con scopo e obiettivo",
-   "gravita": "grave",
-   "classe": "ramo-progetti-clonato-dai-processi",
-   "proposta": "Un catalogo di modelli di progetto (tipi, piani tipo) o niente voce; scopo e obiettivo vanno nella scheda del progetto"
-  },
-  {
-   "criteri": [
-    "VA-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "descrizioni testuali e gli stessi dati di /tenant-projects",
-   "gravita": "media",
-   "classe": "ramo-progetti-clonato-dai-processi",
-   "proposta": "Il ramo Progetti si riprogetta sul proprio oggetto: un portafoglio (stato, salute, ritardi, carico delle persone), un Gantt di portafoglio con consuntivo e linea di oggi, le approvazioni vere dei progetti; via le voci che ripetono lo stesso elenco"
-  },
-  {
-   "criteri": [
-    "VA-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "schede descrittive"
-  },
-  {
-   "criteri": [
-    "VA-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "schede descrittive"
-  },
-  {
-   "criteri": [
-    "VA-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "schede descrittive"
-  },
-  {
-   "criteri": [
-    "VA-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "niente di nuovo rispetto alle sorelle, salvo scopo e obiettivo",
-   "gravita": "media",
-   "classe": "pagina-doppione",
-   "proposta": "Il ramo Progetti si riprogetta sul proprio oggetto: un portafoglio (stato, salute, ritardi, carico delle persone), un Gantt di portafoglio con consuntivo e linea di oggi, le approvazioni vere dei progetti; via le voci che ripetono lo stesso elenco"
-  },
-  {
-   "criteri": [
-    "VA-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "schede descrittive"
-  },
-  {
-   "criteri": [
-    "VA-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun problema elencato"
-  },
-  {
-   "criteri": [
-    "VA-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "schede descrittive"
-  },
-  {
-   "criteri": [
-    "VA-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:252 schede a mezza larghezza con quattro righe di dati ripetuti dalle sorelle",
-   "gravita": "lieve",
-   "classe": "pagina-doppione",
-   "proposta": "Il ramo Progetti si riprogetta sul proprio oggetto: un portafoglio (stato, salute, ritardi, carico delle persone), un Gantt di portafoglio con consuntivo e linea di oggi, le approvazioni vere dei progetti; via le voci che ripetono lo stesso elenco"
-  },
-  {
-   "criteri": [
-    "VA-11"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:259-268 inizio, fine, avanzamento, persone ripetono /tenant-projects",
-   "gravita": "lieve",
-   "classe": "pagina-doppione",
-   "proposta": "Solo ciò che il catalogo aggiunge"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:256 il nome apre il progetto"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "schede con testo per descrizioni"
-  },
-  {
-   "criteri": [
-    "RA-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "stati in parole, avanzamento «non dichiarato»"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:261-267 useFormat"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:53 stato senza colore"
-  },
-  {
-   "criteri": [
-    "RA-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "percentuale"
-  },
-  {
-   "criteri": [
-    "RA-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafo"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "hr.json catalogoProgetti e projects.purpose: Scopo, Obiettivo"
-  },
-  {
-   "criteri": [
-    "ET-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun indicatore"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun codice"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/shell.json:195 il sottogruppo si chiama «Workflows», in inglese nella barra italiana (e menu-albero.ts:411 «Workflow» come etichetta di ripiego)",
-   "gravita": "media",
-   "classe": "termine-inglese-a-video",
-   "proposta": "«Workflows» diventa «Flussi di lavoro» (o «Processi e progetti») in locales/it/shell.json nav.gruppi.org_scenari; nessun termine inglese nelle pagine italiane"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Catalogo» vuol dire modelli riutilizzabili in /processes, l'elenco dei progetti qui",
-   "gravita": "media",
-   "classe": "ramo-progetti-clonato-dai-processi",
-   "proposta": "Un termine per concetto"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna persona"
-  },
-  {
-   "criteri": [
-    "ET-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun plurale composto"
-  },
-  {
-   "criteri": [
-    "ET-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titolo «Catalogo dei progetti»"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "hr.json projects.emptyDesc «Non partecipi ad alcun progetto in corso» anche per il mandato HR",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "Testo dal perimetro"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "hr.json catalogoProgetti.descrizione «Le schede dei progetti del tenant»: non è un catalogo (insieme di modelli) ma l'elenco dei progetti",
-   "gravita": "media",
-   "classe": "etichetta-che-inganna",
-   "proposta": "Nome vero o pagina tolta"
-  },
-  {
-   "criteri": [
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:254-277 le schede ripetono i dati delle sorelle",
-   "gravita": "lieve",
-   "classe": "pagina-doppione",
-   "proposta": "Il ramo Progetti si riprogetta sul proprio oggetto: un portafoglio (stato, salute, ritardi, carico delle persone), un Gantt di portafoglio con consuntivo e linea di oggi, le approvazioni vere dei progetti; via le voci che ripetono lo stesso elenco"
-  },
-  {
-   "criteri": [
-    "TB-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna tabella: la pagina mostra schede"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna tabella: la pagina mostra schede"
-  },
-  {
-   "criteri": [
-    "TB-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna tabella: la pagina mostra schede"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:253 tutte le schede in una pagina",
-   "gravita": "media",
-   "classe": "elenco-troncato-in-silenzio",
-   "proposta": "Paginazione"
-  },
-  {
-   "criteri": [
-    "TB-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:241 ordine alfabetico in italiano: giusto per un catalogo"
-  },
-  {
-   "criteri": [
-    "TB-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna ricerca",
-   "gravita": "lieve",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Ricerca"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna tabella: la pagina mostra schede"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna tabella: la pagina mostra schede"
-  },
-  {
-   "criteri": [
-    "TB-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna tabella: la pagina mostra schede"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "schede in una colonna sotto md",
-   "misura": "processo A: schermata a 390 px"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna tabella: la pagina mostra schede"
-  },
-  {
-   "criteri": [
-    "SP-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:252 schede affiancate di altezza diversa (con o senza scopo e obiettivo, :269-276)",
-   "gravita": "lieve",
-   "classe": "pagina-doppione",
-   "proposta": "Altezza uniforme con testo troncato"
-  },
-  {
-   "criteri": [
-    "SP-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "catalogo: le schede sono il contenuto"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "fino a 200 schede in una pagina",
-   "gravita": "media",
-   "classe": "elenco-troncato-in-silenzio",
-   "proposta": "Paginazione"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:244 PageHeader"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:243 `max-w-6xl` contro `max-w-7xl` delle sorelle (progetti-del-tenant.tsx:115)",
-   "gravita": "lieve",
-   "classe": "rami-sorelli-disarmonici",
-   "proposta": "Stesso contenitore"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nome e stato in testa"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: schermate a 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "IN-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:256 il nome apre la scheda del progetto"
-  },
-  {
-   "criteri": [
-    "IN-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun comando finto"
-  },
-  {
-   "criteri": [
-    "IN-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuna azione"
-  },
-  {
-   "criteri": [
-    "IN-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna azione"
-  },
-  {
-   "criteri": [
-    "IN-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "solo lettura"
-  },
-  {
-   "criteri": [
-    "IN-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna finestra"
-  },
-  {
-   "criteri": [
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:58 nome sottolineato"
-  },
-  {
-   "criteri": [
-    "IN-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scrittura"
-  },
-  {
-   "criteri": [
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun filtro"
-  },
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «ORGANIZZAZIONE»"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "voce di menu",
-   "evidenza": "menu-testi.ts:11-25 `inizialeMaiuscola` lascia maiuscola solo la prima parola: «Catalogo dei progetti» resta con le parole piene minuscole",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "menu-testi.ts:11-25 mette maiuscola l'iniziale di ogni parola piena e lascia minuscoli articoli e preposizioni, come vuole la regola confermata da Enzo il 2026-12-07"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce e titolo «Catalogo dei progetti» (shell.json:159, hr.json catalogoProgetti.titolo)"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "000558_le_voci_da_creare_della_sidebar_v7.sql:10 e :44 project:list"
-  },
-  {
-   "criteri": [
-    "NV-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce della barra"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "primo livello"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "i progetti stanno nel lavoro dell'organizzazione"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:245-246 StatoCaricamento",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro con la forma della tabella o dei riquadri al posto della riga «Caricamento» (stato-pagina.tsx:32-44)"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "vuoto sbagliato per il mandato HR (ET-09)",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "Testo dal perimetro"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:247-248 StatoErrore con Riprova"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce con il permesso"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una chiamata"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una chiamata"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "errori di rete e di console si vedono solo dal vivo",
-   "misura": "processo A: aprire la pagina e usarne ogni comando registrando console e chiamate /v1/*"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "catalogo di schede descrittive, non pagina di sintesi"
-  },
-  {
-   "criteri": [
-    "AG-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale di agente (l'assenza è giudicata in AG-01)"
-  },
-  {
-   "criteri": [
-    "AG-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna proposta di agente nella pagina"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna modifica mostrata"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa quale contesto riceve",
-   "misura": "processo A: chiedere all'assistente sulla pagina «quali elementi vedi qui?» e confrontare con il perimetro della persona"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo d'agente, prompt o marcatore tecnico a video nella pagina"
-  },
-  {
-   "criteri": [
-    "AG-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "catalogo descrittivo"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "letture da /v1/projects",
-   "misura": "strumenti del gateway: l'agente legge /v1/projects con lo stesso perimetro?"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
-   "misura": "processo A: axe-core e giro da tastiera sulla pagina a 1440 px"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "stato in parole"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "collegamenti con testo"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "`text-xs` minimo"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:254-257 ogni scheda è un `article` senza titolo (il nome è un collegamento, non un h2)",
-   "gravita": "lieve",
-   "classe": "rami-sorelli-disarmonici",
-   "proposta": "Nome del progetto in h2 dentro l'articolo"
-  },
-  {
-   "criteri": [
-    "RS-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dati di classe ACTIVITY (000558_le_voci_da_creare_della_sidebar_v7.sql:75-81 per i progetti; 000316 per il cruscotto): nessuna retribuzione né valutazione nella pagina"
-  },
-  {
-   "criteri": [
-    "RS-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun aggregato su retribuzioni o valutazioni: i conteggi sono di processi, attività, progetti o richieste"
-  },
-  {
-   "criteri": [
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:12-14 il server decide chi vede che cosa; si mostrano solo nomi dei responsabili"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun comando"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "Workday Projects: un cruscotto configurabile con la salute dei progetti in tempo reale, lo stato per gerarchia di progetti, l'utilizzo delle risorse e le ore effettive e previste; piani con fasi, attività e tappe per seguire l'avanzamento (https://doc.workday.com/admin-guide/en-us/financial-management/projects/sel1439597740112.html e datasheet Workday Projects, dal risultato di ricerca del 2026-12-07). Un catalogo di modelli di progetto non c'è; c'è l'elenco con scopo e obiettivo",
-   "gravita": "media",
-   "classe": "ramo-progetti-clonato-dai-processi",
-   "proposta": "Il ramo Progetti si riprogetta sul proprio oggetto: un portafoglio (stato, salute, ritardi, carico delle persone), un Gantt di portafoglio con consuntivo e linea di oggi, le approvazioni vere dei progetti; via le voci che ripetono lo stesso elenco"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "terza volta lo stesso elenco nel ramo",
-   "gravita": "grave",
-   "classe": "ramo-progetti-clonato-dai-processi",
-   "proposta": "Il ramo Progetti si riprogetta sul proprio oggetto: un portafoglio (stato, salute, ritardi, carico delle persone), un Gantt di portafoglio con consuntivo e linea di oggi, le approvazioni vere dei progetti; via le voci che ripetono lo stesso elenco"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "schede con «Scopo e obiettivo non sono ancora descritti»",
-   "misura": "su RTL: quota di progetti senza scopo né obiettivo"
-  },
-  {
-   "criteri": [
-    "MK-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "catalogo"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "componenti comuni (PageHeader, EntityTable, StatsCard)"
-  },
-  {
-   "criteri": [
-    "PC-09",
-    "VA-13",
-    "VA-14",
-    "VA-15",
-    "RA-11",
-    "ET-11",
-    "ET-12",
-    "SP-08",
-    "IN-11",
-    "AG-09",
-    "MK-06",
-    "MK-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-05",
-    "RS-06",
-    "RS-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/project-catalog",
+  "gruppo": "ORGANIZZAZIONE",
+  "sottogruppo": "Workflows › Progetti",
+  "voce": "Catalogo dei progetti",
+  "file": "apps/web/src/app/(authenticated)/project-catalog/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:12-14 i progetti visibili a chi guarda, decisi dal server"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:240 una sola fonte"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:3-10 «Tre viste sugli stessi dati di /projects»: /tenant-projects, /dashboard/projects, /project-catalog e /projects (più la tendina di /projects/ispeziona) leggono lo stesso `/v1/projects?limit=200` con nomi diversi",
+      "gravita": "grave",
+      "classe": "ramo-progetti-clonato-dai-processi",
+      "proposta": "Il ramo Progetti si riprogetta sul proprio oggetto: un portafoglio (stato, salute, ritardi, carico delle persone), un Gantt di portafoglio con consuntivo e linea di oggi, le approvazioni vere dei progetti; via le voci che ripetono lo stesso elenco"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:243-281 solo schede",
+      "gravita": "lieve",
+      "classe": "ramo-progetti-clonato-dai-processi",
+      "proposta": "Il ramo Progetti si riprogetta sul proprio oggetto: un portafoglio (stato, salute, ritardi, carico delle persone), un Gantt di portafoglio con consuntivo e linea di oggi, le approvazioni vere dei progetti; via le voci che ripetono lo stesso elenco"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun totale"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "projects/service.ts:82-93 un mandato HR vede tutto il tenant, gli altri i progetti a cui partecipano oggi; un mandato di piattaforma vede tutti i tenant senza colonna Tenant",
+      "misura": "login con un membro di progetto e con PLATFORM_ADMIN: che cosa vedono e se il tenant si legge"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il titolo dice «del tenant» ma per chi non ha un mandato HR l'elenco contiene solo i suoi progetti (projects/service.ts:84) e la pagina non lo dice",
+      "gravita": "media",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Sotto il titolo: «Tutti i progetti del tenant» o «I progetti a cui partecipi», dal server"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di oggetti"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun numero aggregato"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "schede descrittive"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:269-276 scopo e obiettivo mancanti sono dichiarati con il passo dopo"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "scopo e obiettivo",
+      "misura": "su RTL: quanti progetti hanno project_purpose e project_objective"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:265-267 percentuale e numero di persone"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura di flusso"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "nomi dei progetti",
+      "misura": "su RTL: progetti del credito"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:274-275 «Scopo e obiettivo non sono ancora descritti»",
+      "misura": "su RTL: se è vero per la maggioranza, il catalogo è un segnaposto"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "nomi dei progetti",
+      "misura": "su RTL: nessun progetto di prova"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:42-49 `/v1/projects?limit=200` e l'uso di `items` senza `total`: il catalogo ordina nel browser (:241) le prime 200 voci",
+      "gravita": "lieve",
+      "classe": "elenco-troncato-in-silenzio",
+      "proposta": "Paginazione dal server"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:261-263 fmt.data"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "projects/repository.ts:128-131 una riga per progetto"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il «catalogo» ha senso per i processi (modello riutilizzabile, blueprints.json processes.description); per i progetti non c'è un modello: è lo stesso elenco con scopo e obiettivo",
+      "gravita": "grave",
+      "classe": "ramo-progetti-clonato-dai-processi",
+      "proposta": "Un catalogo di modelli di progetto (tipi, piani tipo) o niente voce; scopo e obiettivo vanno nella scheda del progetto"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "descrizioni testuali e gli stessi dati di /tenant-projects",
+      "gravita": "media",
+      "classe": "ramo-progetti-clonato-dai-processi",
+      "proposta": "Il ramo Progetti si riprogetta sul proprio oggetto: un portafoglio (stato, salute, ritardi, carico delle persone), un Gantt di portafoglio con consuntivo e linea di oggi, le approvazioni vere dei progetti; via le voci che ripetono lo stesso elenco"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "schede descrittive"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "schede descrittive"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "schede descrittive"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "niente di nuovo rispetto alle sorelle, salvo scopo e obiettivo",
+      "gravita": "media",
+      "classe": "pagina-doppione",
+      "proposta": "Il ramo Progetti si riprogetta sul proprio oggetto: un portafoglio (stato, salute, ritardi, carico delle persone), un Gantt di portafoglio con consuntivo e linea di oggi, le approvazioni vere dei progetti; via le voci che ripetono lo stesso elenco"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "schede descrittive"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun problema elencato"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "schede descrittive"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:252 schede a mezza larghezza con quattro righe di dati ripetuti dalle sorelle",
+      "gravita": "lieve",
+      "classe": "pagina-doppione",
+      "proposta": "Il ramo Progetti si riprogetta sul proprio oggetto: un portafoglio (stato, salute, ritardi, carico delle persone), un Gantt di portafoglio con consuntivo e linea di oggi, le approvazioni vere dei progetti; via le voci che ripetono lo stesso elenco"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:259-268 inizio, fine, avanzamento, persone ripetono /tenant-projects",
+      "gravita": "lieve",
+      "classe": "pagina-doppione",
+      "proposta": "Solo ciò che il catalogo aggiunge"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:256 il nome apre il progetto"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "schede con testo per descrizioni"
+    },
+    {
+      "criteri": [
+        "RA-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "stati in parole, avanzamento «non dichiarato»"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:261-267 useFormat"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:53 stato senza colore"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "percentuale"
+    },
+    {
+      "criteri": [
+        "RA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafo"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "hr.json catalogoProgetti e projects.purpose: Scopo, Obiettivo"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun codice"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/shell.json:195 il sottogruppo si chiama «Workflows», in inglese nella barra italiana (e menu-albero.ts:411 «Workflow» come etichetta di ripiego)",
+      "gravita": "media",
+      "classe": "termine-inglese-a-video",
+      "proposta": "«Workflows» diventa «Flussi di lavoro» (o «Processi e progetti») in locales/it/shell.json nav.gruppi.org_scenari; nessun termine inglese nelle pagine italiane"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Catalogo» vuol dire modelli riutilizzabili in /processes, l'elenco dei progetti qui",
+      "gravita": "media",
+      "classe": "ramo-progetti-clonato-dai-processi",
+      "proposta": "Un termine per concetto"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna persona"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun plurale composto"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo «Catalogo dei progetti»"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "hr.json projects.emptyDesc «Non partecipi ad alcun progetto in corso» anche per il mandato HR",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Testo dal perimetro"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "hr.json catalogoProgetti.descrizione «Le schede dei progetti del tenant»: non è un catalogo (insieme di modelli) ma l'elenco dei progetti",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Nome vero o pagina tolta"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:254-277 le schede ripetono i dati delle sorelle",
+      "gravita": "lieve",
+      "classe": "pagina-doppione",
+      "proposta": "Il ramo Progetti si riprogetta sul proprio oggetto: un portafoglio (stato, salute, ritardi, carico delle persone), un Gantt di portafoglio con consuntivo e linea di oggi, le approvazioni vere dei progetti; via le voci che ripetono lo stesso elenco"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna tabella: la pagina mostra schede"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna tabella: la pagina mostra schede"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna tabella: la pagina mostra schede"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:253 tutte le schede in una pagina",
+      "gravita": "media",
+      "classe": "elenco-troncato-in-silenzio",
+      "proposta": "Paginazione"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:241 ordine alfabetico in italiano: giusto per un catalogo"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna ricerca",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ricerca"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna tabella: la pagina mostra schede"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna tabella: la pagina mostra schede"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna tabella: la pagina mostra schede"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "schede in una colonna sotto md",
+      "misura": "processo A: schermata a 390 px"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna tabella: la pagina mostra schede"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:252 schede affiancate di altezza diversa (con o senza scopo e obiettivo, :269-276)",
+      "gravita": "lieve",
+      "classe": "pagina-doppione",
+      "proposta": "Altezza uniforme con testo troncato"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "catalogo: le schede sono il contenuto"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "fino a 200 schede in una pagina",
+      "gravita": "media",
+      "classe": "elenco-troncato-in-silenzio",
+      "proposta": "Paginazione"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:244 PageHeader"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:243 `max-w-6xl` contro `max-w-7xl` delle sorelle (progetti-del-tenant.tsx:115)",
+      "gravita": "lieve",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Stesso contenitore"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nome e stato in testa"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: schermate a 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:256 il nome apre la scheda del progetto"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando finto"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "solo lettura"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna finestra"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:58 nome sottolineato"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun filtro"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «ORGANIZZAZIONE»"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "voce di menu",
+      "evidenza": "menu-testi.ts:11-25 `inizialeMaiuscola` lascia maiuscola solo la prima parola: «Catalogo dei progetti» resta con le parole piene minuscole",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "menu-testi.ts:11-25 mette maiuscola l'iniziale di ogni parola piena e lascia minuscoli articoli e preposizioni, come vuole la regola confermata da Enzo il 2026-12-07"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «Catalogo dei progetti» (shell.json:159, hr.json catalogoProgetti.titolo)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "000558_le_voci_da_creare_della_sidebar_v7.sql:10 e :44 project:list"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce della barra"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i progetti stanno nel lavoro dell'organizzazione"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:245-246 StatoCaricamento",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro con la forma della tabella o dei riquadri al posto della riga «Caricamento» (stato-pagina.tsx:32-44)"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "vuoto sbagliato per il mandato HR (ET-09)",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Testo dal perimetro"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:247-248 StatoErrore con Riprova"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce con il permesso"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una chiamata"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una chiamata"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e di console si vedono solo dal vivo",
+      "misura": "processo A: aprire la pagina e usarne ogni comando registrando console e chiamate /v1/*"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "catalogo di schede descrittive, non pagina di sintesi"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale di agente (l'assenza è giudicata in AG-01)"
+    },
+    {
+      "criteri": [
+        "AG-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta di agente nella pagina"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna modifica mostrata"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa quale contesto riceve",
+      "misura": "processo A: chiedere all'assistente sulla pagina «quali elementi vedi qui?» e confrontare con il perimetro della persona"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente, prompt o marcatore tecnico a video nella pagina"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "catalogo descrittivo"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "letture da /v1/projects",
+      "misura": "strumenti del gateway: l'agente legge /v1/projects con lo stesso perimetro?"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
+      "misura": "processo A: axe-core e giro da tastiera sulla pagina a 1440 px"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "stato in parole"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "collegamenti con testo"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "`text-xs` minimo"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:254-257 ogni scheda è un `article` senza titolo (il nome è un collegamento, non un h2)",
+      "gravita": "lieve",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Nome del progetto in h2 dentro l'articolo"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dati di classe ACTIVITY (000558_le_voci_da_creare_della_sidebar_v7.sql:75-81 per i progetti; 000316 per il cruscotto): nessuna retribuzione né valutazione nella pagina"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aggregato su retribuzioni o valutazioni: i conteggi sono di processi, attività, progetti o richieste"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:12-14 il server decide chi vede che cosa; si mostrano solo nomi dei responsabili"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Workday Projects: un cruscotto configurabile con la salute dei progetti in tempo reale, lo stato per gerarchia di progetti, l'utilizzo delle risorse e le ore effettive e previste; piani con fasi, attività e tappe per seguire l'avanzamento (https://doc.workday.com/admin-guide/en-us/financial-management/projects/sel1439597740112.html e datasheet Workday Projects, dal risultato di ricerca del 2026-12-07). Un catalogo di modelli di progetto non c'è; c'è l'elenco con scopo e obiettivo",
+      "gravita": "media",
+      "classe": "ramo-progetti-clonato-dai-processi",
+      "proposta": "Il ramo Progetti si riprogetta sul proprio oggetto: un portafoglio (stato, salute, ritardi, carico delle persone), un Gantt di portafoglio con consuntivo e linea di oggi, le approvazioni vere dei progetti; via le voci che ripetono lo stesso elenco"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "terza volta lo stesso elenco nel ramo",
+      "gravita": "grave",
+      "classe": "ramo-progetti-clonato-dai-processi",
+      "proposta": "Il ramo Progetti si riprogetta sul proprio oggetto: un portafoglio (stato, salute, ritardi, carico delle persone), un Gantt di portafoglio con consuntivo e linea di oggi, le approvazioni vere dei progetti; via le voci che ripetono lo stesso elenco"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "schede con «Scopo e obiettivo non sono ancora descritti»",
+      "misura": "su RTL: quota di progetti senza scopo né obiettivo"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "catalogo"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "componenti comuni (PageHeader, EntityTable, StatsCard)"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun catalogo comune: nonostante il nome sono i progetti del tenant (projects/service.ts:83-86), già giudicato in ET-10"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'API restituisce il totale (schemas/projects.ts:98) e l'unità di ogni progetto (schemas/projects.ts:47) e accetta i filtri di stato e di progetti in corso (schemas/projects.ts:88-91): il catalogo non usa né gli uni né gli altri (progetti-del-tenant.tsx:237-283)",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "L'unità sulla scheda, il totale accanto al titolo e un filtro di stato"
+    },
+    {
+      "criteri": [
+        "VA-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:259-265 ogni scheda dà inizio, fine e avanzamento, ma non il ritardo, che la tabella sorella segna sugli stessi dati (progetti-del-tenant.tsx:37-40, progetti-del-tenant.tsx:100-102)",
+      "gravita": "lieve",
+      "classe": "piano-senza-consuntivo",
+      "proposta": "Il segno «in ritardo» sulla data di fine, come nella tabella dei progetti del tenant"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una coda di lavoro: nessuna voce aspetta una decisione"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafo, flusso o Gantt"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "le etichette delle schede sono `dt` semplici (progetti-del-tenant.tsx:259-266): nessun aiuto si aggancia"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:259-266 le stesse etichette della tabella sorella, nello stesso senso"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo di scrittura"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non scrive"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna decisione su una proposta in questa pagina"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i progetti nascono dalla pagina dei progetti (gestione-progetto.tsx:51-58) e il catalogo ne legge scopo e obiettivo (progetti-del-tenant.tsx:271-272)"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna nota o strumento di lavorazione in progetti-del-tenant.tsx:237-283"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna percentuale di raggiungimento di un obiettivo o di un indicatore"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna previsione né scenario"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun obbligo che nasca da una norma"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari what-if"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scheda orizzontale"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "it/hr.json:2594 «si scrivono dalla scheda del progetto», ma la scheda mostra lo scopo senza poterlo cambiare (projects/[id]/page.tsx:86-89) e la gestione cambia solo stato, avanzamento e persone (gestione-progetto.tsx:106-119); l'obiettivo non si scrive da nessuna pagina (gestione-progetto.tsx:54 crea con il solo scopo)",
+      "gravita": "lieve",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Scopo e obiettivo modificabili nella gestione del progetto, oppure un testo che non rimandi a una funzione assente"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun quadro: la rotta non ha aree in quadro-aree.ts:21-73, quindi nessun segnale"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun campo mascherato"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "000558_le_voci_da_creare_della_sidebar_v7.sql:80 ACTIVITY: appartenenze e descrizioni dei progetti"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna retribuzione, offerta, valutazione o scenario sulle persone"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna regola, permesso o impostazione mostrata come in vigore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna soglia né segnale: il ritardo non è segnato (vedi VA-14)"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun punteggio calcolato sulla persona che guarda"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna decisione da dare a nome di chi guarda"
+    },
+    {
+      "criteri": [
+        "AG-12",
+        "AG-13",
+        "AG-14",
+        "AG-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun quadro: la rotta non ha aree in quadro-aree.ts:21-73, quindi nessun segnale"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "projects/service.ts:83-86 e projects/repository.ts:101-103 l'elenco filtra il tenant"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato riservato (valutazione, rischio d'uscita, retribuzione, successione)"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo in cui la persona scrive qualcosa di sé"
+    }
+  ]
 }

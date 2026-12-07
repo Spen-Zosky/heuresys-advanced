@@ -1,1212 +1,1379 @@
 {
- "rotta": "/recruiting/candidates",
- "gruppo": "GESTIONE DELLE PERSONE",
- "sottogruppo": "Selezione › Selezione esterna",
- "voce": "Candidati",
- "file": "apps/web/src/app/(authenticated)/recruiting/candidates/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:109-187 la pagina sta sotto «Selezione esterna» ma elenca anche i candidati di provenienza «Interna» (locales/it/hr.json recruiting.source.INTERNAL), senza filtro di provenienza",
-   "gravita": "media",
-   "classe": "perimetro-del-sottogruppo-non-applicato",
-   "proposta": "Sotto «Selezione esterna» i soli candidati esterni; gli interni nella Selezione interna"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:191 titolo senza perimetro; candidates/service.ts:67-76 la lista segue il perimetro di selezione di chi guarda",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Perimetro e data sotto il titolo"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le pagine di Selezione hanno ossature, spaziature e tabelle diverse fra loro e da /users (tavola B5 nella scheda)",
-   "gravita": "media",
-   "classe": "sottogruppo-selezione-disomogeneo",
-   "proposta": "Un'ossatura unica per la Selezione: sintesi in testa, poi DataTablePanel con pagine, ricerca e filtri nell'indirizzo"
-  },
-  {
-   "criteri": [
-    "PC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:109-187 solo il dettaglio: nessuna sintesi per stadio, nessuna eccezione",
-   "gravita": "grave",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Testa con candidati attivi per stadio e i fermi da troppo"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:203 i conteggi delle schede si fanno nel browser su al più 200 candidati (lib/recruiting.ts:121): oltre 200 le schede non tornano al totale",
-   "gravita": "media",
-   "classe": "totale-calcolato-sulle-righe-lette",
-   "proposta": "Conteggi per stato dal server"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "candidates/service.ts:67-76 la lista segue il perimetro di selezione"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:191 titolo senza tenant né data",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Perimetro e data in testa"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una pagina per i candidati, il modulo in una scheda"
-  },
-  {
-   "criteri": [
-    "PC-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "non è un catalogo comune"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il riquadro «Candidature» della panoramica porta qui con il testo «Candidati» (recruiting/page.tsx:153-154), ma qui si contano persone, non candidature",
-   "misura": "processo A: confronto dei due numeri con RTL"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:198-253 nessuna data né origine del dato",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Data del dato in testa"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:132 il telefono mancante non lascia un vuoto; il consenso compare solo se c'è (recruiting/candidates/page.tsx:139)"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:104 la scelta dell'annuncio comprende le bozze, e la creazione della candidatura non guarda lo stato dell'annuncio",
-   "misura": "processo A: candidature di RTL su annunci mai pubblicati"
-  },
-  {
-   "criteri": [
-    "VD-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna misura"
-  },
-  {
-   "criteri": [
-    "VD-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "fotografia di oggi"
-  },
-  {
-   "criteri": [
-    "VD-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "nomi e provenienze dal dato",
-   "misura": "processo A: carte con RTL"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:139 il consenso alla conservazione può mancare",
-   "misura": "processo A: candidati di RTL senza consenso"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "residui di prova si vedono solo nel dato",
-   "misura": "processo A: cercare candidati di prova in RTL"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:203 conteggi delle schede calcolati nel browser sulle righe lette",
-   "gravita": "media",
-   "classe": "totale-calcolato-sulle-righe-lette",
-   "proposta": "Conteggi dal server"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:139 e recruiting/candidates/page.tsx:147 date formattate"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "candidates/service.ts:97-99 un indirizzo una volta sola per tenant"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:35-46 il commento descrive schede e carte; «chi è pronto per il passo dopo, chi aspetta da troppo, chi va cancellato» non ha risposta",
-   "gravita": "media",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Dichiarare la domanda e rispondere in testa"
-  },
-  {
-   "criteri": [
-    "VA-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:122-153 carta con nome, contatto, provenienza, consenso: niente per gestire il percorso del candidato",
-   "gravita": "grave",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Stadio più avanzato, giorni di attesa, prossimo passo"
-  },
-  {
-   "criteri": [
-    "VA-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun confronto fra provenienze (resa delle segnalazioni contro le agenzie)",
-   "gravita": "lieve",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Candidati e assunti per provenienza"
-  },
-  {
-   "criteri": [
-    "VA-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun andamento dei candidati nei 36 mesi",
-   "gravita": "media",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Candidati per mese e per provenienza"
-  },
-  {
-   "criteri": [
-    "VA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun candidato segnalato (fermo da troppo, consenso in scadenza)",
-   "gravita": "grave",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Segnali sulle carte con il perché e la proposta"
-  },
-  {
-   "criteri": [
-    "VA-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "schemas/candidates.ts:62 la scadenza della conservazione arriva e non si vede: chi va cancellato per il GDPR non emerge",
-   "gravita": "media",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Scheda «Da cancellare» con la scadenza della conservazione"
-  },
-  {
-   "criteri": [
-    "VA-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:138-141 la provenienza c'è sulla carta ma non scompone né filtra l'elenco",
-   "gravita": "media",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Filtro e conteggi per provenienza"
-  },
-  {
-   "criteri": [
-    "VA-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "candidates/repository.ts:103 ordine per data di creazione, non per urgenza",
-   "gravita": "lieve",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Prima chi aspetta da più tempo"
-  },
-  {
-   "criteri": [
-    "VA-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "anagrafica dei candidati: la proiezione delle coperture sta nella panoramica"
-  },
-  {
-   "criteri": [
-    "VA-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:118 una carta per candidato su due colonne: pochi dati per schermo",
-   "gravita": "lieve",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Tabella compatta con le stesse informazioni"
-  },
-  {
-   "criteri": [
-    "VA-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dati della carta pertinenti"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:146-148 ogni candidatura apre la sua pagina"
-  },
-  {
-   "criteri": [
-    "VA-13"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "schemas/candidates.ts:62 la scadenza della conservazione è restituita e non mostrata",
-   "gravita": "media",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Mostrarla"
-  },
-  {
-   "criteri": [
-    "VA-14"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun piano"
-  },
-  {
-   "criteri": [
-    "VA-15"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "non è una coda di decisione"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:118-187 carte dove le sorelle usano tabelle: i candidati non si confrontano a colpo d'occhio",
-   "gravita": "lieve",
-   "classe": "sottogruppo-selezione-disomogeneo",
-   "proposta": "Tabella come le sorelle"
-  },
-  {
-   "criteri": [
-    "RA-02",
-    "RA-03",
-    "RA-04",
-    "RA-09",
-    "RA-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:136 e recruiting/candidates/page.tsx:139 stato e provenienza in parole"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "date formattate"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:136 lo stato è un Badge senza variante: attivo, assunto ed escluso hanno lo stesso colore",
-   "gravita": "lieve",
-   "classe": "stato-senza-colore-di-significato",
-   "proposta": "Colori dello stato"
-  },
-  {
-   "criteri": [
-    "RA-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun decimale"
-  },
-  {
-   "criteri": [
-    "RA-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun legame disegnato"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:146-148 il collegamento della candidatura dice stadio e data, non per quale annuncio",
-   "gravita": "lieve",
-   "classe": "etichetta-che-inganna",
-   "proposta": "«Annuncio · stadio · data»"
-  },
-  {
-   "criteri": [
-    "ET-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun indicatore"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:166 annunci scelti come «titolo (codice)»",
-   "gravita": "lieve",
-   "classe": "codice-tecnico-a-video",
-   "proposta": "Solo il titolo, con la sede"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/hr.json recruiting.candidates.applied «…la trovi nella pipeline»; recruiting/candidates/page.tsx:114 «…caricare il recruiting»",
-   "gravita": "lieve",
-   "classe": "termine-inglese-nel-testo-italiano",
-   "proposta": "«…nella tavola della selezione»"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "«Candidati» in voce e titolo"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:126 `candidateName` dà «Cognome, Nome»"
-  },
-  {
-   "criteri": [
-    "ET-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "testi con le forme di i18next"
-  },
-  {
-   "criteri": [
-    "ET-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titolo e descrizione dicono che cosa si trova"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/hr.json recruiting.candidates.emptyTitle e emptyDesc"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la descrizione dice «Persone che non sono (ancora) in azienda» (locales/it/hr.json recruiting.candidates.description), ma l'elenco comprende i candidati di provenienza «Interna»",
-   "gravita": "media",
-   "classe": "etichetta-che-inganna",
-   "proposta": "Descrizione che segue l'elenco, o elenco che segue la descrizione"
-  },
-  {
-   "criteri": [
-    "ET-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun aiuto"
-  },
-  {
-   "criteri": [
-    "ET-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:147 lo stadio APPLIED si chiama «Candidato» (locales/it/hr.json recruiting.stage.APPLIED): sulla carta di un candidato si legge «Candidato · data», la persona e lo stadio con lo stesso nome",
-   "gravita": "media",
-   "classe": "stesso-nome-per-concetti-diversi",
-   "proposta": "Stadio «Candidatura ricevuta»"
-  },
-  {
-   "criteri": [
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:122-153 la carta non dice lo stadio più avanzato né da quanti giorni il candidato aspetta",
-   "gravita": "media",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Stadio e giorni sulla carta"
-  },
-  {
-   "criteri": [
-    "TB-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "carte, non tabella"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 1440 px della tabella"
-  },
-  {
-   "criteri": [
-    "TB-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:118 carte su due colonne, nessuno scorrimento"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "lib/recruiting.ts:121 al più 200 candidati, senza pagine né avviso",
-   "gravita": "media",
-   "classe": "tabella-a-mano-senza-paginazione",
-   "proposta": "Paginazione del server"
-  },
-  {
-   "criteri": [
-    "TB-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "candidates/repository.ts:103 ordine fisso per creazione, nessun altro ordinamento",
-   "gravita": "lieve",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Ordinamento per cognome e per attesa"
-  },
-  {
-   "criteri": [
-    "TB-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:198-253 nessuna ricerca per nome né filtro per provenienza o annuncio",
-   "gravita": "media",
-   "classe": "filtri-dell-api-non-esposti",
-   "proposta": "Ricerca e filtri"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "carte, non tabella: lo stato sta in alto a destra"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "campi mancanti non lasciano vuoti"
-  },
-  {
-   "criteri": [
-    "TB-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:146-148 le candidature aprono la loro pagina"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 390 px"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna colonna da sommare"
-  },
-  {
-   "criteri": [
-    "SP-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:118 carte affiancate di altezza diversa (con e senza candidature)",
-   "misura": "processo A: schermata a 1440 px"
-  },
-  {
-   "criteri": [
-    "SP-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il primo schermo sono carte anagrafiche",
-   "gravita": "media",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Sintesi nel primo schermo"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:198-253 schede per stato e per il candidato nuovo"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:191 PageHeader comune"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:190 spaziatura `space-y-8` contro `space-y-6` delle sorelle Colloqui, Offerte, Selezione interna e di DataTablePanel",
-   "gravita": "lieve",
-   "classe": "sottogruppo-selezione-disomogeneo",
-   "proposta": "Una spaziatura per tutte"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun dato evidenziato",
-   "gravita": "lieve",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Eccezioni in evidenza"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "SP-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:206 il modulo del candidato nuovo sta in una scheda"
-  },
-  {
-   "criteri": [
-    "IN-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "comandi e collegamenti agiscono"
-  },
-  {
-   "criteri": [
-    "IN-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun comando finto"
-  },
-  {
-   "criteri": [
-    "IN-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "candidate-applications/service.ts:119-121 il doppione è rifiutato con un messaggio; nessun comando che finisce sempre in errore"
-  },
-  {
-   "criteri": [
-    "IN-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:193-195 esito a video"
-  },
-  {
-   "criteri": [
-    "IN-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:173 il pulsante si disattiva durante la scrittura",
-   "misura": "processo A: scrittura lenta"
-  },
-  {
-   "criteri": [
-    "IN-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna finestra"
-  },
-  {
-   "criteri": [
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il comando «Candida» è un pulsante"
-  },
-  {
-   "criteri": [
-    "IN-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:157-176 scelta dell'annuncio e poi il pulsante: due gesti"
-  },
-  {
-   "criteri": [
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la scheda attiva sta nell'indirizzo (`?scheda=`, components/schede-pagina.tsx)"
-  },
-  {
-   "criteri": [
-    "IN-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la candidatura creata qui si rilegge nella tavola della panoramica",
-   "misura": "processo A: candidare e rileggere /recruiting"
-  },
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "«Candidati» è una sola parola con l'iniziale maiuscola"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce e titolo «Candidati»"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "db/migrations/000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:65-67 la voce chiede `candidate:read`",
-   "misura": "processo A: voce e pagina con il TENANT_ADMIN di RTL e con un capo che assume"
-  },
-  {
-   "criteri": [
-    "NV-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "lib/menu-albero.ts:282-290 ramo «Selezione esterna»"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "ritorno alla panoramica affidato al guscio",
-   "misura": "processo A: percorso visibile e ritorno a /recruiting"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "candidati interni sotto «Selezione esterna» (vedi PC-01)",
-   "gravita": "media",
-   "classe": "perimetro-del-sottogruppo-non-applicato",
-   "proposta": "Vedi PC-01"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:112 StatoCaricamento è una rotella (components/stato-pagina.tsx:32-46)",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro delle carte"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "vuoto con il passo dopo"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:90 e recruiting/candidates/page.tsx:101 l'errore di scrittura è il messaggio del server: candidates/service.ts:97-99 «esiste gia'», candidate-applications/service.ts:119-121 «si e' gia' candidata», con gli accenti apostrofati",
-   "gravita": "lieve",
-   "classe": "errore-dell-api-grezzo",
-   "proposta": "Messaggi per codice d'errore nei testi della pagina"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "nessun StatoNegato nella pagina",
-   "misura": "processo A: la pagina con una persona senza `candidate:read`"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:112-114 si guarda solo l'errore dei candidati: se annunci o candidature non arrivano, le carte restano senza candidature e senza scelta, senza avviso",
-   "gravita": "lieve",
-   "classe": "zero-per-mancante",
-   "proposta": "Avviso quando una delle viste manca"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
-   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "errori di rete e console si vedono solo dal vivo",
-   "misura": "processo A: console e chiamate /v1/*"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale sui candidati",
-   "gravita": "grave",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Segnali: fermi da troppo, consenso in scadenza, doppioni probabili"
-  },
-  {
-   "criteri": [
-    "AG-02"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il quadro dell'area «selezione» mostra la sola lente delle selezioni lunghe (quadro/lenti.ts:404-422)",
-   "misura": "processo A: quadro su /recruiting/candidates"
-  },
-  {
-   "criteri": [
-    "AG-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna proposta da confermare"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "chi ha registrato o candidato una persona non si vede",
-   "gravita": "lieve",
-   "classe": "nessun-registro-delle-modifiche",
-   "proposta": "Chi e quando sulla carta"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo d'agente grezzo"
-  },
-  {
-   "criteri": [
-    "AG-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna sintesi in frase",
-   "gravita": "media",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "«40 candidati attivi, 6 fermi da oltre 30 giorni»"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "apps/agent-gateway/src/concetti-esclusi.ts:92 la radice «candidat» porta l'agente ai concetti candidates e candidate-applications; che le azioni della pagina esistano come strumenti con lo stesso permesso non si vede dal codice della pagina",
-   "misura": "python docs/kb/tools/check_concetti_agente.py e una domanda all'assistente sulla stessa vista, con la Responsabile Direzione HR di RTL"
-  },
-  {
-   "criteri": [
-    "AG-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna approvazione"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto e tastiera si misurano dal vivo",
-   "misura": "processo A: axe-core sulla pagina"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:136 stato a parole"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:158 la select ha `aria-label`; recruiting/candidates/page.tsx:129-131 il comando di posta ha il testo «Scrivi»"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "testo `text-xs` per contatti e provenienza",
-   "misura": "processo A: misura del testo"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "PageHeader con h1; titolo h2 nel modulo; i livelli degli stati si misurano",
-   "misura": "processo A: axe heading-order"
-  },
-  {
-   "criteri": [
-    "RS-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun dato di classe sensibile a video"
-  },
-  {
-   "criteri": [
-    "RS-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun aggregato su poche persone"
-  },
-  {
-   "criteri": [
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "candidates/service.ts:67-76 telefono e posta solo a chi ha `candidate:read` nel perimetro; l'indirizzo resta dietro il comando (recruiting/candidates/page.tsx:128-131)"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/candidates/page.tsx:69 senza `candidate:write` scelta, pulsante e scheda del nuovo non compaiono"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "Workday misura il tempo per stadio di ogni candidato (rapporto «Candidate Time Per Stage», guida dello Stato del Nebraska, letta il 2026-12-07); qui il candidato è una carta anagrafica",
-   "gravita": "grave",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Candidati con stadio, giorni nello stadio e prossimo passo"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "carte anagrafiche: impressione di rubrica",
-   "gravita": "media",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Vedi MK-01"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "con RTL popolata le carte sono piene",
-   "misura": "processo A: /recruiting/candidates con RTL"
-  },
-  {
-   "criteri": [
-    "MK-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna storia dei candidati",
-   "gravita": "lieve",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Andamento per mese"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "carte a mano, diverse dalle pagine curate",
-   "gravita": "lieve",
-   "classe": "sottogruppo-selezione-disomogeneo",
-   "proposta": "Componenti comuni"
-  },
-  {
-   "criteri": [
-    "MK-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "i candidati vengono dal flusso di selezione"
-  },
-  {
-   "criteri": [
-    "MK-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuno strumento di lavorazione interna"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-05",
-    "RS-06",
-    "RS-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/recruiting/candidates",
+  "gruppo": "GESTIONE DELLE PERSONE",
+  "sottogruppo": "Selezione › Selezione esterna",
+  "voce": "Candidati",
+  "file": "apps/web/src/app/(authenticated)/recruiting/candidates/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:109-187 la pagina sta sotto «Selezione esterna» ma elenca anche i candidati di provenienza «Interna» (locales/it/hr.json recruiting.source.INTERNAL), senza filtro di provenienza",
+      "gravita": "media",
+      "classe": "perimetro-del-sottogruppo-non-applicato",
+      "proposta": "Sotto «Selezione esterna» i soli candidati esterni; gli interni nella Selezione interna"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:191 titolo senza perimetro; candidates/service.ts:67-76 la lista segue il perimetro di selezione di chi guarda",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Perimetro e data sotto il titolo"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le pagine di Selezione hanno ossature, spaziature e tabelle diverse fra loro e da /users (tavola B5 nella scheda)",
+      "gravita": "media",
+      "classe": "sottogruppo-selezione-disomogeneo",
+      "proposta": "Un'ossatura unica per la Selezione: sintesi in testa, poi DataTablePanel con pagine, ricerca e filtri nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:109-187 solo il dettaglio: nessuna sintesi per stadio, nessuna eccezione",
+      "gravita": "grave",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Testa con candidati attivi per stadio e i fermi da troppo"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:203 i conteggi delle schede si fanno nel browser su al più 200 candidati (lib/recruiting.ts:121): oltre 200 le schede non tornano al totale",
+      "gravita": "media",
+      "classe": "totale-calcolato-sulle-righe-lette",
+      "proposta": "Conteggi per stato dal server"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "candidates/service.ts:67-76 la lista segue il perimetro di selezione"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:191 titolo senza tenant né data",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Perimetro e data in testa"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una pagina per i candidati, il modulo in una scheda"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è un catalogo comune"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il riquadro «Candidature» della panoramica porta qui con il testo «Candidati» (recruiting/page.tsx:153-154), ma qui si contano persone, non candidature",
+      "misura": "processo A: confronto dei due numeri con RTL"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:198-253 nessuna data né origine del dato",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Data del dato in testa"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:132 il telefono mancante non lascia un vuoto; il consenso compare solo se c'è (recruiting/candidates/page.tsx:139)"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:104 la scelta dell'annuncio comprende le bozze, e la creazione della candidatura non guarda lo stato dell'annuncio",
+      "misura": "processo A: candidature di RTL su annunci mai pubblicati"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "fotografia di oggi"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "nomi e provenienze dal dato",
+      "misura": "processo A: carte con RTL"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:139 il consenso alla conservazione può mancare",
+      "misura": "processo A: candidati di RTL senza consenso"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "residui di prova si vedono solo nel dato",
+      "misura": "processo A: cercare candidati di prova in RTL"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:203 conteggi delle schede calcolati nel browser sulle righe lette",
+      "gravita": "media",
+      "classe": "totale-calcolato-sulle-righe-lette",
+      "proposta": "Conteggi dal server"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:139 e recruiting/candidates/page.tsx:147 date formattate"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "candidates/service.ts:97-99 un indirizzo una volta sola per tenant"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:35-46 il commento descrive schede e carte; «chi è pronto per il passo dopo, chi aspetta da troppo, chi va cancellato» non ha risposta",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Dichiarare la domanda e rispondere in testa"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:122-153 carta con nome, contatto, provenienza, consenso: niente per gestire il percorso del candidato",
+      "gravita": "grave",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Stadio più avanzato, giorni di attesa, prossimo passo"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun confronto fra provenienze (resa delle segnalazioni contro le agenzie)",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Candidati e assunti per provenienza"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun andamento dei candidati nei 36 mesi",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Candidati per mese e per provenienza"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun candidato segnalato (fermo da troppo, consenso in scadenza)",
+      "gravita": "grave",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Segnali sulle carte con il perché e la proposta"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "schemas/candidates.ts:62 la scadenza della conservazione arriva e non si vede: chi va cancellato per il GDPR non emerge",
+      "gravita": "media",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Scheda «Da cancellare» con la scadenza della conservazione"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:138-141 la provenienza c'è sulla carta ma non scompone né filtra l'elenco",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Filtro e conteggi per provenienza"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "candidates/repository.ts:103 ordine per data di creazione, non per urgenza",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Prima chi aspetta da più tempo"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "anagrafica dei candidati: la proiezione delle coperture sta nella panoramica"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:118 una carta per candidato su due colonne: pochi dati per schermo",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Tabella compatta con le stesse informazioni"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dati della carta pertinenti"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:146-148 ogni candidatura apre la sua pagina"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "schemas/candidates.ts:62 la scadenza della conservazione è restituita e non mostrata",
+      "gravita": "media",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Mostrarla"
+    },
+    {
+      "criteri": [
+        "VA-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una coda di decisione"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:118-187 carte dove le sorelle usano tabelle: i candidati non si confrontano a colpo d'occhio",
+      "gravita": "lieve",
+      "classe": "sottogruppo-selezione-disomogeneo",
+      "proposta": "Tabella come le sorelle"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-09",
+        "RA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:136 e recruiting/candidates/page.tsx:139 stato e provenienza in parole"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "date formattate"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:136 lo stato è un Badge senza variante: attivo, assunto ed escluso hanno lo stesso colore",
+      "gravita": "lieve",
+      "classe": "stato-senza-colore-di-significato",
+      "proposta": "Colori dello stato"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun decimale"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun legame disegnato"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:146-148 il collegamento della candidatura dice stadio e data, non per quale annuncio",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "«Annuncio · stadio · data»"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:166 annunci scelti come «titolo (codice)»",
+      "gravita": "lieve",
+      "classe": "codice-tecnico-a-video",
+      "proposta": "Solo il titolo, con la sede"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/hr.json recruiting.candidates.applied «…la trovi nella pipeline»; recruiting/candidates/page.tsx:114 «…caricare il recruiting»",
+      "gravita": "lieve",
+      "classe": "termine-inglese-nel-testo-italiano",
+      "proposta": "«…nella tavola della selezione»"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Candidati» in voce e titolo"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:126 `candidateName` dà «Cognome, Nome»"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "testi con le forme di i18next"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo e descrizione dicono che cosa si trova"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/hr.json recruiting.candidates.emptyTitle e emptyDesc"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la descrizione dice «Persone che non sono (ancora) in azienda» (locales/it/hr.json recruiting.candidates.description), ma l'elenco comprende i candidati di provenienza «Interna»",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Descrizione che segue l'elenco, o elenco che segue la descrizione"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aiuto"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:147 lo stadio APPLIED si chiama «Candidato» (locales/it/hr.json recruiting.stage.APPLIED): sulla carta di un candidato si legge «Candidato · data», la persona e lo stadio con lo stesso nome",
+      "gravita": "media",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "Stadio «Candidatura ricevuta»"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:122-153 la carta non dice lo stadio più avanzato né da quanti giorni il candidato aspetta",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Stadio e giorni sulla carta"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "carte, non tabella"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px della tabella"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:118 carte su due colonne, nessuno scorrimento"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lib/recruiting.ts:121 al più 200 candidati, senza pagine né avviso",
+      "gravita": "media",
+      "classe": "tabella-a-mano-senza-paginazione",
+      "proposta": "Paginazione del server"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "candidates/repository.ts:103 ordine fisso per creazione, nessun altro ordinamento",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ordinamento per cognome e per attesa"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:198-253 nessuna ricerca per nome né filtro per provenienza o annuncio",
+      "gravita": "media",
+      "classe": "filtri-dell-api-non-esposti",
+      "proposta": "Ricerca e filtri"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "carte, non tabella: lo stato sta in alto a destra"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "campi mancanti non lasciano vuoti"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:146-148 le candidature aprono la loro pagina"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 390 px"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna colonna da sommare"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:118 carte affiancate di altezza diversa (con e senza candidature)",
+      "misura": "processo A: schermata a 1440 px"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo sono carte anagrafiche",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Sintesi nel primo schermo"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:198-253 schede per stato e per il candidato nuovo"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:191 PageHeader comune"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:190 spaziatura `space-y-8` contro `space-y-6` delle sorelle Colloqui, Offerte, Selezione interna e di DataTablePanel",
+      "gravita": "lieve",
+      "classe": "sottogruppo-selezione-disomogeneo",
+      "proposta": "Una spaziatura per tutte"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun dato evidenziato",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Eccezioni in evidenza"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:206 il modulo del candidato nuovo sta in una scheda"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "comandi e collegamenti agiscono"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando finto"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "candidate-applications/service.ts:119-121 il doppione è rifiutato con un messaggio; nessun comando che finisce sempre in errore"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:193-195 esito a video"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:173 il pulsante si disattiva durante la scrittura",
+      "misura": "processo A: scrittura lenta"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna finestra"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il comando «Candida» è un pulsante"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:157-176 scelta dell'annuncio e poi il pulsante: due gesti"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la scheda attiva sta nell'indirizzo (`?scheda=`, components/schede-pagina.tsx)"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la candidatura creata qui si rilegge nella tavola della panoramica",
+      "misura": "processo A: candidare e rileggere /recruiting"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Candidati» è una sola parola con l'iniziale maiuscola"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «Candidati»"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "db/migrations/000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:65-67 la voce chiede `candidate:read`",
+      "misura": "processo A: voce e pagina con il TENANT_ADMIN di RTL e con un capo che assume"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lib/menu-albero.ts:282-290 ramo «Selezione esterna»"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "ritorno alla panoramica affidato al guscio",
+      "misura": "processo A: percorso visibile e ritorno a /recruiting"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "candidati interni sotto «Selezione esterna» (vedi PC-01)",
+      "gravita": "media",
+      "classe": "perimetro-del-sottogruppo-non-applicato",
+      "proposta": "Vedi PC-01"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:112 StatoCaricamento è una rotella (components/stato-pagina.tsx:32-46)",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro delle carte"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "vuoto con il passo dopo"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:90 e recruiting/candidates/page.tsx:101 l'errore di scrittura è il messaggio del server: candidates/service.ts:97-99 «esiste gia'», candidate-applications/service.ts:119-121 «si e' gia' candidata», con gli accenti apostrofati",
+      "gravita": "lieve",
+      "classe": "errore-dell-api-grezzo",
+      "proposta": "Messaggi per codice d'errore nei testi della pagina"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "nessun StatoNegato nella pagina",
+      "misura": "processo A: la pagina con una persona senza `candidate:read`"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:112-114 si guarda solo l'errore dei candidati: se annunci o candidature non arrivano, le carte restano senza candidature e senza scelta, senza avviso",
+      "gravita": "lieve",
+      "classe": "zero-per-mancante",
+      "proposta": "Avviso quando una delle viste manca"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/*"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale sui candidati",
+      "gravita": "grave",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Segnali: fermi da troppo, consenso in scadenza, doppioni probabili"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il quadro dell'area «selezione» mostra la sola lente delle selezioni lunghe (quadro/lenti.ts:404-422)",
+      "misura": "processo A: quadro su /recruiting/candidates"
+    },
+    {
+      "criteri": [
+        "AG-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta da confermare"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "chi ha registrato o candidato una persona non si vede",
+      "gravita": "lieve",
+      "classe": "nessun-registro-delle-modifiche",
+      "proposta": "Chi e quando sulla carta"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente grezzo"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna sintesi in frase",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "«40 candidati attivi, 6 fermi da oltre 30 giorni»"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "apps/agent-gateway/src/concetti-esclusi.ts:92 la radice «candidat» porta l'agente ai concetti candidates e candidate-applications; che le azioni della pagina esistano come strumenti con lo stesso permesso non si vede dal codice della pagina",
+      "misura": "python docs/kb/tools/check_concetti_agente.py e una domanda all'assistente sulla stessa vista, con la Responsabile Direzione HR di RTL"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna approvazione"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto e tastiera si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:136 stato a parole"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:158 la select ha `aria-label`; recruiting/candidates/page.tsx:129-131 il comando di posta ha il testo «Scrivi»"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "testo `text-xs` per contatti e provenienza",
+      "misura": "processo A: misura del testo"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "PageHeader con h1; titolo h2 nel modulo; i livelli degli stati si misurano",
+      "misura": "processo A: axe heading-order"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato di classe sensibile a video"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aggregato su poche persone"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "candidates/service.ts:67-76 telefono e posta solo a chi ha `candidate:read` nel perimetro; l'indirizzo resta dietro il comando (recruiting/candidates/page.tsx:128-131)"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/candidates/page.tsx:69 senza `candidate:write` scelta, pulsante e scheda del nuovo non compaiono"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Workday misura il tempo per stadio di ogni candidato (rapporto «Candidate Time Per Stage», guida dello Stato del Nebraska, letta il 2026-12-07); qui il candidato è una carta anagrafica",
+      "gravita": "grave",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Candidati con stadio, giorni nello stadio e prossimo passo"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "carte anagrafiche: impressione di rubrica",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Vedi MK-01"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "con RTL popolata le carte sono piene",
+      "misura": "processo A: /recruiting/candidates con RTL"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna storia dei candidati",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Andamento per mese"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "carte a mano, diverse dalle pagine curate",
+      "gravita": "lieve",
+      "classe": "sottogruppo-selezione-disomogeneo",
+      "proposta": "Componenti comuni"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i candidati vengono dal flusso di selezione"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione interna"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra percentuali di raggiungimento di obiettivi o indicatori"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra regole, permessi o impostazioni come in vigore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non confronta grandezze che maturano durante l'anno con una soglia"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:140 mostra la data del consenso, ma non la scadenza di conservazione che il server controlla alla creazione (candidates/service.ts:92) né la norma da cui nasce (GDPR art. 5.1.e e art. 7): chi guarda non sa fino a quando può tenere il candidato",
+      "gravita": "lieve",
+      "classe": "obbligo-senza-norma",
+      "proposta": "Mostrare per ogni candidato la scadenza di conservazione e la base giuridica, con in evidenza chi ha superato il termine"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra a chi guarda un punteggio calcolato su di lui"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:198-253 divide elenco e nuovo candidato in due schede, e components/schede-pagina.tsx:61-65 rende ogni contenuto dentro la sua TabsContent"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non raccoglie decisioni da dare a nome di chi guarda"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha campi mascherati"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "db/migrations/000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:67 crea la voce «recruiting-candidates» e le classi della stessa migrazione toccano solo un'altra voce (:107-111); il registro esclude i candidati perché «ESTERNI all'organico» (scope/data-classes.ts:213), ma la provenienza INTERNAL esiste (lib/recruiting.ts:62) e il candidato si collega a un utente del tenant (candidates/repository.ts:152)",
+      "gravita": "lieve",
+      "classe": "classe-di-dato-non-dichiarata",
+      "proposta": "Dichiarare PERSONAL sulla voce dei candidati"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "db/migrations/000427_r10_permessi_recruiting_granulari.sql:91-100 dà candidate:write a TENANT_ADMIN; la creazione controlla solo il tenant (candidates/service.ts:91-102), mentre in lettura il suo perimetro è vuoto (scope/recruiting.ts:52): il mandato tecnico scrive dati di persone che non può leggere, e il conflitto sull'indirizzo (candidates/service.ts:95-100) gli dice se un candidato esiste già",
+      "gravita": "media",
+      "classe": "mandato-tecnico-vede-contenuti-hr",
+      "proposta": "Togliere candidate:write a TENANT_ADMIN (ADR-0067) e far passare la creazione dal perimetro della selezione"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "candidates/service.ts:70-72 impone il tenant a chi non è di piattaforma; candidates/repository.ts:92 lo filtra in elenco e :138 nel controllo dell'indirizzo"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra dati riservati (valutazione, retribuzione, rischio, successione) che compaiano altrove con un'altra regola"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "il modulo (page.tsx:206-251) scrive di un candidato, non di chi lo compila"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra previsioni né proiezioni"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari: non c'è un'ipotesi da porre"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/lenti.ts:409 la lente sulle selezioni aperte gira solo con `$2::uuid[] IS NULL`, cioè sull'intero cliente: per chi guida una catena (scope/resolver.ts:154-160) conta zero, e quadro/service.ts:96 la conta comunque fra le verifiche fatte, così components/quadro-insight.tsx:94-101 scrive «Nessuna anomalia» contando una verifica che sul suo perimetro non ha guardato niente",
+      "gravita": "media",
+      "classe": "verifica-esclusa-contata-come-fatta",
+      "proposta": "Eseguire la lente sul perimetro di chi guarda (le richieste delle unità della sua catena), oppure toglierla da `scelte` quando il perimetro non è il cliente, così che non entri nel conto delle verifiche"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lib/quadro-aree.ts:48 il prefisso /recruiting dà a questa pagina l'area «selezione», cioè la sola lente sulle richieste aperte (quadro/lenti.ts:405-422), che non parla di candidati; e in più RECRUITER, che conduce l'intero ciclo della selezione (scope/recruiting.ts:25-28), e TENANT_ADMIN non sono mandati HR né ruoli di catena: resolveOrgReadScope li mette in `self` (scope/resolver.ts:161-162), il filtro tiene per loro le sole lenti personali (quadro/service.ts:55-60) e il ripiego mostra i loro obiettivi e la loro formazione (quadro/service.ts:61-65; quadro/lenti.ts:624-661) invece delle selezioni",
+      "gravita": "media",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "Scegliere le lenti per pagina e non per prefisso, e dare a chi lavora sulla selezione (RECRUITER, responsabile di assunzione) le lenti della selezione sul suo perimetro invece del ripiego personale"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/lenti.ts:420 l'azione del segnale sulle selezioni aperte porta a /recruiting, che delle richieste mostra solo un contatore di OPEN più APPROVED (recruiting/page.tsx:128) e non l'elenco né l'età di quelle aperte da oltre 60 giorni (quadro/lenti.ts:407-409); il percorso di «Risolvi» dichiara poi «Il cambio di stato della selezione non esiste ancora» (quadro/risoluzione.ts:75), mentre recruiting/requisitions/page.tsx:187-198 lo offre; il collegamento alla candidatura (page.tsx:147) invece apre /recruiting/applications/[id], che esiste",
+      "gravita": "media",
+      "classe": "segnale-che-non-apre-il-suo-elenco",
+      "proposta": "Portare l'azione a /recruiting/requisitions filtrato sulle richieste aperte da oltre 60 giorni, e correggere il percorso di risoluzione: il cambio di stato esiste già"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di governo degli agenti: non c'è un agente da sospendere, riprendere o limitare"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/risoluzione.ts:111 il primo passo del percorso aperto da «Risolvi» (components/quadro-insight.tsx:53-63) dice «L'agente di area elenca che cosa è fuori posto e propone la correzione», ma chi elenca è una query SQL con soglie fisse (quadro/lenti.ts:4-7): una regola presentata come agente",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Chiamare il passo «Regola del quadro» e dire quale query conta, finché un agente con nome e scheda non fa davvero quel lavoro"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/risoluzione.ts:111 nomina «l'agente di area» senza un nome e senza un rimando alla sua scheda: chi guarda non sa quale Capo di divisione (ADR-0063) firma il segnale né dove leggerne il mandato",
+      "gravita": "lieve",
+      "classe": "organizzazione-ghost-senza-agenti",
+      "proposta": "Dare a ogni segnale l'agente che lo produce, con il nome e il collegamento alla sua scheda; finché l'agente non esiste, non nominarlo"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "shared/src/schemas/quadro.ts:39-51 l'insight non ha un campo di giudizio, e la voce del quadro (components/quadro-insight.tsx:34-77) offre solo «Risolvi» o il rimando: chi riceve il segnale non può dire se è stato utile né perché",
+      "gravita": "media",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Aggiungere a ogni voce del quadro «utile / inutile / sbagliato perché…», con una rotta che registri il giudizio e lo restituisca alla lente o all'agente (ADR-0063 D7)"
+    }
+  ]
 }

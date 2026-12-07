@@ -1,783 +1,872 @@
 {
- "rotta": "/admin/agent-requests",
- "gruppo": "AGENTI E ASSISTENTI",
- "sottogruppo": "Controllo degli agenti",
- "voce": "Richieste dell'agente",
- "file": "apps/web/src/app/(authenticated)/admin/agent-requests/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «AGENTI E ASSISTENTI» (locales/it/shell.json:18)"
-  },
-  {
-   "criteri": [
-    "NV-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "voce «Richieste dell'agente» (locales/it/shell.json:75) e sottogruppo «Controllo degli agenti» (locales/it/shell.json:194): `inizialeMaiuscola` (app/(authenticated)/layout.tsx:546) alza solo la prima lettera",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "«Richieste dell'Agente»"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-   "misura": "processo A: domanda all'assistente su un dato della pagina con il Responsabile Direzione HR di RTL e con un PLATFORM_ADMIN"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
-   "misura": "processo A: axe-core sulla pagina"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "i nomi accessibili dei comandi si leggono a pagina aperta",
-   "misura": "processo A: axe-core, regole button-name e link-name"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
-   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "errori di rete e console si vedono solo dal vivo",
-   "misura": "processo A: console e chiamate /v1/*"
-  },
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "le richieste di spesa dell'agente da decidere: controllo degli agenti"
-  },
-  {
-   "criteri": [
-    "PC-02",
-    "PC-06",
-    "PC-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il mandato di piattaforma legge tutte le richieste (`scope=all`, admin/agent-requests/page.tsx:96) ma la riga non dice di quale cliente è: solo persona, perimetro come testo e data (admin/agent-requests/page.tsx:53-55), e il filtro è solo per stato (admin/agent-requests/page.tsx:113-117)",
-   "gravita": "media",
-   "classe": "mandato-piattaforma-senza-tenant",
-   "proposta": "Colonna del cliente e filtro con «Tutti»"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le cinque pagine di Controllo degli agenti hanno cinque ossature diverse: elenco di carte con dettaglio in riga (admin/agent-capabilities/page.tsx:163), due schede di tabelle a mano (agents/tokens/page.tsx:96-185), una tabella a mano (agents/signals/page.tsx:80-120), elenco di carte con filtro (admin/agent-requests/page.tsx:123), riquadri e tabelle a mano (admin/agent-weekly-summary/page.tsx:94-171); nessuna parla con le altre: vedi la tavola B5 nella scheda",
-   "gravita": "media",
-   "classe": "sottogruppo-controllo-agenti-disomogeneo",
-   "proposta": "Ossatura comune del controllo: sintesi con confronto, andamento, eccezioni con l'azione di governo, registro in tabella comune; ogni pagina rimanda alle sorelle sullo stesso agente"
-  },
-  {
-   "criteri": [
-    "PC-04",
-    "VA-03",
-    "VA-04",
-    "MK-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "un conteggio (admin/agent-requests/page.tsx:112) e l'elenco: nessuna sintesi della spesa in attesa, nessun andamento della spesa nel tempo",
-   "gravita": "media",
-   "classe": "fotografia-senza-andamento",
-   "proposta": "In testa: in attesa, spesa prevista in attesa, spesa del mese contro il mese prima"
-  },
-  {
-   "criteri": [
-    "PC-05",
-    "PC-09",
-    "VD-01",
-    "VD-07",
-    "VD-13",
-    "VD-14"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scomposizione, catalogo, numero condiviso, dato d'industria, raggiungimento o previsione"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "richieste e costo delle chiamate: lo stesso contesto della spesa dell'agente"
-  },
-  {
-   "criteri": [
-    "VD-02",
-    "VD-06",
-    "VD-10",
-    "ET-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«N chiamate · costo · durata» (locales/it/admin.json:2544) si presenta come un totale, ma lo calcola il server sulle ultime 100 chiamate (schemas/agent-requests.ts:130, modules/agent-requests/service.ts:114-116), senza periodo e senza dirlo",
-   "gravita": "grave",
-   "classe": "totale-calcolato-sulle-righe-lette",
-   "proposta": "Totale del periodo dichiarato (mese, settimana) calcolato in SQL sul periodo, con il confronto"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il vuoto è dichiarato (admin/agent-requests/page.tsx:122)"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "previsioni e tetti si giudicano sul dato",
-   "misura": "su RTL: previsione e tetto di ogni richiesta plausibili"
-  },
-  {
-   "criteri": [
-    "VD-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "importi con la valuta (admin/agent-requests/page.tsx:58)"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "campi pieni per costruzione"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "residui di prova si vedono solo nel dato",
-   "misura": "su RTL: richieste di prova"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "data e ora con `dataOra` (admin/agent-requests/page.tsx:54)"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una riga per richiesta"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "«che cosa vuole fare l'agente, quanto costa, e lo lascio fare?» (locales/it/admin.json:2519)"
-  },
-  {
-   "criteri": [
-    "VA-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "decidere la spesa dell'agente serve a governarlo"
-  },
-  {
-   "criteri": [
-    "VA-05",
-    "VA-08",
-    "VA-09",
-    "VA-14",
-    "VA-16",
-    "VA-17"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna anomalia, priorità, proiezione, piano, obbligo o scenario"
-  },
-  {
-   "criteri": [
-    "VA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la spesa prevista e il tetto non si vedono altrove"
-  },
-  {
-   "criteri": [
-    "VA-07",
-    "VA-13",
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ogni chiamata arriva con agente, modello, esito, token e costo (schemas/agent-requests.ts:114-126) e la pagina ne mostra solo tre totali (admin/agent-requests/page.tsx:134-140): niente consumo per agente, che ADR-0063 vuole visibile (0063_heuresys_ai_driven_l_organizzazione_ghost.md:96); anche l'agente della richiesta e la data della decisione (schemas/agent-requests.ts:57, schemas/agent-requests.ts:65) non si mostrano. Workday porta il costo degli agenti nel suo pannello di analisi (scheda B6)",
-   "gravita": "media",
-   "classe": "dato-calcolato-e-scartato",
-   "proposta": "Consumo per agente e per modello nel periodo; agente e data della decisione nella riga"
-  },
-  {
-   "criteri": [
-    "VA-10",
-    "VA-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "carte compatte con la decisione accanto"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "si decide dalla riga (admin/agent-requests/page.tsx:66-78)"
-  },
-  {
-   "criteri": [
-    "VA-15"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "per le richieste in attesa non si vede da quanti giorni aspettano né, in testa, quante sono e per quale spesa (admin/agent-requests/page.tsx:112-117)",
-   "gravita": "media",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "Giorni d'attesa per riga e sintesi delle attese in testa"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "carte per richieste con un testo lungo"
-  },
-  {
-   "criteri": [
-    "RA-02",
-    "RA-03",
-    "RA-04",
-    "RA-09",
-    "RA-10",
-    "RA-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il perimetro è la stringa della richiesta (admin/agent-requests/page.tsx:54)",
-   "misura": "su RTL: forma del campo perimetro, parole o codice"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "importi con `f.importo` (admin/agent-requests/page.tsx:58)"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "accettata in verde, rifiutata in rosso (admin/agent-requests/page.tsx:59)"
-  },
-  {
-   "criteri": [
-    "RA-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "importi in dollari con quattro decimali (admin/agent-requests/page.tsx:58, admin/agent-requests/page.tsx:136)",
-   "gravita": "lieve",
-   "classe": "numero-senza-formato",
-   "proposta": "Due decimali; i millesimi solo nel dettaglio"
-  },
-  {
-   "criteri": [
-    "ET-01",
-    "ET-03",
-    "ET-08",
-    "ET-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "etichette parlanti: previsione, tetto, motivo del rifiuto"
-  },
-  {
-   "criteri": [
-    "ET-02",
-    "ET-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun indicatore né spiegazione del glossario"
-  },
-  {
-   "criteri": [
-    "ET-04",
-    "ET-09",
-    "ST-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "un rifiuto mostra il messaggio del server dopo «Richiesta non accettata dal servizio» (admin/agent-requests/page.tsx:32)",
-   "gravita": "lieve",
-   "classe": "errore-dell-api-grezzo",
-   "proposta": "Testo italiano per ogni codice d'errore"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "titolo e voce «Richieste dell'agente» (locales/it/admin.json:2518, locales/it/shell.json:75), registro delle interfacce «Richieste degli agenti» (db/migrations/000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:70)",
-   "gravita": "lieve",
-   "classe": "un-concetto-molti-nomi",
-   "proposta": "Un nome solo"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "«Cognome, Nome» di chi ha chiesto secondo lo schema (schemas/agent-requests.ts:55-56)",
-   "misura": "su RTL: forma dei nomi"
-  },
-  {
-   "criteri": [
-    "ET-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun titolo in maiuscolo"
-  },
-  {
-   "criteri": [
-    "TB-01",
-    "TB-02",
-    "TB-03",
-    "TB-04",
-    "TB-09",
-    "TB-11",
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "la pagina è un elenco di carte, non una tabella (admin/agent-requests/page.tsx:123)"
-  },
-  {
-   "criteri": [
-    "TB-05",
-    "TB-06",
-    "TB-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "elenco senza pagine, ordinamento né ricerca (admin/agent-requests/page.tsx:123)",
-   "gravita": "lieve",
-   "classe": "tabella-senza-pagine",
-   "proposta": "Tabella comune con pagine e ricerca"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "lo stato chiude l'intestazione della carta (admin/agent-requests/page.tsx:59-61)"
-  },
-  {
-   "criteri": [
-    "TB-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "chi ha chiesto è un nome senza rimando (admin/agent-requests/page.tsx:54)",
-   "gravita": "lieve",
-   "classe": "nome-persona-non-apre-la-scheda",
-   "proposta": "Il nome apre la scheda della persona"
-  },
-  {
-   "criteri": [
-    "SP-01",
-    "SP-08",
-    "SP-09",
-    "IN-05",
-    "IN-06",
-    "IN-11",
-    "IN-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna sezione affiancata, modulo di creazione, scheda, lavoro lungo, dettaglio o rimando"
-  },
-  {
-   "criteri": [
-    "SP-02",
-    "SP-03",
-    "SP-04",
-    "SP-05",
-    "SP-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "pagina corta con intestazione e larghezza comuni (admin/agent-requests/page.tsx:108-109)"
-  },
-  {
-   "criteri": [
-    "IN-01",
-    "IN-02",
-    "IN-03",
-    "IN-07",
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "accetta e rifiuta solo con `agent_request:decide` (admin/agent-requests/page.tsx:66, admin/agent-requests/page.tsx:90)"
-  },
-  {
-   "criteri": [
-    "IN-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dopo la decisione l'elenco si ricarica (admin/agent-requests/page.tsx:46)"
-  },
-  {
-   "criteri": [
-    "IN-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Accetta» autorizza la spesa al primo clic, senza conferma né riepilogo (admin/agent-requests/page.tsx:68); il rifiuto invece chiede il motivo (admin/agent-requests/page.tsx:69-78)",
-   "gravita": "grave",
-   "classe": "scrittura-senza-conferma",
-   "proposta": "Conferma con previsione, tetto e che cosa partirà; motivo anche per accettare"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il filtro di stato resta nello stato della pagina (admin/agent-requests/page.tsx:92)",
-   "gravita": "lieve",
-   "classe": "filtri-fuori-dall-indirizzo",
-   "proposta": "Filtro nell'indirizzo"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titolo «Richieste dell'agente» (locales/it/admin.json:2518) uguale alla voce (locales/it/shell.json:75)"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la voce la vede solo PLATFORM_ADMIN, con `agent_request:read:all` (db/migrations/000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:20, db/migrations/000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:70)"
-  },
-  {
-   "criteri": [
-    "NV-06",
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di primo livello senza parametri"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "le richieste di spesa dell'agente sono del controllo degli agenti"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "caricamento con la sola rotella (admin/agent-requests/page.tsx:120, admin/agent-requests/page.tsx:131)",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro delle carte"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Nessuna richiesta.» senza motivo né passo dopo (admin/agent-requests/page.tsx:122)",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "Dire da dove nascono le richieste"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la pagina non controlla il permesso: senza `agent_conversation:use:self` (modules/agent-requests/routes.ts:28, modules/agent-requests/routes.ts:33) si vede l'errore dell'elenco (admin/agent-requests/page.tsx:120-121) invece dell'accesso negato",
-   "gravita": "lieve",
-   "classe": "accesso-negato-silenzioso",
-   "proposta": "Accesso negato con il motivo prima della lettura"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il registro delle chiamate ha il suo errore (admin/agent-requests/page.tsx:131-132)"
-  },
-  {
-   "criteri": [
-    "AG-01",
-    "AG-02",
-    "AG-07",
-    "AG-08",
-    "AG-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "registro di richieste: nessun segnale, sintesi o verifica"
-  },
-  {
-   "criteri": [
-    "AG-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ogni richiesta aspetta un sì o un no prima di partire (locales/it/admin.json:2519)"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "di una richiesta decisa non si vede chi l'ha decisa né quando: lo schema non porta chi (schemas/agent-requests.ts:51-67) e la data della decisione non si mostra (schemas/agent-requests.ts:65); l'agente che chiede non è nominato (schemas/agent-requests.ts:57)",
-   "gravita": "media",
-   "classe": "nessun-registro-delle-modifiche",
-   "proposta": "Agente che chiede, chi ha deciso, quando e perché"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il corpo della richiesta è il testo dell'agente così com'è (admin/agent-requests/page.tsx:64)",
-   "misura": "su RTL: testo delle richieste senza marcatori o JSON"
-  },
-  {
-   "criteri": [
-    "AG-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "chi decide vede titolo, testo, previsione e tetto accanto ai pulsanti (admin/agent-requests/page.tsx:50-68)"
-  },
-  {
-   "criteri": [
-    "AC-02",
-    "AC-04",
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "stati scritti, testo a 12 px, h1 comune"
-  },
-  {
-   "criteri": [
-    "RS-01",
-    "RS-02",
-    "RS-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun dato mascherato o aggregato di pochi"
-  },
-  {
-   "criteri": [
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il nome di chi chiede serve a decidere"
-  },
-  {
-   "criteri": [
-    "RS-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la voce dichiara `agent_request` senza dati di persona (db/migrations/000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:28) e la riga mostra chi ha chiesto (admin/agent-requests/page.tsx:54)",
-   "gravita": "lieve",
-   "classe": "classe-di-dato-non-dichiarata",
-   "proposta": "Dichiarare il nome del richiedente fra le classi della voce"
-  },
-  {
-   "criteri": [
-    "RS-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la voce la vede solo PLATFORM_ADMIN (db/migrations/000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:20)"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "in dieci secondi: che cosa chiede l'agente e quanto costa"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'elenco può essere vuoto",
-   "misura": "su RTL: richieste registrate"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "carte a mano diverse dalle tabelle delle sorelle (admin/agent-requests/page.tsx:123)",
-   "gravita": "lieve",
-   "classe": "sottogruppo-controllo-agenti-disomogeneo",
-   "proposta": "Tabella comune come le sorelle"
-  },
-  {
-   "criteri": [
-    "MK-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "le richieste le scrive l'agente",
-   "misura": "su RTL: richieste e chiamate dell'ultimo mese"
-  },
-  {
-   "criteri": [
-    "MK-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuno strumento di lavorazione interna a video"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/admin/agent-requests",
+  "gruppo": "AGENTI E ASSISTENTI",
+  "sottogruppo": "Controllo degli agenti",
+  "voce": "Richieste dell'agente",
+  "file": "apps/web/src/app/(authenticated)/admin/agent-requests/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «AGENTI E ASSISTENTI» (locales/it/shell.json:18)"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Richieste dell'agente» (locales/it/shell.json:75) e sottogruppo «Controllo degli agenti» (locales/it/shell.json:194): `inizialeMaiuscola` (app/(authenticated)/layout.tsx:546) alza solo la prima lettera",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "«Richieste dell'Agente»"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con il Responsabile Direzione HR di RTL e con un PLATFORM_ADMIN"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "i nomi accessibili dei comandi si leggono a pagina aperta",
+      "misura": "processo A: axe-core, regole button-name e link-name"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/*"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le richieste di spesa dell'agente da decidere: controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "PC-02",
+        "PC-06",
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il mandato di piattaforma legge tutte le richieste (`scope=all`, admin/agent-requests/page.tsx:96) ma la riga non dice di quale cliente è: solo persona, perimetro come testo e data (admin/agent-requests/page.tsx:53-55), e il filtro è solo per stato (admin/agent-requests/page.tsx:113-117)",
+      "gravita": "media",
+      "classe": "mandato-piattaforma-senza-tenant",
+      "proposta": "Colonna del cliente e filtro con «Tutti»"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le cinque pagine di Controllo degli agenti hanno cinque ossature diverse: elenco di carte con dettaglio in riga (admin/agent-capabilities/page.tsx:163), due schede di tabelle a mano (agents/tokens/page.tsx:96-185), una tabella a mano (agents/signals/page.tsx:80-120), elenco di carte con filtro (admin/agent-requests/page.tsx:123), riquadri e tabelle a mano (admin/agent-weekly-summary/page.tsx:94-171); nessuna parla con le altre: vedi la tavola B5 nella scheda",
+      "gravita": "media",
+      "classe": "sottogruppo-controllo-agenti-disomogeneo",
+      "proposta": "Ossatura comune del controllo: sintesi con confronto, andamento, eccezioni con l'azione di governo, registro in tabella comune; ogni pagina rimanda alle sorelle sullo stesso agente"
+    },
+    {
+      "criteri": [
+        "PC-04",
+        "VA-03",
+        "VA-04",
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un conteggio (admin/agent-requests/page.tsx:112) e l'elenco: nessuna sintesi della spesa in attesa, nessun andamento della spesa nel tempo",
+      "gravita": "media",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "In testa: in attesa, spesa prevista in attesa, spesa del mese contro il mese prima"
+    },
+    {
+      "criteri": [
+        "PC-05",
+        "PC-09",
+        "VD-01",
+        "VD-07",
+        "VD-13",
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scomposizione, catalogo, numero condiviso, dato d'industria, raggiungimento o previsione"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "richieste e costo delle chiamate: lo stesso contesto della spesa dell'agente"
+    },
+    {
+      "criteri": [
+        "VD-02",
+        "VD-06",
+        "VD-10",
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«N chiamate · costo · durata» (locales/it/admin.json:2544) si presenta come un totale, ma lo calcola il server sulle ultime 100 chiamate (schemas/agent-requests.ts:130, modules/agent-requests/service.ts:114-116), senza periodo e senza dirlo",
+      "gravita": "grave",
+      "classe": "totale-calcolato-sulle-righe-lette",
+      "proposta": "Totale del periodo dichiarato (mese, settimana) calcolato in SQL sul periodo, con il confronto"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il vuoto è dichiarato (admin/agent-requests/page.tsx:122)"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "previsioni e tetti si giudicano sul dato",
+      "misura": "su RTL: previsione e tetto di ogni richiesta plausibili"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "importi con la valuta (admin/agent-requests/page.tsx:58)"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "campi pieni per costruzione"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "residui di prova si vedono solo nel dato",
+      "misura": "su RTL: richieste di prova"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "data e ora con `dataOra` (admin/agent-requests/page.tsx:54)"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una riga per richiesta"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«che cosa vuole fare l'agente, quanto costa, e lo lascio fare?» (locales/it/admin.json:2519)"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "decidere la spesa dell'agente serve a governarlo"
+    },
+    {
+      "criteri": [
+        "VA-05",
+        "VA-08",
+        "VA-09",
+        "VA-14",
+        "VA-16",
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna anomalia, priorità, proiezione, piano, obbligo o scenario"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la spesa prevista e il tetto non si vedono altrove"
+    },
+    {
+      "criteri": [
+        "VA-07",
+        "VA-13",
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ogni chiamata arriva con agente, modello, esito, token e costo (schemas/agent-requests.ts:114-126) e la pagina ne mostra solo tre totali (admin/agent-requests/page.tsx:134-140): niente consumo per agente, che ADR-0063 vuole visibile (0063_heuresys_ai_driven_l_organizzazione_ghost.md:96); anche l'agente della richiesta e la data della decisione (schemas/agent-requests.ts:57, schemas/agent-requests.ts:65) non si mostrano. Workday porta il costo degli agenti nel suo pannello di analisi (scheda B6)",
+      "gravita": "media",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Consumo per agente e per modello nel periodo; agente e data della decisione nella riga"
+    },
+    {
+      "criteri": [
+        "VA-10",
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "carte compatte con la decisione accanto"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "si decide dalla riga (admin/agent-requests/page.tsx:66-78)"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "per le richieste in attesa non si vede da quanti giorni aspettano né, in testa, quante sono e per quale spesa (admin/agent-requests/page.tsx:112-117)",
+      "gravita": "media",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "Giorni d'attesa per riga e sintesi delle attese in testa"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "carte per richieste con un testo lungo"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il perimetro è la stringa della richiesta (admin/agent-requests/page.tsx:54)",
+      "misura": "su RTL: forma del campo perimetro, parole o codice"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "importi con `f.importo` (admin/agent-requests/page.tsx:58)"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "accettata in verde, rifiutata in rosso (admin/agent-requests/page.tsx:59)"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "importi in dollari con quattro decimali (admin/agent-requests/page.tsx:58, admin/agent-requests/page.tsx:136)",
+      "gravita": "lieve",
+      "classe": "numero-senza-formato",
+      "proposta": "Due decimali; i millesimi solo nel dettaglio"
+    },
+    {
+      "criteri": [
+        "ET-01",
+        "ET-03",
+        "ET-08",
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "etichette parlanti: previsione, tetto, motivo del rifiuto"
+    },
+    {
+      "criteri": [
+        "ET-02",
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore né spiegazione del glossario"
+    },
+    {
+      "criteri": [
+        "ET-04",
+        "ET-09",
+        "ST-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un rifiuto mostra il messaggio del server dopo «Richiesta non accettata dal servizio» (admin/agent-requests/page.tsx:32)",
+      "gravita": "lieve",
+      "classe": "errore-dell-api-grezzo",
+      "proposta": "Testo italiano per ogni codice d'errore"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "titolo e voce «Richieste dell'agente» (locales/it/admin.json:2518, locales/it/shell.json:75), registro delle interfacce «Richieste degli agenti» (db/migrations/000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:70)",
+      "gravita": "lieve",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Un nome solo"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "«Cognome, Nome» di chi ha chiesto secondo lo schema (schemas/agent-requests.ts:55-56)",
+      "misura": "su RTL: forma dei nomi"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun titolo in maiuscolo"
+    },
+    {
+      "criteri": [
+        "TB-01",
+        "TB-02",
+        "TB-03",
+        "TB-04",
+        "TB-09",
+        "TB-11",
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina è un elenco di carte, non una tabella (admin/agent-requests/page.tsx:123)"
+    },
+    {
+      "criteri": [
+        "TB-05",
+        "TB-06",
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "elenco senza pagine, ordinamento né ricerca (admin/agent-requests/page.tsx:123)",
+      "gravita": "lieve",
+      "classe": "tabella-senza-pagine",
+      "proposta": "Tabella comune con pagine e ricerca"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lo stato chiude l'intestazione della carta (admin/agent-requests/page.tsx:59-61)"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "chi ha chiesto è un nome senza rimando (admin/agent-requests/page.tsx:54)",
+      "gravita": "lieve",
+      "classe": "nome-persona-non-apre-la-scheda",
+      "proposta": "Il nome apre la scheda della persona"
+    },
+    {
+      "criteri": [
+        "SP-01",
+        "SP-08",
+        "SP-09",
+        "IN-05",
+        "IN-06",
+        "IN-11",
+        "IN-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna sezione affiancata, modulo di creazione, scheda, lavoro lungo, dettaglio o rimando"
+    },
+    {
+      "criteri": [
+        "SP-02",
+        "SP-03",
+        "SP-04",
+        "SP-05",
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pagina corta con intestazione e larghezza comuni (admin/agent-requests/page.tsx:108-109)"
+    },
+    {
+      "criteri": [
+        "IN-01",
+        "IN-02",
+        "IN-03",
+        "IN-07",
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "accetta e rifiuta solo con `agent_request:decide` (admin/agent-requests/page.tsx:66, admin/agent-requests/page.tsx:90)"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dopo la decisione l'elenco si ricarica (admin/agent-requests/page.tsx:46)"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Accetta» autorizza la spesa al primo clic, senza conferma né riepilogo (admin/agent-requests/page.tsx:68); il rifiuto invece chiede il motivo (admin/agent-requests/page.tsx:69-78)",
+      "gravita": "grave",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "Conferma con previsione, tetto e che cosa partirà; motivo anche per accettare"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il filtro di stato resta nello stato della pagina (admin/agent-requests/page.tsx:92)",
+      "gravita": "lieve",
+      "classe": "filtri-fuori-dall-indirizzo",
+      "proposta": "Filtro nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo «Richieste dell'agente» (locales/it/admin.json:2518) uguale alla voce (locales/it/shell.json:75)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce la vede solo PLATFORM_ADMIN, con `agent_request:read:all` (db/migrations/000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:20, db/migrations/000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:70)"
+    },
+    {
+      "criteri": [
+        "NV-06",
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello senza parametri"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le richieste di spesa dell'agente sono del controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "caricamento con la sola rotella (admin/agent-requests/page.tsx:120, admin/agent-requests/page.tsx:131)",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro delle carte"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Nessuna richiesta.» senza motivo né passo dopo (admin/agent-requests/page.tsx:122)",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Dire da dove nascono le richieste"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina non controlla il permesso: senza `agent_conversation:use:self` (modules/agent-requests/routes.ts:28, modules/agent-requests/routes.ts:33) si vede l'errore dell'elenco (admin/agent-requests/page.tsx:120-121) invece dell'accesso negato",
+      "gravita": "lieve",
+      "classe": "accesso-negato-silenzioso",
+      "proposta": "Accesso negato con il motivo prima della lettura"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il registro delle chiamate ha il suo errore (admin/agent-requests/page.tsx:131-132)"
+    },
+    {
+      "criteri": [
+        "AG-01",
+        "AG-02",
+        "AG-07",
+        "AG-08",
+        "AG-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "registro di richieste: nessun segnale, sintesi o verifica"
+    },
+    {
+      "criteri": [
+        "AG-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni richiesta aspetta un sì o un no prima di partire (locales/it/admin.json:2519)"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "di una richiesta decisa non si vede chi l'ha decisa né quando: lo schema non porta chi (schemas/agent-requests.ts:51-67) e la data della decisione non si mostra (schemas/agent-requests.ts:65); l'agente che chiede non è nominato (schemas/agent-requests.ts:57)",
+      "gravita": "media",
+      "classe": "nessun-registro-delle-modifiche",
+      "proposta": "Agente che chiede, chi ha deciso, quando e perché"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il corpo della richiesta è il testo dell'agente così com'è (admin/agent-requests/page.tsx:64)",
+      "misura": "su RTL: testo delle richieste senza marcatori o JSON"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "chi decide vede titolo, testo, previsione e tetto accanto ai pulsanti (admin/agent-requests/page.tsx:50-68)"
+    },
+    {
+      "criteri": [
+        "AC-02",
+        "AC-04",
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "stati scritti, testo a 12 px, h1 comune"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-02",
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato mascherato o aggregato di pochi"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il nome di chi chiede serve a decidere"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la voce dichiara `agent_request` senza dati di persona (db/migrations/000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:28) e la riga mostra chi ha chiesto (admin/agent-requests/page.tsx:54)",
+      "gravita": "lieve",
+      "classe": "classe-di-dato-non-dichiarata",
+      "proposta": "Dichiarare il nome del richiedente fra le classi della voce"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce la vede solo PLATFORM_ADMIN (db/migrations/000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:20)"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "in dieci secondi: che cosa chiede l'agente e quanto costa"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'elenco può essere vuoto",
+      "misura": "su RTL: richieste registrate"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "carte a mano diverse dalle tabelle delle sorelle (admin/agent-requests/page.tsx:123)",
+      "gravita": "lieve",
+      "classe": "sottogruppo-controllo-agenti-disomogeneo",
+      "proposta": "Tabella comune come le sorelle"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "le richieste le scrive l'agente",
+      "misura": "su RTL: richieste e chiamate dell'ultimo mese"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione interna a video"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina fa accettare o rifiutare una spesa con previsione e tetto (admin/agent-requests/page.tsx:58, admin/agent-requests/page.tsx:68-78), ma il giro dell'assistente registra le chiamate senza nominare nessuna richiesta (apps/agent-gateway/src/server.ts:599-608) e l'API controlla il tetto solo per una chiamata che cita la sua richiesta, a spesa fatta (modules/agent-requests/service.ts:98-104): accettare o rifiutare non cambia quello che l'agente spende",
+      "gravita": "grave",
+      "classe": "configurato-mostrato-come-vigente",
+      "proposta": "Il gateway apre un giro costoso solo con una richiesta ACCETTATA e si ferma al suo tetto; finché non lo fa, la pagina dice che la decisione è una registrazione e non un limite"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna soglia o confronto su una grandezza che matura nell'anno (ferie, budget, ore, obiettivi): la pagina mostra configurazioni ed eventi datati"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra a una persona un punteggio calcolato su di lei (rischio, capacità, potenziale): ADR-0031 non ha qui un oggetto"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la coda delle richieste da decidere si legge dallo stato della richiesta (`status=IN_ATTESA`, admin/agent-requests/page.tsx:93-100), non da un avviso"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Accetta» parte senza conferma né motivo (admin/agent-requests/page.tsx:68); il motivo si chiede e si mostra solo per il rifiuto (admin/agent-requests/page.tsx:65, admin/agent-requests/page.tsx:69-78), e di una richiesta accettata non resta perché",
+      "gravita": "media",
+      "classe": "decisione-senza-motivo",
+      "proposta": "Accettare passa da una conferma con il riepilogo della spesa e un motivo, e la riga decisa mostra motivo, chi e quando"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le chiamate registrano il codice dell'agente e il modello (modules/agent-requests/repository.ts:44-52, modules/agent-requests/repository.ts:105): è l'assistente che ragiona con il modello"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la riga non nomina l'agente: dice chi ha chiesto, il perimetro e la spesa (admin/agent-requests/page.tsx:54-58); il codice dell'agente scartato è giudicato in VA-13"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "/admin apre la sola area «accessi» (lib/quadro-aree.ts:53), quindi in testa alla pagina compaiono «utenze senza ruolo» (modules/quadro/lenti.ts:446-461) e «persone con la sola password» (modules/quadro/lenti.ts:464-481): nessuna delle due parla delle richieste di spesa degli agenti",
+      "gravita": "media",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "Un'area propria (richieste in attesa da più giorni, spesa oltre la previsione) o `senzaQuadro`"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro montato dall'intestazione (components/intestazione-pagina.tsx:43) mostra la voce con «Risolvi» e il rimando (components/quadro-insight.tsx:55-70), e lo schema dell'insight non ha un campo di giudizio (packages/shared/src/schemas/quadro.ts:39-50): chi legge un segnale non può dire se è utile o sbagliato, e niente torna alla lente",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Aggiungere a ogni voce del quadro «utile / inutile / sbagliata perché…», con una rotta che registri il giudizio per lente e per persona, e usarlo per tarare o spegnere la lente"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la richiesta porta il tenant (modules/agent-requests/repository.ts:15, modules/agent-requests/repository.ts:26) e la lettura di una persona lo filtra (modules/agent-requests/repository.ts:70); la coda di tutti i tenant è del solo mandato di piattaforma, giudicata in PC-02"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato riservato di persona: titoli, perimetri e importi delle richieste"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha un modulo in cui la persona scriva qualcosa di sé"
+    }
+  ]
 }

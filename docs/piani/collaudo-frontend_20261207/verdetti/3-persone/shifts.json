@@ -1,781 +1,886 @@
 {
- "rotta": "/shifts",
- "gruppo": "GESTIONE DELLE PERSONE",
- "sottogruppo": "Tempo di lavoro",
- "voce": "Turni e orari",
- "file": "apps/web/src/app/(authenticated)/shifts/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «Gestione delle persone» (locales/it/shell.json:7) si legge in maiuscolo"
-  },
-  {
-   "criteri": [
-    "NV-05",
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «Turni e orari» (locales/it/shell.json:131) e sottogruppo «Tempo di lavoro» (locales/it/shell.json:169) restano con le parole piene in minuscolo",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "Iniziale maiuscola per ogni parola piena della voce e del sottogruppo («Tempo di Lavoro», «Ferie e Permessi»)"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "lib/menu-albero.ts:297 la rotta è una voce della barra nel suo ramo"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di primo livello della voce: nessun dettaglio da cui tornare"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "lib/agente/pagine-idonee.generated.ts:123 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
-   "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo di filiale)"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
-   "misura": "processo A: axe-core sulla pagina a 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "chiamate e console si leggono solo a pagina aperta",
-   "misura": "processo A: rete e console all'apertura e a ogni comando della pagina"
-  },
-  {
-   "criteri": [
-    "PC-01",
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "orari delle persone: stanno nel gruppo GESTIONE DELLE PERSONE"
-  },
-  {
-   "criteri": [
-    "PC-02",
-    "PC-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:50-56 la finestra dice il periodo, non il perimetro che modules/shifts/service.ts:25-27 applica",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Riga di perimetro"
-  },
-  {
-   "criteri": [
-    "PC-03",
-    "VD-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le quattro sorelle di Tempo di lavoro non hanno un'ossatura comune: Presenze e Straordinari sono grafici senza finestra con l'ambito in codice, Ferie e permessi tre tabelle EntityTable senza finestra, Turni tabelle a mano con la finestra da 1 a 12 mesi (packages/shared/src/schemas/shifts.ts:12); la finestra dei Turni (1-12 mesi) è diversa da quella del Ciclo di vita (packages/shared/src/schemas/lifecycle.ts:16, 3-36 mesi)",
-   "gravita": "media",
-   "classe": "rami-sorelli-disarmonici",
-   "proposta": "Ossatura comune per Tempo di lavoro: riga di perimetro, finestra uguale (da 1 a 36 mesi), sintesi con eccezioni, andamento, tabella EntityTable"
-  },
-  {
-   "criteri": [
-    "PC-04",
-    "SP-02",
-    "VA-01",
-    "VA-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:64-144 due tabelle: nessuna sintesi (quante persone su turni non standard, ore notturne e festive per unità), nessuna eccezione (riposi sotto il minimo, notti consecutive)",
-   "gravita": "media",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Sintesi in testa: turni per unità, ore notturne e festive, eccezioni ai riposi; poi le tabelle"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:40 e 135 la quota di ogni turno è sui giorni totali, che tornano al 100%"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "modules/shifts/service.ts:25-27 il mandato di piattaforma senza tenant riceve TENANT_ID_REQUIRED, mostrato come accesso negato (components/stato-pagina.tsx:130)",
-   "gravita": "media",
-   "classe": "mandato-piattaforma-senza-tenant",
-   "proposta": "Scelta del tenant"
-  },
-  {
-   "criteri": [
-    "PC-08",
-    "PC-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "una pagina per i turni; non è un catalogo"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:97 straordinari per persona",
-   "misura": "su RTL: somma degli straordinari della tabella uguale allo straordinario delle presenze nella stessa finestra"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:55 periodo in date dall'API"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:96 media assente «—»"
-  },
-  {
-   "criteri": [
-    "VD-04",
-    "VD-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "locales/it/hr.json:2354 turni ricavati dalle presenze arrotondate alla mezz'ora",
-   "misura": "su RTL: turni coerenti con l'orario bancario (8:30-17), poche notti"
-  },
-  {
-   "criteri": [
-    "VD-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/hr.json:2362-2363 ore con l'unità"
-  },
-  {
-   "criteri": [
-    "VD-08",
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "righe dal dato",
-   "misura": "su RTL: nessuna persona di prova; turno abituale «—» solo per chi non ha presenze"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "modules/shifts/repository.ts:41 conteggi del server"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna data per riga"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:88 una riga per persona"
-  },
-  {
-   "criteri": [
-    "VA-03",
-    "VA-04",
-    "VA-07",
-    "VA-09",
-    "MK-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun confronto fra periodi, nessun andamento, nessuna scomposizione per unità dei turni, nessuna proiezione: la storia è al più 12 mesi",
-   "gravita": "media",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Turni e ore notturne per unità e mese, contro l'anno prima"
-  },
-  {
-   "criteri": [
-    "VA-05",
-    "VA-08",
-    "AG-01",
-    "AG-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la rotta non è in lib/quadro-aree.ts:21-40: nessun segnale, nessuna frase",
-   "gravita": "media",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Segnali su riposi, notti e festivi oltre soglia"
-  },
-  {
-   "criteri": [
-    "VA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:94 giorni da remoto portati in superficie sotto i giorni lavorati"
-  },
-  {
-   "criteri": [
-    "VA-12",
-    "TB-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:89 il nome è testo semplice (components/nome-persona.tsx:16-19); dal turno ricorrente non si va alle persone",
-   "gravita": "media",
-   "classe": "nome-persona-non-apre-la-scheda",
-   "proposta": "Nome che apre la scheda; turno che apre le sue persone"
-  },
-  {
-   "criteri": [
-    "VA-13"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:87-105 a video i campi della risposta"
-  },
-  {
-   "criteri": [
-    "VA-10",
-    "VA-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "due schede dense, niente di superfluo"
-  },
-  {
-   "criteri": [
-    "VA-14",
-    "VA-15"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun piano né coda: la pianificazione non c'è ancora (hr.json:2354)"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tabelle per elenchi"
-  },
-  {
-   "criteri": [
-    "RA-02",
-    "RA-03",
-    "RA-04",
-    "RA-09",
-    "RA-10",
-    "RA-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:100-103 stato in parole"
-  },
-  {
-   "criteri": [
-    "RA-06",
-    "RA-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:41 ore con un decimale e useFormat; orari «08:30»"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:101 pastiglia secondaria solo per chi cambia turno"
-  },
-  {
-   "criteri": [
-    "ET-01",
-    "ET-08",
-    "ET-10",
-    "NV-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce e titolo «Turni e orari» (locales/it/shell.json:131, locales/it/hr.json:2353)"
-  },
-  {
-   "criteri": [
-    "ET-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/hr.json:2354 la descrizione dice come si ricava il turno"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun codice"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "testi in locales/it e locales/en",
-   "misura": "processo A: pagina in inglese"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/hr.json:2359 «Dal … al …» qui e «dal … al …» nel Ciclo di vita (locales/it/hr.json:2088)",
-   "gravita": "lieve",
-   "classe": "un-concetto-molti-nomi",
-   "proposta": "Una forma"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "modules/shifts/repository.ts:77 nome «Cognome, Nome» (cognomeNomeSql)"
-  },
-  {
-   "criteri": [
-    "ET-07",
-    "TB-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:73 e 119 intestazioni `text-xs uppercase`",
-   "gravita": "lieve",
-   "classe": "intestazioni-tabella-maiuscole-11px",
-   "proposta": "Intestazioni in tondo"
-  },
-  {
-   "criteri": [
-    "ET-09",
-    "ST-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/hr.json:2361 il vuoto dice il motivo e invita a un altro periodo"
-  },
-  {
-   "criteri": [
-    "ET-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun indicatore"
-  },
-  {
-   "criteri": [
-    "ET-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/hr.json:2382 «Stato» qui dice se la persona cambia turno: un nome che altrove è lo stato di una pratica",
-   "gravita": "lieve",
-   "classe": "stesso-nome-per-concetti-diversi",
-   "proposta": "«Regolarità del turno»"
-  },
-  {
-   "criteri": [
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:75-83 nove colonne senza il contratto (tempo pieno o parziale) né l'orario contrattuale con cui confrontare le ore medie",
-   "gravita": "lieve",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Colonna «Orario da contratto»"
-  },
-  {
-   "criteri": [
-    "TB-04",
-    "TB-05",
-    "TB-06",
-    "TB-07",
-    "TB-11",
-    "MK-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:71-109 nove colonne in una tabella scritta a mano con `overflow-x-auto`, senza pagine, ordinamento, ricerca, né ripiegamento",
-   "gravita": "media",
-   "classe": "tabella-a-mano-senza-paginazione",
-   "proposta": "EntityTable con pagine, ordinamento e ricerca"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "nove colonne in 1280 px",
-   "misura": "processo A: nessuna colonna schiacciata a 1280 px"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:100-104 stato in coda"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:90-96 «—» dove manca"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "quote sui totali già in tabella"
-  },
-  {
-   "criteri": [
-    "SP-01",
-    "SP-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:64-144 due schede orizzontali che l'indirizzo ricorda (components/schede-pagina.tsx:28)"
-  },
-  {
-   "criteri": [
-    "SP-04",
-    "SP-05",
-    "SP-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:44-45 intestazione e larghezza comuni"
-  },
-  {
-   "criteri": [
-    "SP-08",
-    "IN-04",
-    "IN-05",
-    "IN-08",
-    "IN-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scrittura"
-  },
-  {
-   "criteri": [
-    "IN-01",
-    "IN-02",
-    "IN-03",
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "finestra e schede agiscono; l'unità apre la scheda rapida (components/scheda-rapida.tsx:46)"
-  },
-  {
-   "criteri": [
-    "IN-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "components/scheda-rapida.tsx:46 scheda rapida dell'unità",
-   "misura": "processo A: la finestra è ampia e spiega"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:30 la finestra è nello stato del componente",
-   "gravita": "lieve",
-   "classe": "filtri-fuori-dall-indirizzo",
-   "proposta": "?mesi= nell'indirizzo"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "`leave:read` (page.tsx:29) anche a BLUEPRINT_MANAGER e PROCESS_OWNER (db/migrations/000173_time_off_leave_permission_seed_and_ui.sql:22)",
-   "misura": "processo A: con un Responsabile del modello"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:58 rotella di components/stato-pagina.tsx:32-46",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:60 StatoErrore con «Riprova»"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:46-47 StatoNegato generico",
-   "misura": "processo A: con un ruolo senza leave:read"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "una chiamata"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "righe di tutte le persone del perimetro senza pagine",
-   "misura": "processo A: tempo con il mandato HR e la finestra di 12 mesi"
-  },
-  {
-   "criteri": [
-    "AG-02",
-    "AG-03",
-    "AG-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale né proposta"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scrittura"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo d'agente"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "rotta /v1/shifts",
-   "misura": "processo A: l'assistente legge gli stessi orari con lo stesso perimetro"
-  },
-  {
-   "criteri": [
-    "AC-02",
-    "AC-03",
-    "AC-04",
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "stato in parole, scelta della finestra con l'etichetta (page.tsx:50-52), dati in `text-sm`, titolo h1"
-  },
-  {
-   "criteri": [
-    "RS-01",
-    "RS-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "orari e ore: nessun dato retributivo o di salute"
-  },
-  {
-   "criteri": [
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "modules/shifts/service.ts:25-27 persone nel perimetro del risolutore"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuna azione"
-  },
-  {
-   "criteri": [
-    "MK-01",
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "Workday pianifica i turni contro una previsione della domanda («AI-based forecasting»), con un cruscotto della copertura per ruolo e sede, le regole su pasti e pause e i lavoratori suggeriti per il turno scoperto (https://www.workday.com/en-us/products/workforce-management/scheduling.html, letta il 2026-12-07); qui gli orari di fatto, che la pagina stessa dichiara senza pianificazione",
-   "gravita": "media",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Copertura per unità e giorno contro il fabbisogno"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "tabelle dal dato",
-   "misura": "su RTL: tabelle piene con la finestra di 3 mesi"
-  },
-  {
-   "criteri": [
-    "MK-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "locales/it/hr.json:2354 «la pianificazione dei turni non c'è ancora»",
-   "misura": "su RTL: presenze con entrata e uscita negli ultimi 3 mesi"
-  },
-  {
-   "criteri": [
-    "MK-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuno strumento interno"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-05",
-    "RS-06",
-    "RS-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/shifts",
+  "gruppo": "GESTIONE DELLE PERSONE",
+  "sottogruppo": "Tempo di lavoro",
+  "voce": "Turni e orari",
+  "file": "apps/web/src/app/(authenticated)/shifts/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «Gestione delle persone» (locales/it/shell.json:7) si legge in maiuscolo"
+    },
+    {
+      "criteri": [
+        "NV-05",
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «Turni e orari» (locales/it/shell.json:131) e sottogruppo «Tempo di lavoro» (locales/it/shell.json:169) restano con le parole piene in minuscolo",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "Iniziale maiuscola per ogni parola piena della voce e del sottogruppo («Tempo di Lavoro», «Ferie e Permessi»)"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lib/menu-albero.ts:297 la rotta è una voce della barra nel suo ramo"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello della voce: nessun dettaglio da cui tornare"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "lib/agente/pagine-idonee.generated.ts:123 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo di filiale)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina a 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "chiamate e console si leggono solo a pagina aperta",
+      "misura": "processo A: rete e console all'apertura e a ogni comando della pagina"
+    },
+    {
+      "criteri": [
+        "PC-01",
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "orari delle persone: stanno nel gruppo GESTIONE DELLE PERSONE"
+    },
+    {
+      "criteri": [
+        "PC-02",
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:50-56 la finestra dice il periodo, non il perimetro che modules/shifts/service.ts:25-27 applica",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Riga di perimetro"
+    },
+    {
+      "criteri": [
+        "PC-03",
+        "VD-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le quattro sorelle di Tempo di lavoro non hanno un'ossatura comune: Presenze e Straordinari sono grafici senza finestra con l'ambito in codice, Ferie e permessi tre tabelle EntityTable senza finestra, Turni tabelle a mano con la finestra da 1 a 12 mesi (packages/shared/src/schemas/shifts.ts:12); la finestra dei Turni (1-12 mesi) è diversa da quella del Ciclo di vita (packages/shared/src/schemas/lifecycle.ts:16, 3-36 mesi)",
+      "gravita": "media",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Ossatura comune per Tempo di lavoro: riga di perimetro, finestra uguale (da 1 a 36 mesi), sintesi con eccezioni, andamento, tabella EntityTable"
+    },
+    {
+      "criteri": [
+        "PC-04",
+        "SP-02",
+        "VA-01",
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:64-144 due tabelle: nessuna sintesi (quante persone su turni non standard, ore notturne e festive per unità), nessuna eccezione (riposi sotto il minimo, notti consecutive)",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Sintesi in testa: turni per unità, ore notturne e festive, eccezioni ai riposi; poi le tabelle"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:40 e 135 la quota di ogni turno è sui giorni totali, che tornano al 100%"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/shifts/service.ts:25-27 il mandato di piattaforma senza tenant riceve TENANT_ID_REQUIRED, mostrato come accesso negato (components/stato-pagina.tsx:130)",
+      "gravita": "media",
+      "classe": "mandato-piattaforma-senza-tenant",
+      "proposta": "Scelta del tenant"
+    },
+    {
+      "criteri": [
+        "PC-08",
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una pagina per i turni; non è un catalogo"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:97 straordinari per persona",
+      "misura": "su RTL: somma degli straordinari della tabella uguale allo straordinario delle presenze nella stessa finestra"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:55 periodo in date dall'API"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:96 media assente «—»"
+    },
+    {
+      "criteri": [
+        "VD-04",
+        "VD-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "locales/it/hr.json:2354 turni ricavati dalle presenze arrotondate alla mezz'ora",
+      "misura": "su RTL: turni coerenti con l'orario bancario (8:30-17), poche notti"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/hr.json:2362-2363 ore con l'unità"
+    },
+    {
+      "criteri": [
+        "VD-08",
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "righe dal dato",
+      "misura": "su RTL: nessuna persona di prova; turno abituale «—» solo per chi non ha presenze"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/shifts/repository.ts:41 conteggi del server"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna data per riga"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:88 una riga per persona"
+    },
+    {
+      "criteri": [
+        "VA-03",
+        "VA-04",
+        "VA-07",
+        "VA-09",
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun confronto fra periodi, nessun andamento, nessuna scomposizione per unità dei turni, nessuna proiezione: la storia è al più 12 mesi",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Turni e ore notturne per unità e mese, contro l'anno prima"
+    },
+    {
+      "criteri": [
+        "VA-05",
+        "VA-08",
+        "AG-01",
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la rotta non è in lib/quadro-aree.ts:21-40: nessun segnale, nessuna frase",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Segnali su riposi, notti e festivi oltre soglia"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:94 giorni da remoto portati in superficie sotto i giorni lavorati"
+    },
+    {
+      "criteri": [
+        "VA-12",
+        "TB-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:89 il nome è testo semplice (components/nome-persona.tsx:16-19); dal turno ricorrente non si va alle persone",
+      "gravita": "media",
+      "classe": "nome-persona-non-apre-la-scheda",
+      "proposta": "Nome che apre la scheda; turno che apre le sue persone"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:87-105 a video i campi della risposta"
+    },
+    {
+      "criteri": [
+        "VA-10",
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "due schede dense, niente di superfluo"
+    },
+    {
+      "criteri": [
+        "VA-14",
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano né coda: la pianificazione non c'è ancora (hr.json:2354)"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabelle per elenchi"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:100-103 stato in parole"
+    },
+    {
+      "criteri": [
+        "RA-06",
+        "RA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:41 ore con un decimale e useFormat; orari «08:30»"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:101 pastiglia secondaria solo per chi cambia turno"
+    },
+    {
+      "criteri": [
+        "ET-01",
+        "ET-08",
+        "ET-10",
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «Turni e orari» (locales/it/shell.json:131, locales/it/hr.json:2353)"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/hr.json:2354 la descrizione dice come si ricava il turno"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun codice"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "testi in locales/it e locales/en",
+      "misura": "processo A: pagina in inglese"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/hr.json:2359 «Dal … al …» qui e «dal … al …» nel Ciclo di vita (locales/it/hr.json:2088)",
+      "gravita": "lieve",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Una forma"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/shifts/repository.ts:77 nome «Cognome, Nome» (cognomeNomeSql)"
+    },
+    {
+      "criteri": [
+        "ET-07",
+        "TB-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:73 e 119 intestazioni `text-xs uppercase`",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "Intestazioni in tondo"
+    },
+    {
+      "criteri": [
+        "ET-09",
+        "ST-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/hr.json:2361 il vuoto dice il motivo e invita a un altro periodo"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/hr.json:2382 «Stato» qui dice se la persona cambia turno: un nome che altrove è lo stato di una pratica",
+      "gravita": "lieve",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "«Regolarità del turno»"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:75-83 nove colonne senza il contratto (tempo pieno o parziale) né l'orario contrattuale con cui confrontare le ore medie",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Colonna «Orario da contratto»"
+    },
+    {
+      "criteri": [
+        "TB-04",
+        "TB-05",
+        "TB-06",
+        "TB-07",
+        "TB-11",
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:71-109 nove colonne in una tabella scritta a mano con `overflow-x-auto`, senza pagine, ordinamento, ricerca, né ripiegamento",
+      "gravita": "media",
+      "classe": "tabella-a-mano-senza-paginazione",
+      "proposta": "EntityTable con pagine, ordinamento e ricerca"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "nove colonne in 1280 px",
+      "misura": "processo A: nessuna colonna schiacciata a 1280 px"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:100-104 stato in coda"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:90-96 «—» dove manca"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "quote sui totali già in tabella"
+    },
+    {
+      "criteri": [
+        "SP-01",
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:64-144 due schede orizzontali che l'indirizzo ricorda (components/schede-pagina.tsx:28)"
+    },
+    {
+      "criteri": [
+        "SP-04",
+        "SP-05",
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:44-45 intestazione e larghezza comuni"
+    },
+    {
+      "criteri": [
+        "SP-08",
+        "IN-04",
+        "IN-05",
+        "IN-08",
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-01",
+        "IN-02",
+        "IN-03",
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "finestra e schede agiscono; l'unità apre la scheda rapida (components/scheda-rapida.tsx:46)"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "components/scheda-rapida.tsx:46 scheda rapida dell'unità",
+      "misura": "processo A: la finestra è ampia e spiega"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:30 la finestra è nello stato del componente",
+      "gravita": "lieve",
+      "classe": "filtri-fuori-dall-indirizzo",
+      "proposta": "?mesi= nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "`leave:read` (page.tsx:29) anche a BLUEPRINT_MANAGER e PROCESS_OWNER (db/migrations/000173_time_off_leave_permission_seed_and_ui.sql:22)",
+      "misura": "processo A: con un Responsabile del modello"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:58 rotella di components/stato-pagina.tsx:32-46",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:60 StatoErrore con «Riprova»"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:46-47 StatoNegato generico",
+      "misura": "processo A: con un ruolo senza leave:read"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una chiamata"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "righe di tutte le persone del perimetro senza pagine",
+      "misura": "processo A: tempo con il mandato HR e la finestra di 12 mesi"
+    },
+    {
+      "criteri": [
+        "AG-02",
+        "AG-03",
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale né proposta"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "rotta /v1/shifts",
+      "misura": "processo A: l'assistente legge gli stessi orari con lo stesso perimetro"
+    },
+    {
+      "criteri": [
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "stato in parole, scelta della finestra con l'etichetta (page.tsx:50-52), dati in `text-sm`, titolo h1"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "orari e ore: nessun dato retributivo o di salute"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/shifts/service.ts:25-27 persone nel perimetro del risolutore"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione"
+    },
+    {
+      "criteri": [
+        "MK-01",
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Workday pianifica i turni contro una previsione della domanda («AI-based forecasting»), con un cruscotto della copertura per ruolo e sede, le regole su pasti e pause e i lavoratori suggeriti per il turno scoperto (https://www.workday.com/en-us/products/workforce-management/scheduling.html, letta il 2026-12-07); qui gli orari di fatto, che la pagina stessa dichiara senza pianificazione",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Copertura per unità e giorno contro il fabbisogno"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "tabelle dal dato",
+      "misura": "su RTL: tabelle piene con la finestra di 3 mesi"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "locales/it/hr.json:2354 «la pianificazione dei turni non c'è ancora»",
+      "misura": "su RTL: presenze con entrata e uscita negli ultimi 3 mesi"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento interno"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra percentuali di raggiungimento di obiettivi o indicatori"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "i turni sono ricavati dalle presenze registrate (locales/it/hr.json:2354): nessuna regola mostrata come in vigore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non confronta grandezze che maturano durante l'anno con una soglia"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non presenta obblighi con un termine o una norma"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra a chi guarda un punteggio calcolato su di lui"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:64-146 mette ogni parte nella sua scheda, e components/schede-pagina.tsx:61-65 rende il contenuto dentro TabsContent"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "l'unità apre la sua scheda (page.tsx:90); la descrizione non rimanda ad altre voci (locales/it/hr.json:2354)"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non raccoglie decisioni da dare a nome di chi guarda"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha campi mascherati"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce dichiara PERSONAL (db/migrations/000550_le_voci_di_turni_cicli_salariali_e_formazione_obbligatoria.sql:72)"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la rotta chiede leave:read (shifts/routes.ts:14), che TENANT_ADMIN ha, ma il servizio passa da resolveOrgReadScope (shifts/service.ts:24-27): per lui è `self`"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "shifts/repository.ts:69-71 filtra il tenant su incarichi e posizioni"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lo stesso perimetro delle assenze: resolveOrgReadScope in shifts/service.ts:24-27 come in time-off/service.ts:44-57"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "in questa pagina la persona non scrive niente di sé"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra previsioni né proiezioni"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari: non c'è un'ipotesi da porre"
+    },
+    {
+      "criteri": [
+        "AG-10",
+        "AG-11",
+        "AG-12",
+        "AG-13",
+        "AG-14",
+        "AG-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun quadro dei segnali su questa rotta: lib/quadro-aree.ts:26-58 non ha una voce che la copra, quindi components/quadro-insight.tsx:93 non rende niente; e i testi della pagina non nominano agenti"
+    }
+  ]
 }

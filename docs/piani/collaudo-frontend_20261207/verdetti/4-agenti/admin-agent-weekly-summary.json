@@ -1,780 +1,866 @@
 {
- "rotta": "/admin/agent-weekly-summary",
- "gruppo": "AGENTI E ASSISTENTI",
- "sottogruppo": "Controllo degli agenti",
- "voce": "Riepilogo settimanale",
- "file": "apps/web/src/app/(authenticated)/admin/agent-weekly-summary/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «AGENTI E ASSISTENTI» (locales/it/shell.json:18)"
-  },
-  {
-   "criteri": [
-    "NV-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "voce «Riepilogo settimanale» (locales/it/shell.json:119) e sottogruppo «Controllo degli agenti» (locales/it/shell.json:194): `inizialeMaiuscola` (app/(authenticated)/layout.tsx:546) alza solo la prima lettera",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "«Riepilogo Settimanale»"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-   "misura": "processo A: domanda all'assistente su un dato della pagina con il Responsabile Direzione HR di RTL e con un PLATFORM_ADMIN"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
-   "misura": "processo A: axe-core sulla pagina"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "i nomi accessibili dei comandi si leggono a pagina aperta",
-   "misura": "processo A: axe-core, regole button-name e link-name"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
-   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "errori di rete e console si vedono solo dal vivo",
-   "misura": "processo A: console e chiamate /v1/*"
-  },
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "le scritture fatte con l'assistente nella settimana: controllo degli agenti"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "settimana e tenant in testa (admin/agent-weekly-summary/page.tsx:79-91)"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le cinque pagine di Controllo degli agenti hanno cinque ossature diverse: elenco di carte con dettaglio in riga (admin/agent-capabilities/page.tsx:163), due schede di tabelle a mano (agents/tokens/page.tsx:96-185), una tabella a mano (agents/signals/page.tsx:80-120), elenco di carte con filtro (admin/agent-requests/page.tsx:123), riquadri e tabelle a mano (admin/agent-weekly-summary/page.tsx:94-171); nessuna parla con le altre: vedi la tavola B5 nella scheda",
-   "gravita": "media",
-   "classe": "sottogruppo-controllo-agenti-disomogeneo",
-   "proposta": "Ossatura comune del controllo: sintesi con confronto, andamento, eccezioni con l'azione di governo, registro in tabella comune; ogni pagina rimanda alle sorelle sullo stesso agente"
-  },
-  {
-   "criteri": [
-    "PC-04",
-    "VA-03",
-    "VA-04",
-    "MK-01",
-    "MK-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "una settimana alla volta (admin/agent-weekly-summary/page.tsx:79-84) senza confronto con la precedente né andamento di confermate e negate; Microsoft 365 mostra 30 giorni d'attività con le tendenze (scheda B6)",
-   "gravita": "media",
-   "classe": "fotografia-senza-andamento",
-   "proposta": "Andamento delle ultime 12 settimane e confronto con la settimana prima"
-  },
-  {
-   "criteri": [
-    "PC-05",
-    "TB-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "con un tenant scelto i cinque riquadri restano di tutti i tenant (admin/agent-weekly-summary/page.tsx:94-101) mentre le tabelle si filtrano nel browser, le scritture per nome (admin/agent-weekly-summary/page.tsx:56-58); il titolo «Scritture (N)» conta il totale non filtrato (admin/agent-weekly-summary/page.tsx:140)",
-   "gravita": "media",
-   "classe": "filtri-dell-api-non-esposti",
-   "proposta": "Tenant come parametro dell'API, totali e titoli che lo seguono"
-  },
-  {
-   "criteri": [
-    "PC-06",
-    "RS-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la voce è chiusa a TENANT_ADMIN (db/migrations/000538_le_voci_di_menu_del_backstage_e_della_configurazione_degli_agenti.sql:10-13) ma rotta e pagina chiedono `agent_capability:read` (modules/agent-weekly-summary/routes.ts:18, admin/agent-weekly-summary/page.tsx:43), che TENANT_ADMIN ha (db/migrations/000481_chi_decide_le_capacita_degli_agenti.sql:44): dall'indirizzo il mandato tecnico vede per nome chi ha scritto che cosa con l'assistente (admin/agent-weekly-summary/page.tsx:125, admin/agent-weekly-summary/page.tsx:157-159); il testo di accesso negato lo nomina ancora (locales/it/admin.json:2550)",
-   "gravita": "media",
-   "classe": "mandato-tecnico-vede-contenuti-hr",
-   "proposta": "Rotta e pagina con `agent_capability:activate`, come la voce; testo allineato"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "«Dal … al …» e tenant in testa (admin/agent-weekly-summary/page.tsx:80-91)"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una pagina per il riepilogo della settimana"
-  },
-  {
-   "criteri": [
-    "PC-09",
-    "VD-07",
-    "VD-13",
-    "VD-14"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun catalogo, dato d'industria, raggiungimento o previsione"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "le stesse scritture compaiono negli Accessi degli agenti",
-   "misura": "su RTL: confermate della settimana qui contro gli Accessi con la stessa finestra"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "settimana dichiarata e fonte nella descrizione (locales/it/admin.json:2549)"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "vuoto dichiarato (admin/agent-weekly-summary/page.tsx:115)"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "i conti si giudicano sul dato",
-   "misura": "su RTL: scritture della settimana plausibili"
-  },
-  {
-   "criteri": [
-    "VD-05",
-    "VD-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una settimana per tutte le misure, ognuna con il suo nome"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "colonne piene; la persona assente si dice"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "residui di prova si vedono solo nel dato",
-   "misura": "su RTL: scritture di prova"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "totali dal server; le scritture troncate si dichiarano (admin/agent-weekly-summary/page.tsx:142-146)"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "date con `fmt.data` e `fmt.dataOra` (admin/agent-weekly-summary/page.tsx:82, admin/agent-weekly-summary/page.tsx:156)"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una riga per persona e tenant, una per scrittura"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "«che cosa è stato scritto con l'assistente questa settimana, e qualcosa è passato senza conferma?» (locales/it/admin.json:2549)"
-  },
-  {
-   "criteri": [
-    "VA-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "le scritture senza conferma devono restare zero"
-  },
-  {
-   "criteri": [
-    "VA-05",
-    "VA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "le scritture senza conferma in rosso con l'allarme (admin/agent-weekly-summary/page.tsx:105, admin/agent-weekly-summary/page.tsx:110, locales/it/admin.json:2564)"
-  },
-  {
-   "criteri": [
-    "VA-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "per persona e per scrittura"
-  },
-  {
-   "criteri": [
-    "VA-08",
-    "VA-09",
-    "VA-14",
-    "VA-15",
-    "VA-16",
-    "VA-17"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "registro: nessuna priorità, proiezione, piano, coda, obbligo o scenario"
-  },
-  {
-   "criteri": [
-    "VA-10",
-    "VA-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "cinque riquadri e due tabelle con ciò che serve"
-  },
-  {
-   "criteri": [
-    "VA-12",
-    "TB-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la persona è un nome senza rimando (admin/agent-weekly-summary/page.tsx:125, admin/agent-weekly-summary/page.tsx:157)",
-   "gravita": "lieve",
-   "classe": "nome-persona-non-apre-la-scheda",
-   "proposta": "Il nome apre la scheda della persona"
-  },
-  {
-   "criteri": [
-    "VA-13"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la scrittura arriva con la sua conversazione (schemas/agent-weekly-summary.ts:48) e la pagina non la apre",
-   "gravita": "lieve",
-   "classe": "dato-calcolato-e-scartato",
-   "proposta": "Rimando alla conversazione da cui è nata la scrittura"
-  },
-  {
-   "criteri": [
-    "RA-01",
-    "RA-05",
-    "RA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "riquadri per i totali, tabelle per le righe, numeri formattati"
-  },
-  {
-   "criteri": [
-    "RA-02",
-    "RA-03",
-    "RA-04",
-    "RA-08",
-    "RA-09",
-    "RA-10",
-    "RA-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico né decimale"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "senza conferma in rosso, confermata in verde (admin/agent-weekly-summary/page.tsx:105, admin/agent-weekly-summary/page.tsx:161)"
-  },
-  {
-   "criteri": [
-    "ET-01",
-    "ET-03",
-    "ET-04",
-    "ET-08",
-    "ET-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "etichette parlanti: Confermate, Negate, Senza conferma"
-  },
-  {
-   "criteri": [
-    "ET-02",
-    "ET-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun indicatore né spiegazione del glossario"
-  },
-  {
-   "criteri": [
-    "ET-05",
-    "NV-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la voce dice «Riepilogo settimanale» nel gruppo degli agenti (locales/it/shell.json:119), il titolo «Riepilogo settimanale dell'assistente» (locales/it/admin.json:2548): agente e assistente per la stessa cosa",
-   "gravita": "lieve",
-   "classe": "titolo-diverso-dalla-voce",
-   "proposta": "Titolo uguale alla voce e un nome solo per chi scrive"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il nome della persona arriva dal server",
-   "misura": "su RTL: forma «Cognome, Nome»"
-  },
-  {
-   "criteri": [
-    "ET-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "intestazioni in maiuscolo solo iniziale"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "accesso negato con il motivo (admin/agent-weekly-summary/page.tsx:66)"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titolo e descrizione dicono le scritture fatte con l'assistente nella settimana"
-  },
-  {
-   "criteri": [
-    "TB-01",
-    "TB-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "colonne per il controllo: persona, tenant, confermate, negate, senza conferma, ultima (admin/agent-weekly-summary/page.tsx:117-120)"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "larghezze delle colonne a pagina aperta",
-   "misura": "processo A: tabelle del Riepilogo a 1440 px"
-  },
-  {
-   "criteri": [
-    "TB-04",
-    "TB-05",
-    "TB-06",
-    "TB-11",
-    "MK-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "due tabelle scritte a mano in `overflow-x-auto` (admin/agent-weekly-summary/page.tsx:114, admin/agent-weekly-summary/page.tsx:141), tutte le righe senza pagine, senza ordinamento, senza ripiegamento",
-   "gravita": "media",
-   "classe": "tabella-a-mano-senza-paginazione",
-   "proposta": "Tabella comune con pagine, ordinamento e ripiegamento"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "l'esito chiude la riga (admin/agent-weekly-summary/page.tsx:161-163)"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tenant assente con il trattino (admin/agent-weekly-summary/page.tsx:158)"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "i totali stanno nei riquadri in testa (admin/agent-weekly-summary/page.tsx:94-109)"
-  },
-  {
-   "criteri": [
-    "SP-01",
-    "SP-08",
-    "SP-09",
-    "IN-04",
-    "IN-05",
-    "IN-06",
-    "IN-08",
-    "IN-11",
-    "IN-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna sezione affiancata alta, scrittura, scheda, lavoro lungo, dettaglio o rimando"
-  },
-  {
-   "criteri": [
-    "SP-02",
-    "SP-03",
-    "SP-04",
-    "SP-05",
-    "SP-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "totali e allarme in testa, pagina corta, intestazione e larghezza comuni (admin/agent-weekly-summary/page.tsx:73-74)"
-  },
-  {
-   "criteri": [
-    "IN-01",
-    "IN-02",
-    "IN-03",
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "settimana precedente e successiva funzionano; nessun comando finto"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la settimana sta nell'indirizzo (admin/agent-weekly-summary/page.tsx:40, admin/agent-weekly-summary/page.tsx:60), il tenant no (admin/agent-weekly-summary/page.tsx:41)",
-   "gravita": "lieve",
-   "classe": "filtri-fuori-dall-indirizzo",
-   "proposta": "Tenant nell'indirizzo"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la voce si apre con `agent_capability:activate` (db/migrations/000538_le_voci_di_menu_del_backstage_e_della_configurazione_degli_agenti.sql:46): chi la vede legge la pagina"
-  },
-  {
-   "criteri": [
-    "NV-06",
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di primo livello senza parametri di percorso"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il riepilogo delle scritture è del controllo degli agenti"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "caricamento con la sola rotella (admin/agent-weekly-summary/page.tsx:62, admin/agent-weekly-summary/page.tsx:75)",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro dei riquadri"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "vuoto con il motivo (locales/it/admin.json:2570)"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "errore con riprova (admin/agent-weekly-summary/page.tsx:76)"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "accesso negato con il motivo (admin/agent-weekly-summary/page.tsx:66)"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "una sola lettura"
-  },
-  {
-   "criteri": [
-    "AG-01",
-    "AG-02",
-    "AG-08",
-    "AG-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "riepilogo di scritture: nessun segnale, proposta da approvare o strumento"
-  },
-  {
-   "criteri": [
-    "AG-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "le scritture senza conferma devono restare zero e, se compaiono, scatta l'allarme (admin/agent-weekly-summary/page.tsx:110)"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ogni scrittura dice per quale persona e con quale esito (admin/agent-weekly-summary/page.tsx:156-163)"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "operazioni con il nome del catalogo"
-  },
-  {
-   "criteri": [
-    "AG-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "l'allarme è una frase (locales/it/admin.json:2564)"
-  },
-  {
-   "criteri": [
-    "AG-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "le scritture senza conferma si contano dal registro (admin/agent-weekly-summary/page.tsx:98)"
-  },
-  {
-   "criteri": [
-    "AC-02",
-    "AC-04",
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "esiti scritti, testo a 12 px, h1 comune"
-  },
-  {
-   "criteri": [
-    "RS-01",
-    "RS-02",
-    "RS-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun dato mascherato o aggregato di pochi"
-  },
-  {
-   "criteri": [
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "i nomi servono a sapere chi ha confermato"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun comando di scrittura nella pagina"
-  },
-  {
-   "criteri": [
-    "RS-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la voce usa `agent_capability`, dichiarata senza dati di persona (lib/scope/data-classes.ts:188), e la pagina mostra persone e operazioni (admin/agent-weekly-summary/page.tsx:125, admin/agent-weekly-summary/page.tsx:157-159)",
-   "gravita": "lieve",
-   "classe": "classe-di-dato-non-dichiarata",
-   "proposta": "Dichiarare la classe dei dati di persona per la voce"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "in dieci secondi: quante scritture e se qualcuna è passata senza conferma"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la settimana può essere vuota",
-   "misura": "su RTL: scritture dell'ultima settimana"
-  },
-  {
-   "criteri": [
-    "MK-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "le scritture le produce l'assistente quando una persona conferma",
-   "misura": "su RTL: scritture confermate nell'ultimo mese"
-  },
-  {
-   "criteri": [
-    "MK-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuno strumento di lavorazione interna a video"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/admin/agent-weekly-summary",
+  "gruppo": "AGENTI E ASSISTENTI",
+  "sottogruppo": "Controllo degli agenti",
+  "voce": "Riepilogo settimanale",
+  "file": "apps/web/src/app/(authenticated)/admin/agent-weekly-summary/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «AGENTI E ASSISTENTI» (locales/it/shell.json:18)"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Riepilogo settimanale» (locales/it/shell.json:119) e sottogruppo «Controllo degli agenti» (locales/it/shell.json:194): `inizialeMaiuscola` (app/(authenticated)/layout.tsx:546) alza solo la prima lettera",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "«Riepilogo Settimanale»"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con il Responsabile Direzione HR di RTL e con un PLATFORM_ADMIN"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "i nomi accessibili dei comandi si leggono a pagina aperta",
+      "misura": "processo A: axe-core, regole button-name e link-name"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/*"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le scritture fatte con l'assistente nella settimana: controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "settimana e tenant in testa (admin/agent-weekly-summary/page.tsx:79-91)"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le cinque pagine di Controllo degli agenti hanno cinque ossature diverse: elenco di carte con dettaglio in riga (admin/agent-capabilities/page.tsx:163), due schede di tabelle a mano (agents/tokens/page.tsx:96-185), una tabella a mano (agents/signals/page.tsx:80-120), elenco di carte con filtro (admin/agent-requests/page.tsx:123), riquadri e tabelle a mano (admin/agent-weekly-summary/page.tsx:94-171); nessuna parla con le altre: vedi la tavola B5 nella scheda",
+      "gravita": "media",
+      "classe": "sottogruppo-controllo-agenti-disomogeneo",
+      "proposta": "Ossatura comune del controllo: sintesi con confronto, andamento, eccezioni con l'azione di governo, registro in tabella comune; ogni pagina rimanda alle sorelle sullo stesso agente"
+    },
+    {
+      "criteri": [
+        "PC-04",
+        "VA-03",
+        "VA-04",
+        "MK-01",
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "una settimana alla volta (admin/agent-weekly-summary/page.tsx:79-84) senza confronto con la precedente né andamento di confermate e negate; Microsoft 365 mostra 30 giorni d'attività con le tendenze (scheda B6)",
+      "gravita": "media",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Andamento delle ultime 12 settimane e confronto con la settimana prima"
+    },
+    {
+      "criteri": [
+        "PC-05",
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "con un tenant scelto i cinque riquadri restano di tutti i tenant (admin/agent-weekly-summary/page.tsx:94-101) mentre le tabelle si filtrano nel browser, le scritture per nome (admin/agent-weekly-summary/page.tsx:56-58); il titolo «Scritture (N)» conta il totale non filtrato (admin/agent-weekly-summary/page.tsx:140)",
+      "gravita": "media",
+      "classe": "filtri-dell-api-non-esposti",
+      "proposta": "Tenant come parametro dell'API, totali e titoli che lo seguono"
+    },
+    {
+      "criteri": [
+        "PC-06",
+        "RS-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la voce è chiusa a TENANT_ADMIN (db/migrations/000538_le_voci_di_menu_del_backstage_e_della_configurazione_degli_agenti.sql:10-13) ma rotta e pagina chiedono `agent_capability:read` (modules/agent-weekly-summary/routes.ts:18, admin/agent-weekly-summary/page.tsx:43), che TENANT_ADMIN ha (db/migrations/000481_chi_decide_le_capacita_degli_agenti.sql:44): dall'indirizzo il mandato tecnico vede per nome chi ha scritto che cosa con l'assistente (admin/agent-weekly-summary/page.tsx:125, admin/agent-weekly-summary/page.tsx:157-159); il testo di accesso negato lo nomina ancora (locales/it/admin.json:2550)",
+      "gravita": "media",
+      "classe": "mandato-tecnico-vede-contenuti-hr",
+      "proposta": "Rotta e pagina con `agent_capability:activate`, come la voce; testo allineato"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Dal … al …» e tenant in testa (admin/agent-weekly-summary/page.tsx:80-91)"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una pagina per il riepilogo della settimana"
+    },
+    {
+      "criteri": [
+        "PC-09",
+        "VD-07",
+        "VD-13",
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun catalogo, dato d'industria, raggiungimento o previsione"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "le stesse scritture compaiono negli Accessi degli agenti",
+      "misura": "su RTL: confermate della settimana qui contro gli Accessi con la stessa finestra"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "settimana dichiarata e fonte nella descrizione (locales/it/admin.json:2549)"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "vuoto dichiarato (admin/agent-weekly-summary/page.tsx:115)"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "i conti si giudicano sul dato",
+      "misura": "su RTL: scritture della settimana plausibili"
+    },
+    {
+      "criteri": [
+        "VD-05",
+        "VD-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una settimana per tutte le misure, ognuna con il suo nome"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "colonne piene; la persona assente si dice"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "residui di prova si vedono solo nel dato",
+      "misura": "su RTL: scritture di prova"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "totali dal server; le scritture troncate si dichiarano (admin/agent-weekly-summary/page.tsx:142-146)"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "date con `fmt.data` e `fmt.dataOra` (admin/agent-weekly-summary/page.tsx:82, admin/agent-weekly-summary/page.tsx:156)"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una riga per persona e tenant, una per scrittura"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«che cosa è stato scritto con l'assistente questa settimana, e qualcosa è passato senza conferma?» (locales/it/admin.json:2549)"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le scritture senza conferma devono restare zero"
+    },
+    {
+      "criteri": [
+        "VA-05",
+        "VA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le scritture senza conferma in rosso con l'allarme (admin/agent-weekly-summary/page.tsx:105, admin/agent-weekly-summary/page.tsx:110, locales/it/admin.json:2564)"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "per persona e per scrittura"
+    },
+    {
+      "criteri": [
+        "VA-08",
+        "VA-09",
+        "VA-14",
+        "VA-15",
+        "VA-16",
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "registro: nessuna priorità, proiezione, piano, coda, obbligo o scenario"
+    },
+    {
+      "criteri": [
+        "VA-10",
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "cinque riquadri e due tabelle con ciò che serve"
+    },
+    {
+      "criteri": [
+        "VA-12",
+        "TB-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la persona è un nome senza rimando (admin/agent-weekly-summary/page.tsx:125, admin/agent-weekly-summary/page.tsx:157)",
+      "gravita": "lieve",
+      "classe": "nome-persona-non-apre-la-scheda",
+      "proposta": "Il nome apre la scheda della persona"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la scrittura arriva con la sua conversazione (schemas/agent-weekly-summary.ts:48) e la pagina non la apre",
+      "gravita": "lieve",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Rimando alla conversazione da cui è nata la scrittura"
+    },
+    {
+      "criteri": [
+        "RA-01",
+        "RA-05",
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "riquadri per i totali, tabelle per le righe, numeri formattati"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-08",
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico né decimale"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "senza conferma in rosso, confermata in verde (admin/agent-weekly-summary/page.tsx:105, admin/agent-weekly-summary/page.tsx:161)"
+    },
+    {
+      "criteri": [
+        "ET-01",
+        "ET-03",
+        "ET-04",
+        "ET-08",
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "etichette parlanti: Confermate, Negate, Senza conferma"
+    },
+    {
+      "criteri": [
+        "ET-02",
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore né spiegazione del glossario"
+    },
+    {
+      "criteri": [
+        "ET-05",
+        "NV-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la voce dice «Riepilogo settimanale» nel gruppo degli agenti (locales/it/shell.json:119), il titolo «Riepilogo settimanale dell'assistente» (locales/it/admin.json:2548): agente e assistente per la stessa cosa",
+      "gravita": "lieve",
+      "classe": "titolo-diverso-dalla-voce",
+      "proposta": "Titolo uguale alla voce e un nome solo per chi scrive"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il nome della persona arriva dal server",
+      "misura": "su RTL: forma «Cognome, Nome»"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazioni in maiuscolo solo iniziale"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "accesso negato con il motivo (admin/agent-weekly-summary/page.tsx:66)"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo e descrizione dicono le scritture fatte con l'assistente nella settimana"
+    },
+    {
+      "criteri": [
+        "TB-01",
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "colonne per il controllo: persona, tenant, confermate, negate, senza conferma, ultima (admin/agent-weekly-summary/page.tsx:117-120)"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "larghezze delle colonne a pagina aperta",
+      "misura": "processo A: tabelle del Riepilogo a 1440 px"
+    },
+    {
+      "criteri": [
+        "TB-04",
+        "TB-05",
+        "TB-06",
+        "TB-11",
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "due tabelle scritte a mano in `overflow-x-auto` (admin/agent-weekly-summary/page.tsx:114, admin/agent-weekly-summary/page.tsx:141), tutte le righe senza pagine, senza ordinamento, senza ripiegamento",
+      "gravita": "media",
+      "classe": "tabella-a-mano-senza-paginazione",
+      "proposta": "Tabella comune con pagine, ordinamento e ripiegamento"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "l'esito chiude la riga (admin/agent-weekly-summary/page.tsx:161-163)"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tenant assente con il trattino (admin/agent-weekly-summary/page.tsx:158)"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i totali stanno nei riquadri in testa (admin/agent-weekly-summary/page.tsx:94-109)"
+    },
+    {
+      "criteri": [
+        "SP-01",
+        "SP-08",
+        "SP-09",
+        "IN-04",
+        "IN-05",
+        "IN-06",
+        "IN-08",
+        "IN-11",
+        "IN-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna sezione affiancata alta, scrittura, scheda, lavoro lungo, dettaglio o rimando"
+    },
+    {
+      "criteri": [
+        "SP-02",
+        "SP-03",
+        "SP-04",
+        "SP-05",
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "totali e allarme in testa, pagina corta, intestazione e larghezza comuni (admin/agent-weekly-summary/page.tsx:73-74)"
+    },
+    {
+      "criteri": [
+        "IN-01",
+        "IN-02",
+        "IN-03",
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "settimana precedente e successiva funzionano; nessun comando finto"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la settimana sta nell'indirizzo (admin/agent-weekly-summary/page.tsx:40, admin/agent-weekly-summary/page.tsx:60), il tenant no (admin/agent-weekly-summary/page.tsx:41)",
+      "gravita": "lieve",
+      "classe": "filtri-fuori-dall-indirizzo",
+      "proposta": "Tenant nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce si apre con `agent_capability:activate` (db/migrations/000538_le_voci_di_menu_del_backstage_e_della_configurazione_degli_agenti.sql:46): chi la vede legge la pagina"
+    },
+    {
+      "criteri": [
+        "NV-06",
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello senza parametri di percorso"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il riepilogo delle scritture è del controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "caricamento con la sola rotella (admin/agent-weekly-summary/page.tsx:62, admin/agent-weekly-summary/page.tsx:75)",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro dei riquadri"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "vuoto con il motivo (locales/it/admin.json:2570)"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "errore con riprova (admin/agent-weekly-summary/page.tsx:76)"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "accesso negato con il motivo (admin/agent-weekly-summary/page.tsx:66)"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una sola lettura"
+    },
+    {
+      "criteri": [
+        "AG-01",
+        "AG-02",
+        "AG-08",
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "riepilogo di scritture: nessun segnale, proposta da approvare o strumento"
+    },
+    {
+      "criteri": [
+        "AG-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le scritture senza conferma devono restare zero e, se compaiono, scatta l'allarme (admin/agent-weekly-summary/page.tsx:110)"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni scrittura dice per quale persona e con quale esito (admin/agent-weekly-summary/page.tsx:156-163)"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "operazioni con il nome del catalogo"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "l'allarme è una frase (locales/it/admin.json:2564)"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le scritture senza conferma si contano dal registro (admin/agent-weekly-summary/page.tsx:98)"
+    },
+    {
+      "criteri": [
+        "AC-02",
+        "AC-04",
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "esiti scritti, testo a 12 px, h1 comune"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-02",
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato mascherato o aggregato di pochi"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i nomi servono a sapere chi ha confermato"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando di scrittura nella pagina"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la voce usa `agent_capability`, dichiarata senza dati di persona (lib/scope/data-classes.ts:188), e la pagina mostra persone e operazioni (admin/agent-weekly-summary/page.tsx:125, admin/agent-weekly-summary/page.tsx:157-159)",
+      "gravita": "lieve",
+      "classe": "classe-di-dato-non-dichiarata",
+      "proposta": "Dichiarare la classe dei dati di persona per la voce"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "in dieci secondi: quante scritture e se qualcuna è passata senza conferma"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la settimana può essere vuota",
+      "misura": "su RTL: scritture dell'ultima settimana"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "le scritture le produce l'assistente quando una persona conferma",
+      "misura": "su RTL: scritture confermate nell'ultimo mese"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione interna a video"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina mostra scritture accadute, non regole in vigore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna soglia o confronto su una grandezza che matura nell'anno (ferie, budget, ore, obiettivi): la pagina mostra configurazioni ed eventi datati"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra a una persona un punteggio calcolato su di lei (rischio, capacità, potenziale): ADR-0031 non ha qui un oggetto"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non tiene decisioni in attesa"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'allarme «Ci sono scritture eseguite senza conferma … Va verificato subito» (admin/agent-weekly-summary/page.tsx:110, locales/it/admin.json:2564) non porta a nessun comando: né riportare la capacità a CONFERMA, né aprire la conversazione, né sospendere l'agente",
+      "gravita": "media",
+      "classe": "controllo-senza-comandi-di-governo",
+      "proposta": "Accanto all'allarme, il comando per riportare la capacità a CONFERMA (con conferma e motivo) e il rimando alle conversazioni delle scritture autonome"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le scritture contate sono quelle dell'assistente, lette dal diario del cancello (modules/agent-weekly-summary/repository.ts:4)"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina conta scritture per persona e operazione e non nomina agenti (admin/agent-weekly-summary/page.tsx:112-171)"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "/admin apre la sola area «accessi» (lib/quadro-aree.ts:53), quindi in testa alla pagina compaiono «utenze senza ruolo» (modules/quadro/lenti.ts:446-461) e «persone con la sola password» (modules/quadro/lenti.ts:464-481): nessuna delle due parla delle scritture degli agenti della settimana",
+      "gravita": "media",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "Un'area propria (scritture negate in aumento, scritture autonome) o `senzaQuadro`"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro montato dall'intestazione (components/intestazione-pagina.tsx:43) mostra la voce con «Risolvi» e il rimando (components/quadro-insight.tsx:55-70), e lo schema dell'insight non ha un campo di giudizio (packages/shared/src/schemas/quadro.ts:39-50): chi legge un segnale non può dire se è utile o sbagliato, e niente torna alla lente",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Aggiungere a ogni voce del quadro «utile / inutile / sbagliata perché…», con una rotta che registri il giudizio per lente e per persona, e usarlo per tarare o spegnere la lente"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "fuori dal mandato di piattaforma la lettura vale per il codice del tenant di chi guarda (modules/agent-weekly-summary/service.ts:58-64), e le tre query lo filtrano (modules/agent-weekly-summary/repository.ts:74, 99, 132)"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato riservato di persona: conteggi di scritture per esito e operazione"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha un modulo in cui la persona scriva qualcosa di sé"
+    }
+  ]
 }

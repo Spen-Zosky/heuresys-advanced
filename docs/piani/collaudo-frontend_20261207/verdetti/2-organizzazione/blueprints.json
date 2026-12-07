@@ -1,1008 +1,1155 @@
 {
- "rotta": "/blueprints",
- "gruppo": "ORGANIZZAZIONE",
- "sottogruppo": "Configurazione › Modello organizzativo",
- "voce": "Modelli di impianto",
- "file": "apps/web/src/app/(authenticated)/blueprints/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "IN-09",
-    "NV-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-   "misura": "processo A: domanda all'assistente su un dato della pagina con PLATFORM_ADMIN e IMPLEMENTATION_CONSULTANT"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
-   "misura": "processo A: axe-core sulla pagina"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "errori di rete e console si vedono solo dal vivo",
-   "misura": "processo A: console e chiamate /v1/* della pagina"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 1440 px delle tabelle"
-  },
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "blueprints/page.tsx:108-111 varianti dei modelli di impianto per famiglia e settore, e loro attivazioni"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/blueprints.json activations.caption «Le attivazioni registrate per questa azienda.» mentre blueprints/page.tsx:135-212 l'elenco non è filtrato per azienda e non ha la colonna Azienda",
-   "gravita": "media",
-   "classe": "etichetta-che-inganna",
-   "proposta": "Colonna e filtro Azienda; didascalia vera"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "sorella di Fascicoli di configurazione: due pagine sul modello d'impianto con nomi diversi e un pannello di creazione ciascuna sopra il titolo (tavola in schede/2-organizzazione/configurazione.md)",
-   "gravita": "media",
-   "classe": "sottogruppo-configurazione-disomogeneo",
-   "proposta": "Un percorso unico: modello, fascicolo, attivazione"
-  },
-  {
-   "criteri": [
-    "PC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "blueprints/page.tsx:135-236 attivazioni (sopra il titolo), varianti, famiglie (in fondo): tre elenchi senza sintesi",
-   "gravita": "media",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Sintesi: modelli attivi per azienda, attivazioni in attesa"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun totale scomposto"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "blueprints/page.tsx:120-126 per la piattaforma le attivazioni di tutti i tenant senza colonna Tenant",
-   "gravita": "media",
-   "classe": "mandato-piattaforma-senza-tenant",
-   "proposta": "Colonna e filtro Tenant da «Tutti»"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/blueprints.json list.description dice che cosa elenca"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una pagina per il catalogo dei modelli"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "conti non ripetuti"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna colonna dice chi ha proposto o attivato",
-   "gravita": "media",
-   "classe": "nessun-registro-delle-modifiche",
-   "proposta": "Ogni elenco di configurazione mostra chi ha fatto l'ultima modifica e quando (persona o agente per suo conto), dall'audit già registrato, e una scheda «Modifiche recenti»"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "blueprints/page.tsx:110 settore mancante null, non zero"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "varianti e famiglie dal database",
-   "misura": "su produzione: /v1/blueprint-variants con il modello del credito"
-  },
-  {
-   "criteri": [
-    "VD-05",
-    "VD-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna misura"
-  },
-  {
-   "criteri": [
-    "VD-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il settore delle varianti",
-   "misura": "su produzione: la variante attivata per RTL è del credito"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "blueprints/page.tsx:110 settore e famiglia possono mancare",
-   "misura": "su produzione: varianti senza famiglia"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "varianti di prova possibili",
-   "misura": "su produzione: codici di prova fra le varianti"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "blueprints/page.tsx:120-123 il nome della variante di un'attivazione si cerca solo fra le 25 righe della pagina corrente delle varianti; blueprints/page.tsx:159-163 anche il menu «Variante» elenca solo quella pagina",
-   "gravita": "media",
-   "classe": "nome-risolto-sulla-pagina-corrente",
-   "proposta": "Nome della variante dal server nell'attivazione; menu con ricerca su tutte"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "data di inizio validità con fmt",
-   "misura": "processo A: data in forma italiana"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una riga per blueprintVariantId"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun commento su chi usa la pagina",
-   "gravita": "lieve",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Scrivere chi la usa e la domanda"
-  },
-  {
-   "criteri": [
-    "VA-02",
-    "VA-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nome, famiglia e settore: nessun dato su che cosa contiene il modello (processi, posizioni) né quali aziende lo usano",
-   "gravita": "media",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Colonne Processi, Aziende che lo usano"
-  },
-  {
-   "criteri": [
-    "VA-03",
-    "VA-04",
-    "VA-07",
-    "VA-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun confronto",
-   "gravita": "lieve",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Confronto fra varianti"
-  },
-  {
-   "criteri": [
-    "VA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale (attivazioni proposte ferme)",
-   "gravita": "lieve",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» in testa alla pagina, alimentata dal Capo della Divisione IT, con il perché e il collegamento alla riga"
-  },
-  {
-   "criteri": [
-    "VA-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun elenco di segnali"
-  },
-  {
-   "criteri": [
-    "VA-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "blueprints/page.tsx:135-212 il pannello delle attivazioni occupa il primo schermo, prima del titolo",
-   "gravita": "media",
-   "classe": "modulo-di-creazione-sopra-il-titolo",
-   "proposta": "Titolo per primo, attivazioni in una scheda"
-  },
-  {
-   "criteri": [
-    "VA-11"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "blueprints/page.tsx:110 il codice del settore davanti al nome («K64 · …»)",
-   "gravita": "lieve",
-   "classe": "codice-tecnico-in-primo-piano",
-   "proposta": "Solo il nome"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la riga della variante apre il dettaglio?",
-   "misura": "processo A: clic su una variante"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tabelle"
-  },
-  {
-   "criteri": [
-    "RA-02",
-    "RA-03",
-    "RA-04",
-    "RA-08",
-    "RA-09",
-    "RA-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "blueprints/page.tsx:110 codice del settore",
-   "gravita": "lieve",
-   "classe": "codice-tecnico-in-primo-piano",
-   "proposta": "Vedi VA-11"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "conto con i18next"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "blueprints/page.tsx:126 lo stato dell'attivazione è sempre tono info, qualunque valore",
-   "gravita": "lieve",
-   "classe": "stato-senza-colore-di-significato",
-   "proposta": "Tono per stato"
-  },
-  {
-   "criteri": [
-    "ET-01",
-    "ET-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/blueprints.json list.* e activations.* in italiano"
-  },
-  {
-   "criteri": [
-    "ET-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun indicatore"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "blueprints/page.tsx:110 codice del settore",
-   "gravita": "lieve",
-   "classe": "codice-tecnico-in-primo-piano",
-   "proposta": "Vedi VA-11"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«modello di impianto» nel titolo, «modello operativo» in blueprints/famiglie-varianti.tsx:93 (famiglie.hint), «prototipo» in /consolidation, «fascicolo» nella sorella",
-   "gravita": "media",
-   "classe": "un-concetto-molti-nomi",
-   "proposta": "Glossario del ramo"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna persona"
-  },
-  {
-   "criteri": [
-    "ET-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:247 le intestazioni di colonna sono `text-[11px] uppercase tracking-wider`: titoli tutti in maiuscolo dentro la pagina, a 11 px",
-   "gravita": "lieve",
-   "classe": "intestazioni-tabella-maiuscole-11px",
-   "proposta": "In components/data-table-panel.tsx:247 intestazioni in maiuscolo solo iniziale e almeno 12 px (text-xs)"
-  },
-  {
-   "criteri": [
-    "ET-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titoli dicono che cosa si trova"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/blueprints.json activations.loadError in parole umane"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "vedi PC-02: la didascalia dice «per questa azienda»",
-   "gravita": "media",
-   "classe": "etichetta-che-inganna",
-   "proposta": "Vedi PC-02"
-  },
-  {
-   "criteri": [
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "manca l'uso della variante",
-   "gravita": "lieve",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Vedi VA-02"
-  },
-  {
-   "criteri": [
-    "TB-02",
-    "TB-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tre colonne"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "blueprints/page.tsx:214 paginazione dal server"
-  },
-  {
-   "criteri": [
-    "TB-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ordine non dichiarato",
-   "gravita": "lieve",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Per famiglia e nome"
-  },
-  {
-   "criteri": [
-    "TB-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun filtro per settore o famiglia",
-   "gravita": "lieve",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Filtri"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "blueprints/page.tsx:126 stato in coda nelle attivazioni"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "colonne vuote tolte dal pannello comune"
-  },
-  {
-   "criteri": [
-    "TB-10"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "dettaglio della variante",
-   "misura": "processo A: clic"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:204-215",
-   "misura": "processo A: 390 px"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "non numerica"
-  },
-  {
-   "criteri": [
-    "SP-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "sezioni impilate"
-  },
-  {
-   "criteri": [
-    "SP-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il primo schermo è il pannello delle attivazioni",
-   "gravita": "media",
-   "classe": "modulo-di-creazione-sopra-il-titolo",
-   "proposta": "Vedi VA-10"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "tre sezioni impilate senza schede",
-   "gravita": "lieve",
-   "classe": "pagina-lunga-senza-schede",
-   "proposta": "Schede: Varianti, Famiglie, Attivazioni"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "blueprints/page.tsx:135 la sezione delle attivazioni sta sopra il PageHeader di DataTablePanel (components/data-table-panel.tsx:381-392)",
-   "gravita": "media",
-   "classe": "modulo-di-creazione-sopra-il-titolo",
-   "proposta": "PageHeader per primo"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "blueprints/famiglie-varianti.tsx:91 e blueprints/page.tsx:137 pannelli con stile proprio (`rounded-card … px-6 py-4 shadow-card`) accanto alla tabella comune",
-   "gravita": "lieve",
-   "classe": "modulo-di-creazione-sopra-il-titolo",
-   "proposta": "Carte comuni"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le famiglie, che reggono le varianti, sono in fondo",
-   "gravita": "lieve",
-   "classe": "pagina-lunga-senza-schede",
-   "proposta": "Vedi SP-03"
-  },
-  {
-   "criteri": [
-    "IN-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:258-266 senza `onRowClick` il clic sulla riga apre la scheda della riga; components/data-table-panel.tsx:289-305 la scheda ripete le stesse colonne già visibili nella riga, senza un dato in più",
-   "gravita": "media",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "In components/data-table-panel.tsx la scheda della riga si apre solo se porta dati che la riga non mostra (storia, autore, legami); altrimenti la riga apre la pagina di dettaglio o non è cliccabile"
-  },
-  {
-   "criteri": [
-    "IN-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "comandi reali"
-  },
-  {
-   "criteri": [
-    "IN-03",
-    "RS-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "pannello e famiglie dipendono dai permessi",
-   "misura": "con IMPLEMENTATION_CONSULTANT: compaiono Proponi attivazione e Correggi?"
-  },
-  {
-   "criteri": [
-    "IN-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/blueprints.json activations.activated «Attivazione proposta.»"
-  },
-  {
-   "criteri": [
-    "IN-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "solo il testo del pulsante («Invio…»)",
-   "gravita": "lieve",
-   "classe": "attesa-senza-segnale",
-   "proposta": "Animazione"
-  },
-  {
-   "criteri": [
-    "IN-06",
-    "IN-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:255 e 289 riga cliccabile con finestra che ripete",
-   "gravita": "lieve",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "In components/data-table-panel.tsx la scheda della riga si apre solo se porta dati che la riga non mostra (storia, autore, legami); altrimenti la riga apre la pagina di dettaglio o non è cliccabile"
-  },
-  {
-   "criteri": [
-    "IN-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "blueprints/page.tsx:143-147 «Proponi attivazione» parte senza riepilogo dell'azienda e della variante; blueprints/famiglie-varianti.tsx:51, 106, 127 correzioni e creazioni di famiglie e varianti senza conferma, e «una famiglia non si toglie» (famiglie.hint)",
-   "gravita": "grave",
-   "classe": "scrittura-senza-conferma",
-   "proposta": "Conferma con riepilogo, specie per ciò che non si può togliere"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "pagina e filtri non nell'indirizzo",
-   "gravita": "lieve",
-   "classe": "stato-della-vista-non-nell-indirizzo",
-   "proposta": "Nell'indirizzo"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:546 la voce passa per `inizialeMaiuscola` (lib/menu-testi), che alza solo la prima lettera: «Modelli di impianto»",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "lib/menu-testi.ts: iniziale maiuscola su ogni parola piena, articoli e preposizioni minuscoli (regola di Enzo del 2026-12-07)"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce e titolo «Modelli di impianto» (locales/it/shell.json, locales/it/blueprints.json list.title)"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "più chiamate",
-   "misura": "con il ruolo che vede la voce: nessun 403"
-  },
-  {
-   "criteri": [
-    "NV-06",
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna rotta con parametro"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "modelli nel Modello organizzativo"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/stato-pagina.tsx:32-44 StatoCaricamento è una rotella con «Caricamento», non lo scheletro della pagina",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro della tabella o delle carte in components/stato-pagina.tsx, con le righe e le colonne della pagina"
-  },
-  {
-   "criteri": [
-    "ST-02",
-    "ST-03",
-    "ST-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/blueprints.json list.emptyDescription, list.error, activations.empty"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "blueprints/page.tsx:200 le attivazioni hanno il loro errore"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "più chiamate",
-   "misura": "processo A: tempo"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale",
-   "gravita": "lieve",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» in testa alla pagina, alimentata dal Capo della Divisione IT, con il perché e il collegamento alla riga"
-  },
-  {
-   "criteri": [
-    "AG-02",
-    "AG-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna proposta"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun autore",
-   "gravita": "media",
-   "classe": "nessun-registro-delle-modifiche",
-   "proposta": "Ogni elenco di configurazione mostra chi ha fatto l'ultima modifica e quando (persona o agente per suo conto), dall'audit già registrato, e una scheda «Modifiche recenti»"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo d'agente"
-  },
-  {
-   "criteri": [
-    "AG-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna sintesi",
-   "gravita": "lieve",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "«RTL Bank usa la variante …»"
-  },
-  {
-   "criteri": [
-    "AC-02",
-    "AC-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "pastiglie con testo, menu con etichetta"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:247 le intestazioni di colonna sono `text-[11px] uppercase tracking-wider`: titoli tutti in maiuscolo dentro la pagina, a 11 px",
-   "gravita": "lieve",
-   "classe": "intestazioni-tabella-maiuscole-11px",
-   "proposta": "In components/data-table-panel.tsx:247 intestazioni in maiuscolo solo iniziale e almeno 12 px (text-xs)"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "titolo della sezione delle attivazioni prima dell'h1",
-   "gravita": "lieve",
-   "classe": "modulo-di-creazione-sopra-il-titolo",
-   "proposta": "h1 per primo"
-  },
-  {
-   "criteri": [
-    "RS-01",
-    "RS-02",
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun dato di persona"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "Workday Tenant Compare confronta le configurazioni e mostra le differenze (https://doc.workday.com/admin-guide/en-us/manage-workday/tenant-configuration/implementation-tools/customer-central/tenant-compare/compare-tenant-configuration-data.html, letto il 2026-12-07); qui le varianti non si confrontano",
-   "gravita": "lieve",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Confronto fra varianti"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "in dieci secondi si vede un modulo di attivazione",
-   "gravita": "media",
-   "classe": "modulo-di-creazione-sopra-il-titolo",
-   "proposta": "Vedi VA-10"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "dipende dal catalogo",
-   "misura": "su produzione: varianti e famiglie non vuote"
-  },
-  {
-   "criteri": [
-    "MK-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "catalogo"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "pannelli con stile proprio",
-   "gravita": "lieve",
-   "classe": "modulo-di-creazione-sopra-il-titolo",
-   "proposta": "Carte comuni"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "grep di «blueprint» in apps/api/src/modules/agent-capabilities e agent-access non trova strumenti dell'agente su questo dominio",
-   "misura": "confermare che l'agente non ha lo strumento equivalente alle azioni della pagina (blueprint) con lo stesso permesso: elenco degli strumenti dell'agente"
-  },
-  {
-   "criteri": [
-    "SP-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "blueprints/page.tsx:135-212 il pannello delle attivazioni occupa il primo schermo, prima del titolo",
-   "gravita": "media",
-   "classe": "modulo-di-creazione-sopra-il-titolo",
-   "proposta": "Titolo per primo, attivazioni in una scheda"
-  },
-  {
-   "criteri": [
-    "PC-09",
-    "VA-13",
-    "VA-14",
-    "VA-15",
-    "RA-11",
-    "ET-11",
-    "ET-12",
-    "IN-11",
-    "AG-09",
-    "MK-06",
-    "MK-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-05",
-    "RS-06",
-    "RS-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/blueprints",
+  "gruppo": "ORGANIZZAZIONE",
+  "sottogruppo": "Configurazione › Modello organizzativo",
+  "voce": "Modelli di impianto",
+  "file": "apps/web/src/app/(authenticated)/blueprints/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "IN-09",
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con PLATFORM_ADMIN e IMPLEMENTATION_CONSULTANT"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/* della pagina"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px delle tabelle"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "blueprints/page.tsx:108-111 varianti dei modelli di impianto per famiglia e settore, e loro attivazioni"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/blueprints.json activations.caption «Le attivazioni registrate per questa azienda.» mentre blueprints/page.tsx:135-212 l'elenco non è filtrato per azienda e non ha la colonna Azienda",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Colonna e filtro Azienda; didascalia vera"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "sorella di Fascicoli di configurazione: due pagine sul modello d'impianto con nomi diversi e un pannello di creazione ciascuna sopra il titolo (tavola in schede/2-organizzazione/configurazione.md)",
+      "gravita": "media",
+      "classe": "sottogruppo-configurazione-disomogeneo",
+      "proposta": "Un percorso unico: modello, fascicolo, attivazione"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blueprints/page.tsx:135-236 attivazioni (sopra il titolo), varianti, famiglie (in fondo): tre elenchi senza sintesi",
+      "gravita": "media",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Sintesi: modelli attivi per azienda, attivazioni in attesa"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun totale scomposto"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blueprints/page.tsx:120-126 per la piattaforma le attivazioni di tutti i tenant senza colonna Tenant",
+      "gravita": "media",
+      "classe": "mandato-piattaforma-senza-tenant",
+      "proposta": "Colonna e filtro Tenant da «Tutti»"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/blueprints.json list.description dice che cosa elenca"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una pagina per il catalogo dei modelli"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "conti non ripetuti"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna colonna dice chi ha proposto o attivato",
+      "gravita": "media",
+      "classe": "nessun-registro-delle-modifiche",
+      "proposta": "Ogni elenco di configurazione mostra chi ha fatto l'ultima modifica e quando (persona o agente per suo conto), dall'audit già registrato, e una scheda «Modifiche recenti»"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "blueprints/page.tsx:110 settore mancante null, non zero"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "varianti e famiglie dal database",
+      "misura": "su produzione: /v1/blueprint-variants con il modello del credito"
+    },
+    {
+      "criteri": [
+        "VD-05",
+        "VD-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il settore delle varianti",
+      "misura": "su produzione: la variante attivata per RTL è del credito"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "blueprints/page.tsx:110 settore e famiglia possono mancare",
+      "misura": "su produzione: varianti senza famiglia"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "varianti di prova possibili",
+      "misura": "su produzione: codici di prova fra le varianti"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blueprints/page.tsx:120-123 il nome della variante di un'attivazione si cerca solo fra le 25 righe della pagina corrente delle varianti; blueprints/page.tsx:159-163 anche il menu «Variante» elenca solo quella pagina",
+      "gravita": "media",
+      "classe": "nome-risolto-sulla-pagina-corrente",
+      "proposta": "Nome della variante dal server nell'attivazione; menu con ricerca su tutte"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "data di inizio validità con fmt",
+      "misura": "processo A: data in forma italiana"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una riga per blueprintVariantId"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun commento su chi usa la pagina",
+      "gravita": "lieve",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Scrivere chi la usa e la domanda"
+    },
+    {
+      "criteri": [
+        "VA-02",
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nome, famiglia e settore: nessun dato su che cosa contiene il modello (processi, posizioni) né quali aziende lo usano",
+      "gravita": "media",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Colonne Processi, Aziende che lo usano"
+    },
+    {
+      "criteri": [
+        "VA-03",
+        "VA-04",
+        "VA-07",
+        "VA-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun confronto",
+      "gravita": "lieve",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Confronto fra varianti"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale (attivazioni proposte ferme)",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una fascia «Che cosa hanno trovato gli agenti» in testa alla pagina, alimentata dal Capo della Divisione IT, con il perché e il collegamento alla riga"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun elenco di segnali"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blueprints/page.tsx:135-212 il pannello delle attivazioni occupa il primo schermo, prima del titolo",
+      "gravita": "media",
+      "classe": "modulo-di-creazione-sopra-il-titolo",
+      "proposta": "Titolo per primo, attivazioni in una scheda"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blueprints/page.tsx:110 il codice del settore davanti al nome («K64 · …»)",
+      "gravita": "lieve",
+      "classe": "codice-tecnico-in-primo-piano",
+      "proposta": "Solo il nome"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la riga della variante apre il dettaglio?",
+      "misura": "processo A: clic su una variante"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabelle"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-08",
+        "RA-09",
+        "RA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blueprints/page.tsx:110 codice del settore",
+      "gravita": "lieve",
+      "classe": "codice-tecnico-in-primo-piano",
+      "proposta": "Vedi VA-11"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "conto con i18next"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blueprints/page.tsx:126 lo stato dell'attivazione è sempre tono info, qualunque valore",
+      "gravita": "lieve",
+      "classe": "stato-senza-colore-di-significato",
+      "proposta": "Tono per stato"
+    },
+    {
+      "criteri": [
+        "ET-01",
+        "ET-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/blueprints.json list.* e activations.* in italiano"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blueprints/page.tsx:110 codice del settore",
+      "gravita": "lieve",
+      "classe": "codice-tecnico-in-primo-piano",
+      "proposta": "Vedi VA-11"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«modello di impianto» nel titolo, «modello operativo» in blueprints/famiglie-varianti.tsx:93 (famiglie.hint), «prototipo» in /consolidation, «fascicolo» nella sorella",
+      "gravita": "media",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Glossario del ramo"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna persona"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:247 le intestazioni di colonna sono `text-[11px] uppercase tracking-wider`: titoli tutti in maiuscolo dentro la pagina, a 11 px",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "In components/data-table-panel.tsx:247 intestazioni in maiuscolo solo iniziale e almeno 12 px (text-xs)"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titoli dicono che cosa si trova"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/blueprints.json activations.loadError in parole umane"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "vedi PC-02: la didascalia dice «per questa azienda»",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Vedi PC-02"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "manca l'uso della variante",
+      "gravita": "lieve",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Vedi VA-02"
+    },
+    {
+      "criteri": [
+        "TB-02",
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tre colonne"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "blueprints/page.tsx:214 paginazione dal server"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ordine non dichiarato",
+      "gravita": "lieve",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Per famiglia e nome"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun filtro per settore o famiglia",
+      "gravita": "lieve",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Filtri"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "blueprints/page.tsx:126 stato in coda nelle attivazioni"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "colonne vuote tolte dal pannello comune"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "dettaglio della variante",
+      "misura": "processo A: clic"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:204-215",
+      "misura": "processo A: 390 px"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non numerica"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "sezioni impilate"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo è il pannello delle attivazioni",
+      "gravita": "media",
+      "classe": "modulo-di-creazione-sopra-il-titolo",
+      "proposta": "Vedi VA-10"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tre sezioni impilate senza schede",
+      "gravita": "lieve",
+      "classe": "pagina-lunga-senza-schede",
+      "proposta": "Schede: Varianti, Famiglie, Attivazioni"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blueprints/page.tsx:135 la sezione delle attivazioni sta sopra il PageHeader di DataTablePanel (components/data-table-panel.tsx:381-392)",
+      "gravita": "media",
+      "classe": "modulo-di-creazione-sopra-il-titolo",
+      "proposta": "PageHeader per primo"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blueprints/famiglie-varianti.tsx:91 e blueprints/page.tsx:137 pannelli con stile proprio (`rounded-card … px-6 py-4 shadow-card`) accanto alla tabella comune",
+      "gravita": "lieve",
+      "classe": "modulo-di-creazione-sopra-il-titolo",
+      "proposta": "Carte comuni"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le famiglie, che reggono le varianti, sono in fondo",
+      "gravita": "lieve",
+      "classe": "pagina-lunga-senza-schede",
+      "proposta": "Vedi SP-03"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:258-266 senza `onRowClick` il clic sulla riga apre la scheda della riga; components/data-table-panel.tsx:289-305 la scheda ripete le stesse colonne già visibili nella riga, senza un dato in più",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "In components/data-table-panel.tsx la scheda della riga si apre solo se porta dati che la riga non mostra (storia, autore, legami); altrimenti la riga apre la pagina di dettaglio o non è cliccabile"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "comandi reali"
+    },
+    {
+      "criteri": [
+        "IN-03",
+        "RS-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "pannello e famiglie dipendono dai permessi",
+      "misura": "con IMPLEMENTATION_CONSULTANT: compaiono Proponi attivazione e Correggi?"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/blueprints.json activations.activated «Attivazione proposta.»"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "solo il testo del pulsante («Invio…»)",
+      "gravita": "lieve",
+      "classe": "attesa-senza-segnale",
+      "proposta": "Animazione"
+    },
+    {
+      "criteri": [
+        "IN-06",
+        "IN-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:255 e 289 riga cliccabile con finestra che ripete",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "In components/data-table-panel.tsx la scheda della riga si apre solo se porta dati che la riga non mostra (storia, autore, legami); altrimenti la riga apre la pagina di dettaglio o non è cliccabile"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blueprints/page.tsx:143-147 «Proponi attivazione» parte senza riepilogo dell'azienda e della variante; blueprints/famiglie-varianti.tsx:51, 106, 127 correzioni e creazioni di famiglie e varianti senza conferma, e «una famiglia non si toglie» (famiglie.hint)",
+      "gravita": "grave",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "Conferma con riepilogo, specie per ciò che non si può togliere"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "pagina e filtri non nell'indirizzo",
+      "gravita": "lieve",
+      "classe": "stato-della-vista-non-nell-indirizzo",
+      "proposta": "Nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:546 la voce passa per `inizialeMaiuscola` (lib/menu-testi), che alza solo la prima lettera: «Modelli di impianto»",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "lib/menu-testi.ts: iniziale maiuscola su ogni parola piena, articoli e preposizioni minuscoli (regola di Enzo del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «Modelli di impianto» (locales/it/shell.json, locales/it/blueprints.json list.title)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "più chiamate",
+      "misura": "con il ruolo che vede la voce: nessun 403"
+    },
+    {
+      "criteri": [
+        "NV-06",
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna rotta con parametro"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modelli nel Modello organizzativo"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/stato-pagina.tsx:32-44 StatoCaricamento è una rotella con «Caricamento», non lo scheletro della pagina",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro della tabella o delle carte in components/stato-pagina.tsx, con le righe e le colonne della pagina"
+    },
+    {
+      "criteri": [
+        "ST-02",
+        "ST-03",
+        "ST-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/blueprints.json list.emptyDescription, list.error, activations.empty"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "blueprints/page.tsx:200 le attivazioni hanno il loro errore"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "più chiamate",
+      "misura": "processo A: tempo"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una fascia «Che cosa hanno trovato gli agenti» in testa alla pagina, alimentata dal Capo della Divisione IT, con il perché e il collegamento alla riga"
+    },
+    {
+      "criteri": [
+        "AG-02",
+        "AG-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun autore",
+      "gravita": "media",
+      "classe": "nessun-registro-delle-modifiche",
+      "proposta": "Ogni elenco di configurazione mostra chi ha fatto l'ultima modifica e quando (persona o agente per suo conto), dall'audit già registrato, e una scheda «Modifiche recenti»"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna sintesi",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "«RTL Bank usa la variante …»"
+    },
+    {
+      "criteri": [
+        "AC-02",
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pastiglie con testo, menu con etichetta"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:247 le intestazioni di colonna sono `text-[11px] uppercase tracking-wider`: titoli tutti in maiuscolo dentro la pagina, a 11 px",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "In components/data-table-panel.tsx:247 intestazioni in maiuscolo solo iniziale e almeno 12 px (text-xs)"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "titolo della sezione delle attivazioni prima dell'h1",
+      "gravita": "lieve",
+      "classe": "modulo-di-creazione-sopra-il-titolo",
+      "proposta": "h1 per primo"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-02",
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun dato di persona"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Workday Tenant Compare confronta le configurazioni e mostra le differenze (https://doc.workday.com/admin-guide/en-us/manage-workday/tenant-configuration/implementation-tools/customer-central/tenant-compare/compare-tenant-configuration-data.html, letto il 2026-12-07); qui le varianti non si confrontano",
+      "gravita": "lieve",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Confronto fra varianti"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in dieci secondi si vede un modulo di attivazione",
+      "gravita": "media",
+      "classe": "modulo-di-creazione-sopra-il-titolo",
+      "proposta": "Vedi VA-10"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "dipende dal catalogo",
+      "misura": "su produzione: varianti e famiglie non vuote"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "catalogo"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "pannelli con stile proprio",
+      "gravita": "lieve",
+      "classe": "modulo-di-creazione-sopra-il-titolo",
+      "proposta": "Carte comuni"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "grep di «blueprint» in apps/api/src/modules/agent-capabilities e agent-access non trova strumenti dell'agente su questo dominio",
+      "misura": "confermare che l'agente non ha lo strumento equivalente alle azioni della pagina (blueprint) con lo stesso permesso: elenco degli strumenti dell'agente"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blueprints/page.tsx:135-212 il pannello delle attivazioni occupa il primo schermo, prima del titolo",
+      "gravita": "media",
+      "classe": "modulo-di-creazione-sopra-il-titolo",
+      "proposta": "Titolo per primo, attivazioni in una scheda"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "TENANT_ADMIN legge i modelli (000210_tenant_admin_permission_allowlist.sql:72), ma il catalogo delle varianti (page.tsx:27-43) non dice quale variante è attiva per il suo tenant, e il pannello delle attivazioni lo vede solo chi può attivare (page.tsx:134)",
+      "gravita": "media",
+      "classe": "catalogo-senza-scelta-del-tenant",
+      "proposta": "segnare nel catalogo la variante attiva per il tenant di chi guarda e tenere il resto in una scheda a parte"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la risposta delle attivazioni porta il nome del tenant, aggiunto apposta perché la pagina non mostri l'identificativo (schemas/blueprint-activations.ts:26-27), e la data di fine (schemas/blueprint-activations.ts:22); le colonne sono variante, stato e decorrenza (page.tsx:115-128): chi ha più clienti non sa di quale tenant è ogni attivazione",
+      "gravita": "media",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "aggiungere le colonne tenant e fine validità, con il filtro tenant che parte da «Tutti»"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "l'attivazione nasce proposta (page.tsx:82-86) e si decide nella pagina della variante (gestione-attivazione.tsx:46): qui non c'è la coda"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non disegna legami: due tabelle (page.tsx:115)"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'intestazione «Famiglia» (it/blueprints.json:13) riceve dal glossario la famiglia della tassonomia delle competenze (it/common.json:2213-2215; data-table-panel.tsx:251), mentre qui è la famiglia dei modelli di impianto",
+      "gravita": "lieve",
+      "classe": "spiegazione-per-omonimia",
+      "proposta": "chiamare la colonna «Famiglia di modelli» o darle una spiegazione propria"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nella pagina «variante», «famiglia» e «attivazione» hanno ciascuno un solo significato (page.tsx:27-43, page.tsx:115-128)"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la proposta di attivazione invalida l'elenco delle attivazioni (page.tsx:92), che rilegge sys_blueprint_activations (blueprint-activations/repository.ts:80)"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta di un agente da approvare su questa pagina: l'attivazione si decide altrove (gestione-attivazione.tsx:46)"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le attivazioni le alimenta il pannello della pagina (page.tsx:92)"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun localStorage o sessionStorage, nessun appunto di revisione, nessun pulsante «copia le note» nei file della pagina (grep sulla cartella); la pagina parte a page.tsx:49"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha schede (page.tsx:134)"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "/blueprints apre l'area processi (quadro-aree.ts:62); l'azione della lente processi-senza-responsabile, che conta sys_tenant_processes, porta a /processes (quadro/lenti.ts:505), e /processes legge /v1/blueprint-processes (processes/page.tsx:48): i processi del modello, senza il responsabile del tenant",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "portare l'azione della lente a /tenant-processes filtrata sui processi senza responsabile"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "CEO ha blueprint:read (000045_rbac_role_category_and_ceo.sql:66) e perimetro di sottoalbero (scope/resolver.ts:158); la lente processi-senza-responsabile chiede $2 nullo (quadro/lenti.ts:492), per lui conta zero e non dà voce (quadro/lenti.ts:496-497), ma entra nel conto: «Nessuna anomalia: 1 verifica fatta» (modules/quadro/service.ts:96; it/common.json:2677)",
+      "gravita": "media",
+      "classe": "verifica-esclusa-contata-come-fatta",
+      "proposta": "non scegliere una lente che il perimetro esclude, o toglierla dal conto delle verifiche e dirlo"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "blueprint è dichiarata «modelli organizzativi: struttura, non persone» (data-classes.ts:176)"
+    },
+    {
+      "criteri": [
+        "VA-14",
+        "VA-16",
+        "VA-17",
+        "VA-18",
+        "VD-13",
+        "VD-14",
+        "VD-16",
+        "AG-11",
+        "RS-05",
+        "RS-09",
+        "RS-10",
+        "RS-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina è il catalogo dei modelli di impianto (page.tsx:27-43): nessun piano o Gantt, nessun raggiungimento, previsione o confronto fra periodi, nessun obbligo normativo, nessuno scenario, nessun punteggio su una persona; non è una pagina di controllo degli agenti; nessun campo mascherato, nessun dato riservato (valutazione, rischio di uscita, retribuzione, successione), nessun modulo in cui la persona scriva di sé; nessuna retribuzione, offerta, valutazione o scenario sulle persone"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lo stato dell'attivazione è quello che il server usa: la variante in vigore si legge con status ACTIVE (blueprint-activations/repository.ts:80-81) e la pagina mostra lo stato (page.tsx:126)"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna decisione dovuta da una persona su questa pagina (page.tsx:134)"
+    },
+    {
+      "criteri": [
+        "AG-12",
+        "AG-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non nomina agenti: il quadro si presenta come «Da guardare» (it/common.json:2673)"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "su una pagina di catalogo, che secondo la regola delle aree non apre avvisi operativi (quadro-aree.ts:9-10), si apre l'area processi (quadro-aree.ts:62); TENANT_ADMIN, che la legge, è «self»: chi ha perimetro «self» (resolver: scope/resolver.ts:162) riceve solo le lenti personali (modules/quadro/service.ts:59), e dove la pagina non ne ha riceve quelle dell'area personale (modules/quadro/service.ts:64-65)",
+      "gravita": "lieve",
+      "classe": "segnali-non-pertinenti-alla-pagina",
+      "proposta": "nessun quadro sulle pagine di catalogo, come dice la regola delle aree"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la voce del quadro (quadro-insight.tsx:34-77) mostra titolo, dettaglio e azione, senza «utile», «inutile» o «sbagliata perché»: il giudizio non torna a chi ha prodotto il segnale",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "aggiungere a ogni voce del quadro un giudizio utile/inutile con un perché facoltativo, salvato con la chiave della lente, e usarlo per tarare le lenti"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le attivazioni si filtrano con il perimetro dei clienti (blueprint-activations/service.ts:44-45; blueprint-activations/repository.ts:54-57)"
+    }
+  ]
 }

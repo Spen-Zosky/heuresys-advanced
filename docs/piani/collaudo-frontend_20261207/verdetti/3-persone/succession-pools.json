@@ -1229,38 +1229,152 @@
   },
   {
    "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-06",
-    "RS-07"
+    "VA-16"
    ],
-   "verdetto": "RINVIATO",
+   "verdetto": "NON-APPLICABILE",
    "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+   "evidenza": "Nessun obbligo nato da una norma (formazione obbligatoria, adempimento, termine di legge): la pagina tratta bacini di successione e candidati (succession/pools/page.tsx:10-11, career-succession/_vista.tsx:175-227)."
   },
   {
    "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
+    "VA-17"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Non è una pagina di scenari what-if: mostra bacini di successione e candidati (succession/pools/page.tsx:10-11, career-succession/_vista.tsx:175-227), senza leve né ipotesi da porre."
+  },
+  {
+   "criteri": [
+    "IN-13"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "La pagina non è una coda di decisioni a nome di chi guarda (approvazioni, firme, prese visione): mostra bacini di successione e candidati (succession/pools/page.tsx:10-11, career-succession/_vista.tsx:175-227)."
+  },
+  {
+   "criteri": [
+    "AG-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Non è una pagina di controllo degli agenti: mostra bacini di successione e candidati (succession/pools/page.tsx:10-11, career-succession/_vista.tsx:175-227), e non ha nemmeno il quadro dei segnali (/succession/pools non ha aree in lib/quadro-aree.ts (la voce più lunga che vale è cercata a lib/quadro-aree.ts:81 e non ce n'è una))."
+  },
+  {
+   "criteri": [
+    "VD-13"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessuna percentuale di raggiungimento di un obiettivo o di un indicatore: la pagina mostra bacini di successione e candidati (succession/pools/page.tsx:10-11, career-succession/_vista.tsx:175-227)."
+  },
+  {
+   "criteri": [
+    "VD-14"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il livello di prontezza del candidato (career-succession/_vista.tsx:62) non dice chi l'ha stimato né quando; la gestione registra anche punteggio e orizzonte (career-succession/gestione.tsx:411-414), che nessuna colonna rilegge (career-succession/_vista.tsx:58-65).",
+   "gravita": "lieve",
+   "classe": "dato-disponibile-non-usato",
+   "proposta": "Mostrare accanto al livello l'ultima stima registrata, con punteggio, orizzonte, autore e data."
+  },
+  {
+   "criteri": [
+    "VD-15"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "La pagina non mostra un'impostazione, una regola o un permesso come in vigore: mostra bacini di successione e candidati (succession/pools/page.tsx:10-11, career-succession/_vista.tsx:175-227)."
+  },
+  {
+   "criteri": [
+    "VD-16"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessuna soglia fissa su una grandezza che matura durante l'anno: la pagina mostra bacini di successione e candidati (succession/pools/page.tsx:10-11, career-succession/_vista.tsx:175-227)."
+  },
+  {
+   "criteri": [
+    "VA-18"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessun punteggio calcolato dalla piattaforma su chi guarda e mostrato a lui: la pagina mostra bacini di successione e candidati (succession/pools/page.tsx:10-11, career-succession/_vista.tsx:175-227), valori dichiarati o registrati da una persona."
+  },
+  {
+   "criteri": [
+    "SP-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "Le due schede, bacini e candidati (succession/pools/page.tsx:11), contengono ciascuna la sua tabella (career-succession/_vista.tsx:175-227)."
+  },
+  {
+   "criteri": [
+    "IN-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessun segnale e nessun rimando testuale a un'altra voce: la pagina mostra bacini di successione e candidati (succession/pools/page.tsx:10-11, career-succession/_vista.tsx:175-227), e non ha il quadro dei segnali (/succession/pools non ha aree in lib/quadro-aree.ts (la voce più lunga che vale è cercata a lib/quadro-aree.ts:81 e non ce n'è una)); la descrizione (locales/it/hr.json:763) non nomina altre voci."
+  },
+  {
+   "criteri": [
+    "AG-10",
     "AG-12",
     "AG-13",
     "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
+    "AG-15"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "/succession/pools non ha aree in lib/quadro-aree.ts (la voce più lunga che vale è cercata a lib/quadro-aree.ts:81 e non ce n'è una), e senza aree il pannello non si monta (components/quadro-insight.tsx:93): la pagina non mostra segnali, non conta verifiche e non nomina agenti."
+  },
+  {
+   "criteri": [
+    "RS-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "La voce /succession/pools dichiara EVALUATION (000558_le_voci_da_creare_della_sidebar_v7.sql:85): bacini e candidati."
+  },
+  {
+   "criteri": [
+    "RS-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il TENANT_ADMIN ha career_succession:create/update/delete (000210_tenant_admin_permission_allowlist.sql:81-85). L'aggiunta e la modifica dei candidati controllano solo il tenant del bacino e della persona (modules/successor-candidates/service.ts:82-118), e così la registrazione della prontezza (modules/successor-readiness/service.ts:70-76): dalla gestione (career-succession/gestione.tsx:399-414) un mandato tecnico mette chiunque del tenant in un bacino e ne scrive la prontezza, che è un giudizio sulla persona chiuso perfino all'interessato (modules/faldone/classi.ts:183-184). La distribuzione della prontezza resta del tenant intero per scelta (modules/successor-candidates/service.ts:50-54).",
+   "gravita": "grave",
+   "classe": "mandato-tecnico-vede-contenuti-hr",
+   "proposta": "Togliere career_succession:* al TENANT_ADMIN (seguito di ADR-0067, docs/architecture/adr/0067_amministratore_tenant_fuori_dai_mandati_hr.md:35) e controllare nelle scritture che la persona stia nell'asse di chi scrive."
+  },
+  {
+   "criteri": [
+    "RS-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "Ciò che la pagina legge porta il tenant e la query lo filtra: modules/succession-pools/service.ts:31-35, modules/successor-candidates/service.ts:34-38."
+  },
+  {
+   "criteri": [
+    "RS-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il faldone tiene chiusi all'interessato bacini, candidature e prontezza (modules/faldone/classi.ts:182-184), ma l'elenco dei candidati usa il sottoalbero che comprende chi guarda (modules/successor-candidates/service.ts:32-37, lib/scope/org.ts:61-62): un responsabile candidato in un bacino vede la propria candidatura e il suo livello di prontezza (career-succession/_vista.tsx:58-65).",
+   "gravita": "media",
+   "classe": "regola-di-riservatezza-contraddittoria",
+   "proposta": "Escludere dall'elenco le candidature di chi guarda, come fa il faldone."
+  },
+  {
+   "criteri": [
     "RS-10"
    ],
-   "verdetto": "RINVIATO",
+   "verdetto": "NON-APPLICABILE",
    "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+   "evidenza": "Nessun modulo in cui la persona scrive di sé (sondaggio, autovalutazione, segnalazione, commento): la pagina mostra bacini di successione e candidati (succession/pools/page.tsx:10-11, career-succession/_vista.tsx:175-227)."
   }
  ]
 }

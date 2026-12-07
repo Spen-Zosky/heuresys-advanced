@@ -1,1053 +1,1174 @@
 {
- "rotta": "/seed-acquisition/runs",
- "gruppo": "ORGANIZZAZIONE",
- "sottogruppo": "Configurazione › Dati di base",
- "voce": "Acquisizione dei dati di base",
- "file": "apps/web/src/app/(authenticated)/seed-acquisition/runs/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "IN-09",
-    "NV-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-   "misura": "processo A: domanda all'assistente su un dato della pagina con PLATFORM_ADMIN e chi ha seed_acquisition:approve"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
-   "misura": "processo A: axe-core sulla pagina"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "errori di rete e console si vedono solo dal vivo",
-   "misura": "processo A: console e chiamate /v1/* della pagina"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 1440 px delle tabelle"
-  },
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/page.tsx:48-51 le corse della procedura che acquisisce i dati di base e le loro proposte (seed-acquisition/runs/proposte-corsa.tsx:74-77)"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/blueprints.json seedRuns.description non dice di quale tenant o modello sono le corse",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Perimetro sotto il titolo e colonna Tenant per la piattaforma"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "sorella di Dati di riferimento, che mostra corse con fonte, inizio, fine, voci e stato e formati italiani; qui inizio e fine sono stringhe ISO e non c'è conto delle voci (tavola in schede/2-organizzazione/configurazione.md)",
-   "gravita": "media",
-   "classe": "sottogruppo-configurazione-disomogeneo",
-   "proposta": "Stessa tabella delle corse nelle due pagine"
-  },
-  {
-   "criteri": [
-    "PC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/page.tsx:57-81 tabella delle corse e, sotto, le proposte della corsa aperta: nessuna sintesi (proposte in attesa di decisione, corse fallite)",
-   "gravita": "media",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Sintesi in testa: corse fallite, proposte da decidere"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun totale scomposto"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "non è chiaro se le corse sono di un tenant",
-   "misura": "su produzione: /v1/seed-acquisition-runs riporta un tenant per corsa?"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna data della corsa più recente nell'intestazione",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "«Ultima corsa: …»"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una pagina per le corse"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "conto non ripetuto"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/page.tsx:15-42 nessuna colonna dice chi ha avviato la corsa; seed-acquisition/runs/proposte-corsa.tsx:31-38 la decisione registra la motivazione ma la pagina non mostra chi ha deciso",
-   "gravita": "media",
-   "classe": "nessun-registro-delle-modifiche",
-   "proposta": "Ogni elenco di configurazione mostra chi ha fatto l'ultima modifica e quando (persona o agente per suo conto), dall'audit già registrato, e una scheda «Modifiche recenti»"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/page.tsx:29 fine mancante «—»"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "corse dal database",
-   "misura": "su produzione: /v1/seed-acquisition-runs con date e stati plausibili"
-  },
-  {
-   "criteri": [
-    "VD-05",
-    "VD-06",
-    "VD-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna misura"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/page.tsx:15-42 nessun motivo del fallimento per le corse fallite",
-   "gravita": "media",
-   "classe": "corsa-senza-motivo-ne-autore",
-   "proposta": "Colonna o suggerimento con il motivo dell'esito"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "corse di collaudo possibili",
-   "misura": "su produzione: codici di corsa di prova in /v1/seed-acquisition-runs"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/proposte-corsa.tsx:85-87 il conto dice `total` e l'elenco mostra `items` senza pagine",
-   "misura": "su produzione: per la corsa più grande, total uguale al numero di items restituiti"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/page.tsx:25 e 29 `startedAt.slice(0, 19)`: «2026-11-30T14:05:12» a video",
-   "gravita": "media",
-   "classe": "data-iso-a-video",
-   "proposta": "fmt.dataOra"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/page.tsx:66 una riga per seedAcquisitionRunId"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun commento su chi usa la pagina e che cosa decide",
-   "gravita": "lieve",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Scrivere la domanda: quali proposte accettare nel catalogo"
-  },
-  {
-   "criteri": [
-    "VA-02",
-    "VA-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/page.tsx:15-42 codice, inizio, fine e stato: niente su quante proposte, quante decise, che cosa ha acquisito",
-   "gravita": "media",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Colonne Proposte (decise/totali) e Voci acquisite"
-  },
-  {
-   "criteri": [
-    "VA-03",
-    "VA-04",
-    "VA-07",
-    "VA-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun confronto fra corse",
-   "gravita": "lieve",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Proposte per corsa nel tempo"
-  },
-  {
-   "criteri": [
-    "VA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale sulle corse fallite",
-   "gravita": "lieve",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» in testa alla pagina, alimentata dal Capo della Divisione IT, con il perché e il collegamento alla riga"
-  },
-  {
-   "criteri": [
-    "VA-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/proposte-corsa.tsx:48-49 ogni proposta mostra solo la chiave naturale e il dominio: il contenuto proposto non si vede, eppure si chiede di approvarlo",
-   "gravita": "grave",
-   "classe": "decisione-senza-vedere-la-proposta",
-   "proposta": "Mostrare il contenuto della proposta (campi e valori) prima dei pulsanti"
-  },
-  {
-   "criteri": [
-    "VA-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina corta"
-  },
-  {
-   "criteri": [
-    "VA-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "colonne pertinenti"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/page.tsx:33-41 la colonna «Proposte» apre un pannello sotto la tabella, lontano dalla riga",
-   "gravita": "lieve",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "La riga apre il dettaglio della corsa"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tabella e pastiglia"
-  },
-  {
-   "criteri": [
-    "RA-02",
-    "RA-03",
-    "RA-04",
-    "RA-08",
-    "RA-09",
-    "RA-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/proposte-corsa.tsx:49 il dominio stampato come chiave tecnica",
-   "gravita": "lieve",
-   "classe": "codice-tecnico-in-primo-piano",
-   "proposta": "Nome del dominio dal dizionario"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/page.tsx:25 e 29 date grezze",
-   "gravita": "media",
-   "classe": "data-iso-a-video",
-   "proposta": "fmt.dataOra"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/page.tsx:32 EnumStatusBadge"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/blueprints.json seedRuns.columns in italiano"
-  },
-  {
-   "criteri": [
-    "ET-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun indicatore"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/page.tsx:20-21 il codice di corsa è l'unico identificativo, in monospazio; seed-acquisition/runs/proposte-corsa.tsx:48 la chiave naturale come nome della proposta",
-   "gravita": "lieve",
-   "classe": "codice-tecnico-in-primo-piano",
-   "proposta": "Nome umano della corsa (modello, data)"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/blueprints.json seedRuns.caption «Esecuzioni della pipeline»",
-   "gravita": "lieve",
-   "classe": "traduzione-mancante-o-mista",
-   "proposta": "«Esecuzioni della procedura»"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/blueprints.json «esecuzione» in seedRuns.* e «corsa» in proposteCorsa.titolo «Le proposte della corsa {{codice}}» nella stessa pagina",
-   "gravita": "lieve",
-   "classe": "un-concetto-molti-nomi",
-   "proposta": "Un solo termine"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna persona"
-  },
-  {
-   "criteri": [
-    "ET-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:247 le intestazioni di colonna sono `text-[11px] uppercase tracking-wider`: titoli tutti in maiuscolo dentro la pagina, a 11 px",
-   "gravita": "lieve",
-   "classe": "intestazioni-tabella-maiuscole-11px",
-   "proposta": "In components/data-table-panel.tsx:247 intestazioni in maiuscolo solo iniziale e almeno 12 px (text-xs)"
-  },
-  {
-   "criteri": [
-    "ET-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "titolo «Acquisizione dei dati di base — esecuzioni»: dice l'oggetto, non che qui si decidono le proposte",
-   "gravita": "lieve",
-   "classe": "titolo-diverso-dalla-voce",
-   "proposta": "«Acquisizione dei dati di base»"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/blueprints.json seedRuns.error, proposteCorsa.erroreLettura in parole umane"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "colonne coerenti"
-  },
-  {
-   "criteri": [
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/page.tsx:15-42 manca il conto delle proposte",
-   "gravita": "lieve",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Vedi VA-02"
-  },
-  {
-   "criteri": [
-    "TB-02",
-    "TB-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "cinque colonne brevi"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/page.tsx:48-51 paginazione dal server"
-  },
-  {
-   "criteri": [
-    "TB-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ordine non dichiarato",
-   "gravita": "lieve",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Dalla più recente, dichiarato"
-  },
-  {
-   "criteri": [
-    "TB-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun filtro per stato",
-   "gravita": "lieve",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Filtro per stato"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/page.tsx:31-42 dopo lo Stato c'è la colonna «Proposte» con Apri/Chiudi",
-   "gravita": "lieve",
-   "classe": "stato-non-in-coda",
-   "proposta": "Comando in coda dopo lo stato è ammesso solo come azione; meglio aprire dalla riga"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:52-58 e 201-202 la colonna intestata «Codice» è considerata secondaria e nascosta: l'unica colonna che distingue le corse sparisce dalla tabella",
-   "gravita": "media",
-   "classe": "colonna-costante-o-vuota-per-costruzione",
-   "proposta": "Intestazione «Corsa» con un nome leggibile"
-  },
-  {
-   "criteri": [
-    "TB-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la riga apre la scheda che ripete la riga; le proposte si aprono da un bottone",
-   "gravita": "lieve",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "In components/data-table-panel.tsx la scheda della riga si apre solo se porta dati che la riga non mostra (storia, autore, legami); altrimenti la riga apre la pagina di dettaglio o non è cliccabile"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:204-215",
-   "misura": "processo A: 390 px"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "non numerica"
-  },
-  {
-   "criteri": [
-    "SP-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna sezione affiancata"
-  },
-  {
-   "criteri": [
-    "SP-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il primo schermo è la tabella"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/page.tsx:80 le proposte compaiono sotto la tabella, fuori vista quando la tabella è lunga",
-   "gravita": "lieve",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Dettaglio in una pagina o finestra"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:381-392 PageHeader comune"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/proposte-corsa.tsx:79 la sezione delle proposte è `rounded-lg … p-4` fuori dal contenitore `mx-auto max-w-7xl px-6` della tabella",
-   "gravita": "lieve",
-   "classe": "sottogruppo-configurazione-disomogeneo",
-   "proposta": "Stesso contenitore"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le proposte da decidere non hanno evidenza",
-   "gravita": "lieve",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Vedi PC-04"
-  },
-  {
-   "criteri": [
-    "IN-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:258-266 senza `onRowClick` il clic sulla riga apre la scheda della riga; components/data-table-panel.tsx:289-305 la scheda ripete le stesse colonne già visibili nella riga, senza un dato in più",
-   "gravita": "media",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "In components/data-table-panel.tsx la scheda della riga si apre solo se porta dati che la riga non mostra (storia, autore, legami); altrimenti la riga apre la pagina di dettaglio o non è cliccabile"
-  },
-  {
-   "criteri": [
-    "IN-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/proposte-corsa.tsx:58-63 decisioni reali"
-  },
-  {
-   "criteri": [
-    "IN-03",
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/proposte-corsa.tsx:72 decisioni solo con seed_acquisition:approve"
-  },
-  {
-   "criteri": [
-    "IN-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/proposte-corsa.tsx:64 solo l'errore è scritto; la riuscita non ha esito",
-   "gravita": "lieve",
-   "classe": "scrittura-senza-conferma",
-   "proposta": "Esito scritto"
-  },
-  {
-   "criteri": [
-    "IN-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale durante la decisione",
-   "gravita": "lieve",
-   "classe": "attesa-senza-segnale",
-   "proposta": "Animazione"
-  },
-  {
-   "criteri": [
-    "IN-06",
-    "IN-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:255 e 289 riga cliccabile con finestra che ripete",
-   "gravita": "lieve",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "In components/data-table-panel.tsx la scheda della riga si apre solo se porta dati che la riga non mostra (storia, autore, legami); altrimenti la riga apre la pagina di dettaglio o non è cliccabile"
-  },
-  {
-   "criteri": [
-    "IN-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/proposte-corsa.tsx:43 e 58-63 Approva, Respingi e Da correggere chiedono solo una motivazione di 10 caratteri, senza riepilogo di ciò che entra nel catalogo",
-   "gravita": "grave",
-   "classe": "decisione-senza-vedere-la-proposta",
-   "proposta": "Finestra con il contenuto della proposta e la conseguenza"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/page.tsx:53 la corsa aperta non sta nell'indirizzo",
-   "gravita": "lieve",
-   "classe": "stato-della-vista-non-nell-indirizzo",
-   "proposta": "Nell'indirizzo"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:546 la voce passa per `inizialeMaiuscola` (lib/menu-testi), che alza solo la prima lettera: «Acquisizione dei dati di base»",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "lib/menu-testi.ts: iniziale maiuscola su ogni parola piena, articoli e preposizioni minuscoli (regola di Enzo del 2026-12-07)"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "voce «Acquisizione dei dati di base» (locales/it/shell.json), titolo «Acquisizione dei dati di base — esecuzioni» (locales/it/blueprints.json seedRuns.title)",
-   "gravita": "lieve",
-   "classe": "titolo-diverso-dalla-voce",
-   "proposta": "Stesse parole"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "due chiamate",
-   "misura": "con il ruolo che vede la voce: nessun 403 su /v1/seed-acquisition-runs/:id/candidates"
-  },
-  {
-   "criteri": [
-    "NV-06",
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna rotta con parametro"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "acquisizione nei Dati di base"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/stato-pagina.tsx:32-44 StatoCaricamento è una rotella con «Caricamento», non lo scheletro della pagina; seed-acquisition/runs/proposte-corsa.tsx:81 «Caricamento…» testuale",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro della tabella o delle carte in components/stato-pagina.tsx, con le righe e le colonne della pagina"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/blueprints.json seedRuns.emptyDescription"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/proposte-corsa.tsx:82 errore delle proposte senza Riprova né motivo",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "StatoErrore con Riprova"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "guscio"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "le proposte hanno il loro errore"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "due chiamate",
-   "misura": "processo A: tempo"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale degli agenti",
-   "gravita": "lieve",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» in testa alla pagina, alimentata dal Capo della Divisione IT, con il perché e il collegamento alla riga"
-  },
-  {
-   "criteri": [
-    "AG-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/proposte-corsa.tsx:48-49 la proposta non porta il perché",
-   "gravita": "media",
-   "classe": "decisione-senza-vedere-la-proposta",
-   "proposta": "Motivazione della proposta"
-  },
-  {
-   "criteri": [
-    "AG-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "vedi IN-08",
-   "gravita": "grave",
-   "classe": "decisione-senza-vedere-la-proposta",
-   "proposta": "Vedi IN-08"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun autore",
-   "gravita": "media",
-   "classe": "nessun-registro-delle-modifiche",
-   "proposta": "Ogni elenco di configurazione mostra chi ha fatto l'ultima modifica e quando (persona o agente per suo conto), dall'audit già registrato, e una scheda «Modifiche recenti»"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo d'agente"
-  },
-  {
-   "criteri": [
-    "AG-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna sintesi",
-   "gravita": "lieve",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "«12 proposte da decidere nella corsa del …»"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "stato con testo"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/page.tsx:35-41 il pulsante «Apri» non dice che cosa apre",
-   "gravita": "lieve",
-   "classe": "nome-accessibile-generico",
-   "proposta": "aria-label «Apri le proposte della corsa <codice>»"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:247 le intestazioni di colonna sono `text-[11px] uppercase tracking-wider`: titoli tutti in maiuscolo dentro la pagina, a 11 px",
-   "gravita": "lieve",
-   "classe": "intestazioni-tabella-maiuscole-11px",
-   "proposta": "In components/data-table-panel.tsx:247 intestazioni in maiuscolo solo iniziale e almeno 12 px (text-xs)"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/proposte-corsa.tsx:80 h2 sotto l'h1"
-  },
-  {
-   "criteri": [
-    "RS-01",
-    "RS-02",
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun dato di persona"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "SAP Check Tool mostra per ogni problema la gravità e la soluzione proposta (https://help.sap.com/doc/66762f12ca9a45b5830c3cb3ec465690/2605/en-US/SF_EC_Configuration_Check_Tool_en.pdf, letto il 2026-12-07); qui la proposta non mostra il contenuto",
-   "gravita": "media",
-   "classe": "decisione-senza-vedere-la-proposta",
-   "proposta": "Contenuto e conseguenza della proposta"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "in dieci secondi: un elenco di codici e date ISO",
-   "gravita": "media",
-   "classe": "data-iso-a-video",
-   "proposta": "Vedi VD-11"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "dipende dalle corse",
-   "misura": "su produzione: almeno una corsa con proposte"
-  },
-  {
-   "criteri": [
-    "MK-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "procedura"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "componenti comuni"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "grep di «seed-acquisition» in apps/api/src/modules/agent-capabilities e agent-access non trova strumenti dell'agente su questo dominio",
-   "misura": "confermare che l'agente non ha lo strumento equivalente alle azioni della pagina (seed-acquisition) con lo stesso permesso: elenco degli strumenti dell'agente"
-  },
-  {
-   "criteri": [
-    "AG-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "seed-acquisition/runs/proposte-corsa.tsx:48-49 ogni proposta mostra solo la chiave naturale e il dominio: il contenuto proposto non si vede, eppure si chiede di approvarlo",
-   "gravita": "grave",
-   "classe": "decisione-senza-vedere-la-proposta",
-   "proposta": "Mostrare il contenuto della proposta (campi e valori) prima dei pulsanti"
-  },
-  {
-   "criteri": [
-    "PC-09",
-    "VA-13",
-    "VA-14",
-    "VA-15",
-    "RA-11",
-    "ET-11",
-    "ET-12",
-    "SP-08",
-    "IN-11",
-    "MK-06",
-    "MK-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-05",
-    "RS-06",
-    "RS-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/seed-acquisition/runs",
+  "gruppo": "ORGANIZZAZIONE",
+  "sottogruppo": "Configurazione › Dati di base",
+  "voce": "Acquisizione dei dati di base",
+  "file": "apps/web/src/app/(authenticated)/seed-acquisition/runs/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "IN-09",
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con PLATFORM_ADMIN e chi ha seed_acquisition:approve"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/* della pagina"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px delle tabelle"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/page.tsx:48-51 le corse della procedura che acquisisce i dati di base e le loro proposte (seed-acquisition/runs/proposte-corsa.tsx:74-77)"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/blueprints.json seedRuns.description non dice di quale tenant o modello sono le corse",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Perimetro sotto il titolo e colonna Tenant per la piattaforma"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "sorella di Dati di riferimento, che mostra corse con fonte, inizio, fine, voci e stato e formati italiani; qui inizio e fine sono stringhe ISO e non c'è conto delle voci (tavola in schede/2-organizzazione/configurazione.md)",
+      "gravita": "media",
+      "classe": "sottogruppo-configurazione-disomogeneo",
+      "proposta": "Stessa tabella delle corse nelle due pagine"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/page.tsx:57-81 tabella delle corse e, sotto, le proposte della corsa aperta: nessuna sintesi (proposte in attesa di decisione, corse fallite)",
+      "gravita": "media",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Sintesi in testa: corse fallite, proposte da decidere"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun totale scomposto"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "non è chiaro se le corse sono di un tenant",
+      "misura": "su produzione: /v1/seed-acquisition-runs riporta un tenant per corsa?"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna data della corsa più recente nell'intestazione",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "«Ultima corsa: …»"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una pagina per le corse"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "conto non ripetuto"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/page.tsx:15-42 nessuna colonna dice chi ha avviato la corsa; seed-acquisition/runs/proposte-corsa.tsx:31-38 la decisione registra la motivazione ma la pagina non mostra chi ha deciso",
+      "gravita": "media",
+      "classe": "nessun-registro-delle-modifiche",
+      "proposta": "Ogni elenco di configurazione mostra chi ha fatto l'ultima modifica e quando (persona o agente per suo conto), dall'audit già registrato, e una scheda «Modifiche recenti»"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/page.tsx:29 fine mancante «—»"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "corse dal database",
+      "misura": "su produzione: /v1/seed-acquisition-runs con date e stati plausibili"
+    },
+    {
+      "criteri": [
+        "VD-05",
+        "VD-06",
+        "VD-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/page.tsx:15-42 nessun motivo del fallimento per le corse fallite",
+      "gravita": "media",
+      "classe": "corsa-senza-motivo-ne-autore",
+      "proposta": "Colonna o suggerimento con il motivo dell'esito"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "corse di collaudo possibili",
+      "misura": "su produzione: codici di corsa di prova in /v1/seed-acquisition-runs"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/proposte-corsa.tsx:85-87 il conto dice `total` e l'elenco mostra `items` senza pagine",
+      "misura": "su produzione: per la corsa più grande, total uguale al numero di items restituiti"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/page.tsx:25 e 29 `startedAt.slice(0, 19)`: «2026-11-30T14:05:12» a video",
+      "gravita": "media",
+      "classe": "data-iso-a-video",
+      "proposta": "fmt.dataOra"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/page.tsx:66 una riga per seedAcquisitionRunId"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun commento su chi usa la pagina e che cosa decide",
+      "gravita": "lieve",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Scrivere la domanda: quali proposte accettare nel catalogo"
+    },
+    {
+      "criteri": [
+        "VA-02",
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/page.tsx:15-42 codice, inizio, fine e stato: niente su quante proposte, quante decise, che cosa ha acquisito",
+      "gravita": "media",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Colonne Proposte (decise/totali) e Voci acquisite"
+    },
+    {
+      "criteri": [
+        "VA-03",
+        "VA-04",
+        "VA-07",
+        "VA-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun confronto fra corse",
+      "gravita": "lieve",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Proposte per corsa nel tempo"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale sulle corse fallite",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una fascia «Che cosa hanno trovato gli agenti» in testa alla pagina, alimentata dal Capo della Divisione IT, con il perché e il collegamento alla riga"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/proposte-corsa.tsx:48-49 ogni proposta mostra solo la chiave naturale e il dominio: il contenuto proposto non si vede, eppure si chiede di approvarlo",
+      "gravita": "grave",
+      "classe": "decisione-senza-vedere-la-proposta",
+      "proposta": "Mostrare il contenuto della proposta (campi e valori) prima dei pulsanti"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina corta"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "colonne pertinenti"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/page.tsx:33-41 la colonna «Proposte» apre un pannello sotto la tabella, lontano dalla riga",
+      "gravita": "lieve",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "La riga apre il dettaglio della corsa"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella e pastiglia"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-08",
+        "RA-09",
+        "RA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/proposte-corsa.tsx:49 il dominio stampato come chiave tecnica",
+      "gravita": "lieve",
+      "classe": "codice-tecnico-in-primo-piano",
+      "proposta": "Nome del dominio dal dizionario"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/page.tsx:25 e 29 date grezze",
+      "gravita": "media",
+      "classe": "data-iso-a-video",
+      "proposta": "fmt.dataOra"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/page.tsx:32 EnumStatusBadge"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/blueprints.json seedRuns.columns in italiano"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/page.tsx:20-21 il codice di corsa è l'unico identificativo, in monospazio; seed-acquisition/runs/proposte-corsa.tsx:48 la chiave naturale come nome della proposta",
+      "gravita": "lieve",
+      "classe": "codice-tecnico-in-primo-piano",
+      "proposta": "Nome umano della corsa (modello, data)"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/blueprints.json seedRuns.caption «Esecuzioni della pipeline»",
+      "gravita": "lieve",
+      "classe": "traduzione-mancante-o-mista",
+      "proposta": "«Esecuzioni della procedura»"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/blueprints.json «esecuzione» in seedRuns.* e «corsa» in proposteCorsa.titolo «Le proposte della corsa {{codice}}» nella stessa pagina",
+      "gravita": "lieve",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Un solo termine"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna persona"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:247 le intestazioni di colonna sono `text-[11px] uppercase tracking-wider`: titoli tutti in maiuscolo dentro la pagina, a 11 px",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "In components/data-table-panel.tsx:247 intestazioni in maiuscolo solo iniziale e almeno 12 px (text-xs)"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "titolo «Acquisizione dei dati di base — esecuzioni»: dice l'oggetto, non che qui si decidono le proposte",
+      "gravita": "lieve",
+      "classe": "titolo-diverso-dalla-voce",
+      "proposta": "«Acquisizione dei dati di base»"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/blueprints.json seedRuns.error, proposteCorsa.erroreLettura in parole umane"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "colonne coerenti"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/page.tsx:15-42 manca il conto delle proposte",
+      "gravita": "lieve",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Vedi VA-02"
+    },
+    {
+      "criteri": [
+        "TB-02",
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "cinque colonne brevi"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/page.tsx:48-51 paginazione dal server"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ordine non dichiarato",
+      "gravita": "lieve",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Dalla più recente, dichiarato"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun filtro per stato",
+      "gravita": "lieve",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Filtro per stato"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/page.tsx:31-42 dopo lo Stato c'è la colonna «Proposte» con Apri/Chiudi",
+      "gravita": "lieve",
+      "classe": "stato-non-in-coda",
+      "proposta": "Comando in coda dopo lo stato è ammesso solo come azione; meglio aprire dalla riga"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:52-58 e 201-202 la colonna intestata «Codice» è considerata secondaria e nascosta: l'unica colonna che distingue le corse sparisce dalla tabella",
+      "gravita": "media",
+      "classe": "colonna-costante-o-vuota-per-costruzione",
+      "proposta": "Intestazione «Corsa» con un nome leggibile"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la riga apre la scheda che ripete la riga; le proposte si aprono da un bottone",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "In components/data-table-panel.tsx la scheda della riga si apre solo se porta dati che la riga non mostra (storia, autore, legami); altrimenti la riga apre la pagina di dettaglio o non è cliccabile"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:204-215",
+      "misura": "processo A: 390 px"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non numerica"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna sezione affiancata"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo è la tabella"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/page.tsx:80 le proposte compaiono sotto la tabella, fuori vista quando la tabella è lunga",
+      "gravita": "lieve",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Dettaglio in una pagina o finestra"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:381-392 PageHeader comune"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/proposte-corsa.tsx:79 la sezione delle proposte è `rounded-lg … p-4` fuori dal contenitore `mx-auto max-w-7xl px-6` della tabella",
+      "gravita": "lieve",
+      "classe": "sottogruppo-configurazione-disomogeneo",
+      "proposta": "Stesso contenitore"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le proposte da decidere non hanno evidenza",
+      "gravita": "lieve",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Vedi PC-04"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:258-266 senza `onRowClick` il clic sulla riga apre la scheda della riga; components/data-table-panel.tsx:289-305 la scheda ripete le stesse colonne già visibili nella riga, senza un dato in più",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "In components/data-table-panel.tsx la scheda della riga si apre solo se porta dati che la riga non mostra (storia, autore, legami); altrimenti la riga apre la pagina di dettaglio o non è cliccabile"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/proposte-corsa.tsx:58-63 decisioni reali"
+    },
+    {
+      "criteri": [
+        "IN-03",
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/proposte-corsa.tsx:72 decisioni solo con seed_acquisition:approve"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/proposte-corsa.tsx:64 solo l'errore è scritto; la riuscita non ha esito",
+      "gravita": "lieve",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "Esito scritto"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale durante la decisione",
+      "gravita": "lieve",
+      "classe": "attesa-senza-segnale",
+      "proposta": "Animazione"
+    },
+    {
+      "criteri": [
+        "IN-06",
+        "IN-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:255 e 289 riga cliccabile con finestra che ripete",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "In components/data-table-panel.tsx la scheda della riga si apre solo se porta dati che la riga non mostra (storia, autore, legami); altrimenti la riga apre la pagina di dettaglio o non è cliccabile"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/proposte-corsa.tsx:43 e 58-63 Approva, Respingi e Da correggere chiedono solo una motivazione di 10 caratteri, senza riepilogo di ciò che entra nel catalogo",
+      "gravita": "grave",
+      "classe": "decisione-senza-vedere-la-proposta",
+      "proposta": "Finestra con il contenuto della proposta e la conseguenza"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/page.tsx:53 la corsa aperta non sta nell'indirizzo",
+      "gravita": "lieve",
+      "classe": "stato-della-vista-non-nell-indirizzo",
+      "proposta": "Nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:546 la voce passa per `inizialeMaiuscola` (lib/menu-testi), che alza solo la prima lettera: «Acquisizione dei dati di base»",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "lib/menu-testi.ts: iniziale maiuscola su ogni parola piena, articoli e preposizioni minuscoli (regola di Enzo del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Acquisizione dei dati di base» (locales/it/shell.json), titolo «Acquisizione dei dati di base — esecuzioni» (locales/it/blueprints.json seedRuns.title)",
+      "gravita": "lieve",
+      "classe": "titolo-diverso-dalla-voce",
+      "proposta": "Stesse parole"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "due chiamate",
+      "misura": "con il ruolo che vede la voce: nessun 403 su /v1/seed-acquisition-runs/:id/candidates"
+    },
+    {
+      "criteri": [
+        "NV-06",
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna rotta con parametro"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "acquisizione nei Dati di base"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/stato-pagina.tsx:32-44 StatoCaricamento è una rotella con «Caricamento», non lo scheletro della pagina; seed-acquisition/runs/proposte-corsa.tsx:81 «Caricamento…» testuale",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro della tabella o delle carte in components/stato-pagina.tsx, con le righe e le colonne della pagina"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/blueprints.json seedRuns.emptyDescription"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/proposte-corsa.tsx:82 errore delle proposte senza Riprova né motivo",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "StatoErrore con Riprova"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "guscio"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le proposte hanno il loro errore"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "due chiamate",
+      "misura": "processo A: tempo"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale degli agenti",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una fascia «Che cosa hanno trovato gli agenti» in testa alla pagina, alimentata dal Capo della Divisione IT, con il perché e il collegamento alla riga"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/proposte-corsa.tsx:48-49 la proposta non porta il perché",
+      "gravita": "media",
+      "classe": "decisione-senza-vedere-la-proposta",
+      "proposta": "Motivazione della proposta"
+    },
+    {
+      "criteri": [
+        "AG-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "vedi IN-08",
+      "gravita": "grave",
+      "classe": "decisione-senza-vedere-la-proposta",
+      "proposta": "Vedi IN-08"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun autore",
+      "gravita": "media",
+      "classe": "nessun-registro-delle-modifiche",
+      "proposta": "Ogni elenco di configurazione mostra chi ha fatto l'ultima modifica e quando (persona o agente per suo conto), dall'audit già registrato, e una scheda «Modifiche recenti»"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna sintesi",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "«12 proposte da decidere nella corsa del …»"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "stato con testo"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/page.tsx:35-41 il pulsante «Apri» non dice che cosa apre",
+      "gravita": "lieve",
+      "classe": "nome-accessibile-generico",
+      "proposta": "aria-label «Apri le proposte della corsa <codice>»"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:247 le intestazioni di colonna sono `text-[11px] uppercase tracking-wider`: titoli tutti in maiuscolo dentro la pagina, a 11 px",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "In components/data-table-panel.tsx:247 intestazioni in maiuscolo solo iniziale e almeno 12 px (text-xs)"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/proposte-corsa.tsx:80 h2 sotto l'h1"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-02",
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun dato di persona"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "SAP Check Tool mostra per ogni problema la gravità e la soluzione proposta (https://help.sap.com/doc/66762f12ca9a45b5830c3cb3ec465690/2605/en-US/SF_EC_Configuration_Check_Tool_en.pdf, letto il 2026-12-07); qui la proposta non mostra il contenuto",
+      "gravita": "media",
+      "classe": "decisione-senza-vedere-la-proposta",
+      "proposta": "Contenuto e conseguenza della proposta"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in dieci secondi: un elenco di codici e date ISO",
+      "gravita": "media",
+      "classe": "data-iso-a-video",
+      "proposta": "Vedi VD-11"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "dipende dalle corse",
+      "misura": "su produzione: almeno una corsa con proposte"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "procedura"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "componenti comuni"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "grep di «seed-acquisition» in apps/api/src/modules/agent-capabilities e agent-access non trova strumenti dell'agente su questo dominio",
+      "misura": "confermare che l'agente non ha lo strumento equivalente alle azioni della pagina (seed-acquisition) con lo stesso permesso: elenco degli strumenti dell'agente"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "seed-acquisition/runs/proposte-corsa.tsx:48-49 ogni proposta mostra solo la chiave naturale e il dominio: il contenuto proposto non si vede, eppure si chiede di approvarlo",
+      "gravita": "grave",
+      "classe": "decisione-senza-vedere-la-proposta",
+      "proposta": "Mostrare il contenuto della proposta (campi e valori) prima dei pulsanti"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "le corse non sono un catalogo comune (page.tsx:50)"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "PropostaRicerca porta contenuto, controlli, evidenze e la decisione con data e approvatore (schemas/research.ts:43-59); la riga della proposta mostra chiave, dominio, stato e motivazione (proposte-corsa.tsx:47-52), e i filtri per stato e testo delle corse (schemas/seed-acquisition-runs.ts:32-36) non sono offerti (page.tsx:50)",
+      "gravita": "media",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "mostrare nella proposta aperta contenuto, controlli ed evidenze, e offrire i filtri delle corse"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le proposte da decidere compaiono solo aprendo una corsa (page.tsx:80; proposte-corsa.tsx:71-91), senza un conto in testa all'elenco, senza da quando aspettano né entro quando",
+      "gravita": "media",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "mostrare nell'elenco delle corse il conto delle proposte da decidere e la più vecchia in attesa"
+    },
+    {
+      "criteri": [
+        "VA-14",
+        "VA-16",
+        "VA-17",
+        "VA-18",
+        "VD-13",
+        "VD-14",
+        "VD-16",
+        "AG-11",
+        "RS-05",
+        "RS-09",
+        "RS-10",
+        "RS-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina elenca le corse di acquisizione e le loro proposte (page.tsx:50): nessun piano o Gantt, nessun raggiungimento, previsione o confronto fra periodi, nessun obbligo normativo, nessuno scenario, nessun punteggio su una persona; non è una pagina di controllo degli agenti; nessun campo mascherato, nessun dato riservato (valutazione, rischio di uscita, retribuzione, successione), nessun modulo in cui la persona scriva di sé; nessuna retribuzione, offerta, valutazione o scenario sulle persone"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non disegna legami: una tabella (page.tsx:59)"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le intestazioni codice, inizio, fine, stato e proposte non combaciano con il glossario (lib/glossario.ts:54)"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lo stesso oggetto è «esecuzione» della «procedura» e della «pipeline» nell'elenco (it/blueprints.json:160, it/blueprints.json:166) e «corsa» nel pannello delle proposte (it/blueprints.json:399); «corsa» è anche l'importazione da una fonte (it/admin.json:2496) e la consegna del modello (it/hr.json:313)",
+      "gravita": "lieve",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "un nome solo per l'oggetto nella pagina, e nomi propri per le altre corse"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il titolo viene per primo nella tabella (page.tsx:59) e il pannello delle proposte si apre sotto, su richiesta (page.tsx:80)"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una decisione invalida le proposte della corsa (proposte-corsa.tsx:29), che si rileggono dalla stessa rotta (proposte-corsa.tsx:76)"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le corse le alimentano la ricerca (research/repository.ts:224) e l'importazione"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun localStorage o sessionStorage, nessun appunto di revisione, nessun pulsante «copia le note» nei file della pagina (grep sulla cartella); la pagina parte a page.tsx:45"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha schede (page.tsx:59)"
+    },
+    {
+      "criteri": [
+        "IN-12",
+        "AG-10",
+        "AG-14",
+        "AG-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "/seed-acquisition non ha aree del quadro (lib/quadro-aree.ts:83; quadro-insight.tsx:88): nessun segnale, nessun rimando, nessuna verifica dichiarata"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "seed_acquisition è dichiarata «corse tecniche di acquisizione» (data-classes.ts:225) e la pagina mostra corse e proposte di dati di base (proposte-corsa.tsx:47-52)"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra regole o impostazioni in vigore (page.tsx:59)"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le proposte da decidere si leggono dal loro stato (proposte-corsa.tsx:42, proposte-corsa.tsx:74-77), non da un avviso"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la pagina chiama il lavoro procedura ed esecuzione (it/blueprints.json:160) e non presenta una regola come agente"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non nomina un agente (it/blueprints.json:158-166)"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le corse si filtrano con il perimetro dei clienti (seed-acquisition-runs/service.ts:25-26; seed-acquisition-runs/repository.ts:50) e una corsa senza tenant la vede solo chi non ha filtro (seed-acquisition-runs/service.ts:19)"
+    }
+  ]
 }

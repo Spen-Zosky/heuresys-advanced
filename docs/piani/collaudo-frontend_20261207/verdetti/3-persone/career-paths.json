@@ -1175,39 +1175,151 @@
   },
   {
    "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-05",
-    "RS-06",
-    "RS-07"
+    "VA-16"
    ],
-   "verdetto": "RINVIATO",
+   "verdetto": "NON-APPLICABILE",
    "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+   "evidenza": "Nessun obbligo nato da una norma (formazione obbligatoria, adempimento, termine di legge): la pagina tratta il catalogo dei percorsi di carriera (career-paths/page.tsx:10-11, career-succession/_vista.tsx:157-174)."
   },
   {
    "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
+    "VA-17"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Non è una pagina di scenari what-if: mostra il catalogo dei percorsi di carriera (career-paths/page.tsx:10-11, career-succession/_vista.tsx:157-174), senza leve né ipotesi da porre."
+  },
+  {
+   "criteri": [
+    "IN-13"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "La pagina non è una coda di decisioni a nome di chi guarda (approvazioni, firme, prese visione): mostra il catalogo dei percorsi di carriera (career-paths/page.tsx:10-11, career-succession/_vista.tsx:157-174)."
+  },
+  {
+   "criteri": [
+    "AG-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Non è una pagina di controllo degli agenti: mostra il catalogo dei percorsi di carriera (career-paths/page.tsx:10-11, career-succession/_vista.tsx:157-174), e non ha nemmeno il quadro dei segnali (/career-paths non ha aree in lib/quadro-aree.ts (la voce più lunga che vale è cercata a lib/quadro-aree.ts:81 e non ce n'è una))."
+  },
+  {
+   "criteri": [
+    "VD-13"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessuna percentuale di raggiungimento di un obiettivo o di un indicatore: la pagina mostra il catalogo dei percorsi di carriera (career-paths/page.tsx:10-11, career-succession/_vista.tsx:157-174)."
+  },
+  {
+   "criteri": [
+    "VD-14"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessuna previsione né scenario: la pagina mostra il catalogo dei percorsi di carriera (career-paths/page.tsx:10-11, career-succession/_vista.tsx:157-174)."
+  },
+  {
+   "criteri": [
+    "VD-15"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "La pagina non mostra un'impostazione, una regola o un permesso come in vigore: mostra il catalogo dei percorsi di carriera (career-paths/page.tsx:10-11, career-succession/_vista.tsx:157-174)."
+  },
+  {
+   "criteri": [
+    "VD-16"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessuna soglia fissa su una grandezza che matura durante l'anno: la pagina mostra il catalogo dei percorsi di carriera (career-paths/page.tsx:10-11, career-succession/_vista.tsx:157-174)."
+  },
+  {
+   "criteri": [
+    "VA-18"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessun punteggio calcolato dalla piattaforma su chi guarda e mostrato a lui: la pagina mostra il catalogo dei percorsi di carriera (career-paths/page.tsx:10-11, career-succession/_vista.tsx:157-174), valori dichiarati o registrati da una persona."
+  },
+  {
+   "criteri": [
+    "SP-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "La voce mostra una sola scheda, «paths» (career-paths/page.tsx:11), e la barra delle schede compare solo quando ce n'è più di una (career-succession/_vista.tsx:143-155)."
+  },
+  {
+   "criteri": [
+    "IN-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessun segnale e nessun rimando testuale a un'altra voce: la pagina mostra il catalogo dei percorsi di carriera (career-paths/page.tsx:10-11, career-succession/_vista.tsx:157-174), e non ha il quadro dei segnali (/career-paths non ha aree in lib/quadro-aree.ts (la voce più lunga che vale è cercata a lib/quadro-aree.ts:81 e non ce n'è una)); la descrizione (locales/it/hr.json:759) non nomina altre voci."
+  },
+  {
+   "criteri": [
+    "AG-10",
     "AG-12",
     "AG-13",
     "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
+    "AG-15"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "/career-paths non ha aree in lib/quadro-aree.ts (la voce più lunga che vale è cercata a lib/quadro-aree.ts:81 e non ce n'è una), e senza aree il pannello non si monta (components/quadro-insight.tsx:93): la pagina non mostra segnali, non conta verifiche e non nomina agenti."
+  },
+  {
+   "criteri": [
+    "RS-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Catalogo dei percorsi, senza campi mascherati (career-succession/_vista.tsx:157-174)."
+  },
+  {
+   "criteri": [
+    "RS-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "La voce /career-paths dichiara EVALUATION (000558_le_voci_da_creare_della_sidebar_v7.sql:84), più stretta del catalogo che mostra."
+  },
+  {
+   "criteri": [
+    "RS-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "Catalogo dei percorsi, senza dati sulle persone (modules/career-paths/service.ts:27; career-succession/_vista.tsx:157-174): nessun contenuto HR su una persona da vedere o scrivere."
+  },
+  {
+   "criteri": [
+    "RS-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "Ciò che la pagina legge porta il tenant e la query lo filtra: modules/career-paths/service.ts:27."
+  },
+  {
+   "criteri": [
+    "RS-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessun dato riservato su una persona: la pagina mostra il catalogo dei percorsi di carriera (career-paths/page.tsx:10-11, career-succession/_vista.tsx:157-174)."
+  },
+  {
+   "criteri": [
     "RS-10"
    ],
-   "verdetto": "RINVIATO",
+   "verdetto": "NON-APPLICABILE",
    "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+   "evidenza": "Nessun modulo in cui la persona scrive di sé (sondaggio, autovalutazione, segnalazione, commento): la pagina mostra il catalogo dei percorsi di carriera (career-paths/page.tsx:10-11, career-succession/_vista.tsx:157-174)."
   }
  ]
 }

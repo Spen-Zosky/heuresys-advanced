@@ -1209,38 +1209,198 @@
   },
   {
    "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-06",
-    "RS-07"
+    "VA-16"
    ],
-   "verdetto": "RINVIATO",
+   "verdetto": "NON-APPLICABILE",
    "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+   "evidenza": "Nessun obbligo nato da una norma (formazione obbligatoria, adempimento, termine di legge): la pagina tratta i punteggi di talento, adeguatezza, prontezza e successione (talent-review/page.tsx:38-67, talent-review/page.tsx:247-337)."
   },
   {
    "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
+    "VA-17"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Non è una pagina di scenari what-if: mostra i punteggi di talento, adeguatezza, prontezza e successione (talent-review/page.tsx:38-67, talent-review/page.tsx:247-337), senza leve né ipotesi da porre."
+  },
+  {
+   "criteri": [
+    "IN-13"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "La pagina non è una coda di decisioni a nome di chi guarda (approvazioni, firme, prese visione): mostra i punteggi di talento, adeguatezza, prontezza e successione (talent-review/page.tsx:38-67, talent-review/page.tsx:247-337)."
+  },
+  {
+   "criteri": [
+    "AG-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Non è una pagina di controllo degli agenti: mostra i punteggi di talento, adeguatezza, prontezza e successione (talent-review/page.tsx:38-67, talent-review/page.tsx:247-337); l'unico elemento degli agenti è il quadro comune montato dall'intestazione (components/intestazione-pagina.tsx:43)."
+  },
+  {
+   "criteri": [
+    "VD-13"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessuna percentuale di raggiungimento di un obiettivo o di un indicatore: la pagina mostra i punteggi di talento, adeguatezza, prontezza e successione (talent-review/page.tsx:38-67, talent-review/page.tsx:247-337)."
+  },
+  {
+   "criteri": [
+    "VD-14"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Prontezza e successione mostrano orizzonte e data (talent-review/page.tsx:49-65) ma non il metodo né l'incertezza; la descrizione dice che questi punteggi sono importati e che il calcolo del modello è altrove (locales/it/admin.json:2042): la tabella non dichiara da che cosa nasce ogni previsione né chi l'ha prodotta.",
+   "gravita": "media",
+   "classe": "fonte-importata-al-posto-delle-misure",
+   "proposta": "Accanto a ogni punteggio previsionale indicare la fonte (importazione con data, oppure modello e versione) e, per quelli del modello, l'incertezza."
+  },
+  {
+   "criteri": [
+    "VD-15"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "La pagina non mostra un'impostazione, una regola o un permesso come in vigore: mostra i punteggi di talento, adeguatezza, prontezza e successione (talent-review/page.tsx:38-67, talent-review/page.tsx:247-337)."
+  },
+  {
+   "criteri": [
+    "VD-16"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessuna soglia fissa su una grandezza che matura durante l'anno: la pagina mostra i punteggi di talento, adeguatezza, prontezza e successione (talent-review/page.tsx:38-67, talent-review/page.tsx:247-337)."
+  },
+  {
+   "criteri": [
+    "VA-18"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il servizio dichiara spenta la vista su di sé per scelta di prodotto (modules/talent-review/service.ts:9-10), ma il filtro usa il sottoalbero che comprende chi guarda (modules/talent-review/service.ts:80-93, lib/scope/org.ts:61-62): un responsabile trova i propri punteggi di talento, prontezza e successione (talent-review/page.tsx:38-67) nella forma pensata per giudicare gli altri, mentre ADR-0031 chiede la forma da allenatore (docs/architecture/adr/0031_ess_self_view_computed_intelligence.md:21-23).",
+   "gravita": "lieve",
+   "classe": "regola-di-riservatezza-contraddittoria",
+   "proposta": "Escludere dall'elenco le righe di chi guarda, come dice il servizio, e mostrargliele solo nella sua area personale in forma da allenatore."
+  },
+  {
+   "criteri": [
+    "SP-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "Ogni scheda contiene la sua tabella (talent-review/page.tsx:247-337; components/schede-pagina.tsx:48-63)."
+  },
+  {
+   "criteri": [
+    "IN-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "La descrizione rimanda ad «Approfondimenti» per il calcolo del modello (locales/it/admin.json:2042), ma nel menu non c'è una voce con quel nome: la prontezza calcolata è alla voce «Prontezza alla successione» (locales/it/shell.json:67), e «Approfondimenti» è solo il nome di una risorsa nei permessi (locales/it/admin.json:887). In più il segnale «valutazioni aperte», che conta le valutazioni di performance non chiuse (modules/quadro/lenti.ts:364-381) porta a /performance senza filtro (performance/_vista.tsx:86-90).",
+   "gravita": "media",
+   "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+   "proposta": "Nominare la voce vera («Prontezza alla successione») con un collegamento, e far aprire al segnale l'elenco filtrato."
+  },
+  {
+   "criteri": [
+    "AG-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il quadro scrive «Nessuna anomalia: N verifiche fatte su questa pagina» (locales/it/common.json:2677-2678; components/quadro-insight.tsx:94-100), ma N è il numero delle lenti dell'area della rotta (modules/quadro/service.ts:55-60, 96) (lib/quadro-aree.ts:40): qui l'unica verifica è «valutazioni aperte», che conta le valutazioni di performance non chiuse (modules/quadro/lenti.ts:364-381), non sui punteggi di talento. Il conto dichiara fatte «su questa pagina» verifiche che non la riguardano.",
+   "gravita": "lieve",
+   "classe": "segnali-non-pertinenti-alla-pagina",
+   "proposta": "Dire di che cosa sono le verifiche («N verifiche dell'area …») oppure contare solo le lenti sull'argomento della pagina."
+  },
+  {
+   "criteri": [
+    "AG-14"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Le aree della rotta (lib/quadro-aree.ts:40) portano nel quadro la lente «valutazioni aperte», che conta le valutazioni di performance non chiuse (modules/quadro/lenti.ts:364-381): lo stesso avviso di /performance e /assessments, niente su talento, prontezza o successione.",
+   "gravita": "media",
+   "classe": "segnali-non-pertinenti-alla-pagina",
+   "proposta": "Dare alla pagina le lenti del suo argomento (o nessuna) invece di quelle dell'area della famiglia di rotte."
+  },
+  {
+   "criteri": [
+    "AG-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il percorso «Risolvi» del quadro dice «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111), ma i segnali della pagina sono lenti, cioè query SQL fisse che contano righe contro una condizione (modules/quadro/lenti.ts:4-6): nessun modello ragiona, e la regola non dice la sua soglia nel segnale.",
+   "gravita": "media",
+   "classe": "regola-chiamata-agente",
+   "proposta": "Chiamare «regola» ciò che fa una lente e scriverne la condizione nel segnale; riservare «agente» a ciò in cui un modello ragiona (ADR-0063 D9)."
+  },
+  {
+   "criteri": [
+    "AG-13"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il quadro nomina «l'agente di area» (modules/quadro/risoluzione.ts:111) e, come chi decide, «Il responsabile dell'area» (modules/quadro/risoluzione.ts:79), ma né il pannello (components/quadro-insight.tsx:34-77) né il percorso di risoluzione (components/percorso-risoluzione.tsx:47-117) aprono una scheda dell'agente con mandato, perimetro, versione, istruzioni e ultime azioni.",
+   "gravita": "lieve",
+   "classe": "organizzazione-ghost-senza-agenti",
+   "proposta": "Collegare il nome dell'agente alla sua scheda in anagrafe (ADR-0063 D2), oppure non nominare un agente finché la scheda non esiste."
+  },
+  {
+   "criteri": [
+    "AG-15"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Né il pannello dei segnali (components/quadro-insight.tsx:34-77) né il percorso «Risolvi» (components/percorso-risoluzione.tsx:47-117) hanno un comando per dire se il segnale è stato utile o inutile, e perché: il giudizio non torna a chi lo ha prodotto.",
+   "gravita": "media",
+   "classe": "segnale-senza-giudizio-di-utilita",
+   "proposta": "Aggiungere a ogni segnale «utile / inutile» con un motivo facoltativo, registrato per lente e per persona, e usarlo per tarare la condizione della lente (ADR-0063 D7)."
+  },
+  {
+   "criteri": [
+    "RS-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "La voce /talent-review dichiara EVALUATION (000315_classi_di_dato_delle_voci_di_menu.sql:110), come i punteggi di talento (lib/scope/data-classes.ts:384)."
+  },
+  {
+   "criteri": [
+    "RS-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "Il TENANT_ADMIN ha talent:read (000210_tenant_admin_permission_allowlist.sql:210), ma il filtro usa l'asse organizzativo (modules/talent-review/service.ts:80-93): fuori dalla sua catena non vede punteggi, e la pagina è di sola lettura."
+  },
+  {
+   "criteri": [
+    "RS-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "Ciò che la pagina legge porta il tenant e la query lo filtra: modules/talent-review/service.ts:80-93."
+  },
+  {
+   "criteri": [
+    "RS-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il faldone tiene chiusi all'interessato adeguatezza, talento, prontezza e successione (modules/faldone/classi.ts:174, modules/faldone/classi.ts:176, modules/faldone/classi.ts:179-180) e il servizio stesso dichiara spenta la vista su di sé (modules/talent-review/service.ts:9-10), ma il filtro usa il sottoalbero che comprende chi guarda (modules/talent-review/service.ts:80-93, lib/scope/org.ts:61-62): qui un responsabile vede i propri punteggi.",
+   "gravita": "media",
+   "classe": "regola-di-riservatezza-contraddittoria",
+   "proposta": "Escludere dall'elenco le righe di chi guarda, così che lo stesso dato abbia la stessa regola nel faldone e qui."
+  },
+  {
+   "criteri": [
     "RS-10"
    ],
-   "verdetto": "RINVIATO",
+   "verdetto": "NON-APPLICABILE",
    "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+   "evidenza": "Nessun modulo in cui la persona scrive di sé (sondaggio, autovalutazione, segnalazione, commento): la pagina mostra i punteggi di talento, adeguatezza, prontezza e successione (talent-review/page.tsx:38-67, talent-review/page.tsx:247-337)."
   }
  ]
 }

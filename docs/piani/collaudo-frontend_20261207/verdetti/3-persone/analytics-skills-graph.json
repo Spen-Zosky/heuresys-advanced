@@ -1,664 +1,812 @@
 {
- "rotta": "/analytics/skills-graph",
- "gruppo": "GESTIONE DELLE PERSONE",
- "sottogruppo": "Competenze › Analisi delle competenze",
- "voce": "Grafo delle competenze",
- "file": "apps/web/src/app/(authenticated)/analytics/skills-graph/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
-  },
-  {
-   "criteri": [
-    "NV-05",
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-   "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
-   "misura": "processo A: axe-core sulla pagina"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "chiamate e console si leggono solo a pagina aperta",
-   "misura": "processo A: rete e console all'apertura e a ogni comando della pagina"
-  },
-  {
-   "criteri": [
-    "PC-01",
-    "PC-09",
-    "VD-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "analytics/skills-graph/page.tsx:48-53 la competenza di partenza si cerca nel catalogo comune intero (14.031 voci, analytics/skills-graph/page.tsx:46) e modules/skills/repository.ts:217-252 dà il vicinato nel catalogo: nessun legame con le persone o le posizioni di RTL; docs/architecture/adr/0043_separazione_dal_datastore.md:81 vuole ricerca e liste sul perimetro del tenant",
-   "gravita": "grave",
-   "classe": "catalogo-senza-scelta-del-tenant",
-   "proposta": "partire dalle competenze del tenant e colorare i nodi con le persone che le possiedono; il catalogo comune solo come estensione dichiarata"
-  },
-  {
-   "criteri": [
-    "PC-02",
-    "PC-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "analytics/skills-graph/page.tsx:66-69 la descrizione dice «tassonomia ESCO» ma non che il grafo è del catalogo comune e non della banca",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "riga in testa: «Catalogo comune ESCO; i nodi in evidenza sono competenze di persone di RTL»"
-  },
-  {
-   "criteri": [
-    "PC-03",
-    "NV-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il sottogruppo è di analisi delle competenze delle persone; questa pagina è un esploratore del catalogo, con ossatura propria (ricerca, salti, conteggi, elenco: analytics/skills-graph/page.tsx:71-181)",
-   "gravita": "media",
-   "classe": "sottogruppo-competenze-disomogeneo",
-   "proposta": "spostare l'esploratore accanto alla Tassonomia, o farne un'analisi (vicinato delle competenze scoperte del tenant)"
-  },
-  {
-   "criteri": [
-    "PC-04",
-    "SP-02",
-    "VA-01",
-    "VA-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "analytics/skills-graph/page.tsx:123-128 il primo schermo chiede di scegliere una competenza; poi tre conteggi di nodi e legami (analytics/skills-graph/page.tsx:140-156): nessuna domanda di lavoro a cui risponda",
-   "gravita": "grave",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "domanda di lavoro: «quali competenze vicine a quelle che mancano ha già la banca» (riqualificazione), con le persone"
-  },
-  {
-   "criteri": [
-    "PC-05",
-    "PC-08",
-    "VD-06",
-    "VD-11",
-    "VD-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun totale da scomporre, non è un contesto, nessuna misura di flusso né data; i legami sono unici per costruzione (analytics/skills-graph/page.tsx:163-165)"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "analytics/skills-graph/page.tsx:19-21 e modules/skills/routes.ts:37-41 il grafo è tassonomia senza persone; il catalogo letto è quello del tenant più il comune"
-  },
-  {
-   "criteri": [
-    "VD-01",
-    "VD-04",
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il commento in testa misura 18.438 archi espliciti (analytics/skills-graph/page.tsx:15) e la descrizione a video dice «oltre 18.000» (locales/it/analytics.json:226)",
-   "misura": "su RTL: numero di archi di /v1/skills/graph senza radice e vicinato di tre competenze del credito, senza voci di prova"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "non si legge da quale versione di ESCO vengono i legami né quando sono stati caricati",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "fonte e data sotto il titolo"
-  },
-  {
-   "criteri": [
-    "VD-03",
-    "VD-05",
-    "VD-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "analytics/skills-graph/page.tsx:123-137 scegliere, caricare, errore e vuoto sono stati distinti; i conteggi dicono che cosa contano e li dà il server"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "i nodi possono mostrare il codice di gruppo al posto del nome (@heuresys/ui dist/index.mjs:7858-7900)",
-   "misura": "su RTL: nodi senza etichetta nel vicinato di tre competenze"
-  },
-  {
-   "criteri": [
-    "VA-03",
-    "VA-04",
-    "VA-05",
-    "VA-06",
-    "VA-07",
-    "VA-08",
-    "VA-09",
-    "MK-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun confronto, andamento, anomalia, scomposizione, priorità o proiezione: la pagina disegna (in elenco) il catalogo",
-   "gravita": "media",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "sovrapporre al vicinato le persone del tenant e i divari, con i segnali dell'agente"
-  },
-  {
-   "criteri": [
-    "VA-10",
-    "VA-11",
-    "SP-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "analytics/skills-graph/page.tsx:140-156 tre carte grandi per tre conteggi di nodi e legami, prima dell'elenco",
-   "gravita": "lieve",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "conteggi in una riga sotto il titolo del grafo"
-  },
-  {
-   "criteri": [
-    "VA-12",
-    "IN-01",
-    "IN-06",
-    "IN-07",
-    "TB-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "@heuresys/ui dist/index.mjs:7858-7900 i nodi sono testo: un clic non apre la competenza, le persone o i corsi, e non sposta la radice",
-   "gravita": "media",
-   "classe": "grafico-statico",
-   "proposta": "clic su un nodo → scheda della competenza; doppio clic → nuova radice"
-  },
-  {
-   "criteri": [
-    "VA-13"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "modules/skills/service.ts:47-85 l'API accetta fino a sei salti; la pagina ne offre tre (analytics/skills-graph/page.tsx:35-38), con la ragione scritta solo nel codice",
-   "gravita": "lieve",
-   "classe": "filtri-dell-api-non-esposti",
-   "proposta": "dire a video perché ci si ferma a tre salti"
-  },
-  {
-   "criteri": [
-    "VA-14",
-    "VA-15",
-    "RA-06",
-    "RA-08",
-    "RA-09",
-    "RA-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun piano, coda, numero formattabile oltre i conteggi, precisione, scala o colore di significato"
-  },
-  {
-   "criteri": [
-    "RA-01",
-    "RA-02",
-    "RA-03",
-    "RA-04",
-    "RA-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "analytics/skills-graph/page.tsx:158-172 il «grafo» è `KGGraphCanvas`, che disegna un elenco puntato di nodi con le frecce in testo (@heuresys/ui dist/index.mjs:7858-7900): niente disegno, adattamento, zoom, spostamento né doppio clic",
-   "gravita": "grave",
-   "classe": "grafo-reso-come-elenco",
-   "proposta": "un vero disegno di rete (forze o radiale) con zoom, spostamento, clic e doppio clic, nel pacchetto @heuresys/ui"
-  },
-  {
-   "criteri": [
-    "RA-11"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "analytics/skills-graph/page.tsx:162-171 i legami di appartenenza alla tassonomia sono disegnati come archi accanto a quelli dichiarati: la legenda lo dice (analytics/skills-graph/page.tsx:178-181) ma l'elenco li mescola con il solo codice in parentesi",
-   "gravita": "lieve",
-   "classe": "codice-tecnico-a-video",
-   "proposta": "due tratti diversi per i due tipi di legame"
-  },
-  {
-   "criteri": [
-    "RA-05",
-    "ET-03",
-    "AG-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "analytics/skills-graph/page.tsx:160 il gruppo del nodo è `n.kind` (SKILL, GROUP) e analytics/skills-graph/page.tsx:170 l'etichetta dell'arco è `e.kind` (EXPLICIT, GROUP), stampati in carattere a passo fisso (@heuresys/ui dist/index.mjs:7858-7900)",
-   "gravita": "media",
-   "classe": "codice-tecnico-a-video",
-   "proposta": "«Competenza», «Gruppo», «legame dichiarato», «appartiene a»"
-  },
-  {
-   "criteri": [
-    "ET-04",
-    "MK-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "testi fissi inglesi del componente nella pagina italiana: «Knowledge graph», «nodes · edges» (@heuresys/ui dist/index.mjs:7858-7900)",
-   "gravita": "media",
-   "classe": "testo-fisso-inglese-nel-componente",
-   "proposta": "testi passati dalla pagina con `t()`"
-  },
-  {
-   "criteri": [
-    "ET-01",
-    "ET-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "voce e titolo «Grafo delle competenze» (locales/it/shell.json:56, analytics.json:225) per una pagina che non disegna un grafo e non mostra le competenze delle persone",
-   "gravita": "media",
-   "classe": "etichetta-che-inganna",
-   "proposta": "o un grafo vero delle competenze del tenant, o «Esplora il catalogo delle competenze»"
-  },
-  {
-   "criteri": [
-    "ET-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "analytics/skills-graph/page.tsx:142-155 «Nodi», «Legami dichiarati», «Legami di appartenenza» senza aiuto (lib/glossario.ts:45-56 non li conosce)",
-   "gravita": "lieve",
-   "classe": "indicatore-senza-glossario",
-   "proposta": "aiuto su che cosa è un legame dichiarato e da dove viene"
-  },
-  {
-   "criteri": [
-    "ET-05",
-    "ET-06",
-    "ET-07",
-    "ET-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "un termine per concetto, plurali con `count_one` (locales/it/analytics.json:229-231), nessuna persona"
-  },
-  {
-   "criteri": [
-    "ET-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le sezioni non hanno titolo: tre carte e un elenco senza intestazione dopo la ricerca",
-   "gravita": "lieve",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "titolo del vicinato con il nome della radice («Il vicinato di Analisi del credito, 2 salti»)"
-  },
-  {
-   "criteri": [
-    "ET-09",
-    "ST-02",
-    "ST-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "analytics/skills-graph/page.tsx:123-137 e locales/it/analytics.json:232-237 scelta, vuoto ed errore spiegano che cosa fare"
-  },
-  {
-   "criteri": [
-    "ET-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun aiuto si apre in pagina (vedi ET-02)"
-  },
-  {
-   "criteri": [
-    "TB-05",
-    "SP-01",
-    "SP-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "@heuresys/ui dist/index.mjs:7858-7900 l'elenco dei nodi non ha limite né pagine: a tre salti il vicinato di una competenza ESCO «copre mezzo catalogo» (analytics/skills-graph/page.tsx:35-37)",
-   "gravita": "media",
-   "classe": "elenco-troncato-in-silenzio",
-   "proposta": "limite dichiarato dei nodi o disegno che si espande a richiesta"
-  },
-  {
-   "criteri": [
-    "TB-01",
-    "TB-02",
-    "TB-03",
-    "TB-04",
-    "TB-06",
-    "TB-07",
-    "TB-08",
-    "TB-09",
-    "TB-11",
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "la pagina non ha tabelle"
-  },
-  {
-   "criteri": [
-    "SP-04",
-    "SP-05",
-    "SP-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "analytics/skills-graph/page.tsx:65-69 PageHeader comune e larghezza comune; nessun modulo di scrittura"
-  },
-  {
-   "criteri": [
-    "IN-02",
-    "IN-03",
-    "IN-04",
-    "IN-08",
-    "IN-11",
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "pagina di lettura: ricerca e salti agiscono solo sulla vista"
-  },
-  {
-   "criteri": [
-    "IN-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun lavoro che blocca: la ricerca parte da due caratteri"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "analytics/skills-graph/page.tsx:42-44 ricerca, competenza scelta e salti stanno nello stato del componente: il collegamento non riporta al vicinato",
-   "gravita": "lieve",
-   "classe": "stato-non-nell-indirizzo",
-   "proposta": "`?radice=` e `?salti=` nell'indirizzo"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "voce «Grafo delle competenze» (locales/it/shell.json:56) e sottogruppo «Analisi delle competenze» (shell.json:198); app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza solo la prima lettera",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "«Grafo delle Competenze»"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce e titolo «Grafo delle competenze» (locales/it/shell.json:56, analytics.json:225)"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "analytics:view per la voce (db/migrations/000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:68); la rotta del grafo chiede il permesso delle competenze (modules/skills/routes.ts:37-41)",
-   "misura": "processo A: aprire la pagina con un ruolo che ha analytics:view, per esempio un capo filiale"
-  },
-  {
-   "criteri": [
-    "NV-06",
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina senza parametri"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "analytics/skills-graph/page.tsx:130 spinner al posto dello scheletro (components/stato-pagina.tsx:32-46)",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "scheletro del disegno"
-  },
-  {
-   "criteri": [
-    "ST-04",
-    "ST-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "una chiamata alla volta; accesso coerente con la voce (vedi NV-04)"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "a tre salti il vicinato può contare migliaia di nodi resi tutti nel DOM",
-   "misura": "processo A: tempo di disegno a tre salti da una competenza ESCO comune"
-  },
-  {
-   "criteri": [
-    "AG-01",
-    "AG-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale e nessuna frase",
-   "gravita": "lieve",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "frase: «Da Analisi del credito, a due salti, 14 competenze che 31 persone di RTL già possiedono»"
-  },
-  {
-   "criteri": [
-    "AG-02",
-    "AG-03",
-    "AG-04",
-    "AG-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale, proposta o scrittura"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "pagina di lettura: l'agente dovrebbe poter leggere lo stesso vicinato",
-   "misura": "processo A: chiedere all'assistente il vicinato di una competenza"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "analytics/skills-graph/page.tsx:178-181 la legenda distingue i due tipi di legame con due pastiglie uguali, mentre l'elenco li distingue solo con il codice in parentesi (@heuresys/ui dist/index.mjs:7858-7900)",
-   "gravita": "lieve",
-   "classe": "codice-tecnico-a-video",
-   "proposta": "segno e parola per ciascun tipo di legame"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "analytics/skills-graph/page.tsx:85-97 i pulsanti dei salti hanno il testo, ma @heuresys/ui dist/index.mjs:7858-7900 l'elenco dei nodi non ha nome di regione né titolo",
-   "gravita": "lieve",
-   "classe": "nome-accessibile-generico",
-   "proposta": "`aria-label` del vicinato con il nome della radice"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "@heuresys/ui dist/index.mjs:7858-7900 il tipo di nodo a 10 px",
-   "gravita": "lieve",
-   "classe": "testo-sotto-soglia-nei-diagrammi",
-   "proposta": "almeno 12 px"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "analytics/skills-graph/page.tsx:65-69 titolo della pagina; stati con titolo h2 (analytics/skills-graph/page.tsx:124, :132)"
-  },
-  {
-   "criteri": [
-    "RS-01",
-    "RS-02",
-    "RS-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun dato di persona"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "Workday dichiara un'ontologia di oltre 73.000 competenze «mappata per rivelare le relazioni nella forza lavoro» (https://www.workday.com/en-us/products/human-resource-management/skills-cloud.html, estratto letto il 2026-12-07): le relazioni servono a trovare persone e percorsi; qui il vicinato è del solo catalogo e in elenco",
-   "gravita": "media",
-   "classe": "grafo-reso-come-elenco",
-   "proposta": "disegno delle relazioni con le persone del tenant"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "in dieci secondi si vede una casella di ricerca e un invito a scegliere; poi un elenco puntato in inglese: il valutatore non vede un grafo",
-   "gravita": "grave",
-   "classe": "grafo-reso-come-elenco",
-   "proposta": "aprire su un vicinato già scelto (la competenza più scoperta del tenant) disegnato"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun segnaposto: il primo stato invita a scegliere e lo spiega"
-  },
-  {
-   "criteri": [
-    "MK-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "alimentata dai legami del catalogo (db/migrations/000365_il_grafo_delle_competenze_ha_due_tipi_di_legame.sql)"
-  },
-  {
-   "criteri": [
-    "MK-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuno strumento di lavorazione a video; le note sono commenti nel codice"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-05",
-    "RS-06",
-    "RS-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/analytics/skills-graph",
+  "gruppo": "GESTIONE DELLE PERSONE",
+  "sottogruppo": "Competenze › Analisi delle competenze",
+  "voce": "Grafo delle competenze",
+  "file": "apps/web/src/app/(authenticated)/analytics/skills-graph/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-05",
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "chiamate e console si leggono solo a pagina aperta",
+      "misura": "processo A: rete e console all'apertura e a ogni comando della pagina"
+    },
+    {
+      "criteri": [
+        "PC-01",
+        "PC-09",
+        "VD-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/skills-graph/page.tsx:48-53 la competenza di partenza si cerca nel catalogo comune intero (14.031 voci, analytics/skills-graph/page.tsx:46) e modules/skills/repository.ts:217-252 dà il vicinato nel catalogo: nessun legame con le persone o le posizioni di RTL; docs/architecture/adr/0043_separazione_dal_datastore.md:81 vuole ricerca e liste sul perimetro del tenant",
+      "gravita": "grave",
+      "classe": "catalogo-senza-scelta-del-tenant",
+      "proposta": "partire dalle competenze del tenant e colorare i nodi con le persone che le possiedono; il catalogo comune solo come estensione dichiarata"
+    },
+    {
+      "criteri": [
+        "PC-02",
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/skills-graph/page.tsx:66-69 la descrizione dice «tassonomia ESCO» ma non che il grafo è del catalogo comune e non della banca",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "riga in testa: «Catalogo comune ESCO; i nodi in evidenza sono competenze di persone di RTL»"
+    },
+    {
+      "criteri": [
+        "PC-03",
+        "NV-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il sottogruppo è di analisi delle competenze delle persone; questa pagina è un esploratore del catalogo, con ossatura propria (ricerca, salti, conteggi, elenco: analytics/skills-graph/page.tsx:71-181)",
+      "gravita": "media",
+      "classe": "sottogruppo-competenze-disomogeneo",
+      "proposta": "spostare l'esploratore accanto alla Tassonomia, o farne un'analisi (vicinato delle competenze scoperte del tenant)"
+    },
+    {
+      "criteri": [
+        "PC-04",
+        "SP-02",
+        "VA-01",
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/skills-graph/page.tsx:123-128 il primo schermo chiede di scegliere una competenza; poi tre conteggi di nodi e legami (analytics/skills-graph/page.tsx:140-156): nessuna domanda di lavoro a cui risponda",
+      "gravita": "grave",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "domanda di lavoro: «quali competenze vicine a quelle che mancano ha già la banca» (riqualificazione), con le persone"
+    },
+    {
+      "criteri": [
+        "PC-05",
+        "PC-08",
+        "VD-06",
+        "VD-11",
+        "VD-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun totale da scomporre, non è un contesto, nessuna misura di flusso né data; i legami sono unici per costruzione (analytics/skills-graph/page.tsx:163-165)"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/skills-graph/page.tsx:19-21 e modules/skills/routes.ts:37-41 il grafo è tassonomia senza persone; il catalogo letto è quello del tenant più il comune"
+    },
+    {
+      "criteri": [
+        "VD-01",
+        "VD-04",
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il commento in testa misura 18.438 archi espliciti (analytics/skills-graph/page.tsx:15) e la descrizione a video dice «oltre 18.000» (locales/it/analytics.json:226)",
+      "misura": "su RTL: numero di archi di /v1/skills/graph senza radice e vicinato di tre competenze del credito, senza voci di prova"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "non si legge da quale versione di ESCO vengono i legami né quando sono stati caricati",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "fonte e data sotto il titolo"
+    },
+    {
+      "criteri": [
+        "VD-03",
+        "VD-05",
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/skills-graph/page.tsx:123-137 scegliere, caricare, errore e vuoto sono stati distinti; i conteggi dicono che cosa contano e li dà il server"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "i nodi possono mostrare il codice di gruppo al posto del nome (@heuresys/ui dist/index.mjs:7858-7900)",
+      "misura": "su RTL: nodi senza etichetta nel vicinato di tre competenze"
+    },
+    {
+      "criteri": [
+        "VA-03",
+        "VA-04",
+        "VA-05",
+        "VA-06",
+        "VA-07",
+        "VA-08",
+        "VA-09",
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun confronto, andamento, anomalia, scomposizione, priorità o proiezione: la pagina disegna (in elenco) il catalogo",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "sovrapporre al vicinato le persone del tenant e i divari, con i segnali dell'agente"
+    },
+    {
+      "criteri": [
+        "VA-10",
+        "VA-11",
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/skills-graph/page.tsx:140-156 tre carte grandi per tre conteggi di nodi e legami, prima dell'elenco",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "conteggi in una riga sotto il titolo del grafo"
+    },
+    {
+      "criteri": [
+        "VA-12",
+        "IN-01",
+        "IN-06",
+        "IN-07",
+        "TB-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "@heuresys/ui dist/index.mjs:7858-7900 i nodi sono testo: un clic non apre la competenza, le persone o i corsi, e non sposta la radice",
+      "gravita": "media",
+      "classe": "grafico-statico",
+      "proposta": "clic su un nodo → scheda della competenza; doppio clic → nuova radice"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/skills/service.ts:47-85 l'API accetta fino a sei salti; la pagina ne offre tre (analytics/skills-graph/page.tsx:35-38), con la ragione scritta solo nel codice",
+      "gravita": "lieve",
+      "classe": "filtri-dell-api-non-esposti",
+      "proposta": "dire a video perché ci si ferma a tre salti"
+    },
+    {
+      "criteri": [
+        "VA-14",
+        "VA-15",
+        "RA-06",
+        "RA-08",
+        "RA-09",
+        "RA-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano, coda, numero formattabile oltre i conteggi, precisione, scala o colore di significato"
+    },
+    {
+      "criteri": [
+        "RA-01",
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/skills-graph/page.tsx:158-172 il «grafo» è `KGGraphCanvas`, che disegna un elenco puntato di nodi con le frecce in testo (@heuresys/ui dist/index.mjs:7858-7900): niente disegno, adattamento, zoom, spostamento né doppio clic",
+      "gravita": "grave",
+      "classe": "grafo-reso-come-elenco",
+      "proposta": "un vero disegno di rete (forze o radiale) con zoom, spostamento, clic e doppio clic, nel pacchetto @heuresys/ui"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/skills-graph/page.tsx:162-171 i legami di appartenenza alla tassonomia sono disegnati come archi accanto a quelli dichiarati: la legenda lo dice (analytics/skills-graph/page.tsx:178-181) ma l'elenco li mescola con il solo codice in parentesi",
+      "gravita": "lieve",
+      "classe": "codice-tecnico-a-video",
+      "proposta": "due tratti diversi per i due tipi di legame"
+    },
+    {
+      "criteri": [
+        "RA-05",
+        "ET-03",
+        "AG-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/skills-graph/page.tsx:160 il gruppo del nodo è `n.kind` (SKILL, GROUP) e analytics/skills-graph/page.tsx:170 l'etichetta dell'arco è `e.kind` (EXPLICIT, GROUP), stampati in carattere a passo fisso (@heuresys/ui dist/index.mjs:7858-7900)",
+      "gravita": "media",
+      "classe": "codice-tecnico-a-video",
+      "proposta": "«Competenza», «Gruppo», «legame dichiarato», «appartiene a»"
+    },
+    {
+      "criteri": [
+        "ET-04",
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "testi fissi inglesi del componente nella pagina italiana: «Knowledge graph», «nodes · edges» (@heuresys/ui dist/index.mjs:7858-7900)",
+      "gravita": "media",
+      "classe": "testo-fisso-inglese-nel-componente",
+      "proposta": "testi passati dalla pagina con `t()`"
+    },
+    {
+      "criteri": [
+        "ET-01",
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «Grafo delle competenze» (locales/it/shell.json:56, analytics.json:225) per una pagina che non disegna un grafo e non mostra le competenze delle persone",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "o un grafo vero delle competenze del tenant, o «Esplora il catalogo delle competenze»"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/skills-graph/page.tsx:142-155 «Nodi», «Legami dichiarati», «Legami di appartenenza» senza aiuto (lib/glossario.ts:45-56 non li conosce)",
+      "gravita": "lieve",
+      "classe": "indicatore-senza-glossario",
+      "proposta": "aiuto su che cosa è un legame dichiarato e da dove viene"
+    },
+    {
+      "criteri": [
+        "ET-05",
+        "ET-06",
+        "ET-07",
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "un termine per concetto, plurali con `count_one` (locales/it/analytics.json:229-231), nessuna persona"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le sezioni non hanno titolo: tre carte e un elenco senza intestazione dopo la ricerca",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "titolo del vicinato con il nome della radice («Il vicinato di Analisi del credito, 2 salti»)"
+    },
+    {
+      "criteri": [
+        "ET-09",
+        "ST-02",
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/skills-graph/page.tsx:123-137 e locales/it/analytics.json:232-237 scelta, vuoto ed errore spiegano che cosa fare"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aiuto si apre in pagina (vedi ET-02)"
+    },
+    {
+      "criteri": [
+        "TB-05",
+        "SP-01",
+        "SP-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "@heuresys/ui dist/index.mjs:7858-7900 l'elenco dei nodi non ha limite né pagine: a tre salti il vicinato di una competenza ESCO «copre mezzo catalogo» (analytics/skills-graph/page.tsx:35-37)",
+      "gravita": "media",
+      "classe": "elenco-troncato-in-silenzio",
+      "proposta": "limite dichiarato dei nodi o disegno che si espande a richiesta"
+    },
+    {
+      "criteri": [
+        "TB-01",
+        "TB-02",
+        "TB-03",
+        "TB-04",
+        "TB-06",
+        "TB-07",
+        "TB-08",
+        "TB-09",
+        "TB-11",
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha tabelle"
+    },
+    {
+      "criteri": [
+        "SP-04",
+        "SP-05",
+        "SP-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/skills-graph/page.tsx:65-69 PageHeader comune e larghezza comune; nessun modulo di scrittura"
+    },
+    {
+      "criteri": [
+        "IN-02",
+        "IN-03",
+        "IN-04",
+        "IN-08",
+        "IN-11",
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pagina di lettura: ricerca e salti agiscono solo sulla vista"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun lavoro che blocca: la ricerca parte da due caratteri"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/skills-graph/page.tsx:42-44 ricerca, competenza scelta e salti stanno nello stato del componente: il collegamento non riporta al vicinato",
+      "gravita": "lieve",
+      "classe": "stato-non-nell-indirizzo",
+      "proposta": "`?radice=` e `?salti=` nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Grafo delle competenze» (locales/it/shell.json:56) e sottogruppo «Analisi delle competenze» (shell.json:198); app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza solo la prima lettera",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "«Grafo delle Competenze»"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «Grafo delle competenze» (locales/it/shell.json:56, analytics.json:225)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "analytics:view per la voce (db/migrations/000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:68); la rotta del grafo chiede il permesso delle competenze (modules/skills/routes.ts:37-41)",
+      "misura": "processo A: aprire la pagina con un ruolo che ha analytics:view, per esempio un capo filiale"
+    },
+    {
+      "criteri": [
+        "NV-06",
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina senza parametri"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/skills-graph/page.tsx:130 spinner al posto dello scheletro (components/stato-pagina.tsx:32-46)",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "scheletro del disegno"
+    },
+    {
+      "criteri": [
+        "ST-04",
+        "ST-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una chiamata alla volta; accesso coerente con la voce (vedi NV-04)"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "a tre salti il vicinato può contare migliaia di nodi resi tutti nel DOM",
+      "misura": "processo A: tempo di disegno a tre salti da una competenza ESCO comune"
+    },
+    {
+      "criteri": [
+        "AG-01",
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale e nessuna frase",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "frase: «Da Analisi del credito, a due salti, 14 competenze che 31 persone di RTL già possiedono»"
+    },
+    {
+      "criteri": [
+        "AG-02",
+        "AG-03",
+        "AG-04",
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale, proposta o scrittura"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "pagina di lettura: l'agente dovrebbe poter leggere lo stesso vicinato",
+      "misura": "processo A: chiedere all'assistente il vicinato di una competenza"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/skills-graph/page.tsx:178-181 la legenda distingue i due tipi di legame con due pastiglie uguali, mentre l'elenco li distingue solo con il codice in parentesi (@heuresys/ui dist/index.mjs:7858-7900)",
+      "gravita": "lieve",
+      "classe": "codice-tecnico-a-video",
+      "proposta": "segno e parola per ciascun tipo di legame"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/skills-graph/page.tsx:85-97 i pulsanti dei salti hanno il testo, ma @heuresys/ui dist/index.mjs:7858-7900 l'elenco dei nodi non ha nome di regione né titolo",
+      "gravita": "lieve",
+      "classe": "nome-accessibile-generico",
+      "proposta": "`aria-label` del vicinato con il nome della radice"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "@heuresys/ui dist/index.mjs:7858-7900 il tipo di nodo a 10 px",
+      "gravita": "lieve",
+      "classe": "testo-sotto-soglia-nei-diagrammi",
+      "proposta": "almeno 12 px"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/skills-graph/page.tsx:65-69 titolo della pagina; stati con titolo h2 (analytics/skills-graph/page.tsx:124, :132)"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-02",
+        "RS-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato di persona"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Workday dichiara un'ontologia di oltre 73.000 competenze «mappata per rivelare le relazioni nella forza lavoro» (https://www.workday.com/en-us/products/human-resource-management/skills-cloud.html, estratto letto il 2026-12-07): le relazioni servono a trovare persone e percorsi; qui il vicinato è del solo catalogo e in elenco",
+      "gravita": "media",
+      "classe": "grafo-reso-come-elenco",
+      "proposta": "disegno delle relazioni con le persone del tenant"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in dieci secondi si vede una casella di ricerca e un invito a scegliere; poi un elenco puntato in inglese: il valutatore non vede un grafo",
+      "gravita": "grave",
+      "classe": "grafo-reso-come-elenco",
+      "proposta": "aprire su un vicinato già scelto (la competenza più scoperta del tenant) disegnato"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun segnaposto: il primo stato invita a scegliere e lo spiega"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "alimentata dai legami del catalogo (db/migrations/000365_il_grafo_delle_competenze_ha_due_tipi_di_legame.sql)"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione a video; le note sono commenti nel codice"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun raggiungimento di obiettivi o di indicatori sulla pagina"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna previsione né scenario sulla pagina"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun obbligo con una norma o un termine sulla pagina"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari what-if"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scheda orizzontale sulla pagina"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina monta il quadro sotto il titolo (components/intestazione-pagina.tsx:43) con le aree persone e organizzazione (lib/quadro-aree.ts:72): «Vedi le persone» dei contratti in scadenza porta a /users (modules/quadro/lenti.ts:246), che mostra nome, ruolo, sede, azienda e stato (app/(authenticated)/users/page.tsx:74-125) e nessun contratto; «Diagnosi dell'organizzazione» dell'ampiezza di controllo porta a /organization (modules/quadro/lenti.ts:211), l'elenco delle unità con tipo e unità madre (app/(authenticated)/organization/page.tsx:33-44), senza i riporti per responsabile",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Ogni rimando del quadro porta alla pagina che mostra il dato nominato (contratti in scadenza per persona, riporti per responsabile, obblighi in ritardo in /learning/mandatory), oppure si toglie finché quella pagina non c'è"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro della pagina (lib/quadro-aree.ts:72) fa girare la lente delle unità senza responsabile, che si esegue solo senza filtro di persone (modules/quadro/lenti.ts:186, `$2::uuid[] IS NULL`): per chi guida una catena restituisce sempre zero, ma il servizio la conta fra le verifiche fatte (modules/quadro/service.ts:96) e il quadro scrive «Nessuna anomalia» su quelle verifiche (components/quadro-insight.tsx:94-100)",
+      "gravita": "media",
+      "classe": "verifica-esclusa-contata-come-fatta",
+      "proposta": "Contare fra le verifiche solo le lenti che il perimetro di chi guarda fa girare davvero, o far girare la lente delle unità senza responsabile sul sottoalbero di chi guarda"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun campo mascherato per riservatezza sulla pagina"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce dichiara SKILL (db/migrations/000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:109) e la pagina mostra legami fra competenze"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "aggregati di competenze o di organico: nessuna retribuzione, offerta, valutazione o scenario sulle persone"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato di regola, permesso o impostazione mostrato come in vigore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna grandezza che matura o si consuma nell'anno: le soglie del quadro di questa pagina sono finestre di scadenza o conteggi di struttura, contratti in scadenza entro 90 giorni da oggi (modules/quadro/lenti.ts:238) e riporti oltre 12 (modules/quadro/lenti.ts:203)"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun punteggio calcolato su una persona e mostrato a lei"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna coda di decisioni a nome di chi guarda"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "AG-12",
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "gli avvisi del quadro sono query fisse a soglia (per questa pagina, le aree persone e organizzazione: per esempio modules/quadro/lenti.ts:234-247), ma il loro «Risolvi» (components/quadro-insight.tsx:53-68) apre un percorso che dice «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111): una regola chiamata agente, contro ADR-0063 D9 (docs/architecture/adr/0063_heuresys_ai_driven_l_organizzazione_ghost.md:90); l'agente nominato non ha una scheda che si apra, il solo collegamento del percorso è l'azione dell'avviso (components/percorso-risoluzione.tsx:112-114)",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Chiamare «regola» le lenti e dirne la soglia; «agente» solo dove un Capo ghost ragiona, con la sua scheda (mandato, perimetro, versione, strumenti, prove, consumo)"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la rotta non ha una voce sua nella tavola del quadro e prende per prefisso le aree di /analytics (lib/quadro-aree.ts:72, scelta del prefisso più lungo a :75-84): contratti in scadenza, persone senza posizione, unità senza responsabile e ampiezza di controllo (modules/quadro/lenti.ts:181-247), mentre la pagina parla di competenze, che in /analytics/skills hanno l'area formazione (lib/quadro-aree.ts:35)",
+      "gravita": "media",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "Una voce per pagina nella tavola del quadro: le pagine delle competenze con l'area formazione"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le voci del quadro (lib/quadro-aree.ts:72) si leggono e si risolvono (components/quadro-insight.tsx:34-77), ma nessuna si può dire utile o inutile, né sbagliata perché…: il giudizio che ADR-0063 D7 vuole restituire agli agenti (docs/architecture/adr/0063_heuresys_ai_driven_l_organizzazione_ghost.md:86) non ha dove nascere",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "«Utile», «inutile», «sbagliata perché…» su ogni voce del quadro, registrati per la lente o l'agente che l'ha prodotta (ADR-0063 D7)"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni lettura della pagina filtra il tenant di chi guarda: modules/skills/service.ts:56-58, solo nodi globali o del tenant"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno dei dati riservati del criterio (valutazione, rischio d'uscita, retribuzione, successione) sulla pagina"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo in cui la persona scrive qualcosa di sé"
+    }
+  ]
 }

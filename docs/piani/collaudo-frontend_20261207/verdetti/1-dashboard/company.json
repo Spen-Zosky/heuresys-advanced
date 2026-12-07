@@ -1,1179 +1,1423 @@
 {
- "rotta": "/dashboard/company",
- "gruppo": "DASHBOARD",
- "sottogruppo": "Azienda",
- "voce": "Panoramica azienda",
- "file": "apps/web/src/app/(authenticated)/dashboard/[famiglia]/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "PC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/[famiglia]/page.tsx:116-121 dispone le viste nell'ordine del catalogo in una griglia a due colonne; nessuna sezione di eccezioni",
-   "gravita": "media",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Ossatura fissa delle pagine di sintesi: sintesi con confronto, andamento, eccezioni e segnali, dettaglio; il catalogo dichiara in quale fascia sta ogni vista"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/[famiglia]/page.tsx:96-104 la descrizione dell'intestazione dice solo «N viste» (locales/it/admin.json dashboard.famiglie.vistePlurale): né perimetro, né numero di persone, né data",
-   "gravita": "media",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Sotto il titolo: perimetro (tenant o catena), persone comprese, data e ora del calcolo"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:64-158 nessuna vista mostra quando è stato calcolato il dato né la fonte",
-   "gravita": "media",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Ogni vista porta in calce «calcolato il gg/mm/aaaa hh:mm da <fonte>», dato dall'API"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:61 `n = Number(v ?? 0)` trasforma un valore mancante in zero: zero e dato assente non si distinguono",
-   "gravita": "lieve",
-   "classe": "zero-per-mancante",
-   "proposta": "I fornitori restituiscono null per il dato assente e la vista lo scrive «non disponibile» con il motivo"
-  },
-  {
-   "criteri": [
-    "VD-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:76 StatsCard senza `unit` né `description` (le props esistono: @heuresys/ui 1.7.2 dist/index.mjs StatsCardProps unit/trend/description); le serie dashboard/_components/vista-cruscotto.tsx:97 senza unità",
-   "gravita": "media",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Il fornitore dichiara unità e base di ogni contatore e serie; la vista le passa a StatsCard"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:66-81 contatori non cliccabili; dashboard/_components/vista-cruscotto.tsx:126-153 righe di EntityTable senza `onRowClick` né collegamento",
-   "gravita": "media",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Ogni contatore e ogni riga apre l'elenco o la scheda da cui nasce (persone, posizioni, corse), con il filtro già impostato"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:46 unici colori: text-danger per vista negata e text-warning per mascherata, coerenti con il significato; nessun colore scritto a mano"
-  },
-  {
-   "criteri": [
-    "RA-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:151 `numero(v, 2)` usa maximumFractionDigits (lib/format.ts:116-118): i conteggi interi restano senza decimali"
-  },
-  {
-   "criteri": [
-    "RA-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun organigramma né grafo nella pagina"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "la pagina non elenca persone"
-  },
-  {
-   "criteri": [
-    "ET-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/admin.json dashboard.famiglie.vistePlurale/_one: plurali con le forme di i18next"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/admin.json dashboard.famiglie.motivoMasked/motivoDenied/nonDisponibileTesto: testi umani senza codici"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 1440 px delle tabelle della pagina"
-  },
-  {
-   "criteri": [
-    "TB-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:131-153 al più tre colonne dentro una carta di mezza larghezza: nessuno scorrimento orizzontale"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:131 pagine da 25 righe con paginazione"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:141-152 le colonne vuote su tutte le righe non si disegnano; cella vuota «—»"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 390 px"
-  },
-  {
-   "criteri": [
-    "SP-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/[famiglia]/page.tsx:117 `grid gap-4 lg:grid-cols-2` affianca carte di natura e altezza diverse (contatori, linea di 120×32 px, tabella fino a 15-30 righe) senza altezza comune",
-   "gravita": "media",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Griglia a righe di altezza uniforme: contatori su una riga intera, grafici e tabelle a coppie con altezza fissa e scorrimento interno"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "pagina di 3-4 carte, sotto le tre schermate"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/[famiglia]/page.tsx:93-105 usa PageHeader comune"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx usa Card, CardHeader e CardContent di @heuresys/ui come le altre pagine"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:64-158 tutte le viste hanno lo stesso peso visivo; nessun valore in evidenza",
-   "gravita": "lieve",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "In testa il segnale più importante del perimetro, in grande; i conteggi di contorno in piccolo"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "IN-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun elemento cliccabile oltre alla paginazione delle tabelle (l'assenza è giudicata in VA-12 e TB-10)"
-  },
-  {
-   "criteri": [
-    "IN-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/[famiglia]/page.tsx e dashboard/_components/vista-cruscotto.tsx: nessun pulsante, nessun gestore vuoto"
-  },
-  {
-   "criteri": [
-    "IN-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuna azione nella pagina"
-  },
-  {
-   "criteri": [
-    "IN-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna azione"
-  },
-  {
-   "criteri": [
-    "IN-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun lavoro bloccante: solo lettura"
-  },
-  {
-   "criteri": [
-    "IN-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna finestra di dettaglio (l'assenza è giudicata in TB-10)"
-  },
-  {
-   "criteri": [
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx: niente sembra cliccabile senza esserlo"
-  },
-  {
-   "criteri": [
-    "IN-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scrittura"
-  },
-  {
-   "criteri": [
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "ricerca globale del guscio: criterio giudicato una volta sul guscio comune, non pagina per pagina"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun filtro né scheda da ricordare"
-  },
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/[famiglia]/page.tsx:78-86 la voce compare solo con il permesso (/v1/me/interfaces) e la pagina disegna anche le viste trattenute con il perché"
-  },
-  {
-   "criteri": [
-    "NV-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la rotta è una voce della barra"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di primo livello, non di dettaglio"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/[famiglia]/page.tsx:107 e components/stato-pagina.tsx:32-44: durante il caricamento una riga «Caricamento» con la rotella, non lo scheletro delle viste",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro delle carte (Skeleton di @heuresys/ui) con il numero di viste del catalogo"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/admin.json dashboard.famiglie.vuotoValori/vuotoAndamento/vuotoRighe: «Nessun valore nel tuo perimetro» senza motivo né passo successivo",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "Il fornitore dice perché è vuoto (nessun dato nel periodo, tabella non popolata, perimetro senza unità) e la vista lo scrive con il passo da fare"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/[famiglia]/page.tsx:108-114 StatoErrore con titolo e «Riprova»"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/[famiglia]/page.tsx:78-86 «Questa dashboard non esiste o non rientra nei tuoi permessi», senza rivelare quale dei due"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/service.ts:213 `Promise.all` sui fornitori: se una vista lancia un errore cade tutta la risposta e la pagina mostra solo «Dati della dashboard non raggiungibili»",
-   "gravita": "media",
-   "classe": "errore-di-una-vista-fa-cadere-tutto",
-   "proposta": "Promise.allSettled: la vista che fallisce porta il suo errore, le altre restano"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "dashboard/[famiglia]/page.tsx:46-62 due chiamate in cascata (catalogo, poi dati)",
-   "misura": "processo A: tempo alla pagina utilizzabile"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "errori di rete e console si vedono solo dal vivo",
-   "misura": "processo A: console e chiamate /v1/*"
-  },
-  {
-   "criteri": [
-    "AG-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale di agente (l'assenza è giudicata in AG-01)"
-  },
-  {
-   "criteri": [
-    "AG-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna proposta di agente"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo d'agente a video"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "i dati arrivano da /v1/dashboard/catalog/:code/data (dashboard/service.ts); non è verificato che l'agente abbia lo strumento equivalente",
-   "misura": "cercare lo strumento dell'agente che legge il catalogo dei cruscotti (apps/api/src/modules/advisor, agent-capabilities)"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto e tastiera si misurano dal vivo",
-   "misura": "processo A: axe-core sulla pagina"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:36 vista negata e mascherata hanno icona (Lock, EyeOff) e testo, non solo colore"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:98 testo più piccolo `text-xs` (12 px)"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/[famiglia]/page.tsx:93 PageHeader con h1; dashboard/_components/vista-cruscotto.tsx:68 titoli di vista h2"
-  },
-  {
-   "criteri": [
-    "RS-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/service.ts:218-228 una vista mascherata non porta alcun valore, neppure aggregato"
-  },
-  {
-   "criteri": [
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun nome di persona nella pagina"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun comando"
-  },
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:136-196 i calcolatori lavorano sul perimetro delle unità del tenant; nessuna chiamata /v1/me/*"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/service.ts:203-206 per chi non ha il livello TENANT il perimetro diventa la sua catena (`unitaNelPerimetroOrganizzativo`) e la pagina continua a chiamarsi «Dashboard Azienda» senza dirlo",
-   "gravita": "grave",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "L'API restituisce il perimetro effettivo (tenant intero o catena con nome e persone) e ogni vista lo scrive in testa"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il sottogruppo Azienda mette insieme tre pagine di natura diversa: la sintesi HR dell'azienda (questa), la configurazione tecnica del tenant (/dashboard/tenant) e lo stato della piattaforma (/dashboard/platform)",
-   "gravita": "media",
-   "classe": "sottogruppo-azienda-disomogeneo",
-   "proposta": "Azienda tiene le sole sintesi del perimetro aziendale; tenant e piattaforma vanno in Organizzazione › Configurazione › Piattaforma"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:158-196 «Persone in servizio» e dashboard/blocchi.ts:201-231 ultimo punto dell'andamento sono calcolati da due query diverse",
-   "misura": "su RTL: ultimo punto di company/andamento-organico = company/headcount.attivi = 158 del Contesto Generale"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "000316_modello_dei_cruscotti.sql:156 e 444 danno dashboard_company:view a TENANT_ADMIN, che per ADR-0067 è un mandato tecnico senza ruolo sui contenuti HR",
-   "misura": "permessi e domini effettivi di TENANT_ADMIN (Gallo, Pietro) su dashboard_company:view e sulle classi PERSONAL ed EVALUATION in produzione"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/page.tsx:192-203 la Panoramica disegna le stesse quattro viste di /v1/dashboard/catalog/company/data: due voci della barra per lo stesso contesto",
-   "gravita": "media",
-   "classe": "pagina-doppione",
-   "proposta": "Decidere con il thread della Panoramica: o Panoramica azienda diventa la sintesi HR completa del tenant e la Panoramica non la ripete, o la voce si toglie"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:158-196 «Persone in servizio» ha una query propria, diversa da quelle di /users, della Panoramica e dei Contesti",
-   "misura": "su RTL lo stesso numero (158) in /dashboard/company, /users, Contesto Generale e Panoramica"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "valori dei contatori e delle due serie",
-   "misura": "su RTL: contatori di company/headcount e punti delle serie plausibili (nessun salto da consolidamento)"
-  },
-  {
-   "criteri": [
-    "VD-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:158-196 «Rapporti conclusi» conta tutte le uscite di sempre, senza periodo; dashboard/blocchi.ts:264-289 le valutazioni dall'inizio della storia",
-   "gravita": "media",
-   "classe": "misura-senza-periodo",
-   "proposta": "Uscite e assunzioni degli ultimi 12 mesi con il periodo nel titolo; le valutazioni sul ciclo corrente"
-  },
-  {
-   "criteri": [
-    "VD-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:233-262 le 15 competenze più diffuse",
-   "misura": "su RTL: le 15 competenze sono del credito e non di altre industrie"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:250-258 ogni riga ha competenza, livello e persone"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "nomi delle competenze del perimetro",
-   "misura": "su RTL: nessuna competenza di prova fra le 15"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:259 `LIMIT 15` sulla copertura delle competenze senza dire su quante competenze del perimetro",
-   "gravita": "lieve",
-   "classe": "elenco-troncato-in-silenzio",
-   "proposta": "Titolo «Le 15 competenze più diffuse su N» oppure elenco paginato dal server con il totale"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:221-226 mesi generati dal server; dashboard/blocchi.ts:268 trimestri dalle date di fine periodo"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:259 GROUP BY sull'identificativo: due competenze con lo stesso nome in catalogo globale e del tenant comparirebbero due volte",
-   "misura": "su RTL: nomi ripetuti fra le 15 righe"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Copertura delle competenze» (dashboard/blocchi.ts:233-262) mostra le competenze più diffuse, non la copertura rispetto al fabbisogno; «Andamento delle valutazioni» (dashboard/blocchi.ts:264-289) conta quante valutazioni si chiudono per trimestre, non come vanno",
-   "gravita": "media",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Copertura = posizioni con le competenze richieste coperte / scoperte; valutazioni = distribuzione dei giudizi e confronto col ciclo prima"
-  },
-  {
-   "criteri": [
-    "VA-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "quattro conteggi (persone, uscite di sempre, posizioni, unità), le competenze più diffuse e il numero di valutazioni: nessun dato serve a prevedere",
-   "gravita": "grave",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Sintesi HR dell'azienda sul modello dei sei riquadri dei Contesti (organico, uscite, continuità, merito, conformità, tempo) con i calcolatori del cockpit"
-  },
-  {
-   "criteri": [
-    "VA-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:76 i contatori non hanno termine di confronto (la prop `trend` di StatsCard non è usata)",
-   "gravita": "grave",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Ogni contatore con la variazione su 12 mesi o sul mese prima, dal server"
-  },
-  {
-   "criteri": [
-    "VA-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:97-101 l'andamento è una linea di 120×32 px con solo il primo e l'ultimo mese; i contatori non hanno andamento",
-   "gravita": "media",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Grafico a linea vero con 36 mesi, assi e valori, accanto ai contatori la loro mini-tendenza"
-  },
-  {
-   "criteri": [
-    "VA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna vista segnala anomalie",
-   "gravita": "grave",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Fascia «Che cosa è fuori norma» con il perché e la proposta"
-  },
-  {
-   "criteri": [
-    "VA-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "solo conteggi da anagrafica; nessun rischio, nessuna posizione critica, nessuna scadenza",
-   "gravita": "grave",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Portare in superficie almeno: posizioni critiche senza successore pronto, uscite volontarie recenti, pensionamenti entro 3 anni"
-  },
-  {
-   "criteri": [
-    "VA-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:158-196 i totali non si aprono per unità, sede, fascia d'età o anzianità",
-   "gravita": "grave",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Scomposizione per divisione, sede e fascia d'età con clic sul totale"
-  },
-  {
-   "criteri": [
-    "VA-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "la pagina non elenca problemi o segnali"
-  },
-  {
-   "criteri": [
-    "VA-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna proiezione dell'organico né collegamento a /scenarios",
-   "gravita": "media",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Proiezione a 12-36 mesi con pensionamenti e uscite attese, e il collegamento allo scenario what-if sullo stesso perimetro"
-  },
-  {
-   "criteri": [
-    "VA-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:74-78 quattro carte per quattro numeri senza confronto; la linea di andamento occupa una carta intera per 120×32 px",
-   "gravita": "media",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Contatori in una striscia compatta; il grafico occupa la sua carta"
-  },
-  {
-   "criteri": [
-    "VA-11"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:192-193 «Unità organizzative» è un conteggio senza decisione in una sintesi aziendale",
-   "gravita": "lieve",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Togliere il conteggio delle unità dalla sintesi; resta nella pagina della struttura"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le valutazioni come numero di valutazioni per trimestre in una linea, dove serviva la distribuzione dei giudizi; la copertura come tabella delle competenze più diffuse dove serviva fabbisogno contro disponibilità",
-   "gravita": "media",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Valutazioni: barre impilate per giudizio per ciclo; copertura: barre richieste/coperte per famiglia di competenze"
-  },
-  {
-   "criteri": [
-    "RA-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:97 lo stesso grafico (linea minima) per l'organico e per un conteggio per trimestre",
-   "gravita": "lieve",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Linea per lo stock dell'organico, barre per i conteggi per periodo"
-  },
-  {
-   "criteri": [
-    "RA-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "@heuresys/ui 1.7.2 dist/index.mjs riga 3930-3960: Sparkline riceve solo `data: number[]`, nessun valore al passaggio, nessun clic, nessuna legenda (dashboard/_components/vista-cruscotto.tsx:97)",
-   "gravita": "grave",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Grafico interattivo (recharts, come la Panoramica nuova) con valore e mese al passaggio e clic sul mese"
-  },
-  {
-   "criteri": [
-    "RA-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:97-101 niente assi, niente unità, solo primo e ultimo periodo",
-   "gravita": "media",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Assi con mesi in italiano e unità «persone»"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:254 «livello prevalente: <user_skill_proficiency>» passa il valore grezzo della colonna varchar; dashboard/_components/vista-cruscotto.tsx:147 lo legge testoLeggibile, che traduce solo i codici MAIUSCOLI o con trattino basso",
-   "misura": "su RTL: valori di user_skill_proficiency e come appaiono a video"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:98-101 stampa il periodo grezzo del server: «2026-11» e «2026-Q3» (dashboard/blocchi.ts:221, dashboard/blocchi.ts:268)",
-   "gravita": "media",
-   "classe": "periodo-grezzo-a-video",
-   "proposta": "Il periodo si scrive con formati(lingua): «nov 2026», «3° trim. 2026»"
-  },
-  {
-   "criteri": [
-    "RA-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "@heuresys/ui 1.7.2 dist/index.mjs riga 3942-3946: la linea va dal minimo al massimo della serie, non da zero: 156→160 persone sembra un raddoppio",
-   "gravita": "media",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Asse che parte da zero per gli stock, o la variazione scritta accanto"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Copertura delle competenze» non misura la copertura; «Rapporti conclusi» non dice di quale periodo; «Andamento delle valutazioni» sembra il giudizio e invece è un conteggio",
-   "gravita": "media",
-   "classe": "etichetta-che-inganna",
-   "proposta": "«Le 15 competenze più diffuse», «Uscite negli ultimi 12 mesi», «Valutazioni chiuse per trimestre» se restano; meglio sostituire le misure (VA-01)"
-  },
-  {
-   "criteri": [
-    "ET-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "common.json glossario.concetti (105 termini): nessuna voce per «Persone in servizio», «Rapporti conclusi», «Posizioni attive», «Unità organizzative»; components/indicatori-leggibili.tsx:31 mostra l'aiuto solo se la voce c'è",
-   "gravita": "media",
-   "classe": "indicatore-senza-glossario",
-   "proposta": "Una voce di glossario per ogni contatore dei cruscotti, con base e periodo"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:254 il livello di competenza è il valore della colonna",
-   "misura": "su RTL: il dettaglio «livello prevalente» mostra parole, non codici"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:254 «livello prevalente: …» è composto in italiano dal server: con l'inglese scelto resta italiano",
-   "gravita": "media",
-   "classe": "testo-composto-nel-server",
-   "proposta": "Il server dà il codice del livello; la frase la compone la pagina con t()"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "titolo «Dashboard Azienda» (locales/it/admin.json dashboard.catalogo.famiglie.company) contro voce «Panoramica azienda»; «Persone in servizio» qui, «Persone attive» in /dashboard/platform (dashboard/blocchi.ts:647), «Utenti» in /dashboard/tenant",
-   "gravita": "media",
-   "classe": "definizioni-diverse-di-persona",
-   "proposta": "Un solo termine, «Persone in servizio», con una sola definizione (assegnazione attiva, utenze di servizio escluse) in tutti i cruscotti"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:233-262 «Copertura delle competenze» calcola le 15 competenze più diffuse (count per competenza, LIMIT 15), non la copertura; dashboard/blocchi.ts:264-289 «Andamento delle valutazioni» calcola count(*) per trimestre, non l'esito",
-   "gravita": "grave",
-   "classe": "etichetta-che-inganna",
-   "proposta": "Rinominare secondo il calcolo o, meglio, calcolare la misura che il nome promette (VA-01)"
-  },
-  {
-   "criteri": [
-    "ET-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "titoli che dicono la forma o ingannano: «Copertura delle competenze», «Andamento delle valutazioni»",
-   "gravita": "media",
-   "classe": "etichetta-che-inganna",
-   "proposta": "Titoli che dicono che cosa si trova (vedi ET-01)"
-  },
-  {
-   "criteri": [
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:812 colonne Competenza, Livello, Persone: manca quante ne servono e dove mancano",
-   "gravita": "lieve",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Colonne: competenza, persone che la hanno, posizioni che la chiedono, scoperto"
-  },
-  {
-   "criteri": [
-    "TB-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:812 intestazioni brevi e parlanti: «Competenza», «Livello», «Persone»"
-  },
-  {
-   "criteri": [
-    "TB-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:259 ordine per persone decrescente, coerente con la domanda della tabella"
-  },
-  {
-   "criteri": [
-    "TB-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "15 righe, meno di una pagina"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuno stato"
-  },
-  {
-   "criteri": [
-    "TB-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:126-153 la competenza non apre chi la possiede né dove manca",
-   "gravita": "media",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Clic sulla competenza: finestra con le persone e le posizioni che la chiedono"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "tabella di frequenze: un totale non ha senso"
-  },
-  {
-   "criteri": [
-    "SP-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il primo schermo mostra quattro conteggi e una linea minima, nessun segnale",
-   "gravita": "media",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Primo schermo: i segnali dell'azienda e i sei riquadri con confronto"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "layout.tsx:546 `inizialeMaiuscola` mette maiuscola solo la prima lettera: «Panoramica azienda» invece di «Panoramica Azienda»",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "Etichette delle voci con l'iniziale maiuscola su ogni parola piena (regola NV-02), nel file shell.json o in una funzione unica"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "voce «Panoramica azienda», titolo «Dashboard Azienda» (locales/it/admin.json dashboard.catalogo.famiglie.company)",
-   "gravita": "lieve",
-   "classe": "titolo-diverso-dalla-voce",
-   "proposta": "Il titolo è il nome della voce"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una sintesi aziendale nel gruppo DASHBOARD"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale degli agenti sulla pagina",
-   "gravita": "grave",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Striscia «Che cosa hanno trovato gli agenti» sul perimetro dell'azienda (come proposto per i Contesti), dai segnalatori F4a"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna modifica o azione mostrata"
-  },
-  {
-   "criteri": [
-    "AG-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna frase di sintesi: solo numeri",
-   "gravita": "media",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Una o due frasi generate sui dati: che cosa è cambiato, dove, perché"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:97 Sparkline senza `ariaLabel`: il lettore di schermo legge l'inglese di ripiego «Sparkline trend» (@heuresys/ui 1.7.2 dist/index.mjs riga 3939)",
-   "gravita": "lieve",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "ariaLabel con il nome della vista e l'ultimo valore, nella lingua scelta"
-  },
-  {
-   "criteri": [
-    "RS-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "conteggi per competenza e per trimestre: nessun dato riservato del singolo (EVALUATION conta solo quante valutazioni)"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "Workday People Analytics individua «top drivers, risks, and opportunities», scrive la storia del dato («the story, not just a number»), offre confronti con altre aziende e aree come composizione dell'organizzazione e retention and attrition (https://www.workday.com/en-ca/products/analytics-reporting/augmented-analytics.html, letta il 2026-12-07); qui quattro conteggi senza confronto, senza scomposizione e senza narrazione",
-   "gravita": "grave",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Organico con assunzioni, uscite e tasso di turnover per unità e sede, scomposizione con clic, frase di sintesi e fattori principali"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "in dieci secondi si vedono quattro numeri e una linea minima: impressione di scatola vuota",
-   "gravita": "grave",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Vedi VA-02 e AG-01"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "con RTL popolata le viste dovrebbero essere piene",
-   "misura": "su RTL: nessuna vista vuota o a zero"
-  },
-  {
-   "criteri": [
-    "MK-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:222 la serie dell'organico parte da 23 mesi fa: 24 punti su 36 mesi di storia di RTL",
-   "gravita": "media",
-   "classe": "serie-corta",
-   "proposta": "36 mesi, con i fatti della storia segnati sulla linea"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la Panoramica nuova (A-016) ha grafici veri e riquadri curati; questa pagina usa il disegno generico per forma",
-   "gravita": "media",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Portare la pagina sul disegno della Panoramica o toglierla (PC-08)"
-  },
-  {
-   "criteri": [
-    "PC-09",
-    "VA-13",
-    "VA-14",
-    "VA-15",
-    "RA-11",
-    "ET-11",
-    "ET-12",
-    "SP-08",
-    "IN-11",
-    "AG-09",
-    "MK-06",
-    "MK-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-05",
-    "RS-06",
-    "RS-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/dashboard/company",
+  "gruppo": "DASHBOARD",
+  "sottogruppo": "Azienda",
+  "voce": "Panoramica azienda",
+  "file": "apps/web/src/app/(authenticated)/dashboard/[famiglia]/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:116-121 dispone le viste nell'ordine del catalogo in una griglia a due colonne; nessuna sezione di eccezioni",
+      "gravita": "media",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Ossatura fissa delle pagine di sintesi: sintesi con confronto, andamento, eccezioni e segnali, dettaglio; il catalogo dichiara in quale fascia sta ogni vista"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:96-104 la descrizione dell'intestazione dice solo «N viste» (locales/it/admin.json dashboard.famiglie.vistePlurale): né perimetro, né numero di persone, né data",
+      "gravita": "media",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Sotto il titolo: perimetro (tenant o catena), persone comprese, data e ora del calcolo"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:64-158 nessuna vista mostra quando è stato calcolato il dato né la fonte",
+      "gravita": "media",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Ogni vista porta in calce «calcolato il gg/mm/aaaa hh:mm da <fonte>», dato dall'API"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:61 `n = Number(v ?? 0)` trasforma un valore mancante in zero: zero e dato assente non si distinguono",
+      "gravita": "lieve",
+      "classe": "zero-per-mancante",
+      "proposta": "I fornitori restituiscono null per il dato assente e la vista lo scrive «non disponibile» con il motivo"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:76 StatsCard senza `unit` né `description` (le props esistono: @heuresys/ui 1.7.2 dist/index.mjs StatsCardProps unit/trend/description); le serie dashboard/_components/vista-cruscotto.tsx:97 senza unità",
+      "gravita": "media",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Il fornitore dichiara unità e base di ogni contatore e serie; la vista le passa a StatsCard"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:66-81 contatori non cliccabili; dashboard/_components/vista-cruscotto.tsx:126-153 righe di EntityTable senza `onRowClick` né collegamento",
+      "gravita": "media",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Ogni contatore e ogni riga apre l'elenco o la scheda da cui nasce (persone, posizioni, corse), con il filtro già impostato"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:46 unici colori: text-danger per vista negata e text-warning per mascherata, coerenti con il significato; nessun colore scritto a mano"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:151 `numero(v, 2)` usa maximumFractionDigits (lib/format.ts:116-118): i conteggi interi restano senza decimali"
+    },
+    {
+      "criteri": [
+        "RA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun organigramma né grafo nella pagina"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non elenca persone"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json dashboard.famiglie.vistePlurale/_one: plurali con le forme di i18next"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json dashboard.famiglie.motivoMasked/motivoDenied/nonDisponibileTesto: testi umani senza codici"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px delle tabelle della pagina"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:131-153 al più tre colonne dentro una carta di mezza larghezza: nessuno scorrimento orizzontale"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:131 pagine da 25 righe con paginazione"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:141-152 le colonne vuote su tutte le righe non si disegnano; cella vuota «—»"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 390 px"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:117 `grid gap-4 lg:grid-cols-2` affianca carte di natura e altezza diverse (contatori, linea di 120×32 px, tabella fino a 15-30 righe) senza altezza comune",
+      "gravita": "media",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Griglia a righe di altezza uniforme: contatori su una riga intera, grafici e tabelle a coppie con altezza fissa e scorrimento interno"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pagina di 3-4 carte, sotto le tre schermate"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:93-105 usa PageHeader comune"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx usa Card, CardHeader e CardContent di @heuresys/ui come le altre pagine"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:64-158 tutte le viste hanno lo stesso peso visivo; nessun valore in evidenza",
+      "gravita": "lieve",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "In testa il segnale più importante del perimetro, in grande; i conteggi di contorno in piccolo"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun elemento cliccabile oltre alla paginazione delle tabelle (l'assenza è giudicata in VA-12 e TB-10)"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx e dashboard/_components/vista-cruscotto.tsx: nessun pulsante, nessun gestore vuoto"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione nella pagina"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun lavoro bloccante: solo lettura"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna finestra di dettaglio (l'assenza è giudicata in TB-10)"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx: niente sembra cliccabile senza esserlo"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio giudicato una volta sul guscio comune, non pagina per pagina"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun filtro né scheda da ricordare"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:78-86 la voce compare solo con il permesso (/v1/me/interfaces) e la pagina disegna anche le viste trattenute con il perché"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la rotta è una voce della barra"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello, non di dettaglio"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:107 e components/stato-pagina.tsx:32-44: durante il caricamento una riga «Caricamento» con la rotella, non lo scheletro delle viste",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro delle carte (Skeleton di @heuresys/ui) con il numero di viste del catalogo"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json dashboard.famiglie.vuotoValori/vuotoAndamento/vuotoRighe: «Nessun valore nel tuo perimetro» senza motivo né passo successivo",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Il fornitore dice perché è vuoto (nessun dato nel periodo, tabella non popolata, perimetro senza unità) e la vista lo scrive con il passo da fare"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:108-114 StatoErrore con titolo e «Riprova»"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:78-86 «Questa dashboard non esiste o non rientra nei tuoi permessi», senza rivelare quale dei due"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/service.ts:213 `Promise.all` sui fornitori: se una vista lancia un errore cade tutta la risposta e la pagina mostra solo «Dati della dashboard non raggiungibili»",
+      "gravita": "media",
+      "classe": "errore-di-una-vista-fa-cadere-tutto",
+      "proposta": "Promise.allSettled: la vista che fallisce porta il suo errore, le altre restano"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:46-62 due chiamate in cascata (catalogo, poi dati)",
+      "misura": "processo A: tempo alla pagina utilizzabile"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/*"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale di agente (l'assenza è giudicata in AG-01)"
+    },
+    {
+      "criteri": [
+        "AG-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta di agente"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente a video"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "i dati arrivano da /v1/dashboard/catalog/:code/data (dashboard/service.ts); non è verificato che l'agente abbia lo strumento equivalente",
+      "misura": "cercare lo strumento dell'agente che legge il catalogo dei cruscotti (apps/api/src/modules/advisor, agent-capabilities)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto e tastiera si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:36 vista negata e mascherata hanno icona (Lock, EyeOff) e testo, non solo colore"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:98 testo più piccolo `text-xs` (12 px)"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:93 PageHeader con h1; dashboard/_components/vista-cruscotto.tsx:68 titoli di vista h2"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/service.ts:218-228 una vista mascherata non porta alcun valore, neppure aggregato"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun nome di persona nella pagina"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:136-196 i calcolatori lavorano sul perimetro delle unità del tenant; nessuna chiamata /v1/me/*"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/service.ts:203-206 per chi non ha il livello TENANT il perimetro diventa la sua catena (`unitaNelPerimetroOrganizzativo`) e la pagina continua a chiamarsi «Dashboard Azienda» senza dirlo",
+      "gravita": "grave",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "L'API restituisce il perimetro effettivo (tenant intero o catena con nome e persone) e ogni vista lo scrive in testa"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il sottogruppo Azienda mette insieme tre pagine di natura diversa: la sintesi HR dell'azienda (questa), la configurazione tecnica del tenant (/dashboard/tenant) e lo stato della piattaforma (/dashboard/platform)",
+      "gravita": "media",
+      "classe": "sottogruppo-azienda-disomogeneo",
+      "proposta": "Azienda tiene le sole sintesi del perimetro aziendale; tenant e piattaforma vanno in Organizzazione › Configurazione › Piattaforma"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:158-196 «Persone in servizio» e dashboard/blocchi.ts:201-231 ultimo punto dell'andamento sono calcolati da due query diverse",
+      "misura": "su RTL: ultimo punto di company/andamento-organico = company/headcount.attivi = 158 del Contesto Generale"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "000316_modello_dei_cruscotti.sql:156 e 444 danno dashboard_company:view a TENANT_ADMIN, che per ADR-0067 è un mandato tecnico senza ruolo sui contenuti HR",
+      "misura": "permessi e domini effettivi di TENANT_ADMIN (Gallo, Pietro) su dashboard_company:view e sulle classi PERSONAL ed EVALUATION in produzione"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/page.tsx:192-203 la Panoramica disegna le stesse quattro viste di /v1/dashboard/catalog/company/data: due voci della barra per lo stesso contesto",
+      "gravita": "media",
+      "classe": "pagina-doppione",
+      "proposta": "Decidere con il thread della Panoramica: o Panoramica azienda diventa la sintesi HR completa del tenant e la Panoramica non la ripete, o la voce si toglie"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:158-196 «Persone in servizio» ha una query propria, diversa da quelle di /users, della Panoramica e dei Contesti",
+      "misura": "su RTL lo stesso numero (158) in /dashboard/company, /users, Contesto Generale e Panoramica"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "valori dei contatori e delle due serie",
+      "misura": "su RTL: contatori di company/headcount e punti delle serie plausibili (nessun salto da consolidamento)"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:158-196 «Rapporti conclusi» conta tutte le uscite di sempre, senza periodo; dashboard/blocchi.ts:264-289 le valutazioni dall'inizio della storia",
+      "gravita": "media",
+      "classe": "misura-senza-periodo",
+      "proposta": "Uscite e assunzioni degli ultimi 12 mesi con il periodo nel titolo; le valutazioni sul ciclo corrente"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:233-262 le 15 competenze più diffuse",
+      "misura": "su RTL: le 15 competenze sono del credito e non di altre industrie"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:250-258 ogni riga ha competenza, livello e persone"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "nomi delle competenze del perimetro",
+      "misura": "su RTL: nessuna competenza di prova fra le 15"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:259 `LIMIT 15` sulla copertura delle competenze senza dire su quante competenze del perimetro",
+      "gravita": "lieve",
+      "classe": "elenco-troncato-in-silenzio",
+      "proposta": "Titolo «Le 15 competenze più diffuse su N» oppure elenco paginato dal server con il totale"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:221-226 mesi generati dal server; dashboard/blocchi.ts:268 trimestri dalle date di fine periodo"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:259 GROUP BY sull'identificativo: due competenze con lo stesso nome in catalogo globale e del tenant comparirebbero due volte",
+      "misura": "su RTL: nomi ripetuti fra le 15 righe"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Copertura delle competenze» (dashboard/blocchi.ts:233-262) mostra le competenze più diffuse, non la copertura rispetto al fabbisogno; «Andamento delle valutazioni» (dashboard/blocchi.ts:264-289) conta quante valutazioni si chiudono per trimestre, non come vanno",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Copertura = posizioni con le competenze richieste coperte / scoperte; valutazioni = distribuzione dei giudizi e confronto col ciclo prima"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quattro conteggi (persone, uscite di sempre, posizioni, unità), le competenze più diffuse e il numero di valutazioni: nessun dato serve a prevedere",
+      "gravita": "grave",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Sintesi HR dell'azienda sul modello dei sei riquadri dei Contesti (organico, uscite, continuità, merito, conformità, tempo) con i calcolatori del cockpit"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:76 i contatori non hanno termine di confronto (la prop `trend` di StatsCard non è usata)",
+      "gravita": "grave",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Ogni contatore con la variazione su 12 mesi o sul mese prima, dal server"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:97-101 l'andamento è una linea di 120×32 px con solo il primo e l'ultimo mese; i contatori non hanno andamento",
+      "gravita": "media",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Grafico a linea vero con 36 mesi, assi e valori, accanto ai contatori la loro mini-tendenza"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna vista segnala anomalie",
+      "gravita": "grave",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Fascia «Che cosa è fuori norma» con il perché e la proposta"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "solo conteggi da anagrafica; nessun rischio, nessuna posizione critica, nessuna scadenza",
+      "gravita": "grave",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Portare in superficie almeno: posizioni critiche senza successore pronto, uscite volontarie recenti, pensionamenti entro 3 anni"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:158-196 i totali non si aprono per unità, sede, fascia d'età o anzianità",
+      "gravita": "grave",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Scomposizione per divisione, sede e fascia d'età con clic sul totale"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non elenca problemi o segnali"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna proiezione dell'organico né collegamento a /scenarios",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Proiezione a 12-36 mesi con pensionamenti e uscite attese, e il collegamento allo scenario what-if sullo stesso perimetro"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:74-78 quattro carte per quattro numeri senza confronto; la linea di andamento occupa una carta intera per 120×32 px",
+      "gravita": "media",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Contatori in una striscia compatta; il grafico occupa la sua carta"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:192-193 «Unità organizzative» è un conteggio senza decisione in una sintesi aziendale",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Togliere il conteggio delle unità dalla sintesi; resta nella pagina della struttura"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le valutazioni come numero di valutazioni per trimestre in una linea, dove serviva la distribuzione dei giudizi; la copertura come tabella delle competenze più diffuse dove serviva fabbisogno contro disponibilità",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Valutazioni: barre impilate per giudizio per ciclo; copertura: barre richieste/coperte per famiglia di competenze"
+    },
+    {
+      "criteri": [
+        "RA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:97 lo stesso grafico (linea minima) per l'organico e per un conteggio per trimestre",
+      "gravita": "lieve",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Linea per lo stock dell'organico, barre per i conteggi per periodo"
+    },
+    {
+      "criteri": [
+        "RA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "@heuresys/ui 1.7.2 dist/index.mjs riga 3930-3960: Sparkline riceve solo `data: number[]`, nessun valore al passaggio, nessun clic, nessuna legenda (dashboard/_components/vista-cruscotto.tsx:97)",
+      "gravita": "grave",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Grafico interattivo (recharts, come la Panoramica nuova) con valore e mese al passaggio e clic sul mese"
+    },
+    {
+      "criteri": [
+        "RA-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:97-101 niente assi, niente unità, solo primo e ultimo periodo",
+      "gravita": "media",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Assi con mesi in italiano e unità «persone»"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:254 «livello prevalente: <user_skill_proficiency>» passa il valore grezzo della colonna varchar; dashboard/_components/vista-cruscotto.tsx:147 lo legge testoLeggibile, che traduce solo i codici MAIUSCOLI o con trattino basso",
+      "misura": "su RTL: valori di user_skill_proficiency e come appaiono a video"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:98-101 stampa il periodo grezzo del server: «2026-11» e «2026-Q3» (dashboard/blocchi.ts:221, dashboard/blocchi.ts:268)",
+      "gravita": "media",
+      "classe": "periodo-grezzo-a-video",
+      "proposta": "Il periodo si scrive con formati(lingua): «nov 2026», «3° trim. 2026»"
+    },
+    {
+      "criteri": [
+        "RA-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "@heuresys/ui 1.7.2 dist/index.mjs riga 3942-3946: la linea va dal minimo al massimo della serie, non da zero: 156→160 persone sembra un raddoppio",
+      "gravita": "media",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Asse che parte da zero per gli stock, o la variazione scritta accanto"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Copertura delle competenze» non misura la copertura; «Rapporti conclusi» non dice di quale periodo; «Andamento delle valutazioni» sembra il giudizio e invece è un conteggio",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "«Le 15 competenze più diffuse», «Uscite negli ultimi 12 mesi», «Valutazioni chiuse per trimestre» se restano; meglio sostituire le misure (VA-01)"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "common.json glossario.concetti (105 termini): nessuna voce per «Persone in servizio», «Rapporti conclusi», «Posizioni attive», «Unità organizzative»; components/indicatori-leggibili.tsx:31 mostra l'aiuto solo se la voce c'è",
+      "gravita": "media",
+      "classe": "indicatore-senza-glossario",
+      "proposta": "Una voce di glossario per ogni contatore dei cruscotti, con base e periodo"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:254 il livello di competenza è il valore della colonna",
+      "misura": "su RTL: il dettaglio «livello prevalente» mostra parole, non codici"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:254 «livello prevalente: …» è composto in italiano dal server: con l'inglese scelto resta italiano",
+      "gravita": "media",
+      "classe": "testo-composto-nel-server",
+      "proposta": "Il server dà il codice del livello; la frase la compone la pagina con t()"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "titolo «Dashboard Azienda» (locales/it/admin.json dashboard.catalogo.famiglie.company) contro voce «Panoramica azienda»; «Persone in servizio» qui, «Persone attive» in /dashboard/platform (dashboard/blocchi.ts:647), «Utenti» in /dashboard/tenant",
+      "gravita": "media",
+      "classe": "definizioni-diverse-di-persona",
+      "proposta": "Un solo termine, «Persone in servizio», con una sola definizione (assegnazione attiva, utenze di servizio escluse) in tutti i cruscotti"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:233-262 «Copertura delle competenze» calcola le 15 competenze più diffuse (count per competenza, LIMIT 15), non la copertura; dashboard/blocchi.ts:264-289 «Andamento delle valutazioni» calcola count(*) per trimestre, non l'esito",
+      "gravita": "grave",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Rinominare secondo il calcolo o, meglio, calcolare la misura che il nome promette (VA-01)"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "titoli che dicono la forma o ingannano: «Copertura delle competenze», «Andamento delle valutazioni»",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Titoli che dicono che cosa si trova (vedi ET-01)"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:812 colonne Competenza, Livello, Persone: manca quante ne servono e dove mancano",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Colonne: competenza, persone che la hanno, posizioni che la chiedono, scoperto"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:812 intestazioni brevi e parlanti: «Competenza», «Livello», «Persone»"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:259 ordine per persone decrescente, coerente con la domanda della tabella"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "15 righe, meno di una pagina"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:126-153 la competenza non apre chi la possiede né dove manca",
+      "gravita": "media",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Clic sulla competenza: finestra con le persone e le posizioni che la chiedono"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "tabella di frequenze: un totale non ha senso"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo mostra quattro conteggi e una linea minima, nessun segnale",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Primo schermo: i segnali dell'azienda e i sei riquadri con confronto"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "layout.tsx:546 `inizialeMaiuscola` mette maiuscola solo la prima lettera: «Panoramica azienda» invece di «Panoramica Azienda»",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "Etichette delle voci con l'iniziale maiuscola su ogni parola piena (regola NV-02), nel file shell.json o in una funzione unica"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Panoramica azienda», titolo «Dashboard Azienda» (locales/it/admin.json dashboard.catalogo.famiglie.company)",
+      "gravita": "lieve",
+      "classe": "titolo-diverso-dalla-voce",
+      "proposta": "Il titolo è il nome della voce"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una sintesi aziendale nel gruppo DASHBOARD"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale degli agenti sulla pagina",
+      "gravita": "grave",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Striscia «Che cosa hanno trovato gli agenti» sul perimetro dell'azienda (come proposto per i Contesti), dai segnalatori F4a"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna modifica o azione mostrata"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna frase di sintesi: solo numeri",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una o due frasi generate sui dati: che cosa è cambiato, dove, perché"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:97 Sparkline senza `ariaLabel`: il lettore di schermo legge l'inglese di ripiego «Sparkline trend» (@heuresys/ui 1.7.2 dist/index.mjs riga 3939)",
+      "gravita": "lieve",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "ariaLabel con il nome della vista e l'ultimo valore, nella lingua scelta"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "conteggi per competenza e per trimestre: nessun dato riservato del singolo (EVALUATION conta solo quante valutazioni)"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Workday People Analytics individua «top drivers, risks, and opportunities», scrive la storia del dato («the story, not just a number»), offre confronti con altre aziende e aree come composizione dell'organizzazione e retention and attrition (https://www.workday.com/en-ca/products/analytics-reporting/augmented-analytics.html, letta il 2026-12-07); qui quattro conteggi senza confronto, senza scomposizione e senza narrazione",
+      "gravita": "grave",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Organico con assunzioni, uscite e tasso di turnover per unità e sede, scomposizione con clic, frase di sintesi e fattori principali"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in dieci secondi si vedono quattro numeri e una linea minima: impressione di scatola vuota",
+      "gravita": "grave",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Vedi VA-02 e AG-01"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "con RTL popolata le viste dovrebbero essere piene",
+      "misura": "su RTL: nessuna vista vuota o a zero"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:222 la serie dell'organico parte da 23 mesi fa: 24 punti su 36 mesi di storia di RTL",
+      "gravita": "media",
+      "classe": "serie-corta",
+      "proposta": "36 mesi, con i fatti della storia segnati sulla linea"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la Panoramica nuova (A-016) ha grafici veri e riquadri curati; questa pagina usa il disegno generico per forma",
+      "gravita": "media",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Portare la pagina sul disegno della Panoramica o toglierla (PC-08)"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra un catalogo comune: la copertura conta le competenze possedute dalle persone del perimetro (dashboard/blocchi.ts:233-262), non le voci di un catalogo"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la risposta porta `scope` e `generatedAt` (modules/dashboard/service.ts:247-249, schemas/dashboard.ts:263-269) e il catalogo `deniedBlockCount` (modules/dashboard/service.ts:117), ma la pagina legge solo i blocchi (page.tsx:118) e nella descrizione conta solo i mascherati (page.tsx:98-101): non si vede su quale perimetro è calcolato il cruscotto, quando, né quante viste sono negate",
+      "gravita": "media",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Mostrare in testa perimetro e ora del calcolo («Perimetro: …, calcolato alle …») e dire anche le viste negate accanto alle mascherate, oppure togliere i campi dall'API"
+    },
+    {
+      "criteri": [
+        "VA-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra piani né scadenze: contatori, andamenti ed elenchi (dashboard/_components/vista-cruscotto.tsx:64-158)"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha code di lavoro con voci in attesa di una decisione"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafo, flusso o Gantt: solo contatori, andamenti a linea ed elenchi (dashboard/_components/vista-cruscotto.tsx:85-107)"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'intestazione «Livello» della copertura delle competenze (locales/it/admin.json:1154, dashboard/blocchi.ts:813) contiene il livello prevalente della competenza (dashboard/blocchi.ts:258), ma la tabella comune la aggancia al glossario per parola (components/data-table-panel.tsx:251, lib/glossario.ts:53) e spiega «il livello d'inquadramento del contratto collettivo» (locales/it/common.json:2369-2371)",
+      "gravita": "media",
+      "classe": "spiegazione-per-omonimia",
+      "proposta": "Rinominare la colonna «Livello di padronanza» e dare al glossario una voce propria, oppure passare alla colonna la chiave del concetto invece di cercarlo per parola"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Unità organizzative» qui conta tutte le unità del perimetro, chiuse comprese (dashboard/blocchi.ts:136-146 senza filtro sulle attive, dashboard/blocchi.ts:183 e 191), mentre nel cruscotto di piattaforma lo stesso nome conta le sole attive (dashboard/blocchi.ts:639 e 647); e «Livello» vale qui padronanza della competenza, nel glossario inquadramento contrattuale (locales/it/common.json:2369-2371)",
+      "gravita": "lieve",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "Contare le sole unità attive anche nel perimetro aziendale (o chiamarle «unità, chiuse comprese») e rinominare «Livello» in «Livello di padronanza»"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha moduli di scrittura: si apre con titolo e viste (dashboard/[famiglia]/page.tsx:94-121)"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non scrive niente: solo due letture (dashboard/[famiglia]/page.tsx:48-63)"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna approvazione o rifiuto nella pagina"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le viste leggono assegnazioni, posizioni, competenze e valutazioni vive (dashboard/blocchi.ts:158-289)"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione interna: la pagina e la vista non hanno note di revisione, campi di appunti né tracce di prova (dashboard/[famiglia]/page.tsx:94-121, dashboard/_components/vista-cruscotto.tsx:30-158)"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna percentuale di raggiungimento di obiettivi o indicatori"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna previsione né scenario"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "/dashboard apre tutte le aree del quadro (lib/quadro-aree.ts:15 e 22) e la lente della formazione in ritardo dice che «un obbligo formativo scaduto è un rilievo in caso di verifica» (modules/quadro/lenti.ts:397-398) senza la norma che lo impone né la periodicità",
+      "gravita": "lieve",
+      "classe": "obbligo-senza-norma",
+      "proposta": "La lente nomina la norma dell'obbligo (per esempio l'Accordo Stato-Regioni per la sicurezza) e la scadenza calcolata dalla data in cui l'obbligo è nato"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari what-if"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha schede orizzontali (dashboard/[famiglia]/page.tsx:94-121)"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro del cruscotto porta il segnale «N persone entrano con la sola password» con il rimando «Regole del secondo fattore» (modules/quadro/lenti.ts:477-480), ma la pagina d'arrivo legge regole, esenzioni e aziende (admin/mfa-policy/page.tsx:184, admin/mfa-policy/page.tsx:273, admin/mfa-policy/page.tsx:281) e non mostra quali persone entrano con la sola password",
+      "gravita": "lieve",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Il rimando apre l'elenco delle persone senza secondo fattore (utenti filtrati), e la pagina delle regole tiene il conto in testa"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il cruscotto lo vede anche il CEO (db/migrations/000316_modello_dei_cruscotti.sql:158), che ha il perimetro a sotto-albero (lib/scope/resolver.ts:154-159); per lui le lenti con `$2::uuid[] IS NULL` restituiscono zero senza girare (modules/quadro/lenti.ts:186, 409, 449, 467, 492, 514, 550, 569), le due degli accessi trasformano lo zero in «Ogni utenza attiva ha un ruolo» e «Tutte le utenze hanno il secondo fattore» (modules/quadro/lenti.ts:455, 475) e il conto delle verifiche le include (modules/quadro/service.ts:96)",
+      "gravita": "media",
+      "classe": "verifica-esclusa-contata-come-fatta",
+      "proposta": "Le lenti che non girano per il perimetro di chi guarda si escludono prima del conto, e il quadro dice quali verifiche non valgono per lui"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una vista mascherata o negata si dichiara: icona del lucchetto o dell'occhio barrato, motivo e classi di dato (dashboard/_components/vista-cruscotto.tsx:30-58)"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce eredita l'unione delle classi delle sue viste (db/migrations/000326_le_otto_famiglie_di_cruscotto_hanno_una_pagina.sql:131-137), dichiarate vista per vista (db/migrations/000316_modello_dei_cruscotti.sql:296-318)"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "TENANT_ADMIN apre la pagina (db/migrations/000316_modello_dei_cruscotti.sql:156), ma ogni vista con classi di persona passa dalla matrice dei domini (modules/dashboard/service.ts:186-188, lib/scope/matrix.ts:176-189): senza un dominio HR la vista è negata e non riceve dati (modules/dashboard/service.ts:213-215)"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra regole, permessi o impostazioni come vigenti"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro del cruscotto apre l'area delle assenze (lib/quadro-aree.ts:15 e 22) e la lente «ferie accumulate» avvisa sopra i 20 giorni da godere in qualunque mese (modules/quadro/lenti.ts:309-312), senza la quota maturata a oggi",
+      "gravita": "media",
+      "classe": "calcolo-che-ignora-il-calendario",
+      "proposta": "La soglia si confronta con le ferie attese a oggi (maturate meno godute in proporzione ai mesi trascorsi), oppure scatta solo nell'ultimo trimestre"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra a una persona un punteggio calcolato su di lei (rischio, capacità, potenziale): ADR-0031 non ha qui un oggetto"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non tiene decisioni che chi guarda deve dare"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è una pagina di controllo degli agenti e non mostra agenti da governare"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il quadro si presenta come «Da guardare» (locales/it/common.json:2673) e non come lavoro di un agente: le regole non si spacciano per agenti"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non nomina nessun agente, Capo o segnalatore"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "/dashboard apre tutte le aree (lib/quadro-aree.ts:15 e 22), comprese «personale» e «contatti»: sul cruscotto dell'azienda compaiono anche gli obiettivi e la formazione di chi guarda (modules/quadro/lenti.ts:624-646) e i contatti commerciali da richiamare (modules/quadro/lenti.ts:565-580)",
+      "gravita": "lieve",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "Dare a ogni famiglia di cruscotto le sue aree (Azienda: organizzazione, persone, valutazioni, formazione) invece del prefisso /dashboard"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro montato dall'intestazione (components/intestazione-pagina.tsx:43) mostra la voce con «Risolvi» e il rimando (components/quadro-insight.tsx:55-70), e lo schema dell'insight non ha un campo di giudizio (packages/shared/src/schemas/quadro.ts:39-50): chi legge un segnale non può dire se è utile o sbagliato, e niente torna alla lente",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Aggiungere a ogni voce del quadro «utile / inutile / sbagliata perché…», con una rotta che registri il giudizio per lente e per persona, e usarlo per tarare o spegnere la lente"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le unità del perimetro filtrano il tenant (dashboard/blocchi.ts:141) e ogni vista conta solo dentro quel perimetro (dashboard/blocchi.ts:158-196)"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la Panoramica che mostra gli stessi dati usa la stessa rotta e lo stesso componente (dashboard/page.tsx:190-203), quindi la stessa matrice di accesso"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha un modulo in cui la persona scriva qualcosa di sé"
+    }
+  ]
 }

@@ -1,990 +1,1114 @@
 {
- "rotta": "/admin/tassonomie",
- "gruppo": "ORGANIZZAZIONE",
- "sottogruppo": "Configurazione › Dati di base",
- "voce": "Tassonomie",
- "file": "apps/web/src/app/(authenticated)/admin/tassonomie/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "IN-09",
-    "NV-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-   "misura": "processo A: domanda all'assistente su un dato della pagina con PLATFORM_ADMIN e TENANT_ADMIN di RTL"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
-   "misura": "processo A: axe-core sulla pagina"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "errori di rete e console si vedono solo dal vivo",
-   "misura": "processo A: console e chiamate /v1/* della pagina"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 1440 px delle tabelle"
-  },
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/page.tsx:25-38 professioni, attività economiche, fasce dimensionali e modelli operativi: cataloghi del ramo Dati di base"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/catalogo-classi.tsx:152 la lettura non filtra per tenant né per industria; la pagina non dice se mostra tutto il catalogo o il perimetro del tenant",
-   "gravita": "media",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Dire «catalogo comune» o «il perimetro della tua azienda»"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "quattro carte impilate con forme diverse (classi con ricerca, fasce, modelli) accanto a sorelle con tabelle di corse (tavola in schede/2-organizzazione/configurazione.md)",
-   "gravita": "lieve",
-   "classe": "sottogruppo-configurazione-disomogeneo",
-   "proposta": "Schede per catalogo, con la stessa ossatura"
-  },
-  {
-   "criteri": [
-    "PC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/page.tsx:47-50 quattro cataloghi uno sotto l'altro, senza sintesi (voci per catalogo, ultimo aggiornamento, voci senza nome italiano)",
-   "gravita": "media",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Sintesi in testa e una scheda per catalogo"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun totale scomposto"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "I21: in advanced un tenant vede solo il proprio perimetro delle tassonomie; TENANT_ADMIN ha occupation_classification:read e enterprise_typing:read (000210_tenant_admin_permission_allowlist.sql:162 e :106) e admin/tassonomie/catalogo-classi.tsx:152 legge tutto lo schema",
-   "gravita": "grave",
-   "classe": "tassonomie-globali-senza-perimetro-del-tenant",
-   "proposta": "Filtrare per il perimetro del tenant (I21) e dichiararlo"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna data della versione del catalogo (ESCO v1.2.1, ATECO 2025) né dell'ultimo aggiornamento",
-   "gravita": "lieve",
-   "classe": "misura-senza-periodo",
-   "proposta": "Versione e data dell'ultimo aggiornamento accanto al titolo di ogni catalogo"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "Tassonomie e Dati di riferimento (/admin/dati-di-riferimento) trattano gli stessi cataloghi (ESCO, ATECO 2025): uno li mostra, l'altro li aggiorna, in due pagine",
-   "gravita": "media",
-   "classe": "pagina-doppione",
-   "proposta": "Una pagina per catalogo con contenuto e aggiornamento dalla fonte"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "i conti non compaiono altrove"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/catalogo-classi.tsx:28 updatedAt è nel dato ma non a video; nessun autore delle correzioni",
-   "gravita": "media",
-   "classe": "nessun-registro-delle-modifiche",
-   "proposta": "Ogni elenco di configurazione mostra chi ha fatto l'ultima modifica e quando (persona o agente per suo conto), dall'audit già registrato, e una scheda «Modifiche recenti»"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/catalogo-classi.tsx:67 livello mancante «—»"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "voci dai cataloghi",
-   "misura": "su produzione: /v1/occupation-classifications?scheme=ESCO restituisce nomi italiani"
-  },
-  {
-   "criteri": [
-    "VD-05",
-    "VD-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna misura"
-  },
-  {
-   "criteri": [
-    "VD-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "per RTL il catalogo dovrebbe partire dal credito",
-   "misura": "con TENANT_ADMIN di RTL: le attività ATECO mostrate sono tutte o solo 64.*"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "nomi italiani possibili mancanti",
-   "misura": "su produzione: voci ESCO senza nome italiano"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "catalogo pubblico"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/catalogo-classi.tsx:152 e 177-179 paginazione dal server con conto «da-a di totale»"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna data a video"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/catalogo-classi.tsx:185 una riga per id"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/page.tsx nessun commento su chi usa la pagina e che cosa decide",
-   "gravita": "lieve",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Scrivere chi la usa e la domanda"
-  },
-  {
-   "criteri": [
-    "VA-02",
-    "VA-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/catalogo-classi.tsx:181-190 nome, codice e livello: il catalogo è un elenco piatto; non si vede la gerarchia né quante posizioni del tenant usano ogni voce",
-   "gravita": "media",
-   "classe": "tassonomia-gerarchica-mostrata-piatta",
-   "proposta": "Albero con il padre e, per il tenant, le posizioni collegate"
-  },
-  {
-   "criteri": [
-    "VA-03",
-    "VA-04",
-    "VA-07",
-    "VA-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun confronto o andamento",
-   "gravita": "lieve",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Voci per livello e cambiamenti dall'ultima versione"
-  },
-  {
-   "criteri": [
-    "VA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale su voci senza traduzione o orfane",
-   "gravita": "lieve",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» in testa alla pagina, alimentata dal Capo della Divisione IT, con il perché e il collegamento alla riga"
-  },
-  {
-   "criteri": [
-    "VA-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun elenco di segnali"
-  },
-  {
-   "criteri": [
-    "VA-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/catalogo-classi.tsx:181 tabella compatta"
-  },
-  {
-   "criteri": [
-    "VA-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "colonne pertinenti"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/catalogo-classi.tsx:55-61 la riga si corregge in linea"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tabella per il catalogo"
-  },
-  {
-   "criteri": [
-    "RA-02",
-    "RA-03",
-    "RA-04",
-    "RA-08",
-    "RA-09",
-    "RA-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/catalogo-classi.tsx:67 livello come numero grezzo",
-   "gravita": "lieve",
-   "classe": "tassonomia-gerarchica-mostrata-piatta",
-   "proposta": "Rientro gerarchico invece del numero"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/catalogo-classi.tsx:177-179 conto per i18next"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuno stato"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/admin.json tassonomie.* in italiano"
-  },
-  {
-   "criteri": [
-    "ET-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun indicatore"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/catalogo-classi.tsx:66 il codice in monospazio come seconda colonna",
-   "gravita": "lieve",
-   "classe": "codice-tecnico-in-primo-piano",
-   "proposta": "Il codice resta (è parte del catalogo) ma dopo il nome e in grigio"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "testi tradotti"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Modelli operativi» qui, «modello di impianto» in /blueprints, «prototipo» in /consolidation",
-   "gravita": "lieve",
-   "classe": "un-concetto-molti-nomi",
-   "proposta": "Glossario del ramo"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna persona"
-  },
-  {
-   "criteri": [
-    "ET-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/catalogo-classi.tsx:182 intestazioni a maiuscola iniziale"
-  },
-  {
-   "criteri": [
-    "ET-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/page.tsx:25-38 titoli che dicono il catalogo"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/admin.json tassonomie.errore «…catalogo delle professioni» riusato per tutti i cataloghi (admin/tassonomie/catalogo-classi.tsx:174)",
-   "gravita": "lieve",
-   "classe": "etichetta-che-inganna",
-   "proposta": "Errore con il nome del catalogo"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "conto e colonne coerenti"
-  },
-  {
-   "criteri": [
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/catalogo-classi.tsx:181-190 manca il padre",
-   "gravita": "lieve",
-   "classe": "tassonomia-gerarchica-mostrata-piatta",
-   "proposta": "Vedi VA-02"
-  },
-  {
-   "criteri": [
-    "TB-02",
-    "TB-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tre colonne"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/catalogo-classi.tsx:21 pagine da 100 con Precedenti e Successivi"
-  },
-  {
-   "criteri": [
-    "TB-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ordine del server non dichiarato",
-   "gravita": "lieve",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Ordine per codice dichiarato"
-  },
-  {
-   "criteri": [
-    "TB-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/catalogo-classi.tsx:164-171 schema e ricerca"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuno stato"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/catalogo-classi.tsx:67 «—»"
-  },
-  {
-   "criteri": [
-    "TB-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la riga non apre la voce con padre, figli e posizioni collegate (solo correzione in linea)",
-   "gravita": "lieve",
-   "classe": "tassonomia-gerarchica-mostrata-piatta",
-   "proposta": "Dettaglio della voce"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "tabella scritta a mano",
-   "misura": "processo A: 390 px"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "non numerica"
-  },
-  {
-   "criteri": [
-    "SP-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "carte impilate"
-  },
-  {
-   "criteri": [
-    "SP-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il primo schermo è il catalogo delle professioni, il resto si scorre",
-   "gravita": "lieve",
-   "classe": "pagina-lunga-senza-schede",
-   "proposta": "Schede per catalogo"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/page.tsx:47-50 quattro carte lunghe impilate",
-   "gravita": "media",
-   "classe": "pagina-lunga-senza-schede",
-   "proposta": "Schede"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/page.tsx:42 PageHeader comune"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/page.tsx:41 contenitore `max-w-6xl`, le sorelle `max-w-7xl`",
-   "gravita": "lieve",
-   "classe": "sottogruppo-configurazione-disomogeneo",
-   "proposta": "max-w-7xl"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il catalogo è al centro"
-  },
-  {
-   "criteri": [
-    "IN-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuna finestra che ripete"
-  },
-  {
-   "criteri": [
-    "IN-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "comandi reali"
-  },
-  {
-   "criteri": [
-    "IN-03",
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/catalogo-classi.tsx:187 e 198 correzione e aggiunta solo con useScriveInPiattaforma (lib/scrive-in-piattaforma.ts:16-19)"
-  },
-  {
-   "criteri": [
-    "IN-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/catalogo-classi.tsx:114 dopo l'aggiunta il modulo si svuota senza esito scritto",
-   "gravita": "lieve",
-   "classe": "scrittura-senza-conferma",
-   "proposta": "Esito scritto"
-  },
-  {
-   "criteri": [
-    "IN-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/catalogo-classi.tsx:87 e 131-132 solo il testo del pulsante cambia",
-   "gravita": "lieve",
-   "classe": "attesa-senza-segnale",
-   "proposta": "Animazione"
-  },
-  {
-   "criteri": [
-    "IN-06",
-    "IN-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna finestra"
-  },
-  {
-   "criteri": [
-    "IN-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/catalogo-classi.tsx:87 e 131-132 correzione e aggiunta di voci del catalogo comune senza conferma né riepilogo; cataloghi-impresa.tsx:59 e 132 lo stesso per fasce e modelli",
-   "gravita": "media",
-   "classe": "scrittura-senza-conferma",
-   "proposta": "Conferma con prima e dopo, perché il catalogo è di tutti i tenant"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/catalogo-classi.tsx:146-147 schema, ricerca e pagina non nell'indirizzo",
-   "gravita": "lieve",
-   "classe": "stato-della-vista-non-nell-indirizzo",
-   "proposta": "Nell'indirizzo"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce «Tassonomie», una parola"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce «Tassonomie» (locales/it/shell.json nav.voci) e titolo «Tassonomie» (locales/it/admin.json:2436 tassonomie.titolo)"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/page.tsx:44-50 ogni carta compare solo con il suo permesso",
-   "misura": "con TENANT_ADMIN di RTL: quali carte compaiono"
-  },
-  {
-   "criteri": [
-    "NV-06",
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna rotta con parametro"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "cataloghi nei Dati di base"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/stato-pagina.tsx:32-44 StatoCaricamento è una rotella con «Caricamento», non lo scheletro della pagina",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro della tabella o delle carte in components/stato-pagina.tsx, con le righe e le colonne della pagina"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/catalogo-classi.tsx:180 StatoVuoto senza testo: non dice se il vuoto nasce dalla ricerca",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "«Nessuna voce per «…»» con Togli la ricerca"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/catalogo-classi.tsx:174 StatoErrore con Riprova"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/page.tsx:44-46 StatoNegato con il motivo"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ogni carta ha la sua chiamata e il suo errore"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "quattro chiamate",
-   "misura": "processo A: tempo"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale degli agenti",
-   "gravita": "lieve",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» in testa alla pagina, alimentata dal Capo della Divisione IT, con il perché e il collegamento alla riga"
-  },
-  {
-   "criteri": [
-    "AG-02",
-    "AG-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna proposta"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun autore delle correzioni",
-   "gravita": "media",
-   "classe": "nessun-registro-delle-modifiche",
-   "proposta": "Ogni elenco di configurazione mostra chi ha fatto l'ultima modifica e quando (persona o agente per suo conto), dall'audit già registrato, e una scheda «Modifiche recenti»"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo d'agente"
-  },
-  {
-   "criteri": [
-    "AG-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna sintesi",
-   "gravita": "lieve",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "«ESCO 1.2.1: 3.039 professioni, aggiornata il …»"
-  },
-  {
-   "criteri": [
-    "AC-02",
-    "AC-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/catalogo-classi.tsx:84-85 campi dentro label"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "testi text-sm"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/catalogo-classi.tsx:162 CardTitle h2 sotto l'h1"
-  },
-  {
-   "criteri": [
-    "RS-01",
-    "RS-02",
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "cataloghi pubblici"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "Un catalogo di mercato mostra la gerarchia e i collegamenti (professione-competenze). Nessuna fonte letta per questa pagina: giudizio dal codice",
-   "gravita": "lieve",
-   "classe": "tassonomia-gerarchica-mostrata-piatta",
-   "proposta": "Albero e legami"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "si capisce che sono cataloghi, non di quale perimetro",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Vedi PC-02"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "dipende dai cataloghi caricati",
-   "misura": "su produzione: le quattro carte non vuote"
-  },
-  {
-   "criteri": [
-    "MK-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "catalogo"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "admin/tassonomie/catalogo-classi.tsx:166 select nativo con SELECT_CLASS accanto a Input di @heuresys/ui",
-   "gravita": "lieve",
-   "classe": "sottogruppo-configurazione-disomogeneo",
-   "proposta": "Select comune"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "grep di «occupation-classifications, activity-classifications» in apps/api/src/modules/agent-capabilities e agent-access non trova strumenti dell'agente su questo dominio",
-   "misura": "confermare che l'agente non ha lo strumento equivalente alle azioni della pagina (occupation-classifications, activity-classifications) con lo stesso permesso: elenco degli strumenti dell'agente"
-  },
-  {
-   "criteri": [
-    "PC-09",
-    "VA-13",
-    "VA-14",
-    "VA-15",
-    "RA-11",
-    "ET-11",
-    "ET-12",
-    "SP-08",
-    "IN-11",
-    "AG-09",
-    "MK-06",
-    "MK-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-05",
-    "RS-06",
-    "RS-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/admin/tassonomie",
+  "gruppo": "ORGANIZZAZIONE",
+  "sottogruppo": "Configurazione › Dati di base",
+  "voce": "Tassonomie",
+  "file": "apps/web/src/app/(authenticated)/admin/tassonomie/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "IN-09",
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con PLATFORM_ADMIN e TENANT_ADMIN di RTL"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/* della pagina"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px delle tabelle"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/page.tsx:25-38 professioni, attività economiche, fasce dimensionali e modelli operativi: cataloghi del ramo Dati di base"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/catalogo-classi.tsx:152 la lettura non filtra per tenant né per industria; la pagina non dice se mostra tutto il catalogo o il perimetro del tenant",
+      "gravita": "media",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Dire «catalogo comune» o «il perimetro della tua azienda»"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quattro carte impilate con forme diverse (classi con ricerca, fasce, modelli) accanto a sorelle con tabelle di corse (tavola in schede/2-organizzazione/configurazione.md)",
+      "gravita": "lieve",
+      "classe": "sottogruppo-configurazione-disomogeneo",
+      "proposta": "Schede per catalogo, con la stessa ossatura"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/page.tsx:47-50 quattro cataloghi uno sotto l'altro, senza sintesi (voci per catalogo, ultimo aggiornamento, voci senza nome italiano)",
+      "gravita": "media",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Sintesi in testa e una scheda per catalogo"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun totale scomposto"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "I21: in advanced un tenant vede solo il proprio perimetro delle tassonomie; TENANT_ADMIN ha occupation_classification:read e enterprise_typing:read (000210_tenant_admin_permission_allowlist.sql:162 e :106) e admin/tassonomie/catalogo-classi.tsx:152 legge tutto lo schema",
+      "gravita": "grave",
+      "classe": "tassonomie-globali-senza-perimetro-del-tenant",
+      "proposta": "Filtrare per il perimetro del tenant (I21) e dichiararlo"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna data della versione del catalogo (ESCO v1.2.1, ATECO 2025) né dell'ultimo aggiornamento",
+      "gravita": "lieve",
+      "classe": "misura-senza-periodo",
+      "proposta": "Versione e data dell'ultimo aggiornamento accanto al titolo di ogni catalogo"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Tassonomie e Dati di riferimento (/admin/dati-di-riferimento) trattano gli stessi cataloghi (ESCO, ATECO 2025): uno li mostra, l'altro li aggiorna, in due pagine",
+      "gravita": "media",
+      "classe": "pagina-doppione",
+      "proposta": "Una pagina per catalogo con contenuto e aggiornamento dalla fonte"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "i conti non compaiono altrove"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/catalogo-classi.tsx:28 updatedAt è nel dato ma non a video; nessun autore delle correzioni",
+      "gravita": "media",
+      "classe": "nessun-registro-delle-modifiche",
+      "proposta": "Ogni elenco di configurazione mostra chi ha fatto l'ultima modifica e quando (persona o agente per suo conto), dall'audit già registrato, e una scheda «Modifiche recenti»"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/catalogo-classi.tsx:67 livello mancante «—»"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "voci dai cataloghi",
+      "misura": "su produzione: /v1/occupation-classifications?scheme=ESCO restituisce nomi italiani"
+    },
+    {
+      "criteri": [
+        "VD-05",
+        "VD-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "per RTL il catalogo dovrebbe partire dal credito",
+      "misura": "con TENANT_ADMIN di RTL: le attività ATECO mostrate sono tutte o solo 64.*"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "nomi italiani possibili mancanti",
+      "misura": "su produzione: voci ESCO senza nome italiano"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "catalogo pubblico"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/catalogo-classi.tsx:152 e 177-179 paginazione dal server con conto «da-a di totale»"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna data a video"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/catalogo-classi.tsx:185 una riga per id"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/page.tsx nessun commento su chi usa la pagina e che cosa decide",
+      "gravita": "lieve",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Scrivere chi la usa e la domanda"
+    },
+    {
+      "criteri": [
+        "VA-02",
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/catalogo-classi.tsx:181-190 nome, codice e livello: il catalogo è un elenco piatto; non si vede la gerarchia né quante posizioni del tenant usano ogni voce",
+      "gravita": "media",
+      "classe": "tassonomia-gerarchica-mostrata-piatta",
+      "proposta": "Albero con il padre e, per il tenant, le posizioni collegate"
+    },
+    {
+      "criteri": [
+        "VA-03",
+        "VA-04",
+        "VA-07",
+        "VA-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun confronto o andamento",
+      "gravita": "lieve",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Voci per livello e cambiamenti dall'ultima versione"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale su voci senza traduzione o orfane",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una fascia «Che cosa hanno trovato gli agenti» in testa alla pagina, alimentata dal Capo della Divisione IT, con il perché e il collegamento alla riga"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun elenco di segnali"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/catalogo-classi.tsx:181 tabella compatta"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "colonne pertinenti"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/catalogo-classi.tsx:55-61 la riga si corregge in linea"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella per il catalogo"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-08",
+        "RA-09",
+        "RA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/catalogo-classi.tsx:67 livello come numero grezzo",
+      "gravita": "lieve",
+      "classe": "tassonomia-gerarchica-mostrata-piatta",
+      "proposta": "Rientro gerarchico invece del numero"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/catalogo-classi.tsx:177-179 conto per i18next"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json tassonomie.* in italiano"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/catalogo-classi.tsx:66 il codice in monospazio come seconda colonna",
+      "gravita": "lieve",
+      "classe": "codice-tecnico-in-primo-piano",
+      "proposta": "Il codice resta (è parte del catalogo) ma dopo il nome e in grigio"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "testi tradotti"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Modelli operativi» qui, «modello di impianto» in /blueprints, «prototipo» in /consolidation",
+      "gravita": "lieve",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Glossario del ramo"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna persona"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/catalogo-classi.tsx:182 intestazioni a maiuscola iniziale"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/page.tsx:25-38 titoli che dicono il catalogo"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json tassonomie.errore «…catalogo delle professioni» riusato per tutti i cataloghi (admin/tassonomie/catalogo-classi.tsx:174)",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Errore con il nome del catalogo"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "conto e colonne coerenti"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/catalogo-classi.tsx:181-190 manca il padre",
+      "gravita": "lieve",
+      "classe": "tassonomia-gerarchica-mostrata-piatta",
+      "proposta": "Vedi VA-02"
+    },
+    {
+      "criteri": [
+        "TB-02",
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tre colonne"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/catalogo-classi.tsx:21 pagine da 100 con Precedenti e Successivi"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ordine del server non dichiarato",
+      "gravita": "lieve",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Ordine per codice dichiarato"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/catalogo-classi.tsx:164-171 schema e ricerca"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/catalogo-classi.tsx:67 «—»"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la riga non apre la voce con padre, figli e posizioni collegate (solo correzione in linea)",
+      "gravita": "lieve",
+      "classe": "tassonomia-gerarchica-mostrata-piatta",
+      "proposta": "Dettaglio della voce"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "tabella scritta a mano",
+      "misura": "processo A: 390 px"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non numerica"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "carte impilate"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo è il catalogo delle professioni, il resto si scorre",
+      "gravita": "lieve",
+      "classe": "pagina-lunga-senza-schede",
+      "proposta": "Schede per catalogo"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/page.tsx:47-50 quattro carte lunghe impilate",
+      "gravita": "media",
+      "classe": "pagina-lunga-senza-schede",
+      "proposta": "Schede"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/page.tsx:42 PageHeader comune"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/page.tsx:41 contenitore `max-w-6xl`, le sorelle `max-w-7xl`",
+      "gravita": "lieve",
+      "classe": "sottogruppo-configurazione-disomogeneo",
+      "proposta": "max-w-7xl"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il catalogo è al centro"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna finestra che ripete"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "comandi reali"
+    },
+    {
+      "criteri": [
+        "IN-03",
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/catalogo-classi.tsx:187 e 198 correzione e aggiunta solo con useScriveInPiattaforma (lib/scrive-in-piattaforma.ts:16-19)"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/catalogo-classi.tsx:114 dopo l'aggiunta il modulo si svuota senza esito scritto",
+      "gravita": "lieve",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "Esito scritto"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/catalogo-classi.tsx:87 e 131-132 solo il testo del pulsante cambia",
+      "gravita": "lieve",
+      "classe": "attesa-senza-segnale",
+      "proposta": "Animazione"
+    },
+    {
+      "criteri": [
+        "IN-06",
+        "IN-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna finestra"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/catalogo-classi.tsx:87 e 131-132 correzione e aggiunta di voci del catalogo comune senza conferma né riepilogo; cataloghi-impresa.tsx:59 e 132 lo stesso per fasce e modelli",
+      "gravita": "media",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "Conferma con prima e dopo, perché il catalogo è di tutti i tenant"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/catalogo-classi.tsx:146-147 schema, ricerca e pagina non nell'indirizzo",
+      "gravita": "lieve",
+      "classe": "stato-della-vista-non-nell-indirizzo",
+      "proposta": "Nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce «Tassonomie», una parola"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce «Tassonomie» (locales/it/shell.json nav.voci) e titolo «Tassonomie» (locales/it/admin.json:2436 tassonomie.titolo)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/page.tsx:44-50 ogni carta compare solo con il suo permesso",
+      "misura": "con TENANT_ADMIN di RTL: quali carte compaiono"
+    },
+    {
+      "criteri": [
+        "NV-06",
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna rotta con parametro"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "cataloghi nei Dati di base"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/stato-pagina.tsx:32-44 StatoCaricamento è una rotella con «Caricamento», non lo scheletro della pagina",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro della tabella o delle carte in components/stato-pagina.tsx, con le righe e le colonne della pagina"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/catalogo-classi.tsx:180 StatoVuoto senza testo: non dice se il vuoto nasce dalla ricerca",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "«Nessuna voce per «…»» con Togli la ricerca"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/catalogo-classi.tsx:174 StatoErrore con Riprova"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/page.tsx:44-46 StatoNegato con il motivo"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni carta ha la sua chiamata e il suo errore"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "quattro chiamate",
+      "misura": "processo A: tempo"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale degli agenti",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una fascia «Che cosa hanno trovato gli agenti» in testa alla pagina, alimentata dal Capo della Divisione IT, con il perché e il collegamento alla riga"
+    },
+    {
+      "criteri": [
+        "AG-02",
+        "AG-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun autore delle correzioni",
+      "gravita": "media",
+      "classe": "nessun-registro-delle-modifiche",
+      "proposta": "Ogni elenco di configurazione mostra chi ha fatto l'ultima modifica e quando (persona o agente per suo conto), dall'audit già registrato, e una scheda «Modifiche recenti»"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna sintesi",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "«ESCO 1.2.1: 3.039 professioni, aggiornata il …»"
+    },
+    {
+      "criteri": [
+        "AC-02",
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/catalogo-classi.tsx:84-85 campi dentro label"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "testi text-sm"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/catalogo-classi.tsx:162 CardTitle h2 sotto l'h1"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-02",
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "cataloghi pubblici"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Un catalogo di mercato mostra la gerarchia e i collegamenti (professione-competenze). Nessuna fonte letta per questa pagina: giudizio dal codice",
+      "gravita": "lieve",
+      "classe": "tassonomia-gerarchica-mostrata-piatta",
+      "proposta": "Albero e legami"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "si capisce che sono cataloghi, non di quale perimetro",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Vedi PC-02"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "dipende dai cataloghi caricati",
+      "misura": "su produzione: le quattro carte non vuote"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "catalogo"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin/tassonomie/catalogo-classi.tsx:166 select nativo con SELECT_CLASS accanto a Input di @heuresys/ui",
+      "gravita": "lieve",
+      "classe": "sottogruppo-configurazione-disomogeneo",
+      "proposta": "Select comune"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "grep di «occupation-classifications, activity-classifications» in apps/api/src/modules/agent-capabilities e agent-access non trova strumenti dell'agente su questo dominio",
+      "misura": "confermare che l'agente non ha lo strumento equivalente alle azioni della pagina (occupation-classifications, activity-classifications) con lo stesso permesso: elenco degli strumenti dell'agente"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "TENANT_ADMIN legge le classificazioni (000210_tenant_admin_permission_allowlist.sql:162) e la pagina gli mostra l'intero catalogo (page.tsx:48-51; catalogo-classi.tsx:149), senza dire quali voci usa il suo tenant né con quante posizioni",
+      "gravita": "media",
+      "classe": "tassonomie-globali-senza-perimetro-del-tenant",
+      "proposta": "per chi guarda un tenant, mostrare prima le voci in uso con il loro conto e il resto del catalogo in una scheda a parte"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'API accetta il codice padre (schemas/occupation-classifications.ts:32, schemas/activity-classifications.ts:35), che la pagina non manda (catalogo-classi.tsx:152-153); la riga mostra nome, codice e livello (catalogo-classi.tsx:65-67) e le corrispondenze non mostrano la fiducia con cui sono state create (corrispondenze.tsx:74-77)",
+      "gravita": "lieve",
+      "classe": "filtri-dell-api-non-esposti",
+      "proposta": "offrire la navigazione per padre e mostrare la fiducia di ogni corrispondenza"
+    },
+    {
+      "criteri": [
+        "VA-14",
+        "VA-16",
+        "VA-17",
+        "VA-18",
+        "VD-13",
+        "VD-14",
+        "VD-16",
+        "AG-11",
+        "RS-05",
+        "RS-09",
+        "RS-10",
+        "RS-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina mostra cataloghi di classificazione (page.tsx:43): nessun piano o Gantt, nessun raggiungimento, previsione o confronto fra periodi, nessun obbligo normativo, nessuno scenario, nessun punteggio su una persona; non è una pagina di controllo degli agenti; nessun campo mascherato, nessun dato riservato (valutazione, rischio di uscita, retribuzione, successione), nessun modulo in cui la persona scriva di sé; nessuna retribuzione, offerta, valutazione o scenario sulle persone"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una coda di decisioni: cataloghi (page.tsx:48-51)"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non disegna legami: elenchi (catalogo-classi.tsx:183)"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "le intestazioni sono th semplici senza spiegazione (catalogo-classi.tsx:183)"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Livello (da 1 a 10)» (it/admin.json:2450) è la profondità nella classificazione, mentre nel prodotto «livello» è l'inquadramento del contratto collettivo (it/common.json:2369-2371)",
+      "gravita": "lieve",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "chiamarlo «profondità» o «grado nella classificazione»"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il titolo viene per primo (page.tsx:43) e i moduli di creazione stanno in fondo ai cataloghi (catalogo-classi.tsx:198, cataloghi-impresa.tsx:127)"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina corregge nome e livello di una voce (catalogo-classi.tsx:55-58), ma la sincronizzazione ATECO fa ON CONFLICT DO UPDATE su padre, nome e livello (reference-sync/repository.ts:88-93): alla corsa successiva la correzione sparisce senza avviso",
+      "gravita": "media",
+      "classe": "correzione-sovrascritta-dalla-sincronizzazione",
+      "proposta": "non sovrascrivere i campi corretti a mano (segno di correzione locale), o avvisare che la voce viene dalla fonte e la correzione non dura"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta di un agente da approvare (page.tsx:43)"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i cataloghi li alimentano la sincronizzazione (reference-sync/repository.ts:83) e i moduli della pagina (catalogo-classi.tsx:198)"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun localStorage o sessionStorage, nessun appunto di revisione, nessun pulsante «copia le note» nei file della pagina (grep sulla cartella); la pagina parte a page.tsx:21"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha schede: sezioni una sotto l'altra (page.tsx:48-51)"
+    },
+    {
+      "criteri": [
+        "IN-12",
+        "AG-10",
+        "AG-14",
+        "AG-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non apre il quadro (quadro-aree.ts:55; quadro-insight.tsx:93): nessun segnale, nessun rimando, nessuna verifica dichiarata"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i cataloghi sono dichiarati senza persone (data-classes.ts:214, data-classes.ts:311) e la pagina mostra voci di classificazione (catalogo-classi.tsx:65-67)"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra regole o impostazioni in vigore (page.tsx:48-51)"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna decisione dovuta da una persona (page.tsx:43)"
+    },
+    {
+      "criteri": [
+        "AG-12",
+        "AG-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non nomina agenti (page.tsx:43)"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "i cataloghi sono globali, senza colonna di tenant (data-classes.ts:294)"
+    }
+  ]
 }

@@ -1,1128 +1,1352 @@
 {
- "rotta": "/processes",
- "gruppo": "ORGANIZZAZIONE",
- "sottogruppo": "Workflows › Processi",
- "voce": "Catalogo dei processi",
- "file": "apps/web/src/app/(authenticated)/processes/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "blueprints.json processes.description «il catalogo dei processi del modello di settore»: una libreria di definizioni con un indice di completezza (pubblicabilita.tsx), cioè lavoro di chi costruisce il modello, dentro Workflows dove stanno processi e approvazioni del tenant",
-   "gravita": "media",
-   "classe": "catalogo-del-modello-fra-le-pagine-operative",
-   "proposta": "Il catalogo del modello va in Configurazione (o diventa una scheda «Modello» dentro Processi del Tenant)"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "(authenticated)/processes/page.tsx:38-51 i processi della versione del modello attivata dal tenant"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "/processes e /process-owner elencano lo stesso insieme (/v1/blueprint-processes con useVersioneAttiva, processes/page.tsx:44-51 e process-owner/page.tsx:77-87) con colonne diverse e nomi di voce diversi",
-   "gravita": "media",
-   "classe": "pagina-doppione",
-   "proposta": "Una sola pagina del modello: definizione, completezza e unità RACI nella stessa riga"
-  },
-  {
-   "criteri": [
-    "PC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "(authenticated)/processes/page.tsx:57-79 solo tabella",
-   "gravita": "lieve",
-   "classe": "rami-sorelli-disarmonici",
-   "proposta": "Sintesi della completezza del modello in testa (quanti processi pubblicabili, mancanze ricorrenti)"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il conteggio del modello (blueprints.json processes.count) e quello dei processi del tenant possono differire (23 contro 21, blocchi.ts:288-289)",
-   "misura": "su RTL: numero di processi del modello attivo e numero di processi del tenant; la pagina dovrebbe dire quali del modello non sono stati adottati"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "000050_sys_ui_interfaces_registry.sql:76 permesso bpm_process:read",
-   "misura": "su RTL: quali ruoli hanno bpm_process:read"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "(authenticated)/processes/page.tsx:63 conteggio senza nome del modello né versione",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Nome e versione del modello attivo sotto il titolo"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di catalogo, non di contesto"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "lo stesso insieme è contato in /process-owner (process-owner/page.tsx:115)",
-   "misura": "su RTL: i due conteggi coincidono"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna versione né data del modello a video",
-   "gravita": "lieve",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Versione e data del modello"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "pubblicabilita.tsx:37 se il controllo non risponde la cella resta «…» per sempre, come se caricasse",
-   "gravita": "lieve",
-   "classe": "zero-per-mancante",
-   "proposta": "Stato di errore della cella con il motivo"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "criteri soddisfatti per processo",
-   "misura": "su RTL: GET /v1/blueprint-processes/pubblicabilita?variantVersionId=<attiva>"
-  },
-  {
-   "criteri": [
-    "VD-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "pubblicabilita.tsx:46 «N di 8 criteri»: base dichiarata"
-  },
-  {
-   "criteri": [
-    "VD-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna misura di flusso"
-  },
-  {
-   "criteri": [
-    "VD-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "processi del modello di settore",
-   "misura": "su RTL: il modello attivo è quello bancario"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "(authenticated)/processes/page.tsx:17-29 ogni riga ha numero, nome, tipo, pubblicabilità"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "nomi del catalogo",
-   "misura": "su RTL: nessun processo di prova"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "(authenticated)/processes/page.tsx:46-51 paginazione dal server con il totale (usePaginatedList)"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna data"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "(authenticated)/processes/page.tsx:42-44 filtro sulla versione in vigore: prima le versioni si sommavano (commento)"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "non si sa scrivere quale decisione di un HR Director serve «Pubblicabilità: 3 di 8 criteri»: è la domanda di chi costruisce il modello",
-   "gravita": "media",
-   "classe": "catalogo-del-modello-fra-le-pagine-operative",
-   "proposta": "Spostare il catalogo dove lavora chi gestisce il modello"
-  },
-  {
-   "criteri": [
-    "VA-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "numero d'ordine, nome, essenziale/facoltativo: nessun valore di gestione",
-   "gravita": "media",
-   "classe": "catalogo-del-modello-fra-le-pagine-operative",
-   "proposta": "Per il tenant: quali processi del modello ha adottato, quali no, e perché"
-  },
-  {
-   "criteri": [
-    "VA-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "catalogo di definizioni"
-  },
-  {
-   "criteri": [
-    "VA-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "catalogo di definizioni"
-  },
-  {
-   "criteri": [
-    "VA-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "pubblicabilita.tsx:52-70 la finestra dice quali criteri mancano e che cosa manca a ciascuno"
-  },
-  {
-   "criteri": [
-    "VA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "pubblicabilita.tsx:62 le mancanze del modello in parole: non si vedrebbero altrove"
-  },
-  {
-   "criteri": [
-    "VA-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "catalogo"
-  },
-  {
-   "criteri": [
-    "VA-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le mancanze non sono ordinate per gravità; l'elenco è in ordine di catena del valore",
-   "gravita": "lieve",
-   "classe": "catalogo-del-modello-fra-le-pagine-operative",
-   "proposta": "Ordine per criteri mancanti"
-  },
-  {
-   "criteri": [
-    "VA-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "catalogo"
-  },
-  {
-   "criteri": [
-    "VA-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tabella compatta di quattro colonne"
-  },
-  {
-   "criteri": [
-    "VA-11"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "(authenticated)/processes/page.tsx:19 la colonna «N.» (numero d'ordine del catalogo) non serve a nessuna decisione",
-   "gravita": "lieve",
-   "classe": "catalogo-del-modello-fra-le-pagine-operative",
-   "proposta": "Il numero d'ordine esce dalla tabella"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "(authenticated)/processes/page.tsx:22 il nome del processo non apre né la definizione né il processo del tenant che ne deriva",
-   "gravita": "media",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "Il nome apre la definizione e il processo del tenant collegato"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "pubblicabilita.tsx:46 «N di 8 criteri» e finestra con i criteri: forma qualitativa e testuale adatta"
-  },
-  {
-   "criteri": [
-    "RA-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "(authenticated)/processes/page.tsx:25 «Essenziale»/«Facoltativo» in parole"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "(authenticated)/processes/page.tsx:19 numero d'ordine stampato com'è",
-   "misura": "nessun numero oltre il 999 atteso: si verifica sul catalogo"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "(authenticated)/processes/page.tsx:25 il facoltativo è `warning` e l'essenziale `neutral`; in process-owner/page.tsx:41 il facoltativo è `neutral` e l'essenziale `info`: stessi valori, colori diversi",
-   "gravita": "lieve",
-   "classe": "rami-sorelli-disarmonici",
-   "proposta": "Un tono per valore in tutte le pagine"
-  },
-  {
-   "criteri": [
-    "RA-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "interi"
-  },
-  {
-   "criteri": [
-    "RA-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafo"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "blueprints.json processes.pubblicabilita.colonna «Pubblicabilità» e criteri c1-c8 («Distingue valori obbligatori, configurabili, derivati e non applicabili»): linguaggio da progettista di modelli, non da HR",
-   "gravita": "media",
-   "classe": "catalogo-del-modello-fra-le-pagine-operative",
-   "proposta": "Per il tenant «Completezza della descrizione», con criteri in parole di gestione"
-  },
-  {
-   "criteri": [
-    "ET-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "blueprints.json processes.columns: «Tipo» senza aiuto su che cosa voglia dire essenziale",
-   "gravita": "lieve",
-   "classe": "indicatore-senza-glossario",
-   "proposta": "InfoTip con il glossario (voce processoDelModello)"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "(authenticated)/processes/page.tsx:20-22 il nome, non il codice (commento B3)"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/shell.json:195 il sottogruppo si chiama «Workflows», in inglese nella barra italiana (e menu-albero.ts:411 «Workflow» come etichetta di ripiego)",
-   "gravita": "media",
-   "classe": "termine-inglese-a-video",
-   "proposta": "«Workflows» diventa «Flussi di lavoro» (o «Processi e progetti») in locales/it/shell.json nav.gruppi.org_scenari; nessun termine inglese nelle pagine italiane"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Catalogo dei processi» qui (blueprints.json processes.title), «processi del modello» nel conteggio e «Catalogo processi» come didascalia di /process-owner (hr.json processOwner.caption): tre nomi",
-   "gravita": "lieve",
-   "classe": "rami-sorelli-disarmonici",
-   "proposta": "Un nome per il catalogo"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna persona"
-  },
-  {
-   "criteri": [
-    "ET-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "blueprints.json processes.count/count_one"
-  },
-  {
-   "criteri": [
-    "ET-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titolo «Catalogo dei processi»"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "blueprints.json processes.emptyDescription «Non ci sono processi.»: non dice perché né che cosa fare",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "Dire che il tenant non ha attivato un modello e dove si attiva"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il conteggio dice «processi del modello» (blueprints.json processes.count) ed è ciò che si conta"
-  },
-  {
-   "criteri": [
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "(authenticated)/processes/page.tsx:17-29 mancano descrizione breve e processo del tenant collegato",
-   "gravita": "lieve",
-   "classe": "catalogo-del-modello-fra-le-pagine-operative",
-   "proposta": "Colonna «Adottato dal tenant come»"
-  },
-  {
-   "criteri": [
-    "TB-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "intestazioni brevi"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 1440 px della tabella"
-  },
-  {
-   "criteri": [
-    "TB-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "quattro colonne"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "(authenticated)/processes/page.tsx:46-51 paginazione dal server"
-  },
-  {
-   "criteri": [
-    "TB-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "blueprints.json processes.caption «in ordine di catena del valore»: ordine dichiarato e sensato per un catalogo"
-  },
-  {
-   "criteri": [
-    "TB-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "data-table-panel.tsx: nessuna ricerca; nessun filtro essenziale/facoltativo o per completezza",
-   "gravita": "lieve",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Ricerca e filtri"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la Pubblicabilità chiude la riga: è lo stato del processo nel catalogo"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "data-table-panel.tsx:285-288"
-  },
-  {
-   "criteri": [
-    "TB-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "data-table-panel.tsx:266-271 il clic sulla riga apre la scheda-riga che ripete le quattro colonne",
-   "gravita": "media",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "Una riga senza pagina propria apre una finestra solo se porta di più della riga (la catena: persone, fasi, richieste, storia); altrimenti la riga non è cliccabile. Correzione in data-table-panel.tsx, non pagina per pagina"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta (data-table-panel.tsx:205 sceglie le colonne su mobile)",
-   "misura": "processo A: schermata a 390 px"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "catalogo"
-  },
-  {
-   "criteri": [
-    "SP-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una colonna"
-  },
-  {
-   "criteri": [
-    "SP-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "catalogo: la tabella è il contenuto"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una schermata"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "data-table-panel.tsx:381 DataTablePanel con PageHeader"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "data-table-panel.tsx:381 contenitore comune"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tabella uniforme, coerente con un catalogo"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: schermate a 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "IN-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "data-table-panel.tsx:297-301 la scheda-riga ripete la riga; la finestra della pubblicabilità invece spiega di più (pubblicabilita.tsx:52-74)",
-   "gravita": "media",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "Una riga senza pagina propria apre una finestra solo se porta di più della riga (la catena: persone, fasi, richieste, storia); altrimenti la riga non è cliccabile. Correzione in data-table-panel.tsx, non pagina per pagina"
-  },
-  {
-   "criteri": [
-    "IN-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "pubblicabilita.tsx:41-49 il pulsante apre la finestra dei criteri; processo/oggetto-contato.tsx:31-38"
-  },
-  {
-   "criteri": [
-    "IN-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuna scrittura"
-  },
-  {
-   "criteri": [
-    "IN-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna azione"
-  },
-  {
-   "criteri": [
-    "IN-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "solo lettura"
-  },
-  {
-   "criteri": [
-    "IN-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "pubblicabilita.tsx:51 finestra con criteri e mancanze: spiega di più"
-  },
-  {
-   "criteri": [
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "pubblicabilita.tsx:44 il conteggio è sottolineato come collegamento"
-  },
-  {
-   "criteri": [
-    "IN-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scrittura"
-  },
-  {
-   "criteri": [
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "usePaginatedList: nessun filtro da ricordare oltre la pagina"
-  },
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «ORGANIZZAZIONE»"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "voce di menu",
-   "evidenza": "menu-testi.ts:11-25 `inizialeMaiuscola` lascia maiuscola solo la prima parola: «Catalogo dei processi» resta con le parole piene minuscole",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "menu-testi.ts:11-25 mette maiuscola l'iniziale di ogni parola piena e lascia minuscoli articoli e preposizioni, come vuole la regola confermata da Enzo il 2026-12-07"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce «Catalogo dei processi» (shell.json:38), titolo uguale (blueprints.json processes.title)"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "000050_sys_ui_interfaces_registry.sql:76 voce con bpm_process:read"
-  },
-  {
-   "criteri": [
-    "NV-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce della barra"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "primo livello"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "un catalogo di definizioni con controllo di pubblicazione dentro un sottogruppo operativo",
-   "gravita": "media",
-   "classe": "catalogo-del-modello-fra-le-pagine-operative",
-   "proposta": "Spostare in Configurazione"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "data-table-panel.tsx:145-147 riga «Caricamento»",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro con la forma della tabella o dei riquadri al posto della riga «Caricamento» (stato-pagina.tsx:32-44)"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "blueprints.json processes.emptyDescription senza motivo",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "Motivo e passo dopo"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "(authenticated)/processes/page.tsx:65-67 errore con messaggio"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce con il permesso"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "pubblicabilita.tsx:21-31 il controllo è una chiamata a parte: se cade, l'elenco resta"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "(authenticated)/processes/page.tsx:38-53 tre chiamate in cascata (attivazioni, processi, pubblicabilità)",
-   "misura": "processo A: tempo alla tabella completa"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "errori di rete e di console si vedono solo dal vivo",
-   "misura": "processo A: aprire la pagina e usarne ogni comando registrando console e chiamate /v1/*"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "catalogo delle definizioni del modello, non pagina di sintesi"
-  },
-  {
-   "criteri": [
-    "AG-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale di agente"
-  },
-  {
-   "criteri": [
-    "AG-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna proposta di agente"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna modifica mostrata"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa quale contesto riceve",
-   "misura": "processo A: chiedere all'assistente sulla pagina «quali elementi vedi qui?» e confrontare con il perimetro della persona"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo d'agente, prompt o marcatore tecnico a video nella pagina"
-  },
-  {
-   "criteri": [
-    "AG-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "catalogo, non pagina di sintesi"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "letture API",
-   "misura": "strumenti del gateway: /v1/blueprint-processes e /pubblicabilita"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
-   "misura": "processo A: axe-core e giro da tastiera sulla pagina a 1440 px"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "StatusPill con testo"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "pulsanti con testo"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "(authenticated)/processes/page.tsx:19 `text-xs` (12 px) minimo"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "un h1"
-  },
-  {
-   "criteri": [
-    "RS-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dati di classe ACTIVITY (000558_le_voci_da_creare_della_sidebar_v7.sql:75-81 per i progetti; 000316 per il cruscotto): nessuna retribuzione né valutazione nella pagina"
-  },
-  {
-   "criteri": [
-    "RS-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun aggregato su retribuzioni o valutazioni: i conteggi sono di processi, attività, progetti o richieste"
-  },
-  {
-   "criteri": [
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun nome di persona"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun comando di scrittura"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "SAP Signavio Process Insights applica il process mining ai log dei sistemi per mostrare colli di bottiglia, tempi di ciclo e throughput confrontati con riferimenti (https://learning.sap.com/courses/discovering-enterprise-automation-with-sap/identifying-inefficiencies-with-sap-signavio-process-insights, dal risultato di ricerca del 2026-12-07): SAP documenta i suoi processi di riferimento in Signavio Process Manager e li usa come modello. Noi mostriamo il catalogo con un indice di completezza, ma senza il legame al processo del tenant né le differenze fra modello e adozione",
-   "gravita": "lieve",
-   "classe": "catalogo-del-modello-fra-le-pagine-operative",
-   "proposta": "Confronto modello contro adozione per processo"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "per un cliente «Pubblicabilità 3 di 8» suggerisce un prodotto incompleto",
-   "gravita": "media",
-   "classe": "catalogo-del-modello-fra-le-pagine-operative",
-   "proposta": "Fuori dalla vetrina del tenant"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la colonna resta «…» se il controllo non risponde",
-   "misura": "su RTL: la chiamata /pubblicabilita risponde per la versione attiva"
-  },
-  {
-   "criteri": [
-    "MK-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "catalogo"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "DataTablePanel come le pagine curate"
-  },
-  {
-   "criteri": [
-    "PC-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "blueprints.json processes.description «il catalogo dei processi del modello di settore»: una libreria di definizioni con un indice di completezza (pubblicabilita.tsx), cioè lavoro di chi costruisce il modello, dentro Workflows dove stanno processi e approvazioni del tenant",
-   "gravita": "media",
-   "classe": "catalogo-del-modello-fra-le-pagine-operative",
-   "proposta": "Il catalogo del modello va in Configurazione (o diventa una scheda «Modello» dentro Processi del Tenant)"
-  },
-  {
-   "criteri": [
-    "VA-13"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna versione né data del modello a video",
-   "gravita": "lieve",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Versione e data del modello"
-  },
-  {
-   "criteri": [
-    "VA-14",
-    "VA-15",
-    "RA-11",
-    "ET-11",
-    "ET-12",
-    "SP-08",
-    "IN-11",
-    "AG-09",
-    "MK-06",
-    "MK-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-05",
-    "RS-06",
-    "RS-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/processes",
+  "gruppo": "ORGANIZZAZIONE",
+  "sottogruppo": "Workflows › Processi",
+  "voce": "Catalogo dei processi",
+  "file": "apps/web/src/app/(authenticated)/processes/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blueprints.json processes.description «il catalogo dei processi del modello di settore»: una libreria di definizioni con un indice di completezza (pubblicabilita.tsx), cioè lavoro di chi costruisce il modello, dentro Workflows dove stanno processi e approvazioni del tenant",
+      "gravita": "media",
+      "classe": "catalogo-del-modello-fra-le-pagine-operative",
+      "proposta": "Il catalogo del modello va in Configurazione (o diventa una scheda «Modello» dentro Processi del Tenant)"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "(authenticated)/processes/page.tsx:38-51 i processi della versione del modello attivata dal tenant"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "/processes e /process-owner elencano lo stesso insieme (/v1/blueprint-processes con useVersioneAttiva, processes/page.tsx:44-51 e process-owner/page.tsx:77-87) con colonne diverse e nomi di voce diversi",
+      "gravita": "media",
+      "classe": "pagina-doppione",
+      "proposta": "Una sola pagina del modello: definizione, completezza e unità RACI nella stessa riga"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "(authenticated)/processes/page.tsx:57-79 solo tabella",
+      "gravita": "lieve",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Sintesi della completezza del modello in testa (quanti processi pubblicabili, mancanze ricorrenti)"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il conteggio del modello (blueprints.json processes.count) e quello dei processi del tenant possono differire (23 contro 21, blocchi.ts:288-289)",
+      "misura": "su RTL: numero di processi del modello attivo e numero di processi del tenant; la pagina dovrebbe dire quali del modello non sono stati adottati"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "000050_sys_ui_interfaces_registry.sql:76 permesso bpm_process:read",
+      "misura": "su RTL: quali ruoli hanno bpm_process:read"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "(authenticated)/processes/page.tsx:63 conteggio senza nome del modello né versione",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Nome e versione del modello attivo sotto il titolo"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di catalogo, non di contesto"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "lo stesso insieme è contato in /process-owner (process-owner/page.tsx:115)",
+      "misura": "su RTL: i due conteggi coincidono"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna versione né data del modello a video",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Versione e data del modello"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "pubblicabilita.tsx:37 se il controllo non risponde la cella resta «…» per sempre, come se caricasse",
+      "gravita": "lieve",
+      "classe": "zero-per-mancante",
+      "proposta": "Stato di errore della cella con il motivo"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "criteri soddisfatti per processo",
+      "misura": "su RTL: GET /v1/blueprint-processes/pubblicabilita?variantVersionId=<attiva>"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pubblicabilita.tsx:46 «N di 8 criteri»: base dichiarata"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura di flusso"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "processi del modello di settore",
+      "misura": "su RTL: il modello attivo è quello bancario"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "(authenticated)/processes/page.tsx:17-29 ogni riga ha numero, nome, tipo, pubblicabilità"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "nomi del catalogo",
+      "misura": "su RTL: nessun processo di prova"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "(authenticated)/processes/page.tsx:46-51 paginazione dal server con il totale (usePaginatedList)"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna data"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "(authenticated)/processes/page.tsx:42-44 filtro sulla versione in vigore: prima le versioni si sommavano (commento)"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "non si sa scrivere quale decisione di un HR Director serve «Pubblicabilità: 3 di 8 criteri»: è la domanda di chi costruisce il modello",
+      "gravita": "media",
+      "classe": "catalogo-del-modello-fra-le-pagine-operative",
+      "proposta": "Spostare il catalogo dove lavora chi gestisce il modello"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "numero d'ordine, nome, essenziale/facoltativo: nessun valore di gestione",
+      "gravita": "media",
+      "classe": "catalogo-del-modello-fra-le-pagine-operative",
+      "proposta": "Per il tenant: quali processi del modello ha adottato, quali no, e perché"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "catalogo di definizioni"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "catalogo di definizioni"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pubblicabilita.tsx:52-70 la finestra dice quali criteri mancano e che cosa manca a ciascuno"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pubblicabilita.tsx:62 le mancanze del modello in parole: non si vedrebbero altrove"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "catalogo"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le mancanze non sono ordinate per gravità; l'elenco è in ordine di catena del valore",
+      "gravita": "lieve",
+      "classe": "catalogo-del-modello-fra-le-pagine-operative",
+      "proposta": "Ordine per criteri mancanti"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "catalogo"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella compatta di quattro colonne"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "(authenticated)/processes/page.tsx:19 la colonna «N.» (numero d'ordine del catalogo) non serve a nessuna decisione",
+      "gravita": "lieve",
+      "classe": "catalogo-del-modello-fra-le-pagine-operative",
+      "proposta": "Il numero d'ordine esce dalla tabella"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "(authenticated)/processes/page.tsx:22 il nome del processo non apre né la definizione né il processo del tenant che ne deriva",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Il nome apre la definizione e il processo del tenant collegato"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pubblicabilita.tsx:46 «N di 8 criteri» e finestra con i criteri: forma qualitativa e testuale adatta"
+    },
+    {
+      "criteri": [
+        "RA-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "(authenticated)/processes/page.tsx:25 «Essenziale»/«Facoltativo» in parole"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "(authenticated)/processes/page.tsx:19 numero d'ordine stampato com'è",
+      "misura": "nessun numero oltre il 999 atteso: si verifica sul catalogo"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "(authenticated)/processes/page.tsx:25 il facoltativo è `warning` e l'essenziale `neutral`; in process-owner/page.tsx:41 il facoltativo è `neutral` e l'essenziale `info`: stessi valori, colori diversi",
+      "gravita": "lieve",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Un tono per valore in tutte le pagine"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "interi"
+    },
+    {
+      "criteri": [
+        "RA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafo"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blueprints.json processes.pubblicabilita.colonna «Pubblicabilità» e criteri c1-c8 («Distingue valori obbligatori, configurabili, derivati e non applicabili»): linguaggio da progettista di modelli, non da HR",
+      "gravita": "media",
+      "classe": "catalogo-del-modello-fra-le-pagine-operative",
+      "proposta": "Per il tenant «Completezza della descrizione», con criteri in parole di gestione"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blueprints.json processes.columns: «Tipo» senza aiuto su che cosa voglia dire essenziale",
+      "gravita": "lieve",
+      "classe": "indicatore-senza-glossario",
+      "proposta": "InfoTip con il glossario (voce processoDelModello)"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "(authenticated)/processes/page.tsx:20-22 il nome, non il codice (commento B3)"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/shell.json:195 il sottogruppo si chiama «Workflows», in inglese nella barra italiana (e menu-albero.ts:411 «Workflow» come etichetta di ripiego)",
+      "gravita": "media",
+      "classe": "termine-inglese-a-video",
+      "proposta": "«Workflows» diventa «Flussi di lavoro» (o «Processi e progetti») in locales/it/shell.json nav.gruppi.org_scenari; nessun termine inglese nelle pagine italiane"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Catalogo dei processi» qui (blueprints.json processes.title), «processi del modello» nel conteggio e «Catalogo processi» come didascalia di /process-owner (hr.json processOwner.caption): tre nomi",
+      "gravita": "lieve",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Un nome per il catalogo"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna persona"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "blueprints.json processes.count/count_one"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo «Catalogo dei processi»"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blueprints.json processes.emptyDescription «Non ci sono processi.»: non dice perché né che cosa fare",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Dire che il tenant non ha attivato un modello e dove si attiva"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il conteggio dice «processi del modello» (blueprints.json processes.count) ed è ciò che si conta"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "(authenticated)/processes/page.tsx:17-29 mancano descrizione breve e processo del tenant collegato",
+      "gravita": "lieve",
+      "classe": "catalogo-del-modello-fra-le-pagine-operative",
+      "proposta": "Colonna «Adottato dal tenant come»"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazioni brevi"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px della tabella"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "quattro colonne"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "(authenticated)/processes/page.tsx:46-51 paginazione dal server"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "blueprints.json processes.caption «in ordine di catena del valore»: ordine dichiarato e sensato per un catalogo"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx: nessuna ricerca; nessun filtro essenziale/facoltativo o per completezza",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ricerca e filtri"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la Pubblicabilità chiude la riga: è lo stato del processo nel catalogo"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:285-288"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:266-271 il clic sulla riga apre la scheda-riga che ripete le quattro colonne",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Una riga senza pagina propria apre una finestra solo se porta di più della riga (la catena: persone, fasi, richieste, storia); altrimenti la riga non è cliccabile. Correzione in data-table-panel.tsx, non pagina per pagina"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta (data-table-panel.tsx:205 sceglie le colonne su mobile)",
+      "misura": "processo A: schermata a 390 px"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "catalogo"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una colonna"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "catalogo: la tabella è il contenuto"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una schermata"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:381 DataTablePanel con PageHeader"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:381 contenitore comune"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella uniforme, coerente con un catalogo"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: schermate a 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:297-301 la scheda-riga ripete la riga; la finestra della pubblicabilità invece spiega di più (pubblicabilita.tsx:52-74)",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Una riga senza pagina propria apre una finestra solo se porta di più della riga (la catena: persone, fasi, richieste, storia); altrimenti la riga non è cliccabile. Correzione in data-table-panel.tsx, non pagina per pagina"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pubblicabilita.tsx:41-49 il pulsante apre la finestra dei criteri; processo/oggetto-contato.tsx:31-38"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "solo lettura"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pubblicabilita.tsx:51 finestra con criteri e mancanze: spiega di più"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pubblicabilita.tsx:44 il conteggio è sottolineato come collegamento"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "usePaginatedList: nessun filtro da ricordare oltre la pagina"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «ORGANIZZAZIONE»"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "voce di menu",
+      "evidenza": "menu-testi.ts:11-25 `inizialeMaiuscola` lascia maiuscola solo la prima parola: «Catalogo dei processi» resta con le parole piene minuscole",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "menu-testi.ts:11-25 mette maiuscola l'iniziale di ogni parola piena e lascia minuscoli articoli e preposizioni, come vuole la regola confermata da Enzo il 2026-12-07"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce «Catalogo dei processi» (shell.json:38), titolo uguale (blueprints.json processes.title)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "000050_sys_ui_interfaces_registry.sql:76 voce con bpm_process:read"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce della barra"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un catalogo di definizioni con controllo di pubblicazione dentro un sottogruppo operativo",
+      "gravita": "media",
+      "classe": "catalogo-del-modello-fra-le-pagine-operative",
+      "proposta": "Spostare in Configurazione"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:145-147 riga «Caricamento»",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro con la forma della tabella o dei riquadri al posto della riga «Caricamento» (stato-pagina.tsx:32-44)"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blueprints.json processes.emptyDescription senza motivo",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Motivo e passo dopo"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "(authenticated)/processes/page.tsx:65-67 errore con messaggio"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce con il permesso"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pubblicabilita.tsx:21-31 il controllo è una chiamata a parte: se cade, l'elenco resta"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "(authenticated)/processes/page.tsx:38-53 tre chiamate in cascata (attivazioni, processi, pubblicabilità)",
+      "misura": "processo A: tempo alla tabella completa"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e di console si vedono solo dal vivo",
+      "misura": "processo A: aprire la pagina e usarne ogni comando registrando console e chiamate /v1/*"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "catalogo delle definizioni del modello, non pagina di sintesi"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale di agente"
+    },
+    {
+      "criteri": [
+        "AG-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta di agente"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna modifica mostrata"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa quale contesto riceve",
+      "misura": "processo A: chiedere all'assistente sulla pagina «quali elementi vedi qui?» e confrontare con il perimetro della persona"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente, prompt o marcatore tecnico a video nella pagina"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "catalogo, non pagina di sintesi"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "letture API",
+      "misura": "strumenti del gateway: /v1/blueprint-processes e /pubblicabilita"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
+      "misura": "processo A: axe-core e giro da tastiera sulla pagina a 1440 px"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "StatusPill con testo"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pulsanti con testo"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "(authenticated)/processes/page.tsx:19 `text-xs` (12 px) minimo"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "un h1"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dati di classe ACTIVITY (000558_le_voci_da_creare_della_sidebar_v7.sql:75-81 per i progetti; 000316 per il cruscotto): nessuna retribuzione né valutazione nella pagina"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aggregato su retribuzioni o valutazioni: i conteggi sono di processi, attività, progetti o richieste"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun nome di persona"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando di scrittura"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "SAP Signavio Process Insights applica il process mining ai log dei sistemi per mostrare colli di bottiglia, tempi di ciclo e throughput confrontati con riferimenti (https://learning.sap.com/courses/discovering-enterprise-automation-with-sap/identifying-inefficiencies-with-sap-signavio-process-insights, dal risultato di ricerca del 2026-12-07): SAP documenta i suoi processi di riferimento in Signavio Process Manager e li usa come modello. Noi mostriamo il catalogo con un indice di completezza, ma senza il legame al processo del tenant né le differenze fra modello e adozione",
+      "gravita": "lieve",
+      "classe": "catalogo-del-modello-fra-le-pagine-operative",
+      "proposta": "Confronto modello contro adozione per processo"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "per un cliente «Pubblicabilità 3 di 8» suggerisce un prodotto incompleto",
+      "gravita": "media",
+      "classe": "catalogo-del-modello-fra-le-pagine-operative",
+      "proposta": "Fuori dalla vetrina del tenant"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la colonna resta «…» se il controllo non risponde",
+      "misura": "su RTL: la chiamata /pubblicabilita risponde per la versione attiva"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "catalogo"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "DataTablePanel come le pagine curate"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blueprints.json processes.description «il catalogo dei processi del modello di settore»: una libreria di definizioni con un indice di completezza (pubblicabilita.tsx), cioè lavoro di chi costruisce il modello, dentro Workflows dove stanno processi e approvazioni del tenant",
+      "gravita": "media",
+      "classe": "catalogo-del-modello-fra-le-pagine-operative",
+      "proposta": "Il catalogo del modello va in Configurazione (o diventa una scheda «Modello» dentro Processi del Tenant)"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna versione né data del modello a video",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Versione e data del modello"
+    },
+    {
+      "criteri": [
+        "VA-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano con date: catalogo del modello"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una coda di lavoro: nessuna voce aspetta una decisione"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafo, flusso o Gantt"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Processo» (it/blueprints.json:66), sui processi del modello, riceve per uguaglianza la voce del processo del tenant (it/common.json:2589-2591) invece di «processo del modello» (it/common.json:2601-2603)",
+      "gravita": "lieve",
+      "classe": "glossario-per-parola-non-per-concetto",
+      "proposta": "Intestazione «Processo del modello», che trova la voce giusta"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "processes/page.tsx:78 la riga OggettoContato dichiara che l'oggetto della pagina è il modello"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo di scrittura (processes/page.tsx:57-79)"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non scrive"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna decisione su una proposta in questa pagina"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "processes/page.tsx:46-51 legge solo /v1/blueprint-processes, il registro del modello: nella voce del ramo operativo nessuna esecuzione, nessun processo in corso",
+      "gravita": "media",
+      "classe": "catalogo-del-modello-fra-le-pagine-operative",
+      "proposta": "Il catalogo del modello va con la configurazione (Modelli); nel ramo Processi restano le pagine dei processi del tenant"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna nota, appunto o strumento di lavorazione in processes/page.tsx:56-80"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna percentuale di raggiungimento di un obiettivo o di un indicatore"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna previsione né scenario"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun obbligo che nasca da una norma"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari what-if"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scheda orizzontale"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lenti.ts:505 il segnale dei processi senza responsabile, che compare qui (quadro-aree.ts:64), rimanda «Vedi i processi» a questa pagina, che non ha la colonna del responsabile (processes/page.tsx:17-29); il responsabile si vede in /tenant-processes (tenant-processes/page.tsx:40-47)",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Il rimando del segnale porta a /tenant-processes filtrata sui processi senza responsabile"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro-aree.ts:64 l'area «processi» sceglie la lente dei processi senza responsabile, che gira solo sull'intero tenant (lenti.ts:492): per chi guida una catena torna zero, quadro/service.ts:96 la conta fra le verifiche e quadro-insight.tsx:94-99 scrive «Nessuna anomalia»",
+      "gravita": "media",
+      "classe": "verifica-esclusa-contata-come-fatta",
+      "proposta": "Le lenti che non girano sul perimetro di chi guarda non si contano fra le verifiche, e il quadro dice quali sono escluse"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun campo mascherato"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "catalogo del modello senza dati di persona (scope/data-classes.ts:413-414)"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna retribuzione, offerta, valutazione o scenario sulle persone"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pubblicabilità è un conteggio di criteri, non una regola o un permesso in vigore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la regola dell'area conta processi senza responsabile: nessuna grandezza che matura durante l'anno"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun punteggio calcolato sulla persona che guarda"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna decisione da dare a nome di chi guarda"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina è il catalogo del modello, ma l'unica regola della sua area conta i processi del tenant senza responsabile (lenti.ts:484-495): il segnale non parla dell'oggetto della pagina",
+      "gravita": "lieve",
+      "classe": "segnali-non-pertinenti-alla-pagina",
+      "proposta": "Sul catalogo del modello, segnali sul modello (per esempio processi non pubblicabili) o nessun quadro"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il segnale che la pagina mostra filtra il tenant (lenti.ts:495); il catalogo del modello è comune per costruzione (scope/data-classes.ts:413-414)"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato riservato (valutazione, rischio d'uscita, retribuzione, successione)"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo in cui la persona scrive qualcosa di sé"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "risoluzione.ts:111 il percorso «Risolvi» del quadro dice «L'agente di area elenca che cosa è fuori posto e propone la correzione», ma i segnali sono lenti, query SQL fisse con la soglia scritta nel codice (lenti.ts:1-13): nessun modello ragiona, e il segnale non dice la sua soglia",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Chiamarle regole e dire la soglia nel segnale; «agente» solo dove ragiona un modello (ADR-0063 D9)"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "l'unico «agente» nominato è quello del percorso del quadro (risoluzione.ts:111), che è una regola fissa e non un agente: giudicato in AG-12"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "schemas/quadro.ts:39-51 il segnale non ha un campo di giudizio e quadro-insight.tsx:34-77 offre solo «Risolvi» o il collegamento: nessun «utile» o «inutile, perché…» che torni a chi governa la regola",
+      "gravita": "media",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Un giudizio utile/inutile con il motivo su ogni segnale, registrato e letto da chi governa le regole (ADR-0063 D7)"
+    }
+  ]
 }

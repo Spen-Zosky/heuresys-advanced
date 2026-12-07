@@ -1,1118 +1,1278 @@
 {
- "rotta": "/consolidation",
- "gruppo": "ORGANIZZAZIONE",
- "sottogruppo": "Configurazione › Dati di base",
- "voce": "Consolidamento con il prototipo",
- "file": "apps/web/src/app/(authenticated)/consolidation/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "IN-09",
-    "NV-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-   "misura": "processo A: domanda all'assistente su un dato della pagina con Direttore HR di RTL (HRMS_MANAGER) e un suo delegato"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
-   "misura": "processo A: axe-core sulla pagina"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "errori di rete e console si vedono solo dal vivo",
-   "misura": "processo A: console e chiamate /v1/* della pagina"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 1440 px delle tabelle"
-  },
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:183-230 confronto fra i dati del tenant e il prototipo del datastore, deciso dal Direttore HR: dato del tenant, coerente con il ramo Dati di base"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:471-478 il titolo porta la pastiglia del ruolo con cui si decide (consolidation.roles.*)"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "sorella di Tassonomie, Acquisizione e Dati di riferimento, che sono cataloghi di piattaforma; questa è un banco di decisione del Direttore HR con due schede e sette sezioni (tavola in schede/2-organizzazione/configurazione.md)",
-   "gravita": "media",
-   "classe": "sottogruppo-configurazione-disomogeneo",
-   "proposta": "Il ramo Dati di base separa ciò che decide il cliente (consolidamento) da ciò che cura la piattaforma (cataloghi e fonti)"
-  },
-  {
-   "criteri": [
-    "PC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:240-465 l'ordine è registro delle corse, vocabolario comune, organigramma, sessione, proposte: la decisione, che è il lavoro, sta in fondo; nessuna sintesi «quante proposte aspettano, quante certe, quante in conflitto»",
-   "gravita": "grave",
-   "classe": "pagina-lunga-senza-schede",
-   "proposta": "In testa la sintesi e le proposte da decidere; corse e vocabolario in schede proprie"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la pagina non scompone totali"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dato del solo tenant di chi decide"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:471-478 il titolo non dice quale corsa del prototipo si confronta né di quando",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Sotto il titolo: corsa, data di consegna, gruppo aperto"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "due schede (Consolidamento e Allineamento) con due flussi di approvazione diversi (scheda-allineamento.tsx:299-309 e consolidation/page.tsx:507-526) per la stessa idea: portare il tenant verso il prototipo",
-   "gravita": "media",
-   "classe": "un-concetto-molti-nomi",
-   "proposta": "Un solo flusso di bozza e approvazione per le due schede"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "i conti non compaiono altrove"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "registro-corse.tsx:206-209 la tabella delle corse dice i numeri ma non chi ha avviato, accolto o reso definitiva una corsa",
-   "gravita": "media",
-   "classe": "nessun-registro-delle-modifiche",
-   "proposta": "Colonna «Chi» per avvio, consegna e decisione definitiva"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:454 il conto delle proposte compare solo con i dati"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:73-120 abbinamenti e motivazioni dal confronto",
-   "misura": "su RTL: /v1/consolidation/proposals del gruppo aperto, abbinamenti plausibili (UO del credito)"
-  },
-  {
-   "criteri": [
-    "VD-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:94-95 la fiducia è un numero da 0 a 100 senza «%»; corrispondenze.tsx in Tassonomie la scrive da 0 a 1",
-   "gravita": "media",
-   "classe": "un-concetto-molti-nomi",
-   "proposta": "Fiducia in percentuale ovunque, con la stessa scala"
-  },
-  {
-   "criteri": [
-    "VD-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna misura di flusso"
-  },
-  {
-   "criteri": [
-    "VD-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il prototipo e il tenant sono del credito",
-   "misura": "su RTL: le voci del prototipo confrontate sono della banca (ATECO 64.19)"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:73-120 Motivazione può essere vuota",
-   "misura": "su RTL: quota di proposte con rationale vuoto"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "corse di prova nel registro",
-   "misura": "su RTL: /v1/consolidation/runs senza corse di collaudo"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "registro-corse.tsx:272 e decisioni-in-blocco.tsx:189 pagine da 10 righe; scheda-allineamento.tsx:429-478 tabella senza pagine: tutte le righe insieme",
-   "gravita": "lieve",
-   "classe": "tabella-senza-pagine",
-   "proposta": "Paginazione e conto «N di M» uguali in tutte le tabelle della pagina"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "registro-corse.tsx:206-209 numeri delle corse stampati grezzi",
-   "gravita": "lieve",
-   "classe": "numero-senza-formato",
-   "proposta": "fmt.numero"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:168 una riga per proposalId"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:45-49 il commento dice chi decide (il Direttore HR, AC-10) e che cosa: quali dati del tenant prendono la forma del prototipo"
-  },
-  {
-   "criteri": [
-    "VA-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "abbinamento, esito, fiducia, motivazione e decisione servono a decidere"
-  },
-  {
-   "criteri": [
-    "VA-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "distanza-corsa.tsx:49-53 la distanza dal prototipo è un numero senza riferimento (prima, dopo, obiettivo)",
-   "gravita": "lieve",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Distanza prima e dopo la sessione, con l'obiettivo"
-  },
-  {
-   "criteri": [
-    "VA-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "distanza-corsa.tsx confronta le corse",
-   "misura": "processo A: la distanza cambia fra due corse di RTL"
-  },
-  {
-   "criteri": [
-    "VA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le proposte in conflitto o a bassa fiducia non sono messe in testa: l'ordine è per decisione e poi fiducia crescente (consolidation/page.tsx:168), senza evidenza",
-   "gravita": "lieve",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Fascia «da guardare»: conflitti e fiducia sotto la soglia"
-  },
-  {
-   "criteri": [
-    "VA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la pagina mostra ciò che un foglio di calcolo non dà: il confronto con il prototipo e le motivazioni dell'agente"
-  },
-  {
-   "criteri": [
-    "VA-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "decisioni-in-blocco.tsx: scomposizione per esito e fiducia con filtri"
-  },
-  {
-   "criteri": [
-    "VA-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:73-120 la motivazione è un testo; la proposta non dice quale dato del tenant cambierà (si vede solo con la prova, consolidation/page.tsx:328-335)",
-   "gravita": "media",
-   "classe": "decisione-senza-vedere-la-proposta",
-   "proposta": "Accanto a ogni proposta il cambiamento che produrrà (prima e dopo)"
-  },
-  {
-   "criteri": [
-    "VA-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna proiezione"
-  },
-  {
-   "criteri": [
-    "VA-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:240-465 sette blocchi sulla stessa scheda; il lavoro di decisione arriva dopo tre sezioni di contesto",
-   "gravita": "grave",
-   "classe": "pagina-lunga-senza-schede",
-   "proposta": "Vedi PC-04"
-  },
-  {
-   "criteri": [
-    "VA-11"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "registro-corse.tsx: menu di scelta della corsa e tabella delle stesse corse: due modi per scegliere la stessa cosa",
-   "gravita": "lieve",
-   "classe": "doppio-comando-per-la-stessa-cosa",
-   "proposta": "Una sola scelta, dalla tabella"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ogni proposta si decide sulla riga (decisione-dialog.tsx)"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tabella per le proposte, pastiglie per gli esiti"
-  },
-  {
-   "criteri": [
-    "RA-02",
-    "RA-03",
-    "RA-04",
-    "RA-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:330 e 334 le violazioni e i ricalcoli della prova sono elencati con il nome della vista del database (`v.view`)",
-   "gravita": "media",
-   "classe": "codice-tecnico-in-primo-piano",
-   "proposta": "Nome umano dell'insieme di dati toccato"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "distanza-corsa.tsx:49-53 e registro-corse.tsx:206-209 numeri senza useFormat",
-   "gravita": "lieve",
-   "classe": "numero-senza-formato",
-   "proposta": "fmt.numero"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "pastiglie di esito dal dizionario comune"
-  },
-  {
-   "criteri": [
-    "RA-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:95 fiducia senza unità né arrotondamento dichiarato",
-   "gravita": "lieve",
-   "classe": "un-concetto-molti-nomi",
-   "proposta": "«87 %»"
-  },
-  {
-   "criteri": [
-    "RA-10"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "organigramma-cliente.tsx mostra l'organigramma del cliente chiuso",
-   "misura": "processo A: l'organigramma è leggibile su RTL (158 persone)"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/hr.json:532 «Apporta modifiche ({{count}})» per un comando che fa solo la prova (consolidation/page.tsx:400 `prova.mutate`); l'inglese dice «Preview changes» (locales/en/hr.json:532)",
-   "gravita": "grave",
-   "classe": "etichetta-che-inganna",
-   "proposta": "«Prova le modifiche ({{count}})»"
-  },
-  {
-   "criteri": [
-    "ET-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/spiegazione.tsx applica il glossario per parola: «fiducia» (locales/it/common.json:2241) spiega la solidità di una stima, non la probabilità di un abbinamento",
-   "gravita": "media",
-   "classe": "glossario-per-parola-non-per-concetto",
-   "proposta": "Voce di glossario «fiducia dell'abbinamento» e spiegazione legata alla colonna, non alla parola"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:330 nomi delle viste del database a video; distanza-corsa.tsx:48 il dominio con `defaultValue: d.dominio`, cioè la chiave tecnica quando manca la traduzione",
-   "gravita": "media",
-   "classe": "codice-tecnico-in-primo-piano",
-   "proposta": "Nomi tradotti per ogni dominio e insieme di dati"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/hr.json consolidation.* in italiano"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«prototipo» qui, «modello di impianto» in /blueprints, «fascicolo di configurazione» in /tenant-blueprints, «modello operativo» in Tassonomie; «corsa» qui ed «esecuzione» in /seed-acquisition/runs",
-   "gravita": "media",
-   "classe": "un-concetto-molti-nomi",
-   "proposta": "Glossario del ramo con un nome per concetto"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun elenco di persone"
-  },
-  {
-   "criteri": [
-    "ET-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:247 le intestazioni di colonna sono `text-[11px] uppercase tracking-wider`: titoli tutti in maiuscolo dentro la pagina, a 11 px",
-   "gravita": "lieve",
-   "classe": "intestazioni-tabella-maiuscole-11px",
-   "proposta": "In components/data-table-panel.tsx:247 intestazioni in maiuscolo solo iniziale e almeno 12 px (text-xs)"
-  },
-  {
-   "criteri": [
-    "ET-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/hr.json:548 stepsHint dice i passi in ordine"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/hr.json:427 loadError in parole umane"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "vedi ET-01: il comando «Apporta modifiche» non apporta niente",
-   "gravita": "grave",
-   "classe": "etichetta-che-inganna",
-   "proposta": "Vedi ET-01"
-  },
-  {
-   "criteri": [
-    "TB-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:73-120 colonne utili alla decisione"
-  },
-  {
-   "criteri": [
-    "TB-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "intestazioni brevi"
-  },
-  {
-   "criteri": [
-    "TB-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "scheda-allineamento.tsx:430 tabella di otto colonne in `overflow-x-auto`: si scorre di lato",
-   "gravita": "lieve",
-   "classe": "tabella-senza-pagine",
-   "proposta": "Meno colonne, dettaglio nella riga"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "scheda-allineamento.tsx:429-478 nessuna paginazione",
-   "gravita": "lieve",
-   "classe": "tabella-senza-pagine",
-   "proposta": "Paginazione"
-  },
-  {
-   "criteri": [
-    "TB-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:168 ordine dichiarato nel codice: prima le non decise, poi fiducia crescente"
-  },
-  {
-   "criteri": [
-    "TB-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "decisioni-in-blocco.tsx filtri per esito e fiducia"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:73-120 la decisione chiude la riga"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "colonne vuote possibili",
-   "misura": "su RTL: Motivazione vuota in tutte le righe di un gruppo?"
-  },
-  {
-   "criteri": [
-    "TB-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la riga apre la decisione (decisione-dialog.tsx)"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "tabelle a otto colonne",
-   "misura": "processo A: 390 px"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "tabelle non numeriche"
-  },
-  {
-   "criteri": [
-    "SP-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "sezioni impilate"
-  },
-  {
-   "criteri": [
-    "SP-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il primo schermo è il registro delle corse, non le proposte da decidere",
-   "gravita": "media",
-   "classe": "pagina-lunga-senza-schede",
-   "proposta": "Vedi PC-04"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:240-465 sette blocchi uno sotto l'altro nella scheda Consolidamento",
-   "gravita": "media",
-   "classe": "pagina-lunga-senza-schede",
-   "proposta": "Schede: Da decidere, Corse, Vocabolario, Organigramma"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:471 PageHeader comune"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:448 un secondo PageHeader dentro la pagina per le proposte (senzaQuadro)",
-   "gravita": "lieve",
-   "classe": "pagina-lunga-senza-schede",
-   "proposta": "Titolo di sezione (CardTitle h2)"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "l'approvazione definitiva (pulsante rosso) e la prova hanno lo stesso peso visivo di avvia e chiudi gruppo",
-   "gravita": "lieve",
-   "classe": "pagina-lunga-senza-schede",
-   "proposta": "Passi numerati con il passo corrente in evidenza"
-  },
-  {
-   "criteri": [
-    "IN-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuna scheda della riga che ripete: la riga apre la decisione"
-  },
-  {
-   "criteri": [
-    "IN-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:183-230 ogni comando chiama la sua API"
-  },
-  {
-   "criteri": [
-    "IN-03",
-    "RS-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "vocabolario-comune.tsx:10-12 e 52-57 Approva e Ritira compaiono a chiunque legga, e il server risponde con il mandato che manca",
-   "gravita": "media",
-   "classe": "comando-mostrato-senza-permesso",
-   "proposta": "Comandi solo con il permesso di decisione"
-  },
-  {
-   "criteri": [
-    "IN-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/hr.json:552 e 618: la pagina dice che le decisioni vanno nella bozza"
-  },
-  {
-   "criteri": [
-    "IN-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:307-311 LavoroInCorso senza valore: animazione senza barra né conto sul lavoro più lungo (giri dell'agente)",
-   "gravita": "media",
-   "classe": "lavoro-lungo-senza-avanzamento",
-   "proposta": "Barra con gruppi o proposte elaborate"
-  },
-  {
-   "criteri": [
-    "IN-06",
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "le finestre portano la decisione e il riepilogo"
-  },
-  {
-   "criteri": [
-    "IN-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:405-411 «Conferma gli abbinamenti certi» decide in un clic tutte le proposte sopra la soglia, senza finestra; consolidation/page.tsx:285, 391, 417 avvio, giri e chiusura del gruppo senza conferma; decisioni-in-blocco.tsx:74 e 171 decisioni in blocco senza conferma; registro-corse.tsx:259 accoglie una consegna senza conferma; consolidation/page.tsx:507-526 l'approvazione definitiva ha una finestra con il solo conto",
-   "gravita": "grave",
-   "classe": "scrittura-senza-conferma",
-   "proposta": "Finestra con il riepilogo per ogni scrittura in blocco: quante proposte, quali domini, che cosa cambierà"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "components/schede-pagina.tsx tiene la scheda nell'indirizzo; il gruppo aperto e i filtri no",
-   "misura": "processo A: ricaricare la pagina con un filtro attivo"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:546 la voce passa per `inizialeMaiuscola` (lib/menu-testi), che alza solo la prima lettera: «Consolidamento con il prototipo»",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "lib/menu-testi.ts: iniziale maiuscola su ogni parola piena, articoli e preposizioni minuscoli (regola di Enzo del 2026-12-07)"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce e titolo «Consolidamento con il prototipo» (locales/it/shell.json nav.voci.consolidation, locales/it/hr.json consolidation.title)"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "accesso deciso da /v1/consolidation/access (consolidation/page.tsx:471-478)"
-  },
-  {
-   "criteri": [
-    "NV-06",
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna rotta con parametro"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il banco di decisione del Direttore HR sta in Configurazione › Dati di base, accanto ai cataloghi di piattaforma",
-   "gravita": "lieve",
-   "classe": "sottogruppo-configurazione-disomogeneo",
-   "proposta": "Vedi PC-03"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/stato-pagina.tsx:32-44 StatoCaricamento è una rotella con «Caricamento», non lo scheletro della pagina",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro della tabella o delle carte in components/stato-pagina.tsx, con le righe e le colonne della pagina"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "vuoti per sessione assente",
-   "misura": "processo A: tenant senza corsa consegnata"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/hr.json:427 errore con Riprova"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il ruolo di decisione viene dall'API"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "più chiamate indipendenti (corse, vocabolario, organigramma, proposte)",
-   "misura": "processo A: errore simulato di una sezione"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "molte chiamate",
-   "misura": "processo A: tempo alla pagina utilizzabile"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "le proposte sono dell'agente del consolidamento, con motivazione"
-  },
-  {
-   "criteri": [
-    "AG-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:73-120 ogni proposta porta la motivazione"
-  },
-  {
-   "criteri": [
-    "AG-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la proposta non mostra il cambiamento che produrrà prima della prova del gruppo (VA-08)",
-   "gravita": "media",
-   "classe": "decisione-senza-vedere-la-proposta",
-   "proposta": "Vedi VA-08"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "registro-corse.tsx: chi ha deciso che cosa non si vede",
-   "gravita": "media",
-   "classe": "nessun-registro-delle-modifiche",
-   "proposta": "Ogni elenco di configurazione mostra chi ha fatto l'ultima modifica e quando (persona o agente per suo conto), dall'audit già registrato, e una scheda «Modifiche recenti»"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "motivazioni in italiano dall'agente"
-  },
-  {
-   "criteri": [
-    "AG-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna frase di sintesi del consolidamento",
-   "gravita": "lieve",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "«42 proposte, 30 certe, 5 in conflitto: comincia da queste»"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "esiti con testo"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "pulsanti con testo"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:247 le intestazioni di colonna sono `text-[11px] uppercase tracking-wider`: titoli tutti in maiuscolo dentro la pagina, a 11 px",
-   "gravita": "lieve",
-   "classe": "intestazioni-tabella-maiuscole-11px",
-   "proposta": "In components/data-table-panel.tsx:247 intestazioni in maiuscolo solo iniziale e almeno 12 px (text-xs)"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:448 e 471 due PageHeader, ognuno con un h1 (components/intestazione-pagina.tsx:33)",
-   "gravita": "lieve",
-   "classe": "pagina-lunga-senza-schede",
-   "proposta": "Un solo h1"
-  },
-  {
-   "criteri": [
-    "RS-01",
-    "RS-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dati di struttura, nessuna classe sensibile"
-  },
-  {
-   "criteri": [
-    "RS-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "organigramma-cliente.tsx mostra le persone del cliente",
-   "misura": "con un delegato non HR: l'organigramma mostra solo ciò che il suo perimetro concede"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "Workday Tenant Compare mostra le istanze abbinate e non abbinate e le differenze attributo per attributo, con il dettaglio (https://doc.workday.com/admin-guide/en-us/manage-workday/tenant-configuration/implementation-tools/customer-central/tenant-compare/compare-tenant-configuration-data.html, letto il 2026-12-07); qui la differenza si vede solo dopo la prova",
-   "gravita": "media",
-   "classe": "decisione-senza-vedere-la-proposta",
-   "proposta": "Differenza prima e dopo su ogni proposta"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "in dieci secondi si vede un registro di corse, non che cosa c'è da decidere",
-   "gravita": "media",
-   "classe": "pagina-lunga-senza-schede",
-   "proposta": "Vedi PC-04"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "dipende dalle corse consegnate",
-   "misura": "su RTL: una sessione con proposte"
-  },
-  {
-   "criteri": [
-    "MK-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "lavoro di decisione presente"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "componenti comuni, finestre MODALE"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "grep di «consolidation» in apps/api/src/modules/agent-capabilities e agent-access non trova strumenti dell'agente su questo dominio",
-   "misura": "confermare che l'agente non ha lo strumento equivalente alle azioni della pagina (consolidation) con lo stesso permesso: elenco degli strumenti dell'agente"
-  },
-  {
-   "criteri": [
-    "AG-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "consolidation/page.tsx:73-120 la motivazione è un testo; la proposta non dice quale dato del tenant cambierà (si vede solo con la prova, consolidation/page.tsx:328-335)",
-   "gravita": "media",
-   "classe": "decisione-senza-vedere-la-proposta",
-   "proposta": "Accanto a ogni proposta il cambiamento che produrrà (prima e dopo)"
-  },
-  {
-   "criteri": [
-    "ET-11"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/spiegazione.tsx applica il glossario per parola: «fiducia» (locales/it/common.json:2241) spiega la solidità di una stima, non la probabilità di un abbinamento",
-   "gravita": "media",
-   "classe": "glossario-per-parola-non-per-concetto",
-   "proposta": "Voce di glossario «fiducia dell'abbinamento» e spiegazione legata alla colonna, non alla parola"
-  },
-  {
-   "criteri": [
-    "PC-09",
-    "VA-13",
-    "VA-14",
-    "VA-15",
-    "RA-11",
-    "ET-12",
-    "SP-08",
-    "IN-11",
-    "MK-06",
-    "MK-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-05",
-    "RS-06",
-    "RS-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/consolidation",
+  "gruppo": "ORGANIZZAZIONE",
+  "sottogruppo": "Configurazione › Dati di base",
+  "voce": "Consolidamento con il prototipo",
+  "file": "apps/web/src/app/(authenticated)/consolidation/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "IN-09",
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con Direttore HR di RTL (HRMS_MANAGER) e un suo delegato"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/* della pagina"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px delle tabelle"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:183-230 confronto fra i dati del tenant e il prototipo del datastore, deciso dal Direttore HR: dato del tenant, coerente con il ramo Dati di base"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:471-478 il titolo porta la pastiglia del ruolo con cui si decide (consolidation.roles.*)"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "sorella di Tassonomie, Acquisizione e Dati di riferimento, che sono cataloghi di piattaforma; questa è un banco di decisione del Direttore HR con due schede e sette sezioni (tavola in schede/2-organizzazione/configurazione.md)",
+      "gravita": "media",
+      "classe": "sottogruppo-configurazione-disomogeneo",
+      "proposta": "Il ramo Dati di base separa ciò che decide il cliente (consolidamento) da ciò che cura la piattaforma (cataloghi e fonti)"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:240-465 l'ordine è registro delle corse, vocabolario comune, organigramma, sessione, proposte: la decisione, che è il lavoro, sta in fondo; nessuna sintesi «quante proposte aspettano, quante certe, quante in conflitto»",
+      "gravita": "grave",
+      "classe": "pagina-lunga-senza-schede",
+      "proposta": "In testa la sintesi e le proposte da decidere; corse e vocabolario in schede proprie"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la pagina non scompone totali"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dato del solo tenant di chi decide"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:471-478 il titolo non dice quale corsa del prototipo si confronta né di quando",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Sotto il titolo: corsa, data di consegna, gruppo aperto"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "due schede (Consolidamento e Allineamento) con due flussi di approvazione diversi (scheda-allineamento.tsx:299-309 e consolidation/page.tsx:507-526) per la stessa idea: portare il tenant verso il prototipo",
+      "gravita": "media",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Un solo flusso di bozza e approvazione per le due schede"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "i conti non compaiono altrove"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "registro-corse.tsx:206-209 la tabella delle corse dice i numeri ma non chi ha avviato, accolto o reso definitiva una corsa",
+      "gravita": "media",
+      "classe": "nessun-registro-delle-modifiche",
+      "proposta": "Colonna «Chi» per avvio, consegna e decisione definitiva"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:454 il conto delle proposte compare solo con i dati"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:73-120 abbinamenti e motivazioni dal confronto",
+      "misura": "su RTL: /v1/consolidation/proposals del gruppo aperto, abbinamenti plausibili (UO del credito)"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:94-95 la fiducia è un numero da 0 a 100 senza «%»; corrispondenze.tsx in Tassonomie la scrive da 0 a 1",
+      "gravita": "media",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Fiducia in percentuale ovunque, con la stessa scala"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura di flusso"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il prototipo e il tenant sono del credito",
+      "misura": "su RTL: le voci del prototipo confrontate sono della banca (ATECO 64.19)"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:73-120 Motivazione può essere vuota",
+      "misura": "su RTL: quota di proposte con rationale vuoto"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "corse di prova nel registro",
+      "misura": "su RTL: /v1/consolidation/runs senza corse di collaudo"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "registro-corse.tsx:272 e decisioni-in-blocco.tsx:189 pagine da 10 righe; scheda-allineamento.tsx:429-478 tabella senza pagine: tutte le righe insieme",
+      "gravita": "lieve",
+      "classe": "tabella-senza-pagine",
+      "proposta": "Paginazione e conto «N di M» uguali in tutte le tabelle della pagina"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "registro-corse.tsx:206-209 numeri delle corse stampati grezzi",
+      "gravita": "lieve",
+      "classe": "numero-senza-formato",
+      "proposta": "fmt.numero"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:168 una riga per proposalId"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:45-49 il commento dice chi decide (il Direttore HR, AC-10) e che cosa: quali dati del tenant prendono la forma del prototipo"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "abbinamento, esito, fiducia, motivazione e decisione servono a decidere"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "distanza-corsa.tsx:49-53 la distanza dal prototipo è un numero senza riferimento (prima, dopo, obiettivo)",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Distanza prima e dopo la sessione, con l'obiettivo"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "distanza-corsa.tsx confronta le corse",
+      "misura": "processo A: la distanza cambia fra due corse di RTL"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le proposte in conflitto o a bassa fiducia non sono messe in testa: l'ordine è per decisione e poi fiducia crescente (consolidation/page.tsx:168), senza evidenza",
+      "gravita": "lieve",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Fascia «da guardare»: conflitti e fiducia sotto la soglia"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la pagina mostra ciò che un foglio di calcolo non dà: il confronto con il prototipo e le motivazioni dell'agente"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "decisioni-in-blocco.tsx: scomposizione per esito e fiducia con filtri"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:73-120 la motivazione è un testo; la proposta non dice quale dato del tenant cambierà (si vede solo con la prova, consolidation/page.tsx:328-335)",
+      "gravita": "media",
+      "classe": "decisione-senza-vedere-la-proposta",
+      "proposta": "Accanto a ogni proposta il cambiamento che produrrà (prima e dopo)"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proiezione"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:240-465 sette blocchi sulla stessa scheda; il lavoro di decisione arriva dopo tre sezioni di contesto",
+      "gravita": "grave",
+      "classe": "pagina-lunga-senza-schede",
+      "proposta": "Vedi PC-04"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "registro-corse.tsx: menu di scelta della corsa e tabella delle stesse corse: due modi per scegliere la stessa cosa",
+      "gravita": "lieve",
+      "classe": "doppio-comando-per-la-stessa-cosa",
+      "proposta": "Una sola scelta, dalla tabella"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni proposta si decide sulla riga (decisione-dialog.tsx)"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella per le proposte, pastiglie per gli esiti"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:330 e 334 le violazioni e i ricalcoli della prova sono elencati con il nome della vista del database (`v.view`)",
+      "gravita": "media",
+      "classe": "codice-tecnico-in-primo-piano",
+      "proposta": "Nome umano dell'insieme di dati toccato"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "distanza-corsa.tsx:49-53 e registro-corse.tsx:206-209 numeri senza useFormat",
+      "gravita": "lieve",
+      "classe": "numero-senza-formato",
+      "proposta": "fmt.numero"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pastiglie di esito dal dizionario comune"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:95 fiducia senza unità né arrotondamento dichiarato",
+      "gravita": "lieve",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "«87 %»"
+    },
+    {
+      "criteri": [
+        "RA-10"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "organigramma-cliente.tsx mostra l'organigramma del cliente chiuso",
+      "misura": "processo A: l'organigramma è leggibile su RTL (158 persone)"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/hr.json:532 «Apporta modifiche ({{count}})» per un comando che fa solo la prova (consolidation/page.tsx:400 `prova.mutate`); l'inglese dice «Preview changes» (locales/en/hr.json:532)",
+      "gravita": "grave",
+      "classe": "etichetta-che-inganna",
+      "proposta": "«Prova le modifiche ({{count}})»"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/spiegazione.tsx applica il glossario per parola: «fiducia» (locales/it/common.json:2241) spiega la solidità di una stima, non la probabilità di un abbinamento",
+      "gravita": "media",
+      "classe": "glossario-per-parola-non-per-concetto",
+      "proposta": "Voce di glossario «fiducia dell'abbinamento» e spiegazione legata alla colonna, non alla parola"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:330 nomi delle viste del database a video; distanza-corsa.tsx:48 il dominio con `defaultValue: d.dominio`, cioè la chiave tecnica quando manca la traduzione",
+      "gravita": "media",
+      "classe": "codice-tecnico-in-primo-piano",
+      "proposta": "Nomi tradotti per ogni dominio e insieme di dati"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/hr.json consolidation.* in italiano"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«prototipo» qui, «modello di impianto» in /blueprints, «fascicolo di configurazione» in /tenant-blueprints, «modello operativo» in Tassonomie; «corsa» qui ed «esecuzione» in /seed-acquisition/runs",
+      "gravita": "media",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Glossario del ramo con un nome per concetto"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun elenco di persone"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:247 le intestazioni di colonna sono `text-[11px] uppercase tracking-wider`: titoli tutti in maiuscolo dentro la pagina, a 11 px",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "In components/data-table-panel.tsx:247 intestazioni in maiuscolo solo iniziale e almeno 12 px (text-xs)"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/hr.json:548 stepsHint dice i passi in ordine"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/hr.json:427 loadError in parole umane"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "vedi ET-01: il comando «Apporta modifiche» non apporta niente",
+      "gravita": "grave",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Vedi ET-01"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:73-120 colonne utili alla decisione"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazioni brevi"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "scheda-allineamento.tsx:430 tabella di otto colonne in `overflow-x-auto`: si scorre di lato",
+      "gravita": "lieve",
+      "classe": "tabella-senza-pagine",
+      "proposta": "Meno colonne, dettaglio nella riga"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "scheda-allineamento.tsx:429-478 nessuna paginazione",
+      "gravita": "lieve",
+      "classe": "tabella-senza-pagine",
+      "proposta": "Paginazione"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:168 ordine dichiarato nel codice: prima le non decise, poi fiducia crescente"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "decisioni-in-blocco.tsx filtri per esito e fiducia"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:73-120 la decisione chiude la riga"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "colonne vuote possibili",
+      "misura": "su RTL: Motivazione vuota in tutte le righe di un gruppo?"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la riga apre la decisione (decisione-dialog.tsx)"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "tabelle a otto colonne",
+      "misura": "processo A: 390 px"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "tabelle non numeriche"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "sezioni impilate"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo è il registro delle corse, non le proposte da decidere",
+      "gravita": "media",
+      "classe": "pagina-lunga-senza-schede",
+      "proposta": "Vedi PC-04"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:240-465 sette blocchi uno sotto l'altro nella scheda Consolidamento",
+      "gravita": "media",
+      "classe": "pagina-lunga-senza-schede",
+      "proposta": "Schede: Da decidere, Corse, Vocabolario, Organigramma"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:471 PageHeader comune"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:448 un secondo PageHeader dentro la pagina per le proposte (senzaQuadro)",
+      "gravita": "lieve",
+      "classe": "pagina-lunga-senza-schede",
+      "proposta": "Titolo di sezione (CardTitle h2)"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'approvazione definitiva (pulsante rosso) e la prova hanno lo stesso peso visivo di avvia e chiudi gruppo",
+      "gravita": "lieve",
+      "classe": "pagina-lunga-senza-schede",
+      "proposta": "Passi numerati con il passo corrente in evidenza"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna scheda della riga che ripete: la riga apre la decisione"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:183-230 ogni comando chiama la sua API"
+    },
+    {
+      "criteri": [
+        "IN-03",
+        "RS-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "vocabolario-comune.tsx:10-12 e 52-57 Approva e Ritira compaiono a chiunque legga, e il server risponde con il mandato che manca",
+      "gravita": "media",
+      "classe": "comando-mostrato-senza-permesso",
+      "proposta": "Comandi solo con il permesso di decisione"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/hr.json:552 e 618: la pagina dice che le decisioni vanno nella bozza"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:307-311 LavoroInCorso senza valore: animazione senza barra né conto sul lavoro più lungo (giri dell'agente)",
+      "gravita": "media",
+      "classe": "lavoro-lungo-senza-avanzamento",
+      "proposta": "Barra con gruppi o proposte elaborate"
+    },
+    {
+      "criteri": [
+        "IN-06",
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le finestre portano la decisione e il riepilogo"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:405-411 «Conferma gli abbinamenti certi» decide in un clic tutte le proposte sopra la soglia, senza finestra; consolidation/page.tsx:285, 391, 417 avvio, giri e chiusura del gruppo senza conferma; decisioni-in-blocco.tsx:74 e 171 decisioni in blocco senza conferma; registro-corse.tsx:259 accoglie una consegna senza conferma; consolidation/page.tsx:507-526 l'approvazione definitiva ha una finestra con il solo conto",
+      "gravita": "grave",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "Finestra con il riepilogo per ogni scrittura in blocco: quante proposte, quali domini, che cosa cambierà"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "components/schede-pagina.tsx tiene la scheda nell'indirizzo; il gruppo aperto e i filtri no",
+      "misura": "processo A: ricaricare la pagina con un filtro attivo"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:546 la voce passa per `inizialeMaiuscola` (lib/menu-testi), che alza solo la prima lettera: «Consolidamento con il prototipo»",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "lib/menu-testi.ts: iniziale maiuscola su ogni parola piena, articoli e preposizioni minuscoli (regola di Enzo del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «Consolidamento con il prototipo» (locales/it/shell.json nav.voci.consolidation, locales/it/hr.json consolidation.title)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "accesso deciso da /v1/consolidation/access (consolidation/page.tsx:471-478)"
+    },
+    {
+      "criteri": [
+        "NV-06",
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna rotta con parametro"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il banco di decisione del Direttore HR sta in Configurazione › Dati di base, accanto ai cataloghi di piattaforma",
+      "gravita": "lieve",
+      "classe": "sottogruppo-configurazione-disomogeneo",
+      "proposta": "Vedi PC-03"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/stato-pagina.tsx:32-44 StatoCaricamento è una rotella con «Caricamento», non lo scheletro della pagina",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro della tabella o delle carte in components/stato-pagina.tsx, con le righe e le colonne della pagina"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "vuoti per sessione assente",
+      "misura": "processo A: tenant senza corsa consegnata"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/hr.json:427 errore con Riprova"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il ruolo di decisione viene dall'API"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "più chiamate indipendenti (corse, vocabolario, organigramma, proposte)",
+      "misura": "processo A: errore simulato di una sezione"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "molte chiamate",
+      "misura": "processo A: tempo alla pagina utilizzabile"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le proposte sono dell'agente del consolidamento, con motivazione"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:73-120 ogni proposta porta la motivazione"
+    },
+    {
+      "criteri": [
+        "AG-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la proposta non mostra il cambiamento che produrrà prima della prova del gruppo (VA-08)",
+      "gravita": "media",
+      "classe": "decisione-senza-vedere-la-proposta",
+      "proposta": "Vedi VA-08"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "registro-corse.tsx: chi ha deciso che cosa non si vede",
+      "gravita": "media",
+      "classe": "nessun-registro-delle-modifiche",
+      "proposta": "Ogni elenco di configurazione mostra chi ha fatto l'ultima modifica e quando (persona o agente per suo conto), dall'audit già registrato, e una scheda «Modifiche recenti»"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "motivazioni in italiano dall'agente"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna frase di sintesi del consolidamento",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "«42 proposte, 30 certe, 5 in conflitto: comincia da queste»"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "esiti con testo"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pulsanti con testo"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:247 le intestazioni di colonna sono `text-[11px] uppercase tracking-wider`: titoli tutti in maiuscolo dentro la pagina, a 11 px",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "In components/data-table-panel.tsx:247 intestazioni in maiuscolo solo iniziale e almeno 12 px (text-xs)"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:448 e 471 due PageHeader, ognuno con un h1 (components/intestazione-pagina.tsx:33)",
+      "gravita": "lieve",
+      "classe": "pagina-lunga-senza-schede",
+      "proposta": "Un solo h1"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dati di struttura, nessuna classe sensibile"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "organigramma-cliente.tsx mostra le persone del cliente",
+      "misura": "con un delegato non HR: l'organigramma mostra solo ciò che il suo perimetro concede"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Workday Tenant Compare mostra le istanze abbinate e non abbinate e le differenze attributo per attributo, con il dettaglio (https://doc.workday.com/admin-guide/en-us/manage-workday/tenant-configuration/implementation-tools/customer-central/tenant-compare/compare-tenant-configuration-data.html, letto il 2026-12-07); qui la differenza si vede solo dopo la prova",
+      "gravita": "media",
+      "classe": "decisione-senza-vedere-la-proposta",
+      "proposta": "Differenza prima e dopo su ogni proposta"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in dieci secondi si vede un registro di corse, non che cosa c'è da decidere",
+      "gravita": "media",
+      "classe": "pagina-lunga-senza-schede",
+      "proposta": "Vedi PC-04"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "dipende dalle corse consegnate",
+      "misura": "su RTL: una sessione con proposte"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "lavoro di decisione presente"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "componenti comuni, finestre MODALE"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "grep di «consolidation» in apps/api/src/modules/agent-capabilities e agent-access non trova strumenti dell'agente su questo dominio",
+      "misura": "confermare che l'agente non ha lo strumento equivalente alle azioni della pagina (consolidation) con lo stesso permesso: elenco degli strumenti dell'agente"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "consolidation/page.tsx:73-120 la motivazione è un testo; la proposta non dice quale dato del tenant cambierà (si vede solo con la prova, consolidation/page.tsx:328-335)",
+      "gravita": "media",
+      "classe": "decisione-senza-vedere-la-proposta",
+      "proposta": "Accanto a ogni proposta il cambiamento che produrrà (prima e dopo)"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/spiegazione.tsx applica il glossario per parola: «fiducia» (locales/it/common.json:2241) spiega la solidità di una stima, non la probabilità di un abbinamento",
+      "gravita": "media",
+      "classe": "glossario-per-parola-non-per-concetto",
+      "proposta": "Voce di glossario «fiducia dell'abbinamento» e spiegazione legata alla colonna, non alla parola"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina confronta i dati del tenant con il prototipo, non mostra un catalogo comune (page.tsx:471-478)"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ogni proposta porta il metodo (chiave, vocabolario o semantica), il giro, l'adozione nella copia di lavoro e le dipendenze (schemas/tenant-consolidation.ts:220, schemas/tenant-consolidation.ts:225-227); le colonne (page.tsx:80-119) non li mostrano e nessun componente li legge",
+      "gravita": "media",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "mostrare metodo e giro nella riga e le dipendenze nella finestra della decisione"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ci sono i conti per gruppo (page.tsx:339-362) e l'ordine con le proposte da decidere in testa (page.tsx:166-171), ma per ogni proposta mancano da quando aspetta e chi deve deciderla",
+      "gravita": "lieve",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "aggiungere l'attesa di ogni proposta e chi ha il mandato di deciderla"
+    },
+    {
+      "criteri": [
+        "VA-14",
+        "VA-16",
+        "VA-17",
+        "VA-18",
+        "VD-13",
+        "VD-14",
+        "VD-16",
+        "AG-11",
+        "RS-05",
+        "RS-09",
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina confronta i dati dell'azienda con il prototipo (page.tsx:471-478): nessun piano o Gantt, nessun raggiungimento, previsione o confronto fra periodi, nessun obbligo normativo, nessuno scenario, nessun punteggio su una persona; non è una pagina di controllo degli agenti; nessun campo mascherato, nessun dato riservato (valutazione, rischio di uscita, retribuzione, successione), nessun modulo in cui la persona scriva di sé"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la cascata delle decisioni viene dall'API (decisione-dialog.tsx:50-52) e i legami dell'organigramma dal padre dato dall'API (organigramma/dati.ts:25)"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«corsa» è qui la consegna del modello dal datastore (it/hr.json:313), altrove l'importazione da una fonte (it/admin.json:2496) e la ricerca (it/blueprints.json:399)",
+      "gravita": "lieve",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "dare a ciascuna un nome proprio: consegna del modello, aggiornamento della fonte, ricerca"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il titolo viene per primo (page.tsx:471-478) e le decisioni si aprono in finestre (page.tsx:507-535)"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le decisioni applicate scrivono nelle tabelle vive del tenant (applicazione.ts:156, applicazione.ts:287) e la pagina rilegge il consolidamento (page.tsx:177-180)"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le corse le alimenta la ricezione delle consegne (registro-corse.tsx:68, registro-corse.tsx:94)"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun localStorage o sessionStorage, nessun appunto di revisione, nessun pulsante «copia le note» nei file della pagina (grep sulla cartella); la pagina parte a page.tsx:122"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le schede (page.tsx:499-505) contengono ciascuna la sua parte"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "/consolidation apre l'area processi (quadro-aree.ts:66); l'azione della lente processi-senza-responsabile, che conta sys_tenant_processes, porta a /processes (quadro/lenti.ts:505), e /processes legge /v1/blueprint-processes (processes/page.tsx:48): i processi del modello, senza il responsabile del tenant",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "portare l'azione della lente a /tenant-processes filtrata sui processi senza responsabile"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "chi decide il consolidamento lavora sul tenant intero; chi è «self» riceve solo lenti personali (modules/quadro/service.ts:59): nessuna lente esclusa dal perimetro entra nel conto (modules/quadro/service.ts:96)"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la scheda dell'organigramma mostra le persone «Cognome, Nome» nei riquadri (organigramma-cliente.tsx:33; organigramma/blocchi.tsx:8), mentre consolidation è dichiarata «voci di struttura, mai persone» (data-classes.ts:181) in un elenco che afferma «questa pagina non mostra persone» (data-classes.ts:171-173)",
+      "gravita": "lieve",
+      "classe": "classe-di-dato-non-dichiarata",
+      "proposta": "dichiarare per consolidation la classe dei dati personali di identificazione, o togliere i nomi dall'organigramma"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "TENANT_ADMIN legge il consolidamento (000210_tenant_admin_permission_allowlist.sql:284), ma sono voci di struttura (data-classes.ts:181): nessuna retribuzione, offerta, valutazione o scenario sulle persone"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra regole o impostazioni in vigore: proposte e decisioni (page.tsx:166-171)"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le decisioni da dare si leggono dalle proposte senza decisione e dalle modifiche in attesa (page.tsx:166-171, page.tsx:206-210), non da un avviso"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il giro zero trova le corrispondenze per chiave e per vocabolario, cioè regole fisse (tenant-consolidation/engine.ts:8-10; schemas/tenant-consolidation.ts:59), ma tutte le proposte sono «Proposte dell'agente» con «la motivazione è dell'agente» (it/hr.json:464, it/hr.json:469) e «Raccomandazione dell'agente» (it/hr.json:512), senza il metodo che le distingue (schemas/tenant-consolidation.ts:220)",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "dire per ogni proposta se viene da una regola (chiave, vocabolario) o dal modello (semantica)"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina nomina «l'agente di consolidamento» (it/hr.json:422, it/hr.json:469) e il suo tempo (it/hr.json:337), ma non apre una scheda dell'agente con mandato, versione, strumenti, prove e consumo: nessun rimando a una pagina degli agenti nella cartella della pagina",
+      "gravita": "media",
+      "classe": "organizzazione-ghost-senza-agenti",
+      "proposta": "collegare il nome dell'agente alla sua scheda nell'anagrafe degli agenti"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "TENANT_ADMIN legge il consolidamento (000210_tenant_admin_permission_allowlist.sql:284) con perimetro «self»: su /consolidation (quadro-aree.ts:66) chi ha perimetro «self» (resolver: scope/resolver.ts:162) riceve solo le lenti personali (modules/quadro/service.ts:59), e dove la pagina non ne ha riceve quelle dell'area personale (modules/quadro/service.ts:64-65)",
+      "gravita": "lieve",
+      "classe": "segnali-non-pertinenti-alla-pagina",
+      "proposta": "dare alla pagina solo le lenti del suo argomento; a chi non ne ha nessuna, nessun quadro invece delle lenti personali di ripiego"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la decisione manda solo esito, forma e cascata (page.tsx:197-201) e la finestra mostra il motivo dell'agente (decisione-dialog.tsx:77), senza un perché di chi decide che torni all'agente; anche le voci del quadro sono senza giudizio (quadro-insight.tsx:34-77)",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "chiedere un motivo facoltativo a ogni decisione contraria alla raccomandazione e restituirlo all'agente"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il consolidamento si legge sul tenant di chi guarda (tenant-consolidation/service.ts:83-84; tenant-consolidation/repository.ts:59)"
+    }
+  ]
 }

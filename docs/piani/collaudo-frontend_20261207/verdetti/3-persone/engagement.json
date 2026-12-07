@@ -1,1207 +1,1358 @@
 {
- "rotta": "/engagement",
- "gruppo": "GESTIONE DELLE PERSONE",
- "sottogruppo": "Analisi",
- "voce": "Clima e sondaggi",
- "file": "apps/web/src/app/(authenticated)/engagement/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
-  },
-  {
-   "criteri": [
-    "NV-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto e tastiera si misurano dal vivo",
-   "misura": "processo A: axe-core sulla pagina"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
-   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "errori di rete e console si vedono solo dal vivo",
-   "misura": "processo A: console e chiamate /v1/*"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le sette pagine di Analisi hanno sette ossature diverse (due grafici; riquadri e tabella a mano; tabella comune con la scomposizione in fondo; tabella comune, grafico ed elenchi; tabella a mano con il dettaglio in riga; due schede di tabelle a mano; tabella comune con una ciambella): vedi la tavola B5 nella scheda",
-   "gravita": "media",
-   "classe": "sottogruppo-analisi-disomogeneo",
-   "proposta": "Ossatura comune di Analisi: domanda di lavoro, sintesi con confronto, andamento su 36 mesi, eccezioni con il perché e la proposta, dettaglio"
-  },
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "engagement/page.tsx:47-54 sondaggi e rilevazioni rapide del tenant; engagement/page.tsx:160 riscontri e piani d'azione"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "l'andamento è di tutto il tenant per chiunque abbia surveys:read, capi compresi (modules/engagement/service.ts:24-27; rotta dichiarata «aggregate», modules/engagement/routes.ts:33): la pagina non lo dice",
-   "gravita": "media",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "«Clima di tutta RTL Bank» sopra il grafico; per un capo anche la sua catena accanto"
-  },
-  {
-   "criteri": [
-    "PC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "elenco dei sondaggi, andamento delle rilevazioni, riscontri: manca la sintesi (indice di clima, partecipazione) e mancano le eccezioni (unità con clima in calo)",
-   "gravita": "media",
-   "classe": "analisi-senza-scomposizione",
-   "proposta": "Sintesi (indice e partecipazione contro il trimestre prima), andamento, unità in calo, poi i sondaggi"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scomposizione di un totale"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "per i ruoli del tenant medie anonime di tutto il tenant, per scelta dichiarata (rotte «aggregate» e «catalog», modules/engagement/routes.ts:25, 33; lib/scope/gate.ts:16-18) con soglia di 5 risposte (modules/engagement/repository.ts:106); per il mandato di piattaforma sondaggi, andamento e riscontri sono di tutti i tenant insieme, senza colonna né filtro Tenant (modules/engagement/service.ts:24-25; modules/engagement-feedback/service.ts:19-22)",
-   "gravita": "lieve",
-   "classe": "mandato-piattaforma-senza-tenant",
-   "proposta": "Filtro Tenant per il mandato di piattaforma"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "engagement/page.tsx:87-97 in testa il numero dei sondaggi, non il perimetro né la data",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "«RTL Bank · N sondaggi · aggiornato al …»"
-  },
-  {
-   "criteri": [
-    "PC-08",
-    "PC-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "non è una pagina di contesto né un catalogo"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun numero ripreso da altre pagine"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna data di aggiornamento; le date di apertura e chiusura dei sondaggi arrivano (modules/engagement/repository.ts:22-50) e non si vedono",
-   "gravita": "lieve",
-   "classe": "dato-calcolato-e-scartato",
-   "proposta": "Periodo del sondaggio in colonna; data dell'ultima rilevazione sul grafico"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "engagement/riscontri-piani.tsx:107 e 141 durante il caricamento e dopo un errore riscontri e piani dicono «Nessun riscontro…» e «Nessun piano…»: l'errore della lettura non ha uno stato proprio",
-   "gravita": "media",
-   "classe": "errore-mostrato-come-vuoto",
-   "proposta": "Stati di caricamento ed errore per riscontri e piani"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "medie dal dato",
-   "misura": "su RTL: medie di umore, carico e soddisfazione dentro la scala; partecipazione plausibile"
-  },
-  {
-   "criteri": [
-    "VD-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "engagement/page.tsx:142 asse «Punteggio medio» (locales/it/admin.json:135) senza scala; il carico ha il verso opposto a umore e soddisfazione sullo stesso asse",
-   "gravita": "media",
-   "classe": "scala-non-dichiarata",
-   "proposta": "Scala sull'asse (da 1 a 5) e verso del carico detto, o carico su un grafico a parte"
-  },
-  {
-   "criteri": [
-    "VD-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "modules/engagement/repository.ts:141-177 l'andamento prende tutte le settimane di sempre, senza finestra: su 36 mesi fino a 156 punti sull'asse",
-   "gravita": "media",
-   "classe": "misura-senza-periodo",
-   "proposta": "Finestra scelta (3, 6, 12, 36 mesi) e periodo detto"
-  },
-  {
-   "criteri": [
-    "VD-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun contenuto d'industria"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "colonne di risposte e inviti dal dato",
-   "misura": "su RTL: «Inviti» e «Persone che hanno risposto» piene per i sondaggi chiusi"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "titoli dei sondaggi dal dato",
-   "misura": "su RTL: nessun sondaggio di prova"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "medie e conteggi calcolati dal database (modules/engagement/repository.ts:141-177)"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "engagement/page.tsx:82 settimane con la data del loro lunedì; engagement/riscontri-piani.tsx:97 date dei riscontri in forma italiana"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una riga per sondaggio e una per settimana"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la domanda «dove il clima peggiora e perché» non ha risposta: un elenco di sondaggi e tre medie di tenant",
-   "gravita": "media",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Domanda di lavoro in testa e risposta per unità"
-  },
-  {
-   "criteri": [
-    "VA-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "engagement/page.tsx:67-69 risposte e inviti senza tasso di partecipazione; medie di tenant senza scomposizione",
-   "gravita": "media",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Tasso di risposta e indice di clima per unità"
-  },
-  {
-   "criteri": [
-    "VA-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun confronto: né soglia, né obiettivo, né confronto fra unità o con il trimestre prima",
-   "gravita": "media",
-   "classe": "indicatore-senza-soglia",
-   "proposta": "Soglia di attenzione e confronto col periodo prima"
-  },
-  {
-   "criteri": [
-    "VA-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "engagement/page.tsx:117-158 andamento settimanale delle rilevazioni"
-  },
-  {
-   "criteri": [
-    "VA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "un calo del clima o un carico in salita non si segnala, né si propone un piano; i piani d'azione si scrivono a mano (engagement/riscontri-piani.tsx:143-164)",
-   "gravita": "grave",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Segnale sul calo con il perché e la bozza di piano d'azione, da confermare"
-  },
-  {
-   "criteri": [
-    "VA-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun dato sommerso: unità con clima basso, carico alto e straordinari insieme, legame con il rischio d'uscita",
-   "gravita": "media",
-   "classe": "analisi-senza-scomposizione",
-   "proposta": "Incrocio clima, carico, straordinari e rischio d'uscita per unità"
-  },
-  {
-   "criteri": [
-    "VA-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna scomposizione per unità, sede, ruolo, anzianità; i risultati per domanda stanno nel dettaglio /engagement/<id>",
-   "gravita": "grave",
-   "classe": "analisi-senza-scomposizione",
-   "proposta": "Clima per unità e sede con la soglia di anonimato"
-  },
-  {
-   "criteri": [
-    "VA-08",
-    "VA-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun elenco di segnali; il clima non si proietta"
-  },
-  {
-   "criteri": [
-    "VA-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "engagement/page.tsx:140 grafico alto 340 px con tre serie di tenant su tutte le settimane",
-   "gravita": "lieve",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Grafico più basso sulla finestra scelta, con l'indice"
-  },
-  {
-   "criteri": [
-    "VA-11"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la colonna «Domande» non serve a nessuna decisione",
-   "gravita": "lieve",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Al suo posto il tasso di risposta"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "engagement/page.tsx:61 il titolo apre i risultati del sondaggio"
-  },
-  {
-   "criteri": [
-    "VA-13"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "date di apertura e chiusura, anonimato e descrizione dei sondaggi arrivano (modules/engagement/repository.ts:22-50) e non si mostrano",
-   "gravita": "lieve",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Periodo e anonimato in colonna"
-  },
-  {
-   "criteri": [
-    "VA-14"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "engagement/riscontri-piani.tsx:131 i piani d'azione dicono «entro <data>» ma non se sono in ritardo, né chi li porta avanti né a che punto sono",
-   "gravita": "lieve",
-   "classe": "piano-senza-consuntivo",
-   "proposta": "Responsabile, avanzamento e «in ritardo di N giorni»"
-  },
-  {
-   "criteri": [
-    "VA-15"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "engagement/riscontri-piani.tsx:91-106 i riscontri «nuovi» sono una coda: non dicono chi li deve leggere né da quanti giorni aspettano",
-   "gravita": "lieve",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "In testa: nuovi, da quanti giorni, chi li legge"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "andamento con linee, elenco con tabella"
-  },
-  {
-   "criteri": [
-    "RA-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "engagement/page.tsx:27-40 andamento con linee"
-  },
-  {
-   "criteri": [
-    "RA-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "engagement/page.tsx:29-30 valore al passaggio e legenda; il clic sulla settimana non apre niente",
-   "gravita": "lieve",
-   "classe": "grafico-statico",
-   "proposta": "Clic sulla settimana: risultati per unità di quella settimana"
-  },
-  {
-   "criteri": [
-    "RA-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "asse «Punteggio medio» senza scala; fino a 156 settimane in categoria; il carico (più alto = peggio) accanto a umore e soddisfazione (più alto = meglio)",
-   "gravita": "media",
-   "classe": "scala-non-dichiarata",
-   "proposta": "Vedi VD-05 e VD-06"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tipi e stati in parole"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tabella equivalente con due decimali nella forma della lingua (app/(authenticated)/_charts-client.tsx:204)"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "colori delle serie dalla tavolozza comune",
-   "misura": "processo A: colori di umore, carico e soddisfazione uguali a quelli del dettaglio del sondaggio"
-  },
-  {
-   "criteri": [
-    "RA-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "medie con due decimali su una scala corta"
-  },
-  {
-   "criteri": [
-    "RA-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "engagement/page.tsx:33 asse dei valori senza scala forzata: parte da zero"
-  },
-  {
-   "criteri": [
-    "RA-10",
-    "RA-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun organigramma né grafo"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "colonne e serie in parole (locales/it/admin.json:112-138)"
-  },
-  {
-   "criteri": [
-    "ET-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le tre serie non spiegano scala e verso; «Persone che hanno risposto» non ha il tasso; nessun aiuto sul grafico",
-   "gravita": "lieve",
-   "classe": "indicatore-senza-glossario",
-   "proposta": "Aiuto con scala, verso e base"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun codice a video"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il dettaglio del sondaggio, che si apre da questa pagina, torna con «Torna a Engagement» (locales/it/admin.json:141)",
-   "gravita": "lieve",
-   "classe": "termine-inglese-nel-testo-italiano",
-   "proposta": "«Torna a Clima e sondaggi»"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "termini coerenti nella pagina"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna persona: riscontri anonimi"
-  },
-  {
-   "criteri": [
-    "ET-07",
-    "ET-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titoli in frase; «Andamento delle rilevazioni rapide» dice che cosa si trova (locales/it/admin.json:127)"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Nessun riscontro…» compare anche in caricamento e in errore (engagement/riscontri-piani.tsx:107, 141); l'errore di una scrittura è una frase generica (engagement/riscontri-piani.tsx:165)",
-   "gravita": "media",
-   "classe": "errore-mostrato-come-vuoto",
-   "proposta": "Testi distinti per vuoto, attesa ed errore, con il motivo"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Clima e sondaggi» promette il clima: la pagina non ha un indice di clima, solo le medie di tre domande della rilevazione rapida",
-   "gravita": "lieve",
-   "classe": "etichetta-che-inganna",
-   "proposta": "Indice di clima dichiarato o titolo «Sondaggi e rilevazioni rapide»"
-  },
-  {
-   "criteri": [
-    "ET-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna intestazione trova una voce di glossario"
-  },
-  {
-   "criteri": [
-    "ET-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuna parola con due significati"
-  },
-  {
-   "criteri": [
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "engagement/page.tsx:57-74 mancano il tasso di risposta e il periodo del sondaggio; c'è «Domande»",
-   "gravita": "media",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Colonne: titolo, periodo, tasso di risposta, indice, stato"
-  },
-  {
-   "criteri": [
-    "TB-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "intestazioni parlanti"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 1440 px della tabella"
-  },
-  {
-   "criteri": [
-    "TB-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "sei colonne corte"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "i sondaggi vanno a pagine (components/data-table-panel.tsx:131), ma i riscontri si fermano a 50 con «mostrati su totale» e senza pagine (engagement/riscontri-piani.tsx:43, 88) e i piani a 100 senza conteggio (engagement/riscontri-piani.tsx:48)",
-   "gravita": "media",
-   "classe": "elenco-troncato-in-silenzio",
-   "proposta": "Pagine e totale per riscontri e piani"
-  },
-  {
-   "criteri": [
-    "TB-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "colonne non ordinabili; l'ordine dei sondaggi è quello del server",
-   "gravita": "lieve",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Colonne ordinabili, predefinito per data"
-  },
-  {
-   "criteri": [
-    "TB-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun filtro per stato o tipo sui sondaggi; i riscontri hanno il filtro per stato (engagement/riscontri-piani.tsx:83)",
-   "gravita": "lieve",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Filtri per stato e tipo"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "engagement/page.tsx:71 lo stato chiude la riga"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:290 cella vuota «—»"
-  },
-  {
-   "criteri": [
-    "TB-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il titolo apre il sondaggio (engagement/page.tsx:61); il resto della riga apre la scheda che ripete le sei colonne (components/data-table-panel.tsx:266-271, 299-311)",
-   "gravita": "media",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "onRowClick verso /engagement/<id>"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:245 la tabella comune si ripiega"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "un totale di risposte fra sondaggi diversi non serve"
-  },
-  {
-   "criteri": [
-    "SP-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "sezioni impilate"
-  },
-  {
-   "criteri": [
-    "SP-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il primo schermo è l'elenco dei sondaggi; il clima sta sotto",
-   "gravita": "media",
-   "classe": "analisi-senza-scomposizione",
-   "proposta": "Sintesi del clima in testa"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "elenco, grafico alto 340 px, riscontri fino a 50 e piani fino a 100 con due moduli: oltre tre schermate senza schede",
-   "gravita": "lieve",
-   "classe": "pagina-lunga-senza-schede",
-   "proposta": "Schede: Clima, Sondaggi, Riscontri e piani"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "engagement/page.tsx:87 PageHeader comune"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "engagement/page.tsx:86 `max-w-7xl space-y-6`"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il dato più importante, il clima, sta sotto l'elenco",
-   "gravita": "lieve",
-   "classe": "analisi-senza-scomposizione",
-   "proposta": "Vedi SP-02"
-  },
-  {
-   "criteri": [
-    "SP-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "i moduli per un riscontro e un piano stanno in fondo, non in testa (engagement/riscontri-piani.tsx:110, 144)"
-  },
-  {
-   "criteri": [
-    "IN-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il clic sulla riga apre una scheda che ripete la riga (vedi TB-10)",
-   "gravita": "media",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "Vedi TB-10"
-  },
-  {
-   "criteri": [
-    "IN-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ogni comando agisce"
-  },
-  {
-   "criteri": [
-    "IN-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "i comandi di scrittura ci sono solo con engagement_feedback:create e update (engagement/riscontri-piani.tsx:28-31, 99, 109)"
-  },
-  {
-   "criteri": [
-    "IN-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "engagement/riscontri-piani.tsx:50 dopo una scrittura riscontri e piani si rileggono"
-  },
-  {
-   "criteri": [
-    "IN-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "i pulsanti si disattivano e dicono «salvataggio» durante la scrittura"
-  },
-  {
-   "criteri": [
-    "IN-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la scheda della riga è media e ripete le colonne (components/data-table-panel.tsx:299)",
-   "gravita": "lieve",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "Vedi TB-10"
-  },
-  {
-   "criteri": [
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titoli come collegamenti, tendine come tendine"
-  },
-  {
-   "criteri": [
-    "IN-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "engagement/riscontri-piani.tsx:100-101 e 134-135 lo stato di un riscontro o di un piano cambia appena si sceglie nella tendina, senza conferma",
-   "gravita": "media",
-   "classe": "scrittura-senza-conferma",
-   "proposta": "Conferma con il riepilogo del cambio"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "engagement/riscontri-piani.tsx:38 il filtro dei riscontri non sta nell'indirizzo",
-   "gravita": "lieve",
-   "classe": "stato-non-nell-indirizzo",
-   "proposta": "Filtro nell'indirizzo"
-  },
-  {
-   "criteri": [
-    "IN-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "riscontri e piani scritti si rileggono dallo stesso elenco (engagement/riscontri-piani.tsx:50)"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza solo la prima lettera; locales/it/shell.json:62 «Clima e sondaggi»",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "«Clima e Sondaggi» (regola NV-02)"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce (locales/it/shell.json:62) e titolo (locales/it/admin.json:108) uguali"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce registrata con surveys:read (db/migrations/000136_surveys_ui_interfaces.sql:17), come le rotte (modules/engagement/routes.ts:24)"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "rotta della barra; /engagement/<id> si apre dal titolo (engagement/page.tsx:61)"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di primo livello"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "clima delle persone in Analisi"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "engagement/page.tsx:122-123 la rotella al posto dello scheletro; il conteggio dei riscontri dice «caricamento» finché la lettura non torna (engagement/riscontri-piani.tsx:88)",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro con la forma delle sezioni"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Nessuna rilevazione rapida.» (locales/it/admin.json:133) senza perché né passo dopo",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "Motivo e passo dopo"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "riscontri e piani non hanno uno stato d'errore (engagement/riscontri-piani.tsx:107, 141); l'errore di scrittura è generico (engagement/riscontri-piani.tsx:165)",
-   "gravita": "media",
-   "classe": "errore-mostrato-come-vuoto",
-   "proposta": "Vedi VD-03"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "nessuno stato negato proprio",
-   "misura": "processo A: aprire con un ruolo senza surveys:read"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "sondaggi e andamento hanno stati propri; se riscontri o piani non si leggono la pagina non dice quale manca",
-   "gravita": "lieve",
-   "classe": "errore-mostrato-come-vuoto",
-   "proposta": "Vedi VD-03"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "modules/agent-signals/service.ts:9-14 i segnalatori degli agenti sono tre (posizione critica senza successore, ampiezza di controllo, posizione scoperta), nessuno sul clima; il quadro in testa (lib/quadro-aree.ts:50) porta le lenti generiche dell'area persone",
-   "gravita": "grave",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Segnalatore del clima: calo, carico, partecipazione, con il perché"
-  },
-  {
-   "criteri": [
-    "AG-02",
-    "AG-03",
-    "AG-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale d'agente, nessuna proposta, nessuna approvazione a video"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "chi ha cambiato lo stato di un riscontro o ha creato un piano non si vede",
-   "gravita": "lieve",
-   "classe": "nessun-registro-delle-modifiche",
-   "proposta": "Autore e data del cambio accanto allo stato"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo d'agente"
-  },
-  {
-   "criteri": [
-    "AG-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la sola frase è quella automatica del grafico (lib/lettura-grafico.ts:32)",
-   "gravita": "media",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "«Il carico è salito di 0,4 punti in tre mesi, soprattutto nelle filiali»"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "registrare un riscontro, cambiarne lo stato e creare un piano sono rotte con i loro permessi",
-   "misura": "elenco degli strumenti dell'assistente: esistono gli stessi comandi con engagement_feedback:create e update?"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "stati in parole"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "engagement/riscontri-piani.tsx:100 e 134 tendine con aria-label"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "corpo `text-sm`"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "PageHeader con h1, carte in h2 (engagement/page.tsx:119)"
-  },
-  {
-   "criteri": [
-    "RS-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna classe mascherata"
-  },
-  {
-   "criteri": [
-    "RS-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "modules/engagement/repository.ts:106 sotto 5 risposte la media non si mostra"
-  },
-  {
-   "criteri": [
-    "RS-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "i riscontri sono testo libero, senza autore né unità, leggibili da tutto il tenant per chi ha engagement_feedback:read (db/migrations/000114_engagement_feedback_permission_seed.sql:26), capi compresi",
-   "misura": "su RTL: leggere i testi dei riscontri; nessuno nomina persone o è riconducibile a chi l'ha scritto"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "comandi solo a chi ha il permesso (engagement/riscontri-piani.tsx:28-31)"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "Visier usa i dati di coinvolgimento per spiegare le uscite e confronta gruppi (scheda, B6); qui il clima non si incrocia con il rischio d'uscita né si scompone",
-   "gravita": "grave",
-   "classe": "analisi-senza-scomposizione",
-   "proposta": "Clima per unità, incrociato con uscite e rischio"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "in dieci secondi: un elenco di sondaggi",
-   "gravita": "media",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Vedi SP-02"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "con RTL popolata le sezioni sono piene",
-   "misura": "su RTL: sondaggi, rilevazioni, riscontri e piani presenti"
-  },
-  {
-   "criteri": [
-    "MK-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "l'andamento usa tutte le settimane registrate"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tabella e grafico comuni"
-  },
-  {
-   "criteri": [
-    "MK-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le risposte ai sondaggi nascono dall'area personale (modules/me/repository.ts:1144), ma nessun flusso del prodotto scrive rilevazioni rapide: l'area personale le legge soltanto (modules/me/repository.ts:2462), quindi l'andamento non cresce",
-   "gravita": "media",
-   "classe": "voce-senza-flusso-che-la-alimenti",
-   "proposta": "Rilevazione rapida nell'area personale, o togliere l'andamento"
-  },
-  {
-   "criteri": [
-    "MK-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuno strumento di lavorazione interna"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-05",
-    "RS-06",
-    "RS-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/engagement",
+  "gruppo": "GESTIONE DELLE PERSONE",
+  "sottogruppo": "Analisi",
+  "voce": "Clima e sondaggi",
+  "file": "apps/web/src/app/(authenticated)/engagement/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto e tastiera si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/*"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le sette pagine di Analisi hanno sette ossature diverse (due grafici; riquadri e tabella a mano; tabella comune con la scomposizione in fondo; tabella comune, grafico ed elenchi; tabella a mano con il dettaglio in riga; due schede di tabelle a mano; tabella comune con una ciambella): vedi la tavola B5 nella scheda",
+      "gravita": "media",
+      "classe": "sottogruppo-analisi-disomogeneo",
+      "proposta": "Ossatura comune di Analisi: domanda di lavoro, sintesi con confronto, andamento su 36 mesi, eccezioni con il perché e la proposta, dettaglio"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "engagement/page.tsx:47-54 sondaggi e rilevazioni rapide del tenant; engagement/page.tsx:160 riscontri e piani d'azione"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'andamento è di tutto il tenant per chiunque abbia surveys:read, capi compresi (modules/engagement/service.ts:24-27; rotta dichiarata «aggregate», modules/engagement/routes.ts:33): la pagina non lo dice",
+      "gravita": "media",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "«Clima di tutta RTL Bank» sopra il grafico; per un capo anche la sua catena accanto"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "elenco dei sondaggi, andamento delle rilevazioni, riscontri: manca la sintesi (indice di clima, partecipazione) e mancano le eccezioni (unità con clima in calo)",
+      "gravita": "media",
+      "classe": "analisi-senza-scomposizione",
+      "proposta": "Sintesi (indice e partecipazione contro il trimestre prima), andamento, unità in calo, poi i sondaggi"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scomposizione di un totale"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "per i ruoli del tenant medie anonime di tutto il tenant, per scelta dichiarata (rotte «aggregate» e «catalog», modules/engagement/routes.ts:25, 33; lib/scope/gate.ts:16-18) con soglia di 5 risposte (modules/engagement/repository.ts:106); per il mandato di piattaforma sondaggi, andamento e riscontri sono di tutti i tenant insieme, senza colonna né filtro Tenant (modules/engagement/service.ts:24-25; modules/engagement-feedback/service.ts:19-22)",
+      "gravita": "lieve",
+      "classe": "mandato-piattaforma-senza-tenant",
+      "proposta": "Filtro Tenant per il mandato di piattaforma"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "engagement/page.tsx:87-97 in testa il numero dei sondaggi, non il perimetro né la data",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "«RTL Bank · N sondaggi · aggiornato al …»"
+    },
+    {
+      "criteri": [
+        "PC-08",
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di contesto né un catalogo"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun numero ripreso da altre pagine"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna data di aggiornamento; le date di apertura e chiusura dei sondaggi arrivano (modules/engagement/repository.ts:22-50) e non si vedono",
+      "gravita": "lieve",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Periodo del sondaggio in colonna; data dell'ultima rilevazione sul grafico"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "engagement/riscontri-piani.tsx:107 e 141 durante il caricamento e dopo un errore riscontri e piani dicono «Nessun riscontro…» e «Nessun piano…»: l'errore della lettura non ha uno stato proprio",
+      "gravita": "media",
+      "classe": "errore-mostrato-come-vuoto",
+      "proposta": "Stati di caricamento ed errore per riscontri e piani"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "medie dal dato",
+      "misura": "su RTL: medie di umore, carico e soddisfazione dentro la scala; partecipazione plausibile"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "engagement/page.tsx:142 asse «Punteggio medio» (locales/it/admin.json:135) senza scala; il carico ha il verso opposto a umore e soddisfazione sullo stesso asse",
+      "gravita": "media",
+      "classe": "scala-non-dichiarata",
+      "proposta": "Scala sull'asse (da 1 a 5) e verso del carico detto, o carico su un grafico a parte"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/engagement/repository.ts:141-177 l'andamento prende tutte le settimane di sempre, senza finestra: su 36 mesi fino a 156 punti sull'asse",
+      "gravita": "media",
+      "classe": "misura-senza-periodo",
+      "proposta": "Finestra scelta (3, 6, 12, 36 mesi) e periodo detto"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun contenuto d'industria"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "colonne di risposte e inviti dal dato",
+      "misura": "su RTL: «Inviti» e «Persone che hanno risposto» piene per i sondaggi chiusi"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "titoli dei sondaggi dal dato",
+      "misura": "su RTL: nessun sondaggio di prova"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "medie e conteggi calcolati dal database (modules/engagement/repository.ts:141-177)"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "engagement/page.tsx:82 settimane con la data del loro lunedì; engagement/riscontri-piani.tsx:97 date dei riscontri in forma italiana"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una riga per sondaggio e una per settimana"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la domanda «dove il clima peggiora e perché» non ha risposta: un elenco di sondaggi e tre medie di tenant",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Domanda di lavoro in testa e risposta per unità"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "engagement/page.tsx:67-69 risposte e inviti senza tasso di partecipazione; medie di tenant senza scomposizione",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Tasso di risposta e indice di clima per unità"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun confronto: né soglia, né obiettivo, né confronto fra unità o con il trimestre prima",
+      "gravita": "media",
+      "classe": "indicatore-senza-soglia",
+      "proposta": "Soglia di attenzione e confronto col periodo prima"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "engagement/page.tsx:117-158 andamento settimanale delle rilevazioni"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un calo del clima o un carico in salita non si segnala, né si propone un piano; i piani d'azione si scrivono a mano (engagement/riscontri-piani.tsx:143-164)",
+      "gravita": "grave",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Segnale sul calo con il perché e la bozza di piano d'azione, da confermare"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun dato sommerso: unità con clima basso, carico alto e straordinari insieme, legame con il rischio d'uscita",
+      "gravita": "media",
+      "classe": "analisi-senza-scomposizione",
+      "proposta": "Incrocio clima, carico, straordinari e rischio d'uscita per unità"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna scomposizione per unità, sede, ruolo, anzianità; i risultati per domanda stanno nel dettaglio /engagement/<id>",
+      "gravita": "grave",
+      "classe": "analisi-senza-scomposizione",
+      "proposta": "Clima per unità e sede con la soglia di anonimato"
+    },
+    {
+      "criteri": [
+        "VA-08",
+        "VA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun elenco di segnali; il clima non si proietta"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "engagement/page.tsx:140 grafico alto 340 px con tre serie di tenant su tutte le settimane",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Grafico più basso sulla finestra scelta, con l'indice"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la colonna «Domande» non serve a nessuna decisione",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Al suo posto il tasso di risposta"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "engagement/page.tsx:61 il titolo apre i risultati del sondaggio"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "date di apertura e chiusura, anonimato e descrizione dei sondaggi arrivano (modules/engagement/repository.ts:22-50) e non si mostrano",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Periodo e anonimato in colonna"
+    },
+    {
+      "criteri": [
+        "VA-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "engagement/riscontri-piani.tsx:131 i piani d'azione dicono «entro <data>» ma non se sono in ritardo, né chi li porta avanti né a che punto sono",
+      "gravita": "lieve",
+      "classe": "piano-senza-consuntivo",
+      "proposta": "Responsabile, avanzamento e «in ritardo di N giorni»"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "engagement/riscontri-piani.tsx:91-106 i riscontri «nuovi» sono una coda: non dicono chi li deve leggere né da quanti giorni aspettano",
+      "gravita": "lieve",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "In testa: nuovi, da quanti giorni, chi li legge"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "andamento con linee, elenco con tabella"
+    },
+    {
+      "criteri": [
+        "RA-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "engagement/page.tsx:27-40 andamento con linee"
+    },
+    {
+      "criteri": [
+        "RA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "engagement/page.tsx:29-30 valore al passaggio e legenda; il clic sulla settimana non apre niente",
+      "gravita": "lieve",
+      "classe": "grafico-statico",
+      "proposta": "Clic sulla settimana: risultati per unità di quella settimana"
+    },
+    {
+      "criteri": [
+        "RA-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "asse «Punteggio medio» senza scala; fino a 156 settimane in categoria; il carico (più alto = peggio) accanto a umore e soddisfazione (più alto = meglio)",
+      "gravita": "media",
+      "classe": "scala-non-dichiarata",
+      "proposta": "Vedi VD-05 e VD-06"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tipi e stati in parole"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella equivalente con due decimali nella forma della lingua (app/(authenticated)/_charts-client.tsx:204)"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "colori delle serie dalla tavolozza comune",
+      "misura": "processo A: colori di umore, carico e soddisfazione uguali a quelli del dettaglio del sondaggio"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "medie con due decimali su una scala corta"
+    },
+    {
+      "criteri": [
+        "RA-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "engagement/page.tsx:33 asse dei valori senza scala forzata: parte da zero"
+    },
+    {
+      "criteri": [
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun organigramma né grafo"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "colonne e serie in parole (locales/it/admin.json:112-138)"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le tre serie non spiegano scala e verso; «Persone che hanno risposto» non ha il tasso; nessun aiuto sul grafico",
+      "gravita": "lieve",
+      "classe": "indicatore-senza-glossario",
+      "proposta": "Aiuto con scala, verso e base"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun codice a video"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il dettaglio del sondaggio, che si apre da questa pagina, torna con «Torna a Engagement» (locales/it/admin.json:141)",
+      "gravita": "lieve",
+      "classe": "termine-inglese-nel-testo-italiano",
+      "proposta": "«Torna a Clima e sondaggi»"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "termini coerenti nella pagina"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna persona: riscontri anonimi"
+    },
+    {
+      "criteri": [
+        "ET-07",
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titoli in frase; «Andamento delle rilevazioni rapide» dice che cosa si trova (locales/it/admin.json:127)"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Nessun riscontro…» compare anche in caricamento e in errore (engagement/riscontri-piani.tsx:107, 141); l'errore di una scrittura è una frase generica (engagement/riscontri-piani.tsx:165)",
+      "gravita": "media",
+      "classe": "errore-mostrato-come-vuoto",
+      "proposta": "Testi distinti per vuoto, attesa ed errore, con il motivo"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Clima e sondaggi» promette il clima: la pagina non ha un indice di clima, solo le medie di tre domande della rilevazione rapida",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Indice di clima dichiarato o titolo «Sondaggi e rilevazioni rapide»"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna intestazione trova una voce di glossario"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna parola con due significati"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "engagement/page.tsx:57-74 mancano il tasso di risposta e il periodo del sondaggio; c'è «Domande»",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Colonne: titolo, periodo, tasso di risposta, indice, stato"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazioni parlanti"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px della tabella"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "sei colonne corte"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "i sondaggi vanno a pagine (components/data-table-panel.tsx:131), ma i riscontri si fermano a 50 con «mostrati su totale» e senza pagine (engagement/riscontri-piani.tsx:43, 88) e i piani a 100 senza conteggio (engagement/riscontri-piani.tsx:48)",
+      "gravita": "media",
+      "classe": "elenco-troncato-in-silenzio",
+      "proposta": "Pagine e totale per riscontri e piani"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "colonne non ordinabili; l'ordine dei sondaggi è quello del server",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Colonne ordinabili, predefinito per data"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun filtro per stato o tipo sui sondaggi; i riscontri hanno il filtro per stato (engagement/riscontri-piani.tsx:83)",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Filtri per stato e tipo"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "engagement/page.tsx:71 lo stato chiude la riga"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:290 cella vuota «—»"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il titolo apre il sondaggio (engagement/page.tsx:61); il resto della riga apre la scheda che ripete le sei colonne (components/data-table-panel.tsx:266-271, 299-311)",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "onRowClick verso /engagement/<id>"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:245 la tabella comune si ripiega"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "un totale di risposte fra sondaggi diversi non serve"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "sezioni impilate"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo è l'elenco dei sondaggi; il clima sta sotto",
+      "gravita": "media",
+      "classe": "analisi-senza-scomposizione",
+      "proposta": "Sintesi del clima in testa"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "elenco, grafico alto 340 px, riscontri fino a 50 e piani fino a 100 con due moduli: oltre tre schermate senza schede",
+      "gravita": "lieve",
+      "classe": "pagina-lunga-senza-schede",
+      "proposta": "Schede: Clima, Sondaggi, Riscontri e piani"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "engagement/page.tsx:87 PageHeader comune"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "engagement/page.tsx:86 `max-w-7xl space-y-6`"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il dato più importante, il clima, sta sotto l'elenco",
+      "gravita": "lieve",
+      "classe": "analisi-senza-scomposizione",
+      "proposta": "Vedi SP-02"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i moduli per un riscontro e un piano stanno in fondo, non in testa (engagement/riscontri-piani.tsx:110, 144)"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il clic sulla riga apre una scheda che ripete la riga (vedi TB-10)",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Vedi TB-10"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni comando agisce"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i comandi di scrittura ci sono solo con engagement_feedback:create e update (engagement/riscontri-piani.tsx:28-31, 99, 109)"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "engagement/riscontri-piani.tsx:50 dopo una scrittura riscontri e piani si rileggono"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i pulsanti si disattivano e dicono «salvataggio» durante la scrittura"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la scheda della riga è media e ripete le colonne (components/data-table-panel.tsx:299)",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Vedi TB-10"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titoli come collegamenti, tendine come tendine"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "engagement/riscontri-piani.tsx:100-101 e 134-135 lo stato di un riscontro o di un piano cambia appena si sceglie nella tendina, senza conferma",
+      "gravita": "media",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "Conferma con il riepilogo del cambio"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "engagement/riscontri-piani.tsx:38 il filtro dei riscontri non sta nell'indirizzo",
+      "gravita": "lieve",
+      "classe": "stato-non-nell-indirizzo",
+      "proposta": "Filtro nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "riscontri e piani scritti si rileggono dallo stesso elenco (engagement/riscontri-piani.tsx:50)"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza solo la prima lettera; locales/it/shell.json:62 «Clima e sondaggi»",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "«Clima e Sondaggi» (regola NV-02)"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce (locales/it/shell.json:62) e titolo (locales/it/admin.json:108) uguali"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce registrata con surveys:read (db/migrations/000136_surveys_ui_interfaces.sql:17), come le rotte (modules/engagement/routes.ts:24)"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "rotta della barra; /engagement/<id> si apre dal titolo (engagement/page.tsx:61)"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "clima delle persone in Analisi"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "engagement/page.tsx:122-123 la rotella al posto dello scheletro; il conteggio dei riscontri dice «caricamento» finché la lettura non torna (engagement/riscontri-piani.tsx:88)",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro con la forma delle sezioni"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Nessuna rilevazione rapida.» (locales/it/admin.json:133) senza perché né passo dopo",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Motivo e passo dopo"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "riscontri e piani non hanno uno stato d'errore (engagement/riscontri-piani.tsx:107, 141); l'errore di scrittura è generico (engagement/riscontri-piani.tsx:165)",
+      "gravita": "media",
+      "classe": "errore-mostrato-come-vuoto",
+      "proposta": "Vedi VD-03"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato negato proprio",
+      "misura": "processo A: aprire con un ruolo senza surveys:read"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "sondaggi e andamento hanno stati propri; se riscontri o piani non si leggono la pagina non dice quale manca",
+      "gravita": "lieve",
+      "classe": "errore-mostrato-come-vuoto",
+      "proposta": "Vedi VD-03"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/agent-signals/service.ts:9-14 i segnalatori degli agenti sono tre (posizione critica senza successore, ampiezza di controllo, posizione scoperta), nessuno sul clima; il quadro in testa (lib/quadro-aree.ts:50) porta le lenti generiche dell'area persone",
+      "gravita": "grave",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Segnalatore del clima: calo, carico, partecipazione, con il perché"
+    },
+    {
+      "criteri": [
+        "AG-02",
+        "AG-03",
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale d'agente, nessuna proposta, nessuna approvazione a video"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "chi ha cambiato lo stato di un riscontro o ha creato un piano non si vede",
+      "gravita": "lieve",
+      "classe": "nessun-registro-delle-modifiche",
+      "proposta": "Autore e data del cambio accanto allo stato"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la sola frase è quella automatica del grafico (lib/lettura-grafico.ts:32)",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "«Il carico è salito di 0,4 punti in tre mesi, soprattutto nelle filiali»"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "registrare un riscontro, cambiarne lo stato e creare un piano sono rotte con i loro permessi",
+      "misura": "elenco degli strumenti dell'assistente: esistono gli stessi comandi con engagement_feedback:create e update?"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "stati in parole"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "engagement/riscontri-piani.tsx:100 e 134 tendine con aria-label"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "corpo `text-sm`"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "PageHeader con h1, carte in h2 (engagement/page.tsx:119)"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna classe mascherata"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/engagement/repository.ts:106 sotto 5 risposte la media non si mostra"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "i riscontri sono testo libero, senza autore né unità, leggibili da tutto il tenant per chi ha engagement_feedback:read (db/migrations/000114_engagement_feedback_permission_seed.sql:26), capi compresi",
+      "misura": "su RTL: leggere i testi dei riscontri; nessuno nomina persone o è riconducibile a chi l'ha scritto"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "comandi solo a chi ha il permesso (engagement/riscontri-piani.tsx:28-31)"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Visier usa i dati di coinvolgimento per spiegare le uscite e confronta gruppi (scheda, B6); qui il clima non si incrocia con il rischio d'uscita né si scompone",
+      "gravita": "grave",
+      "classe": "analisi-senza-scomposizione",
+      "proposta": "Clima per unità, incrociato con uscite e rischio"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in dieci secondi: un elenco di sondaggi",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Vedi SP-02"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "con RTL popolata le sezioni sono piene",
+      "misura": "su RTL: sondaggi, rilevazioni, riscontri e piani presenti"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "l'andamento usa tutte le settimane registrate"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella e grafico comuni"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le risposte ai sondaggi nascono dall'area personale (modules/me/repository.ts:1144), ma nessun flusso del prodotto scrive rilevazioni rapide: l'area personale le legge soltanto (modules/me/repository.ts:2462), quindi l'andamento non cresce",
+      "gravita": "media",
+      "classe": "voce-senza-flusso-che-la-alimenti",
+      "proposta": "Rilevazione rapida nell'area personale, o togliere l'andamento"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione interna"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun raggiungimento di obiettivi o di indicatori sulla pagina"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna previsione né scenario sulla pagina"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun obbligo con una norma o un termine sulla pagina"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari what-if"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scheda orizzontale sulla pagina"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina monta il quadro sotto il titolo (components/intestazione-pagina.tsx:43) con l'area persone (lib/quadro-aree.ts:50): «Vedi le persone» dei contratti in scadenza porta a /users (modules/quadro/lenti.ts:246), che mostra nome, ruolo, sede, azienda e stato (app/(authenticated)/users/page.tsx:74-125) e nessun contratto",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Ogni rimando del quadro porta alla pagina che mostra il dato nominato (contratti in scadenza per persona, riporti per responsabile, obblighi in ritardo in /learning/mandatory), oppure si toglie finché quella pagina non c'è"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le lenti delle aree di questa pagina (lib/quadro-aree.ts:50) filtrano sul perimetro di chi guarda (modules/quadro/lenti.ts:24-28) e quelle riservate ai mandati HR non si scelgono per gli altri (modules/quadro/service.ts:55-60): nessuna verifica esclusa dal perimetro entra nel conto (modules/quadro/service.ts:96)"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "sotto le cinque risposte il servizio sopprime le medie del polso per anonimato (modules/engagement/repository.ts:165-173) e la pagina le mostra «—» (engagement/page.tsx:149-151), come un dato che non c'è",
+      "gravita": "lieve",
+      "classe": "mascherato-come-mancante",
+      "proposta": "Media soppressa scritta «meno di 5 risposte: nascosta per anonimato»"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce dichiara PERSONAL (db/migrations/000366_le_risposte_di_clima_sono_un_dato_della_persona.sql:33-36) e la pagina mostra sondaggi, polso e riscontri"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "TENANT_ADMIN legge i riscontri di clima (db/migrations/000114_engagement_feedback_permission_seed.sql:26) e li crea, aggiorna e cancella (db/migrations/000114_engagement_feedback_permission_seed.sql:34-35); la pagina gli dà il modulo e il cambio di stato di riscontri e piani (engagement/riscontri-piani.tsx:28-31, :99-104 e :133-135) su tutto il tenant (modules/engagement-feedback/repository.ts:43); i riscontri sono anonimi per costruzione (lib/scope/data-classes.ts:248-250), quindi il rilievo è sulla scrittura di contenuti HR, non sulla persona",
+      "gravita": "lieve",
+      "classe": "mandato-tecnico-vede-contenuti-hr",
+      "proposta": "Togliere a TENANT_ADMIN lettura e scrittura di riscontri e piani di clima"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato di regola, permesso o impostazione mostrato come in vigore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna grandezza che matura o si consuma nell'anno: le soglie del quadro di questa pagina sono finestre di scadenza o conteggi di struttura, contratti in scadenza entro 90 giorni da oggi (modules/quadro/lenti.ts:238)"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun punteggio calcolato su una persona e mostrato a lei"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna coda di decisioni a nome di chi guarda"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "AG-12",
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "gli avvisi del quadro sono query fisse a soglia (per questa pagina, l'area persone: per esempio modules/quadro/lenti.ts:234-247), ma il loro «Risolvi» (components/quadro-insight.tsx:53-68) apre un percorso che dice «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111): una regola chiamata agente, contro ADR-0063 D9 (docs/architecture/adr/0063_heuresys_ai_driven_l_organizzazione_ghost.md:90); l'agente nominato non ha una scheda che si apra, il solo collegamento del percorso è l'azione dell'avviso (components/percorso-risoluzione.tsx:112-114)",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Chiamare «regola» le lenti e dirne la soglia; «agente» solo dove un Capo ghost ragiona, con la sua scheda (mandato, perimetro, versione, strumenti, prove, consumo)"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina del clima riceve l'area persone (lib/quadro-aree.ts:50): persone senza posizione, contratti in scadenza e rischio d'uscita (modules/quadro/lenti.ts:216-266); nessun segnale su sondaggi, polso o riscontri",
+      "gravita": "lieve",
+      "classe": "segnali-non-pertinenti-alla-pagina",
+      "proposta": "Segnali del clima: polso in calo, sondaggi sotto soglia di risposte, riscontri senza piano"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le voci del quadro (lib/quadro-aree.ts:50) si leggono e si risolvono (components/quadro-insight.tsx:34-77), ma nessuna si può dire utile o inutile, né sbagliata perché…: il giudizio che ADR-0063 D7 vuole restituire agli agenti (docs/architecture/adr/0063_heuresys_ai_driven_l_organizzazione_ghost.md:86) non ha dove nascere",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "«Utile», «inutile», «sbagliata perché…» su ogni voce del quadro, registrati per la lente o l'agente che l'ha prodotta (ADR-0063 D7)"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni lettura della pagina filtra il tenant di chi guarda: modules/engagement/repository.ts:31 e :155; modules/engagement-feedback/repository.ts:43"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la soglia di anonimato è la stessa per i risultati dei sondaggi e per il polso (modules/engagement/repository.ts:106, :133 e :166)"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "il modulo dei riscontri (engagement/riscontri-piani.tsx:109-122) registra un riscontro ricevuto, scritto da chi ha il mandato; la persona risponde ai sondaggi in /me/surveys, giudicata lì"
+    }
+  ]
 }

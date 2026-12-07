@@ -1173,39 +1173,154 @@
   },
   {
    "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-05",
-    "RS-06",
-    "RS-07"
+    "VA-16"
    ],
-   "verdetto": "RINVIATO",
+   "verdetto": "NON-APPLICABILE",
    "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+   "evidenza": "Nessun obbligo nato da una norma (formazione obbligatoria, adempimento, termine di legge): la pagina tratta i modelli dei KPI per processo e per unità organizzativa (catalogo-kpi/page.tsx:62-69, catalogo-kpi/page.tsx:141-148)."
   },
   {
    "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
+    "VA-17"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Non è una pagina di scenari what-if: mostra i modelli dei KPI per processo e per unità organizzativa (catalogo-kpi/page.tsx:62-69, catalogo-kpi/page.tsx:141-148), senza leve né ipotesi da porre."
+  },
+  {
+   "criteri": [
+    "IN-13"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "La pagina non è una coda di decisioni a nome di chi guarda (approvazioni, firme, prese visione): mostra i modelli dei KPI per processo e per unità organizzativa (catalogo-kpi/page.tsx:62-69, catalogo-kpi/page.tsx:141-148)."
+  },
+  {
+   "criteri": [
+    "AG-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Non è una pagina di controllo degli agenti: mostra i modelli dei KPI per processo e per unità organizzativa (catalogo-kpi/page.tsx:62-69, catalogo-kpi/page.tsx:141-148), e non ha nemmeno il quadro dei segnali (/admin/catalogo-kpi ha un elenco di aree vuoto (lib/quadro-aree.ts:57))."
+  },
+  {
+   "criteri": [
+    "VD-13"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Catalogo dei modelli: nessuna percentuale di raggiungimento si calcola o si mostra qui (catalogo-kpi/page.tsx:62-69, catalogo-kpi/page.tsx:141-148); il verso dei KPI vive nel modello (000015_kpi_model.sql:19)."
+  },
+  {
+   "criteri": [
+    "VD-14"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessuna previsione né scenario: la pagina mostra i modelli dei KPI per processo e per unità organizzativa (catalogo-kpi/page.tsx:62-69, catalogo-kpi/page.tsx:141-148)."
+  },
+  {
+   "criteri": [
+    "VD-15"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "I modelli dei KPI per unità organizzativa si scrivono qui (catalogo-kpi/page.tsx:141-148) e la descrizione li presenta come ciò che misura un'unità (locales/it/admin.json:2412), ma la loro tabella la legge solo il suo modulo (modules/organization-unit-kpi-templates/repository.ts:50): nessun calcolo, obiettivo o cruscotto li applica, a differenza dei modelli per processo (modules/processes/repository.ts:175-189).",
+   "gravita": "lieve",
+   "classe": "scritto-e-mai-riletto",
+   "proposta": "Collegare i modelli per unità a ciò che misura le unità (obiettivi, cruscotto) oppure dire in pagina che oggi sono un catalogo non ancora applicato."
+  },
+  {
+   "criteri": [
+    "VD-16"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessuna soglia fissa su una grandezza che matura durante l'anno: la pagina mostra i modelli dei KPI per processo e per unità organizzativa (catalogo-kpi/page.tsx:62-69, catalogo-kpi/page.tsx:141-148)."
+  },
+  {
+   "criteri": [
+    "VA-18"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessun punteggio calcolato dalla piattaforma su chi guarda e mostrato a lui: la pagina mostra i modelli dei KPI per processo e per unità organizzativa (catalogo-kpi/page.tsx:62-69, catalogo-kpi/page.tsx:141-148), valori dichiarati o registrati da una persona."
+  },
+  {
+   "criteri": [
+    "SP-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "Le schede in testa sono collegamenti fra pagine diverse della famiglia KPI (components/section-tabs.tsx:58-62), non schede che separano contenuto; le due tabelle stanno nella pagina (catalogo-kpi/page.tsx:62-69, catalogo-kpi/page.tsx:141-148)."
+  },
+  {
+   "criteri": [
+    "IN-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessun segnale e nessun rimando testuale a un'altra voce: la pagina mostra i modelli dei KPI per processo e per unità organizzativa (catalogo-kpi/page.tsx:62-69, catalogo-kpi/page.tsx:141-148), e non ha il quadro dei segnali (/admin/catalogo-kpi ha un elenco di aree vuoto (lib/quadro-aree.ts:57)); la descrizione (locales/it/admin.json:2412) non nomina altre voci."
+  },
+  {
+   "criteri": [
+    "AG-10",
     "AG-12",
     "AG-13",
     "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
+    "AG-15"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "/admin/catalogo-kpi ha un elenco di aree vuoto (lib/quadro-aree.ts:57), e senza aree il pannello non si monta (components/quadro-insight.tsx:93): la pagina non mostra segnali, non conta verifiche e non nomina agenti."
+  },
+  {
+   "criteri": [
+    "RS-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessun campo mascherato: i modelli dei KPI non contengono dati riservati (lib/scope/data-classes.ts:189)."
+  },
+  {
+   "criteri": [
+    "RS-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "La voce si apre con process_kpi_template:read (000539_il_tenant_admin_non_ha_i_cataloghi_di_contenuto.sql:62) e mostra modelli senza dati sulle persone (lib/scope/data-classes.ts:189): nessuna classe riservata da dichiarare."
+  },
+  {
+   "criteri": [
+    "RS-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "Dal 2026-11-29 il TENANT_ADMIN non ha più i permessi del catalogo dei KPI (000539_il_tenant_admin_non_ha_i_cataloghi_di_contenuto.sql:1-12), e i modelli non contengono dati sulle persone (lib/scope/data-classes.ts:189)."
+  },
+  {
+   "criteri": [
+    "RS-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "Ciò che la pagina legge porta il tenant e la query lo filtra: modules/organization-unit-kpi-templates/repository.ts:50; i modelli per processo sono un catalogo globale del modello, senza tenant per costruzione (modules/process-kpi-templates/repository.ts:3)."
+  },
+  {
+   "criteri": [
+    "RS-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessun dato riservato su una persona: la pagina mostra i modelli dei KPI per processo e per unità organizzativa (catalogo-kpi/page.tsx:62-69, catalogo-kpi/page.tsx:141-148)."
+  },
+  {
+   "criteri": [
     "RS-10"
    ],
-   "verdetto": "RINVIATO",
+   "verdetto": "NON-APPLICABILE",
    "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+   "evidenza": "Nessun modulo in cui la persona scrive di sé (sondaggio, autovalutazione, segnalazione, commento): la pagina mostra i modelli dei KPI per processo e per unità organizzativa (catalogo-kpi/page.tsx:62-69, catalogo-kpi/page.tsx:141-148)."
   }
  ]
 }

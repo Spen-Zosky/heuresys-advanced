@@ -1213,38 +1213,195 @@
   },
   {
    "criteri": [
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-05",
-    "RS-06",
-    "RS-07"
+    "VA-16"
    ],
-   "verdetto": "RINVIATO",
+   "verdetto": "NON-APPLICABILE",
    "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+   "evidenza": "Nessun obbligo nato da una norma (formazione obbligatoria, adempimento, termine di legge): la pagina tratta il raggiungimento medio dei KPI per indicatore (analytics/kpi/page.tsx:44-60, modules/analytics/repository.ts:139-163)."
   },
   {
    "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
+    "VA-17"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Non è una pagina di scenari what-if: mostra il raggiungimento medio dei KPI per indicatore (analytics/kpi/page.tsx:44-60, modules/analytics/repository.ts:139-163), senza leve né ipotesi da porre."
+  },
+  {
+   "criteri": [
+    "IN-13"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "La pagina non è una coda di decisioni a nome di chi guarda (approvazioni, firme, prese visione): mostra il raggiungimento medio dei KPI per indicatore (analytics/kpi/page.tsx:44-60, modules/analytics/repository.ts:139-163)."
+  },
+  {
+   "criteri": [
+    "AG-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Non è una pagina di controllo degli agenti: mostra il raggiungimento medio dei KPI per indicatore (analytics/kpi/page.tsx:44-60, modules/analytics/repository.ts:139-163); l'unico elemento degli agenti è il quadro comune montato dall'intestazione (components/intestazione-pagina.tsx:43)."
+  },
+  {
+   "criteri": [
+    "VD-14"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessuna previsione né scenario: la pagina mostra il raggiungimento medio dei KPI per indicatore (analytics/kpi/page.tsx:44-60, modules/analytics/repository.ts:139-163)."
+  },
+  {
+   "criteri": [
+    "VD-15"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "La pagina non mostra un'impostazione, una regola o un permesso come in vigore: mostra il raggiungimento medio dei KPI per indicatore (analytics/kpi/page.tsx:44-60, modules/analytics/repository.ts:139-163)."
+  },
+  {
+   "criteri": [
+    "VD-16"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il colore del raggiungimento usa soglie fisse, 100 e 70 (analytics/kpi/page.tsx:44-45), sulla media del valore importato dei target (modules/analytics/repository.ts:143-163), senza rapportarlo alla parte del periodo del target già trascorsa: lo stesso valore è rosso in ogni mese dell'anno.",
+   "gravita": "lieve",
+   "classe": "calcolo-che-ignora-il-calendario",
+   "proposta": "Confrontare il valore con la quota attesa alla data (pro rata sul periodo del target) oppure dichiarare che è un dato di fine periodo."
+  },
+  {
+   "criteri": [
+    "VA-18"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessun punteggio calcolato dalla piattaforma su chi guarda e mostrato a lui: la pagina mostra il raggiungimento medio dei KPI per indicatore (analytics/kpi/page.tsx:44-60, modules/analytics/repository.ts:139-163), valori dichiarati o registrati da una persona."
+  },
+  {
+   "criteri": [
+    "SP-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "Le schede in testa sono collegamenti fra pagine diverse della famiglia KPI (components/section-tabs.tsx:58-62): ognuna apre una pagina con il suo contenuto, niente resta sotto tutte le schede."
+  },
+  {
+   "criteri": [
+    "IN-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il segnale «obiettivi a rischio», che conta gli obiettivi di sys_goals a rischio, bloccati o scaduti (modules/quadro/lenti.ts:343-361), che la pagina riceve per l'area obiettivi (lib/quadro-aree.ts:34), porta a /goals (modules/quadro/lenti.ts:360), che apre l'elenco intero senza filtro sugli obiettivi a rischio o scaduti (goals/page.tsx:52); e il percorso «Risolvi», che per questa lente non ha una definizione propria, ripiega sulla generica e non elenca gli elementi (modules/quadro/risoluzione.ts:79, modules/quadro/risoluzione.ts:104).",
+   "gravita": "lieve",
+   "classe": "segnale-che-non-apre-il-suo-elenco",
+   "proposta": "Far portare all'azione del segnale il filtro della lente (stato AT_RISK o BLOCKED, scadenza passata) e aprire /goals già filtrato; dare alla lente una definizione di risoluzione con i suoi elementi."
+  },
+  {
+   "criteri": [
+    "AG-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il quadro scrive «Nessuna anomalia: N verifiche fatte su questa pagina» (locales/it/common.json:2677-2678; components/quadro-insight.tsx:94-100), ma N è il numero delle lenti dell'area della rotta (modules/quadro/service.ts:55-60, 96) (lib/quadro-aree.ts:34): qui l'unica verifica è «obiettivi a rischio», che conta gli obiettivi di sys_goals a rischio, bloccati o scaduti (modules/quadro/lenti.ts:343-361), non sul raggiungimento dei KPI. Il conto dichiara fatte «su questa pagina» verifiche che non la riguardano.",
+   "gravita": "lieve",
+   "classe": "segnali-non-pertinenti-alla-pagina",
+   "proposta": "Dire di che cosa sono le verifiche («N verifiche dell'area …») oppure contare solo le lenti sull'argomento della pagina."
+  },
+  {
+   "criteri": [
+    "AG-14"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Le aree della rotta (lib/quadro-aree.ts:34) portano nel quadro la lente «obiettivi a rischio», che conta gli obiettivi di sys_goals a rischio, bloccati o scaduti (modules/quadro/lenti.ts:343-361): un avviso sugli obiettivi individuali sulla pagina del raggiungimento dei KPI, che nessuna lente guarda.",
+   "gravita": "media",
+   "classe": "segnali-non-pertinenti-alla-pagina",
+   "proposta": "Dare alla pagina le lenti del suo argomento (o nessuna) invece di quelle dell'area della famiglia di rotte."
+  },
+  {
+   "criteri": [
+    "AG-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il percorso «Risolvi» del quadro dice «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111), ma i segnali della pagina sono lenti, cioè query SQL fisse che contano righe contro una condizione (modules/quadro/lenti.ts:4-6): nessun modello ragiona, e la regola non dice la sua soglia nel segnale.",
+   "gravita": "media",
+   "classe": "regola-chiamata-agente",
+   "proposta": "Chiamare «regola» ciò che fa una lente e scriverne la condizione nel segnale; riservare «agente» a ciò in cui un modello ragiona (ADR-0063 D9)."
+  },
+  {
+   "criteri": [
+    "AG-13"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il quadro nomina «l'agente di area» (modules/quadro/risoluzione.ts:111) e, come chi decide, «Il responsabile dell'area» (modules/quadro/risoluzione.ts:79), ma né il pannello (components/quadro-insight.tsx:34-77) né il percorso di risoluzione (components/percorso-risoluzione.tsx:47-117) aprono una scheda dell'agente con mandato, perimetro, versione, istruzioni e ultime azioni.",
+   "gravita": "lieve",
+   "classe": "organizzazione-ghost-senza-agenti",
+   "proposta": "Collegare il nome dell'agente alla sua scheda in anagrafe (ADR-0063 D2), oppure non nominare un agente finché la scheda non esiste."
+  },
+  {
+   "criteri": [
+    "AG-15"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Né il pannello dei segnali (components/quadro-insight.tsx:34-77) né il percorso «Risolvi» (components/percorso-risoluzione.tsx:47-117) hanno un comando per dire se il segnale è stato utile o inutile, e perché: il giudizio non torna a chi lo ha prodotto.",
+   "gravita": "media",
+   "classe": "segnale-senza-giudizio-di-utilita",
+   "proposta": "Aggiungere a ogni segnale «utile / inutile» con un motivo facoltativo, registrato per lente e per persona, e usarlo per tarare la condizione della lente (ADR-0063 D7)."
+  },
+  {
+   "criteri": [
+    "RS-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Il servizio non maschera nessun campo (modules/analytics/service.ts:75-85): la pagina mostra solo medie per indicatore."
+  },
+  {
+   "criteri": [
+    "RS-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "La voce /analytics/kpi dichiara EVALUATION (000315_classi_di_dato_delle_voci_di_menu.sql:108), la classe del raggiungimento degli obiettivi."
+  },
+  {
+   "criteri": [
+    "RS-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il TENANT_ADMIN ha analytics:view (000210_tenant_admin_permission_allowlist.sql:53) e negli analytics il suo livello è di squadra, perché non è fra i mandati estesi al tenant (lib/scope/domains.ts:267-271); buildScope calcola le posizioni del suo perimetro (modules/analytics/service.ts:49-60), ma la query del raggiungimento dei KPI filtra solo il tenant e ignora teamPositionIds (modules/analytics/repository.ts:139-151): vede i risultati di tutto il tenant.",
+   "gravita": "media",
+   "classe": "perimetro-calcolato-e-non-applicato",
+   "proposta": "Applicare teamPositionIds in getKpiAchievement, o dichiarare in pagina che il dato è del tenant e toglierlo a chi ha solo il livello di squadra."
+  },
+  {
+   "criteri": [
+    "RS-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "Ciò che la pagina legge porta il tenant e la query lo filtra: modules/analytics/repository.ts:148-151."
+  },
+  {
+   "criteri": [
+    "RS-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessun dato riservato su una persona: la pagina mostra il raggiungimento medio dei KPI per indicatore (analytics/kpi/page.tsx:44-60, modules/analytics/repository.ts:139-163)."
+  },
+  {
+   "criteri": [
     "RS-10"
    ],
-   "verdetto": "RINVIATO",
+   "verdetto": "NON-APPLICABILE",
    "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+   "evidenza": "Nessun modulo in cui la persona scrive di sé (sondaggio, autovalutazione, segnalazione, commento): la pagina mostra il raggiungimento medio dei KPI per indicatore (analytics/kpi/page.tsx:44-60, modules/analytics/repository.ts:139-163)."
   }
  ]
 }

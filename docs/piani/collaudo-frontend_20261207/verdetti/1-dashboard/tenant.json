@@ -1,1163 +1,1402 @@
 {
- "rotta": "/dashboard/tenant",
- "gruppo": "DASHBOARD",
- "sottogruppo": "Azienda",
- "voce": "Gestione del tenant",
- "file": "apps/web/src/app/(authenticated)/dashboard/[famiglia]/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "PC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/[famiglia]/page.tsx:116-121 dispone le viste nell'ordine del catalogo in una griglia a due colonne; nessuna sezione di eccezioni",
-   "gravita": "media",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Ossatura fissa delle pagine di sintesi: sintesi con confronto, andamento, eccezioni e segnali, dettaglio; il catalogo dichiara in quale fascia sta ogni vista"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/[famiglia]/page.tsx:96-104 la descrizione dell'intestazione dice solo «N viste» (locales/it/admin.json dashboard.famiglie.vistePlurale): né perimetro, né numero di persone, né data",
-   "gravita": "media",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Sotto il titolo: perimetro (tenant o catena), persone comprese, data e ora del calcolo"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:64-158 nessuna vista mostra quando è stato calcolato il dato né la fonte",
-   "gravita": "media",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Ogni vista porta in calce «calcolato il gg/mm/aaaa hh:mm da <fonte>», dato dall'API"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:61 `n = Number(v ?? 0)` trasforma un valore mancante in zero: zero e dato assente non si distinguono",
-   "gravita": "lieve",
-   "classe": "zero-per-mancante",
-   "proposta": "I fornitori restituiscono null per il dato assente e la vista lo scrive «non disponibile» con il motivo"
-  },
-  {
-   "criteri": [
-    "VD-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:76 StatsCard senza `unit` né `description` (le props esistono: @heuresys/ui 1.7.2 dist/index.mjs StatsCardProps unit/trend/description); le serie dashboard/_components/vista-cruscotto.tsx:97 senza unità",
-   "gravita": "media",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Il fornitore dichiara unità e base di ogni contatore e serie; la vista le passa a StatsCard"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:66-81 contatori non cliccabili; dashboard/_components/vista-cruscotto.tsx:126-153 righe di EntityTable senza `onRowClick` né collegamento",
-   "gravita": "media",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Ogni contatore e ogni riga apre l'elenco o la scheda da cui nasce (persone, posizioni, corse), con il filtro già impostato"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:46 unici colori: text-danger per vista negata e text-warning per mascherata, coerenti con il significato; nessun colore scritto a mano"
-  },
-  {
-   "criteri": [
-    "RA-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:151 `numero(v, 2)` usa maximumFractionDigits (lib/format.ts:116-118): i conteggi interi restano senza decimali"
-  },
-  {
-   "criteri": [
-    "RA-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun organigramma né grafo nella pagina"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "la pagina non elenca persone"
-  },
-  {
-   "criteri": [
-    "ET-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/admin.json dashboard.famiglie.vistePlurale/_one: plurali con le forme di i18next"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/admin.json dashboard.famiglie.motivoMasked/motivoDenied/nonDisponibileTesto: testi umani senza codici"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 1440 px delle tabelle della pagina"
-  },
-  {
-   "criteri": [
-    "TB-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:131-153 al più tre colonne dentro una carta di mezza larghezza: nessuno scorrimento orizzontale"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:131 pagine da 25 righe con paginazione"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:141-152 le colonne vuote su tutte le righe non si disegnano; cella vuota «—»"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 390 px"
-  },
-  {
-   "criteri": [
-    "SP-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/[famiglia]/page.tsx:117 `grid gap-4 lg:grid-cols-2` affianca carte di natura e altezza diverse (contatori, linea di 120×32 px, tabella fino a 15-30 righe) senza altezza comune",
-   "gravita": "media",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Griglia a righe di altezza uniforme: contatori su una riga intera, grafici e tabelle a coppie con altezza fissa e scorrimento interno"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "pagina di 3-4 carte, sotto le tre schermate"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/[famiglia]/page.tsx:93-105 usa PageHeader comune"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx usa Card, CardHeader e CardContent di @heuresys/ui come le altre pagine"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:64-158 tutte le viste hanno lo stesso peso visivo; nessun valore in evidenza",
-   "gravita": "lieve",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "In testa il segnale più importante del perimetro, in grande; i conteggi di contorno in piccolo"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "IN-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun elemento cliccabile oltre alla paginazione delle tabelle (l'assenza è giudicata in VA-12 e TB-10)"
-  },
-  {
-   "criteri": [
-    "IN-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/[famiglia]/page.tsx e dashboard/_components/vista-cruscotto.tsx: nessun pulsante, nessun gestore vuoto"
-  },
-  {
-   "criteri": [
-    "IN-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuna azione nella pagina"
-  },
-  {
-   "criteri": [
-    "IN-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna azione"
-  },
-  {
-   "criteri": [
-    "IN-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun lavoro bloccante: solo lettura"
-  },
-  {
-   "criteri": [
-    "IN-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna finestra di dettaglio (l'assenza è giudicata in TB-10)"
-  },
-  {
-   "criteri": [
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx: niente sembra cliccabile senza esserlo"
-  },
-  {
-   "criteri": [
-    "IN-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scrittura"
-  },
-  {
-   "criteri": [
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "ricerca globale del guscio: criterio giudicato una volta sul guscio comune, non pagina per pagina"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun filtro né scheda da ricordare"
-  },
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/[famiglia]/page.tsx:78-86 la voce compare solo con il permesso (/v1/me/interfaces) e la pagina disegna anche le viste trattenute con il perché"
-  },
-  {
-   "criteri": [
-    "NV-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la rotta è una voce della barra"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di primo livello, non di dettaglio"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/[famiglia]/page.tsx:107 e components/stato-pagina.tsx:32-44: durante il caricamento una riga «Caricamento» con la rotella, non lo scheletro delle viste",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro delle carte (Skeleton di @heuresys/ui) con il numero di viste del catalogo"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/admin.json dashboard.famiglie.vuotoValori/vuotoAndamento/vuotoRighe: «Nessun valore nel tuo perimetro» senza motivo né passo successivo",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "Il fornitore dice perché è vuoto (nessun dato nel periodo, tabella non popolata, perimetro senza unità) e la vista lo scrive con il passo da fare"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/[famiglia]/page.tsx:108-114 StatoErrore con titolo e «Riprova»"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/[famiglia]/page.tsx:78-86 «Questa dashboard non esiste o non rientra nei tuoi permessi», senza rivelare quale dei due"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/service.ts:213 `Promise.all` sui fornitori: se una vista lancia un errore cade tutta la risposta e la pagina mostra solo «Dati della dashboard non raggiungibili»",
-   "gravita": "media",
-   "classe": "errore-di-una-vista-fa-cadere-tutto",
-   "proposta": "Promise.allSettled: la vista che fallisce porta il suo errore, le altre restano"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "dashboard/[famiglia]/page.tsx:46-62 due chiamate in cascata (catalogo, poi dati)",
-   "misura": "processo A: tempo alla pagina utilizzabile"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "errori di rete e console si vedono solo dal vivo",
-   "misura": "processo A: console e chiamate /v1/*"
-  },
-  {
-   "criteri": [
-    "AG-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale di agente (l'assenza è giudicata in AG-01)"
-  },
-  {
-   "criteri": [
-    "AG-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna proposta di agente"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo d'agente a video"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "i dati arrivano da /v1/dashboard/catalog/:code/data (dashboard/service.ts); non è verificato che l'agente abbia lo strumento equivalente",
-   "misura": "cercare lo strumento dell'agente che legge il catalogo dei cruscotti (apps/api/src/modules/advisor, agent-capabilities)"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto e tastiera si misurano dal vivo",
-   "misura": "processo A: axe-core sulla pagina"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:36 vista negata e mascherata hanno icona (Lock, EyeOff) e testo, non solo colore"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:98 testo più piccolo `text-xs` (12 px)"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/[famiglia]/page.tsx:93 PageHeader con h1; dashboard/_components/vista-cruscotto.tsx:68 titoli di vista h2"
-  },
-  {
-   "criteri": [
-    "RS-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/service.ts:218-228 una vista mascherata non porta alcun valore, neppure aggregato"
-  },
-  {
-   "criteri": [
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun nome di persona nella pagina"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun comando"
-  },
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:688-741 configurazione, modelli di impianto e stati delle utenze: amministrazione tecnica del tenant dentro DASHBOARD › Azienda",
-   "gravita": "media",
-   "classe": "cruscotti-tecnici-nel-gruppo-dashboard",
-   "proposta": "Spostare la pagina in Organizzazione › Configurazione › Piattaforma, accanto a Tenant"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:728-741 «Utenti del tenant» conta tutte le righe di sys_users, comprese le utenze di servizio, senza dirlo",
-   "gravita": "media",
-   "classe": "definizioni-diverse-di-persona",
-   "proposta": "Contare le persone (soloPersone) e a parte le utenze di servizio, dichiarandolo"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "sottogruppo Azienda disomogeneo: questa è una pagina tecnica fra una sintesi HR e una pagina di piattaforma",
-   "gravita": "media",
-   "classe": "sottogruppo-azienda-disomogeneo",
-   "proposta": "Vedi PC-01"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:728-741 la somma dei contatori per stato è il totale delle utenze",
-   "misura": "su RTL: somma per stato contro le 158 persone e le utenze di servizio"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/service.ts:209 `tenantId: crossTenant ? null : actor.tenantId` con crossTenant solo per platform: un PLATFORM_ADMIN vede la configurazione del solo tenant di piattaforma, non i clienti con il filtro Tenant (R5)",
-   "gravita": "grave",
-   "classe": "mandato-piattaforma-senza-tenant",
-   "proposta": "Per un mandato di piattaforma: tutti i tenant raggruppati, con filtro Tenant che parte da «Tutti»"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "contesto unico"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:728-741 conta sys_users per stato senza `soloPersone` e senza assegnazione: il numero degli «Attivi» non può coincidere con le persone in servizio di /dashboard/company (dashboard/blocchi.ts:158-196)",
-   "gravita": "media",
-   "classe": "definizioni-diverse-di-persona",
-   "proposta": "Stessa definizione e stesso calcolatore delle persone in tutti i cruscotti"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "conteggi per stato e righe di configurazione",
-   "misura": "su RTL: conteggi plausibili per stato"
-  },
-  {
-   "criteri": [
-    "VD-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "valori di stato, non misure di flusso"
-  },
-  {
-   "criteri": [
-    "VD-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "mostra il settore del tenant, non dati che ne derivano"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:700-708 nome, stato, settore e dimensione con «—» dove manca"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:713-726 elenco dei modelli di impianto adottati",
-   "misura": "su RTL: nessun modello di prova fra quelli adottati"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:722 `LIMIT 30` sui modelli di impianto senza totale",
-   "gravita": "lieve",
-   "classe": "elenco-troncato-in-silenzio",
-   "proposta": "Totale dichiarato o paginazione dal server"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna data"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:713-726 modelli elencati per nome",
-   "misura": "su RTL: nomi di modello ripetuti"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Utenti del tenant» per stato e «Blueprint adottati» con il solo stato non rispondono a una domanda di governo del tenant (chi non entra da mesi, chi è bloccato, quale modello è in errore)",
-   "gravita": "media",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Per l'amministratore: accessi negli ultimi 30 giorni, utenze bloccate o senza secondo fattore, modelli con anomalie"
-  },
-  {
-   "criteri": [
-    "VA-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "conteggi di stato e un elenco di modelli: nessun valore per gestire o prevedere",
-   "gravita": "media",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Vedi VA-01"
-  },
-  {
-   "criteri": [
-    "VA-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:76 contatori senza confronto",
-   "gravita": "media",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Variazione sul mese prima"
-  },
-  {
-   "criteri": [
-    "VA-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun andamento delle utenze",
-   "gravita": "lieve",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Andamento mensile di utenze attive e accessi"
-  },
-  {
-   "criteri": [
-    "VA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "un'utenza bloccata o un modello in errore non si segnalano",
-   "gravita": "media",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Segnali con motivo e azione"
-  },
-  {
-   "criteri": [
-    "VA-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun dato sommerso",
-   "gravita": "media",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Utenze dormienti, ruoli senza titolare, secondo fattore mancante"
-  },
-  {
-   "criteri": [
-    "VA-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "utenze solo per stato",
-   "gravita": "lieve",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Per ruolo e per unità"
-  },
-  {
-   "criteri": [
-    "VA-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun elenco di problemi"
-  },
-  {
-   "criteri": [
-    "VA-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "configurazione: nessuna proiezione pertinente"
-  },
-  {
-   "criteri": [
-    "VA-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:700-708 una tabella intera per l'unica riga del tenant",
-   "gravita": "lieve",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Una scheda di testata con nome, settore, dimensione e stato"
-  },
-  {
-   "criteri": [
-    "VA-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun dato superfluo nelle tre viste"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:688-711 un solo record (il tenant) mostrato come tabella a una riga con tre dati in una cella",
-   "gravita": "lieve",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Scheda di testata"
-  },
-  {
-   "criteri": [
-    "RA-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:709 dimensione in parole («grande», «media»), settore per nome"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "solo conteggi, passati per components/indicatori-leggibili.tsx:28"
-  },
-  {
-   "criteri": [
-    "RA-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Blueprint adottati» (inglese e gergo interno), contatori etichettati con lo stato grezzo dell'utenza",
-   "gravita": "media",
-   "classe": "etichetta-che-inganna",
-   "proposta": "«Modelli di impianto adottati», «Utenze attive», «Utenze bloccate»"
-  },
-  {
-   "criteri": [
-    "ET-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna voce di glossario per le viste della pagina",
-   "gravita": "lieve",
-   "classe": "indicatore-senza-glossario",
-   "proposta": "Voci di glossario per utenze e modelli di impianto"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:738 l'etichetta del contatore è `user_status` grezzo e dashboard/blocchi.ts:719 il dettaglio è `tenant_blueprint_status`; passano da testoLeggibile (dashboard/_components/vista-cruscotto.tsx:76, dashboard/_components/vista-cruscotto.tsx:147)",
-   "misura": "dal vivo in italiano: nessun ACTIVE, DRAFT, LOCKED a video"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:707 «· settore … · dimensione …» e le fasce in italiano composti dal server",
-   "gravita": "media",
-   "classe": "testo-composto-nel-server",
-   "proposta": "Campi separati dall'API, frase composta dalla pagina"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Utenti» qui, «Persone in servizio» in /dashboard/company, «Persone attive» in /dashboard/platform; titolo «Dashboard Gestione del tenant» contro voce «Gestione del tenant»",
-   "gravita": "media",
-   "classe": "definizioni-diverse-di-persona",
-   "proposta": "Un termine per concetto"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:688-741 i nomi delle tre viste corrispondono alle query (configurazione, modelli adottati, utenze per stato)"
-  },
-  {
-   "criteri": [
-    "ET-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Blueprint adottati» e «Configurazione del tenant» dicono l'oggetto, non che cosa si controlla",
-   "gravita": "lieve",
-   "classe": "etichetta-che-inganna",
-   "proposta": "«Il tenant in breve», «Modelli di impianto adottati e loro stato»"
-  },
-  {
-   "criteri": [
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:830 una colonna «Stato, settore e dimensione» con tre dati",
-   "gravita": "lieve",
-   "classe": "testo-composto-nel-server",
-   "proposta": "Tre colonne o una scheda"
-  },
-  {
-   "criteri": [
-    "TB-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:830 intestazione composta «Stato, settore e dimensione»",
-   "gravita": "lieve",
-   "classe": "testo-composto-nel-server",
-   "proposta": "Un'intestazione per dato"
-  },
-  {
-   "criteri": [
-    "TB-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:722 modelli in ordine di nome"
-  },
-  {
-   "criteri": [
-    "TB-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:722 fino a 30 modelli su due pagine da 25 senza ricerca",
-   "gravita": "lieve",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Ricerca o filtro per stato quando l'elenco supera una pagina"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:707 lo stato del tenant apre la cella composta, non chiude la riga",
-   "gravita": "lieve",
-   "classe": "testo-composto-nel-server",
-   "proposta": "Stato come ultima colonna"
-  },
-  {
-   "criteri": [
-    "TB-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/_components/vista-cruscotto.tsx:126-153 il tenant e i modelli non aprono la loro scheda (/tenants, /tenant-blueprints)",
-   "gravita": "lieve",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Clic sulla riga verso la scheda esistente"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dashboard/blocchi.ts:728-741 contatori per stato senza il totale delle utenze",
-   "gravita": "lieve",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Totale e quota per stato"
-  },
-  {
-   "criteri": [
-    "SP-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il primo schermo è una tabella di una riga e un elenco di modelli",
-   "gravita": "lieve",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Segnali dell'amministrazione in testa"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "voce «Gestione del tenant»: layout.tsx:546 solo la prima lettera maiuscola",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "«Gestione del Tenant»"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "voce «Gestione del tenant», titolo «Dashboard Gestione del tenant» (locales/it/admin.json dashboard.catalogo.famiglie.tenant)",
-   "gravita": "lieve",
-   "classe": "titolo-diverso-dalla-voce",
-   "proposta": "Il titolo è il nome della voce"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "pagina di amministrazione tecnica dentro il gruppo DASHBOARD › Azienda",
-   "gravita": "media",
-   "classe": "cruscotti-tecnici-nel-gruppo-dashboard",
-   "proposta": "Spostarla in Configurazione"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale degli agenti",
-   "gravita": "media",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Segnali dell'agente di sicurezza e accessi sul tenant"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna modifica mostrata"
-  },
-  {
-   "criteri": [
-    "AG-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna frase di sintesi",
-   "gravita": "lieve",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Una frase sullo stato del tenant"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun elemento interattivo senza nome"
-  },
-  {
-   "criteri": [
-    "RS-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun aggregato su dati riservati"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "SAP SuccessFactors dà all'amministratore il Check Tool, con controlli periodici di salute della configurazione e dei dati, gravità a colori e correzione proposta (https://learning.sap.com/courses/sap-successfactors-platform-administration/validating-the-configuration-with-check-tool, risultato di ricerca del 2026-12-07); qui tre viste di stato senza segnali né gravità",
-   "gravita": "media",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Centro dell'amministratore: accessi, sicurezza, integrazioni e modelli con i loro allarmi"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "in dieci secondi non si capisce a che cosa serve",
-   "gravita": "media",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Vedi VA-01"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "viste piene su RTL",
-   "misura": "su RTL: nessuna vista vuota"
-  },
-  {
-   "criteri": [
-    "MK-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "configurazione: la storia non è il suo oggetto"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "disegno generico per forma, diverso dalle pagine curate",
-   "gravita": "lieve",
-   "classe": "cruscotto-di-famiglia-generico",
-   "proposta": "Vedi PC-01"
-  },
-  {
-   "criteri": [
-    "PC-09",
-    "VA-13",
-    "VA-14",
-    "VA-15",
-    "RA-11",
-    "ET-11",
-    "ET-12",
-    "SP-08",
-    "IN-11",
-    "AG-09",
-    "MK-06",
-    "MK-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-05",
-    "RS-06",
-    "RS-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/dashboard/tenant",
+  "gruppo": "DASHBOARD",
+  "sottogruppo": "Azienda",
+  "voce": "Gestione del tenant",
+  "file": "apps/web/src/app/(authenticated)/dashboard/[famiglia]/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:116-121 dispone le viste nell'ordine del catalogo in una griglia a due colonne; nessuna sezione di eccezioni",
+      "gravita": "media",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Ossatura fissa delle pagine di sintesi: sintesi con confronto, andamento, eccezioni e segnali, dettaglio; il catalogo dichiara in quale fascia sta ogni vista"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:96-104 la descrizione dell'intestazione dice solo «N viste» (locales/it/admin.json dashboard.famiglie.vistePlurale): né perimetro, né numero di persone, né data",
+      "gravita": "media",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Sotto il titolo: perimetro (tenant o catena), persone comprese, data e ora del calcolo"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:64-158 nessuna vista mostra quando è stato calcolato il dato né la fonte",
+      "gravita": "media",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Ogni vista porta in calce «calcolato il gg/mm/aaaa hh:mm da <fonte>», dato dall'API"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:61 `n = Number(v ?? 0)` trasforma un valore mancante in zero: zero e dato assente non si distinguono",
+      "gravita": "lieve",
+      "classe": "zero-per-mancante",
+      "proposta": "I fornitori restituiscono null per il dato assente e la vista lo scrive «non disponibile» con il motivo"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:76 StatsCard senza `unit` né `description` (le props esistono: @heuresys/ui 1.7.2 dist/index.mjs StatsCardProps unit/trend/description); le serie dashboard/_components/vista-cruscotto.tsx:97 senza unità",
+      "gravita": "media",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Il fornitore dichiara unità e base di ogni contatore e serie; la vista le passa a StatsCard"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:66-81 contatori non cliccabili; dashboard/_components/vista-cruscotto.tsx:126-153 righe di EntityTable senza `onRowClick` né collegamento",
+      "gravita": "media",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Ogni contatore e ogni riga apre l'elenco o la scheda da cui nasce (persone, posizioni, corse), con il filtro già impostato"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:46 unici colori: text-danger per vista negata e text-warning per mascherata, coerenti con il significato; nessun colore scritto a mano"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:151 `numero(v, 2)` usa maximumFractionDigits (lib/format.ts:116-118): i conteggi interi restano senza decimali"
+    },
+    {
+      "criteri": [
+        "RA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun organigramma né grafo nella pagina"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non elenca persone"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json dashboard.famiglie.vistePlurale/_one: plurali con le forme di i18next"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json dashboard.famiglie.motivoMasked/motivoDenied/nonDisponibileTesto: testi umani senza codici"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px delle tabelle della pagina"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:131-153 al più tre colonne dentro una carta di mezza larghezza: nessuno scorrimento orizzontale"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:131 pagine da 25 righe con paginazione"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:141-152 le colonne vuote su tutte le righe non si disegnano; cella vuota «—»"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 390 px"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:117 `grid gap-4 lg:grid-cols-2` affianca carte di natura e altezza diverse (contatori, linea di 120×32 px, tabella fino a 15-30 righe) senza altezza comune",
+      "gravita": "media",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Griglia a righe di altezza uniforme: contatori su una riga intera, grafici e tabelle a coppie con altezza fissa e scorrimento interno"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pagina di 3-4 carte, sotto le tre schermate"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:93-105 usa PageHeader comune"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx usa Card, CardHeader e CardContent di @heuresys/ui come le altre pagine"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:64-158 tutte le viste hanno lo stesso peso visivo; nessun valore in evidenza",
+      "gravita": "lieve",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "In testa il segnale più importante del perimetro, in grande; i conteggi di contorno in piccolo"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun elemento cliccabile oltre alla paginazione delle tabelle (l'assenza è giudicata in VA-12 e TB-10)"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx e dashboard/_components/vista-cruscotto.tsx: nessun pulsante, nessun gestore vuoto"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione nella pagina"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun lavoro bloccante: solo lettura"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna finestra di dettaglio (l'assenza è giudicata in TB-10)"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx: niente sembra cliccabile senza esserlo"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio giudicato una volta sul guscio comune, non pagina per pagina"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun filtro né scheda da ricordare"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:78-86 la voce compare solo con il permesso (/v1/me/interfaces) e la pagina disegna anche le viste trattenute con il perché"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la rotta è una voce della barra"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello, non di dettaglio"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:107 e components/stato-pagina.tsx:32-44: durante il caricamento una riga «Caricamento» con la rotella, non lo scheletro delle viste",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro delle carte (Skeleton di @heuresys/ui) con il numero di viste del catalogo"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json dashboard.famiglie.vuotoValori/vuotoAndamento/vuotoRighe: «Nessun valore nel tuo perimetro» senza motivo né passo successivo",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Il fornitore dice perché è vuoto (nessun dato nel periodo, tabella non popolata, perimetro senza unità) e la vista lo scrive con il passo da fare"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:108-114 StatoErrore con titolo e «Riprova»"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:78-86 «Questa dashboard non esiste o non rientra nei tuoi permessi», senza rivelare quale dei due"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/service.ts:213 `Promise.all` sui fornitori: se una vista lancia un errore cade tutta la risposta e la pagina mostra solo «Dati della dashboard non raggiungibili»",
+      "gravita": "media",
+      "classe": "errore-di-una-vista-fa-cadere-tutto",
+      "proposta": "Promise.allSettled: la vista che fallisce porta il suo errore, le altre restano"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:46-62 due chiamate in cascata (catalogo, poi dati)",
+      "misura": "processo A: tempo alla pagina utilizzabile"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/*"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale di agente (l'assenza è giudicata in AG-01)"
+    },
+    {
+      "criteri": [
+        "AG-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta di agente"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente a video"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "i dati arrivano da /v1/dashboard/catalog/:code/data (dashboard/service.ts); non è verificato che l'agente abbia lo strumento equivalente",
+      "misura": "cercare lo strumento dell'agente che legge il catalogo dei cruscotti (apps/api/src/modules/advisor, agent-capabilities)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto e tastiera si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:36 vista negata e mascherata hanno icona (Lock, EyeOff) e testo, non solo colore"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:98 testo più piccolo `text-xs` (12 px)"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:93 PageHeader con h1; dashboard/_components/vista-cruscotto.tsx:68 titoli di vista h2"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/service.ts:218-228 una vista mascherata non porta alcun valore, neppure aggregato"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun nome di persona nella pagina"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:688-741 configurazione, modelli di impianto e stati delle utenze: amministrazione tecnica del tenant dentro DASHBOARD › Azienda",
+      "gravita": "media",
+      "classe": "cruscotti-tecnici-nel-gruppo-dashboard",
+      "proposta": "Spostare la pagina in Organizzazione › Configurazione › Piattaforma, accanto a Tenant"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:728-741 «Utenti del tenant» conta tutte le righe di sys_users, comprese le utenze di servizio, senza dirlo",
+      "gravita": "media",
+      "classe": "definizioni-diverse-di-persona",
+      "proposta": "Contare le persone (soloPersone) e a parte le utenze di servizio, dichiarandolo"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "sottogruppo Azienda disomogeneo: questa è una pagina tecnica fra una sintesi HR e una pagina di piattaforma",
+      "gravita": "media",
+      "classe": "sottogruppo-azienda-disomogeneo",
+      "proposta": "Vedi PC-01"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:728-741 la somma dei contatori per stato è il totale delle utenze",
+      "misura": "su RTL: somma per stato contro le 158 persone e le utenze di servizio"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/service.ts:209 `tenantId: crossTenant ? null : actor.tenantId` con crossTenant solo per platform: un PLATFORM_ADMIN vede la configurazione del solo tenant di piattaforma, non i clienti con il filtro Tenant (R5)",
+      "gravita": "grave",
+      "classe": "mandato-piattaforma-senza-tenant",
+      "proposta": "Per un mandato di piattaforma: tutti i tenant raggruppati, con filtro Tenant che parte da «Tutti»"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "contesto unico"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:728-741 conta sys_users per stato senza `soloPersone` e senza assegnazione: il numero degli «Attivi» non può coincidere con le persone in servizio di /dashboard/company (dashboard/blocchi.ts:158-196)",
+      "gravita": "media",
+      "classe": "definizioni-diverse-di-persona",
+      "proposta": "Stessa definizione e stesso calcolatore delle persone in tutti i cruscotti"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "conteggi per stato e righe di configurazione",
+      "misura": "su RTL: conteggi plausibili per stato"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "valori di stato, non misure di flusso"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "mostra il settore del tenant, non dati che ne derivano"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:700-708 nome, stato, settore e dimensione con «—» dove manca"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:713-726 elenco dei modelli di impianto adottati",
+      "misura": "su RTL: nessun modello di prova fra quelli adottati"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:722 `LIMIT 30` sui modelli di impianto senza totale",
+      "gravita": "lieve",
+      "classe": "elenco-troncato-in-silenzio",
+      "proposta": "Totale dichiarato o paginazione dal server"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna data"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:713-726 modelli elencati per nome",
+      "misura": "su RTL: nomi di modello ripetuti"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Utenti del tenant» per stato e «Blueprint adottati» con il solo stato non rispondono a una domanda di governo del tenant (chi non entra da mesi, chi è bloccato, quale modello è in errore)",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Per l'amministratore: accessi negli ultimi 30 giorni, utenze bloccate o senza secondo fattore, modelli con anomalie"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "conteggi di stato e un elenco di modelli: nessun valore per gestire o prevedere",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Vedi VA-01"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:76 contatori senza confronto",
+      "gravita": "media",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Variazione sul mese prima"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun andamento delle utenze",
+      "gravita": "lieve",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Andamento mensile di utenze attive e accessi"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un'utenza bloccata o un modello in errore non si segnalano",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Segnali con motivo e azione"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun dato sommerso",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Utenze dormienti, ruoli senza titolare, secondo fattore mancante"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "utenze solo per stato",
+      "gravita": "lieve",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Per ruolo e per unità"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun elenco di problemi"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "configurazione: nessuna proiezione pertinente"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:700-708 una tabella intera per l'unica riga del tenant",
+      "gravita": "lieve",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Una scheda di testata con nome, settore, dimensione e stato"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun dato superfluo nelle tre viste"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:688-711 un solo record (il tenant) mostrato come tabella a una riga con tre dati in una cella",
+      "gravita": "lieve",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Scheda di testata"
+    },
+    {
+      "criteri": [
+        "RA-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:709 dimensione in parole («grande», «media»), settore per nome"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "solo conteggi, passati per components/indicatori-leggibili.tsx:28"
+    },
+    {
+      "criteri": [
+        "RA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Blueprint adottati» (inglese e gergo interno), contatori etichettati con lo stato grezzo dell'utenza",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "«Modelli di impianto adottati», «Utenze attive», «Utenze bloccate»"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna voce di glossario per le viste della pagina",
+      "gravita": "lieve",
+      "classe": "indicatore-senza-glossario",
+      "proposta": "Voci di glossario per utenze e modelli di impianto"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:738 l'etichetta del contatore è `user_status` grezzo e dashboard/blocchi.ts:719 il dettaglio è `tenant_blueprint_status`; passano da testoLeggibile (dashboard/_components/vista-cruscotto.tsx:76, dashboard/_components/vista-cruscotto.tsx:147)",
+      "misura": "dal vivo in italiano: nessun ACTIVE, DRAFT, LOCKED a video"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:707 «· settore … · dimensione …» e le fasce in italiano composti dal server",
+      "gravita": "media",
+      "classe": "testo-composto-nel-server",
+      "proposta": "Campi separati dall'API, frase composta dalla pagina"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Utenti» qui, «Persone in servizio» in /dashboard/company, «Persone attive» in /dashboard/platform; titolo «Dashboard Gestione del tenant» contro voce «Gestione del tenant»",
+      "gravita": "media",
+      "classe": "definizioni-diverse-di-persona",
+      "proposta": "Un termine per concetto"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:688-741 i nomi delle tre viste corrispondono alle query (configurazione, modelli adottati, utenze per stato)"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Blueprint adottati» e «Configurazione del tenant» dicono l'oggetto, non che cosa si controlla",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "«Il tenant in breve», «Modelli di impianto adottati e loro stato»"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:830 una colonna «Stato, settore e dimensione» con tre dati",
+      "gravita": "lieve",
+      "classe": "testo-composto-nel-server",
+      "proposta": "Tre colonne o una scheda"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:830 intestazione composta «Stato, settore e dimensione»",
+      "gravita": "lieve",
+      "classe": "testo-composto-nel-server",
+      "proposta": "Un'intestazione per dato"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:722 modelli in ordine di nome"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:722 fino a 30 modelli su due pagine da 25 senza ricerca",
+      "gravita": "lieve",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Ricerca o filtro per stato quando l'elenco supera una pagina"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:707 lo stato del tenant apre la cella composta, non chiude la riga",
+      "gravita": "lieve",
+      "classe": "testo-composto-nel-server",
+      "proposta": "Stato come ultima colonna"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:126-153 il tenant e i modelli non aprono la loro scheda (/tenants, /tenant-blueprints)",
+      "gravita": "lieve",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Clic sulla riga verso la scheda esistente"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:728-741 contatori per stato senza il totale delle utenze",
+      "gravita": "lieve",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Totale e quota per stato"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo è una tabella di una riga e un elenco di modelli",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Segnali dell'amministrazione in testa"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Gestione del tenant»: layout.tsx:546 solo la prima lettera maiuscola",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "«Gestione del Tenant»"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Gestione del tenant», titolo «Dashboard Gestione del tenant» (locales/it/admin.json dashboard.catalogo.famiglie.tenant)",
+      "gravita": "lieve",
+      "classe": "titolo-diverso-dalla-voce",
+      "proposta": "Il titolo è il nome della voce"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "pagina di amministrazione tecnica dentro il gruppo DASHBOARD › Azienda",
+      "gravita": "media",
+      "classe": "cruscotti-tecnici-nel-gruppo-dashboard",
+      "proposta": "Spostarla in Configurazione"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale degli agenti",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Segnali dell'agente di sicurezza e accessi sul tenant"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna modifica mostrata"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna frase di sintesi",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una frase sullo stato del tenant"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun elemento interattivo senza nome"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun aggregato su dati riservati"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "SAP SuccessFactors dà all'amministratore il Check Tool, con controlli periodici di salute della configurazione e dei dati, gravità a colori e correzione proposta (https://learning.sap.com/courses/sap-successfactors-platform-administration/validating-the-configuration-with-check-tool, risultato di ricerca del 2026-12-07); qui tre viste di stato senza segnali né gravità",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Centro dell'amministratore: accessi, sicurezza, integrazioni e modelli con i loro allarmi"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in dieci secondi non si capisce a che cosa serve",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Vedi VA-01"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "viste piene su RTL",
+      "misura": "su RTL: nessuna vista vuota"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "configurazione: la storia non è il suo oggetto"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "disegno generico per forma, diverso dalle pagine curate",
+      "gravita": "lieve",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Vedi PC-01"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Modelli di impianto adottati» legge i soli modelli che il tenant ha adottato (dashboard/blocchi.ts:713-722, filtro sul tenant a dashboard/blocchi.ts:719), non il catalogo intero"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la risposta porta `scope` e `generatedAt` (modules/dashboard/service.ts:247-249, schemas/dashboard.ts:263-269) e il catalogo `deniedBlockCount` (modules/dashboard/service.ts:117), ma la pagina legge solo i blocchi (page.tsx:118) e nella descrizione conta solo i mascherati (page.tsx:98-101): non si vede su quale perimetro è calcolato il cruscotto, quando, né quante viste sono negate",
+      "gravita": "media",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Mostrare in testa perimetro e ora del calcolo («Perimetro: …, calcolato alle …») e dire anche le viste negate accanto alle mascherate, oppure togliere i campi dall'API"
+    },
+    {
+      "criteri": [
+        "VA-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra piani né scadenze: contatori, andamenti ed elenchi (dashboard/_components/vista-cruscotto.tsx:64-158)"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha code di lavoro con voci in attesa di una decisione"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafo, flusso o Gantt: solo contatori, andamenti a linea ed elenchi (dashboard/_components/vista-cruscotto.tsx:85-107)"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la colonna «Stato, settore e dimensione» (locales/it/admin.json:1208, dashboard/blocchi.ts:838) apre per suffisso la sola voce «dimensione» (lib/glossario.ts:54, locales/it/common.json:2201-2204): l'aiuto spiega un terzo della cella e tace stato e settore",
+      "gravita": "lieve",
+      "classe": "glossario-per-parola-non-per-concetto",
+      "proposta": "Dividere la cella in tre colonne con la loro spiegazione, o dare alla colonna una voce di glossario che descriva le tre parti"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Tenant», «Modello di impianto» e «Utenti» (dashboard/blocchi.ts:838-840) hanno un solo significato nella pagina e nelle sorelle lette"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha moduli di scrittura: si apre con titolo e viste (dashboard/[famiglia]/page.tsx:94-121)"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non scrive niente: solo due letture (dashboard/[famiglia]/page.tsx:48-63)"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna approvazione o rifiuto nella pagina"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "configurazione del tenant, modelli adottati e utenze sono tabelle vive (dashboard/blocchi.ts:688-741)"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione interna: la pagina e la vista non hanno note di revisione, campi di appunti né tracce di prova (dashboard/[famiglia]/page.tsx:94-121, dashboard/_components/vista-cruscotto.tsx:30-158)"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna percentuale di raggiungimento di obiettivi o indicatori"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna previsione né scenario"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "/dashboard apre tutte le aree del quadro (lib/quadro-aree.ts:15 e 22) e la lente della formazione in ritardo dice che «un obbligo formativo scaduto è un rilievo in caso di verifica» (modules/quadro/lenti.ts:397-398) senza la norma che lo impone né la periodicità",
+      "gravita": "lieve",
+      "classe": "obbligo-senza-norma",
+      "proposta": "La lente nomina la norma dell'obbligo (per esempio l'Accordo Stato-Regioni per la sicurezza) e la scadenza calcolata dalla data in cui l'obbligo è nato"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari what-if"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha schede orizzontali (dashboard/[famiglia]/page.tsx:94-121)"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro del cruscotto porta il segnale «N persone entrano con la sola password» con il rimando «Regole del secondo fattore» (modules/quadro/lenti.ts:477-480), ma la pagina d'arrivo legge regole, esenzioni e aziende (admin/mfa-policy/page.tsx:184, admin/mfa-policy/page.tsx:273, admin/mfa-policy/page.tsx:281) e non mostra quali persone entrano con la sola password",
+      "gravita": "lieve",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Il rimando apre l'elenco delle persone senza secondo fattore (utenti filtrati), e la pagina delle regole tiene il conto in testa"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la pagina la vedono TENANT_ADMIN e PLATFORM_ADMIN (db/migrations/000316_modello_dei_cruscotti.sql:180-181); TENANT_ADMIN non è un mandato HR e cade nel sotto-albero se ha un ruolo dirigenziale (lib/scope/resolver.ts:154-159): allora le lenti con `$2::uuid[] IS NULL` (modules/quadro/lenti.ts:449, 467) danno zero e si contano come fatte (modules/quadro/service.ts:96); se cade su sé stesso girano solo le lenti personali",
+      "misura": "Aprire /dashboard/tenant con un TENANT_ADMIN di RTL che abbia anche un ruolo dirigenziale e confrontare le verifiche dichiarate in testa con le lenti che per il suo perimetro girano davvero; se nessun TENANT_ADMIN ha un ruolo dirigenziale, il verdetto è OK"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una vista mascherata o negata si dichiara: icona del lucchetto o dell'occhio barrato, motivo e classi di dato (dashboard/_components/vista-cruscotto.tsx:30-58)"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce eredita l'unione delle classi delle sue viste (db/migrations/000326_le_otto_famiglie_di_cruscotto_hanno_una_pagina.sql:131-137), dichiarate vista per vista (db/migrations/000316_modello_dei_cruscotti.sql:296-318)"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun contenuto HR: configurazione del tenant, modelli adottati e utenze per stato (dashboard/blocchi.ts:688-741)"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra regole, permessi o impostazioni come vigenti"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro del cruscotto apre l'area delle assenze (lib/quadro-aree.ts:15 e 22) e la lente «ferie accumulate» avvisa sopra i 20 giorni da godere in qualunque mese (modules/quadro/lenti.ts:309-312), senza la quota maturata a oggi",
+      "gravita": "media",
+      "classe": "calcolo-che-ignora-il-calendario",
+      "proposta": "La soglia si confronta con le ferie attese a oggi (maturate meno godute in proporzione ai mesi trascorsi), oppure scatta solo nell'ultimo trimestre"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra a una persona un punteggio calcolato su di lei (rischio, capacità, potenziale): ADR-0031 non ha qui un oggetto"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non tiene decisioni che chi guarda deve dare"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è una pagina di controllo degli agenti e non mostra agenti da governare"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il quadro si presenta come «Da guardare» (locales/it/common.json:2673) e non come lavoro di un agente: le regole non si spacciano per agenti"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non nomina nessun agente, Capo o segnalatore"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "/dashboard apre tutte le aree (lib/quadro-aree.ts:15 e 22): su una pagina tecnica di configurazione del tenant compaiono posizioni scoperte, ferie, valutazioni e contatti commerciali (modules/quadro/lenti.ts:91-580), che non sono il suo argomento",
+      "gravita": "media",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "Le famiglie tecniche aprono le sole aree di governo (accessi, contenuti, processi), come /tenants e /system-health (lib/quadro-aree.ts:59-61)"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro montato dall'intestazione (components/intestazione-pagina.tsx:43) mostra la voce con «Risolvi» e il rimando (components/quadro-insight.tsx:55-70), e lo schema dell'insight non ha un campo di giudizio (packages/shared/src/schemas/quadro.ts:39-50): chi legge un segnale non può dire se è utile o sbagliato, e niente torna alla lente",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Aggiungere a ogni voce del quadro «utile / inutile / sbagliata perché…», con una rotta che registri il giudizio per lente e per persona, e usarlo per tarare o spegnere la lente"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le tre letture filtrano il tenant di chi guarda: configurazione (dashboard/blocchi.ts:697), modelli adottati (dashboard/blocchi.ts:719), utenze (dashboard/blocchi.ts:732)"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato riservato di persona: configurazione e utenze per stato"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha un modulo in cui la persona scriva qualcosa di sé"
+    }
+  ]
 }

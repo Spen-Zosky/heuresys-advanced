@@ -1,927 +1,1004 @@
 {
- "rotta": "/generated-origins",
- "gruppo": "SICUREZZA E CONFORMITÀ",
- "sottogruppo": "Registri",
- "voce": "Registro delle righe generate",
- "file": "apps/web/src/app/(authenticated)/generated-origins/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 il nome del gruppo SICUREZZA E CONFORMITÀ è in maiuscolo"
-  },
-  {
-   "criteri": [
-    "NV-05",
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la divisione dello spazio fra le colonne si vede solo a schermo",
-   "misura": "processo A: schermata a 1440 px della tabella"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il ripiegamento si vede solo a schermo",
-   "misura": "processo A: schermata a 390 px"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a schermo",
-   "misura": "processo A: 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il tempo si misura dal vivo",
-   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "gli errori di rete e di console si leggono dal vivo",
-   "misura": "processo A: console e chiamate /v1/*"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la conformità WCAG si misura dal vivo",
-   "misura": "processo A: axe-core sulla pagina"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il contesto dell'assistente si prova dal vivo",
-   "misura": "processo A: domanda all'assistente «quante righe di RTL sono ancora generate e da quale fascicolo?» con il TENANT_ADMIN di RTL"
-  },
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:141-211 righe nate da una costruzione: perimetro di Registri"
-  },
-  {
-   "criteri": [
-    "PC-02",
-    "PC-07",
-    "VD-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:143-147 titolo e descrizione senza azienda né data; le sezioni (generated-origins/page.tsx:164, generated-origins/page.tsx:181) non dicono di quale azienda parlano",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Perimetro e data sotto il titolo"
-  },
-  {
-   "criteri": [
-    "PC-03",
-    "MK-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:54 e generated-origins/page.tsx:124 nomi tecnici delle tabelle in font-mono, mentre la sorella Registro di provenienza li traduce (provenance/page.tsx:36-40); per il resto le due pagine hanno la stessa ossatura (tavola B5)",
-   "gravita": "lieve",
-   "classe": "sottogruppo-registri-disomogeneo",
-   "proposta": "Lo stesso nome parlante delle tabelle nei due registri"
-  },
-  {
-   "criteri": [
-    "PC-04",
-    "VA-04",
-    "MK-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:101-118 riquadri e generated-origins/page.tsx:120-136 sintesi per tabella, ma nessuna tendenza: quante righe generate sono state confermate o sostituite nel tempo",
-   "gravita": "lieve",
-   "classe": "fotografia-senza-andamento",
-   "proposta": "Andamento mensile di generate, confermate, sostituite"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "modules/generated-origins/service.ts:20-25 sintesi e totali dallo stesso filtro: generate, confermate e sostituite tornano al totale"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "modules/generated-origins/service.ts:20-25 chi è di piattaforma vede tutte le aziende; schemas/generated-origins.ts:33 l'azienda arriva e generated-origins/page.tsx:50-81 non ha colonna, né generated-origins/page.tsx:182-195 filtro, benché l'API lo accetti (schemas/generated-origins.ts:47)",
-   "gravita": "media",
-   "classe": "mandato-piattaforma-senza-tenant",
-   "proposta": "Colonna e filtro Azienda per chi guarda più aziende"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una pagina per le righe generate"
-  },
-  {
-   "criteri": [
-    "PC-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "non è un catalogo comune"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:101-118 e generated-origins/page.tsx:120-136 riquadri e sintesi contano le stesse cose con le stesse etichette"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:149-159 lo zero è dichiarato non guasto; generated-origins/page.tsx:66 la ragione assente ha il suo testo"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la credibilità dei conteggi si vede sui dati",
-   "misura": "processo A: conteggi del registro con RTL"
-  },
-  {
-   "criteri": [
-    "VD-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin.json:2272-2276 righe e tabelle: unità dichiarate"
-  },
-  {
-   "criteri": [
-    "VD-06",
-    "VD-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "registro, non misura di periodo né dato d'industria"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:66 la ragione può mancare per ogni riga",
-   "misura": "processo A: righe senza ragione nel registro di RTL"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "righe di prova non si vedono dal codice",
-   "misura": "processo A: righe di prova nel registro di RTL"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "modules/generated-origins/service.ts:20-25 la sintesi viene dal server su tutto l'insieme"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:73 data di creazione nel formato comune"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:204 una riga per origine generata"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VD-14"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun raggiungimento né previsione"
-  },
-  {
-   "criteri": [
-    "ET-10",
-    "VA-13",
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "admin.json:2255 la pagina promette «da quale versione di quale fascicolo», e schemas/generated-origins.ts:36 la versione arriva in ogni riga ma generated-origins/page.tsx:50-81 non la mostra; scartati anche schemas/generated-origins.ts:38 la corsa che ha sostituito la riga e schemas/generated-origins.ts:39 la data del cambio di stato",
-   "gravita": "grave",
-   "classe": "dato-calcolato-e-scartato",
-   "proposta": "Colonne: fascicolo e versione, sostituita dalla corsa, stato cambiato il; filtro per fascicolo"
-  },
-  {
-   "criteri": [
-    "VA-01",
-    "VA-02",
-    "VA-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "schemas/generated-origins.ts:5-7 la domanda è «quanto di questa azienda è ancora inventato?»: generated-origins/page.tsx:101-118 la pagina dà conteggi assoluti, senza la quota sulle righe vere di ogni tabella",
-   "gravita": "media",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Per tabella: righe generate ancora da confermare su righe totali, in percentuale"
-  },
-  {
-   "criteri": [
-    "VA-05",
-    "AG-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "lib/quadro-aree.ts:53-69 /generated-origins non ha nessuna area del quadro: le righe generate e mai confermate non diventano un segnale",
-   "gravita": "media",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Una lente «righe generate da confermare» con l'elenco e chi decide"
-  },
-  {
-   "criteri": [
-    "VA-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:59 la riga è un identificativo: il dato vero (la persona, la posizione, l'unità) non si legge e non si apre",
-   "gravita": "media",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Il nome del dato al posto dell'identificativo, con il rimando"
-  },
-  {
-   "criteri": [
-    "VA-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:120-136 scomposizione per tabella"
-  },
-  {
-   "criteri": [
-    "VA-08",
-    "VA-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:197-209 le righe non portano a confermare o sostituire: nessun passo dal dato all'azione",
-   "gravita": "lieve",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Dalla riga generata, il rimando all'approvazione della corsa che la conferma"
-  },
-  {
-   "criteri": [
-    "VA-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna proiezione"
-  },
-  {
-   "criteri": [
-    "VA-10",
-    "VA-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "densità piena, niente di superfluo"
-  },
-  {
-   "criteri": [
-    "VA-14",
-    "VA-15",
-    "VA-16",
-    "VA-17"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun piano, coda, obbligo o scenario"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "riquadri, sintesi per tabella ed elenco"
-  },
-  {
-   "criteri": [
-    "RA-02",
-    "RA-03",
-    "RA-04",
-    "RA-08",
-    "RA-09",
-    "RA-10",
-    "RA-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico, organigramma, grafo o decimale"
-  },
-  {
-   "criteri": [
-    "RA-05",
-    "ET-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:54 nome fisico della tabella e generated-origins/page.tsx:59 identificativo della riga in font-mono; generated-origins/page.tsx:124 lo stesso nella sintesi",
-   "gravita": "media",
-   "classe": "codice-tecnico-a-video",
-   "proposta": "Nome della tabella in parole e nome del dato al posto dell'identificativo"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:73 data nel formato comune"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:43-48 confermata verde, sostituita d'attenzione, generata informativa: colori costanti"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin.json:2264-2269 etichette in parole"
-  },
-  {
-   "criteri": [
-    "ET-02",
-    "ET-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun indicatore da spiegare"
-  },
-  {
-   "criteri": [
-    "ET-04",
-    "ET-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tutto in italiano, un termine per concetto"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna persona a video"
-  },
-  {
-   "criteri": [
-    "ET-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "admin.json:2279-2281 lo stato della singola riga è al plurale («Generate», «Confermate», «Sostituite»)",
-   "gravita": "lieve",
-   "classe": "plurale-senza-singolare",
-   "proposta": "Stato al singolare per la riga"
-  },
-  {
-   "criteri": [
-    "ET-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin.json:2254 il titolo dice che cosa si trova"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin.json:2258-2260 errore e vuoto con testi umani"
-  },
-  {
-   "criteri": [
-    "ET-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun nome per due concetti"
-  },
-  {
-   "criteri": [
-    "TB-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin.json:2264-2269 intestazioni in parole"
-  },
-  {
-   "criteri": [
-    "TB-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:50-81 cinque colonne"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:93-97 e generated-origins/page.tsx:203 pagine dal server"
-  },
-  {
-   "criteri": [
-    "TB-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:197-209 nessun ordinamento per colonna",
-   "gravita": "lieve",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Ordinamento per tabella, data, stato"
-  },
-  {
-   "criteri": [
-    "TB-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "schemas/generated-origins.ts:46-52 l'API accetta azienda, tabella e versione del fascicolo; generated-origins/page.tsx:182-195 la pagina offre solo lo stato",
-   "gravita": "lieve",
-   "classe": "filtri-dell-api-non-esposti",
-   "proposta": "Filtri per tabella e fascicolo"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:76-78 lo stato chiude la riga"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:66 «nessuna ragione registrata» per la cella vuota"
-  },
-  {
-   "criteri": [
-    "TB-10",
-    "IN-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:240-300 il clic sulla riga apre la scheda che ripete le colonne invece della riga vera",
-   "gravita": "lieve",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "La riga apre il dato generato"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:127-130 totale per tabella"
-  },
-  {
-   "criteri": [
-    "SP-01",
-    "SP-08",
-    "SP-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna sezione affiancata, modulo di scrittura o scheda"
-  },
-  {
-   "criteri": [
-    "SP-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:152-161 avviso e riquadri aprono la pagina"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "blocchi corti, elenco paginato"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:143-147 PageHeader"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:142 max-w-7xl"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "gerarchia di titolo, riquadri, sezioni"
-  },
-  {
-   "criteri": [
-    "IN-02",
-    "IN-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun comando finto né destinato al diniego: la pagina legge soltanto"
-  },
-  {
-   "criteri": [
-    "IN-04",
-    "IN-05",
-    "IN-06",
-    "IN-08",
-    "IN-11",
-    "IN-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di sola lettura senza finestre né rimandi"
-  },
-  {
-   "criteri": [
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il filtro si presenta come tale"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:86 il filtro di stato non è nell'indirizzo",
-   "gravita": "lieve",
-   "classe": "filtri-fuori-dall-indirizzo",
-   "proposta": "Stato nell'indirizzo"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "shell.json:78 «Registro delle righe generate» con «righe» e «generate» minuscole; app/(authenticated)/layout.tsx:546 inizialeMaiuscola alza solo la prima lettera",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "«Registro delle Righe Generate»"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin.json:2254 il titolo è il nome della voce"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "000322_voce_di_menu_del_registro_origini.sql:51 la voce chiede provenance:read",
-   "misura": "processo A: voce e pagina con il DATA_STEWARD e il TENANT_ADMIN di RTL"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "shell.json:78 la voce è nella barra laterale"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il percorso visibile si vede dal vivo",
-   "misura": "processo A: percorso visibile e ritorno a Sicurezza e conformità"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "le righe generate sono del perimetro Registri"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:145-147 rotella (StatoCaricamento)",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro con la forma della tabella"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin.json:2260 il vuoto dice perché e che non è un guasto"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:148-157 StatoErrore con l'errore dell'API"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:197-209 nessun motivo di diniego passato alla tabella",
-   "misura": "processo A: pagina aperta da un ruolo senza provenance:read"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:203 pagine e totale dal server"
-  },
-  {
-   "criteri": [
-    "AG-02",
-    "AG-03",
-    "AG-06",
-    "AG-09",
-    "AG-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale, proposta, testo d'agente o verifica dichiarata sulla pagina (la mancanza del segnale è in AG-01)"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "schemas/generated-origins.ts:38-39 chi e quando ha confermato o sostituito una riga arriva in parte (corsa, data) e non si mostra; la conferma nasce da un'approvazione (modules/approvals/effects/tenant-import-run.ts:263) di cui la pagina non dice niente",
-   "gravita": "media",
-   "classe": "nessun-registro-delle-modifiche",
-   "proposta": "«Confermata il … con l'approvazione di Cognome, Nome»"
-  },
-  {
-   "criteri": [
-    "AG-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:101-118 riquadri senza una frase",
-   "gravita": "lieve",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "«N righe di RTL sono ancora generate, M% delle posizioni»"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "parità fra assistente e pagina",
-   "misura": "python docs/kb/tools/check_concetti_agente.py e una domanda all'assistente sulle righe generate con il TENANT_ADMIN di RTL"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:78 lo stato è scritto, non solo colorato"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:184 il filtro ha il suo nome accessibile"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:54 e generated-origins/page.tsx:59 testi in text-xs",
-   "misura": "processo A: misura del testo"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "ordine dei titoli",
-   "misura": "processo A: axe heading-order"
-  },
-  {
-   "criteri": [
-    "RS-01",
-    "RS-02",
-    "RS-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun dato sensibile né aggregato"
-  },
-  {
-   "criteri": [
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun dato di persona: identificativi e metadati"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun comando"
-  },
-  {
-   "criteri": [
-    "RS-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "000322_voce_di_menu_del_registro_origini.sql:51 voce su provenance:read; la pagina non mostra classi di dato HR"
-  },
-  {
-   "criteri": [
-    "RS-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il TENANT_ADMIN legge metadati di costruzione della propria azienda, non contenuti HR"
-  },
-  {
-   "criteri": [
-    "MK-01",
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:50-81 identificativi e nomi tecnici; il Change Audit di SAP SuccessFactors dice chi, che cosa e quando in parole, anche per le importazioni",
-   "gravita": "lieve",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Righe leggibili per nome, fascicolo e decisione"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "segnaposto si vedono dal vivo",
-   "misura": "processo A: pagina con RTL"
-  },
-  {
-   "criteri": [
-    "MK-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "modules/approvals/effects/tenant-blueprint-application.ts:154-160 l'applicazione di un fascicolo scrive il registro; modules/approvals/effects/tenant-import-run.ts:263-272 la corsa lo conferma"
-  },
-  {
-   "criteri": [
-    "MK-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "generated-origins/page.tsx:149-159 l'avviso dello zero parla a chi guarda, non a chi sviluppa"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/generated-origins",
+  "gruppo": "SICUREZZA E CONFORMITÀ",
+  "sottogruppo": "Registri",
+  "voce": "Registro delle righe generate",
+  "file": "apps/web/src/app/(authenticated)/generated-origins/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 il nome del gruppo SICUREZZA E CONFORMITÀ è in maiuscolo"
+    },
+    {
+      "criteri": [
+        "NV-05",
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la divisione dello spazio fra le colonne si vede solo a schermo",
+      "misura": "processo A: schermata a 1440 px della tabella"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento si vede solo a schermo",
+      "misura": "processo A: schermata a 390 px"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a schermo",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il tempo si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "gli errori di rete e di console si leggono dal vivo",
+      "misura": "processo A: console e chiamate /v1/*"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la conformità WCAG si misura dal vivo",
+      "misura": "processo A: axe-core sulla pagina"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il contesto dell'assistente si prova dal vivo",
+      "misura": "processo A: domanda all'assistente «quante righe di RTL sono ancora generate e da quale fascicolo?» con il TENANT_ADMIN di RTL"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:141-211 righe nate da una costruzione: perimetro di Registri"
+    },
+    {
+      "criteri": [
+        "PC-02",
+        "PC-07",
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:143-147 titolo e descrizione senza azienda né data; le sezioni (generated-origins/page.tsx:164, generated-origins/page.tsx:181) non dicono di quale azienda parlano",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Perimetro e data sotto il titolo"
+    },
+    {
+      "criteri": [
+        "PC-03",
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:54 e generated-origins/page.tsx:124 nomi tecnici delle tabelle in font-mono, mentre la sorella Registro di provenienza li traduce (provenance/page.tsx:36-40); per il resto le due pagine hanno la stessa ossatura (tavola B5)",
+      "gravita": "lieve",
+      "classe": "sottogruppo-registri-disomogeneo",
+      "proposta": "Lo stesso nome parlante delle tabelle nei due registri"
+    },
+    {
+      "criteri": [
+        "PC-04",
+        "VA-04",
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:101-118 riquadri e generated-origins/page.tsx:120-136 sintesi per tabella, ma nessuna tendenza: quante righe generate sono state confermate o sostituite nel tempo",
+      "gravita": "lieve",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Andamento mensile di generate, confermate, sostituite"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/generated-origins/service.ts:20-25 sintesi e totali dallo stesso filtro: generate, confermate e sostituite tornano al totale"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/generated-origins/service.ts:20-25 chi è di piattaforma vede tutte le aziende; schemas/generated-origins.ts:33 l'azienda arriva e generated-origins/page.tsx:50-81 non ha colonna, né generated-origins/page.tsx:182-195 filtro, benché l'API lo accetti (schemas/generated-origins.ts:47)",
+      "gravita": "media",
+      "classe": "mandato-piattaforma-senza-tenant",
+      "proposta": "Colonna e filtro Azienda per chi guarda più aziende"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una pagina per le righe generate"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è un catalogo comune"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:101-118 e generated-origins/page.tsx:120-136 riquadri e sintesi contano le stesse cose con le stesse etichette"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:149-159 lo zero è dichiarato non guasto; generated-origins/page.tsx:66 la ragione assente ha il suo testo"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la credibilità dei conteggi si vede sui dati",
+      "misura": "processo A: conteggi del registro con RTL"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json:2272-2276 righe e tabelle: unità dichiarate"
+    },
+    {
+      "criteri": [
+        "VD-06",
+        "VD-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "registro, non misura di periodo né dato d'industria"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:66 la ragione può mancare per ogni riga",
+      "misura": "processo A: righe senza ragione nel registro di RTL"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "righe di prova non si vedono dal codice",
+      "misura": "processo A: righe di prova nel registro di RTL"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/generated-origins/service.ts:20-25 la sintesi viene dal server su tutto l'insieme"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:73 data di creazione nel formato comune"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:204 una riga per origine generata"
+    },
+    {
+      "criteri": [
+        "VD-13",
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun raggiungimento né previsione"
+    },
+    {
+      "criteri": [
+        "ET-10",
+        "VA-13",
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin.json:2255 la pagina promette «da quale versione di quale fascicolo», e schemas/generated-origins.ts:36 la versione arriva in ogni riga ma generated-origins/page.tsx:50-81 non la mostra; scartati anche schemas/generated-origins.ts:38 la corsa che ha sostituito la riga e schemas/generated-origins.ts:39 la data del cambio di stato",
+      "gravita": "grave",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Colonne: fascicolo e versione, sostituita dalla corsa, stato cambiato il; filtro per fascicolo"
+    },
+    {
+      "criteri": [
+        "VA-01",
+        "VA-02",
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "schemas/generated-origins.ts:5-7 la domanda è «quanto di questa azienda è ancora inventato?»: generated-origins/page.tsx:101-118 la pagina dà conteggi assoluti, senza la quota sulle righe vere di ogni tabella",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Per tabella: righe generate ancora da confermare su righe totali, in percentuale"
+    },
+    {
+      "criteri": [
+        "VA-05",
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lib/quadro-aree.ts:53-69 /generated-origins non ha nessuna area del quadro: le righe generate e mai confermate non diventano un segnale",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una lente «righe generate da confermare» con l'elenco e chi decide"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:59 la riga è un identificativo: il dato vero (la persona, la posizione, l'unità) non si legge e non si apre",
+      "gravita": "media",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Il nome del dato al posto dell'identificativo, con il rimando"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:120-136 scomposizione per tabella"
+    },
+    {
+      "criteri": [
+        "VA-08",
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:197-209 le righe non portano a confermare o sostituire: nessun passo dal dato all'azione",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Dalla riga generata, il rimando all'approvazione della corsa che la conferma"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proiezione"
+    },
+    {
+      "criteri": [
+        "VA-10",
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "densità piena, niente di superfluo"
+    },
+    {
+      "criteri": [
+        "VA-14",
+        "VA-15",
+        "VA-16",
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano, coda, obbligo o scenario"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "riquadri, sintesi per tabella ed elenco"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-08",
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico, organigramma, grafo o decimale"
+    },
+    {
+      "criteri": [
+        "RA-05",
+        "ET-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:54 nome fisico della tabella e generated-origins/page.tsx:59 identificativo della riga in font-mono; generated-origins/page.tsx:124 lo stesso nella sintesi",
+      "gravita": "media",
+      "classe": "codice-tecnico-a-video",
+      "proposta": "Nome della tabella in parole e nome del dato al posto dell'identificativo"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:73 data nel formato comune"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:43-48 confermata verde, sostituita d'attenzione, generata informativa: colori costanti"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json:2264-2269 etichette in parole"
+    },
+    {
+      "criteri": [
+        "ET-02",
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore da spiegare"
+    },
+    {
+      "criteri": [
+        "ET-04",
+        "ET-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tutto in italiano, un termine per concetto"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna persona a video"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin.json:2279-2281 lo stato della singola riga è al plurale («Generate», «Confermate», «Sostituite»)",
+      "gravita": "lieve",
+      "classe": "plurale-senza-singolare",
+      "proposta": "Stato al singolare per la riga"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json:2254 il titolo dice che cosa si trova"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json:2258-2260 errore e vuoto con testi umani"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun nome per due concetti"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json:2264-2269 intestazioni in parole"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:50-81 cinque colonne"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:93-97 e generated-origins/page.tsx:203 pagine dal server"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:197-209 nessun ordinamento per colonna",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ordinamento per tabella, data, stato"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "schemas/generated-origins.ts:46-52 l'API accetta azienda, tabella e versione del fascicolo; generated-origins/page.tsx:182-195 la pagina offre solo lo stato",
+      "gravita": "lieve",
+      "classe": "filtri-dell-api-non-esposti",
+      "proposta": "Filtri per tabella e fascicolo"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:76-78 lo stato chiude la riga"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:66 «nessuna ragione registrata» per la cella vuota"
+    },
+    {
+      "criteri": [
+        "TB-10",
+        "IN-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:240-300 il clic sulla riga apre la scheda che ripete le colonne invece della riga vera",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "La riga apre il dato generato"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:127-130 totale per tabella"
+    },
+    {
+      "criteri": [
+        "SP-01",
+        "SP-08",
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna sezione affiancata, modulo di scrittura o scheda"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:152-161 avviso e riquadri aprono la pagina"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "blocchi corti, elenco paginato"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:143-147 PageHeader"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:142 max-w-7xl"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "gerarchia di titolo, riquadri, sezioni"
+    },
+    {
+      "criteri": [
+        "IN-02",
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando finto né destinato al diniego: la pagina legge soltanto"
+    },
+    {
+      "criteri": [
+        "IN-04",
+        "IN-05",
+        "IN-06",
+        "IN-08",
+        "IN-11",
+        "IN-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di sola lettura senza finestre né rimandi"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il filtro si presenta come tale"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:86 il filtro di stato non è nell'indirizzo",
+      "gravita": "lieve",
+      "classe": "filtri-fuori-dall-indirizzo",
+      "proposta": "Stato nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "shell.json:78 «Registro delle righe generate» con «righe» e «generate» minuscole; app/(authenticated)/layout.tsx:546 inizialeMaiuscola alza solo la prima lettera",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "«Registro delle Righe Generate»"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json:2254 il titolo è il nome della voce"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "000322_voce_di_menu_del_registro_origini.sql:51 la voce chiede provenance:read",
+      "misura": "processo A: voce e pagina con il DATA_STEWARD e il TENANT_ADMIN di RTL"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "shell.json:78 la voce è nella barra laterale"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il percorso visibile si vede dal vivo",
+      "misura": "processo A: percorso visibile e ritorno a Sicurezza e conformità"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le righe generate sono del perimetro Registri"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:145-147 rotella (StatoCaricamento)",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro con la forma della tabella"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json:2260 il vuoto dice perché e che non è un guasto"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:148-157 StatoErrore con l'errore dell'API"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:197-209 nessun motivo di diniego passato alla tabella",
+      "misura": "processo A: pagina aperta da un ruolo senza provenance:read"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:203 pagine e totale dal server"
+    },
+    {
+      "criteri": [
+        "AG-02",
+        "AG-03",
+        "AG-06",
+        "AG-09",
+        "AG-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale, proposta, testo d'agente o verifica dichiarata sulla pagina (la mancanza del segnale è in AG-01)"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "schemas/generated-origins.ts:38-39 chi e quando ha confermato o sostituito una riga arriva in parte (corsa, data) e non si mostra; la conferma nasce da un'approvazione (modules/approvals/effects/tenant-import-run.ts:263) di cui la pagina non dice niente",
+      "gravita": "media",
+      "classe": "nessun-registro-delle-modifiche",
+      "proposta": "«Confermata il … con l'approvazione di Cognome, Nome»"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:101-118 riquadri senza una frase",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "«N righe di RTL sono ancora generate, M% delle posizioni»"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "parità fra assistente e pagina",
+      "misura": "python docs/kb/tools/check_concetti_agente.py e una domanda all'assistente sulle righe generate con il TENANT_ADMIN di RTL"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:78 lo stato è scritto, non solo colorato"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:184 il filtro ha il suo nome accessibile"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:54 e generated-origins/page.tsx:59 testi in text-xs",
+      "misura": "processo A: misura del testo"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "ordine dei titoli",
+      "misura": "processo A: axe heading-order"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-02",
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato sensibile né aggregato"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun dato di persona: identificativi e metadati"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "000322_voce_di_menu_del_registro_origini.sql:51 voce su provenance:read; la pagina non mostra classi di dato HR"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il TENANT_ADMIN legge metadati di costruzione della propria azienda, non contenuti HR"
+    },
+    {
+      "criteri": [
+        "MK-01",
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:50-81 identificativi e nomi tecnici; il Change Audit di SAP SuccessFactors dice chi, che cosa e quando in parole, anche per le importazioni",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Righe leggibili per nome, fascicolo e decisione"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "segnaposto si vedono dal vivo",
+      "misura": "processo A: pagina con RTL"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/approvals/effects/tenant-blueprint-application.ts:154-160 l'applicazione di un fascicolo scrive il registro; modules/approvals/effects/tenant-import-run.ts:263-272 la corsa lo conferma"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "generated-origins/page.tsx:149-159 l'avviso dello zero parla a chi guarda, non a chi sviluppa"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina mostra righe di un registro, non regole o impostazioni in vigore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna soglia né confronto su grandezze che maturano"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra a una persona un punteggio calcolato su di lei (rischio, capacità, potenziale): ADR-0031 non ha qui un oggetto"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non tiene decisioni in attesa"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è una pagina di controllo degli agenti e non mostra agenti da governare"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina parla di righe nate da una costruzione (locales/it/admin.json:2255), non di agenti o assistenti"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non nomina nessun agente, Capo o segnalatore"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la rotta non apre nessuna area del quadro (lib/quadro-aree.ts:21-70 non la elenca) e il quadro senza aree non si disegna (components/quadro-insight.tsx:93): la pagina non mostra segnali degli agenti"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale né proposta di agenti nella pagina"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la riga porta il tenant (modules/generated-origins/repository.ts:35) e la lettura lo filtra (modules/generated-origins/repository.ts:63-64)"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina mostra origini e identificativi di righe, non valori riservati"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha un modulo in cui la persona scriva qualcosa di sé"
+    }
+  ]
 }

@@ -1,1126 +1,1257 @@
 {
- "rotta": "/scenarios",
- "gruppo": "GESTIONE DELLE PERSONE",
- "sottogruppo": "Analisi",
- "voce": "Scenari what-if",
- "file": "apps/web/src/app/(authenticated)/scenarios/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
-  },
-  {
-   "criteri": [
-    "NV-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto e tastiera si misurano dal vivo",
-   "misura": "processo A: axe-core sulla pagina"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
-   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "errori di rete e console si vedono solo dal vivo",
-   "misura": "processo A: console e chiamate /v1/*"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le sette pagine di Analisi hanno sette ossature diverse (due grafici; riquadri e tabella a mano; tabella comune con la scomposizione in fondo; tabella comune, grafico ed elenchi; tabella a mano con il dettaglio in riga; due schede di tabelle a mano; tabella comune con una ciambella): vedi la tavola B5 nella scheda",
-   "gravita": "media",
-   "classe": "sottogruppo-analisi-disomogeneo",
-   "proposta": "Ossatura comune di Analisi: domanda di lavoro, sintesi con confronto, andamento su 36 mesi, eccezioni con il perché e la proposta, dettaglio"
-  },
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:18-25 gli scenari del tenant sulle persone e sull'organizzazione"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la pagina non dice che gli scenari sono di tutto il tenant (modules/scenari/service.ts:261-264)",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "«Scenari di RTL Bank» sotto il titolo"
-  },
-  {
-   "criteri": [
-    "PC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:61-131 un elenco di scenari: nessuna sintesi (aperti, in attesa di decisione), nessuna eccezione",
-   "gravita": "media",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Sintesi in testa: scenari aperti, in attesa di decisione da più di N giorni"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scomposizione di un totale"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "modules/scenari/routes.ts:25 dichiara il perimetro organizzativo «service», ma modules/scenari/service.ts:261-270 filtra solo per tenant, con la ragione che i permessi li hanno «i soli mandati HR» (modules/scenari/service.ts:250-252); db/migrations/000524_i_permessi_degli_scenari.sql:44-45 li dà anche a TENANT_ADMIN, che da ADR-0067 non è un mandato HR e ha il perimetro della propria catena (0067_amministratore_tenant_fuori_dai_mandati_hr.md:22); la voce porta la classe EVALUATION (db/migrations/000544_le_voci_di_filiali_team_scenari_percorsi_notifiche_agenti_e_abbinamento.sql:93). ADR-0067 lascia come seguito i permessi di contenuto di TENANT_ADMIN (0067_amministratore_tenant_fuori_dai_mandati_hr.md:35)",
-   "gravita": "media",
-   "classe": "asse-gerarchico-non-applicato",
-   "proposta": "Togliere scenario:read e scenario:create a TENANT_ADMIN (il seguito di ADR-0064 §4) o filtrare per catena; correggere il commento del servizio"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:70-72 in testa «N scenari su M», senza azienda né data",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Riga di perimetro con la data"
-  },
-  {
-   "criteri": [
-    "PC-08",
-    "PC-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "non è una pagina di contesto né un catalogo"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun numero ripreso da altre pagine"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le date ci sono (scenarios/page.tsx:112, 156); la fonte no: ogni risultato porta le sue fonti e il calcolatore (schemas/scenari.ts:204-206) e la pagina li scarta",
-   "gravita": "media",
-   "classe": "dato-calcolato-e-scartato",
-   "proposta": "Sotto ogni risultato: calcolatore, fonti e data della base"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:150 e 168 «senza opzioni» e «nessun risultato calcolato» detti in parole"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "valori e bande dal calcolo",
-   "misura": "su RTL: valori e bande degli scenari plausibili per 158 persone"
-  },
-  {
-   "criteri": [
-    "VD-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "l'unità arriva dal server in italiano («posizioni», «persone», «passi», «mesi», modules/scenari/service.ts:121-128) e si scrive così com'è (scenarios/page.tsx:175)",
-   "gravita": "lieve",
-   "classe": "testo-composto-nel-server",
-   "proposta": "Codice dell'unità dal server, parola dalla traduzione"
-  },
-  {
-   "criteri": [
-    "VD-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "l'orizzonte di ogni risultato (`horizonMonths`, schemas/scenari.ts:203) non si mostra: «Posizioni scoperte alla fine» non dice alla fine di quanto",
-   "gravita": "media",
-   "classe": "dato-calcolato-e-scartato",
-   "proposta": "Orizzonte accanto a ogni risultato"
-  },
-  {
-   "criteri": [
-    "VD-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun contenuto d'industria a video"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "opzioni e risultati possono mancare",
-   "misura": "su RTL: quanti scenari hanno opzioni e risultati calcolati"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "nessun flusso del prodotto crea scenari (MK-06): quelli presenti vengono da chiamate dirette all'API",
-   "misura": "su RTL: titoli, domande e autori degli scenari; nessuno scenario di prova"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:41-47 filtro e ordinamento nel browser sull'elenco intero, senza pagine",
-   "gravita": "lieve",
-   "classe": "misure-calcolate-nel-browser",
-   "proposta": "Pagine, filtro e ordine dall'API"
-  },
-  {
-   "criteri": [
-    "VD-11",
-    "VD-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "date in forma italiana (scenarios/page.tsx:112); uno scenario per riga"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "«che cosa succede se…» (locales/it/hr.json:1939)"
-  },
-  {
-   "criteri": [
-    "VA-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "lo scenario serve a prevedere"
-  },
-  {
-   "criteri": [
-    "VA-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:163 le opzioni si confrontano con «Nessuna azione»"
-  },
-  {
-   "criteri": [
-    "VA-04",
-    "VA-05",
-    "VA-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "uno scenario guarda avanti: andamento, anomalie e scomposizione stanno dentro i suoi risultati"
-  },
-  {
-   "criteri": [
-    "VA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "posizioni critiche scoperte e catene di rimpiazzo (modules/scenari/service.ts:121-128) non si vedono dall'anagrafica"
-  },
-  {
-   "criteri": [
-    "VA-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:45 ordine per data di aggiornamento: gli scenari aperti in attesa di decisione non vengono prima",
-   "gravita": "lieve",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Prima gli aperti in attesa, per anzianità"
-  },
-  {
-   "criteri": [
-    "VA-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la pagina degli scenari non permette di porre uno scenario: le rotte di calcolo esistono (modules/scenari/routes.ts:36-61, scenario:create) e nessuna pagina né strumento dell'assistente le chiama",
-   "gravita": "grave",
-   "classe": "voce-senza-flusso-che-la-alimenti",
-   "proposta": "Comando «Nuovo scenario» (uscite, nel tempo, sotto vincoli) qui e dalle pagine di rischio, organico e successione"
-  },
-  {
-   "criteri": [
-    "VA-10",
-    "VA-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "elenco compatto, dettaglio in riga"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le leve dell'opzione (schemas/scenari.ts:248) dicono che cosa si muove: la pagina le scarta e non porta alle posizioni o alle persone toccate",
-   "gravita": "media",
-   "classe": "dato-calcolato-e-scartato",
-   "proposta": "Leve con i riferimenti a posizioni e persone"
-  },
-  {
-   "criteri": [
-    "VA-13"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dell'ultima versione la pagina mostra etichetta, descrizione, valore e banda; scarta ipotesi (schemas/scenari.ts:338), leve (248), controlli di equità (250), estrazioni, orizzonte, calcolatore e fonti di ogni risultato (202-206), data della base e note (334-335); dello scenario scarta l'agente che l'ha aperto (389)",
-   "gravita": "grave",
-   "classe": "dato-calcolato-e-scartato",
-   "proposta": "Dettaglio dello scenario con ipotesi, leve, equità, metodo, orizzonte, incertezza e fonti"
-  },
-  {
-   "criteri": [
-    "VA-14"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun piano"
-  },
-  {
-   "criteri": [
-    "VA-15"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "uno scenario aperto aspetta una decisione: la pagina non dice chi decide, da quando aspetta, entro quando",
-   "gravita": "media",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "Colonne: chi decide, in attesa da, entro"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "valori con la banda in testo"
-  },
-  {
-   "criteri": [
-    "RA-02",
-    "RA-03",
-    "RA-04",
-    "RA-09",
-    "RA-10",
-    "RA-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ambito e tipo in parole (locales/it/hr.json:1963-1979)"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:151 `numeroFisso`"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:114 aperto pieno, chiuso vuoto"
-  },
-  {
-   "criteri": [
-    "RA-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:151 interi senza decimali, frazionari con due"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "intestazioni e tipi comprensibili"
-  },
-  {
-   "criteri": [
-    "ET-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "i risultati («Mesi alla prontezza del successore meno pronto», «Lunghezza della catena di rimpiazzo», modules/scenari/service.ts:127-128) non dicono come si calcolano; la banda «da … a …» (locales/it/hr.json:1954) non dice che cosa rappresenta",
-   "gravita": "media",
-   "classe": "indicatore-senza-glossario",
-   "proposta": "Aiuto per metrica: calcolo, base, orizzonte; banda con le estrazioni e il livello"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun codice a video"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "etichette delle metriche, delle opzioni e delle unità scritte in italiano nel server (modules/scenari/service.ts:121-128, 177-182; modules/scenari/sotto-vincoli.ts:65-73): in inglese restano italiane",
-   "gravita": "media",
-   "classe": "testo-composto-nel-server",
-   "proposta": "Codici dal server, testi dalla traduzione"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "termini coerenti nella pagina"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:110 chi ha aperto lo scenario «Cognome, Nome» dalla rubrica (components/nome-persona.tsx:16-18)"
-  },
-  {
-   "criteri": [
-    "ET-07",
-    "ET-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titoli in frase; titolo e descrizione dicono che cosa si trova"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "vuoti in parole (locales/it/hr.json:1941-1944)"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la descrizione dice «si decide qui» (locales/it/hr.json:1939), ma nella pagina non c'è un comando per decidere né per registrare la scelta",
-   "gravita": "media",
-   "classe": "etichetta-che-inganna",
-   "proposta": "Comando «Scegli questa opzione» con conferma, o descrizione corretta"
-  },
-  {
-   "criteri": [
-    "ET-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun aiuto si apre"
-  },
-  {
-   "criteri": [
-    "ET-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Ambito» qui è il tema dello scenario (locales/it/hr.json:1957), in /analytics/workforce e /insights è il perimetro di chi guarda (locales/it/analytics.json:3)",
-   "gravita": "lieve",
-   "classe": "stesso-nome-per-concetti-diversi",
-   "proposta": "«Tema» per lo scenario"
-  },
-  {
-   "criteri": [
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "mancano chi deve decidere e lo stato della versione (bozza, calcolata)",
-   "gravita": "lieve",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "Vedi VA-15"
-  },
-  {
-   "criteri": [
-    "TB-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "intestazioni brevi"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 1440 px della tabella"
-  },
-  {
-   "criteri": [
-    "TB-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "sei colonne"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:77-131 tutti gli scenari in una tabella senza pagine",
-   "gravita": "media",
-   "classe": "tabella-a-mano-senza-paginazione",
-   "proposta": "Tabella comune con pagine e totale"
-  },
-  {
-   "criteri": [
-    "TB-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "colonne non ordinabili",
-   "gravita": "lieve",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Colonne ordinabili"
-  },
-  {
-   "criteri": [
-    "TB-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "un filtro per ambito con «Tutti gli ambiti» e il conteggio che lo segue (scenarios/page.tsx:63-72); nessuna ricerca né filtro per stato",
-   "gravita": "lieve",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Ricerca e filtro per stato"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:113-117 lo stato chiude la riga"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:110 «—» se manca chi l'ha aperto"
-  },
-  {
-   "criteri": [
-    "TB-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:96-104 e 119-125 il titolo apre le opzioni sotto la riga"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:77 tabella a mano in `overflow-x-auto`: non si ripiega",
-   "gravita": "lieve",
-   "classe": "tabella-a-mano-senza-paginazione",
-   "proposta": "Tabella comune ripiegabile"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna colonna da sommare"
-  },
-  {
-   "criteri": [
-    "SP-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna sezione affiancata"
-  },
-  {
-   "criteri": [
-    "SP-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il primo schermo è l'elenco",
-   "gravita": "lieve",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Vedi PC-04"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una pagina sola"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:51 PageHeader comune"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:50 `max-w-7xl space-y-6`"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:164 l'opzione raccomandata ha la sua pastiglia"
-  },
-  {
-   "criteri": [
-    "SP-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun modulo di scrittura"
-  },
-  {
-   "criteri": [
-    "IN-01",
-    "IN-02",
-    "IN-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il titolo apre le opzioni; nessun comando finto né di scrittura"
-  },
-  {
-   "criteri": [
-    "IN-04",
-    "IN-05",
-    "IN-08",
-    "IN-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scrittura (la mancanza di un comando è in VA-09)"
-  },
-  {
-   "criteri": [
-    "IN-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il dettaglio si apre in riga e mostra solo opzioni e risultati: non spiega ipotesi né fonti (vedi VA-13)",
-   "gravita": "lieve",
-   "classe": "dato-calcolato-e-scartato",
-   "proposta": "Vedi VA-13"
-  },
-  {
-   "criteri": [
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:96-101 il titolo sottolineato è un pulsante con aria-expanded"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:31-32 filtro e scenario aperto non stanno nell'indirizzo",
-   "gravita": "lieve",
-   "classe": "stato-non-nell-indirizzo",
-   "proposta": "Filtro e scenario nell'indirizzo"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza solo la prima lettera; locales/it/shell.json:126 «Scenari what-if»",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "«Scenari What-if» (regola NV-02)"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce (locales/it/shell.json:126) e titolo (locales/it/hr.json:1938) uguali"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce registrata con scenario:read (db/migrations/000544_le_voci_di_filiali_team_scenari_percorsi_notifiche_agenti_e_abbinamento.sql:58), come la pagina (scenarios/page.tsx:30) e la rotta (modules/scenari/routes.ts:26)"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "rotta della barra (lib/menu-albero.ts:327-333)"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di primo livello"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "scenari sulle persone in Analisi"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:55 e 147 la rotella al posto dello scheletro",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il vuoto dice perché («Nessuno ha ancora aperto uno scenario», locales/it/hr.json:1942) ma non che cosa fare: la pagina non ha un comando per aprirne uno",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "Passo dopo nel vuoto: «Apri il primo scenario»"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:57 e 148 errore con Riprova"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:53 StatoNegato generico (locales/it/common.json:1107-1108)",
-   "gravita": "lieve",
-   "classe": "accesso-negato-silenzioso",
-   "proposta": "Nominare la pagina e ciò che manca"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "elenco e dettaglio hanno stati propri (scenarios/page.tsx:147-148)"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "modules/agent-signals/service.ts:9-14 i segnalatori degli agenti sono tre (posizione critica senza successore, ampiezza di controllo, posizione scoperta) e nessuno apre scenari; nessuno strumento dell'assistente ne calcola; la pagina non ha il quadro (lib/quadro-aree.ts non elenca /scenarios)",
-   "gravita": "media",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Il segnalatore che trova una posizione critica senza successore propone lo scenario d'uscita"
-  },
-  {
-   "criteri": [
-    "AG-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale d'agente a video"
-  },
-  {
-   "criteri": [
-    "AG-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "l'opzione «Raccomandata» (scenarios/page.tsx:164) è una proposta: la pagina non dice chi deve decidere né permette di confermarla o respingerla",
-   "gravita": "media",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "Chi decide e i comandi Conferma e Respingi, con conferma"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:110 «Una persona» con il nome, «L'assistente» o «Un agente segnalatore» (locales/it/hr.json:1981-1985); quale agente (`agentRef`, schemas/scenari.ts:389) resta fuori"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo d'agente grezzo"
-  },
-  {
-   "criteri": [
-    "AG-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna frase che riassuma l'esito: «con il rimpiazzo a cascata restano 3 posizioni critiche scoperte invece di 7»",
-   "gravita": "lieve",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Frase di sintesi per scenario"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le rotte di calcolo esistono (modules/scenari/routes.ts:36-61) ma né la pagina né l'assistente le usano",
-   "gravita": "media",
-   "classe": "voce-senza-flusso-che-la-alimenti",
-   "proposta": "Strumento dell'assistente con scenario:create, stesso permesso della persona"
-  },
-  {
-   "criteri": [
-    "AG-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "chi decide fra le opzioni non vede le leve (che cosa cambia, schemas/scenari.ts:248), le ipotesi né i controlli di equità",
-   "gravita": "media",
-   "classe": "dato-calcolato-e-scartato",
-   "proposta": "Vedi VA-13"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "stati e opzioni in parole"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:98 aria-expanded sul pulsante del titolo"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "risultati `text-sm`, descrizioni `text-xs`"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "PageHeader con h1"
-  },
-  {
-   "criteri": [
-    "RS-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la voce è di classe EVALUATION (db/migrations/000544_le_voci_di_filiali_team_scenari_percorsi_notifiche_agenti_e_abbinamento.sql:93); la pagina non maschera niente",
-   "misura": "su RTL: le domande e i risultati degli scenari nominano persone o valutazioni?"
-  },
-  {
-   "criteri": [
-    "RS-02"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "uno scenario d'uscita su una o due persone mostra posizioni e mesi di quelle persone",
-   "misura": "su RTL: scenari con una sola persona in uscita, visti da chi non è HR"
-  },
-  {
-   "criteri": [
-    "RS-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "vedi PC-06: chi tiene TENANT_ADMIN legge gli scenari di tutto il tenant",
-   "misura": "su RTL: chi tiene oggi TENANT_ADMIN e che cosa legge in /scenarios"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun comando"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "SAP SuccessFactors costruisce lo scenario su domanda, offerta con le uscite attese e scarto per unità, e ne fa la base del piano e degli interventi; Oracle fissa le uscite per mansione e per fascia d'età (scheda, B6). Qui il motore c'è (cascata, nel tempo, sotto vincoli) ma la pagina ne mostra solo i numeri finali, senza ipotesi né comando",
-   "gravita": "grave",
-   "classe": "dato-calcolato-e-scartato",
-   "proposta": "Vedi VA-09 e VA-13"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "un elenco senza un comando per chiedere «che cosa succede se»",
-   "gravita": "media",
-   "classe": "voce-senza-flusso-che-la-alimenti",
-   "proposta": "Vedi VA-09"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "dipende da quanti scenari esistono",
-   "misura": "su RTL: quanti scenari ci sono e chi li ha aperti"
-  },
-  {
-   "criteri": [
-    "MK-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "uno scenario guarda avanti"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "scenarios/page.tsx:77-131 tabella a mano invece della tabella comune",
-   "gravita": "lieve",
-   "classe": "sottogruppo-analisi-disomogeneo",
-   "proposta": "Tabella comune"
-  },
-  {
-   "criteri": [
-    "MK-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun flusso del prodotto crea scenari: i calcolatori si chiamano solo dalle rotte (modules/scenari/service.ts:272-275), che nessuna pagina né agente chiama; l'origine «L'assistente» e «Un agente segnalatore» (locales/it/hr.json:1983-1984) non ha chi la produca",
-   "gravita": "grave",
-   "classe": "voce-senza-flusso-che-la-alimenti",
-   "proposta": "Comando nella pagina e strumento dell'assistente (vedi VA-09)"
-  },
-  {
-   "criteri": [
-    "MK-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuno strumento di lavorazione interna"
-  },
-  {
-   "criteri": [
-    "VA-17"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la pagina degli scenari non permette di porre uno scenario: le rotte di calcolo esistono (modules/scenari/routes.ts:36-61, scenario:create) e nessuna pagina né strumento dell'assistente le chiama",
-   "gravita": "grave",
-   "classe": "voce-senza-flusso-che-la-alimenti",
-   "proposta": "Comando «Nuovo scenario» (uscite, nel tempo, sotto vincoli) qui e dalle pagine di rischio, organico e successione"
-  },
-  {
-   "criteri": [
-    "VD-14"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "l'orizzonte di ogni risultato (`horizonMonths`, schemas/scenari.ts:203) non si mostra: «Posizioni scoperte alla fine» non dice alla fine di quanto",
-   "gravita": "grave",
-   "classe": "dato-calcolato-e-scartato",
-   "proposta": "Orizzonte accanto a ogni risultato"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VA-16",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-05",
-    "RS-06",
-    "RS-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/scenarios",
+  "gruppo": "GESTIONE DELLE PERSONE",
+  "sottogruppo": "Analisi",
+  "voce": "Scenari what-if",
+  "file": "apps/web/src/app/(authenticated)/scenarios/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto e tastiera si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/*"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le sette pagine di Analisi hanno sette ossature diverse (due grafici; riquadri e tabella a mano; tabella comune con la scomposizione in fondo; tabella comune, grafico ed elenchi; tabella a mano con il dettaglio in riga; due schede di tabelle a mano; tabella comune con una ciambella): vedi la tavola B5 nella scheda",
+      "gravita": "media",
+      "classe": "sottogruppo-analisi-disomogeneo",
+      "proposta": "Ossatura comune di Analisi: domanda di lavoro, sintesi con confronto, andamento su 36 mesi, eccezioni con il perché e la proposta, dettaglio"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:18-25 gli scenari del tenant sulle persone e sull'organizzazione"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina non dice che gli scenari sono di tutto il tenant (modules/scenari/service.ts:261-264)",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "«Scenari di RTL Bank» sotto il titolo"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:61-131 un elenco di scenari: nessuna sintesi (aperti, in attesa di decisione), nessuna eccezione",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Sintesi in testa: scenari aperti, in attesa di decisione da più di N giorni"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scomposizione di un totale"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/scenari/routes.ts:25 dichiara il perimetro organizzativo «service», ma modules/scenari/service.ts:261-270 filtra solo per tenant, con la ragione che i permessi li hanno «i soli mandati HR» (modules/scenari/service.ts:250-252); db/migrations/000524_i_permessi_degli_scenari.sql:44-45 li dà anche a TENANT_ADMIN, che da ADR-0067 non è un mandato HR e ha il perimetro della propria catena (0067_amministratore_tenant_fuori_dai_mandati_hr.md:22); la voce porta la classe EVALUATION (db/migrations/000544_le_voci_di_filiali_team_scenari_percorsi_notifiche_agenti_e_abbinamento.sql:93). ADR-0067 lascia come seguito i permessi di contenuto di TENANT_ADMIN (0067_amministratore_tenant_fuori_dai_mandati_hr.md:35)",
+      "gravita": "media",
+      "classe": "asse-gerarchico-non-applicato",
+      "proposta": "Togliere scenario:read e scenario:create a TENANT_ADMIN (il seguito di ADR-0064 §4) o filtrare per catena; correggere il commento del servizio"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:70-72 in testa «N scenari su M», senza azienda né data",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Riga di perimetro con la data"
+    },
+    {
+      "criteri": [
+        "PC-08",
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di contesto né un catalogo"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun numero ripreso da altre pagine"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le date ci sono (scenarios/page.tsx:112, 156); la fonte no: ogni risultato porta le sue fonti e il calcolatore (schemas/scenari.ts:204-206) e la pagina li scarta",
+      "gravita": "media",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Sotto ogni risultato: calcolatore, fonti e data della base"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:150 e 168 «senza opzioni» e «nessun risultato calcolato» detti in parole"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "valori e bande dal calcolo",
+      "misura": "su RTL: valori e bande degli scenari plausibili per 158 persone"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'unità arriva dal server in italiano («posizioni», «persone», «passi», «mesi», modules/scenari/service.ts:121-128) e si scrive così com'è (scenarios/page.tsx:175)",
+      "gravita": "lieve",
+      "classe": "testo-composto-nel-server",
+      "proposta": "Codice dell'unità dal server, parola dalla traduzione"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'orizzonte di ogni risultato (`horizonMonths`, schemas/scenari.ts:203) non si mostra: «Posizioni scoperte alla fine» non dice alla fine di quanto",
+      "gravita": "media",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Orizzonte accanto a ogni risultato"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun contenuto d'industria a video"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "opzioni e risultati possono mancare",
+      "misura": "su RTL: quanti scenari hanno opzioni e risultati calcolati"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "nessun flusso del prodotto crea scenari (MK-06): quelli presenti vengono da chiamate dirette all'API",
+      "misura": "su RTL: titoli, domande e autori degli scenari; nessuno scenario di prova"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:41-47 filtro e ordinamento nel browser sull'elenco intero, senza pagine",
+      "gravita": "lieve",
+      "classe": "misure-calcolate-nel-browser",
+      "proposta": "Pagine, filtro e ordine dall'API"
+    },
+    {
+      "criteri": [
+        "VD-11",
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "date in forma italiana (scenarios/page.tsx:112); uno scenario per riga"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«che cosa succede se…» (locales/it/hr.json:1939)"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lo scenario serve a prevedere"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:163 le opzioni si confrontano con «Nessuna azione»"
+    },
+    {
+      "criteri": [
+        "VA-04",
+        "VA-05",
+        "VA-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "uno scenario guarda avanti: andamento, anomalie e scomposizione stanno dentro i suoi risultati"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "posizioni critiche scoperte e catene di rimpiazzo (modules/scenari/service.ts:121-128) non si vedono dall'anagrafica"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:45 ordine per data di aggiornamento: gli scenari aperti in attesa di decisione non vengono prima",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Prima gli aperti in attesa, per anzianità"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina degli scenari non permette di porre uno scenario: le rotte di calcolo esistono (modules/scenari/routes.ts:36-61, scenario:create) e nessuna pagina né strumento dell'assistente le chiama",
+      "gravita": "grave",
+      "classe": "voce-senza-flusso-che-la-alimenti",
+      "proposta": "Comando «Nuovo scenario» (uscite, nel tempo, sotto vincoli) qui e dalle pagine di rischio, organico e successione"
+    },
+    {
+      "criteri": [
+        "VA-10",
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "elenco compatto, dettaglio in riga"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le leve dell'opzione (schemas/scenari.ts:248) dicono che cosa si muove: la pagina le scarta e non porta alle posizioni o alle persone toccate",
+      "gravita": "media",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Leve con i riferimenti a posizioni e persone"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dell'ultima versione la pagina mostra etichetta, descrizione, valore e banda; scarta ipotesi (schemas/scenari.ts:338), leve (248), controlli di equità (250), estrazioni, orizzonte, calcolatore e fonti di ogni risultato (202-206), data della base e note (334-335); dello scenario scarta l'agente che l'ha aperto (389)",
+      "gravita": "grave",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Dettaglio dello scenario con ipotesi, leve, equità, metodo, orizzonte, incertezza e fonti"
+    },
+    {
+      "criteri": [
+        "VA-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "uno scenario aperto aspetta una decisione: la pagina non dice chi decide, da quando aspetta, entro quando",
+      "gravita": "media",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "Colonne: chi decide, in attesa da, entro"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "valori con la banda in testo"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ambito e tipo in parole (locales/it/hr.json:1963-1979)"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:151 `numeroFisso`"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:114 aperto pieno, chiuso vuoto"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:151 interi senza decimali, frazionari con due"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazioni e tipi comprensibili"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "i risultati («Mesi alla prontezza del successore meno pronto», «Lunghezza della catena di rimpiazzo», modules/scenari/service.ts:127-128) non dicono come si calcolano; la banda «da … a …» (locales/it/hr.json:1954) non dice che cosa rappresenta",
+      "gravita": "media",
+      "classe": "indicatore-senza-glossario",
+      "proposta": "Aiuto per metrica: calcolo, base, orizzonte; banda con le estrazioni e il livello"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun codice a video"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "etichette delle metriche, delle opzioni e delle unità scritte in italiano nel server (modules/scenari/service.ts:121-128, 177-182; modules/scenari/sotto-vincoli.ts:65-73): in inglese restano italiane",
+      "gravita": "media",
+      "classe": "testo-composto-nel-server",
+      "proposta": "Codici dal server, testi dalla traduzione"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "termini coerenti nella pagina"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:110 chi ha aperto lo scenario «Cognome, Nome» dalla rubrica (components/nome-persona.tsx:16-18)"
+    },
+    {
+      "criteri": [
+        "ET-07",
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titoli in frase; titolo e descrizione dicono che cosa si trova"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "vuoti in parole (locales/it/hr.json:1941-1944)"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la descrizione dice «si decide qui» (locales/it/hr.json:1939), ma nella pagina non c'è un comando per decidere né per registrare la scelta",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Comando «Scegli questa opzione» con conferma, o descrizione corretta"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aiuto si apre"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Ambito» qui è il tema dello scenario (locales/it/hr.json:1957), in /analytics/workforce e /insights è il perimetro di chi guarda (locales/it/analytics.json:3)",
+      "gravita": "lieve",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "«Tema» per lo scenario"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "mancano chi deve decidere e lo stato della versione (bozza, calcolata)",
+      "gravita": "lieve",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "Vedi VA-15"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazioni brevi"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px della tabella"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "sei colonne"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:77-131 tutti gli scenari in una tabella senza pagine",
+      "gravita": "media",
+      "classe": "tabella-a-mano-senza-paginazione",
+      "proposta": "Tabella comune con pagine e totale"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "colonne non ordinabili",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Colonne ordinabili"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un filtro per ambito con «Tutti gli ambiti» e il conteggio che lo segue (scenarios/page.tsx:63-72); nessuna ricerca né filtro per stato",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ricerca e filtro per stato"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:113-117 lo stato chiude la riga"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:110 «—» se manca chi l'ha aperto"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:96-104 e 119-125 il titolo apre le opzioni sotto la riga"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:77 tabella a mano in `overflow-x-auto`: non si ripiega",
+      "gravita": "lieve",
+      "classe": "tabella-a-mano-senza-paginazione",
+      "proposta": "Tabella comune ripiegabile"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna colonna da sommare"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna sezione affiancata"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo è l'elenco",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Vedi PC-04"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una pagina sola"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:51 PageHeader comune"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:50 `max-w-7xl space-y-6`"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:164 l'opzione raccomandata ha la sua pastiglia"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo di scrittura"
+    },
+    {
+      "criteri": [
+        "IN-01",
+        "IN-02",
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il titolo apre le opzioni; nessun comando finto né di scrittura"
+    },
+    {
+      "criteri": [
+        "IN-04",
+        "IN-05",
+        "IN-08",
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura (la mancanza di un comando è in VA-09)"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il dettaglio si apre in riga e mostra solo opzioni e risultati: non spiega ipotesi né fonti (vedi VA-13)",
+      "gravita": "lieve",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Vedi VA-13"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:96-101 il titolo sottolineato è un pulsante con aria-expanded"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:31-32 filtro e scenario aperto non stanno nell'indirizzo",
+      "gravita": "lieve",
+      "classe": "stato-non-nell-indirizzo",
+      "proposta": "Filtro e scenario nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza solo la prima lettera; locales/it/shell.json:126 «Scenari what-if»",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "«Scenari What-if» (regola NV-02)"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce (locales/it/shell.json:126) e titolo (locales/it/hr.json:1938) uguali"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce registrata con scenario:read (db/migrations/000544_le_voci_di_filiali_team_scenari_percorsi_notifiche_agenti_e_abbinamento.sql:58), come la pagina (scenarios/page.tsx:30) e la rotta (modules/scenari/routes.ts:26)"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "rotta della barra (lib/menu-albero.ts:327-333)"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "scenari sulle persone in Analisi"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:55 e 147 la rotella al posto dello scheletro",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il vuoto dice perché («Nessuno ha ancora aperto uno scenario», locales/it/hr.json:1942) ma non che cosa fare: la pagina non ha un comando per aprirne uno",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Passo dopo nel vuoto: «Apri il primo scenario»"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:57 e 148 errore con Riprova"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:53 StatoNegato generico (locales/it/common.json:1107-1108)",
+      "gravita": "lieve",
+      "classe": "accesso-negato-silenzioso",
+      "proposta": "Nominare la pagina e ciò che manca"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "elenco e dettaglio hanno stati propri (scenarios/page.tsx:147-148)"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/agent-signals/service.ts:9-14 i segnalatori degli agenti sono tre (posizione critica senza successore, ampiezza di controllo, posizione scoperta) e nessuno apre scenari; nessuno strumento dell'assistente ne calcola; la pagina non ha il quadro (lib/quadro-aree.ts non elenca /scenarios)",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Il segnalatore che trova una posizione critica senza successore propone lo scenario d'uscita"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale d'agente a video"
+    },
+    {
+      "criteri": [
+        "AG-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'opzione «Raccomandata» (scenarios/page.tsx:164) è una proposta: la pagina non dice chi deve decidere né permette di confermarla o respingerla",
+      "gravita": "media",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "Chi decide e i comandi Conferma e Respingi, con conferma"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:110 «Una persona» con il nome, «L'assistente» o «Un agente segnalatore» (locales/it/hr.json:1981-1985); quale agente (`agentRef`, schemas/scenari.ts:389) resta fuori"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente grezzo"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna frase che riassuma l'esito: «con il rimpiazzo a cascata restano 3 posizioni critiche scoperte invece di 7»",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Frase di sintesi per scenario"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le rotte di calcolo esistono (modules/scenari/routes.ts:36-61) ma né la pagina né l'assistente le usano",
+      "gravita": "media",
+      "classe": "voce-senza-flusso-che-la-alimenti",
+      "proposta": "Strumento dell'assistente con scenario:create, stesso permesso della persona"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "chi decide fra le opzioni non vede le leve (che cosa cambia, schemas/scenari.ts:248), le ipotesi né i controlli di equità",
+      "gravita": "media",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Vedi VA-13"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "stati e opzioni in parole"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:98 aria-expanded sul pulsante del titolo"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "risultati `text-sm`, descrizioni `text-xs`"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "PageHeader con h1"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la voce è di classe EVALUATION (db/migrations/000544_le_voci_di_filiali_team_scenari_percorsi_notifiche_agenti_e_abbinamento.sql:93); la pagina non maschera niente",
+      "misura": "su RTL: le domande e i risultati degli scenari nominano persone o valutazioni?"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "uno scenario d'uscita su una o due persone mostra posizioni e mesi di quelle persone",
+      "misura": "su RTL: scenari con una sola persona in uscita, visti da chi non è HR"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "vedi PC-06: chi tiene TENANT_ADMIN legge gli scenari di tutto il tenant",
+      "misura": "su RTL: chi tiene oggi TENANT_ADMIN e che cosa legge in /scenarios"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "SAP SuccessFactors costruisce lo scenario su domanda, offerta con le uscite attese e scarto per unità, e ne fa la base del piano e degli interventi; Oracle fissa le uscite per mansione e per fascia d'età (scheda, B6). Qui il motore c'è (cascata, nel tempo, sotto vincoli) ma la pagina ne mostra solo i numeri finali, senza ipotesi né comando",
+      "gravita": "grave",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Vedi VA-09 e VA-13"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un elenco senza un comando per chiedere «che cosa succede se»",
+      "gravita": "media",
+      "classe": "voce-senza-flusso-che-la-alimenti",
+      "proposta": "Vedi VA-09"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "dipende da quanti scenari esistono",
+      "misura": "su RTL: quanti scenari ci sono e chi li ha aperti"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "uno scenario guarda avanti"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "scenarios/page.tsx:77-131 tabella a mano invece della tabella comune",
+      "gravita": "lieve",
+      "classe": "sottogruppo-analisi-disomogeneo",
+      "proposta": "Tabella comune"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun flusso del prodotto crea scenari: i calcolatori si chiamano solo dalle rotte (modules/scenari/service.ts:272-275), che nessuna pagina né agente chiama; l'origine «L'assistente» e «Un agente segnalatore» (locales/it/hr.json:1983-1984) non ha chi la produca",
+      "gravita": "grave",
+      "classe": "voce-senza-flusso-che-la-alimenti",
+      "proposta": "Comando nella pagina e strumento dell'assistente (vedi VA-09)"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione interna"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina degli scenari non permette di porre uno scenario: le rotte di calcolo esistono (modules/scenari/routes.ts:36-61, scenario:create) e nessuna pagina né strumento dell'assistente le chiama",
+      "gravita": "grave",
+      "classe": "voce-senza-flusso-che-la-alimenti",
+      "proposta": "Comando «Nuovo scenario» (uscite, nel tempo, sotto vincoli) qui e dalle pagine di rischio, organico e successione"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'orizzonte di ogni risultato (`horizonMonths`, schemas/scenari.ts:203) non si mostra: «Posizioni scoperte alla fine» non dice alla fine di quanto",
+      "gravita": "grave",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Orizzonte accanto a ogni risultato"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun raggiungimento di obiettivi o di indicatori sulla pagina"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun obbligo con una norma o un termine sulla pagina"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scheda orizzontale sulla pagina"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun rimando: la rotta non ha aree del quadro (lib/quadro-aree.ts:75-84) e il quadro non si monta (components/quadro-insight.tsx:93), e la pagina non ha collegamenti verso altre voci"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la rotta non ha aree del quadro (lib/quadro-aree.ts:75-84) e il quadro non si monta (components/quadro-insight.tsx:93): nessuna verifica dichiarata"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun campo mascherato per riservatezza sulla pagina"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce dichiara EVALUATION (db/migrations/000544_le_voci_di_filiali_team_scenari_percorsi_notifiche_agenti_e_abbinamento.sql:93) e la pagina mostra risultati in persone, posizioni, mesi e percentuali (modules/scenari/nel-tempo.ts:96-101), nessun importo"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "scenario:read e scenario:create sono dati anche a TENANT_ADMIN (db/migrations/000524_i_permessi_degli_scenari.sql:44-45); il servizio filtra solo per tenant (modules/scenari/service.ts:261-263; modules/scenari/lettura.ts:55) perché scrive che quei permessi li hanno i soli mandati HR (modules/scenari/service.ts:250-252), cosa che TENANT_ADMIN non è più (docs/architecture/adr/0067_amministratore_tenant_fuori_dai_mandati_hr.md:22): l'amministratore tecnico legge e crea scenari di uscita e di successione su tutte le persone dell'azienda; il residuo è dichiarato come seguito (docs/architecture/adr/0067_amministratore_tenant_fuori_dai_mandati_hr.md:35)",
+      "gravita": "grave",
+      "classe": "mandato-tecnico-vede-contenuti-hr",
+      "proposta": "Togliere scenario:read e scenario:create a TENANT_ADMIN, o filtrare gli scenari sull'asse gerarchico"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato di regola, permesso o impostazione mostrato come in vigore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna soglia né confronto su una grandezza che matura nell'anno"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun punteggio calcolato su una persona e mostrato a lei"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna coda di decisioni a nome di chi guarda"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "AG-12",
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'origine di uno scenario si scrive «Un agente segnalatore» (locales/it/hr.json:1984; scenarios/page.tsx:110) e la descrizione dice «dalle persone o dagli agenti» (locales/it/hr.json:1939), ma i segnalatori sono regole con soglie («qui non pensa nessun modello», modules/agent-signals/service.ts:14), contro ADR-0063 D9 (docs/architecture/adr/0063_heuresys_ai_driven_l_organizzazione_ghost.md:90); l'origine è un testo e non apre la scheda di nessun agente (scenarios/page.tsx:110)",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Chiamare «regola» le lenti e dirne la soglia; «agente» solo dove un Capo ghost ragiona, con la sua scheda (mandato, perimetro, versione, strumenti, prove, consumo)"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale: la rotta non ha aree del quadro (lib/quadro-aree.ts:75-84) e il quadro non si monta (components/quadro-insight.tsx:93)"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le opzioni «Raccomandata» (scenarios/page.tsx:164) e gli scenari aperti da un agente (locales/it/hr.json:1984) non si possono giudicare utili o inutili, né sbagliati perché…",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Giudizio «utile», «inutile», «sbagliata perché…» sulla raccomandazione e sullo scenario proposto"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni lettura della pagina filtra il tenant di chi guarda: modules/scenari/lettura.ts:55 e :64"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "i candidati alla successione si leggono con il perimetro organizzativo (modules/successor-candidates/service.ts:34), gli scenari di successione e di uscita con il solo tenant (modules/scenari/service.ts:261-263): chi ha scenario:read senza mandato HR legge qui una successione che nella sua pagina non vede",
+      "gravita": "media",
+      "classe": "regola-di-riservatezza-contraddittoria",
+      "proposta": "Gli scenari di successione e di uscita con la regola della successione: il perimetro organizzativo"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo in cui la persona scrive qualcosa di sé"
+    }
+  ]
 }

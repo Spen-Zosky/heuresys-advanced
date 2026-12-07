@@ -1,1066 +1,1223 @@
 {
- "rotta": "/content",
- "gruppo": "ORGANIZZAZIONE",
- "sottogruppo": "Configurazione › Piattaforma",
- "voce": "Contenuti",
- "file": "apps/web/src/app/(authenticated)/content/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "IN-09",
-    "NV-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-   "misura": "processo A: domanda all'assistente su un dato della pagina con PLATFORM_ADMIN e un ruolo con content:read di RTL"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
-   "misura": "processo A: axe-core sulla pagina"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "errori di rete e console si vedono solo dal vivo",
-   "misura": "processo A: console e chiamate /v1/* della pagina"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 1440 px delle tabelle"
-  },
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/admin.json content.description «Knowledge base, policy, manuali e annunci del tenant»: sono contenuti del singolo tenant (content/repository.ts:5-6, ognuno vede il proprio), dentro il ramo Piattaforma",
-   "gravita": "media",
-   "classe": "sottogruppo-configurazione-disomogeneo",
-   "proposta": "Spostare Contenuti nel perimetro del tenant (comunicazione interna o conoscenza), fuori da Configurazione › Piattaforma"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:100-103 per PLATFORM_ADMIN l'elenco somma i documenti di tutti i tenant (content/repository.ts:5-6) e la pagina non lo dice",
-   "gravita": "media",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Dichiarare il perimetro sotto il titolo e, per la piattaforma, la colonna Tenant"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "sorella delle pagine di piattaforma, ma è una pagina di redazione di contenuti HR del tenant con moduli, ricerca e categorie: ossatura e perimetro diversi dalle sorelle (tavola in schede/2-organizzazione/configurazione.md)",
-   "gravita": "media",
-   "classe": "sottogruppo-configurazione-disomogeneo",
-   "proposta": "Vedi PC-01"
-  },
-  {
-   "criteri": [
-    "PC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:228-534 la scheda Documenti si apre con il modulo di creazione, poi la ricerca, poi i filtri, poi l'elenco: nessuna sintesi (documenti per stato, in revisione da troppo tempo, scaduti)",
-   "gravita": "media",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Sintesi in testa: pubblicati, in revisione, bozze ferme da più di 30 giorni; poi l'elenco; il modulo in una finestra"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la pagina non scompone totali"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:192-212 nessuna colonna né filtro Tenant, mentre PLATFORM_ADMIN vede tutti i tenant (content/repository.ts:5-6): regola R5 dei mandati di piattaforma",
-   "gravita": "media",
-   "classe": "mandato-piattaforma-senza-tenant",
-   "proposta": "Colonna e filtro Tenant che parte da «Tutti» per i mandati di piattaforma"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:216-225 il titolo dice «Contenuti» e il conto: non di quale tenant né a che data",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Perimetro e data sotto il titolo"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una pagina per i contenuti, dettaglio in content/[id]/page.tsx"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "il conto dei documenti non compare in altre pagine del perimetro"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:207 si vede «Aggiornato» ma non chi ha scritto o modificato (authorName esiste nel contratto: packages/shared/src/schemas/content.ts:61-63)",
-   "gravita": "media",
-   "classe": "nessun-registro-delle-modifiche",
-   "proposta": "Colonna Autore (Cognome, Nome) e ultima modifica"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:205 categoria mancante come «—», non zero; conto «non disponibile» se l'elenco fallisce (content/page.tsx:222)"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "titoli e date dal database",
-   "misura": "su RTL: /v1/content con titoli e date plausibili per una banca"
-  },
-  {
-   "criteri": [
-    "VD-05",
-    "VD-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna misura numerica oltre al conto"
-  },
-  {
-   "criteri": [
-    "VD-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "i documenti sono regolamenti, manuali e annunci del tenant",
-   "misura": "su RTL: i regolamenti citano il CCNL del credito e non altri contratti"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:205 la categoria può essere vuota",
-   "misura": "su RTL: quota di documenti senza categoria in /v1/content"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il giro forense del 2026-11-06 (CRITERI.md VD-09) contava 37 documenti E2E su 189 in /content",
-   "misura": "su produzione: `select count(*) from sys.sys_content_documents where title ilike '%e2e%' or title ilike '%prova%'` per tenant"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:96 `limit=200` senza offset: oltre 200 documenti la tabella mostra le prime 200 righe mentre il conto del titolo (content/page.tsx:222, `docs.data.total`) dice il totale; il tetto è il massimo del contratto (packages/shared/src/schemas/content.ts:131 `paginationFields(200, 50)`)",
-   "gravita": "media",
-   "classe": "elenco-troncato-in-silenzio",
-   "proposta": "usePaginatedList con offset, come in tenants/page.tsx:73"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:207 data con fmt.data (forma italiana)"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:173 una riga per documentId"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:75 nessun commento su chi usa la pagina e che cosa decide; il valore (chi legge, che cosa è scaduto, che cosa aspetta revisione) non c'è",
-   "gravita": "media",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Scrivere la domanda di lavoro: quali documenti vanno rivisti o pubblicati, chi li ha letti"
-  },
-  {
-   "criteri": [
-    "VA-02",
-    "VA-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "titolo, tipo, categoria, data e stato: nessun dato su letture, conferme di presa visione, scadenze di revisione dei regolamenti, pubblico destinatario (content/pubblico.ts esiste ma non si vede in tabella)",
-   "gravita": "media",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Colonne Pubblico, Letture o conferme, Prossima revisione"
-  },
-  {
-   "criteri": [
-    "VA-03",
-    "VA-04",
-    "VA-07",
-    "VA-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun confronto, andamento, scomposizione per tipo o categoria, né scadenza futura",
-   "gravita": "lieve",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Riepilogo per tipo e stato con l'andamento delle pubblicazioni"
-  },
-  {
-   "criteri": [
-    "VA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale su bozze ferme, documenti in revisione da mesi, regolamenti non riletti",
-   "gravita": "media",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» in testa alla pagina, alimentata dal Capo della Divisione IT, con il perché e il collegamento alla riga"
-  },
-  {
-   "criteri": [
-    "VA-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "la pagina non elenca segnali"
-  },
-  {
-   "criteri": [
-    "VA-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:233-325 il modulo di creazione (sei campi e un'area di testo di sei righe) occupa il primo schermo della scheda Documenti",
-   "gravita": "media",
-   "classe": "modulo-di-creazione-sopra-il-titolo",
-   "proposta": "Pulsante «Nuovo documento» che apre l'editor in una pagina o finestra"
-  },
-  {
-   "criteri": [
-    "VA-11"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:515-516 nella scheda Categorie l'indirizzo breve (slug) in carattere monospazio accanto a ogni nome",
-   "gravita": "lieve",
-   "classe": "codice-tecnico-in-primo-piano",
-   "proposta": "Lo slug va nella modifica della categoria, non nell'elenco"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:197 il titolo apre il documento"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "testo per i documenti, pastiglia per lo stato (content/page.tsx:209)"
-  },
-  {
-   "criteri": [
-    "RA-02",
-    "RA-03",
-    "RA-04",
-    "RA-09",
-    "RA-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico, organigramma o grafo"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:202 e 209 tipo e stato tradotti (content.kind.*, content.status.*)"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:207 fmt.data"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:57-59 solo «Pubblicato» ha un colore; bozza, in revisione e archiviato hanno lo stesso grigio",
-   "gravita": "lieve",
-   "classe": "stato-senza-colore-di-significato",
-   "proposta": "Toni distinti per bozza, in revisione, pubblicato, archiviato, dalla tavolozza comune"
-  },
-  {
-   "criteri": [
-    "RA-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun numero con decimali"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/admin.json content.search.cardTitle «Ricerca full-text», content.description «Knowledge base, policy…», content.kind.process_doc «Doc di processo»",
-   "gravita": "lieve",
-   "classe": "traduzione-mancante-o-mista",
-   "proposta": "«Cerca nel testo dei documenti», «Base di conoscenza, regolamenti…», «Documento di processo»"
-  },
-  {
-   "criteri": [
-    "ET-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun indicatore"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:515 lo slug di ogni categoria a video",
-   "gravita": "lieve",
-   "classe": "codice-tecnico-in-primo-piano",
-   "proposta": "Vedi VA-11"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/admin.json content.search.cardTitle e content.description con termini inglesi nella pagina italiana",
-   "gravita": "lieve",
-   "classe": "traduzione-mancante-o-mista",
-   "proposta": "Tradurre le chiavi content.*"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "due ricerche nella stessa scheda: «Cerca nei contenuti» (content/page.tsx:328-345, testo intero) e «Cerca per titolo» (content/page.tsx:430-441): due nomi e due risultati per la stessa intenzione",
-   "gravita": "media",
-   "classe": "doppio-comando-per-la-stessa-cosa",
-   "proposta": "Una sola casella di ricerca che cerca in titolo e corpo e filtra l'elenco"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "l'autore non è a video (giudicato in VD-02)"
-  },
-  {
-   "criteri": [
-    "ET-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:247 le intestazioni di colonna sono `text-[11px] uppercase tracking-wider`: titoli tutti in maiuscolo dentro la pagina, a 11 px",
-   "gravita": "lieve",
-   "classe": "intestazioni-tabella-maiuscole-11px",
-   "proposta": "In components/data-table-panel.tsx:247 intestazioni in maiuscolo solo iniziale e almeno 12 px (text-xs)"
-  },
-  {
-   "criteri": [
-    "ET-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titoli delle carte «Nuovo documento», «Categorie»: dicono che cosa si trova"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:147 e 161 in caso di errore si mostra `err.message`, il testo grezzo dell'API",
-   "gravita": "lieve",
-   "classe": "errore-dell-api-grezzo",
-   "proposta": "testoPerLaPersona(err) come in admin/dati-di-riferimento/page.tsx:107"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il conto è il totale del server (content/page.tsx:222)"
-  },
-  {
-   "criteri": [
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:192-212 colonne Titolo, Tipo, Categoria, Aggiornato, Stato: mancano autore, pubblico e scadenza di revisione",
-   "gravita": "media",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Vedi VA-02"
-  },
-  {
-   "criteri": [
-    "TB-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/admin.json content.columns: intestazioni brevi"
-  },
-  {
-   "criteri": [
-    "TB-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "cinque colonne: nessuno scorrimento orizzontale"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:131 pagine da 25 righe lato client (dentro il tetto di 200, giudicato in VD-10)"
-  },
-  {
-   "criteri": [
-    "TB-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:100-103 ordine del server non dichiarato, colonne non ordinabili",
-   "gravita": "lieve",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Ordine per data di aggiornamento decrescente dichiarato e colonne ordinabili"
-  },
-  {
-   "criteri": [
-    "TB-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:388-442 filtri per tipo, stato (da «Non archiviati», con «Tutti gli stati») e categoria, con ricerca; il conto segue i filtri (content/page.tsx:222)"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:208-209 lo stato chiude la riga"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:205 «—» per la categoria mancante"
-  },
-  {
-   "criteri": [
-    "TB-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:197 il titolo apre content/[id]/page.tsx"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:204-215 ripiegamento a schede sotto md",
-   "misura": "processo A: schermata a 390 px"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "tabella non numerica"
-  },
-  {
-   "criteri": [
-    "SP-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna sezione affiancata"
-  },
-  {
-   "criteri": [
-    "SP-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:233-325 per chi crea, il primo schermo è il modulo; l'elenco arriva dopo la ricerca e i filtri",
-   "gravita": "media",
-   "classe": "modulo-di-creazione-sopra-il-titolo",
-   "proposta": "L'elenco con la sintesi per primo"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:228-534 due schede orizzontali (Documenti, Categorie)"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:216-225 PageHeader comune in testa"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:215 contenitore `mx-auto max-w-7xl px-6 pb-8` come le altre pagine; carte di @heuresys/ui"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la cosa che più conta (che cosa è da rivedere o pubblicare) non c'è; il modulo ha il peso maggiore",
-   "gravita": "lieve",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "In evidenza i documenti che aspettano un'azione"
-  },
-  {
-   "criteri": [
-    "IN-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:258-266 senza `onRowClick` il clic sulla riga apre la scheda della riga; components/data-table-panel.tsx:289-305 la scheda ripete le stesse colonne già visibili nella riga, senza un dato in più",
-   "gravita": "media",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "In components/data-table-panel.tsx la scheda della riga si apre solo se porta dati che la riga non mostra (storia, autore, legami); altrimenti la riga apre la pagina di dettaglio o non è cliccabile"
-  },
-  {
-   "criteri": [
-    "IN-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:134-167 ogni pulsante chiama la sua API"
-  },
-  {
-   "criteri": [
-    "IN-03",
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:131-133 moduli e Elimina solo con content:create, content:delete e content:update"
-  },
-  {
-   "criteri": [
-    "IN-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:164-167 l'eliminazione di una categoria non scrive alcun esito e non gestisce l'errore",
-   "gravita": "lieve",
-   "classe": "scrittura-senza-conferma",
-   "proposta": "Esito «Categoria eliminata» o il motivo del rifiuto"
-  },
-  {
-   "criteri": [
-    "IN-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:309-311 e 492-494 durante il salvataggio cambia solo il testo del pulsante",
-   "gravita": "lieve",
-   "classe": "attesa-senza-segnale",
-   "proposta": "Animazione sul pulsante"
-  },
-  {
-   "criteri": [
-    "IN-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:289 la scheda della riga ripete titolo, tipo, categoria, data e stato",
-   "gravita": "media",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "In components/data-table-panel.tsx la scheda della riga si apre solo se porta dati che la riga non mostra (storia, autore, legami); altrimenti la riga apre la pagina di dettaglio o non è cliccabile"
-  },
-  {
-   "criteri": [
-    "IN-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:255 ogni riga ha `cursor-pointer` e apre la stessa riga in una finestra",
-   "gravita": "lieve",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "In components/data-table-panel.tsx la scheda della riga si apre solo se porta dati che la riga non mostra (storia, autore, legami); altrimenti la riga apre la pagina di dettaglio o non è cliccabile"
-  },
-  {
-   "criteri": [
-    "IN-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:520-522 «Elimina» categoria chiama DELETE al primo clic, senza conferma né riepilogo dei documenti che la usano; la creazione del documento parte senza riepilogo",
-   "gravita": "grave",
-   "classe": "scrittura-senza-conferma",
-   "proposta": "Conferma con il numero di documenti della categoria; anteprima prima della creazione"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:79-84 filtri e ricerca stanno nello stato del componente, non nell'indirizzo",
-   "gravita": "lieve",
-   "classe": "stato-della-vista-non-nell-indirizzo",
-   "proposta": "Filtri nell'indirizzo"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce «Contenuti», una parola"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce «Contenuti» (locales/it/shell.json nav.voci.content) e titolo «Contenuti» (locales/it/admin.json content.title)"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:100-108 chiama /v1/content e /v1/content/categories",
-   "misura": "processo A: con un ruolo di RTL che vede la voce, nessun 403 sulle due chiamate"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "content/[id] si apre dal titolo (content/page.tsx:197) e dai risultati della ricerca (content/page.tsx:371)"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di primo livello"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "contenuti HR del tenant nel ramo Piattaforma della Configurazione (lib/menu-albero.ts:249, ramo cfg_piattaforma; la mappa precedente a lib/menu-albero.ts:79 la metteva in cfg_sito)",
-   "gravita": "media",
-   "classe": "sottogruppo-configurazione-disomogeneo",
-   "proposta": "Vedi PC-01"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/stato-pagina.tsx:32-44 StatoCaricamento è una rotella con «Caricamento», non lo scheletro della pagina",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro della tabella o delle carte in components/stato-pagina.tsx, con le righe e le colonne della pagina"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/admin.json content.emptyDescription «Creane uno con il modulo qui sopra» anche quando il vuoto nasce dai filtri o da chi non può creare",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "Testo diverso per vuoto da filtri (con «Togli i filtri») e per chi non può creare"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:351-356 StatoErrore con Riprova per la ricerca; EntityTable per l'elenco"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "accesso negato dal guscio"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:508-509 se /v1/content/categories fallisce la scheda Categorie mostra «Nessuna categoria» (content.categories.empty) invece dell'errore",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "Stato d'errore per la chiamata delle categorie"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:100-121 tre chiamate in parallelo",
-   "misura": "processo A: tempo alla pagina utilizzabile"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale degli agenti sui contenuti",
-   "gravita": "lieve",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» in testa alla pagina, alimentata dal Capo della Divisione IT, con il perché e il collegamento alla riga"
-  },
-  {
-   "criteri": [
-    "AG-02",
-    "AG-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale né proposta di agente"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:192-212 nessuna colonna autore, mentre il contratto porta authorUserId e authorName (packages/shared/src/schemas/content.ts:61-63)",
-   "gravita": "media",
-   "classe": "nessun-registro-delle-modifiche",
-   "proposta": "Colonna Autore e, nel dettaglio, la storia delle versioni con chi"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo d'agente"
-  },
-  {
-   "criteri": [
-    "AG-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna frase di sintesi",
-   "gravita": "lieve",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Una riga: «3 regolamenti in revisione da più di 60 giorni»"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "creazione, modifica ed eliminazione sono API; non è verificato lo strumento dell'agente",
-   "misura": "cercare strumenti su content:create in apps/api/src/modules/agent-capabilities"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:57-59 lo stato si distingue solo per colore su «Pubblicato»; gli altri sono uguali",
-   "gravita": "lieve",
-   "classe": "stato-senza-colore-di-significato",
-   "proposta": "Vedi RA-07"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:248-307 campi con label e htmlFor"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:247 le intestazioni di colonna sono `text-[11px] uppercase tracking-wider`: titoli tutti in maiuscolo dentro la pagina, a 11 px",
-   "gravita": "lieve",
-   "classe": "intestazioni-tabella-maiuscole-11px",
-   "proposta": "In components/data-table-panel.tsx:247 intestazioni in maiuscolo solo iniziale e almeno 12 px (text-xs)"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:216 h1 del PageHeader, carte con CardTitle h2"
-  },
-  {
-   "criteri": [
-    "RS-01",
-    "RS-02",
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun dato personale altrui né aggregato sensibile"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "Un portale dei contenuti HR di mercato tiene pubblico destinatario, conferme di lettura e scadenze di revisione dei regolamenti; questa pagina non li mostra (pagina di redazione senza sintesi). Nessuna fonte di mercato letta per questa pagina: giudizio dal codice",
-   "gravita": "lieve",
-   "classe": "configurazione-come-elenco-di-righe",
-   "proposta": "Pubblico, conferme di lettura e revisione periodica"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "in dieci secondi si vede un modulo di inserimento",
-   "gravita": "media",
-   "classe": "modulo-di-creazione-sopra-il-titolo",
-   "proposta": "Elenco e sintesi per primi"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "con RTL popolata l'elenco dovrebbe essere pieno e senza residui di prova",
-   "misura": "su RTL: /v1/content non vuoto e senza documenti E2E"
-  },
-  {
-   "criteri": [
-    "MK-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "redazione di contenuti: la storia dei 36 mesi non è il tema"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "componenti di @heuresys/ui, schede e PageHeader comuni"
-  },
-  {
-   "criteri": [
-    "SP-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "content/page.tsx:233-325 il modulo di creazione (sei campi e un'area di testo di sei righe) occupa il primo schermo della scheda Documenti",
-   "gravita": "media",
-   "classe": "modulo-di-creazione-sopra-il-titolo",
-   "proposta": "Pulsante «Nuovo documento» che apre l'editor in una pagina o finestra"
-  },
-  {
-   "criteri": [
-    "PC-09",
-    "VA-13",
-    "VA-14",
-    "VA-15",
-    "RA-11",
-    "ET-11",
-    "ET-12",
-    "IN-11",
-    "AG-09",
-    "MK-06",
-    "MK-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-05",
-    "RS-06",
-    "RS-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/content",
+  "gruppo": "ORGANIZZAZIONE",
+  "sottogruppo": "Configurazione › Piattaforma",
+  "voce": "Contenuti",
+  "file": "apps/web/src/app/(authenticated)/content/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "IN-09",
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con PLATFORM_ADMIN e un ruolo con content:read di RTL"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/* della pagina"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px delle tabelle"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json content.description «Knowledge base, policy, manuali e annunci del tenant»: sono contenuti del singolo tenant (content/repository.ts:5-6, ognuno vede il proprio), dentro il ramo Piattaforma",
+      "gravita": "media",
+      "classe": "sottogruppo-configurazione-disomogeneo",
+      "proposta": "Spostare Contenuti nel perimetro del tenant (comunicazione interna o conoscenza), fuori da Configurazione › Piattaforma"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:100-103 per PLATFORM_ADMIN l'elenco somma i documenti di tutti i tenant (content/repository.ts:5-6) e la pagina non lo dice",
+      "gravita": "media",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Dichiarare il perimetro sotto il titolo e, per la piattaforma, la colonna Tenant"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "sorella delle pagine di piattaforma, ma è una pagina di redazione di contenuti HR del tenant con moduli, ricerca e categorie: ossatura e perimetro diversi dalle sorelle (tavola in schede/2-organizzazione/configurazione.md)",
+      "gravita": "media",
+      "classe": "sottogruppo-configurazione-disomogeneo",
+      "proposta": "Vedi PC-01"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:228-534 la scheda Documenti si apre con il modulo di creazione, poi la ricerca, poi i filtri, poi l'elenco: nessuna sintesi (documenti per stato, in revisione da troppo tempo, scaduti)",
+      "gravita": "media",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Sintesi in testa: pubblicati, in revisione, bozze ferme da più di 30 giorni; poi l'elenco; il modulo in una finestra"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la pagina non scompone totali"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:192-212 nessuna colonna né filtro Tenant, mentre PLATFORM_ADMIN vede tutti i tenant (content/repository.ts:5-6): regola R5 dei mandati di piattaforma",
+      "gravita": "media",
+      "classe": "mandato-piattaforma-senza-tenant",
+      "proposta": "Colonna e filtro Tenant che parte da «Tutti» per i mandati di piattaforma"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:216-225 il titolo dice «Contenuti» e il conto: non di quale tenant né a che data",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Perimetro e data sotto il titolo"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una pagina per i contenuti, dettaglio in content/[id]/page.tsx"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "il conto dei documenti non compare in altre pagine del perimetro"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:207 si vede «Aggiornato» ma non chi ha scritto o modificato (authorName esiste nel contratto: packages/shared/src/schemas/content.ts:61-63)",
+      "gravita": "media",
+      "classe": "nessun-registro-delle-modifiche",
+      "proposta": "Colonna Autore (Cognome, Nome) e ultima modifica"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:205 categoria mancante come «—», non zero; conto «non disponibile» se l'elenco fallisce (content/page.tsx:222)"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "titoli e date dal database",
+      "misura": "su RTL: /v1/content con titoli e date plausibili per una banca"
+    },
+    {
+      "criteri": [
+        "VD-05",
+        "VD-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura numerica oltre al conto"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "i documenti sono regolamenti, manuali e annunci del tenant",
+      "misura": "su RTL: i regolamenti citano il CCNL del credito e non altri contratti"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:205 la categoria può essere vuota",
+      "misura": "su RTL: quota di documenti senza categoria in /v1/content"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il giro forense del 2026-11-06 (CRITERI.md VD-09) contava 37 documenti E2E su 189 in /content",
+      "misura": "su produzione: `select count(*) from sys.sys_content_documents where title ilike '%e2e%' or title ilike '%prova%'` per tenant"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:96 `limit=200` senza offset: oltre 200 documenti la tabella mostra le prime 200 righe mentre il conto del titolo (content/page.tsx:222, `docs.data.total`) dice il totale; il tetto è il massimo del contratto (packages/shared/src/schemas/content.ts:131 `paginationFields(200, 50)`)",
+      "gravita": "media",
+      "classe": "elenco-troncato-in-silenzio",
+      "proposta": "usePaginatedList con offset, come in tenants/page.tsx:73"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:207 data con fmt.data (forma italiana)"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:173 una riga per documentId"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:75 nessun commento su chi usa la pagina e che cosa decide; il valore (chi legge, che cosa è scaduto, che cosa aspetta revisione) non c'è",
+      "gravita": "media",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Scrivere la domanda di lavoro: quali documenti vanno rivisti o pubblicati, chi li ha letti"
+    },
+    {
+      "criteri": [
+        "VA-02",
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "titolo, tipo, categoria, data e stato: nessun dato su letture, conferme di presa visione, scadenze di revisione dei regolamenti, pubblico destinatario (content/pubblico.ts esiste ma non si vede in tabella)",
+      "gravita": "media",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Colonne Pubblico, Letture o conferme, Prossima revisione"
+    },
+    {
+      "criteri": [
+        "VA-03",
+        "VA-04",
+        "VA-07",
+        "VA-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun confronto, andamento, scomposizione per tipo o categoria, né scadenza futura",
+      "gravita": "lieve",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Riepilogo per tipo e stato con l'andamento delle pubblicazioni"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale su bozze ferme, documenti in revisione da mesi, regolamenti non riletti",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una fascia «Che cosa hanno trovato gli agenti» in testa alla pagina, alimentata dal Capo della Divisione IT, con il perché e il collegamento alla riga"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non elenca segnali"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:233-325 il modulo di creazione (sei campi e un'area di testo di sei righe) occupa il primo schermo della scheda Documenti",
+      "gravita": "media",
+      "classe": "modulo-di-creazione-sopra-il-titolo",
+      "proposta": "Pulsante «Nuovo documento» che apre l'editor in una pagina o finestra"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:515-516 nella scheda Categorie l'indirizzo breve (slug) in carattere monospazio accanto a ogni nome",
+      "gravita": "lieve",
+      "classe": "codice-tecnico-in-primo-piano",
+      "proposta": "Lo slug va nella modifica della categoria, non nell'elenco"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:197 il titolo apre il documento"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "testo per i documenti, pastiglia per lo stato (content/page.tsx:209)"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-09",
+        "RA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico, organigramma o grafo"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:202 e 209 tipo e stato tradotti (content.kind.*, content.status.*)"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:207 fmt.data"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:57-59 solo «Pubblicato» ha un colore; bozza, in revisione e archiviato hanno lo stesso grigio",
+      "gravita": "lieve",
+      "classe": "stato-senza-colore-di-significato",
+      "proposta": "Toni distinti per bozza, in revisione, pubblicato, archiviato, dalla tavolozza comune"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun numero con decimali"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json content.search.cardTitle «Ricerca full-text», content.description «Knowledge base, policy…», content.kind.process_doc «Doc di processo»",
+      "gravita": "lieve",
+      "classe": "traduzione-mancante-o-mista",
+      "proposta": "«Cerca nel testo dei documenti», «Base di conoscenza, regolamenti…», «Documento di processo»"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:515 lo slug di ogni categoria a video",
+      "gravita": "lieve",
+      "classe": "codice-tecnico-in-primo-piano",
+      "proposta": "Vedi VA-11"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json content.search.cardTitle e content.description con termini inglesi nella pagina italiana",
+      "gravita": "lieve",
+      "classe": "traduzione-mancante-o-mista",
+      "proposta": "Tradurre le chiavi content.*"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "due ricerche nella stessa scheda: «Cerca nei contenuti» (content/page.tsx:328-345, testo intero) e «Cerca per titolo» (content/page.tsx:430-441): due nomi e due risultati per la stessa intenzione",
+      "gravita": "media",
+      "classe": "doppio-comando-per-la-stessa-cosa",
+      "proposta": "Una sola casella di ricerca che cerca in titolo e corpo e filtra l'elenco"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "l'autore non è a video (giudicato in VD-02)"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:247 le intestazioni di colonna sono `text-[11px] uppercase tracking-wider`: titoli tutti in maiuscolo dentro la pagina, a 11 px",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "In components/data-table-panel.tsx:247 intestazioni in maiuscolo solo iniziale e almeno 12 px (text-xs)"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titoli delle carte «Nuovo documento», «Categorie»: dicono che cosa si trova"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:147 e 161 in caso di errore si mostra `err.message`, il testo grezzo dell'API",
+      "gravita": "lieve",
+      "classe": "errore-dell-api-grezzo",
+      "proposta": "testoPerLaPersona(err) come in admin/dati-di-riferimento/page.tsx:107"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il conto è il totale del server (content/page.tsx:222)"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:192-212 colonne Titolo, Tipo, Categoria, Aggiornato, Stato: mancano autore, pubblico e scadenza di revisione",
+      "gravita": "media",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Vedi VA-02"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json content.columns: intestazioni brevi"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "cinque colonne: nessuno scorrimento orizzontale"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:131 pagine da 25 righe lato client (dentro il tetto di 200, giudicato in VD-10)"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:100-103 ordine del server non dichiarato, colonne non ordinabili",
+      "gravita": "lieve",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Ordine per data di aggiornamento decrescente dichiarato e colonne ordinabili"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:388-442 filtri per tipo, stato (da «Non archiviati», con «Tutti gli stati») e categoria, con ricerca; il conto segue i filtri (content/page.tsx:222)"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:208-209 lo stato chiude la riga"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:205 «—» per la categoria mancante"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:197 il titolo apre content/[id]/page.tsx"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:204-215 ripiegamento a schede sotto md",
+      "misura": "processo A: schermata a 390 px"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "tabella non numerica"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna sezione affiancata"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:233-325 per chi crea, il primo schermo è il modulo; l'elenco arriva dopo la ricerca e i filtri",
+      "gravita": "media",
+      "classe": "modulo-di-creazione-sopra-il-titolo",
+      "proposta": "L'elenco con la sintesi per primo"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:228-534 due schede orizzontali (Documenti, Categorie)"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:216-225 PageHeader comune in testa"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:215 contenitore `mx-auto max-w-7xl px-6 pb-8` come le altre pagine; carte di @heuresys/ui"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la cosa che più conta (che cosa è da rivedere o pubblicare) non c'è; il modulo ha il peso maggiore",
+      "gravita": "lieve",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "In evidenza i documenti che aspettano un'azione"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:258-266 senza `onRowClick` il clic sulla riga apre la scheda della riga; components/data-table-panel.tsx:289-305 la scheda ripete le stesse colonne già visibili nella riga, senza un dato in più",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "In components/data-table-panel.tsx la scheda della riga si apre solo se porta dati che la riga non mostra (storia, autore, legami); altrimenti la riga apre la pagina di dettaglio o non è cliccabile"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:134-167 ogni pulsante chiama la sua API"
+    },
+    {
+      "criteri": [
+        "IN-03",
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:131-133 moduli e Elimina solo con content:create, content:delete e content:update"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:164-167 l'eliminazione di una categoria non scrive alcun esito e non gestisce l'errore",
+      "gravita": "lieve",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "Esito «Categoria eliminata» o il motivo del rifiuto"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:309-311 e 492-494 durante il salvataggio cambia solo il testo del pulsante",
+      "gravita": "lieve",
+      "classe": "attesa-senza-segnale",
+      "proposta": "Animazione sul pulsante"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:289 la scheda della riga ripete titolo, tipo, categoria, data e stato",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "In components/data-table-panel.tsx la scheda della riga si apre solo se porta dati che la riga non mostra (storia, autore, legami); altrimenti la riga apre la pagina di dettaglio o non è cliccabile"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:255 ogni riga ha `cursor-pointer` e apre la stessa riga in una finestra",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "In components/data-table-panel.tsx la scheda della riga si apre solo se porta dati che la riga non mostra (storia, autore, legami); altrimenti la riga apre la pagina di dettaglio o non è cliccabile"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:520-522 «Elimina» categoria chiama DELETE al primo clic, senza conferma né riepilogo dei documenti che la usano; la creazione del documento parte senza riepilogo",
+      "gravita": "grave",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "Conferma con il numero di documenti della categoria; anteprima prima della creazione"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:79-84 filtri e ricerca stanno nello stato del componente, non nell'indirizzo",
+      "gravita": "lieve",
+      "classe": "stato-della-vista-non-nell-indirizzo",
+      "proposta": "Filtri nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce «Contenuti», una parola"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce «Contenuti» (locales/it/shell.json nav.voci.content) e titolo «Contenuti» (locales/it/admin.json content.title)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:100-108 chiama /v1/content e /v1/content/categories",
+      "misura": "processo A: con un ruolo di RTL che vede la voce, nessun 403 sulle due chiamate"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "content/[id] si apre dal titolo (content/page.tsx:197) e dai risultati della ricerca (content/page.tsx:371)"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "contenuti HR del tenant nel ramo Piattaforma della Configurazione (lib/menu-albero.ts:249, ramo cfg_piattaforma; la mappa precedente a lib/menu-albero.ts:79 la metteva in cfg_sito)",
+      "gravita": "media",
+      "classe": "sottogruppo-configurazione-disomogeneo",
+      "proposta": "Vedi PC-01"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/stato-pagina.tsx:32-44 StatoCaricamento è una rotella con «Caricamento», non lo scheletro della pagina",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro della tabella o delle carte in components/stato-pagina.tsx, con le righe e le colonne della pagina"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json content.emptyDescription «Creane uno con il modulo qui sopra» anche quando il vuoto nasce dai filtri o da chi non può creare",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Testo diverso per vuoto da filtri (con «Togli i filtri») e per chi non può creare"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:351-356 StatoErrore con Riprova per la ricerca; EntityTable per l'elenco"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "accesso negato dal guscio"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:508-509 se /v1/content/categories fallisce la scheda Categorie mostra «Nessuna categoria» (content.categories.empty) invece dell'errore",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Stato d'errore per la chiamata delle categorie"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:100-121 tre chiamate in parallelo",
+      "misura": "processo A: tempo alla pagina utilizzabile"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale degli agenti sui contenuti",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una fascia «Che cosa hanno trovato gli agenti» in testa alla pagina, alimentata dal Capo della Divisione IT, con il perché e il collegamento alla riga"
+    },
+    {
+      "criteri": [
+        "AG-02",
+        "AG-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale né proposta di agente"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:192-212 nessuna colonna autore, mentre il contratto porta authorUserId e authorName (packages/shared/src/schemas/content.ts:61-63)",
+      "gravita": "media",
+      "classe": "nessun-registro-delle-modifiche",
+      "proposta": "Colonna Autore e, nel dettaglio, la storia delle versioni con chi"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna frase di sintesi",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una riga: «3 regolamenti in revisione da più di 60 giorni»"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "creazione, modifica ed eliminazione sono API; non è verificato lo strumento dell'agente",
+      "misura": "cercare strumenti su content:create in apps/api/src/modules/agent-capabilities"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:57-59 lo stato si distingue solo per colore su «Pubblicato»; gli altri sono uguali",
+      "gravita": "lieve",
+      "classe": "stato-senza-colore-di-significato",
+      "proposta": "Vedi RA-07"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:248-307 campi con label e htmlFor"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:247 le intestazioni di colonna sono `text-[11px] uppercase tracking-wider`: titoli tutti in maiuscolo dentro la pagina, a 11 px",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "In components/data-table-panel.tsx:247 intestazioni in maiuscolo solo iniziale e almeno 12 px (text-xs)"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:216 h1 del PageHeader, carte con CardTitle h2"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-02",
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun dato personale altrui né aggregato sensibile"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Un portale dei contenuti HR di mercato tiene pubblico destinatario, conferme di lettura e scadenze di revisione dei regolamenti; questa pagina non li mostra (pagina di redazione senza sintesi). Nessuna fonte di mercato letta per questa pagina: giudizio dal codice",
+      "gravita": "lieve",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Pubblico, conferme di lettura e revisione periodica"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in dieci secondi si vede un modulo di inserimento",
+      "gravita": "media",
+      "classe": "modulo-di-creazione-sopra-il-titolo",
+      "proposta": "Elenco e sintesi per primi"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "con RTL popolata l'elenco dovrebbe essere pieno e senza residui di prova",
+      "misura": "su RTL: /v1/content non vuoto e senza documenti E2E"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "redazione di contenuti: la storia dei 36 mesi non è il tema"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "componenti di @heuresys/ui, schede e PageHeader comuni"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "content/page.tsx:233-325 il modulo di creazione (sei campi e un'area di testo di sei righe) occupa il primo schermo della scheda Documenti",
+      "gravita": "media",
+      "classe": "modulo-di-creazione-sopra-il-titolo",
+      "proposta": "Pulsante «Nuovo documento» che apre l'editor in una pagina o finestra"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "i documenti sono del tenant, non un catalogo comune (modules/content/repository.ts:248)"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ContentDocumentSchema porta autore, data e autore della pubblicazione, decorrenza e scadenza (schemas/content.ts:88-92); le colonne sono titolo, tipo, categoria, aggiornamento e stato (page.tsx:192-209), così un documento pubblicato e scaduto non si riconosce",
+      "gravita": "media",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "aggiungere le colonne decorrenza, scadenza e chi ha pubblicato, e un filtro «scaduti»"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "i documenti «in revisione» aspettano chi ha content:publish (modules/content/routes.ts:112; modules/content/service.ts:165); il filtro per stato c'è (page.tsx:93), ma l'elenco non dice chi li deve pubblicare, da quando aspettano né entro quando",
+      "gravita": "lieve",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "nella vista «in revisione» mostrare da quando il documento aspetta e chi può pubblicarlo"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non disegna legami: tabelle e moduli (page.tsx:192)"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna intestazione (titolo, tipo, categoria, aggiornato, stato: page.tsx:195-209) combacia con un termine del glossario (lib/glossario.ts:54), quindi nessuna spiegazione sbagliata"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "documento, categoria e stato hanno un solo significato nella pagina (page.tsx:202-209)"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "creazione e modifiche invalidano l'elenco e le categorie (page.tsx:143, page.tsx:157, page.tsx:166) e le persone leggono la stessa tabella (modules/content/repository.ts:548)"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta di un agente da approvare: i documenti li scrivono persone (page.tsx:131-133)"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "l'elenco è alimentato dalla creazione della pagina (page.tsx:143)"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun localStorage o sessionStorage, nessun appunto di revisione, nessun pulsante «copia le note» nei file della pagina (grep sulla cartella); la pagina parte a page.tsx:75"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le schede (page.tsx:228-533) contengono ciascuna la sua parte: la scheda dei documenti ha filtri e tabella (page.tsx:389-442)"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la lente documenti-da-rivedere dice «N pubblicati ma scaduti» e porta a /content (quadro/lenti.ts:509-522), che non ha né colonna né filtro sulla scadenza (page.tsx:192-209, page.tsx:389-442)",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "dare a /content il filtro dei documenti scaduti e portarci l'azione della lente"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "content:read è concesso anche a MANAGER (000087_content_permission_seed.sql:30), che ha perimetro di sottoalbero (scope/resolver.ts:158); la lente documenti-da-rivedere chiede $2 nullo (quadro/lenti.ts:514) e per lui conta zero, così il quadro scrive «Nessun documento fermo in revisione né scaduto» (quadro/lenti.ts:517) e conta la verifica (modules/quadro/service.ts:96; quadro-insight.tsx:96-98)",
+      "gravita": "media",
+      "classe": "verifica-esclusa-contata-come-fatta",
+      "proposta": "non scegliere una lente che il perimetro esclude, o toglierla dal conto delle verifiche e dirlo"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la risorsa content è dichiarata «contenuti editoriali» (data-classes.ts:227) e la pagina mostra documenti, non persone (page.tsx:192-209)"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "TENANT_ADMIN ha content:create, delete, publish, read e update (000210_tenant_admin_permission_allowlist.sql:92-96) e la pagina gli concede i comandi (page.tsx:131-133); ADR-0067 lo vuole senza ruolo sui contenuti e lascia questi permessi come seguito aperto (0067_amministratore_tenant_fuori_dai_mandati_hr.md:35)",
+      "gravita": "media",
+      "classe": "mandato-tecnico-vede-contenuti-hr",
+      "proposta": "togliere a TENANT_ADMIN la scrittura e la pubblicazione dei documenti HR, come chiede ADR-0067, o decidere il seguito con ADR-0064"
+    },
+    {
+      "criteri": [
+        "VA-14",
+        "VA-16",
+        "VA-17",
+        "VA-18",
+        "VD-13",
+        "VD-14",
+        "VD-16",
+        "AG-11",
+        "RS-05",
+        "RS-09",
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina gestisce i documenti editoriali del tenant (page.tsx:192): nessun piano o Gantt, nessun raggiungimento, previsione o confronto fra periodi, nessun obbligo normativo, nessuno scenario, nessun punteggio su una persona; non è una pagina di controllo degli agenti; nessun campo mascherato, nessun dato riservato (valutazione, rischio di uscita, retribuzione, successione), nessun modulo in cui la persona scriva di sé"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la colonna stato mostra «pubblicato» (page.tsx:209), ma le persone leggono solo i documenti pubblicati dentro decorrenza e scadenza (modules/content/repository.ts:548-549): un documento scaduto o non ancora in vigore appare pubblicato e nessuno lo vede",
+      "gravita": "media",
+      "classe": "configurato-mostrato-come-vigente",
+      "proposta": "mostrare come stato «scaduto» o «non ancora in vigore» ciò che il server esclude"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i documenti da decidere si leggono dal loro stato (page.tsx:93), non da un avviso"
+    },
+    {
+      "criteri": [
+        "AG-12",
+        "AG-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non nomina agenti: il quadro si presenta come «Da guardare» (it/common.json:2673)"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "TENANT_ADMIN legge i contenuti (000210_tenant_admin_permission_allowlist.sql:95) con perimetro «self»: su /content (quadro-aree.ts:68) chi ha perimetro «self» (resolver: scope/resolver.ts:162) riceve solo le lenti personali (modules/quadro/service.ts:59), e dove la pagina non ne ha riceve quelle dell'area personale (modules/quadro/service.ts:64-65)",
+      "gravita": "lieve",
+      "classe": "segnali-non-pertinenti-alla-pagina",
+      "proposta": "dare alla pagina solo le lenti del suo argomento; a chi non ne ha nessuna, nessun quadro invece delle lenti personali di ripiego"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la voce del quadro (quadro-insight.tsx:34-77) mostra titolo, dettaglio e azione, senza «utile», «inutile» o «sbagliata perché»: il giudizio non torna a chi ha prodotto il segnale",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "aggiungere a ogni voce del quadro un giudizio utile/inutile con un perché facoltativo, salvato con la chiave della lente, e usarlo per tarare le lenti"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le letture filtrano document_tenant_id (modules/content/repository.ts:248, modules/content/repository.ts:268, modules/content/repository.ts:297); solo PLATFORM_ADMIN è senza filtro (modules/content/service.ts:31-34)"
+    }
+  ]
 }

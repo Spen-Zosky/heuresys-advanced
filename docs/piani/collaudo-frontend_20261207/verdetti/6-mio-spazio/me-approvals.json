@@ -1,1067 +1,1149 @@
 {
- "rotta": "/me/approvals",
- "gruppo": "IL MIO SPAZIO",
- "sottogruppo": "Il mio lavoro",
- "voce": "Le mie approvazioni",
- "file": "apps/web/src/app/(authenticated)/me/approvals/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «Il mio spazio» (locales/it/shell.json:13) si legge in maiuscolo"
-  },
-  {
-   "criteri": [
-    "NV-05",
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «Le mie approvazioni» (locales/it/shell.json:94) e sottogruppo «Il mio lavoro» (locales/it/shell.json:180) restano con le parole piene in minuscolo",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "Iniziale maiuscola per ogni parola piena della voce e del sottogruppo («Le Mie Approvazioni», «Il Mio Lavoro»)"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "lib/agente/pagine-idonee.generated.ts:62 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
-   "misura": "processo A: domanda all'assistente su un dato della pagina con due persone di RTL (un impiegato di filiale e un capo con persone in catena)"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il tempo di risposta delle chiamate non si legge dal codice",
-   "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL, annotando le chiamate /v1/* lente"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "gli errori di rete e di console si vedono solo dal vivo",
-   "misura": "processo A: aprire e usare la pagina con una persona di RTL e leggere rete e console"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "le uscite dal guscio si vedono solo a video",
-   "misura": "processo A: schermate a 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto, tastiera e fuoco si misurano solo dal vivo",
-   "misura": "processo A: axe e giro da tastiera sulla pagina"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la larghezza delle colonne dipende dai dati di RTL",
-   "misura": "processo A: larghezze delle colonne a 1440 px con i dati di una persona di RTL"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il ripiegamento a 390 px si vede solo a video",
-   "misura": "processo A: la tabella a 390 px"
-  },
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:23 la pagina legge /v1/me/approvals, le richieste create da chi guarda (me/repository.ts:714)"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "i tre conteggi (page.tsx:43-52) e la tabella non dicono di quale insieme parlano (tutte le richieste di sempre, di ogni tipo, create dalla persona)",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "«Le richieste che hai fatto, dal …»"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Le mie approvazioni» e «Le mie richieste» mostrano le stesse richieste della persona: qui tutte quelle che ha creato (me/repository.ts:714), là quelle di tipo richiesta e ferie (me-requests/repository.ts:72-73), con colonne diverse; le due pagine si rimandano l'una all'altra (me/requests/page.tsx:210, me/time-off/page.tsx:207)",
-   "gravita": "grave",
-   "classe": "pagina-doppione",
-   "proposta": "Una pagina sola per le richieste della persona (con chi decide); «Le mie approvazioni» diventa la coda delle decisioni che la persona deve dare"
-  },
-  {
-   "criteri": [
-    "PC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "tre conteggi e una tabella (page.tsx:43-88): nessuna eccezione (richieste ferme da troppo) né tendenza",
-   "gravita": "lieve",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Le richieste in attesa più vecchie in testa"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«In attesa» conta tutto ciò che non è approvato, applicato o respinto (me/repository.ts:727-728): se nasce uno stato nuovo finisce fra le attese senza dirlo; oggi gli stati ammessi sono quattro (000132_approval_runtime.sql:52)",
-   "gravita": "media",
-   "classe": "etichetta-che-inganna",
-   "proposta": "Contare per stato esplicito e dichiarare il resto"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "me/routes.ts:332-335 la rotta è self: created_by = chi guarda (me/repository.ts:714)"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la descrizione «Stato delle tue richieste di approvazione» (locales/it/ess.json:860) non dice che qui non ci sono le approvazioni da dare",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Descrizione che dica che cosa c'è e dove sono le decisioni da dare"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "un contesto, le richieste della persona, ha due pagine (questa e me/requests/page.tsx:46-48); l'altro contesto, le approvazioni da dare, non ha pagina nel gruppo e sta sparso nella posta (me/inbox/page.tsx:128-130) e nella casella per conto di altri (me/delegations/page.tsx:232-261)",
-   "gravita": "grave",
-   "classe": "pagina-doppione",
-   "proposta": "Una pagina per contesto: richieste mie, decisioni mie"
-  },
-  {
-   "criteri": [
-    "PC-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun catalogo"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "«In attesa» qui (me/repository.ts:728) e «in attesa» in Le mie richieste (me/requests/page.tsx:119) contano insiemi diversi (tutti i tipi contro due tipi, me-requests/repository.ts:73)",
-   "misura": "con una persona di RTL: confrontare i due numeri «in attesa» e spiegare la differenza"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la data della decisione arriva (me/repository.ts:720) e la tabella non la mostra (page.tsx:73-87)",
-   "gravita": "lieve",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Colonna «Decisa il»"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "un conteggio assente si scrive 0 (`s.value ?? 0`, page.tsx:47)",
-   "gravita": "media",
-   "classe": "zero-per-mancante",
-   "proposta": "Trattino con il motivo"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "i titoli e gli stati sono dati di RTL",
-   "misura": "processo A: le richieste di una persona di RTL, controllando che titoli e stati abbiano senso"
-  },
-  {
-   "criteri": [
-    "VD-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "i conteggi dicono che cosa contano: «In attesa», «Approvate», «Respinte» (locales/it/ess.json:863-865)"
-  },
-  {
-   "criteri": [
-    "VD-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "i conteggi sono di tutte le richieste di sempre (me/repository.ts:707-715, nessun periodo)",
-   "gravita": "lieve",
-   "classe": "misura-senza-periodo",
-   "proposta": "Periodo dichiarato o selezionabile"
-  },
-  {
-   "criteri": [
-    "VD-07",
-    "VD-13",
-    "VD-14"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun dato d'industria, raggiungimento o previsione"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la priorità è sempre «Media»: le richieste di ferie e quelle dell'impiegato la fissano a MEDIUM (time-off/service.ts:128, me-requests/service.ts:69), e la colonna la mostra per ogni riga (page.tsx:84)",
-   "gravita": "media",
-   "classe": "colonna-costante-o-vuota-per-costruzione",
-   "proposta": "Togliere la colonna o darle un significato"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo di prova (page.tsx:33-94)"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "i conteggi per stato li fa l'API su tutto l'insieme (me/repository.ts:723-730)"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "data di creazione con fmt.data (page.tsx:85)"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una riga per richiesta di approvazione (me/repository.ts:711)"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la domanda che il nome promette («che cosa devo approvare») non ha risposta: la pagina mostra solo le richieste fatte dalla persona (me/repository.ts:714; locales/it/ess.json:860)",
-   "gravita": "grave",
-   "classe": "etichetta-che-inganna",
-   "proposta": "La voce mostra le decisioni da dare, con chi chiede e da quando"
-  },
-  {
-   "criteri": [
-    "VA-02",
-    "VA-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "tabella delle richieste con titolo, processo, priorità, data e stato (page.tsx:73-87): niente che dica dove una richiesta è ferma",
-   "gravita": "lieve",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Chi la tiene e da quanti giorni"
-  },
-  {
-   "criteri": [
-    "VA-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«In attesa» senza confronto: quante oltre i tempi (page.tsx:43-52)",
-   "gravita": "lieve",
-   "classe": "indicatore-senza-soglia",
-   "proposta": "Quante oltre la scadenza"
-  },
-  {
-   "criteri": [
-    "VA-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun andamento delle richieste nel tempo (page.tsx:43-52)",
-   "gravita": "lieve",
-   "classe": "fotografia-senza-andamento",
-   "proposta": "Richieste per mese e tempo medio di decisione"
-  },
-  {
-   "criteri": [
-    "VA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "una richiesta ferma da settimane non si segnala: nessuna colonna d'attesa (page.tsx:73-87)",
-   "gravita": "lieve",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Segnale e proposta (sollecito)"
-  },
-  {
-   "criteri": [
-    "VA-07",
-    "VA-09",
-    "VA-14",
-    "VA-16",
-    "VA-17"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "elenco di richieste: nessuna scomposizione, proiezione, piano, obbligo o scenario"
-  },
-  {
-   "criteri": [
-    "VA-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ordine per data di creazione (me/repository.ts:715), non per attesa o scadenza",
-   "gravita": "lieve",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "In attesa prima, le più vecchie in testa"
-  },
-  {
-   "criteri": [
-    "VA-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "tre carte grandi per tre numeri (page.tsx:43-52)",
-   "gravita": "lieve",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Una riga di conteggi"
-  },
-  {
-   "criteri": [
-    "VA-11"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la colonna Priorità è costante (page.tsx:84)",
-   "gravita": "lieve",
-   "classe": "colonna-costante-o-vuota-per-costruzione",
-   "proposta": "Toglierla"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la riga apre la scheda generica della tabella con le stesse colonne (components/data-table-panel.tsx:271, components/data-table-panel.tsx:303-310): non si arriva alla richiesta né a chi la tiene",
-   "gravita": "media",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "La riga apre la richiesta con i passi e chi decide"
-  },
-  {
-   "criteri": [
-    "VA-13"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "data della decisione e tipo della richiesta arrivano (me/repository.ts:718-720) e non si mostrano (page.tsx:73-87)",
-   "gravita": "lieve",
-   "classe": "dato-calcolato-e-scartato",
-   "proposta": "Mostrarli"
-  },
-  {
-   "criteri": [
-    "VA-15"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "per le richieste in attesa non si vede chi deve decidere né da quanti giorni (la query non legge i passi, me/repository.ts:707-715); Le mie richieste lo sa fare (me-requests/repository.ts:61-69)",
-   "gravita": "grave",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "Colonne «Chi decide» e «In attesa da»"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "conteggi in carte e richieste in tabella (page.tsx:43-88)"
-  },
-  {
-   "criteri": [
-    "RA-02",
-    "RA-03",
-    "RA-04",
-    "RA-08",
-    "RA-09",
-    "RA-10",
-    "RA-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico né decimale"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il titolo è quello salvato (page.tsx:74): per le ferie «Time off VACATION 2026-… → … (Ng)» (time-off/service.ts:125)",
-   "gravita": "media",
-   "classe": "testo-composto-nel-server",
-   "proposta": "Titolo ricomposto dai metadati come in Le mie richieste (me/requests/page.tsx:92-93)"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "date ISO e la «g» di giorni dentro il titolo delle ferie (time-off/service.ts:125) mostrato così (page.tsx:74)",
-   "gravita": "media",
-   "classe": "data-iso-a-video",
-   "proposta": "Date gg/mm/aaaa e «giorni»"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "stato con EnumStatusBadge, colori del dominio approvalStatus (page.tsx:86)"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Le mie approvazioni» (locales/it/shell.json:94) si legge come «le approvazioni che devo dare», ma la pagina mostra le richieste che la persona ha fatto (locales/it/ess.json:860)",
-   "gravita": "grave",
-   "classe": "etichetta-che-inganna",
-   "proposta": "Rinominare in «Le mie richieste» e unire, oppure mostrare le approvazioni da dare"
-  },
-  {
-   "criteri": [
-    "ET-02",
-    "ET-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun indicatore che chieda un aiuto"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il codice del tipo d'assenza («VACATION») dentro il titolo delle ferie (time-off/service.ts:125; page.tsx:74)",
-   "gravita": "media",
-   "classe": "codice-tecnico-a-video",
-   "proposta": "Nome del tipo"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Time off …» in una tabella italiana (time-off/service.ts:125; page.tsx:74)",
-   "gravita": "media",
-   "classe": "termine-inglese-nel-testo-italiano",
-   "proposta": "Titolo nella lingua di chi guarda"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la stessa cosa si chiama «Le mie approvazioni» (locales/it/shell.json:94), «Approvazioni» (locales/it/ess.json:282), «Segui lo stato» (locales/it/ess.json:271), «Seguila nelle approvazioni» (locales/it/ess.json:1069), e «Le mie richieste» nella pagina sorella",
-   "gravita": "media",
-   "classe": "un-concetto-molti-nomi",
-   "proposta": "Un nome"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun nome di persona nella tabella"
-  },
-  {
-   "criteri": [
-    "ET-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "intestazioni in maiuscolo a 11 px (components/data-table-panel.tsx:247)",
-   "gravita": "lieve",
-   "classe": "intestazioni-tabella-maiuscole-11px",
-   "proposta": "Maiuscoletto normale a 12 px"
-  },
-  {
-   "criteri": [
-    "ET-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titoli di colonna che dicono il contenuto (locales/it/ess.json:869-873)"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "vuoto ed errore con parole umane (locales/it/ess.json:861, locales/it/ess.json:867-868)"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«In attesa» conta ogni stato che non sia approvato, applicato o respinto (me/repository.ts:726-728)",
-   "gravita": "media",
-   "classe": "etichetta-che-inganna",
-   "proposta": "Contare lo stato PENDING"
-  },
-  {
-   "criteri": [
-    "ET-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«approvazioni» vuol dire qui le proprie richieste (locales/it/ess.json:860) e nella posta le decisioni da dare (locales/it/ess.json:342)",
-   "gravita": "media",
-   "classe": "stesso-nome-per-concetti-diversi",
-   "proposta": "Due parole per due cose"
-  },
-  {
-   "criteri": [
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "manca la colonna che serve, chi decide (page.tsx:73-87), e c'è una colonna costante (page.tsx:84)",
-   "gravita": "media",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Chi decide e da quando al posto della priorità"
-  },
-  {
-   "criteri": [
-    "TB-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Creata» non dice che cosa (data di invio) e le intestazioni sono maiuscole a 11 px (components/data-table-panel.tsx:247; locales/it/ess.json:872)",
-   "gravita": "lieve",
-   "classe": "intestazioni-tabella-maiuscole-11px",
-   "proposta": "«Inviata il»"
-  },
-  {
-   "criteri": [
-    "TB-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "cinque colonne brevi (page.tsx:73-87)"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "pagine da 25 con il totale (components/data-table-panel.tsx:131, components/data-table-panel.tsx:315-320)"
-  },
-  {
-   "criteri": [
-    "TB-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun ordinamento per colonna (components/data-table-panel.tsx senza ordinamento; page.tsx:65-88)",
-   "gravita": "lieve",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Ordinamento per data e stato"
-  },
-  {
-   "criteri": [
-    "TB-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun filtro per stato o tipo sopra la tabella (page.tsx:64-89)",
-   "gravita": "lieve",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Filtro per stato, «Tutti» in testa"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "lo stato è l'ultima colonna (page.tsx:86)"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "le celle vuote dicono «—» (page.tsx:74; components/data-table-panel.tsx:290)"
-  },
-  {
-   "criteri": [
-    "TB-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la riga apre una scheda che ripete le colonne (components/data-table-panel.tsx:303-310)",
-   "gravita": "media",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "Scheda della richiesta con i passi"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna colonna numerica da sommare"
-  },
-  {
-   "criteri": [
-    "SP-01",
-    "SP-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "carte della stessa forma e larghezza max-w-5xl come le sorelle (page.tsx:34, page.tsx:43)"
-  },
-  {
-   "criteri": [
-    "SP-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "conteggi e tabella, senza segnali (page.tsx:43-88)",
-   "gravita": "lieve",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Le richieste ferme in testa"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una tabella a pagine (page.tsx:62-63)"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "intestazione standard (page.tsx:35)"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "i conteggi in alto, il dettaglio sotto (page.tsx:43-88)"
-  },
-  {
-   "criteri": [
-    "SP-08",
-    "SP-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun modulo né schede"
-  },
-  {
-   "criteri": [
-    "IN-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il clic sulla riga apre la scheda con le stesse colonne (components/data-table-panel.tsx:271)",
-   "gravita": "media",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "Scheda della richiesta"
-  },
-  {
-   "criteri": [
-    "IN-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun comando finto"
-  },
-  {
-   "criteri": [
-    "IN-03",
-    "IN-04",
-    "IN-05",
-    "IN-08",
-    "IN-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di sola lettura"
-  },
-  {
-   "criteri": [
-    "IN-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la finestra della riga non spiega niente in più (components/data-table-panel.tsx:299-311)",
-   "gravita": "lieve",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "Finestra con i passi e chi decide"
-  },
-  {
-   "criteri": [
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la riga apribile lo è davvero (components/data-table-panel.tsx:267-271)"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la pagina della tabella non sta nell'indirizzo (components/data-table-panel.tsx:126)",
-   "gravita": "lieve",
-   "classe": "stato-non-nell-indirizzo",
-   "proposta": "Pagina nell'indirizzo"
-  },
-  {
-   "criteri": [
-    "IN-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun rimando"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce «Le mie approvazioni» (locales/it/shell.json:94), titolo «Le mie approvazioni» (locales/it/ess.json:859)"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la voce non chiede permessi (000168_me_f5_personal_area.sql:49) e la rotta chiede approval:read:self (me/routes.ts:333), dato a PLATFORM_ADMIN, TENANT_ADMIN, READ_ONLY e USER (000168_me_f5_personal_area.sql:34-35)",
-   "misura": "query su RTL: persone attive senza un ruolo che porti approval:read:self; con una di loro aprire la voce"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "lib/menu-albero.ts:352 la rotta è una voce del sottogruppo"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di primo livello"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "richieste della persona: perimetro del gruppo"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "attesa con cerchio e testo (page.tsx:38; components/stato-pagina.tsx:42-43)",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro di carte e tabella"
-  },
-  {
-   "criteri": [
-    "ST-02",
-    "ST-03",
-    "ST-04",
-    "ST-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "un'unica chiamata; vuoto, errore e 403 passano da StatoVuoto e StatoErrore (page.tsx:39-40, page.tsx:55-60; components/stato-pagina.tsx:130-131)"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il riquadro degli agenti sta in testa (components/intestazione-pagina.tsx:43)"
-  },
-  {
-   "criteri": [
-    "AG-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il riquadro apre l'area personale (lib/quadro-aree.ts:51) e parla di obiettivi e formazione (quadro/lenti.ts:623-661), niente sulle richieste ferme",
-   "gravita": "lieve",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Una lente sulle richieste della persona ferme oltre i tempi"
-  },
-  {
-   "criteri": [
-    "AG-03",
-    "AG-04",
-    "AG-08",
-    "AG-09",
-    "AG-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna proposta, azione o verifica"
-  },
-  {
-   "criteri": [
-    "AG-06",
-    "AG-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "i segnali del riquadro sono frasi (quadro/lenti.ts:657)"
-  },
-  {
-   "criteri": [
-    "AC-02",
-    "AC-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "lo stato è testo nella pastiglia (page.tsx:86); la tabella ha la didascalia (page.tsx:72)"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "intestazioni a 11 px (components/data-table-panel.tsx:247)",
-   "gravita": "lieve",
-   "classe": "intestazioni-tabella-maiuscole-11px",
-   "proposta": "12 px"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "un titolo di pagina, una tabella con didascalia (page.tsx:35, page.tsx:72)"
-  },
-  {
-   "criteri": [
-    "RS-01",
-    "RS-02",
-    "RS-03",
-    "RS-05",
-    "RS-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "solo le richieste della persona: nessun dato di altri"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun comando"
-  },
-  {
-   "criteri": [
-    "RS-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce personale senza classi, di proposito (000315_classi_di_dato_delle_voci_di_menu.sql:24)"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "in Workday la posta è il luogo unico delle azioni da fare, con l'approvazione delle ferie (scheda di collaudo, B6), e in SuccessFactors le cose da fare stanno nella Home con la scadenza; qui la voce delle approvazioni non contiene nessuna approvazione da dare (me/repository.ts:714)",
-   "gravita": "grave",
-   "classe": "etichetta-che-inganna",
-   "proposta": "Una coda delle decisioni da dare, con scadenze"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "chi apre la voce aspetta decisioni da dare e trova le proprie richieste (locales/it/ess.json:860)",
-   "gravita": "media",
-   "classe": "etichetta-che-inganna",
-   "proposta": "Contenuto uguale al nome"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la colonna Priorità dice sempre la stessa cosa (page.tsx:84)",
-   "gravita": "lieve",
-   "classe": "colonna-costante-o-vuota-per-costruzione",
-   "proposta": "Toglierla"
-  },
-  {
-   "criteri": [
-    "MK-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun andamento (page.tsx:43-52)",
-   "gravita": "lieve",
-   "classe": "fotografia-senza-andamento",
-   "proposta": "Andamento dei tempi di decisione"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "doppione di Le mie richieste con un'altra forma (page.tsx:65-88 contro me/requests/page.tsx:121-151)",
-   "gravita": "media",
-   "classe": "pagina-doppione",
-   "proposta": "Una pagina"
-  },
-  {
-   "criteri": [
-    "MK-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "richieste vere del flusso d'approvazione (me/repository.ts:707-715)"
-  },
-  {
-   "criteri": [
-    "MK-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuno strumento interno"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/me/approvals",
+  "gruppo": "IL MIO SPAZIO",
+  "sottogruppo": "Il mio lavoro",
+  "voce": "Le mie approvazioni",
+  "file": "apps/web/src/app/(authenticated)/me/approvals/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «Il mio spazio» (locales/it/shell.json:13) si legge in maiuscolo"
+    },
+    {
+      "criteri": [
+        "NV-05",
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «Le mie approvazioni» (locales/it/shell.json:94) e sottogruppo «Il mio lavoro» (locales/it/shell.json:180) restano con le parole piene in minuscolo",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "Iniziale maiuscola per ogni parola piena della voce e del sottogruppo («Le Mie Approvazioni», «Il Mio Lavoro»)"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "lib/agente/pagine-idonee.generated.ts:62 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con due persone di RTL (un impiegato di filiale e un capo con persone in catena)"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il tempo di risposta delle chiamate non si legge dal codice",
+      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL, annotando le chiamate /v1/* lente"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "gli errori di rete e di console si vedono solo dal vivo",
+      "misura": "processo A: aprire e usare la pagina con una persona di RTL e leggere rete e console"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "le uscite dal guscio si vedono solo a video",
+      "misura": "processo A: schermate a 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco si misurano solo dal vivo",
+      "misura": "processo A: axe e giro da tastiera sulla pagina"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne dipende dai dati di RTL",
+      "misura": "processo A: larghezze delle colonne a 1440 px con i dati di una persona di RTL"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento a 390 px si vede solo a video",
+      "misura": "processo A: la tabella a 390 px"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:23 la pagina legge /v1/me/approvals, le richieste create da chi guarda (me/repository.ts:714)"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "i tre conteggi (page.tsx:43-52) e la tabella non dicono di quale insieme parlano (tutte le richieste di sempre, di ogni tipo, create dalla persona)",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "«Le richieste che hai fatto, dal …»"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Le mie approvazioni» e «Le mie richieste» mostrano le stesse richieste della persona: qui tutte quelle che ha creato (me/repository.ts:714), là quelle di tipo richiesta e ferie (me-requests/repository.ts:72-73), con colonne diverse; le due pagine si rimandano l'una all'altra (me/requests/page.tsx:210, me/time-off/page.tsx:207)",
+      "gravita": "grave",
+      "classe": "pagina-doppione",
+      "proposta": "Una pagina sola per le richieste della persona (con chi decide); «Le mie approvazioni» diventa la coda delle decisioni che la persona deve dare"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tre conteggi e una tabella (page.tsx:43-88): nessuna eccezione (richieste ferme da troppo) né tendenza",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Le richieste in attesa più vecchie in testa"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«In attesa» conta tutto ciò che non è approvato, applicato o respinto (me/repository.ts:727-728): se nasce uno stato nuovo finisce fra le attese senza dirlo; oggi gli stati ammessi sono quattro (000132_approval_runtime.sql:52)",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Contare per stato esplicito e dichiarare il resto"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "me/routes.ts:332-335 la rotta è self: created_by = chi guarda (me/repository.ts:714)"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la descrizione «Stato delle tue richieste di approvazione» (locales/it/ess.json:860) non dice che qui non ci sono le approvazioni da dare",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Descrizione che dica che cosa c'è e dove sono le decisioni da dare"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un contesto, le richieste della persona, ha due pagine (questa e me/requests/page.tsx:46-48); l'altro contesto, le approvazioni da dare, non ha pagina nel gruppo e sta sparso nella posta (me/inbox/page.tsx:128-130) e nella casella per conto di altri (me/delegations/page.tsx:232-261)",
+      "gravita": "grave",
+      "classe": "pagina-doppione",
+      "proposta": "Una pagina per contesto: richieste mie, decisioni mie"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun catalogo"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "«In attesa» qui (me/repository.ts:728) e «in attesa» in Le mie richieste (me/requests/page.tsx:119) contano insiemi diversi (tutti i tipi contro due tipi, me-requests/repository.ts:73)",
+      "misura": "con una persona di RTL: confrontare i due numeri «in attesa» e spiegare la differenza"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la data della decisione arriva (me/repository.ts:720) e la tabella non la mostra (page.tsx:73-87)",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Colonna «Decisa il»"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un conteggio assente si scrive 0 (`s.value ?? 0`, page.tsx:47)",
+      "gravita": "media",
+      "classe": "zero-per-mancante",
+      "proposta": "Trattino con il motivo"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "i titoli e gli stati sono dati di RTL",
+      "misura": "processo A: le richieste di una persona di RTL, controllando che titoli e stati abbiano senso"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i conteggi dicono che cosa contano: «In attesa», «Approvate», «Respinte» (locales/it/ess.json:863-865)"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "i conteggi sono di tutte le richieste di sempre (me/repository.ts:707-715, nessun periodo)",
+      "gravita": "lieve",
+      "classe": "misura-senza-periodo",
+      "proposta": "Periodo dichiarato o selezionabile"
+    },
+    {
+      "criteri": [
+        "VD-07",
+        "VD-13",
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato d'industria, raggiungimento o previsione"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la priorità è sempre «Media»: le richieste di ferie e quelle dell'impiegato la fissano a MEDIUM (time-off/service.ts:128, me-requests/service.ts:69), e la colonna la mostra per ogni riga (page.tsx:84)",
+      "gravita": "media",
+      "classe": "colonna-costante-o-vuota-per-costruzione",
+      "proposta": "Togliere la colonna o darle un significato"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo di prova (page.tsx:33-94)"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i conteggi per stato li fa l'API su tutto l'insieme (me/repository.ts:723-730)"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "data di creazione con fmt.data (page.tsx:85)"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una riga per richiesta di approvazione (me/repository.ts:711)"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la domanda che il nome promette («che cosa devo approvare») non ha risposta: la pagina mostra solo le richieste fatte dalla persona (me/repository.ts:714; locales/it/ess.json:860)",
+      "gravita": "grave",
+      "classe": "etichetta-che-inganna",
+      "proposta": "La voce mostra le decisioni da dare, con chi chiede e da quando"
+    },
+    {
+      "criteri": [
+        "VA-02",
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tabella delle richieste con titolo, processo, priorità, data e stato (page.tsx:73-87): niente che dica dove una richiesta è ferma",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Chi la tiene e da quanti giorni"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«In attesa» senza confronto: quante oltre i tempi (page.tsx:43-52)",
+      "gravita": "lieve",
+      "classe": "indicatore-senza-soglia",
+      "proposta": "Quante oltre la scadenza"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun andamento delle richieste nel tempo (page.tsx:43-52)",
+      "gravita": "lieve",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Richieste per mese e tempo medio di decisione"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "una richiesta ferma da settimane non si segnala: nessuna colonna d'attesa (page.tsx:73-87)",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Segnale e proposta (sollecito)"
+    },
+    {
+      "criteri": [
+        "VA-07",
+        "VA-09",
+        "VA-14",
+        "VA-16",
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "elenco di richieste: nessuna scomposizione, proiezione, piano, obbligo o scenario"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ordine per data di creazione (me/repository.ts:715), non per attesa o scadenza",
+      "gravita": "lieve",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "In attesa prima, le più vecchie in testa"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tre carte grandi per tre numeri (page.tsx:43-52)",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Una riga di conteggi"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la colonna Priorità è costante (page.tsx:84)",
+      "gravita": "lieve",
+      "classe": "colonna-costante-o-vuota-per-costruzione",
+      "proposta": "Toglierla"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la riga apre la scheda generica della tabella con le stesse colonne (components/data-table-panel.tsx:271, components/data-table-panel.tsx:303-310): non si arriva alla richiesta né a chi la tiene",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "La riga apre la richiesta con i passi e chi decide"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "data della decisione e tipo della richiesta arrivano (me/repository.ts:718-720) e non si mostrano (page.tsx:73-87)",
+      "gravita": "lieve",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Mostrarli"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "per le richieste in attesa non si vede chi deve decidere né da quanti giorni (la query non legge i passi, me/repository.ts:707-715); Le mie richieste lo sa fare (me-requests/repository.ts:61-69)",
+      "gravita": "grave",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "Colonne «Chi decide» e «In attesa da»"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "conteggi in carte e richieste in tabella (page.tsx:43-88)"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-08",
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico né decimale"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il titolo è quello salvato (page.tsx:74): per le ferie «Time off VACATION 2026-… → … (Ng)» (time-off/service.ts:125)",
+      "gravita": "media",
+      "classe": "testo-composto-nel-server",
+      "proposta": "Titolo ricomposto dai metadati come in Le mie richieste (me/requests/page.tsx:92-93)"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "date ISO e la «g» di giorni dentro il titolo delle ferie (time-off/service.ts:125) mostrato così (page.tsx:74)",
+      "gravita": "media",
+      "classe": "data-iso-a-video",
+      "proposta": "Date gg/mm/aaaa e «giorni»"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "stato con EnumStatusBadge, colori del dominio approvalStatus (page.tsx:86)"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Le mie approvazioni» (locales/it/shell.json:94) si legge come «le approvazioni che devo dare», ma la pagina mostra le richieste che la persona ha fatto (locales/it/ess.json:860)",
+      "gravita": "grave",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Rinominare in «Le mie richieste» e unire, oppure mostrare le approvazioni da dare"
+    },
+    {
+      "criteri": [
+        "ET-02",
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore che chieda un aiuto"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il codice del tipo d'assenza («VACATION») dentro il titolo delle ferie (time-off/service.ts:125; page.tsx:74)",
+      "gravita": "media",
+      "classe": "codice-tecnico-a-video",
+      "proposta": "Nome del tipo"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Time off …» in una tabella italiana (time-off/service.ts:125; page.tsx:74)",
+      "gravita": "media",
+      "classe": "termine-inglese-nel-testo-italiano",
+      "proposta": "Titolo nella lingua di chi guarda"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la stessa cosa si chiama «Le mie approvazioni» (locales/it/shell.json:94), «Approvazioni» (locales/it/ess.json:282), «Segui lo stato» (locales/it/ess.json:271), «Seguila nelle approvazioni» (locales/it/ess.json:1069), e «Le mie richieste» nella pagina sorella",
+      "gravita": "media",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Un nome"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun nome di persona nella tabella"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "intestazioni in maiuscolo a 11 px (components/data-table-panel.tsx:247)",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "Maiuscoletto normale a 12 px"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titoli di colonna che dicono il contenuto (locales/it/ess.json:869-873)"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "vuoto ed errore con parole umane (locales/it/ess.json:861, locales/it/ess.json:867-868)"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«In attesa» conta ogni stato che non sia approvato, applicato o respinto (me/repository.ts:726-728)",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Contare lo stato PENDING"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«approvazioni» vuol dire qui le proprie richieste (locales/it/ess.json:860) e nella posta le decisioni da dare (locales/it/ess.json:342)",
+      "gravita": "media",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "Due parole per due cose"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "manca la colonna che serve, chi decide (page.tsx:73-87), e c'è una colonna costante (page.tsx:84)",
+      "gravita": "media",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Chi decide e da quando al posto della priorità"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Creata» non dice che cosa (data di invio) e le intestazioni sono maiuscole a 11 px (components/data-table-panel.tsx:247; locales/it/ess.json:872)",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "«Inviata il»"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "cinque colonne brevi (page.tsx:73-87)"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pagine da 25 con il totale (components/data-table-panel.tsx:131, components/data-table-panel.tsx:315-320)"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun ordinamento per colonna (components/data-table-panel.tsx senza ordinamento; page.tsx:65-88)",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ordinamento per data e stato"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun filtro per stato o tipo sopra la tabella (page.tsx:64-89)",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Filtro per stato, «Tutti» in testa"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lo stato è l'ultima colonna (page.tsx:86)"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le celle vuote dicono «—» (page.tsx:74; components/data-table-panel.tsx:290)"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la riga apre una scheda che ripete le colonne (components/data-table-panel.tsx:303-310)",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Scheda della richiesta con i passi"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna colonna numerica da sommare"
+    },
+    {
+      "criteri": [
+        "SP-01",
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "carte della stessa forma e larghezza max-w-5xl come le sorelle (page.tsx:34, page.tsx:43)"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "conteggi e tabella, senza segnali (page.tsx:43-88)",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Le richieste ferme in testa"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una tabella a pagine (page.tsx:62-63)"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazione standard (page.tsx:35)"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i conteggi in alto, il dettaglio sotto (page.tsx:43-88)"
+    },
+    {
+      "criteri": [
+        "SP-08",
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo né schede"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il clic sulla riga apre la scheda con le stesse colonne (components/data-table-panel.tsx:271)",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Scheda della richiesta"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando finto"
+    },
+    {
+      "criteri": [
+        "IN-03",
+        "IN-04",
+        "IN-05",
+        "IN-08",
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di sola lettura"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la finestra della riga non spiega niente in più (components/data-table-panel.tsx:299-311)",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Finestra con i passi e chi decide"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la riga apribile lo è davvero (components/data-table-panel.tsx:267-271)"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina della tabella non sta nell'indirizzo (components/data-table-panel.tsx:126)",
+      "gravita": "lieve",
+      "classe": "stato-non-nell-indirizzo",
+      "proposta": "Pagina nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun rimando"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce «Le mie approvazioni» (locales/it/shell.json:94), titolo «Le mie approvazioni» (locales/it/ess.json:859)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la voce non chiede permessi (000168_me_f5_personal_area.sql:49) e la rotta chiede approval:read:self (me/routes.ts:333), dato a PLATFORM_ADMIN, TENANT_ADMIN, READ_ONLY e USER (000168_me_f5_personal_area.sql:34-35)",
+      "misura": "query su RTL: persone attive senza un ruolo che porti approval:read:self; con una di loro aprire la voce"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lib/menu-albero.ts:352 la rotta è una voce del sottogruppo"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "richieste della persona: perimetro del gruppo"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "attesa con cerchio e testo (page.tsx:38; components/stato-pagina.tsx:42-43)",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro di carte e tabella"
+    },
+    {
+      "criteri": [
+        "ST-02",
+        "ST-03",
+        "ST-04",
+        "ST-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "un'unica chiamata; vuoto, errore e 403 passano da StatoVuoto e StatoErrore (page.tsx:39-40, page.tsx:55-60; components/stato-pagina.tsx:130-131)"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il riquadro degli agenti sta in testa (components/intestazione-pagina.tsx:43)"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il riquadro apre l'area personale (lib/quadro-aree.ts:51) e parla di obiettivi e formazione (quadro/lenti.ts:623-661), niente sulle richieste ferme",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una lente sulle richieste della persona ferme oltre i tempi"
+    },
+    {
+      "criteri": [
+        "AG-03",
+        "AG-04",
+        "AG-08",
+        "AG-09",
+        "AG-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta, azione o verifica"
+    },
+    {
+      "criteri": [
+        "AG-06",
+        "AG-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i segnali del riquadro sono frasi (quadro/lenti.ts:657)"
+    },
+    {
+      "criteri": [
+        "AC-02",
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lo stato è testo nella pastiglia (page.tsx:86); la tabella ha la didascalia (page.tsx:72)"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "intestazioni a 11 px (components/data-table-panel.tsx:247)",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "12 px"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "un titolo di pagina, una tabella con didascalia (page.tsx:35, page.tsx:72)"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-02",
+        "RS-03",
+        "RS-05",
+        "RS-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "solo le richieste della persona: nessun dato di altri"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun comando"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce personale senza classi, di proposito (000315_classi_di_dato_delle_voci_di_menu.sql:24)"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in Workday la posta è il luogo unico delle azioni da fare, con l'approvazione delle ferie (scheda di collaudo, B6), e in SuccessFactors le cose da fare stanno nella Home con la scadenza; qui la voce delle approvazioni non contiene nessuna approvazione da dare (me/repository.ts:714)",
+      "gravita": "grave",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Una coda delle decisioni da dare, con scadenze"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "chi apre la voce aspetta decisioni da dare e trova le proprie richieste (locales/it/ess.json:860)",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Contenuto uguale al nome"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la colonna Priorità dice sempre la stessa cosa (page.tsx:84)",
+      "gravita": "lieve",
+      "classe": "colonna-costante-o-vuota-per-costruzione",
+      "proposta": "Toglierla"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun andamento (page.tsx:43-52)",
+      "gravita": "lieve",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Andamento dei tempi di decisione"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "doppione di Le mie richieste con un'altra forma (page.tsx:65-88 contro me/requests/page.tsx:121-151)",
+      "gravita": "media",
+      "classe": "pagina-doppione",
+      "proposta": "Una pagina"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "richieste vere del flusso d'approvazione (me/repository.ts:707-715)"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento interno"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina elenca le richieste aperte dalla persona e il loro stato (modules/me/repository.ts:714), non permessi, regole o impostazioni in vigore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "la lente degli obiettivi conta solo quelli a rischio, bloccati o scaduti e altrimenti dice «I tuoi N obiettivi aperti sono nei tempi» (quadro/lenti.ts:627, 639): non confronta l'avanzamento con la quota di tempo trascorsa fra inizio e scadenza, che lo schema conserva (db/migrations/000037_sys_goals_okrs_scaffold.sql:129-132), così un obiettivo al 10% a un mese dalla scadenza risulta nei tempi",
+      "gravita": "media",
+      "classe": "calcolo-che-ignora-il-calendario",
+      "proposta": "Confrontare goal_progress_percent con la quota attesa a oggi fra goal_start_date e goal_due_date e dire in ritardo chi sta sotto di una soglia dichiarata"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra punteggi che la piattaforma calcola sulla persona"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina mostra le richieste che la persona ha aperto (modules/me/repository.ts:714), non le decisioni che deve dare: quelle stanno nella posta in arrivo e in /approvals"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è una pagina di controllo degli agenti: è area personale (ADR-0011) e non promette comandi per sospendere, ritirare o approvare agenti"
+    },
+    {
+      "criteri": [
+        "AG-12",
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "il quadro in testa mostra avvisi prodotti da regole SQL a soglia fissa (quadro/lenti.ts:624-663); il percorso di «Risolvi» dice che «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111; components/quadro-insight.tsx:53-64), ma nessun modello ragiona e il nome dell'agente non apre nessuna scheda con mandato, versione e consumo (ADR-0063 D9, D2)",
+      "gravita": "lieve",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Nel percorso chiamare regola ciò che è una regola e dirne la soglia; il nome di un agente compare solo quando un agente vero prepara la proposta, e apre la sua scheda"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "la rotta prende l'area «personale» per prefisso (lib/quadro-aree.ts:51), così la pagina mostra gli avvisi su obiettivi aperti e formazione in scadenza (quadro/lenti.ts:624-663), che con le richieste inviate non c'entrano",
+      "gravita": "media",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "Aree del quadro per pagina e non per prefisso: su questa pagina nessun avviso, o uno del suo argomento"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "ogni voce del quadro ha titolo, dettaglio e «Risolvi» o il collegamento all'azione (components/quadro-insight.tsx:41-75), ma nessun comando per dire se l'avviso è stato utile o sbagliato e perché: il giudizio non torna a chi lo produce (ADR-0063 D7)",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Per voce: utile, inutile, sbagliato perché; il giudizio si registra e torna alla regola o all'agente che ha prodotto l'avviso"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni lettura è per l'utente collegato, che appartiene a un solo tenant: le richieste si leggono per chi le ha create (modules/me/repository.ts:714)"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra dati riservati (valutazioni, rischio di uscita, retribuzione, successione)"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha un modulo in cui la persona scrive qualcosa di sé"
+    }
+  ]
 }

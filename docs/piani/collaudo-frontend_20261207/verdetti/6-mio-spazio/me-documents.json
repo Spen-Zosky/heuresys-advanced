@@ -1,1262 +1,1334 @@
 {
- "rotta": "/me/documents",
- "gruppo": "IL MIO SPAZIO",
- "sottogruppo": "Il mio profilo › La mia documentazione",
- "voce": "I miei documenti",
- "file": "apps/web/src/app/(authenticated)/me/documents/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "me/documents/page.tsx:28 documenti della persona collegata (/v1/me/documents, modules/me/routes.ts:590-593 document:read:self)"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la voce e il titolo «I miei documenti» dicono di chi sono"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "sorelle di Il mio profilo con ossature diverse: schede di carte (me/profile/page.tsx:200-226), pannelli a tabella (me/documents/page.tsx:53, me/handbook/page.tsx:46), capitoli di tabelle (components/faldone-vista.tsx:207-220), carte impilate (me/security/page.tsx:450-929); larghezze 5xl, 7xl, nessuna e 3xl (tavola delle sorelle nella scheda)",
-   "gravita": "media",
-   "classe": "sottogruppo-mio-profilo-disomogeneo",
-   "proposta": "Ossatura comune per Il mio profilo: riga della persona, segnali sui propri dati, dettaglio a schede"
-  },
-  {
-   "criteri": [
-    "PC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "solo l'elenco: nessuna sintesi per tipo né le novità",
-   "gravita": "lieve",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Sintesi per tipo e ultimi arrivati"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun totale scomposto"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "modules/me/repository.ts:2143 `WHERE user_document_user_id = $1`: solo i propri"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "me/documents/page.tsx:57-59 titolo e conteggio"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la stessa chiamata /v1/me/documents è la scheda «Documenti» del profilo (_components/documents-tab.tsx:45-57), che in più mostra la data: due pagine per lo stesso contesto, diverse fra loro",
-   "gravita": "media",
-   "classe": "pagina-doppione",
-   "proposta": "Una pagina sola; la scheda del profilo rimanda qui"
-  },
-  {
-   "criteri": [
-    "PC-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "non è un catalogo di riferimento"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "stessa rotta e stesso conteggio della scheda del profilo"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna data: l'API restituisce creazione e aggiornamento (modules/me/repository.ts:2141) e la pagina non li mostra, mentre la scheda del profilo sì (_components/documents-tab.tsx:53)",
-   "gravita": "media",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Colonna «Caricato il»"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "me/documents/page.tsx:46 tipo del file mancante scritto «—»"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "tipi e titoli dal dato",
-   "misura": "su RTL: tipi e titoli credibili per una banca"
-  },
-  {
-   "criteri": [
-    "VD-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna misura"
-  },
-  {
-   "criteri": [
-    "VD-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna misura di flusso"
-  },
-  {
-   "criteri": [
-    "VD-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "tipi di documento dal dato",
-   "misura": "su RTL: tipi di documento coerenti con il credito"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "colonne dal dato",
-   "misura": "su RTL: titolo e tipo pieni in ogni riga"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "righe dal dato",
-   "misura": "su RTL: nessuna riga di prova o di collaudo"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "modules/me/repository.ts:2147-2148 elenco intero dal server, totale sul tutto"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna data a video (VD-02)"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "una riga per documento",
-   "misura": "su RTL: lo stesso file caricato due volte"
-  },
-  {
-   "criteri": [
-    "VD-13"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun raggiungimento calcolato"
-  },
-  {
-   "criteri": [
-    "VD-14"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna previsione a video"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la domanda della persona è «dov'è il mio contratto o il mio certificato, e posso scaricarlo?»: la pagina li elenca ma non li apre",
-   "gravita": "media",
-   "classe": "documento-che-non-si-apre",
-   "proposta": "Apertura e scaricamento del documento"
-  },
-  {
-   "criteri": [
-    "VA-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "un documento che non si apre serve solo a sapere che esiste",
-   "gravita": "media",
-   "classe": "documento-che-non-si-apre",
-   "proposta": "Apertura e scaricamento del documento"
-  },
-  {
-   "criteri": [
-    "VA-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "elenco di file"
-  },
-  {
-   "criteri": [
-    "VA-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "elenco di file"
-  },
-  {
-   "criteri": [
-    "VA-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "i documenti caricati non portano una scadenza a video"
-  },
-  {
-   "criteri": [
-    "VA-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "elenco di file personali"
-  },
-  {
-   "criteri": [
-    "VA-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun totale da scomporre"
-  },
-  {
-   "criteri": [
-    "VA-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun elenco di segnali"
-  },
-  {
-   "criteri": [
-    "VA-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna proiezione"
-  },
-  {
-   "criteri": [
-    "VA-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una tabella compatta"
-  },
-  {
-   "criteri": [
-    "VA-11"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Indirizzo» (nome del file in memoria) e «Tipo MIME» (me/documents/page.tsx:41-46) non servono a decidere; sono secondarie ma restano nella scheda della riga",
-   "gravita": "lieve",
-   "classe": "testo-tecnico-a-video",
-   "proposta": "Al loro posto data e dimensione"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun collegamento per aprire o scaricare: modules/me/routes.ts:590-593 espone il solo elenco e me/documents/page.tsx:41-42 mostra il nome del file",
-   "gravita": "grave",
-   "classe": "documento-che-non-si-apre",
-   "proposta": "Rotta di scaricamento della persona e collegamento sulla riga"
-  },
-  {
-   "criteri": [
-    "VA-13"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dimensione (me/documents/page.tsx:16) e date (modules/me/repository.ts:2141) arrivano e non si mostrano",
-   "gravita": "lieve",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Mostrarle"
-  },
-  {
-   "criteri": [
-    "VA-14"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "non è un piano con fasi e scadenze"
-  },
-  {
-   "criteri": [
-    "VA-15"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "non è una coda di decisioni"
-  },
-  {
-   "criteri": [
-    "VA-16"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun obbligo di norma a video"
-  },
-  {
-   "criteri": [
-    "VA-17"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "non è una pagina di scenari"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tabella per un elenco di file"
-  },
-  {
-   "criteri": [
-    "RA-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "me/documents/page.tsx:45-46 il tipo del file è il MIME («application/pdf») invece di «PDF»; il nome del file al posto del collegamento",
-   "gravita": "lieve",
-   "classe": "testo-tecnico-a-video",
-   "proposta": "Formato in parole e collegamento"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun numero o data a video"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "me/documents/page.tsx:35 il tipo è una pastiglia di tono fisso"
-  },
-  {
-   "criteri": [
-    "RA-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun numero"
-  },
-  {
-   "criteri": [
-    "RA-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun organigramma o grafo"
-  },
-  {
-   "criteri": [
-    "RA-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun legame disegnato"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Indirizzo» (locales/it/ess.json:227) è il nome del file, non un indirizzo; «Documenti caricati sul tuo profilo.» (locales/it/ess.json:222) non dice chi li carica",
-   "gravita": "lieve",
-   "classe": "etichetta-che-inganna",
-   "proposta": "«File» e chi lo ha caricato"
-  },
-  {
-   "criteri": [
-    "ET-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun indicatore"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Tipo MIME» (locales/it/ess.json:228) e il nome del file in memoria in carattere a spaziatura fissa (me/documents/page.tsx:42)",
-   "gravita": "lieve",
-   "classe": "testo-tecnico-a-video",
-   "proposta": "Formato in parole"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "testi italiani"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "un nome per concetto nella pagina"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna persona a video"
-  },
-  {
-   "criteri": [
-    "ET-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "conteggio con singolare e plurale (locales/it/ess.json documents.count_one)"
-  },
-  {
-   "criteri": [
-    "ET-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titolo e didascalia dicono che cosa si trova"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Nessun documento caricato.» (locales/it/ess.json documents.emptyDesc) non dice chi li carica né come averne uno",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "Vuoto con il passo dopo"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "le colonne dicono ciò che mostrano, salvo «Indirizzo» (ET-01)"
-  },
-  {
-   "criteri": [
-    "ET-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuna intestazione ha una voce del glossario (lib/glossario.ts:45-56)"
-  },
-  {
-   "criteri": [
-    "ET-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nel ramo «La mia documentazione» «documenti» sono i file della persona (qui), i contenuti del manuale (locales/it/ess.json handbook.count) e, nel profilo, carta d'identità e passaporto («Documenti identità», _components/overview-tab.tsx:38-50)",
-   "gravita": "lieve",
-   "classe": "stesso-nome-per-concetti-diversi",
-   "proposta": "Nomi distinti: file personali, manuale aziendale, documenti d'identità"
-  },
-  {
-   "criteri": [
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "mancano la data e il comando per aprire; ci sono nome del file e MIME (me/documents/page.tsx:33-47)",
-   "gravita": "media",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Colonne: tipo, titolo, caricato il, apri"
-  },
-  {
-   "criteri": [
-    "TB-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Indirizzo» non dice che è il nome del file",
-   "gravita": "lieve",
-   "classe": "etichetta-che-inganna",
-   "proposta": "«File»"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 1440 px della tabella"
-  },
-  {
-   "criteri": [
-    "TB-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:205-216 sotto md le righe si ripiegano; nessuna tabella più larga della pagina nel codice"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:131 paginazione del pannello a 25 righe"
-  },
-  {
-   "criteri": [
-    "TB-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ordine per data di caricamento (modules/me/repository.ts:2144) ma la data non si vede; colonne non ordinabili",
-   "gravita": "lieve",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Data a video e colonne ordinabili"
-  },
-  {
-   "criteri": [
-    "TB-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun filtro per tipo né ricerca",
-   "gravita": "lieve",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Filtro per tipo e ricerca sul titolo"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuno stato"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:200-201 una colonna vuota in tutte le righe esce dalla tabella"
-  },
-  {
-   "criteri": [
-    "TB-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:266-271 senza `onRowClick` il clic sulla riga apre la «scheda della riga» e components/data-table-panel.tsx:299-311 la riempie con le stesse colonne",
-   "gravita": "media",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "La riga apre l'oggetto (il documento, la valutazione, lo storico dell'indicatore)"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 390 px"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna colonna da sommare"
-  },
-  {
-   "criteri": [
-    "SP-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "una sola tabella"
-  },
-  {
-   "criteri": [
-    "SP-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il primo schermo è l'elenco",
-   "gravita": "lieve",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Sintesi per tipo"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una tabella paginata"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:381-382 PageHeader comune"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:381 `max-w-7xl`, la larghezza delle pagine a tabella"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "me/documents/page.tsx:37 il titolo del documento in evidenza"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "SP-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun modulo di scrittura"
-  },
-  {
-   "criteri": [
-    "SP-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scheda"
-  },
-  {
-   "criteri": [
-    "IN-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:266-278 il clic sulla riga apre una scheda che ripete le colonne (components/data-table-panel.tsx:299-311): non aggiunge niente",
-   "gravita": "media",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "La riga apre l'oggetto"
-  },
-  {
-   "criteri": [
-    "IN-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun comando finto"
-  },
-  {
-   "criteri": [
-    "IN-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuna scrittura"
-  },
-  {
-   "criteri": [
-    "IN-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scrittura"
-  },
-  {
-   "criteri": [
-    "IN-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scrittura"
-  },
-  {
-   "criteri": [
-    "IN-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:299 la scheda della riga è una finestra media che ripete le colonne, senza spiegare altro",
-   "gravita": "lieve",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "Scheda con la storia e il contesto dell'oggetto"
-  },
-  {
-   "criteri": [
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:261 la riga è cliccabile e lo sembra"
-  },
-  {
-   "criteri": [
-    "IN-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scrittura"
-  },
-  {
-   "criteri": [
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la pagina della tabella non è nell'indirizzo",
-   "gravita": "lieve",
-   "classe": "stato-non-nell-indirizzo",
-   "proposta": "Pagina della tabella nell'indirizzo"
-  },
-  {
-   "criteri": [
-    "IN-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scrittura"
-  },
-  {
-   "criteri": [
-    "IN-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "Quadro degli agenti",
-   "evidenza": "components/intestazione-pagina.tsx:43 monta il quadro sotto il titolo e lib/quadro-aree.ts:51 dà a ogni pagina /me/* l'area «personale»: la lente degli obiettivi porta «I miei obiettivi» a /me/performance (modules/quadro/lenti.ts:640), che mostra valutazioni e non obiettivi; gli obiettivi della persona sono nella scheda «obiettivi» di La mia carriera (career/page.tsx:16)",
-   "gravita": "media",
-   "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
-   "proposta": "Azione della lente verso /me/career?tab=obiettivi"
-  },
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «I miei documenti» (locales/it/shell.json:100)",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "Iniziale maiuscola su ogni parola piena della voce"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce e titolo «I miei documenti» (locales/it/shell.json:100; locales/it/ess.json documents.title)"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "document:read:self al ruolo USER (db/migrations/000005_auth_foundation.sql:548)"
-  },
-  {
-   "criteri": [
-    "NV-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "lib/menu-albero.ts:359 voce nel ramo La mia documentazione"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "pagina di primo livello"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "file della persona nel suo profilo"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:145-146 e components/stato-pagina.tsx:32-46 StatoCaricamento è una riga con la rotella, non lo scheletro della pagina",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro della tabella durante il caricamento"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il vuoto non dice perché né come averne uno",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "Vuoto con il passo dopo"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:148-157 StatoErrore con il messaggio della pagina"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina della persona su sé stessa (db/migrations/000005_auth_foundation.sql:548)"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "una sola chiamata di dati"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
-   "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "errori di rete e console si vedono solo dal vivo",
-   "misura": "processo A: console e chiamate /v1/*"
-  },
-  {
-   "criteri": [
-    "AG-01",
-    "AG-14"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "Quadro degli agenti",
-   "evidenza": "il quadro sotto il titolo riceve l'area «personale» (lib/quadro-aree.ts:51) e fa girare le lenti degli obiettivi e della formazione (modules/quadro/lenti.ts:622-661): nessun segnale su i propri documenti (un documento atteso e mancante, uno nuovo da leggere)",
-   "gravita": "media",
-   "classe": "segnali-non-pertinenti-alla-pagina",
-   "proposta": "Lenti dell'area della pagina: i propri documenti (un documento atteso e mancante, uno nuovo da leggere)"
-  },
-  {
-   "criteri": [
-    "AG-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "Quadro degli agenti",
-   "evidenza": "il segnale degli obiettivi dice la regola (modules/quadro/lenti.ts:637: a rischio, bloccati o oltre la scadenza) ma non la data del calcolo, e la sua azione non apre l'elenco degli obiettivi segnalati (modules/quadro/lenti.ts:640)",
-   "gravita": "lieve",
-   "classe": "segnale-che-non-apre-il-suo-elenco",
-   "proposta": "Data del calcolo nel segnale e azione verso l'elenco filtrato degli obiettivi"
-  },
-  {
-   "criteri": [
-    "AG-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna proposta d'agente a video"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna modifica a video"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "lib/agente/pagine-idonee.generated.ts:67 la rotta è fra le pagine idonee all'assistente; quale contesto riceve non si legge dal codice della pagina",
-   "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo d'agente grezzo a video"
-  },
-  {
-   "criteri": [
-    "AG-07",
-    "AG-14"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "Quadro degli agenti",
-   "evidenza": "le frasi del quadro parlano di obiettivi e formazione (modules/quadro/lenti.ts:634-659); nessuna frase su i propri documenti",
-   "gravita": "lieve",
-   "classe": "segnali-non-pertinenti-alla-pagina",
-   "proposta": "Frase di sintesi sui dati della pagina"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:121-123 la tabella si dichiara all'assistente (cerca, filtra, ordina) e i dati vengono da rotte /v1/*"
-  },
-  {
-   "criteri": [
-    "AG-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna approvazione di una proposta"
-  },
-  {
-   "criteri": [
-    "AG-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "modules/quadro/service.ts:96 conta come fatte le sole lenti calcolate; che quelle verifiche non riguardino la pagina è giudicato in AG-01"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto e tastiera si misurano dal vivo",
-   "misura": "processo A: axe-core sulla pagina"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il tipo è scritto, non solo colorato"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tabella con didascalia (locales/it/ess.json documents.caption)"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:247 intestazioni a 11 px in maiuscolo; corpo dei dati `text-sm`/`text-xs`"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "PageHeader con il titolo h1 (components/intestazione-pagina.tsx:33)"
-  },
-  {
-   "criteri": [
-    "RS-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "documenti propri"
-  },
-  {
-   "criteri": [
-    "RS-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun aggregato su un gruppo"
-  },
-  {
-   "criteri": [
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun dato di altri"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun comando"
-  },
-  {
-   "criteri": [
-    "RS-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun campo mascherato"
-  },
-  {
-   "criteri": [
-    "RS-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "voce PERSONAL: le voci dell'area personale restano senza classi di dato per scelta (db/migrations/000315_classi_di_dato_delle_voci_di_menu.sql:24-25)"
-  },
-  {
-   "criteri": [
-    "RS-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina della persona su sé stessa: nessun mandato tecnico la apre su altri"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "Workday: nella scheda Documents del Worker Profile la persona vede, scarica e aggiunge i propri documenti (guida dell'Università di Waterloo, letta il 2026-12-07); SAP SuccessFactors: categoria Documents nel Full Profile (help.sap.com, letta il 2026-12-07). Qui non si apre né si carica niente, anche se il ruolo USER ha document:upload:self (db/migrations/000005_auth_foundation.sql:548)",
-   "gravita": "grave",
-   "classe": "documento-che-non-si-apre",
-   "proposta": "Apertura, scaricamento e caricamento"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "un elenco di nomi di file che non si aprono",
-   "gravita": "media",
-   "classe": "documento-che-non-si-apre",
-   "proposta": "Apertura del documento"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "righe dal dato",
-   "misura": "su RTL: documenti presenti per una persona tipo"
-  },
-  {
-   "criteri": [
-    "MK-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "elenco di file: nessuna storia da mostrare"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "DataTablePanel comune"
-  },
-  {
-   "criteri": [
-    "MK-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "me/documents/page.tsx:28 /v1/me/documents",
-   "misura": "su RTL: documenti caricati negli ultimi 90 giorni"
-  },
-  {
-   "criteri": [
-    "MK-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuno strumento di lavorazione interna a video"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/me/documents",
+  "gruppo": "IL MIO SPAZIO",
+  "sottogruppo": "Il mio profilo › La mia documentazione",
+  "voce": "I miei documenti",
+  "file": "apps/web/src/app/(authenticated)/me/documents/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "me/documents/page.tsx:28 documenti della persona collegata (/v1/me/documents, modules/me/routes.ts:590-593 document:read:self)"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce e il titolo «I miei documenti» dicono di chi sono"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "sorelle di Il mio profilo con ossature diverse: schede di carte (me/profile/page.tsx:200-226), pannelli a tabella (me/documents/page.tsx:53, me/handbook/page.tsx:46), capitoli di tabelle (components/faldone-vista.tsx:207-220), carte impilate (me/security/page.tsx:450-929); larghezze 5xl, 7xl, nessuna e 3xl (tavola delle sorelle nella scheda)",
+      "gravita": "media",
+      "classe": "sottogruppo-mio-profilo-disomogeneo",
+      "proposta": "Ossatura comune per Il mio profilo: riga della persona, segnali sui propri dati, dettaglio a schede"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "solo l'elenco: nessuna sintesi per tipo né le novità",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Sintesi per tipo e ultimi arrivati"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun totale scomposto"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/me/repository.ts:2143 `WHERE user_document_user_id = $1`: solo i propri"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "me/documents/page.tsx:57-59 titolo e conteggio"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la stessa chiamata /v1/me/documents è la scheda «Documenti» del profilo (_components/documents-tab.tsx:45-57), che in più mostra la data: due pagine per lo stesso contesto, diverse fra loro",
+      "gravita": "media",
+      "classe": "pagina-doppione",
+      "proposta": "Una pagina sola; la scheda del profilo rimanda qui"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è un catalogo di riferimento"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "stessa rotta e stesso conteggio della scheda del profilo"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna data: l'API restituisce creazione e aggiornamento (modules/me/repository.ts:2141) e la pagina non li mostra, mentre la scheda del profilo sì (_components/documents-tab.tsx:53)",
+      "gravita": "media",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Colonna «Caricato il»"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "me/documents/page.tsx:46 tipo del file mancante scritto «—»"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "tipi e titoli dal dato",
+      "misura": "su RTL: tipi e titoli credibili per una banca"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura di flusso"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "tipi di documento dal dato",
+      "misura": "su RTL: tipi di documento coerenti con il credito"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "colonne dal dato",
+      "misura": "su RTL: titolo e tipo pieni in ogni riga"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "righe dal dato",
+      "misura": "su RTL: nessuna riga di prova o di collaudo"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/me/repository.ts:2147-2148 elenco intero dal server, totale sul tutto"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna data a video (VD-02)"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "una riga per documento",
+      "misura": "su RTL: lo stesso file caricato due volte"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun raggiungimento calcolato"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna previsione a video"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la domanda della persona è «dov'è il mio contratto o il mio certificato, e posso scaricarlo?»: la pagina li elenca ma non li apre",
+      "gravita": "media",
+      "classe": "documento-che-non-si-apre",
+      "proposta": "Apertura e scaricamento del documento"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un documento che non si apre serve solo a sapere che esiste",
+      "gravita": "media",
+      "classe": "documento-che-non-si-apre",
+      "proposta": "Apertura e scaricamento del documento"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "elenco di file"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "elenco di file"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "i documenti caricati non portano una scadenza a video"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "elenco di file personali"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun totale da scomporre"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun elenco di segnali"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proiezione"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una tabella compatta"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Indirizzo» (nome del file in memoria) e «Tipo MIME» (me/documents/page.tsx:41-46) non servono a decidere; sono secondarie ma restano nella scheda della riga",
+      "gravita": "lieve",
+      "classe": "testo-tecnico-a-video",
+      "proposta": "Al loro posto data e dimensione"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun collegamento per aprire o scaricare: modules/me/routes.ts:590-593 espone il solo elenco e me/documents/page.tsx:41-42 mostra il nome del file",
+      "gravita": "grave",
+      "classe": "documento-che-non-si-apre",
+      "proposta": "Rotta di scaricamento della persona e collegamento sulla riga"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dimensione (me/documents/page.tsx:16) e date (modules/me/repository.ts:2141) arrivano e non si mostrano",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Mostrarle"
+    },
+    {
+      "criteri": [
+        "VA-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è un piano con fasi e scadenze"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una coda di decisioni"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun obbligo di norma a video"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella per un elenco di file"
+    },
+    {
+      "criteri": [
+        "RA-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "me/documents/page.tsx:45-46 il tipo del file è il MIME («application/pdf») invece di «PDF»; il nome del file al posto del collegamento",
+      "gravita": "lieve",
+      "classe": "testo-tecnico-a-video",
+      "proposta": "Formato in parole e collegamento"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun numero o data a video"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "me/documents/page.tsx:35 il tipo è una pastiglia di tono fisso"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun numero"
+    },
+    {
+      "criteri": [
+        "RA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun organigramma o grafo"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun legame disegnato"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Indirizzo» (locales/it/ess.json:227) è il nome del file, non un indirizzo; «Documenti caricati sul tuo profilo.» (locales/it/ess.json:222) non dice chi li carica",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "«File» e chi lo ha caricato"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Tipo MIME» (locales/it/ess.json:228) e il nome del file in memoria in carattere a spaziatura fissa (me/documents/page.tsx:42)",
+      "gravita": "lieve",
+      "classe": "testo-tecnico-a-video",
+      "proposta": "Formato in parole"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "testi italiani"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "un nome per concetto nella pagina"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna persona a video"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "conteggio con singolare e plurale (locales/it/ess.json documents.count_one)"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo e didascalia dicono che cosa si trova"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Nessun documento caricato.» (locales/it/ess.json documents.emptyDesc) non dice chi li carica né come averne uno",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Vuoto con il passo dopo"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le colonne dicono ciò che mostrano, salvo «Indirizzo» (ET-01)"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna intestazione ha una voce del glossario (lib/glossario.ts:45-56)"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nel ramo «La mia documentazione» «documenti» sono i file della persona (qui), i contenuti del manuale (locales/it/ess.json handbook.count) e, nel profilo, carta d'identità e passaporto («Documenti identità», _components/overview-tab.tsx:38-50)",
+      "gravita": "lieve",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "Nomi distinti: file personali, manuale aziendale, documenti d'identità"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "mancano la data e il comando per aprire; ci sono nome del file e MIME (me/documents/page.tsx:33-47)",
+      "gravita": "media",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Colonne: tipo, titolo, caricato il, apri"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Indirizzo» non dice che è il nome del file",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "«File»"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px della tabella"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:205-216 sotto md le righe si ripiegano; nessuna tabella più larga della pagina nel codice"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:131 paginazione del pannello a 25 righe"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ordine per data di caricamento (modules/me/repository.ts:2144) ma la data non si vede; colonne non ordinabili",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Data a video e colonne ordinabili"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun filtro per tipo né ricerca",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Filtro per tipo e ricerca sul titolo"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:200-201 una colonna vuota in tutte le righe esce dalla tabella"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:266-271 senza `onRowClick` il clic sulla riga apre la «scheda della riga» e components/data-table-panel.tsx:299-311 la riempie con le stesse colonne",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "La riga apre l'oggetto (il documento, la valutazione, lo storico dell'indicatore)"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 390 px"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna colonna da sommare"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una sola tabella"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo è l'elenco",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Sintesi per tipo"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una tabella paginata"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:381-382 PageHeader comune"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:381 `max-w-7xl`, la larghezza delle pagine a tabella"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "me/documents/page.tsx:37 il titolo del documento in evidenza"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo di scrittura"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scheda"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:266-278 il clic sulla riga apre una scheda che ripete le colonne (components/data-table-panel.tsx:299-311): non aggiunge niente",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "La riga apre l'oggetto"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando finto"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:299 la scheda della riga è una finestra media che ripete le colonne, senza spiegare altro",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Scheda con la storia e il contesto dell'oggetto"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:261 la riga è cliccabile e lo sembra"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina della tabella non è nell'indirizzo",
+      "gravita": "lieve",
+      "classe": "stato-non-nell-indirizzo",
+      "proposta": "Pagina della tabella nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "components/intestazione-pagina.tsx:43 monta il quadro sotto il titolo e lib/quadro-aree.ts:51 dà a ogni pagina /me/* l'area «personale»: la lente degli obiettivi porta «I miei obiettivi» a /me/performance (modules/quadro/lenti.ts:640), che mostra valutazioni e non obiettivi; gli obiettivi della persona sono nella scheda «obiettivi» di La mia carriera (career/page.tsx:16)",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Azione della lente verso /me/career?tab=obiettivi"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «I miei documenti» (locales/it/shell.json:100)",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "Iniziale maiuscola su ogni parola piena della voce"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «I miei documenti» (locales/it/shell.json:100; locales/it/ess.json documents.title)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "document:read:self al ruolo USER (db/migrations/000005_auth_foundation.sql:548)"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lib/menu-albero.ts:359 voce nel ramo La mia documentazione"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "file della persona nel suo profilo"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:145-146 e components/stato-pagina.tsx:32-46 StatoCaricamento è una riga con la rotella, non lo scheletro della pagina",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro della tabella durante il caricamento"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il vuoto non dice perché né come averne uno",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Vuoto con il passo dopo"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:148-157 StatoErrore con il messaggio della pagina"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina della persona su sé stessa (db/migrations/000005_auth_foundation.sql:548)"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una sola chiamata di dati"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/*"
+    },
+    {
+      "criteri": [
+        "AG-01",
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "il quadro sotto il titolo riceve l'area «personale» (lib/quadro-aree.ts:51) e fa girare le lenti degli obiettivi e della formazione (modules/quadro/lenti.ts:622-661): nessun segnale su i propri documenti (un documento atteso e mancante, uno nuovo da leggere)",
+      "gravita": "media",
+      "classe": "segnali-non-pertinenti-alla-pagina",
+      "proposta": "Lenti dell'area della pagina: i propri documenti (un documento atteso e mancante, uno nuovo da leggere)"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "il segnale degli obiettivi dice la regola (modules/quadro/lenti.ts:637: a rischio, bloccati o oltre la scadenza) ma non la data del calcolo, e la sua azione non apre l'elenco degli obiettivi segnalati (modules/quadro/lenti.ts:640)",
+      "gravita": "lieve",
+      "classe": "segnale-che-non-apre-il-suo-elenco",
+      "proposta": "Data del calcolo nel segnale e azione verso l'elenco filtrato degli obiettivi"
+    },
+    {
+      "criteri": [
+        "AG-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta d'agente a video"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna modifica a video"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "lib/agente/pagine-idonee.generated.ts:67 la rotta è fra le pagine idonee all'assistente; quale contesto riceve non si legge dal codice della pagina",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente grezzo a video"
+    },
+    {
+      "criteri": [
+        "AG-07",
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "le frasi del quadro parlano di obiettivi e formazione (modules/quadro/lenti.ts:634-659); nessuna frase su i propri documenti",
+      "gravita": "lieve",
+      "classe": "segnali-non-pertinenti-alla-pagina",
+      "proposta": "Frase di sintesi sui dati della pagina"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:121-123 la tabella si dichiara all'assistente (cerca, filtra, ordina) e i dati vengono da rotte /v1/*"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna approvazione di una proposta"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/quadro/service.ts:96 conta come fatte le sole lenti calcolate; che quelle verifiche non riguardino la pagina è giudicato in AG-01"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto e tastiera si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il tipo è scritto, non solo colorato"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella con didascalia (locales/it/ess.json documents.caption)"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:247 intestazioni a 11 px in maiuscolo; corpo dei dati `text-sm`/`text-xs`"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "PageHeader con il titolo h1 (components/intestazione-pagina.tsx:33)"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "documenti propri"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aggregato su un gruppo"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun dato di altri"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun campo mascherato"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "voce PERSONAL: le voci dell'area personale restano senza classi di dato per scelta (db/migrations/000315_classi_di_dato_delle_voci_di_menu.sql:24-25)"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina della persona su sé stessa: nessun mandato tecnico la apre su altri"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Workday: nella scheda Documents del Worker Profile la persona vede, scarica e aggiunge i propri documenti (guida dell'Università di Waterloo, letta il 2026-12-07); SAP SuccessFactors: categoria Documents nel Full Profile (help.sap.com, letta il 2026-12-07). Qui non si apre né si carica niente, anche se il ruolo USER ha document:upload:self (db/migrations/000005_auth_foundation.sql:548)",
+      "gravita": "grave",
+      "classe": "documento-che-non-si-apre",
+      "proposta": "Apertura, scaricamento e caricamento"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un elenco di nomi di file che non si aprono",
+      "gravita": "media",
+      "classe": "documento-che-non-si-apre",
+      "proposta": "Apertura del documento"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "righe dal dato",
+      "misura": "su RTL: documenti presenti per una persona tipo"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "elenco di file: nessuna storia da mostrare"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "DataTablePanel comune"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "me/documents/page.tsx:28 /v1/me/documents",
+      "misura": "su RTL: documenti caricati negli ultimi 90 giorni"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione interna a video"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra stati in vigore (permessi, regole accese, impostazioni): mostra dati della persona"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "la lente degli obiettivi conta solo quelli a rischio, bloccati o scaduti e altrimenti dice «I tuoi N obiettivi aperti sono nei tempi» (quadro/lenti.ts:627, 639): non confronta l'avanzamento con la quota di tempo trascorsa fra inizio e scadenza, che lo schema conserva (db/migrations/000037_sys_goals_okrs_scaffold.sql:129-132), così un obiettivo al 10% a un mese dalla scadenza risulta nei tempi",
+      "gravita": "media",
+      "classe": "calcolo-che-ignora-il-calendario",
+      "proposta": "Confrontare goal_progress_percent con la quota attesa a oggi fra goal_start_date e goal_due_date e dire in ritardo chi sta sotto di una soglia dichiarata"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra punteggi che la piattaforma calcola sulla persona"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina elenca i documenti della persona (modules/me/routes.ts:590-593) e non chiede firme né prese visione"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è una pagina di controllo degli agenti: è area personale (ADR-0011) e non promette comandi per sospendere, ritirare o approvare agenti"
+    },
+    {
+      "criteri": [
+        "AG-12",
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "il quadro in testa mostra avvisi prodotti da regole SQL a soglia fissa (quadro/lenti.ts:624-663); il percorso di «Risolvi» dice che «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111; components/quadro-insight.tsx:53-64), ma nessun modello ragiona e il nome dell'agente non apre nessuna scheda con mandato, versione e consumo (ADR-0063 D9, D2)",
+      "gravita": "lieve",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Nel percorso chiamare regola ciò che è una regola e dirne la soglia; il nome di un agente compare solo quando un agente vero prepara la proposta, e apre la sua scheda"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "ogni voce del quadro ha titolo, dettaglio e «Risolvi» o il collegamento all'azione (components/quadro-insight.tsx:41-75), ma nessun comando per dire se l'avviso è stato utile o sbagliato e perché: il giudizio non torna a chi lo produce (ADR-0063 D7)",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Per voce: utile, inutile, sbagliato perché; il giudizio si registra e torna alla regola o all'agente che ha prodotto l'avviso"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni lettura è per l'utente collegato, che appartiene a un solo tenant: documenti (modules/me/repository.ts:2143)"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "i documenti sono quelli della persona stessa: nessun dato riservato di altri"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina elenca soltanto: la rotta è di sola lettura (modules/me/routes.ts:590-593)"
+    }
+  ]
 }

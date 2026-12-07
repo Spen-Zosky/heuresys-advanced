@@ -1,1145 +1,1327 @@
 {
- "rotta": "/tenant-projects",
- "gruppo": "ORGANIZZAZIONE",
- "sottogruppo": "Workflows › Progetti",
- "voce": "Progetti del tenant",
- "file": "apps/web/src/app/(authenticated)/tenant-projects/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:12-14 i progetti visibili a chi guarda, decisi dal server"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:69 una sola fonte"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:3-10 «Tre viste sugli stessi dati di /projects»: /tenant-projects, /dashboard/projects, /project-catalog e /projects (più la tendina di /projects/ispeziona) leggono lo stesso `/v1/projects?limit=200` con nomi diversi",
-   "gravita": "grave",
-   "classe": "ramo-progetti-clonato-dai-processi",
-   "proposta": "Il ramo Progetti si riprogetta sul proprio oggetto: un portafoglio (stato, salute, ritardi, carico delle persone), un Gantt di portafoglio con consuntivo e linea di oggi, le approvazioni vere dei progetti; via le voci che ripetono lo stesso elenco"
-  },
-  {
-   "criteri": [
-    "PC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:114-130 solo tabella",
-   "gravita": "media",
-   "classe": "ramo-progetti-clonato-dai-processi",
-   "proposta": "Sintesi (in ritardo, senza responsabile) prima della tabella"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun totale scomposto"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "projects/service.ts:82-93 un mandato HR vede tutto il tenant, gli altri i progetti a cui partecipano oggi; un mandato di piattaforma vede tutti i tenant senza colonna Tenant",
-   "misura": "login con un membro di progetto e con PLATFORM_ADMIN: che cosa vedono e se il tenant si legge"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il titolo dice «del tenant» ma per chi non ha un mandato HR l'elenco contiene solo i suoi progetti (projects/service.ts:84) e la pagina non lo dice",
-   "gravita": "media",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Sotto il titolo: «Tutti i progetti del tenant» o «I progetti a cui partecipi», dal server"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di oggetti"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "lo stesso numero di progetti è contato qui (righe), in /dashboard/projects (misure.totale) e in /projects (q.data.total)",
-   "misura": "su RTL: total di /v1/projects contro il numero di righe mostrate"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna data di aggiornamento dell'avanzamento: «Avanzamento 40%» non dice quando è stato dichiarato",
-   "gravita": "media",
-   "classe": "piano-senza-consuntivo",
-   "proposta": "Data della dichiarazione accanto all'avanzamento"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:79-84 e :93 se la chiamata di dettaglio di un progetto fallisce (`retry: 0`) il responsabile risulta «nessun responsabile in corso»: errore mostrato come assenza",
-   "gravita": "media",
-   "classe": "zero-per-mancante",
-   "proposta": "Distinguere «non caricato» da «nessun responsabile»; meglio: il responsabile arriva nell'elenco dal server"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "avanzamenti e date",
-   "misura": "su RTL: progetti con avanzamento dichiarato e plausibile; progetti chiusi con fine futura"
-  },
-  {
-   "criteri": [
-    "VD-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:108 avanzamento in percentuale con fmt.percento"
-  },
-  {
-   "criteri": [
-    "VD-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna misura di flusso"
-  },
-  {
-   "criteri": [
-    "VD-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "nomi dei progetti",
-   "misura": "su RTL: progetti del credito"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:108 «non dichiarato» per avanzamento nullo",
-   "misura": "su RTL: SELECT count(*) FILTER (WHERE project_progress_pct IS NULL), count(*) FROM sys.sys_projects"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "nomi dei progetti",
-   "misura": "su RTL: nessun progetto di prova"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:42-49 `/v1/projects?limit=200` e l'uso di `items` senza `total`: oltre 200 progetti la tabella ne perde in silenzio",
-   "gravita": "lieve",
-   "classe": "elenco-troncato-in-silenzio",
-   "proposta": "Paginazione dal server con il totale (usePaginatedList)"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:96-101 fmt.data"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "projects/repository.ts:128-131 una riga per progetto"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:8 «elenco con responsabile, date, avanzamento, stato»: chi guida che cosa e a che punto è"
-  },
-  {
-   "criteri": [
-    "VA-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "l'avanzamento è un numero dichiarato a mano (hr.json projects.progressUnset «non dichiarato»), non calcolato dalle fasi",
-   "gravita": "media",
-   "classe": "piano-senza-consuntivo",
-   "proposta": "Avanzamento calcolato dal piano (fasi completate e consuntivo), con quello dichiarato a confronto"
-  },
-  {
-   "criteri": [
-    "VA-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun confronto fra avanzamento e tempo trascorso",
-   "gravita": "media",
-   "classe": "piano-senza-consuntivo",
-   "proposta": "Colonna «Avanzamento atteso a oggi» o indicatore di salute"
-  },
-  {
-   "criteri": [
-    "VA-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "elenco"
-  },
-  {
-   "criteri": [
-    "VA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:100-103 il ritardo si segnala sulla data di fine (OK), ma senza di quanti giorni né perché",
-   "gravita": "lieve",
-   "classe": "piano-senza-consuntivo",
-   "proposta": "«in ritardo di N giorni» e la fase che ritarda"
-  },
-  {
-   "criteri": [
-    "VA-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le fasi in ritardo dentro i progetti non ancora scaduti restano sommerse",
-   "gravita": "media",
-   "classe": "piano-senza-consuntivo",
-   "proposta": "Segnale di fase in ritardo sulla riga del progetto"
-  },
-  {
-   "criteri": [
-    "VA-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun filtro per stato, unità o responsabile",
-   "gravita": "lieve",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Filtri"
-  },
-  {
-   "criteri": [
-    "VA-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "projects/repository.ts:130 ordine per nome: i progetti in ritardo non salgono",
-   "gravita": "media",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Ordine predefinito per ritardo e scadenza"
-  },
-  {
-   "criteri": [
-    "VA-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "elenco"
-  },
-  {
-   "criteri": [
-    "VA-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tabella densa"
-  },
-  {
-   "criteri": [
-    "VA-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuna colonna inutile"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:57-61 il nome apre il progetto; :92 il responsabile apre la persona"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tabella"
-  },
-  {
-   "criteri": [
-    "RA-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "Enzo chiede Gantt per i progetti: l'elenco ha inizio e fine in due colonne di testo invece di una barra nel tempo",
-   "gravita": "media",
-   "classe": "ramo-progetti-clonato-dai-processi",
-   "proposta": "Colonna con la barra del periodo e la linea di oggi (Gantt di portafoglio)"
-  },
-  {
-   "criteri": [
-    "RA-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:108 «non dichiarato» invece di 0%"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:96-110 useFormat"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:100 rosso solo per il ritardo"
-  },
-  {
-   "criteri": [
-    "RA-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:108 fmt.percento senza numero di decimali",
-   "misura": "processo A: un avanzamento con decimali si scrive con al più un decimale"
-  },
-  {
-   "criteri": [
-    "RA-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafo"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "hr.json progettiTenant.col: Progetto, Responsabile, Inizio, Fine, Avanzamento, Persone, Stato"
-  },
-  {
-   "criteri": [
-    "ET-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun aiuto su «Avanzamento» (dichiarato, non calcolato) e «Persone» (membri in corso)",
-   "gravita": "lieve",
-   "classe": "indicatore-senza-glossario",
-   "proposta": "Voci di glossario e InfoTip"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun codice: il codice del progetto non compare"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/shell.json:195 il sottogruppo si chiama «Workflows», in inglese nella barra italiana (e menu-albero.ts:411 «Workflow» come etichetta di ripiego)",
-   "gravita": "media",
-   "classe": "termine-inglese-a-video",
-   "proposta": "«Workflows» diventa «Flussi di lavoro» (o «Processi e progetti») in locales/it/shell.json nav.gruppi.org_scenari; nessun termine inglese nelle pagine italiane"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Persone» qui, «membri» in /projects (hr.json projects.members) e «Chi ci lavora» nella scheda (projects.membersTitle)",
-   "gravita": "lieve",
-   "classe": "rami-sorelli-disarmonici",
-   "proposta": "Un termine"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "projects/repository.ts:166 «Cognome, Nome»"
-  },
-  {
-   "criteri": [
-    "ET-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo composto"
-  },
-  {
-   "criteri": [
-    "ET-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titolo esplicito"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "hr.json projects.emptyDesc «Non partecipi ad alcun progetto in corso»: falso per un mandato HR che vede il tenant",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "Testo del vuoto secondo il perimetro"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Progetti del tenant» per un elenco che, per chi non ha un mandato HR, è dei soli propri progetti (projects/service.ts:84)",
-   "gravita": "media",
-   "classe": "etichetta-che-inganna",
-   "proposta": "Titolo dal perimetro"
-  },
-  {
-   "criteri": [
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:86-112 manca l'unità o il processo del progetto (project_tenant_process_id esiste)",
-   "gravita": "lieve",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Colonna processo o unità"
-  },
-  {
-   "criteri": [
-    "TB-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "intestazioni brevi; l'unità della percentuale è nella cella"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 1440 px della tabella"
-  },
-  {
-   "criteri": [
-    "TB-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "sette colonne brevi"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "data-table-panel.tsx:131 25 righe per pagina sulle righe caricate"
-  },
-  {
-   "criteri": [
-    "TB-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ordine per nome e colonne non ordinabili",
-   "gravita": "media",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Ordine per scadenza e intestazioni ordinabili"
-  },
-  {
-   "criteri": [
-    "TB-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna ricerca né filtro di stato",
-   "gravita": "lieve",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Ricerca e filtro di stato con «Tutti»"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:111 lo stato chiude la riga"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:96-101 «—» per date mancanti"
-  },
-  {
-   "criteri": [
-    "TB-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:57-61 il nome apre la scheda del progetto"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta (data-table-panel.tsx:205 sceglie le colonne su mobile)",
-   "misura": "processo A: schermata a 390 px"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "elenco"
-  },
-  {
-   "criteri": [
-    "SP-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una sezione"
-  },
-  {
-   "criteri": [
-    "SP-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il primo schermo è un tabulato",
-   "gravita": "media",
-   "classe": "ramo-progetti-clonato-dai-processi",
-   "proposta": "Il ramo Progetti si riprogetta sul proprio oggetto: un portafoglio (stato, salute, ritardi, carico delle persone), un Gantt di portafoglio con consuntivo e linea di oggi, le approvazioni vere dei progetti; via le voci che ripetono lo stesso elenco"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una schermata"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:116 PageHeader"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:115 contenitore comune"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il ritardo è in rosso"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: schermate a 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "IN-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "data-table-panel.tsx:266-271 il clic fuori dal nome apre la scheda-riga con le stesse sette colonne",
-   "gravita": "media",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "Una riga senza pagina propria apre una finestra solo se porta di più della riga (la catena: persone, fasi, richieste, storia); altrimenti la riga non è cliccabile. Correzione in data-table-panel.tsx, non pagina per pagina"
-  },
-  {
-   "criteri": [
-    "IN-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun comando finto"
-  },
-  {
-   "criteri": [
-    "IN-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuna azione"
-  },
-  {
-   "criteri": [
-    "IN-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna azione"
-  },
-  {
-   "criteri": [
-    "IN-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "solo lettura"
-  },
-  {
-   "criteri": [
-    "IN-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "data-table-panel.tsx:297-301 finestra che ripete la riga",
-   "gravita": "lieve",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "Una riga senza pagina propria apre una finestra solo se porta di più della riga (la catena: persone, fasi, richieste, storia); altrimenti la riga non è cliccabile. Correzione in data-table-panel.tsx, non pagina per pagina"
-  },
-  {
-   "criteri": [
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:58 nome sottolineato"
-  },
-  {
-   "criteri": [
-    "IN-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scrittura"
-  },
-  {
-   "criteri": [
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun filtro"
-  },
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «ORGANIZZAZIONE»"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "voce di menu",
-   "evidenza": "menu-testi.ts:11-25 `inizialeMaiuscola` lascia maiuscola solo la prima parola: «Progetti del tenant» resta con le parole piene minuscole",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "menu-testi.ts:11-25 mette maiuscola l'iniziale di ogni parola piena e lascia minuscoli articoli e preposizioni, come vuole la regola confermata da Enzo il 2026-12-07"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce e titolo «Progetti del tenant» (shell.json:157, hr.json progettiTenant.titolo)"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "000558_le_voci_da_creare_della_sidebar_v7.sql:8 e :42 voce con project:list, come la rotta"
-  },
-  {
-   "criteri": [
-    "NV-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce della barra"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "primo livello"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "i progetti stanno nel lavoro dell'organizzazione"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "data-table-panel.tsx:145-147 riga «Caricamento»; progetti-del-tenant.tsx:93 il responsabile resta «…» finché non arrivano tutte le schede",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro con la forma della tabella o dei riquadri al posto della riga «Caricamento» (stato-pagina.tsx:32-44)"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "vuoto con testo sbagliato per il mandato HR (vedi ET-09)",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "Testo dal perimetro"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:119-120 errore con messaggio"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce con il permesso"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:71-84 se falliscono le schede il responsabile diventa «nessuno» senza dirlo",
-   "gravita": "lieve",
-   "classe": "zero-per-mancante",
-   "proposta": "Errore dichiarato"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:71-78 una chiamata /v1/projects/:id per ogni progetto (fino a 200) solo per leggere il responsabile, che scarica anche email e membri",
-   "gravita": "media",
-   "classe": "richieste-n-piu-uno",
-   "proposta": "Il responsabile arriva nella riga dell'elenco dal server"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "errori di rete e di console si vedono solo dal vivo",
-   "misura": "processo A: aprire la pagina e usarne ogni comando registrando console e chiamate /v1/*"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna chiamata a segnali di agenti nella pagina: nessun segnale su progetti in ritardo o senza responsabile",
-   "gravita": "grave",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» sul perimetro della pagina (ritardi, colli di bottiglia, richieste ferme, processi senza responsabile), con fonte, regola e data, e la proposta da confermare"
-  },
-  {
-   "criteri": [
-    "AG-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale di agente (l'assenza è giudicata in AG-01)"
-  },
-  {
-   "criteri": [
-    "AG-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna proposta di agente nella pagina"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna modifica mostrata"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa quale contesto riceve",
-   "misura": "processo A: chiedere all'assistente sulla pagina «quali elementi vedi qui?» e confrontare con il perimetro della persona"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo d'agente, prompt o marcatore tecnico a video nella pagina"
-  },
-  {
-   "criteri": [
-    "AG-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna frase sul portafoglio",
-   "gravita": "lieve",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» sul perimetro della pagina (ritardi, colli di bottiglia, richieste ferme, processi senza responsabile), con fonte, regola e data, e la proposta da confermare"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "letture da /v1/projects",
-   "misura": "strumenti del gateway: l'agente legge /v1/projects con lo stesso perimetro?"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
-   "misura": "processo A: axe-core e giro da tastiera sulla pagina a 1440 px"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:102 il ritardo ha la parola oltre al colore"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "collegamenti con testo"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "`text-xs` minimo"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "un h1"
-  },
-  {
-   "criteri": [
-    "RS-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dati di classe ACTIVITY (000558_le_voci_da_creare_della_sidebar_v7.sql:75-81 per i progetti; 000316 per il cruscotto): nessuna retribuzione né valutazione nella pagina"
-  },
-  {
-   "criteri": [
-    "RS-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun aggregato su retribuzioni o valutazioni: i conteggi sono di processi, attività, progetti o richieste"
-  },
-  {
-   "criteri": [
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:12-14 il server decide chi vede che cosa; si mostrano solo nomi dei responsabili"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun comando"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "Workday Projects: un cruscotto configurabile con la salute dei progetti in tempo reale, lo stato per gerarchia di progetti, l'utilizzo delle risorse e le ore effettive e previste; piani con fasi, attività e tappe per seguire l'avanzamento (https://doc.workday.com/admin-guide/en-us/financial-management/projects/sel1439597740112.html e datasheet Workday Projects, dal risultato di ricerca del 2026-12-07). Noi mostriamo un elenco con avanzamento dichiarato a mano e la data di fine in rosso",
-   "gravita": "grave",
-   "classe": "ramo-progetti-clonato-dai-processi",
-   "proposta": "Il ramo Progetti si riprogetta sul proprio oggetto: un portafoglio (stato, salute, ritardi, carico delle persone), un Gantt di portafoglio con consuntivo e linea di oggi, le approvazioni vere dei progetti; via le voci che ripetono lo stesso elenco"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "un elenco come le altre tre voci del ramo",
-   "gravita": "media",
-   "classe": "ramo-progetti-clonato-dai-processi",
-   "proposta": "Il ramo Progetti si riprogetta sul proprio oggetto: un portafoglio (stato, salute, ritardi, carico delle persone), un Gantt di portafoglio con consuntivo e linea di oggi, le approvazioni vere dei progetti; via le voci che ripetono lo stesso elenco"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "«non dichiarato» può essere in quasi tutte le righe",
-   "misura": "su RTL: quota di progetti con progress_pct NULL"
-  },
-  {
-   "criteri": [
-    "MK-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "elenco"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "componenti comuni (PageHeader, EntityTable, StatsCard)"
-  },
-  {
-   "criteri": [
-    "VA-14"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna data di aggiornamento dell'avanzamento: «Avanzamento 40%» non dice quando è stato dichiarato",
-   "gravita": "media",
-   "classe": "piano-senza-consuntivo",
-   "proposta": "Data della dichiarazione accanto all'avanzamento"
-  },
-  {
-   "criteri": [
-    "VA-13"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:86-112 manca l'unità o il processo del progetto (project_tenant_process_id esiste)",
-   "gravita": "lieve",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Colonna processo o unità"
-  },
-  {
-   "criteri": [
-    "PC-09",
-    "VA-15",
-    "RA-11",
-    "ET-11",
-    "ET-12",
-    "SP-08",
-    "IN-11",
-    "AG-09",
-    "MK-06",
-    "MK-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-05",
-    "RS-06",
-    "RS-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/tenant-projects",
+  "gruppo": "ORGANIZZAZIONE",
+  "sottogruppo": "Workflows › Progetti",
+  "voce": "Progetti del tenant",
+  "file": "apps/web/src/app/(authenticated)/tenant-projects/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:12-14 i progetti visibili a chi guarda, decisi dal server"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:69 una sola fonte"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:3-10 «Tre viste sugli stessi dati di /projects»: /tenant-projects, /dashboard/projects, /project-catalog e /projects (più la tendina di /projects/ispeziona) leggono lo stesso `/v1/projects?limit=200` con nomi diversi",
+      "gravita": "grave",
+      "classe": "ramo-progetti-clonato-dai-processi",
+      "proposta": "Il ramo Progetti si riprogetta sul proprio oggetto: un portafoglio (stato, salute, ritardi, carico delle persone), un Gantt di portafoglio con consuntivo e linea di oggi, le approvazioni vere dei progetti; via le voci che ripetono lo stesso elenco"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:114-130 solo tabella",
+      "gravita": "media",
+      "classe": "ramo-progetti-clonato-dai-processi",
+      "proposta": "Sintesi (in ritardo, senza responsabile) prima della tabella"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun totale scomposto"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "projects/service.ts:82-93 un mandato HR vede tutto il tenant, gli altri i progetti a cui partecipano oggi; un mandato di piattaforma vede tutti i tenant senza colonna Tenant",
+      "misura": "login con un membro di progetto e con PLATFORM_ADMIN: che cosa vedono e se il tenant si legge"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il titolo dice «del tenant» ma per chi non ha un mandato HR l'elenco contiene solo i suoi progetti (projects/service.ts:84) e la pagina non lo dice",
+      "gravita": "media",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Sotto il titolo: «Tutti i progetti del tenant» o «I progetti a cui partecipi», dal server"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di oggetti"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "lo stesso numero di progetti è contato qui (righe), in /dashboard/projects (misure.totale) e in /projects (q.data.total)",
+      "misura": "su RTL: total di /v1/projects contro il numero di righe mostrate"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna data di aggiornamento dell'avanzamento: «Avanzamento 40%» non dice quando è stato dichiarato",
+      "gravita": "media",
+      "classe": "piano-senza-consuntivo",
+      "proposta": "Data della dichiarazione accanto all'avanzamento"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:79-84 e :93 se la chiamata di dettaglio di un progetto fallisce (`retry: 0`) il responsabile risulta «nessun responsabile in corso»: errore mostrato come assenza",
+      "gravita": "media",
+      "classe": "zero-per-mancante",
+      "proposta": "Distinguere «non caricato» da «nessun responsabile»; meglio: il responsabile arriva nell'elenco dal server"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "avanzamenti e date",
+      "misura": "su RTL: progetti con avanzamento dichiarato e plausibile; progetti chiusi con fine futura"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:108 avanzamento in percentuale con fmt.percento"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura di flusso"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "nomi dei progetti",
+      "misura": "su RTL: progetti del credito"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:108 «non dichiarato» per avanzamento nullo",
+      "misura": "su RTL: SELECT count(*) FILTER (WHERE project_progress_pct IS NULL), count(*) FROM sys.sys_projects"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "nomi dei progetti",
+      "misura": "su RTL: nessun progetto di prova"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:42-49 `/v1/projects?limit=200` e l'uso di `items` senza `total`: oltre 200 progetti la tabella ne perde in silenzio",
+      "gravita": "lieve",
+      "classe": "elenco-troncato-in-silenzio",
+      "proposta": "Paginazione dal server con il totale (usePaginatedList)"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:96-101 fmt.data"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "projects/repository.ts:128-131 una riga per progetto"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:8 «elenco con responsabile, date, avanzamento, stato»: chi guida che cosa e a che punto è"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'avanzamento è un numero dichiarato a mano (hr.json projects.progressUnset «non dichiarato»), non calcolato dalle fasi",
+      "gravita": "media",
+      "classe": "piano-senza-consuntivo",
+      "proposta": "Avanzamento calcolato dal piano (fasi completate e consuntivo), con quello dichiarato a confronto"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun confronto fra avanzamento e tempo trascorso",
+      "gravita": "media",
+      "classe": "piano-senza-consuntivo",
+      "proposta": "Colonna «Avanzamento atteso a oggi» o indicatore di salute"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "elenco"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:100-103 il ritardo si segnala sulla data di fine (OK), ma senza di quanti giorni né perché",
+      "gravita": "lieve",
+      "classe": "piano-senza-consuntivo",
+      "proposta": "«in ritardo di N giorni» e la fase che ritarda"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le fasi in ritardo dentro i progetti non ancora scaduti restano sommerse",
+      "gravita": "media",
+      "classe": "piano-senza-consuntivo",
+      "proposta": "Segnale di fase in ritardo sulla riga del progetto"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun filtro per stato, unità o responsabile",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Filtri"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "projects/repository.ts:130 ordine per nome: i progetti in ritardo non salgono",
+      "gravita": "media",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ordine predefinito per ritardo e scadenza"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "elenco"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella densa"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna colonna inutile"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:57-61 il nome apre il progetto; :92 il responsabile apre la persona"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella"
+    },
+    {
+      "criteri": [
+        "RA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Enzo chiede Gantt per i progetti: l'elenco ha inizio e fine in due colonne di testo invece di una barra nel tempo",
+      "gravita": "media",
+      "classe": "ramo-progetti-clonato-dai-processi",
+      "proposta": "Colonna con la barra del periodo e la linea di oggi (Gantt di portafoglio)"
+    },
+    {
+      "criteri": [
+        "RA-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:108 «non dichiarato» invece di 0%"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:96-110 useFormat"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:100 rosso solo per il ritardo"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:108 fmt.percento senza numero di decimali",
+      "misura": "processo A: un avanzamento con decimali si scrive con al più un decimale"
+    },
+    {
+      "criteri": [
+        "RA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafo"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "hr.json progettiTenant.col: Progetto, Responsabile, Inizio, Fine, Avanzamento, Persone, Stato"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun aiuto su «Avanzamento» (dichiarato, non calcolato) e «Persone» (membri in corso)",
+      "gravita": "lieve",
+      "classe": "indicatore-senza-glossario",
+      "proposta": "Voci di glossario e InfoTip"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun codice: il codice del progetto non compare"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/shell.json:195 il sottogruppo si chiama «Workflows», in inglese nella barra italiana (e menu-albero.ts:411 «Workflow» come etichetta di ripiego)",
+      "gravita": "media",
+      "classe": "termine-inglese-a-video",
+      "proposta": "«Workflows» diventa «Flussi di lavoro» (o «Processi e progetti») in locales/it/shell.json nav.gruppi.org_scenari; nessun termine inglese nelle pagine italiane"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Persone» qui, «membri» in /projects (hr.json projects.members) e «Chi ci lavora» nella scheda (projects.membersTitle)",
+      "gravita": "lieve",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Un termine"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "projects/repository.ts:166 «Cognome, Nome»"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo composto"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo esplicito"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "hr.json projects.emptyDesc «Non partecipi ad alcun progetto in corso»: falso per un mandato HR che vede il tenant",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Testo del vuoto secondo il perimetro"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Progetti del tenant» per un elenco che, per chi non ha un mandato HR, è dei soli propri progetti (projects/service.ts:84)",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Titolo dal perimetro"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:86-112 manca l'unità o il processo del progetto (project_tenant_process_id esiste)",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Colonna processo o unità"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazioni brevi; l'unità della percentuale è nella cella"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px della tabella"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "sette colonne brevi"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:131 25 righe per pagina sulle righe caricate"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ordine per nome e colonne non ordinabili",
+      "gravita": "media",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ordine per scadenza e intestazioni ordinabili"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna ricerca né filtro di stato",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ricerca e filtro di stato con «Tutti»"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:111 lo stato chiude la riga"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:96-101 «—» per date mancanti"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:57-61 il nome apre la scheda del progetto"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta (data-table-panel.tsx:205 sceglie le colonne su mobile)",
+      "misura": "processo A: schermata a 390 px"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "elenco"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una sezione"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo è un tabulato",
+      "gravita": "media",
+      "classe": "ramo-progetti-clonato-dai-processi",
+      "proposta": "Il ramo Progetti si riprogetta sul proprio oggetto: un portafoglio (stato, salute, ritardi, carico delle persone), un Gantt di portafoglio con consuntivo e linea di oggi, le approvazioni vere dei progetti; via le voci che ripetono lo stesso elenco"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una schermata"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:116 PageHeader"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:115 contenitore comune"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il ritardo è in rosso"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: schermate a 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:266-271 il clic fuori dal nome apre la scheda-riga con le stesse sette colonne",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Una riga senza pagina propria apre una finestra solo se porta di più della riga (la catena: persone, fasi, richieste, storia); altrimenti la riga non è cliccabile. Correzione in data-table-panel.tsx, non pagina per pagina"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando finto"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "solo lettura"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:297-301 finestra che ripete la riga",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Una riga senza pagina propria apre una finestra solo se porta di più della riga (la catena: persone, fasi, richieste, storia); altrimenti la riga non è cliccabile. Correzione in data-table-panel.tsx, non pagina per pagina"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:58 nome sottolineato"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun filtro"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «ORGANIZZAZIONE»"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "voce di menu",
+      "evidenza": "menu-testi.ts:11-25 `inizialeMaiuscola` lascia maiuscola solo la prima parola: «Progetti del tenant» resta con le parole piene minuscole",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "menu-testi.ts:11-25 mette maiuscola l'iniziale di ogni parola piena e lascia minuscoli articoli e preposizioni, come vuole la regola confermata da Enzo il 2026-12-07"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «Progetti del tenant» (shell.json:157, hr.json progettiTenant.titolo)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "000558_le_voci_da_creare_della_sidebar_v7.sql:8 e :42 voce con project:list, come la rotta"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce della barra"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i progetti stanno nel lavoro dell'organizzazione"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:145-147 riga «Caricamento»; progetti-del-tenant.tsx:93 il responsabile resta «…» finché non arrivano tutte le schede",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro con la forma della tabella o dei riquadri al posto della riga «Caricamento» (stato-pagina.tsx:32-44)"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "vuoto con testo sbagliato per il mandato HR (vedi ET-09)",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Testo dal perimetro"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:119-120 errore con messaggio"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce con il permesso"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:71-84 se falliscono le schede il responsabile diventa «nessuno» senza dirlo",
+      "gravita": "lieve",
+      "classe": "zero-per-mancante",
+      "proposta": "Errore dichiarato"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:71-78 una chiamata /v1/projects/:id per ogni progetto (fino a 200) solo per leggere il responsabile, che scarica anche email e membri",
+      "gravita": "media",
+      "classe": "richieste-n-piu-uno",
+      "proposta": "Il responsabile arriva nella riga dell'elenco dal server"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e di console si vedono solo dal vivo",
+      "misura": "processo A: aprire la pagina e usarne ogni comando registrando console e chiamate /v1/*"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna chiamata a segnali di agenti nella pagina: nessun segnale su progetti in ritardo o senza responsabile",
+      "gravita": "grave",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una fascia «Che cosa hanno trovato gli agenti» sul perimetro della pagina (ritardi, colli di bottiglia, richieste ferme, processi senza responsabile), con fonte, regola e data, e la proposta da confermare"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale di agente (l'assenza è giudicata in AG-01)"
+    },
+    {
+      "criteri": [
+        "AG-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta di agente nella pagina"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna modifica mostrata"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa quale contesto riceve",
+      "misura": "processo A: chiedere all'assistente sulla pagina «quali elementi vedi qui?» e confrontare con il perimetro della persona"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente, prompt o marcatore tecnico a video nella pagina"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna frase sul portafoglio",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una fascia «Che cosa hanno trovato gli agenti» sul perimetro della pagina (ritardi, colli di bottiglia, richieste ferme, processi senza responsabile), con fonte, regola e data, e la proposta da confermare"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "letture da /v1/projects",
+      "misura": "strumenti del gateway: l'agente legge /v1/projects con lo stesso perimetro?"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
+      "misura": "processo A: axe-core e giro da tastiera sulla pagina a 1440 px"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:102 il ritardo ha la parola oltre al colore"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "collegamenti con testo"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "`text-xs` minimo"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "un h1"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dati di classe ACTIVITY (000558_le_voci_da_creare_della_sidebar_v7.sql:75-81 per i progetti; 000316 per il cruscotto): nessuna retribuzione né valutazione nella pagina"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aggregato su retribuzioni o valutazioni: i conteggi sono di processi, attività, progetti o richieste"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:12-14 il server decide chi vede che cosa; si mostrano solo nomi dei responsabili"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Workday Projects: un cruscotto configurabile con la salute dei progetti in tempo reale, lo stato per gerarchia di progetti, l'utilizzo delle risorse e le ore effettive e previste; piani con fasi, attività e tappe per seguire l'avanzamento (https://doc.workday.com/admin-guide/en-us/financial-management/projects/sel1439597740112.html e datasheet Workday Projects, dal risultato di ricerca del 2026-12-07). Noi mostriamo un elenco con avanzamento dichiarato a mano e la data di fine in rosso",
+      "gravita": "grave",
+      "classe": "ramo-progetti-clonato-dai-processi",
+      "proposta": "Il ramo Progetti si riprogetta sul proprio oggetto: un portafoglio (stato, salute, ritardi, carico delle persone), un Gantt di portafoglio con consuntivo e linea di oggi, le approvazioni vere dei progetti; via le voci che ripetono lo stesso elenco"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un elenco come le altre tre voci del ramo",
+      "gravita": "media",
+      "classe": "ramo-progetti-clonato-dai-processi",
+      "proposta": "Il ramo Progetti si riprogetta sul proprio oggetto: un portafoglio (stato, salute, ritardi, carico delle persone), un Gantt di portafoglio con consuntivo e linea di oggi, le approvazioni vere dei progetti; via le voci che ripetono lo stesso elenco"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "«non dichiarato» può essere in quasi tutte le righe",
+      "misura": "su RTL: quota di progetti con progress_pct NULL"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "elenco"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "componenti comuni (PageHeader, EntityTable, StatsCard)"
+    },
+    {
+      "criteri": [
+        "VA-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna data di aggiornamento dell'avanzamento: «Avanzamento 40%» non dice quando è stato dichiarato",
+      "gravita": "media",
+      "classe": "piano-senza-consuntivo",
+      "proposta": "Data della dichiarazione accanto all'avanzamento"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:86-112 manca l'unità o il processo del progetto (project_tenant_process_id esiste)",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Colonna processo o unità"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun catalogo comune: i progetti sono righe del tenant (projects/service.ts:83-86)"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una coda di lavoro: nessuna voce aspetta una decisione"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafo, flusso o Gantt"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aiuto si aggancia: le intestazioni (progetti-del-tenant.tsx:86-112) non trovano voci nel glossario (data-table-panel.tsx:251)"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Responsabile» è chi guida il progetto (progetti-del-tenant.tsx:89-93), lo stesso senso della colonna dei processi del tenant (it/blueprints.json:453)"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo di scrittura"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non scrive"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna decisione su una proposta in questa pagina"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i progetti nascono e si aggiornano dalla pagina dei progetti (gestione-progetto.tsx:51-58, gestione-progetto.tsx:106-119)"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna nota o strumento di lavorazione in progetti-del-tenant.tsx:66-134"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna percentuale di raggiungimento di un obiettivo o di un indicatore"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna previsione né scenario"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun obbligo che nasca da una norma"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari what-if"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scheda orizzontale"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:58 il nome apre /projects/{id}, la scheda del progetto"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun quadro: la rotta non ha aree in quadro-aree.ts:21-73, quindi nessun segnale"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun campo mascherato"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "000558_le_voci_da_creare_della_sidebar_v7.sql:78 la voce dichiara ACTIVITY: progetti e appartenenze"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna retribuzione, offerta, valutazione o scenario sulle persone"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna regola, permesso o impostazione mostrata come in vigore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:37-40 il ritardo confronta la data di fine con la data di oggi"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun punteggio calcolato sulla persona che guarda"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna decisione da dare a nome di chi guarda"
+    },
+    {
+      "criteri": [
+        "AG-12",
+        "AG-13",
+        "AG-14",
+        "AG-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun quadro: la rotta non ha aree in quadro-aree.ts:21-73, quindi nessun segnale"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "projects/service.ts:83-86 e projects/repository.ts:101-103 l'elenco filtra il tenant"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato riservato (valutazione, rischio d'uscita, retribuzione, successione)"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo in cui la persona scrive qualcosa di sé"
+    }
+  ]
 }

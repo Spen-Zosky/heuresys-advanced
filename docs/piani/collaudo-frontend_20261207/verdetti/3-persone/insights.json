@@ -1,1187 +1,1340 @@
 {
- "rotta": "/insights",
- "gruppo": "GESTIONE DELLE PERSONE",
- "sottogruppo": "Analisi",
- "voce": "Rischio di abbandono",
- "file": "apps/web/src/app/(authenticated)/insights/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
-  },
-  {
-   "criteri": [
-    "NV-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto e tastiera si misurano dal vivo",
-   "misura": "processo A: axe-core sulla pagina"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
-   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "errori di rete e console si vedono solo dal vivo",
-   "misura": "processo A: console e chiamate /v1/*"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le sette pagine di Analisi hanno sette ossature diverse (due grafici; riquadri e tabella a mano; tabella comune con la scomposizione in fondo; tabella comune, grafico ed elenchi; tabella a mano con il dettaglio in riga; due schede di tabelle a mano; tabella comune con una ciambella): vedi la tavola B5 nella scheda",
-   "gravita": "media",
-   "classe": "sottogruppo-analisi-disomogeneo",
-   "proposta": "Ossatura comune di Analisi: domanda di lavoro, sintesi con confronto, andamento su 36 mesi, eccezioni con il perché e la proposta, dettaglio"
-  },
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "insights/page.tsx:40-43 il rischio di abbandono delle persone del perimetro"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "insights/page.tsx:90 la descrizione dice «Ambito TENANT · …» (locales/it/admin.json:1685): il perimetro è il codice del livello",
-   "gravita": "media",
-   "classe": "ambito-in-codice",
-   "proposta": "Perimetro in parole: «RTL Bank, tutta l'azienda» o «la tua catena»"
-  },
-  {
-   "criteri": [
-    "PC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "insights/page.tsx:83-110 un elenco di persone con punteggio: nessuna sintesi per fascia, nessun andamento; le eccezioni sono solo l'ordine",
-   "gravita": "grave",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Sintesi per fascia e unità, andamento delle persone ad alto rischio, eccezioni con il perché, poi l'elenco"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scomposizione di un totale"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "modules/insights/service.ts:459-463 perimetro organizzativo (resolveOrgReadScope) con l'elenco della catena; la rotta lo dichiara (modules/insights/routes.ts:29); al mandato di piattaforma punteggio, fascia e fattori sono trattenuti (modules/insights/service.ts:44-66)"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«N persone valutate» (locales/it/admin.json:1686) con il perimetro in codice e senza la data del calcolo: `generatedAt` (modules/insights/service.ts:470) e la data di ogni riga (modules/insights/service.ts:290) arrivano e non si mostrano",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "«RTL Bank · 158 persone valutate · calcolato il …»"
-  },
-  {
-   "criteri": [
-    "PC-08",
-    "PC-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "non è una pagina di contesto né un catalogo"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "lo stesso rischio d'uscita ha due fonti: qui un punteggio 0-100 a regola fissa (modules/insights/service.ts:5-8), in /analytics/predictions una probabilità 0-1 importata dal sistema precedente (schemas/predictions.ts:1-5); la stessa persona può essere «Critico» qui e bassa là",
-   "gravita": "grave",
-   "classe": "stessa-misura-da-calcolatori-diversi",
-   "proposta": "Una sola misura del rischio d'uscita; l'altra, se resta, come confronto dichiarato"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la data del calcolo di ogni riga (modules/insights/service.ts:290) e quella dell'elenco (modules/insights/service.ts:470) non si vedono; la versione del modello sì, ma in codice (insights/page.tsx:142)",
-   "gravita": "media",
-   "classe": "dato-calcolato-e-scartato",
-   "proposta": "«Calcolato il …» per riga e in testa"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "insights/page.tsx:148 e 151 un fattore senza dato si disegna e si scrive come 0 (`f.normalized ?? 0`), mentre la regola lo toglie e ridistribuisce i pesi (modules/insights/service.ts:9-10): la scomposizione dice «valore 0» dove il dato manca",
-   "gravita": "media",
-   "classe": "zero-per-mancante",
-   "proposta": "Fattore mancante scritto «dato mancante», con il peso ridistribuito dichiarato"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "fasce dal calcolo",
-   "misura": "su RTL: distribuzione delle fasce (quanti Critico e Alto su 158) plausibile"
-  },
-  {
-   "criteri": [
-    "VD-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "punteggio 0-100 senza base nella colonna; le soglie delle fasce (85, 65, 40, modules/insights/service.ts:222-227) non si leggono",
-   "gravita": "lieve",
-   "classe": "indicatore-senza-soglia",
-   "proposta": "Soglie delle fasce accanto al punteggio"
-  },
-  {
-   "criteri": [
-    "VD-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il rischio non dice su quale orizzonte (tre, sei, dodici mesi) né su quale periodo si leggono presenze e risultati",
-   "gravita": "media",
-   "classe": "misura-senza-periodo",
-   "proposta": "Orizzonte e periodo dei fattori nella descrizione"
-  },
-  {
-   "criteri": [
-    "VD-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "punteggio, non contenuto d'industria"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "fattori senza dato possibili per molte persone",
-   "misura": "su RTL: quante persone hanno almeno un fattore con valore nullo"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "persone dal perimetro",
-   "misura": "su RTL: nessuna utenza tecnica fra le persone valutate"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "modules/insights/service.ts:464 ordine per punteggio calcolato dall'API su tutto il perimetro"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna data a video (la mancanza è in VD-02)"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "modules/insights/repository.ts:360-363 una riga per persona, l'ultima calcolata"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "chi rischia di lasciare l'azienda (locales/it/admin.json:1684)"
-  },
-  {
-   "criteri": [
-    "VA-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il rischio d'uscita serve a prevenire"
-  },
-  {
-   "criteri": [
-    "VA-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun confronto: né il punteggio di prima, né la media dell'unità o del ruolo",
-   "gravita": "media",
-   "classe": "fotografia-senza-andamento",
-   "proposta": "Punteggio di prima e media dell'unità accanto"
-  },
-  {
-   "criteri": [
-    "VA-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "i ricalcoli restano nella tabella (modules/insights/repository.ts:360-363 prende l'ultimo per persona), ma la pagina non mostra come il rischio è cambiato",
-   "gravita": "media",
-   "classe": "fotografia-senza-andamento",
-   "proposta": "Andamento delle persone ad alto rischio nei mesi"
-  },
-  {
-   "criteri": [
-    "VA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "insights/page.tsx:144-154 il perché sono sei numeri normalizzati («valore 62 · peso 25% · contributo 15,5», locales/it/admin.json:1715), non una frase; nessuna azione proposta (colloquio, revisione retributiva, piano di sviluppo)",
-   "gravita": "grave",
-   "classe": "segnale-senza-azione-proposta",
-   "proposta": "Per ogni persona ad alto rischio: i due fattori principali in parole e un'azione proposta da un agente, da confermare"
-  },
-  {
-   "criteri": [
-    "VA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il rischio d'uscita è un dato sommerso"
-  },
-  {
-   "criteri": [
-    "VA-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna scomposizione per unità, ruolo, anzianità o fascia: solo l'elenco per persona",
-   "gravita": "media",
-   "classe": "analisi-senza-scomposizione",
-   "proposta": "Rischio alto per unità, ruolo e anzianità"
-  },
-  {
-   "criteri": [
-    "VA-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "modules/insights/service.ts:464 il più alto in cima, e la didascalia lo dice (locales/it/admin.json:1691)"
-  },
-  {
-   "criteri": [
-    "VA-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun collegamento a uno scenario d'uscita, che il motore degli scenari calcola (modules/scenari/routes.ts:36)",
-   "gravita": "lieve",
-   "classe": "segnale-senza-azione-proposta",
-   "proposta": "«Che cosa succede se esce»: scenario d'uscita aperto dalla persona"
-  },
-  {
-   "criteri": [
-    "VA-10",
-    "VA-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tre colonne e una scomposizione: niente di superfluo"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dalla persona si apre la scomposizione sotto la tabella (insights/page.tsx:61, 132-158), non la sua scheda né il posto dove si agisce (colloquio, piano di sviluppo, successione)",
-   "gravita": "media",
-   "classe": "segnale-senza-azione-proposta",
-   "proposta": "Dalla persona: scheda e azione proposta"
-  },
-  {
-   "criteri": [
-    "VA-13"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "`generatedAt` (modules/insights/service.ts:470), la data di ogni riga e il valore grezzo di ogni fattore (`raw`, schemas/insights.ts:28) arrivano e non si mostrano",
-   "gravita": "lieve",
-   "classe": "dato-calcolato-e-scartato",
-   "proposta": "Date e valori grezzi a video"
-  },
-  {
-   "criteri": [
-    "VA-14",
-    "VA-15"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun piano e nessuna coda"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "numero e fascia in parole"
-  },
-  {
-   "criteri": [
-    "RA-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "insights/page.tsx:147-149 barre dei fattori per una scomposizione"
-  },
-  {
-   "criteri": [
-    "RA-03",
-    "RA-04",
-    "RA-10",
-    "RA-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "barre disegnate a mano, non un grafico interattivo"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il valore del fattore è il normalizzato 0-100, non il dato parlante (anni di anzianità, ore di straordinario, quota di obiettivi), che arriva come `raw` (schemas/insights.ts:28)",
-   "gravita": "media",
-   "classe": "dato-calcolato-e-scartato",
-   "proposta": "«Anzianità 2 anni e 3 mesi», «straordinari 14 ore al mese»"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "insights/page.tsx:72 e 151 `fmt.numeroFisso`"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "insights/page.tsx:18-23 «Medio» e «Alto» hanno la stessa pastiglia (secondary); li distingue solo il colore del punteggio (24-29)",
-   "gravita": "lieve",
-   "classe": "stato-senza-colore-di-significato",
-   "proposta": "Pastiglia di attenzione per «Alto»"
-  },
-  {
-   "criteri": [
-    "RA-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "punteggio con un decimale"
-  },
-  {
-   "criteri": [
-    "RA-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "insights/page.tsx:148 barre dei fattori da 0 a 100"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "«Persona», «Punteggio», «Fascia» si capiscono"
-  },
-  {
-   "criteri": [
-    "ET-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le due colonne di misura hanno un aiuto, ma di un'altra misura (ET-11); le soglie delle fasce e l'orizzonte non sono scritti",
-   "gravita": "media",
-   "classe": "spiegazione-per-omonimia",
-   "proposta": "Voci di glossario «punteggio di rischio» e «fascia di rischio» con soglie e orizzonte"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "insights/page.tsx:90 «Ambito TENANT» e insights/page.tsx:142 «modello flight-risk-v1» (modules/insights/service.ts:138) a video",
-   "gravita": "media",
-   "classe": "codice-tecnico-a-video",
-   "proposta": "Perimetro in parole e «regola del 2026, versione 1»"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "insights/page.tsx:53 l'errore del ricalcolo mostra il messaggio grezzo dell'API",
-   "gravita": "lieve",
-   "classe": "errore-dell-api-grezzo",
-   "proposta": "Testo tradotto con il codice dell'errore"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Rischio di abbandono» qui, «rischio d'uscita» nella lente del quadro che porta qui (modules/quadro/lenti.ts:263) e in /analytics/predictions (locales/it/analytics.json:252)",
-   "gravita": "media",
-   "classe": "un-concetto-molti-nomi",
-   "proposta": "Un nome solo per la stessa misura"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "modules/insights/repository.ts:311 il nome arriva già «Cognome, Nome»"
-  },
-  {
-   "criteri": [
-    "ET-07",
-    "ET-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titoli in frase; «Scomposizione del punteggio — <persona>» dice che cosa si trova (locales/it/admin.json:1713)"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Nessun punteggio calcolato. Esegui un ricalcolo.» (locales/it/admin.json:1690) anche a chi non può ricalcolare: il pulsante c'è solo con insights:admin (insights/page.tsx:93)",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "Testo del vuoto che dipende dal permesso"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la descrizione dice «più è alto, più è probabile che lasci l'azienda» (locales/it/admin.json:1684) e il glossario parla di «probabilità stimata» (locales/it/common.json:2515): il punteggio è una somma pesata a regola fissa, mai confrontata con le uscite vere (modules/insights/service.ts:5-8), quindi non è una probabilità",
-   "gravita": "media",
-   "classe": "etichetta-che-inganna",
-   "proposta": "«Indice di rischio a regola», con la regola scritta; «probabilità» solo con un modello validato sulle uscite di RTL"
-  },
-  {
-   "criteri": [
-    "ET-11"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:251 l'aiuto si lega all'intestazione per parola (lib/glossario.ts:45-56): «Fascia» riceve «L'intervallo retributivo previsto per il livello» (locales/it/common.json:2523) e «Punteggio» «Il valore numerico della valutazione» (locales/it/common.json:2511)",
-   "gravita": "media",
-   "classe": "spiegazione-per-omonimia",
-   "proposta": "Aiuto per chiave esplicita; voci «fascia di rischio» e «punteggio di rischio»"
-  },
-  {
-   "criteri": [
-    "ET-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Fascia» qui è la classe di rischio (Basso…Critico, locales/it/admin.json:1695-1700), nel glossario e nelle retribuzioni è la banda retributiva (locales/it/common.json:2522-2523)",
-   "gravita": "media",
-   "classe": "stesso-nome-per-concetti-diversi",
-   "proposta": "«Livello di rischio» al posto di «Fascia»"
-  },
-  {
-   "criteri": [
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "insights/page.tsx:56-81 persona, punteggio, fascia: mancano unità, ruolo, i due fattori principali e la data, che servono a decidere chi chiamare",
-   "gravita": "media",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Colonne: persona, unità, fascia, primi due fattori, calcolato il"
-  },
-  {
-   "criteri": [
-    "TB-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "intestazioni brevi"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 1440 px della tabella"
-  },
-  {
-   "criteri": [
-    "TB-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tre colonne"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:131 pagine da 25 righe con il totale"
-  },
-  {
-   "criteri": [
-    "TB-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ordine giusto, il rischio più alto in cima (modules/insights/service.ts:464), ma nessuna colonna si ordina",
-   "gravita": "lieve",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Colonne ordinabili"
-  },
-  {
-   "criteri": [
-    "TB-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "fino a 158 persone (con un tetto di 5000, modules/insights/repository.ts:363) senza ricerca né filtro per fascia o unità",
-   "gravita": "media",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Ricerca e filtri per fascia e unità"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la fascia chiude la riga"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:290 cella vuota «—»"
-  },
-  {
-   "criteri": [
-    "TB-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:266-271 senza `onRowClick` il clic sulla riga apre la scheda che ripete le tre colonne (299-311); il clic sul nome apre invece la scomposizione sotto la tabella (insights/page.tsx:61): due comportamenti sulla stessa riga",
-   "gravita": "media",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "onRowClick: la scomposizione della persona in una finestra ampia, con la sua scheda e l'azione"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:245 la tabella comune si ripiega in schede"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "punteggi individuali: un totale non serve"
-  },
-  {
-   "criteri": [
-    "SP-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna sezione affiancata"
-  },
-  {
-   "criteri": [
-    "SP-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il primo schermo è l'elenco; nessuna sintesi per fascia",
-   "gravita": "media",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Sintesi per fascia e unità in testa"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una tabella paginata e una carta"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:381-382 PageHeader comune"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:381 `max-w-7xl space-y-6`"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la scomposizione si apre in fondo alla pagina, sotto le 25 righe e la dichiarazione di equità (insights/page.tsx:114-118, 132-158): chi clicca non la vede",
-   "gravita": "lieve",
-   "classe": "dettaglio-fuori-vista",
-   "proposta": "Scomposizione in una finestra o accanto alla riga"
-  },
-  {
-   "criteri": [
-    "SP-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun modulo; il ricalcolo è un pulsante"
-  },
-  {
-   "criteri": [
-    "IN-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il clic sulla riga apre una scheda che ripete la riga (vedi TB-10)",
-   "gravita": "media",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "Vedi TB-10"
-  },
-  {
-   "criteri": [
-    "IN-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "«Ricalcola» agisce"
-  },
-  {
-   "criteri": [
-    "IN-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "insights/page.tsx:38 e 93 il pulsante c'è solo con insights:admin"
-  },
-  {
-   "criteri": [
-    "IN-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "insights/page.tsx:47-50 dopo il ricalcolo l'elenco si rilegge e l'esito si scrive"
-  },
-  {
-   "criteri": [
-    "IN-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "insights/page.tsx:120 LavoroInCorso blocca con l'animazione"
-  },
-  {
-   "criteri": [
-    "IN-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la scomposizione è una carta in fondo alla pagina, non una finestra; la scheda della riga è media (components/data-table-panel.tsx:299)",
-   "gravita": "lieve",
-   "classe": "dettaglio-fuori-vista",
-   "proposta": "Finestra ampia con la catena della persona"
-  },
-  {
-   "criteri": [
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il nome sembra cliccabile e lo è"
-  },
-  {
-   "criteri": [
-    "IN-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "insights/page.tsx:93-97 «Ricalcola» riscrive i punteggi di tutto il perimetro senza conferma; con il mandato di piattaforma cancella le righe di chi non è nel nuovo insieme (modules/insights/service.ts:513-515)",
-   "gravita": "media",
-   "classe": "scrittura-senza-conferma",
-   "proposta": "Conferma con il riepilogo: quante persone, che cosa cambia, che cosa si cancella"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "insights/page.tsx:35 la persona aperta e la pagina della tabella non stanno nell'indirizzo",
-   "gravita": "lieve",
-   "classe": "stato-non-nell-indirizzo",
-   "proposta": "Persona e pagina nell'indirizzo"
-  },
-  {
-   "criteri": [
-    "IN-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il ricalcolo scrive i punteggi che la pagina e la lente del quadro rileggono (modules/quadro/lenti.ts:255)"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza solo la prima lettera; locales/it/shell.json:65 «Rischio di abbandono»",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "«Rischio di Abbandono» (regola NV-02)"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce (locales/it/shell.json:65) e titolo (locales/it/admin.json:1683) uguali"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce registrata con insights:view (db/migrations/000091_insights_ui_interface.sql:19), come la rotta (modules/insights/routes.ts:26-31)"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "rotta della barra (lib/menu-albero.ts:327-333)"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di primo livello"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "rischio delle persone in Analisi"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:144-146 la rotella al posto dello scheletro",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro con la forma della pagina"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il vuoto dice di ricalcolare anche a chi non può (vedi ET-09)",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "Vedi ET-09"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "l'errore dell'elenco è quello comune (components/data-table-panel.tsx:147-157); l'errore del ricalcolo è il messaggio grezzo (insights/page.tsx:53)",
-   "gravita": "lieve",
-   "classe": "errore-dell-api-grezzo",
-   "proposta": "Testo umano con codice e identificativo della richiesta"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "nessuno stato negato proprio: un 403 cade nell'errore comune",
-   "misura": "processo A: aprire con un ruolo senza insights:view"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "una sola chiamata di dati"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "modules/agent-signals/service.ts:9-14 i segnalatori degli agenti sono tre (posizione critica senza successore, ampiezza di controllo, posizione scoperta), nessuno sul rischio d'uscita; il quadro in testa mostra la lente a regola «N persone hanno un rischio d'uscita alto» (modules/quadro/lenti.ts:250-266), che rimanda a questa stessa pagina",
-   "gravita": "grave",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Segnalatore del Capo HR ghost sul rischio d'uscita, con il perché e l'azione proposta"
-  },
-  {
-   "criteri": [
-    "AG-02",
-    "AG-03",
-    "AG-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale d'agente, nessuna proposta, nessuna approvazione a video (l'assenza è in VA-05 e AG-01)"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "non si vede chi ha lanciato l'ultimo ricalcolo né quando; la derivazione resta nel dato (modules/insights/service.ts:507-509)",
-   "gravita": "lieve",
-   "classe": "nessun-registro-delle-modifiche",
-   "proposta": "«Ricalcolato il … da …» in testa"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "insights/page.tsx:142 la versione tecnica del modello, «flight-risk-v1», a video",
-   "gravita": "lieve",
-   "classe": "codice-tecnico-a-video",
-   "proposta": "Vedi ET-03"
-  },
-  {
-   "criteri": [
-    "AG-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna frase: «12 persone ad alto rischio, 5 nella Filiale X, per straordinari e tempo dall'ultima promozione»",
-   "gravita": "media",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Una o due frasi di sintesi in testa"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:123 la tabella si dichiara all'assistente; lettura e ricalcolo sono rotte con il loro permesso (modules/insights/routes.ts:26-53)"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "fascia in parole oltre al colore"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "insights/page.tsx:61 il nome della persona è il testo del pulsante"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "insights/page.tsx:150 dettagli `text-xs`, corpo `text-sm`"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "PageHeader con h1; la scomposizione in h2 (insights/page.tsx:136)"
-  },
-  {
-   "criteri": [
-    "RS-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "modules/insights/service.ts:44-66 punteggio, fascia e fattori trattenuti al mandato di piattaforma (MaskedCell, insights/page.tsx:68-79)"
-  },
-  {
-   "criteri": [
-    "RS-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun aggregato"
-  },
-  {
-   "criteri": [
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nomi a chi ha insights:view (db/migrations/000083_insights_permission_seed.sql:28), nel perimetro della sua catena (modules/insights/service.ts:459-463)"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "insights/page.tsx:93 «Ricalcola» solo con insights:admin"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il rischio d'uscita di Visier è un modello addestrato sulle uscite passate, aggiornato ogni settimana, con l'accuratezza dichiarata, e nelle rivendite mostra i cinque fattori principali di ogni persona (scheda, B6); qui una regola fissa mai validata, fattori in numeri normalizzati e nessuna azione. Abbiamo in più la dichiarazione di equità (insights/page.tsx:114-118), che nei materiali letti non c'è",
-   "gravita": "grave",
-   "classe": "segnale-senza-azione-proposta",
-   "proposta": "Fattori in parole, azione proposta, validazione della regola sulle uscite di RTL"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "un elenco di nomi e numeri: l'intelligenza (perché, azione) non si vede",
-   "gravita": "media",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Vedi PC-04 e VA-05"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "con punteggi calcolati la tabella è piena",
-   "misura": "su RTL: data dell'ultimo ricalcolo e numero di persone valutate"
-  },
-  {
-   "criteri": [
-    "MK-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna storia del rischio",
-   "gravita": "media",
-   "classe": "fotografia-senza-andamento",
-   "proposta": "Vedi VA-04"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tabella comune, come le pagine curate"
-  },
-  {
-   "criteri": [
-    "MK-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il ricalcolo è un comando del prodotto (insights/page.tsx:93-97)"
-  },
-  {
-   "criteri": [
-    "MK-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuno strumento di lavorazione interna"
-  },
-  {
-   "criteri": [
-    "VD-14"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il rischio non dice su quale orizzonte (tre, sei, dodici mesi) né su quale periodo si leggono presenze e risultati",
-   "gravita": "media",
-   "classe": "misura-senza-periodo",
-   "proposta": "Orizzonte e periodo dei fattori nella descrizione"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-05",
-    "RS-06",
-    "RS-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/insights",
+  "gruppo": "GESTIONE DELLE PERSONE",
+  "sottogruppo": "Analisi",
+  "voce": "Rischio di abbandono",
+  "file": "apps/web/src/app/(authenticated)/insights/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto e tastiera si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/*"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le sette pagine di Analisi hanno sette ossature diverse (due grafici; riquadri e tabella a mano; tabella comune con la scomposizione in fondo; tabella comune, grafico ed elenchi; tabella a mano con il dettaglio in riga; due schede di tabelle a mano; tabella comune con una ciambella): vedi la tavola B5 nella scheda",
+      "gravita": "media",
+      "classe": "sottogruppo-analisi-disomogeneo",
+      "proposta": "Ossatura comune di Analisi: domanda di lavoro, sintesi con confronto, andamento su 36 mesi, eccezioni con il perché e la proposta, dettaglio"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "insights/page.tsx:40-43 il rischio di abbandono delle persone del perimetro"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "insights/page.tsx:90 la descrizione dice «Ambito TENANT · …» (locales/it/admin.json:1685): il perimetro è il codice del livello",
+      "gravita": "media",
+      "classe": "ambito-in-codice",
+      "proposta": "Perimetro in parole: «RTL Bank, tutta l'azienda» o «la tua catena»"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "insights/page.tsx:83-110 un elenco di persone con punteggio: nessuna sintesi per fascia, nessun andamento; le eccezioni sono solo l'ordine",
+      "gravita": "grave",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Sintesi per fascia e unità, andamento delle persone ad alto rischio, eccezioni con il perché, poi l'elenco"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scomposizione di un totale"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/insights/service.ts:459-463 perimetro organizzativo (resolveOrgReadScope) con l'elenco della catena; la rotta lo dichiara (modules/insights/routes.ts:29); al mandato di piattaforma punteggio, fascia e fattori sono trattenuti (modules/insights/service.ts:44-66)"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«N persone valutate» (locales/it/admin.json:1686) con il perimetro in codice e senza la data del calcolo: `generatedAt` (modules/insights/service.ts:470) e la data di ogni riga (modules/insights/service.ts:290) arrivano e non si mostrano",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "«RTL Bank · 158 persone valutate · calcolato il …»"
+    },
+    {
+      "criteri": [
+        "PC-08",
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di contesto né un catalogo"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lo stesso rischio d'uscita ha due fonti: qui un punteggio 0-100 a regola fissa (modules/insights/service.ts:5-8), in /analytics/predictions una probabilità 0-1 importata dal sistema precedente (schemas/predictions.ts:1-5); la stessa persona può essere «Critico» qui e bassa là",
+      "gravita": "grave",
+      "classe": "stessa-misura-da-calcolatori-diversi",
+      "proposta": "Una sola misura del rischio d'uscita; l'altra, se resta, come confronto dichiarato"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la data del calcolo di ogni riga (modules/insights/service.ts:290) e quella dell'elenco (modules/insights/service.ts:470) non si vedono; la versione del modello sì, ma in codice (insights/page.tsx:142)",
+      "gravita": "media",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "«Calcolato il …» per riga e in testa"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "insights/page.tsx:148 e 151 un fattore senza dato si disegna e si scrive come 0 (`f.normalized ?? 0`), mentre la regola lo toglie e ridistribuisce i pesi (modules/insights/service.ts:9-10): la scomposizione dice «valore 0» dove il dato manca",
+      "gravita": "media",
+      "classe": "zero-per-mancante",
+      "proposta": "Fattore mancante scritto «dato mancante», con il peso ridistribuito dichiarato"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "fasce dal calcolo",
+      "misura": "su RTL: distribuzione delle fasce (quanti Critico e Alto su 158) plausibile"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "punteggio 0-100 senza base nella colonna; le soglie delle fasce (85, 65, 40, modules/insights/service.ts:222-227) non si leggono",
+      "gravita": "lieve",
+      "classe": "indicatore-senza-soglia",
+      "proposta": "Soglie delle fasce accanto al punteggio"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il rischio non dice su quale orizzonte (tre, sei, dodici mesi) né su quale periodo si leggono presenze e risultati",
+      "gravita": "media",
+      "classe": "misura-senza-periodo",
+      "proposta": "Orizzonte e periodo dei fattori nella descrizione"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "punteggio, non contenuto d'industria"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "fattori senza dato possibili per molte persone",
+      "misura": "su RTL: quante persone hanno almeno un fattore con valore nullo"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "persone dal perimetro",
+      "misura": "su RTL: nessuna utenza tecnica fra le persone valutate"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/insights/service.ts:464 ordine per punteggio calcolato dall'API su tutto il perimetro"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna data a video (la mancanza è in VD-02)"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/insights/repository.ts:360-363 una riga per persona, l'ultima calcolata"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "chi rischia di lasciare l'azienda (locales/it/admin.json:1684)"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il rischio d'uscita serve a prevenire"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun confronto: né il punteggio di prima, né la media dell'unità o del ruolo",
+      "gravita": "media",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Punteggio di prima e media dell'unità accanto"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "i ricalcoli restano nella tabella (modules/insights/repository.ts:360-363 prende l'ultimo per persona), ma la pagina non mostra come il rischio è cambiato",
+      "gravita": "media",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Andamento delle persone ad alto rischio nei mesi"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "insights/page.tsx:144-154 il perché sono sei numeri normalizzati («valore 62 · peso 25% · contributo 15,5», locales/it/admin.json:1715), non una frase; nessuna azione proposta (colloquio, revisione retributiva, piano di sviluppo)",
+      "gravita": "grave",
+      "classe": "segnale-senza-azione-proposta",
+      "proposta": "Per ogni persona ad alto rischio: i due fattori principali in parole e un'azione proposta da un agente, da confermare"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il rischio d'uscita è un dato sommerso"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna scomposizione per unità, ruolo, anzianità o fascia: solo l'elenco per persona",
+      "gravita": "media",
+      "classe": "analisi-senza-scomposizione",
+      "proposta": "Rischio alto per unità, ruolo e anzianità"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/insights/service.ts:464 il più alto in cima, e la didascalia lo dice (locales/it/admin.json:1691)"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun collegamento a uno scenario d'uscita, che il motore degli scenari calcola (modules/scenari/routes.ts:36)",
+      "gravita": "lieve",
+      "classe": "segnale-senza-azione-proposta",
+      "proposta": "«Che cosa succede se esce»: scenario d'uscita aperto dalla persona"
+    },
+    {
+      "criteri": [
+        "VA-10",
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tre colonne e una scomposizione: niente di superfluo"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dalla persona si apre la scomposizione sotto la tabella (insights/page.tsx:61, 132-158), non la sua scheda né il posto dove si agisce (colloquio, piano di sviluppo, successione)",
+      "gravita": "media",
+      "classe": "segnale-senza-azione-proposta",
+      "proposta": "Dalla persona: scheda e azione proposta"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "`generatedAt` (modules/insights/service.ts:470), la data di ogni riga e il valore grezzo di ogni fattore (`raw`, schemas/insights.ts:28) arrivano e non si mostrano",
+      "gravita": "lieve",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Date e valori grezzi a video"
+    },
+    {
+      "criteri": [
+        "VA-14",
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano e nessuna coda"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "numero e fascia in parole"
+    },
+    {
+      "criteri": [
+        "RA-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "insights/page.tsx:147-149 barre dei fattori per una scomposizione"
+    },
+    {
+      "criteri": [
+        "RA-03",
+        "RA-04",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "barre disegnate a mano, non un grafico interattivo"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il valore del fattore è il normalizzato 0-100, non il dato parlante (anni di anzianità, ore di straordinario, quota di obiettivi), che arriva come `raw` (schemas/insights.ts:28)",
+      "gravita": "media",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "«Anzianità 2 anni e 3 mesi», «straordinari 14 ore al mese»"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "insights/page.tsx:72 e 151 `fmt.numeroFisso`"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "insights/page.tsx:18-23 «Medio» e «Alto» hanno la stessa pastiglia (secondary); li distingue solo il colore del punteggio (24-29)",
+      "gravita": "lieve",
+      "classe": "stato-senza-colore-di-significato",
+      "proposta": "Pastiglia di attenzione per «Alto»"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "punteggio con un decimale"
+    },
+    {
+      "criteri": [
+        "RA-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "insights/page.tsx:148 barre dei fattori da 0 a 100"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Persona», «Punteggio», «Fascia» si capiscono"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le due colonne di misura hanno un aiuto, ma di un'altra misura (ET-11); le soglie delle fasce e l'orizzonte non sono scritti",
+      "gravita": "media",
+      "classe": "spiegazione-per-omonimia",
+      "proposta": "Voci di glossario «punteggio di rischio» e «fascia di rischio» con soglie e orizzonte"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "insights/page.tsx:90 «Ambito TENANT» e insights/page.tsx:142 «modello flight-risk-v1» (modules/insights/service.ts:138) a video",
+      "gravita": "media",
+      "classe": "codice-tecnico-a-video",
+      "proposta": "Perimetro in parole e «regola del 2026, versione 1»"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "insights/page.tsx:53 l'errore del ricalcolo mostra il messaggio grezzo dell'API",
+      "gravita": "lieve",
+      "classe": "errore-dell-api-grezzo",
+      "proposta": "Testo tradotto con il codice dell'errore"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Rischio di abbandono» qui, «rischio d'uscita» nella lente del quadro che porta qui (modules/quadro/lenti.ts:263) e in /analytics/predictions (locales/it/analytics.json:252)",
+      "gravita": "media",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Un nome solo per la stessa misura"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/insights/repository.ts:311 il nome arriva già «Cognome, Nome»"
+    },
+    {
+      "criteri": [
+        "ET-07",
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titoli in frase; «Scomposizione del punteggio — <persona>» dice che cosa si trova (locales/it/admin.json:1713)"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Nessun punteggio calcolato. Esegui un ricalcolo.» (locales/it/admin.json:1690) anche a chi non può ricalcolare: il pulsante c'è solo con insights:admin (insights/page.tsx:93)",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Testo del vuoto che dipende dal permesso"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la descrizione dice «più è alto, più è probabile che lasci l'azienda» (locales/it/admin.json:1684) e il glossario parla di «probabilità stimata» (locales/it/common.json:2515): il punteggio è una somma pesata a regola fissa, mai confrontata con le uscite vere (modules/insights/service.ts:5-8), quindi non è una probabilità",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "«Indice di rischio a regola», con la regola scritta; «probabilità» solo con un modello validato sulle uscite di RTL"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:251 l'aiuto si lega all'intestazione per parola (lib/glossario.ts:45-56): «Fascia» riceve «L'intervallo retributivo previsto per il livello» (locales/it/common.json:2523) e «Punteggio» «Il valore numerico della valutazione» (locales/it/common.json:2511)",
+      "gravita": "media",
+      "classe": "spiegazione-per-omonimia",
+      "proposta": "Aiuto per chiave esplicita; voci «fascia di rischio» e «punteggio di rischio»"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Fascia» qui è la classe di rischio (Basso…Critico, locales/it/admin.json:1695-1700), nel glossario e nelle retribuzioni è la banda retributiva (locales/it/common.json:2522-2523)",
+      "gravita": "media",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "«Livello di rischio» al posto di «Fascia»"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "insights/page.tsx:56-81 persona, punteggio, fascia: mancano unità, ruolo, i due fattori principali e la data, che servono a decidere chi chiamare",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Colonne: persona, unità, fascia, primi due fattori, calcolato il"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazioni brevi"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px della tabella"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tre colonne"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:131 pagine da 25 righe con il totale"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ordine giusto, il rischio più alto in cima (modules/insights/service.ts:464), ma nessuna colonna si ordina",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Colonne ordinabili"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "fino a 158 persone (con un tetto di 5000, modules/insights/repository.ts:363) senza ricerca né filtro per fascia o unità",
+      "gravita": "media",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ricerca e filtri per fascia e unità"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la fascia chiude la riga"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:290 cella vuota «—»"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:266-271 senza `onRowClick` il clic sulla riga apre la scheda che ripete le tre colonne (299-311); il clic sul nome apre invece la scomposizione sotto la tabella (insights/page.tsx:61): due comportamenti sulla stessa riga",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "onRowClick: la scomposizione della persona in una finestra ampia, con la sua scheda e l'azione"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:245 la tabella comune si ripiega in schede"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "punteggi individuali: un totale non serve"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna sezione affiancata"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo è l'elenco; nessuna sintesi per fascia",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Sintesi per fascia e unità in testa"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una tabella paginata e una carta"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:381-382 PageHeader comune"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:381 `max-w-7xl space-y-6`"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la scomposizione si apre in fondo alla pagina, sotto le 25 righe e la dichiarazione di equità (insights/page.tsx:114-118, 132-158): chi clicca non la vede",
+      "gravita": "lieve",
+      "classe": "dettaglio-fuori-vista",
+      "proposta": "Scomposizione in una finestra o accanto alla riga"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo; il ricalcolo è un pulsante"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il clic sulla riga apre una scheda che ripete la riga (vedi TB-10)",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Vedi TB-10"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Ricalcola» agisce"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "insights/page.tsx:38 e 93 il pulsante c'è solo con insights:admin"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "insights/page.tsx:47-50 dopo il ricalcolo l'elenco si rilegge e l'esito si scrive"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "insights/page.tsx:120 LavoroInCorso blocca con l'animazione"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la scomposizione è una carta in fondo alla pagina, non una finestra; la scheda della riga è media (components/data-table-panel.tsx:299)",
+      "gravita": "lieve",
+      "classe": "dettaglio-fuori-vista",
+      "proposta": "Finestra ampia con la catena della persona"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il nome sembra cliccabile e lo è"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "insights/page.tsx:93-97 «Ricalcola» riscrive i punteggi di tutto il perimetro senza conferma; con il mandato di piattaforma cancella le righe di chi non è nel nuovo insieme (modules/insights/service.ts:513-515)",
+      "gravita": "media",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "Conferma con il riepilogo: quante persone, che cosa cambia, che cosa si cancella"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "insights/page.tsx:35 la persona aperta e la pagina della tabella non stanno nell'indirizzo",
+      "gravita": "lieve",
+      "classe": "stato-non-nell-indirizzo",
+      "proposta": "Persona e pagina nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il ricalcolo scrive i punteggi che la pagina e la lente del quadro rileggono (modules/quadro/lenti.ts:255)"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza solo la prima lettera; locales/it/shell.json:65 «Rischio di abbandono»",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "«Rischio di Abbandono» (regola NV-02)"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce (locales/it/shell.json:65) e titolo (locales/it/admin.json:1683) uguali"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce registrata con insights:view (db/migrations/000091_insights_ui_interface.sql:19), come la rotta (modules/insights/routes.ts:26-31)"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "rotta della barra (lib/menu-albero.ts:327-333)"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "rischio delle persone in Analisi"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:144-146 la rotella al posto dello scheletro",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro con la forma della pagina"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il vuoto dice di ricalcolare anche a chi non può (vedi ET-09)",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Vedi ET-09"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'errore dell'elenco è quello comune (components/data-table-panel.tsx:147-157); l'errore del ricalcolo è il messaggio grezzo (insights/page.tsx:53)",
+      "gravita": "lieve",
+      "classe": "errore-dell-api-grezzo",
+      "proposta": "Testo umano con codice e identificativo della richiesta"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato negato proprio: un 403 cade nell'errore comune",
+      "misura": "processo A: aprire con un ruolo senza insights:view"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una sola chiamata di dati"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/agent-signals/service.ts:9-14 i segnalatori degli agenti sono tre (posizione critica senza successore, ampiezza di controllo, posizione scoperta), nessuno sul rischio d'uscita; il quadro in testa mostra la lente a regola «N persone hanno un rischio d'uscita alto» (modules/quadro/lenti.ts:250-266), che rimanda a questa stessa pagina",
+      "gravita": "grave",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Segnalatore del Capo HR ghost sul rischio d'uscita, con il perché e l'azione proposta"
+    },
+    {
+      "criteri": [
+        "AG-02",
+        "AG-03",
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale d'agente, nessuna proposta, nessuna approvazione a video (l'assenza è in VA-05 e AG-01)"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "non si vede chi ha lanciato l'ultimo ricalcolo né quando; la derivazione resta nel dato (modules/insights/service.ts:507-509)",
+      "gravita": "lieve",
+      "classe": "nessun-registro-delle-modifiche",
+      "proposta": "«Ricalcolato il … da …» in testa"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "insights/page.tsx:142 la versione tecnica del modello, «flight-risk-v1», a video",
+      "gravita": "lieve",
+      "classe": "codice-tecnico-a-video",
+      "proposta": "Vedi ET-03"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna frase: «12 persone ad alto rischio, 5 nella Filiale X, per straordinari e tempo dall'ultima promozione»",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una o due frasi di sintesi in testa"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:123 la tabella si dichiara all'assistente; lettura e ricalcolo sono rotte con il loro permesso (modules/insights/routes.ts:26-53)"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "fascia in parole oltre al colore"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "insights/page.tsx:61 il nome della persona è il testo del pulsante"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "insights/page.tsx:150 dettagli `text-xs`, corpo `text-sm`"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "PageHeader con h1; la scomposizione in h2 (insights/page.tsx:136)"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/insights/service.ts:44-66 punteggio, fascia e fattori trattenuti al mandato di piattaforma (MaskedCell, insights/page.tsx:68-79)"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aggregato"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nomi a chi ha insights:view (db/migrations/000083_insights_permission_seed.sql:28), nel perimetro della sua catena (modules/insights/service.ts:459-463)"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "insights/page.tsx:93 «Ricalcola» solo con insights:admin"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il rischio d'uscita di Visier è un modello addestrato sulle uscite passate, aggiornato ogni settimana, con l'accuratezza dichiarata, e nelle rivendite mostra i cinque fattori principali di ogni persona (scheda, B6); qui una regola fissa mai validata, fattori in numeri normalizzati e nessuna azione. Abbiamo in più la dichiarazione di equità (insights/page.tsx:114-118), che nei materiali letti non c'è",
+      "gravita": "grave",
+      "classe": "segnale-senza-azione-proposta",
+      "proposta": "Fattori in parole, azione proposta, validazione della regola sulle uscite di RTL"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un elenco di nomi e numeri: l'intelligenza (perché, azione) non si vede",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Vedi PC-04 e VA-05"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "con punteggi calcolati la tabella è piena",
+      "misura": "su RTL: data dell'ultimo ricalcolo e numero di persone valutate"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna storia del rischio",
+      "gravita": "media",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Vedi VA-04"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella comune, come le pagine curate"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il ricalcolo è un comando del prodotto (insights/page.tsx:93-97)"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione interna"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il rischio non dice su quale orizzonte (tre, sei, dodici mesi) né su quale periodo si leggono presenze e risultati",
+      "gravita": "media",
+      "classe": "misura-senza-periodo",
+      "proposta": "Orizzonte e periodo dei fattori nella descrizione"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il fattore obiettivi del rischio è la media di misurato su obiettivo (modules/insights/repository.ts:128-134) su tutte le misure registrate, senza periodo e senza verso: la riga porta l'indicatore (db/migrations/000006_user_profiles_and_evidence.sql:301) e la polarità sta nella sua definizione (db/migrations/000015_kpi_model.sql:19), ma la query non la legge; sopra il 100% il rischio è zero (modules/insights/service.ts:206-211), così chi supera un obiettivo di assenze o di errori risulta senza rischio, su un fattore che pesa il 25% (modules/insights/service.ts:8)",
+      "gravita": "media",
+      "classe": "raggiungimento-senza-polarita",
+      "proposta": "Raggiungimento con il verso della definizione dell'indicatore e sulle sole misure del periodo"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun obbligo con una norma o un termine sulla pagina"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari what-if"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scheda orizzontale sulla pagina"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina monta il quadro sotto il titolo (components/intestazione-pagina.tsx:43) con le aree persone e valutazioni (lib/quadro-aree.ts:44): «Vedi le persone» dei contratti in scadenza porta a /users (modules/quadro/lenti.ts:246), che mostra nome, ruolo, sede, azienda e stato (app/(authenticated)/users/page.tsx:74-125) e nessun contratto",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Ogni rimando del quadro porta alla pagina che mostra il dato nominato (contratti in scadenza per persona, riporti per responsabile, obblighi in ritardo in /learning/mandatory), oppure si toglie finché quella pagina non c'è"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le lenti delle aree di questa pagina (lib/quadro-aree.ts:44) filtrano sul perimetro di chi guarda (modules/quadro/lenti.ts:24-28) e quelle riservate ai mandati HR non si scelgono per gli altri (modules/quadro/service.ts:55-60): nessuna verifica esclusa dal perimetro entra nel conto (modules/quadro/service.ts:96)"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "punteggio e fascia mascherati si dichiarano con la cella apposita (insights/page.tsx:69-72 e :140-142)"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la voce dichiara la sola EVALUATION (db/migrations/000315_classi_di_dato_delle_voci_di_menu.sql:76), ma la scomposizione mostra «Posizionamento retributivo» (locales/it/admin.json:1706; insights/page.tsx:144-154), un dato retributivo che il punteggio rende leggibile all'indietro (modules/insights/service.ts:215-217) e che il servizio stesso dice passare «per la porta di servizio» (modules/insights/service.ts:53-56)",
+      "gravita": "media",
+      "classe": "classe-di-dato-non-dichiarata",
+      "proposta": "Dichiarare COMPENSATION sulla voce e mascherare il fattore retributivo a chi non ha diritto alle retribuzioni"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il ricalcolo (insights:admin) è dato a TENANT_ADMIN (db/migrations/000083_insights_permission_seed.sql:37); un TENANT_ADMIN che guida una squadra o possiede un processo ha il livello TEAM (lib/scope/domains.ts:109-115), ma le posizioni del suo perimetro vengono solo dalle unità che dirige (modules/dashboard/repository.ts:399-402), e con l'elenco vuoto il filtro si toglie (modules/insights/repository.ts:85): il ricalcolo (modules/insights/service.ts:494-496) riscrive i punteggi di rischio d'uscita di tutto il tenant",
+      "gravita": "media",
+      "classe": "mandato-tecnico-vede-contenuti-hr",
+      "proposta": "Togliere insights:admin a TENANT_ADMIN e far girare il ricalcolo solo sul perimetro calcolato, senza allargarlo quando l'elenco è vuoto"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato di regola, permesso o impostazione mostrato come in vigore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna grandezza che matura o si consuma nell'anno: le soglie del quadro di questa pagina sono finestre di scadenza o conteggi di struttura, contratti in scadenza entro 90 giorni da oggi (modules/quadro/lenti.ts:238)"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il punteggio di rischio di chi guarda resta nell'elenco: per il mandato HR l'elenco è tutto il tenant, propria riga compresa (modules/insights/service.ts:170-178), per un capo l'elenco ammesso comprende sé stesso (lib/scope/org.ts:61-62), e la spiegazione del proprio punteggio è voluta (modules/insights/service.ts:486-487); la persona si legge «Critico» o «Alto» (locales/it/admin.json:1695-1700) con sei numeri normalizzati (insights/page.tsx:144-154), senza fattori in parole né che cosa può fare",
+      "gravita": "media",
+      "classe": "punteggio-su-di-me-senza-forma-da-allenatore",
+      "proposta": "La propria riga esce dall'elenco e si legge nell'area personale con la forma da allenatore di ADR-0031: fattori in parole, data, regola, che cosa si può fare"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna coda di decisioni a nome di chi guarda"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "AG-12",
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "gli avvisi del quadro sono query fisse a soglia (per questa pagina, le aree persone e valutazioni: per esempio modules/quadro/lenti.ts:234-247), ma il loro «Risolvi» (components/quadro-insight.tsx:53-68) apre un percorso che dice «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111): una regola chiamata agente, contro ADR-0063 D9 (docs/architecture/adr/0063_heuresys_ai_driven_l_organizzazione_ghost.md:90); l'agente nominato non ha una scheda che si apra, il solo collegamento del percorso è l'azione dell'avviso (components/percorso-risoluzione.tsx:112-114); la lente del rischio dice «Il modello incrocia…» (modules/quadro/lenti.ts:264) e la spiegazione «modello {{model}}» (locales/it/admin.json:1714) per una regola lineare fissa (modules/insights/service.ts:5-8), proprio il motore a regole che ADR-0063 D9 nomina; solo la descrizione della pagina dice «regola trasparente» (locales/it/admin.json:1684)",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Chiamare «regola» le lenti e dirne la soglia; «agente» solo dove un Capo ghost ragiona, con la sua scheda (mandato, perimetro, versione, strumenti, prove, consumo)"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "accanto al rischio d'uscita (modules/quadro/lenti.ts:250-266) le aree persone e valutazioni (lib/quadro-aree.ts:44) portano contratti in scadenza, persone senza posizione e valutazioni aperte (modules/quadro/lenti.ts:216-247 e :364-380), che non parlano del rischio",
+      "gravita": "lieve",
+      "classe": "segnali-non-pertinenti-alla-pagina",
+      "proposta": "Sulla pagina del rischio solo i segnali del rischio"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le voci del quadro (lib/quadro-aree.ts:44) si leggono e si risolvono (components/quadro-insight.tsx:34-77), ma nessuna si può dire utile o inutile, né sbagliata perché…: il giudizio che ADR-0063 D7 vuole restituire agli agenti (docs/architecture/adr/0063_heuresys_ai_driven_l_organizzazione_ghost.md:86) non ha dove nascere; e il punteggio di ogni persona, il segnale principale della pagina, non si può contestare: la scomposizione (insights/page.tsx:132-158) non ha un «non è così»",
+      "gravita": "media",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "«Utile», «inutile», «sbagliata perché…» su ogni voce del quadro, registrati per la lente o l'agente che l'ha prodotta (ADR-0063 D7)"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni lettura della pagina filtra il tenant di chi guarda: modules/insights/repository.ts:339-342"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il rischio d'uscita è chiuso alla persona nel faldone (modules/faldone/classi.ts:177; modules/faldone/service.ts:155) e le rotte si dichiarano senza vista di sé (modules/insights/routes.ts:8), ma l'elenco e la spiegazione lo mostrano a chi ne è il soggetto (modules/insights/service.ts:486-487; lib/scope/org.ts:61-62); e il conteggio del quadro gira solo per i mandati HR (modules/quadro/lenti.ts:252), mentre l'elenco nominativo è aperto a ogni capo sulla sua catena (db/migrations/000083_insights_permission_seed.sql:28)",
+      "gravita": "media",
+      "classe": "regola-di-riservatezza-contraddittoria",
+      "proposta": "Una regola sola per il rischio d'uscita (chi lo vede, se la persona vede il proprio), uguale nel quadro, nell'elenco e nel faldone"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo in cui la persona scrive qualcosa di sé"
+    }
+  ]
 }

@@ -1,1135 +1,1296 @@
 {
- "rotta": "/recruiting/matching",
- "gruppo": "GESTIONE DELLE PERSONE",
- "sottogruppo": "Selezione › Selezione interna",
- "voce": "Abbinamento interno",
- "file": "apps/web/src/app/(authenticated)/recruiting/matching/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "l'abbinamento delle persone alle posizioni sta nella Selezione interna"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:37-44 la ricerca propone tutto il tenant (rubrica/repository.ts:5-9), mentre gli abbinamenti si leggono solo nella propria catena (semantic-matching/service.ts:114-121): la pagina non dice quale perimetro vale",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Ricerca limitata al perimetro di chi guarda, detto sotto il titolo"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le pagine di Selezione hanno ossature, spaziature e tabelle diverse fra loro e da /users (tavola B5 nella scheda)",
-   "gravita": "media",
-   "classe": "sottogruppo-selezione-disomogeneo",
-   "proposta": "Un'ossatura unica per la Selezione: sintesi in testa, poi DataTablePanel con pagine, ricerca e filtri nell'indirizzo"
-  },
-  {
-   "criteri": [
-    "PC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:86-137 un risultato per persona: nessuna vista d'insieme (posizioni scoperte con i migliori interni)",
-   "gravita": "media",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Vista per posizione scoperta, con i primi interni"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scomposizione da ricomporre"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "semantic-matching/service.ts:114-121 un bersaglio fuori dalla catena risponde 404"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:48 titolo senza tenant né data del profilo",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Perimetro e data del profilo"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una pagina per l'abbinamento"
-  },
-  {
-   "criteri": [
-    "PC-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "non è un catalogo comune"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun numero ripreso da altre pagine"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna data del profilo di competenze né del calcolo",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Data del profilo accanto al nome"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:155-163 il profilo vuoto è detto (recruitingMatching.noEvidenceTitle), non mostrato come zero"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "semantic-matching/repository.ts:224-225 posizioni dello stesso ruolo hanno lo stesso punteggio; semantic-matching/repository.ts:242-249 compaiono anche posizioni occupate: l'elenco sembra una classifica di posti liberi e non lo è",
-   "gravita": "media",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Distinguere scoperte e occupate; raggruppare le posizioni con lo stesso ruolo"
-  },
-  {
-   "criteri": [
-    "VD-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:180 una somiglianza di vettori mostrata come percentuale: «83%» non dice di che cosa",
-   "gravita": "lieve",
-   "classe": "etichetta-che-inganna",
-   "proposta": "Fasce a parole (molto vicino, vicino) con la spiegazione"
-  },
-  {
-   "criteri": [
-    "VD-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "fotografia del profilo di oggi"
-  },
-  {
-   "criteri": [
-    "VD-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "titoli dal dato",
-   "misura": "processo A: risultati con una persona di RTL"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titolo e somiglianza sempre presenti"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "residui di prova si vedono solo nel dato",
-   "misura": "processo A: risultati con RTL"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:88-97 le prime 20 per somiglianza, calcolate dal server"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna data a video"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "semantic-matching/repository.ts:224-225 posizioni dello stesso ruolo hanno lo stesso punteggio e spesso lo stesso titolo",
-   "misura": "processo A: righe uguali nei risultati di una persona di RTL"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:21-29 la domanda è dichiarata: a quali posizioni e ruoli somiglia il profilo di questa persona"
-  },
-  {
-   "criteri": [
-    "VA-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:139-188 titolo e somiglianza: niente sulle competenze che mancano né sull'unità",
-   "gravita": "media",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Competenze in comune e mancanti, unità, scoperta o no"
-  },
-  {
-   "criteri": [
-    "VA-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun confronto con i requisiti della posizione",
-   "gravita": "media",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Scarto per competenza"
-  },
-  {
-   "criteri": [
-    "VA-04",
-    "MK-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "fotografia del profilo"
-  },
-  {
-   "criteri": [
-    "VA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "l'agente non dice perché una posizione è vicina",
-   "gravita": "media",
-   "classe": "decisione-senza-vedere-la-proposta",
-   "proposta": "Le competenze che spiegano il punteggio"
-  },
-  {
-   "criteri": [
-    "VA-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "schemas/semantic-matching.ts:73 la seniority arriva e non si vede; l'occupazione della posizione non è distinta",
-   "gravita": "media",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Seniority e stato della posizione"
-  },
-  {
-   "criteri": [
-    "VA-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna scomposizione per unità o famiglia",
-   "gravita": "lieve",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Filtro per unità"
-  },
-  {
-   "criteri": [
-    "VA-08",
-    "TB-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ordine per somiglianza"
-  },
-  {
-   "criteri": [
-    "VA-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "lo scenario è la ricerca stessa"
-  },
-  {
-   "criteri": [
-    "VA-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "due schede corte"
-  },
-  {
-   "criteri": [
-    "VA-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "colonne essenziali"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:176-180 il risultato non porta a niente: né alla posizione, né a proporre la persona, né a un obiettivo di carriera; la descrizione promette «la scelta resta tua» (locales/it/hr.json recruitingMatching.description)",
-   "gravita": "media",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Dalla riga: apri la posizione, proponi la persona (con conferma)"
-  },
-  {
-   "criteri": [
-    "VA-13"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "schemas/semantic-matching.ts:73 seniority restituita e non mostrata",
-   "gravita": "lieve",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Mostrarla o toglierla"
-  },
-  {
-   "criteri": [
-    "VA-14"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun piano"
-  },
-  {
-   "criteri": [
-    "VA-15"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "non è una coda"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tabella per una classifica"
-  },
-  {
-   "criteri": [
-    "RA-02",
-    "RA-03",
-    "RA-04",
-    "RA-09",
-    "RA-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titoli al posto degli identificativi; «Senza titolo» quando manca"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:180 `fmt.percento`"
-  },
-  {
-   "criteri": [
-    "RA-07",
-    "TB-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuno stato"
-  },
-  {
-   "criteri": [
-    "RA-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:180 percentuali senza decimali"
-  },
-  {
-   "criteri": [
-    "RA-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun legame disegnato"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/hr.json recruitingMatching.fields Posizione, Ruolo, Somiglianza"
-  },
-  {
-   "criteri": [
-    "ET-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:171 «Somiglianza» non spiega come si calcola",
-   "gravita": "media",
-   "classe": "indicatore-senza-glossario",
-   "proposta": "Aiuto: confronto dei profili di competenze, che cosa vuol dire un valore alto"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun codice a video"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "testi in locales/it",
-   "misura": "processo A: pagina in italiano e in inglese"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "«Abbinamento interno» in voce e titolo"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:37-44 i nomi della ricerca sono l'etichetta della rubrica",
-   "misura": "processo A: forma dei nomi nella ricerca"
-  },
-  {
-   "criteri": [
-    "ET-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "testi con le forme di i18next"
-  },
-  {
-   "criteri": [
-    "ET-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la descrizione dice che cosa si trova"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:155-163 vuoti con il motivo"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:180 la percentuale fa leggere una probabilità o una copertura dei requisiti, mentre è una somiglianza di vettori",
-   "gravita": "lieve",
-   "classe": "etichetta-che-inganna",
-   "proposta": "Fasce a parole"
-  },
-  {
-   "criteri": [
-    "ET-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun aiuto (vedi ET-02)"
-  },
-  {
-   "criteri": [
-    "ET-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la scheda «Ruoli» (locales/it/hr.json recruitingMatching.tabs.jobRoles) sono i ruoli di mansione; altrove «ruolo» è la posizione («Ruolo nell'organizzazione» in /users) o il ruolo d'accesso",
-   "gravita": "lieve",
-   "classe": "stesso-nome-per-concetti-diversi",
-   "proposta": "«Mansioni»"
-  },
-  {
-   "criteri": [
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:170-171 solo titolo e somiglianza: mancano unità, titolare o scoperta",
-   "gravita": "media",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Colonne Unità e Titolare"
-  },
-  {
-   "criteri": [
-    "TB-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "intestazioni brevi"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 1440 px della tabella"
-  },
-  {
-   "criteri": [
-    "TB-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "due colonne"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:88-97 le prime 20 per scelta"
-  },
-  {
-   "criteri": [
-    "TB-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:53-74 ricerca della persona"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuna cella vuota"
-  },
-  {
-   "criteri": [
-    "TB-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:179 il titolo della posizione non si apre",
-   "gravita": "lieve",
-   "classe": "scheda-che-rimanda-altrove",
-   "proposta": "Il titolo apre la posizione"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 390 px"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna colonna da sommare"
-  },
-  {
-   "criteri": [
-    "SP-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "una tabella per scheda"
-  },
-  {
-   "criteri": [
-    "SP-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la ricerca apre la pagina"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:105-134 schede per posizioni e ruoli"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:48 PageHeader comune"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:47 `space-y-6`, come DataTablePanel"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ricerca, persona scelta, risultati"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "SP-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun modulo di scrittura (la ricerca non scrive)"
-  },
-  {
-   "criteri": [
-    "IN-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ricerca e schede agiscono"
-  },
-  {
-   "criteri": [
-    "IN-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun comando finto"
-  },
-  {
-   "criteri": [
-    "IN-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:37-44 le proposte vengono dalla rubrica, che copre il tenant (rubrica/repository.ts:5-9); semantic-matching/service.ts:114-121 per una persona fuori dalla catena il server risponde 404: un capo sceglie un nome proposto e riceve un errore",
-   "gravita": "media",
-   "classe": "comando-mostrato-senza-permesso",
-   "proposta": "Proporre solo le persone del perimetro"
-  },
-  {
-   "criteri": [
-    "IN-04",
-    "IN-08",
-    "IN-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scrittura"
-  },
-  {
-   "criteri": [
-    "IN-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "attesa del calcolo dei risultati",
-   "misura": "processo A: tempo dei risultati per una persona di RTL"
-  },
-  {
-   "criteri": [
-    "IN-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna finestra"
-  },
-  {
-   "criteri": [
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la ricerca si comporta come una ricerca"
-  },
-  {
-   "criteri": [
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:35 la persona scelta sta nello stato della pagina: tornando indietro si perde",
-   "gravita": "lieve",
-   "classe": "stato-non-nell-indirizzo",
-   "proposta": "Persona nell'indirizzo"
-  },
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/shell.json nav.voci: «Abbinamento interno» senza l'iniziale maiuscola su Interno (app/(authenticated)/layout.tsx:546)",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "«Abbinamento Interno»"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce e titolo «Abbinamento interno»"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "db/migrations/000544_le_voci_di_filiali_team_scenari_percorsi_notifiche_agenti_e_abbinamento.sql:59 la voce chiede `matching:read`, classe SKILL; db/migrations/000060_pgvector_substrate.sql:131-145 il permesso è dato anche a USER: chi vede la voce dipende dal filtro sulle classi di dato",
-   "misura": "processo A: voce e pagina con un dipendente senza riporti di RTL"
-  },
-  {
-   "criteri": [
-    "NV-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "lib/menu-albero.ts:282-290 ramo «Selezione interna»"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "ritorno alla panoramica affidato al guscio",
-   "misura": "processo A: percorso visibile e ritorno a /recruiting"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "abbinamento di persone nel gruppo delle persone"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:152 StatoCaricamento è una rotella (components/stato-pagina.tsx:32-46)",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro della tabella"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:155-163 vuoto con il motivo"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "errore con il testo della pagina (recruitingMatching.error)"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:49-50 StatoNegato per chi non ha `matching:read`"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "una chiamata per scheda"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
-   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "errori di rete e console si vedono solo dal vivo",
-   "misura": "processo A: console e chiamate /v1/*"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "l'abbinamento è calcolato, ma nessun segnale dice quali posizioni scoperte hanno un interno pronto",
-   "gravita": "media",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Segnale per posizione scoperta con i primi interni"
-  },
-  {
-   "criteri": [
-    "AG-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:176-180 la proposta non cita le competenze che la reggono né la data del profilo",
-   "gravita": "media",
-   "classe": "decisione-senza-vedere-la-proposta",
-   "proposta": "Competenze e data accanto al punteggio"
-  },
-  {
-   "criteri": [
-    "AG-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la pagina dice «l'agente propone, la scelta resta tua», ma non c'è niente da confermare",
-   "gravita": "media",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Comando «Proponi» con conferma"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna modifica"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo d'agente grezzo"
-  },
-  {
-   "criteri": [
-    "AG-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna frase di sintesi del profilo",
-   "gravita": "lieve",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "«Il profilo è vicino a 3 posizioni scoperte della Direzione Crediti»"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "semantic-matching/routes.ts:70 e semantic-matching/routes.ts:89 sono chiamate /v1; se l'agente le ha fra i suoi strumenti non si vede dalla pagina",
-   "misura": "python docs/kb/tools/check_concetti_agente.py e una domanda all'assistente sulla stessa persona"
-  },
-  {
-   "criteri": [
-    "AG-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna approvazione"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto e tastiera si misurano dal vivo",
-   "misura": "processo A: axe-core sulla pagina"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuno stato a colori"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "recruiting/matching/page.tsx:54-61 la ricerca ha l'etichetta «Persona»"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "intestazioni `text-xs` in maiuscolo; corpo `text-sm`",
-   "misura": "processo A: misura del testo"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "PageHeader con h1; i livelli degli stati si misurano",
-   "misura": "processo A: axe heading-order"
-  },
-  {
-   "criteri": [
-    "RS-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun dato sensibile a video"
-  },
-  {
-   "criteri": [
-    "RS-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun aggregato"
-  },
-  {
-   "criteri": [
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "semantic-matching/service.ts:114-121 il profilo di chi è fuori dalla catena non si legge"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun comando di scrittura"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "SAP SuccessFactors Opportunity Marketplace raccomanda opportunità per competenze e interessi, e chi possiede l'incarico ordina chi si candida per corrispondenza (blog SAP, letto il 2026-12-07); qui il punteggio non porta a un'azione né spiega il perché",
-   "gravita": "media",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Raccomandazione con il perché e il passo dopo"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "al primo sguardo un campo di ricerca: il valore si vede solo dopo",
-   "gravita": "lieve",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Vista d'insieme in apertura"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "i risultati dipendono dai profili di competenze di RTL",
-   "misura": "processo A: risultati con tre persone di RTL"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "tabella a mano, diversa dalle pagine curate",
-   "gravita": "lieve",
-   "classe": "sottogruppo-selezione-disomogeneo",
-   "proposta": "Componenti comuni"
-  },
-  {
-   "criteri": [
-    "MK-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "i risultati esistono se le persone hanno competenze registrate",
-   "misura": "processo A: quota delle persone di RTL con profilo di competenze"
-  },
-  {
-   "criteri": [
-    "MK-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuno strumento di lavorazione interna"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-05",
-    "RS-06",
-    "RS-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/recruiting/matching",
+  "gruppo": "GESTIONE DELLE PERSONE",
+  "sottogruppo": "Selezione › Selezione interna",
+  "voce": "Abbinamento interno",
+  "file": "apps/web/src/app/(authenticated)/recruiting/matching/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "l'abbinamento delle persone alle posizioni sta nella Selezione interna"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:37-44 la ricerca propone tutto il tenant (rubrica/repository.ts:5-9), mentre gli abbinamenti si leggono solo nella propria catena (semantic-matching/service.ts:114-121): la pagina non dice quale perimetro vale",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Ricerca limitata al perimetro di chi guarda, detto sotto il titolo"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le pagine di Selezione hanno ossature, spaziature e tabelle diverse fra loro e da /users (tavola B5 nella scheda)",
+      "gravita": "media",
+      "classe": "sottogruppo-selezione-disomogeneo",
+      "proposta": "Un'ossatura unica per la Selezione: sintesi in testa, poi DataTablePanel con pagine, ricerca e filtri nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:86-137 un risultato per persona: nessuna vista d'insieme (posizioni scoperte con i migliori interni)",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Vista per posizione scoperta, con i primi interni"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scomposizione da ricomporre"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "semantic-matching/service.ts:114-121 un bersaglio fuori dalla catena risponde 404"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:48 titolo senza tenant né data del profilo",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Perimetro e data del profilo"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una pagina per l'abbinamento"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è un catalogo comune"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun numero ripreso da altre pagine"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna data del profilo di competenze né del calcolo",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Data del profilo accanto al nome"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:155-163 il profilo vuoto è detto (recruitingMatching.noEvidenceTitle), non mostrato come zero"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "semantic-matching/repository.ts:224-225 posizioni dello stesso ruolo hanno lo stesso punteggio; semantic-matching/repository.ts:242-249 compaiono anche posizioni occupate: l'elenco sembra una classifica di posti liberi e non lo è",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Distinguere scoperte e occupate; raggruppare le posizioni con lo stesso ruolo"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:180 una somiglianza di vettori mostrata come percentuale: «83%» non dice di che cosa",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Fasce a parole (molto vicino, vicino) con la spiegazione"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "fotografia del profilo di oggi"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "titoli dal dato",
+      "misura": "processo A: risultati con una persona di RTL"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo e somiglianza sempre presenti"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "residui di prova si vedono solo nel dato",
+      "misura": "processo A: risultati con RTL"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:88-97 le prime 20 per somiglianza, calcolate dal server"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna data a video"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "semantic-matching/repository.ts:224-225 posizioni dello stesso ruolo hanno lo stesso punteggio e spesso lo stesso titolo",
+      "misura": "processo A: righe uguali nei risultati di una persona di RTL"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:21-29 la domanda è dichiarata: a quali posizioni e ruoli somiglia il profilo di questa persona"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:139-188 titolo e somiglianza: niente sulle competenze che mancano né sull'unità",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Competenze in comune e mancanti, unità, scoperta o no"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun confronto con i requisiti della posizione",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Scarto per competenza"
+    },
+    {
+      "criteri": [
+        "VA-04",
+        "MK-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "fotografia del profilo"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'agente non dice perché una posizione è vicina",
+      "gravita": "media",
+      "classe": "decisione-senza-vedere-la-proposta",
+      "proposta": "Le competenze che spiegano il punteggio"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "schemas/semantic-matching.ts:73 la seniority arriva e non si vede; l'occupazione della posizione non è distinta",
+      "gravita": "media",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Seniority e stato della posizione"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna scomposizione per unità o famiglia",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Filtro per unità"
+    },
+    {
+      "criteri": [
+        "VA-08",
+        "TB-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ordine per somiglianza"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "lo scenario è la ricerca stessa"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "due schede corte"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "colonne essenziali"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:176-180 il risultato non porta a niente: né alla posizione, né a proporre la persona, né a un obiettivo di carriera; la descrizione promette «la scelta resta tua» (locales/it/hr.json recruitingMatching.description)",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Dalla riga: apri la posizione, proponi la persona (con conferma)"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "schemas/semantic-matching.ts:73 seniority restituita e non mostrata",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Mostrarla o toglierla"
+    },
+    {
+      "criteri": [
+        "VA-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una coda"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella per una classifica"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-09",
+        "RA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titoli al posto degli identificativi; «Senza titolo» quando manca"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:180 `fmt.percento`"
+    },
+    {
+      "criteri": [
+        "RA-07",
+        "TB-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:180 percentuali senza decimali"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun legame disegnato"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/hr.json recruitingMatching.fields Posizione, Ruolo, Somiglianza"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:171 «Somiglianza» non spiega come si calcola",
+      "gravita": "media",
+      "classe": "indicatore-senza-glossario",
+      "proposta": "Aiuto: confronto dei profili di competenze, che cosa vuol dire un valore alto"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun codice a video"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "testi in locales/it",
+      "misura": "processo A: pagina in italiano e in inglese"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Abbinamento interno» in voce e titolo"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:37-44 i nomi della ricerca sono l'etichetta della rubrica",
+      "misura": "processo A: forma dei nomi nella ricerca"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "testi con le forme di i18next"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la descrizione dice che cosa si trova"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:155-163 vuoti con il motivo"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:180 la percentuale fa leggere una probabilità o una copertura dei requisiti, mentre è una somiglianza di vettori",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Fasce a parole"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aiuto (vedi ET-02)"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la scheda «Ruoli» (locales/it/hr.json recruitingMatching.tabs.jobRoles) sono i ruoli di mansione; altrove «ruolo» è la posizione («Ruolo nell'organizzazione» in /users) o il ruolo d'accesso",
+      "gravita": "lieve",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "«Mansioni»"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:170-171 solo titolo e somiglianza: mancano unità, titolare o scoperta",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Colonne Unità e Titolare"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazioni brevi"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px della tabella"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "due colonne"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:88-97 le prime 20 per scelta"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:53-74 ricerca della persona"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna cella vuota"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:179 il titolo della posizione non si apre",
+      "gravita": "lieve",
+      "classe": "scheda-che-rimanda-altrove",
+      "proposta": "Il titolo apre la posizione"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 390 px"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna colonna da sommare"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una tabella per scheda"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la ricerca apre la pagina"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:105-134 schede per posizioni e ruoli"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:48 PageHeader comune"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:47 `space-y-6`, come DataTablePanel"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ricerca, persona scelta, risultati"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo di scrittura (la ricerca non scrive)"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ricerca e schede agiscono"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando finto"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:37-44 le proposte vengono dalla rubrica, che copre il tenant (rubrica/repository.ts:5-9); semantic-matching/service.ts:114-121 per una persona fuori dalla catena il server risponde 404: un capo sceglie un nome proposto e riceve un errore",
+      "gravita": "media",
+      "classe": "comando-mostrato-senza-permesso",
+      "proposta": "Proporre solo le persone del perimetro"
+    },
+    {
+      "criteri": [
+        "IN-04",
+        "IN-08",
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "attesa del calcolo dei risultati",
+      "misura": "processo A: tempo dei risultati per una persona di RTL"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna finestra"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la ricerca si comporta come una ricerca"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:35 la persona scelta sta nello stato della pagina: tornando indietro si perde",
+      "gravita": "lieve",
+      "classe": "stato-non-nell-indirizzo",
+      "proposta": "Persona nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/shell.json nav.voci: «Abbinamento interno» senza l'iniziale maiuscola su Interno (app/(authenticated)/layout.tsx:546)",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "«Abbinamento Interno»"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «Abbinamento interno»"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "db/migrations/000544_le_voci_di_filiali_team_scenari_percorsi_notifiche_agenti_e_abbinamento.sql:59 la voce chiede `matching:read`, classe SKILL; db/migrations/000060_pgvector_substrate.sql:131-145 il permesso è dato anche a USER: chi vede la voce dipende dal filtro sulle classi di dato",
+      "misura": "processo A: voce e pagina con un dipendente senza riporti di RTL"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lib/menu-albero.ts:282-290 ramo «Selezione interna»"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "ritorno alla panoramica affidato al guscio",
+      "misura": "processo A: percorso visibile e ritorno a /recruiting"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "abbinamento di persone nel gruppo delle persone"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:152 StatoCaricamento è una rotella (components/stato-pagina.tsx:32-46)",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro della tabella"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:155-163 vuoto con il motivo"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "errore con il testo della pagina (recruitingMatching.error)"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:49-50 StatoNegato per chi non ha `matching:read`"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una chiamata per scheda"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/*"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'abbinamento è calcolato, ma nessun segnale dice quali posizioni scoperte hanno un interno pronto",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Segnale per posizione scoperta con i primi interni"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:176-180 la proposta non cita le competenze che la reggono né la data del profilo",
+      "gravita": "media",
+      "classe": "decisione-senza-vedere-la-proposta",
+      "proposta": "Competenze e data accanto al punteggio"
+    },
+    {
+      "criteri": [
+        "AG-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina dice «l'agente propone, la scelta resta tua», ma non c'è niente da confermare",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Comando «Proponi» con conferma"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna modifica"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente grezzo"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna frase di sintesi del profilo",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "«Il profilo è vicino a 3 posizioni scoperte della Direzione Crediti»"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "semantic-matching/routes.ts:70 e semantic-matching/routes.ts:89 sono chiamate /v1; se l'agente le ha fra i suoi strumenti non si vede dalla pagina",
+      "misura": "python docs/kb/tools/check_concetti_agente.py e una domanda all'assistente sulla stessa persona"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna approvazione"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto e tastiera si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato a colori"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/matching/page.tsx:54-61 la ricerca ha l'etichetta «Persona»"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "intestazioni `text-xs` in maiuscolo; corpo `text-sm`",
+      "misura": "processo A: misura del testo"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "PageHeader con h1; i livelli degli stati si misurano",
+      "misura": "processo A: axe heading-order"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato sensibile a video"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aggregato"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "semantic-matching/service.ts:114-121 il profilo di chi è fuori dalla catena non si legge"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando di scrittura"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "SAP SuccessFactors Opportunity Marketplace raccomanda opportunità per competenze e interessi, e chi possiede l'incarico ordina chi si candida per corrispondenza (blog SAP, letto il 2026-12-07); qui il punteggio non porta a un'azione né spiega il perché",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Raccomandazione con il perché e il passo dopo"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "al primo sguardo un campo di ricerca: il valore si vede solo dopo",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Vista d'insieme in apertura"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "i risultati dipendono dai profili di competenze di RTL",
+      "misura": "processo A: risultati con tre persone di RTL"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tabella a mano, diversa dalle pagine curate",
+      "gravita": "lieve",
+      "classe": "sottogruppo-selezione-disomogeneo",
+      "proposta": "Componenti comuni"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "i risultati esistono se le persone hanno competenze registrate",
+      "misura": "processo A: quota delle persone di RTL con profilo di competenze"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione interna"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la somiglianza fra profili non è un raggiungimento"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra regole, permessi o impostazioni come in vigore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non confronta grandezze che maturano durante l'anno con una soglia"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non presenta obblighi con un termine o una norma"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "USER ha matching:read (db/migrations/000060_pgvector_substrate.sql:131-145) e può guardare sé stesso, perché canReadOrgTarget lo lascia passare (semantic-matching/service.ts:118); la pagina mostra la somiglianza come percentuale nuda (page.tsx:180), senza i fattori che la muovono, la data, il modello né che cosa può fare la persona",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "A chi guarda sé stesso mostrare le competenze che avvicinano e allontanano ogni posizione e il passo possibile (formazione, candidatura), con data e modello, in forma da allenatore (ADR-0031)"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:105-134 mette posizioni e ruoli ciascuno nella sua scheda, e components/schede-pagina.tsx:61-65 rende il contenuto dentro TabsContent"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non raccoglie decisioni da dare a nome di chi guarda"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha campi mascherati"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce dichiara SKILL (db/migrations/000544_le_voci_di_filiali_team_scenari_percorsi_notifiche_agenti_e_abbinamento.sql:95), come la risorsa (scope/data-classes.ts:364)"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "TENANT_ADMIN ha matching:read (db/migrations/000060_pgvector_substrate.sql:131-145), ma la persona bersaglio passa da canReadOrgTarget (semantic-matching/service.ts:118): con perimetro `self` vede solo sé stesso"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "semantic-matching/service.ts:104 e :117-119 legano la ricerca al tenant di chi guarda e della persona bersaglio"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la stessa funzione knnPositionsForUser serve l'area personale e questa pagina (semantic-matching/service.ts:105, :120)"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "in questa pagina la persona non scrive niente di sé"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra previsioni né proiezioni"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari: non c'è un'ipotesi da porre"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/lenti.ts:409 la lente sulle selezioni aperte gira solo con `$2::uuid[] IS NULL`, cioè sull'intero cliente: per chi guida una catena (scope/resolver.ts:154-160) conta zero, e quadro/service.ts:96 la conta comunque fra le verifiche fatte, così components/quadro-insight.tsx:94-101 scrive «Nessuna anomalia» contando una verifica che sul suo perimetro non ha guardato niente",
+      "gravita": "media",
+      "classe": "verifica-esclusa-contata-come-fatta",
+      "proposta": "Eseguire la lente sul perimetro di chi guarda (le richieste delle unità della sua catena), oppure toglierla da `scelte` quando il perimetro non è il cliente, così che non entri nel conto delle verifiche"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lib/quadro-aree.ts:48 il prefisso /recruiting dà a questa pagina l'area «selezione», cioè la sola lente sulle richieste aperte (quadro/lenti.ts:405-422), che non parla di abbinamento; e in più RECRUITER, che conduce l'intero ciclo della selezione (scope/recruiting.ts:25-28), e TENANT_ADMIN non sono mandati HR né ruoli di catena: resolveOrgReadScope li mette in `self` (scope/resolver.ts:161-162), il filtro tiene per loro le sole lenti personali (quadro/service.ts:55-60) e il ripiego mostra i loro obiettivi e la loro formazione (quadro/service.ts:61-65; quadro/lenti.ts:624-661) invece delle selezioni; USER, che apre la pagina con matching:read, ha lo stesso ripiego",
+      "gravita": "media",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "Scegliere le lenti per pagina e non per prefisso, e dare a chi lavora sulla selezione (RECRUITER, responsabile di assunzione) le lenti della selezione sul suo perimetro invece del ripiego personale"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/lenti.ts:420 l'azione del segnale sulle selezioni aperte porta a /recruiting, che delle richieste mostra solo un contatore di OPEN più APPROVED (recruiting/page.tsx:128) e non l'elenco né l'età di quelle aperte da oltre 60 giorni (quadro/lenti.ts:407-409); il percorso di «Risolvi» dichiara poi «Il cambio di stato della selezione non esiste ancora» (quadro/risoluzione.ts:75), mentre recruiting/requisitions/page.tsx:187-198 lo offre; la posizione abbinata invece apre la sua scheda (page.tsx:116)",
+      "gravita": "media",
+      "classe": "segnale-che-non-apre-il-suo-elenco",
+      "proposta": "Portare l'azione a /recruiting/requisitions filtrato sulle richieste aperte da oltre 60 giorni, e correggere il percorso di risoluzione: il cambio di stato esiste già"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di governo degli agenti: non c'è un agente da sospendere, riprendere o limitare"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/hr.json:2062 dice «L'agente propone, la scelta resta tua» (e page.tsx:28 lo ripete), ma i punteggi sono una somiglianza fra vettori di competenze (semantic-matching/service.ts:103-120), senza un agente; e in più quadro/risoluzione.ts:111 il primo passo del percorso aperto da «Risolvi» (components/quadro-insight.tsx:53-63) dice «L'agente di area elenca che cosa è fuori posto e propone la correzione», ma chi elenca è una query SQL con soglie fisse (quadro/lenti.ts:4-7): una regola presentata come agente",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Dire «somiglianza fra profili di competenze» e chiamare agente solo ciò che un agente con nome e scheda produce"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/hr.json:2062 nomina «l'agente» senza nome né scheda; quadro/risoluzione.ts:111 nomina «l'agente di area» senza un nome e senza un rimando alla sua scheda: chi guarda non sa quale Capo di divisione (ADR-0063) firma il segnale né dove leggerne il mandato",
+      "gravita": "lieve",
+      "classe": "organizzazione-ghost-senza-agenti",
+      "proposta": "Dare a ogni segnale l'agente che lo produce, con il nome e il collegamento alla sua scheda; finché l'agente non esiste, non nominarlo"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "shared/src/schemas/quadro.ts:39-51 l'insight non ha un campo di giudizio, e la voce del quadro (components/quadro-insight.tsx:34-77) offre solo «Risolvi» o il rimando: chi riceve il segnale non può dire se è stato utile né perché",
+      "gravita": "media",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Aggiungere a ogni voce del quadro «utile / inutile / sbagliato perché…», con una rotta che registri il giudizio e lo restituisca alla lente o all'agente (ADR-0063 D7)"
+    }
+  ]
 }

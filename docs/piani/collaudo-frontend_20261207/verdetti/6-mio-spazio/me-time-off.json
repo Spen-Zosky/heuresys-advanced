@@ -1,1195 +1,1270 @@
 {
- "rotta": "/me/time-off",
- "gruppo": "IL MIO SPAZIO",
- "sottogruppo": "Il mio lavoro",
- "voce": "Le mie ferie e permessi",
- "file": "apps/web/src/app/(authenticated)/me/time-off/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «Il mio spazio» (locales/it/shell.json:13) si legge in maiuscolo"
-  },
-  {
-   "criteri": [
-    "NV-05",
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «Le mie ferie e permessi» (locales/it/shell.json:101) e sottogruppo «Il mio lavoro» (locales/it/shell.json:180) restano con le parole piene in minuscolo",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "Iniziale maiuscola per ogni parola piena della voce e del sottogruppo («Le Mie Ferie e Permessi», «Il Mio Lavoro»)"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "lib/agente/pagine-idonee.generated.ts:88 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
-   "misura": "processo A: domanda all'assistente su un dato della pagina con due persone di RTL (un impiegato di filiale e un capo con persone in catena)"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il tempo di risposta delle chiamate non si legge dal codice",
-   "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL, annotando le chiamate /v1/* lente"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "gli errori di rete e di console si vedono solo dal vivo",
-   "misura": "processo A: aprire e usare la pagina con una persona di RTL e leggere rete e console"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "le uscite dal guscio si vedono solo a video",
-   "misura": "processo A: schermate a 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto, tastiera e fuoco si misurano solo dal vivo",
-   "misura": "processo A: axe e giro da tastiera sulla pagina"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la larghezza delle colonne dipende dai dati di RTL",
-   "misura": "processo A: larghezze delle colonne a 1440 px con i dati di una persona di RTL"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il ripiegamento a 390 px si vede solo a video",
-   "misura": "processo A: la tabella a 390 px"
-  },
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:45 e page.tsx:49 la pagina legge /v1/me/attendance e /v1/me/time-off/requests, dati della persona"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "«I tuoi saldi» e lo storico sono della persona (locales/it/ess.json:254)"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la richiesta di ferie parte da qui ma si segue in Le mie approvazioni (page.tsx:207) e compare in Le mie richieste (me-requests/repository.ts:73), ognuna con un'altra forma: lo stesso oggetto vive in tre pagine sorelle",
-   "gravita": "media",
-   "classe": "sottogruppo-lavoro-disomogeneo",
-   "proposta": "La pagina delle ferie mostra anche le proprie richieste in attesa, con chi le tiene"
-  },
-  {
-   "criteri": [
-    "PC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "saldi, modulo aperto, storico (page.tsx:126-237): il modulo sta fra la sintesi e il dettaglio, le richieste in attesa mancano",
-   "gravita": "lieve",
-   "classe": "modulo-di-creazione-sopra-il-titolo",
-   "proposta": "Saldi, richieste in attesa, storico; il modulo dietro un pulsante"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun totale scomposto"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "me/routes.ts:157 e me/routes.ts:165 le rotte sono self (leave:read:self, leave:request:self); il servizio toglie ogni userId in ingresso (time-off/service.ts:66-71)"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "i saldi dell'anno in corso non dicono l'anno in testa e le schede scrivono il tipo con l'anno in piccolo maiuscolo (page.tsx:85)",
-   "gravita": "lieve",
-   "classe": "misura-senza-periodo",
-   "proposta": "«Saldi 2026 al gg/mm» in testa"
-  },
-  {
-   "criteri": [
-    "PC-08",
-    "PC-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "un contesto, le ferie della persona; nessun catalogo"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "I tuoi saldi",
-   "evidenza": "«giorni disponibili» qui è spettanza + riporto − goduti (page.tsx:89), senza le rettifiche che il server usa per accettare o rifiutare la richiesta (time-off/repository.ts:384) e che il riquadro degli agenti somma (quadro/lenti.ts:608-609); la panoramica mostra «usati/totale» senza residuo (me/_components/attendance-tab.tsx:36) e /v1/me/analytics le sole ferie senza rettifiche (me/repository.ts:679-684): la persona può leggere 10 giorni disponibili e vedersi rifiutare 9",
-   "gravita": "grave",
-   "classe": "stessa-misura-da-calcolatori-diversi",
-   "proposta": "Un solo residuo calcolato dall'API (con rettifiche e giorni in attesa) e letto da tutte le pagine"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "I tuoi saldi",
-   "evidenza": "l'origine del saldo arriva (me/repository.ts:518) e non si mostra; nessuna data del saldo (page.tsx:84-97)",
-   "gravita": "lieve",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "«al gg/mm · fonte»"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "saldo mancante scritto «—» (page.tsx:88-89) e saldi vuoti con StatoVuoto (page.tsx:131-132)"
-  },
-  {
-   "criteri": [
-    "VD-04",
-    "VD-16"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "Nuova richiesta",
-   "evidenza": "i giorni chiesti si contano dal lunedì al venerdì senza calendario delle festività (time-off/service.ts:31-41): un periodo con un festivo infrasettimanale toglie un giorno in più dal saldo",
-   "gravita": "media",
-   "classe": "calcolo-che-ignora-il-calendario",
-   "proposta": "Calendario delle festività del tenant (nazionali e patronali della sede) nel conteggio"
-  },
-  {
-   "criteri": [
-    "VD-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«giorni disponibili» (locales/it/ess.json:256) e «totale · usati» (locales/it/ess.json:257) non dicono se il totale comprende il riporto e le rettifiche",
-   "gravita": "lieve",
-   "classe": "indicatore-senza-glossario",
-   "proposta": "Aiuto con la formula"
-  },
-  {
-   "criteri": [
-    "VD-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "le schede separano l'anno in corso dagli anni chiusi (page.tsx:136-149)"
-  },
-  {
-   "criteri": [
-    "VD-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tipi d'assenza generici, ammessi per ogni settore (schemas/me.ts:308-311)"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "un saldo che manca si scrive «—» (page.tsx:88-89)"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo di prova (page.tsx:117-239)"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "lo storico chiede le prime 100 richieste (`?limit=100`, page.tsx:49) e il totale non si dice",
-   "gravita": "lieve",
-   "classe": "elenco-troncato-in-silenzio",
-   "proposta": "Paginazione dall'API con il totale"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "periodi con fmt.data (page.tsx:110)"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "un saldo per tipo e anno dipende dal dato (me/repository.ts:503-504)",
-   "misura": "query su RTL: righe di sys_time_off_balances doppie per persona, tipo e anno"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VD-14"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun raggiungimento né previsione"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la pagina risponde a «quanti giorni ho» ma non a «a che punto è la mia richiesta»: le richieste in attesa non ci sono (page.tsx:218, commento: «pending live in /me/approvals»)",
-   "gravita": "media",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Le richieste in attesa con chi le tiene, sotto i saldi"
-  },
-  {
-   "criteri": [
-    "VA-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "saldi e richiesta servono a decidere quando assentarsi (page.tsx:126-216)"
-  },
-  {
-   "criteri": [
-    "VA-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il residuo non ha confronto con ciò che scade o con l'anno prima (page.tsx:89-95)",
-   "gravita": "lieve",
-   "classe": "indicatore-senza-soglia",
-   "proposta": "Giorni che scadono e confronto con l'anno prima"
-  },
-  {
-   "criteri": [
-    "VA-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "gli anni chiusi stanno in un elenco a tendina di schede (page.tsx:141-149), non in un andamento",
-   "gravita": "lieve",
-   "classe": "fotografia-senza-andamento",
-   "proposta": "Serie dei giorni goduti per anno"
-  },
-  {
-   "criteri": [
-    "VA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il segnale «Sono tanti» (quadro/lenti.ts:618) propone di pianificare ma non porta al modulo con un periodo proposto",
-   "gravita": "lieve",
-   "classe": "segnale-senza-azione-proposta",
-   "proposta": "Proposta di periodo nel modulo"
-  },
-  {
-   "criteri": [
-    "VA-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "i giorni che scadono non si calcolano; i giorni in attesa arrivano (me/repository.ts:518) e non si mostrano qui",
-   "gravita": "lieve",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Giorni in scadenza e in attesa"
-  },
-  {
-   "criteri": [
-    "VA-07",
-    "VA-09",
-    "VA-14",
-    "VA-17"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "dati di una persona: nessuna scomposizione, proiezione, piano o scenario"
-  },
-  {
-   "criteri": [
-    "VA-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "quadro/service.ts:95 i segnali del riquadro sono ordinati per tono"
-  },
-  {
-   "criteri": [
-    "VA-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il modulo aperto occupa metà pagina (page.tsx:157-216)",
-   "gravita": "lieve",
-   "classe": "modulo-di-creazione-sopra-il-titolo",
-   "proposta": "Modulo dietro un pulsante"
-  },
-  {
-   "criteri": [
-    "VA-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "solo saldi, modulo e storico (page.tsx:126-237)"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dopo l'invio «Segui lo stato» porta a Le mie approvazioni (page.tsx:207), che non dice chi decide (me/repository.ts:707-715)",
-   "gravita": "lieve",
-   "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
-   "proposta": "Rimandare a Le mie richieste, che dice chi decide"
-  },
-  {
-   "criteri": [
-    "VA-13"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "chi ha approvato e quando arrivano con le richieste (time-off/repository.ts:55) e qui non si mostrano (page.tsx:107-115)",
-   "gravita": "lieve",
-   "classe": "dato-calcolato-e-scartato",
-   "proposta": "Colonna «Deciso da»"
-  },
-  {
-   "criteri": [
-    "VA-15"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le proprie richieste in attesa non si vedono, e lo storico non dice chi ha deciso (page.tsx:107-115, page.tsx:218)",
-   "gravita": "media",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "Richieste in attesa con chi decide e da quando"
-  },
-  {
-   "criteri": [
-    "VA-16"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il riquadro dice di pianificare le ferie «prima della fine dell'anno» (quadro/lenti.ts:618) senza la regola da cui nasce la scadenza né i giorni che scadono",
-   "gravita": "lieve",
-   "classe": "obbligo-senza-norma",
-   "proposta": "Regola, giorni e data nel segnale"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "residuo come numero grande con il dettaglio sotto (page.tsx:86-95)"
-  },
-  {
-   "criteri": [
-    "RA-02",
-    "RA-03",
-    "RA-04",
-    "RA-09",
-    "RA-10",
-    "RA-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tipi d'assenza per nome (page.tsx:85, page.tsx:109)"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "l'aiuto sotto le date chiede «AAAA-MM-GG» (locales/it/ess.json:266)",
-   "gravita": "lieve",
-   "classe": "formato-data-fuori-standard",
-   "proposta": "«gg/mm/aaaa»"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "stato con EnumStatusBadge del dominio timeOffStatus (page.tsx:112)"
-  },
-  {
-   "criteri": [
-    "RA-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "un decimale per i giorni (page.tsx:88-89, page.tsx:111)"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "lo storico delle richieste si intitola «Anni precedenti» (page.tsx:220; locales/it/ess.json:279) e contiene anche quelle dell'anno in corso; lo stesso titolo chiude la tendina dei saldi degli anni chiusi (page.tsx:143)",
-   "gravita": "media",
-   "classe": "etichetta-che-inganna",
-   "proposta": "«Richieste approvate» per la tabella, «Anni precedenti» solo per la tendina"
-  },
-  {
-   "criteri": [
-    "ET-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«giorni disponibili» senza aiuto (page.tsx:90)",
-   "gravita": "lieve",
-   "classe": "indicatore-senza-glossario",
-   "proposta": "InfoTip con la formula"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun codice a video: tipi e stati tradotti (page.tsx:109, page.tsx:112)"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "testi tradotti; gli errori dell'invio passano dal codice (page.tsx:103)"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "voce «Le mie ferie e permessi» (locales/it/shell.json:101), titolo «Ferie e permessi» (locales/it/ess.json:252), «Le mie assenze» nel riquadro degli agenti (quadro/lenti.ts:620), «Approvazioni» per le richieste in attesa (locales/it/ess.json:282)",
-   "gravita": "media",
-   "classe": "un-concetto-molti-nomi",
-   "proposta": "Un nome"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun nome di persona"
-  },
-  {
-   "criteri": [
-    "ET-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "tipo e anno delle schede in maiuscolo (page.tsx:85) e intestazioni della tabella maiuscole a 11 px (components/data-table-panel.tsx:247)",
-   "gravita": "lieve",
-   "classe": "intestazioni-tabella-maiuscole-11px",
-   "proposta": "Maiuscole solo all'iniziale"
-  },
-  {
-   "criteri": [
-    "ET-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Anni precedenti» non dice che cosa contiene la tabella (page.tsx:220)",
-   "gravita": "media",
-   "classe": "etichetta-che-inganna",
-   "proposta": "«Le mie richieste approvate»"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "lo storico vuoto rimanda ad «Approvazioni» (locales/it/ess.json:282), nome che non è quello della voce",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "Nome della voce vera"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«giorni disponibili» (page.tsx:89-90) non toglie le rettifiche né i giorni in attesa: non è il disponibile che il server controlla (time-off/repository.ts:384)",
-   "gravita": "media",
-   "classe": "etichetta-che-inganna",
-   "proposta": "Calcolo uguale al controllo"
-  },
-  {
-   "criteri": [
-    "ET-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun aiuto accanto alle misure"
-  },
-  {
-   "criteri": [
-    "ET-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Anni precedenti» nomina sia i saldi degli anni chiusi (page.tsx:143) sia lo storico delle richieste (page.tsx:220)",
-   "gravita": "lieve",
-   "classe": "stesso-nome-per-concetti-diversi",
-   "proposta": "Due titoli"
-  },
-  {
-   "criteri": [
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "tipo, periodo, giorni, stato (page.tsx:107-115): manca chi ha deciso",
-   "gravita": "lieve",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Colonna «Deciso da»"
-  },
-  {
-   "criteri": [
-    "TB-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "intestazioni maiuscole a 11 px (components/data-table-panel.tsx:247)",
-   "gravita": "lieve",
-   "classe": "intestazioni-tabella-maiuscole-11px",
-   "proposta": "12 px"
-  },
-  {
-   "criteri": [
-    "TB-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "quattro colonne brevi (page.tsx:107-115)"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "pagine da 25 con il totale (components/data-table-panel.tsx:131, components/data-table-panel.tsx:320)"
-  },
-  {
-   "criteri": [
-    "TB-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun ordinamento per colonna (page.tsx:222-235)",
-   "gravita": "lieve",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Ordinamento per data"
-  },
-  {
-   "criteri": [
-    "TB-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun filtro per anno o tipo (page.tsx:219-237)",
-   "gravita": "lieve",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Filtro per anno"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "lo stato è l'ultima colonna (page.tsx:112)"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "cella vuota «—» (components/data-table-panel.tsx:290)"
-  },
-  {
-   "criteri": [
-    "TB-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la riga apre una scheda con le stesse colonne (components/data-table-panel.tsx:303-310)",
-   "gravita": "lieve",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "Scheda della richiesta con chi ha deciso"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun totale dei giorni per anno nella tabella (page.tsx:111)",
-   "gravita": "lieve",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Totale dei giorni goduti"
-  },
-  {
-   "criteri": [
-    "SP-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "schede di saldo della stessa forma (page.tsx:84)"
-  },
-  {
-   "criteri": [
-    "SP-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il primo schermo apre con i saldi dell'anno (page.tsx:126-140)"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "pagina di tre blocchi (page.tsx:126-237)"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "intestazione standard (page.tsx:119-123)"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "max-w-5xl come le sorelle (page.tsx:118)"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il residuo è il numero più grande (page.tsx:86)"
-  },
-  {
-   "criteri": [
-    "SP-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il modulo «Nuova richiesta» è aperto nella pagina, prima dello storico (page.tsx:157-216)",
-   "gravita": "media",
-   "classe": "modulo-di-creazione-sopra-il-titolo",
-   "proposta": "Pulsante «Chiedi ferie» che apre la finestra"
-  },
-  {
-   "criteri": [
-    "SP-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scheda"
-  },
-  {
-   "criteri": [
-    "IN-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il clic sulla riga ripete le colonne (components/data-table-panel.tsx:271)",
-   "gravita": "lieve",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "Scheda della richiesta"
-  },
-  {
-   "criteri": [
-    "IN-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ogni comando chiama una rotta vera (page.tsx:52-60)"
-  },
-  {
-   "criteri": [
-    "IN-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il modulo offre gli undici tipi (page.tsx:170-172; schemas/me.ts:308-311), malattia e maternità compresi, e il server rifiuta ogni tipo senza saldo nell'anno (time-off/service.ts:109-110); il modulo si mostra anche senza leave:request:self (me/routes.ts:165)",
-   "gravita": "lieve",
-   "classe": "comando-che-il-server-rifiuta-sempre",
-   "proposta": "Offrire i tipi con un saldo; mostrare il modulo a chi lo può usare"
-  },
-  {
-   "criteri": [
-    "IN-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dopo l'invio la pagina si aggiorna e dice l'esito con i giorni (page.tsx:55-57, page.tsx:204-208)"
-  },
-  {
-   "criteri": [
-    "IN-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il pulsante dice «Invio…» mentre lavora (page.tsx:212)"
-  },
-  {
-   "criteri": [
-    "IN-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la finestra della riga non spiega niente in più (components/data-table-panel.tsx:299-311)",
-   "gravita": "lieve",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "Finestra con chi ha deciso e quando"
-  },
-  {
-   "criteri": [
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "pulsante per l'invio, campi per i dati (page.tsx:211)"
-  },
-  {
-   "criteri": [
-    "IN-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Invia richiesta» parte senza riepilogo (page.tsx:211): i giorni contati si scoprono dopo l'invio (page.tsx:206)",
-   "gravita": "media",
-   "classe": "scrittura-senza-conferma",
-   "proposta": "Riepilogo prima dell'invio: periodo, giorni contati, saldo dopo"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "pagina della tabella e tendina degli anni non stanno nell'indirizzo (page.tsx:142)",
-   "gravita": "lieve",
-   "classe": "stato-non-nell-indirizzo",
-   "proposta": "Nell'indirizzo"
-  },
-  {
-   "criteri": [
-    "IN-11"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la richiesta inviata qui diventa solo una richiesta d'approvazione (time-off/service.ts:10-12) e non compare nello storico finché non è approvata (approvals/effects/time-off-request.ts:95); la lente «mie-richieste» del riquadro cerca le richieste in attesa in sys_time_off_requests (quadro/lenti.ts:668-669), dove quelle della persona non sono mai in attesa: la persona invia e la pagina che dovrebbe mostrarlo resta muta",
-   "gravita": "grave",
-   "classe": "scritto-in-una-tabella-letto-in-un-altra",
-   "proposta": "Leggere le richieste in attesa da sys_approval_requests (TIME_OFF_REQUEST, PENDING) nella pagina e nella lente"
-  },
-  {
-   "criteri": [
-    "IN-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Segui lo stato» porta a una pagina senza chi decide (page.tsx:207; me/repository.ts:707-715)",
-   "gravita": "lieve",
-   "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
-   "proposta": "Rimando a Le mie richieste"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "voce «Le mie ferie e permessi» (locales/it/shell.json:101), titolo «Ferie e permessi» (locales/it/ess.json:252)",
-   "gravita": "lieve",
-   "classe": "titolo-diverso-dalla-voce",
-   "proposta": "Titolo uguale alla voce"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce e rotta chiedono lo stesso permesso, leave read self (000203_me_time_off_interface.sql:19-20; me/routes.ts:157)"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "lib/menu-albero.ts:353 la rotta è una voce del sottogruppo"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di primo livello"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ferie della persona: perimetro del gruppo"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "attesa con cerchio e testo (page.tsx:130; components/stato-pagina.tsx:42-43)",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro delle schede"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Nessun saldo ferie disponibile» (locales/it/ess.json:255) senza perché né a chi chiedere",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "Motivo e contatto HR"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "se /v1/me/attendance fallisce i saldi mostrano «Nessun saldo ferie disponibile» (page.tsx:129-132 non legge isError)",
-   "gravita": "media",
-   "classe": "errore-mostrato-come-vuoto",
-   "proposta": "StatoErrore per i saldi"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "lo storico passa da EntityTable con StatoErrore, che dice il 403 (components/data-table-panel.tsx:148-150; components/stato-pagina.tsx:130-131)"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "un errore dei saldi si legge come assenza di saldi (page.tsx:129-132), mentre lo storico resta",
-   "gravita": "media",
-   "classe": "errore-mostrato-come-vuoto",
-   "proposta": "Sezione mancante dichiarata"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il riquadro degli agenti in testa apre le lenti personali e delle assenze (lib/quadro-aree.ts:52)"
-  },
-  {
-   "criteri": [
-    "AG-02",
-    "VD-16"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Sono tanti» scatta sopra 20 giorni (quadro/lenti.ts:615, quadro/lenti.ts:617) con la stessa soglia a gennaio e a novembre, e il segnale non dice né la soglia né la data",
-   "gravita": "media",
-   "classe": "calcolo-che-ignora-il-calendario",
-   "proposta": "Soglia legata ai mesi che restano, dichiarata nel segnale"
-  },
-  {
-   "criteri": [
-    "AG-03",
-    "AG-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna proposta d'agente né approvazione nella pagina"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "lo storico non distingue autori; nessuna azione d'agente sulle ferie in questo flusso"
-  },
-  {
-   "criteri": [
-    "AG-06",
-    "AG-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "«Hai N giorni di ferie e permessi da godere quest'anno» (quadro/lenti.ts:616) è una frase con numero e periodo"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'invio esiste come rotta (me/routes.ts:164-165); se l'assistente abbia lo strumento per chiedere ferie con lo stesso permesso non si legge da qui",
-   "misura": "python docs/kb/tools/check_concetti_agente.py e l'elenco degli strumenti dell'assistente per «ferie»"
-  },
-  {
-   "criteri": [
-    "AG-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la lente delle richieste in attesa non può trovare le richieste della persona (quadro/lenti.ts:668-669), torna nulla (quadro/lenti.ts:671-672) e conta fra le verifiche fatte (quadro/service.ts:96)",
-   "gravita": "media",
-   "classe": "verifica-esclusa-contata-come-fatta",
-   "proposta": "Correggerne la fonte o non contarla"
-  },
-  {
-   "criteri": [
-    "AC-02",
-    "AC-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "stati con testo; campi con etichetta (page.tsx:163, page.tsx:176, page.tsx:181)"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "intestazioni a 11 px (components/data-table-panel.tsx:247)",
-   "gravita": "lieve",
-   "classe": "intestazioni-tabella-maiuscole-11px",
-   "proposta": "12 px"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titolo di pagina e h2 per blocco (page.tsx:127, page.tsx:158, page.tsx:220)"
-  },
-  {
-   "criteri": [
-    "RS-01",
-    "RS-02",
-    "RS-03",
-    "RS-05",
-    "RS-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "solo dati della persona"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il modulo si mostra a tutti (page.tsx:157) e l'invio chiede leave:request:self (me/routes.ts:165), mentre la voce chiede leave read self (000203_me_time_off_interface.sql:19-20)",
-   "misura": "query: ruoli con leave:read:self e senza leave:request:self; con una persona di quel ruolo, premere «Invia richiesta»"
-  },
-  {
-   "criteri": [
-    "RS-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce personale senza classi, di proposito (000315_classi_di_dato_delle_voci_di_menu.sql:24)"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "in SAP SuccessFactors una richiesta in attesa tiene già i giorni sul conto e la persona li vede scalati prima dell'approvazione (KBA 3201581, scheda di collaudo, B6); qui le richieste in attesa non si vedono e non toccano il «disponibile» (page.tsx:89, page.tsx:218)",
-   "gravita": "media",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Disponibile al netto delle richieste in attesa, e le richieste in attesa in pagina"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "in dieci secondi si legge il residuo dell'anno (page.tsx:136-140)"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun segnaposto: «—» solo se il saldo manca (page.tsx:88-89)"
-  },
-  {
-   "criteri": [
-    "MK-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "gli anni chiusi sono schede in una tendina (page.tsx:141-149)",
-   "gravita": "lieve",
-   "classe": "fotografia-senza-andamento",
-   "proposta": "Andamento per anno"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "modulo aperto in pagina, mentre la sorella Le mie richieste lo tiene in una scheda (me/requests/page.tsx:156-158)",
-   "gravita": "lieve",
-   "classe": "modulo-di-creazione-sopra-il-titolo",
-   "proposta": "Stessa scelta nel gruppo"
-  },
-  {
-   "criteri": [
-    "MK-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "saldi e richieste vere (me/repository.ts:499-504; page.tsx:49)"
-  },
-  {
-   "criteri": [
-    "MK-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuno strumento interno"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/me/time-off",
+  "gruppo": "IL MIO SPAZIO",
+  "sottogruppo": "Il mio lavoro",
+  "voce": "Le mie ferie e permessi",
+  "file": "apps/web/src/app/(authenticated)/me/time-off/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «Il mio spazio» (locales/it/shell.json:13) si legge in maiuscolo"
+    },
+    {
+      "criteri": [
+        "NV-05",
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «Le mie ferie e permessi» (locales/it/shell.json:101) e sottogruppo «Il mio lavoro» (locales/it/shell.json:180) restano con le parole piene in minuscolo",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "Iniziale maiuscola per ogni parola piena della voce e del sottogruppo («Le Mie Ferie e Permessi», «Il Mio Lavoro»)"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "lib/agente/pagine-idonee.generated.ts:88 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con due persone di RTL (un impiegato di filiale e un capo con persone in catena)"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il tempo di risposta delle chiamate non si legge dal codice",
+      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL, annotando le chiamate /v1/* lente"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "gli errori di rete e di console si vedono solo dal vivo",
+      "misura": "processo A: aprire e usare la pagina con una persona di RTL e leggere rete e console"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "le uscite dal guscio si vedono solo a video",
+      "misura": "processo A: schermate a 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco si misurano solo dal vivo",
+      "misura": "processo A: axe e giro da tastiera sulla pagina"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne dipende dai dati di RTL",
+      "misura": "processo A: larghezze delle colonne a 1440 px con i dati di una persona di RTL"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento a 390 px si vede solo a video",
+      "misura": "processo A: la tabella a 390 px"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:45 e page.tsx:49 la pagina legge /v1/me/attendance e /v1/me/time-off/requests, dati della persona"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«I tuoi saldi» e lo storico sono della persona (locales/it/ess.json:254)"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la richiesta di ferie parte da qui ma si segue in Le mie approvazioni (page.tsx:207) e compare in Le mie richieste (me-requests/repository.ts:73), ognuna con un'altra forma: lo stesso oggetto vive in tre pagine sorelle",
+      "gravita": "media",
+      "classe": "sottogruppo-lavoro-disomogeneo",
+      "proposta": "La pagina delle ferie mostra anche le proprie richieste in attesa, con chi le tiene"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "saldi, modulo aperto, storico (page.tsx:126-237): il modulo sta fra la sintesi e il dettaglio, le richieste in attesa mancano",
+      "gravita": "lieve",
+      "classe": "modulo-di-creazione-sopra-il-titolo",
+      "proposta": "Saldi, richieste in attesa, storico; il modulo dietro un pulsante"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun totale scomposto"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "me/routes.ts:157 e me/routes.ts:165 le rotte sono self (leave:read:self, leave:request:self); il servizio toglie ogni userId in ingresso (time-off/service.ts:66-71)"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "i saldi dell'anno in corso non dicono l'anno in testa e le schede scrivono il tipo con l'anno in piccolo maiuscolo (page.tsx:85)",
+      "gravita": "lieve",
+      "classe": "misura-senza-periodo",
+      "proposta": "«Saldi 2026 al gg/mm» in testa"
+    },
+    {
+      "criteri": [
+        "PC-08",
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "un contesto, le ferie della persona; nessun catalogo"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "I tuoi saldi",
+      "evidenza": "«giorni disponibili» qui è spettanza + riporto − goduti (page.tsx:89), senza le rettifiche che il server usa per accettare o rifiutare la richiesta (time-off/repository.ts:384) e che il riquadro degli agenti somma (quadro/lenti.ts:608-609); la panoramica mostra «usati/totale» senza residuo (me/_components/attendance-tab.tsx:36) e /v1/me/analytics le sole ferie senza rettifiche (me/repository.ts:679-684): la persona può leggere 10 giorni disponibili e vedersi rifiutare 9",
+      "gravita": "grave",
+      "classe": "stessa-misura-da-calcolatori-diversi",
+      "proposta": "Un solo residuo calcolato dall'API (con rettifiche e giorni in attesa) e letto da tutte le pagine"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "I tuoi saldi",
+      "evidenza": "l'origine del saldo arriva (me/repository.ts:518) e non si mostra; nessuna data del saldo (page.tsx:84-97)",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "«al gg/mm · fonte»"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "saldo mancante scritto «—» (page.tsx:88-89) e saldi vuoti con StatoVuoto (page.tsx:131-132)"
+    },
+    {
+      "criteri": [
+        "VD-04",
+        "VD-16"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Nuova richiesta",
+      "evidenza": "i giorni chiesti si contano dal lunedì al venerdì senza calendario delle festività (time-off/service.ts:31-41): un periodo con un festivo infrasettimanale toglie un giorno in più dal saldo",
+      "gravita": "media",
+      "classe": "calcolo-che-ignora-il-calendario",
+      "proposta": "Calendario delle festività del tenant (nazionali e patronali della sede) nel conteggio"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«giorni disponibili» (locales/it/ess.json:256) e «totale · usati» (locales/it/ess.json:257) non dicono se il totale comprende il riporto e le rettifiche",
+      "gravita": "lieve",
+      "classe": "indicatore-senza-glossario",
+      "proposta": "Aiuto con la formula"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le schede separano l'anno in corso dagli anni chiusi (page.tsx:136-149)"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tipi d'assenza generici, ammessi per ogni settore (schemas/me.ts:308-311)"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "un saldo che manca si scrive «—» (page.tsx:88-89)"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo di prova (page.tsx:117-239)"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lo storico chiede le prime 100 richieste (`?limit=100`, page.tsx:49) e il totale non si dice",
+      "gravita": "lieve",
+      "classe": "elenco-troncato-in-silenzio",
+      "proposta": "Paginazione dall'API con il totale"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "periodi con fmt.data (page.tsx:110)"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "un saldo per tipo e anno dipende dal dato (me/repository.ts:503-504)",
+      "misura": "query su RTL: righe di sys_time_off_balances doppie per persona, tipo e anno"
+    },
+    {
+      "criteri": [
+        "VD-13",
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun raggiungimento né previsione"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina risponde a «quanti giorni ho» ma non a «a che punto è la mia richiesta»: le richieste in attesa non ci sono (page.tsx:218, commento: «pending live in /me/approvals»)",
+      "gravita": "media",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Le richieste in attesa con chi le tiene, sotto i saldi"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "saldi e richiesta servono a decidere quando assentarsi (page.tsx:126-216)"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il residuo non ha confronto con ciò che scade o con l'anno prima (page.tsx:89-95)",
+      "gravita": "lieve",
+      "classe": "indicatore-senza-soglia",
+      "proposta": "Giorni che scadono e confronto con l'anno prima"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "gli anni chiusi stanno in un elenco a tendina di schede (page.tsx:141-149), non in un andamento",
+      "gravita": "lieve",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Serie dei giorni goduti per anno"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il segnale «Sono tanti» (quadro/lenti.ts:618) propone di pianificare ma non porta al modulo con un periodo proposto",
+      "gravita": "lieve",
+      "classe": "segnale-senza-azione-proposta",
+      "proposta": "Proposta di periodo nel modulo"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "i giorni che scadono non si calcolano; i giorni in attesa arrivano (me/repository.ts:518) e non si mostrano qui",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Giorni in scadenza e in attesa"
+    },
+    {
+      "criteri": [
+        "VA-07",
+        "VA-09",
+        "VA-14",
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "dati di una persona: nessuna scomposizione, proiezione, piano o scenario"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "quadro/service.ts:95 i segnali del riquadro sono ordinati per tono"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il modulo aperto occupa metà pagina (page.tsx:157-216)",
+      "gravita": "lieve",
+      "classe": "modulo-di-creazione-sopra-il-titolo",
+      "proposta": "Modulo dietro un pulsante"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "solo saldi, modulo e storico (page.tsx:126-237)"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dopo l'invio «Segui lo stato» porta a Le mie approvazioni (page.tsx:207), che non dice chi decide (me/repository.ts:707-715)",
+      "gravita": "lieve",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Rimandare a Le mie richieste, che dice chi decide"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "chi ha approvato e quando arrivano con le richieste (time-off/repository.ts:55) e qui non si mostrano (page.tsx:107-115)",
+      "gravita": "lieve",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Colonna «Deciso da»"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le proprie richieste in attesa non si vedono, e lo storico non dice chi ha deciso (page.tsx:107-115, page.tsx:218)",
+      "gravita": "media",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "Richieste in attesa con chi decide e da quando"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il riquadro dice di pianificare le ferie «prima della fine dell'anno» (quadro/lenti.ts:618) senza la regola da cui nasce la scadenza né i giorni che scadono",
+      "gravita": "lieve",
+      "classe": "obbligo-senza-norma",
+      "proposta": "Regola, giorni e data nel segnale"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "residuo come numero grande con il dettaglio sotto (page.tsx:86-95)"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tipi d'assenza per nome (page.tsx:85, page.tsx:109)"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'aiuto sotto le date chiede «AAAA-MM-GG» (locales/it/ess.json:266)",
+      "gravita": "lieve",
+      "classe": "formato-data-fuori-standard",
+      "proposta": "«gg/mm/aaaa»"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "stato con EnumStatusBadge del dominio timeOffStatus (page.tsx:112)"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "un decimale per i giorni (page.tsx:88-89, page.tsx:111)"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lo storico delle richieste si intitola «Anni precedenti» (page.tsx:220; locales/it/ess.json:279) e contiene anche quelle dell'anno in corso; lo stesso titolo chiude la tendina dei saldi degli anni chiusi (page.tsx:143)",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "«Richieste approvate» per la tabella, «Anni precedenti» solo per la tendina"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«giorni disponibili» senza aiuto (page.tsx:90)",
+      "gravita": "lieve",
+      "classe": "indicatore-senza-glossario",
+      "proposta": "InfoTip con la formula"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun codice a video: tipi e stati tradotti (page.tsx:109, page.tsx:112)"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "testi tradotti; gli errori dell'invio passano dal codice (page.tsx:103)"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Le mie ferie e permessi» (locales/it/shell.json:101), titolo «Ferie e permessi» (locales/it/ess.json:252), «Le mie assenze» nel riquadro degli agenti (quadro/lenti.ts:620), «Approvazioni» per le richieste in attesa (locales/it/ess.json:282)",
+      "gravita": "media",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Un nome"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun nome di persona"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tipo e anno delle schede in maiuscolo (page.tsx:85) e intestazioni della tabella maiuscole a 11 px (components/data-table-panel.tsx:247)",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "Maiuscole solo all'iniziale"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Anni precedenti» non dice che cosa contiene la tabella (page.tsx:220)",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "«Le mie richieste approvate»"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lo storico vuoto rimanda ad «Approvazioni» (locales/it/ess.json:282), nome che non è quello della voce",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Nome della voce vera"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«giorni disponibili» (page.tsx:89-90) non toglie le rettifiche né i giorni in attesa: non è il disponibile che il server controlla (time-off/repository.ts:384)",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Calcolo uguale al controllo"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aiuto accanto alle misure"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Anni precedenti» nomina sia i saldi degli anni chiusi (page.tsx:143) sia lo storico delle richieste (page.tsx:220)",
+      "gravita": "lieve",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "Due titoli"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tipo, periodo, giorni, stato (page.tsx:107-115): manca chi ha deciso",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Colonna «Deciso da»"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "intestazioni maiuscole a 11 px (components/data-table-panel.tsx:247)",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "12 px"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "quattro colonne brevi (page.tsx:107-115)"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pagine da 25 con il totale (components/data-table-panel.tsx:131, components/data-table-panel.tsx:320)"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun ordinamento per colonna (page.tsx:222-235)",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ordinamento per data"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun filtro per anno o tipo (page.tsx:219-237)",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Filtro per anno"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lo stato è l'ultima colonna (page.tsx:112)"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "cella vuota «—» (components/data-table-panel.tsx:290)"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la riga apre una scheda con le stesse colonne (components/data-table-panel.tsx:303-310)",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Scheda della richiesta con chi ha deciso"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun totale dei giorni per anno nella tabella (page.tsx:111)",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Totale dei giorni goduti"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "schede di saldo della stessa forma (page.tsx:84)"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo apre con i saldi dell'anno (page.tsx:126-140)"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pagina di tre blocchi (page.tsx:126-237)"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazione standard (page.tsx:119-123)"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "max-w-5xl come le sorelle (page.tsx:118)"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il residuo è il numero più grande (page.tsx:86)"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il modulo «Nuova richiesta» è aperto nella pagina, prima dello storico (page.tsx:157-216)",
+      "gravita": "media",
+      "classe": "modulo-di-creazione-sopra-il-titolo",
+      "proposta": "Pulsante «Chiedi ferie» che apre la finestra"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scheda"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il clic sulla riga ripete le colonne (components/data-table-panel.tsx:271)",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Scheda della richiesta"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni comando chiama una rotta vera (page.tsx:52-60)"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il modulo offre gli undici tipi (page.tsx:170-172; schemas/me.ts:308-311), malattia e maternità compresi, e il server rifiuta ogni tipo senza saldo nell'anno (time-off/service.ts:109-110); il modulo si mostra anche senza leave:request:self (me/routes.ts:165)",
+      "gravita": "lieve",
+      "classe": "comando-che-il-server-rifiuta-sempre",
+      "proposta": "Offrire i tipi con un saldo; mostrare il modulo a chi lo può usare"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dopo l'invio la pagina si aggiorna e dice l'esito con i giorni (page.tsx:55-57, page.tsx:204-208)"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il pulsante dice «Invio…» mentre lavora (page.tsx:212)"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la finestra della riga non spiega niente in più (components/data-table-panel.tsx:299-311)",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Finestra con chi ha deciso e quando"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pulsante per l'invio, campi per i dati (page.tsx:211)"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Invia richiesta» parte senza riepilogo (page.tsx:211): i giorni contati si scoprono dopo l'invio (page.tsx:206)",
+      "gravita": "media",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "Riepilogo prima dell'invio: periodo, giorni contati, saldo dopo"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "pagina della tabella e tendina degli anni non stanno nell'indirizzo (page.tsx:142)",
+      "gravita": "lieve",
+      "classe": "stato-non-nell-indirizzo",
+      "proposta": "Nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la richiesta inviata qui diventa solo una richiesta d'approvazione (time-off/service.ts:10-12) e non compare nello storico finché non è approvata (approvals/effects/time-off-request.ts:95); la lente «mie-richieste» del riquadro cerca le richieste in attesa in sys_time_off_requests (quadro/lenti.ts:668-669), dove quelle della persona non sono mai in attesa: la persona invia e la pagina che dovrebbe mostrarlo resta muta",
+      "gravita": "grave",
+      "classe": "scritto-in-una-tabella-letto-in-un-altra",
+      "proposta": "Leggere le richieste in attesa da sys_approval_requests (TIME_OFF_REQUEST, PENDING) nella pagina e nella lente"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Segui lo stato» porta a una pagina senza chi decide (page.tsx:207; me/repository.ts:707-715)",
+      "gravita": "lieve",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Rimando a Le mie richieste"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Le mie ferie e permessi» (locales/it/shell.json:101), titolo «Ferie e permessi» (locales/it/ess.json:252)",
+      "gravita": "lieve",
+      "classe": "titolo-diverso-dalla-voce",
+      "proposta": "Titolo uguale alla voce"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e rotta chiedono lo stesso permesso, leave read self (000203_me_time_off_interface.sql:19-20; me/routes.ts:157)"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lib/menu-albero.ts:353 la rotta è una voce del sottogruppo"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ferie della persona: perimetro del gruppo"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "attesa con cerchio e testo (page.tsx:130; components/stato-pagina.tsx:42-43)",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro delle schede"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Nessun saldo ferie disponibile» (locales/it/ess.json:255) senza perché né a chi chiedere",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Motivo e contatto HR"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "se /v1/me/attendance fallisce i saldi mostrano «Nessun saldo ferie disponibile» (page.tsx:129-132 non legge isError)",
+      "gravita": "media",
+      "classe": "errore-mostrato-come-vuoto",
+      "proposta": "StatoErrore per i saldi"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lo storico passa da EntityTable con StatoErrore, che dice il 403 (components/data-table-panel.tsx:148-150; components/stato-pagina.tsx:130-131)"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un errore dei saldi si legge come assenza di saldi (page.tsx:129-132), mentre lo storico resta",
+      "gravita": "media",
+      "classe": "errore-mostrato-come-vuoto",
+      "proposta": "Sezione mancante dichiarata"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il riquadro degli agenti in testa apre le lenti personali e delle assenze (lib/quadro-aree.ts:52)"
+    },
+    {
+      "criteri": [
+        "AG-02",
+        "VD-16"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Sono tanti» scatta sopra 20 giorni (quadro/lenti.ts:615, quadro/lenti.ts:617) con la stessa soglia a gennaio e a novembre, e il segnale non dice né la soglia né la data",
+      "gravita": "media",
+      "classe": "calcolo-che-ignora-il-calendario",
+      "proposta": "Soglia legata ai mesi che restano, dichiarata nel segnale"
+    },
+    {
+      "criteri": [
+        "AG-03",
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta d'agente né approvazione nella pagina"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "lo storico non distingue autori; nessuna azione d'agente sulle ferie in questo flusso"
+    },
+    {
+      "criteri": [
+        "AG-06",
+        "AG-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Hai N giorni di ferie e permessi da godere quest'anno» (quadro/lenti.ts:616) è una frase con numero e periodo"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'invio esiste come rotta (me/routes.ts:164-165); se l'assistente abbia lo strumento per chiedere ferie con lo stesso permesso non si legge da qui",
+      "misura": "python docs/kb/tools/check_concetti_agente.py e l'elenco degli strumenti dell'assistente per «ferie»"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la lente delle richieste in attesa non può trovare le richieste della persona (quadro/lenti.ts:668-669), torna nulla (quadro/lenti.ts:671-672) e conta fra le verifiche fatte (quadro/service.ts:96)",
+      "gravita": "media",
+      "classe": "verifica-esclusa-contata-come-fatta",
+      "proposta": "Correggerne la fonte o non contarla"
+    },
+    {
+      "criteri": [
+        "AC-02",
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "stati con testo; campi con etichetta (page.tsx:163, page.tsx:176, page.tsx:181)"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "intestazioni a 11 px (components/data-table-panel.tsx:247)",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "12 px"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo di pagina e h2 per blocco (page.tsx:127, page.tsx:158, page.tsx:220)"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-02",
+        "RS-03",
+        "RS-05",
+        "RS-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "solo dati della persona"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il modulo si mostra a tutti (page.tsx:157) e l'invio chiede leave:request:self (me/routes.ts:165), mentre la voce chiede leave read self (000203_me_time_off_interface.sql:19-20)",
+      "misura": "query: ruoli con leave:read:self e senza leave:request:self; con una persona di quel ruolo, premere «Invia richiesta»"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce personale senza classi, di proposito (000315_classi_di_dato_delle_voci_di_menu.sql:24)"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in SAP SuccessFactors una richiesta in attesa tiene già i giorni sul conto e la persona li vede scalati prima dell'approvazione (KBA 3201581, scheda di collaudo, B6); qui le richieste in attesa non si vedono e non toccano il «disponibile» (page.tsx:89, page.tsx:218)",
+      "gravita": "media",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Disponibile al netto delle richieste in attesa, e le richieste in attesa in pagina"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "in dieci secondi si legge il residuo dell'anno (page.tsx:136-140)"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun segnaposto: «—» solo se il saldo manca (page.tsx:88-89)"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "gli anni chiusi sono schede in una tendina (page.tsx:141-149)",
+      "gravita": "lieve",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Andamento per anno"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modulo aperto in pagina, mentre la sorella Le mie richieste lo tiene in una scheda (me/requests/page.tsx:156-158)",
+      "gravita": "lieve",
+      "classe": "modulo-di-creazione-sopra-il-titolo",
+      "proposta": "Stessa scelta nel gruppo"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "saldi e richieste vere (me/repository.ts:499-504; page.tsx:49)"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento interno"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "saldi e richieste sono dati della persona, non stati in vigore di regole o impostazioni"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra punteggi che la piattaforma calcola sulla persona"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina elenca le richieste della persona; le decisioni stanno nella coda di chi approva"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è una pagina di controllo degli agenti: è area personale (ADR-0011) e non promette comandi per sospendere, ritirare o approvare agenti"
+    },
+    {
+      "criteri": [
+        "AG-12",
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "il quadro in testa mostra avvisi prodotti da regole SQL a soglia fissa (quadro/lenti.ts:602-679); il percorso di «Risolvi» dice che «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111; components/quadro-insight.tsx:53-64), ma nessun modello ragiona e il nome dell'agente non apre nessuna scheda con mandato, versione e consumo (ADR-0063 D9, D2)",
+      "gravita": "lieve",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Nel percorso chiamare regola ciò che è una regola e dirne la soglia; il nome di un agente compare solo quando un agente vero prepara la proposta, e apre la sua scheda"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "la pagina delle assenze apre «personale» oltre a «mie-assenze» (lib/quadro-aree.ts:52), così accanto agli avvisi su ferie e richieste compaiono quelli su obiettivi e formazione (quadro/lenti.ts:624-663), che con le assenze non c'entrano",
+      "gravita": "media",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "Sulla pagina delle assenze la sola area «mie-assenze»"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "ogni voce del quadro ha titolo, dettaglio e «Risolvi» o il collegamento all'azione (components/quadro-insight.tsx:41-75), ma nessun comando per dire se l'avviso è stato utile o sbagliato e perché: il giudizio non torna a chi lo produce (ADR-0063 D7)",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Per voce: utile, inutile, sbagliato perché; il giudizio si registra e torna alla regola o all'agente che ha prodotto l'avviso"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni lettura è per l'utente collegato, che appartiene a un solo tenant: presenze e saldi (modules/me/repository.ts:492-503) e richieste (time-off/service.ts:69-70)"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra dati riservati (valutazioni, rischio di uscita, retribuzione, successione)"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Nuova richiesta",
+      "evidenza": "il motivo, facoltativo e libero (page.tsx:187-188; locales/it/ess.json:262), diventa il testo della richiesta di approvazione (time-off/service.ts:126) e lo legge chi decide, anche per delega (delegations/repository.ts:320-321): il modulo non lo dice, né per quanto si conserva",
+      "gravita": "lieve",
+      "classe": "destinatari-e-conservazione-non-dichiarati",
+      "proposta": "Sotto il campo: «lo leggono chi approva e chi ne ha la delega; non scrivere motivi di salute»"
+    }
+  ]
 }

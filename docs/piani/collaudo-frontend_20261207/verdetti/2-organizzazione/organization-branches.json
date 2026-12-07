@@ -1,1076 +1,1310 @@
 {
- "rotta": "/organization/branches",
- "gruppo": "ORGANIZZAZIONE",
- "sottogruppo": "Struttura",
- "voce": "Filiali e sedi",
- "file": "apps/web/src/app/(authenticated)/organization/branches/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
-  },
-  {
-   "criteri": [
-    "NV-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto e tastiera si misurano dal vivo",
-   "misura": "processo A: axe-core sulla pagina"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
-   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "errori di rete e console si vedono solo dal vivo",
-   "misura": "processo A: console e chiamate /v1/*"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 1440 px della tabella"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 390 px"
-  },
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:20-28 le sedi del tenant"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:77-79 il conteggio non dice il perimetro (branches/service.ts:5-12 perimetro del tenant)",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "«N filiali del tenant RTL Bank»"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "sorelle senza ossatura comune",
-   "gravita": "media",
-   "classe": "sottogruppo-struttura-disomogeneo",
-   "proposta": "Ossatura comune"
-  },
-  {
-   "criteri": [
-    "PC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:81-116 solo un elenco di indirizzi",
-   "gravita": "grave",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Sintesi della rete: filiali, persone, posizioni scoperte, filiali senza responsabile"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "le filiali sono le righe di sys_branches",
-   "misura": "su RTL: la Sede Centrale (Milano e Centro Operativo di Assago) compare fra le righe? persone delle filiali = 67"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "branches/service.ts:5-37 perimetro del tenant",
-   "misura": "un capo filiale di RTL vede tutte le filiali o la sua"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di struttura"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun numero ripetuto altrove oltre al conteggio delle filiali"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna data",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Data dei dati"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:103-105 «—» per i campi mancanti; organization/branches/page.tsx:100 «Unità non visibile» se la rubrica non la conosce"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "indirizzi dal dato",
-   "misura": "su RTL: indirizzi e CAP plausibili, città italiane"
-  },
-  {
-   "criteri": [
-    "VD-05",
-    "VD-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna misura"
-  },
-  {
-   "criteri": [
-    "VD-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "indirizzi, nessun contratto"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:96 e 104 indirizzo e CAP possono mancare",
-   "misura": "su RTL: quante filiali hanno indirizzo o CAP vuoti"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "dal dato",
-   "misura": "su RTL: nessuna filiale di prova"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:37 `limit=200` con il conteggio «N su totale» (organization/branches/page.tsx:78), filtri e ordinamento nel browser (organization/branches/page.tsx:49-54)",
-   "gravita": "lieve",
-   "classe": "tabella-a-mano-senza-paginazione",
-   "proposta": "Paginazione e filtri del server"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna data"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:98 una riga per filiale (branchId)"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:26-27 chi la usa (capo filiale ghost, Direzione Rete)"
-  },
-  {
-   "criteri": [
-    "VA-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:84-91 filiale, responsabile, indirizzo, CAP, città, stato: niente persone, posizioni, scoperte o risultati, cioè ciò che serve a «sapere dove stanno le persone» (organization/branches/page.tsx:27)",
-   "gravita": "grave",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Colonne: persone, posizioni, scoperte, responsabile; dettaglio con organigramma della filiale"
-  },
-  {
-   "criteri": [
-    "VA-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun confronto fra filiali",
-   "gravita": "media",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Persone e scoperte per filiale contro la media della rete"
-  },
-  {
-   "criteri": [
-    "VA-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun andamento",
-   "gravita": "lieve",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Organico per filiale su 12 mesi"
-  },
-  {
-   "criteri": [
-    "VA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "una filiale senza responsabile ha «—» come le altre celle vuote",
-   "gravita": "media",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Segnale per filiale senza responsabile o con scoperte"
-  },
-  {
-   "criteri": [
-    "VA-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun dato sommerso",
-   "gravita": "media",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Vedi VA-02"
-  },
-  {
-   "criteri": [
-    "VA-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:70-76 solo il filtro per città",
-   "gravita": "lieve",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Filtro per area territoriale e stato"
-  },
-  {
-   "criteri": [
-    "VA-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun elenco di problemi"
-  },
-  {
-   "criteri": [
-    "VA-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "anagrafica"
-  },
-  {
-   "criteri": [
-    "VA-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tabella compatta"
-  },
-  {
-   "criteri": [
-    "VA-11"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:87-89 indirizzo, CAP e città in tre colonne per un dato che serve di rado",
-   "gravita": "lieve",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Indirizzo in una colonna sola o nella scheda"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:100 la filiale apre la scheda dell'unità (Riferimento) con persone e posizioni"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tabella per un elenco di sedi"
-  },
-  {
-   "criteri": [
-    "RA-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "una rete di filiali senza mappa né raggruppamento territoriale",
-   "gravita": "lieve",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Mappa o raggruppamento per area"
-  },
-  {
-   "criteri": [
-    "RA-03",
-    "RA-04",
-    "RA-08",
-    "RA-09",
-    "RA-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico né decimale"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:100 e 102 nomi al posto degli identificativi"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:78 numeri con fmt.numero"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:107 stato con le varianti del Badge"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/hr.json branches.fields"
-  },
-  {
-   "criteri": [
-    "ET-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:84-91 intestazioni in `<th>` a mano: nessun aiuto del glossario",
-   "gravita": "lieve",
-   "classe": "tabella-a-mano-senza-paginazione",
-   "proposta": "EntityTable"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/hr.json branches.fields.postalCode «CAP»: una sigla in intestazione",
-   "gravita": "lieve",
-   "classe": "testo-tecnico-a-video",
-   "proposta": "«Codice postale» o indirizzo in una colonna"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "testi in locales/it e en",
-   "misura": "processo A: pagina in inglese"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "voce «Filiali e sedi», colonna «Filiale», vuoto «Nessuna filiale»: le sedi non filiali non hanno un nome",
-   "gravita": "lieve",
-   "classe": "stesso-nome-per-concetti-diversi",
-   "proposta": "«Sede» in colonna, con il tipo (filiale, sede centrale, centro operativo)"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:102 NomePersona «Cognome, Nome»"
-  },
-  {
-   "criteri": [
-    "ET-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/hr.json branches.count_one/_other"
-  },
-  {
-   "criteri": [
-    "ET-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titolo e descrizione dicono che cosa c'è"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/hr.json branches.emptyDesc"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna misura"
-  },
-  {
-   "criteri": [
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "colonne d'indirizzo invece di quelle del lavoro (vedi VA-02)",
-   "gravita": "media",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Vedi VA-02"
-  },
-  {
-   "criteri": [
-    "TB-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«CAP»",
-   "gravita": "lieve",
-   "classe": "testo-tecnico-a-video",
-   "proposta": "Vedi ET-03"
-  },
-  {
-   "criteri": [
-    "TB-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:81 `overflow-x-auto` su sei colonne",
-   "gravita": "lieve",
-   "classe": "tabella-a-mano-senza-paginazione",
-   "proposta": "Meno colonne"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:94 `.map` su tutte le righe senza paginazione",
-   "gravita": "lieve",
-   "classe": "tabella-a-mano-senza-paginazione",
-   "proposta": "EntityTable"
-  },
-  {
-   "criteri": [
-    "TB-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:53 ordine per nome d'unità fisso, nessuna colonna ordinabile",
-   "gravita": "lieve",
-   "classe": "tabella-a-mano-senza-paginazione",
-   "proposta": "Ordinamento"
-  },
-  {
-   "criteri": [
-    "TB-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:70-76 nessuna ricerca",
-   "gravita": "lieve",
-   "classe": "tabella-a-mano-senza-paginazione",
-   "proposta": "Ricerca per nome"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:90 stato in coda"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:102-105 «—» senza motivo",
-   "misura": "su RTL: colonne sempre vuote (Responsabile, CAP)"
-  },
-  {
-   "criteri": [
-    "TB-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:100 la filiale apre la sua scheda a cascata"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun numero"
-  },
-  {
-   "criteri": [
-    "SP-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "una sola tabella"
-  },
-  {
-   "criteri": [
-    "SP-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il primo schermo è un elenco di indirizzi",
-   "gravita": "media",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Sintesi della rete"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una tabella"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:58 PageHeader"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:57 `max-w-7xl`"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna gerarchia: tutte le colonne pesano uguale",
-   "gravita": "lieve",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Persone e scoperte in evidenza"
-  },
-  {
-   "criteri": [
-    "IN-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:100 la scheda dell'unità porta persone, posizioni e struttura (scheda-rapida.tsx:186-247): più della riga"
-  },
-  {
-   "criteri": [
-    "IN-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun comando finto"
-  },
-  {
-   "criteri": [
-    "IN-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuna azione"
-  },
-  {
-   "criteri": [
-    "IN-04",
-    "IN-05",
-    "IN-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scrittura"
-  },
-  {
-   "criteri": [
-    "IN-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "scheda a cascata di scheda-rapida.tsx",
-   "misura": "processo A: aprire una filiale"
-  },
-  {
-   "criteri": [
-    "IN-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:98 le righe non sono cliccabili, a differenza delle tabelle del prodotto (data-table-panel.tsx:259)",
-   "gravita": "lieve",
-   "classe": "tabella-a-mano-senza-paginazione",
-   "proposta": "Stessa tabella del prodotto"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:34 filtro città nello stato",
-   "gravita": "lieve",
-   "classe": "stato-non-nell-indirizzo",
-   "proposta": "Filtro nell'indirizzo"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "layout.tsx:546 `inizialeMaiuscola` mette maiuscola solo la prima lettera; locales/it/shell.json nav.voci: «Filiali e sedi» invece di «Filiali e Sedi»",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "Etichetta «Filiali e Sedi» (regola NV-02), nel file shell.json o in una funzione unica"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce e titolo «Filiali e sedi» (locales/it/hr.json branches.title)"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:59-60 StatoNegato senza permesso"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "rotta della barra (lib/menu-albero.ts:262)"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "primo livello"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "sedi in Struttura"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:61-62; components/stato-pagina.tsx:32-46 StatoCaricamento è una riga con la rotella, non lo scheletro",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro della pagina (Skeleton di @heuresys/ui) con la forma delle sezioni"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:65-66 vuoto con il motivo"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:63-64 errore con Riprova"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:59-60 StatoNegato"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:61 la pagina aspetta anche la rubrica: se la rubrica fallisce le filiali mostrano «Unità non visibile» (organization/branches/page.tsx:100) senza dire perché",
-   "gravita": "lieve",
-   "classe": "errore-di-una-vista-fa-cadere-tutto",
-   "proposta": "Dire che i nomi non si sono potuti leggere"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale degli agenti sulla rete (il capo filiale ghost è citato a branches/page.tsx:26)",
-   "gravita": "grave",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Segnali del capo filiale ghost per filiale"
-  },
-  {
-   "criteri": [
-    "AG-02",
-    "AG-03",
-    "AG-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale, proposta o modifica"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo d'agente"
-  },
-  {
-   "criteri": [
-    "AG-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "solo l'elenco",
-   "gravita": "media",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Una o due frasi generate sui dati del perimetro: che cosa non torna, dove, che cosa fare"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "GET /v1/branches è una rotta",
-   "misura": "cercare lo strumento dell'agente per le filiali"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:107-109 stato a parole"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun pulsante a sola icona"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "corpo `text-sm`"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "PageHeader h1"
-  },
-  {
-   "criteri": [
-    "RS-01",
-    "RS-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun dato sensibile né aggregato"
-  },
-  {
-   "criteri": [
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nomi dei responsabili: dato organizzativo"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun comando"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il datasheet di Workday Organization Management mostra metriche come l'organico dentro la struttura (https://www.workday.com/content/dam/web/uk/documents/datasheets/organization-management-in-workday-datasheet.pdf, dal risultato di ricerca del 2026-12-07); qui una rubrica di indirizzi",
-   "gravita": "grave",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Organico, posizioni e scoperte per filiale"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "un elenco di indirizzi: scatola vuota",
-   "gravita": "grave",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Vedi VA-02"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "con RTL le righe ci sono",
-   "misura": "su RTL: colonne non vuote"
-  },
-  {
-   "criteri": [
-    "MK-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna storia",
-   "gravita": "lieve",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Aperture e chiusure"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:81-116 tabella a mano, stile diverso",
-   "gravita": "lieve",
-   "classe": "tabella-a-mano-senza-paginazione",
-   "proposta": "EntityTable"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "organization/branches/page.tsx:77-79 «N filiali su M» senza tenant, persone né data",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Tenant, persone della rete, data"
-  },
-  {
-   "criteri": [
-    "ET-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "voce «Filiali e sedi», colonna «Filiale», vuoto «Nessuna filiale»: le sedi non filiali non hanno un nome",
-   "gravita": "lieve",
-   "classe": "stesso-nome-per-concetti-diversi",
-   "proposta": "«Sede» in colonna, con il tipo (filiale, sede centrale, centro operativo)"
-  },
-  {
-   "criteri": [
-    "PC-09",
-    "VA-13",
-    "VA-14",
-    "VA-15",
-    "RA-11",
-    "ET-11",
-    "SP-08",
-    "IN-11",
-    "AG-09",
-    "MK-06",
-    "MK-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-05",
-    "RS-06",
-    "RS-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/organization/branches",
+  "gruppo": "ORGANIZZAZIONE",
+  "sottogruppo": "Struttura",
+  "voce": "Filiali e sedi",
+  "file": "apps/web/src/app/(authenticated)/organization/branches/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto e tastiera si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/*"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px della tabella"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 390 px"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:20-28 le sedi del tenant"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:77-79 il conteggio non dice il perimetro (branches/service.ts:5-12 perimetro del tenant)",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "«N filiali del tenant RTL Bank»"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "sorelle senza ossatura comune",
+      "gravita": "media",
+      "classe": "sottogruppo-struttura-disomogeneo",
+      "proposta": "Ossatura comune"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:81-116 solo un elenco di indirizzi",
+      "gravita": "grave",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Sintesi della rete: filiali, persone, posizioni scoperte, filiali senza responsabile"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "le filiali sono le righe di sys_branches",
+      "misura": "su RTL: la Sede Centrale (Milano e Centro Operativo di Assago) compare fra le righe? persone delle filiali = 67"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "branches/service.ts:5-37 perimetro del tenant",
+      "misura": "un capo filiale di RTL vede tutte le filiali o la sua"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di struttura"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun numero ripetuto altrove oltre al conteggio delle filiali"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna data",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Data dei dati"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:103-105 «—» per i campi mancanti; organization/branches/page.tsx:100 «Unità non visibile» se la rubrica non la conosce"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "indirizzi dal dato",
+      "misura": "su RTL: indirizzi e CAP plausibili, città italiane"
+    },
+    {
+      "criteri": [
+        "VD-05",
+        "VD-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "indirizzi, nessun contratto"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:96 e 104 indirizzo e CAP possono mancare",
+      "misura": "su RTL: quante filiali hanno indirizzo o CAP vuoti"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "dal dato",
+      "misura": "su RTL: nessuna filiale di prova"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:37 `limit=200` con il conteggio «N su totale» (organization/branches/page.tsx:78), filtri e ordinamento nel browser (organization/branches/page.tsx:49-54)",
+      "gravita": "lieve",
+      "classe": "tabella-a-mano-senza-paginazione",
+      "proposta": "Paginazione e filtri del server"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna data"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:98 una riga per filiale (branchId)"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:26-27 chi la usa (capo filiale ghost, Direzione Rete)"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:84-91 filiale, responsabile, indirizzo, CAP, città, stato: niente persone, posizioni, scoperte o risultati, cioè ciò che serve a «sapere dove stanno le persone» (organization/branches/page.tsx:27)",
+      "gravita": "grave",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Colonne: persone, posizioni, scoperte, responsabile; dettaglio con organigramma della filiale"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun confronto fra filiali",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Persone e scoperte per filiale contro la media della rete"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun andamento",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Organico per filiale su 12 mesi"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "una filiale senza responsabile ha «—» come le altre celle vuote",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Segnale per filiale senza responsabile o con scoperte"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun dato sommerso",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Vedi VA-02"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:70-76 solo il filtro per città",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Filtro per area territoriale e stato"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun elenco di problemi"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "anagrafica"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella compatta"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:87-89 indirizzo, CAP e città in tre colonne per un dato che serve di rado",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Indirizzo in una colonna sola o nella scheda"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:100 la filiale apre la scheda dell'unità (Riferimento) con persone e posizioni"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella per un elenco di sedi"
+    },
+    {
+      "criteri": [
+        "RA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "una rete di filiali senza mappa né raggruppamento territoriale",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Mappa o raggruppamento per area"
+    },
+    {
+      "criteri": [
+        "RA-03",
+        "RA-04",
+        "RA-08",
+        "RA-09",
+        "RA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico né decimale"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:100 e 102 nomi al posto degli identificativi"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:78 numeri con fmt.numero"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:107 stato con le varianti del Badge"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/hr.json branches.fields"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:84-91 intestazioni in `<th>` a mano: nessun aiuto del glossario",
+      "gravita": "lieve",
+      "classe": "tabella-a-mano-senza-paginazione",
+      "proposta": "EntityTable"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/hr.json branches.fields.postalCode «CAP»: una sigla in intestazione",
+      "gravita": "lieve",
+      "classe": "testo-tecnico-a-video",
+      "proposta": "«Codice postale» o indirizzo in una colonna"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "testi in locales/it e en",
+      "misura": "processo A: pagina in inglese"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Filiali e sedi», colonna «Filiale», vuoto «Nessuna filiale»: le sedi non filiali non hanno un nome",
+      "gravita": "lieve",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "«Sede» in colonna, con il tipo (filiale, sede centrale, centro operativo)"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:102 NomePersona «Cognome, Nome»"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/hr.json branches.count_one/_other"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo e descrizione dicono che cosa c'è"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/hr.json branches.emptyDesc"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "colonne d'indirizzo invece di quelle del lavoro (vedi VA-02)",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Vedi VA-02"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«CAP»",
+      "gravita": "lieve",
+      "classe": "testo-tecnico-a-video",
+      "proposta": "Vedi ET-03"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:81 `overflow-x-auto` su sei colonne",
+      "gravita": "lieve",
+      "classe": "tabella-a-mano-senza-paginazione",
+      "proposta": "Meno colonne"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:94 `.map` su tutte le righe senza paginazione",
+      "gravita": "lieve",
+      "classe": "tabella-a-mano-senza-paginazione",
+      "proposta": "EntityTable"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:53 ordine per nome d'unità fisso, nessuna colonna ordinabile",
+      "gravita": "lieve",
+      "classe": "tabella-a-mano-senza-paginazione",
+      "proposta": "Ordinamento"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:70-76 nessuna ricerca",
+      "gravita": "lieve",
+      "classe": "tabella-a-mano-senza-paginazione",
+      "proposta": "Ricerca per nome"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:90 stato in coda"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:102-105 «—» senza motivo",
+      "misura": "su RTL: colonne sempre vuote (Responsabile, CAP)"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:100 la filiale apre la sua scheda a cascata"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun numero"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una sola tabella"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo è un elenco di indirizzi",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Sintesi della rete"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una tabella"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:58 PageHeader"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:57 `max-w-7xl`"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna gerarchia: tutte le colonne pesano uguale",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Persone e scoperte in evidenza"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:100 la scheda dell'unità porta persone, posizioni e struttura (scheda-rapida.tsx:186-247): più della riga"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando finto"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione"
+    },
+    {
+      "criteri": [
+        "IN-04",
+        "IN-05",
+        "IN-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "scheda a cascata di scheda-rapida.tsx",
+      "misura": "processo A: aprire una filiale"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:98 le righe non sono cliccabili, a differenza delle tabelle del prodotto (data-table-panel.tsx:259)",
+      "gravita": "lieve",
+      "classe": "tabella-a-mano-senza-paginazione",
+      "proposta": "Stessa tabella del prodotto"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:34 filtro città nello stato",
+      "gravita": "lieve",
+      "classe": "stato-non-nell-indirizzo",
+      "proposta": "Filtro nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "layout.tsx:546 `inizialeMaiuscola` mette maiuscola solo la prima lettera; locales/it/shell.json nav.voci: «Filiali e sedi» invece di «Filiali e Sedi»",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "Etichetta «Filiali e Sedi» (regola NV-02), nel file shell.json o in una funzione unica"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «Filiali e sedi» (locales/it/hr.json branches.title)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:59-60 StatoNegato senza permesso"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "rotta della barra (lib/menu-albero.ts:262)"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "sedi in Struttura"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:61-62; components/stato-pagina.tsx:32-46 StatoCaricamento è una riga con la rotella, non lo scheletro",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro della pagina (Skeleton di @heuresys/ui) con la forma delle sezioni"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:65-66 vuoto con il motivo"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:63-64 errore con Riprova"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:59-60 StatoNegato"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:61 la pagina aspetta anche la rubrica: se la rubrica fallisce le filiali mostrano «Unità non visibile» (organization/branches/page.tsx:100) senza dire perché",
+      "gravita": "lieve",
+      "classe": "errore-di-una-vista-fa-cadere-tutto",
+      "proposta": "Dire che i nomi non si sono potuti leggere"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale degli agenti sulla rete (il capo filiale ghost è citato a branches/page.tsx:26)",
+      "gravita": "grave",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Segnali del capo filiale ghost per filiale"
+    },
+    {
+      "criteri": [
+        "AG-02",
+        "AG-03",
+        "AG-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale, proposta o modifica"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "solo l'elenco",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una o due frasi generate sui dati del perimetro: che cosa non torna, dove, che cosa fare"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "GET /v1/branches è una rotta",
+      "misura": "cercare lo strumento dell'agente per le filiali"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:107-109 stato a parole"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun pulsante a sola icona"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "corpo `text-sm`"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "PageHeader h1"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun dato sensibile né aggregato"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nomi dei responsabili: dato organizzativo"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il datasheet di Workday Organization Management mostra metriche come l'organico dentro la struttura (https://www.workday.com/content/dam/web/uk/documents/datasheets/organization-management-in-workday-datasheet.pdf, dal risultato di ricerca del 2026-12-07); qui una rubrica di indirizzi",
+      "gravita": "grave",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Organico, posizioni e scoperte per filiale"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un elenco di indirizzi: scatola vuota",
+      "gravita": "grave",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Vedi VA-02"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "con RTL le righe ci sono",
+      "misura": "su RTL: colonne non vuote"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna storia",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Aperture e chiusure"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:81-116 tabella a mano, stile diverso",
+      "gravita": "lieve",
+      "classe": "tabella-a-mano-senza-paginazione",
+      "proposta": "EntityTable"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:77-79 «N filiali su M» senza tenant, persone né data",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Tenant, persone della rete, data"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Filiali e sedi», colonna «Filiale», vuoto «Nessuna filiale»: le sedi non filiali non hanno un nome",
+      "gravita": "lieve",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "«Sede» in colonna, con il tipo (filiale, sede centrale, centro operativo)"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "le filiali sono righe del tenant (branches/service.ts:24-33), non un catalogo comune"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'API porta orari di apertura, zona regolamentare e regione (shared/src/schemas/branches.ts:26-28) e accetta i filtri per città, regione e ricerca (shared/src/schemas/branches.ts:35-40); la pagina chiede le prime 200 (organization/branches/page.tsx:37), filtra la città nel browser (organization/branches/page.tsx:49-54) e non mostra orari né zona (organization/branches/page.tsx:85-90)",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "colonne «Zona» e «Orari», e filtri passati all'API invece che al browser"
+    },
+    {
+      "criteri": [
+        "VA-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano con date: niente Gantt né scadenze"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna coda di lavoro sulla pagina"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun legame disegnato: tabelle e indicatori"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "tabella scritta a mano, senza aiuto alle intestazioni (organization/branches/page.tsx:81-116)"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo di scrittura sulla pagina"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non scrive"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna approvazione sulla pagina: le lenti del suo quadro non hanno il passo «decidi» (modules/quadro/risoluzione.ts:64-70)"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il modulo delle filiali è di sola lettura (branches/routes.ts:2-3) e la creazione delle unità non offre il tipo filiale (organization/_components/org-unit-forms.tsx:35): nessun flusso del prodotto aggiunge o corregge una filiale",
+      "gravita": "lieve",
+      "classe": "voce-senza-flusso-che-la-alimenti",
+      "proposta": "scrittura della filiale (sede, orari, zona) insieme alla creazione dell'unità di tipo filiale, o la voce dichiara da dove arrivano le righe"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "organization/branches/page.tsx:58-116 intestazione, filtro e tabella; nessun `localStorage`, nessuna nota di revisione né pulsante per copiare appunti nei file della pagina"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna percentuale di raggiungimento sulla pagina"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna previsione né scenario sulla pagina"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun obbligo normativo sulla pagina"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è di scenari what-if"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è divisa in schede"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro della pagina apre l'area organizzazione (lib/quadro-aree.ts:25); la lente «ampiezza di controllo» (modules/quadro/lenti.ts:198-212) rimanda con «Diagnosi dell'organizzazione» a /organization (modules/quadro/lenti.ts:211), che elenca nome, tipo, unità superiore e stato (organization/page.tsx:30-58) e non dice i riporti di nessuno",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "portare l'azione a /analytics/org-network, dove i riporti per responsabile ci sono, o aprire la scheda dell'unità con il conteggio dei riporti"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la lente «unità senza responsabile» porta nella query `AND $2::uuid[] IS NULL` (modules/quadro/lenti.ts:183-186): per chi guida una catena dà zero senza girare, ma il conto delle verifiche toglie solo le lenti fallite (modules/quadro/service.ts:96) e il quadro scrive «Nessuna anomalia: N verifiche fatte su questa pagina» contandola (components/quadro-insight.tsx:94-100)",
+      "gravita": "media",
+      "classe": "verifica-esclusa-contata-come-fatta",
+      "proposta": "togliere dal conto le lenti che il perimetro esclude, o far girare la lente sulla catena come quelle delle posizioni (modules/quadro/lenti.ts:30-40)"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun campo mascherato sulla pagina"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la voce non dichiara classi (000544_le_voci_di_filiali_team_scenari_percorsi_notifiche_agenti_e_abbinamento.sql:56) e il registro dice che la filiale non ha dati di persona (lib/scope/data-classes.ts:255), ma la pagina mostra il nome del responsabile dell'unità (organization/branches/page.tsx:102)",
+      "gravita": "lieve",
+      "classe": "classe-di-dato-non-dichiarata",
+      "proposta": "dichiarare PERSONAL di livello rubrica sulla voce, come l'organigramma"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna retribuzione, offerta, valutazione o scenario sulle persone sulla pagina"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato mostrato come in vigore (permessi, regole, impostazioni)"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun confronto con una grandezza che matura nell'anno (ferie, budget, ore, obiettivi)"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun punteggio calcolato su chi guarda e mostrato a lui"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna decisione da dare: la pagina non ha una coda di doveri"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il percorso «Risolvi» del quadro (components/quadro-insight.tsx:53-64) dice «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111), ma le lenti di questa pagina sono query a soglia fissa (modules/quadro/lenti.ts:198-212, oltre dodici riporti diretti): nessun modello ragiona",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "chiamare «regola» le lenti a soglia e scrivere la soglia nel passo; «agente» solo dove un modello ragiona (ADR-0063 D9)"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun agente nominato con la sua identità: l'«agente di area» del percorso «Risolvi» è una regola, giudicata in AG-12"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le filiali ricevono le lenti dell'area organizzazione per il prefisso /organization (lib/quadro-aree.ts:25): unità senza responsabile e ampiezza di controllo (modules/quadro/lenti.ts:181-212), nessuna sulle filiali",
+      "gravita": "lieve",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "una riga per /organization/branches con lenti sulle filiali (filiali senza responsabile, organico per filiale) o nessun quadro"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lo schema del segnale non ha un campo di giudizio (shared/src/schemas/quadro.ts:39-51) e la voce del quadro offre solo «Risolvi» (components/quadro-insight.tsx:34-77): chi lo legge non può dire se è utile o inutile, né perché",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "«Utile / Inutile, perché…» sotto ogni segnale, salvato e riletto dalla lente (ADR-0063 D7)"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "branches/service.ts:24-33 la lettura filtra il tenant dell'attore; la vista di tutti i tenant del mandato di piattaforma (branches/service.ts:31) senza dirlo è il perimetro non dichiarato già giudicato in PC-02"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato riservato (valutazione, rischio di uscita, retribuzione, successione) sulla pagina"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo in cui la persona scrive di sé"
+    }
+  ]
 }

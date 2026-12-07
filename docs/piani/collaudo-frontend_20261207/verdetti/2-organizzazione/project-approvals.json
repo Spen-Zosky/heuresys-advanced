@@ -1,1130 +1,1315 @@
 {
- "rotta": "/project-approvals",
- "gruppo": "ORGANIZZAZIONE",
- "sottogruppo": "Workflows › Progetti",
- "voce": "Approvazioni dei progetti",
- "file": "apps/web/src/app/(authenticated)/project-approvals/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "project-approvals/page.tsx:19-23 richieste di approvazione di tipo PROJECT"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/service.ts:226 stesso perimetro di /approvals"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "project-approvals/page.tsx:3-5 «le stesse richieste di /approvals, filtrate»: clone della voce Approvazioni del ramo Processi, su un tipo che nessun flusso produce",
-   "gravita": "grave",
-   "classe": "voce-senza-flusso-che-la-alimenti",
-   "proposta": "Togliere la voce finché i progetti non hanno un flusso di approvazione (avvio, variazione, chiusura) che crea richieste PROJECT; poi un filtro salvato di /approvals"
-  },
-  {
-   "criteri": [
-    "PC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "project-approvals/page.tsx:38-55 solo tabella",
-   "gravita": "lieve",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun totale scomposto"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "approvals/service.ts:243-255 perimetro di /approvals",
-   "misura": "login con un capo e con HRMS_MANAGER"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin.json approvazioniProgetti.descrizione dice di che cosa si tratta"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di oggetti"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun numero aggregato a video"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "project-approvals/page.tsx:35 data di creazione"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun codice crea richieste con resourceType PROJECT: in apps/api/src i tipi scritti sono ASSESSMENT, APPROVAL_STEP, LEARNING_MODULE, CAREER_TARGET, SKILL (assessment-results/service.ts:115, delegations/service.ts:284, me/service.ts:429 e :476, insights/service.ts:128), nessuna migrazione scrive PROJECT, e il modulo di /approvals non imposta il tipo (approvals/page.tsx:71-76): l'elenco vuoto non vuol dire «nessuna richiesta oggi» ma «nessuna richiesta possibile», e la pagina non lo distingue",
-   "gravita": "grave",
-   "classe": "voce-senza-flusso-che-la-alimenti",
-   "proposta": "Dire che i progetti non hanno ancora un flusso di approvazione, o togliere la voce"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "numero di richieste PROJECT",
-   "misura": "SELECT count(*) FROM sys.sys_approval_requests WHERE approval_request_resource_type = 'PROJECT' (atteso 0, come riportato)"
-  },
-  {
-   "criteri": [
-    "VD-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun numero"
-  },
-  {
-   "criteri": [
-    "VD-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna misura di flusso"
-  },
-  {
-   "criteri": [
-    "VD-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "nomi dei progetti",
-   "misura": "su RTL: progetti del credito"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "colonne di una tabella vuota",
-   "misura": "vedi VD-04"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "nomi dei progetti",
-   "misura": "su RTL: nessun progetto di prova"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "project-approvals/page.tsx:19-23 paginazione dal server"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "project-approvals/page.tsx:35 fmt.data"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "projects/repository.ts:128-131 una riga per progetto"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun codice crea richieste con resourceType PROJECT: in apps/api/src i tipi scritti sono ASSESSMENT, APPROVAL_STEP, LEARNING_MODULE, CAREER_TARGET, SKILL (assessment-results/service.ts:115, delegations/service.ts:284, me/service.ts:429 e :476, insights/service.ts:128), nessuna migrazione scrive PROJECT, e il modulo di /approvals non imposta il tipo (approvals/page.tsx:71-76)",
-   "gravita": "grave",
-   "classe": "voce-senza-flusso-che-la-alimenti",
-   "proposta": "Togliere la voce o costruire il flusso"
-  },
-  {
-   "criteri": [
-    "VA-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "una pagina sempre vuota non serve né a gestire né a prevedere",
-   "gravita": "grave",
-   "classe": "voce-senza-flusso-che-la-alimenti",
-   "proposta": "Togliere la voce o costruire il flusso"
-  },
-  {
-   "criteri": [
-    "VA-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina vuota"
-  },
-  {
-   "criteri": [
-    "VA-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina vuota"
-  },
-  {
-   "criteri": [
-    "VA-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina vuota"
-  },
-  {
-   "criteri": [
-    "VA-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "niente da far emergere: il dato non esiste",
-   "gravita": "grave",
-   "classe": "voce-senza-flusso-che-la-alimenti",
-   "proposta": "Costruire il flusso"
-  },
-  {
-   "criteri": [
-    "VA-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina vuota"
-  },
-  {
-   "criteri": [
-    "VA-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina vuota"
-  },
-  {
-   "criteri": [
-    "VA-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina vuota"
-  },
-  {
-   "criteri": [
-    "VA-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "una voce di menu e una pagina per una tabella vuota",
-   "gravita": "media",
-   "classe": "voce-senza-flusso-che-la-alimenti",
-   "proposta": "Togliere la voce"
-  },
-  {
-   "criteri": [
-    "VA-11"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "project-approvals/page.tsx:24-37 manca il processo e i passi che /approvals mostra; c'è la priorità",
-   "gravita": "lieve",
-   "classe": "rami-sorelli-disarmonici",
-   "proposta": "Stesse colonne di /approvals, più il progetto"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "project-approvals/page.tsx:28 il titolo apre la richiesta"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tabella"
-  },
-  {
-   "criteri": [
-    "RA-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "project-approvals/page.tsx:24-37 nessuna colonna dice di quale progetto è la richiesta (resourceId non è risolto in nome)",
-   "gravita": "media",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "Colonna «Progetto» con il nome che apre il progetto"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "project-approvals/page.tsx:35 date italiane"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "project-approvals/page.tsx:36 stato in testo semplice, mentre /approvals usa Badge colorati (approvals/page.tsx:133)",
-   "gravita": "lieve",
-   "classe": "rami-sorelli-disarmonici",
-   "proposta": "Stessa resa dello stato"
-  },
-  {
-   "criteri": [
-    "RA-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun numero"
-  },
-  {
-   "criteri": [
-    "RA-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafo"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin.json approvals.columns"
-  },
-  {
-   "criteri": [
-    "ET-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun indicatore"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "project-approvals/page.tsx:34 priorità in parole"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/shell.json:195 il sottogruppo si chiama «Workflows», in inglese nella barra italiana (e menu-albero.ts:411 «Workflow» come etichetta di ripiego)",
-   "gravita": "media",
-   "classe": "termine-inglese-a-video",
-   "proposta": "«Workflows» diventa «Flussi di lavoro» (o «Processi e progetti») in locales/it/shell.json nav.gruppi.org_scenari; nessun termine inglese nelle pagine italiane"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "stessi nomi di /approvals"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "project-approvals/page.tsx:33 requesterName «Cognome, Nome» dall'API"
-  },
-  {
-   "criteri": [
-    "ET-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun plurale composto"
-  },
-  {
-   "criteri": [
-    "ET-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titolo chiaro"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "admin.json approvazioniProgetti.vuotoPerche «Non ci sono richieste di approvazione collegate a un progetto»: vero ma reticente, non dice che nessun flusso le crea",
-   "gravita": "media",
-   "classe": "voce-senza-flusso-che-la-alimenti",
-   "proposta": "Dire il perché vero e dove si chiede un'approvazione di progetto"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "admin.json approvazioniProgetti.descrizione promette «avvio, chiusura, variazioni»: flussi che non esistono nel codice (vedi VA-01)",
-   "gravita": "grave",
-   "classe": "etichetta-che-inganna",
-   "proposta": "Descrizione vera o voce tolta"
-  },
-  {
-   "criteri": [
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "project-approvals/page.tsx:24-37 manca chi deve decidere, il progetto e i giorni di attesa",
-   "gravita": "media",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
-  },
-  {
-   "criteri": [
-    "TB-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "intestazioni brevi"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 1440 px della tabella"
-  },
-  {
-   "criteri": [
-    "TB-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "cinque colonne"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "project-approvals/page.tsx:19-23 paginazione dal server"
-  },
-  {
-   "criteri": [
-    "TB-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "approvals/repository.ts:356 ordine per data",
-   "gravita": "lieve",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
-  },
-  {
-   "criteri": [
-    "TB-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun filtro di stato, che /approvals ha (approvals/page.tsx:252-265)",
-   "gravita": "lieve",
-   "classe": "rami-sorelli-disarmonici",
-   "proposta": "Stessi filtri"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "project-approvals/page.tsx:36 stato in coda"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "project-approvals/page.tsx:33 «—»"
-  },
-  {
-   "criteri": [
-    "TB-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "project-approvals/page.tsx:28 il titolo apre la richiesta"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta (data-table-panel.tsx:205 sceglie le colonne su mobile)",
-   "misura": "processo A: schermata a 390 px"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "elenco"
-  },
-  {
-   "criteri": [
-    "SP-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una sezione"
-  },
-  {
-   "criteri": [
-    "SP-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il primo schermo è una tabella vuota",
-   "gravita": "grave",
-   "classe": "voce-senza-flusso-che-la-alimenti",
-   "proposta": "Togliere la voce"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una schermata"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "project-approvals/page.tsx:40 PageHeader"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "project-approvals/page.tsx:39 contenitore comune"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina vuota"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: schermate a 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "IN-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "data-table-panel.tsx:266-271 il clic fuori dal titolo apre la scheda-riga che ripete le cinque colonne",
-   "gravita": "lieve",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "Una riga senza pagina propria apre una finestra solo se porta di più della riga (la catena: persone, fasi, richieste, storia); altrimenti la riga non è cliccabile. Correzione in data-table-panel.tsx, non pagina per pagina"
-  },
-  {
-   "criteri": [
-    "IN-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun pulsante finto"
-  },
-  {
-   "criteri": [
-    "IN-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuna azione"
-  },
-  {
-   "criteri": [
-    "IN-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna azione"
-  },
-  {
-   "criteri": [
-    "IN-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "solo lettura"
-  },
-  {
-   "criteri": [
-    "IN-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "data-table-panel.tsx:297-301 finestra che ripete la riga",
-   "gravita": "lieve",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "Una riga senza pagina propria apre una finestra solo se porta di più della riga (la catena: persone, fasi, richieste, storia); altrimenti la riga non è cliccabile. Correzione in data-table-panel.tsx, non pagina per pagina"
-  },
-  {
-   "criteri": [
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "project-approvals/page.tsx:28 titolo sottolineato"
-  },
-  {
-   "criteri": [
-    "IN-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scrittura in pagina (la decisione è in /approvals/[id])"
-  },
-  {
-   "criteri": [
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun filtro"
-  },
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «ORGANIZZAZIONE»"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "voce di menu",
-   "evidenza": "menu-testi.ts:11-25 `inizialeMaiuscola` lascia maiuscola solo la prima parola: «Approvazioni dei progetti» resta con le parole piene minuscole",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "menu-testi.ts:11-25 mette maiuscola l'iniziale di ogni parola piena e lascia minuscoli articoli e preposizioni, come vuole la regola confermata da Enzo il 2026-12-07"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce e titolo «Approvazioni dei progetti» (shell.json:160, admin.json approvazioniProgetti.titolo)"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "000558_le_voci_da_creare_della_sidebar_v7.sql:11 e :45 voce con approval:read: si apre, ma è una pagina a metà perché nessun codice crea richieste con resourceType PROJECT: in apps/api/src i tipi scritti sono ASSESSMENT, APPROVAL_STEP, LEARNING_MODULE, CAREER_TARGET, SKILL (assessment-results/service.ts:115, delegations/service.ts:284, me/service.ts:429 e :476, insights/service.ts:128), nessuna migrazione scrive PROJECT, e il modulo di /approvals non imposta il tipo (approvals/page.tsx:71-76)",
-   "gravita": "grave",
-   "classe": "voce-senza-flusso-che-la-alimenti",
-   "proposta": "Togliere la voce o costruire il flusso"
-  },
-  {
-   "criteri": [
-    "NV-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce della barra"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "primo livello"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvazioni dei progetti nel ramo Progetti"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "data-table-panel.tsx:145-147 riga «Caricamento»",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro con la forma della tabella o dei riquadri al posto della riga «Caricamento» (stato-pagina.tsx:32-44)"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il vuoto non dice il motivo vero né il passo dopo (ET-09)",
-   "gravita": "media",
-   "classe": "voce-senza-flusso-che-la-alimenti",
-   "proposta": "Motivo vero"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "data-table-panel.tsx:148-158 StatoErrore"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce con il permesso"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una chiamata"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una chiamata con filtro"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "errori di rete e di console si vedono solo dal vivo",
-   "misura": "processo A: aprire la pagina e usarne ogni comando registrando console e chiamate /v1/*"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale (e nessun dato su cui segnalare)",
-   "gravita": "media",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» sul perimetro della pagina (ritardi, colli di bottiglia, richieste ferme, processi senza responsabile), con fonte, regola e data, e la proposta da confermare"
-  },
-  {
-   "criteri": [
-    "AG-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale di agente (l'assenza è giudicata in AG-01)"
-  },
-  {
-   "criteri": [
-    "AG-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna proposta di agente nella pagina"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna modifica mostrata"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa quale contesto riceve",
-   "misura": "processo A: chiedere all'assistente sulla pagina «quali elementi vedi qui?» e confrontare con il perimetro della persona"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo d'agente, prompt o marcatore tecnico a video nella pagina"
-  },
-  {
-   "criteri": [
-    "AG-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna frase: la pagina potrebbe almeno dire che i progetti non passano da approvazioni",
-   "gravita": "lieve",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» sul perimetro della pagina (ritardi, colli di bottiglia, richieste ferme, processi senza responsabile), con fonte, regola e data, e la proposta da confermare"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "letture da /v1/projects",
-   "misura": "strumenti del gateway: l'agente legge /v1/projects con lo stesso perimetro?"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
-   "misura": "processo A: axe-core e giro da tastiera sulla pagina a 1440 px"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "stato in parole"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "collegamenti con testo"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "`text-xs` minimo"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "un h1"
-  },
-  {
-   "criteri": [
-    "RS-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dati di classe ACTIVITY (000558_le_voci_da_creare_della_sidebar_v7.sql:75-81 per i progetti; 000316 per il cruscotto): nessuna retribuzione né valutazione nella pagina"
-  },
-  {
-   "criteri": [
-    "RS-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun aggregato su retribuzioni o valutazioni: i conteggi sono di processi, attività, progetti o richieste"
-  },
-  {
-   "criteri": [
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "progetti-del-tenant.tsx:12-14 il server decide chi vede che cosa; si mostrano solo nomi dei responsabili"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun comando"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "Workday: la vista dei processi di business in corso elenca ogni passo con scadenza, data di completamento e autore, e i rapporti «awaiting action» dicono su chi pende la richiesta (doc.workday.com admin-guide de-de, Konzepte für Geschäftsprozess-Framework, dal risultato di ricerca del 2026-12-07; guida Workflow Aging Report, https://www.vumc.org/myworkday/sites/default/files/public_files/Training/FIN/Workflow_Aging_Report.pdf, dal risultato di ricerca del 2026-12-07). Noi abbiamo una voce dedicata che resta vuota",
-   "gravita": "grave",
-   "classe": "voce-senza-flusso-che-la-alimenti",
-   "proposta": "Togliere la voce o costruire il flusso"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "un valutatore apre la voce e trova «Nessuna approvazione sui progetti»: segnaposto in vetrina",
-   "gravita": "grave",
-   "classe": "voce-senza-flusso-che-la-alimenti",
-   "proposta": "Togliere la voce"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "tabella sempre vuota su un tenant popolato",
-   "gravita": "grave",
-   "classe": "voce-senza-flusso-che-la-alimenti",
-   "proposta": "Togliere la voce o costruire il flusso"
-  },
-  {
-   "criteri": [
-    "MK-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina vuota"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "project-approvals/page.tsx:24-37 versione ridotta di /approvals (senza filtri, processo, passi, Badge)",
-   "gravita": "lieve",
-   "classe": "rami-sorelli-disarmonici",
-   "proposta": "Stesso componente di /approvals"
-  },
-  {
-   "criteri": [
-    "MK-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "project-approvals/page.tsx:3-5 «le stesse richieste di /approvals, filtrate»: clone della voce Approvazioni del ramo Processi, su un tipo che nessun flusso produce",
-   "gravita": "grave",
-   "classe": "voce-senza-flusso-che-la-alimenti",
-   "proposta": "Togliere la voce finché i progetti non hanno un flusso di approvazione (avvio, variazione, chiusura) che crea richieste PROJECT; poi un filtro salvato di /approvals"
-  },
-  {
-   "criteri": [
-    "VA-15"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "project-approvals/page.tsx:38-55 solo tabella",
-   "gravita": "media",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
-  },
-  {
-   "criteri": [
-    "PC-09",
-    "VA-13",
-    "VA-14",
-    "RA-11",
-    "ET-11",
-    "ET-12",
-    "SP-08",
-    "IN-11",
-    "AG-09",
-    "MK-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-05",
-    "RS-06",
-    "RS-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/project-approvals",
+  "gruppo": "ORGANIZZAZIONE",
+  "sottogruppo": "Workflows › Progetti",
+  "voce": "Approvazioni dei progetti",
+  "file": "apps/web/src/app/(authenticated)/project-approvals/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "project-approvals/page.tsx:19-23 richieste di approvazione di tipo PROJECT"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/service.ts:226 stesso perimetro di /approvals"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "project-approvals/page.tsx:3-5 «le stesse richieste di /approvals, filtrate»: clone della voce Approvazioni del ramo Processi, su un tipo che nessun flusso produce",
+      "gravita": "grave",
+      "classe": "voce-senza-flusso-che-la-alimenti",
+      "proposta": "Togliere la voce finché i progetti non hanno un flusso di approvazione (avvio, variazione, chiusura) che crea richieste PROJECT; poi un filtro salvato di /approvals"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "project-approvals/page.tsx:38-55 solo tabella",
+      "gravita": "lieve",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun totale scomposto"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "approvals/service.ts:243-255 perimetro di /approvals",
+      "misura": "login con un capo e con HRMS_MANAGER"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json approvazioniProgetti.descrizione dice di che cosa si tratta"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di oggetti"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun numero aggregato a video"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "project-approvals/page.tsx:35 data di creazione"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun codice crea richieste con resourceType PROJECT: in apps/api/src i tipi scritti sono ASSESSMENT, APPROVAL_STEP, LEARNING_MODULE, CAREER_TARGET, SKILL (assessment-results/service.ts:115, delegations/service.ts:284, me/service.ts:429 e :476, insights/service.ts:128), nessuna migrazione scrive PROJECT, e il modulo di /approvals non imposta il tipo (approvals/page.tsx:71-76): l'elenco vuoto non vuol dire «nessuna richiesta oggi» ma «nessuna richiesta possibile», e la pagina non lo distingue",
+      "gravita": "grave",
+      "classe": "voce-senza-flusso-che-la-alimenti",
+      "proposta": "Dire che i progetti non hanno ancora un flusso di approvazione, o togliere la voce"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "numero di richieste PROJECT",
+      "misura": "SELECT count(*) FROM sys.sys_approval_requests WHERE approval_request_resource_type = 'PROJECT' (atteso 0, come riportato)"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun numero"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura di flusso"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "nomi dei progetti",
+      "misura": "su RTL: progetti del credito"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "colonne di una tabella vuota",
+      "misura": "vedi VD-04"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "nomi dei progetti",
+      "misura": "su RTL: nessun progetto di prova"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "project-approvals/page.tsx:19-23 paginazione dal server"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "project-approvals/page.tsx:35 fmt.data"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "projects/repository.ts:128-131 una riga per progetto"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun codice crea richieste con resourceType PROJECT: in apps/api/src i tipi scritti sono ASSESSMENT, APPROVAL_STEP, LEARNING_MODULE, CAREER_TARGET, SKILL (assessment-results/service.ts:115, delegations/service.ts:284, me/service.ts:429 e :476, insights/service.ts:128), nessuna migrazione scrive PROJECT, e il modulo di /approvals non imposta il tipo (approvals/page.tsx:71-76)",
+      "gravita": "grave",
+      "classe": "voce-senza-flusso-che-la-alimenti",
+      "proposta": "Togliere la voce o costruire il flusso"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "una pagina sempre vuota non serve né a gestire né a prevedere",
+      "gravita": "grave",
+      "classe": "voce-senza-flusso-che-la-alimenti",
+      "proposta": "Togliere la voce o costruire il flusso"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina vuota"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina vuota"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina vuota"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "niente da far emergere: il dato non esiste",
+      "gravita": "grave",
+      "classe": "voce-senza-flusso-che-la-alimenti",
+      "proposta": "Costruire il flusso"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina vuota"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina vuota"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina vuota"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "una voce di menu e una pagina per una tabella vuota",
+      "gravita": "media",
+      "classe": "voce-senza-flusso-che-la-alimenti",
+      "proposta": "Togliere la voce"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "project-approvals/page.tsx:24-37 manca il processo e i passi che /approvals mostra; c'è la priorità",
+      "gravita": "lieve",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Stesse colonne di /approvals, più il progetto"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "project-approvals/page.tsx:28 il titolo apre la richiesta"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella"
+    },
+    {
+      "criteri": [
+        "RA-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "project-approvals/page.tsx:24-37 nessuna colonna dice di quale progetto è la richiesta (resourceId non è risolto in nome)",
+      "gravita": "media",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "Colonna «Progetto» con il nome che apre il progetto"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "project-approvals/page.tsx:35 date italiane"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "project-approvals/page.tsx:36 stato in testo semplice, mentre /approvals usa Badge colorati (approvals/page.tsx:133)",
+      "gravita": "lieve",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Stessa resa dello stato"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun numero"
+    },
+    {
+      "criteri": [
+        "RA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafo"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json approvals.columns"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "project-approvals/page.tsx:34 priorità in parole"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/shell.json:195 il sottogruppo si chiama «Workflows», in inglese nella barra italiana (e menu-albero.ts:411 «Workflow» come etichetta di ripiego)",
+      "gravita": "media",
+      "classe": "termine-inglese-a-video",
+      "proposta": "«Workflows» diventa «Flussi di lavoro» (o «Processi e progetti») in locales/it/shell.json nav.gruppi.org_scenari; nessun termine inglese nelle pagine italiane"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "stessi nomi di /approvals"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "project-approvals/page.tsx:33 requesterName «Cognome, Nome» dall'API"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun plurale composto"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo chiaro"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin.json approvazioniProgetti.vuotoPerche «Non ci sono richieste di approvazione collegate a un progetto»: vero ma reticente, non dice che nessun flusso le crea",
+      "gravita": "media",
+      "classe": "voce-senza-flusso-che-la-alimenti",
+      "proposta": "Dire il perché vero e dove si chiede un'approvazione di progetto"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin.json approvazioniProgetti.descrizione promette «avvio, chiusura, variazioni»: flussi che non esistono nel codice (vedi VA-01)",
+      "gravita": "grave",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Descrizione vera o voce tolta"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "project-approvals/page.tsx:24-37 manca chi deve decidere, il progetto e i giorni di attesa",
+      "gravita": "media",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazioni brevi"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px della tabella"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "cinque colonne"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "project-approvals/page.tsx:19-23 paginazione dal server"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "approvals/repository.ts:356 ordine per data",
+      "gravita": "lieve",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun filtro di stato, che /approvals ha (approvals/page.tsx:252-265)",
+      "gravita": "lieve",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Stessi filtri"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "project-approvals/page.tsx:36 stato in coda"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "project-approvals/page.tsx:33 «—»"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "project-approvals/page.tsx:28 il titolo apre la richiesta"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta (data-table-panel.tsx:205 sceglie le colonne su mobile)",
+      "misura": "processo A: schermata a 390 px"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "elenco"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una sezione"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo è una tabella vuota",
+      "gravita": "grave",
+      "classe": "voce-senza-flusso-che-la-alimenti",
+      "proposta": "Togliere la voce"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una schermata"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "project-approvals/page.tsx:40 PageHeader"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "project-approvals/page.tsx:39 contenitore comune"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina vuota"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: schermate a 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:266-271 il clic fuori dal titolo apre la scheda-riga che ripete le cinque colonne",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Una riga senza pagina propria apre una finestra solo se porta di più della riga (la catena: persone, fasi, richieste, storia); altrimenti la riga non è cliccabile. Correzione in data-table-panel.tsx, non pagina per pagina"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun pulsante finto"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "solo lettura"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:297-301 finestra che ripete la riga",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Una riga senza pagina propria apre una finestra solo se porta di più della riga (la catena: persone, fasi, richieste, storia); altrimenti la riga non è cliccabile. Correzione in data-table-panel.tsx, non pagina per pagina"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "project-approvals/page.tsx:28 titolo sottolineato"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura in pagina (la decisione è in /approvals/[id])"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun filtro"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «ORGANIZZAZIONE»"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "voce di menu",
+      "evidenza": "menu-testi.ts:11-25 `inizialeMaiuscola` lascia maiuscola solo la prima parola: «Approvazioni dei progetti» resta con le parole piene minuscole",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "menu-testi.ts:11-25 mette maiuscola l'iniziale di ogni parola piena e lascia minuscoli articoli e preposizioni, come vuole la regola confermata da Enzo il 2026-12-07"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «Approvazioni dei progetti» (shell.json:160, admin.json approvazioniProgetti.titolo)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "000558_le_voci_da_creare_della_sidebar_v7.sql:11 e :45 voce con approval:read: si apre, ma è una pagina a metà perché nessun codice crea richieste con resourceType PROJECT: in apps/api/src i tipi scritti sono ASSESSMENT, APPROVAL_STEP, LEARNING_MODULE, CAREER_TARGET, SKILL (assessment-results/service.ts:115, delegations/service.ts:284, me/service.ts:429 e :476, insights/service.ts:128), nessuna migrazione scrive PROJECT, e il modulo di /approvals non imposta il tipo (approvals/page.tsx:71-76)",
+      "gravita": "grave",
+      "classe": "voce-senza-flusso-che-la-alimenti",
+      "proposta": "Togliere la voce o costruire il flusso"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce della barra"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvazioni dei progetti nel ramo Progetti"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:145-147 riga «Caricamento»",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro con la forma della tabella o dei riquadri al posto della riga «Caricamento» (stato-pagina.tsx:32-44)"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il vuoto non dice il motivo vero né il passo dopo (ET-09)",
+      "gravita": "media",
+      "classe": "voce-senza-flusso-che-la-alimenti",
+      "proposta": "Motivo vero"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:148-158 StatoErrore"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce con il permesso"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una chiamata"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una chiamata con filtro"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e di console si vedono solo dal vivo",
+      "misura": "processo A: aprire la pagina e usarne ogni comando registrando console e chiamate /v1/*"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale (e nessun dato su cui segnalare)",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una fascia «Che cosa hanno trovato gli agenti» sul perimetro della pagina (ritardi, colli di bottiglia, richieste ferme, processi senza responsabile), con fonte, regola e data, e la proposta da confermare"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale di agente (l'assenza è giudicata in AG-01)"
+    },
+    {
+      "criteri": [
+        "AG-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta di agente nella pagina"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna modifica mostrata"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa quale contesto riceve",
+      "misura": "processo A: chiedere all'assistente sulla pagina «quali elementi vedi qui?» e confrontare con il perimetro della persona"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente, prompt o marcatore tecnico a video nella pagina"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna frase: la pagina potrebbe almeno dire che i progetti non passano da approvazioni",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una fascia «Che cosa hanno trovato gli agenti» sul perimetro della pagina (ritardi, colli di bottiglia, richieste ferme, processi senza responsabile), con fonte, regola e data, e la proposta da confermare"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "letture da /v1/projects",
+      "misura": "strumenti del gateway: l'agente legge /v1/projects con lo stesso perimetro?"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
+      "misura": "processo A: axe-core e giro da tastiera sulla pagina a 1440 px"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "stato in parole"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "collegamenti con testo"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "`text-xs` minimo"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "un h1"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dati di classe ACTIVITY (000558_le_voci_da_creare_della_sidebar_v7.sql:75-81 per i progetti; 000316 per il cruscotto): nessuna retribuzione né valutazione nella pagina"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aggregato su retribuzioni o valutazioni: i conteggi sono di processi, attività, progetti o richieste"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "progetti-del-tenant.tsx:12-14 il server decide chi vede che cosa; si mostrano solo nomi dei responsabili"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Workday: la vista dei processi di business in corso elenca ogni passo con scadenza, data di completamento e autore, e i rapporti «awaiting action» dicono su chi pende la richiesta (doc.workday.com admin-guide de-de, Konzepte für Geschäftsprozess-Framework, dal risultato di ricerca del 2026-12-07; guida Workflow Aging Report, https://www.vumc.org/myworkday/sites/default/files/public_files/Training/FIN/Workflow_Aging_Report.pdf, dal risultato di ricerca del 2026-12-07). Noi abbiamo una voce dedicata che resta vuota",
+      "gravita": "grave",
+      "classe": "voce-senza-flusso-che-la-alimenti",
+      "proposta": "Togliere la voce o costruire il flusso"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un valutatore apre la voce e trova «Nessuna approvazione sui progetti»: segnaposto in vetrina",
+      "gravita": "grave",
+      "classe": "voce-senza-flusso-che-la-alimenti",
+      "proposta": "Togliere la voce"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tabella sempre vuota su un tenant popolato",
+      "gravita": "grave",
+      "classe": "voce-senza-flusso-che-la-alimenti",
+      "proposta": "Togliere la voce o costruire il flusso"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina vuota"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "project-approvals/page.tsx:24-37 versione ridotta di /approvals (senza filtri, processo, passi, Badge)",
+      "gravita": "lieve",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Stesso componente di /approvals"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "project-approvals/page.tsx:3-5 «le stesse richieste di /approvals, filtrate»: clone della voce Approvazioni del ramo Processi, su un tipo che nessun flusso produce",
+      "gravita": "grave",
+      "classe": "voce-senza-flusso-che-la-alimenti",
+      "proposta": "Togliere la voce finché i progetti non hanno un flusso di approvazione (avvio, variazione, chiusura) che crea richieste PROJECT; poi un filtro salvato di /approvals"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "project-approvals/page.tsx:38-55 solo tabella",
+      "gravita": "media",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun catalogo comune: le richieste sono righe del tenant (approvals/repository.ts:320)"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le righe dell'API portano processo, passi in attesa e totali, passi delegati (schemas/approvals.ts:92-103) e la risorsa (schemas/approvals.ts:39), e l'API accetta il filtro di stato (schemas/approvals.ts:168): la pagina mostra cinque colonne (project-approvals/page.tsx:24-37) e passa solo il tipo (project-approvals/page.tsx:22)",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Il progetto della richiesta, chi deve decidere e i passi in attesa; il filtro di stato come in /approvals"
+    },
+    {
+      "criteri": [
+        "VA-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano con date"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafo, flusso o Gantt"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Priorità» riceve la voce che spiega la priorità della richiesta (it/common.json:2205-2207); le altre intestazioni non hanno aiuto"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le colonne (project-approvals/page.tsx:24-37) usano le parole di /approvals nello stesso senso"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo di scrittura"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non scrive"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non decide: rimanda al dettaglio (project-approvals/page.tsx:28), giudicato in /approvals; e nessun flusso crea richieste di tipo progetto"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna nota, appunto o strumento di lavorazione in project-approvals/page.tsx:38-56"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna percentuale di raggiungimento di un obiettivo o di un indicatore"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna previsione né scenario"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun obbligo che nasca da una norma"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari what-if"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scheda orizzontale"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "project-approvals/page.tsx:28 il titolo apre /approvals/{id}, la richiesta stessa"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun quadro: la rotta non ha aree in quadro-aree.ts:21-73, quindi nessun segnale"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun campo mascherato"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "000558_le_voci_da_creare_della_sidebar_v7.sql:81 ACTIVITY: richieste di lavoro sui progetti, senza dati di persona oltre al richiedente"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna retribuzione, offerta, valutazione o scenario sulle persone; la lettura segue l'asse funzionale come /approvals (approvals/service.ts:61-67, scope/resolver.ts:201-204)"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna regola, permesso o impostazione mostrata come in vigore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna soglia né confronto su grandezze che maturano"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun punteggio calcolato sulla persona che guarda"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "l'elenco legge le richieste dal registro (project-approvals/page.tsx:19-23, approvals/repository.ts:318-325), non dagli avvisi"
+    },
+    {
+      "criteri": [
+        "AG-12",
+        "AG-13",
+        "AG-14",
+        "AG-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun quadro: la rotta non ha aree in quadro-aree.ts:21-73, quindi nessun segnale"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/repository.ts:320 ogni lettura dell'elenco filtra il tenant"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato riservato (valutazione, rischio d'uscita, retribuzione, successione)"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo in cui la persona scrive qualcosa di sé"
+    }
+  ]
 }

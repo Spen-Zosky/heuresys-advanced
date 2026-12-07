@@ -1198,38 +1198,195 @@
   },
   {
    "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-06",
-    "RS-07"
+    "VA-16"
    ],
-   "verdetto": "RINVIATO",
+   "verdetto": "NON-APPLICABILE",
    "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+   "evidenza": "Nessun obbligo nato da una norma (formazione obbligatoria, adempimento, termine di legge): la pagina tratta le valutazioni delle persone e i loro risultati (assessments/page.tsx:120, assessments/page.tsx:155-170)."
   },
   {
    "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
+    "VA-17"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Non è una pagina di scenari what-if: mostra le valutazioni delle persone e i loro risultati (assessments/page.tsx:120, assessments/page.tsx:155-170), senza leve né ipotesi da porre."
+  },
+  {
+   "criteri": [
+    "IN-13"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "La pagina non è una coda di decisioni a nome di chi guarda (approvazioni, firme, prese visione): mostra le valutazioni delle persone e i loro risultati (assessments/page.tsx:120, assessments/page.tsx:155-170)."
+  },
+  {
+   "criteri": [
+    "AG-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Non è una pagina di controllo degli agenti: mostra le valutazioni delle persone e i loro risultati (assessments/page.tsx:120, assessments/page.tsx:155-170); l'unico elemento degli agenti è il quadro comune montato dall'intestazione (components/intestazione-pagina.tsx:43)."
+  },
+  {
+   "criteri": [
+    "VD-13"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessuna percentuale di raggiungimento di un obiettivo o di un indicatore: la pagina mostra le valutazioni delle persone e i loro risultati (assessments/page.tsx:120, assessments/page.tsx:155-170)."
+  },
+  {
+   "criteri": [
+    "VD-14"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessuna previsione né scenario: la pagina mostra le valutazioni delle persone e i loro risultati (assessments/page.tsx:120, assessments/page.tsx:155-170)."
+  },
+  {
+   "criteri": [
+    "VD-15"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "La pagina non mostra un'impostazione, una regola o un permesso come in vigore: mostra le valutazioni delle persone e i loro risultati (assessments/page.tsx:120, assessments/page.tsx:155-170)."
+  },
+  {
+   "criteri": [
+    "VD-16"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessuna soglia fissa su una grandezza che matura durante l'anno: la pagina mostra le valutazioni delle persone e i loro risultati (assessments/page.tsx:120, assessments/page.tsx:155-170)."
+  },
+  {
+   "criteri": [
+    "VA-18"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessun punteggio calcolato dalla piattaforma su chi guarda e mostrato a lui: la pagina mostra le valutazioni delle persone e i loro risultati (assessments/page.tsx:120, assessments/page.tsx:155-170), valori dichiarati o registrati da una persona."
+  },
+  {
+   "criteri": [
+    "SP-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "Le schede in testa sono collegamenti fra le pagine della famiglia prestazioni (components/section-tabs.tsx:77-79): ognuna apre una pagina con il suo contenuto, niente resta sotto tutte le schede."
+  },
+  {
+   "criteri": [
+    "IN-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il segnale «valutazioni aperte», che conta le valutazioni di performance non chiuse (modules/quadro/lenti.ts:364-381) porta a /performance (modules/quadro/lenti.ts:379), dove le valutazioni si caricano senza filtro di stato (performance/_vista.tsx:86-90): chi segue il rimando trova tutte le valutazioni, non quelle aperte. E sono valutazioni di performance, non le valutazioni (sys_assessments) di questa pagina.",
+   "gravita": "lieve",
+   "classe": "segnale-che-non-apre-il-suo-elenco",
+   "proposta": "Aprire /performance con il filtro di stato che la lente usa e, nel percorso «Risolvi», elencare le valutazioni contate."
+  },
+  {
+   "criteri": [
+    "AG-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il quadro scrive «Nessuna anomalia: N verifiche fatte su questa pagina» (locales/it/common.json:2677-2678; components/quadro-insight.tsx:94-100), ma N è il numero delle lenti dell'area della rotta (modules/quadro/service.ts:55-60, 96) (lib/quadro-aree.ts:43): qui l'unica verifica è «valutazioni aperte», che conta le valutazioni di performance non chiuse (modules/quadro/lenti.ts:364-381), cioè su sys_performance_reviews e non sulle valutazioni di questa pagina. Il conto dichiara fatte «su questa pagina» verifiche che non la riguardano.",
+   "gravita": "lieve",
+   "classe": "segnali-non-pertinenti-alla-pagina",
+   "proposta": "Dire di che cosa sono le verifiche («N verifiche dell'area …») oppure contare solo le lenti sull'argomento della pagina."
+  },
+  {
+   "criteri": [
+    "AG-14"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Le aree della rotta (lib/quadro-aree.ts:43) portano nel quadro la lente «valutazioni aperte», che conta le valutazioni di performance non chiuse (modules/quadro/lenti.ts:364-381): parla delle valutazioni di performance, non delle valutazioni (sys_assessments) di questa pagina.",
+   "gravita": "media",
+   "classe": "segnali-non-pertinenti-alla-pagina",
+   "proposta": "Dare alla pagina le lenti del suo argomento (o nessuna) invece di quelle dell'area della famiglia di rotte."
+  },
+  {
+   "criteri": [
+    "AG-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il percorso «Risolvi» del quadro dice «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111), ma i segnali della pagina sono lenti, cioè query SQL fisse che contano righe contro una condizione (modules/quadro/lenti.ts:4-6): nessun modello ragiona, e la regola non dice la sua soglia nel segnale.",
+   "gravita": "media",
+   "classe": "regola-chiamata-agente",
+   "proposta": "Chiamare «regola» ciò che fa una lente e scriverne la condizione nel segnale; riservare «agente» a ciò in cui un modello ragiona (ADR-0063 D9)."
+  },
+  {
+   "criteri": [
+    "AG-13"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il quadro nomina «l'agente di area» (modules/quadro/risoluzione.ts:111) e, come chi decide, «Il responsabile dell'area» (modules/quadro/risoluzione.ts:79), ma né il pannello (components/quadro-insight.tsx:34-77) né il percorso di risoluzione (components/percorso-risoluzione.tsx:47-117) aprono una scheda dell'agente con mandato, perimetro, versione, istruzioni e ultime azioni.",
+   "gravita": "lieve",
+   "classe": "organizzazione-ghost-senza-agenti",
+   "proposta": "Collegare il nome dell'agente alla sua scheda in anagrafe (ADR-0063 D2), oppure non nominare un agente finché la scheda non esiste."
+  },
+  {
+   "criteri": [
+    "AG-15"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Né il pannello dei segnali (components/quadro-insight.tsx:34-77) né il percorso «Risolvi» (components/percorso-risoluzione.tsx:47-117) hanno un comando per dire se il segnale è stato utile o inutile, e perché: il giudizio non torna a chi lo ha prodotto.",
+   "gravita": "media",
+   "classe": "segnale-senza-giudizio-di-utilita",
+   "proposta": "Aggiungere a ogni segnale «utile / inutile» con un motivo facoltativo, registrato per lente e per persona, e usarlo per tarare la condizione della lente (ADR-0063 D7)."
+  },
+  {
+   "criteri": [
+    "RS-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "La voce /assessments dichiara EVALUATION (000557_le_voci_della_sidebar_v7_che_mancavano.sql:123): valutazioni e punteggi."
+  },
+  {
+   "criteri": [
+    "RS-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il TENANT_ADMIN ha assessment:create e assessment:update (000210_tenant_admin_permission_allowlist.sql:58-61) e da ADR-0067 non è più un mandato HR (lib/scope/resolver.ts:28-38): la lettura lo stringe al suo asse (modules/assessments/service.ts:46-54), ma creazione e modifica controllano solo il tenant (modules/assessments/service.ts:78-93, modules/assessments/service.ts:119-126), e così la registrazione dei risultati (modules/assessment-results/service.ts:80-87). Dalla pagina (assessments/page.tsx:106-107, assessments/page.tsx:49-51) apre una valutazione su chiunque del tenant e ne scrive punteggi e commenti. Il commento a modules/assessments/service.ts:47-48 lo chiama ancora mandato HR.",
+   "gravita": "grave",
+   "classe": "mandato-tecnico-vede-contenuti-hr",
+   "proposta": "Togliere al TENANT_ADMIN i permessi assessment:* (seguito dichiarato di ADR-0067, docs/architecture/adr/0067_amministratore_tenant_fuori_dai_mandati_hr.md:35) e far controllare a creazione, modifica e risultati che il soggetto stia nell'asse di chi scrive (canReadOrgTarget), come già fa la lettura."
+  },
+  {
+   "criteri": [
+    "RS-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "Ciò che la pagina legge porta il tenant e la query lo filtra: modules/assessments/service.ts:50-54."
+  },
+  {
+   "criteri": [
+    "RS-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "Le valutazioni di questa pagina non hanno eccezioni per l'interessato nel faldone (modules/faldone/classi.ts:170) e l'elenco usa il perimetro organizzativo (modules/assessments/service.ts:46-54)."
+  },
+  {
+   "criteri": [
     "RS-10"
    ],
-   "verdetto": "RINVIATO",
+   "verdetto": "DIFETTO",
    "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+   "evidenza": "Il modulo apre anche valutazioni di tipo «Di sé» (assessments/page.tsx:27; locales/it/hr.json:1662) su una persona scelta, chi guarda compreso, e i risultati portano un commento libero (assessments/page.tsx:70-71); chi ha assessment:create, per esempio il MANAGER (000005_auth_foundation.sql:519), può così scrivere di sé, ma né il modulo (assessments/page.tsx:155-170) né quello dei risultati dicono chi leggerà, se è anonimo e per quanto si conserva.",
+   "gravita": "lieve",
+   "classe": "destinatari-e-conservazione-non-dichiarati",
+   "proposta": "Sopra il pulsante dire chi leggerà la valutazione (la catena e HR, secondo il perimetro) e per quanto si conserva; per il tipo «Di sé» rimandare all'area personale."
   }
  ]
 }

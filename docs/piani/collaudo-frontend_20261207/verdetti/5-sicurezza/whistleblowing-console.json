@@ -1,956 +1,1029 @@
 {
- "rotta": "/whistleblowing-console",
- "gruppo": "SICUREZZA E CONFORMITÀ",
- "sottogruppo": "Privacy e segnalazioni",
- "voce": "Segnalazioni di illeciti",
- "file": "apps/web/src/app/(authenticated)/whistleblowing-console/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 il nome del gruppo SICUREZZA E CONFORMITÀ è in maiuscolo"
-  },
-  {
-   "criteri": [
-    "NV-05",
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la divisione dello spazio fra le colonne si vede solo a schermo",
-   "misura": "processo A: schermata a 1440 px della tabella"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il ripiegamento si vede solo a schermo",
-   "misura": "processo A: schermata a 390 px"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a schermo",
-   "misura": "processo A: 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il tempo si misura dal vivo",
-   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "gli errori di rete e di console si leggono dal vivo",
-   "misura": "processo A: console e chiamate /v1/*"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la conformità WCAG si misura dal vivo",
-   "misura": "processo A: axe-core sulla pagina"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il contesto dell'assistente si prova dal vivo",
-   "misura": "processo A: con il custode di RTL, verificare che l'assistente rifiuti di parlare delle segnalazioni (concetto escluso, apps/agent-gateway/src/concetti-esclusi.ts) e che non legga la pagina"
-  },
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:162-306 segnalazioni di illeciti: perimetro Privacy e segnalazioni"
-  },
-  {
-   "criteri": [
-    "PC-02",
-    "PC-07",
-    "VD-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:164-172 titolo e conteggio senza azienda né data",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "«Segnalazioni ricevute per RTL Bank · al …»"
-  },
-  {
-   "criteri": [
-    "PC-03",
-    "MK-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:175 tabella comune con dettaglio sotto, mentre la sorella Privacy usa elenchi a mano senza pagine (admin/gdpr/page.tsx:160); tavola B5 nella scheda",
-   "gravita": "lieve",
-   "classe": "sottogruppo-privacy-disomogeneo",
-   "proposta": "Un'ossatura sola per il sottogruppo: sintesi con le scadenze, tabella comune, dettaglio in finestra"
-  },
-  {
-   "criteri": [
-    "PC-04",
-    "SP-02",
-    "AG-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:164-198 titolo, conteggio e tabella: nessuna sintesi di quante segnalazioni aspettano l'avviso di ricevimento o il riscontro, né di quante sono oltre il termine",
-   "gravita": "media",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "Testa con una frase: «N da confermare entro 7 giorni, M da riscontrare entro 3 mesi, K oltre il termine»"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scomposizione da ricomporre"
-  },
-  {
-   "criteri": [
-    "PC-06",
-    "RS-03",
-    "RS-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "modules/whistleblowing/service.ts:49 la segnalazione dal canale pubblico nasce senza azienda («channel is tenant-agnostic»), e modules/whistleblowing/service.ts:66-69 con modules/whistleblowing/repository.ts:85-88 l'elenco legge tutte le segnalazioni senza filtro di azienda: il custode di un'azienda legge quelle di ogni azienda della piattaforma. Permessi letti: la rotta chiede whistleblowing:read (modules/whistleblowing/routes.ts:54-58), che ha il solo custode (000181_whistleblowing.sql:53-58); l'isolamento dai mandati è giusto, quello fra aziende manca (invariante I5)",
-   "gravita": "grave",
-   "classe": "canale-pubblico-senza-tenant",
-   "proposta": "La segnalazione nasce con l'azienda del canale (un canale per azienda, art. 4 del D.Lgs. 24/2023) e l'elenco filtra per azienda"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una pagina per la gestione delle segnalazioni"
-  },
-  {
-   "criteri": [
-    "PC-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "non è un catalogo comune"
-  },
-  {
-   "criteri": [
-    "VD-01",
-    "AG-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "modules/whistleblowing/repository.ts:131-144 la lente delle segnalazioni aperte filtra per l'azienda di chi guarda (modules/quadro/service.ts:47), e le segnalazioni del canale pubblico, senza azienda (modules/whistleblowing/service.ts:49), non si contano mai: il quadro può scrivere «Nessuna segnalazione aperta» (modules/quadro/lenti.ts:536-537) mentre l'elenco della stessa pagina ne mostra (modules/whistleblowing/repository.ts:85-88)",
-   "gravita": "grave",
-   "classe": "verifica-esclusa-contata-come-fatta",
-   "proposta": "Lente ed elenco sullo stesso insieme e sulla stessa chiave d'azienda; prova con una segnalazione dal canale pubblico"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:194-196 vuoto con titolo e motivo; whistleblowing-console/page.tsx:184-185 errore e diniego distinti"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la credibilità si vede sui dati",
-   "misura": "processo A: elenco delle segnalazioni con il custode di RTL"
-  },
-  {
-   "criteri": [
-    "VD-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin.json:2147-2148 il conteggio porta la sua unità"
-  },
-  {
-   "criteri": [
-    "VD-06",
-    "VD-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna misura di periodo né dato d'industria"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:111-128 codice, categoria, oggetto, data, stato",
-   "misura": "processo A: colonne vuote nell'elenco del custode di RTL"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "segnalazioni di prova non si vedono dal codice",
-   "misura": "processo A: segnalazioni di prova nell'elenco di RTL"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "modules/whistleblowing/service.ts:66-69 il totale è contato dal server sull'insieme letto"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:122 data d'invio nel formato comune"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:187 una riga per segnalazione"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VD-14"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun raggiungimento né previsione"
-  },
-  {
-   "criteri": [
-    "VA-01",
-    "VA-02",
-    "VA-08",
-    "VA-15"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "schemas/whistleblowing.ts:73-86 la segnalazione ha data d'invio e stato, ma nessuna data dell'avviso di ricevimento né scadenza: il D.Lgs. 24/2023 chiede l'avviso entro 7 giorni e il riscontro entro 3 mesi, e la pagina non può dire quali sono in ritardo né metterle in ordine di urgenza (schemas/whistleblowing.ts:20-27 non ha nemmeno uno stato «ricevuta confermata»)",
-   "gravita": "grave",
-   "classe": "termine-di-legge-assente-dal-modello",
-   "proposta": "Data dell'avviso e del riscontro nel modello, scadenze calcolate, colonna «entro il» e ordinamento per scadenza"
-  },
-  {
-   "criteri": [
-    "VA-16"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "admin.json:2146 la pagina cita il D.Lgs. 24/2023 ma non i suoi termini; la lente parla di tre mesi e misura 30 giorni (modules/quadro/lenti.ts:540-541)",
-   "gravita": "media",
-   "classe": "obbligo-senza-norma",
-   "proposta": "Termini di legge scritti accanto alle scadenze di ogni segnalazione"
-  },
-  {
-   "criteri": [
-    "VA-03",
-    "VA-04",
-    "VA-07",
-    "VA-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "poche segnalazioni riservate: confronti, tendenze e scomposizioni non servono alla decisione del custode"
-  },
-  {
-   "criteri": [
-    "VA-05",
-    "AG-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "modules/quadro/lenti.ts:525-542 la lente conta le aperte da oltre 30 giorni, non quelle senza avviso dopo 7 giorni né quelle vicine ai 3 mesi, e ha azione nulla",
-   "gravita": "media",
-   "classe": "segnale-senza-azione-proposta",
-   "proposta": "Lente sui due termini di legge, con il rimando alle segnalazioni da trattare"
-  },
-  {
-   "criteri": [
-    "VA-06",
-    "VA-13"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "schemas/whistleblowing.ts:81 l'assegnatario e schemas/whistleblowing.ts:85 la data dell'ultimo aggiornamento arrivano e non si mostrano, né in elenco né nel dettaglio",
-   "gravita": "media",
-   "classe": "dato-calcolato-e-scartato",
-   "proposta": "Colonne «assegnata a» e «ultimo passo il»"
-  },
-  {
-   "criteri": [
-    "VA-10",
-    "VA-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "densità adeguata, niente di superfluo"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:189-192 la riga apre il dettaglio con il modulo di gestione"
-  },
-  {
-   "criteri": [
-    "VA-14",
-    "VA-17"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun piano né scenario"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tabella con dettaglio"
-  },
-  {
-   "criteri": [
-    "RA-02",
-    "RA-03",
-    "RA-04",
-    "RA-08",
-    "RA-09",
-    "RA-10",
-    "RA-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico, organigramma, grafo o decimale"
-  },
-  {
-   "criteri": [
-    "RA-05",
-    "ET-03",
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:111-114 il codice di tracciamento, in font-mono, è la prima colonna: serve a chi segnala, non al custode",
-   "gravita": "lieve",
-   "classe": "codice-tecnico-in-primo-piano",
-   "proposta": "Prima l'oggetto e la scadenza; il codice in coda o nel dettaglio"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:122 data nel formato comune"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:127 stato con i colori del dominio comune"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin.json:2155-2159 intestazioni in parole"
-  },
-  {
-   "criteri": [
-    "ET-02",
-    "ET-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun indicatore da spiegare"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "admin.json:2153 «Elenco segnalazioni whistleblowing»",
-   "gravita": "lieve",
-   "classe": "termine-inglese-nel-testo-italiano",
-   "proposta": "«Elenco delle segnalazioni di illeciti»"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "un termine per concetto"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "le segnalazioni sono anonime: nessuna persona a video"
-  },
-  {
-   "criteri": [
-    "ET-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin.json:2147-2148 forma singolare e plurale del conteggio"
-  },
-  {
-   "criteri": [
-    "ET-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin.json:2145 il titolo dice che cosa si trova"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin.json:2149-2152 errore, diniego e vuoto con testi umani"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "le etichette dicono ciò che contano"
-  },
-  {
-   "criteri": [
-    "ET-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun nome per due concetti"
-  },
-  {
-   "criteri": [
-    "TB-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin.json:2155-2159 intestazioni in parole"
-  },
-  {
-   "criteri": [
-    "TB-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:109-131 cinque colonne"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:109-131 pagine di 25 righe e righe per pagina a scelta"
-  },
-  {
-   "criteri": [
-    "TB-06",
-    "TB-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "modules/whistleblowing/repository.ts:87 ordine fisso per data d'arrivo; whistleblowing-console/page.tsx:56-59 l'elenco non ha filtri per stato o categoria",
-   "gravita": "lieve",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Filtro per stato e ordinamento per scadenza"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:124-128 lo stato chiude la riga"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuna cella vuota senza senso"
-  },
-  {
-   "criteri": [
-    "TB-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:189-192 la riga apre la sua segnalazione"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun totale utile oltre il conteggio"
-  },
-  {
-   "criteri": [
-    "SP-01",
-    "SP-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna sezione affiancata né scheda"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "pagina corta: tabella e dettaglio"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:164-173 PageHeader"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:163 max-w-7xl"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "gerarchia di titolo, tabella, dettaglio"
-  },
-  {
-   "criteri": [
-    "SP-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:234 il modulo compare solo nel dettaglio della segnalazione scelta"
-  },
-  {
-   "criteri": [
-    "IN-01",
-    "IN-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ogni clic apre o salva qualcosa"
-  },
-  {
-   "criteri": [
-    "IN-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:140-160 chi non ha la voce vede il diniego, non la console; whistleblowing-console/page.tsx:235 i campi sono in sola lettura senza whistleblowing:manage"
-  },
-  {
-   "criteri": [
-    "IN-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:88-92 dopo il salvataggio elenco e dettaglio si rinfrescano con un esito"
-  },
-  {
-   "criteri": [
-    "IN-05",
-    "IN-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna attesa lunga né rimando"
-  },
-  {
-   "criteri": [
-    "IN-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:200-304 il dettaglio si apre sotto la tabella, fuori dal primo schermo quando le righe sono molte",
-   "gravita": "media",
-   "classe": "dettaglio-fuori-vista",
-   "proposta": "Dettaglio in un pannello laterale o in una finestra ampia"
-  },
-  {
-   "criteri": [
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "l'aspetto dei comandi dice il loro comportamento"
-  },
-  {
-   "criteri": [
-    "IN-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:286 Salva cambia stato e messaggio pubblico per chi ha segnalato senza conferma: il messaggio parte verso l'esterno",
-   "gravita": "media",
-   "classe": "scrittura-senza-conferma",
-   "proposta": "Conferma con l'anteprima del messaggio che leggerà chi ha segnalato"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:53 la segnalazione aperta non è nell'indirizzo",
-   "gravita": "lieve",
-   "classe": "stato-non-nell-indirizzo",
-   "proposta": "La segnalazione scelta nell'indirizzo"
-  },
-  {
-   "criteri": [
-    "IN-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il messaggio pubblico si scrive sulla stessa riga che legge il canale di tracciamento"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "shell.json:79 «Segnalazioni di illeciti» con «illeciti» minuscolo, e shell.json:200 il sottogruppo «Privacy e segnalazioni»; app/(authenticated)/layout.tsx:546",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "«Segnalazioni di Illeciti», «Privacy e Segnalazioni»"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin.json:2145 il titolo è il nome della voce"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "000205_whistleblowing_custodian_and_console.sql:35 la voce chiede whistleblowing:read",
-   "misura": "processo A: voce e pagina con il custode delle segnalazioni di RTL e con un ruolo senza il permesso"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "shell.json:79 la voce è nella barra laterale"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il percorso visibile si vede dal vivo",
-   "misura": "processo A: percorso visibile e ritorno a Sicurezza e conformità"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "le segnalazioni sono del perimetro Privacy e segnalazioni"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:145-147 e whistleblowing-console/page.tsx:215 rotella",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro con la forma della tabella"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin.json:2151-2152 vuoto con titolo e descrizione"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:216-222 errore del dettaglio con Riprova"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:185 e admin.json:2150 il diniego dice chi può leggere e perché"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "l'elenco è intero: nessun dato parziale"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "apps/agent-gateway/src/concetti-esclusi.ts:49-50 l'assistente è escluso dalle segnalazioni, giustamente; resta la sola lente di quadro, che non vede i termini (VA-05): nessuna anomalia trovata per il custode",
-   "gravita": "media",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Lenti deterministiche sui termini di legge, senza leggere il contenuto"
-  },
-  {
-   "criteri": [
-    "AG-03",
-    "AG-06",
-    "AG-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna proposta né testo d'agente"
-  },
-  {
-   "criteri": [
-    "AG-04",
-    "MK-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "schemas/whistleblowing.ts:73-86 nessuna storia: chi ha cambiato stato, quando, che cosa è stato risposto; resta solo l'ultimo valore",
-   "gravita": "media",
-   "classe": "nessun-registro-delle-modifiche",
-   "proposta": "Traccia di sola aggiunta dei passi della segnalazione, con autore e data"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "apps/agent-gateway/src/concetti-esclusi.ts:49-50 l'assistente è escluso apposta: la parità non si applica"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:127 stato scritto, non solo colorato"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:238-245 campi del modulo con la loro etichetta"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:113 codice in text-xs",
-   "misura": "processo A: misura del testo"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "ordine dei titoli",
-   "misura": "processo A: axe heading-order"
-  },
-  {
-   "criteri": [
-    "RS-01",
-    "RS-02",
-    "RS-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun dato mascherato né aggregato"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:84 e whistleblowing-console/page.tsx:235 senza whistleblowing:manage i campi sono in sola lettura e Salva non c'è"
-  },
-  {
-   "criteri": [
-    "RS-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "lib/scope/data-classes.ts:403 la risorsa delle segnalazioni dichiara la sola attività, ma la pagina mostra il testo della segnalazione e il contatto di chi segnala (whistleblowing-console/page.tsx:228-230), cioè dati di persone",
-   "gravita": "lieve",
-   "classe": "classe-di-dato-non-dichiarata",
-   "proposta": "Dichiarare i dati di persona della segnalazione"
-  },
-  {
-   "criteri": [
-    "RS-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "000181_whistleblowing.sql:11-17 e 000181_whistleblowing.sql:53-58 nessun mandato tecnico o HR legge le segnalazioni: solo il custode"
-  },
-  {
-   "criteri": [
-    "MK-01",
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "whistleblowing-console/page.tsx:109-131 nessuna scadenza né assegnatario; i prodotti del mercato (preeco, GlobalSuite, EthicsPortal) tracciano da sé i 7 giorni e i 3 mesi, avvisano prima della scadenza, mettono in evidenza le non assegnate e tengono uno spazio per azienda",
-   "gravita": "media",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "Scadenze, assegnazione e spazio per azienda come nel mercato"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "segnaposto si vedono dal vivo",
-   "misura": "processo A: pagina con il custode di RTL"
-  },
-  {
-   "criteri": [
-    "MK-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "db/seeds/storia36/10_security_privacy.sql:162-171 e il canale pubblico (modules/whistleblowing/service.ts:47-52) alimentano la console"
-  },
-  {
-   "criteri": [
-    "MK-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuno strumento di lavorazione a video"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/whistleblowing-console",
+  "gruppo": "SICUREZZA E CONFORMITÀ",
+  "sottogruppo": "Privacy e segnalazioni",
+  "voce": "Segnalazioni di illeciti",
+  "file": "apps/web/src/app/(authenticated)/whistleblowing-console/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 il nome del gruppo SICUREZZA E CONFORMITÀ è in maiuscolo"
+    },
+    {
+      "criteri": [
+        "NV-05",
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la divisione dello spazio fra le colonne si vede solo a schermo",
+      "misura": "processo A: schermata a 1440 px della tabella"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento si vede solo a schermo",
+      "misura": "processo A: schermata a 390 px"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a schermo",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il tempo si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "gli errori di rete e di console si leggono dal vivo",
+      "misura": "processo A: console e chiamate /v1/*"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la conformità WCAG si misura dal vivo",
+      "misura": "processo A: axe-core sulla pagina"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il contesto dell'assistente si prova dal vivo",
+      "misura": "processo A: con il custode di RTL, verificare che l'assistente rifiuti di parlare delle segnalazioni (concetto escluso, apps/agent-gateway/src/concetti-esclusi.ts) e che non legga la pagina"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:162-306 segnalazioni di illeciti: perimetro Privacy e segnalazioni"
+    },
+    {
+      "criteri": [
+        "PC-02",
+        "PC-07",
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:164-172 titolo e conteggio senza azienda né data",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "«Segnalazioni ricevute per RTL Bank · al …»"
+    },
+    {
+      "criteri": [
+        "PC-03",
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:175 tabella comune con dettaglio sotto, mentre la sorella Privacy usa elenchi a mano senza pagine (admin/gdpr/page.tsx:160); tavola B5 nella scheda",
+      "gravita": "lieve",
+      "classe": "sottogruppo-privacy-disomogeneo",
+      "proposta": "Un'ossatura sola per il sottogruppo: sintesi con le scadenze, tabella comune, dettaglio in finestra"
+    },
+    {
+      "criteri": [
+        "PC-04",
+        "SP-02",
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:164-198 titolo, conteggio e tabella: nessuna sintesi di quante segnalazioni aspettano l'avviso di ricevimento o il riscontro, né di quante sono oltre il termine",
+      "gravita": "media",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "Testa con una frase: «N da confermare entro 7 giorni, M da riscontrare entro 3 mesi, K oltre il termine»"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scomposizione da ricomporre"
+    },
+    {
+      "criteri": [
+        "PC-06",
+        "RS-03",
+        "RS-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/whistleblowing/service.ts:49 la segnalazione dal canale pubblico nasce senza azienda («channel is tenant-agnostic»), e modules/whistleblowing/service.ts:66-69 con modules/whistleblowing/repository.ts:85-88 l'elenco legge tutte le segnalazioni senza filtro di azienda: il custode di un'azienda legge quelle di ogni azienda della piattaforma. Permessi letti: la rotta chiede whistleblowing:read (modules/whistleblowing/routes.ts:54-58), che ha il solo custode (000181_whistleblowing.sql:53-58); l'isolamento dai mandati è giusto, quello fra aziende manca (invariante I5)",
+      "gravita": "grave",
+      "classe": "canale-pubblico-senza-tenant",
+      "proposta": "La segnalazione nasce con l'azienda del canale (un canale per azienda, art. 4 del D.Lgs. 24/2023) e l'elenco filtra per azienda"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una pagina per la gestione delle segnalazioni"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è un catalogo comune"
+    },
+    {
+      "criteri": [
+        "VD-01",
+        "AG-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/whistleblowing/repository.ts:131-144 la lente delle segnalazioni aperte filtra per l'azienda di chi guarda (modules/quadro/service.ts:47), e le segnalazioni del canale pubblico, senza azienda (modules/whistleblowing/service.ts:49), non si contano mai: il quadro può scrivere «Nessuna segnalazione aperta» (modules/quadro/lenti.ts:536-537) mentre l'elenco della stessa pagina ne mostra (modules/whistleblowing/repository.ts:85-88)",
+      "gravita": "grave",
+      "classe": "verifica-esclusa-contata-come-fatta",
+      "proposta": "Lente ed elenco sullo stesso insieme e sulla stessa chiave d'azienda; prova con una segnalazione dal canale pubblico"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:194-196 vuoto con titolo e motivo; whistleblowing-console/page.tsx:184-185 errore e diniego distinti"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la credibilità si vede sui dati",
+      "misura": "processo A: elenco delle segnalazioni con il custode di RTL"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json:2147-2148 il conteggio porta la sua unità"
+    },
+    {
+      "criteri": [
+        "VD-06",
+        "VD-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura di periodo né dato d'industria"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:111-128 codice, categoria, oggetto, data, stato",
+      "misura": "processo A: colonne vuote nell'elenco del custode di RTL"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "segnalazioni di prova non si vedono dal codice",
+      "misura": "processo A: segnalazioni di prova nell'elenco di RTL"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/whistleblowing/service.ts:66-69 il totale è contato dal server sull'insieme letto"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:122 data d'invio nel formato comune"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:187 una riga per segnalazione"
+    },
+    {
+      "criteri": [
+        "VD-13",
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun raggiungimento né previsione"
+    },
+    {
+      "criteri": [
+        "VA-01",
+        "VA-02",
+        "VA-08",
+        "VA-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "schemas/whistleblowing.ts:73-86 la segnalazione ha data d'invio e stato, ma nessuna data dell'avviso di ricevimento né scadenza: il D.Lgs. 24/2023 chiede l'avviso entro 7 giorni e il riscontro entro 3 mesi, e la pagina non può dire quali sono in ritardo né metterle in ordine di urgenza (schemas/whistleblowing.ts:20-27 non ha nemmeno uno stato «ricevuta confermata»)",
+      "gravita": "grave",
+      "classe": "termine-di-legge-assente-dal-modello",
+      "proposta": "Data dell'avviso e del riscontro nel modello, scadenze calcolate, colonna «entro il» e ordinamento per scadenza"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin.json:2146 la pagina cita il D.Lgs. 24/2023 ma non i suoi termini; la lente parla di tre mesi e misura 30 giorni (modules/quadro/lenti.ts:540-541)",
+      "gravita": "media",
+      "classe": "obbligo-senza-norma",
+      "proposta": "Termini di legge scritti accanto alle scadenze di ogni segnalazione"
+    },
+    {
+      "criteri": [
+        "VA-03",
+        "VA-04",
+        "VA-07",
+        "VA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "poche segnalazioni riservate: confronti, tendenze e scomposizioni non servono alla decisione del custode"
+    },
+    {
+      "criteri": [
+        "VA-05",
+        "AG-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/quadro/lenti.ts:525-542 la lente conta le aperte da oltre 30 giorni, non quelle senza avviso dopo 7 giorni né quelle vicine ai 3 mesi, e ha azione nulla",
+      "gravita": "media",
+      "classe": "segnale-senza-azione-proposta",
+      "proposta": "Lente sui due termini di legge, con il rimando alle segnalazioni da trattare"
+    },
+    {
+      "criteri": [
+        "VA-06",
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "schemas/whistleblowing.ts:81 l'assegnatario e schemas/whistleblowing.ts:85 la data dell'ultimo aggiornamento arrivano e non si mostrano, né in elenco né nel dettaglio",
+      "gravita": "media",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Colonne «assegnata a» e «ultimo passo il»"
+    },
+    {
+      "criteri": [
+        "VA-10",
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "densità adeguata, niente di superfluo"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:189-192 la riga apre il dettaglio con il modulo di gestione"
+    },
+    {
+      "criteri": [
+        "VA-14",
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano né scenario"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella con dettaglio"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-08",
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico, organigramma, grafo o decimale"
+    },
+    {
+      "criteri": [
+        "RA-05",
+        "ET-03",
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:111-114 il codice di tracciamento, in font-mono, è la prima colonna: serve a chi segnala, non al custode",
+      "gravita": "lieve",
+      "classe": "codice-tecnico-in-primo-piano",
+      "proposta": "Prima l'oggetto e la scadenza; il codice in coda o nel dettaglio"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:122 data nel formato comune"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:127 stato con i colori del dominio comune"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json:2155-2159 intestazioni in parole"
+    },
+    {
+      "criteri": [
+        "ET-02",
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore da spiegare"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin.json:2153 «Elenco segnalazioni whistleblowing»",
+      "gravita": "lieve",
+      "classe": "termine-inglese-nel-testo-italiano",
+      "proposta": "«Elenco delle segnalazioni di illeciti»"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "un termine per concetto"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "le segnalazioni sono anonime: nessuna persona a video"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json:2147-2148 forma singolare e plurale del conteggio"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json:2145 il titolo dice che cosa si trova"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json:2149-2152 errore, diniego e vuoto con testi umani"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le etichette dicono ciò che contano"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun nome per due concetti"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json:2155-2159 intestazioni in parole"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:109-131 cinque colonne"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:109-131 pagine di 25 righe e righe per pagina a scelta"
+    },
+    {
+      "criteri": [
+        "TB-06",
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/whistleblowing/repository.ts:87 ordine fisso per data d'arrivo; whistleblowing-console/page.tsx:56-59 l'elenco non ha filtri per stato o categoria",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Filtro per stato e ordinamento per scadenza"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:124-128 lo stato chiude la riga"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna cella vuota senza senso"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:189-192 la riga apre la sua segnalazione"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun totale utile oltre il conteggio"
+    },
+    {
+      "criteri": [
+        "SP-01",
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna sezione affiancata né scheda"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pagina corta: tabella e dettaglio"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:164-173 PageHeader"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:163 max-w-7xl"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "gerarchia di titolo, tabella, dettaglio"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:234 il modulo compare solo nel dettaglio della segnalazione scelta"
+    },
+    {
+      "criteri": [
+        "IN-01",
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni clic apre o salva qualcosa"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:140-160 chi non ha la voce vede il diniego, non la console; whistleblowing-console/page.tsx:235 i campi sono in sola lettura senza whistleblowing:manage"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:88-92 dopo il salvataggio elenco e dettaglio si rinfrescano con un esito"
+    },
+    {
+      "criteri": [
+        "IN-05",
+        "IN-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna attesa lunga né rimando"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:200-304 il dettaglio si apre sotto la tabella, fuori dal primo schermo quando le righe sono molte",
+      "gravita": "media",
+      "classe": "dettaglio-fuori-vista",
+      "proposta": "Dettaglio in un pannello laterale o in una finestra ampia"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "l'aspetto dei comandi dice il loro comportamento"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:286 Salva cambia stato e messaggio pubblico per chi ha segnalato senza conferma: il messaggio parte verso l'esterno",
+      "gravita": "media",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "Conferma con l'anteprima del messaggio che leggerà chi ha segnalato"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:53 la segnalazione aperta non è nell'indirizzo",
+      "gravita": "lieve",
+      "classe": "stato-non-nell-indirizzo",
+      "proposta": "La segnalazione scelta nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il messaggio pubblico si scrive sulla stessa riga che legge il canale di tracciamento"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "shell.json:79 «Segnalazioni di illeciti» con «illeciti» minuscolo, e shell.json:200 il sottogruppo «Privacy e segnalazioni»; app/(authenticated)/layout.tsx:546",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "«Segnalazioni di Illeciti», «Privacy e Segnalazioni»"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json:2145 il titolo è il nome della voce"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "000205_whistleblowing_custodian_and_console.sql:35 la voce chiede whistleblowing:read",
+      "misura": "processo A: voce e pagina con il custode delle segnalazioni di RTL e con un ruolo senza il permesso"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "shell.json:79 la voce è nella barra laterale"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il percorso visibile si vede dal vivo",
+      "misura": "processo A: percorso visibile e ritorno a Sicurezza e conformità"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le segnalazioni sono del perimetro Privacy e segnalazioni"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:145-147 e whistleblowing-console/page.tsx:215 rotella",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro con la forma della tabella"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json:2151-2152 vuoto con titolo e descrizione"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:216-222 errore del dettaglio con Riprova"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:185 e admin.json:2150 il diniego dice chi può leggere e perché"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "l'elenco è intero: nessun dato parziale"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "apps/agent-gateway/src/concetti-esclusi.ts:49-50 l'assistente è escluso dalle segnalazioni, giustamente; resta la sola lente di quadro, che non vede i termini (VA-05): nessuna anomalia trovata per il custode",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Lenti deterministiche sui termini di legge, senza leggere il contenuto"
+    },
+    {
+      "criteri": [
+        "AG-03",
+        "AG-06",
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta né testo d'agente"
+    },
+    {
+      "criteri": [
+        "AG-04",
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "schemas/whistleblowing.ts:73-86 nessuna storia: chi ha cambiato stato, quando, che cosa è stato risposto; resta solo l'ultimo valore",
+      "gravita": "media",
+      "classe": "nessun-registro-delle-modifiche",
+      "proposta": "Traccia di sola aggiunta dei passi della segnalazione, con autore e data"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "apps/agent-gateway/src/concetti-esclusi.ts:49-50 l'assistente è escluso apposta: la parità non si applica"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:127 stato scritto, non solo colorato"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:238-245 campi del modulo con la loro etichetta"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:113 codice in text-xs",
+      "misura": "processo A: misura del testo"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "ordine dei titoli",
+      "misura": "processo A: axe heading-order"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-02",
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato mascherato né aggregato"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:84 e whistleblowing-console/page.tsx:235 senza whistleblowing:manage i campi sono in sola lettura e Salva non c'è"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lib/scope/data-classes.ts:403 la risorsa delle segnalazioni dichiara la sola attività, ma la pagina mostra il testo della segnalazione e il contatto di chi segnala (whistleblowing-console/page.tsx:228-230), cioè dati di persone",
+      "gravita": "lieve",
+      "classe": "classe-di-dato-non-dichiarata",
+      "proposta": "Dichiarare i dati di persona della segnalazione"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "000181_whistleblowing.sql:11-17 e 000181_whistleblowing.sql:53-58 nessun mandato tecnico o HR legge le segnalazioni: solo il custode"
+    },
+    {
+      "criteri": [
+        "MK-01",
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "whistleblowing-console/page.tsx:109-131 nessuna scadenza né assegnatario; i prodotti del mercato (preeco, GlobalSuite, EthicsPortal) tracciano da sé i 7 giorni e i 3 mesi, avvisano prima della scadenza, mettono in evidenza le non assegnate e tengono uno spazio per azienda",
+      "gravita": "media",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "Scadenze, assegnazione e spazio per azienda come nel mercato"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "segnaposto si vedono dal vivo",
+      "misura": "processo A: pagina con il custode di RTL"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "db/seeds/storia36/10_security_privacy.sql:162-171 e il canale pubblico (modules/whistleblowing/service.ts:47-52) alimentano la console"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione a video"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra regole o impostazioni come vigenti"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "i 30 giorni della lente contano dalla data d'arrivo di ciascuna segnalazione, non una quota che matura nell'anno; il termine di legge è giudicato in VA-16"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra a una persona un punteggio calcolato su di lei (rischio, capacità, potenziale): ADR-0031 non ha qui un oggetto"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le segnalazioni da trattare si leggono dalla loro tabella (modules/whistleblowing/service.ts:66-69), non dagli avvisi"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è una pagina di controllo degli agenti e non mostra agenti da governare"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non chiama agente o assistente niente di ciò che mostra"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non nomina nessun agente, Capo o segnalatore"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "/whistleblowing-console apre la sola area «segnalazioni» (lib/quadro-aree.ts:69), con la sola lente delle segnalazioni aperte (modules/quadro/lenti.ts:527-530)"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro montato dall'intestazione (components/intestazione-pagina.tsx:43) mostra la voce con «Risolvi» e il rimando (components/quadro-insight.tsx:55-70), e lo schema dell'insight non ha un campo di giudizio (packages/shared/src/schemas/quadro.ts:39-50): chi legge un segnale non può dire se è utile o sbagliato, e niente torna alla lente",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Aggiungere a ogni voce del quadro «utile / inutile / sbagliata perché…», con una rotta che registri il giudizio per lente e per persona, e usarlo per tarare o spegnere la lente"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "elenco, dettaglio e lente chiedono lo stesso permesso di custodia (modules/whistleblowing/routes.ts:57, modules/whistleblowing/routes.ts:66, modules/quadro/lenti.ts:529, modules/quadro/service.ts:52-59), e le letture generali del database tolgono la tabella (modules/whistleblowing/custodia.ts:1-10); la differenza di tenant fra elenco e lente è giudicata in RS-08"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "il custode non scrive di sé; i due campi dicono comunque chi li leggerà (locales/it/admin.json:2167-2170)"
+    }
+  ]
 }

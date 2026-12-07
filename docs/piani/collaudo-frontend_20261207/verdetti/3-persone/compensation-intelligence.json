@@ -1,950 +1,1097 @@
 {
- "rotta": "/compensation-intelligence",
- "gruppo": "GESTIONE DELLE PERSONE",
- "sottogruppo": "Retribuzioni",
- "voce": "Retribuzioni e premi",
- "file": "apps/web/src/app/(authenticated)/compensation-intelligence/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «Gestione delle persone» (locales/it/shell.json:7) si legge in maiuscolo"
-  },
-  {
-   "criteri": [
-    "NV-05",
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «Retribuzioni e premi» (locales/it/shell.json:57) e sottogruppo «Retribuzioni» (locales/it/shell.json:170) restano con le parole piene in minuscolo",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "Iniziale maiuscola per ogni parola piena della voce e del sottogruppo («Tempo di Lavoro», «Ferie e Permessi»)"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "lib/menu-albero.ts:299 la rotta è una voce della barra nel suo ramo"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di primo livello della voce: nessun dettaglio da cui tornare"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "lib/agente/pagine-idonee.generated.ts:34 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
-   "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo di filiale)"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
-   "misura": "processo A: axe-core sulla pagina a 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "chiamate e console si leggono solo a pagina aperta",
-   "misura": "processo A: rete e console all'apertura e a ogni comando della pagina"
-  },
-  {
-   "criteri": [
-    "PC-01",
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "retribuzioni e premi delle persone: stanno nel gruppo GESTIONE DELLE PERSONE"
-  },
-  {
-   "criteri": [
-    "PC-02",
-    "PC-07",
-    "VD-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:776-816 riquadri e torta contano i cancelli di tutto il tenant (modules/compensation/service.ts:183-186), la tabella accanto solo quelli della catena (modules/compensation/service.ts:153-156): due numeri diversi affiancati senza dirlo; la descrizione dice «su tutta l'azienda» (locales/it/hr.json:769)",
-   "gravita": "media",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Lo stesso perimetro per riquadri e tabella, dichiarato in una riga"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le quattro sorelle di Retribuzioni non hanno un'ossatura comune: Cicli di revisione e Welfare usano tabelle a mano con lo stato nel componente, Retribuzioni e premi otto schede EntityTable, Analisi retributiva grafici con l'ambito in codice; tre nomi per l'importo nascosto",
-   "gravita": "media",
-   "classe": "rami-sorelli-disarmonici",
-   "proposta": "Ossatura comune per Retribuzioni: riga di perimetro, sintesi con budget e fascia, andamento a 36 mesi, eccezioni, tabella EntityTable, un nome per l'importo nascosto"
-  },
-  {
-   "criteri": [
-    "PC-04",
-    "SP-02",
-    "VA-01",
-    "VA-02",
-    "MK-01",
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:765-816 il primo schermo sono sei riquadri e una torta degli stati dei «cancelli di premio»: nessuna massa salariale, nessuna posizione nella fascia, nessun premio in pagamento; otto schede di tabelle tecniche (variabile, fondi, regole, pesi, consegne alle paghe, fasce). Workday apre con il budget in tempo reale, il compa-ratio, i grafici del Manager Insights Hub e un agente che segnala le anomalie (https://www.workday.com/en-us/products/human-resource-management/compensation.html, letta il 2026-12-07)",
-   "gravita": "grave",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Aprire con la domanda «quanto paghiamo, come si colloca ciascuno nella sua fascia, quali premi sono in pagamento»; le tabelle tecniche dietro"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:600-608 e 627-631 riquadri e torta leggono la stessa distribuzione del server"
-  },
-  {
-   "criteri": [
-    "PC-06",
-    "RS-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "`compensation_intelligence:read` e `:update` restano al TENANT_ADMIN (db/migrations/000210_tenant_admin_permission_allowlist.sql:88-90), mandato tecnico senza ruolo sui contenuti HR (I22, ADR-0067), che lascia come seguito i permessi RBAC ancora concessi al TENANT_ADMIN (docs/architecture/adr/0067_amministratore_tenant_fuori_dai_mandati_hr.md:35); con quel permesso legge i fondi premio, i pesi economici e le fasce di tutto il tenant (modules/compensation/service.ts:96-98), che modules/compensation/service.ts:451-453 dichiara un sostituto dello stipendio sulle posizioni con un solo titolare e maschera solo al mandato di piattaforma (modules/compensation/service.ts:456)",
-   "gravita": "grave",
-   "classe": "mandato-tecnico-vede-contenuti-hr",
-   "proposta": "Togliere al TENANT_ADMIN i permessi retributivi (emendare l'allowlist della 000210), e mascherare i pesi a chi non ha COMPENSATION in chiaro"
-  },
-  {
-   "criteri": [
-    "RS-04",
-    "IN-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "compensation-intelligence/nuova-raccomandazione.tsx:23 e 39 il modulo «Nuova raccomandazione retributiva» compare a chi ha `compensation_intelligence:update`, che ha anche il TENANT_ADMIN (db/migrations/000210_tenant_admin_permission_allowlist.sql:90); modules/compensation/service.ts:188-212 controlla solo che la persona sia del tenant: un amministratore tecnico registra una proposta di aumento per chiunque",
-   "gravita": "grave",
-   "classe": "mandato-tecnico-vede-contenuti-hr",
-   "proposta": "Scrittura retributiva al solo mandato HR, con il controllo della catena nel servizio"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:857-884 la scheda «Raccomandazioni retributive» mostra le stesse righe delle proposte dei Cicli di revisione salariale (modules/compensation/repository.ts:1198)",
-   "gravita": "media",
-   "classe": "pagina-doppione",
-   "proposta": "Una sola casa delle proposte"
-  },
-  {
-   "criteri": [
-    "PC-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "le fasce sono il catalogo del tenant, dichiarato tale nella didascalia (hr.json:791)"
-  },
-  {
-   "criteri": [
-    "VD-02",
-    "VD-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:600-608 i riquadri contano tutti i cancelli di sempre, senza periodo né data",
-   "gravita": "lieve",
-   "classe": "misura-senza-periodo",
-   "proposta": "Periodo (ciclo o anno) e data dei dati"
-  },
-  {
-   "criteri": [
-    "VD-03",
-    "ST-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:604 se la distribuzione non si legge i sei riquadri valgono 0, che è un dato e non un errore",
-   "gravita": "lieve",
-   "classe": "zero-per-mancante",
-   "proposta": "Riquadri «—» con l'errore"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:475 il peso mascherato al mandato di piattaforma (modules/compensation/service.ts:456-457) arriva assente e la cella scrive «—» (components/data-table-panel.tsx:289-290), contro la regola scritta in page.tsx:96-101",
-   "gravita": "lieve",
-   "classe": "mascherato-come-mancante",
-   "proposta": "Peso mascherato con MaskedCell, come gli importi"
-  },
-  {
-   "criteri": [
-    "VD-04",
-    "VD-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "fasce, fondi e pesi dal dato",
-   "misura": "su RTL: fasce coerenti con gli inquadramenti del CCNL del credito (aree professionali, quadri direttivi, dirigenti)"
-  },
-  {
-   "criteri": [
-    "VD-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/admin.json:2115 e 2120 importi dichiarati in euro; locales/it/hr.json:791 fasce annue lorde"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "otto tabelle",
-   "misura": "su RTL: colonne sempre «—» nelle schede dei fondi, delle regole e delle consegne"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "righe dal dato",
-   "misura": "su RTL: nessun cancello o fondo di prova"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:691 le fasce si leggono con `?limit=200` e si impaginano nel browser (page.tsx:1031): oltre 200 fasce l'elenco si tronca senza dirlo",
-   "gravita": "lieve",
-   "classe": "elenco-troncato-in-silenzio",
-   "proposta": "Paginazione dal server come le altre schede"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "periodi di cancelli, variabile e raccomandazioni",
-   "misura": "su RTL: nessun periodo con fine prima dell'inizio"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "una riga per cancello e per persona",
-   "misura": "su RTL: cancelli doppi per persona e periodo"
-  },
-  {
-   "criteri": [
-    "VA-03",
-    "VA-04",
-    "VA-07",
-    "VA-09",
-    "MK-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun confronto (fascia, mercato, anno prima), nessun andamento della massa salariale e dei premi a 36 mesi, nessuna scomposizione per unità o genere, nessuna proiezione",
-   "gravita": "media",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Massa salariale e premi per anno, per unità e genere, con la proiezione a fine anno"
-  },
-  {
-   "criteri": [
-    "VA-05",
-    "VA-08",
-    "AG-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il quadro dell'area «retribuzioni» ha una sola lente, i contratti fuori dal CCNL prevalente, e solo per il mandato HR (modules/quadro/lenti.ts:581-598); nessun segnale su fuori fascia, premi bloccati, consegne alle paghe fallite",
-   "gravita": "media",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Segnali sulle retribuzioni con il perché e la proposta"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "modules/quadro/lenti.ts:581-598 il quadro porta la lente sui contratti fuori dal CCNL prevalente al mandato HR"
-  },
-  {
-   "criteri": [
-    "VA-06",
-    "VA-13"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "modules/compensation/service.ts:35 l'esito del cancello porta punteggio e dettaglio (score, payload), la tabella mostra solo lo stato (page.tsx:569)",
-   "gravita": "lieve",
-   "classe": "dato-calcolato-e-scartato",
-   "proposta": "Punteggio e motivo dell'esito nella scheda del cancello"
-  },
-  {
-   "criteri": [
-    "VA-10",
-    "VA-11"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:777-797 la torta ripete i sei numeri dei riquadri accanto",
-   "gravita": "lieve",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "Una sola forma: barre per stato con i numeri"
-  },
-  {
-   "criteri": [
-    "VA-12",
-    "TB-10",
-    "IN-01",
-    "IN-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:266-271 le righe delle otto tabelle aprono la scheda di riga che ripete le colonne (components/data-table-panel.tsx:302-310): dal cancello non si va al premio, dalla raccomandazione non si decide",
-   "gravita": "media",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "La riga apre la catena: persona, fascia, cancelli, premio, decisione"
-  },
-  {
-   "criteri": [
-    "VA-14"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun piano a video"
-  },
-  {
-   "criteri": [
-    "VA-15"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:857-884 le raccomandazioni in attesa non dicono chi decide né da quando",
-   "gravita": "media",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "Colonne «Chi decide», «In attesa da»"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tabelle per elenchi, una torta per la distribuzione"
-  },
-  {
-   "criteri": [
-    "RA-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:610-634 una torta a sei stati senza etichette (626) per una distribuzione che i riquadri già danno",
-   "gravita": "lieve",
-   "classe": "torta-oltre-cinque-parti",
-   "proposta": "Barre orizzontali"
-  },
-  {
-   "criteri": [
-    "RA-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:786-790 la torta non porta ai cancelli dello stato",
-   "gravita": "lieve",
-   "classe": "grafico-statico",
-   "proposta": "Clic sullo stato filtra la tabella"
-  },
-  {
-   "criteri": [
-    "RA-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:788 altezza 240 con la legenda in basso",
-   "misura": "processo A: sei voci di legenda leggibili a 390 px"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:366 e 569 StatusBadge con il codice del segnale e dello stato",
-   "misura": "processo A: nessun codice inglese (OVERRIDDEN_WITH_REASON) a video"
-  },
-  {
-   "criteri": [
-    "RA-06",
-    "RA-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "importi con fmt.importo, date con useFormat"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:70-71 e 80-81 «Bloccato» e «Inoltrato» hanno lo stesso rosso; tre colori sono esadecimali fissi (81-83) e non seguono il tema",
-   "gravita": "lieve",
-   "classe": "stato-senza-colore-di-significato",
-   "proposta": "Un colore per stato, dai token del tema"
-  },
-  {
-   "criteri": [
-    "RA-09",
-    "RA-10",
-    "RA-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun asse né grafo"
-  },
-  {
-   "criteri": [
-    "ET-01",
-    "ET-08",
-    "NV-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "voce «Retribuzioni e premi» (locales/it/shell.json:57), titolo «Retribuzioni» (locales/it/hr.json:768)",
-   "gravita": "lieve",
-   "classe": "titolo-diverso-dalla-voce",
-   "proposta": "Titolo uguale alla voce"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:756-759 la pastiglia «N proposte registrate» (locales/it/hr.json:770) conta i cancelli di premio (gates.total), non le proposte",
-   "gravita": "media",
-   "classe": "etichetta-che-inganna",
-   "proposta": "«N cancelli di premio» o il conto delle proposte vere"
-  },
-  {
-   "criteri": [
-    "ET-02",
-    "ET-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "riquadri degli stati dei cancelli",
-   "misura": "processo A: l'aiuto spiega che cos'è un cancello di premio e ogni stato"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:399 l'ambito del fondo è il codice (TENANT, ORG_UNIT, POSITION_FAMILY: db/migrations/000019_compensation_intelligence_model.sql:110); page.tsx:445-452 il codice della regola; «EUR» e «Unità org.» nelle intestazioni (locales/it/admin.json:2097, 2115, 2119)",
-   "gravita": "lieve",
-   "classe": "codice-tecnico-a-video",
-   "proposta": "Ambito in parole, codice nel suggerimento, «€» e «Unità»"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Pool bonus» (locales/it/admin.json:2104), «Record di handoff payroll» (locales/it/admin.json:2107)",
-   "gravita": "lieve",
-   "classe": "termine-inglese-a-video",
-   "proposta": "«Fondi premio», «Consegne alle paghe»"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Dipendente» (locales/it/admin.json:2112) e «Persona» (locales/it/hr.json:783) nella stessa pagina; «Centro» (locales/it/hr.json:798) e «punto medio» (locales/it/analytics.json:68) per lo stesso valore della fascia; «nascosto per il tuo profilo» (locales/it/admin.json:2110) e «Riservato» nel Welfare",
-   "gravita": "lieve",
-   "classe": "un-concetto-molti-nomi",
-   "proposta": "Un termine per concetto in tutto il sottogruppo"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "modules/compensation/service.ts:273 e page.tsx:354 nomi «Cognome, Nome» dalla risposta"
-  },
-  {
-   "criteri": [
-    "ET-07",
-    "TB-02",
-    "AC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:247 intestazioni a 11 px in maiuscolo",
-   "gravita": "lieve",
-   "classe": "intestazioni-tabella-maiuscole-11px",
-   "proposta": "Intestazioni in tondo a 12 px"
-  },
-  {
-   "criteri": [
-    "ET-09",
-    "ST-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Nessun record.» (locales/it/admin.json:2108) per sette schede; «Accesso negato o errore.» (locales/it/hr.json:776) non dice quale dei due",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "Vuoto e errore propri di ogni scheda"
-  },
-  {
-   "criteri": [
-    "ET-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Segnale» (locales/it/admin.json:2116) è l'esito di una raccomandazione, non un segnale d'agente",
-   "gravita": "lieve",
-   "classe": "stesso-nome-per-concetti-diversi",
-   "proposta": "«Esito»"
-  },
-  {
-   "criteri": [
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:347-390 la raccomandazione mostra persona, periodo, esito, importo e motivazione, non la retribuzione attuale né la fascia",
-   "gravita": "media",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Retribuzione attuale, fascia e percentuale"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "otto tabelle",
-   "misura": "processo A: a 1280 px nessuna colonna schiacciata"
-  },
-  {
-   "criteri": [
-    "TB-04",
-    "TB-05",
-    "TB-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "EntityTable con pagine dal server per sette schede (components/data-table-panel.tsx:315-320) e righe che si ripiegano"
-  },
-  {
-   "criteri": [
-    "TB-06",
-    "TB-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:580-660 le letture non passano filtri né ordinamento: nessuna ricerca per persona o unità",
-   "gravita": "lieve",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Ricerca e filtri per persona, unità, stato"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "stato in coda nelle tabelle dei cancelli e delle consegne"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:289-290 «—» dove manca"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "i totali per scheda sono nei conteggi delle schede"
-  },
-  {
-   "criteri": [
-    "SP-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:775 riquadri e torta affiancati nella stessa griglia"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:765 otto schede orizzontali che l'indirizzo ricorda (components/schede-pagina.tsx:28)"
-  },
-  {
-   "criteri": [
-    "SP-04",
-    "SP-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:748-762 intestazione e larghezza comuni"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la prima cosa in evidenza è la distribuzione degli stati dei cancelli, un dettaglio tecnico",
-   "gravita": "lieve",
-   "classe": "misura-senza-valore-decisionale",
-   "proposta": "In evidenza la massa salariale e le eccezioni"
-  },
-  {
-   "criteri": [
-    "SP-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "compensation-intelligence/nuova-raccomandazione.tsx:50 il modulo di creazione è chiuso di default, sotto la tabella"
-  },
-  {
-   "criteri": [
-    "IN-02",
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:151-156 «Valuta» apre davvero la spiegazione del premio"
-  },
-  {
-   "criteri": [
-    "IN-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "compensation-intelligence/nuova-raccomandazione.tsx:37 dopo la registrazione invalida l'elenco: la proposta compare"
-  },
-  {
-   "criteri": [
-    "IN-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "compensation-intelligence/nuova-raccomandazione.tsx:64-65 pulsante bloccato e «salvataggio» durante la scrittura"
-  },
-  {
-   "criteri": [
-    "IN-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "compensation-intelligence/nuova-raccomandazione.tsx:63-64 la proposta d'aumento si registra al clic, senza riepilogo di che cosa si scrive",
-   "gravita": "lieve",
-   "classe": "scrittura-senza-conferma",
-   "proposta": "Finestra di conferma con persona, periodo e importo"
-  },
-  {
-   "criteri": [
-    "IN-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "compensation-intelligence/nuova-raccomandazione.tsx:37 invalida solo la chiave delle raccomandazioni; i Cicli leggono la stessa tabella con un'altra chiave e 60 s di validità (compensation/merit-cycles/page.tsx:37-41)",
-   "misura": "processo A: registrare una proposta e aprire i Cicli: compare subito?"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:663 la valutazione aperta e le pagine delle tabelle non stanno nell'indirizzo",
-   "gravita": "lieve",
-   "classe": "stato-della-vista-non-nell-indirizzo",
-   "proposta": "?valuta= e pagina nell'indirizzo"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "`compensation_intelligence:read` anche al TENANT_ADMIN (db/migrations/000210_tenant_admin_permission_allowlist.sql:88)",
-   "misura": "processo A: con il TENANT_ADMIN di RTL la voce compare e che cosa mostra"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:145-146 e page.tsx:791-792 rotelle di components/stato-pagina.tsx:32-46",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:148-157 StatoErrore per tabella"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "components/stato-pagina.tsx:130",
-   "misura": "processo A: con un ruolo senza il permesso"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "nove letture all'apertura (page.tsx:580-693)",
-   "misura": "processo A: tempo alla pagina utilizzabile con il mandato HR"
-  },
-  {
-   "criteri": [
-    "AG-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "l'unica lente non cita la data della verifica né la fonte a video oltre al titolo",
-   "gravita": "lieve",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Data e fonte del segnale"
-  },
-  {
-   "criteri": [
-    "AG-03",
-    "AG-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna proposta d'agente da confermare a video"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "chi ha registrato una raccomandazione o una consegna alle paghe (persona, motore, agente) non si vede",
-   "gravita": "lieve",
-   "classe": "nessun-registro-delle-modifiche",
-   "proposta": "Colonna «Registrato da»"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo d'agente grezzo"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "POST /v1/compensation/recommendations",
-   "misura": "processo A: l'assistente registra una proposta con conferma e con lo stesso permesso"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "stati in parole nei riquadri e nelle tabelle"
-  },
-  {
-   "criteri": [
-    "AC-03",
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "compensation-intelligence/nuova-raccomandazione.tsx:52-61 campi con etichetta; titolo h1 e sezioni h2"
-  },
-  {
-   "criteri": [
-    "RS-02"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "modules/compensation/service.ts:111-122 la maschera della paga copre solo il mandato di piattaforma e i vertici; la matrice dà al capo di catena COMPENSATION «mask», «fascia sì, importo esatto no» (lib/scope/matrix.ts:74-75)",
-   "misura": "su RTL: con il CEO, importi delle raccomandazioni e della variabile in chiaro o nascosti"
-  },
-  {
-   "criteri": [
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "pagina di retribuzioni nel perimetro"
-  },
-  {
-   "criteri": [
-    "MK-03",
-    "MK-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:636 il commento chiama «dormienti» le tabelle dei premi",
-   "misura": "su RTL: righe di variabile, fondi, regole e consegne negli ultimi 12 mesi; una scheda vuota per costruzione non ha flusso"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "EntityTable, KPIStrip e SchedePagina comuni"
-  },
-  {
-   "criteri": [
-    "MK-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuno strumento interno a video"
-  },
-  {
-   "criteri": [
-    "RS-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "`compensation_intelligence:read` e `:update` restano al TENANT_ADMIN (db/migrations/000210_tenant_admin_permission_allowlist.sql:88-90), mandato tecnico senza ruolo sui contenuti HR (I22, ADR-0067), che lascia come seguito i permessi RBAC ancora concessi al TENANT_ADMIN (docs/architecture/adr/0067_amministratore_tenant_fuori_dai_mandati_hr.md:35); con quel permesso legge i fondi premio, i pesi economici e le fasce di tutto il tenant (modules/compensation/service.ts:96-98), che modules/compensation/service.ts:451-453 dichiara un sostituto dello stipendio sulle posizioni con un solo titolare e maschera solo al mandato di piattaforma (modules/compensation/service.ts:456)",
-   "gravita": "grave",
-   "classe": "mandato-tecnico-vede-contenuti-hr",
-   "proposta": "Togliere al TENANT_ADMIN i permessi retributivi (emendare l'allowlist della 000210), e mascherare i pesi a chi non ha COMPENSATION in chiaro"
-  },
-  {
-   "criteri": [
-    "RS-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:475 il peso mascherato al mandato di piattaforma (modules/compensation/service.ts:456-457) arriva assente e la cella scrive «—» (components/data-table-panel.tsx:289-290), contro la regola scritta in page.tsx:96-101",
-   "gravita": "lieve",
-   "classe": "mascherato-come-mancante",
-   "proposta": "Peso mascherato con MaskedCell, come gli importi"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-06"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/compensation-intelligence",
+  "gruppo": "GESTIONE DELLE PERSONE",
+  "sottogruppo": "Retribuzioni",
+  "voce": "Retribuzioni e premi",
+  "file": "apps/web/src/app/(authenticated)/compensation-intelligence/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «Gestione delle persone» (locales/it/shell.json:7) si legge in maiuscolo"
+    },
+    {
+      "criteri": [
+        "NV-05",
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «Retribuzioni e premi» (locales/it/shell.json:57) e sottogruppo «Retribuzioni» (locales/it/shell.json:170) restano con le parole piene in minuscolo",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "Iniziale maiuscola per ogni parola piena della voce e del sottogruppo («Tempo di Lavoro», «Ferie e Permessi»)"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lib/menu-albero.ts:299 la rotta è una voce della barra nel suo ramo"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello della voce: nessun dettaglio da cui tornare"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "lib/agente/pagine-idonee.generated.ts:34 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo di filiale)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina a 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "chiamate e console si leggono solo a pagina aperta",
+      "misura": "processo A: rete e console all'apertura e a ogni comando della pagina"
+    },
+    {
+      "criteri": [
+        "PC-01",
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "retribuzioni e premi delle persone: stanno nel gruppo GESTIONE DELLE PERSONE"
+    },
+    {
+      "criteri": [
+        "PC-02",
+        "PC-07",
+        "VD-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:776-816 riquadri e torta contano i cancelli di tutto il tenant (modules/compensation/service.ts:183-186), la tabella accanto solo quelli della catena (modules/compensation/service.ts:153-156): due numeri diversi affiancati senza dirlo; la descrizione dice «su tutta l'azienda» (locales/it/hr.json:769)",
+      "gravita": "media",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Lo stesso perimetro per riquadri e tabella, dichiarato in una riga"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le quattro sorelle di Retribuzioni non hanno un'ossatura comune: Cicli di revisione e Welfare usano tabelle a mano con lo stato nel componente, Retribuzioni e premi otto schede EntityTable, Analisi retributiva grafici con l'ambito in codice; tre nomi per l'importo nascosto",
+      "gravita": "media",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Ossatura comune per Retribuzioni: riga di perimetro, sintesi con budget e fascia, andamento a 36 mesi, eccezioni, tabella EntityTable, un nome per l'importo nascosto"
+    },
+    {
+      "criteri": [
+        "PC-04",
+        "SP-02",
+        "VA-01",
+        "VA-02",
+        "MK-01",
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:765-816 il primo schermo sono sei riquadri e una torta degli stati dei «cancelli di premio»: nessuna massa salariale, nessuna posizione nella fascia, nessun premio in pagamento; otto schede di tabelle tecniche (variabile, fondi, regole, pesi, consegne alle paghe, fasce). Workday apre con il budget in tempo reale, il compa-ratio, i grafici del Manager Insights Hub e un agente che segnala le anomalie (https://www.workday.com/en-us/products/human-resource-management/compensation.html, letta il 2026-12-07)",
+      "gravita": "grave",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Aprire con la domanda «quanto paghiamo, come si colloca ciascuno nella sua fascia, quali premi sono in pagamento»; le tabelle tecniche dietro"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:600-608 e 627-631 riquadri e torta leggono la stessa distribuzione del server"
+    },
+    {
+      "criteri": [
+        "PC-06",
+        "RS-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "`compensation_intelligence:read` e `:update` restano al TENANT_ADMIN (db/migrations/000210_tenant_admin_permission_allowlist.sql:88-90), mandato tecnico senza ruolo sui contenuti HR (I22, ADR-0067), che lascia come seguito i permessi RBAC ancora concessi al TENANT_ADMIN (docs/architecture/adr/0067_amministratore_tenant_fuori_dai_mandati_hr.md:35); con quel permesso legge i fondi premio, i pesi economici e le fasce di tutto il tenant (modules/compensation/service.ts:96-98), che modules/compensation/service.ts:451-453 dichiara un sostituto dello stipendio sulle posizioni con un solo titolare e maschera solo al mandato di piattaforma (modules/compensation/service.ts:456)",
+      "gravita": "grave",
+      "classe": "mandato-tecnico-vede-contenuti-hr",
+      "proposta": "Togliere al TENANT_ADMIN i permessi retributivi (emendare l'allowlist della 000210), e mascherare i pesi a chi non ha COMPENSATION in chiaro"
+    },
+    {
+      "criteri": [
+        "RS-04",
+        "IN-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "compensation-intelligence/nuova-raccomandazione.tsx:23 e 39 il modulo «Nuova raccomandazione retributiva» compare a chi ha `compensation_intelligence:update`, che ha anche il TENANT_ADMIN (db/migrations/000210_tenant_admin_permission_allowlist.sql:90); modules/compensation/service.ts:188-212 controlla solo che la persona sia del tenant: un amministratore tecnico registra una proposta di aumento per chiunque",
+      "gravita": "grave",
+      "classe": "mandato-tecnico-vede-contenuti-hr",
+      "proposta": "Scrittura retributiva al solo mandato HR, con il controllo della catena nel servizio"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:857-884 la scheda «Raccomandazioni retributive» mostra le stesse righe delle proposte dei Cicli di revisione salariale (modules/compensation/repository.ts:1198)",
+      "gravita": "media",
+      "classe": "pagina-doppione",
+      "proposta": "Una sola casa delle proposte"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "le fasce sono il catalogo del tenant, dichiarato tale nella didascalia (hr.json:791)"
+    },
+    {
+      "criteri": [
+        "VD-02",
+        "VD-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:600-608 i riquadri contano tutti i cancelli di sempre, senza periodo né data",
+      "gravita": "lieve",
+      "classe": "misura-senza-periodo",
+      "proposta": "Periodo (ciclo o anno) e data dei dati"
+    },
+    {
+      "criteri": [
+        "VD-03",
+        "ST-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:604 se la distribuzione non si legge i sei riquadri valgono 0, che è un dato e non un errore",
+      "gravita": "lieve",
+      "classe": "zero-per-mancante",
+      "proposta": "Riquadri «—» con l'errore"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:475 il peso mascherato al mandato di piattaforma (modules/compensation/service.ts:456-457) arriva assente e la cella scrive «—» (components/data-table-panel.tsx:289-290), contro la regola scritta in page.tsx:96-101",
+      "gravita": "lieve",
+      "classe": "mascherato-come-mancante",
+      "proposta": "Peso mascherato con MaskedCell, come gli importi"
+    },
+    {
+      "criteri": [
+        "VD-04",
+        "VD-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "fasce, fondi e pesi dal dato",
+      "misura": "su RTL: fasce coerenti con gli inquadramenti del CCNL del credito (aree professionali, quadri direttivi, dirigenti)"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json:2115 e 2120 importi dichiarati in euro; locales/it/hr.json:791 fasce annue lorde"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "otto tabelle",
+      "misura": "su RTL: colonne sempre «—» nelle schede dei fondi, delle regole e delle consegne"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "righe dal dato",
+      "misura": "su RTL: nessun cancello o fondo di prova"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:691 le fasce si leggono con `?limit=200` e si impaginano nel browser (page.tsx:1031): oltre 200 fasce l'elenco si tronca senza dirlo",
+      "gravita": "lieve",
+      "classe": "elenco-troncato-in-silenzio",
+      "proposta": "Paginazione dal server come le altre schede"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "periodi di cancelli, variabile e raccomandazioni",
+      "misura": "su RTL: nessun periodo con fine prima dell'inizio"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "una riga per cancello e per persona",
+      "misura": "su RTL: cancelli doppi per persona e periodo"
+    },
+    {
+      "criteri": [
+        "VA-03",
+        "VA-04",
+        "VA-07",
+        "VA-09",
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun confronto (fascia, mercato, anno prima), nessun andamento della massa salariale e dei premi a 36 mesi, nessuna scomposizione per unità o genere, nessuna proiezione",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Massa salariale e premi per anno, per unità e genere, con la proiezione a fine anno"
+    },
+    {
+      "criteri": [
+        "VA-05",
+        "VA-08",
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro dell'area «retribuzioni» ha una sola lente, i contratti fuori dal CCNL prevalente, e solo per il mandato HR (modules/quadro/lenti.ts:581-598); nessun segnale su fuori fascia, premi bloccati, consegne alle paghe fallite",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Segnali sulle retribuzioni con il perché e la proposta"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/quadro/lenti.ts:581-598 il quadro porta la lente sui contratti fuori dal CCNL prevalente al mandato HR"
+    },
+    {
+      "criteri": [
+        "VA-06",
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/compensation/service.ts:35 l'esito del cancello porta punteggio e dettaglio (score, payload), la tabella mostra solo lo stato (page.tsx:569)",
+      "gravita": "lieve",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Punteggio e motivo dell'esito nella scheda del cancello"
+    },
+    {
+      "criteri": [
+        "VA-10",
+        "VA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:777-797 la torta ripete i sei numeri dei riquadri accanto",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Una sola forma: barre per stato con i numeri"
+    },
+    {
+      "criteri": [
+        "VA-12",
+        "TB-10",
+        "IN-01",
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:266-271 le righe delle otto tabelle aprono la scheda di riga che ripete le colonne (components/data-table-panel.tsx:302-310): dal cancello non si va al premio, dalla raccomandazione non si decide",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "La riga apre la catena: persona, fascia, cancelli, premio, decisione"
+    },
+    {
+      "criteri": [
+        "VA-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano a video"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:857-884 le raccomandazioni in attesa non dicono chi decide né da quando",
+      "gravita": "media",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "Colonne «Chi decide», «In attesa da»"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabelle per elenchi, una torta per la distribuzione"
+    },
+    {
+      "criteri": [
+        "RA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:610-634 una torta a sei stati senza etichette (626) per una distribuzione che i riquadri già danno",
+      "gravita": "lieve",
+      "classe": "torta-oltre-cinque-parti",
+      "proposta": "Barre orizzontali"
+    },
+    {
+      "criteri": [
+        "RA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:786-790 la torta non porta ai cancelli dello stato",
+      "gravita": "lieve",
+      "classe": "grafico-statico",
+      "proposta": "Clic sullo stato filtra la tabella"
+    },
+    {
+      "criteri": [
+        "RA-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:788 altezza 240 con la legenda in basso",
+      "misura": "processo A: sei voci di legenda leggibili a 390 px"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:366 e 569 StatusBadge con il codice del segnale e dello stato",
+      "misura": "processo A: nessun codice inglese (OVERRIDDEN_WITH_REASON) a video"
+    },
+    {
+      "criteri": [
+        "RA-06",
+        "RA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "importi con fmt.importo, date con useFormat"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:70-71 e 80-81 «Bloccato» e «Inoltrato» hanno lo stesso rosso; tre colori sono esadecimali fissi (81-83) e non seguono il tema",
+      "gravita": "lieve",
+      "classe": "stato-senza-colore-di-significato",
+      "proposta": "Un colore per stato, dai token del tema"
+    },
+    {
+      "criteri": [
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun asse né grafo"
+    },
+    {
+      "criteri": [
+        "ET-01",
+        "ET-08",
+        "NV-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Retribuzioni e premi» (locales/it/shell.json:57), titolo «Retribuzioni» (locales/it/hr.json:768)",
+      "gravita": "lieve",
+      "classe": "titolo-diverso-dalla-voce",
+      "proposta": "Titolo uguale alla voce"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:756-759 la pastiglia «N proposte registrate» (locales/it/hr.json:770) conta i cancelli di premio (gates.total), non le proposte",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "«N cancelli di premio» o il conto delle proposte vere"
+    },
+    {
+      "criteri": [
+        "ET-02",
+        "ET-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "riquadri degli stati dei cancelli",
+      "misura": "processo A: l'aiuto spiega che cos'è un cancello di premio e ogni stato"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:399 l'ambito del fondo è il codice (TENANT, ORG_UNIT, POSITION_FAMILY: db/migrations/000019_compensation_intelligence_model.sql:110); page.tsx:445-452 il codice della regola; «EUR» e «Unità org.» nelle intestazioni (locales/it/admin.json:2097, 2115, 2119)",
+      "gravita": "lieve",
+      "classe": "codice-tecnico-a-video",
+      "proposta": "Ambito in parole, codice nel suggerimento, «€» e «Unità»"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Pool bonus» (locales/it/admin.json:2104), «Record di handoff payroll» (locales/it/admin.json:2107)",
+      "gravita": "lieve",
+      "classe": "termine-inglese-a-video",
+      "proposta": "«Fondi premio», «Consegne alle paghe»"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Dipendente» (locales/it/admin.json:2112) e «Persona» (locales/it/hr.json:783) nella stessa pagina; «Centro» (locales/it/hr.json:798) e «punto medio» (locales/it/analytics.json:68) per lo stesso valore della fascia; «nascosto per il tuo profilo» (locales/it/admin.json:2110) e «Riservato» nel Welfare",
+      "gravita": "lieve",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Un termine per concetto in tutto il sottogruppo"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/compensation/service.ts:273 e page.tsx:354 nomi «Cognome, Nome» dalla risposta"
+    },
+    {
+      "criteri": [
+        "ET-07",
+        "TB-02",
+        "AC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:247 intestazioni a 11 px in maiuscolo",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "Intestazioni in tondo a 12 px"
+    },
+    {
+      "criteri": [
+        "ET-09",
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Nessun record.» (locales/it/admin.json:2108) per sette schede; «Accesso negato o errore.» (locales/it/hr.json:776) non dice quale dei due",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Vuoto e errore propri di ogni scheda"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Segnale» (locales/it/admin.json:2116) è l'esito di una raccomandazione, non un segnale d'agente",
+      "gravita": "lieve",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "«Esito»"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:347-390 la raccomandazione mostra persona, periodo, esito, importo e motivazione, non la retribuzione attuale né la fascia",
+      "gravita": "media",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Retribuzione attuale, fascia e percentuale"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "otto tabelle",
+      "misura": "processo A: a 1280 px nessuna colonna schiacciata"
+    },
+    {
+      "criteri": [
+        "TB-04",
+        "TB-05",
+        "TB-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "EntityTable con pagine dal server per sette schede (components/data-table-panel.tsx:315-320) e righe che si ripiegano"
+    },
+    {
+      "criteri": [
+        "TB-06",
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:580-660 le letture non passano filtri né ordinamento: nessuna ricerca per persona o unità",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ricerca e filtri per persona, unità, stato"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "stato in coda nelle tabelle dei cancelli e delle consegne"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:289-290 «—» dove manca"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "i totali per scheda sono nei conteggi delle schede"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:775 riquadri e torta affiancati nella stessa griglia"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:765 otto schede orizzontali che l'indirizzo ricorda (components/schede-pagina.tsx:28)"
+    },
+    {
+      "criteri": [
+        "SP-04",
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:748-762 intestazione e larghezza comuni"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la prima cosa in evidenza è la distribuzione degli stati dei cancelli, un dettaglio tecnico",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "In evidenza la massa salariale e le eccezioni"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "compensation-intelligence/nuova-raccomandazione.tsx:50 il modulo di creazione è chiuso di default, sotto la tabella"
+    },
+    {
+      "criteri": [
+        "IN-02",
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:151-156 «Valuta» apre davvero la spiegazione del premio"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "compensation-intelligence/nuova-raccomandazione.tsx:37 dopo la registrazione invalida l'elenco: la proposta compare"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "compensation-intelligence/nuova-raccomandazione.tsx:64-65 pulsante bloccato e «salvataggio» durante la scrittura"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "compensation-intelligence/nuova-raccomandazione.tsx:63-64 la proposta d'aumento si registra al clic, senza riepilogo di che cosa si scrive",
+      "gravita": "lieve",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "Finestra di conferma con persona, periodo e importo"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "compensation-intelligence/nuova-raccomandazione.tsx:37 invalida solo la chiave delle raccomandazioni; i Cicli leggono la stessa tabella con un'altra chiave e 60 s di validità (compensation/merit-cycles/page.tsx:37-41)",
+      "misura": "processo A: registrare una proposta e aprire i Cicli: compare subito?"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:663 la valutazione aperta e le pagine delle tabelle non stanno nell'indirizzo",
+      "gravita": "lieve",
+      "classe": "stato-della-vista-non-nell-indirizzo",
+      "proposta": "?valuta= e pagina nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "`compensation_intelligence:read` anche al TENANT_ADMIN (db/migrations/000210_tenant_admin_permission_allowlist.sql:88)",
+      "misura": "processo A: con il TENANT_ADMIN di RTL la voce compare e che cosa mostra"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:145-146 e page.tsx:791-792 rotelle di components/stato-pagina.tsx:32-46",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:148-157 StatoErrore per tabella"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "components/stato-pagina.tsx:130",
+      "misura": "processo A: con un ruolo senza il permesso"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "nove letture all'apertura (page.tsx:580-693)",
+      "misura": "processo A: tempo alla pagina utilizzabile con il mandato HR"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'unica lente non cita la data della verifica né la fonte a video oltre al titolo",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Data e fonte del segnale"
+    },
+    {
+      "criteri": [
+        "AG-03",
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta d'agente da confermare a video"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "chi ha registrato una raccomandazione o una consegna alle paghe (persona, motore, agente) non si vede",
+      "gravita": "lieve",
+      "classe": "nessun-registro-delle-modifiche",
+      "proposta": "Colonna «Registrato da»"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente grezzo"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "POST /v1/compensation/recommendations",
+      "misura": "processo A: l'assistente registra una proposta con conferma e con lo stesso permesso"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "stati in parole nei riquadri e nelle tabelle"
+    },
+    {
+      "criteri": [
+        "AC-03",
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "compensation-intelligence/nuova-raccomandazione.tsx:52-61 campi con etichetta; titolo h1 e sezioni h2"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "modules/compensation/service.ts:111-122 la maschera della paga copre solo il mandato di piattaforma e i vertici; la matrice dà al capo di catena COMPENSATION «mask», «fascia sì, importo esatto no» (lib/scope/matrix.ts:74-75)",
+      "misura": "su RTL: con il CEO, importi delle raccomandazioni e della variabile in chiaro o nascosti"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pagina di retribuzioni nel perimetro"
+    },
+    {
+      "criteri": [
+        "MK-03",
+        "MK-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:636 il commento chiama «dormienti» le tabelle dei premi",
+      "misura": "su RTL: righe di variabile, fondi, regole e consegne negli ultimi 12 mesi; una scheda vuota per costruzione non ha flusso"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "EntityTable, KPIStrip e SchedePagina comuni"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento interno a video"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "`compensation_intelligence:read` e `:update` restano al TENANT_ADMIN (db/migrations/000210_tenant_admin_permission_allowlist.sql:88-90), mandato tecnico senza ruolo sui contenuti HR (I22, ADR-0067), che lascia come seguito i permessi RBAC ancora concessi al TENANT_ADMIN (docs/architecture/adr/0067_amministratore_tenant_fuori_dai_mandati_hr.md:35); con quel permesso legge i fondi premio, i pesi economici e le fasce di tutto il tenant (modules/compensation/service.ts:96-98), che modules/compensation/service.ts:451-453 dichiara un sostituto dello stipendio sulle posizioni con un solo titolare e maschera solo al mandato di piattaforma (modules/compensation/service.ts:456)",
+      "gravita": "grave",
+      "classe": "mandato-tecnico-vede-contenuti-hr",
+      "proposta": "Togliere al TENANT_ADMIN i permessi retributivi (emendare l'allowlist della 000210), e mascherare i pesi a chi non ha COMPENSATION in chiaro"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:475 il peso mascherato al mandato di piattaforma (modules/compensation/service.ts:456-457) arriva assente e la cella scrive «—» (components/data-table-panel.tsx:289-290), contro la regola scritta in page.tsx:96-101",
+      "gravita": "lieve",
+      "classe": "mascherato-come-mancante",
+      "proposta": "Peso mascherato con MaskedCell, come gli importi"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il raggiungimento della valutazione del premio si legge dal payload del calcolo (compensation/service.ts:363-369), scritto da una migrazione (db/migrations/000290_variable_pay_at_current_level_and_paid_in_june.sql:73) e non dalle misure del periodo; il motore lo prende come rapporto fra risultato e obiettivo, senza verso (compensation/reward-engine.ts:49-52), e la pagina lo mostra nella spiegazione della curva (page.tsx:277)",
+      "gravita": "media",
+      "classe": "fonte-importata-al-posto-delle-misure",
+      "proposta": "Calcolare il raggiungimento dai risultati degli indicatori del periodo, con la polarità di ciascuno, e dire da dove viene"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "le regole di obiettivo mostrano solo codice e nome (page.tsx:436-455): nessuno stato in vigore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non confronta grandezze che maturano durante l'anno con una soglia"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non presenta obblighi con un termine o una norma"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la valutazione di un premio la vede chi governa i premi, non la persona su cui è calcolata"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:765-1055 mette ognuna delle otto parti nella sua scheda, e components/schede-pagina.tsx:61-65 rende il contenuto dentro TabsContent"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la lente dei contratti fuori dal CCNL prevalente (quadro/lenti.ts:582-600) porta a /users (quadro/lenti.ts:598), che apre solo le lenti degli accessi (lib/quadro-aree.ts:58) e non ha né il CCNL né un filtro su quei contratti (users/page.tsx:62-69, :134-155)",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Portare il segnale a un elenco dei contratti filtrato sul CCNL diverso da quello prevalente"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "le raccomandazioni si registrano e si leggono: non c'è una coda di decisioni a nome di chi guarda"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "l'unica lente dell'area, riservata ai mandati HR, conta sul perimetro di chi guarda (quadro/lenti.ts:584-588); a chi non ha il mandato non viene scelta (quadro/service.ts:55-60) e quindi non entra nel conto"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "TENANT_ADMIN apre la pagina con compensation_intelligence:read (db/migrations/000210_tenant_admin_permission_allowlist.sql:88) ed è `self` (scope/resolver.ts:161-162): riceve il ripiego con obiettivi e formazione propri (quadro/service.ts:61-65)",
+      "gravita": "lieve",
+      "classe": "segnali-non-pertinenti-alla-pagina",
+      "proposta": "A chi non ha lenti dell'area non mostrare il ripiego personale fuori dall'area personale"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce dichiara COMPENSATION (db/migrations/000557_le_voci_della_sidebar_v7_che_mancavano.sql:127)"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "compensation/service.ts:80-95 dà il tenant di chi guarda alle letture per persona, e le letture di catalogo usano il tenant del catalogo (compensation/service.ts:455)"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il peso economico della posizione, che il codice stesso chiama «proxy dello stipendio» sulle posizioni con un solo titolare, si maschera solo al mandato di piattaforma (compensation/service.ts:451-457), mentre la retribuzione della stessa persona si maschera anche sotto il vertice (compensation/service.ts:111-122)",
+      "gravita": "media",
+      "classe": "regola-di-riservatezza-contraddittoria",
+      "proposta": "Applicare al peso economico delle posizioni con un solo titolare la stessa maschera della retribuzione"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "il modulo delle raccomandazioni scrive di un'altra persona, non di chi lo compila"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra previsioni né proiezioni"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari: non c'è un'ipotesi da porre"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di governo degli agenti: non c'è un agente da sospendere, riprendere o limitare"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/risoluzione.ts:111 il primo passo del percorso aperto da «Risolvi» (components/quadro-insight.tsx:53-63) dice «L'agente di area elenca che cosa è fuori posto e propone la correzione», ma chi elenca è una query SQL con soglie fisse (quadro/lenti.ts:4-7): una regola presentata come agente",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Chiamare il passo «Regola del quadro» e dire quale query conta, finché un agente con nome e scheda non fa davvero quel lavoro"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/risoluzione.ts:111 nomina «l'agente di area» senza un nome e senza un rimando alla sua scheda: chi guarda non sa quale Capo di divisione (ADR-0063) firma il segnale né dove leggerne il mandato",
+      "gravita": "lieve",
+      "classe": "organizzazione-ghost-senza-agenti",
+      "proposta": "Dare a ogni segnale l'agente che lo produce, con il nome e il collegamento alla sua scheda; finché l'agente non esiste, non nominarlo"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "shared/src/schemas/quadro.ts:39-51 l'insight non ha un campo di giudizio, e la voce del quadro (components/quadro-insight.tsx:34-77) offre solo «Risolvi» o il rimando: chi riceve il segnale non può dire se è stato utile né perché",
+      "gravita": "media",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Aggiungere a ogni voce del quadro «utile / inutile / sbagliato perché…», con una rotta che registri il giudizio e lo restituisca alla lente o all'agente (ADR-0063 D7)"
+    }
+  ]
 }

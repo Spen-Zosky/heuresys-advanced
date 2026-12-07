@@ -1,1301 +1,1394 @@
 {
- "rotta": "/me/kpis",
- "gruppo": "IL MIO SPAZIO",
- "sottogruppo": "I miei risultati",
- "voce": "I miei indicatori",
- "file": "apps/web/src/app/(authenticated)/me/kpis/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "me/kpis/page.tsx:38-41 /v1/me/kpis: indicatori della posizione e bersagli della persona (modules/me/repository.ts:1573-1584)"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la voce «I miei indicatori» dice di chi sono"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "sorelle di I miei risultati con ossature diverse: due pannelli a tabella senza sintesi (me/performance/page.tsx:79, me/kpis/page.tsx:90) e una pagina di carte e grafico (me/analytics/page.tsx:60-156); gli obiettivi personali, il primo dei risultati, stanno in La mia carriera (career/page.tsx:16) (tavola delle sorelle nella scheda)",
-   "gravita": "media",
-   "classe": "sottogruppo-miei-risultati-disomogeneo",
-   "proposta": "Ossatura comune per I miei risultati: sintesi in frase, andamento, eccezioni, dettaglio; obiettivi personali nel sottogruppo"
-  },
-  {
-   "criteri": [
-    "PC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna sintesi (quanti indicatori in linea, quanti sotto la soglia minima)",
-   "gravita": "grave",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Sintesi per stato in testa"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun totale scomposto"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "modules/me/repository.ts:1600 e 1609 misure e bersagli della sola persona ($1)"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "me/kpis/page.tsx:94-96 titolo e conteggio"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "un solo contesto"
-  },
-  {
-   "criteri": [
-    "PC-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "non è un catalogo di riferimento"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "ultima misura dalle evidenze della persona",
-   "misura": "su RTL: ultima misura e obiettivo dello stesso indicatore uguali qui e in Indicatori di prestazione"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "me/kpis/page.tsx:81 data dell'ultima misura"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "me/kpis/page.tsx:73-74 «Non ancora misurato» invece del vuoto"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "misure dal dato",
-   "misura": "su RTL: misure plausibili per la polarità e l'unità"
-  },
-  {
-   "criteri": [
-    "VD-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "l'ultima misura è senza unità (me/kpis/page.tsx:77): l'unità dell'indicatore (me/kpis/page.tsx:21) non si usa",
-   "gravita": "media",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Unità accanto alla misura"
-  },
-  {
-   "criteri": [
-    "VD-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "misura e bersaglio non sono dello stesso periodo: la misura è l'ultima registrata (modules/me/repository.ts:1602), il bersaglio quello del periodo più recente (modules/me/repository.ts:1611); la misura ha un suo periodo (db/migrations/000006_user_profiles_and_evidence.sql:302-303) che la rotta non restituisce, e a video resta la data di registrazione (me/kpis/page.tsx:81)",
-   "gravita": "media",
-   "classe": "misura-senza-periodo",
-   "proposta": "Misura del periodo del bersaglio"
-  },
-  {
-   "criteri": [
-    "VD-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "indicatori dal catalogo",
-   "misura": "su RTL: indicatori del credito"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "colonne dal dato",
-   "misura": "su RTL: Obiettivo e Peso pieni"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "righe dal dato",
-   "misura": "su RTL: nessuna riga di prova o di collaudo"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "modules/me/repository.ts:1614 elenco intero ordinato dal server"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "me/kpis/page.tsx:63 e 81 date con fmt.data"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una riga per indicatore: l'unione toglie i doppioni (modules/me/repository.ts:1581) e ogni laterale prende una riga (modules/me/repository.ts:1596, 1603 e 1612)"
-  },
-  {
-   "criteri": [
-    "VD-13"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun raggiungimento: misura e bersaglio affiancati senza dire se l'indicatore è in linea, e la direzione (me/kpis/page.tsx:48) non entra in nessun calcolo",
-   "gravita": "grave",
-   "classe": "raggiungimento-senza-polarita",
-   "proposta": "Raggiungimento che tiene conto della direzione, con stato in parole"
-  },
-  {
-   "criteri": [
-    "VD-14"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna previsione a video"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la domanda «come sto andando sui miei indicatori?» non ha risposta",
-   "gravita": "grave",
-   "classe": "raggiungimento-senza-polarita",
-   "proposta": "Stato per indicatore"
-  },
-  {
-   "criteri": [
-    "VA-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "due numeri per riga senza giudizio non aiutano a gestire",
-   "gravita": "media",
-   "classe": "raggiungimento-senza-polarita",
-   "proposta": "Stato e scarto"
-  },
-  {
-   "criteri": [
-    "VA-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "obiettivo e misura affiancati, nessuno scarto",
-   "gravita": "lieve",
-   "classe": "raggiungimento-senza-polarita",
-   "proposta": "Scarto in valore e percentuale"
-  },
-  {
-   "criteri": [
-    "VA-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "solo l'ultima misura (modules/me/repository.ts:1599-1604), nessun andamento",
-   "gravita": "media",
-   "classe": "fotografia-senza-andamento",
-   "proposta": "Andamento delle misure"
-  },
-  {
-   "criteri": [
-    "VA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "un indicatore sotto la soglia minima non si segnala",
-   "gravita": "media",
-   "classe": "raggiungimento-senza-polarita",
-   "proposta": "Segnale con il perché"
-  },
-  {
-   "criteri": [
-    "VA-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "gli indicatori fuori linea restano sommersi nell'elenco",
-   "gravita": "lieve",
-   "classe": "raggiungimento-senza-polarita",
-   "proposta": "Fuori linea in testa"
-  },
-  {
-   "criteri": [
-    "VA-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun totale"
-  },
-  {
-   "criteri": [
-    "VA-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ordine per nome (modules/me/repository.ts:1614), non per scarto",
-   "gravita": "lieve",
-   "classe": "raggiungimento-senza-polarita",
-   "proposta": "Ordine per scarto"
-  },
-  {
-   "criteri": [
-    "VA-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna proiezione a fine periodo",
-   "gravita": "lieve",
-   "classe": "fotografia-senza-andamento",
-   "proposta": "Proiezione a fine periodo"
-  },
-  {
-   "criteri": [
-    "VA-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tabella compatta"
-  },
-  {
-   "criteri": [
-    "VA-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "colonne usate; il codice è secondario"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "dall'indicatore non si apre lo storico delle misure",
-   "gravita": "lieve",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "Storico delle misure nella scheda"
-  },
-  {
-   "criteri": [
-    "VA-13"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "unità dell'indicatore (me/kpis/page.tsx:21) e modello di bersaglio della posizione (modules/me/repository.ts:1625) arrivano e non si usano",
-   "gravita": "lieve",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Usarli o toglierli"
-  },
-  {
-   "criteri": [
-    "VA-14"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "non è un piano con fasi e scadenze"
-  },
-  {
-   "criteri": [
-    "VA-15"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "non è una coda di decisioni"
-  },
-  {
-   "criteri": [
-    "VA-16"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun obbligo di norma a video"
-  },
-  {
-   "criteri": [
-    "VA-17"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "non è una pagina di scenari"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "un indicatore si legge con lo stato (in linea, sotto, sopra); qui sono due numeri",
-   "gravita": "media",
-   "classe": "raggiungimento-senza-polarita",
-   "proposta": "Stato in parole e colore"
-  },
-  {
-   "criteri": [
-    "RA-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "due numeri e due date in celle di testo (me/kpis/page.tsx:50-84) al posto del raggiungimento",
-   "gravita": "media",
-   "classe": "raggiungimento-senza-polarita",
-   "proposta": "Raggiungimento come campo"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "me/kpis/page.tsx:57-63 e 77-81 numeri e date con useFormat"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun colore di stato (l'assenza è in RA-01)"
-  },
-  {
-   "criteri": [
-    "RA-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "al più due decimali (lib/format.ts:116-118)"
-  },
-  {
-   "criteri": [
-    "RA-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun organigramma o grafo"
-  },
-  {
-   "criteri": [
-    "RA-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun legame disegnato"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Obiettivi KPI attivi sulle tue posizioni» (locales/it/ess.json:349): l'elenco comprende anche i bersagli assegnati alla persona fuori dalla posizione (modules/me/repository.ts:1581-1583)",
-   "gravita": "lieve",
-   "classe": "etichetta-che-inganna",
-   "proposta": "Descrizione vera"
-  },
-  {
-   "criteri": [
-    "ET-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun indicatore porta la sua definizione, la base e il periodo",
-   "gravita": "media",
-   "classe": "indicatore-senza-glossario",
-   "proposta": "Definizione dell'indicatore nella riga o nell'aiuto"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "me/kpis/page.tsx:46-47 il codice resta nella scheda della riga"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«KPI» nel titolo, nell'intestazione e nei testi (locales/it/ess.json:348)",
-   "gravita": "lieve",
-   "classe": "termine-inglese-nel-testo-italiano",
-   "proposta": "«Indicatori»"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "voce «I miei indicatori» (locales/it/shell.json:115), titolo «I miei KPI» (locales/it/ess.json:348), conteggio «N obiettivi»",
-   "gravita": "lieve",
-   "classe": "un-concetto-molti-nomi",
-   "proposta": "Un nome solo"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna persona a video"
-  },
-  {
-   "criteri": [
-    "ET-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "conteggio con singolare e plurale"
-  },
-  {
-   "criteri": [
-    "ET-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titolo e didascalia"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Non hai KPI assegnati.» (locales/it/ess.json:361) non dice che cosa fare",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "Vuoto con il passo dopo"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il conteggio dice «N obiettivi» (locales/it/ess.json:350) e conta gli indicatori",
-   "gravita": "lieve",
-   "classe": "etichetta-che-inganna",
-   "proposta": "«N indicatori»"
-  },
-  {
-   "criteri": [
-    "ET-11"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la colonna «Obiettivo», il valore-traguardo, riceve dal glossario «Un risultato concordato per il periodo, con un peso…» (components/data-table-panel.tsx:251; lib/glossario.ts:45-56; locales/it/common.json:2451)",
-   "gravita": "media",
-   "classe": "spiegazione-per-omonimia",
-   "proposta": "Intestazione «Valore obiettivo» con l'aiuto giusto"
-  },
-  {
-   "criteri": [
-    "ET-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "due «obiettivo» diversi nella stessa riga: il bersaglio assegnato del periodo più recente (me/kpis/page.tsx:51-66, modules/me/repository.ts:1609-1612) e quello registrato con l'ultima misura (me/kpis/page.tsx:78-80, modules/me/repository.ts:1600-1603); e «Obiettivi» è un voto in Le mie valutazioni (locales/it/ess.json:889), un conteggio in Le mie analisi (locales/it/ess.json:820) e un valore-traguardo in I miei indicatori (locales/it/ess.json:357)",
-   "gravita": "media",
-   "classe": "stesso-nome-per-concetti-diversi",
-   "proposta": "Un bersaglio solo per riga"
-  },
-  {
-   "criteri": [
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "manca la colonna che serve: lo stato rispetto all'obiettivo",
-   "gravita": "media",
-   "classe": "raggiungimento-senza-polarita",
-   "proposta": "Colonna di stato"
-  },
-  {
-   "criteri": [
-    "TB-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Ultima misura» senza unità",
-   "gravita": "lieve",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Unità nell'intestazione o nella cella"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 1440 px della tabella"
-  },
-  {
-   "criteri": [
-    "TB-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:205-216 sotto md le righe si ripiegano; nessuna tabella più larga della pagina nel codice"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:131 paginazione del pannello a 25 righe"
-  },
-  {
-   "criteri": [
-    "TB-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ordine per nome (modules/me/repository.ts:1614); colonne non ordinabili",
-   "gravita": "lieve",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Ordine per scarto"
-  },
-  {
-   "criteri": [
-    "TB-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "nessun filtro",
-   "misura": "su RTL: più di 25 indicatori per una persona"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuno stato (l'assenza è in TB-01)"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:200-201 una colonna vuota in tutte le righe esce dalla tabella"
-  },
-  {
-   "criteri": [
-    "TB-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:266-271 senza `onRowClick` il clic sulla riga apre la «scheda della riga» e components/data-table-panel.tsx:299-311 la riempie con le stesse colonne",
-   "gravita": "media",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "La riga apre l'oggetto (il documento, la valutazione, lo storico dell'indicatore)"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 390 px"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna colonna da sommare, salvo i pesi"
-  },
-  {
-   "criteri": [
-    "SP-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "una sola tabella"
-  },
-  {
-   "criteri": [
-    "SP-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il primo schermo è un tabulato",
-   "gravita": "media",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Sintesi in testa"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una tabella paginata"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:381-382 PageHeader comune"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:381 `max-w-7xl`, la larghezza delle pagine a tabella"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "un indicatore fuori linea ha lo stesso peso degli altri",
-   "gravita": "media",
-   "classe": "raggiungimento-senza-polarita",
-   "proposta": "Evidenza per i fuori linea"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "SP-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun modulo"
-  },
-  {
-   "criteri": [
-    "SP-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scheda"
-  },
-  {
-   "criteri": [
-    "IN-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:266-278 il clic sulla riga apre una scheda che ripete le colonne (components/data-table-panel.tsx:299-311): non aggiunge niente",
-   "gravita": "media",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "La riga apre l'oggetto"
-  },
-  {
-   "criteri": [
-    "IN-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun comando finto"
-  },
-  {
-   "criteri": [
-    "IN-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuna scrittura"
-  },
-  {
-   "criteri": [
-    "IN-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scrittura"
-  },
-  {
-   "criteri": [
-    "IN-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scrittura"
-  },
-  {
-   "criteri": [
-    "IN-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:299 la scheda della riga è una finestra media che ripete le colonne, senza spiegare altro",
-   "gravita": "lieve",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "Scheda con la storia e il contesto dell'oggetto"
-  },
-  {
-   "criteri": [
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:261 la riga è cliccabile e lo sembra"
-  },
-  {
-   "criteri": [
-    "IN-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scrittura"
-  },
-  {
-   "criteri": [
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la pagina della tabella non è nell'indirizzo",
-   "gravita": "lieve",
-   "classe": "stato-non-nell-indirizzo",
-   "proposta": "Pagina della tabella nell'indirizzo"
-  },
-  {
-   "criteri": [
-    "IN-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scrittura"
-  },
-  {
-   "criteri": [
-    "IN-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "Quadro degli agenti",
-   "evidenza": "components/intestazione-pagina.tsx:43 monta il quadro sotto il titolo e lib/quadro-aree.ts:51 dà a ogni pagina /me/* l'area «personale»: la lente degli obiettivi porta «I miei obiettivi» a /me/performance (modules/quadro/lenti.ts:640), che mostra valutazioni e non obiettivi; gli obiettivi della persona sono nella scheda «obiettivi» di La mia carriera (career/page.tsx:16)",
-   "gravita": "media",
-   "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
-   "proposta": "Azione della lente verso /me/career?tab=obiettivi"
-  },
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «I miei indicatori» (locales/it/shell.json:115)",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "Iniziale maiuscola su ogni parola piena della voce"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "voce «I miei indicatori» (locales/it/shell.json:115), titolo «I miei KPI» (locales/it/ess.json:348)",
-   "gravita": "lieve",
-   "classe": "titolo-diverso-dalla-voce",
-   "proposta": "Titolo «I miei indicatori»"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "kpi:read:self al ruolo USER (db/migrations/000005_auth_foundation.sql:541)"
-  },
-  {
-   "criteri": [
-    "NV-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "lib/menu-albero.ts:374 voce nel ramo I miei risultati"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "pagina di primo livello"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "indicatori della persona nei suoi risultati"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:145-146 e components/stato-pagina.tsx:32-46 StatoCaricamento è una riga con la rotella, non lo scheletro della pagina",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro della tabella durante il caricamento"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Non hai KPI assegnati.» (locales/it/ess.json:361) non dice a chi chiederli",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "Vuoto con il passo dopo"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:148-157 StatoErrore con il messaggio della pagina"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "kpi:read:self di ogni persona"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "una sola chiamata"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
-   "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "errori di rete e console si vedono solo dal vivo",
-   "misura": "processo A: console e chiamate /v1/*"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "Quadro degli agenti",
-   "evidenza": "nessun segnale sugli indicatori fuori linea; il quadro sotto il titolo parla di obiettivi e formazione (lib/quadro-aree.ts:51; modules/quadro/lenti.ts:622-661)",
-   "gravita": "grave",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Lente degli indicatori della persona"
-  },
-  {
-   "criteri": [
-    "AG-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "Quadro degli agenti",
-   "evidenza": "il segnale degli obiettivi dice la regola (modules/quadro/lenti.ts:637: a rischio, bloccati o oltre la scadenza) ma non la data del calcolo, e la sua azione non apre l'elenco degli obiettivi segnalati (modules/quadro/lenti.ts:640)",
-   "gravita": "lieve",
-   "classe": "segnale-che-non-apre-il-suo-elenco",
-   "proposta": "Data del calcolo nel segnale e azione verso l'elenco filtrato degli obiettivi"
-  },
-  {
-   "criteri": [
-    "AG-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna proposta d'agente a video"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna azione a video; la misura non porta autore né fonte (db/migrations/000006_user_profiles_and_evidence.sql:298-308)"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "lib/agente/pagine-idonee.generated.ts:73 la rotta è fra le pagine idonee all'assistente; quale contesto riceve non si legge dal codice della pagina",
-   "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo d'agente grezzo a video"
-  },
-  {
-   "criteri": [
-    "AG-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna frase sullo stato degli indicatori",
-   "gravita": "media",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Sintesi in frase"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:121-123 la tabella si dichiara all'assistente (cerca, filtra, ordina) e i dati vengono da rotte /v1/*"
-  },
-  {
-   "criteri": [
-    "AG-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna approvazione di una proposta"
-  },
-  {
-   "criteri": [
-    "AG-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "modules/quadro/service.ts:96 conta come fatte le sole lenti calcolate; che quelle verifiche non riguardino la pagina è giudicato in AG-01"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto e tastiera si misurano dal vivo",
-   "misura": "processo A: axe-core sulla pagina"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun colore"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tabella con didascalia «Obiettivi attivi» (locales/it/ess.json:362)"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:247 intestazioni a 11 px in maiuscolo; corpo dei dati `text-sm`/`text-xs`"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "PageHeader con il titolo h1 (components/intestazione-pagina.tsx:33)"
-  },
-  {
-   "criteri": [
-    "RS-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "indicatori propri"
-  },
-  {
-   "criteri": [
-    "RS-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun aggregato su un gruppo"
-  },
-  {
-   "criteri": [
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun dato di altri"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun comando"
-  },
-  {
-   "criteri": [
-    "RS-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun campo mascherato"
-  },
-  {
-   "criteri": [
-    "RS-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "voce PERSONAL: le voci dell'area personale restano senza classi di dato per scelta (db/migrations/000315_classi_di_dato_delle_voci_di_menu.sql:24-25)"
-  },
-  {
-   "criteri": [
-    "RS-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina della persona su sé stessa: nessun mandato tecnico la apre su altri"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "SAP SuccessFactors: nel profilo la scheda Performance Goals mostra gli obiettivi con scadenza e stato (help.sap.com, Performance and Goals, letta il 2026-12-07); qui un indicatore non ha stato",
-   "gravita": "media",
-   "classe": "raggiungimento-senza-polarita",
-   "proposta": "Stato per indicatore"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "numeri senza giudizio",
-   "gravita": "media",
-   "classe": "raggiungimento-senza-polarita",
-   "proposta": "Stato e sintesi"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "righe dal dato",
-   "misura": "su RTL: indicatori misurati per una persona tipo"
-  },
-  {
-   "criteri": [
-    "MK-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "solo l'ultima misura dei 36 mesi",
-   "gravita": "media",
-   "classe": "fotografia-senza-andamento",
-   "proposta": "Andamento"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "DataTablePanel comune"
-  },
-  {
-   "criteri": [
-    "MK-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "me/kpis/page.tsx:40 /v1/me/kpis",
-   "misura": "su RTL: misure registrate negli ultimi 90 giorni"
-  },
-  {
-   "criteri": [
-    "MK-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuno strumento di lavorazione interna a video"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/me/kpis",
+  "gruppo": "IL MIO SPAZIO",
+  "sottogruppo": "I miei risultati",
+  "voce": "I miei indicatori",
+  "file": "apps/web/src/app/(authenticated)/me/kpis/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "me/kpis/page.tsx:38-41 /v1/me/kpis: indicatori della posizione e bersagli della persona (modules/me/repository.ts:1573-1584)"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce «I miei indicatori» dice di chi sono"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "sorelle di I miei risultati con ossature diverse: due pannelli a tabella senza sintesi (me/performance/page.tsx:79, me/kpis/page.tsx:90) e una pagina di carte e grafico (me/analytics/page.tsx:60-156); gli obiettivi personali, il primo dei risultati, stanno in La mia carriera (career/page.tsx:16) (tavola delle sorelle nella scheda)",
+      "gravita": "media",
+      "classe": "sottogruppo-miei-risultati-disomogeneo",
+      "proposta": "Ossatura comune per I miei risultati: sintesi in frase, andamento, eccezioni, dettaglio; obiettivi personali nel sottogruppo"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna sintesi (quanti indicatori in linea, quanti sotto la soglia minima)",
+      "gravita": "grave",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Sintesi per stato in testa"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun totale scomposto"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/me/repository.ts:1600 e 1609 misure e bersagli della sola persona ($1)"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "me/kpis/page.tsx:94-96 titolo e conteggio"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "un solo contesto"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è un catalogo di riferimento"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "ultima misura dalle evidenze della persona",
+      "misura": "su RTL: ultima misura e obiettivo dello stesso indicatore uguali qui e in Indicatori di prestazione"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "me/kpis/page.tsx:81 data dell'ultima misura"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "me/kpis/page.tsx:73-74 «Non ancora misurato» invece del vuoto"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "misure dal dato",
+      "misura": "su RTL: misure plausibili per la polarità e l'unità"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'ultima misura è senza unità (me/kpis/page.tsx:77): l'unità dell'indicatore (me/kpis/page.tsx:21) non si usa",
+      "gravita": "media",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Unità accanto alla misura"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "misura e bersaglio non sono dello stesso periodo: la misura è l'ultima registrata (modules/me/repository.ts:1602), il bersaglio quello del periodo più recente (modules/me/repository.ts:1611); la misura ha un suo periodo (db/migrations/000006_user_profiles_and_evidence.sql:302-303) che la rotta non restituisce, e a video resta la data di registrazione (me/kpis/page.tsx:81)",
+      "gravita": "media",
+      "classe": "misura-senza-periodo",
+      "proposta": "Misura del periodo del bersaglio"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "indicatori dal catalogo",
+      "misura": "su RTL: indicatori del credito"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "colonne dal dato",
+      "misura": "su RTL: Obiettivo e Peso pieni"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "righe dal dato",
+      "misura": "su RTL: nessuna riga di prova o di collaudo"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/me/repository.ts:1614 elenco intero ordinato dal server"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "me/kpis/page.tsx:63 e 81 date con fmt.data"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una riga per indicatore: l'unione toglie i doppioni (modules/me/repository.ts:1581) e ogni laterale prende una riga (modules/me/repository.ts:1596, 1603 e 1612)"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun raggiungimento: misura e bersaglio affiancati senza dire se l'indicatore è in linea, e la direzione (me/kpis/page.tsx:48) non entra in nessun calcolo",
+      "gravita": "grave",
+      "classe": "raggiungimento-senza-polarita",
+      "proposta": "Raggiungimento che tiene conto della direzione, con stato in parole"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna previsione a video"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la domanda «come sto andando sui miei indicatori?» non ha risposta",
+      "gravita": "grave",
+      "classe": "raggiungimento-senza-polarita",
+      "proposta": "Stato per indicatore"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "due numeri per riga senza giudizio non aiutano a gestire",
+      "gravita": "media",
+      "classe": "raggiungimento-senza-polarita",
+      "proposta": "Stato e scarto"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "obiettivo e misura affiancati, nessuno scarto",
+      "gravita": "lieve",
+      "classe": "raggiungimento-senza-polarita",
+      "proposta": "Scarto in valore e percentuale"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "solo l'ultima misura (modules/me/repository.ts:1599-1604), nessun andamento",
+      "gravita": "media",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Andamento delle misure"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un indicatore sotto la soglia minima non si segnala",
+      "gravita": "media",
+      "classe": "raggiungimento-senza-polarita",
+      "proposta": "Segnale con il perché"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "gli indicatori fuori linea restano sommersi nell'elenco",
+      "gravita": "lieve",
+      "classe": "raggiungimento-senza-polarita",
+      "proposta": "Fuori linea in testa"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun totale"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ordine per nome (modules/me/repository.ts:1614), non per scarto",
+      "gravita": "lieve",
+      "classe": "raggiungimento-senza-polarita",
+      "proposta": "Ordine per scarto"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna proiezione a fine periodo",
+      "gravita": "lieve",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Proiezione a fine periodo"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella compatta"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "colonne usate; il codice è secondario"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dall'indicatore non si apre lo storico delle misure",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Storico delle misure nella scheda"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "unità dell'indicatore (me/kpis/page.tsx:21) e modello di bersaglio della posizione (modules/me/repository.ts:1625) arrivano e non si usano",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Usarli o toglierli"
+    },
+    {
+      "criteri": [
+        "VA-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è un piano con fasi e scadenze"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una coda di decisioni"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun obbligo di norma a video"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un indicatore si legge con lo stato (in linea, sotto, sopra); qui sono due numeri",
+      "gravita": "media",
+      "classe": "raggiungimento-senza-polarita",
+      "proposta": "Stato in parole e colore"
+    },
+    {
+      "criteri": [
+        "RA-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "due numeri e due date in celle di testo (me/kpis/page.tsx:50-84) al posto del raggiungimento",
+      "gravita": "media",
+      "classe": "raggiungimento-senza-polarita",
+      "proposta": "Raggiungimento come campo"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "me/kpis/page.tsx:57-63 e 77-81 numeri e date con useFormat"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun colore di stato (l'assenza è in RA-01)"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "al più due decimali (lib/format.ts:116-118)"
+    },
+    {
+      "criteri": [
+        "RA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun organigramma o grafo"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun legame disegnato"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Obiettivi KPI attivi sulle tue posizioni» (locales/it/ess.json:349): l'elenco comprende anche i bersagli assegnati alla persona fuori dalla posizione (modules/me/repository.ts:1581-1583)",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Descrizione vera"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore porta la sua definizione, la base e il periodo",
+      "gravita": "media",
+      "classe": "indicatore-senza-glossario",
+      "proposta": "Definizione dell'indicatore nella riga o nell'aiuto"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "me/kpis/page.tsx:46-47 il codice resta nella scheda della riga"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«KPI» nel titolo, nell'intestazione e nei testi (locales/it/ess.json:348)",
+      "gravita": "lieve",
+      "classe": "termine-inglese-nel-testo-italiano",
+      "proposta": "«Indicatori»"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «I miei indicatori» (locales/it/shell.json:115), titolo «I miei KPI» (locales/it/ess.json:348), conteggio «N obiettivi»",
+      "gravita": "lieve",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Un nome solo"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna persona a video"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "conteggio con singolare e plurale"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo e didascalia"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Non hai KPI assegnati.» (locales/it/ess.json:361) non dice che cosa fare",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Vuoto con il passo dopo"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il conteggio dice «N obiettivi» (locales/it/ess.json:350) e conta gli indicatori",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "«N indicatori»"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la colonna «Obiettivo», il valore-traguardo, riceve dal glossario «Un risultato concordato per il periodo, con un peso…» (components/data-table-panel.tsx:251; lib/glossario.ts:45-56; locales/it/common.json:2451)",
+      "gravita": "media",
+      "classe": "spiegazione-per-omonimia",
+      "proposta": "Intestazione «Valore obiettivo» con l'aiuto giusto"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "due «obiettivo» diversi nella stessa riga: il bersaglio assegnato del periodo più recente (me/kpis/page.tsx:51-66, modules/me/repository.ts:1609-1612) e quello registrato con l'ultima misura (me/kpis/page.tsx:78-80, modules/me/repository.ts:1600-1603); e «Obiettivi» è un voto in Le mie valutazioni (locales/it/ess.json:889), un conteggio in Le mie analisi (locales/it/ess.json:820) e un valore-traguardo in I miei indicatori (locales/it/ess.json:357)",
+      "gravita": "media",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "Un bersaglio solo per riga"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "manca la colonna che serve: lo stato rispetto all'obiettivo",
+      "gravita": "media",
+      "classe": "raggiungimento-senza-polarita",
+      "proposta": "Colonna di stato"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Ultima misura» senza unità",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Unità nell'intestazione o nella cella"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px della tabella"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:205-216 sotto md le righe si ripiegano; nessuna tabella più larga della pagina nel codice"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:131 paginazione del pannello a 25 righe"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ordine per nome (modules/me/repository.ts:1614); colonne non ordinabili",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ordine per scarto"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "nessun filtro",
+      "misura": "su RTL: più di 25 indicatori per una persona"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato (l'assenza è in TB-01)"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:200-201 una colonna vuota in tutte le righe esce dalla tabella"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:266-271 senza `onRowClick` il clic sulla riga apre la «scheda della riga» e components/data-table-panel.tsx:299-311 la riempie con le stesse colonne",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "La riga apre l'oggetto (il documento, la valutazione, lo storico dell'indicatore)"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 390 px"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna colonna da sommare, salvo i pesi"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una sola tabella"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo è un tabulato",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Sintesi in testa"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una tabella paginata"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:381-382 PageHeader comune"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:381 `max-w-7xl`, la larghezza delle pagine a tabella"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un indicatore fuori linea ha lo stesso peso degli altri",
+      "gravita": "media",
+      "classe": "raggiungimento-senza-polarita",
+      "proposta": "Evidenza per i fuori linea"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scheda"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:266-278 il clic sulla riga apre una scheda che ripete le colonne (components/data-table-panel.tsx:299-311): non aggiunge niente",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "La riga apre l'oggetto"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando finto"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:299 la scheda della riga è una finestra media che ripete le colonne, senza spiegare altro",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Scheda con la storia e il contesto dell'oggetto"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:261 la riga è cliccabile e lo sembra"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina della tabella non è nell'indirizzo",
+      "gravita": "lieve",
+      "classe": "stato-non-nell-indirizzo",
+      "proposta": "Pagina della tabella nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "components/intestazione-pagina.tsx:43 monta il quadro sotto il titolo e lib/quadro-aree.ts:51 dà a ogni pagina /me/* l'area «personale»: la lente degli obiettivi porta «I miei obiettivi» a /me/performance (modules/quadro/lenti.ts:640), che mostra valutazioni e non obiettivi; gli obiettivi della persona sono nella scheda «obiettivi» di La mia carriera (career/page.tsx:16)",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Azione della lente verso /me/career?tab=obiettivi"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «I miei indicatori» (locales/it/shell.json:115)",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "Iniziale maiuscola su ogni parola piena della voce"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «I miei indicatori» (locales/it/shell.json:115), titolo «I miei KPI» (locales/it/ess.json:348)",
+      "gravita": "lieve",
+      "classe": "titolo-diverso-dalla-voce",
+      "proposta": "Titolo «I miei indicatori»"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "kpi:read:self al ruolo USER (db/migrations/000005_auth_foundation.sql:541)"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lib/menu-albero.ts:374 voce nel ramo I miei risultati"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "indicatori della persona nei suoi risultati"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:145-146 e components/stato-pagina.tsx:32-46 StatoCaricamento è una riga con la rotella, non lo scheletro della pagina",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro della tabella durante il caricamento"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Non hai KPI assegnati.» (locales/it/ess.json:361) non dice a chi chiederli",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Vuoto con il passo dopo"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:148-157 StatoErrore con il messaggio della pagina"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "kpi:read:self di ogni persona"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una sola chiamata"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/*"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "nessun segnale sugli indicatori fuori linea; il quadro sotto il titolo parla di obiettivi e formazione (lib/quadro-aree.ts:51; modules/quadro/lenti.ts:622-661)",
+      "gravita": "grave",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Lente degli indicatori della persona"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "il segnale degli obiettivi dice la regola (modules/quadro/lenti.ts:637: a rischio, bloccati o oltre la scadenza) ma non la data del calcolo, e la sua azione non apre l'elenco degli obiettivi segnalati (modules/quadro/lenti.ts:640)",
+      "gravita": "lieve",
+      "classe": "segnale-che-non-apre-il-suo-elenco",
+      "proposta": "Data del calcolo nel segnale e azione verso l'elenco filtrato degli obiettivi"
+    },
+    {
+      "criteri": [
+        "AG-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta d'agente a video"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione a video; la misura non porta autore né fonte (db/migrations/000006_user_profiles_and_evidence.sql:298-308)"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "lib/agente/pagine-idonee.generated.ts:73 la rotta è fra le pagine idonee all'assistente; quale contesto riceve non si legge dal codice della pagina",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente grezzo a video"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna frase sullo stato degli indicatori",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Sintesi in frase"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:121-123 la tabella si dichiara all'assistente (cerca, filtra, ordina) e i dati vengono da rotte /v1/*"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna approvazione di una proposta"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/quadro/service.ts:96 conta come fatte le sole lenti calcolate; che quelle verifiche non riguardino la pagina è giudicato in AG-01"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto e tastiera si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun colore"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella con didascalia «Obiettivi attivi» (locales/it/ess.json:362)"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:247 intestazioni a 11 px in maiuscolo; corpo dei dati `text-sm`/`text-xs`"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "PageHeader con il titolo h1 (components/intestazione-pagina.tsx:33)"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "indicatori propri"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aggregato su un gruppo"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun dato di altri"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun campo mascherato"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "voce PERSONAL: le voci dell'area personale restano senza classi di dato per scelta (db/migrations/000315_classi_di_dato_delle_voci_di_menu.sql:24-25)"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina della persona su sé stessa: nessun mandato tecnico la apre su altri"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "SAP SuccessFactors: nel profilo la scheda Performance Goals mostra gli obiettivi con scadenza e stato (help.sap.com, Performance and Goals, letta il 2026-12-07); qui un indicatore non ha stato",
+      "gravita": "media",
+      "classe": "raggiungimento-senza-polarita",
+      "proposta": "Stato per indicatore"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "numeri senza giudizio",
+      "gravita": "media",
+      "classe": "raggiungimento-senza-polarita",
+      "proposta": "Stato e sintesi"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "righe dal dato",
+      "misura": "su RTL: indicatori misurati per una persona tipo"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "solo l'ultima misura dei 36 mesi",
+      "gravita": "media",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Andamento"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "DataTablePanel comune"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "me/kpis/page.tsx:40 /v1/me/kpis",
+      "misura": "su RTL: misure registrate negli ultimi 90 giorni"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione interna a video"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra stati in vigore (permessi, regole accese, impostazioni): mostra dati della persona"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "la lente degli obiettivi conta solo quelli a rischio, bloccati o scaduti e altrimenti dice «I tuoi N obiettivi aperti sono nei tempi» (quadro/lenti.ts:627, 639): non confronta l'avanzamento con la quota di tempo trascorsa fra inizio e scadenza, che lo schema conserva (db/migrations/000037_sys_goals_okrs_scaffold.sql:129-132), così un obiettivo al 10% a un mese dalla scadenza risulta nei tempi",
+      "gravita": "media",
+      "classe": "calcolo-che-ignora-il-calendario",
+      "proposta": "Confrontare goal_progress_percent con la quota attesa a oggi fra goal_start_date e goal_due_date e dire in ritardo chi sta sotto di una soglia dichiarata"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Tabella",
+      "evidenza": "la tabella mette l'ultima misura accanto al bersaglio dell'intero periodo (page.tsx:50-67, 70-84) senza la quota attesa a oggi fra inizio e fine periodo: a metà periodo una misura pari al 50% del bersaglio non si legge né in linea né in ritardo",
+      "gravita": "lieve",
+      "classe": "calcolo-che-ignora-il-calendario",
+      "proposta": "Accanto al bersaglio l'atteso a oggi, in proporzione al periodo trascorso, e lo scarto"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "gli indicatori sono misure del lavoro con il loro bersaglio, non punteggi calcolati sulla persona"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non elenca decisioni che la persona deve dare (approvazioni, firme, prese visione)"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è una pagina di controllo degli agenti: è area personale (ADR-0011) e non promette comandi per sospendere, ritirare o approvare agenti"
+    },
+    {
+      "criteri": [
+        "AG-12",
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "il quadro in testa mostra avvisi prodotti da regole SQL a soglia fissa (quadro/lenti.ts:624-663); il percorso di «Risolvi» dice che «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111; components/quadro-insight.tsx:53-64), ma nessun modello ragiona e il nome dell'agente non apre nessuna scheda con mandato, versione e consumo (ADR-0063 D9, D2)",
+      "gravita": "lieve",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Nel percorso chiamare regola ciò che è una regola e dirne la soglia; il nome di un agente compare solo quando un agente vero prepara la proposta, e apre la sua scheda"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "la rotta prende l'area «personale» per prefisso (lib/quadro-aree.ts:51), così la pagina mostra gli avvisi su obiettivi aperti e formazione in scadenza (quadro/lenti.ts:624-663), che con gli indicatori non c'entrano",
+      "gravita": "media",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "Aree del quadro per pagina e non per prefisso: su questa pagina nessun avviso, o uno del suo argomento"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "ogni voce del quadro ha titolo, dettaglio e «Risolvi» o il collegamento all'azione (components/quadro-insight.tsx:41-75), ma nessun comando per dire se l'avviso è stato utile o sbagliato e perché: il giudizio non torna a chi lo produce (ADR-0063 D7)",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Per voce: utile, inutile, sbagliato perché; il giudizio si registra e torna alla regola o all'agente che ha prodotto l'avviso"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni lettura è per l'utente collegato, che appartiene a un solo tenant: indicatori e bersagli (modules/me/repository.ts:1578-1609)"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra dati riservati (valutazioni, rischio di uscita, retribuzione, successione)"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha un modulo in cui la persona scrive qualcosa di sé"
+    }
+  ]
 }

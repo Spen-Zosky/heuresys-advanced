@@ -1,826 +1,904 @@
 {
- "rotta": "/me/notifications",
- "gruppo": "IL MIO SPAZIO",
- "sottogruppo": "Comunicazioni",
- "voce": "Le mie notifiche",
- "file": "apps/web/src/app/(authenticated)/me/notifications/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «Il mio spazio» (locales/it/shell.json:13) si legge in maiuscolo"
-  },
-  {
-   "criteri": [
-    "NV-05",
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «Le mie notifiche» (locales/it/shell.json:135) e sottogruppo «Comunicazioni» (locales/it/shell.json:199) restano con le parole piene in minuscolo",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "Iniziale maiuscola per ogni parola piena della voce («Le Mie Notifiche»); il sottogruppo «Comunicazioni» è già giusto"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "lib/agente/pagine-idonee.generated.ts:77 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
-   "misura": "processo A: domanda all'assistente su un dato della pagina con due persone di RTL (un impiegato di filiale e un capo con persone in catena)"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il tempo di risposta delle chiamate non si legge dal codice",
-   "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL, annotando le chiamate /v1/* lente"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "gli errori di rete e di console si vedono solo dal vivo",
-   "misura": "processo A: aprire e usare la pagina con una persona di RTL e leggere rete e console"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "le uscite dal guscio si vedono solo a video",
-   "misura": "processo A: schermate a 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto, tastiera e fuoco si misurano solo dal vivo",
-   "misura": "processo A: axe e giro da tastiera sulla pagina"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la larghezza delle colonne dipende dai dati di RTL",
-   "misura": "processo A: larghezze delle colonne a 1440 px con i dati di una persona di RTL"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il ripiegamento a 390 px si vede solo a video",
-   "misura": "processo A: la tabella a 390 px"
-  },
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "le preferenze sono della persona (/v1/me/notification-preferences, me/security/privacy-notifiche.tsx:25)"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una sola sezione, le proprie preferenze (page.tsx:27)"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "in Comunicazioni «Le mie notifiche» è una tabella di caselle (page.tsx:27), «Posta in arrivo» un flusso di avvisi (me/inbox/page.tsx:220), «I miei sondaggi» un elenco con pulsanti (me/surveys/page.tsx:49-72): nessuna sintesi comune (che cosa è nuovo, che cosa scade)",
-   "gravita": "media",
-   "classe": "sottogruppo-comunicazioni-disomogeneo",
-   "proposta": "Ossatura comune: conteggio del nuovo e del da fare, poi il contenuto"
-  },
-  {
-   "criteri": [
-    "PC-04",
-    "PC-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di impostazioni: nessuna sintesi, tendenza o totale"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "me/routes.ts:413 e me/routes.ts:418 rotte self (notification:read:self)"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la descrizione dice di che cosa parla (locales/it/ess.json:1079)"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "lo stesso riquadro sta anche nella pagina Sicurezza dell'account (page.tsx:17; il componente vive in me/security, page.tsx:8): un contesto, due voci",
-   "gravita": "media",
-   "classe": "pagina-doppione",
-   "proposta": "Le preferenze in un posto solo; la voce «Le mie notifiche» mostra le notifiche, con le preferenze in una scheda"
-  },
-  {
-   "criteri": [
-    "PC-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun catalogo"
-  },
-  {
-   "criteri": [
-    "VD-01",
-    "VD-04",
-    "VD-05",
-    "VD-06",
-    "VD-07",
-    "VD-10",
-    "VD-11",
-    "VD-12",
-    "VD-13",
-    "VD-14"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di impostazioni: nessun numero, data o misura"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "preferenze senza data né fonte da dichiarare: la risposta dell'API porta solo tipo e due canali (packages/shared/src/schemas/notifications.ts:30-34)"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "errore di caricamento detto come tale (me/security/privacy-notifiche.tsx:38-39)"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una riga per tipo con due caselle sempre piene (me/security/privacy-notifiche.tsx:51-63)"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo di prova (me/security/privacy-notifiche.tsx:34-72)"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la domanda della voce («che notifiche ho?») non ha risposta qui: la pagina mostra solo le preferenze e rimanda alla posta (page.tsx:27-33)",
-   "gravita": "media",
-   "classe": "etichetta-che-inganna",
-   "proposta": "La voce mostra le notifiche; le preferenze in una scheda"
-  },
-  {
-   "criteri": [
-    "VA-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "scegliere come ricevere ogni tipo d'avviso è una decisione della persona (page.tsx:27)"
-  },
-  {
-   "criteri": [
-    "VA-03",
-    "VA-04",
-    "VA-05",
-    "VA-06",
-    "VA-07",
-    "VA-08",
-    "VA-09",
-    "VA-14",
-    "VA-15",
-    "VA-16",
-    "VA-17"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di impostazioni: nessuna misura, coda o segnale"
-  },
-  {
-   "criteri": [
-    "VA-10",
-    "VA-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una tabella di tre colonne, ogni casella è una scelta (me/security/privacy-notifiche.tsx:41-67)"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il rimando alla posta porta dove le notifiche ci sono (page.tsx:30)"
-  },
-  {
-   "criteri": [
-    "VA-13"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "i tre campi della risposta arrivano tutti a video (packages/shared/src/schemas/notifications.ts:31-33)"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "caselle per scelte sì o no (me/security/privacy-notifiche.tsx:55-62)"
-  },
-  {
-   "criteri": [
-    "RA-02",
-    "RA-03",
-    "RA-04",
-    "RA-06",
-    "RA-08",
-    "RA-09",
-    "RA-10",
-    "RA-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico, numero o data"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "i tipi si leggono per nome (locales/it/ess.json:719-727)"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun colore di significato"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Le mie notifiche» (locales/it/shell.json:135) promette le notifiche e apre le preferenze «Come ricevi gli avvisi» (locales/it/ess.json:701); e «Avvisi di sistema» (locales/it/ess.json:724) non dice che sotto quel tipo viaggiano anche i segnali e il riepilogo dell'assistente (lib/notifications/messaggi.ts:145-148; modules/agent-signals/service.ts:208)",
-   "gravita": "media",
-   "classe": "etichetta-che-inganna",
-   "proposta": "Voce «Preferenze di notifica», o contenuto uguale al nome; un tipo a parte per i segnali degli agenti"
-  },
-  {
-   "criteri": [
-    "ET-02",
-    "ET-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun indicatore"
-  },
-  {
-   "criteri": [
-    "ET-03",
-    "ET-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "i nove tipi sono tradotti (locales/it/ess.json:719-727 per packages/shared/src/schemas/notifications.ts:13-23)"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la stessa cosa si chiama «notifiche» nel titolo (locales/it/ess.json:1078), «avvisi» nella tabella (locales/it/ess.json:701-702)",
-   "gravita": "lieve",
-   "classe": "un-concetto-molti-nomi",
-   "proposta": "Un termine"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna persona"
-  },
-  {
-   "criteri": [
-    "ET-07",
-    "ET-08",
-    "ET-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titolo e intestazioni brevi; errori con parole umane (locales/it/ess.json:701-706)"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la colonna «Per email» si sceglie tipo per tipo (locales/it/ess.json:704, locales/it/ess.json:1079), ma il calcolo manda un riepilogo unico dei non letti a chi ha l'email accesa per almeno un tipo (lib/notifications/digest.ts:4-6)",
-   "gravita": "media",
-   "classe": "etichetta-che-inganna",
-   "proposta": "Dire «ricevi un riepilogo per email» o mandare per tipo"
-  },
-  {
-   "criteri": [
-    "ET-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Notifiche» è il titolo di questa pagina di preferenze (locales/it/ess.json:1078) e del flusso degli avvisi ricevuti nella posta (locales/it/ess.json:302)",
-   "gravita": "media",
-   "classe": "stesso-nome-per-concetti-diversi",
-   "proposta": "Due nomi per due cose"
-  },
-  {
-   "criteri": [
-    "TB-01",
-    "TB-02",
-    "TB-04",
-    "TB-08",
-    "TB-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tre colonne brevi: avviso, nell'applicazione, per email (me/security/privacy-notifiche.tsx:44-48)"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nove righe fisse, una per tipo (packages/shared/src/schemas/notifications.ts:13-23)"
-  },
-  {
-   "criteri": [
-    "TB-06",
-    "TB-07",
-    "TB-10",
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nove righe di impostazioni: nessun ordinamento, filtro, dettaglio o totale"
-  },
-  {
-   "criteri": [
-    "SP-01",
-    "SP-02",
-    "SP-03",
-    "SP-06",
-    "SP-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una sola carta breve (page.tsx:27)"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "intestazione standard (page.tsx:24)"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "max-w-4xl (page.tsx:23) contro max-w-5xl della posta (me/inbox/page.tsx:149)",
-   "gravita": "lieve",
-   "classe": "larghezze-di-pagina-diverse",
-   "proposta": "Una larghezza"
-  },
-  {
-   "criteri": [
-    "SP-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la pagina è un modulo di preferenze per natura; nessun modulo di creazione"
-  },
-  {
-   "criteri": [
-    "IN-01",
-    "IN-02",
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ogni casella cambia la preferenza (/v1/me/notification-preferences, me/security/privacy-notifiche.tsx:28-31)"
-  },
-  {
-   "criteri": [
-    "IN-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il riquadro si mostra solo con notification:read:self (me/security/privacy-notifiche.tsx:22, me/security/privacy-notifiche.tsx:33), il permesso che la rotta chiede anche per cambiare (me/routes.ts:418)"
-  },
-  {
-   "criteri": [
-    "IN-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la casella si rilegge dopo il salvataggio e l'errore si dice (me/security/privacy-notifiche.tsx:31, me/security/privacy-notifiche.tsx:69)"
-  },
-  {
-   "criteri": [
-    "IN-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il caricamento è il solo testo «Caricamento» (me/security/privacy-notifiche.tsx:38)",
-   "gravita": "lieve",
-   "classe": "attesa-senza-animazione",
-   "proposta": "StatoCaricamento con l'animazione"
-  },
-  {
-   "criteri": [
-    "IN-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna finestra"
-  },
-  {
-   "criteri": [
-    "IN-08",
-    "IN-13"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "un clic su una casella scrive subito (me/security/privacy-notifiche.tsx:57, me/security/privacy-notifiche.tsx:62) senza dire l'effetto: spegnere «Richieste di approvazione» nell'applicazione (me/security/privacy-notifiche.tsx:55-57) ferma l'avviso alla fonte (lib/notifications/emit.ts:10-11), e la decisione sparisce anche dalla posta, che le approvazioni da dare le ricava dagli avvisi (me/inbox/page.tsx:128-130); spegnere «Avvisi di sistema» spegne i segnali degli agenti (modules/agent-signals/service.ts:208)",
-   "gravita": "media",
-   "classe": "scrittura-senza-conferma",
-   "proposta": "Per i tipi che portano un dovere: casella non spegnibile, o conferma che dice che cosa non si vedrà più"
-  },
-  {
-   "criteri": [
-    "IN-10",
-    "IN-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun filtro né oggetto riletto altrove"
-  },
-  {
-   "criteri": [
-    "IN-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il rimando porta a Posta in arrivo, che esiste e la persona può aprire (page.tsx:30)"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "voce «Le mie notifiche» (locales/it/shell.json:135), titolo «Notifiche» (locales/it/ess.json:1078)",
-   "gravita": "lieve",
-   "classe": "titolo-diverso-dalla-voce",
-   "proposta": "Titolo uguale alla voce"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la voce chiede notification read:self (000544_le_voci_di_filiali_team_scenari_percorsi_notifiche_agenti_e_abbinamento.sql:63), lo stesso permesso delle due rotte (me/routes.ts:413, me/routes.ts:418); senza, la pagina dichiara l'accesso negato (page.tsx:36)"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "lib/menu-albero.ts:355 la rotta è una voce del sottogruppo"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di primo livello"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "preferenze della persona: perimetro del gruppo"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "attesa col solo testo (me/security/privacy-notifiche.tsx:38)",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro della tabella"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nove tipi sempre presenti: nessun vuoto"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "l'errore dice solo «Non è stato possibile caricare le preferenze» (me/security/privacy-notifiche.tsx:39; locales/it/ess.json:705), senza codice, identificativo né «Riprova»",
-   "gravita": "lieve",
-   "classe": "errore-senza-codice-ne-riprova",
-   "proposta": "StatoErrore, come le sorelle"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "StatoNegato se manca il permesso (page.tsx:36)"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "una sola sezione"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il riquadro degli agenti sta in testa (components/intestazione-pagina.tsx:43)"
-  },
-  {
-   "criteri": [
-    "AG-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il riquadro apre l'area personale (lib/quadro-aree.ts:51) e parla di obiettivi e formazione (quadro/lenti.ts:623-661), niente su avvisi spenti che portano un'azione",
-   "gravita": "lieve",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Segnale su un tipo d'azione spento"
-  },
-  {
-   "criteri": [
-    "AG-03",
-    "AG-04",
-    "AG-09",
-    "AG-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna proposta, decisione o verifica d'agente"
-  },
-  {
-   "criteri": [
-    "AG-06",
-    "AG-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "i segnali del riquadro sono frasi (quadro/lenti.ts:657)"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il cambio di preferenza esiste come rotta (me/routes.ts:417-418); se l'assistente lo sappia fare non si legge da qui",
-   "misura": "python docs/kb/tools/check_concetti_agente.py e l'elenco degli strumenti dell'assistente per «notifiche»"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun colore di significato"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ogni casella ha il nome d'accesso con tipo e canale (me/security/privacy-notifiche.tsx:55, me/security/privacy-notifiche.tsx:60)"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dati in text-sm (me/security/privacy-notifiche.tsx:41)"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titolo di pagina, h2 della carta, tabella con didascalia (me/security/privacy-notifiche.tsx:36, me/security/privacy-notifiche.tsx:42)"
-  },
-  {
-   "criteri": [
-    "RS-01",
-    "RS-02",
-    "RS-03",
-    "RS-05",
-    "RS-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "solo preferenze della persona"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "i comandi si mostrano solo con il permesso (me/security/privacy-notifiche.tsx:33)"
-  },
-  {
-   "criteri": [
-    "RS-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce personale senza classi, di proposito (000315_classi_di_dato_delle_voci_di_menu.sql:24)"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "in Workday le notifiche si leggono e le azioni stanno nella posta (scheda di collaudo, B6); qui la voce delle notifiche non ne mostra nessuna (page.tsx:27-33)",
-   "gravita": "lieve",
-   "classe": "pagina-doppione",
-   "proposta": "La voce mostra le notifiche"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "chi apre «Le mie notifiche» trova caselle di preferenza (page.tsx:27)",
-   "gravita": "media",
-   "classe": "etichetta-che-inganna",
-   "proposta": "Contenuto uguale al nome"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun segnaposto"
-  },
-  {
-   "criteri": [
-    "MK-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di impostazioni"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "intestazione e componenti comuni (page.tsx:24-37)"
-  },
-  {
-   "criteri": [
-    "MK-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il canale email parte solo con SMTP configurato (lib/notifications/digest.ts:7-8)",
-   "misura": "sulla VM di produzione: il timer del riepilogo gira e il mailer manda davvero (log dell'ultima corsa)"
-  },
-  {
-   "criteri": [
-    "MK-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuno strumento interno"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/me/notifications",
+  "gruppo": "IL MIO SPAZIO",
+  "sottogruppo": "Comunicazioni",
+  "voce": "Le mie notifiche",
+  "file": "apps/web/src/app/(authenticated)/me/notifications/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «Il mio spazio» (locales/it/shell.json:13) si legge in maiuscolo"
+    },
+    {
+      "criteri": [
+        "NV-05",
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «Le mie notifiche» (locales/it/shell.json:135) e sottogruppo «Comunicazioni» (locales/it/shell.json:199) restano con le parole piene in minuscolo",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "Iniziale maiuscola per ogni parola piena della voce («Le Mie Notifiche»); il sottogruppo «Comunicazioni» è già giusto"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "lib/agente/pagine-idonee.generated.ts:77 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con due persone di RTL (un impiegato di filiale e un capo con persone in catena)"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il tempo di risposta delle chiamate non si legge dal codice",
+      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL, annotando le chiamate /v1/* lente"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "gli errori di rete e di console si vedono solo dal vivo",
+      "misura": "processo A: aprire e usare la pagina con una persona di RTL e leggere rete e console"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "le uscite dal guscio si vedono solo a video",
+      "misura": "processo A: schermate a 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco si misurano solo dal vivo",
+      "misura": "processo A: axe e giro da tastiera sulla pagina"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne dipende dai dati di RTL",
+      "misura": "processo A: larghezze delle colonne a 1440 px con i dati di una persona di RTL"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento a 390 px si vede solo a video",
+      "misura": "processo A: la tabella a 390 px"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le preferenze sono della persona (/v1/me/notification-preferences, me/security/privacy-notifiche.tsx:25)"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una sola sezione, le proprie preferenze (page.tsx:27)"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in Comunicazioni «Le mie notifiche» è una tabella di caselle (page.tsx:27), «Posta in arrivo» un flusso di avvisi (me/inbox/page.tsx:220), «I miei sondaggi» un elenco con pulsanti (me/surveys/page.tsx:49-72): nessuna sintesi comune (che cosa è nuovo, che cosa scade)",
+      "gravita": "media",
+      "classe": "sottogruppo-comunicazioni-disomogeneo",
+      "proposta": "Ossatura comune: conteggio del nuovo e del da fare, poi il contenuto"
+    },
+    {
+      "criteri": [
+        "PC-04",
+        "PC-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di impostazioni: nessuna sintesi, tendenza o totale"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "me/routes.ts:413 e me/routes.ts:418 rotte self (notification:read:self)"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la descrizione dice di che cosa parla (locales/it/ess.json:1079)"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lo stesso riquadro sta anche nella pagina Sicurezza dell'account (page.tsx:17; il componente vive in me/security, page.tsx:8): un contesto, due voci",
+      "gravita": "media",
+      "classe": "pagina-doppione",
+      "proposta": "Le preferenze in un posto solo; la voce «Le mie notifiche» mostra le notifiche, con le preferenze in una scheda"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun catalogo"
+    },
+    {
+      "criteri": [
+        "VD-01",
+        "VD-04",
+        "VD-05",
+        "VD-06",
+        "VD-07",
+        "VD-10",
+        "VD-11",
+        "VD-12",
+        "VD-13",
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di impostazioni: nessun numero, data o misura"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "preferenze senza data né fonte da dichiarare: la risposta dell'API porta solo tipo e due canali (packages/shared/src/schemas/notifications.ts:30-34)"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "errore di caricamento detto come tale (me/security/privacy-notifiche.tsx:38-39)"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una riga per tipo con due caselle sempre piene (me/security/privacy-notifiche.tsx:51-63)"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo di prova (me/security/privacy-notifiche.tsx:34-72)"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la domanda della voce («che notifiche ho?») non ha risposta qui: la pagina mostra solo le preferenze e rimanda alla posta (page.tsx:27-33)",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "La voce mostra le notifiche; le preferenze in una scheda"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "scegliere come ricevere ogni tipo d'avviso è una decisione della persona (page.tsx:27)"
+    },
+    {
+      "criteri": [
+        "VA-03",
+        "VA-04",
+        "VA-05",
+        "VA-06",
+        "VA-07",
+        "VA-08",
+        "VA-09",
+        "VA-14",
+        "VA-15",
+        "VA-16",
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di impostazioni: nessuna misura, coda o segnale"
+    },
+    {
+      "criteri": [
+        "VA-10",
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una tabella di tre colonne, ogni casella è una scelta (me/security/privacy-notifiche.tsx:41-67)"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il rimando alla posta porta dove le notifiche ci sono (page.tsx:30)"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i tre campi della risposta arrivano tutti a video (packages/shared/src/schemas/notifications.ts:31-33)"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "caselle per scelte sì o no (me/security/privacy-notifiche.tsx:55-62)"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-06",
+        "RA-08",
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico, numero o data"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i tipi si leggono per nome (locales/it/ess.json:719-727)"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun colore di significato"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Le mie notifiche» (locales/it/shell.json:135) promette le notifiche e apre le preferenze «Come ricevi gli avvisi» (locales/it/ess.json:701); e «Avvisi di sistema» (locales/it/ess.json:724) non dice che sotto quel tipo viaggiano anche i segnali e il riepilogo dell'assistente (lib/notifications/messaggi.ts:145-148; modules/agent-signals/service.ts:208)",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Voce «Preferenze di notifica», o contenuto uguale al nome; un tipo a parte per i segnali degli agenti"
+    },
+    {
+      "criteri": [
+        "ET-02",
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore"
+    },
+    {
+      "criteri": [
+        "ET-03",
+        "ET-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i nove tipi sono tradotti (locales/it/ess.json:719-727 per packages/shared/src/schemas/notifications.ts:13-23)"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la stessa cosa si chiama «notifiche» nel titolo (locales/it/ess.json:1078), «avvisi» nella tabella (locales/it/ess.json:701-702)",
+      "gravita": "lieve",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Un termine"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna persona"
+    },
+    {
+      "criteri": [
+        "ET-07",
+        "ET-08",
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo e intestazioni brevi; errori con parole umane (locales/it/ess.json:701-706)"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la colonna «Per email» si sceglie tipo per tipo (locales/it/ess.json:704, locales/it/ess.json:1079), ma il calcolo manda un riepilogo unico dei non letti a chi ha l'email accesa per almeno un tipo (lib/notifications/digest.ts:4-6)",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Dire «ricevi un riepilogo per email» o mandare per tipo"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Notifiche» è il titolo di questa pagina di preferenze (locales/it/ess.json:1078) e del flusso degli avvisi ricevuti nella posta (locales/it/ess.json:302)",
+      "gravita": "media",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "Due nomi per due cose"
+    },
+    {
+      "criteri": [
+        "TB-01",
+        "TB-02",
+        "TB-04",
+        "TB-08",
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tre colonne brevi: avviso, nell'applicazione, per email (me/security/privacy-notifiche.tsx:44-48)"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nove righe fisse, una per tipo (packages/shared/src/schemas/notifications.ts:13-23)"
+    },
+    {
+      "criteri": [
+        "TB-06",
+        "TB-07",
+        "TB-10",
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nove righe di impostazioni: nessun ordinamento, filtro, dettaglio o totale"
+    },
+    {
+      "criteri": [
+        "SP-01",
+        "SP-02",
+        "SP-03",
+        "SP-06",
+        "SP-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una sola carta breve (page.tsx:27)"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazione standard (page.tsx:24)"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "max-w-4xl (page.tsx:23) contro max-w-5xl della posta (me/inbox/page.tsx:149)",
+      "gravita": "lieve",
+      "classe": "larghezze-di-pagina-diverse",
+      "proposta": "Una larghezza"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la pagina è un modulo di preferenze per natura; nessun modulo di creazione"
+    },
+    {
+      "criteri": [
+        "IN-01",
+        "IN-02",
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni casella cambia la preferenza (/v1/me/notification-preferences, me/security/privacy-notifiche.tsx:28-31)"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il riquadro si mostra solo con notification:read:self (me/security/privacy-notifiche.tsx:22, me/security/privacy-notifiche.tsx:33), il permesso che la rotta chiede anche per cambiare (me/routes.ts:418)"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la casella si rilegge dopo il salvataggio e l'errore si dice (me/security/privacy-notifiche.tsx:31, me/security/privacy-notifiche.tsx:69)"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il caricamento è il solo testo «Caricamento» (me/security/privacy-notifiche.tsx:38)",
+      "gravita": "lieve",
+      "classe": "attesa-senza-animazione",
+      "proposta": "StatoCaricamento con l'animazione"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna finestra"
+    },
+    {
+      "criteri": [
+        "IN-08",
+        "IN-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un clic su una casella scrive subito (me/security/privacy-notifiche.tsx:57, me/security/privacy-notifiche.tsx:62) senza dire l'effetto: spegnere «Richieste di approvazione» nell'applicazione (me/security/privacy-notifiche.tsx:55-57) ferma l'avviso alla fonte (lib/notifications/emit.ts:10-11), e la decisione sparisce anche dalla posta, che le approvazioni da dare le ricava dagli avvisi (me/inbox/page.tsx:128-130); spegnere «Avvisi di sistema» spegne i segnali degli agenti (modules/agent-signals/service.ts:208)",
+      "gravita": "media",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "Per i tipi che portano un dovere: casella non spegnibile, o conferma che dice che cosa non si vedrà più"
+    },
+    {
+      "criteri": [
+        "IN-10",
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun filtro né oggetto riletto altrove"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il rimando porta a Posta in arrivo, che esiste e la persona può aprire (page.tsx:30)"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Le mie notifiche» (locales/it/shell.json:135), titolo «Notifiche» (locales/it/ess.json:1078)",
+      "gravita": "lieve",
+      "classe": "titolo-diverso-dalla-voce",
+      "proposta": "Titolo uguale alla voce"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce chiede notification read:self (000544_le_voci_di_filiali_team_scenari_percorsi_notifiche_agenti_e_abbinamento.sql:63), lo stesso permesso delle due rotte (me/routes.ts:413, me/routes.ts:418); senza, la pagina dichiara l'accesso negato (page.tsx:36)"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lib/menu-albero.ts:355 la rotta è una voce del sottogruppo"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "preferenze della persona: perimetro del gruppo"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "attesa col solo testo (me/security/privacy-notifiche.tsx:38)",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro della tabella"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nove tipi sempre presenti: nessun vuoto"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'errore dice solo «Non è stato possibile caricare le preferenze» (me/security/privacy-notifiche.tsx:39; locales/it/ess.json:705), senza codice, identificativo né «Riprova»",
+      "gravita": "lieve",
+      "classe": "errore-senza-codice-ne-riprova",
+      "proposta": "StatoErrore, come le sorelle"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "StatoNegato se manca il permesso (page.tsx:36)"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una sola sezione"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il riquadro degli agenti sta in testa (components/intestazione-pagina.tsx:43)"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il riquadro apre l'area personale (lib/quadro-aree.ts:51) e parla di obiettivi e formazione (quadro/lenti.ts:623-661), niente su avvisi spenti che portano un'azione",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Segnale su un tipo d'azione spento"
+    },
+    {
+      "criteri": [
+        "AG-03",
+        "AG-04",
+        "AG-09",
+        "AG-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta, decisione o verifica d'agente"
+    },
+    {
+      "criteri": [
+        "AG-06",
+        "AG-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i segnali del riquadro sono frasi (quadro/lenti.ts:657)"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il cambio di preferenza esiste come rotta (me/routes.ts:417-418); se l'assistente lo sappia fare non si legge da qui",
+      "misura": "python docs/kb/tools/check_concetti_agente.py e l'elenco degli strumenti dell'assistente per «notifiche»"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun colore di significato"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni casella ha il nome d'accesso con tipo e canale (me/security/privacy-notifiche.tsx:55, me/security/privacy-notifiche.tsx:60)"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dati in text-sm (me/security/privacy-notifiche.tsx:41)"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo di pagina, h2 della carta, tabella con didascalia (me/security/privacy-notifiche.tsx:36, me/security/privacy-notifiche.tsx:42)"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-02",
+        "RS-03",
+        "RS-05",
+        "RS-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "solo preferenze della persona"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i comandi si mostrano solo con il permesso (me/security/privacy-notifiche.tsx:33)"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce personale senza classi, di proposito (000315_classi_di_dato_delle_voci_di_menu.sql:24)"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in Workday le notifiche si leggono e le azioni stanno nella posta (scheda di collaudo, B6); qui la voce delle notifiche non ne mostra nessuna (page.tsx:27-33)",
+      "gravita": "lieve",
+      "classe": "pagina-doppione",
+      "proposta": "La voce mostra le notifiche"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "chi apre «Le mie notifiche» trova caselle di preferenza (page.tsx:27)",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Contenuto uguale al nome"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun segnaposto"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di impostazioni"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazione e componenti comuni (page.tsx:24-37)"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il canale email parte solo con SMTP configurato (lib/notifications/digest.ts:7-8)",
+      "misura": "sulla VM di produzione: il timer del riepilogo gira e il mailer manda davvero (log dell'ultima corsa)"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento interno"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Preferenze di notifica",
+      "evidenza": "la casella «email» per tipo di avviso (me/security/privacy-notifiche.tsx:60-62, montata in page.tsx:27) si salva e si mostra come attiva, ma la posta parte solo come riepilogo periodico e solo se il server ha SMTP configurato; senza credenziali il mittente non invia niente (lib/notifications/digest.ts:4-8): la pagina non dice né l'una né l'altra cosa",
+      "gravita": "media",
+      "classe": "configurato-mostrato-come-vigente",
+      "proposta": "Sopra la colonna email: «riepilogo periodico»; se la posta del server non è configurata, la colonna lo dice e non si offre come attiva"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "la lente degli obiettivi conta solo quelli a rischio, bloccati o scaduti e altrimenti dice «I tuoi N obiettivi aperti sono nei tempi» (quadro/lenti.ts:627, 639): non confronta l'avanzamento con la quota di tempo trascorsa fra inizio e scadenza, che lo schema conserva (db/migrations/000037_sys_goals_okrs_scaffold.sql:129-132), così un obiettivo al 10% a un mese dalla scadenza risulta nei tempi",
+      "gravita": "media",
+      "classe": "calcolo-che-ignora-il-calendario",
+      "proposta": "Confrontare goal_progress_percent con la quota attesa a oggi fra goal_start_date e goal_due_date e dire in ritardo chi sta sotto di una soglia dichiarata"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra punteggi che la piattaforma calcola sulla persona"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è una pagina di controllo degli agenti: è area personale (ADR-0011) e non promette comandi per sospendere, ritirare o approvare agenti"
+    },
+    {
+      "criteri": [
+        "AG-12",
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "il quadro in testa mostra avvisi prodotti da regole SQL a soglia fissa (quadro/lenti.ts:624-663); il percorso di «Risolvi» dice che «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111; components/quadro-insight.tsx:53-64), ma nessun modello ragiona e il nome dell'agente non apre nessuna scheda con mandato, versione e consumo (ADR-0063 D9, D2)",
+      "gravita": "lieve",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Nel percorso chiamare regola ciò che è una regola e dirne la soglia; il nome di un agente compare solo quando un agente vero prepara la proposta, e apre la sua scheda"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "la rotta prende l'area «personale» per prefisso (lib/quadro-aree.ts:51), così la pagina mostra gli avvisi su obiettivi aperti e formazione in scadenza (quadro/lenti.ts:624-663), che con le preferenze di notifica non c'entrano",
+      "gravita": "media",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "Aree del quadro per pagina e non per prefisso: su questa pagina nessun avviso, o uno del suo argomento"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "ogni voce del quadro ha titolo, dettaglio e «Risolvi» o il collegamento all'azione (components/quadro-insight.tsx:41-75), ma nessun comando per dire se l'avviso è stato utile o sbagliato e perché: il giudizio non torna a chi lo produce (ADR-0063 D7)",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Per voce: utile, inutile, sbagliato perché; il giudizio si registra e torna alla regola o all'agente che ha prodotto l'avviso"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni lettura è per l'utente collegato, che appartiene a un solo tenant: preferenze (modules/me/repository.ts:1458-1464)"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra dati riservati (valutazioni, rischio di uscita, retribuzione, successione)"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "le preferenze sono scelte, non testi su di sé"
+    }
+  ]
 }

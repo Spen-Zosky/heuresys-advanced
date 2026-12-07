@@ -1,1147 +1,1371 @@
 {
- "rotta": "/tenant-processes",
- "gruppo": "ORGANIZZAZIONE",
- "sottogruppo": "Workflows › Processi",
- "voce": "Processi del tenant",
- "file": "apps/web/src/app/(authenticated)/tenant-processes/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tenant-processes/page.tsx:60-64 una sola fonte, `/v1/processes?level=1`, processi del tenant: struttura organizzativa, coerente con il gruppo ORGANIZZAZIONE"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "processes/service.ts:15-20 elenco e matrice sono entrambi del tenant (o di tutti i tenant per un mandato di piattaforma), con la scelta del tenant in tenant-processes/page.tsx:97-105"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le sei voci di Workflows › Processi mostrano tre oggetti diversi senza dirlo nella voce: processi del tenant (qui e in /dashboard/process, blocchi.ts:293-320 rielenca gli stessi processi), processi del modello (/processes e /process-owner, lo stesso elenco /v1/blueprint-processes), richieste (/approvals); vedi la tavola delle sorelle nella scheda",
-   "gravita": "media",
-   "classe": "rami-sorelli-disarmonici",
-   "proposta": "Un oggetto per voce e un nome che lo dice: Processi del Tenant (elenco), Andamento dei Processi (esecuzione), Modello dei Processi (catalogo con RACI dentro), Approvazioni; la console RACI diventa una scheda del modello"
-  },
-  {
-   "criteri": [
-    "PC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "tenant-processes/page.tsx:107-115 si apre con la riga del glossario e due schede (elenco, matrice): nessuna sintesi, nessuna tendenza, nessuna eccezione prima del dettaglio",
-   "gravita": "media",
-   "classe": "processi-solo-modello-senza-esecuzione",
-   "proposta": "In testa una fascia di sintesi: processi senza responsabile, attività senza unità, processi con approvazioni ferme, poi l'elenco"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la matrice conta «processi e sottoprocessi» (matrice-processi.tsx:58) mentre l'elenco conta i soli processi di primo livello (tenant-processes/page.tsx:96)",
-   "misura": "GET /v1/processes?level=1 e GET /v1/processes/matrice su RTL: il numero di processi di livello 1 deve coincidere nelle due risposte"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "processes/routes.ts:21-25 richiede organization_unit_processes:read; processes/service.ts:15 filtra solo sul tenant: chi ha il permesso vede tutti i processi del tenant",
-   "misura": "SELECT r.auth_role_code FROM sys.sys_auth_role_permissions … WHERE permission = 'organization_unit_processes:read' su RTL: quali ruoli vedono la voce, e se un capo di filiale la vede"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "tenant-processes/page.tsx:92-96 intestazione con descrizione generica e il solo conteggio: non dice di quale azienda né a che data",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Sotto il titolo: azienda, numero di processi, sottoprocessi e attività, data dell'ultimo aggiornamento del modello"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "blocchi.ts:293-320 la vista «Processi attivi» di /dashboard/process ripete lo stesso elenco di processi del tenant con sottoprocessi, unità e attività (stesse sottoquery di processes/repository.ts:53-58)",
-   "gravita": "media",
-   "classe": "pagina-doppione",
-   "proposta": "La Panoramica dei processi smette di rielencare i processi e mostra l'esecuzione; l'elenco resta solo qui"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "lo stesso «numero di unità per processo» è calcolato due volte: processes/repository.ts:57-58 e blocchi.ts:299-300",
-   "misura": "su RTL confrontare unitCount di /v1/processes?level=1 con il dettaglio di /v1/dashboard/catalog/process/data per ogni processo"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "tenant-processes/page.tsx:29-54 nessuna colonna né riga dice quando il processo è stato aggiornato o da quale modello viene (il dato modelProcessName esiste in processes/repository.ts:50 ma non si mostra)",
-   "gravita": "lieve",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Una riga sotto il titolo con la versione del modello e la data dell'ultima modifica; la colonna Responsabile con «da quando»"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tenant-processes/page.tsx:42-47 il processo senza posizione responsabile dice «Nessuna posizione responsabile» e non un vuoto; i conteggi vengono dal server come interi (processes/repository.ts:53-58)"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "numeri di sottoprocessi, attività e unità",
-   "misura": "su RTL: GET /v1/processes?level=1 e controllo che nessun processo abbia 0 attività o 0 unità senza motivo"
-  },
-  {
-   "criteri": [
-    "VD-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tenant-processes/page.tsx:49-51 colonne «Sottoprocessi», «Attività», «Unità»: il nome della colonna è l'unità del conteggio"
-  },
-  {
-   "criteri": [
-    "VD-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna misura di flusso: conteggi di struttura"
-  },
-  {
-   "criteri": [
-    "VD-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "i nomi dei processi vengono dal modello di settore",
-   "misura": "su RTL: elenco dei 21 processi di livello 1 e controllo che siano processi del credito (I21)"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la colonna Responsabile dipende da tenant_process_owner_position_id (processes/repository.ts:40-49)",
-   "misura": "SELECT count(*) FILTER (WHERE tenant_process_owner_position_id IS NULL) FROM sys.sys_tenant_processes WHERE tenant = RTL AND level = 1"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "nomi dei processi dal database",
-   "misura": "su RTL: nessun processo con nome di prova (E2E, ZZZ, test)"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "processes/service.ts:18-20 il server restituisce l'insieme intero e il totale è la sua lunghezza; tenant-processes/page.tsx:96 conta le righe filtrate"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna data a video"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "processes/repository.ts:65-76 nessun DISTINCT necessario (una riga per processo), ma il nome può ripetersi fra processi",
-   "misura": "su RTL: SELECT tenant_process_name, count(*) … GROUP BY 1 HAVING count(*) > 1 al livello 1"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il commento in testa (tenant-processes/page.tsx:3-11) dice che cosa conta, non quale decisione serve; la pagina risponde a «quali processi esistono», non a «quali processi vanno male»",
-   "gravita": "media",
-   "classe": "processi-solo-modello-senza-esecuzione",
-   "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
-  },
-  {
-   "criteri": [
-    "VA-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "tenant-processes/page.tsx:49-51 sottoprocessi, attività e unità sono conteggi di struttura: nessun dato di gestione (carico, durata, ritardo, costo)",
-   "gravita": "grave",
-   "classe": "processi-solo-modello-senza-esecuzione",
-   "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
-  },
-  {
-   "criteri": [
-    "VA-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun termine di confronto per processo (processo simile, media del tenant, obiettivo)",
-   "gravita": "media",
-   "classe": "processi-solo-modello-senza-esecuzione",
-   "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
-  },
-  {
-   "criteri": [
-    "VA-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna tendenza: la pagina mostra la configurazione di oggi, non come sono andati i processi nei 36 mesi di RTL",
-   "gravita": "media",
-   "classe": "processi-solo-modello-senza-esecuzione",
-   "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
-  },
-  {
-   "criteri": [
-    "VA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna anomalia segnalata (processo senza responsabile o attività senza unità restano righe come le altre)",
-   "gravita": "media",
-   "classe": "processi-solo-modello-senza-esecuzione",
-   "proposta": "Le lacune della configurazione diventano segnali in testa, con il motivo e il comando per correggerle"
-  },
-  {
-   "criteri": [
-    "VA-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "niente di sommerso: i processi non mostrano avanzamento, ritardi, colli di bottiglia né richieste ferme, che è ciò che Enzo chiede ai processi",
-   "gravita": "grave",
-   "classe": "processi-solo-modello-senza-esecuzione",
-   "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
-  },
-  {
-   "criteri": [
-    "VA-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "i conteggi non si aprono per unità, sede o divisione; la matrice è l'unica scomposizione ed è per ruolo RACI",
-   "gravita": "lieve",
-   "classe": "processi-solo-modello-senza-esecuzione",
-   "proposta": "Filtri per divisione e sede sopra elenco e matrice"
-  },
-  {
-   "criteri": [
-    "VA-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "la pagina non elenca problemi"
-  },
-  {
-   "criteri": [
-    "VA-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuno scenario: che cosa succede se un'unità esce da un processo o una posizione responsabile resta scoperta",
-   "gravita": "lieve",
-   "classe": "processi-solo-modello-senza-esecuzione",
-   "proposta": "Collegamento allo scenario what-if sulla struttura con il processo già scelto"
-  },
-  {
-   "criteri": [
-    "VA-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tenant-processes/page.tsx:29-54 tabella compatta di sei colonne, nessun riquadro vuoto"
-  },
-  {
-   "criteri": [
-    "VA-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuna colonna senza decisione: niente identificativi né date di creazione"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tenant-processes/page.tsx:35 il nome apre la scheda del processo; matrice-processi.tsx:77 anche dalla matrice"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "elenco tabellare per un inventario, matrice per la partecipazione: forme adatte"
-  },
-  {
-   "criteri": [
-    "RA-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "Enzo chiede per i processi flussi, grafi e la catena processo → sottoprocessi → attività → unità: qui solo tabella e matrice; i diagrammi stanno in un'altra voce (Ispeziona) e nella scheda",
-   "gravita": "media",
-   "classe": "rami-sorelli-disarmonici",
-   "proposta": "Nella pagina un albero processo → sottoprocessi → attività → unità che si espande, e il passaggio diretto al diagramma"
-  },
-  {
-   "criteri": [
-    "RA-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tenant-processes/page.tsx:42-47 responsabile come persona e posizione, non come codice"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tenant-processes/page.tsx:49-51 numeri con `fmt.numero` (useFormat)"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "matrice-processi.tsx:28-33 ruoli in scala di grigi con trame, senza colori scritti a mano"
-  },
-  {
-   "criteri": [
-    "RA-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "conteggi interi"
-  },
-  {
-   "criteri": [
-    "RA-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico a barre"
-  },
-  {
-   "criteri": [
-    "RA-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun organigramma né grafo nella pagina (i diagrammi stanno in Ispeziona)"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/blueprints.json processiDelTenant.columns: Processo, Responsabile, Sottoprocessi, Attività, Unità"
-  },
-  {
-   "criteri": [
-    "ET-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "blueprints.json processiDelTenant: nessun aiuto su che cosa si conta in «Unità» (unità con un ruolo RACI, processes/repository.ts:57-58) e in «Attività» (anche dei sottoprocessi, :53-55); il glossario ha la voce `partecipazioneUnita` ma la tabella non la collega",
-   "gravita": "lieve",
-   "classe": "indicatore-senza-glossario",
-   "proposta": "InfoTip sulle intestazioni con le voci del glossario già scritte"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "matrice-processi.tsx:77-79 ogni riga della matrice comincia con il codice del processo in carattere monospazio, e blueprints.json processiDelTenant.matrice.spiega invita a cliccare «sul codice»",
-   "gravita": "media",
-   "classe": "codice-tecnico-a-video",
-   "proposta": "Il collegamento è il nome; il codice esce dalla matrice"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/shell.json:195 il sottogruppo si chiama «Workflows», in inglese nella barra italiana (e menu-albero.ts:411 «Workflow» come etichetta di ripiego)",
-   "gravita": "media",
-   "classe": "termine-inglese-a-video",
-   "proposta": "«Workflows» diventa «Flussi di lavoro» (o «Processi e progetti») in locales/it/shell.json nav.gruppi.org_scenari; nessun termine inglese nelle pagine italiane"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "tenant-processes/page.tsx:40-47 «Responsabile» è la persona della posizione proprietaria; in /process-owner «Responsabile» è un'unità con ruolo OWNER (hr.json processOwner.raci.roles.OWNER) e nella matrice la sigla R è l'unità: due definizioni dello stesso termine",
-   "gravita": "media",
-   "classe": "due-responsabili-di-processo",
-   "proposta": "Due nomi: «Titolare del processo» (persona, dalla posizione) e «Unità responsabile» (RACI), usati uguali in tutte le pagine"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "processes/repository.ts:26 NOME_UTENTE compone «Cognome, Nome»"
-  },
-  {
-   "criteri": [
-    "ET-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "blueprints.json processiDelTenant.count/count_one: plurali di i18next"
-  },
-  {
-   "criteri": [
-    "ET-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "schede «Elenco» e «Matrice processi × unità»: dicono che cosa si trova"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "blueprints.json processiDelTenant.emptyDescription «L'azienda non ha ancora processi attivi»: testo umano"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "«Processi» conta i processi di livello 1 attivi (processes/repository.ts:65-76), come dice il titolo"
-  },
-  {
-   "criteri": [
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "tenant-processes/page.tsx:29-54 le colonne servono a un inventario; per gestire mancano stato di salute, richieste in attesa, ultima esecuzione",
-   "gravita": "media",
-   "classe": "processi-solo-modello-senza-esecuzione",
-   "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
-  },
-  {
-   "criteri": [
-    "TB-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "intestazioni brevi e parlanti"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 1440 px della tabella"
-  },
-  {
-   "criteri": [
-    "TB-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "matrice-processi.tsx:59-69 la matrice scorre in orizzontale (`overflow-auto`, una colonna per unità con intestazione verticale)",
-   "gravita": "lieve",
-   "classe": "matrice-larga-senza-filtro",
-   "proposta": "Filtro per divisione o sede sopra la matrice, così le colonne entrano a 1440 px; la scheda elenco resta senza scorrimento"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "data-table-panel.tsx:131 pagine da 25 righe; matrice-processi.tsx:59 altezza fissa al 70% con scorrimento interno"
-  },
-  {
-   "criteri": [
-    "TB-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "processes/repository.ts:72 ordine per nome; le colonne non si ordinano (data-table-panel.tsx non ha ordinamento per colonna)",
-   "gravita": "lieve",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Intestazioni ordinabili in EntityTable"
-  },
-  {
-   "criteri": [
-    "TB-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "21 processi: meno di una pagina (dato dal commento di blocchi.ts:288)"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna colonna di stato"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "data-table-panel.tsx:285-288 cella vuota con «—»; tenant-processes/page.tsx:47 il responsabile mancante ha la frase"
-  },
-  {
-   "criteri": [
-    "TB-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tenant-processes/page.tsx:35 la riga apre la scheda del processo, con dieci schede (blueprints.json processiDelTenant.scheda.tabs)"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta (data-table-panel.tsx:205 sceglie le colonne su mobile)",
-   "misura": "processo A: schermata a 390 px"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "inventario: un totale per colonna non serve a decidere"
-  },
-  {
-   "criteri": [
-    "SP-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una sola colonna di contenuto, niente sezioni affiancate"
-  },
-  {
-   "criteri": [
-    "SP-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il primo schermo è un tabulato (elenco) con la riga del glossario sopra",
-   "gravita": "media",
-   "classe": "processi-solo-modello-senza-esecuzione",
-   "proposta": "Prima la sintesi con i segnali, poi l'elenco"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tenant-processes/page.tsx:108-115 elenco e matrice in schede orizzontali che l'indirizzo ricorda (schede-pagina.tsx:28-44)"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tenant-processes/page.tsx:92 PageHeader comune"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tenant-processes/page.tsx:91 `mx-auto max-w-7xl space-y-6 px-6 pb-8`, lo stesso contenitore di DataTablePanel (data-table-panel.tsx:381)"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la cosa più evidente è il conteggio dei processi; nessun dato di rischio ha peso visivo",
-   "gravita": "lieve",
-   "classe": "processi-solo-modello-senza-esecuzione",
-   "proposta": "La fascia dei segnali in testa"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: schermate a 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "IN-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "data-table-panel.tsx:266-271 un clic sulla riga fuori dal nome apre la finestra «scheda-riga» (:297-301) con le stesse sei colonne già visibili",
-   "gravita": "media",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "Una riga senza pagina propria apre una finestra solo se porta di più della riga (la catena: persone, fasi, richieste, storia); altrimenti la riga non è cliccabile. Correzione in data-table-panel.tsx, non pagina per pagina"
-  },
-  {
-   "criteri": [
-    "IN-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "processo/oggetto-contato.tsx:31-38 il pulsante apre la finestra dei cinque sensi di «processo»; nessun gestore vuoto"
-  },
-  {
-   "criteri": [
-    "IN-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuna azione di scrittura nella pagina"
-  },
-  {
-   "criteri": [
-    "IN-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna azione"
-  },
-  {
-   "criteri": [
-    "IN-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun lavoro bloccante"
-  },
-  {
-   "criteri": [
-    "IN-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "processo/oggetto-contato.tsx:40-85 la finestra del glossario è ampia e spiega di più (OK); la finestra della riga (data-table-panel.tsx:297-301) è media e ripete la riga",
-   "gravita": "lieve",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "Una riga senza pagina propria apre una finestra solo se porta di più della riga (la catena: persone, fasi, richieste, storia); altrimenti la riga non è cliccabile. Correzione in data-table-panel.tsx, non pagina per pagina"
-  },
-  {
-   "criteri": [
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tenant-processes/page.tsx:35 nome sottolineato al passaggio e cliccabile"
-  },
-  {
-   "criteri": [
-    "IN-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scrittura"
-  },
-  {
-   "criteri": [
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "schede-pagina.tsx:28-44 la scheda aperta sta nell'indirizzo; il filtro Tenant (tenant-processes/page.tsx:59) no, ma vale solo per i mandati di piattaforma"
-  },
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «ORGANIZZAZIONE»"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "voce di menu",
-   "evidenza": "menu-testi.ts:11-25 `inizialeMaiuscola` lascia maiuscola solo la prima parola: «Processi del tenant» resta con le parole piene minuscole",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "menu-testi.ts:11-25 mette maiuscola l'iniziale di ogni parola piena e lascia minuscoli articoli e preposizioni, come vuole la regola confermata da Enzo il 2026-12-07"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "voce «Processi del tenant» (shell.json:117), titolo «Processi» (blueprints.json processiDelTenant.title)",
-   "gravita": "lieve",
-   "classe": "titolo-diverso-dalla-voce",
-   "proposta": "Titolo uguale alla voce"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "000502_i_processi_del_tenant_hanno_una_voce_di_menu.sql:39-41 voce e rotta con lo stesso permesso organization_unit_processes:read"
-  },
-  {
-   "criteri": [
-    "NV-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "rotta di primo livello nella barra; le schede figlie si aprono dal nome"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di primo livello"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "i processi del tenant stanno nella struttura dell'organizzazione"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "data-table-panel.tsx:145-147 e stato-pagina.tsx:32-44: durante il caricamento una riga «Caricamento» con la rotellina, non la forma della tabella",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro con la forma della tabella o dei riquadri al posto della riga «Caricamento» (stato-pagina.tsx:32-44)"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "blueprints.json processiDelTenant.emptyDescription e matrice.vuota dicono perché è vuoto"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tenant-processes/page.tsx:76-78 errore con messaggio umano; matrice-processi.tsx:45 StatoErrore con Riprova"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la voce compare solo con il permesso (000502:39-41)"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "elenco e matrice sono due chiamate indipendenti (tenant-processes/page.tsx:60-64, matrice-processi.tsx:38-42): una che cade non svuota l'altra"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "una chiamata per l'elenco con quattro sottoquery per riga (processes/repository.ts:40-58)",
-   "misura": "processo A: tempo di /v1/processes?level=1 e /v1/processes/matrice su RTL"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "errori di rete e di console si vedono solo dal vivo",
-   "misura": "processo A: aprire la pagina e usarne ogni comando registrando console e chiamate /v1/*"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna chiamata a segnali di agenti nella pagina: solo elenco e matrice RACI",
-   "gravita": "grave",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» sul perimetro della pagina (ritardi, colli di bottiglia, richieste ferme, processi senza responsabile), con fonte, regola e data, e la proposta da confermare"
-  },
-  {
-   "criteri": [
-    "AG-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale di agente (l'assenza è giudicata in AG-01)"
-  },
-  {
-   "criteri": [
-    "AG-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna proposta di agente nella pagina"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna modifica mostrata"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa quale contesto riceve",
-   "misura": "processo A: chiedere all'assistente sulla pagina «quali elementi vedi qui?» e confrontare con il perimetro della persona"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo d'agente, prompt o marcatore tecnico a video nella pagina"
-  },
-  {
-   "criteri": [
-    "AG-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna frase di sintesi sullo stato dei processi",
-   "gravita": "lieve",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» sul perimetro della pagina (ritardi, colli di bottiglia, richieste ferme, processi senza responsabile), con fonte, regola e data, e la proposta da confermare"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "le letture sono API (/v1/processes); data-table-panel.tsx:121-123 dichiara la tabella all'assistente",
-   "misura": "elenco degli strumenti del gateway dell'agente: esiste la lettura di /v1/processes e /v1/processes/matrice con lo stesso permesso?"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
-   "misura": "processo A: axe-core e giro da tastiera sulla pagina a 1440 px"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "matrice-processi.tsx:28-33 il ruolo ha la sigla oltre al tono"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "matrice-processi.tsx:67 e :88 intestazioni e celle con `title`; la tabella ha la didascalia (:61)"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "matrice-processi.tsx:14-16 tutto il testo a 12 px (`text-xs`)"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "intestazione-pagina.tsx:33 un h1; la matrice ha la caption"
-  },
-  {
-   "criteri": [
-    "RS-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dati di classe ACTIVITY (000558_le_voci_da_creare_della_sidebar_v7.sql:75-81 per i progetti; 000316 per il cruscotto): nessuna retribuzione né valutazione nella pagina"
-  },
-  {
-   "criteri": [
-    "RS-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun aggregato su retribuzioni o valutazioni: i conteggi sono di processi, attività, progetti o richieste"
-  },
-  {
-   "criteri": [
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nomi solo dei titolari delle posizioni responsabili: dato organizzativo, non personale"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun comando"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "SAP Signavio Process Insights applica il process mining ai log dei sistemi per mostrare colli di bottiglia, tempi di ciclo e throughput confrontati con riferimenti (https://learning.sap.com/courses/discovering-enterprise-automation-with-sap/identifying-inefficiencies-with-sap-signavio-process-insights, dal risultato di ricerca del 2026-12-07). Workday: la vista dei processi di business in corso elenca ogni passo con scadenza, data di completamento e autore, e i rapporti «awaiting action» dicono su chi pende la richiesta (doc.workday.com admin-guide de-de, Konzepte für Geschäftsprozess-Framework, dal risultato di ricerca del 2026-12-07; guida Workflow Aging Report, https://www.vumc.org/myworkday/sites/default/files/public_files/Training/FIN/Workflow_Aging_Report.pdf, dal risultato di ricerca del 2026-12-07). Noi mostriamo l'inventario dei processi e la matrice RACI, senza tempi, colli di bottiglia né passi in attesa",
-   "gravita": "grave",
-   "classe": "processi-solo-modello-senza-esecuzione",
-   "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "in dieci secondi si vede un elenco di nomi con tre conteggi: un inventario, non un processo che vive",
-   "gravita": "media",
-   "classe": "processi-solo-modello-senza-esecuzione",
-   "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la matrice può essere vuota se nessuna unità ha il legame al processo del tenant (processes/repository.ts:57-58)",
-   "misura": "su RTL: GET /v1/processes/matrice, numero di celle e di unità"
-  },
-  {
-   "criteri": [
-    "MK-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun uso della storia di 36 mesi: solo la configurazione corrente",
-   "gravita": "media",
-   "classe": "processi-solo-modello-senza-esecuzione",
-   "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "stessa intestazione, tabella e schede delle pagine curate (EntityTable, SchedePagina)"
-  },
-  {
-   "criteri": [
-    "MK-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "tenant-processes/page.tsx:107-115 si apre con la riga del glossario e due schede (elenco, matrice): nessuna sintesi, nessuna tendenza, nessuna eccezione prima del dettaglio",
-   "gravita": "grave",
-   "classe": "processi-solo-modello-senza-esecuzione",
-   "proposta": "In testa una fascia di sintesi: processi senza responsabile, attività senza unità, processi con approvazioni ferme, poi l'elenco"
-  },
-  {
-   "criteri": [
-    "VA-13"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "tenant-processes/page.tsx:29-54 nessuna colonna né riga dice quando il processo è stato aggiornato o da quale modello viene (il dato modelProcessName esiste in processes/repository.ts:50 ma non si mostra)",
-   "gravita": "lieve",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Una riga sotto il titolo con la versione del modello e la data dell'ultima modifica; la colonna Responsabile con «da quando»"
-  },
-  {
-   "criteri": [
-    "PC-09",
-    "VA-14",
-    "VA-15",
-    "RA-11",
-    "ET-11",
-    "ET-12",
-    "SP-08",
-    "IN-11",
-    "AG-09",
-    "MK-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-05",
-    "RS-06",
-    "RS-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/tenant-processes",
+  "gruppo": "ORGANIZZAZIONE",
+  "sottogruppo": "Workflows › Processi",
+  "voce": "Processi del tenant",
+  "file": "apps/web/src/app/(authenticated)/tenant-processes/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tenant-processes/page.tsx:60-64 una sola fonte, `/v1/processes?level=1`, processi del tenant: struttura organizzativa, coerente con il gruppo ORGANIZZAZIONE"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "processes/service.ts:15-20 elenco e matrice sono entrambi del tenant (o di tutti i tenant per un mandato di piattaforma), con la scelta del tenant in tenant-processes/page.tsx:97-105"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le sei voci di Workflows › Processi mostrano tre oggetti diversi senza dirlo nella voce: processi del tenant (qui e in /dashboard/process, blocchi.ts:293-320 rielenca gli stessi processi), processi del modello (/processes e /process-owner, lo stesso elenco /v1/blueprint-processes), richieste (/approvals); vedi la tavola delle sorelle nella scheda",
+      "gravita": "media",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Un oggetto per voce e un nome che lo dice: Processi del Tenant (elenco), Andamento dei Processi (esecuzione), Modello dei Processi (catalogo con RACI dentro), Approvazioni; la console RACI diventa una scheda del modello"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tenant-processes/page.tsx:107-115 si apre con la riga del glossario e due schede (elenco, matrice): nessuna sintesi, nessuna tendenza, nessuna eccezione prima del dettaglio",
+      "gravita": "media",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "In testa una fascia di sintesi: processi senza responsabile, attività senza unità, processi con approvazioni ferme, poi l'elenco"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la matrice conta «processi e sottoprocessi» (matrice-processi.tsx:58) mentre l'elenco conta i soli processi di primo livello (tenant-processes/page.tsx:96)",
+      "misura": "GET /v1/processes?level=1 e GET /v1/processes/matrice su RTL: il numero di processi di livello 1 deve coincidere nelle due risposte"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "processes/routes.ts:21-25 richiede organization_unit_processes:read; processes/service.ts:15 filtra solo sul tenant: chi ha il permesso vede tutti i processi del tenant",
+      "misura": "SELECT r.auth_role_code FROM sys.sys_auth_role_permissions … WHERE permission = 'organization_unit_processes:read' su RTL: quali ruoli vedono la voce, e se un capo di filiale la vede"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tenant-processes/page.tsx:92-96 intestazione con descrizione generica e il solo conteggio: non dice di quale azienda né a che data",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Sotto il titolo: azienda, numero di processi, sottoprocessi e attività, data dell'ultimo aggiornamento del modello"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blocchi.ts:293-320 la vista «Processi attivi» di /dashboard/process ripete lo stesso elenco di processi del tenant con sottoprocessi, unità e attività (stesse sottoquery di processes/repository.ts:53-58)",
+      "gravita": "media",
+      "classe": "pagina-doppione",
+      "proposta": "La Panoramica dei processi smette di rielencare i processi e mostra l'esecuzione; l'elenco resta solo qui"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "lo stesso «numero di unità per processo» è calcolato due volte: processes/repository.ts:57-58 e blocchi.ts:299-300",
+      "misura": "su RTL confrontare unitCount di /v1/processes?level=1 con il dettaglio di /v1/dashboard/catalog/process/data per ogni processo"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tenant-processes/page.tsx:29-54 nessuna colonna né riga dice quando il processo è stato aggiornato o da quale modello viene (il dato modelProcessName esiste in processes/repository.ts:50 ma non si mostra)",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Una riga sotto il titolo con la versione del modello e la data dell'ultima modifica; la colonna Responsabile con «da quando»"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tenant-processes/page.tsx:42-47 il processo senza posizione responsabile dice «Nessuna posizione responsabile» e non un vuoto; i conteggi vengono dal server come interi (processes/repository.ts:53-58)"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "numeri di sottoprocessi, attività e unità",
+      "misura": "su RTL: GET /v1/processes?level=1 e controllo che nessun processo abbia 0 attività o 0 unità senza motivo"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tenant-processes/page.tsx:49-51 colonne «Sottoprocessi», «Attività», «Unità»: il nome della colonna è l'unità del conteggio"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura di flusso: conteggi di struttura"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "i nomi dei processi vengono dal modello di settore",
+      "misura": "su RTL: elenco dei 21 processi di livello 1 e controllo che siano processi del credito (I21)"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la colonna Responsabile dipende da tenant_process_owner_position_id (processes/repository.ts:40-49)",
+      "misura": "SELECT count(*) FILTER (WHERE tenant_process_owner_position_id IS NULL) FROM sys.sys_tenant_processes WHERE tenant = RTL AND level = 1"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "nomi dei processi dal database",
+      "misura": "su RTL: nessun processo con nome di prova (E2E, ZZZ, test)"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "processes/service.ts:18-20 il server restituisce l'insieme intero e il totale è la sua lunghezza; tenant-processes/page.tsx:96 conta le righe filtrate"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna data a video"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "processes/repository.ts:65-76 nessun DISTINCT necessario (una riga per processo), ma il nome può ripetersi fra processi",
+      "misura": "su RTL: SELECT tenant_process_name, count(*) … GROUP BY 1 HAVING count(*) > 1 al livello 1"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il commento in testa (tenant-processes/page.tsx:3-11) dice che cosa conta, non quale decisione serve; la pagina risponde a «quali processi esistono», non a «quali processi vanno male»",
+      "gravita": "media",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tenant-processes/page.tsx:49-51 sottoprocessi, attività e unità sono conteggi di struttura: nessun dato di gestione (carico, durata, ritardo, costo)",
+      "gravita": "grave",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun termine di confronto per processo (processo simile, media del tenant, obiettivo)",
+      "gravita": "media",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna tendenza: la pagina mostra la configurazione di oggi, non come sono andati i processi nei 36 mesi di RTL",
+      "gravita": "media",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna anomalia segnalata (processo senza responsabile o attività senza unità restano righe come le altre)",
+      "gravita": "media",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Le lacune della configurazione diventano segnali in testa, con il motivo e il comando per correggerle"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "niente di sommerso: i processi non mostrano avanzamento, ritardi, colli di bottiglia né richieste ferme, che è ciò che Enzo chiede ai processi",
+      "gravita": "grave",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "i conteggi non si aprono per unità, sede o divisione; la matrice è l'unica scomposizione ed è per ruolo RACI",
+      "gravita": "lieve",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Filtri per divisione e sede sopra elenco e matrice"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non elenca problemi"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuno scenario: che cosa succede se un'unità esce da un processo o una posizione responsabile resta scoperta",
+      "gravita": "lieve",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Collegamento allo scenario what-if sulla struttura con il processo già scelto"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tenant-processes/page.tsx:29-54 tabella compatta di sei colonne, nessun riquadro vuoto"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna colonna senza decisione: niente identificativi né date di creazione"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tenant-processes/page.tsx:35 il nome apre la scheda del processo; matrice-processi.tsx:77 anche dalla matrice"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "elenco tabellare per un inventario, matrice per la partecipazione: forme adatte"
+    },
+    {
+      "criteri": [
+        "RA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Enzo chiede per i processi flussi, grafi e la catena processo → sottoprocessi → attività → unità: qui solo tabella e matrice; i diagrammi stanno in un'altra voce (Ispeziona) e nella scheda",
+      "gravita": "media",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Nella pagina un albero processo → sottoprocessi → attività → unità che si espande, e il passaggio diretto al diagramma"
+    },
+    {
+      "criteri": [
+        "RA-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tenant-processes/page.tsx:42-47 responsabile come persona e posizione, non come codice"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tenant-processes/page.tsx:49-51 numeri con `fmt.numero` (useFormat)"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "matrice-processi.tsx:28-33 ruoli in scala di grigi con trame, senza colori scritti a mano"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "conteggi interi"
+    },
+    {
+      "criteri": [
+        "RA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico a barre"
+    },
+    {
+      "criteri": [
+        "RA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun organigramma né grafo nella pagina (i diagrammi stanno in Ispeziona)"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/blueprints.json processiDelTenant.columns: Processo, Responsabile, Sottoprocessi, Attività, Unità"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blueprints.json processiDelTenant: nessun aiuto su che cosa si conta in «Unità» (unità con un ruolo RACI, processes/repository.ts:57-58) e in «Attività» (anche dei sottoprocessi, :53-55); il glossario ha la voce `partecipazioneUnita` ma la tabella non la collega",
+      "gravita": "lieve",
+      "classe": "indicatore-senza-glossario",
+      "proposta": "InfoTip sulle intestazioni con le voci del glossario già scritte"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "matrice-processi.tsx:77-79 ogni riga della matrice comincia con il codice del processo in carattere monospazio, e blueprints.json processiDelTenant.matrice.spiega invita a cliccare «sul codice»",
+      "gravita": "media",
+      "classe": "codice-tecnico-a-video",
+      "proposta": "Il collegamento è il nome; il codice esce dalla matrice"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/shell.json:195 il sottogruppo si chiama «Workflows», in inglese nella barra italiana (e menu-albero.ts:411 «Workflow» come etichetta di ripiego)",
+      "gravita": "media",
+      "classe": "termine-inglese-a-video",
+      "proposta": "«Workflows» diventa «Flussi di lavoro» (o «Processi e progetti») in locales/it/shell.json nav.gruppi.org_scenari; nessun termine inglese nelle pagine italiane"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tenant-processes/page.tsx:40-47 «Responsabile» è la persona della posizione proprietaria; in /process-owner «Responsabile» è un'unità con ruolo OWNER (hr.json processOwner.raci.roles.OWNER) e nella matrice la sigla R è l'unità: due definizioni dello stesso termine",
+      "gravita": "media",
+      "classe": "due-responsabili-di-processo",
+      "proposta": "Due nomi: «Titolare del processo» (persona, dalla posizione) e «Unità responsabile» (RACI), usati uguali in tutte le pagine"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "processes/repository.ts:26 NOME_UTENTE compone «Cognome, Nome»"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "blueprints.json processiDelTenant.count/count_one: plurali di i18next"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "schede «Elenco» e «Matrice processi × unità»: dicono che cosa si trova"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "blueprints.json processiDelTenant.emptyDescription «L'azienda non ha ancora processi attivi»: testo umano"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Processi» conta i processi di livello 1 attivi (processes/repository.ts:65-76), come dice il titolo"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tenant-processes/page.tsx:29-54 le colonne servono a un inventario; per gestire mancano stato di salute, richieste in attesa, ultima esecuzione",
+      "gravita": "media",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazioni brevi e parlanti"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px della tabella"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "matrice-processi.tsx:59-69 la matrice scorre in orizzontale (`overflow-auto`, una colonna per unità con intestazione verticale)",
+      "gravita": "lieve",
+      "classe": "matrice-larga-senza-filtro",
+      "proposta": "Filtro per divisione o sede sopra la matrice, così le colonne entrano a 1440 px; la scheda elenco resta senza scorrimento"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:131 pagine da 25 righe; matrice-processi.tsx:59 altezza fissa al 70% con scorrimento interno"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "processes/repository.ts:72 ordine per nome; le colonne non si ordinano (data-table-panel.tsx non ha ordinamento per colonna)",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Intestazioni ordinabili in EntityTable"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "21 processi: meno di una pagina (dato dal commento di blocchi.ts:288)"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna colonna di stato"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:285-288 cella vuota con «—»; tenant-processes/page.tsx:47 il responsabile mancante ha la frase"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tenant-processes/page.tsx:35 la riga apre la scheda del processo, con dieci schede (blueprints.json processiDelTenant.scheda.tabs)"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta (data-table-panel.tsx:205 sceglie le colonne su mobile)",
+      "misura": "processo A: schermata a 390 px"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "inventario: un totale per colonna non serve a decidere"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una sola colonna di contenuto, niente sezioni affiancate"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo è un tabulato (elenco) con la riga del glossario sopra",
+      "gravita": "media",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Prima la sintesi con i segnali, poi l'elenco"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tenant-processes/page.tsx:108-115 elenco e matrice in schede orizzontali che l'indirizzo ricorda (schede-pagina.tsx:28-44)"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tenant-processes/page.tsx:92 PageHeader comune"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tenant-processes/page.tsx:91 `mx-auto max-w-7xl space-y-6 px-6 pb-8`, lo stesso contenitore di DataTablePanel (data-table-panel.tsx:381)"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la cosa più evidente è il conteggio dei processi; nessun dato di rischio ha peso visivo",
+      "gravita": "lieve",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "La fascia dei segnali in testa"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: schermate a 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:266-271 un clic sulla riga fuori dal nome apre la finestra «scheda-riga» (:297-301) con le stesse sei colonne già visibili",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Una riga senza pagina propria apre una finestra solo se porta di più della riga (la catena: persone, fasi, richieste, storia); altrimenti la riga non è cliccabile. Correzione in data-table-panel.tsx, non pagina per pagina"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "processo/oggetto-contato.tsx:31-38 il pulsante apre la finestra dei cinque sensi di «processo»; nessun gestore vuoto"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione di scrittura nella pagina"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun lavoro bloccante"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "processo/oggetto-contato.tsx:40-85 la finestra del glossario è ampia e spiega di più (OK); la finestra della riga (data-table-panel.tsx:297-301) è media e ripete la riga",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Una riga senza pagina propria apre una finestra solo se porta di più della riga (la catena: persone, fasi, richieste, storia); altrimenti la riga non è cliccabile. Correzione in data-table-panel.tsx, non pagina per pagina"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tenant-processes/page.tsx:35 nome sottolineato al passaggio e cliccabile"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "schede-pagina.tsx:28-44 la scheda aperta sta nell'indirizzo; il filtro Tenant (tenant-processes/page.tsx:59) no, ma vale solo per i mandati di piattaforma"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «ORGANIZZAZIONE»"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "voce di menu",
+      "evidenza": "menu-testi.ts:11-25 `inizialeMaiuscola` lascia maiuscola solo la prima parola: «Processi del tenant» resta con le parole piene minuscole",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "menu-testi.ts:11-25 mette maiuscola l'iniziale di ogni parola piena e lascia minuscoli articoli e preposizioni, come vuole la regola confermata da Enzo il 2026-12-07"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Processi del tenant» (shell.json:117), titolo «Processi» (blueprints.json processiDelTenant.title)",
+      "gravita": "lieve",
+      "classe": "titolo-diverso-dalla-voce",
+      "proposta": "Titolo uguale alla voce"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "000502_i_processi_del_tenant_hanno_una_voce_di_menu.sql:39-41 voce e rotta con lo stesso permesso organization_unit_processes:read"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "rotta di primo livello nella barra; le schede figlie si aprono dal nome"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i processi del tenant stanno nella struttura dell'organizzazione"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:145-147 e stato-pagina.tsx:32-44: durante il caricamento una riga «Caricamento» con la rotellina, non la forma della tabella",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro con la forma della tabella o dei riquadri al posto della riga «Caricamento» (stato-pagina.tsx:32-44)"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "blueprints.json processiDelTenant.emptyDescription e matrice.vuota dicono perché è vuoto"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tenant-processes/page.tsx:76-78 errore con messaggio umano; matrice-processi.tsx:45 StatoErrore con Riprova"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce compare solo con il permesso (000502:39-41)"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "elenco e matrice sono due chiamate indipendenti (tenant-processes/page.tsx:60-64, matrice-processi.tsx:38-42): una che cade non svuota l'altra"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "una chiamata per l'elenco con quattro sottoquery per riga (processes/repository.ts:40-58)",
+      "misura": "processo A: tempo di /v1/processes?level=1 e /v1/processes/matrice su RTL"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e di console si vedono solo dal vivo",
+      "misura": "processo A: aprire la pagina e usarne ogni comando registrando console e chiamate /v1/*"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna chiamata a segnali di agenti nella pagina: solo elenco e matrice RACI",
+      "gravita": "grave",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una fascia «Che cosa hanno trovato gli agenti» sul perimetro della pagina (ritardi, colli di bottiglia, richieste ferme, processi senza responsabile), con fonte, regola e data, e la proposta da confermare"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale di agente (l'assenza è giudicata in AG-01)"
+    },
+    {
+      "criteri": [
+        "AG-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta di agente nella pagina"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna modifica mostrata"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa quale contesto riceve",
+      "misura": "processo A: chiedere all'assistente sulla pagina «quali elementi vedi qui?» e confrontare con il perimetro della persona"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente, prompt o marcatore tecnico a video nella pagina"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna frase di sintesi sullo stato dei processi",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una fascia «Che cosa hanno trovato gli agenti» sul perimetro della pagina (ritardi, colli di bottiglia, richieste ferme, processi senza responsabile), con fonte, regola e data, e la proposta da confermare"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "le letture sono API (/v1/processes); data-table-panel.tsx:121-123 dichiara la tabella all'assistente",
+      "misura": "elenco degli strumenti del gateway dell'agente: esiste la lettura di /v1/processes e /v1/processes/matrice con lo stesso permesso?"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
+      "misura": "processo A: axe-core e giro da tastiera sulla pagina a 1440 px"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "matrice-processi.tsx:28-33 il ruolo ha la sigla oltre al tono"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "matrice-processi.tsx:67 e :88 intestazioni e celle con `title`; la tabella ha la didascalia (:61)"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "matrice-processi.tsx:14-16 tutto il testo a 12 px (`text-xs`)"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazione-pagina.tsx:33 un h1; la matrice ha la caption"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dati di classe ACTIVITY (000558_le_voci_da_creare_della_sidebar_v7.sql:75-81 per i progetti; 000316 per il cruscotto): nessuna retribuzione né valutazione nella pagina"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aggregato su retribuzioni o valutazioni: i conteggi sono di processi, attività, progetti o richieste"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nomi solo dei titolari delle posizioni responsabili: dato organizzativo, non personale"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "SAP Signavio Process Insights applica il process mining ai log dei sistemi per mostrare colli di bottiglia, tempi di ciclo e throughput confrontati con riferimenti (https://learning.sap.com/courses/discovering-enterprise-automation-with-sap/identifying-inefficiencies-with-sap-signavio-process-insights, dal risultato di ricerca del 2026-12-07). Workday: la vista dei processi di business in corso elenca ogni passo con scadenza, data di completamento e autore, e i rapporti «awaiting action» dicono su chi pende la richiesta (doc.workday.com admin-guide de-de, Konzepte für Geschäftsprozess-Framework, dal risultato di ricerca del 2026-12-07; guida Workflow Aging Report, https://www.vumc.org/myworkday/sites/default/files/public_files/Training/FIN/Workflow_Aging_Report.pdf, dal risultato di ricerca del 2026-12-07). Noi mostriamo l'inventario dei processi e la matrice RACI, senza tempi, colli di bottiglia né passi in attesa",
+      "gravita": "grave",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in dieci secondi si vede un elenco di nomi con tre conteggi: un inventario, non un processo che vive",
+      "gravita": "media",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la matrice può essere vuota se nessuna unità ha il legame al processo del tenant (processes/repository.ts:57-58)",
+      "misura": "su RTL: GET /v1/processes/matrice, numero di celle e di unità"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun uso della storia di 36 mesi: solo la configurazione corrente",
+      "gravita": "media",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "stessa intestazione, tabella e schede delle pagine curate (EntityTable, SchedePagina)"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tenant-processes/page.tsx:107-115 si apre con la riga del glossario e due schede (elenco, matrice): nessuna sintesi, nessuna tendenza, nessuna eccezione prima del dettaglio",
+      "gravita": "grave",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "In testa una fascia di sintesi: processi senza responsabile, attività senza unità, processi con approvazioni ferme, poi l'elenco"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tenant-processes/page.tsx:29-54 nessuna colonna né riga dice quando il processo è stato aggiornato o da quale modello viene (il dato modelProcessName esiste in processes/repository.ts:50 ma non si mostra)",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Una riga sotto il titolo con la versione del modello e la data dell'ultima modifica; la colonna Responsabile con «da quando»"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "processes/repository.ts:68 l'elenco è dei processi del tenant, con sottoprocessi, attività e unità contati (tenant-processes/page.tsx:49-51)"
+    },
+    {
+      "criteri": [
+        "VA-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano con date"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una coda di lavoro: nessuna voce aspetta una decisione"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la matrice processi × unità è una tabella di ruoli, senza legami disegnati"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Processo», «Sottoprocessi» e «Tenant» ricevono le voci che descrivono proprio questi oggetti (it/common.json:2589-2595)"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Responsabile» è la persona titolare della posizione nell'elenco (it/blueprints.json:453, tenant-processes/page.tsx:41-47) e il ruolo di un'unità nella matrice (it/blueprints.json:562); e la legenda dice «R = responsabile» per OWNER (it/blueprints.json:546, it/blueprints.json:551), mentre il glossario dice «R esegue, A risponde del risultato» (it/common.json:2605-2607): la stessa lettera indica chi esegue e chi risponde",
+      "gravita": "media",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "Legenda RACI coerente con il glossario (A per OWNER, R per l'esecutrice) e «Responsabile» solo per la persona"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo di scrittura (tenant-processes/page.tsx:90-117)"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la matrice conta le unità su org_unit_process_tenant_process_id (processes/repository.ts:270-279), mentre /process-owner scrive le assegnazioni su org_unit_process_blueprint_process_id (organization-unit-processes/repository.ts:103-109): ciò che si assegna là non compare qui",
+      "gravita": "grave",
+      "classe": "raci-scritto-sul-modello-letto-sul-tenant",
+      "proposta": "Una sola chiave per il RACI, il processo del tenant, in scrittura e in lettura"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna decisione su una proposta in questa pagina"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna nota, appunto o strumento di lavorazione in tenant-processes/page.tsx:90-117"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna percentuale di raggiungimento di un obiettivo o di un indicatore"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna previsione né scenario"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun obbligo che nasca da una norma"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari what-if"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tenant-processes/page.tsx:108-115 ogni scheda contiene la sua parte: la tabella nell'elenco, la matrice nella sua scheda"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lenti.ts:505 il segnale dei processi senza responsabile, che compare qui (quadro-aree.ts:65), rimanda a /processes, il catalogo del modello senza la colonna del responsabile (processes/page.tsx:17-29), mentre il dato è in questa pagina (tenant-processes/page.tsx:40-47)",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Il rimando del segnale resta su /tenant-processes, filtrata sui processi senza responsabile"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro-aree.ts:65 l'area «processi» sceglie la lente dei processi senza responsabile, che gira solo sull'intero tenant (lenti.ts:492): per chi guida una catena torna zero, quadro/service.ts:96 la conta fra le verifiche e quadro-insight.tsx:94-99 scrive «Nessuna anomalia»",
+      "gravita": "media",
+      "classe": "verifica-esclusa-contata-come-fatta",
+      "proposta": "Le lenti che non girano sul perimetro di chi guarda non si contano fra le verifiche, e il quadro dice quali sono escluse"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun campo mascherato"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dei processi si mostra della persona solo il nome del titolare, come dichiara la dottrina delle classi (scope/data-classes.ts:269-277)"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna retribuzione, offerta, valutazione o scenario sulle persone"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la matrice mostra assegnazioni lette dalla tabella che la piattaforma usa, non regole o permessi"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la regola dell'area conta processi senza responsabile: nessuna grandezza che matura durante l'anno"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun punteggio calcolato sulla persona che guarda"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna decisione da dare a nome di chi guarda"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "risoluzione.ts:111 il percorso «Risolvi» del quadro dice «L'agente di area elenca che cosa è fuori posto e propone la correzione», ma i segnali sono lenti, query SQL fisse con la soglia scritta nel codice (lenti.ts:1-13): nessun modello ragiona, e il segnale non dice la sua soglia",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Chiamarle regole e dire la soglia nel segnale; «agente» solo dove ragiona un modello (ADR-0063 D9)"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "l'unico «agente» nominato è quello del percorso del quadro (risoluzione.ts:111), che è una regola fissa e non un agente: giudicato in AG-12"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/service.ts:59-65 chi vede solo sé stesso non riceve la regola dell'area, che non è personale, e al suo posto riceve le lenti personali dell'area «personale», cioè i propri obiettivi e la propria formazione (lenti.ts:624-626, lenti.ts:645-647): segnali che non parlano di questa pagina",
+      "gravita": "lieve",
+      "classe": "segnali-non-pertinenti-alla-pagina",
+      "proposta": "Per chi vede solo sé stesso, la regola dell'area sul suo perimetro o nessun quadro, non i segnali di un'altra area"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "schemas/quadro.ts:39-51 il segnale non ha un campo di giudizio e quadro-insight.tsx:34-77 offre solo «Risolvi» o il collegamento: nessun «utile» o «inutile, perché…» che torni a chi governa la regola",
+      "gravita": "media",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Un giudizio utile/inutile con il motivo su ogni segnale, registrato e letto da chi governa le regole (ADR-0063 D7)"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "processes/repository.ts:68 e processes/repository.ts:279 elenco e matrice filtrano il tenant"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato riservato (valutazione, rischio d'uscita, retribuzione, successione)"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo in cui la persona scrive qualcosa di sé"
+    }
+  ]
 }

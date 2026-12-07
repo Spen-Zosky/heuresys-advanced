@@ -1,882 +1,972 @@
 {
- "rotta": "/me/inbox",
- "gruppo": "IL MIO SPAZIO",
- "sottogruppo": "Comunicazioni",
- "voce": "Posta in arrivo",
- "file": "apps/web/src/app/(authenticated)/me/inbox/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «Il mio spazio» (locales/it/shell.json:13) si legge in maiuscolo"
-  },
-  {
-   "criteri": [
-    "NV-05",
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «Posta in arrivo» (locales/it/shell.json:93) e sottogruppo «Comunicazioni» (locales/it/shell.json:199) restano con le parole piene in minuscolo",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "Iniziale maiuscola per ogni parola piena della voce («Posta In Arrivo»); il sottogruppo «Comunicazioni» è già giusto"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "lib/agente/pagine-idonee.generated.ts:72 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
-   "misura": "processo A: domanda all'assistente su un dato della pagina con due persone di RTL (un impiegato di filiale e un capo con persone in catena)"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il tempo di risposta delle chiamate non si legge dal codice",
-   "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL, annotando le chiamate /v1/* lente"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "gli errori di rete e di console si vedono solo dal vivo",
-   "misura": "processo A: aprire e usare la pagina con una persona di RTL e leggere rete e console"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "le uscite dal guscio si vedono solo a video",
-   "misura": "processo A: schermate a 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto, tastiera e fuoco si misurano solo dal vivo",
-   "misura": "processo A: axe e giro da tastiera sulla pagina"
-  },
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "solo gli avvisi destinati alla persona (me/repository.ts:1432)"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "due sezioni dello stesso perimetro: le decisioni da dare (page.tsx:179-205) e il flusso degli avvisi (page.tsx:219-221)"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le tre sorelle di Comunicazioni non hanno niente in comune: preferenze in tabella (me/notifications/page.tsx:27), flusso di avvisi con le decisioni in testa (page.tsx:179, page.tsx:220), elenco di sondaggi senza scadenze (me/surveys/page.tsx:49-72); nessuna dice in testa che cosa è nuovo e che cosa scade",
-   "gravita": "media",
-   "classe": "sottogruppo-comunicazioni-disomogeneo",
-   "proposta": "Ossatura comune: conteggio del nuovo e del da fare, poi il contenuto"
-  },
-  {
-   "criteri": [
-    "PC-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "sintesi nei contatori (page.tsx:156-172), le decisioni da dare in testa (page.tsx:179-205), poi il dettaglio (page.tsx:220)"
-  },
-  {
-   "criteri": [
-    "PC-05",
-    "VD-10",
-    "ET-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«N notifiche» è il totale del server su ogni stato, archiviati compresi (me/repository.ts:1436-1437), mentre «non lette» si conta sulle sole righe caricate (page.tsx:132-134), che sono le ultime 50 (page.tsx:109; packages/shared/src/schemas/me.ts:783): oltre le 50 i non letti sono sottostimati e le due cifre non tornano",
-   "gravita": "media",
-   "classe": "totale-calcolato-sulle-righe-lette",
-   "proposta": "Conteggio dei non letti dal server; «N notifiche, di cui M non lette»"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "rotta self con notification:read:self (me/routes.ts:338) e filtro sulla persona (me/repository.ts:1432)"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la descrizione dice di che cosa parla (locales/it/ess.json:292)"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la posta è il solo posto personale delle decisioni da dare (page.tsx:179-205); la voce «Le mie approvazioni», che mostra altro, è giudicata sulla sua pagina"
-  },
-  {
-   "criteri": [
-    "PC-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun catalogo"
-  },
-  {
-   "criteri": [
-    "VD-01",
-    "IN-13"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le richieste che la persona deve approvare: la posta le ricava dagli avvisi non letti fra gli ultimi 50 (page.tsx:128-130), la proposta di delega le conta dai passi aperti assegnati (delegations/repository.ts:306; delegations/service.ts:319); con un avviso spento (lib/notifications/emit.ts:10-11) o oltre il cinquantesimo le due cifre divergono",
-   "gravita": "media",
-   "classe": "stessa-misura-da-calcolatori-diversi",
-   "proposta": "Le decisioni da dare lette dai passi aperti, come fa la delega"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ogni avviso dice quando è arrivato (page.tsx:144) ma non da chi: l'autore si registra (approvals/service.ts:216) e la risposta non lo porta (me/repository.ts:1417-1428)",
-   "gravita": "lieve",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Autore o fonte nella riga (persona, assistente, sistema)"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "errore detto come tale nel contatore e nella pagina (page.tsx:157, page.tsx:210), vuoto con StatoVuoto (page.tsx:212)"
-  },
-  {
-   "criteri": [
-    "VD-04",
-    "VD-05",
-    "VD-07",
-    "VD-13",
-    "VD-14"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "avvisi, non misure"
-  },
-  {
-   "criteri": [
-    "VD-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il flusso mostra gli ultimi 50 avvisi senza dirlo (page.tsx:109; packages/shared/src/schemas/me.ts:783), e il sottotitolo di riserva del componente dichiara «last 24h» (dist/index.mjs:9376), falso",
-   "gravita": "media",
-   "classe": "misura-senza-periodo",
-   "proposta": "Dire «gli ultimi N» e dare il seguito"
-  },
-  {
-   "criteri": [
-    "VD-08",
-    "VA-11"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ogni riga ripete priorità e stato (page.tsx:144): le richieste d'approvazione nascono tutte «Media» (time-off/service.ts:128; me-requests/service.ts:69) e lo stato resta «Non letta» finché non si decide, perché la pagina non segna mai letto (la rotta c'è, me/routes.ts:342-345)",
-   "gravita": "lieve",
-   "classe": "colonna-costante-o-vuota-per-costruzione",
-   "proposta": "Priorità solo quando non è quella di base; segnare letto all'apertura"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "date relative nella lingua di chi guarda (page.tsx:144) e date dei parametri formattate (page.tsx:91); le date dentro i titoli d'approvazione sono giudicate in RA-06"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la carta delle decisioni prende solo gli avvisi con l'indirizzo della richiesta (page.tsx:129), così il promemoria, che punta a «/approvals» (approvals/sla.ts:114), non la ripete; gli avvisi d'approvazione nascono con dedupe (approvals/service.ts:217)"
-  },
-  {
-   "criteri": [
-    "VA-01",
-    "VA-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "risponde a «che cosa mi è arrivato e che cosa devo decidere?» con le decisioni in testa (page.tsx:179-205)"
-  },
-  {
-   "criteri": [
-    "VA-03",
-    "VA-04",
-    "VA-06",
-    "VA-07",
-    "VA-09",
-    "VA-14",
-    "VA-16",
-    "VA-17"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "avvisi e decisioni: nessun confronto, tendenza, scomposizione, piano, norma o scenario"
-  },
-  {
-   "criteri": [
-    "VA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la segnalazione dell'agente dice il perché con i numeri (locales/it/ess.json:329, locales/it/ess.json:333) ma non propone un passo: è una riga di testo nel flusso (page.tsx:136-145)",
-   "gravita": "lieve",
-   "classe": "segnale-senza-azione-proposta",
-   "proposta": "Accanto alla segnalazione il passo proposto e il collegamento"
-  },
-  {
-   "criteri": [
-    "VA-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "le decisioni da dare stanno sopra il flusso (page.tsx:179); il flusso è per data, come una posta (me/repository.ts:1447)"
-  },
-  {
-   "criteri": [
-    "VA-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ogni riga ha oggetto, testo e tempo (page.tsx:141-144)"
-  },
-  {
-   "criteri": [
-    "VA-12",
-    "AG-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun avviso del flusso si apre: ogni evento è testo senza clic (dist/index.mjs:9387-9394) e l'indirizzo che l'avviso porta (page.tsx:41) si usa solo per le approvazioni (page.tsx:129); le segnalazioni degli agenti arrivano con l'indirizzo della fonte (modules/agent-signals/service.ts:211) e hanno la loro pagina (000544_le_voci_di_filiali_team_scenari_percorsi_notifiche_agenti_e_abbinamento.sql:61), ma la riga non ci porta; la rotta per segnare letto c'è (me/routes.ts:342-345) e nessuna pagina la chiama",
-   "gravita": "media",
-   "classe": "segnale-che-non-apre-il-suo-elenco",
-   "proposta": "Ogni riga apre il suo indirizzo e si segna letta"
-  },
-  {
-   "criteri": [
-    "VA-13"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la risposta porta indirizzo, lettura e archiviazione (packages/shared/src/schemas/me.ts:768-775): a video arrivano solo lo stato e l'indirizzo delle approvazioni (page.tsx:129, page.tsx:144)",
-   "gravita": "lieve",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Quando è stata letta; separare gli archiviati"
-  },
-  {
-   "criteri": [
-    "VA-15"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la carta «Approvazioni in attesa» mostra il solo titolo (page.tsx:190): non chi chiede, non da quanti giorni aspetta, non la scadenza del passo, che esiste e fa partire i promemoria (approvals/sla.ts:105-116); nessun conteggio in testa alla carta (page.tsx:182)",
-   "gravita": "grave",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "Per ogni decisione: chi chiede (Cognome Nome), da quando, entro quando; in testa quante e quante scadute"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "un flusso per gli avvisi, una lista con due pulsanti per le decisioni (page.tsx:185-202)"
-  },
-  {
-   "criteri": [
-    "RA-02",
-    "RA-03",
-    "RA-04",
-    "RA-08",
-    "RA-09",
-    "RA-10",
-    "RA-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico o numero da formattare"
-  },
-  {
-   "criteri": [
-    "RA-05",
-    "RA-06",
-    "ET-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il titolo di una richiesta di ferie è composto nel server in inglese, con il codice e le date ISO, «Time off VACATION 2026-… → 2026-… (Ng)» (time-off/service.ts:125), e così arriva nella carta delle decisioni (approvals/service.ts:210; page.tsx:190); il ripiego è «Approval required» (approvals/service.ts:350)",
-   "gravita": "media",
-   "classe": "testo-composto-nel-server",
-   "proposta": "Messaggio strutturato (codice e parametri) composto nella lingua di chi guarda, come per i promemoria (page.tsx:94-95)"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il colore viene dalla priorità prima che dallo stato: un avviso letto di priorità media resta giallo come uno da leggere (page.tsx:63-71), e ogni richiesta d'approvazione nasce media (time-off/service.ts:128)",
-   "gravita": "lieve",
-   "classe": "stato-senza-colore-di-significato",
-   "proposta": "Colore per stato (da leggere, letto), priorità solo come segno in più"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce e titolo «Posta in arrivo» (locales/it/shell.json:93; locales/it/ess.json:291)"
-  },
-  {
-   "criteri": [
-    "ET-02",
-    "ET-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun indicatore"
-  },
-  {
-   "criteri": [
-    "ET-04",
-    "VD-09",
-    "MK-02",
-    "MK-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la pagina passa al flusso solo il titolo (page.tsx:220) e il componente mette il suo sottotitolo di vetrina: «RBAC changes · auth events · migrations · last 24h» (dist/index.mjs:9376, dist/index.mjs:9383) sotto le notifiche di un dipendente; chi valuta lo legge nei primi dieci secondi",
-   "gravita": "media",
-   "classe": "testo-fisso-inglese-nel-componente",
-   "proposta": "Sottotitolo italiano della pagina, o componente senza sottotitolo di riserva"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la stessa cosa è «Posta in arrivo» nel titolo (locales/it/ess.json:291), «inbox» nell'errore (locales/it/ess.json:299), «notifiche» nel flusso (locales/it/ess.json:302), «avvisi» nelle preferenze (locales/it/ess.json:701)",
-   "gravita": "lieve",
-   "classe": "un-concetto-molti-nomi",
-   "proposta": "Un termine"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun nome di persona a video (page.tsx:190, page.tsx:141-144); la sua assenza è giudicata in VA-15"
-  },
-  {
-   "criteri": [
-    "ET-07",
-    "ET-08",
-    "ET-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "plurali con le forme al singolare (locales/it/ess.json:293-298), titoli chiari, vuoto e errore con parole umane (locales/it/ess.json:300-301)"
-  },
-  {
-   "criteri": [
-    "ET-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Notifiche» è il titolo del flusso degli avvisi ricevuti (locales/it/ess.json:302) e della pagina delle preferenze (locales/it/ess.json:1078)",
-   "gravita": "media",
-   "classe": "stesso-nome-per-concetti-diversi",
-   "proposta": "Due nomi per due cose"
-  },
-  {
-   "criteri": [
-    "TB-01",
-    "TB-02",
-    "TB-03",
-    "TB-04",
-    "TB-06",
-    "TB-08",
-    "TB-09",
-    "TB-10",
-    "TB-11",
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna tabella: un flusso di avvisi e una lista di decisioni"
-  },
-  {
-   "criteri": [
-    "TB-05",
-    "ST-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la pagina chiede gli avvisi senza limite (page.tsx:109) e riceve i primi 50 (packages/shared/src/schemas/me.ts:783), li mette in un solo riquadro che scorre (dist/index.mjs:9387) senza pagine né «altri»; il contatore dice il totale (page.tsx:157), il flusso no",
-   "gravita": "media",
-   "classe": "elenco-troncato-in-silenzio",
-   "proposta": "Pagine o «mostra altri», e «50 di N» sopra il flusso"
-  },
-  {
-   "criteri": [
-    "TB-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "l'API filtra per stato (packages/shared/src/schemas/me.ts:782) e la pagina non offre né «da leggere» né «archiviati»",
-   "gravita": "lieve",
-   "classe": "filtri-dell-api-non-esposti",
-   "proposta": "Filtro per stato"
-  },
-  {
-   "criteri": [
-    "SP-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il flusso scorre dentro la sua carta (dist/index.mjs:9387)"
-  },
-  {
-   "criteri": [
-    "SP-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il primo schermo mette le decisioni da dare (page.tsx:179)"
-  },
-  {
-   "criteri": [
-    "SP-03",
-    "SP-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "pagina corta: intestazione, carta delle decisioni, flusso con titoli h2 (page.tsx:182, page.tsx:220)"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "intestazione standard con i contatori (page.tsx:150-176)"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "max-w-5xl (page.tsx:149) contro max-w-4xl delle sorelle (me/notifications/page.tsx:23, me/surveys/page.tsx:23)",
-   "gravita": "lieve",
-   "classe": "larghezze-di-pagina-diverse",
-   "proposta": "Una larghezza per il sottogruppo"
-  },
-  {
-   "criteri": [
-    "SP-08",
-    "SP-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun modulo di scrittura né schede"
-  },
-  {
-   "criteri": [
-    "IN-01",
-    "IN-02",
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "i soli comandi sono Approva e Rifiuta, che decidono davvero (page.tsx:119-123); le righe del flusso non fingono un clic"
-  },
-  {
-   "criteri": [
-    "IN-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "i pulsanti si nascondono senza approval:decide, il permesso che la rotta chiede (page.tsx:125-126, page.tsx:191)"
-  },
-  {
-   "criteri": [
-    "IN-04",
-    "IN-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "Approva e Rifiuta decidono con un clic, senza conferma né commento (page.tsx:192, page.tsx:195); se la decisione fallisce la pagina tace: la mutazione non legge l'errore (page.tsx:119-123) e la riga torna com'era",
-   "gravita": "media",
-   "classe": "scrittura-senza-conferma",
-   "proposta": "Conferma con il riepilogo della richiesta, commento per il rifiuto, esito detto"
-  },
-  {
-   "criteri": [
-    "IN-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "durante una decisione tutti i pulsanti si spengono (page.tsx:192, page.tsx:195) senza animazione né segno sulla riga scelta",
-   "gravita": "lieve",
-   "classe": "attesa-senza-animazione",
-   "proposta": "Animazione sul pulsante premuto"
-  },
-  {
-   "criteri": [
-    "IN-06",
-    "IN-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna finestra né filtro da ricordare"
-  },
-  {
-   "criteri": [
-    "IN-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la decisione segna letto l'avviso del passo (approvals/repository.ts:554-563) e la pagina si rilegge (page.tsx:122)"
-  },
-  {
-   "criteri": [
-    "IN-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun rimando a video; la loro mancanza è giudicata in VA-12"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il titolo è la voce (locales/it/ess.json:291; locales/it/shell.json:93)"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la voce non chiede permessi (000050_sys_ui_interfaces_registry.sql:67) e la rotta chiede notification:read:self (me/routes.ts:338), dato a USER e READ_ONLY (000005_auth_foundation.sql:549, 000005_auth_foundation.sql:578); per gli altri ruoli non è misurato",
-   "misura": "psql sul tunnel 5433: i ruoli di RTL senza notification:read:self fra sys.sys_auth_role_permissions (ruoli che vedono la voce e riceverebbero 403)"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "lib/menu-albero.ts:356 la rotta è una voce del sottogruppo"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di primo livello"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "avvisi della persona: perimetro del gruppo"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "attesa con cerchio e testo (page.tsx:208; components/stato-pagina.tsx:42-43)",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro del flusso"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Non hai notifiche al momento» (locales/it/ess.json:301) non dice il passo dopo, per esempio le preferenze se un tipo è spento (me/notifications/page.tsx:27)",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "Rimando alle preferenze"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "StatoErrore con codice e «Riprova» (page.tsx:210)"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il 403 passa da StatoErrore, che dice l'accesso negato (page.tsx:210; components/stato-pagina.tsx:130-131)"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "i segnali e il riepilogo settimanale degli agenti arrivano nel flusso (locales/it/ess.json:323-339), e il riquadro sta in testa (components/intestazione-pagina.tsx:43)"
-  },
-  {
-   "criteri": [
-    "AG-03",
-    "AG-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna proposta d'agente da confermare né verifica dichiarata"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le segnalazioni degli agenti viaggiano come tipo SYSTEM (modules/agent-signals/service.ts:208) e nel flusso si riconoscono solo dal testo «Segnalazione:» (locales/it/ess.json:328); la riga non dice né agente né persona (page.tsx:144)",
-   "gravita": "lieve",
-   "classe": "autore-agente-non-distinto",
-   "proposta": "Segno dell'agente e nome di chi ha creato l'avviso"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "i testi d'agente si compongono dai parametri nella lingua di chi guarda (page.tsx:94-101)"
-  },
-  {
-   "criteri": [
-    "AG-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il riepilogo dell'assistente si legge come frase (locales/it/ess.json:325)"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la decisione è una rotta (/v1/approvals/:id/steps/:stepId/decide, page.tsx:121); se l'assistente abbia lo strumento con lo stesso permesso non si legge da qui",
-   "misura": "python docs/kb/tools/check_concetti_agente.py e l'elenco degli strumenti dell'assistente per «approva»"
-  },
-  {
-   "criteri": [
-    "AG-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "si approva o si rifiuta dalla riga con il solo titolo (page.tsx:190-198): né il testo della richiesta, né i passi, né il saldo di chi chiede; il dettaglio esiste (approvals/[id]/page.tsx:117, approvals/[id]/page.tsx:190) e l'avviso ne porta l'indirizzo (approvals/service.ts:215), ma la riga non ci porta",
-   "gravita": "grave",
-   "classe": "decisione-senza-vedere-la-proposta",
-   "proposta": "La riga apre il dettaglio; decidere da lì, o con il testo e i dati della richiesta accanto ai pulsanti"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "priorità e stato si leggono anche nel testo della riga (page.tsx:144); il conteggio dei non letti è testo (page.tsx:171)"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ogni riga ha due pulsanti «Approva» e «Rifiuta» senza il titolo nel nome accessibile (page.tsx:192-196): chi usa un lettore sente lo stesso nome per ogni richiesta",
-   "gravita": "lieve",
-   "classe": "nome-accessibile-generico",
-   "proposta": "aria-label con il titolo della richiesta"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "testi dei dati a 12 px o più (dist/index.mjs:9390-9392)"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "h1 della pagina, h2 della carta (page.tsx:182) e del flusso (dist/index.mjs:9382), lista con nome (dist/index.mjs:9387)"
-  },
-  {
-   "criteri": [
-    "RS-01",
-    "RS-02",
-    "RS-05",
-    "RS-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina personale: solo gli avvisi destinati alla persona"
-  },
-  {
-   "criteri": [
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "solo gli avvisi destinati alla persona (me/repository.ts:1432)"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "senza approval:decide i pulsanti non si mostrano (page.tsx:191)"
-  },
-  {
-   "criteri": [
-    "RS-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce personale senza classi, di proposito (000315_classi_di_dato_delle_voci_di_menu.sql:24)"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nella posta di Workday l'approvazione delle ferie mostra i saldi, le richieste precedenti e Approve, Send Back, Deny (scheda di collaudo, B6); qui il titolo e due pulsanti (page.tsx:190-198)",
-   "gravita": "media",
-   "classe": "decisione-senza-vedere-la-proposta",
-   "proposta": "Saldo e storico di chi chiede accanto alla decisione; «rimanda» oltre ad approva e rifiuta"
-  },
-  {
-   "criteri": [
-    "MK-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina personale"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "intestazione, stati e carte comuni (page.tsx:150-217)"
-  },
-  {
-   "criteri": [
-    "MK-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "avvisi prodotti da flussi veri: approvazioni, promemoria, segnalazioni degli agenti (approvals/service.ts:206-218; approvals/sla.ts:106-116; modules/agent-signals/service.ts:207-211)"
-  },
-  {
-   "criteri": [
-    "MK-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuno strumento interno"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/me/inbox",
+  "gruppo": "IL MIO SPAZIO",
+  "sottogruppo": "Comunicazioni",
+  "voce": "Posta in arrivo",
+  "file": "apps/web/src/app/(authenticated)/me/inbox/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «Il mio spazio» (locales/it/shell.json:13) si legge in maiuscolo"
+    },
+    {
+      "criteri": [
+        "NV-05",
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «Posta in arrivo» (locales/it/shell.json:93) e sottogruppo «Comunicazioni» (locales/it/shell.json:199) restano con le parole piene in minuscolo",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "Iniziale maiuscola per ogni parola piena della voce («Posta In Arrivo»); il sottogruppo «Comunicazioni» è già giusto"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "lib/agente/pagine-idonee.generated.ts:72 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con due persone di RTL (un impiegato di filiale e un capo con persone in catena)"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il tempo di risposta delle chiamate non si legge dal codice",
+      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL, annotando le chiamate /v1/* lente"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "gli errori di rete e di console si vedono solo dal vivo",
+      "misura": "processo A: aprire e usare la pagina con una persona di RTL e leggere rete e console"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "le uscite dal guscio si vedono solo a video",
+      "misura": "processo A: schermate a 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco si misurano solo dal vivo",
+      "misura": "processo A: axe e giro da tastiera sulla pagina"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "solo gli avvisi destinati alla persona (me/repository.ts:1432)"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "due sezioni dello stesso perimetro: le decisioni da dare (page.tsx:179-205) e il flusso degli avvisi (page.tsx:219-221)"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le tre sorelle di Comunicazioni non hanno niente in comune: preferenze in tabella (me/notifications/page.tsx:27), flusso di avvisi con le decisioni in testa (page.tsx:179, page.tsx:220), elenco di sondaggi senza scadenze (me/surveys/page.tsx:49-72); nessuna dice in testa che cosa è nuovo e che cosa scade",
+      "gravita": "media",
+      "classe": "sottogruppo-comunicazioni-disomogeneo",
+      "proposta": "Ossatura comune: conteggio del nuovo e del da fare, poi il contenuto"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "sintesi nei contatori (page.tsx:156-172), le decisioni da dare in testa (page.tsx:179-205), poi il dettaglio (page.tsx:220)"
+    },
+    {
+      "criteri": [
+        "PC-05",
+        "VD-10",
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«N notifiche» è il totale del server su ogni stato, archiviati compresi (me/repository.ts:1436-1437), mentre «non lette» si conta sulle sole righe caricate (page.tsx:132-134), che sono le ultime 50 (page.tsx:109; packages/shared/src/schemas/me.ts:783): oltre le 50 i non letti sono sottostimati e le due cifre non tornano",
+      "gravita": "media",
+      "classe": "totale-calcolato-sulle-righe-lette",
+      "proposta": "Conteggio dei non letti dal server; «N notifiche, di cui M non lette»"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "rotta self con notification:read:self (me/routes.ts:338) e filtro sulla persona (me/repository.ts:1432)"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la descrizione dice di che cosa parla (locales/it/ess.json:292)"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la posta è il solo posto personale delle decisioni da dare (page.tsx:179-205); la voce «Le mie approvazioni», che mostra altro, è giudicata sulla sua pagina"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun catalogo"
+    },
+    {
+      "criteri": [
+        "VD-01",
+        "IN-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le richieste che la persona deve approvare: la posta le ricava dagli avvisi non letti fra gli ultimi 50 (page.tsx:128-130), la proposta di delega le conta dai passi aperti assegnati (delegations/repository.ts:306; delegations/service.ts:319); con un avviso spento (lib/notifications/emit.ts:10-11) o oltre il cinquantesimo le due cifre divergono",
+      "gravita": "media",
+      "classe": "stessa-misura-da-calcolatori-diversi",
+      "proposta": "Le decisioni da dare lette dai passi aperti, come fa la delega"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ogni avviso dice quando è arrivato (page.tsx:144) ma non da chi: l'autore si registra (approvals/service.ts:216) e la risposta non lo porta (me/repository.ts:1417-1428)",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Autore o fonte nella riga (persona, assistente, sistema)"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "errore detto come tale nel contatore e nella pagina (page.tsx:157, page.tsx:210), vuoto con StatoVuoto (page.tsx:212)"
+    },
+    {
+      "criteri": [
+        "VD-04",
+        "VD-05",
+        "VD-07",
+        "VD-13",
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "avvisi, non misure"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il flusso mostra gli ultimi 50 avvisi senza dirlo (page.tsx:109; packages/shared/src/schemas/me.ts:783), e il sottotitolo di riserva del componente dichiara «last 24h» (dist/index.mjs:9376), falso",
+      "gravita": "media",
+      "classe": "misura-senza-periodo",
+      "proposta": "Dire «gli ultimi N» e dare il seguito"
+    },
+    {
+      "criteri": [
+        "VD-08",
+        "VA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ogni riga ripete priorità e stato (page.tsx:144): le richieste d'approvazione nascono tutte «Media» (time-off/service.ts:128; me-requests/service.ts:69) e lo stato resta «Non letta» finché non si decide, perché la pagina non segna mai letto (la rotta c'è, me/routes.ts:342-345)",
+      "gravita": "lieve",
+      "classe": "colonna-costante-o-vuota-per-costruzione",
+      "proposta": "Priorità solo quando non è quella di base; segnare letto all'apertura"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "date relative nella lingua di chi guarda (page.tsx:144) e date dei parametri formattate (page.tsx:91); le date dentro i titoli d'approvazione sono giudicate in RA-06"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la carta delle decisioni prende solo gli avvisi con l'indirizzo della richiesta (page.tsx:129), così il promemoria, che punta a «/approvals» (approvals/sla.ts:114), non la ripete; gli avvisi d'approvazione nascono con dedupe (approvals/service.ts:217)"
+    },
+    {
+      "criteri": [
+        "VA-01",
+        "VA-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "risponde a «che cosa mi è arrivato e che cosa devo decidere?» con le decisioni in testa (page.tsx:179-205)"
+    },
+    {
+      "criteri": [
+        "VA-03",
+        "VA-04",
+        "VA-06",
+        "VA-07",
+        "VA-09",
+        "VA-14",
+        "VA-16",
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "avvisi e decisioni: nessun confronto, tendenza, scomposizione, piano, norma o scenario"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la segnalazione dell'agente dice il perché con i numeri (locales/it/ess.json:329, locales/it/ess.json:333) ma non propone un passo: è una riga di testo nel flusso (page.tsx:136-145)",
+      "gravita": "lieve",
+      "classe": "segnale-senza-azione-proposta",
+      "proposta": "Accanto alla segnalazione il passo proposto e il collegamento"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le decisioni da dare stanno sopra il flusso (page.tsx:179); il flusso è per data, come una posta (me/repository.ts:1447)"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni riga ha oggetto, testo e tempo (page.tsx:141-144)"
+    },
+    {
+      "criteri": [
+        "VA-12",
+        "AG-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun avviso del flusso si apre: ogni evento è testo senza clic (dist/index.mjs:9387-9394) e l'indirizzo che l'avviso porta (page.tsx:41) si usa solo per le approvazioni (page.tsx:129); le segnalazioni degli agenti arrivano con l'indirizzo della fonte (modules/agent-signals/service.ts:211) e hanno la loro pagina (000544_le_voci_di_filiali_team_scenari_percorsi_notifiche_agenti_e_abbinamento.sql:61), ma la riga non ci porta; la rotta per segnare letto c'è (me/routes.ts:342-345) e nessuna pagina la chiama",
+      "gravita": "media",
+      "classe": "segnale-che-non-apre-il-suo-elenco",
+      "proposta": "Ogni riga apre il suo indirizzo e si segna letta"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la risposta porta indirizzo, lettura e archiviazione (packages/shared/src/schemas/me.ts:768-775): a video arrivano solo lo stato e l'indirizzo delle approvazioni (page.tsx:129, page.tsx:144)",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Quando è stata letta; separare gli archiviati"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la carta «Approvazioni in attesa» mostra il solo titolo (page.tsx:190): non chi chiede, non da quanti giorni aspetta, non la scadenza del passo, che esiste e fa partire i promemoria (approvals/sla.ts:105-116); nessun conteggio in testa alla carta (page.tsx:182)",
+      "gravita": "grave",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "Per ogni decisione: chi chiede (Cognome Nome), da quando, entro quando; in testa quante e quante scadute"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "un flusso per gli avvisi, una lista con due pulsanti per le decisioni (page.tsx:185-202)"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-08",
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico o numero da formattare"
+    },
+    {
+      "criteri": [
+        "RA-05",
+        "RA-06",
+        "ET-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il titolo di una richiesta di ferie è composto nel server in inglese, con il codice e le date ISO, «Time off VACATION 2026-… → 2026-… (Ng)» (time-off/service.ts:125), e così arriva nella carta delle decisioni (approvals/service.ts:210; page.tsx:190); il ripiego è «Approval required» (approvals/service.ts:350)",
+      "gravita": "media",
+      "classe": "testo-composto-nel-server",
+      "proposta": "Messaggio strutturato (codice e parametri) composto nella lingua di chi guarda, come per i promemoria (page.tsx:94-95)"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il colore viene dalla priorità prima che dallo stato: un avviso letto di priorità media resta giallo come uno da leggere (page.tsx:63-71), e ogni richiesta d'approvazione nasce media (time-off/service.ts:128)",
+      "gravita": "lieve",
+      "classe": "stato-senza-colore-di-significato",
+      "proposta": "Colore per stato (da leggere, letto), priorità solo come segno in più"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «Posta in arrivo» (locales/it/shell.json:93; locales/it/ess.json:291)"
+    },
+    {
+      "criteri": [
+        "ET-02",
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore"
+    },
+    {
+      "criteri": [
+        "ET-04",
+        "VD-09",
+        "MK-02",
+        "MK-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina passa al flusso solo il titolo (page.tsx:220) e il componente mette il suo sottotitolo di vetrina: «RBAC changes · auth events · migrations · last 24h» (dist/index.mjs:9376, dist/index.mjs:9383) sotto le notifiche di un dipendente; chi valuta lo legge nei primi dieci secondi",
+      "gravita": "media",
+      "classe": "testo-fisso-inglese-nel-componente",
+      "proposta": "Sottotitolo italiano della pagina, o componente senza sottotitolo di riserva"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la stessa cosa è «Posta in arrivo» nel titolo (locales/it/ess.json:291), «inbox» nell'errore (locales/it/ess.json:299), «notifiche» nel flusso (locales/it/ess.json:302), «avvisi» nelle preferenze (locales/it/ess.json:701)",
+      "gravita": "lieve",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Un termine"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun nome di persona a video (page.tsx:190, page.tsx:141-144); la sua assenza è giudicata in VA-15"
+    },
+    {
+      "criteri": [
+        "ET-07",
+        "ET-08",
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "plurali con le forme al singolare (locales/it/ess.json:293-298), titoli chiari, vuoto e errore con parole umane (locales/it/ess.json:300-301)"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Notifiche» è il titolo del flusso degli avvisi ricevuti (locales/it/ess.json:302) e della pagina delle preferenze (locales/it/ess.json:1078)",
+      "gravita": "media",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "Due nomi per due cose"
+    },
+    {
+      "criteri": [
+        "TB-01",
+        "TB-02",
+        "TB-03",
+        "TB-04",
+        "TB-06",
+        "TB-08",
+        "TB-09",
+        "TB-10",
+        "TB-11",
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna tabella: un flusso di avvisi e una lista di decisioni"
+    },
+    {
+      "criteri": [
+        "TB-05",
+        "ST-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina chiede gli avvisi senza limite (page.tsx:109) e riceve i primi 50 (packages/shared/src/schemas/me.ts:783), li mette in un solo riquadro che scorre (dist/index.mjs:9387) senza pagine né «altri»; il contatore dice il totale (page.tsx:157), il flusso no",
+      "gravita": "media",
+      "classe": "elenco-troncato-in-silenzio",
+      "proposta": "Pagine o «mostra altri», e «50 di N» sopra il flusso"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'API filtra per stato (packages/shared/src/schemas/me.ts:782) e la pagina non offre né «da leggere» né «archiviati»",
+      "gravita": "lieve",
+      "classe": "filtri-dell-api-non-esposti",
+      "proposta": "Filtro per stato"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il flusso scorre dentro la sua carta (dist/index.mjs:9387)"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo mette le decisioni da dare (page.tsx:179)"
+    },
+    {
+      "criteri": [
+        "SP-03",
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pagina corta: intestazione, carta delle decisioni, flusso con titoli h2 (page.tsx:182, page.tsx:220)"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazione standard con i contatori (page.tsx:150-176)"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "max-w-5xl (page.tsx:149) contro max-w-4xl delle sorelle (me/notifications/page.tsx:23, me/surveys/page.tsx:23)",
+      "gravita": "lieve",
+      "classe": "larghezze-di-pagina-diverse",
+      "proposta": "Una larghezza per il sottogruppo"
+    },
+    {
+      "criteri": [
+        "SP-08",
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo di scrittura né schede"
+    },
+    {
+      "criteri": [
+        "IN-01",
+        "IN-02",
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i soli comandi sono Approva e Rifiuta, che decidono davvero (page.tsx:119-123); le righe del flusso non fingono un clic"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i pulsanti si nascondono senza approval:decide, il permesso che la rotta chiede (page.tsx:125-126, page.tsx:191)"
+    },
+    {
+      "criteri": [
+        "IN-04",
+        "IN-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Approva e Rifiuta decidono con un clic, senza conferma né commento (page.tsx:192, page.tsx:195); se la decisione fallisce la pagina tace: la mutazione non legge l'errore (page.tsx:119-123) e la riga torna com'era",
+      "gravita": "media",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "Conferma con il riepilogo della richiesta, commento per il rifiuto, esito detto"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "durante una decisione tutti i pulsanti si spengono (page.tsx:192, page.tsx:195) senza animazione né segno sulla riga scelta",
+      "gravita": "lieve",
+      "classe": "attesa-senza-animazione",
+      "proposta": "Animazione sul pulsante premuto"
+    },
+    {
+      "criteri": [
+        "IN-06",
+        "IN-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna finestra né filtro da ricordare"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la decisione segna letto l'avviso del passo (approvals/repository.ts:554-563) e la pagina si rilegge (page.tsx:122)"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun rimando a video; la loro mancanza è giudicata in VA-12"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il titolo è la voce (locales/it/ess.json:291; locales/it/shell.json:93)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la voce non chiede permessi (000050_sys_ui_interfaces_registry.sql:67) e la rotta chiede notification:read:self (me/routes.ts:338), dato a USER e READ_ONLY (000005_auth_foundation.sql:549, 000005_auth_foundation.sql:578); per gli altri ruoli non è misurato",
+      "misura": "psql sul tunnel 5433: i ruoli di RTL senza notification:read:self fra sys.sys_auth_role_permissions (ruoli che vedono la voce e riceverebbero 403)"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lib/menu-albero.ts:356 la rotta è una voce del sottogruppo"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "avvisi della persona: perimetro del gruppo"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "attesa con cerchio e testo (page.tsx:208; components/stato-pagina.tsx:42-43)",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro del flusso"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Non hai notifiche al momento» (locales/it/ess.json:301) non dice il passo dopo, per esempio le preferenze se un tipo è spento (me/notifications/page.tsx:27)",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Rimando alle preferenze"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "StatoErrore con codice e «Riprova» (page.tsx:210)"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il 403 passa da StatoErrore, che dice l'accesso negato (page.tsx:210; components/stato-pagina.tsx:130-131)"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i segnali e il riepilogo settimanale degli agenti arrivano nel flusso (locales/it/ess.json:323-339), e il riquadro sta in testa (components/intestazione-pagina.tsx:43)"
+    },
+    {
+      "criteri": [
+        "AG-03",
+        "AG-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta d'agente da confermare né verifica dichiarata"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le segnalazioni degli agenti viaggiano come tipo SYSTEM (modules/agent-signals/service.ts:208) e nel flusso si riconoscono solo dal testo «Segnalazione:» (locales/it/ess.json:328); la riga non dice né agente né persona (page.tsx:144)",
+      "gravita": "lieve",
+      "classe": "autore-agente-non-distinto",
+      "proposta": "Segno dell'agente e nome di chi ha creato l'avviso"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i testi d'agente si compongono dai parametri nella lingua di chi guarda (page.tsx:94-101)"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il riepilogo dell'assistente si legge come frase (locales/it/ess.json:325)"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la decisione è una rotta (/v1/approvals/:id/steps/:stepId/decide, page.tsx:121); se l'assistente abbia lo strumento con lo stesso permesso non si legge da qui",
+      "misura": "python docs/kb/tools/check_concetti_agente.py e l'elenco degli strumenti dell'assistente per «approva»"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "si approva o si rifiuta dalla riga con il solo titolo (page.tsx:190-198): né il testo della richiesta, né i passi, né il saldo di chi chiede; il dettaglio esiste (approvals/[id]/page.tsx:117, approvals/[id]/page.tsx:190) e l'avviso ne porta l'indirizzo (approvals/service.ts:215), ma la riga non ci porta",
+      "gravita": "grave",
+      "classe": "decisione-senza-vedere-la-proposta",
+      "proposta": "La riga apre il dettaglio; decidere da lì, o con il testo e i dati della richiesta accanto ai pulsanti"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "priorità e stato si leggono anche nel testo della riga (page.tsx:144); il conteggio dei non letti è testo (page.tsx:171)"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ogni riga ha due pulsanti «Approva» e «Rifiuta» senza il titolo nel nome accessibile (page.tsx:192-196): chi usa un lettore sente lo stesso nome per ogni richiesta",
+      "gravita": "lieve",
+      "classe": "nome-accessibile-generico",
+      "proposta": "aria-label con il titolo della richiesta"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "testi dei dati a 12 px o più (dist/index.mjs:9390-9392)"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "h1 della pagina, h2 della carta (page.tsx:182) e del flusso (dist/index.mjs:9382), lista con nome (dist/index.mjs:9387)"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-02",
+        "RS-05",
+        "RS-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina personale: solo gli avvisi destinati alla persona"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "solo gli avvisi destinati alla persona (me/repository.ts:1432)"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "senza approval:decide i pulsanti non si mostrano (page.tsx:191)"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce personale senza classi, di proposito (000315_classi_di_dato_delle_voci_di_menu.sql:24)"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nella posta di Workday l'approvazione delle ferie mostra i saldi, le richieste precedenti e Approve, Send Back, Deny (scheda di collaudo, B6); qui il titolo e due pulsanti (page.tsx:190-198)",
+      "gravita": "media",
+      "classe": "decisione-senza-vedere-la-proposta",
+      "proposta": "Saldo e storico di chi chiede accanto alla decisione; «rimanda» oltre ad approva e rifiuta"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina personale"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazione, stati e carte comuni (page.tsx:150-217)"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "avvisi prodotti da flussi veri: approvazioni, promemoria, segnalazioni degli agenti (approvals/service.ts:206-218; approvals/sla.ts:106-116; modules/agent-signals/service.ts:207-211)"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento interno"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la posta mostra avvisi e decisioni, non stati in vigore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "la lente degli obiettivi conta solo quelli a rischio, bloccati o scaduti e altrimenti dice «I tuoi N obiettivi aperti sono nei tempi» (quadro/lenti.ts:627, 639): non confronta l'avanzamento con la quota di tempo trascorsa fra inizio e scadenza, che lo schema conserva (db/migrations/000037_sys_goals_okrs_scaffold.sql:129-132), così un obiettivo al 10% a un mese dalla scadenza risulta nei tempi",
+      "gravita": "media",
+      "classe": "calcolo-che-ignora-il-calendario",
+      "proposta": "Confrontare goal_progress_percent con la quota attesa a oggi fra goal_start_date e goal_due_date e dire in ritardo chi sta sotto di una soglia dichiarata"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'avviso sulle lacune dice «È stato rilevato un divario di competenze per la tua posizione (divario rilevante)» (locales/it/ess.json:312-321), senza data di calcolo, fattori né passo possibile; il servizio lo manda con il solo rimando a /me/gaps (insights/service.ts:125-129)",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Nell'avviso: che cosa è stato misurato, quando, e il primo passo per chiudere il divario"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è una pagina di controllo degli agenti: è area personale (ADR-0011) e non promette comandi per sospendere, ritirare o approvare agenti"
+    },
+    {
+      "criteri": [
+        "AG-12",
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "il quadro in testa mostra avvisi prodotti da regole SQL a soglia fissa (quadro/lenti.ts:624-663); il percorso di «Risolvi» dice che «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111; components/quadro-insight.tsx:53-64), ma nessun modello ragiona e il nome dell'agente non apre nessuna scheda con mandato, versione e consumo (ADR-0063 D9, D2)",
+      "gravita": "lieve",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Nel percorso chiamare regola ciò che è una regola e dirne la soglia; il nome di un agente compare solo quando un agente vero prepara la proposta, e apre la sua scheda"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "la rotta prende l'area «personale» per prefisso (lib/quadro-aree.ts:51), così la pagina mostra gli avvisi su obiettivi aperti e formazione in scadenza (quadro/lenti.ts:624-663), che con la posta in arrivo non c'entrano",
+      "gravita": "media",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "Aree del quadro per pagina e non per prefisso: su questa pagina nessun avviso, o uno del suo argomento"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Avvisi",
+      "evidenza": "le segnalazioni dei segnalatori arrivano nella posta come avvisi (agent-signals/service.ts:207-211) e il flusso ha solo titolo, testo e data (page.tsx:136-146, 220): non si può dire se la segnalazione è utile o sbagliata, e il giudizio non torna al segnalatore (ADR-0063 D7)",
+      "gravita": "media",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Per ogni segnalazione: utile, inutile, sbagliata perché; il giudizio torna al segnalatore e alla sua soglia"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "ogni voce del quadro ha titolo, dettaglio e «Risolvi» o il collegamento all'azione (components/quadro-insight.tsx:41-75), ma nessun comando per dire se l'avviso è stato utile o sbagliato e perché: il giudizio non torna a chi lo produce (ADR-0063 D7)",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Per voce: utile, inutile, sbagliato perché; il giudizio si registra e torna alla regola o all'agente che ha prodotto l'avviso"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la posta si legge per utente (modules/me/repository.ts:1432), ma l'avviso può nascere con tenant nullo (lib/notifications/emit.ts:25, 113): una riga senza tenant non si attribuisce e non si ritrova da un filtro di tenant",
+      "misura": "contare in sys.sys_inbox_notifications le righe con notification_tenant_id nullo, per tipo, e leggere chi le emette"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le segnalazioni sulla successione non arrivano mai al titolare della posizione (agent-signals/service.ts:17-21), la stessa regola del faldone, che chiude la successione alla persona (faldone/classi.ts:181)"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "approva e respingi sono decisioni, non testi su di sé (page.tsx:190-198)"
+    }
+  ]
 }

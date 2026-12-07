@@ -1,872 +1,1027 @@
 {
- "rotta": "/time-off",
- "gruppo": "GESTIONE DELLE PERSONE",
- "sottogruppo": "Tempo di lavoro",
- "voce": "Ferie e permessi",
- "file": "apps/web/src/app/(authenticated)/time-off/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «Gestione delle persone» (locales/it/shell.json:7) si legge in maiuscolo"
-  },
-  {
-   "criteri": [
-    "NV-05",
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «Ferie e permessi» (locales/it/shell.json:46) e sottogruppo «Tempo di lavoro» (locales/it/shell.json:169) restano con le parole piene in minuscolo",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "Iniziale maiuscola per ogni parola piena della voce e del sottogruppo («Tempo di Lavoro», «Ferie e Permessi»)"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "lib/menu-albero.ts:295 la rotta è una voce della barra nel suo ramo"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di primo livello della voce: nessun dettaglio da cui tornare"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "lib/agente/pagine-idonee.generated.ts:138 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
-   "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo di filiale)"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
-   "misura": "processo A: axe-core sulla pagina a 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "chiamate e console si leggono solo a pagina aperta",
-   "misura": "processo A: rete e console all'apertura e a ogni comando della pagina"
-  },
-  {
-   "criteri": [
-    "PC-01",
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "assenze delle persone: stanno nel gruppo GESTIONE DELLE PERSONE"
-  },
-  {
-   "criteri": [
-    "PC-02",
-    "PC-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:102-104 nessuna riga di perimetro: richieste e movimenti sono per catena (modules/time-off/service.ts:44-57), le regole sono del tenant (modules/time-off/service.ts:74-77)",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Riga di perimetro per scheda"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le quattro sorelle di Tempo di lavoro non hanno un'ossatura comune: Presenze e Straordinari sono grafici senza finestra con l'ambito in codice, Ferie e permessi tre tabelle EntityTable senza finestra, Turni tabelle a mano con la finestra da 1 a 12 mesi (packages/shared/src/schemas/shifts.ts:12)",
-   "gravita": "media",
-   "classe": "rami-sorelli-disarmonici",
-   "proposta": "Ossatura comune per Tempo di lavoro: riga di perimetro, finestra uguale (da 1 a 36 mesi), sintesi con eccezioni, andamento, tabella EntityTable"
-  },
-  {
-   "criteri": [
-    "PC-04",
-    "SP-02",
-    "VA-01",
-    "VA-02",
-    "MK-01",
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:94-98 i riquadri contano righe (richieste, regole, movimenti) e la pagina non mostra un saldo: modules/time-off/routes.ts:18-38 non ha la rotta dei saldi, che pure esistono (sys_time_off_balances, letti da modules/quadro/lenti.ts:307-312); Workday dà i saldi per organizzazione e per persona, passati, correnti o proiettati, con i riporti (Carryover Balances for Organization, View Time Off Balance: https://doc.workday.com/admin-guide/en-us/human-capital-management/absence/time-off/time-off-reports-and-dashboards/ang1502721059774.html, letta il 2026-12-07)",
-   "gravita": "grave",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Saldi per persona e per unità (spettanti, goduti, residui, riportati), ferie residue sopra soglia, assenze per tipo e mese; le tre tabelle sotto"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:95-97 i conteggi sono il total del server"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "modules/time-off/service.ts:49-50 per la piattaforma (perimetro «all») nessun filtro di tenant: richieste e movimenti di tutti i tenant, e le colonne non hanno il tenant (page.tsx:36-43)",
-   "gravita": "media",
-   "classe": "mandato-piattaforma-senza-tenant",
-   "proposta": "Scelta del tenant per il mandato di piattaforma"
-  },
-  {
-   "criteri": [
-    "PC-08",
-    "PC-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "una pagina per le assenze; le regole sono la configurazione del tenant, non un catalogo comune"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:95 richieste",
-   "misura": "su RTL: richieste in attesa uguali al quadro «richieste di assenza in attesa» (modules/quadro/lenti.ts:288-291)"
-  },
-  {
-   "criteri": [
-    "VD-02",
-    "VD-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:94-98 conteggi di tutta la storia senza finestra né data",
-   "gravita": "lieve",
-   "classe": "misura-senza-periodo",
-   "proposta": "Finestra (anno in corso) e data dei dati"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:289-290 una cella vuota scrive «—»"
-  },
-  {
-   "criteri": [
-    "VD-04",
-    "VD-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "richieste e regole dal dato",
-   "misura": "su RTL: regole di maturazione coerenti con il CCNL del credito (ferie e permessi ex festività)"
-  },
-  {
-   "criteri": [
-    "VD-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "locales/it/admin.json:1995-1996 giorni con il periodo della maturazione"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:62-63 descrizione e riferimento possono mancare",
-   "misura": "su RTL: quante righe dei movimenti hanno descrizione «—»"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "righe dal dato",
-   "misura": "su RTL: nessuna richiesta di prova"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "usePaginatedList con total del server"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:40 periodo dal … al …",
-   "misura": "su RTL: nessuna richiesta con fine prima dell'inizio"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "una riga per richiesta e per movimento",
-   "misura": "su RTL: richieste doppie per persona e periodo"
-  },
-  {
-   "criteri": [
-    "VA-03",
-    "VA-04",
-    "VA-07",
-    "VA-08",
-    "VA-09",
-    "MK-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun confronto, nessun andamento mensile delle assenze anche con 36 mesi di storia, nessuna scomposizione per tipo o per unità, nessuna proiezione delle ferie residue a fine anno",
-   "gravita": "media",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "Assenze per mese e tipo a 36 mesi, per unità, con la proiezione dei residui al 31 dicembre"
-  },
-  {
-   "criteri": [
-    "VA-05",
-    "VA-12",
-    "AG-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il quadro segnala «persone con più di 20 giorni di ferie da godere» e la sua azione «Vedi i saldi» porta qui (modules/quadro/lenti.ts:317-320), dove i saldi non ci sono",
-   "gravita": "media",
-   "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
-   "proposta": "I saldi in questa pagina, con le persone del segnale in evidenza"
-  },
-  {
-   "criteri": [
-    "VA-15",
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "modules/time-off/repository.ts:55 l'approvatore e la data d'approvazione arrivano, ma le colonne delle richieste (page.tsx:36-43) non dicono chi deve decidere né da quando aspetta",
-   "gravita": "media",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "Colonne «Chi decide» e «In attesa da», ordinamento per attesa"
-  },
-  {
-   "criteri": [
-    "VA-06",
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "modules/time-off/repository.ts:263-264 i movimenti portano la persona del saldo (balance_subject_user_id) e le colonne (page.tsx:58-66) non la mostrano: un movimento non dice di chi è",
-   "gravita": "grave",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Colonna «Persona» nei movimenti, con il saldo che il movimento cambia"
-  },
-  {
-   "criteri": [
-    "VA-10",
-    "VA-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tre schede senza parti superflue"
-  },
-  {
-   "criteri": [
-    "VA-13"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "modules/time-off/repository.ts:55-58 approvatore, motivo del rifiuto e origine del dato arrivano e non si vedono",
-   "gravita": "lieve",
-   "classe": "dato-calcolato-e-scartato",
-   "proposta": "Approvatore e motivo nella scheda della richiesta"
-  },
-  {
-   "criteri": [
-    "VA-14"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun piano"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tabelle per elenchi"
-  },
-  {
-   "criteri": [
-    "RA-02",
-    "RA-03",
-    "RA-04",
-    "RA-09",
-    "RA-10",
-    "RA-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:39, 50, 60 tipo, metodo e movimento con l'etichetta dell'enumerazione"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:40, 64 date e numeri con useFormat"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:32 «Annullata» in rosso come «Rifiutata»: chi annulla la propria richiesta non è un esito negativo",
-   "gravita": "lieve",
-   "classe": "stato-senza-colore-di-significato",
-   "proposta": "Annullata in grigio"
-  },
-  {
-   "criteri": [
-    "RA-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:41 giorni con due decimali, per le mezze giornate"
-  },
-  {
-   "criteri": [
-    "ET-01",
-    "ET-08",
-    "ET-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Ferie e permessi» (locales/it/shell.json:46) promette saldi e calendario; la pagina è un registro di richieste, regole e movimenti (locales/it/admin.json:1992)",
-   "gravita": "media",
-   "classe": "etichetta-che-inganna",
-   "proposta": "Pagina con i saldi, oppure titolo «Richieste di assenza e movimenti»"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce e titolo «Ferie e permessi» (locales/it/shell.json:46, locales/it/admin.json:1991)"
-  },
-  {
-   "criteri": [
-    "ET-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun indicatore calcolato: conteggi di righe"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:53 la colonna CCNL mostra il codice grezzo del contratto",
-   "gravita": "lieve",
-   "classe": "codice-tecnico-a-video",
-   "proposta": "Nome del contratto collettivo («Credito, ABI»)"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/admin.json:1992 «policy di maturazione del tenant»",
-   "gravita": "lieve",
-   "classe": "termine-inglese-nel-testo-italiano",
-   "proposta": "«regole di maturazione dell'azienda»"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/admin.json:2005 «Transazioni saldo», locales/it/admin.json:2014 «Transazioni», scheda «movimenti» nell'indirizzo (page.tsx:155)",
-   "gravita": "lieve",
-   "classe": "un-concetto-molti-nomi",
-   "proposta": "«Movimenti dei saldi» ovunque"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "modules/time-off/repository.ts:51 il nome è «Cognome, Nome»"
-  },
-  {
-   "criteri": [
-    "ET-07",
-    "TB-02",
-    "AC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:247 intestazioni a 11 px in maiuscolo",
-   "gravita": "lieve",
-   "classe": "intestazioni-tabella-maiuscole-11px",
-   "proposta": "Intestazioni in tondo a 12 px"
-  },
-  {
-   "criteri": [
-    "ET-09",
-    "ST-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/admin.json:2007 «Nessun record.» per tutte e tre le schede",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "Vuoto proprio di ogni scheda, con il motivo"
-  },
-  {
-   "criteri": [
-    "ET-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "lib/glossario.ts:45-56 l'aiuto si lega per parola all'intestazione",
-   "misura": "processo A: aiuto su «Quantità», «Metodo», «Riferimento»"
-  },
-  {
-   "criteri": [
-    "ET-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/admin.json:2021 e 2026 «Stato» è lo stato della richiesta e se la regola è attiva",
-   "gravita": "lieve",
-   "classe": "stesso-nome-per-concetti-diversi",
-   "proposta": "«Attiva» per le regole"
-  },
-  {
-   "criteri": [
-    "TB-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "modules/time-off/repository.ts:130 e 331 ordine fisso del server; nessun ordinamento per attesa o per persona",
-   "gravita": "lieve",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Ordinamento per colonna dal server"
-  },
-  {
-   "criteri": [
-    "TB-07",
-    "IN-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:74 il filtro di stato è nello stato del componente e non c'è filtro per persona, unità, tipo o periodo, che lo schema accetta in parte (packages/shared/src/schemas/time-off.ts:62-67)",
-   "gravita": "lieve",
-   "classe": "filtri-fuori-dall-indirizzo",
-   "proposta": "Filtri per stato, tipo, persona e periodo nell'indirizzo"
-  },
-  {
-   "criteri": [
-    "TB-04",
-    "TB-05",
-    "TB-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "EntityTable con pagine dal server (components/data-table-panel.tsx:315-320) e righe che si ripiegano"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "cinque colonne",
-   "misura": "processo A: a 1280 px nessuna colonna schiacciata"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:42 stato in coda"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:53, 62 «—» dove manca"
-  },
-  {
-   "criteri": [
-    "TB-10",
-    "IN-01",
-    "IN-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:266-271 senza onRowClick il clic apre la scheda di riga, che ripete le colonne (components/data-table-panel.tsx:302-310)",
-   "gravita": "media",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "La richiesta apre la persona, il saldo e la catena d'approvazione"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun importo da sommare"
-  },
-  {
-   "criteri": [
-    "SP-01",
-    "SP-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:107-173 tre schede orizzontali che l'indirizzo ricorda (components/schede-pagina.tsx:28)"
-  },
-  {
-   "criteri": [
-    "SP-04",
-    "SP-05",
-    "SP-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:101-104 intestazione, `max-w-7xl` e riquadri comuni"
-  },
-  {
-   "criteri": [
-    "SP-08",
-    "IN-04",
-    "IN-05",
-    "IN-08",
-    "IN-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "consultazione in sola lettura: nessuna scrittura"
-  },
-  {
-   "criteri": [
-    "IN-02",
-    "IN-03",
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "filtro e schede agiscono; nessun comando di scrittura"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "`leave:read` va anche a BLUEPRINT_MANAGER e PROCESS_OWNER (db/migrations/000173_time_off_leave_permission_seed_and_ui.sql:22)",
-   "misura": "processo A: con un Responsabile del modello la voce compare e che cosa mostra"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:145-146 la tabella in caricamento è la rotella di components/stato-pagina.tsx:32-46",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro delle righe"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "components/data-table-panel.tsx:148-157 StatoErrore per tabella"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "components/stato-pagina.tsx:130 un 403 diventa accesso negato",
-   "misura": "processo A: con un ruolo senza leave:read"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "tre letture indipendenti",
-   "misura": "processo A: una lettura in errore e le altre schede restano"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "tre letture impaginate dal server",
-   "misura": "processo A: tempo alla pagina utilizzabile con il mandato HR"
-  },
-  {
-   "criteri": [
-    "AG-02",
-    "AG-03",
-    "AG-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "il quadro del guscio cita la regola; nessuna proposta d'agente da confermare"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "modules/time-off/repository.ts:265 chi ha registrato il movimento arriva e non si vede: non si distingue la maturazione automatica dall'inserimento a mano di una persona",
-   "gravita": "lieve",
-   "classe": "nessun-registro-delle-modifiche",
-   "proposta": "Colonna «Registrato da» (persona o agente)"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo d'agente grezzo"
-  },
-  {
-   "criteri": [
-    "AG-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna frase che dica la situazione delle ferie del perimetro",
-   "gravita": "media",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Una frase: quante richieste aspettano, chi ha ferie da smaltire"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "rotte /v1/time-off/* in sola lettura (modules/time-off/routes.ts:18-38)",
-   "misura": "processo A: l'assistente legge richieste e movimenti con lo stesso perimetro"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:42 lo stato è scritto in parole"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:114 il filtro ha il nome accessibile"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titolo h1 comune"
-  },
-  {
-   "criteri": [
-    "RS-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "page.tsx:39 il tipo d'assenza mostra «Malattia», «Maternità» (locales/it/common.json:566, 568) a chi ha leave:read nel suo perimetro; la classe della voce è PERSONAL (db/migrations/000315_classi_di_dato_delle_voci_di_menu.sql:109) e la matrice dà SPECIAL_CATEGORY «none» al capo (lib/scope/matrix.ts:76)",
-   "misura": "decidere con il DPO se il tipo d'assenza per salute è categoria particolare; su RTL: che cosa vede un capo di filiale nella colonna del tipo"
-  },
-  {
-   "criteri": [
-    "RS-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun aggregato a video"
-  },
-  {
-   "criteri": [
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "modules/time-off/service.ts:44-57 persone nel perimetro del risolutore"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuna azione"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "tabelle dal dato",
-   "misura": "su RTL: le tre schede sono piene"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "EntityTable, KPIStrip e SchedePagina comuni"
-  },
-  {
-   "criteri": [
-    "MK-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "richieste, regole e movimenti",
-   "misura": "su RTL: richieste dell'ultimo mese e movimenti di maturazione del mese"
-  },
-  {
-   "criteri": [
-    "MK-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuno strumento interno a video"
-  },
-  {
-   "criteri": [
-    "IN-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il quadro segnala «persone con più di 20 giorni di ferie da godere» e la sua azione «Vedi i saldi» porta qui (modules/quadro/lenti.ts:317-320), dove i saldi non ci sono",
-   "gravita": "media",
-   "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
-   "proposta": "I saldi in questa pagina, con le persone del segnale in evidenza"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "AG-10",
-    "RS-05",
-    "RS-06",
-    "RS-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/time-off",
+  "gruppo": "GESTIONE DELLE PERSONE",
+  "sottogruppo": "Tempo di lavoro",
+  "voce": "Ferie e permessi",
+  "file": "apps/web/src/app/(authenticated)/time-off/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «Gestione delle persone» (locales/it/shell.json:7) si legge in maiuscolo"
+    },
+    {
+      "criteri": [
+        "NV-05",
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «Ferie e permessi» (locales/it/shell.json:46) e sottogruppo «Tempo di lavoro» (locales/it/shell.json:169) restano con le parole piene in minuscolo",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "Iniziale maiuscola per ogni parola piena della voce e del sottogruppo («Tempo di Lavoro», «Ferie e Permessi»)"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lib/menu-albero.ts:295 la rotta è una voce della barra nel suo ramo"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello della voce: nessun dettaglio da cui tornare"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "lib/agente/pagine-idonee.generated.ts:138 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo di filiale)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina a 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "chiamate e console si leggono solo a pagina aperta",
+      "misura": "processo A: rete e console all'apertura e a ogni comando della pagina"
+    },
+    {
+      "criteri": [
+        "PC-01",
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "assenze delle persone: stanno nel gruppo GESTIONE DELLE PERSONE"
+    },
+    {
+      "criteri": [
+        "PC-02",
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:102-104 nessuna riga di perimetro: richieste e movimenti sono per catena (modules/time-off/service.ts:44-57), le regole sono del tenant (modules/time-off/service.ts:74-77)",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Riga di perimetro per scheda"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le quattro sorelle di Tempo di lavoro non hanno un'ossatura comune: Presenze e Straordinari sono grafici senza finestra con l'ambito in codice, Ferie e permessi tre tabelle EntityTable senza finestra, Turni tabelle a mano con la finestra da 1 a 12 mesi (packages/shared/src/schemas/shifts.ts:12)",
+      "gravita": "media",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Ossatura comune per Tempo di lavoro: riga di perimetro, finestra uguale (da 1 a 36 mesi), sintesi con eccezioni, andamento, tabella EntityTable"
+    },
+    {
+      "criteri": [
+        "PC-04",
+        "SP-02",
+        "VA-01",
+        "VA-02",
+        "MK-01",
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:94-98 i riquadri contano righe (richieste, regole, movimenti) e la pagina non mostra un saldo: modules/time-off/routes.ts:18-38 non ha la rotta dei saldi, che pure esistono (sys_time_off_balances, letti da modules/quadro/lenti.ts:307-312); Workday dà i saldi per organizzazione e per persona, passati, correnti o proiettati, con i riporti (Carryover Balances for Organization, View Time Off Balance: https://doc.workday.com/admin-guide/en-us/human-capital-management/absence/time-off/time-off-reports-and-dashboards/ang1502721059774.html, letta il 2026-12-07)",
+      "gravita": "grave",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Saldi per persona e per unità (spettanti, goduti, residui, riportati), ferie residue sopra soglia, assenze per tipo e mese; le tre tabelle sotto"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:95-97 i conteggi sono il total del server"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/time-off/service.ts:49-50 per la piattaforma (perimetro «all») nessun filtro di tenant: richieste e movimenti di tutti i tenant, e le colonne non hanno il tenant (page.tsx:36-43)",
+      "gravita": "media",
+      "classe": "mandato-piattaforma-senza-tenant",
+      "proposta": "Scelta del tenant per il mandato di piattaforma"
+    },
+    {
+      "criteri": [
+        "PC-08",
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una pagina per le assenze; le regole sono la configurazione del tenant, non un catalogo comune"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:95 richieste",
+      "misura": "su RTL: richieste in attesa uguali al quadro «richieste di assenza in attesa» (modules/quadro/lenti.ts:288-291)"
+    },
+    {
+      "criteri": [
+        "VD-02",
+        "VD-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:94-98 conteggi di tutta la storia senza finestra né data",
+      "gravita": "lieve",
+      "classe": "misura-senza-periodo",
+      "proposta": "Finestra (anno in corso) e data dei dati"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:289-290 una cella vuota scrive «—»"
+    },
+    {
+      "criteri": [
+        "VD-04",
+        "VD-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "richieste e regole dal dato",
+      "misura": "su RTL: regole di maturazione coerenti con il CCNL del credito (ferie e permessi ex festività)"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json:1995-1996 giorni con il periodo della maturazione"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:62-63 descrizione e riferimento possono mancare",
+      "misura": "su RTL: quante righe dei movimenti hanno descrizione «—»"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "righe dal dato",
+      "misura": "su RTL: nessuna richiesta di prova"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "usePaginatedList con total del server"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:40 periodo dal … al …",
+      "misura": "su RTL: nessuna richiesta con fine prima dell'inizio"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "una riga per richiesta e per movimento",
+      "misura": "su RTL: richieste doppie per persona e periodo"
+    },
+    {
+      "criteri": [
+        "VA-03",
+        "VA-04",
+        "VA-07",
+        "VA-08",
+        "VA-09",
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun confronto, nessun andamento mensile delle assenze anche con 36 mesi di storia, nessuna scomposizione per tipo o per unità, nessuna proiezione delle ferie residue a fine anno",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Assenze per mese e tipo a 36 mesi, per unità, con la proiezione dei residui al 31 dicembre"
+    },
+    {
+      "criteri": [
+        "VA-05",
+        "VA-12",
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro segnala «persone con più di 20 giorni di ferie da godere» e la sua azione «Vedi i saldi» porta qui (modules/quadro/lenti.ts:317-320), dove i saldi non ci sono",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "I saldi in questa pagina, con le persone del segnale in evidenza"
+    },
+    {
+      "criteri": [
+        "VA-15",
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/time-off/repository.ts:55 l'approvatore e la data d'approvazione arrivano, ma le colonne delle richieste (page.tsx:36-43) non dicono chi deve decidere né da quando aspetta",
+      "gravita": "media",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "Colonne «Chi decide» e «In attesa da», ordinamento per attesa"
+    },
+    {
+      "criteri": [
+        "VA-06",
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/time-off/repository.ts:263-264 i movimenti portano la persona del saldo (balance_subject_user_id) e le colonne (page.tsx:58-66) non la mostrano: un movimento non dice di chi è",
+      "gravita": "grave",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Colonna «Persona» nei movimenti, con il saldo che il movimento cambia"
+    },
+    {
+      "criteri": [
+        "VA-10",
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tre schede senza parti superflue"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/time-off/repository.ts:55-58 approvatore, motivo del rifiuto e origine del dato arrivano e non si vedono",
+      "gravita": "lieve",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Approvatore e motivo nella scheda della richiesta"
+    },
+    {
+      "criteri": [
+        "VA-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabelle per elenchi"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:39, 50, 60 tipo, metodo e movimento con l'etichetta dell'enumerazione"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:40, 64 date e numeri con useFormat"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:32 «Annullata» in rosso come «Rifiutata»: chi annulla la propria richiesta non è un esito negativo",
+      "gravita": "lieve",
+      "classe": "stato-senza-colore-di-significato",
+      "proposta": "Annullata in grigio"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:41 giorni con due decimali, per le mezze giornate"
+    },
+    {
+      "criteri": [
+        "ET-01",
+        "ET-08",
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Ferie e permessi» (locales/it/shell.json:46) promette saldi e calendario; la pagina è un registro di richieste, regole e movimenti (locales/it/admin.json:1992)",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Pagina con i saldi, oppure titolo «Richieste di assenza e movimenti»"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «Ferie e permessi» (locales/it/shell.json:46, locales/it/admin.json:1991)"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore calcolato: conteggi di righe"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:53 la colonna CCNL mostra il codice grezzo del contratto",
+      "gravita": "lieve",
+      "classe": "codice-tecnico-a-video",
+      "proposta": "Nome del contratto collettivo («Credito, ABI»)"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json:1992 «policy di maturazione del tenant»",
+      "gravita": "lieve",
+      "classe": "termine-inglese-nel-testo-italiano",
+      "proposta": "«regole di maturazione dell'azienda»"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json:2005 «Transazioni saldo», locales/it/admin.json:2014 «Transazioni», scheda «movimenti» nell'indirizzo (page.tsx:155)",
+      "gravita": "lieve",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "«Movimenti dei saldi» ovunque"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/time-off/repository.ts:51 il nome è «Cognome, Nome»"
+    },
+    {
+      "criteri": [
+        "ET-07",
+        "TB-02",
+        "AC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:247 intestazioni a 11 px in maiuscolo",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "Intestazioni in tondo a 12 px"
+    },
+    {
+      "criteri": [
+        "ET-09",
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json:2007 «Nessun record.» per tutte e tre le schede",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Vuoto proprio di ogni scheda, con il motivo"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "lib/glossario.ts:45-56 l'aiuto si lega per parola all'intestazione",
+      "misura": "processo A: aiuto su «Quantità», «Metodo», «Riferimento»"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json:2021 e 2026 «Stato» è lo stato della richiesta e se la regola è attiva",
+      "gravita": "lieve",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "«Attiva» per le regole"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/time-off/repository.ts:130 e 331 ordine fisso del server; nessun ordinamento per attesa o per persona",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ordinamento per colonna dal server"
+    },
+    {
+      "criteri": [
+        "TB-07",
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:74 il filtro di stato è nello stato del componente e non c'è filtro per persona, unità, tipo o periodo, che lo schema accetta in parte (packages/shared/src/schemas/time-off.ts:62-67)",
+      "gravita": "lieve",
+      "classe": "filtri-fuori-dall-indirizzo",
+      "proposta": "Filtri per stato, tipo, persona e periodo nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "TB-04",
+        "TB-05",
+        "TB-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "EntityTable con pagine dal server (components/data-table-panel.tsx:315-320) e righe che si ripiegano"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "cinque colonne",
+      "misura": "processo A: a 1280 px nessuna colonna schiacciata"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:42 stato in coda"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:53, 62 «—» dove manca"
+    },
+    {
+      "criteri": [
+        "TB-10",
+        "IN-01",
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:266-271 senza onRowClick il clic apre la scheda di riga, che ripete le colonne (components/data-table-panel.tsx:302-310)",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "La richiesta apre la persona, il saldo e la catena d'approvazione"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun importo da sommare"
+    },
+    {
+      "criteri": [
+        "SP-01",
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:107-173 tre schede orizzontali che l'indirizzo ricorda (components/schede-pagina.tsx:28)"
+    },
+    {
+      "criteri": [
+        "SP-04",
+        "SP-05",
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:101-104 intestazione, `max-w-7xl` e riquadri comuni"
+    },
+    {
+      "criteri": [
+        "SP-08",
+        "IN-04",
+        "IN-05",
+        "IN-08",
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "consultazione in sola lettura: nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-02",
+        "IN-03",
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "filtro e schede agiscono; nessun comando di scrittura"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "`leave:read` va anche a BLUEPRINT_MANAGER e PROCESS_OWNER (db/migrations/000173_time_off_leave_permission_seed_and_ui.sql:22)",
+      "misura": "processo A: con un Responsabile del modello la voce compare e che cosa mostra"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:145-146 la tabella in caricamento è la rotella di components/stato-pagina.tsx:32-46",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro delle righe"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:148-157 StatoErrore per tabella"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "components/stato-pagina.tsx:130 un 403 diventa accesso negato",
+      "misura": "processo A: con un ruolo senza leave:read"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "tre letture indipendenti",
+      "misura": "processo A: una lettura in errore e le altre schede restano"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "tre letture impaginate dal server",
+      "misura": "processo A: tempo alla pagina utilizzabile con il mandato HR"
+    },
+    {
+      "criteri": [
+        "AG-02",
+        "AG-03",
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "il quadro del guscio cita la regola; nessuna proposta d'agente da confermare"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/time-off/repository.ts:265 chi ha registrato il movimento arriva e non si vede: non si distingue la maturazione automatica dall'inserimento a mano di una persona",
+      "gravita": "lieve",
+      "classe": "nessun-registro-delle-modifiche",
+      "proposta": "Colonna «Registrato da» (persona o agente)"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente grezzo"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna frase che dica la situazione delle ferie del perimetro",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una frase: quante richieste aspettano, chi ha ferie da smaltire"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "rotte /v1/time-off/* in sola lettura (modules/time-off/routes.ts:18-38)",
+      "misura": "processo A: l'assistente legge richieste e movimenti con lo stesso perimetro"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:42 lo stato è scritto in parole"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:114 il filtro ha il nome accessibile"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo h1 comune"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:39 il tipo d'assenza mostra «Malattia», «Maternità» (locales/it/common.json:566, 568) a chi ha leave:read nel suo perimetro; la classe della voce è PERSONAL (db/migrations/000315_classi_di_dato_delle_voci_di_menu.sql:109) e la matrice dà SPECIAL_CATEGORY «none» al capo (lib/scope/matrix.ts:76)",
+      "misura": "decidere con il DPO se il tipo d'assenza per salute è categoria particolare; su RTL: che cosa vede un capo di filiale nella colonna del tipo"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aggregato a video"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/time-off/service.ts:44-57 persone nel perimetro del risolutore"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "tabelle dal dato",
+      "misura": "su RTL: le tre schede sono piene"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "EntityTable, KPIStrip e SchedePagina comuni"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "richieste, regole e movimenti",
+      "misura": "su RTL: richieste dell'ultimo mese e movimenti di maturazione del mese"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento interno a video"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro segnala «persone con più di 20 giorni di ferie da godere» e la sua azione «Vedi i saldi» porta qui (modules/quadro/lenti.ts:317-320), dove i saldi non ci sono",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "I saldi in questa pagina, con le persone del segnale in evidenza"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra percentuali di raggiungimento di obiettivi o indicatori"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:54 mostra le regole di maturazione come «Attiva», ma nessun codice del server le applica: le sole letture di sys_leave_accrual_rules nel servizio sono quelle dell'elenco (time-off/repository.ts:175, :224), e i saldi arrivano già fatti",
+      "gravita": "media",
+      "classe": "configurato-mostrato-come-vigente",
+      "proposta": "Dire che la regola è registrata e non applicata finché un motore di maturazione non calcola i saldi da quelle regole, o costruire il motore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/lenti.ts:309-311 segnala chi ha più di 20 giorni di ferie da godere in qualunque mese dell'anno, contando anche la quota non ancora maturata: a gennaio quasi tutti, a novembre in ritardo",
+      "gravita": "media",
+      "classe": "calcolo-che-ignora-il-calendario",
+      "proposta": "Confrontare il residuo con la quota attesa alla data (maturato meno goduto rispetto al mese) e con le scadenze di legge, non con un numero fisso"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/lenti.ts:317-318 dice che le ferie accumulate «vanno pianificate» senza la norma da cui nasce l'obbligo (D.Lgs. 66/2003 art. 10: due settimane nell'anno, il resto entro i diciotto mesi successivi) né la scadenza che ne deriva per ciascuna persona",
+      "gravita": "lieve",
+      "classe": "obbligo-senza-norma",
+      "proposta": "Citare la norma nel segnale e contare le persone per scadenza (anno in corso, diciotto mesi)"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "saldi e richieste sono conteggi, non punteggi calcolati sulla persona"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:107-173 mette richieste, regole e movimenti ciascuno nella sua scheda, e components/schede-pagina.tsx:61-65 rende il contenuto dentro TabsContent"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il conto delle richieste in attesa viene dalla tabella delle richieste (quadro/lenti.ts:288-291) e il percorso legge i passi aperti a nome di chi guarda (quadro/risoluzione.ts:50-56), non gli avvisi"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le tre lenti delle assenze contano sul perimetro di chi guarda (quadro/lenti.ts:24-28): nessuna è esclusa e contata come fatta"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "chi ha leave:read senza essere HR né capo (BLUEPRINT_MANAGER, PROCESS_OWNER, TENANT_ADMIN: db/migrations/000173_time_off_leave_permission_seed_and_ui.sql:22) è `self` (scope/resolver.ts:161-162): il filtro gli toglie le lenti delle assenze (quadro/service.ts:55-60) e il ripiego gli mostra obiettivi e formazione propri (quadro/service.ts:61-65)",
+      "gravita": "media",
+      "classe": "segnali-non-pertinenti-alla-pagina",
+      "proposta": "Su una pagina che ha lenti proprie, a chi è `self` mostrare le lenti delle sue assenze («mie-assenze») invece di obiettivi e formazione"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha campi mascherati"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la voce dichiara PERSONAL (db/migrations/000315_classi_di_dato_delle_voci_di_menu.sql:109) e la colonna del tipo di assenza (page.tsx:39) può valere SICK (db/migrations/000040_sys_time_leave_scaffold.sql:266): se la malattia di un altro è un dato di salute, la classe è SPECIAL_CATEGORY, che nessun dominio apre (scope/data-classes.ts:52)",
+      "misura": "Contare le richieste di tipo SICK nel perimetro di un capo e aprire /time-off con lui; se compaiono con il tipo, decidere con il DPO se «malattia» è categoria particolare e dichiararlo sulla voce"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "TENANT_ADMIN ha leave:read (db/migrations/000173_time_off_leave_permission_seed_and_ui.sql:22), ma il servizio passa da resolveOrgReadScope (time-off/service.ts:44-57): per lui è `self`"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "time-off/repository.ts:97-99 filtra il tenant passato dal servizio"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "richieste e saldi seguono resolveOrgReadScope (time-off/service.ts:44-57), lo stesso perimetro delle lenti delle assenze (quadro/lenti.ts:24-28) e dei turni (shifts/service.ts:24-27)"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "in questa pagina la persona non scrive niente di sé"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra previsioni né proiezioni"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari: non c'è un'ipotesi da porre"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di governo degli agenti: non c'è un agente da sospendere, riprendere o limitare"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/risoluzione.ts:111 il primo passo del percorso aperto da «Risolvi» (components/quadro-insight.tsx:53-63) dice «L'agente di area elenca che cosa è fuori posto e propone la correzione», ma chi elenca è una query SQL con soglie fisse (quadro/lenti.ts:4-7): una regola presentata come agente",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Chiamare il passo «Regola del quadro» e dire quale query conta, finché un agente con nome e scheda non fa davvero quel lavoro"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/risoluzione.ts:111 nomina «l'agente di area» senza un nome e senza un rimando alla sua scheda: chi guarda non sa quale Capo di divisione (ADR-0063) firma il segnale né dove leggerne il mandato",
+      "gravita": "lieve",
+      "classe": "organizzazione-ghost-senza-agenti",
+      "proposta": "Dare a ogni segnale l'agente che lo produce, con il nome e il collegamento alla sua scheda; finché l'agente non esiste, non nominarlo"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "shared/src/schemas/quadro.ts:39-51 l'insight non ha un campo di giudizio, e la voce del quadro (components/quadro-insight.tsx:34-77) offre solo «Risolvi» o il rimando: chi riceve il segnale non può dire se è stato utile né perché",
+      "gravita": "media",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Aggiungere a ogni voce del quadro «utile / inutile / sbagliato perché…», con una rotta che registri il giudizio e lo restituisca alla lente o all'agente (ADR-0063 D7)"
+    }
+  ]
 }

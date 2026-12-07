@@ -1,1134 +1,1371 @@
 {
- "rotta": "/approvals",
- "gruppo": "ORGANIZZAZIONE",
- "sottogruppo": "Workflows › Processi",
- "voce": "Approvazioni",
- "file": "apps/web/src/app/(authenticated)/approvals/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/service.ts:225-240 richieste di approvazione del perimetro di chi guarda"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/service.ts:226 un solo perimetro (buildReadScope) per elenco e filtri"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le approvazioni stanno nel ramo Processi; il ramo Progetti ha la sua voce che filtra le stesse richieste (project-approvals/page.tsx:19-23), e IL MIO SPAZIO ha /me/approvals: tre voci per lo stesso elenco",
-   "gravita": "media",
-   "classe": "rami-sorelli-disarmonici",
-   "proposta": "Una voce Approvazioni con filtri salvati (Processi, Progetti, Mie)"
-  },
-  {
-   "criteri": [
-    "PC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:147-325 titolo, modulo di creazione, filtri, tabella: nessuna sintesi della coda (quante in attesa, scadute, da quanto)",
-   "gravita": "media",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:282-286 la tendina dei processi porta il conteggio per processo",
-   "misura": "su RTL: la somma dei conteggi per processo più le richieste «Fuori processo» deve dare il totale"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "approvals/service.ts:243-255 si vede una richiesta se l'autore è nel proprio ambito o se si è approvatori",
-   "misura": "login con un capo di filiale: vede solo le richieste della sua catena e quelle su cui decide"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:149-157 descrizione «Crea e traccia le richieste di approvazione» e conteggio: non dice di quale perimetro",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "«Richieste della tua catena e quelle su cui decidi»"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di oggetti, non di contesto"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "lo stesso numero di richieste in attesa è in /dashboard/process (blocchi.ts:362-371, tenant intero) e qui (perimetro di chi guarda)",
-   "misura": "su RTL con HRMS_MANAGER: confronto fra il contatore e il filtro «In attesa»"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:121-127 data di creazione in ogni riga"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:155 il conteggio dice «non disponibile» se la chiamata fallisce, non zero"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "numero di richieste e passi",
-   "misura": "su RTL: distribuzione per stato (il commento di blocchi.ts:359-361 cita 578 applicate, 138 approvate, 25 respinte)"
-  },
-  {
-   "criteri": [
-    "VD-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:118 «N in attesa / N» sui passi"
-  },
-  {
-   "criteri": [
-    "VD-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun periodo: l'elenco mescola richieste di tre anni senza filtro di data",
-   "gravita": "lieve",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "Filtro di periodo e, per le aperte, giorni di attesa"
-  },
-  {
-   "criteri": [
-    "VD-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "titoli delle richieste",
-   "misura": "su RTL: le richieste sono del credito (I21)"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:100 richiedente «—» se manca",
-   "misura": "su RTL: quante richieste senza richiedente o senza processo («Fuori processo»)"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "titoli delle richieste",
-   "misura": "su RTL: nessuna richiesta di prova (E2E)"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:55-61 paginazione dal server con il totale vero (commento V-1)"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:124 fmt.data in forma italiana"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una riga per richiesta (approvals/repository.ts:344-356)"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la domanda di chi apre la pagina è «che cosa aspetta una decisione e chi la deve prendere»: la tabella non dice chi deve decidere ora",
-   "gravita": "grave",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
-  },
-  {
-   "criteri": [
-    "VA-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "passi «N in attesa / N» senza il nome dell'approvatore né i giorni di attesa",
-   "gravita": "grave",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
-  },
-  {
-   "criteri": [
-    "VA-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun confronto del tempo di decisione con la scadenza o con la media del processo",
-   "gravita": "media",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
-  },
-  {
-   "criteri": [
-    "VA-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna tendenza delle richieste aperte e chiuse",
-   "gravita": "lieve",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "Andamento mensile in testa"
-  },
-  {
-   "criteri": [
-    "VA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "approvals/sla.ts:1-16 il server marca i passi scaduti ed escalati, la pagina non lo mostra",
-   "gravita": "grave",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
-  },
-  {
-   "criteri": [
-    "VA-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "scadenze e solleciti (approval_step due_at, reminder_count, escalated_at in approvals/sla.ts:27-38) restano sommersi",
-   "gravita": "grave",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
-  },
-  {
-   "criteri": [
-    "VA-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:266-304 filtri per processo e attività con i conteggi: si vede dove si concentrano le richieste"
-  },
-  {
-   "criteri": [
-    "VA-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "approvals/repository.ts:356 ordine per data di creazione, con priorità e stato mescolati",
-   "gravita": "media",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "Ordine predefinito: in attesa prima, poi per priorità e giorni di attesa"
-  },
-  {
-   "criteri": [
-    "VA-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina operativa"
-  },
-  {
-   "criteri": [
-    "VA-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tabella densa"
-  },
-  {
-   "criteri": [
-    "VA-11"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:114 «Regola di approvazione» (Tutti/Almeno uno) è un dettaglio di configurazione in una colonna di lavoro",
-   "gravita": "lieve",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "La regola va nella scheda; al suo posto «Chi deve decidere»"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:94 il titolo apre la richiesta dove si decide (approvals/[id]/page.tsx:148-151)"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tabella con stato in parole"
-  },
-  {
-   "criteri": [
-    "RA-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:118 «2 in attesa / 3» al posto di «aspetta Rossi, Maria da 6 giorni»",
-   "gravita": "media",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:124 date italiane"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:35-39 rosso per rifiutata, verde per approvata/applicata"
-  },
-  {
-   "criteri": [
-    "RA-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun decimale"
-  },
-  {
-   "criteri": [
-    "RA-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico"
-  },
-  {
-   "criteri": [
-    "RA-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafo"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin.json approvals.columns: Titolo, Richiedente, Processo e attività, Regola di approvazione, Priorità, Passi, Creata, Stato"
-  },
-  {
-   "criteri": [
-    "ET-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le intestazioni non collegano il glossario, che pure ha le voci regolaDiApprovazione, approvatore, priorita (common.json glossario.concetti)",
-   "gravita": "lieve",
-   "classe": "indicatore-senza-glossario",
-   "proposta": "InfoTip sulle intestazioni"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:114-115 regola e priorità in parole (admin.json approvals.policy, approvals.priority)"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/shell.json:195 il sottogruppo si chiama «Workflows», in inglese nella barra italiana (e menu-albero.ts:411 «Workflow» come etichetta di ripiego)",
-   "gravita": "media",
-   "classe": "termine-inglese-a-video",
-   "proposta": "«Workflows» diventa «Flussi di lavoro» (o «Processi e progetti») in locales/it/shell.json nav.gruppi.org_scenari; nessun termine inglese nelle pagine italiane"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«In attesa» qui (admin.json approvals.status.PENDING), «In attesa di una decisione» e «Approvazioni in coda» nel cruscotto (admin.json dashboard.catalogo.contatori.pending)",
-   "gravita": "lieve",
-   "classe": "rami-sorelli-disarmonici",
-   "proposta": "Un nome per lo stato"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:99-100 richiedente «Cognome, Nome» dall'API"
-  },
-  {
-   "criteri": [
-    "ET-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin.json approvals.count/count_one e delegated_one/_other"
-  },
-  {
-   "criteri": [
-    "ET-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titolo «Approvazioni»"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "admin.json approvals.emptyDescription e errorMessage: testi umani"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "«N richieste» conta il totale filtrato (approvals/service.ts:238-239)"
-  },
-  {
-   "criteri": [
-    "TB-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:89-145 otto colonne, nessuna per chi deve decidere né per giorni di attesa o scadenza",
-   "gravita": "grave",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
-  },
-  {
-   "criteri": [
-    "TB-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "intestazioni brevi"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 1440 px della tabella"
-  },
-  {
-   "criteri": [
-    "TB-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:89-145 otto colonne in max-w-7xl",
-   "misura": "processo A: a 1440 px nessuna barra orizzontale"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:55-61 paginazione dal server"
-  },
-  {
-   "criteri": [
-    "TB-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "approvals/repository.ts:356 ordine per data; le colonne non si ordinano",
-   "gravita": "media",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Ordine per attesa e intestazioni ordinabili"
-  },
-  {
-   "criteri": [
-    "TB-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:252-305 filtri per stato, processo e attività con «Tutti» in testa (OK), ma nessuna ricerca per titolo o richiedente su centinaia di richieste",
-   "gravita": "lieve",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Ricerca per titolo e richiedente"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:128-141 lo stato chiude la riga"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:111 processo mancante «Fuori processo», richiedente mancante «—»"
-  },
-  {
-   "criteri": [
-    "TB-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:94 il titolo apre la richiesta"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta (data-table-panel.tsx:205 sceglie le colonne su mobile)",
-   "misura": "processo A: schermata a 390 px"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "elenco di richieste"
-  },
-  {
-   "criteri": [
-    "SP-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "sezioni impilate, nessun affiancamento"
-  },
-  {
-   "criteri": [
-    "SP-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il primo schermo è la tabella di tutte le richieste (anche le applicate) in ordine di data: la coda non è in evidenza",
-   "gravita": "media",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "Si apre filtrato sulle richieste in attesa, con la sintesi della coda"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una schermata più la tabella paginata"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:149 PageHeader"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:148 contenitore comune"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "lo stato «In attesa» ha il tono neutro (approvals/page.tsx:35-39, `secondary`) e le richieste concluse il verde: le cose da fare sono le meno evidenti",
-   "gravita": "media",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "Le richieste in attesa con tono di allerta e in cima"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: schermate a 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "IN-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:94 il titolo apre la pagina della richiesta con i passi e la decisione"
-  },
-  {
-   "criteri": [
-    "IN-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:162-249 modulo vero, POST /v1/approvals (:71-76)"
-  },
-  {
-   "criteri": [
-    "IN-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:68 e :162 il modulo compare solo con approval:create"
-  },
-  {
-   "criteri": [
-    "IN-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:77-83 dopo la creazione invalidateQueries e messaggio"
-  },
-  {
-   "criteri": [
-    "IN-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:233 durante la creazione il pulsante dice «Creazione…» senza animazione",
-   "gravita": "lieve",
-   "classe": "attesa-senza-animazione",
-   "proposta": "Spinner nel pulsante"
-  },
-  {
-   "criteri": [
-    "IN-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx non apre finestre; la scheda-riga di data-table-panel.tsx:297-301 ripete le otto colonne se si clicca fuori dal titolo",
-   "gravita": "lieve",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "Una riga senza pagina propria apre una finestra solo se porta di più della riga (la catena: persone, fasi, richieste, storia); altrimenti la riga non è cliccabile. Correzione in data-table-panel.tsx, non pagina per pagina"
-  },
-  {
-   "criteri": [
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:94 titolo con sottolineatura al passaggio"
-  },
-  {
-   "criteri": [
-    "IN-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:177-181 «Crea richiesta» scrive al primo clic senza riepilogo; nella pagina della richiesta Approva e Rifiuta scrivono al primo clic (approvals/[id]/page.tsx:148-151)",
-   "gravita": "media",
-   "classe": "scrittura-senza-conferma",
-   "proposta": "Prima di scrivere una finestra di conferma con il riepilogo (che cosa, su chi, con quale effetto) e un solo pulsante che scrive"
-  },
-  {
-   "criteri": [
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:45-47 filtri di stato, processo e attività in useState: tornando indietro si perdono",
-   "gravita": "lieve",
-   "classe": "filtri-fuori-dall-indirizzo",
-   "proposta": "Filtri nell'indirizzo"
-  },
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «ORGANIZZAZIONE»"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "«Approvazioni»: una parola sola"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce e titolo «Approvazioni» (shell.json:39, admin.json approvals.title)"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "000134_approvals_ui_interface.sql:16 voce con approval:read"
-  },
-  {
-   "criteri": [
-    "NV-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce della barra; il dettaglio si apre dal titolo"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "primo livello"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "le approvazioni sono il lato operativo dei processi"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "data-table-panel.tsx:145-147 riga «Caricamento»",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro con la forma della tabella o dei riquadri al posto della riga «Caricamento» (stato-pagina.tsx:32-44)"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "admin.json approvals.emptyDescription «Non ci sono richieste di approvazione.»: con un filtro attivo non dice che è il filtro",
-   "gravita": "lieve",
-   "classe": "vuoto-senza-motivo",
-   "proposta": "Vuoto che nomina i filtri attivi e propone di toglierli"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:313 messaggio d'errore; :84 errore della creazione"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce con il permesso"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una sola chiamata di elenco con i filtri: niente da dichiarare"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "approvals/repository.ts:344-356 tre sottoquery per riga",
-   "misura": "processo A: tempo di /v1/approvals su RTL"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "errori di rete e di console si vedono solo dal vivo",
-   "misura": "processo A: aprire la pagina e usarne ogni comando registrando console e chiamate /v1/*"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna chiamata a segnali di agenti nella pagina: nessun segnale su richieste ferme o scadute",
-   "gravita": "grave",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» sul perimetro della pagina (ritardi, colli di bottiglia, richieste ferme, processi senza responsabile), con fonte, regola e data, e la proposta da confermare"
-  },
-  {
-   "criteri": [
-    "AG-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale di agente (l'assenza è giudicata in AG-01)"
-  },
-  {
-   "criteri": [
-    "AG-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna proposta di agente nella pagina"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:135-139 la riga dice i passi decisi per delega ma non se una richiesta è nata da un agente (agent-signals crea richieste)",
-   "gravita": "lieve",
-   "classe": "autore-agente-non-distinto",
-   "proposta": "Segno «creata dall'agente per conto di …» sulla riga"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa quale contesto riceve",
-   "misura": "processo A: chiedere all'assistente sulla pagina «quali elementi vedi qui?» e confrontare con il perimetro della persona"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo d'agente, prompt o marcatore tecnico a video nella pagina"
-  },
-  {
-   "criteri": [
-    "AG-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna frase sulla coda",
-   "gravita": "media",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» sul perimetro della pagina (ritardi, colli di bottiglia, richieste ferme, processi senza responsabile), con fonte, regola e data, e la proposta da confermare"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "creazione e decisione sono API (/v1/approvals)",
-   "misura": "strumenti del gateway: l'agente prepara una decisione con lo stesso permesso dell'approvatore?"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
-   "misura": "processo A: axe-core e giro da tastiera sulla pagina a 1440 px"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:133 stato con parola oltre al colore"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:186-229 ogni campo ha la sua etichetta"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "`text-xs` minimo"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:172 il modulo ha h2 sotto l'h1"
-  },
-  {
-   "criteri": [
-    "RS-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dati di classe ACTIVITY (000558_le_voci_da_creare_della_sidebar_v7.sql:75-81 per i progetti; 000316 per il cruscotto): nessuna retribuzione né valutazione nella pagina"
-  },
-  {
-   "criteri": [
-    "RS-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun aggregato su retribuzioni o valutazioni: i conteggi sono di processi, attività, progetti o richieste"
-  },
-  {
-   "criteri": [
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "richiedenti visibili solo nel proprio ambito (approvals/service.ts:243-255)"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:162 il modulo solo con approval:create"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "Workday: la vista dei processi di business in corso elenca ogni passo con scadenza, data di completamento e autore, e i rapporti «awaiting action» dicono su chi pende la richiesta (doc.workday.com admin-guide de-de, Konzepte für Geschäftsprozess-Framework, dal risultato di ricerca del 2026-12-07; guida Workflow Aging Report, https://www.vumc.org/myworkday/sites/default/files/public_files/Training/FIN/Workflow_Aging_Report.pdf, dal risultato di ricerca del 2026-12-07). Noi mostriamo passi in attesa come numero, senza chi, da quando e scadenza",
-   "gravita": "grave",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "si vede un registro di richieste, non una coda di lavoro",
-   "gravita": "media",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "con il filtro «In attesa» la tabella può essere vuota",
-   "misura": "su RTL: count PENDING"
-  },
-  {
-   "criteri": [
-    "MK-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:55-61 la tabella sfoglia tutte le richieste della storia"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "componenti comuni"
-  },
-  {
-   "criteri": [
-    "VA-15"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "approvals/page.tsx:147-325 titolo, modulo di creazione, filtri, tabella: nessuna sintesi della coda (quante in attesa, scadute, da quanto)",
-   "gravita": "grave",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
-  },
-  {
-   "criteri": [
-    "PC-09",
-    "VA-13",
-    "VA-14",
-    "RA-11",
-    "ET-11",
-    "ET-12",
-    "SP-08",
-    "IN-11",
-    "AG-09",
-    "MK-06",
-    "MK-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-05",
-    "RS-06",
-    "RS-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/approvals",
+  "gruppo": "ORGANIZZAZIONE",
+  "sottogruppo": "Workflows › Processi",
+  "voce": "Approvazioni",
+  "file": "apps/web/src/app/(authenticated)/approvals/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/service.ts:225-240 richieste di approvazione del perimetro di chi guarda"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/service.ts:226 un solo perimetro (buildReadScope) per elenco e filtri"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le approvazioni stanno nel ramo Processi; il ramo Progetti ha la sua voce che filtra le stesse richieste (project-approvals/page.tsx:19-23), e IL MIO SPAZIO ha /me/approvals: tre voci per lo stesso elenco",
+      "gravita": "media",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Una voce Approvazioni con filtri salvati (Processi, Progetti, Mie)"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:147-325 titolo, modulo di creazione, filtri, tabella: nessuna sintesi della coda (quante in attesa, scadute, da quanto)",
+      "gravita": "media",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:282-286 la tendina dei processi porta il conteggio per processo",
+      "misura": "su RTL: la somma dei conteggi per processo più le richieste «Fuori processo» deve dare il totale"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "approvals/service.ts:243-255 si vede una richiesta se l'autore è nel proprio ambito o se si è approvatori",
+      "misura": "login con un capo di filiale: vede solo le richieste della sua catena e quelle su cui decide"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:149-157 descrizione «Crea e traccia le richieste di approvazione» e conteggio: non dice di quale perimetro",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "«Richieste della tua catena e quelle su cui decidi»"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di oggetti, non di contesto"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "lo stesso numero di richieste in attesa è in /dashboard/process (blocchi.ts:362-371, tenant intero) e qui (perimetro di chi guarda)",
+      "misura": "su RTL con HRMS_MANAGER: confronto fra il contatore e il filtro «In attesa»"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:121-127 data di creazione in ogni riga"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:155 il conteggio dice «non disponibile» se la chiamata fallisce, non zero"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "numero di richieste e passi",
+      "misura": "su RTL: distribuzione per stato (il commento di blocchi.ts:359-361 cita 578 applicate, 138 approvate, 25 respinte)"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:118 «N in attesa / N» sui passi"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun periodo: l'elenco mescola richieste di tre anni senza filtro di data",
+      "gravita": "lieve",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "Filtro di periodo e, per le aperte, giorni di attesa"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "titoli delle richieste",
+      "misura": "su RTL: le richieste sono del credito (I21)"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:100 richiedente «—» se manca",
+      "misura": "su RTL: quante richieste senza richiedente o senza processo («Fuori processo»)"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "titoli delle richieste",
+      "misura": "su RTL: nessuna richiesta di prova (E2E)"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:55-61 paginazione dal server con il totale vero (commento V-1)"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:124 fmt.data in forma italiana"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una riga per richiesta (approvals/repository.ts:344-356)"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la domanda di chi apre la pagina è «che cosa aspetta una decisione e chi la deve prendere»: la tabella non dice chi deve decidere ora",
+      "gravita": "grave",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "passi «N in attesa / N» senza il nome dell'approvatore né i giorni di attesa",
+      "gravita": "grave",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun confronto del tempo di decisione con la scadenza o con la media del processo",
+      "gravita": "media",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna tendenza delle richieste aperte e chiuse",
+      "gravita": "lieve",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "Andamento mensile in testa"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "approvals/sla.ts:1-16 il server marca i passi scaduti ed escalati, la pagina non lo mostra",
+      "gravita": "grave",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "scadenze e solleciti (approval_step due_at, reminder_count, escalated_at in approvals/sla.ts:27-38) restano sommersi",
+      "gravita": "grave",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:266-304 filtri per processo e attività con i conteggi: si vede dove si concentrano le richieste"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "approvals/repository.ts:356 ordine per data di creazione, con priorità e stato mescolati",
+      "gravita": "media",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "Ordine predefinito: in attesa prima, poi per priorità e giorni di attesa"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina operativa"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella densa"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:114 «Regola di approvazione» (Tutti/Almeno uno) è un dettaglio di configurazione in una colonna di lavoro",
+      "gravita": "lieve",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "La regola va nella scheda; al suo posto «Chi deve decidere»"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:94 il titolo apre la richiesta dove si decide (approvals/[id]/page.tsx:148-151)"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella con stato in parole"
+    },
+    {
+      "criteri": [
+        "RA-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:118 «2 in attesa / 3» al posto di «aspetta Rossi, Maria da 6 giorni»",
+      "gravita": "media",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:124 date italiane"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:35-39 rosso per rifiutata, verde per approvata/applicata"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun decimale"
+    },
+    {
+      "criteri": [
+        "RA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafo"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json approvals.columns: Titolo, Richiedente, Processo e attività, Regola di approvazione, Priorità, Passi, Creata, Stato"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le intestazioni non collegano il glossario, che pure ha le voci regolaDiApprovazione, approvatore, priorita (common.json glossario.concetti)",
+      "gravita": "lieve",
+      "classe": "indicatore-senza-glossario",
+      "proposta": "InfoTip sulle intestazioni"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:114-115 regola e priorità in parole (admin.json approvals.policy, approvals.priority)"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/shell.json:195 il sottogruppo si chiama «Workflows», in inglese nella barra italiana (e menu-albero.ts:411 «Workflow» come etichetta di ripiego)",
+      "gravita": "media",
+      "classe": "termine-inglese-a-video",
+      "proposta": "«Workflows» diventa «Flussi di lavoro» (o «Processi e progetti») in locales/it/shell.json nav.gruppi.org_scenari; nessun termine inglese nelle pagine italiane"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«In attesa» qui (admin.json approvals.status.PENDING), «In attesa di una decisione» e «Approvazioni in coda» nel cruscotto (admin.json dashboard.catalogo.contatori.pending)",
+      "gravita": "lieve",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Un nome per lo stato"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:99-100 richiedente «Cognome, Nome» dall'API"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json approvals.count/count_one e delegated_one/_other"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo «Approvazioni»"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json approvals.emptyDescription e errorMessage: testi umani"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«N richieste» conta il totale filtrato (approvals/service.ts:238-239)"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:89-145 otto colonne, nessuna per chi deve decidere né per giorni di attesa o scadenza",
+      "gravita": "grave",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazioni brevi"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px della tabella"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:89-145 otto colonne in max-w-7xl",
+      "misura": "processo A: a 1440 px nessuna barra orizzontale"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:55-61 paginazione dal server"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "approvals/repository.ts:356 ordine per data; le colonne non si ordinano",
+      "gravita": "media",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ordine per attesa e intestazioni ordinabili"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:252-305 filtri per stato, processo e attività con «Tutti» in testa (OK), ma nessuna ricerca per titolo o richiedente su centinaia di richieste",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ricerca per titolo e richiedente"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:128-141 lo stato chiude la riga"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:111 processo mancante «Fuori processo», richiedente mancante «—»"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:94 il titolo apre la richiesta"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta (data-table-panel.tsx:205 sceglie le colonne su mobile)",
+      "misura": "processo A: schermata a 390 px"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "elenco di richieste"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "sezioni impilate, nessun affiancamento"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo è la tabella di tutte le richieste (anche le applicate) in ordine di data: la coda non è in evidenza",
+      "gravita": "media",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "Si apre filtrato sulle richieste in attesa, con la sintesi della coda"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una schermata più la tabella paginata"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:149 PageHeader"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:148 contenitore comune"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lo stato «In attesa» ha il tono neutro (approvals/page.tsx:35-39, `secondary`) e le richieste concluse il verde: le cose da fare sono le meno evidenti",
+      "gravita": "media",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "Le richieste in attesa con tono di allerta e in cima"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: schermate a 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:94 il titolo apre la pagina della richiesta con i passi e la decisione"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:162-249 modulo vero, POST /v1/approvals (:71-76)"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:68 e :162 il modulo compare solo con approval:create"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:77-83 dopo la creazione invalidateQueries e messaggio"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:233 durante la creazione il pulsante dice «Creazione…» senza animazione",
+      "gravita": "lieve",
+      "classe": "attesa-senza-animazione",
+      "proposta": "Spinner nel pulsante"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx non apre finestre; la scheda-riga di data-table-panel.tsx:297-301 ripete le otto colonne se si clicca fuori dal titolo",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Una riga senza pagina propria apre una finestra solo se porta di più della riga (la catena: persone, fasi, richieste, storia); altrimenti la riga non è cliccabile. Correzione in data-table-panel.tsx, non pagina per pagina"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:94 titolo con sottolineatura al passaggio"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:177-181 «Crea richiesta» scrive al primo clic senza riepilogo; nella pagina della richiesta Approva e Rifiuta scrivono al primo clic (approvals/[id]/page.tsx:148-151)",
+      "gravita": "media",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "Prima di scrivere una finestra di conferma con il riepilogo (che cosa, su chi, con quale effetto) e un solo pulsante che scrive"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:45-47 filtri di stato, processo e attività in useState: tornando indietro si perdono",
+      "gravita": "lieve",
+      "classe": "filtri-fuori-dall-indirizzo",
+      "proposta": "Filtri nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «ORGANIZZAZIONE»"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Approvazioni»: una parola sola"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «Approvazioni» (shell.json:39, admin.json approvals.title)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "000134_approvals_ui_interface.sql:16 voce con approval:read"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce della barra; il dettaglio si apre dal titolo"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le approvazioni sono il lato operativo dei processi"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:145-147 riga «Caricamento»",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro con la forma della tabella o dei riquadri al posto della riga «Caricamento» (stato-pagina.tsx:32-44)"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin.json approvals.emptyDescription «Non ci sono richieste di approvazione.»: con un filtro attivo non dice che è il filtro",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Vuoto che nomina i filtri attivi e propone di toglierli"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:313 messaggio d'errore; :84 errore della creazione"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce con il permesso"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una sola chiamata di elenco con i filtri: niente da dichiarare"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "approvals/repository.ts:344-356 tre sottoquery per riga",
+      "misura": "processo A: tempo di /v1/approvals su RTL"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e di console si vedono solo dal vivo",
+      "misura": "processo A: aprire la pagina e usarne ogni comando registrando console e chiamate /v1/*"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna chiamata a segnali di agenti nella pagina: nessun segnale su richieste ferme o scadute",
+      "gravita": "grave",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una fascia «Che cosa hanno trovato gli agenti» sul perimetro della pagina (ritardi, colli di bottiglia, richieste ferme, processi senza responsabile), con fonte, regola e data, e la proposta da confermare"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale di agente (l'assenza è giudicata in AG-01)"
+    },
+    {
+      "criteri": [
+        "AG-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta di agente nella pagina"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:135-139 la riga dice i passi decisi per delega ma non se una richiesta è nata da un agente (agent-signals crea richieste)",
+      "gravita": "lieve",
+      "classe": "autore-agente-non-distinto",
+      "proposta": "Segno «creata dall'agente per conto di …» sulla riga"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa quale contesto riceve",
+      "misura": "processo A: chiedere all'assistente sulla pagina «quali elementi vedi qui?» e confrontare con il perimetro della persona"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente, prompt o marcatore tecnico a video nella pagina"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna frase sulla coda",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una fascia «Che cosa hanno trovato gli agenti» sul perimetro della pagina (ritardi, colli di bottiglia, richieste ferme, processi senza responsabile), con fonte, regola e data, e la proposta da confermare"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "creazione e decisione sono API (/v1/approvals)",
+      "misura": "strumenti del gateway: l'agente prepara una decisione con lo stesso permesso dell'approvatore?"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
+      "misura": "processo A: axe-core e giro da tastiera sulla pagina a 1440 px"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:133 stato con parola oltre al colore"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:186-229 ogni campo ha la sua etichetta"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "`text-xs` minimo"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:172 il modulo ha h2 sotto l'h1"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dati di classe ACTIVITY (000558_le_voci_da_creare_della_sidebar_v7.sql:75-81 per i progetti; 000316 per il cruscotto): nessuna retribuzione né valutazione nella pagina"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aggregato su retribuzioni o valutazioni: i conteggi sono di processi, attività, progetti o richieste"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "richiedenti visibili solo nel proprio ambito (approvals/service.ts:243-255)"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:162 il modulo solo con approval:create"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Workday: la vista dei processi di business in corso elenca ogni passo con scadenza, data di completamento e autore, e i rapporti «awaiting action» dicono su chi pende la richiesta (doc.workday.com admin-guide de-de, Konzepte für Geschäftsprozess-Framework, dal risultato di ricerca del 2026-12-07; guida Workflow Aging Report, https://www.vumc.org/myworkday/sites/default/files/public_files/Training/FIN/Workflow_Aging_Report.pdf, dal risultato di ricerca del 2026-12-07). Noi mostriamo passi in attesa come numero, senza chi, da quando e scadenza",
+      "gravita": "grave",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "si vede un registro di richieste, non una coda di lavoro",
+      "gravita": "media",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "con il filtro «In attesa» la tabella può essere vuota",
+      "misura": "su RTL: count PENDING"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:55-61 la tabella sfoglia tutte le richieste della storia"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "componenti comuni"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "approvals/page.tsx:147-325 titolo, modulo di creazione, filtri, tabella: nessuna sintesi della coda (quante in attesa, scadute, da quanto)",
+      "gravita": "grave",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun catalogo comune: le richieste sono righe del tenant (approvals/repository.ts:320)"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "schemas/approvals.ts:169 l'API accetta il filtro per tipo di risorsa e restituisce resourceType, resourceId e resolvedAt (schemas/approvals.ts:38-44), ma la pagina passa solo stato, processo e attività (app/(authenticated)/approvals/page.tsx:60) e non mostra né il tipo della richiesta né la data in cui si è chiusa",
+      "gravita": "lieve",
+      "classe": "filtri-dell-api-non-esposti",
+      "proposta": "Filtro e colonna «Tipo» (assenza, assegnazione, modello…) e la data di decisione per le richieste chiuse"
+    },
+    {
+      "criteri": [
+        "VA-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano con date: le scadenze dei passi non sono un piano"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafo, flusso o Gantt"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "it/admin.json:11 la colonna «Regola di approvazione» riceve per uguaglianza di parola (glossario.ts:52-53) la voce «Chi deve approvare, in che ordine e con quali soglie» (it/common.json:2289-2291), mentre la colonna mostra solo «Tutti» o «Almeno uno» (it/admin.json:29-31)",
+      "gravita": "lieve",
+      "classe": "glossario-per-parola-non-per-concetto",
+      "proposta": "Una voce propria: «Tutti: servono tutte le approvazioni del livello; Almeno uno: ne basta una»"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Passi» (it/admin.json:13, it/admin.json:39) sono i passi di approvazione, mentre l'aiuto di «Processo e attività» chiama «passo» l'attività del processo (it/common.json:2223) e il glossario definisce l'attività come «un passo di un processo» (it/common.json:2599): nella stessa tabella «passo» vuol dire due cose",
+      "gravita": "lieve",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "«Decisioni» o «Approvazioni» per i passi della richiesta; «attività» solo per il processo"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/approvals/page.tsx:149-169 titolo e conteggio vengono prima; il modulo di creazione sta in un `<details>` chiuso che si apre a richiesta"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/approvals/page.tsx:77-78 dopo la creazione l'elenco si ricarica, e chi crea rientra nel filtro di lettura come autore (approvals/repository.ts:40-43)"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "approvals/[id]/page.tsx:114-124 il dettaglio mostra titolo, testo, stato, regola e priorità; Approva, Rifiuta e Applica (approvals/[id]/page.tsx:148, approvals/[id]/page.tsx:151, approvals/[id]/page.tsx:166) agiscono senza mostrare la risorsa (resourceType e resourceId, schemas/approvals.ts:38-39) né ciò che l'applicazione scriverà (assegnazioni di posizione, applicazione del modello, importazioni: approvals/effects/index.ts:22-34); e dal quadro si approva vedendo il solo titolo (risoluzione.ts:51, risoluzione.ts:93-100)",
+      "gravita": "grave",
+      "classe": "decisione-senza-vedere-la-proposta",
+      "proposta": "Accanto alla decisione, la risorsa e il prima/dopo che l'effetto registrato scriverà (righe toccate); dal quadro si apre la richiesta invece di decidere sul titolo"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le richieste nascono da flussi reali: le assenze (time-off/service.ts:124-127) e gli effetti registrati (approvals/effects/index.ts:22-34)"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna nota, appunto o traccia di prova nella pagina né nel dettaglio (il contesto dato all'assistente, approvals/[id]/page.tsx:91, alimenta il pannello comune e non aggiunge strumenti alla pagina)"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna percentuale di raggiungimento di un obiettivo o di un indicatore"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna previsione né scenario"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun obbligo che nasca da una norma"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari what-if"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scheda orizzontale"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "risoluzione.ts:59 ogni richiesta elencata dal segnale delle approvazioni rimanda a /approvals, l'elenco intero in ordine di data, e non a /approvals/{id}; per chi può decidere anche il contesto si toglie (risoluzione.ts:91)",
+      "gravita": "lieve",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Il rimando di ogni elemento porta alla sua richiesta (/approvals/{id})"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la lente della pagina è personale e gira per ognuno sui propri passi in attesa (lenti.ts:424-432)"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun campo mascherato"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "000315_classi_di_dato_delle_voci_di_menu.sql:91 la voce dichiara solo ACTIVITY, ma l'elenco mostra il richiedente (app/(authenticated)/approvals/page.tsx:100) e titoli che per le assenze portano tipo e date (time-off/service.ts:125), con il motivo nel testo (time-off/service.ts:126): dati che la voce delle assenze dichiara PERSONAL (000315_classi_di_dato_delle_voci_di_menu.sql:109)",
+      "gravita": "lieve",
+      "classe": "classe-di-dato-non-dichiarata",
+      "proposta": "Dichiarare anche PERSONAL, oppure togliere tipo, date e motivo dal titolo delle richieste di assenza"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna retribuzione, offerta, valutazione o scenario sulle persone; chi non ha un mandato HR legge per asse funzionale (approvals/service.ts:61-67, scope/resolver.ts:201-204)"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/approvals/page.tsx:114 e approvals/[id]/page.tsx:121 mostrano la regola della richiesta, ma il server decide ogni livello con la regola del livello quando c'è (approvals/service.ts:135-145, schemas/approvals.ts:62), e il registro dei passi non mostra né i livelli né la loro regola (approvals/[id]/page.tsx:190-214)",
+      "gravita": "lieve",
+      "classe": "configurato-mostrato-come-vigente",
+      "proposta": "Nel dettaglio, i livelli della catena con la regola che il server applica a ciascuno"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la lente della pagina conta passi in attesa: nessuna grandezza che matura durante l'anno"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun punteggio calcolato sulla persona che guarda"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le decisioni da dare si leggono dai passi aperti a nome di chi guarda (approvals/repository.ts:40-43, lenti.ts:429-432), non dagli avvisi"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "quadro-aree.ts:49 /approvals riceve solo l'area «approvazioni», con la lente dei propri passi in attesa (lenti.ts:424-432)"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "approvals/repository.ts:320 ogni lettura dell'elenco filtra il tenant"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato riservato (valutazione, rischio d'uscita, retribuzione, successione)"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "il modulo crea una richiesta di lavoro e il commento della decisione riguarda la richiesta, non chi scrive"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "risoluzione.ts:111 il percorso «Risolvi» del quadro dice «L'agente di area elenca che cosa è fuori posto e propone la correzione», ma i segnali sono lenti, query SQL fisse con la soglia scritta nel codice (lenti.ts:1-13): nessun modello ragiona, e il segnale non dice la sua soglia",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Chiamarle regole e dire la soglia nel segnale; «agente» solo dove ragiona un modello (ADR-0063 D9)"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "l'unico «agente» nominato è quello del percorso del quadro (risoluzione.ts:111), che è una regola fissa e non un agente: giudicato in AG-12"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "schemas/quadro.ts:39-51 il segnale non ha un campo di giudizio e quadro-insight.tsx:34-77 offre solo «Risolvi» o il collegamento: nessun «utile» o «inutile, perché…» che torni a chi governa la regola",
+      "gravita": "media",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Un giudizio utile/inutile con il motivo su ogni segnale, registrato e letto da chi governa le regole (ADR-0063 D7)"
+    }
+  ]
 }

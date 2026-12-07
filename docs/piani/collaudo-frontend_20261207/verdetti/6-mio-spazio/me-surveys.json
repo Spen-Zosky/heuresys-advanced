@@ -1,782 +1,857 @@
 {
- "rotta": "/me/surveys",
- "gruppo": "IL MIO SPAZIO",
- "sottogruppo": "Comunicazioni",
- "voce": "I miei sondaggi",
- "file": "apps/web/src/app/(authenticated)/me/surveys/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «Il mio spazio» (locales/it/shell.json:13) si legge in maiuscolo"
-  },
-  {
-   "criteri": [
-    "NV-05",
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «I miei sondaggi» (locales/it/shell.json:102) e sottogruppo «Comunicazioni» (locales/it/shell.json:199) restano con le parole piene in minuscolo",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "Iniziale maiuscola per ogni parola piena della voce («I Miei Sondaggi»); il sottogruppo «Comunicazioni» è già giusto"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "lib/agente/pagine-idonee.generated.ts:85 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
-   "misura": "processo A: domanda all'assistente su un dato della pagina con due persone di RTL (un impiegato di filiale e un capo con persone in catena)"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "il tempo di risposta delle chiamate non si legge dal codice",
-   "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL, annotando le chiamate /v1/* lente"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "gli errori di rete e di console si vedono solo dal vivo",
-   "misura": "processo A: aprire e usare la pagina con una persona di RTL e leggere rete e console"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "le uscite dal guscio si vedono solo a video",
-   "misura": "processo A: schermate a 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto, tastiera e fuoco si misurano solo dal vivo",
-   "misura": "processo A: axe e giro da tastiera sulla pagina"
-  },
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "solo i sondaggi assegnati alla persona o a cui ha risposto (me/repository.ts:969, me/repository.ts:975)"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una sola sezione, i propri sondaggi (page.tsx:47-74)"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "le tre sorelle di Comunicazioni non hanno niente in comune: preferenze in tabella (me/notifications/page.tsx:27), flusso di avvisi (me/inbox/page.tsx:220), elenco di sondaggi senza date (page.tsx:49-72); nessuna dice in testa che cosa è nuovo e che cosa scade",
-   "gravita": "media",
-   "classe": "sottogruppo-comunicazioni-disomogeneo",
-   "proposta": "Ossatura comune: conteggio del nuovo e del da fare, poi il contenuto"
-  },
-  {
-   "criteri": [
-    "PC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "in testa solo il totale (page.tsx:29-31): né quanti da compilare né quali scadono",
-   "gravita": "lieve",
-   "classe": "elenco-anagrafico-senza-sintesi",
-   "proposta": "«N da compilare su M» in testa"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il totale è il numero delle righe che il server dà, tutte (me/service.ts:326)"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "rotte self con surveys:respond:self (me/routes.ts:224, me/routes.ts:231, me/routes.ts:238)"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la descrizione dice di che cosa parla (locales/it/ess.json:4)"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il solo posto dove la persona risponde ai sondaggi (page.tsx:62-67)"
-  },
-  {
-   "criteri": [
-    "PC-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun catalogo"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Completato» nell'elenco vale per l'assegnazione chiusa o per una risposta propria (me/repository.ts:1007), nella pagina del sondaggio solo per l'assegnazione chiusa (surveys/[surveyId]/page.tsx:33; me/repository.ts:1058): un sondaggio con risposte e senza assegnazione è completato nell'elenco e apre un modulo vuoto",
-   "gravita": "lieve",
-   "classe": "stessa-misura-da-calcolatori-diversi",
-   "proposta": "Uno stato solo, dal server, uguale nelle due pagine"
-  },
-  {
-   "criteri": [
-    "VD-02",
-    "VA-13",
-    "RS-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la risposta porta anonimato, data d'assegnazione, data di compilazione e numero di risposte (packages/shared/src/schemas/me.ts:460-467); a video vanno solo titolo, numero di domande e stato (page.tsx:53-61): chi risponde non sa se il sondaggio è anonimo né da quando gli è stato assegnato",
-   "gravita": "media",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Anonimo sì o no prima di rispondere; assegnato il, compilato il"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "caricamento, errore e vuoto distinti (page.tsx:35-45)"
-  },
-  {
-   "criteri": [
-    "RA-01",
-    "VD-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la scala di ogni domanda sta nel dato (survey_question_options, 000497_un_solo_modello_di_sondaggio.sql:22-23) e non arriva alla pagina (packages/shared/src/schemas/me.ts:477-484): ogni voto si chiede da 0 a 10 (surveys/[surveyId]/page.tsx:117-119; locales/it/ess.json:23) anche sulle domande a cinque, e il server controlla solo il tipo della risposta (me/service.ts:88-93), quindi un 8 su una scala di cinque si salva; le domande a scelta diventano un testo libero senza opzioni (surveys/[surveyId]/page.tsx:130-139)",
-   "gravita": "grave",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "Portare la scala e le opzioni nel contratto; voto con i soli valori della scala, scelta con le sue opzioni; il server rifiuta il voto fuori scala"
-  },
-  {
-   "criteri": [
-    "VD-05",
-    "VD-06",
-    "VD-07",
-    "VD-11",
-    "VD-13",
-    "VD-14"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna misura né data a video; le date che mancano sono giudicate in VD-02"
-  },
-  {
-   "criteri": [
-    "VD-08",
-    "VD-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titolo, numero di domande e stato sempre pieni; nessun residuo di prova (page.tsx:53-61)"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il totale è del server (me/service.ts:326)"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una riga per sondaggio (me/repository.ts:990)"
-  },
-  {
-   "criteri": [
-    "VA-01",
-    "VA-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "risponde a «quali sondaggi devo compilare?» con lo stato e il comando (page.tsx:57-68)"
-  },
-  {
-   "criteri": [
-    "VA-03",
-    "VA-04",
-    "VA-05",
-    "VA-06",
-    "VA-07",
-    "VA-08",
-    "VA-09",
-    "VA-14",
-    "VA-16",
-    "VA-17"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "elenco personale da compilare: nessuna misura, confronto o scenario"
-  },
-  {
-   "criteri": [
-    "VA-10",
-    "VA-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ogni riga ha titolo, numero di domande, stato e comando (page.tsx:51-69)"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il comando apre il sondaggio (page.tsx:63)"
-  },
-  {
-   "criteri": [
-    "VA-15"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "l'elenco è una coda di cose da fare ma non dice da quando un sondaggio aspetta (la data c'è, packages/shared/src/schemas/me.ts:464) né entro quando va compilato: il contratto non ha scadenza (packages/shared/src/schemas/me.ts:456-470)",
-   "gravita": "media",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "Assegnato il e scadenza per ogni sondaggio; in testa quanti scadono"
-  },
-  {
-   "criteri": [
-    "RA-02",
-    "RA-03",
-    "RA-04",
-    "RA-06",
-    "RA-08",
-    "RA-09",
-    "RA-10",
-    "RA-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun grafico, numero o data a video"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titoli dei sondaggi e stati in parole (page.tsx:53, page.tsx:58-60)"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "«Completato» verde e «Da compilare» neutro, con il testo (page.tsx:58-60)"
-  },
-  {
-   "criteri": [
-    "ET-01",
-    "ET-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce e titolo «I miei sondaggi» (locales/it/shell.json:102; locales/it/ess.json:3)"
-  },
-  {
-   "criteri": [
-    "ET-02",
-    "ET-06",
-    "ET-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun indicatore né persona"
-  },
-  {
-   "criteri": [
-    "ET-03",
-    "ET-05",
-    "ET-07",
-    "ET-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun codice a video (lo stato del sondaggio non si mostra, page.tsx:62), termini costanti, plurali con le forme al singolare (locales/it/ess.json:5-6, locales/it/ess.json:10-11)"
-  },
-  {
-   "criteri": [
-    "ET-04",
-    "ET-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "se l'invio fallisce la pagina mostra il messaggio inglese del server (surveys/[surveyId]/page.tsx:54), per esempio «Answer type mismatch: …» (me/service.ts:80) o «Survey already answered» (me/service.ts:367)",
-   "gravita": "media",
-   "classe": "errore-dell-api-grezzo",
-   "proposta": "Messaggio italiano per codice d'errore, il testo del server nella riga tecnica"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Completato» (locales/it/ess.json:12) si dice anche di un sondaggio con una sola risposta su dieci, perché l'invio parte dalla prima risposta (locales/it/ess.json:24) e conta come compilato (me/repository.ts:1007)",
-   "gravita": "lieve",
-   "classe": "etichetta-che-inganna",
-   "proposta": "«Inviato» con «N risposte su M»"
-  },
-  {
-   "criteri": [
-    "TB-01",
-    "TB-02",
-    "TB-03",
-    "TB-04",
-    "TB-05",
-    "TB-06",
-    "TB-07",
-    "TB-08",
-    "TB-09",
-    "TB-10",
-    "TB-11",
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna tabella: un elenco breve di sondaggi"
-  },
-  {
-   "criteri": [
-    "SP-01",
-    "SP-02",
-    "SP-03",
-    "SP-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una carta con l'elenco (page.tsx:47-74)"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "intestazione standard con il contatore (page.tsx:24-33)"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "max-w-4xl (page.tsx:23), max-w-3xl nella pagina del sondaggio (surveys/[surveyId]/page.tsx:61), max-w-5xl nella sorella Posta in arrivo (me/inbox/page.tsx:149)",
-   "gravita": "lieve",
-   "classe": "larghezze-di-pagina-diverse",
-   "proposta": "Una larghezza per il sottogruppo"
-  },
-  {
-   "criteri": [
-    "SP-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nella pagina del sondaggio il titolo viene prima del modulo (surveys/[surveyId]/page.tsx:80-91)"
-  },
-  {
-   "criteri": [
-    "SP-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scheda"
-  },
-  {
-   "criteri": [
-    "IN-01",
-    "IN-02",
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il solo comando apre il sondaggio (page.tsx:62-67)"
-  },
-  {
-   "criteri": [
-    "IN-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "un sondaggio raggiunto solo dalle proprie risposte, senza assegnazione, apre il modulo (surveys/[surveyId]/page.tsx:33, surveys/[surveyId]/page.tsx:144-148) e il server rifiuta sempre l'invio (me/service.ts:364)",
-   "gravita": "lieve",
-   "classe": "comando-che-il-server-rifiuta-sempre",
-   "proposta": "Senza assegnazione la pagina mostra le risposte e non il modulo"
-  },
-  {
-   "criteri": [
-    "IN-04",
-    "IN-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "«Invio…» mentre lavora e la pagina si rilegge dopo l'invio (surveys/[surveyId]/page.tsx:49-52, surveys/[surveyId]/page.tsx:147)"
-  },
-  {
-   "criteri": [
-    "IN-06",
-    "IN-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna finestra né filtro"
-  },
-  {
-   "criteri": [
-    "IN-08"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "«Invia risposte» chiude il sondaggio per sempre (me/service.ts:366-368, me/service.ts:400) con un clic, senza conferma, anche con una sola risposta: le domande obbligatorie hanno l'asterisco (surveys/[surveyId]/page.tsx:107) ma il modulo non le controlla (surveys/[surveyId]/page.tsx:96, surveys/[surveyId]/page.tsx:99) e il suggerimento invita a mandare dopo una sola risposta (locales/it/ess.json:24)",
-   "gravita": "media",
-   "classe": "scrittura-senza-conferma",
-   "proposta": "Controllo delle obbligatorie e conferma con «N risposte su M, dopo l'invio non potrai cambiarle»"
-  },
-  {
-   "criteri": [
-    "IN-11"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "le risposte si rileggono nel sondaggio e nell'elenco dopo l'invio (surveys/[surveyId]/page.tsx:50-51)"
-  },
-  {
-   "criteri": [
-    "IN-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il ritorno porta all'elenco (surveys/[surveyId]/page.tsx:63-65)"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il titolo è la voce (locales/it/ess.json:3; locales/it/shell.json:102)"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la voce chiede surveys respond:self (000136_surveys_ui_interfaces.sql:18), lo stesso permesso delle rotte (me/routes.ts:224)"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "lib/menu-albero.ts:357 la rotta è una voce del sottogruppo"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "la pagina del sondaggio ha il ritorno all'elenco (surveys/[surveyId]/page.tsx:63-65)"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "sondaggi della persona: perimetro del gruppo"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "attesa con cerchio e testo (page.tsx:36; components/stato-pagina.tsx:42-43)",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro dell'elenco"
-  },
-  {
-   "criteri": [
-    "ST-02",
-    "ST-03",
-    "ST-04",
-    "ST-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "vuoto con il motivo, errore e 403 da StatoVuoto e StatoErrore (page.tsx:37-45; surveys/[surveyId]/page.tsx:76; components/stato-pagina.tsx:130-131)"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il riquadro degli agenti sta in testa (components/intestazione-pagina.tsx:43)"
-  },
-  {
-   "criteri": [
-    "AG-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "il riquadro apre l'area personale (lib/quadro-aree.ts:51) e parla di obiettivi e formazione (quadro/lenti.ts:623-661), niente sui sondaggi da compilare",
-   "gravita": "lieve",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Lente sui sondaggi aperti"
-  },
-  {
-   "criteri": [
-    "AG-03",
-    "AG-04",
-    "AG-09",
-    "AG-10"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna proposta, decisione o verifica d'agente"
-  },
-  {
-   "criteri": [
-    "AG-06",
-    "AG-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "i segnali del riquadro sono frasi (quadro/lenti.ts:657)"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la risposta esiste come rotta (me/routes.ts:237-238); se l'assistente abbia lo strumento con lo stesso permesso non si legge da qui",
-   "misura": "python docs/kb/tools/check_concetti_agente.py e l'elenco degli strumenti dell'assistente per «sondaggio»"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "lo stato è scritto, non solo colorato (page.tsx:58-60)"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ogni riga ha un «Compila» o «Rivedi» senza il titolo nel nome, e il pulsante sta dentro un collegamento, due comandi annidati (page.tsx:63-67)",
-   "gravita": "lieve",
-   "classe": "nome-accessibile-generico",
-   "proposta": "Un solo collegamento con il titolo nel nome"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "testi dei dati a 12 px o più (page.tsx:53-54)"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "h1 della pagina, elenco, etichette legate ai campi (surveys/[surveyId]/page.tsx:106, surveys/[surveyId]/page.tsx:115)"
-  },
-  {
-   "criteri": [
-    "RS-01",
-    "RS-05",
-    "RS-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina personale: solo i propri sondaggi"
-  },
-  {
-   "criteri": [
-    "RS-02"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "le risposte si salvano legate alla persona (me/repository.ts:1146; me/service.ts:393) anche nei sondaggi anonimi (me/repository.ts:978); se le pagine di HR le mostrino per persona non si legge da questa pagina",
-   "misura": "leggere la rotta dei risultati di /engagement e provare con un HRMS_MANAGER di RTL che un sondaggio anonimo non mostri le risposte per persona né gruppi più piccoli di una soglia"
-  },
-  {
-   "criteri": [
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "solo i propri sondaggi (me/repository.ts:969)"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il solo comando è rispondere al proprio sondaggio, con il permesso della voce (me/routes.ts:238)"
-  },
-  {
-   "criteri": [
-    "RS-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce personale senza classi, di proposito (000315_classi_di_dato_delle_voci_di_menu.sql:24)"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "in SAP SuccessFactors un modulo da compilare compare come carta da fare nella pagina iniziale, con la scadenza presa dal passo (KBA 3620352, scheda di collaudo B6); qui il sondaggio non ha scadenza (packages/shared/src/schemas/me.ts:456-470) e la panoramica personale non lo mostra (me/_components/summary-tab.tsx:45-71)",
-   "gravita": "lieve",
-   "classe": "coda-senza-chi-deve-decidere",
-   "proposta": "Scadenza e carta «da fare» nella panoramica"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "in dieci secondi si legge quali sondaggi aspettano e si apre il primo (page.tsx:50-68)"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun segnaposto"
-  },
-  {
-   "criteri": [
-    "MK-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina personale"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "intestazione, stati e carte comuni (page.tsx:24-47)"
-  },
-  {
-   "criteri": [
-    "MK-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna rotta assegna un sondaggio a una persona: l'API legge e chiude le assegnazioni (me/repository.ts:964-971, me/repository.ts:1163) e le assegnazioni nascono solo dai seed (db/seeds/survey-assignments-demo.sql:13, db/seeds/storia36/08_engagement.sql:291)",
-   "gravita": "media",
-   "classe": "voce-senza-flusso-che-la-alimenti",
-   "proposta": "Assegnazione dei sondaggi da /engagement, con destinatari e scadenza"
-  },
-  {
-   "criteri": [
-    "MK-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuno strumento interno"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/me/surveys",
+  "gruppo": "IL MIO SPAZIO",
+  "sottogruppo": "Comunicazioni",
+  "voce": "I miei sondaggi",
+  "file": "apps/web/src/app/(authenticated)/me/surveys/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «Il mio spazio» (locales/it/shell.json:13) si legge in maiuscolo"
+    },
+    {
+      "criteri": [
+        "NV-05",
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «I miei sondaggi» (locales/it/shell.json:102) e sottogruppo «Comunicazioni» (locales/it/shell.json:199) restano con le parole piene in minuscolo",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "Iniziale maiuscola per ogni parola piena della voce («I Miei Sondaggi»); il sottogruppo «Comunicazioni» è già giusto"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "lib/agente/pagine-idonee.generated.ts:85 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con due persone di RTL (un impiegato di filiale e un capo con persone in catena)"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "il tempo di risposta delle chiamate non si legge dal codice",
+      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL, annotando le chiamate /v1/* lente"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "gli errori di rete e di console si vedono solo dal vivo",
+      "misura": "processo A: aprire e usare la pagina con una persona di RTL e leggere rete e console"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "le uscite dal guscio si vedono solo a video",
+      "misura": "processo A: schermate a 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco si misurano solo dal vivo",
+      "misura": "processo A: axe e giro da tastiera sulla pagina"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "solo i sondaggi assegnati alla persona o a cui ha risposto (me/repository.ts:969, me/repository.ts:975)"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una sola sezione, i propri sondaggi (page.tsx:47-74)"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le tre sorelle di Comunicazioni non hanno niente in comune: preferenze in tabella (me/notifications/page.tsx:27), flusso di avvisi (me/inbox/page.tsx:220), elenco di sondaggi senza date (page.tsx:49-72); nessuna dice in testa che cosa è nuovo e che cosa scade",
+      "gravita": "media",
+      "classe": "sottogruppo-comunicazioni-disomogeneo",
+      "proposta": "Ossatura comune: conteggio del nuovo e del da fare, poi il contenuto"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in testa solo il totale (page.tsx:29-31): né quanti da compilare né quali scadono",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "«N da compilare su M» in testa"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il totale è il numero delle righe che il server dà, tutte (me/service.ts:326)"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "rotte self con surveys:respond:self (me/routes.ts:224, me/routes.ts:231, me/routes.ts:238)"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la descrizione dice di che cosa parla (locales/it/ess.json:4)"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il solo posto dove la persona risponde ai sondaggi (page.tsx:62-67)"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun catalogo"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Completato» nell'elenco vale per l'assegnazione chiusa o per una risposta propria (me/repository.ts:1007), nella pagina del sondaggio solo per l'assegnazione chiusa (surveys/[surveyId]/page.tsx:33; me/repository.ts:1058): un sondaggio con risposte e senza assegnazione è completato nell'elenco e apre un modulo vuoto",
+      "gravita": "lieve",
+      "classe": "stessa-misura-da-calcolatori-diversi",
+      "proposta": "Uno stato solo, dal server, uguale nelle due pagine"
+    },
+    {
+      "criteri": [
+        "VD-02",
+        "VA-13",
+        "RS-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la risposta porta anonimato, data d'assegnazione, data di compilazione e numero di risposte (packages/shared/src/schemas/me.ts:460-467); a video vanno solo titolo, numero di domande e stato (page.tsx:53-61): chi risponde non sa se il sondaggio è anonimo né da quando gli è stato assegnato",
+      "gravita": "media",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Anonimo sì o no prima di rispondere; assegnato il, compilato il"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "caricamento, errore e vuoto distinti (page.tsx:35-45)"
+    },
+    {
+      "criteri": [
+        "RA-01",
+        "VD-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la scala di ogni domanda sta nel dato (survey_question_options, 000497_un_solo_modello_di_sondaggio.sql:22-23) e non arriva alla pagina (packages/shared/src/schemas/me.ts:477-484): ogni voto si chiede da 0 a 10 (surveys/[surveyId]/page.tsx:117-119; locales/it/ess.json:23) anche sulle domande a cinque, e il server controlla solo il tipo della risposta (me/service.ts:88-93), quindi un 8 su una scala di cinque si salva; le domande a scelta diventano un testo libero senza opzioni (surveys/[surveyId]/page.tsx:130-139)",
+      "gravita": "grave",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Portare la scala e le opzioni nel contratto; voto con i soli valori della scala, scelta con le sue opzioni; il server rifiuta il voto fuori scala"
+    },
+    {
+      "criteri": [
+        "VD-05",
+        "VD-06",
+        "VD-07",
+        "VD-11",
+        "VD-13",
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura né data a video; le date che mancano sono giudicate in VD-02"
+    },
+    {
+      "criteri": [
+        "VD-08",
+        "VD-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo, numero di domande e stato sempre pieni; nessun residuo di prova (page.tsx:53-61)"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il totale è del server (me/service.ts:326)"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una riga per sondaggio (me/repository.ts:990)"
+    },
+    {
+      "criteri": [
+        "VA-01",
+        "VA-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "risponde a «quali sondaggi devo compilare?» con lo stato e il comando (page.tsx:57-68)"
+    },
+    {
+      "criteri": [
+        "VA-03",
+        "VA-04",
+        "VA-05",
+        "VA-06",
+        "VA-07",
+        "VA-08",
+        "VA-09",
+        "VA-14",
+        "VA-16",
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "elenco personale da compilare: nessuna misura, confronto o scenario"
+    },
+    {
+      "criteri": [
+        "VA-10",
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni riga ha titolo, numero di domande, stato e comando (page.tsx:51-69)"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il comando apre il sondaggio (page.tsx:63)"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'elenco è una coda di cose da fare ma non dice da quando un sondaggio aspetta (la data c'è, packages/shared/src/schemas/me.ts:464) né entro quando va compilato: il contratto non ha scadenza (packages/shared/src/schemas/me.ts:456-470)",
+      "gravita": "media",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "Assegnato il e scadenza per ogni sondaggio; in testa quanti scadono"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-06",
+        "RA-08",
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico, numero o data a video"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titoli dei sondaggi e stati in parole (page.tsx:53, page.tsx:58-60)"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Completato» verde e «Da compilare» neutro, con il testo (page.tsx:58-60)"
+    },
+    {
+      "criteri": [
+        "ET-01",
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «I miei sondaggi» (locales/it/shell.json:102; locales/it/ess.json:3)"
+    },
+    {
+      "criteri": [
+        "ET-02",
+        "ET-06",
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore né persona"
+    },
+    {
+      "criteri": [
+        "ET-03",
+        "ET-05",
+        "ET-07",
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun codice a video (lo stato del sondaggio non si mostra, page.tsx:62), termini costanti, plurali con le forme al singolare (locales/it/ess.json:5-6, locales/it/ess.json:10-11)"
+    },
+    {
+      "criteri": [
+        "ET-04",
+        "ET-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "se l'invio fallisce la pagina mostra il messaggio inglese del server (surveys/[surveyId]/page.tsx:54), per esempio «Answer type mismatch: …» (me/service.ts:80) o «Survey already answered» (me/service.ts:367)",
+      "gravita": "media",
+      "classe": "errore-dell-api-grezzo",
+      "proposta": "Messaggio italiano per codice d'errore, il testo del server nella riga tecnica"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Completato» (locales/it/ess.json:12) si dice anche di un sondaggio con una sola risposta su dieci, perché l'invio parte dalla prima risposta (locales/it/ess.json:24) e conta come compilato (me/repository.ts:1007)",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "«Inviato» con «N risposte su M»"
+    },
+    {
+      "criteri": [
+        "TB-01",
+        "TB-02",
+        "TB-03",
+        "TB-04",
+        "TB-05",
+        "TB-06",
+        "TB-07",
+        "TB-08",
+        "TB-09",
+        "TB-10",
+        "TB-11",
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna tabella: un elenco breve di sondaggi"
+    },
+    {
+      "criteri": [
+        "SP-01",
+        "SP-02",
+        "SP-03",
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una carta con l'elenco (page.tsx:47-74)"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazione standard con il contatore (page.tsx:24-33)"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "max-w-4xl (page.tsx:23), max-w-3xl nella pagina del sondaggio (surveys/[surveyId]/page.tsx:61), max-w-5xl nella sorella Posta in arrivo (me/inbox/page.tsx:149)",
+      "gravita": "lieve",
+      "classe": "larghezze-di-pagina-diverse",
+      "proposta": "Una larghezza per il sottogruppo"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nella pagina del sondaggio il titolo viene prima del modulo (surveys/[surveyId]/page.tsx:80-91)"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scheda"
+    },
+    {
+      "criteri": [
+        "IN-01",
+        "IN-02",
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il solo comando apre il sondaggio (page.tsx:62-67)"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un sondaggio raggiunto solo dalle proprie risposte, senza assegnazione, apre il modulo (surveys/[surveyId]/page.tsx:33, surveys/[surveyId]/page.tsx:144-148) e il server rifiuta sempre l'invio (me/service.ts:364)",
+      "gravita": "lieve",
+      "classe": "comando-che-il-server-rifiuta-sempre",
+      "proposta": "Senza assegnazione la pagina mostra le risposte e non il modulo"
+    },
+    {
+      "criteri": [
+        "IN-04",
+        "IN-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Invio…» mentre lavora e la pagina si rilegge dopo l'invio (surveys/[surveyId]/page.tsx:49-52, surveys/[surveyId]/page.tsx:147)"
+    },
+    {
+      "criteri": [
+        "IN-06",
+        "IN-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna finestra né filtro"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Invia risposte» chiude il sondaggio per sempre (me/service.ts:366-368, me/service.ts:400) con un clic, senza conferma, anche con una sola risposta: le domande obbligatorie hanno l'asterisco (surveys/[surveyId]/page.tsx:107) ma il modulo non le controlla (surveys/[surveyId]/page.tsx:96, surveys/[surveyId]/page.tsx:99) e il suggerimento invita a mandare dopo una sola risposta (locales/it/ess.json:24)",
+      "gravita": "media",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "Controllo delle obbligatorie e conferma con «N risposte su M, dopo l'invio non potrai cambiarle»"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le risposte si rileggono nel sondaggio e nell'elenco dopo l'invio (surveys/[surveyId]/page.tsx:50-51)"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il ritorno porta all'elenco (surveys/[surveyId]/page.tsx:63-65)"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il titolo è la voce (locales/it/ess.json:3; locales/it/shell.json:102)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce chiede surveys respond:self (000136_surveys_ui_interfaces.sql:18), lo stesso permesso delle rotte (me/routes.ts:224)"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lib/menu-albero.ts:357 la rotta è una voce del sottogruppo"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la pagina del sondaggio ha il ritorno all'elenco (surveys/[surveyId]/page.tsx:63-65)"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "sondaggi della persona: perimetro del gruppo"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "attesa con cerchio e testo (page.tsx:36; components/stato-pagina.tsx:42-43)",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro dell'elenco"
+    },
+    {
+      "criteri": [
+        "ST-02",
+        "ST-03",
+        "ST-04",
+        "ST-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "vuoto con il motivo, errore e 403 da StatoVuoto e StatoErrore (page.tsx:37-45; surveys/[surveyId]/page.tsx:76; components/stato-pagina.tsx:130-131)"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il riquadro degli agenti sta in testa (components/intestazione-pagina.tsx:43)"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il riquadro apre l'area personale (lib/quadro-aree.ts:51) e parla di obiettivi e formazione (quadro/lenti.ts:623-661), niente sui sondaggi da compilare",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Lente sui sondaggi aperti"
+    },
+    {
+      "criteri": [
+        "AG-03",
+        "AG-04",
+        "AG-09",
+        "AG-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta, decisione o verifica d'agente"
+    },
+    {
+      "criteri": [
+        "AG-06",
+        "AG-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i segnali del riquadro sono frasi (quadro/lenti.ts:657)"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la risposta esiste come rotta (me/routes.ts:237-238); se l'assistente abbia lo strumento con lo stesso permesso non si legge da qui",
+      "misura": "python docs/kb/tools/check_concetti_agente.py e l'elenco degli strumenti dell'assistente per «sondaggio»"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lo stato è scritto, non solo colorato (page.tsx:58-60)"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ogni riga ha un «Compila» o «Rivedi» senza il titolo nel nome, e il pulsante sta dentro un collegamento, due comandi annidati (page.tsx:63-67)",
+      "gravita": "lieve",
+      "classe": "nome-accessibile-generico",
+      "proposta": "Un solo collegamento con il titolo nel nome"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "testi dei dati a 12 px o più (page.tsx:53-54)"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "h1 della pagina, elenco, etichette legate ai campi (surveys/[surveyId]/page.tsx:106, surveys/[surveyId]/page.tsx:115)"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-05",
+        "RS-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina personale: solo i propri sondaggi"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "le risposte si salvano legate alla persona (me/repository.ts:1146; me/service.ts:393) anche nei sondaggi anonimi (me/repository.ts:978); se le pagine di HR le mostrino per persona non si legge da questa pagina",
+      "misura": "leggere la rotta dei risultati di /engagement e provare con un HRMS_MANAGER di RTL che un sondaggio anonimo non mostri le risposte per persona né gruppi più piccoli di una soglia"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "solo i propri sondaggi (me/repository.ts:969)"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il solo comando è rispondere al proprio sondaggio, con il permesso della voce (me/routes.ts:238)"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce personale senza classi, di proposito (000315_classi_di_dato_delle_voci_di_menu.sql:24)"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in SAP SuccessFactors un modulo da compilare compare come carta da fare nella pagina iniziale, con la scadenza presa dal passo (KBA 3620352, scheda di collaudo B6); qui il sondaggio non ha scadenza (packages/shared/src/schemas/me.ts:456-470) e la panoramica personale non lo mostra (me/_components/summary-tab.tsx:45-71)",
+      "gravita": "lieve",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "Scadenza e carta «da fare» nella panoramica"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "in dieci secondi si legge quali sondaggi aspettano e si apre il primo (page.tsx:50-68)"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun segnaposto"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina personale"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazione, stati e carte comuni (page.tsx:24-47)"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna rotta assegna un sondaggio a una persona: l'API legge e chiude le assegnazioni (me/repository.ts:964-971, me/repository.ts:1163) e le assegnazioni nascono solo dai seed (db/seeds/survey-assignments-demo.sql:13, db/seeds/storia36/08_engagement.sql:291)",
+      "gravita": "media",
+      "classe": "voce-senza-flusso-che-la-alimenti",
+      "proposta": "Assegnazione dei sondaggi da /engagement, con destinatari e scadenza"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento interno"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "un sondaggio è aperto se è attivo e assegnato (modules/me/repository.ts:969-971), la stessa condizione che il servizio controlla prima di accettare le risposte (modules/me/service.ts:365)"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "la lente degli obiettivi conta solo quelli a rischio, bloccati o scaduti e altrimenti dice «I tuoi N obiettivi aperti sono nei tempi» (quadro/lenti.ts:627, 639): non confronta l'avanzamento con la quota di tempo trascorsa fra inizio e scadenza, che lo schema conserva (db/migrations/000037_sys_goals_okrs_scaffold.sql:129-132), così un obiettivo al 10% a un mese dalla scadenza risulta nei tempi",
+      "gravita": "media",
+      "classe": "calcolo-che-ignora-il-calendario",
+      "proposta": "Confrontare goal_progress_percent con la quota attesa a oggi fra goal_start_date e goal_due_date e dire in ritardo chi sta sotto di una soglia dichiarata"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra punteggi che la piattaforma calcola sulla persona"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i sondaggi da compilare si leggono dalle assegnazioni attive della persona (modules/me/repository.ts:964-971; page.tsx:60-62), non dagli avvisi"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è una pagina di controllo degli agenti: è area personale (ADR-0011) e non promette comandi per sospendere, ritirare o approvare agenti"
+    },
+    {
+      "criteri": [
+        "AG-12",
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "il quadro in testa mostra avvisi prodotti da regole SQL a soglia fissa (quadro/lenti.ts:624-663); il percorso di «Risolvi» dice che «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111; components/quadro-insight.tsx:53-64), ma nessun modello ragiona e il nome dell'agente non apre nessuna scheda con mandato, versione e consumo (ADR-0063 D9, D2)",
+      "gravita": "lieve",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Nel percorso chiamare regola ciò che è una regola e dirne la soglia; il nome di un agente compare solo quando un agente vero prepara la proposta, e apre la sua scheda"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "la rotta prende l'area «personale» per prefisso (lib/quadro-aree.ts:51), così la pagina mostra gli avvisi su obiettivi aperti e formazione in scadenza (quadro/lenti.ts:624-663), che con i sondaggi non c'entrano",
+      "gravita": "media",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "Aree del quadro per pagina e non per prefisso: su questa pagina nessun avviso, o uno del suo argomento"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "ogni voce del quadro ha titolo, dettaglio e «Risolvi» o il collegamento all'azione (components/quadro-insight.tsx:41-75), ma nessun comando per dire se l'avviso è stato utile o sbagliato e perché: il giudizio non torna a chi lo produce (ADR-0063 D7)",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Per voce: utile, inutile, sbagliato perché; il giudizio si registra e torna alla regola o all'agente che ha prodotto l'avviso"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le assegnazioni si leggono con l'utente e il tenant (modules/me/repository.ts:969-970)"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra dati riservati (valutazioni, rischio di uscita, retribuzione, successione)"
+    }
+  ]
 }

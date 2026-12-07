@@ -1,1164 +1,1372 @@
 {
- "rotta": "/tenant-processes/ispeziona",
- "gruppo": "ORGANIZZAZIONE",
- "sottogruppo": "Workflows › Processi",
- "voce": "Ispeziona i processi",
- "file": "apps/web/src/app/(authenticated)/tenant-processes/ispeziona/page.tsx",
- "data": "2026-12-07",
- "processo": "B",
- "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
- "verdetti": [
-  {
-   "criteri": [
-    "PC-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:31-46 un solo processo scelto, letto da /v1/processes/:id/scheda"
-  },
-  {
-   "criteri": [
-    "PC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ogni vista disegna lo stesso soggetto (ispeziona/modello.ts:42)"
-  },
-  {
-   "criteri": [
-    "PC-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la stessa catena è disegnata in tre posti con regole diverse: Ispeziona (ispeziona/viste.tsx), la scheda del processo (blueprints.json processiDelTenant.scheda.tabs flusso, grafo, fasi, tempi) e il piano del progetto (hr.json projects.piano blocchi, corsie, gantt): tre voci per gli stessi diagrammi",
-   "gravita": "media",
-   "classe": "rami-sorelli-disarmonici",
-   "proposta": "Una sola implementazione delle viste, dentro la scheda del processo o del progetto; Ispeziona diventa la scelta veloce che apre quella scheda"
-  },
-  {
-   "criteri": [
-    "PC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:55-72 si apre con una tendina e quattro diagrammi: nessuna sintesi (quante attività, quante unità, quanti passaggi, durata) prima del dettaglio",
-   "gravita": "media",
-   "classe": "rami-sorelli-disarmonici",
-   "proposta": "Sopra le viste una riga di sintesi: voci, unità, passaggi fra unità, durata totale, ore senza dichiarazione"
-  },
-  {
-   "criteri": [
-    "PC-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun totale scomposto"
-  },
-  {
-   "criteri": [
-    "PC-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:34-35 l'elenco viene da /v1/processes?level=1 (tutto il tenant)",
-   "misura": "login con un capo di filiale e con un membro di progetto: che cosa compare nella tendina"
-  },
-  {
-   "criteri": [
-    "PC-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:57 l'intestazione dice «Ispeziona processo» e la descrizione le quattro viste; il soggetto compare solo dopo la scelta (:120), senza unità coinvolte né data",
-   "gravita": "lieve",
-   "classe": "perimetro-non-dichiarato",
-   "proposta": "Dopo la scelta, sotto il nome: unità coinvolte, numero di voci, versione del modello"
-  },
-  {
-   "criteri": [
-    "PC-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "pagina di un oggetto alla volta, non di un contesto"
-  },
-  {
-   "criteri": [
-    "VD-01"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun numero ripetuto in altre pagine, salvo i passaggi fra unità (calcolati solo qui)"
-  },
-  {
-   "criteri": [
-    "VD-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna data di aggiornamento del modello né fonte nelle viste",
-   "gravita": "lieve",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "In calce alle viste la versione e la data del dato"
-  },
-  {
-   "criteri": [
-    "VD-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/viste.tsx:279 le voci senza data sono dichiarate («N voci senza date non sono nel disegno»); ispeziona/viste.tsx:299-305 ore mancanti con segno vuoto e «ore non dichiarate»"
-  },
-  {
-   "criteri": [
-    "VD-04"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "ore per ciclo o date del piano dal database",
-   "misura": "su RTL: per tre processi confrontare le ore tipiche (tenant_process_step_typical_hours_per_cycle) con la durata plausibile"
-  },
-  {
-   "criteri": [
-    "VD-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/viste.tsx:283 l'asse dichiara l'unità (hr.json ispeziona.asse: ore tipiche, calendario, passi)"
-  },
-  {
-   "criteri": [
-    "VD-06"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna misura di flusso"
-  },
-  {
-   "criteri": [
-    "VD-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "nomi delle attività e delle unità",
-   "misura": "su RTL: le attività del processo scelto sono attività del credito"
-  },
-  {
-   "criteri": [
-    "VD-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "unità mancanti sulle voci (ispeziona/modello.ts:108-117 «Senza unità»)",
-   "misura": "su RTL: quante attività hanno tenant_process_step_org_unit_id NULL"
-  },
-  {
-   "criteri": [
-    "VD-09"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "nomi dei soggetti nella tendina",
-   "misura": "su RTL: nessun processo di prova nella tendina"
-  },
-  {
-   "criteri": [
-    "VD-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:34 l'elenco dei processi è intero"
-  },
-  {
-   "criteri": [
-    "VD-11"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "i processi non hanno date (blueprints.json processiDelTenant.scheda.tempiNota)"
-  },
-  {
-   "criteri": [
-    "VD-12"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/modello.ts:51-59 una voce per attività"
-  },
-  {
-   "criteri": [
-    "VA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:3-8 il commento dice che cosa si guarda: com'è fatto il processo e chi passa il lavoro a chi"
-  },
-  {
-   "criteri": [
-    "VA-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/modello.ts:48-66 il processo è disegnato dal modello: ore tipiche, nessuna esecuzione reale (durate vere, attese, casi in corso)",
-   "gravita": "grave",
-   "classe": "processi-solo-modello-senza-esecuzione",
-   "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
-  },
-  {
-   "criteri": [
-    "VA-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun confronto: ore dichiarate contro ore vere non si vede",
-   "gravita": "media",
-   "classe": "processi-solo-modello-senza-esecuzione",
-   "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
-  },
-  {
-   "criteri": [
-    "VA-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "vista di struttura di un oggetto, non indicatore nel tempo"
-  },
-  {
-   "criteri": [
-    "VA-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "i passaggi fra unità sono evidenziati (ispeziona/viste.tsx:94-95 freccia spessa) ma nessuna anomalia è segnalata: attività senza unità, ore mancanti, troppi passaggi",
-   "gravita": "media",
-   "classe": "processi-solo-modello-senza-esecuzione",
-   "proposta": "Le anomalie in evidenza sul diagramma e in elenco sopra le viste"
-  },
-  {
-   "criteri": [
-    "VA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:101-106 la tabella «Interazioni fra le unità» porta in superficie chi passa il lavoro a chi, che l'anagrafica non dice"
-  },
-  {
-   "criteri": [
-    "VA-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/viste.tsx:189-244 le corsie scompongono il lavoro per unità; la tabella delle interazioni per coppia di unità"
-  },
-  {
-   "criteri": [
-    "VA-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "la pagina non elenca problemi"
-  },
-  {
-   "criteri": [
-    "VA-09"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna simulazione: che cosa succede alla durata se un'unità rallenta",
-   "gravita": "lieve",
-   "classe": "processi-solo-modello-senza-esecuzione",
-   "proposta": "Collegamento allo scenario what-if con il soggetto scelto"
-  },
-  {
-   "criteri": [
-    "VA-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "diagrammi ampi nell'area navigabile (ispeziona/viste.tsx:53-59): lo spazio porta informazione"
-  },
-  {
-   "criteri": [
-    "VA-11"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:108-112 e :158-159 sotto ogni vista e in ogni finestra c'è un campo «Note su questa vista» con il segnaposto «Scrivi che cosa cambiare in questa vista», più il pulsante «Copia tutte le note» (:122): uno strumento di revisione del disegno, non un dato per chi gestisce",
-   "gravita": "media",
-   "classe": "strumento-di-revisione-in-produzione",
-   "proposta": "Le note di revisione escono dalla pagina del prodotto (o si accendono solo con un permesso di progettazione)"
-  },
-  {
-   "criteri": [
-    "VA-12"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:140-161 la finestra della voce non porta all'attività, all'unità né alla persona: nessun collegamento",
-   "gravita": "media",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "Nella finestra della voce i collegamenti all'unità, alla posizione che esegue e alla scheda del processo"
-  },
-  {
-   "criteri": [
-    "RA-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "quattro forme per la stessa catena: blocchi, grafo, corsie, tempi (ispeziona/viste.tsx:4-9)"
-  },
-  {
-   "criteri": [
-    "RA-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/modello.ts:51-54 per il processo le precedenze sono ricavate dall'ordine: ogni attività «dipende» dalla precedente dello stesso sottoprocesso; grafo e blocchi disegnano frecce che il dato non dichiara, mentre la scheda del processo dice che «l'ordine è quello del catalogo, non una sequenza nel tempo: le frecce non ci sono» (blueprints.json processiDelTenant.scheda.fasiNota)",
-   "gravita": "grave",
-   "classe": "precedenze-inventate-dall-ordine",
-   "proposta": "Le frecce si disegnano solo dai legami dichiarati; senza legami la vista lo dice e mostra la sequenza del catalogo senza frecce"
-  },
-  {
-   "criteri": [
-    "RA-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/viste.tsx:101 e :107 ogni voce ha il titolo al passaggio e si apre con doppio clic o Invio (propsApribili)"
-  },
-  {
-   "criteri": [
-    "RA-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/viste.tsx:269 mesi in italiano con Intl it-IT; :274 numeri con fmt.numero; :283 asse con nome"
-  },
-  {
-   "criteri": [
-    "RA-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:145 tempi in date italiane o «N ore»"
-  },
-  {
-   "criteri": [
-    "RA-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/viste.tsx:274-276 fmt.numero e fmt.data"
-  },
-  {
-   "criteri": [
-    "RA-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/viste.tsx:23 colori dalla tavolozza comune (variabili CSS), unità distinte da trame"
-  },
-  {
-   "criteri": [
-    "RA-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:145 ore con un decimale"
-  },
-  {
-   "criteri": [
-    "RA-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/viste.tsx:256 la scala parte da zero o dalla prima data"
-  },
-  {
-   "criteri": [
-    "RA-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/viste.tsx:53-59 area navigabile degli organigrammi: adatta, zoom, spostamento, esportazione SVG; doppio clic apre la voce"
-  },
-  {
-   "criteri": [
-    "ET-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "hr.json ispeziona.viste.corsie «Workflow a corsie» (inglese) e ispeziona.linea/supporto «Unità di linea»/«Unità di supporto»: termini da organizzativista senza aiuto",
-   "gravita": "lieve",
-   "classe": "termine-inglese-a-video",
-   "proposta": "«Flusso a corsie»; un aiuto che spiega linea e supporto"
-  },
-  {
-   "criteri": [
-    "ET-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "hr.json ispeziona.nota.*: ogni vista ha una riga di spiegazione (OK), ma «passaggio» fra unità e «ore tipiche per ciclo» non hanno voce di glossario",
-   "gravita": "lieve",
-   "classe": "indicatore-senza-glossario",
-   "proposta": "Voci di glossario per passaggio e ore per ciclo"
-  },
-  {
-   "criteri": [
-    "ET-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:63 la tendina mostra i nomi, non i codici"
-  },
-  {
-   "criteri": [
-    "ET-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "locales/it/shell.json:195 il sottogruppo si chiama «Workflows», in inglese nella barra italiana (e menu-albero.ts:411 «Workflow» come etichetta di ripiego) e hr.json ispeziona.viste.corsie «Workflow a corsie»",
-   "gravita": "media",
-   "classe": "termine-inglese-a-video",
-   "proposta": "«Workflows» diventa «Flussi di lavoro» (o «Processi e progetti») in locales/it/shell.json nav.gruppi.org_scenari; nessun termine inglese nelle pagine italiane"
-  },
-  {
-   "criteri": [
-    "ET-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "la stessa vista si chiama «Flusso a corsie» nella scheda del processo (blueprints.json processiDelTenant.scheda.tabs.flusso), «Workflow a corsie» qui e «Corsie per unità» nel piano del progetto (hr.json projects.piano.corsie)",
-   "gravita": "lieve",
-   "classe": "rami-sorelli-disarmonici",
-   "proposta": "Un nome per vista in tutte le pagine"
-  },
-  {
-   "criteri": [
-    "ET-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:152 chi esegue è un'unità o una posizione"
-  },
-  {
-   "criteri": [
-    "ET-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "hr.json ispeziona.senzaTempo_one/_other"
-  },
-  {
-   "criteri": [
-    "ET-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "titoli delle viste descrittivi (hr.json ispeziona.viste)"
-  },
-  {
-   "criteri": [
-    "ET-09"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "hr.json ispeziona.vuoto.processo e ispeziona.errore: testi umani"
-  },
-  {
-   "criteri": [
-    "ET-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "hr.json ispeziona.nota.tempi «le voci nella sequenza corretta delle precedenze, ognuna lunga quanto il suo tempo»: per il processo la sequenza è ricavata dall'ordine (ispeziona/modello.ts:51-54) e il tempo è un'ipotesi di ore in fila (:60-64)",
-   "gravita": "media",
-   "classe": "precedenze-inventate-dall-ordine",
-   "proposta": "La nota dice che è la sequenza del catalogo con le ore dichiarate, non un tempo misurato"
-  },
-  {
-   "criteri": [
-    "TB-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:104 tabella delle interazioni: da, a, quanti passaggi, quali"
-  },
-  {
-   "criteri": [
-    "TB-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "hr.json ispeziona.da/a/passaggi/quali: brevi e parlanti"
-  },
-  {
-   "criteri": [
-    "TB-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la colonna «Quali» concatena tutte le coppie (ispeziona/pagina.tsx:105)",
-   "misura": "processo A: schermata della tabella delle interazioni a 1440 px"
-  },
-  {
-   "criteri": [
-    "TB-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:102 la tabella delle interazioni sta in `overflow-x-auto`",
-   "gravita": "lieve",
-   "classe": "matrice-larga-senza-filtro",
-   "proposta": "Colonna «Quali» a capo con numeri compatti, senza scorrimento orizzontale"
-  },
-  {
-   "criteri": [
-    "TB-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "tabella di poche righe (coppie di unità)"
-  },
-  {
-   "criteri": [
-    "TB-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/modello.ts:124-136 le interazioni escono nell'ordine di scoperta, non per numero di passaggi",
-   "gravita": "lieve",
-   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
-   "proposta": "Ordine per passaggi decrescenti"
-  },
-  {
-   "criteri": [
-    "TB-07"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "poche righe"
-  },
-  {
-   "criteri": [
-    "TB-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuno stato"
-  },
-  {
-   "criteri": [
-    "TB-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna cella vuota possibile: ogni riga ha due unità e almeno un passaggio"
-  },
-  {
-   "criteri": [
-    "TB-10"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:105 le unità della tabella non si aprono",
-   "gravita": "lieve",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "Il nome dell'unità apre la sua scheda (Riferimento)"
-  },
-  {
-   "criteri": [
-    "TB-11"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "tabella semplice senza ripiegamento",
-   "misura": "processo A: schermata a 390 px"
-  },
-  {
-   "criteri": [
-    "TB-12"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "tabella di coppie"
-  },
-  {
-   "criteri": [
-    "SP-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "una vista alla volta in schede: nessuna sezione affiancata"
-  },
-  {
-   "criteri": [
-    "SP-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:68 il primo schermo è una tendina e una frase «Scegli un elemento dall'elenco…»: niente da vedere prima della scelta",
-   "gravita": "media",
-   "classe": "rami-sorelli-disarmonici",
-   "proposta": "Senza scelta, la pagina apre il soggetto più rilevante (processo con più passaggi) o un indice illustrato"
-  },
-  {
-   "criteri": [
-    "SP-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:127-132 quattro viste in schede che l'indirizzo ricorda (`chiave=\"vista\"`)"
-  },
-  {
-   "criteri": [
-    "SP-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:57 PageHeader comune"
-  },
-  {
-   "criteri": [
-    "SP-05"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:56 contenitore `space-y-4` senza `mx-auto max-w-7xl px-6` delle sorelle (tenant-processes/page.tsx:91): margini e spazi diversi",
-   "gravita": "lieve",
-   "classe": "rami-sorelli-disarmonici",
-   "proposta": "Stesso contenitore di pagina per tutte le voci del sottogruppo"
-  },
-  {
-   "criteri": [
-    "SP-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "il diagramma occupa la pagina; il nome del soggetto è h2 (ispeziona/pagina.tsx:120)"
-  },
-  {
-   "criteri": [
-    "SP-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: schermate a 1440, 1280 e 390 px"
-  },
-  {
-   "criteri": [
-    "IN-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:140-161 la finestra della voce dice unità, chi esegue, fase, tempi, prima e dopo: in parte nuovo, ma quasi tutto già scritto nel riquadro",
-   "gravita": "lieve",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "La finestra aggiunge ciò che il disegno non dice: ingressi e uscite, persone, approvazioni, ritardo"
-  },
-  {
-   "criteri": [
-    "IN-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:122 «Copia tutte le note» copia note di revisione per lo sviluppo: per chi usa il prodotto è un comando che non fa nulla di utile",
-   "gravita": "media",
-   "classe": "strumento-di-revisione-in-produzione",
-   "proposta": "Togliere note e copia dalla pagina del prodotto"
-  },
-  {
-   "criteri": [
-    "IN-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessuna scrittura sul server: le note stanno nel browser (ispeziona/pagina.tsx:82)"
-  },
-  {
-   "criteri": [
-    "IN-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:123 «Copiate.» dopo la copia"
-  },
-  {
-   "criteri": [
-    "IN-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun lavoro bloccante oltre al caricamento"
-  },
-  {
-   "criteri": [
-    "IN-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:147 `MODALE.media`, non ridimensionabile, senza cascata verso unità o persone",
-   "gravita": "lieve",
-   "classe": "scheda-riga-che-ripete-la-riga",
-   "proposta": "Finestra grande con collegamenti a cascata"
-  },
-  {
-   "criteri": [
-    "IN-07"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/viste.tsx:50 ogni voce è apribile e lo dichiara (ATTR_OGGETTO, propsApribili)"
-  },
-  {
-   "criteri": [
-    "IN-08"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna scrittura sul server"
-  },
-  {
-   "criteri": [
-    "IN-09"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "IN-10"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:47-52 soggetto (`id`) e vista (`vista`) nell'indirizzo"
-  },
-  {
-   "criteri": [
-    "NV-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «ORGANIZZAZIONE»"
-  },
-  {
-   "criteri": [
-    "NV-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "voce di menu",
-   "evidenza": "menu-testi.ts:11-25 `inizialeMaiuscola` lascia maiuscola solo la prima parola: «Ispeziona i processi» resta con le parole piene minuscole",
-   "gravita": "lieve",
-   "classe": "voci-senza-iniziali-maiuscole",
-   "proposta": "menu-testi.ts:11-25 mette maiuscola l'iniziale di ogni parola piena e lascia minuscoli articoli e preposizioni, come vuole la regola confermata da Enzo il 2026-12-07"
-  },
-  {
-   "criteri": [
-    "NV-03"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "voce «Ispeziona i processi» (shell.json:150), titolo «Ispeziona processo» (hr.json ispeziona.titolo.processo)",
-   "gravita": "lieve",
-   "classe": "titolo-diverso-dalla-voce",
-   "proposta": "Titolo uguale alla voce"
-  },
-  {
-   "criteri": [
-    "NV-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "000556_le_pagine_ispeziona_di_processi_e_progetti.sql:44-47 stesso permesso della lettura (organization_unit_processes:read)"
-  },
-  {
-   "criteri": [
-    "NV-05"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
-  },
-  {
-   "criteri": [
-    "NV-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:60-64 il soggetto si sceglie dalla tendina"
-  },
-  {
-   "criteri": [
-    "NV-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessun ritorno alla scheda del processo scelto né collegamento ad essa",
-   "gravita": "lieve",
-   "classe": "rami-sorelli-disarmonici",
-   "proposta": "Accanto al nome del soggetto un collegamento «Apri la scheda»"
-  },
-  {
-   "criteri": [
-    "NV-08"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "analisi di un processo o progetto nel sottogruppo Workflows"
-  },
-  {
-   "criteri": [
-    "ST-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:66 e :69 StatoCaricamento: riga «Caricamento», non la forma del diagramma",
-   "gravita": "lieve",
-   "classe": "caricamento-senza-scheletro",
-   "proposta": "Scheletro con la forma della tabella o dei riquadri al posto della riga «Caricamento» (stato-pagina.tsx:32-44)"
-  },
-  {
-   "criteri": [
-    "ST-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "hr.json ispeziona.vuoto.processo: dice perché è vuoto"
-  },
-  {
-   "criteri": [
-    "ST-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:67 e :70 StatoErrore con Riprova"
-  },
-  {
-   "criteri": [
-    "ST-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "voce solo con il permesso (000556:44-47)"
-  },
-  {
-   "criteri": [
-    "ST-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:31-46 elenco e scheda sono due chiamate: l'errore della scheda non toglie la tendina"
-  },
-  {
-   "criteri": [
-    "ST-06"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/viste.tsx:129-146 il grafo fa 500 giri di forze su tutte le coppie di voci nel browser",
-   "misura": "processo A: tempo di disegno della vista Grafo sul processo con più voci di RTL"
-  },
-  {
-   "criteri": [
-    "ST-07"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "errori di rete e di console si vedono solo dal vivo",
-   "misura": "processo A: aprire la pagina e usarne ogni comando registrando console e chiamate /v1/*"
-  },
-  {
-   "criteri": [
-    "AG-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna chiamata a segnali di agenti nella pagina: solo le quattro viste del modello",
-   "gravita": "grave",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» sul perimetro della pagina (ritardi, colli di bottiglia, richieste ferme, processi senza responsabile), con fonte, regola e data, e la proposta da confermare"
-  },
-  {
-   "criteri": [
-    "AG-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun segnale di agente (l'assenza è giudicata in AG-01)"
-  },
-  {
-   "criteri": [
-    "AG-03"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna proposta di agente nella pagina"
-  },
-  {
-   "criteri": [
-    "AG-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessuna modifica mostrata"
-  },
-  {
-   "criteri": [
-    "AG-05"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa quale contesto riceve",
-   "misura": "processo A: chiedere all'assistente sulla pagina «quali elementi vedi qui?» e confrontare con il perimetro della persona"
-  },
-  {
-   "criteri": [
-    "AG-06"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun testo d'agente, prompt o marcatore tecnico a video nella pagina"
-  },
-  {
-   "criteri": [
-    "AG-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna frase che dica che cosa si vede (quante unità, quanti passaggi, dove si concentra il lavoro)",
-   "gravita": "lieve",
-   "classe": "nessun-segnale-degli-agenti",
-   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» sul perimetro della pagina (ritardi, colli di bottiglia, richieste ferme, processi senza responsabile), con fonte, regola e data, e la proposta da confermare"
-  },
-  {
-   "criteri": [
-    "AG-08"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "la scheda è un'API (/v1/processes/:id/scheda); le viste sono calcolo del browser (ispeziona/modello.ts)",
-   "misura": "strumenti del gateway: l'agente legge la stessa scheda? i passaggi fra unità esistono come dato per l'agente?"
-  },
-  {
-   "criteri": [
-    "AC-01"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
-   "misura": "processo A: axe-core e giro da tastiera sulla pagina a 1440 px"
-  },
-  {
-   "criteri": [
-    "AC-02"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/viste.tsx:10-12 unità distinte da trama oltre che dal nome; linea e supporto da contorno pieno o tratteggiato"
-  },
-  {
-   "criteri": [
-    "AC-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:85 ogni area ha `ariaLabel`; ispeziona/viste.tsx:56 svg con role e aria-label; ogni voce ha `<title>`"
-  },
-  {
-   "criteri": [
-    "AC-04"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/viste.tsx:111 unità sotto il blocco a 10,5 px e :270 giorni del calendario a 9,5 px",
-   "gravita": "lieve",
-   "classe": "testo-sotto-soglia-nei-diagrammi",
-   "proposta": "Testi dei diagrammi a 12 px minimi, come nelle tabelle"
-  },
-  {
-   "criteri": [
-    "AC-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "un h1 dalla PageHeader, il soggetto in h2 (ispeziona/pagina.tsx:120)"
-  },
-  {
-   "criteri": [
-    "RS-01"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "dati di classe ACTIVITY (000558_le_voci_da_creare_della_sidebar_v7.sql:75-81 per i progetti; 000316 per il cruscotto): nessuna retribuzione né valutazione nella pagina"
-  },
-  {
-   "criteri": [
-    "RS-02"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "nessun aggregato su retribuzioni o valutazioni: i conteggi sono di processi, attività, progetti o richieste"
-  },
-  {
-   "criteri": [
-    "RS-03"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nomi solo di unità e di chi esegue le fasi"
-  },
-  {
-   "criteri": [
-    "RS-04"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "nessun comando di scrittura"
-  },
-  {
-   "criteri": [
-    "MK-01"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "SAP Signavio Process Insights applica il process mining ai log dei sistemi per mostrare colli di bottiglia, tempi di ciclo e throughput confrontati con riferimenti (https://learning.sap.com/courses/discovering-enterprise-automation-with-sap/identifying-inefficiencies-with-sap-signavio-process-insights, dal risultato di ricerca del 2026-12-07): tempi di ciclo e colli di bottiglia misurati. Noi disegniamo il modello con precedenze ricavate dall'ordine",
-   "gravita": "media",
-   "classe": "processi-solo-modello-senza-esecuzione",
-   "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
-  },
-  {
-   "criteri": [
-    "MK-02"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "i diagrammi sono curati, ma per un esperto di processi le frecce ricavate dall'ordine sono un errore visibile",
-   "gravita": "media",
-   "classe": "precedenze-inventate-dall-ordine",
-   "proposta": "Frecce solo dai legami dichiarati"
-  },
-  {
-   "criteri": [
-    "MK-03"
-   ],
-   "verdetto": "DA-VERIFICARE",
-   "sezione": "tutte",
-   "evidenza": "vuoto se il soggetto non ha voci (hr.json ispeziona.vuoto)",
-   "misura": "su RTL: quanti processi attivi hanno zero attività"
-  },
-  {
-   "criteri": [
-    "MK-04"
-   ],
-   "verdetto": "NON-APPLICABILE",
-   "sezione": "tutte",
-   "evidenza": "vista di struttura di un oggetto"
-  },
-  {
-   "criteri": [
-    "MK-05"
-   ],
-   "verdetto": "OK",
-   "sezione": "tutte",
-   "evidenza": "stessa cura grafica dell'organigramma (area navigabile comune)"
-  },
-  {
-   "criteri": [
-    "VA-13"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "nessuna data di aggiornamento del modello né fonte nelle viste",
-   "gravita": "lieve",
-   "classe": "dato-disponibile-non-usato",
-   "proposta": "In calce alle viste la versione e la data del dato"
-  },
-  {
-   "criteri": [
-    "MK-06"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/modello.ts:48-66 il processo è disegnato dal modello: ore tipiche, nessuna esecuzione reale (durate vere, attese, casi in corso)",
-   "gravita": "grave",
-   "classe": "processi-solo-modello-senza-esecuzione",
-   "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
-  },
-  {
-   "criteri": [
-    "MK-07"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/pagina.tsx:108-112 e :158-159 sotto ogni vista e in ogni finestra c'è un campo «Note su questa vista» con il segnaposto «Scrivi che cosa cambiare in questa vista», più il pulsante «Copia tutte le note» (:122): uno strumento di revisione del disegno, non un dato per chi gestisce",
-   "gravita": "media",
-   "classe": "strumento-di-revisione-in-produzione",
-   "proposta": "Le note di revisione escono dalla pagina del prodotto (o si accendono solo con un permesso di progettazione)"
-  },
-  {
-   "criteri": [
-    "RA-11"
-   ],
-   "verdetto": "DIFETTO",
-   "sezione": "tutte",
-   "evidenza": "ispeziona/modello.ts:51-54 per il processo le precedenze sono ricavate dall'ordine: ogni attività «dipende» dalla precedente dello stesso sottoprocesso; grafo e blocchi disegnano frecce che il dato non dichiara, mentre la scheda del processo dice che «l'ordine è quello del catalogo, non una sequenza nel tempo: le frecce non ci sono» (blueprints.json processiDelTenant.scheda.fasiNota)",
-   "gravita": "grave",
-   "classe": "precedenze-inventate-dall-ordine",
-   "proposta": "Le frecce si disegnano solo dai legami dichiarati; senza legami la vista lo dice e mostra la sequenza del catalogo senza frecce"
-  },
-  {
-   "criteri": [
-    "PC-09",
-    "VA-14",
-    "VA-15",
-    "ET-11",
-    "ET-12",
-    "SP-08",
-    "IN-11",
-    "AG-09"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-13",
-    "VD-14",
-    "VA-16",
-    "VA-17",
-    "SP-09",
-    "IN-12",
-    "AG-10",
-    "RS-05",
-    "RS-06",
-    "RS-07"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  },
-  {
-   "criteri": [
-    "VD-15",
-    "VD-16",
-    "VA-18",
-    "IN-13",
-    "AG-11",
-    "AG-12",
-    "AG-13",
-    "AG-14",
-    "AG-15",
-    "RS-08",
-    "RS-09",
-    "RS-10"
-   ],
-   "verdetto": "RINVIATO",
-   "sezione": "tutte",
-   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
-  }
- ]
+  "rotta": "/tenant-processes/ispeziona",
+  "gruppo": "ORGANIZZAZIONE",
+  "sottogruppo": "Workflows › Processi",
+  "voce": "Ispeziona i processi",
+  "file": "apps/web/src/app/(authenticated)/tenant-processes/ispeziona/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:31-46 un solo processo scelto, letto da /v1/processes/:id/scheda"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni vista disegna lo stesso soggetto (ispeziona/modello.ts:42)"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la stessa catena è disegnata in tre posti con regole diverse: Ispeziona (ispeziona/viste.tsx), la scheda del processo (blueprints.json processiDelTenant.scheda.tabs flusso, grafo, fasi, tempi) e il piano del progetto (hr.json projects.piano blocchi, corsie, gantt): tre voci per gli stessi diagrammi",
+      "gravita": "media",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Una sola implementazione delle viste, dentro la scheda del processo o del progetto; Ispeziona diventa la scelta veloce che apre quella scheda"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:55-72 si apre con una tendina e quattro diagrammi: nessuna sintesi (quante attività, quante unità, quanti passaggi, durata) prima del dettaglio",
+      "gravita": "media",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Sopra le viste una riga di sintesi: voci, unità, passaggi fra unità, durata totale, ore senza dichiarazione"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun totale scomposto"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:34-35 l'elenco viene da /v1/processes?level=1 (tutto il tenant)",
+      "misura": "login con un capo di filiale e con un membro di progetto: che cosa compare nella tendina"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:57 l'intestazione dice «Ispeziona processo» e la descrizione le quattro viste; il soggetto compare solo dopo la scelta (:120), senza unità coinvolte né data",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Dopo la scelta, sotto il nome: unità coinvolte, numero di voci, versione del modello"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di un oggetto alla volta, non di un contesto"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun numero ripetuto in altre pagine, salvo i passaggi fra unità (calcolati solo qui)"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna data di aggiornamento del modello né fonte nelle viste",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "In calce alle viste la versione e la data del dato"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/viste.tsx:279 le voci senza data sono dichiarate («N voci senza date non sono nel disegno»); ispeziona/viste.tsx:299-305 ore mancanti con segno vuoto e «ore non dichiarate»"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "ore per ciclo o date del piano dal database",
+      "misura": "su RTL: per tre processi confrontare le ore tipiche (tenant_process_step_typical_hours_per_cycle) con la durata plausibile"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/viste.tsx:283 l'asse dichiara l'unità (hr.json ispeziona.asse: ore tipiche, calendario, passi)"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura di flusso"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "nomi delle attività e delle unità",
+      "misura": "su RTL: le attività del processo scelto sono attività del credito"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "unità mancanti sulle voci (ispeziona/modello.ts:108-117 «Senza unità»)",
+      "misura": "su RTL: quante attività hanno tenant_process_step_org_unit_id NULL"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "nomi dei soggetti nella tendina",
+      "misura": "su RTL: nessun processo di prova nella tendina"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:34 l'elenco dei processi è intero"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "i processi non hanno date (blueprints.json processiDelTenant.scheda.tempiNota)"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/modello.ts:51-59 una voce per attività"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:3-8 il commento dice che cosa si guarda: com'è fatto il processo e chi passa il lavoro a chi"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/modello.ts:48-66 il processo è disegnato dal modello: ore tipiche, nessuna esecuzione reale (durate vere, attese, casi in corso)",
+      "gravita": "grave",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun confronto: ore dichiarate contro ore vere non si vede",
+      "gravita": "media",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "vista di struttura di un oggetto, non indicatore nel tempo"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "i passaggi fra unità sono evidenziati (ispeziona/viste.tsx:94-95 freccia spessa) ma nessuna anomalia è segnalata: attività senza unità, ore mancanti, troppi passaggi",
+      "gravita": "media",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Le anomalie in evidenza sul diagramma e in elenco sopra le viste"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:101-106 la tabella «Interazioni fra le unità» porta in superficie chi passa il lavoro a chi, che l'anagrafica non dice"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/viste.tsx:189-244 le corsie scompongono il lavoro per unità; la tabella delle interazioni per coppia di unità"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non elenca problemi"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna simulazione: che cosa succede alla durata se un'unità rallenta",
+      "gravita": "lieve",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Collegamento allo scenario what-if con il soggetto scelto"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "diagrammi ampi nell'area navigabile (ispeziona/viste.tsx:53-59): lo spazio porta informazione"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:108-112 e :158-159 sotto ogni vista e in ogni finestra c'è un campo «Note su questa vista» con il segnaposto «Scrivi che cosa cambiare in questa vista», più il pulsante «Copia tutte le note» (:122): uno strumento di revisione del disegno, non un dato per chi gestisce",
+      "gravita": "media",
+      "classe": "strumento-di-revisione-in-produzione",
+      "proposta": "Le note di revisione escono dalla pagina del prodotto (o si accendono solo con un permesso di progettazione)"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:140-161 la finestra della voce non porta all'attività, all'unità né alla persona: nessun collegamento",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Nella finestra della voce i collegamenti all'unità, alla posizione che esegue e alla scheda del processo"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "quattro forme per la stessa catena: blocchi, grafo, corsie, tempi (ispeziona/viste.tsx:4-9)"
+    },
+    {
+      "criteri": [
+        "RA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/modello.ts:51-54 per il processo le precedenze sono ricavate dall'ordine: ogni attività «dipende» dalla precedente dello stesso sottoprocesso; grafo e blocchi disegnano frecce che il dato non dichiara, mentre la scheda del processo dice che «l'ordine è quello del catalogo, non una sequenza nel tempo: le frecce non ci sono» (blueprints.json processiDelTenant.scheda.fasiNota)",
+      "gravita": "grave",
+      "classe": "precedenze-inventate-dall-ordine",
+      "proposta": "Le frecce si disegnano solo dai legami dichiarati; senza legami la vista lo dice e mostra la sequenza del catalogo senza frecce"
+    },
+    {
+      "criteri": [
+        "RA-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/viste.tsx:101 e :107 ogni voce ha il titolo al passaggio e si apre con doppio clic o Invio (propsApribili)"
+    },
+    {
+      "criteri": [
+        "RA-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/viste.tsx:269 mesi in italiano con Intl it-IT; :274 numeri con fmt.numero; :283 asse con nome"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:145 tempi in date italiane o «N ore»"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/viste.tsx:274-276 fmt.numero e fmt.data"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/viste.tsx:23 colori dalla tavolozza comune (variabili CSS), unità distinte da trame"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:145 ore con un decimale"
+    },
+    {
+      "criteri": [
+        "RA-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/viste.tsx:256 la scala parte da zero o dalla prima data"
+    },
+    {
+      "criteri": [
+        "RA-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/viste.tsx:53-59 area navigabile degli organigrammi: adatta, zoom, spostamento, esportazione SVG; doppio clic apre la voce"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "hr.json ispeziona.viste.corsie «Workflow a corsie» (inglese) e ispeziona.linea/supporto «Unità di linea»/«Unità di supporto»: termini da organizzativista senza aiuto",
+      "gravita": "lieve",
+      "classe": "termine-inglese-a-video",
+      "proposta": "«Flusso a corsie»; un aiuto che spiega linea e supporto"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "hr.json ispeziona.nota.*: ogni vista ha una riga di spiegazione (OK), ma «passaggio» fra unità e «ore tipiche per ciclo» non hanno voce di glossario",
+      "gravita": "lieve",
+      "classe": "indicatore-senza-glossario",
+      "proposta": "Voci di glossario per passaggio e ore per ciclo"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:63 la tendina mostra i nomi, non i codici"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/shell.json:195 il sottogruppo si chiama «Workflows», in inglese nella barra italiana (e menu-albero.ts:411 «Workflow» come etichetta di ripiego) e hr.json ispeziona.viste.corsie «Workflow a corsie»",
+      "gravita": "media",
+      "classe": "termine-inglese-a-video",
+      "proposta": "«Workflows» diventa «Flussi di lavoro» (o «Processi e progetti») in locales/it/shell.json nav.gruppi.org_scenari; nessun termine inglese nelle pagine italiane"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la stessa vista si chiama «Flusso a corsie» nella scheda del processo (blueprints.json processiDelTenant.scheda.tabs.flusso), «Workflow a corsie» qui e «Corsie per unità» nel piano del progetto (hr.json projects.piano.corsie)",
+      "gravita": "lieve",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Un nome per vista in tutte le pagine"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:152 chi esegue è un'unità o una posizione"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "hr.json ispeziona.senzaTempo_one/_other"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titoli delle viste descrittivi (hr.json ispeziona.viste)"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "hr.json ispeziona.vuoto.processo e ispeziona.errore: testi umani"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "hr.json ispeziona.nota.tempi «le voci nella sequenza corretta delle precedenze, ognuna lunga quanto il suo tempo»: per il processo la sequenza è ricavata dall'ordine (ispeziona/modello.ts:51-54) e il tempo è un'ipotesi di ore in fila (:60-64)",
+      "gravita": "media",
+      "classe": "precedenze-inventate-dall-ordine",
+      "proposta": "La nota dice che è la sequenza del catalogo con le ore dichiarate, non un tempo misurato"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:104 tabella delle interazioni: da, a, quanti passaggi, quali"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "hr.json ispeziona.da/a/passaggi/quali: brevi e parlanti"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la colonna «Quali» concatena tutte le coppie (ispeziona/pagina.tsx:105)",
+      "misura": "processo A: schermata della tabella delle interazioni a 1440 px"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:102 la tabella delle interazioni sta in `overflow-x-auto`",
+      "gravita": "lieve",
+      "classe": "matrice-larga-senza-filtro",
+      "proposta": "Colonna «Quali» a capo con numeri compatti, senza scorrimento orizzontale"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella di poche righe (coppie di unità)"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/modello.ts:124-136 le interazioni escono nell'ordine di scoperta, non per numero di passaggi",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ordine per passaggi decrescenti"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "poche righe"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna cella vuota possibile: ogni riga ha due unità e almeno un passaggio"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:105 le unità della tabella non si aprono",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Il nome dell'unità apre la sua scheda (Riferimento)"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "tabella semplice senza ripiegamento",
+      "misura": "processo A: schermata a 390 px"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "tabella di coppie"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una vista alla volta in schede: nessuna sezione affiancata"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:68 il primo schermo è una tendina e una frase «Scegli un elemento dall'elenco…»: niente da vedere prima della scelta",
+      "gravita": "media",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Senza scelta, la pagina apre il soggetto più rilevante (processo con più passaggi) o un indice illustrato"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:127-132 quattro viste in schede che l'indirizzo ricorda (`chiave=\"vista\"`)"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:57 PageHeader comune"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:56 contenitore `space-y-4` senza `mx-auto max-w-7xl px-6` delle sorelle (tenant-processes/page.tsx:91): margini e spazi diversi",
+      "gravita": "lieve",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Stesso contenitore di pagina per tutte le voci del sottogruppo"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il diagramma occupa la pagina; il nome del soggetto è h2 (ispeziona/pagina.tsx:120)"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: schermate a 1440, 1280 e 390 px"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:140-161 la finestra della voce dice unità, chi esegue, fase, tempi, prima e dopo: in parte nuovo, ma quasi tutto già scritto nel riquadro",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "La finestra aggiunge ciò che il disegno non dice: ingressi e uscite, persone, approvazioni, ritardo"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:122 «Copia tutte le note» copia note di revisione per lo sviluppo: per chi usa il prodotto è un comando che non fa nulla di utile",
+      "gravita": "media",
+      "classe": "strumento-di-revisione-in-produzione",
+      "proposta": "Togliere note e copia dalla pagina del prodotto"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura sul server: le note stanno nel browser (ispeziona/pagina.tsx:82)"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:123 «Copiate.» dopo la copia"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun lavoro bloccante oltre al caricamento"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:147 `MODALE.media`, non ridimensionabile, senza cascata verso unità o persone",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Finestra grande con collegamenti a cascata"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/viste.tsx:50 ogni voce è apribile e lo dichiara (ATTR_OGGETTO, propsApribili)"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura sul server"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:47-52 soggetto (`id`) e vista (`vista`) nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «ORGANIZZAZIONE»"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "voce di menu",
+      "evidenza": "menu-testi.ts:11-25 `inizialeMaiuscola` lascia maiuscola solo la prima parola: «Ispeziona i processi» resta con le parole piene minuscole",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "menu-testi.ts:11-25 mette maiuscola l'iniziale di ogni parola piena e lascia minuscoli articoli e preposizioni, come vuole la regola confermata da Enzo il 2026-12-07"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Ispeziona i processi» (shell.json:150), titolo «Ispeziona processo» (hr.json ispeziona.titolo.processo)",
+      "gravita": "lieve",
+      "classe": "titolo-diverso-dalla-voce",
+      "proposta": "Titolo uguale alla voce"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "000556_le_pagine_ispeziona_di_processi_e_progetti.sql:44-47 stesso permesso della lettura (organization_unit_processes:read)"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:60-64 il soggetto si sceglie dalla tendina"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun ritorno alla scheda del processo scelto né collegamento ad essa",
+      "gravita": "lieve",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Accanto al nome del soggetto un collegamento «Apri la scheda»"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analisi di un processo o progetto nel sottogruppo Workflows"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:66 e :69 StatoCaricamento: riga «Caricamento», non la forma del diagramma",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro con la forma della tabella o dei riquadri al posto della riga «Caricamento» (stato-pagina.tsx:32-44)"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "hr.json ispeziona.vuoto.processo: dice perché è vuoto"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:67 e :70 StatoErrore con Riprova"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce solo con il permesso (000556:44-47)"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:31-46 elenco e scheda sono due chiamate: l'errore della scheda non toglie la tendina"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/viste.tsx:129-146 il grafo fa 500 giri di forze su tutte le coppie di voci nel browser",
+      "misura": "processo A: tempo di disegno della vista Grafo sul processo con più voci di RTL"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e di console si vedono solo dal vivo",
+      "misura": "processo A: aprire la pagina e usarne ogni comando registrando console e chiamate /v1/*"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna chiamata a segnali di agenti nella pagina: solo le quattro viste del modello",
+      "gravita": "grave",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una fascia «Che cosa hanno trovato gli agenti» sul perimetro della pagina (ritardi, colli di bottiglia, richieste ferme, processi senza responsabile), con fonte, regola e data, e la proposta da confermare"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale di agente (l'assenza è giudicata in AG-01)"
+    },
+    {
+      "criteri": [
+        "AG-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta di agente nella pagina"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna modifica mostrata"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa quale contesto riceve",
+      "misura": "processo A: chiedere all'assistente sulla pagina «quali elementi vedi qui?» e confrontare con il perimetro della persona"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente, prompt o marcatore tecnico a video nella pagina"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna frase che dica che cosa si vede (quante unità, quanti passaggi, dove si concentra il lavoro)",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una fascia «Che cosa hanno trovato gli agenti» sul perimetro della pagina (ritardi, colli di bottiglia, richieste ferme, processi senza responsabile), con fonte, regola e data, e la proposta da confermare"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "la scheda è un'API (/v1/processes/:id/scheda); le viste sono calcolo del browser (ispeziona/modello.ts)",
+      "misura": "strumenti del gateway: l'agente legge la stessa scheda? i passaggi fra unità esistono come dato per l'agente?"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
+      "misura": "processo A: axe-core e giro da tastiera sulla pagina a 1440 px"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/viste.tsx:10-12 unità distinte da trama oltre che dal nome; linea e supporto da contorno pieno o tratteggiato"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:85 ogni area ha `ariaLabel`; ispeziona/viste.tsx:56 svg con role e aria-label; ogni voce ha `<title>`"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/viste.tsx:111 unità sotto il blocco a 10,5 px e :270 giorni del calendario a 9,5 px",
+      "gravita": "lieve",
+      "classe": "testo-sotto-soglia-nei-diagrammi",
+      "proposta": "Testi dei diagrammi a 12 px minimi, come nelle tabelle"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "un h1 dalla PageHeader, il soggetto in h2 (ispeziona/pagina.tsx:120)"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dati di classe ACTIVITY (000558_le_voci_da_creare_della_sidebar_v7.sql:75-81 per i progetti; 000316 per il cruscotto): nessuna retribuzione né valutazione nella pagina"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aggregato su retribuzioni o valutazioni: i conteggi sono di processi, attività, progetti o richieste"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nomi solo di unità e di chi esegue le fasi"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando di scrittura"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "SAP Signavio Process Insights applica il process mining ai log dei sistemi per mostrare colli di bottiglia, tempi di ciclo e throughput confrontati con riferimenti (https://learning.sap.com/courses/discovering-enterprise-automation-with-sap/identifying-inefficiencies-with-sap-signavio-process-insights, dal risultato di ricerca del 2026-12-07): tempi di ciclo e colli di bottiglia misurati. Noi disegniamo il modello con precedenze ricavate dall'ordine",
+      "gravita": "media",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "i diagrammi sono curati, ma per un esperto di processi le frecce ricavate dall'ordine sono un errore visibile",
+      "gravita": "media",
+      "classe": "precedenze-inventate-dall-ordine",
+      "proposta": "Frecce solo dai legami dichiarati"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "vuoto se il soggetto non ha voci (hr.json ispeziona.vuoto)",
+      "misura": "su RTL: quanti processi attivi hanno zero attività"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "vista di struttura di un oggetto"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "stessa cura grafica dell'organigramma (area navigabile comune)"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna data di aggiornamento del modello né fonte nelle viste",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "In calce alle viste la versione e la data del dato"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/modello.ts:48-66 il processo è disegnato dal modello: ore tipiche, nessuna esecuzione reale (durate vere, attese, casi in corso)",
+      "gravita": "grave",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:108-112 e :158-159 sotto ogni vista e in ogni finestra c'è un campo «Note su questa vista» con il segnaposto «Scrivi che cosa cambiare in questa vista», più il pulsante «Copia tutte le note» (:122): uno strumento di revisione del disegno, non un dato per chi gestisce",
+      "gravita": "media",
+      "classe": "strumento-di-revisione-in-produzione",
+      "proposta": "Le note di revisione escono dalla pagina del prodotto (o si accendono solo con un permesso di progettazione)"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/modello.ts:51-54 per il processo le precedenze sono ricavate dall'ordine: ogni attività «dipende» dalla precedente dello stesso sottoprocesso; grafo e blocchi disegnano frecce che il dato non dichiara, mentre la scheda del processo dice che «l'ordine è quello del catalogo, non una sequenza nel tempo: le frecce non ci sono» (blueprints.json processiDelTenant.scheda.fasiNota)",
+      "gravita": "grave",
+      "classe": "precedenze-inventate-dall-ordine",
+      "proposta": "Le frecce si disegnano solo dai legami dichiarati; senza legami la vista lo dice e mostra la sequenza del catalogo senza frecce"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:43 la scheda è quella di un processo del tenant (/v1/processes/{id}/scheda), non del catalogo comune"
+    },
+    {
+      "criteri": [
+        "VA-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "le durate sono le ore tipiche del modello (ispeziona/modello.ts:57), non un piano con date"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una coda di lavoro: nessuna voce aspetta una decisione"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aiuto del glossario nelle viste: intestazioni e dettagli sono `th` e `dt` semplici (ispeziona/pagina.tsx:104, ispeziona/pagina.tsx:144)"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Fase» (it/hr.json:2553) mostra qui il sottoprocesso (ispeziona/modello.ts:56), che elenco e glossario chiamano «sottoprocesso» (it/common.json:2593-2595), e nella pagina sorella dei progetti la fase del piano (ispeziona/modello.ts:78)",
+      "gravita": "lieve",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "«Sottoprocesso» per i processi, «Fase» solo per il piano di progetto"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:57 il titolo viene prima; le note stanno sotto ciascuna vista (ispeziona/pagina.tsx:108-111)"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "l'unica scrittura sono le note salvate nel browser (ispeziona/pagina.tsx:82), uno strumento di lavorazione giudicato in MK-07"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna decisione su una proposta in questa pagina"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna percentuale di raggiungimento di un obiettivo o di un indicatore"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna previsione né scenario"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun obbligo che nasca da una norma"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari what-if"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:127-132 ogni scheda contiene la sua vista"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lenti.ts:505 il segnale dei processi senza responsabile, che compare qui (quadro-aree.ts:65), rimanda a /processes, il catalogo del modello senza la colonna del responsabile (processes/page.tsx:17-29); il responsabile si vede in /tenant-processes (tenant-processes/page.tsx:40-47)",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Il rimando del segnale porta a /tenant-processes filtrata sui processi senza responsabile"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro-aree.ts:65 l'area «processi» sceglie la lente dei processi senza responsabile, che gira solo sull'intero tenant (lenti.ts:492): per chi guida una catena torna zero, quadro/service.ts:96 la conta fra le verifiche e quadro-insight.tsx:94-99 scrive «Nessuna anomalia»",
+      "gravita": "media",
+      "classe": "verifica-esclusa-contata-come-fatta",
+      "proposta": "Le lenti che non girano sul perimetro di chi guarda non si contano fra le verifiche, e il quadro dice quali sono escluse"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun campo mascherato"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "000556_le_pagine_ispeziona_di_processi_e_progetti.sql:84-86 la voce non dichiara classi, come vuole la dottrina: delle persone si mostra solo il nome (scope/data-classes.ts:275-277)"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna retribuzione, offerta, valutazione o scenario sulle persone"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna regola, permesso o impostazione mostrata come in vigore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la regola dell'area conta processi senza responsabile: nessuna grandezza che matura durante l'anno"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun punteggio calcolato sulla persona che guarda"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna decisione da dare a nome di chi guarda"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "risoluzione.ts:111 il percorso «Risolvi» del quadro dice «L'agente di area elenca che cosa è fuori posto e propone la correzione», ma i segnali sono lenti, query SQL fisse con la soglia scritta nel codice (lenti.ts:1-13): nessun modello ragiona, e il segnale non dice la sua soglia",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Chiamarle regole e dire la soglia nel segnale; «agente» solo dove ragiona un modello (ADR-0063 D9)"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "DA-VERIFICARE",
+      "sezione": "tutte",
+      "evidenza": "ispeziona/pagina.tsx:152 l'esecutore è un testo (ispeziona/modello.ts:57); un'attività può essere eseguita da un AGENTE (000462_le_attivita_appartengono_a_un_processo.sql:104) e il nome non apre nessuna scheda",
+      "misura": "su RTL: quante attività hanno tenant_process_step_executor_kind = 'AGENTE'; se più di zero, l'esecutore deve aprire la scheda dell'agente"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/service.ts:59-65 chi vede solo sé stesso non riceve la regola dell'area, che non è personale, e al suo posto riceve le lenti personali dell'area «personale», cioè i propri obiettivi e la propria formazione (lenti.ts:624-626, lenti.ts:645-647): segnali che non parlano di questa pagina",
+      "gravita": "lieve",
+      "classe": "segnali-non-pertinenti-alla-pagina",
+      "proposta": "Per chi vede solo sé stesso, la regola dell'area sul suo perimetro o nessun quadro, non i segnali di un'altra area"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "schemas/quadro.ts:39-51 il segnale non ha un campo di giudizio e quadro-insight.tsx:34-77 offre solo «Risolvi» o il collegamento: nessun «utile» o «inutile, perché…» che torni a chi governa la regola",
+      "gravita": "media",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Un giudizio utile/inutile con il motivo su ogni segnale, registrato e letto da chi governa le regole (ADR-0063 D7)"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "processes/service.ts:39-41 la scheda si cerca nel tenant di chi guarda (processes/service.ts:15)"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato riservato (valutazione, rischio d'uscita, retribuzione, successione)"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo in cui la persona scrive qualcosa di sé"
+    }
+  ]
 }

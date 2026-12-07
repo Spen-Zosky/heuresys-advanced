@@ -1,0 +1,960 @@
+{
+ "rotta": "/leads",
+ "gruppo": "ORGANIZZAZIONE",
+ "sottogruppo": "Configurazione › Piattaforma",
+ "voce": "Richieste di contatto",
+ "file": "apps/web/src/app/(authenticated)/leads/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "IN-09",
+    "NV-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+   "misura": "processo A: domanda all'assistente su un dato della pagina con PLATFORM_ADMIN"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "errori di rete e console si vedono solo dal vivo",
+   "misura": "processo A: console e chiamate /v1/* della pagina"
+  },
+  {
+   "criteri": [
+    "TB-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+   "misura": "processo A: schermata a 1440 px delle tabelle"
+  },
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:39-43 una sola fonte, /v1/leads: le richieste dal sito pubblico, dato della piattaforma"
+  },
+  {
+   "criteri": [
+    "PC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/admin.json leads.description: «Le richieste arrivate dal sito pubblico»"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "pagina commerciale (richieste dal sito) nel ramo Piattaforma accanto all'anagrafica dei clienti e allo stato tecnico: natura diversa dalle sorelle (tavola in schede/2-organizzazione/configurazione.md)",
+   "gravita": "lieve",
+   "classe": "sottogruppo-configurazione-disomogeneo",
+   "proposta": "Ramo commerciale a sé (lib/menu-albero.ts:80 la mappa precedente la metteva in cfg_sito)"
+  },
+  {
+   "criteri": [
+    "PC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:128-183 intestazione, filtro e tabella: nessuna sintesi per stato né eccezioni (richieste nuove da più di N giorni)",
+   "gravita": "media",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Sintesi in testa: nuove, contattate, qualificate, chiuse; nuove senza risposta da più di 2 giorni"
+  },
+  {
+   "criteri": [
+    "PC-05",
+    "PC-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun totale scomposto; dato di piattaforma senza tenant (leads:read solo della piattaforma, leads/routes.ts:31-34)"
+  },
+  {
+   "criteri": [
+    "PC-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/admin.json leads.description e il conto (leads/page.tsx:134-139) dicono che cosa e quante"
+  },
+  {
+   "criteri": [
+    "PC-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "una pagina per le richieste di contatto"
+  },
+  {
+   "criteri": [
+    "VD-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "il conto non compare altrove"
+  },
+  {
+   "criteri": [
+    "VD-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:58-124 non si vede chi ha cambiato lo stato né quando: solo la data di arrivo",
+   "gravita": "media",
+   "classe": "nessun-registro-delle-modifiche",
+   "proposta": "Ultimo cambio di stato con autore e data"
+  },
+  {
+   "criteri": [
+    "VD-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuno zero calcolato"
+  },
+  {
+   "criteri": [
+    "VD-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "nomi, aziende e date dal database",
+   "misura": "su produzione: /v1/leads con richieste vere (non di collaudo) e date plausibili"
+  },
+  {
+   "criteri": [
+    "VD-05",
+    "VD-06",
+    "VD-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna misura; dato commerciale senza industria del tenant"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:58-124 il messaggio scritto dalla persona (`message`, packages/shared/src/schemas/lead*.ts:39) non è in nessuna colonna né nella scheda della riga",
+   "gravita": "grave",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Il messaggio, troncato in tabella e intero nella scheda: è il contenuto della richiesta"
+  },
+  {
+   "criteri": [
+    "VD-09"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "le righe vengono dal modulo del sito",
+   "misura": "su produzione: `select count(*) from sys.sys_leads where email ilike '%example%' or name ilike '%test%'`"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:42 nessun limit né offset: il contratto ha `paginationFields(500, 100)` (packages/shared/src/schemas/lead*.ts:80), quindi oltre 100 richieste la tabella ne mostra 100 mentre il conto (leads/page.tsx:137) dice il totale",
+   "gravita": "media",
+   "classe": "elenco-troncato-in-silenzio",
+   "proposta": "usePaginatedList con offset"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:87 e 91 date dalla stringa ISO del server"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:175 una riga per leadId"
+  },
+  {
+   "criteri": [
+    "VA-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:15-22 il commento spiega perché non si modificano i dati, non che cosa decide chi la usa (a chi rispondere per primo)",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Scrivere la domanda: quali richieste aspettano una risposta, da quanto"
+  },
+  {
+   "criteri": [
+    "VA-02",
+    "VA-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "senza il messaggio e senza l'età della richiesta la tabella non serve a scegliere a chi rispondere",
+   "gravita": "grave",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Messaggio, giorni di attesa, ultimo contatto"
+  },
+  {
+   "criteri": [
+    "VA-03",
+    "VA-04",
+    "VA-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun confronto né andamento delle richieste per settimana o per provenienza",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Richieste per settimana e per provenienza"
+  },
+  {
+   "criteri": [
+    "VA-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale sulle richieste nuove ferme",
+   "gravita": "media",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» in testa alla pagina, alimentata dal Capo della Divisione IT, con il perché e il collegamento alla riga"
+  },
+  {
+   "criteri": [
+    "VA-08",
+    "VA-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun elenco di segnali; nessuna proiezione pertinente"
+  },
+  {
+   "criteri": [
+    "VA-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tabella compatta di cinque colonne"
+  },
+  {
+   "criteri": [
+    "VA-11"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:88-96 la versione del consenso stampata sotto la data in ogni riga",
+   "gravita": "lieve",
+   "classe": "codice-tecnico-in-primo-piano",
+   "proposta": "La versione del consenso va nella scheda, con la data del consenso"
+  },
+  {
+   "criteri": [
+    "VA-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:58-124 dalla riga non si risponde né si scrive alla persona (nessun collegamento all'email)",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Collegamento «Scrivi» con l'email e cambio di stato a Contattata"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "testo e pastiglia di stato"
+  },
+  {
+   "criteri": [
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-08",
+    "RA-09",
+    "RA-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico né numero con decimali"
+  },
+  {
+   "criteri": [
+    "RA-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:95 la versione del consenso è il valore grezzo `consentVersion`",
+   "gravita": "lieve",
+   "classe": "codice-tecnico-in-primo-piano",
+   "proposta": "Vedi VA-11"
+  },
+  {
+   "criteri": [
+    "RA-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:53-56 Intl.DateTimeFormat con `dateStyle: \"medium\"` (es. «7 dic 2026») invece di gg/mm/aaaa di useFormat",
+   "gravita": "lieve",
+   "classe": "formato-data-fuori-standard",
+   "proposta": "fmt.data di lib/format"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:24-29 toni per stato con significato (nuova in evidenza, chiusa neutra)"
+  },
+  {
+   "criteri": [
+    "ET-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/admin.json leads.cols: Persona, Azienda, Provenienza, Ricevuta, Stato"
+  },
+  {
+   "criteri": [
+    "ET-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun indicatore"
+  },
+  {
+   "criteri": [
+    "ET-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:95 il codice di versione del consenso a video",
+   "gravita": "lieve",
+   "classe": "codice-tecnico-in-primo-piano",
+   "proposta": "Vedi VA-11"
+  },
+  {
+   "criteri": [
+    "ET-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it e en admin.json leads.* tradotti per intero"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "«richiesta» usata in modo costante"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:64 il nome è quello scritto dalla persona nel modulo (`r.name`), in un solo campo «Nome Cognome»; l'elenco è in ordine di arrivo",
+   "gravita": "lieve",
+   "classe": "persone-non-cognome-nome",
+   "proposta": "Il modulo del sito chiede nome e cognome separati, così l'elenco scrive «Cognome, Nome»"
+  },
+  {
+   "criteri": [
+    "ET-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:247 le intestazioni di colonna sono `text-[11px] uppercase tracking-wider`: titoli tutti in maiuscolo dentro la pagina, a 11 px",
+   "gravita": "lieve",
+   "classe": "intestazioni-tabella-maiuscole-11px",
+   "proposta": "In components/data-table-panel.tsx:247 intestazioni in maiuscolo solo iniziale e almeno 12 px (text-xs)"
+  },
+  {
+   "criteri": [
+    "ET-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "titolo «Richieste di contatto» dice che cosa si trova"
+  },
+  {
+   "criteri": [
+    "ET-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/admin.json leads.errorMessage e emptyDescription in parole umane"
+  },
+  {
+   "criteri": [
+    "ET-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "le colonne dicono ciò che mostrano"
+  },
+  {
+   "criteri": [
+    "TB-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:58-124 manca il messaggio, l'età della richiesta e l'ultimo contatto",
+   "gravita": "grave",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Vedi VD-08"
+  },
+  {
+   "criteri": [
+    "TB-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "intestazioni brevi"
+  },
+  {
+   "criteri": [
+    "TB-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "cinque colonne"
+  },
+  {
+   "criteri": [
+    "TB-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:131 25 righe per pagina lato client (dentro il tetto di 100, giudicato in VD-10)"
+  },
+  {
+   "criteri": [
+    "TB-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/admin.json leads.caption «dalla più recente»; leads/repository.ts:56 ORDER BY created_at DESC"
+  },
+  {
+   "criteri": [
+    "TB-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:143-161 filtro per stato con «Tutti gli stati», ma né ricerca né filtro per provenienza (l'API lo accetta: packages/shared/src/schemas/lead*.ts:76)",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Filtro Provenienza e ricerca per azienda"
+  },
+  {
+   "criteri": [
+    "TB-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:100-121 lo stato chiude la riga"
+  },
+  {
+   "criteri": [
+    "TB-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:75 il ruolo vuoto non si disegna"
+  },
+  {
+   "criteri": [
+    "TB-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la riga non apre la storia della richiesta (cambi di stato, messaggio)",
+   "gravita": "media",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "Scheda della richiesta con messaggio, consenso e storia degli stati"
+  },
+  {
+   "criteri": [
+    "TB-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:204-215 ripiegamento a schede",
+   "misura": "processo A: schermata a 390 px"
+  },
+  {
+   "criteri": [
+    "TB-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "tabella non numerica"
+  },
+  {
+   "criteri": [
+    "SP-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna sezione affiancata"
+  },
+  {
+   "criteri": [
+    "SP-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il primo schermo è la tabella senza sintesi",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Sintesi per stato in testa"
+  },
+  {
+   "criteri": [
+    "SP-03",
+    "SP-04",
+    "SP-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:129-141 contenitore e PageHeader comuni; pagina corta"
+  },
+  {
+   "criteri": [
+    "SP-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le richieste nuove non si distinguono se non per la pastiglia",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Le nuove in testa ed evidenziate"
+  },
+  {
+   "criteri": [
+    "IN-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:258-266 senza `onRowClick` il clic sulla riga apre la scheda della riga; components/data-table-panel.tsx:289-305 la scheda ripete le stesse colonne già visibili nella riga, senza un dato in più",
+   "gravita": "media",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "In components/data-table-panel.tsx la scheda della riga si apre solo se porta dati che la riga non mostra (storia, autore, legami); altrimenti la riga apre la pagina di dettaglio o non è cliccabile"
+  },
+  {
+   "criteri": [
+    "IN-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:105-118 il cambio di stato chiama PATCH /v1/leads/:id"
+  },
+  {
+   "criteri": [
+    "IN-03",
+    "RS-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:46 e 105 il menu di stato solo con leads:update"
+  },
+  {
+   "criteri": [
+    "IN-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:47-51 dopo il cambio di stato nessun esito scritto, solo l'aggiornamento della riga",
+   "gravita": "lieve",
+   "classe": "scrittura-senza-conferma",
+   "proposta": "Esito «Stato cambiato in …» con annulla"
+  },
+  {
+   "criteri": [
+    "IN-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:110 il menu si disattiva senza segnale",
+   "gravita": "lieve",
+   "classe": "attesa-senza-segnale",
+   "proposta": "Segnale di lavoro sulla riga"
+  },
+  {
+   "criteri": [
+    "IN-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:289 la scheda ripete le colonne e non porta il messaggio",
+   "gravita": "grave",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "Vedi TB-10"
+  },
+  {
+   "criteri": [
+    "IN-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:255 riga cliccabile che non aggiunge niente",
+   "gravita": "lieve",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "In components/data-table-panel.tsx la scheda della riga si apre solo se porta dati che la riga non mostra (storia, autore, legami); altrimenti la riga apre la pagina di dettaglio o non è cliccabile"
+  },
+  {
+   "criteri": [
+    "IN-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:111 scegliere un valore nel menu scrive subito lo stato, senza conferma: un tocco sbagliato chiude una richiesta",
+   "gravita": "media",
+   "classe": "scrittura-senza-conferma",
+   "proposta": "Conferma breve per Chiusa, o annulla nell'esito"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:37 il filtro non sta nell'indirizzo",
+   "gravita": "lieve",
+   "classe": "stato-della-vista-non-nell-indirizzo",
+   "proposta": "Filtro nell'indirizzo"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:546 la voce passa per `inizialeMaiuscola` (lib/menu-testi), che alza solo la prima lettera: «Richieste di contatto» invece di «Richieste di Contatto»",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "lib/menu-testi.ts: iniziale maiuscola su ogni parola piena, articoli e preposizioni minuscoli (regola di Enzo del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "voce e titolo «Richieste di contatto» (locales/it/shell.json nav.voci.leads, locales/it/admin.json leads.title)"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "leads/routes.ts:31-34 la lettura chiede leads:read, lo stesso permesso della voce"
+  },
+  {
+   "criteri": [
+    "NV-06",
+    "NV-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna rotta con parametro; pagina di primo livello"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "richieste commerciali dentro Configurazione › Piattaforma",
+   "gravita": "lieve",
+   "classe": "sottogruppo-configurazione-disomogeneo",
+   "proposta": "Vedi PC-03"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/stato-pagina.tsx:32-44 StatoCaricamento è una rotella con «Caricamento», non lo scheletro della pagina",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro della tabella o delle carte in components/stato-pagina.tsx, con le righe e le colonne della pagina"
+  },
+  {
+   "criteri": [
+    "ST-02",
+    "ST-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/admin.json leads.emptyDescription «con questi criteri»; leads.errorMessage con l'errore dell-API in EntityTable"
+  },
+  {
+   "criteri": [
+    "ST-04",
+    "ST-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "accesso negato dal guscio; una sola chiamata"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "una chiamata",
+   "misura": "processo A: tempo alla pagina utilizzabile"
+  },
+  {
+   "criteri": [
+    "AG-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale degli agenti",
+   "gravita": "lieve",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» in testa alla pagina, alimentata dal Capo della Divisione IT, con il perché e il collegamento alla riga"
+  },
+  {
+   "criteri": [
+    "AG-02",
+    "AG-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale né proposta"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun autore dei cambi di stato",
+   "gravita": "media",
+   "classe": "nessun-registro-delle-modifiche",
+   "proposta": "Ogni elenco di configurazione mostra chi ha fatto l'ultima modifica e quando (persona o agente per suo conto), dall'audit già registrato, e una scheda «Modifiche recenti»"
+  },
+  {
+   "criteri": [
+    "AG-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun testo d'agente"
+  },
+  {
+   "criteri": [
+    "AG-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna sintesi in frase",
+   "gravita": "lieve",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "«4 richieste nuove, la più vecchia da 6 giorni»"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "PATCH /v1/leads/:id; strumento dell'agente non verificato",
+   "misura": "cercare uno strumento su leads:update in apps/api/src/modules/agent-capabilities"
+  },
+  {
+   "criteri": [
+    "AC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:104 pastiglia con il testo dello stato"
+  },
+  {
+   "criteri": [
+    "AC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:106 ogni menu di stato ha lo stesso nome accessibile «Stato» (leads.filterLabel), senza la persona della riga",
+   "gravita": "lieve",
+   "classe": "nome-accessibile-generico",
+   "proposta": "aria-label «Stato della richiesta di <persona>»"
+  },
+  {
+   "criteri": [
+    "AC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:66 e 75 email e ruolo a `text-[11px]`; components/data-table-panel.tsx:247 le intestazioni di colonna sono `text-[11px] uppercase tracking-wider`: titoli tutti in maiuscolo dentro la pagina, a 11 px",
+   "gravita": "lieve",
+   "classe": "intestazioni-tabella-maiuscole-11px",
+   "proposta": "Almeno text-xs (12 px)"
+  },
+  {
+   "criteri": [
+    "AC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "leads/page.tsx:130 h1 del PageHeader"
+  },
+  {
+   "criteri": [
+    "RS-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuna classe mascherata"
+  },
+  {
+   "criteri": [
+    "RS-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun aggregato"
+  },
+  {
+   "criteri": [
+    "RS-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nomi ed email di persone esterne visibili solo con leads:read della piattaforma (leads/routes.ts:31-34), per rispondere"
+  },
+  {
+   "criteri": [
+    "MK-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Un CRM o il modulo dei contatti di mercato mostra il messaggio, l'età, il responsabile assegnato e il prossimo passo. Nessuna fonte di mercato letta per questa pagina: giudizio dal codice",
+   "gravita": "media",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Messaggio, responsabile, prossimo passo"
+  },
+  {
+   "criteri": [
+    "MK-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "senza il messaggio la pagina non dice che cosa chiede chi ha scritto",
+   "gravita": "media",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Vedi VD-08"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "dipende dalle richieste vere",
+   "misura": "su produzione: /v1/leads non vuoto"
+  },
+  {
+   "criteri": [
+    "MK-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina commerciale della piattaforma"
+  },
+  {
+   "criteri": [
+    "MK-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "componenti comuni, PageHeader ed EntityTable"
+  },
+  {
+   "criteri": [
+    "PC-09",
+    "VA-13",
+    "VA-14",
+    "VA-15",
+    "RA-11",
+    "ET-11",
+    "ET-12",
+    "SP-08",
+    "IN-11",
+    "AG-09",
+    "MK-06",
+    "MK-07"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

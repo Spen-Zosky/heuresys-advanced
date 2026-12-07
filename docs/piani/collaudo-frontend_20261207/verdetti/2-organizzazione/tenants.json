@@ -1,0 +1,1020 @@
+{
+ "rotta": "/tenants",
+ "gruppo": "ORGANIZZAZIONE",
+ "sottogruppo": "Configurazione › Piattaforma",
+ "voce": "Tenant",
+ "file": "apps/web/src/app/(authenticated)/tenants/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "IN-09",
+    "NV-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+   "misura": "processo A: domanda all'assistente su un dato della pagina con Amministratore di piattaforma (PLATFORM_ADMIN) e TENANT_ADMIN di RTL"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "errori di rete e console si vedono solo dal vivo",
+   "misura": "processo A: console e chiamate /v1/* della pagina"
+  },
+  {
+   "criteri": [
+    "TB-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+   "misura": "processo A: schermata a 1440 px delle tabelle"
+  },
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:73 una sola chiamata, /v1/tenants: l'elenco delle aziende clienti, perimetro di piattaforma come dichiara il ramo Piattaforma"
+  },
+  {
+   "criteri": [
+    "PC-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:212-233 l'intestazione non dice che per TENANT_ADMIN e IMPLEMENTATION_CONSULTANT l'elenco è ristretto alla propria o alle assegnate (tenants/service.ts:68-74, 000431_r8_implementation_consultant.sql:17)",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Sotto il titolo: «Tutte le aziende clienti» per la piattaforma, «La tua azienda» o «Le aziende che ti sono assegnate» per gli altri mandati"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il ramo Piattaforma mette insieme l'anagrafica dei clienti (questa), la base di conoscenza HR di ciascun tenant (/content), le richieste commerciali dal sito (/leads) e lo stato tecnico (/system-health): quattro nature e quattro ossature diverse (tavola delle sorelle in schede/2-organizzazione/configurazione.md)",
+   "gravita": "media",
+   "classe": "sottogruppo-configurazione-disomogeneo",
+   "proposta": "Ramo Piattaforma con le sole pagine della gestione dei clienti e della salute tecnica; Contenuti va nel tenant (Comunicazione o Conoscenza), Richieste di contatto in un ramo commerciale"
+  },
+  {
+   "criteri": [
+    "PC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:128-235 la pagina è un modulo di creazione e una tabella: nessuna sintesi (clienti attivi, in avvio, sospesi), nessuna eccezione (clienti senza amministratore, senza modello attivo, senza accessi da 30 giorni)",
+   "gravita": "media",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Ossatura delle pagine di configurazione: sintesi dello stato, eccezioni da sistemare, modifiche recenti, elenco"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la pagina non scompone totali"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "tenants/service.ts:68-74 restringe l'elenco ai tenant dell'attore che non è di piattaforma; la pagina non ha colonna né filtro Tenant perché le righe sono i tenant stessi",
+   "misura": "con TENANT_ADMIN di RTL: /v1/tenants restituisce solo RTL Bank; con PLATFORM_ADMIN: tutti e due i tenant"
+  },
+  {
+   "criteri": [
+    "PC-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:216-218 titolo «Tenant», descrizione «Registry dei tenant con codice, country e stato.» (locales/it/admin.json tenants.description) e il conto: né data né che cosa conta come attivo",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Descrizione che dica perimetro e stato: «N aziende clienti, di cui K attive; aggiornato a…»"
+  },
+  {
+   "criteri": [
+    "PC-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "una pagina per l'anagrafica dei clienti; il dettaglio di ciascuno sta in tenants/[tenantId]/page.tsx"
+  },
+  {
+   "criteri": [
+    "VD-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il numero dei tenant compare anche in Stato del sistema (components/SystemHealthLive.tsx:249-252, «Tenant attivi» su tenantFleet) con una query diversa (observability/service.ts:65)",
+   "misura": "su RTL/piattaforma: conto di /v1/tenants uguale a tenantFleet.length di /v1/observability/system-health"
+  },
+  {
+   "criteri": [
+    "VD-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:75-124 nessuna colonna dice quando l'azienda è stata creata o modificata e da chi (il dato createdAt esiste: tenants/[tenantId]/page.tsx:136)",
+   "gravita": "media",
+   "classe": "nessun-registro-delle-modifiche",
+   "proposta": "Ogni elenco di configurazione mostra chi ha fatto l'ultima modifica e quando (persona o agente per suo conto), dall'audit già registrato, e una scheda «Modifiche recenti»"
+  },
+  {
+   "criteri": [
+    "VD-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:93 e 97: paese e dimensione mancanti diventano «—» (tenants.dash), non zero"
+  },
+  {
+   "criteri": [
+    "VD-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "nomi, paesi e dimensioni arrivano dal database",
+   "misura": "su produzione: /v1/tenants restituisce RTL Bank (IT, dimensione coerente con 158 persone) e Heuresys System"
+  },
+  {
+   "criteri": [
+    "VD-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun numero nelle righe, solo il conto del titolo"
+  },
+  {
+   "criteri": [
+    "VD-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna misura di flusso"
+  },
+  {
+   "criteri": [
+    "VD-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:75-124 il settore, obbligatorio (I21, mig 000305 citata a tenants/page.tsx:41-43), non è una colonna: dall'elenco non si vede che RTL è del credito",
+   "gravita": "media",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Colonna Settore con il nome dal catalogo /v1/tenants/industry-codes, come già fa tenants/[tenantId]/page.tsx:133"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:93-97 paese e dimensione possono essere vuoti",
+   "misura": "su produzione: tenant_country_code e tenant_size_band valorizzati in sys.sys_tenancies per i due tenant"
+  },
+  {
+   "criteri": [
+    "VD-09"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "le righe sono i tenant del database",
+   "misura": "su produzione: `select tenant_code, tenant_name from sys.sys_tenancies` senza tenant di collaudo (E2E, prova)"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:73 paginazione dal server con usePaginatedList; il conto del titolo è `tenants.total` (tenants/page.tsx:218)"
+  },
+  {
+   "criteri": [
+    "VD-11",
+    "VD-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuna data nelle righe; una riga per tenant_id (tenants/page.tsx:226)"
+  },
+  {
+   "criteri": [
+    "VA-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:17-21 il commento in testa spiega le API, non chi usa la pagina né che cosa decide; la tabella (nome, paese, dimensione, stato) non risponde a «quale cliente ha bisogno di me oggi»",
+   "gravita": "media",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Scrivere in testa chi la usa (piattaforma, consulente) e la domanda: quali clienti sono pronti, quali bloccati, perché"
+  },
+  {
+   "criteri": [
+    "VA-02",
+    "VA-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "quattro attributi anagrafici per riga: niente persone, utenze, modello attivo, ultimo accesso, consolidamento aperto, errori di caricamento, che il sistema conosce già (observability/repository.ts tenantFleet ha utenti e ultima attività)",
+   "gravita": "grave",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Colonne di stato operativo per cliente: persone, utenze attive, ultimo accesso, modello di impianto attivo, consolidamento aperto, anomalie aperte"
+  },
+  {
+   "criteri": [
+    "VA-03",
+    "VA-04",
+    "VA-07",
+    "VA-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun confronto, andamento, scomposizione o proiezione: solo l'elenco di oggi",
+   "gravita": "media",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Sintesi in testa: clienti per stato e per fase d'avvio, con l'andamento degli accessi a 30 giorni"
+  },
+  {
+   "criteri": [
+    "VA-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna riga segnala un'anomalia (cliente senza amministratore, senza settore, senza accessi)",
+   "gravita": "media",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» in testa alla pagina, alimentata dal Capo della Divisione IT, con il perché e il collegamento alla riga"
+  },
+  {
+   "criteri": [
+    "VA-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "la pagina non elenca problemi o segnali"
+  },
+  {
+   "criteri": [
+    "VA-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:131-209 per chi può creare, il modulo di creazione (cinque campi) occupa il primo schermo sopra l'elenco di due aziende",
+   "gravita": "lieve",
+   "classe": "modulo-di-creazione-sopra-il-titolo",
+   "proposta": "Il modulo si apre da un pulsante «Nuova azienda» nell'intestazione, in una finestra"
+  },
+  {
+   "criteri": [
+    "VA-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuna colonna superflua: il codice non è in tabella"
+  },
+  {
+   "criteri": [
+    "VA-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:81-87 il nome apre la scheda del tenant"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "dati anagrafici in testo, stato come pastiglia (tenants/page.tsx:99)"
+  },
+  {
+   "criteri": [
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-09",
+    "RA-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico, organigramma o grafo nella pagina"
+  },
+  {
+   "criteri": [
+    "RA-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:93 e 97: paese e dimensione con il nome (fmt.paese, enumLabel sizeBand), non il codice"
+  },
+  {
+   "criteri": [
+    "RA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun numero o data nelle righe; il conto passa per i18next"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:99 EnumStatusBadge comune per lo stato"
+  },
+  {
+   "criteri": [
+    "RA-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun numero con decimali"
+  },
+  {
+   "criteri": [
+    "ET-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "locales/it/admin.json tenants.description «Registry dei tenant con codice, country e stato.», caption «Registry tenant», fallbackName «ND»: parole inglesi e una sigla in una pagina italiana",
+   "gravita": "lieve",
+   "classe": "traduzione-mancante-o-mista",
+   "proposta": "«Le aziende clienti della piattaforma, con paese, dimensione e stato»; «Senza nome» al posto di «ND»"
+  },
+  {
+   "criteri": [
+    "ET-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun indicatore"
+  },
+  {
+   "criteri": [
+    "ET-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:86-99 nome, paese e dimensione per esteso; il codice resta fuori dalla tabella"
+  },
+  {
+   "criteri": [
+    "ET-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "locales/it/admin.json tenants.description e caption con «Registry» e «country» in italiano; tenants/[tenantId]/page.tsx (scheda aperta dalla riga) «Profili Enterprise Typing» (tenants.detail.typingTitle)",
+   "gravita": "lieve",
+   "classe": "traduzione-mancante-o-mista",
+   "proposta": "Tradurre le chiavi tenants.* in italiano pieno"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "titolo «Tenant» (locales/it/admin.json tenants.title) e modulo «Nuova azienda cliente» (tenants.editing.createTitle): due nomi per la stessa cosa nella stessa pagina; Stato del sistema la chiama «Azienda» (locales/it/common.json health.fleet.tenant)",
+   "gravita": "lieve",
+   "classe": "un-concetto-molti-nomi",
+   "proposta": "Un solo termine a video: «Aziende clienti», con Tenant solo nel glossario"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "la pagina non elenca persone"
+  },
+  {
+   "criteri": [
+    "ET-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:247 le intestazioni di colonna sono `text-[11px] uppercase tracking-wider`: titoli tutti in maiuscolo dentro la pagina, a 11 px",
+   "gravita": "lieve",
+   "classe": "intestazioni-tabella-maiuscole-11px",
+   "proposta": "In components/data-table-panel.tsx:247 intestazioni in maiuscolo solo iniziale e almeno 12 px (text-xs)"
+  },
+  {
+   "criteri": [
+    "ET-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:216 titolo «Tenant»: dice l'oggetto tecnico, non a che cosa serve la pagina",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "«Aziende clienti e loro stato»"
+  },
+  {
+   "criteri": [
+    "ET-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "locales/it/admin.json tenants.errorMessage «Accesso negato o errore di caricamento.»: non dice quale dei due né che cosa fare",
+   "gravita": "lieve",
+   "classe": "vuoto-senza-motivo",
+   "proposta": "Messaggio distinto per accesso negato (con il mandato che serve) e per errore (con Riprova)"
+  },
+  {
+   "criteri": [
+    "ET-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il conto del titolo è il totale del server (tenants/page.tsx:218); le colonne dicono ciò che mostrano"
+  },
+  {
+   "criteri": [
+    "TB-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:75-124 colonne Nome, Paese, Dimensione, Stato: manca il settore e ogni dato di lavoro (persone, utenze, modello attivo, ultimo accesso)",
+   "gravita": "media",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Colonne: Azienda, Settore, Persone, Modello attivo, Ultimo accesso, Stato"
+  },
+  {
+   "criteri": [
+    "TB-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/admin.json tenants.columns: Nome, Paese, Dimensione, Stato, brevi e parlanti"
+  },
+  {
+   "criteri": [
+    "TB-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:75-124 quattro colonne e i comandi: nessuno scorrimento orizzontale"
+  },
+  {
+   "criteri": [
+    "TB-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:225 paginazione del server (usePaginatedList, 25 righe)"
+  },
+  {
+   "criteri": [
+    "TB-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:73 nessun ordinamento richiesto e intestazioni non ordinabili",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Ordine per stato e nome, colonne ordinabili"
+  },
+  {
+   "criteri": [
+    "TB-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:212-233 né ricerca né filtro per stato o settore",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Filtro per stato (con «Tutti») e ricerca per nome quando i clienti superano una pagina"
+  },
+  {
+   "criteri": [
+    "TB-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:99 lo stato è l'ultima colonna di dati, prima del solo comando Archivia"
+  },
+  {
+   "criteri": [
+    "TB-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:200-201 una colonna vuota in tutte le righe esce dalla tabella; cella vuota «—» (tenants/page.tsx:93-97)"
+  },
+  {
+   "criteri": [
+    "TB-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:81-87 il nome apre la scheda del tenant con le sue schede"
+  },
+  {
+   "criteri": [
+    "TB-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:204-215 sotto md la riga si ripiega in scheda",
+   "misura": "processo A: schermata a 390 px"
+  },
+  {
+   "criteri": [
+    "TB-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "tabella non numerica"
+  },
+  {
+   "criteri": [
+    "SP-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna sezione affiancata"
+  },
+  {
+   "criteri": [
+    "SP-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:130-210 per PLATFORM_ADMIN il primo schermo è il modulo «Nuova azienda cliente», prima del titolo e dell'elenco",
+   "gravita": "media",
+   "classe": "modulo-di-creazione-sopra-il-titolo",
+   "proposta": "Titolo e sintesi in testa; il modulo in una finestra"
+  },
+  {
+   "criteri": [
+    "SP-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "pagina corta: modulo e una tabella"
+  },
+  {
+   "criteri": [
+    "SP-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:130-210 la sezione di creazione sta sopra DataTablePanel, che porta il PageHeader (components/data-table-panel.tsx:381-392): per chi può creare il titolo scende sotto il modulo",
+   "gravita": "media",
+   "classe": "modulo-di-creazione-sopra-il-titolo",
+   "proposta": "Il PageHeader resta la prima cosa della pagina; il modulo si apre dalle sue azioni (prop `actions` di DataTablePanel)"
+  },
+  {
+   "criteri": [
+    "SP-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:133 il modulo è una carta con `px-6 py-4` e `mx-auto max-w-7xl` fuori dal contenitore della pagina (components/data-table-panel.tsx:381 ha `px-6 pb-8`): due margini diversi nella stessa pagina",
+   "gravita": "lieve",
+   "classe": "modulo-di-creazione-sopra-il-titolo",
+   "proposta": "Un solo contenitore di pagina"
+  },
+  {
+   "criteri": [
+    "SP-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "lo stato di ogni cliente è una pastiglia piccola in coda; il modulo di creazione domina il primo schermo",
+   "gravita": "lieve",
+   "classe": "modulo-di-creazione-sopra-il-titolo",
+   "proposta": "In evidenza i clienti che richiedono attenzione"
+  },
+  {
+   "criteri": [
+    "IN-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:258-266 senza `onRowClick` il clic sulla riga apre la scheda della riga; components/data-table-panel.tsx:289-305 la scheda ripete le stesse colonne già visibili nella riga, senza un dato in più",
+   "gravita": "media",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "In components/data-table-panel.tsx la scheda della riga si apre solo se porta dati che la riga non mostra (storia, autore, legami); altrimenti la riga apre la pagina di dettaglio o non è cliccabile"
+  },
+  {
+   "criteri": [
+    "IN-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:106-119 e 190 i pulsanti Archivia e Crea chiamano davvero DELETE e POST /v1/tenants"
+  },
+  {
+   "criteri": [
+    "IN-03",
+    "RS-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:29-30 e 100, 130: modulo e Archivia solo con tenant:create e tenant:delete"
+  },
+  {
+   "criteri": [
+    "IN-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:52-70 esito scritto (tenants.editing.created/archived) e invalidateQueries"
+  },
+  {
+   "criteri": [
+    "IN-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:190-191 la creazione cambia solo il testo del pulsante («Creazione…»), senza animazione; Archivia solo `disabled` (tenants/page.tsx:109)",
+   "gravita": "lieve",
+   "classe": "attesa-senza-segnale",
+   "proposta": "Animazione sul pulsante e riga in stato di lavorazione"
+  },
+  {
+   "criteri": [
+    "IN-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:289 la scheda della riga è una finestra `MODALE.media` con le stesse quattro colonne",
+   "gravita": "media",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "In components/data-table-panel.tsx la scheda della riga si apre solo se porta dati che la riga non mostra (storia, autore, legami); altrimenti la riga apre la pagina di dettaglio o non è cliccabile"
+  },
+  {
+   "criteri": [
+    "IN-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:255 ogni riga ha `cursor-pointer` e apre una finestra che non aggiunge niente: sembra un dettaglio e non lo è",
+   "gravita": "lieve",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "In components/data-table-panel.tsx la scheda della riga si apre solo se porta dati che la riga non mostra (storia, autore, legami); altrimenti la riga apre la pagina di dettaglio o non è cliccabile"
+  },
+  {
+   "criteri": [
+    "IN-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:113 l'archiviazione chiede `window.confirm` con il solo nome; la creazione (tenants/page.tsx:139-154) parte senza riepilogo, e il codice non si potrà più cambiare (locales/it/admin.json tenants.editing.createHint)",
+   "gravita": "media",
+   "classe": "scrittura-senza-conferma",
+   "proposta": "Finestra di conferma con il riepilogo (codice, nome, settore, paese) e le conseguenze; per Archivia le persone e le utenze che restano senza accesso"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:73 la pagina della tabella non sta nell'indirizzo",
+   "gravita": "lieve",
+   "classe": "stato-della-vista-non-nell-indirizzo",
+   "proposta": "Pagina e filtri nell'indirizzo (searchParams)"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:546 la voce passa per `inizialeMaiuscola` (lib/menu-testi), che alza solo la prima lettera; voce «Tenant» corretta, ma il sottogruppo «Configurazione › Piattaforma» e le sorelle di più parole no",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "lib/menu-testi.ts: iniziale maiuscola su ogni parola piena, articoli e preposizioni minuscoli (regola di Enzo del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "voce «Tenant» (locales/it/shell.json nav.voci.tenants) e titolo «Tenant» (locales/it/admin.json tenants.title)"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:73 la voce chiede tenant:read e la pagina chiama solo /v1/tenants (tenant:read, tenants/routes.ts:32-41)"
+  },
+  {
+   "criteri": [
+    "NV-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la rotta di dettaglio /tenants/[tenantId] si apre dal nome (tenants/page.tsx:81-87)"
+  },
+  {
+   "criteri": [
+    "NV-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina di primo livello, non di dettaglio"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "l'anagrafica dei clienti è configurazione di piattaforma"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/stato-pagina.tsx:32-44 StatoCaricamento è una rotella con «Caricamento», non lo scheletro della pagina",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro della tabella o delle carte in components/stato-pagina.tsx, con le righe e le colonne della pagina"
+  },
+  {
+   "criteri": [
+    "ST-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/admin.json tenants.emptyTitle/emptyDescription: «Nessun tenant — Non ci sono tenant registrati.» con il pannello di creazione sopra per chi può crearne"
+  },
+  {
+   "criteri": [
+    "ST-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:148-157 StatoErrore con l'errore dell'API e il riferimento"
+  },
+  {
+   "criteri": [
+    "ST-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la guardia di pagina del guscio nega l'accesso senza tenant:read; la pagina non lo ridice"
+  },
+  {
+   "criteri": [
+    "ST-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:44-48 l'errore del catalogo dei settori non tocca l'elenco"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:44 e 73 due chiamate indipendenti",
+   "misura": "processo A: tempo alla pagina utilizzabile"
+  },
+  {
+   "criteri": [
+    "AG-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale degli agenti sui clienti",
+   "gravita": "media",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» in testa alla pagina, alimentata dal Capo della Divisione IT, con il perché e il collegamento alla riga"
+  },
+  {
+   "criteri": [
+    "AG-02",
+    "AG-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale né proposta di agente nella pagina"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:75-124 nessuna colonna né scheda dice chi ha creato, modificato o archiviato un'azienda",
+   "gravita": "media",
+   "classe": "nessun-registro-delle-modifiche",
+   "proposta": "Ogni elenco di configurazione mostra chi ha fatto l'ultima modifica e quando (persona o agente per suo conto), dall'audit già registrato, e una scheda «Modifiche recenti»"
+  },
+  {
+   "criteri": [
+    "AG-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun testo d'agente a video"
+  },
+  {
+   "criteri": [
+    "AG-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna frase di sintesi sullo stato dei clienti",
+   "gravita": "lieve",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Una riga in testa: «2 aziende, 1 cliente attivo; RTL Bank: ultimo accesso oggi, consolidamento aperto»"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "le azioni sono POST e DELETE /v1/tenants; non è verificato che l'agente abbia gli strumenti equivalenti con lo stesso permesso",
+   "misura": "cercare gli strumenti dell'agente su tenant:create e tenant:delete in apps/api/src/modules/agent-capabilities"
+  },
+  {
+   "criteri": [
+    "AC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:99 lo stato è una pastiglia con il testo"
+  },
+  {
+   "criteri": [
+    "AC-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:162-188 ogni campo del modulo è dentro la sua etichetta; Archivia ha il testo"
+  },
+  {
+   "criteri": [
+    "AC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:247 le intestazioni di colonna sono `text-[11px] uppercase tracking-wider`: titoli tutti in maiuscolo dentro la pagina, a 11 px",
+   "gravita": "lieve",
+   "classe": "intestazioni-tabella-maiuscole-11px",
+   "proposta": "In components/data-table-panel.tsx:247 intestazioni in maiuscolo solo iniziale e almeno 12 px (text-xs)"
+  },
+  {
+   "criteri": [
+    "AC-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:135 l'h2 del modulo viene prima dell'h1 del PageHeader (components/data-table-panel.tsx:382)",
+   "gravita": "lieve",
+   "classe": "modulo-di-creazione-sopra-il-titolo",
+   "proposta": "L'h1 per primo"
+  },
+  {
+   "criteri": [
+    "RS-01",
+    "RS-02",
+    "RS-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun dato di persona né aggregato sensibile: solo l'anagrafica delle aziende"
+  },
+  {
+   "criteri": [
+    "MK-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "SAP SuccessFactors dà all'amministratore il Check Tool con l'elenco dei problemi di configurazione, la gravità e la soluzione proposta, e i controlli periodici di salute (https://help.sap.com/doc/66762f12ca9a45b5830c3cb3ec465690/2605/en-US/SF_EC_Configuration_Check_Tool_en.pdf, letto il 2026-12-07); Workday tiene il Configuration Change Tracker con chi ha cambiato che cosa e quando (https://doc.workday.com/admin-guide/en-us/manage-workday/tenant-configuration/implementation-tools/customer-central/configuration-change-tracker/concept--configuration-change-tracker.html, letto il 2026-12-07). Noi mostriamo nome, paese, dimensione e stato",
+   "gravita": "media",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Per ogni cliente: controlli di salute con gravità e correzione proposta, modifiche recenti con autore"
+  },
+  {
+   "criteri": [
+    "MK-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "in dieci secondi si vede un modulo e una tabella di quattro colonne su due righe: anagrafica, non governo dei clienti",
+   "gravita": "media",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Sintesi dello stato dei clienti in testa"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuna sezione segnaposto: l'elenco ha i tenant veri"
+  },
+  {
+   "criteri": [
+    "MK-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "anagrafica di configurazione: la storia dei 36 mesi di RTL non è il suo tema"
+  },
+  {
+   "criteri": [
+    "MK-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:133-209 modulo con `<input>` e `<select>` nativi e stili scritti a mano accanto ai componenti di @heuresys/ui",
+   "gravita": "lieve",
+   "classe": "modulo-di-creazione-sopra-il-titolo",
+   "proposta": "Campi del modulo con Input e Select di @heuresys/ui, come in content/page.tsx"
+  },
+  {
+   "criteri": [
+    "SP-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenants/page.tsx:131-209 per chi può creare, il modulo di creazione (cinque campi) occupa il primo schermo sopra l'elenco di due aziende",
+   "gravita": "media",
+   "classe": "modulo-di-creazione-sopra-il-titolo",
+   "proposta": "Il modulo si apre da un pulsante «Nuova azienda» nell'intestazione, in una finestra"
+  },
+  {
+   "criteri": [
+    "PC-09",
+    "VA-13",
+    "VA-14",
+    "VA-15",
+    "RA-11",
+    "ET-11",
+    "ET-12",
+    "IN-11",
+    "AG-09",
+    "MK-06",
+    "MK-07"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

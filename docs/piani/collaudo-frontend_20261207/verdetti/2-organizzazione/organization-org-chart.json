@@ -1,0 +1,989 @@
+{
+ "rotta": "/organization/org-chart",
+ "gruppo": "ORGANIZZAZIONE",
+ "sottogruppo": "Struttura",
+ "voce": "Organigramma",
+ "file": "apps/web/src/app/(authenticated)/organization/org-chart/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+  },
+  {
+   "criteri": [
+    "NV-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto e tastiera si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "errori di rete e console si vedono solo dal vivo",
+   "misura": "processo A: console e chiamate /v1/*"
+  },
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organigramma/repository.ts:32-84 unità, persone e posizioni del solo cliente; nessun dato personale di chi guarda oltre al risalto della propria unità (org-chart/page.tsx:49-55)"
+  },
+  {
+   "criteri": [
+    "PC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organigramma/vista.tsx:160-166 in testa il nome del cliente, «N unità, M persone» e «Calcolato dai dati vivi il …»"
+  },
+  {
+   "criteri": [
+    "PC-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organigramma/vista.tsx:160-166 cliente, unità, persone e data e ora del calcolo sopra il disegno"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Struttura mette insieme pagine di natura diversa: un disegno calcolato (questa), un controllo di regole (Livelli gerarchici), quattro elenchi anagrafici (Posizioni, Filiali e sedi, Team, Mansioni) e un catalogo di piattaforma (Modelli operativi); nessuna componente d'ossatura comune",
+   "gravita": "media",
+   "classe": "sottogruppo-struttura-disomogeneo",
+   "proposta": "Ossatura comune di Struttura: striscia di sintesi con segnali (scoperte, unità senza responsabile, ampiezza del controllo fuori norma), poi il dettaglio; vedi la tavola delle sorelle nella scheda"
+  },
+  {
+   "criteri": [
+    "PC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organigramma/vista.tsx:136-155 la scheda «Blocchi» impila sette disegni (completo, Direzione Generale e staff, sede centrale, divisioni, direzioni, uffici, filiali) senza sintesi né eccezioni: l'unico segnale è la riga di avvisi vista.tsx:172",
+   "gravita": "media",
+   "classe": "sottogruppo-struttura-disomogeneo",
+   "proposta": "In testa una striscia di sintesi (unità, persone, posizioni scoperte, unità senza responsabile, ampiezza media del controllo) con le eccezioni cliccabili, poi i disegni"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "organigramma/vista.tsx:93 le persone sono la somma delle persone per unità, contate da organigramma/comporre.ts:40-48 sulle assegnazioni ACTIVE di posizioni attive (organigramma/repository.ts:49-61); una persona con due posizioni in due unità conta due volte",
+   "misura": "su RTL: somma di unita[].persone.length di GET /v1/me/organigramma confrontata con 158 persone in servizio e con il numero di persone distinte (SELECT count(DISTINCT a.user_position_assignment_user_id) FROM sys.sys_user_position_assignments a JOIN sys.sys_positions p ON p.position_id=a.user_position_assignment_position_id WHERE p.position_tenant_id=<RTL> AND p.position_is_active AND a.user_position_assignment_status='ACTIVE')"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "me/routes.ts:505-510 il permesso è `user_profile:read:self`, il pavimento di ogni ruolo: ogni persona vede tutto l'organigramma del tenant con i nomi, come la rubrica (scelta dichiarata nel commento); per un mandato di piattaforma organigramma/service.ts:16-27 limita ai clienti assegnati",
+   "misura": "con un capo filiale di RTL: GET /v1/me/organigramma risponde con tutte le unità (atteso per un organigramma aziendale) e con un mandato di piattaforma senza clienti risponde senzaCliente"
+  },
+  {
+   "criteri": [
+    "PC-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina di struttura, non di contesto"
+  },
+  {
+   "criteri": [
+    "VD-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "organigramma/vista.tsx:162 «N unità, M persone» calcolato nel browser sulle unità attive; altre pagine contano le persone con query proprie",
+   "misura": "su RTL: persone dell'organigramma = 158 di /users e della Panoramica; unità = total di GET /v1/organization-units?isActive=true"
+  },
+  {
+   "criteri": [
+    "VD-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organigramma/vista.tsx:164-166 «Calcolato dai dati vivi il <data e ora>» da organigramma/comporre.ts:96 `calcolatoIl`"
+  },
+  {
+   "criteri": [
+    "VD-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organigramma/vista.tsx:84-91 caricamento, 404 senza cliente, errore e organigramma vuoto sono quattro stati distinti con il loro testo"
+  },
+  {
+   "criteri": [
+    "VD-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "nomi di unità e di persone dal dato",
+   "misura": "su RTL: nessuna unità con nome di prova, nessuna persona fuori dal credito, vertice = Direttore Generale"
+  },
+  {
+   "criteri": [
+    "VD-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "la pagina conta solo persone e unità e lo scrive (locales/it/common.json organigramma.riepilogo «{{unita}} unità, {{persone}} persone»)"
+  },
+  {
+   "criteri": [
+    "VD-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna misura di flusso: fotografia di oggi"
+  },
+  {
+   "criteri": [
+    "VD-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "struttura del tenant, nessun contratto o competenza a video"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organigramma/blocchi.tsx:168 l'organico previsto compare solo «quando il consolidamento li ha portati»: il campo è facoltativo e, quando manca, nessun riquadro dice che la pianta organica non c'è",
+   "gravita": "lieve",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Se l'organico previsto manca su tutte le unità, la pagina lo dichiara una volta in testa («pianta organica non caricata») invece di tacere"
+  },
+  {
+   "criteri": [
+    "VD-09"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "unità e persone dal dato",
+   "misura": "su RTL: nessuna unità o persona di collaudo (nomi con E2E, ZZZ, prova) in GET /v1/me/organigramma"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organigramma/repository.ts:33-81 tre letture senza LIMIT su tutto il tenant; i totali li compone organigramma/comporre.ts sull'insieme intero"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "una sola data, `calcolatoIl`, scritta con fmt.dataOra (organigramma/vista.tsx:165)"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organigramma/comporre.ts:39-48 una persona con due posizioni nella stessa unità compare una volta"
+  },
+  {
+   "criteri": [
+    "VA-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il commento in testa (org-chart/page.tsx:3-15) dice come si calcola, non quale decisione serve; a video non c'è nessuna misura della struttura (scoperte, ampiezza del controllo, livelli) accanto al disegno",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Dichiarare la domanda («dove la struttura non regge: chi guida troppo o troppo poco, quali posti sono vuoti») e mostrare le misure che le rispondono"
+  },
+  {
+   "criteri": [
+    "VA-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/organigramma/dati.ts:23-31 `aBlocchi` copia nei riquadri persone, organico previsto e sede ma scarta `posizioni` e `scoperte` che l'API calcola per unità (modules/organigramma/comporre.ts:87): in un modello centrato sulla posizione il disegno non mostra i posti vuoti; il conteggio compare solo nella scheda dell'unità dopo il doppio clic (scheda-rapida.tsx:194-195, 227)",
+   "gravita": "grave",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Ogni riquadro porta «N posizioni, K scoperte» con un segno visibile per le scoperte; filtro «solo unità con posizioni scoperte»"
+  },
+  {
+   "criteri": [
+    "VA-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organigramma/blocchi.tsx:164-170 per unità persone, totale sotto e organico previsto, ma nessun confronto fra persone e organico previsto (scarto) né fra unità sorelle",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Scarto fra persone e organico previsto in ogni riquadro, con il colore della deviazione e il testo"
+  },
+  {
+   "criteri": [
+    "VA-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organigramma/comporre.ts:96 solo la fotografia di oggi: nessun confronto con la struttura di 12 o 36 mesi fa (esiste il modulo organization-unit-history)",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Selettore di data («com'era il …») o almeno le unità nate, chiuse e spostate nell'ultimo anno"
+  },
+  {
+   "criteri": [
+    "VA-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organigramma/vista.tsx:94-97 e 172 gli avvisi sono una riga di testo («N unità senza responsabile») senza dire quali, senza il perché e senza proposta; organigramma/comporre.ts:103 calcola anche `posizioniSenzaRiporto`, che la vista ignora",
+   "gravita": "grave",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Ogni avviso diventa un elenco che si apre (quali unità, quali posizioni) e i riquadri colpiti si segnano nel disegno"
+  },
+  {
+   "criteri": [
+    "VA-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna cosa sommersa nel disegno: le scoperte per unità (modules/organigramma/comporre.ts:87) e le posizioni senza riporto (comporre.ts:103) sono calcolate e non arrivano a video; unità senza responsabile e riporti fuori cliente compaiono solo come frase d'avviso sopra il disegno (vista.tsx:94-97), senza segnare quali unità sono",
+   "gravita": "grave",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Segni nel disegno: posto scoperto, unità senza responsabile, ampiezza del controllo fuori norma, posizione critica senza successore"
+  },
+  {
+   "criteri": [
+    "VA-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organigramma/vista.tsx:127-134 la stessa struttura si apre per Direzione Generale e staff, sede centrale, divisioni, direzioni, uffici e filiali; il doppio clic apre ogni unità (organigramma/blocchi.tsx:138)"
+  },
+  {
+   "criteri": [
+    "VA-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la riga di avvisi (organigramma/vista.tsx:172) non ordina per impatto e non dice quale unità pesa di più",
+   "gravita": "lieve",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Avvisi ordinati per persone coinvolte e criticità delle posizioni"
+  },
+  {
+   "criteri": [
+    "VA-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun collegamento allo scenario what-if di riorganizzazione dalla struttura disegnata",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Comando «Prova una riorganizzazione» che apre /scenarios sulla stessa struttura"
+  },
+  {
+   "criteri": [
+    "VA-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organigramma/vista.tsx:136-155 sette disegni alti fino a 45-70vh (blocchi.tsx:48, area-navigabile.tsx:32) occupano cinque o più schermate per la stessa struttura vista a fette",
+   "gravita": "media",
+   "classe": "pagina-lunga-senza-schede",
+   "proposta": "Un disegno alla volta con un selettore di fetta (completo, staff, sede centrale, divisioni, direzioni, uffici, filiali) al posto della pila"
+  },
+  {
+   "criteri": [
+    "VA-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organigramma/blocchi.tsx:150-170 nel riquadro solo nome, persone «Cognome, Nome» e conteggi: niente codici né date"
+  },
+  {
+   "criteri": [
+    "VA-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organigramma/blocchi.tsx:138-139 doppio clic o Invio aprono la scheda dell'unità; scheda-rapida.tsx:186-247 la scheda porta catena, responsabile, persone e posizioni con le scoperte, e ogni nome apre la sua scheda"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la struttura si disegna come albero a blocchi e a nodi (organigramma/vista.tsx:173-187): forma adatta al dato"
+  },
+  {
+   "criteri": [
+    "RA-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "albero per la struttura; la vista a nodi dimensiona il pallino sugli addetti (organigramma/nodi.tsx:6-8)"
+  },
+  {
+   "criteri": [
+    "RA-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organigramma/area-navigabile.tsx:94-122 rotella e tasti per lo zoom, trascinamento, doppio clic per riadattare; il riquadro ha il titolo al passaggio (organigramma/blocchi.tsx:143) e si apre con il doppio clic"
+  },
+  {
+   "criteri": [
+    "RA-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organigramma/blocchi.tsx:158 e 164 nomi a 10,5 px e conteggi a 9,5 px alla scala 1; all'apertura il disegno è adattato fino alla scala 0,1 (lib/navigazione-area.ts:15, area-navigabile.tsx:32 `scalaMinFit = SCALA_MIN`), mentre i diagrammi di processo non scendono sotto 0,7 (lib/navigazione-area.ts:20, components/progetto/gantt.tsx:120)",
+   "gravita": "grave",
+   "classe": "organigramma-illeggibile-all-adattamento",
+   "proposta": "Passare `scalaMinFit={SCALA_MIN_LEGGIBILE}` a OrganigrammaBlocchi e OrganigrammaNodi e portare il testo dei riquadri ad almeno 12 px"
+  },
+  {
+   "criteri": [
+    "RA-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "persone «Cognome, Nome» (organigramma/repository.ts:19-22), sede in parole (organigramma/blocchi.tsx:169 `sedeInParole`), tipo d'unità tradotto nella scheda (scheda-rapida.tsx:212)"
+  },
+  {
+   "criteri": [
+    "RA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "numeri interi nei testi i18n; data e ora con fmt.dataOra (organigramma/vista.tsx:165)"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organigramma/blocchi.tsx:23-33 colori dai token del tema: vertice pieno, filiali tratteggiate, la propria unità in `--primary`"
+  },
+  {
+   "criteri": [
+    "RA-08",
+    "RA-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun decimale e nessuna scala numerica nel disegno"
+  },
+  {
+   "criteri": [
+    "RA-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "adattamento, zoom, spostamento, doppio clic e vertice al Direttore Generale ci sono (organigramma/area-navigabile.tsx:3-10, organigramma/vista.tsx:14-16), ma il testo non è leggibile all'apertura: vedi RA-04",
+   "gravita": "grave",
+   "classe": "organigramma-illeggibile-all-adattamento",
+   "proposta": "Scala minima leggibile all'apertura e testo a 12 px; per il completo senza nomi, riquadri più larghi"
+  },
+  {
+   "criteri": [
+    "ET-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/common.json organigramma.legenda e legendaNodi spiegano a parole che cosa si vede e come si usa"
+  },
+  {
+   "criteri": [
+    "ET-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/common.json organigramma.completoNota, dgStaffNota, divisioniNota, direzioniNota dicono che cosa conta ogni disegno"
+  },
+  {
+   "criteri": [
+    "ET-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organigramma/blocchi.tsx: a video nomi e conteggi; il codice dell'unità va solo nel nome del file esportato (scheda-rapida.tsx:232)"
+  },
+  {
+   "criteri": [
+    "ET-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "testi in locales/it e locales/en (organigramma.*); nomi di unità dal dato, solo in italiano",
+   "misura": "processo A: pagina in inglese, controllare che nessun testo resti italiano oltre ai nomi propri delle unità"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la pagina dice «persone» (riepilogo) e la scheda dell'unità «addetti» (scheda-rapida.tsx:217 organigramma.scheda.addetti) per la stessa cosa; Rete organizzativa conta posizioni e Salute organizzativa «persone» per unità con un'altra regola (solo assegnazioni PRIMARY, org-health/repository.ts:83)",
+   "gravita": "lieve",
+   "classe": "definizioni-diverse-di-persona",
+   "proposta": "Un termine e una definizione di «persone dell'unità» in organigramma, scheda, Rete e Salute"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organigramma/repository.ts:19-22 «Cognome, Nome»; organigramma/repository.ts:59 ordine per cognome, responsabile in testa (comporre.ts:80-81)"
+  },
+  {
+   "criteri": [
+    "ET-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/common.json organigramma.avvisi.*_one/_other e riepilogoDivisioni_one/_other: plurali di i18next"
+  },
+  {
+   "criteri": [
+    "ET-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "titoli dei disegni per fetta: «Organigramma completo», «Divisioni», «Filiali» con il riepilogo accanto (organigramma/vista.tsx:144-149)"
+  },
+  {
+   "criteri": [
+    "ET-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/common.json organigramma.senzaCliente e senzaClienteMotivo: vuoto spiegato a parole"
+  },
+  {
+   "criteri": [
+    "ET-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il riepilogo «N unità, M persone» conta ciò che dice (organigramma/vista.tsx:93 e 104)"
+  },
+  {
+   "criteri": [
+    "TB-01",
+    "TB-02",
+    "TB-04",
+    "TB-05",
+    "TB-06",
+    "TB-07",
+    "TB-08",
+    "TB-09",
+    "TB-10",
+    "TB-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna tabella nella pagina: è un disegno"
+  },
+  {
+   "criteri": [
+    "SP-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organigramma/vista.tsx:136-155 una pila di sette aree, ognuna alta secondo il proprio disegno (lib/navigazione-area.ts:55-58): una fetta di due riquadri e una di trenta hanno altezze diverse e la pagina scorre per intero",
+   "gravita": "media",
+   "classe": "pagina-lunga-senza-schede",
+   "proposta": "Un disegno alla volta in un'area di altezza fissa, con il selettore di fetta"
+  },
+  {
+   "criteri": [
+    "SP-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il primo schermo mostra il disegno completo senza nomi (organigramma/vista.tsx:139-143) e nessun segnale",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Primo schermo: striscia di sintesi con i segnali (scoperte, unità senza responsabile) sopra il disegno"
+  },
+  {
+   "criteri": [
+    "SP-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organigramma/vista.tsx:144-154 la scheda «Blocchi» contiene sette aree fino a 70vh ciascuna: oltre le tre schermate senza schede orizzontali per fetta",
+   "gravita": "media",
+   "classe": "pagina-lunga-senza-schede",
+   "proposta": "Le fette diventano schede orizzontali (SchedePagina, con l'indirizzo che le ricorda)"
+  },
+  {
+   "criteri": [
+    "SP-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "org-chart/page.tsx:60-83 PageHeader comune con ritorno a Organizzazione e Backstage nelle azioni"
+  },
+  {
+   "criteri": [
+    "SP-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "org-chart/page.tsx:59 `max-w-[96rem]` contro `max-w-7xl` delle sorelle (hierarchy-levels/page.tsx:43, branches/page.tsx:57, teams/page.tsx:57) e `max-w-6xl` di operating-models/page.tsx:15",
+   "gravita": "lieve",
+   "classe": "larghezze-di-pagina-diverse",
+   "proposta": "Una larghezza di pagina comune nel guscio; i disegni larghi si allargano dentro la loro area"
+  },
+  {
+   "criteri": [
+    "SP-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il disegno è il contenuto principale e sta in testa"
+  },
+  {
+   "criteri": [
+    "IN-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il doppio clic sul riquadro apre la scheda dell'unità con catena, persone e posizioni scoperte (scheda-rapida.tsx:186-247): più di quanto mostra il riquadro"
+  },
+  {
+   "criteri": [
+    "IN-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "org-chart/page.tsx e organigramma/*.tsx: Aggiorna invalida le query (vista.tsx:77-82), Esporta SVG scarica il file (blocchi.tsx:66-74), zoom e Adatta agiscono (area-navigabile.tsx:128-131)"
+  },
+  {
+   "criteri": [
+    "IN-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "org-chart/page.tsx:56-73 il Backstage compare solo con `ghost_unit:read`; il ritorno solo con il permesso della pagina (usePuoAprire)"
+  },
+  {
+   "criteri": [
+    "IN-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organigramma/vista.tsx:167-170 «Aggiorna» gira e scrive «Aggiornamento…» finché la query è in volo"
+  },
+  {
+   "criteri": [
+    "IN-05",
+    "IN-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun lavoro bloccante e nessuna scrittura: solo lettura"
+  },
+  {
+   "criteri": [
+    "IN-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "scheda-rapida.tsx:257-260 la scheda dell'unità usa MODALE.grande e si apre a cascata con «Indietro»; la ridimensionabilità dipende dalla classe MODALE",
+   "misura": "processo A: aprire tre schede a cascata e provare a ridimensionare la finestra"
+  },
+  {
+   "criteri": [
+    "IN-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organigramma/blocchi.tsx:140 il cursore è la mano sui riquadri apribili e la freccia sugli altri"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "org-chart/page.tsx:45 il cliente scelto nella casella sta nello stato della pagina, non nell'indirizzo (solo `?tenantId=` letto a page.tsx:32); la fetta aperta è nell'indirizzo (SchedePagina chiave «vista», components/schede-pagina.tsx:28-40)",
+   "gravita": "lieve",
+   "classe": "stato-non-nell-indirizzo",
+   "proposta": "La casella Cliente scrive `?tenantId=` nell'indirizzo"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/shell.json nav.voci: «Organigramma» è una sola parola piena con l'iniziale maiuscola"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "voce «Organigramma», titolo locales/it/admin.json orgChart.title «Organigramma»"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la pagina chiede solo il permesso di base della rubrica (me/routes.ts:507-510)"
+  },
+  {
+   "criteri": [
+    "NV-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "rotta della barra (lib/menu-albero.ts:258)"
+  },
+  {
+   "criteri": [
+    "NV-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "org-chart/page.tsx:74-82 ritorno «← Organizzazione» nelle briciole"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la struttura del tenant in Organizzazione › Struttura"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organigramma/vista.tsx:84; components/stato-pagina.tsx:32-46 StatoCaricamento è una riga con la rotella, non lo scheletro",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro della pagina (Skeleton di @heuresys/ui) con la forma delle sezioni"
+  },
+  {
+   "criteri": [
+    "ST-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organigramma/vista.tsx:87 e 90 «Nessun cliente nel tuo perimetro» con il motivo; vista.tsx:91 vuoto del cliente"
+  },
+  {
+   "criteri": [
+    "ST-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organigramma/vista.tsx:88 StatoErrore con «Riprova»"
+  },
+  {
+   "criteri": [
+    "ST-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organigramma/service.ts:26-27 un cliente fuori perimetro risponde 404 e la pagina lo dice come «nessun cliente» senza svelarlo"
+  },
+  {
+   "criteri": [
+    "ST-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "una sola chiamata di dati (useOrganigramma)"
+  },
+  {
+   "criteri": [
+    "AG-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale degli agenti sulla struttura (unità senza responsabile, ampiezza fuori norma, catene troppo lunghe)",
+   "gravita": "grave",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Striscia «Che cosa hanno trovato gli agenti» sulla struttura, con il perché e il passo da fare"
+  },
+  {
+   "criteri": [
+    "AG-02",
+    "AG-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale né proposta di agente (l'assenza è giudicata in AG-01)"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna modifica mostrata"
+  },
+  {
+   "criteri": [
+    "AG-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun testo d'agente a video"
+  },
+  {
+   "criteri": [
+    "AG-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organigramma/vista.tsx:160-172 solo conteggi e una riga di avvisi",
+   "gravita": "media",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Una o due frasi generate sui dati del perimetro: che cosa non torna, dove, che cosa fare"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "GET /v1/me/organigramma (me/routes.ts:507) è una rotta; non è verificato che l'agente abbia lo strumento equivalente",
+   "misura": "cercare in apps/api/src/modules/agent-capabilities lo strumento che legge l'organigramma vivo"
+  },
+  {
+   "criteri": [
+    "AC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organigramma/blocchi.tsx:158 nomi a 10,5 px, blocchi.tsx:164 conteggi a 9,5 px, area-navigabile.tsx:127 aiuto a 11 px; all'adattamento ancora meno (RA-04)",
+   "gravita": "media",
+   "classe": "organigramma-illeggibile-all-adattamento",
+   "proposta": "Testo dei riquadri e dell'aiuto ad almeno 12 px"
+  },
+  {
+   "criteri": [
+    "AC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organigramma/blocchi.tsx:121 e 148 la filiale è tratteggiata oltre che di colore diverso; il vertice è pieno"
+  },
+  {
+   "criteri": [
+    "AC-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organigramma/blocchi.tsx:133-135 riquadri apribili con role button e aria-label; area-navigabile.tsx:128-130 pulsanti dello zoom con aria-label; area-navigabile.tsx:136-137 regione con nome"
+  },
+  {
+   "criteri": [
+    "AC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "PageHeader con h1 (intestazione-pagina.tsx:33), titoli di fetta h3 dentro la carta"
+  },
+  {
+   "criteri": [
+    "RS-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "solo nomi, posti e conteggi (organigramma/repository.ts:9-10); nessuna classe sensibile"
+  },
+  {
+   "criteri": [
+    "RS-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun aggregato riservato: solo conteggi di persone"
+  },
+  {
+   "criteri": [
+    "RS-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nomi di persone come nella rubrica aziendale, scelta dichiarata in me/routes.ts:498-507"
+  },
+  {
+   "criteri": [
+    "RS-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun comando di scrittura; Backstage condizionato al permesso (org-chart/page.tsx:56-66)"
+  },
+  {
+   "criteri": [
+    "MK-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il datasheet di Workday Organization Management mette nell'organigramma la visualizzazione dell'ampiezza del controllo e metriche come l'organico (https://www.workday.com/content/dam/web/uk/documents/datasheets/organization-management-in-workday-datasheet.pdf, dal risultato di ricerca del 2026-12-07); SAP SuccessFactors mostra le posizioni scoperte nell'organigramma per posizioni (KBA 2085961, https://userapps.support.sap.com/sap/support/knowledge/en/2085961, dal risultato di ricerca del 2026-12-07). Qui né scoperte né ampiezza nel disegno, pur calcolate dall'API",
+   "gravita": "grave",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Riquadri con posizioni e scoperte, ampiezza del controllo e organico; comando «mostra solo le posizioni scoperte»"
+  },
+  {
+   "criteri": [
+    "MK-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "in dieci secondi si vede un disegno ben fatto ma muto: nessun segnale dice dove la struttura non regge",
+   "gravita": "media",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Vedi VA-02 e VA-05"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "con RTL popolata il disegno dovrebbe essere pieno",
+   "misura": "su RTL: nessun riquadro con 0 persone che non sia una unità di raggruppamento dichiarata"
+  },
+  {
+   "criteri": [
+    "MK-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "solo la fotografia di oggi (organigramma/comporre.ts:96)",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Confronto con la struttura di 12 mesi fa: unità nate, chiuse, spostate"
+  },
+  {
+   "criteri": [
+    "MK-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "disegno curato, coerente con la scheda a cascata e il banco del datastore (organigramma/blocchi.tsx:3-13)"
+  },
+  {
+   "criteri": [
+    "TB-03",
+    "TB-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna tabella nella pagina: è un disegno"
+  },
+  {
+   "criteri": [
+    "VA-13"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organigramma/blocchi.tsx:168 l'organico previsto compare solo «quando il consolidamento li ha portati»: il campo è facoltativo e, quando manca, nessun riquadro dice che la pianta organica non c'è",
+   "gravita": "grave",
+   "classe": "dato-calcolato-e-scartato",
+   "proposta": "Se l'organico previsto manca su tutte le unità, la pagina lo dichiara una volta in testa («pianta organica non caricata») invece di tacere"
+  },
+  {
+   "criteri": [
+    "PC-09",
+    "VA-14",
+    "VA-15",
+    "RA-11",
+    "ET-11",
+    "ET-12",
+    "SP-08",
+    "IN-11",
+    "AG-09",
+    "MK-06",
+    "MK-07"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

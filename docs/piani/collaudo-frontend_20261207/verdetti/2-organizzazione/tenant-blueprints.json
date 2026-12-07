@@ -1,0 +1,952 @@
+{
+ "rotta": "/tenant-blueprints",
+ "gruppo": "ORGANIZZAZIONE",
+ "sottogruppo": "Configurazione › Modello organizzativo",
+ "voce": "Fascicoli di configurazione",
+ "file": "apps/web/src/app/(authenticated)/tenant-blueprints/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "IN-09",
+    "NV-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+   "misura": "processo A: domanda all'assistente su un dato della pagina con PLATFORM_ADMIN e IMPLEMENTATION_CONSULTANT"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "errori di rete e console si vedono solo dal vivo",
+   "misura": "processo A: console e chiamate /v1/* della pagina"
+  },
+  {
+   "criteri": [
+    "TB-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+   "misura": "processo A: schermata a 1440 px delle tabelle"
+  },
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/blueprints.json dossier.description: il documento che descrive come un'azienda è configurata"
+  },
+  {
+   "criteri": [
+    "PC-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenant-blueprints/page.tsx:75-78 l'elenco non dice di quali aziende (tutte o le assegnate)",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Perimetro sotto il titolo"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "vedi /blueprints PC-03",
+   "gravita": "media",
+   "classe": "sottogruppo-configurazione-disomogeneo",
+   "proposta": "Un percorso unico"
+  },
+  {
+   "criteri": [
+    "PC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenant-blueprints/page.tsx:94-159 modulo di creazione e tabella, nessuna sintesi (fascicoli in trattativa, attivi, in bozza)",
+   "gravita": "media",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Sintesi per stato"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun totale scomposto"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenant-blueprints/page.tsx:44-52 colonna Azienda, con «Trattativa» quando manca"
+  },
+  {
+   "criteri": [
+    "PC-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenant-blueprints/page.tsx:139-159 DataTablePanel senza `count`: il titolo non dice quanti fascicoli",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "count con il totale del server"
+  },
+  {
+   "criteri": [
+    "PC-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "una pagina, dettaglio in tenant-blueprints/[id]"
+  },
+  {
+   "criteri": [
+    "VD-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun conto"
+  },
+  {
+   "criteri": [
+    "VD-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna colonna di versione, data o autore",
+   "gravita": "media",
+   "classe": "nessun-registro-delle-modifiche",
+   "proposta": "Ogni elenco di configurazione mostra chi ha fatto l'ultima modifica e quando (persona o agente per suo conto), dall'audit già registrato, e una scheda «Modifiche recenti»"
+  },
+  {
+   "criteri": [
+    "VD-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenant-blueprints/page.tsx:45-46 il fascicolo senza azienda è una trattativa, detto per quello che è"
+  },
+  {
+   "criteri": [
+    "VD-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "fascicoli dal database",
+   "misura": "su produzione: /v1/tenant-blueprints con il fascicolo di RTL"
+  },
+  {
+   "criteri": [
+    "VD-05",
+    "VD-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna misura"
+  },
+  {
+   "criteri": [
+    "VD-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "modello ancorato del settore",
+   "misura": "su produzione: il fascicolo di RTL ancorato a un modello del credito"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "nome dell'azienda mancante",
+   "misura": "su produzione: fascicoli con tenantId e senza tenantName"
+  },
+  {
+   "criteri": [
+    "VD-09"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "fascicoli di prova",
+   "misura": "su produzione: codici di prova"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenant-blueprints/page.tsx:75-78 paginazione dal server"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna data a video"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenant-blueprints/page.tsx:151 una riga per tenantBlueprintId"
+  },
+  {
+   "criteri": [
+    "VA-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun commento su chi usa la pagina",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Scrivere la domanda"
+  },
+  {
+   "criteri": [
+    "VA-02",
+    "VA-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nome, azienda e stato: non si vede a che punto è il fascicolo (identità, modello, processi: i tre passi del dettaglio)",
+   "gravita": "media",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Colonna Avanzamento con i tre passi"
+  },
+  {
+   "criteri": [
+    "VA-03",
+    "VA-04",
+    "VA-07",
+    "VA-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun confronto",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Fascicoli per stato"
+  },
+  {
+   "criteri": [
+    "VA-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale (fascicoli fermi)",
+   "gravita": "lieve",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» in testa alla pagina, alimentata dal Capo della Divisione IT, con il perché e il collegamento alla riga"
+  },
+  {
+   "criteri": [
+    "VA-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun elenco di segnali"
+  },
+  {
+   "criteri": [
+    "VA-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenant-blueprints/page.tsx:94-137 il modulo di creazione sopra il titolo",
+   "gravita": "media",
+   "classe": "modulo-di-creazione-sopra-il-titolo",
+   "proposta": "Pulsante «Nuovo fascicolo» nell'intestazione"
+  },
+  {
+   "criteri": [
+    "VA-11"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenant-blueprints/page.tsx:38 il codice in monospazio sotto il nome",
+   "gravita": "lieve",
+   "classe": "codice-tecnico-in-primo-piano",
+   "proposta": "Codice nel dettaglio"
+  },
+  {
+   "criteri": [
+    "VA-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenant-blueprints/page.tsx:31-37 il nome apre il fascicolo"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tabella e pastiglia"
+  },
+  {
+   "criteri": [
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-08",
+    "RA-09",
+    "RA-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "stato con enumLabel"
+  },
+  {
+   "criteri": [
+    "RA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun numero"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenant-blueprints/page.tsx:57 tono di successo solo per ACTIVE"
+  },
+  {
+   "criteri": [
+    "ET-01",
+    "ET-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/blueprints.json dossier.* in italiano"
+  },
+  {
+   "criteri": [
+    "ET-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun indicatore"
+  },
+  {
+   "criteri": [
+    "ET-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenant-blueprints/page.tsx:38 codice a video",
+   "gravita": "lieve",
+   "classe": "codice-tecnico-in-primo-piano",
+   "proposta": "Vedi VA-11"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«fascicolo di configurazione» qui, «modello di impianto» e «prototipo» nelle sorelle",
+   "gravita": "media",
+   "classe": "un-concetto-molti-nomi",
+   "proposta": "Glossario del ramo"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna persona"
+  },
+  {
+   "criteri": [
+    "ET-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:247 le intestazioni di colonna sono `text-[11px] uppercase tracking-wider`: titoli tutti in maiuscolo dentro la pagina, a 11 px; tenant-blueprints/page.tsx:50 «TRATTATIVA» in maiuscolo dentro la cella",
+   "gravita": "lieve",
+   "classe": "intestazioni-tabella-maiuscole-11px",
+   "proposta": "In components/data-table-panel.tsx:247 intestazioni in maiuscolo solo iniziale e almeno 12 px (text-xs)"
+  },
+  {
+   "criteri": [
+    "ET-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "titolo «Fascicoli di configurazione»"
+  },
+  {
+   "criteri": [
+    "ET-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenant-blueprints/page.tsx:89 l'errore di creazione è `e.message`, il testo grezzo dell'API",
+   "gravita": "lieve",
+   "classe": "errore-dell-api-grezzo",
+   "proposta": "testoPerLaPersona"
+  },
+  {
+   "criteri": [
+    "ET-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "colonne coerenti"
+  },
+  {
+   "criteri": [
+    "TB-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "manca versione, modello ancorato e avanzamento (dossier.version e dossier.model esistono nel dizionario)",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Colonne Versione e Modello ancorato"
+  },
+  {
+   "criteri": [
+    "TB-02",
+    "TB-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tre colonne"
+  },
+  {
+   "criteri": [
+    "TB-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "paginazione dal server"
+  },
+  {
+   "criteri": [
+    "TB-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "ordine non dichiarato",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Dichiararlo"
+  },
+  {
+   "criteri": [
+    "TB-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun filtro per stato o azienda",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Filtri"
+  },
+  {
+   "criteri": [
+    "TB-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenant-blueprints/page.tsx:54-58 stato in coda"
+  },
+  {
+   "criteri": [
+    "TB-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuna colonna vuota"
+  },
+  {
+   "criteri": [
+    "TB-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenant-blueprints/page.tsx:31-37 il nome apre il fascicolo"
+  },
+  {
+   "criteri": [
+    "TB-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:204-215",
+   "misura": "processo A: 390 px"
+  },
+  {
+   "criteri": [
+    "TB-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non numerica"
+  },
+  {
+   "criteri": [
+    "SP-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna sezione affiancata"
+  },
+  {
+   "criteri": [
+    "SP-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il primo schermo è il modulo",
+   "gravita": "media",
+   "classe": "modulo-di-creazione-sopra-il-titolo",
+   "proposta": "Vedi VA-10"
+  },
+  {
+   "criteri": [
+    "SP-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "pagina corta"
+  },
+  {
+   "criteri": [
+    "SP-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenant-blueprints/page.tsx:95 la sezione di creazione sta sopra il PageHeader di DataTablePanel (components/data-table-panel.tsx:381-392)",
+   "gravita": "media",
+   "classe": "modulo-di-creazione-sopra-il-titolo",
+   "proposta": "PageHeader per primo"
+  },
+  {
+   "criteri": [
+    "SP-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenant-blueprints/page.tsx:95 la sezione `rounded-lg … p-4` senza `mx-auto max-w-7xl px-6`: larga quanto la finestra mentre la tabella sotto è centrata",
+   "gravita": "media",
+   "classe": "modulo-di-creazione-sopra-il-titolo",
+   "proposta": "Stesso contenitore"
+  },
+  {
+   "criteri": [
+    "SP-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il modulo pesa più dell'elenco",
+   "gravita": "lieve",
+   "classe": "modulo-di-creazione-sopra-il-titolo",
+   "proposta": "Vedi VA-10"
+  },
+  {
+   "criteri": [
+    "IN-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:258-266 senza `onRowClick` il clic sulla riga apre la scheda della riga; components/data-table-panel.tsx:289-305 la scheda ripete le stesse colonne già visibili nella riga, senza un dato in più",
+   "gravita": "media",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "In components/data-table-panel.tsx la scheda della riga si apre solo se porta dati che la riga non mostra (storia, autore, legami); altrimenti la riga apre la pagina di dettaglio o non è cliccabile"
+  },
+  {
+   "criteri": [
+    "IN-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenant-blueprints/page.tsx:80-82 POST reale"
+  },
+  {
+   "criteri": [
+    "IN-03",
+    "RS-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenant-blueprints/page.tsx:69 e 94 modulo solo con tenant_blueprint:write"
+  },
+  {
+   "criteri": [
+    "IN-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenant-blueprints/page.tsx:83-88 dopo la creazione il modulo si svuota senza esito scritto",
+   "gravita": "lieve",
+   "classe": "scrittura-senza-conferma",
+   "proposta": "Esito e apertura del fascicolo creato"
+  },
+  {
+   "criteri": [
+    "IN-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale durante la creazione",
+   "gravita": "lieve",
+   "classe": "attesa-senza-segnale",
+   "proposta": "Animazione"
+  },
+  {
+   "criteri": [
+    "IN-06",
+    "IN-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:255 e 289 riga cliccabile con finestra che ripete",
+   "gravita": "lieve",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "In components/data-table-panel.tsx la scheda della riga si apre solo se porta dati che la riga non mostra (storia, autore, legami); altrimenti la riga apre la pagina di dettaglio o non è cliccabile"
+  },
+  {
+   "criteri": [
+    "IN-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenant-blueprints/page.tsx:102 la creazione parte senza riepilogo",
+   "gravita": "lieve",
+   "classe": "scrittura-senza-conferma",
+   "proposta": "Riepilogo prima della creazione"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun filtro"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:546 la voce passa per `inizialeMaiuscola` (lib/menu-testi), che alza solo la prima lettera: «Fascicoli di configurazione»",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "lib/menu-testi.ts: iniziale maiuscola su ogni parola piena, articoli e preposizioni minuscoli (regola di Enzo del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "voce e titolo «Fascicoli di configurazione» (locales/it/shell.json, locales/it/blueprints.json dossier.title)"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "una chiamata, /v1/tenant-blueprints"
+  },
+  {
+   "criteri": [
+    "NV-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tenant-blueprints/[id] si apre dal nome"
+  },
+  {
+   "criteri": [
+    "NV-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina di primo livello"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "fascicoli nel Modello organizzativo"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/stato-pagina.tsx:32-44 StatoCaricamento è una rotella con «Caricamento», non lo scheletro della pagina",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro della tabella o delle carte in components/stato-pagina.tsx, con le righe e le colonne della pagina"
+  },
+  {
+   "criteri": [
+    "ST-02",
+    "ST-03",
+    "ST-04",
+    "ST-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/blueprints.json dossier.emptyDescription e dossier.error"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "una chiamata",
+   "misura": "processo A: tempo"
+  },
+  {
+   "criteri": [
+    "AG-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale",
+   "gravita": "lieve",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» in testa alla pagina, alimentata dal Capo della Divisione IT, con il perché e il collegamento alla riga"
+  },
+  {
+   "criteri": [
+    "AG-02",
+    "AG-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna proposta"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun autore",
+   "gravita": "media",
+   "classe": "nessun-registro-delle-modifiche",
+   "proposta": "Ogni elenco di configurazione mostra chi ha fatto l'ultima modifica e quando (persona o agente per suo conto), dall'audit già registrato, e una scheda «Modifiche recenti»"
+  },
+  {
+   "criteri": [
+    "AG-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun testo d'agente"
+  },
+  {
+   "criteri": [
+    "AG-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna sintesi",
+   "gravita": "lieve",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "«2 fascicoli in trattativa, 1 attivo»"
+  },
+  {
+   "criteri": [
+    "AC-02",
+    "AC-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "pastiglia con testo; campi con etichetta"
+  },
+  {
+   "criteri": [
+    "AC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:247 le intestazioni di colonna sono `text-[11px] uppercase tracking-wider`: titoli tutti in maiuscolo dentro la pagina, a 11 px",
+   "gravita": "lieve",
+   "classe": "intestazioni-tabella-maiuscole-11px",
+   "proposta": "In components/data-table-panel.tsx:247 intestazioni in maiuscolo solo iniziale e almeno 12 px (text-xs)"
+  },
+  {
+   "criteri": [
+    "AC-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenant-blueprints/page.tsx:96 h2 del modulo prima dell'h1",
+   "gravita": "lieve",
+   "classe": "modulo-di-creazione-sopra-il-titolo",
+   "proposta": "h1 per primo"
+  },
+  {
+   "criteri": [
+    "RS-01",
+    "RS-02",
+    "RS-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun dato di persona"
+  },
+  {
+   "criteri": [
+    "MK-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Workday Configuration Change Tracker mostra le modifiche per utente e periodo (https://doc.workday.com/admin-guide/en-us/manage-workday/tenant-configuration/implementation-tools/customer-central/configuration-change-tracker/concept--configuration-change-tracker.html, letto il 2026-12-07); il fascicolo non mostra versioni né autori nell'elenco",
+   "gravita": "lieve",
+   "classe": "nessun-registro-delle-modifiche",
+   "proposta": "Versione e autore"
+  },
+  {
+   "criteri": [
+    "MK-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "in dieci secondi: un modulo di creazione",
+   "gravita": "media",
+   "classe": "modulo-di-creazione-sopra-il-titolo",
+   "proposta": "Vedi VA-10"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "dipende dai fascicoli",
+   "misura": "su produzione: elenco non vuoto"
+  },
+  {
+   "criteri": [
+    "MK-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "configurazione"
+  },
+  {
+   "criteri": [
+    "MK-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tabella comune"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "grep di «tenant-blueprint» in apps/api/src/modules/agent-capabilities e agent-access non trova strumenti dell'agente su questo dominio",
+   "misura": "confermare che l'agente non ha lo strumento equivalente alle azioni della pagina (tenant-blueprint) con lo stesso permesso: elenco degli strumenti dell'agente"
+  },
+  {
+   "criteri": [
+    "SP-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "tenant-blueprints/page.tsx:94-137 il modulo di creazione sopra il titolo",
+   "gravita": "media",
+   "classe": "modulo-di-creazione-sopra-il-titolo",
+   "proposta": "Pulsante «Nuovo fascicolo» nell'intestazione"
+  },
+  {
+   "criteri": [
+    "PC-09",
+    "VA-13",
+    "VA-14",
+    "VA-15",
+    "RA-11",
+    "ET-11",
+    "ET-12",
+    "IN-11",
+    "AG-09",
+    "MK-06",
+    "MK-07"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

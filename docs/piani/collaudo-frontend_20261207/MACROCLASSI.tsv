@@ -1,0 +1,106 @@
+macroclasse	classe
+M1 Pagine-inventario: elencano righe invece di rispondere a una domanda di lavoro	configurazione-come-elenco-di-righe
+M1 Pagine-inventario: elencano righe invece di rispondere a una domanda di lavoro	misura-senza-valore-decisionale
+M1 Pagine-inventario: elencano righe invece di rispondere a una domanda di lavoro	elenco-anagrafico-senza-sintesi
+M1 Pagine-inventario: elencano righe invece di rispondere a una domanda di lavoro	cruscotto-di-famiglia-generico
+M1 Pagine-inventario: elencano righe invece di rispondere a una domanda di lavoro	processi-solo-modello-senza-esecuzione
+M1 Pagine-inventario: elencano righe invece di rispondere a una domanda di lavoro	piano-senza-consuntivo
+M1 Pagine-inventario: elencano righe invece di rispondere a una domanda di lavoro	coda-senza-chi-deve-decidere
+M1 Pagine-inventario: elencano righe invece di rispondere a una domanda di lavoro	voce-senza-flusso-che-la-alimenti
+M1 Pagine-inventario: elencano righe invece di rispondere a una domanda di lavoro	indicatore-senza-soglia
+M1 Pagine-inventario: elencano righe invece di rispondere a una domanda di lavoro	misura-senza-periodo
+M2 Agenti assenti: niente segnali, niente storia di chi ha fatto che cosa	nessun-segnale-degli-agenti
+M2 Agenti assenti: niente segnali, niente storia di chi ha fatto che cosa	nessun-registro-delle-modifiche
+M2 Agenti assenti: niente segnali, niente storia di chi ha fatto che cosa	autore-agente-non-distinto
+M2 Agenti assenti: niente segnali, niente storia di chi ha fatto che cosa	decisione-senza-vedere-la-proposta
+M2 Agenti assenti: niente segnali, niente storia di chi ha fatto che cosa	corsa-senza-motivo-ne-autore
+M3 Perimetro non dichiarato e cataloghi di tutti dentro il tenant	perimetro-non-dichiarato
+M3 Perimetro non dichiarato e cataloghi di tutti dentro il tenant	catalogo-senza-scelta-del-tenant
+M3 Perimetro non dichiarato e cataloghi di tutti dentro il tenant	catalogo-del-modello-fra-le-pagine-operative
+M3 Perimetro non dichiarato e cataloghi di tutti dentro il tenant	mandato-piattaforma-senza-tenant
+M3 Perimetro non dichiarato e cataloghi di tutti dentro il tenant	tassonomie-globali-senza-perimetro-del-tenant
+M3 Perimetro non dichiarato e cataloghi di tutti dentro il tenant	ambito-in-codice
+M3 Perimetro non dichiarato e cataloghi di tutti dentro il tenant	perimetro-che-si-allarga-se-vuoto
+M3 Perimetro non dichiarato e cataloghi di tutti dentro il tenant	definizioni-diverse-di-persona
+M4 Pagine sorelle disarmoniche, doppioni e cloni	rami-sorelli-disarmonici
+M4 Pagine sorelle disarmoniche, doppioni e cloni	sottogruppo-configurazione-disomogeneo
+M4 Pagine sorelle disarmoniche, doppioni e cloni	sottogruppo-struttura-disomogeneo
+M4 Pagine sorelle disarmoniche, doppioni e cloni	sottogruppo-diagnosi-disomogeneo
+M4 Pagine sorelle disarmoniche, doppioni e cloni	pagina-doppione
+M4 Pagine sorelle disarmoniche, doppioni e cloni	ramo-progetti-clonato-dai-processi
+M4 Pagine sorelle disarmoniche, doppioni e cloni	larghezze-di-pagina-diverse
+M4 Pagine sorelle disarmoniche, doppioni e cloni	doppio-comando-per-la-stessa-cosa
+M4 Pagine sorelle disarmoniche, doppioni e cloni	titolo-diverso-dalla-voce
+M4 Pagine sorelle disarmoniche, doppioni e cloni	doppio-titolo-di-pagina
+M4 Pagine sorelle disarmoniche, doppioni e cloni	due-responsabili-di-processo
+M5 Etichette, nomi e lingua che non parlano	etichetta-che-inganna
+M5 Etichette, nomi e lingua che non parlano	indicatore-senza-glossario
+M5 Etichette, nomi e lingua che non parlano	spiegazione-per-omonimia
+M5 Etichette, nomi e lingua che non parlano	glossario-per-parola-non-per-concetto
+M5 Etichette, nomi e lingua che non parlano	termine-inglese-a-video
+M5 Etichette, nomi e lingua che non parlano	termine-inglese-nel-testo-italiano
+M5 Etichette, nomi e lingua che non parlano	testo-fisso-inglese-nel-componente
+M5 Etichette, nomi e lingua che non parlano	codice-tecnico-in-primo-piano
+M5 Etichette, nomi e lingua che non parlano	codice-tecnico-a-video
+M5 Etichette, nomi e lingua che non parlano	testo-tecnico-a-video
+M5 Etichette, nomi e lingua che non parlano	un-concetto-molti-nomi
+M5 Etichette, nomi e lingua che non parlano	stesso-nome-per-concetti-diversi
+M5 Etichette, nomi e lingua che non parlano	traduzione-mancante-o-mista
+M5 Etichette, nomi e lingua che non parlano	testo-composto-nel-server
+M5 Etichette, nomi e lingua che non parlano	persone-non-cognome-nome
+M5 Etichette, nomi e lingua che non parlano	intestazioni-tabella-maiuscole-11px
+M5 Etichette, nomi e lingua che non parlano	voci-senza-iniziali-maiuscole
+M5 Etichette, nomi e lingua che non parlano	data-iso-a-video
+M5 Etichette, nomi e lingua che non parlano	formato-data-fuori-standard
+M5 Etichette, nomi e lingua che non parlano	numero-senza-formato
+M5 Etichette, nomi e lingua che non parlano	numero-non-formattato
+M6 Dati calcolati e poi persi, troncati o falsati	dato-calcolato-e-scartato
+M6 Dati calcolati e poi persi, troncati o falsati	dato-disponibile-non-usato
+M6 Dati calcolati e poi persi, troncati o falsati	filtri-dell-api-non-esposti
+M6 Dati calcolati e poi persi, troncati o falsati	totale-calcolato-sulle-righe-lette
+M6 Dati calcolati e poi persi, troncati o falsati	elenco-troncato-in-silenzio
+M6 Dati calcolati e poi persi, troncati o falsati	tabella-a-mano-senza-paginazione
+M6 Dati calcolati e poi persi, troncati o falsati	tabella-senza-pagine
+M6 Dati calcolati e poi persi, troncati o falsati	misure-calcolate-nel-browser
+M6 Dati calcolati e poi persi, troncati o falsati	nome-risolto-sulla-pagina-corrente
+M6 Dati calcolati e poi persi, troncati o falsati	zero-per-mancante
+M6 Dati calcolati e poi persi, troncati o falsati	colonna-costante-o-vuota-per-costruzione
+M6 Dati calcolati e poi persi, troncati o falsati	raci-scritto-sul-modello-letto-sul-tenant
+M6 Dati calcolati e poi persi, troncati o falsati	precedenze-inventate-dall-ordine
+M6 Dati calcolati e poi persi, troncati o falsati	richieste-n-piu-uno
+M7 Interazioni che non aggiungono niente o non proteggono	scheda-riga-che-ripete-la-riga
+M7 Interazioni che non aggiungono niente o non proteggono	scheda-che-rimanda-altrove
+M7 Interazioni che non aggiungono niente o non proteggono	scrittura-senza-conferma
+M7 Interazioni che non aggiungono niente o non proteggono	comando-visibile-senza-permesso
+M7 Interazioni che non aggiungono niente o non proteggono	comando-mostrato-senza-permesso
+M7 Interazioni che non aggiungono niente o non proteggono	strumento-di-revisione-in-produzione
+M7 Interazioni che non aggiungono niente o non proteggono	stato-della-vista-non-nell-indirizzo
+M7 Interazioni che non aggiungono niente o non proteggono	stato-non-nell-indirizzo
+M7 Interazioni che non aggiungono niente o non proteggono	filtri-fuori-dall-indirizzo
+M7 Interazioni che non aggiungono niente o non proteggono	modulo-di-creazione-sopra-il-titolo
+M7 Interazioni che non aggiungono niente o non proteggono	pagina-lunga-senza-schede
+M7 Interazioni che non aggiungono niente o non proteggono	griglia-con-spazio-vuoto
+M7 Interazioni che non aggiungono niente o non proteggono	matrice-larga-senza-filtro
+M7 Interazioni che non aggiungono niente o non proteggono	nessuna-ricerca-ne-ordinamento-in-tabella
+M7 Interazioni che non aggiungono niente o non proteggono	stato-non-in-coda
+M8 Attese, vuoti ed errori muti	caricamento-senza-scheletro
+M8 Attese, vuoti ed errori muti	vuoto-senza-motivo
+M8 Attese, vuoti ed errori muti	attesa-senza-segnale
+M8 Attese, vuoti ed errori muti	attesa-senza-animazione
+M8 Attese, vuoti ed errori muti	lavoro-lungo-senza-avanzamento
+M8 Attese, vuoti ed errori muti	errore-di-una-vista-fa-cadere-tutto
+M8 Attese, vuoti ed errori muti	errore-dell-api-grezzo
+M8 Attese, vuoti ed errori muti	accesso-negato-silenzioso
+M9 Grafici e disegni poveri o illeggibili	grafico-statico
+M9 Grafici e disegni poveri o illeggibili	organigramma-illeggibile-all-adattamento
+M9 Grafici e disegni poveri o illeggibili	testo-sotto-soglia-nei-diagrammi
+M9 Grafici e disegni poveri o illeggibili	tassonomia-gerarchica-mostrata-piatta
+M9 Grafici e disegni poveri o illeggibili	stato-senza-colore-di-significato
+M9 Grafici e disegni poveri o illeggibili	nome-accessibile-generico
+M9 Grafici e disegni poveri o illeggibili	colonna-senza-intestazione
+M10 Riservatezza	dato-di-persona-in-pagina-tecnica
+M10 Riservatezza	aggregato-di-pochi-svela-il-singolo
+M4 Pagine sorelle disarmoniche, doppioni e cloni	cruscotti-tecnici-nel-gruppo-dashboard
+M4 Pagine sorelle disarmoniche, doppioni e cloni	sottogruppo-azienda-disomogeneo
+M5 Etichette, nomi e lingua che non parlano	periodo-grezzo-a-video
+M9 Grafici e disegni poveri o illeggibili	serie-corta

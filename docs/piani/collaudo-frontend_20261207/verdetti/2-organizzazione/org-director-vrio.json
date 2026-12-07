@@ -1,0 +1,1059 @@
+{
+ "rotta": "/org-director/vrio",
+ "gruppo": "ORGANIZZAZIONE",
+ "sottogruppo": "Diagnosi",
+ "voce": "Analisi VRIO",
+ "file": "apps/web/src/app/(authenticated)/org-director/vrio/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+  },
+  {
+   "criteri": [
+    "NV-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto e tastiera si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "errori di rete e console si vedono solo dal vivo",
+   "misura": "processo A: console e chiamate /v1/*"
+  },
+  {
+   "criteri": [
+    "TB-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+   "misura": "processo A: schermata a 1440 px della tabella"
+  },
+  {
+   "criteri": [
+    "TB-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
+   "misura": "processo A: schermata a 390 px"
+  },
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "capability-composition/service.ts:514-516 capacità del tenant"
+  },
+  {
+   "criteri": [
+    "PC-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "org-director/vrio/page.tsx:129-138 la descrizione dice su quante persone ma non il perimetro; capability-composition/service.ts:96 per la piattaforma tenantId null: tutti i tenant mescolati",
+   "gravita": "media",
+   "classe": "mandato-piattaforma-senza-tenant",
+   "proposta": "Perimetro in testa; filtro Tenant per la piattaforma"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "sorelle di Diagnosi disomogenee",
+   "gravita": "media",
+   "classe": "sottogruppo-diagnosi-disomogeneo",
+   "proposta": "Ossatura comune"
+  },
+  {
+   "criteri": [
+    "PC-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "org-director/vrio/page.tsx:148-181 sintesi per verdetto, dettaglio, metodo"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna scomposizione di un totale"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "capability-composition/routes.ts:57 `capability:read`, dato a TENANT_ADMIN (db/migrations/000145_capability_rbac_seed.sql:45-52)",
+   "misura": "permessi effettivi di TENANT_ADMIN"
+  },
+  {
+   "criteri": [
+    "PC-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "diagnosi"
+  },
+  {
+   "criteri": [
+    "VD-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "la classificazione non compare altrove"
+  },
+  {
+   "criteri": [
+    "VD-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "org-director/vrio/page.tsx:124-182 nessuna data (`generatedAt` assente anche nella risposta, capability-composition/service.ts:523-531)",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Data del calcolo"
+  },
+  {
+   "criteri": [
+    "VD-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "org-director/vrio/page.tsx:63-65 numero di competenze anche senza esempi"
+  },
+  {
+   "criteri": [
+    "VD-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "valori dal dato",
+   "misura": "su RTL: distribuzione dei verdetti (non tutto «Parità»)"
+  },
+  {
+   "criteri": [
+    "VD-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "org-director/vrio/page.tsx:46 sotto il percentile la «misura grezza» a due decimali senza unità né scala",
+   "gravita": "media",
+   "classe": "indicatore-senza-glossario",
+   "proposta": "Misura grezza con il suo nome («quota di persone che la possiedono: 12%»)"
+  },
+  {
+   "criteri": [
+    "VD-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "fotografia"
+  },
+  {
+   "criteri": [
+    "VD-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "org-director/vrio/page.tsx:59 nomi dei gruppi ESCO; il commento org-director/vrio/page.tsx:61-62 ammette che il gruppo ESCO può ingannare",
+   "misura": "su RTL: gruppi di competenze coerenti con il credito"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "org-director/vrio/page.tsx:97-107 evidenza piena per ogni riga"
+  },
+  {
+   "criteri": [
+    "VD-09"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "dal dato",
+   "misura": "su RTL: gruppi di prova"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "capability-composition/service.ts:514-531 calcolo del server su tutto l'insieme"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna data"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "una riga per gruppo (skillGroupId)"
+  },
+  {
+   "criteri": [
+    "VA-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "org-director/vrio/page.tsx:13-21 «Board-ready reading»: la domanda è strategica (dove abbiamo un vantaggio), ma la pagina non dice che cosa decidere su una capacità «mancante» o «inutilizzata»",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Per ogni verdetto la decisione tipica (investire, sviluppare, proteggere)"
+  },
+  {
+   "criteri": [
+    "VA-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "classifica le capacità per decidere dove investire"
+  },
+  {
+   "criteri": [
+    "VA-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "i percentili confrontano solo con le capacità dello stesso tenant: nessun confronto con il mercato o il settore, che è il senso del VRIO",
+   "gravita": "grave",
+   "classe": "etichetta-che-inganna",
+   "proposta": "Dichiarare che il confronto è interno o portare un riferimento esterno"
+  },
+  {
+   "criteri": [
+    "VA-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun andamento",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Verdetti nel tempo"
+  },
+  {
+   "criteri": [
+    "VA-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "una «Capability mancante» non dice quali posizioni ne soffrono né che cosa fare; il consigliere che usa questa classificazione (advisor/service.ts:34-39) non si vede",
+   "gravita": "grave",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Azione proposta per ogni verdetto, dal consigliere"
+  },
+  {
+   "criteri": [
+    "VA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "porta in superficie capacità rare e scoperte che l'anagrafica non mostra"
+  },
+  {
+   "criteri": [
+    "VA-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna scomposizione per divisione",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Per divisione"
+  },
+  {
+   "criteri": [
+    "VA-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "org-director/vrio/page.tsx:164-177 ordine della tabella dato dal server, non per verdetto",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Ordine per verdetto (mancanti in testa)"
+  },
+  {
+   "criteri": [
+    "VA-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuno scenario (che cosa succede se si forma o si assume)",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Scenario"
+  },
+  {
+   "criteri": [
+    "VA-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "org-director/vrio/page.tsx:150-161 sei riquadri di conteggi",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Matrice VRIO disegnata"
+  },
+  {
+   "criteri": [
+    "VA-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "ogni colonna ha un ruolo nel verdetto"
+  },
+  {
+   "criteri": [
+    "VA-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:266-271 senza `onRowClick` il clic sulla riga apre la «scheda della riga» e data-table-panel.tsx:296-311 la riempie con le stesse colonne già visibili: niente in più: dalla capacità non si arriva alle posizioni né alle persone",
+   "gravita": "media",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "Clic: posizioni che la chiedono e persone che la hanno"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il verdetto è qualitativo (bene), ma le quattro dimensioni sono percentili e misure grezze sovrapposte nella stessa cella",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Spunte presente/assente con il numero all'aiuto"
+  },
+  {
+   "criteri": [
+    "RA-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il VRIO si legge come un albero decisionale o una matrice; qui una tabella di numeri",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Albero V→R→I→O con il conteggio a ogni ramo"
+  },
+  {
+   "criteri": [
+    "RA-03",
+    "RA-04",
+    "RA-09",
+    "RA-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "org-director/vrio/page.tsx:92 verdetto in parole"
+  },
+  {
+   "criteri": [
+    "RA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "org-director/vrio/page.tsx:44-46 fmt.percento e fmt.numeroFisso"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "org-director/vrio/page.tsx:23-30 «warning» sia per «Vantaggio temporaneo» sia per «Svantaggio competitivo»: un vantaggio e uno svantaggio con lo stesso colore",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Colore per verso del giudizio"
+  },
+  {
+   "criteri": [
+    "RA-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "org-director/vrio/page.tsx:44-46 percentuali e due decimali"
+  },
+  {
+   "criteri": [
+    "ET-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«Analisi VRIO» non scioglie la sigla; «Barney» nel metodo senza spiegazione (locales/it/hr.json vrio.method)",
+   "gravita": "media",
+   "classe": "indicatore-senza-glossario",
+   "proposta": "«Valore, Rarità, Imitabilità, Organizzazione» nella descrizione"
+  },
+  {
+   "criteri": [
+    "ET-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "lib/glossario.ts:45-56 `spiegazioneDi` lega l'aiuto all'intestazione per uguaglianza di parola (components/spiegazione.tsx:58-69, data-table-panel.tsx:251): «Verdetto» (org-director/vrio/page.tsx:87) riceve «L'esito della verifica: confermato, da rivedere o respinto», «Evidenza» (org-director/vrio/page.tsx:97) «Il fatto che sostiene il giudizio: un corso finito…» e «Rarità» (org-director/vrio/page.tsx:75) «Quanto è difficile trovare la risorsa fuori» (locales/it/common.json glossario.concetti); i pesi dell'inimitabilità arrivano dall'API (capability-composition/service.ts:529) e non si mostrano",
+   "gravita": "grave",
+   "classe": "spiegazione-per-omonimia",
+   "proposta": "Aiuti propri del VRIO per chiave; pesi dell'inimitabilità nel metodo"
+  },
+  {
+   "criteri": [
+    "ET-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun codice"
+  },
+  {
+   "criteri": [
+    "ET-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "locales/it/hr.json vrio: «capability», «Capability mancante», «scorecard VRIO» in inglese nel testo italiano",
+   "gravita": "media",
+   "classe": "termine-inglese-nel-testo-italiano",
+   "proposta": "«capacità» ovunque"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«Capacità» in colonna (vrio.cols.capability), «capability» nel testo, «gruppi di competenze» nel vuoto",
+   "gravita": "lieve",
+   "classe": "termine-inglese-nel-testo-italiano",
+   "proposta": "Un termine"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna persona"
+  },
+  {
+   "criteri": [
+    "ET-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/hr.json vrio.cols.skillCount_one/_other"
+  },
+  {
+   "criteri": [
+    "ET-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "titoli chiari"
+  },
+  {
+   "criteri": [
+    "ET-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/hr.json vrio.emptyDescription"
+  },
+  {
+   "criteri": [
+    "ET-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«Rarità» è 1 − possessori/organico dentro il tenant (capability-composition/service.ts:322-323) e i verdetti dicono «vantaggio competitivo»: la misura è interna, il nome promette il confronto con i concorrenti, come dice il glossario (glossario.concetti.rarita)",
+   "gravita": "grave",
+   "classe": "etichetta-che-inganna",
+   "proposta": "Rinominare «diffusione interna» e i verdetti («forza interna»), o portare dati di mercato"
+  },
+  {
+   "criteri": [
+    "TB-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "colonne del VRIO"
+  },
+  {
+   "criteri": [
+    "TB-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "intestazioni brevi"
+  },
+  {
+   "criteri": [
+    "TB-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "org-director/vrio/page.tsx:54-110 sette colonne con celle a due righe e la colonna Evidenza con quattro numeri",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Evidenza nella scheda"
+  },
+  {
+   "criteri": [
+    "TB-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "EntityTable a 25 righe"
+  },
+  {
+   "criteri": [
+    "TB-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun ordinamento per colonna",
+   "gravita": "lieve",
+   "classe": "filtri-dell-api-non-esposti",
+   "proposta": "Ordinamento"
+  },
+  {
+   "criteri": [
+    "TB-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun filtro per verdetto",
+   "gravita": "lieve",
+   "classe": "filtri-dell-api-non-esposti",
+   "proposta": "Filtro dai riquadri"
+  },
+  {
+   "criteri": [
+    "TB-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "org-director/vrio/page.tsx:86-95 il verdetto (stato) non è l'ultima colonna: dopo c'è l'Evidenza",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Verdetto in coda (R3)"
+  },
+  {
+   "criteri": [
+    "TB-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "celle piene"
+  },
+  {
+   "criteri": [
+    "TB-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:266-271 senza `onRowClick` il clic sulla riga apre la «scheda della riga» e data-table-panel.tsx:296-311 la riempie con le stesse colonne già visibili: niente in più",
+   "gravita": "media",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "Vedi VA-12"
+  },
+  {
+   "criteri": [
+    "TB-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun totale"
+  },
+  {
+   "criteri": [
+    "SP-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "sezioni una sotto l'altra"
+  },
+  {
+   "criteri": [
+    "SP-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "org-director/vrio/page.tsx:150-161 sintesi in testa"
+  },
+  {
+   "criteri": [
+    "SP-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "una pagina"
+  },
+  {
+   "criteri": [
+    "SP-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "org-director/vrio/page.tsx:126-146 PageHeader"
+  },
+  {
+   "criteri": [
+    "SP-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "org-director/vrio/page.tsx:125 `max-w-7xl`"
+  },
+  {
+   "criteri": [
+    "SP-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "org-director/vrio/page.tsx:179-181 il metodo, necessario a capire i numeri, in fondo a 12 px",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Metodo in testa"
+  },
+  {
+   "criteri": [
+    "IN-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:266-271 senza `onRowClick` il clic sulla riga apre la «scheda della riga» e data-table-panel.tsx:296-311 la riempie con le stesse colonne già visibili: niente in più",
+   "gravita": "media",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "Vedi VA-12"
+  },
+  {
+   "criteri": [
+    "IN-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun comando finto"
+  },
+  {
+   "criteri": [
+    "IN-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuna azione"
+  },
+  {
+   "criteri": [
+    "IN-04",
+    "IN-05",
+    "IN-08",
+    "IN-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna azione né filtro"
+  },
+  {
+   "criteri": [
+    "IN-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la scheda della riga ripete le colonne",
+   "gravita": "lieve",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "Vedi VA-12"
+  },
+  {
+   "criteri": [
+    "IN-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la riga è cliccabile e lo sembra"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/shell.json nav.voci «Analisi VRIO»: due parole piene con l'iniziale maiuscola"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "voce «Analisi VRIO», titolo «Analisi VRIO» ma in inglese voce «VRIO scorecard»: coerente; errore «scorecard VRIO» (locales/it/hr.json vrio.errorMessage)",
+   "gravita": "lieve",
+   "classe": "termine-inglese-nel-testo-italiano",
+   "proposta": "«Analisi VRIO» anche nei messaggi"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "capability-composition/routes.ts:57",
+   "misura": "voce solo con capability:read"
+  },
+  {
+   "criteri": [
+    "NV-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "rotta della barra (lib/menu-albero.ts:280)"
+  },
+  {
+   "criteri": [
+    "NV-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "primo livello"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "diagnosi"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "data-table-panel.tsx:144-146 (dentro EntityTable); components/stato-pagina.tsx:32-46 StatoCaricamento è una riga con la rotella, non lo scheletro",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro della pagina (Skeleton di @heuresys/ui) con la forma delle sezioni"
+  },
+  {
+   "criteri": [
+    "ST-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/hr.json vrio.emptyDescription"
+  },
+  {
+   "criteri": [
+    "ST-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "org-director/vrio/page.tsx:167-168"
+  },
+  {
+   "criteri": [
+    "ST-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "403 in StatoErrore",
+   "misura": "processo A"
+  },
+  {
+   "criteri": [
+    "ST-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "una chiamata"
+  },
+  {
+   "criteri": [
+    "AG-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "advisor/service.ts:34-39 il consigliere usa questa classificazione, la pagina non mostra le sue raccomandazioni",
+   "gravita": "grave",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Raccomandazioni del consigliere per capacità"
+  },
+  {
+   "criteri": [
+    "AG-02",
+    "AG-03",
+    "AG-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale, proposta o modifica a video"
+  },
+  {
+   "criteri": [
+    "AG-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun testo d'agente"
+  },
+  {
+   "criteri": [
+    "AG-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna frase sui risultati",
+   "gravita": "media",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Una o due frasi generate sui dati del perimetro: che cosa non torna, dove, che cosa fare"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il consigliere legge la stessa rotta (advisor/engine.ts:23)",
+   "misura": "il consigliere vede al più ciò che vede la persona"
+  },
+  {
+   "criteri": [
+    "AC-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "org-director/vrio/page.tsx:23-30 vedi RA-07: lo stesso colore per giudizi opposti; il testo c'è",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Colori distinti"
+  },
+  {
+   "criteri": [
+    "AC-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun pulsante a sola icona"
+  },
+  {
+   "criteri": [
+    "AC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "org-director/vrio/page.tsx:99 colonna Evidenza a 11 px",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "12 px"
+  },
+  {
+   "criteri": [
+    "AC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "PageHeader h1"
+  },
+  {
+   "criteri": [
+    "RS-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "capability-composition/routes.ts:54-56 solo aggregati per gruppo"
+  },
+  {
+   "criteri": [
+    "RS-02"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "org-director/vrio/page.tsx:100-105 «possessori / organico»: un gruppo con un solo possessore lo indica",
+   "misura": "su RTL: gruppi con holders = 1 e se con gli esempi la persona si riconosce"
+  },
+  {
+   "criteri": [
+    "RS-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun nome"
+  },
+  {
+   "criteri": [
+    "RS-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun comando"
+  },
+  {
+   "criteri": [
+    "MK-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nei prodotti di analisi che ho letto (Visier Org Design, https://www.visier.com/docs/descriptions/application/visier-org-design/, 2026-12-07) l'analisi porta a uno scenario; il VRIO non ha un equivalente diretto letto. Qui la classificazione resta senza azione e senza confronto esterno",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Scenario e azione per capacità"
+  },
+  {
+   "criteri": [
+    "MK-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "in dieci secondi si vede che c'è un'intelligenza: verdetti e metodo"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "dipende dal dato",
+   "misura": "su RTL: verdetti non tutti uguali"
+  },
+  {
+   "criteri": [
+    "MK-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna storia",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Andamento dei verdetti"
+  },
+  {
+   "criteri": [
+    "MK-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "pagina curata, gemella di Salute organizzativa"
+  },
+  {
+   "criteri": [
+    "PC-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "org-director/vrio/page.tsx:129-138 la descrizione dice su quante persone ma non di quale tenant né a che data",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Tenant e data in testa"
+  },
+  {
+   "criteri": [
+    "ET-11"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "lib/glossario.ts:45-56 `spiegazioneDi` lega l'aiuto all'intestazione per uguaglianza di parola (components/spiegazione.tsx:58-69, data-table-panel.tsx:251): «Verdetto» (org-director/vrio/page.tsx:87) riceve «L'esito della verifica: confermato, da rivedere o respinto», «Evidenza» (org-director/vrio/page.tsx:97) «Il fatto che sostiene il giudizio: un corso finito…» e «Rarità» (org-director/vrio/page.tsx:75) «Quanto è difficile trovare la risorsa fuori» (locales/it/common.json glossario.concetti); i pesi dell'inimitabilità arrivano dall'API (capability-composition/service.ts:529) e non si mostrano",
+   "gravita": "grave",
+   "classe": "spiegazione-per-omonimia",
+   "proposta": "Aiuti propri del VRIO per chiave; pesi dell'inimitabilità nel metodo"
+  },
+  {
+   "criteri": [
+    "PC-09",
+    "VA-13",
+    "VA-14",
+    "VA-15",
+    "RA-11",
+    "ET-12",
+    "SP-08",
+    "IN-11",
+    "AG-09",
+    "MK-06",
+    "MK-07"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

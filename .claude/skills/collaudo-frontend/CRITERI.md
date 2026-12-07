@@ -2,7 +2,7 @@
 
 Lista viva dei criteri con cui si giudica ogni pagina, ogni sezione e ogni dato del frontend di heuresys-advanced. La usa la skill `collaudo-frontend` nel processo B (collaudo dal codice) e nel processo C; il processo A ne usa gli identificativi per classificare ciò che trova. La lista non si consulta a campione: nel processo B ogni criterio si applica a ogni pagina del perimetro, e dove non si applica si scrive perché.
 
-Criteri attivi: 118
+Criteri attivi: 130
 
 Ultimo aggiornamento: 2026-12-07 (prima versione, thread «Estendere la skill di collaudo del frontend»).
 
@@ -73,6 +73,12 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Difetto tipico:** la Sede Centrale (Milano e Centro Operativo di Assago) non aveva una voce: i suoi dati erano dispersi fra Contesto Generale e Divisioni.
 - **Origine:** Enzo, 2026-12-07.
 
+### PC-09 · Un catalogo dice che cosa usa il tenant
+- **Domanda:** una pagina che mostra un catalogo comune (famiglie e ruoli di mansione, modelli operativi, processi del modello) dentro il perimetro del tenant dice quali voci il tenant usa davvero, con quante posizioni o persone, e tiene il resto del catalogo in una scheda a parte?
+- **Difetto tipico:** in Struttura le famiglie di mansione sono quelle di piattaforma, senza tenant, e i ruoli uniscono catalogo comune e ruoli del tenant: chi guarda RTL vede il catalogo di tutti (/job-catalog); i modelli operativi sono l'elenco intero, senza dire quale ha scelto il tenant (/organization/operating-models).
+- **Nel codice:** repository senza filtro `tenant_id` sulla tabella del catalogo, `UNION` fra catalogo comune e righe del tenant senza una colonna d'uso, nessun conteggio delle posizioni collegate.
+- **Origine:** collaudo B del 2026-12-07, gruppo ORGANIZZAZIONE › Struttura (/job-catalog, /organization/operating-models).
+
 ## VD — Verità del dato
 
 ### VD-01 · Lo stesso numero ovunque
@@ -125,8 +131,8 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 ### VD-10 · Il totale lo calcola il server su tutto l'insieme
 - **Domanda:** totali, medie e ordinamenti sono calcolati dall'API su tutto l'insieme del perimetro, non dal browser sulle righe caricate?
 - **Difetto tipico:** /positions e /users fermi a 50 righe con 312 e 167 dichiarate; una tendina «Posizione» con 51 voci.
-- **Nel codice:** `.slice(0, 50)`, `limit=50` senza totale, `reduce` o `sort` sulle righe di una pagina.
-- **Origine:** QA forense del 2026-11-06 (G-4); R5.
+- **Nel codice:** `.slice(0, 50)`, `limit=50` senza totale, `reduce` o `sort` sulle righe di una pagina; nel servizio `total: items.length` dopo una query con `LIMIT` (il «totale» è il numero delle righe lette).
+- **Origine:** QA forense del 2026-11-06 (G-4); R5. Affinato dal collaudo B del 2026-12-07 (/admin/dati-di-riferimento: `LIMIT 50` e `total: items.length`).
 
 ### VD-11 · Date valide e coerenti
 - **Domanda:** ogni data è valida, in forma italiana, e coerente con le altre (inizio prima della fine, scadenza dopo l'iscrizione)?
@@ -203,6 +209,24 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Difetto tipico:** «7 posizioni critiche senza successore» che non si apre sull'elenco delle sette.
 - **Origine:** Claude, 2026-12-07.
 
+### VA-13 · Ciò che l'API calcola arriva a video
+- **Domanda:** ogni campo che l'API calcola o restituisce per questa pagina (conteggi, date di calcolo, avvisi, filtri accettati) è mostrato o usato dalla pagina, oppure è tolto dall'API perché non serve?
+- **Difetto tipico:** l'API dell'organigramma calcola per ogni unità posizioni e scoperte e il numero delle posizioni senza riporto, e il disegno li scarta (/organization/org-chart); `generatedAt` arriva e non si mostra (/analytics/org-network); la data di assegnazione del RACI arriva e non si vede (/process-owner); filtri che l'API accetta e che la pagina non offre (/positions, /job-catalog).
+- **Nel codice:** confrontare il tipo della risposta in `packages/shared` o il `return` del servizio con i campi che il componente legge; una funzione di adattamento (`aBlocchi`, `map`) che copia solo una parte dei campi; parametri di query letti dal servizio e mai scritti dalla pagina.
+- **Origine:** collaudo B del 2026-12-07, gruppo ORGANIZZAZIONE (/organization/org-chart, /analytics/org-network, /process-owner e altre 13 pagine).
+
+### VA-14 · Piano con consuntivo e linea di oggi
+- **Domanda:** dove la pagina mostra un piano (progetto, attività, scadenze, Gantt), mostra accanto il consuntivo (avanzamento vero, date effettive, ritardo) e la linea di oggi, così che si veda subito che cosa è in ritardo?
+- **Difetto tipico:** il Gantt e le scadenze dei progetti mostrano solo le date pianificate: nessuna barra di avanzamento, nessuna data effettiva, nessuna linea di oggi, nessun conteggio dei progetti in ritardo (/projects, /tenant-projects, /dashboard/projects).
+- **Nel codice:** un componente di Gantt o di scadenze che legge solo `start_date` ed `end_date` pianificate; nessun campo `actual_*`, `progress` o `percent_complete` nella query; nessun confronto con `new Date()`.
+- **Origine:** collaudo B del 2026-12-07, gruppo ORGANIZZAZIONE › Progetti (/projects, /projects/ispeziona, /tenant-projects, /dashboard/projects).
+
+### VA-15 · La coda dice chi decide, da quando, entro quando
+- **Domanda:** una coda di lavoro (approvazioni, richieste, segnalazioni) mostra per ogni voce in attesa chi deve decidere adesso, da quanti giorni aspetta e la scadenza del passo, con una sintesi in testa (quante in attesa, quante scadute, il tempo medio)?
+- **Difetto tipico:** la pagina delle approvazioni è titolo, modulo di creazione, filtri e tabella: non dice chi ha in mano la richiesta né da quanto, mentre il passo dell'approvazione porta la scadenza e i promemoria (/approvals, /project-approvals, /dashboard/process).
+- **Nel codice:** colonne della tabella senza l'assegnatario del passo corrente; `due_at` o i promemoria letti dal modello dei dati e non dalla pagina; nessun conteggio per stato e anzianità.
+- **Origine:** collaudo B del 2026-12-07, gruppo ORGANIZZAZIONE › Processi (/approvals, /project-approvals, /dashboard/process).
+
 ## RA — Rappresentazione
 
 ### RA-01 · La forma adatta al dato
@@ -256,6 +280,12 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Domanda:** organigrammi e reti si adattano allo spazio, hanno zoom e spostamento, testi leggibili, doppio clic che apre la scheda e vertice al CEO o DG?
 - **Difetto tipico:** organigramma con nomi a 9 px e nodi fuori dallo schermo.
 - **Origine:** regole di Enzo sugli organigrammi; classe X1 del 2026-11-23.
+
+### RA-11 · Legami disegnati che esistono nel dato
+- **Domanda:** ogni freccia, linea o dipendenza disegnata in un grafo, in un flusso o in un Gantt corrisponde a un legame dichiarato nel dato, e non a una deduzione della pagina (per esempio dall'ordine delle righe)?
+- **Difetto tipico:** nella vista Ispeziona dei processi ogni attività «dipende» dalla precedente dello stesso sottoprocesso solo perché viene dopo nel catalogo: grafo e blocchi disegnano frecce che il dato non contiene, mentre la scheda del processo dice che l'ordine non è una sequenza nel tempo (/tenant-processes/ispeziona).
+- **Nel codice:** dipendenze costruite nel browser da `ordinal`, dall'indice dell'array o da «la voce precedente» (`prima.get(...)`), senza una tabella di legami letta dall'API.
+- **Origine:** collaudo B del 2026-12-07, gruppo ORGANIZZAZIONE › Processi (/tenant-processes/ispeziona).
 
 ## ET — Etichette e testi
 
@@ -314,6 +344,18 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Difetto tipico:** «Copertura delle competenze» che elenca le 15 competenze più diffuse invece della copertura rispetto al fabbisogno; «Andamento delle valutazioni» che conta quante valutazioni si chiudono per trimestre invece di come vanno; «Salute del sistema» che conta aziende, persone e competenze a catalogo; «Job e corse pianificate» che elenca corse già concluse (DASHBOARD › Azienda).
 - **Nel codice:** confrontare l'etichetta in `locales/<lingua>/*.json` o nella migrazione del catalogo con la `SELECT` del fornitore (`count(*)`, `LIMIT`, `ORDER BY`, filtri di stato e di periodo).
 - **Origine:** collaudo B del 2026-12-07, gruppo DASHBOARD › Azienda (/dashboard/company, /dashboard/platform).
+
+### ET-11 · L'aiuto spiega questa misura
+- **Domanda:** la spiegazione che si apre accanto a un'intestazione o a un indicatore descrive proprio la misura calcolata in quel punto, e non un'altra misura che porta la stessa parola?
+- **Difetto tipico:** l'aiuto si aggancia all'intestazione per uguaglianza di parola: «Copertura» nella salute dell'organizzazione riceve la definizione «Quota di posizioni con un titolare attivo» mentre lì è la quota del modello con dati (/org-director/health); «Fiducia» spiega la solidità di una stima e non la probabilità di un abbinamento (/consolidation).
+- **Nel codice:** `spiegazioneDi(titolo)` o una ricerca nel glossario per parola (`lib/glossario.ts`, `components/spiegazione.tsx`) invece di una chiave della misura; più misure diverse con la stessa parola nell'intestazione.
+- **Origine:** collaudo B del 2026-12-07, gruppo ORGANIZZAZIONE (/org-director/health, /org-director/vrio, /job-catalog, /positions, /consolidation).
+
+### ET-12 · Un nome non copre due concetti
+- **Domanda:** la stessa parola non indica due cose diverse in pagine sorelle o nella stessa pagina (per esempio «Livello» come gradino gerarchico, come inquadramento contrattuale e come seniority)?
+- **Difetto tipico:** «Livelli» sono i gradini sotto il vertice in una pagina, l'inquadramento in un'altra voce di Struttura e la seniority in Mansioni (/organization/hierarchy-levels, /job-catalog); «Team» e «Unità» usati l'uno per l'altro (/organization/teams).
+- **Nel codice:** la stessa etichetta in `locales/<lingua>/*.json` sotto chiavi di domini diversi; colonne con lo stesso titolo che leggono campi diversi.
+- **Origine:** collaudo B del 2026-12-07, gruppo ORGANIZZAZIONE (8 pagine, fra cui /organization/hierarchy-levels, /job-catalog, /positions). È il rovescio di ET-05: lì un concetto ha molti nomi, qui un nome ha molti concetti.
 
 ## TB — Tabelle ed elenchi
 
@@ -418,6 +460,12 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Difetto tipico:** il guscio più largo di 390 px che fa uscire tutta la pagina a destra.
 - **Origine:** classe K04 del 2026-11-23.
 
+### SP-08 · Il titolo viene prima del modulo di scrittura
+- **Domanda:** il primo schermo di una pagina si apre con titolo, sintesi e dati; i moduli per creare o attivare qualcosa stanno dietro un pulsante, in una finestra o in una scheda, e non occupano la testa della pagina?
+- **Difetto tipico:** il pannello delle attivazioni dei modelli occupa il primo schermo prima del titolo (/blueprints, /tenant-blueprints); il modulo di creazione di un tenant o di un contenuto sta sopra l'elenco (/tenants, /content).
+- **Nel codice:** un `<form>` o un pannello di creazione reso prima dell'intestazione della pagina o del primo elenco; nessuno stato `aperto` che lo nasconda.
+- **Origine:** collaudo B del 2026-12-07, gruppo ORGANIZZAZIONE › Configurazione (/blueprints, /tenant-blueprints, /tenants, /content).
+
 ## IN — Interazione onesta
 
 ### IN-01 · Ogni clic aggiunge qualcosa
@@ -471,6 +519,12 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Domanda:** filtri, scheda aperta e pagina della tabella stanno nell'indirizzo, così tornare indietro o condividere il collegamento riporta allo stesso punto?
 - **Difetto tipico:** tornando indietro i filtri si azzerano.
 - **Origine:** Claude, 2026-12-07.
+
+### IN-11 · Ciò che scrivo si vede dove lo cerco
+- **Domanda:** quello che la pagina scrive (un'assegnazione, una modifica, un collegamento) si rilegge nelle pagine che mostrano lo stesso oggetto, perché scrittura e lettura usano la stessa chiave e la stessa tabella?
+- **Difetto tipico:** il RACI si assegna sul processo del modello (`org_unit_process_blueprint_process_id`) e le pagine dei processi del tenant lo contano su `org_unit_process_tenant_process_id`, una colonna senza nessun allineamento: ciò che si assegna in una pagina non compare nell'altra (/process-owner, /tenant-processes).
+- **Nel codice:** l'`INSERT` del repository di una pagina e la `SELECT` del repository della pagina sorella filtrano su colonne diverse dello stesso legame; colonne aggiunte da una migrazione senza trigger o passo che le riempia.
+- **Origine:** collaudo B del 2026-12-07, gruppo ORGANIZZAZIONE › Processi (/process-owner).
 
 ## NV — Navigazione e standard
 
@@ -594,6 +648,12 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Difetto tipico:** un'azione disponibile solo dal pulsante e non all'agente.
 - **Origine:** Q8 del 2026-11-03 (ADR-0040, ADR-0050 D6).
 
+### AG-09 · Chi approva vede la proposta
+- **Domanda:** dove una persona approva o rifiuta ciò che un agente o un altro utente propone, la pagina mostra accanto alla decisione che cosa cambierà davvero (il dato di prima e quello di dopo, le righe toccate), senza costringere a una prova a parte?
+- **Difetto tipico:** nel consolidamento la proposta è una motivazione in testo e non dice quale dato del tenant cambierà, che si vede solo lanciando la prova (/consolidation); nelle corse di acquisizione si decide senza vedere le righe (/seed-acquisition/runs).
+- **Nel codice:** un pulsante «Approva» o «Applica» accanto a un solo campo di testo (`motivazione`, `rationale`); il confronto prima e dopo calcolato solo da una rotta di prova separata.
+- **Origine:** collaudo B del 2026-12-07, gruppo ORGANIZZAZIONE › Diagnosi (/consolidation, /seed-acquisition/runs).
+
 ## AC — Accessibilità
 
 ### AC-01 · WCAG 2.2 AA
@@ -670,6 +730,18 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Difetto tipico:** pagine nuove rifinite accanto a pagine vecchie con un altro stile.
 - **Origine:** Claude, 2026-12-07.
 
+### MK-06 · Nessuna voce senza un flusso che la alimenti
+- **Domanda:** ogni voce della barra laterale mostra dati che un flusso reale del prodotto produce (persone, agenti, processi in esecuzione), e non una pagina che per costruzione resterà vuota o mostra solo il modello senza l'esecuzione?
+- **Difetto tipico:** «Approvazioni» del ramo Progetti filtra richieste di tipo progetto che nessun flusso crea: è sempre vuota (/project-approvals); i processi del tenant mostrano il catalogo delle attività ma nessuna istanza in corso, durata o ritardo, quindi non dicono dove si blocca il lavoro (/tenant-processes, /dashboard/process).
+- **Nel codice:** un filtro su un tipo (`resource_type = 'PROJECT'`) che nessun `INSERT` del codice scrive; pagine di processo che leggono solo tabelle di definizione (`*_process`, `*_activity`) e nessuna tabella di esecuzione.
+- **Origine:** collaudo B del 2026-12-07, gruppo ORGANIZZAZIONE (/project-approvals, /tenant-processes, /tenant-processes/ispeziona, /dashboard/process).
+
+### MK-07 · Nessuno strumento di lavorazione interna in vetrina
+- **Domanda:** la pagina del prodotto è libera da strumenti che servono a chi la costruisce (note di revisione, campi «scrivi che cosa cambiare», pulsanti per copiare appunti, tracce di prova), oppure questi si accendono solo con un permesso di progettazione?
+- **Difetto tipico:** sotto ogni vista Ispeziona e in ogni finestra c'è un campo «Note su questa vista» con il segnaposto «Scrivi che cosa cambiare in questa vista» e il pulsante «Copia tutte le note», salvati nel browser (/projects/ispeziona, /tenant-processes/ispeziona).
+- **Nel codice:** `localStorage` usato per appunti di revisione; testi segnaposto rivolti a chi sviluppa; componenti di revisione senza `useCan(...)`.
+- **Origine:** collaudo B del 2026-12-07, gruppo ORGANIZZAZIONE (/projects/ispeziona, /tenant-processes/ispeziona).
+
 ---
 
 ## Registro delle aggiunte
@@ -681,3 +753,16 @@ Una riga per ogni criterio aggiunto, corretto o ritirato dopo la prima versione:
 | 2026-12-07 | PC-01 | prima versione della lista: 117 criteri in 14 famiglie | messaggi di Enzo del 2026-12-07 (00:51 e 01:24 UTC), aggiunte del coordinatore, regole del repo, aggiunte di Claude | Panoramica, Contesti |
 | 2026-12-07 | NV-02 | articoli e preposizioni minuscoli: da lettura adottata a regola confermata | Enzo, 2026-12-07 01:46 UTC: «articoli e preposizioni restano minuscoli, come in «Catene di Sicurezza»» | barra laterale |
 | 2026-12-07 | ET-10 | aggiunto: il nome dice la misura vera (etichette che promettono una misura diversa da quella calcolata) | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo» | /dashboard/company, /dashboard/platform |
+| 2026-12-07 | PC-09 | aggiunto: un catalogo dice che cosa usa il tenant | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo ORGANIZZAZIONE | /job-catalog, /organization/operating-models |
+| 2026-12-07 | VA-13 | aggiunto: ciò che l'API calcola arriva a video | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo ORGANIZZAZIONE | /organization/org-chart, /analytics/org-network, /process-owner |
+| 2026-12-07 | VA-14 | aggiunto: piano con consuntivo e linea di oggi | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo ORGANIZZAZIONE | /projects, /tenant-projects, /dashboard/projects |
+| 2026-12-07 | VA-15 | aggiunto: la coda dice chi decide, da quando, entro quando | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo ORGANIZZAZIONE | /approvals, /project-approvals, /dashboard/process |
+| 2026-12-07 | RA-11 | aggiunto: legami disegnati che esistono nel dato | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo ORGANIZZAZIONE | /tenant-processes/ispeziona |
+| 2026-12-07 | ET-11 | aggiunto: l'aiuto spiega questa misura (non un'altra con la stessa parola) | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo ORGANIZZAZIONE | /org-director/health, /consolidation |
+| 2026-12-07 | ET-12 | aggiunto: un nome non copre due concetti (rovescio di ET-05) | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo ORGANIZZAZIONE | /organization/hierarchy-levels, /job-catalog |
+| 2026-12-07 | SP-08 | aggiunto: il titolo viene prima del modulo di scrittura | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo ORGANIZZAZIONE | /blueprints, /tenants, /content |
+| 2026-12-07 | IN-11 | aggiunto: ciò che scrivo si vede dove lo cerco | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo ORGANIZZAZIONE | /process-owner |
+| 2026-12-07 | AG-09 | aggiunto: chi approva vede la proposta | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo ORGANIZZAZIONE | /consolidation, /seed-acquisition/runs |
+| 2026-12-07 | MK-06 | aggiunto: nessuna voce senza un flusso che la alimenti | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo ORGANIZZAZIONE | /project-approvals, /tenant-processes |
+| 2026-12-07 | MK-07 | aggiunto: nessuno strumento di lavorazione interna in vetrina | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo ORGANIZZAZIONE | /projects/ispeziona, /tenant-processes/ispeziona |
+| 2026-12-07 | VD-10 | affinato: nel codice anche `total: items.length` dopo un `LIMIT` | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo ORGANIZZAZIONE | /admin/dati-di-riferimento |

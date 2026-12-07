@@ -1,0 +1,838 @@
+{
+ "rotta": "/admin/dati-di-riferimento",
+ "gruppo": "ORGANIZZAZIONE",
+ "sottogruppo": "Configurazione › Dati di base",
+ "voce": "Dati di riferimento",
+ "file": "apps/web/src/app/(authenticated)/admin/dati-di-riferimento/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "IN-09",
+    "NV-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+   "misura": "processo A: domanda all'assistente su un dato della pagina con PLATFORM_ADMIN e DATA_STEWARD"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "errori di rete e console si vedono solo dal vivo",
+   "misura": "processo A: console e chiamate /v1/* della pagina"
+  },
+  {
+   "criteri": [
+    "TB-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+   "misura": "processo A: schermata a 1440 px delle tabelle"
+  },
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:38-39 fonti e corse dell'aggiornamento dei cataloghi ufficiali (ESCO, ATECO 2025)"
+  },
+  {
+   "criteri": [
+    "PC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/admin.json datiRiferimento.descrizione dice che cosa si aggiorna e che non si cancella mai"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "sorella di Tassonomie, che mostra gli stessi cataloghi; e di Acquisizione, che ha corse con un'altra tabella (tavola in schede/2-organizzazione/configurazione.md)",
+   "gravita": "media",
+   "classe": "pagina-doppione",
+   "proposta": "Una pagina per catalogo con contenuto e aggiornamento"
+  },
+  {
+   "criteri": [
+    "PC-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:66-108 stato delle fonti con l'ultimo aggiornamento riuscito, poi lo storico"
+  },
+  {
+   "criteri": [
+    "PC-05",
+    "PC-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "dato di piattaforma, nessun totale scomposto"
+  },
+  {
+   "criteri": [
+    "PC-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:80 data dell'ultimo aggiornamento riuscito per fonte"
+  },
+  {
+   "criteri": [
+    "PC-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "vedi PC-03",
+   "gravita": "lieve",
+   "classe": "pagina-doppione",
+   "proposta": "Vedi PC-03"
+  },
+  {
+   "criteri": [
+    "VD-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "conto non ripetuto"
+  },
+  {
+   "criteri": [
+    "VD-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "packages/shared/src/schemas/reference-sync.ts:19-29 la corsa non porta chi l'ha lanciata",
+   "gravita": "media",
+   "classe": "corsa-senza-motivo-ne-autore",
+   "proposta": "Colonna «Chi» (persona o timer)"
+  },
+  {
+   "criteri": [
+    "VD-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:80 «Mai» per la fonte mai aggiornata"
+  },
+  {
+   "criteri": [
+    "VD-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "corse dal database",
+   "misura": "su produzione: /v1/reference-sync/runs con date e conti plausibili"
+  },
+  {
+   "criteri": [
+    "VD-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:131-132 voci, inserite e aggiornate"
+  },
+  {
+   "criteri": [
+    "VD-06",
+    "VD-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna misura di flusso; catalogo pubblico"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "packages/shared/src/schemas/reference-sync.ts:19-29 la corsa fallita non porta il motivo",
+   "gravita": "media",
+   "classe": "corsa-senza-motivo-ne-autore",
+   "proposta": "Motivo dell'errore nella corsa"
+  },
+  {
+   "criteri": [
+    "VD-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun dato di prova possibile"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "reference-sync/repository.ts:273-274 LIMIT 50 e reference-sync/service.ts:105-106 `total: items.length`: il conto «N corse» (admin/dati-di-riferimento/page.tsx:118) è il numero delle righe lette, non il totale",
+   "gravita": "media",
+   "classe": "totale-calcolato-sulle-righe-lette",
+   "proposta": "COUNT(*) sul server e paginazione"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:129-130 fmt.dataOra"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:127 una riga per runId"
+  },
+  {
+   "criteri": [
+    "VA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "la descrizione dice a chi serve e che cosa fa"
+  },
+  {
+   "criteri": [
+    "VA-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "ultimo aggiornamento e voci cambiate servono a decidere se aggiornare"
+  },
+  {
+   "criteri": [
+    "VA-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun confronto con la versione pubblicata dalla fonte (c'è una versione nuova?)",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "«Versione disponibile: …» accanto all'ultima applicata"
+  },
+  {
+   "criteri": [
+    "VA-04",
+    "VA-07",
+    "VA-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non pertinente"
+  },
+  {
+   "criteri": [
+    "VA-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "una corsa fallita non è messa in evidenza",
+   "gravita": "lieve",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» in testa alla pagina, alimentata dal Capo della Divisione IT, con il perché e il collegamento alla riga"
+  },
+  {
+   "criteri": [
+    "VA-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun elenco di segnali"
+  },
+  {
+   "criteri": [
+    "VA-06",
+    "VA-10",
+    "VA-11",
+    "VA-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:72-93 tabella compatta con il comando sulla riga"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tabella e pastiglie"
+  },
+  {
+   "criteri": [
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-08",
+    "RA-09",
+    "RA-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:79 nome della fonte dal dizionario (nomiFonti)"
+  },
+  {
+   "criteri": [
+    "RA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:129-132 fmt.dataOra e fmt.numero"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:49 toni con significato"
+  },
+  {
+   "criteri": [
+    "ET-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/admin.json datiRiferimento.* in italiano"
+  },
+  {
+   "criteri": [
+    "ET-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun indicatore"
+  },
+  {
+   "criteri": [
+    "ET-03",
+    "ET-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nomi per esteso e italiano pieno"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«corsa» qui ed «esecuzione» in /seed-acquisition/runs per la stessa cosa",
+   "gravita": "lieve",
+   "classe": "un-concetto-molti-nomi",
+   "proposta": "Un solo termine"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna persona"
+  },
+  {
+   "criteri": [
+    "ET-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:73-75 intestazioni a maiuscola iniziale"
+  },
+  {
+   "criteri": [
+    "ET-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "titoli Fonti e Corse precedenti"
+  },
+  {
+   "criteri": [
+    "ET-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:107 testoPerLaPersona"
+  },
+  {
+   "criteri": [
+    "ET-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "vedi VD-10: il conto delle corse non è il totale",
+   "gravita": "media",
+   "classe": "totale-calcolato-sulle-righe-lette",
+   "proposta": "Vedi VD-10"
+  },
+  {
+   "criteri": [
+    "TB-01",
+    "TB-02",
+    "TB-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:121-124 sei colonne brevi"
+  },
+  {
+   "criteri": [
+    "TB-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:116-138 nessuna paginazione dello storico",
+   "gravita": "lieve",
+   "classe": "tabella-senza-pagine",
+   "proposta": "Paginazione"
+  },
+  {
+   "criteri": [
+    "TB-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "dalla più recente (ordine del server)"
+  },
+  {
+   "criteri": [
+    "TB-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun filtro per fonte o stato nello storico",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Filtro per fonte"
+  },
+  {
+   "criteri": [
+    "TB-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:133 lo stato chiude la riga"
+  },
+  {
+   "criteri": [
+    "TB-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:130 «—»"
+  },
+  {
+   "criteri": [
+    "TB-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun dettaglio della corsa"
+  },
+  {
+   "criteri": [
+    "TB-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "tabelle scritte a mano",
+   "misura": "processo A: 390 px"
+  },
+  {
+   "criteri": [
+    "TB-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "piccola"
+  },
+  {
+   "criteri": [
+    "SP-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "carte impilate"
+  },
+  {
+   "criteri": [
+    "SP-02",
+    "SP-03",
+    "SP-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:63-66 PageHeader e due carte"
+  },
+  {
+   "criteri": [
+    "SP-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:63 contenitore `max-w-6xl`, le sorelle `max-w-7xl`",
+   "gravita": "lieve",
+   "classe": "sottogruppo-configurazione-disomogeneo",
+   "proposta": "max-w-7xl"
+  },
+  {
+   "criteri": [
+    "SP-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "il comando di aggiornamento è sulla riga della fonte"
+  },
+  {
+   "criteri": [
+    "IN-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuna finestra"
+  },
+  {
+   "criteri": [
+    "IN-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:42 POST reale"
+  },
+  {
+   "criteri": [
+    "IN-03",
+    "RS-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:37 e 83 Aggiorna ora solo con reference_sync:trigger"
+  },
+  {
+   "criteri": [
+    "IN-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:100-105 esito con inserite e aggiornate"
+  },
+  {
+   "criteri": [
+    "IN-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:95-99 LavoroInCorso senza valore: animazione senza barra per un lavoro di «alcuni minuti» (datiRiferimento.conferma)",
+   "gravita": "media",
+   "classe": "lavoro-lungo-senza-avanzamento",
+   "proposta": "Barra con voci lette"
+  },
+  {
+   "criteri": [
+    "IN-06",
+    "IN-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna finestra"
+  },
+  {
+   "criteri": [
+    "IN-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:85 conferma con window.confirm del browser, con il nome della fonte ma senza la versione che si applicherà",
+   "gravita": "lieve",
+   "classe": "scrittura-senza-conferma",
+   "proposta": "Finestra MODALE con versione attuale e disponibile"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun filtro"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:546 la voce passa per `inizialeMaiuscola` (lib/menu-testi), che alza solo la prima lettera: «Dati di riferimento»",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "lib/menu-testi.ts: iniziale maiuscola su ogni parola piena, articoli e preposizioni minuscoli (regola di Enzo del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la voce non ha chiave in locales/it/shell.json né in locales/en/shell.json: il menu mostra l'etichetta del registro «Dati di riferimento» (000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:69) anche in inglese; il titolo è «Fonti ufficiali dei dati di riferimento» (locales/it/admin.json datiRiferimento.titolo)",
+   "gravita": "media",
+   "classe": "titolo-diverso-dalla-voce",
+   "proposta": "Chiave nav.voci.admin_dati-di-riferimento in it ed en, titolo uguale alla voce"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:14-22 solo PLATFORM_ADMIN e DATA_STEWARD hanno reference_sync:read"
+  },
+  {
+   "criteri": [
+    "NV-06",
+    "NV-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna rotta con parametro"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "fonti dei cataloghi nei Dati di base"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/stato-pagina.tsx:32-44 StatoCaricamento è una rotella con «Caricamento», non lo scheletro della pagina",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro della tabella o delle carte in components/stato-pagina.tsx, con le righe e le colonne della pagina"
+  },
+  {
+   "criteri": [
+    "ST-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:119 StatoVuoto senza testo",
+   "gravita": "lieve",
+   "classe": "vuoto-senza-motivo",
+   "proposta": "«Nessuna corsa: la fonte non è mai stata aggiornata»"
+  },
+  {
+   "criteri": [
+    "ST-03",
+    "ST-04",
+    "ST-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:70 e 115 StatoErrore per ciascuna carta"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "due chiamate",
+   "misura": "processo A: tempo"
+  },
+  {
+   "criteri": [
+    "AG-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale (fonte con versione nuova)",
+   "gravita": "lieve",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» in testa alla pagina, alimentata dal Capo della Divisione IT, con il perché e il collegamento alla riga"
+  },
+  {
+   "criteri": [
+    "AG-02",
+    "AG-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna proposta"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "vedi VD-02",
+   "gravita": "media",
+   "classe": "corsa-senza-motivo-ne-autore",
+   "proposta": "Vedi VD-02"
+  },
+  {
+   "criteri": [
+    "AG-06",
+    "AG-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:100-105 l'esito è una frase"
+  },
+  {
+   "criteri": [
+    "AC-02",
+    "AC-03",
+    "AC-04",
+    "AC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "admin/dati-di-riferimento/page.tsx:67 CardTitle h2, pastiglie con testo, text-sm"
+  },
+  {
+   "criteri": [
+    "RS-01",
+    "RS-02",
+    "RS-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "cataloghi pubblici"
+  },
+  {
+   "criteri": [
+    "MK-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Workday tiene il registro delle modifiche di configurazione per utente e periodo (https://doc.workday.com/admin-guide/en-us/manage-workday/tenant-configuration/implementation-tools/customer-central/configuration-change-tracker/concept--configuration-change-tracker.html, letto il 2026-12-07); qui la corsa non dice chi né perché è fallita",
+   "gravita": "lieve",
+   "classe": "corsa-senza-motivo-ne-autore",
+   "proposta": "Autore e motivo"
+  },
+  {
+   "criteri": [
+    "MK-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "si capisce subito"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "dipende dalle corse",
+   "misura": "su produzione: storico non vuoto"
+  },
+  {
+   "criteri": [
+    "MK-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "procedura"
+  },
+  {
+   "criteri": [
+    "MK-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "componenti comuni"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "grep di «reference-sync» in apps/api/src/modules/agent-capabilities e agent-access non trova strumenti dell'agente su questo dominio",
+   "misura": "confermare che l'agente non ha lo strumento equivalente alle azioni della pagina (reference-sync) con lo stesso permesso: elenco degli strumenti dell'agente"
+  },
+  {
+   "criteri": [
+    "PC-09",
+    "VA-13",
+    "VA-14",
+    "VA-15",
+    "RA-11",
+    "ET-11",
+    "ET-12",
+    "SP-08",
+    "IN-11",
+    "AG-09",
+    "MK-06",
+    "MK-07"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

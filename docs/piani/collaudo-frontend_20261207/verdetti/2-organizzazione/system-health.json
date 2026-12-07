@@ -1,0 +1,1102 @@
+{
+ "rotta": "/system-health",
+ "gruppo": "ORGANIZZAZIONE",
+ "sottogruppo": "Configurazione › Piattaforma",
+ "voce": "Stato del sistema",
+ "file": "apps/web/src/app/(authenticated)/system-health/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "IN-09",
+    "NV-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+   "misura": "processo A: domanda all'assistente su un dato della pagina con PLATFORM_ADMIN e PLATFORM_OPERATOR"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "errori di rete e console si vedono solo dal vivo",
+   "misura": "processo A: console e chiamate /v1/* della pagina"
+  },
+  {
+   "criteri": [
+    "TB-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+   "misura": "processo A: schermata a 1440 px delle tabelle"
+  },
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "observability/service.ts:1-11 stato tecnico della piattaforma: pool, permessi in memoria, tenant, accessi, richieste"
+  },
+  {
+   "criteri": [
+    "PC-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:195-286 i riquadri mescolano perimetri: aziende e registro filtrati per il perimetro di PLATFORM_OPERATOR (observability/service.ts:51-68), integrità degli accessi no (observability/service.ts:65 `getAuthIntegrity(pool)` senza perimetro), e la pagina non lo dice",
+   "gravita": "media",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Dire per ogni riquadro se è di tutta la piattaforma o dei clienti assegnati, e filtrare gli accessi per perimetro"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "unica pagina di salute tecnica del ramo; le sorelle sono anagrafiche e moduli (tavola in schede/2-organizzazione/configurazione.md)",
+   "gravita": "lieve",
+   "classe": "sottogruppo-configurazione-disomogeneo",
+   "proposta": "Vedi /tenants PC-03"
+  },
+  {
+   "criteri": [
+    "PC-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:195-286 sintesi (cinque indicatori) poi schede di dettaglio; manca la fascia delle eccezioni, giudicata in VA-05"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:176-177 utenti sommati da tenantFleet",
+   "misura": "su produzione: somma di userCount uguale al conto delle utenze attive dei due tenant"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "observability/service.ts:51-68 PLATFORM_OPERATOR vede solo i tenant assegnati in aziende e registro",
+   "misura": "con PLATFORM_OPERATOR: tenantFleet e auditFeed solo dei tenant assegnati"
+  },
+  {
+   "criteri": [
+    "PC-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "locales/it/common.json health.description «Osservabilità della piattaforma su tutti i tenant…» anche per chi vede solo i clienti assegnati",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Descrizione che segue il perimetro"
+  },
+  {
+   "criteri": [
+    "PC-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "dashboard/blocchi.ts:632-651 la Dashboard Piattaforma ha una vista «Salute del sistema» con conteggi di oggetti; questa è la salute vera: due pagine per lo stesso tema in due gruppi",
+   "gravita": "media",
+   "classe": "pagina-doppione",
+   "proposta": "Una sola pagina di salute della piattaforma; la vista del cruscotto rimanda qui"
+  },
+  {
+   "criteri": [
+    "VD-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:249-252 «Tenant attivi» su tenantFleet; /tenants conta con un'altra query",
+   "misura": "su produzione: tenant attivi qui = tenant ACTIVE in /v1/tenants"
+  },
+  {
+   "criteri": [
+    "VD-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "observability/service.ts:47 le metriche delle richieste vengono dal deposito in memoria del processo (metrics-store): dopo un riavvio dell'API le «24 h» ripartono da zero, e la pagina non lo dice",
+   "gravita": "media",
+   "classe": "misura-senza-periodo",
+   "proposta": "Dichiarare «dall'avvio dell'API alle hh:mm» quando la finestra è più corta di 24 h"
+  },
+  {
+   "criteri": [
+    "VD-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "observability/metrics-store.ts:150 senza richieste la disponibilità vale 100: il dato mancante diventa il valore migliore",
+   "gravita": "media",
+   "classe": "zero-per-mancante",
+   "proposta": "null senza richieste, e la pagina scrive «nessuna richiesta nella finestra»"
+  },
+  {
+   "criteri": [
+    "VD-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "valori dal vivo",
+   "misura": "su produzione: /v1/observability/system-health con valori plausibili (pool ≤ 20, accessi del giorno)"
+  },
+  {
+   "criteri": [
+    "VD-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:200-209 unità dichiarate: %, connessioni, associazioni, riusi bloccati"
+  },
+  {
+   "criteri": [
+    "VD-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:198-284 disponibilità e accessi «24 h», serie «3 h» (locales/it/common.json health.series.*), registro «ultimi 20 eventi» (observability/service.ts:36): tre periodi affiancati, l'ultimo non dichiarato",
+   "gravita": "lieve",
+   "classe": "misura-senza-periodo",
+   "proposta": "Periodo esplicito per ogni riquadro, uguale dove sono affiancati"
+  },
+  {
+   "criteri": [
+    "VD-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "dato tecnico, senza industria"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:359-366 ogni endpoint in errore ha `sparkline: []`: la colonna della tendenza è vuota per costruzione; components/SystemHealthLive.tsx:428 la colonna Tenant della tabella SQL vale sempre «app-db», components/SystemHealthLive.tsx:438 «Last seen» sempre «cumulato»",
+   "gravita": "media",
+   "classe": "colonna-costante-o-vuota-per-costruzione",
+   "proposta": "Togliere le colonne che non hanno dato (passare al componente solo ciò che esiste) o fornire la serie per endpoint"
+  },
+  {
+   "criteri": [
+    "VD-09"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il registro mostra azioni di persone",
+   "misura": "su produzione: nessuna utenza di collaudo fra gli ultimi 20 eventi"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:359 `recentErrors.slice(0, 8)`: gli endpoint in errore oltre l'ottavo spariscono senza dirlo",
+   "gravita": "lieve",
+   "classe": "elenco-troncato-in-silenzio",
+   "proposta": "«8 di N» e il collegamento all'elenco intero"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:53-61 tempi relativi dalla data del server"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:319 una riga per codice di tenant"
+  },
+  {
+   "criteri": [
+    "VA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "observability/service.ts:1-11 e system-health/page.tsx:7-18: per chi tiene in piedi la piattaforma, la domanda «la piattaforma sta bene adesso?»"
+  },
+  {
+   "criteri": [
+    "VA-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:195-286 pool, errori del server, tempi di risposta e accessi falliti servono a gestire"
+  },
+  {
+   "criteri": [
+    "VA-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:195-286 nessuna soglia: il pool a 18/20 o la disponibilità al 97% non sono marcati come allarme",
+   "gravita": "media",
+   "classe": "indicatore-senza-soglia",
+   "proposta": "Soglie dichiarate (pool > 80%, errori del server > 1%) e colore e testo quando le supera"
+  },
+  {
+   "criteri": [
+    "VA-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:370-409 serie di richieste, errori e tempi ogni 5 minuti su 3 ore"
+  },
+  {
+   "criteri": [
+    "VA-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:20-21 (commento in testa) nessun modulo di incidenti: la pagina non dice che cosa è fuori norma né che cosa fare",
+   "gravita": "grave",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Fascia «Che cosa non va adesso» con causa e azione, alimentata dal Capo della Divisione IT"
+  },
+  {
+   "criteri": [
+    "VA-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "non mostra niente che non sia un contatore di sistema: nessuna scadenza di certificati, backup, deploy, code di lavori",
+   "gravita": "media",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Ultimo backup verificato, ultimo deploy, lavori pianificati falliti"
+  },
+  {
+   "criteri": [
+    "VA-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:350-367 gli errori non si scompongono per tenant né per modulo",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Errori per tenant e per modulo"
+  },
+  {
+   "criteri": [
+    "VA-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun elenco di segnali"
+  },
+  {
+   "criteri": [
+    "VA-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "proiezione non pertinente allo stato tecnico istantaneo"
+  },
+  {
+   "criteri": [
+    "VA-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:195-286 cinque indicatori con dettaglio interno"
+  },
+  {
+   "criteri": [
+    "VA-11"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:231-247 «Permessi in memoria» (associazioni caricate nella cache) non serve a nessuna decisione di chi guarda",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Spostarlo nel dettaglio tecnico"
+  },
+  {
+   "criteri": [
+    "VA-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:316-341 le righe dei tenant non aprono il tenant; gli endpoint in errore non aprono il dettaglio",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Il tenant apre /tenants/[id]; l'endpoint apre gli errori recenti"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "numeri per le metriche, linee per le serie, tabella per i tenant"
+  },
+  {
+   "criteri": [
+    "RA-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:400-402 linea per l'andamento nel tempo"
+  },
+  {
+   "criteri": [
+    "RA-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:401 Sparkline riceve solo `data` (@heuresys/ui 1.7.2 dist/index.mjs Sparkline): nessun valore al passaggio né clic",
+   "gravita": "lieve",
+   "classe": "grafico-statico",
+   "proposta": "Grafico con valore al passaggio e asse dei tempi"
+  },
+  {
+   "criteri": [
+    "RA-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:401 linee di 280×48 senza assi né orari",
+   "gravita": "lieve",
+   "classe": "grafico-statico",
+   "proposta": "Asse dei tempi e valori"
+  },
+  {
+   "criteri": [
+    "RA-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:190 tempi relativi «aggiornato 3 minuti fa» invece dell'ora grezza"
+  },
+  {
+   "criteri": [
+    "RA-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:272-280 accessi, falliti e rinnovi stampati grezzi (`{d.authIntegrity.login24h}`), senza useFormat",
+   "gravita": "lieve",
+   "classe": "numero-senza-formato",
+   "proposta": "fmt.numero"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:63-67 e 266 colori di stato con significato (verde attivo, rosso se ci sono riusi)"
+  },
+  {
+   "criteri": [
+    "RA-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:199 disponibilità con due decimali, coerente con una percentuale vicina a 100"
+  },
+  {
+   "criteri": [
+    "RA-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:401 la linea va dal minimo al massimo della serie (@heuresys/ui 1.7.2 dist/index.mjs Sparkline): pochi errori sembrano un picco",
+   "gravita": "lieve",
+   "classe": "grafico-statico",
+   "proposta": "Scala da zero"
+  },
+  {
+   "criteri": [
+    "RA-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun organigramma"
+  },
+  {
+   "criteri": [
+    "ET-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:232 «Permessi in memoria · associazioni», components/SystemHealthLive.tsx:263-264 «Integrità degli accessi · riusi bloccati»: termini che chi non conosce l'architettura non capisce",
+   "gravita": "lieve",
+   "classe": "indicatore-senza-glossario",
+   "proposta": "Etichette in parole di chi amministra, con la spiegazione"
+  },
+  {
+   "criteri": [
+    "ET-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:195-286 nessun indicatore porta la spiegazione (KPIStrip senza InfoTip); il glossario (locales/it/common.json glossario.concetti) non ha voci per disponibilità, pool, riusi",
+   "gravita": "lieve",
+   "classe": "indicatore-senza-glossario",
+   "proposta": "Voci di glossario per ogni indicatore"
+  },
+  {
+   "criteri": [
+    "ET-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:321 il codice del tenant in grassetto e il nome sotto in piccolo; components/SystemHealthLive.tsx:424-426 testo SQL delle istruzioni",
+   "gravita": "lieve",
+   "classe": "codice-tecnico-in-primo-piano",
+   "proposta": "Nome in primo piano, codice nel suggerimento"
+  },
+  {
+   "criteri": [
+    "ET-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:350 e components/SystemHealthLive.tsx:417 ErrorRateBreakdown e SQLSlowQueryTable hanno titoli fissi inglesi (@heuresys/ui 1.7.2 dist/index.mjs:9775 «Error rate breakdown», :9813 «Top erroring endpoints», :9467 sottotitolo, intestazioni «Query», «Calls», «Mean»); components/SystemHealthLive.tsx:470 AuditFeed senza `title` mostra «Audit feed» e «RBAC changes · auth events · migrations · last 24h» (@heuresys/ui 1.7.2 dist/index.mjs:9375-9376)",
+   "gravita": "media",
+   "classe": "testo-fisso-inglese-nel-componente",
+   "proposta": "Passare titoli ed etichette tradotti ai componenti (o aggiungere le props in @heuresys/ui)"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«Tenant attivi» nel riquadro, «Aziende» nella scheda e «Azienda» nella colonna (locales/it/common.json health.kpi.tenants, health.tabs.fleet, health.fleet.tenant)",
+   "gravita": "lieve",
+   "classe": "un-concetto-molti-nomi",
+   "proposta": "Un solo termine"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "observability/repository.ts:185-200 il registro mostra `user_display_name`, non «Cognome, Nome»",
+   "gravita": "lieve",
+   "classe": "persone-non-cognome-nome",
+   "proposta": "cognomeNome dalla persona"
+  },
+  {
+   "criteri": [
+    "ET-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:308 intestazioni della tabella dei tenant `uppercase`",
+   "gravita": "lieve",
+   "classe": "intestazioni-tabella-maiuscole-11px",
+   "proposta": "Maiuscola solo iniziale"
+  },
+  {
+   "criteri": [
+    "ET-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "titoli delle schede: Aziende, Richieste ed errori, Database, Registro"
+  },
+  {
+   "criteri": [
+    "ET-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/common.json health.slow.unavailableDesc, health.audit.emptyDesc: testi umani"
+  },
+  {
+   "criteri": [
+    "ET-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "observability/metrics-store.ts:160 la «Disponibilità dell'API» è la quota di richieste senza errore 5xx, non il tempo in cui l'API ha risposto; observability/repository.ts:185-200 il «Registro» sono le azioni self-service delle persone (audit.user_self_service_actions), mentre il componente dichiara «RBAC changes · auth events · migrations · last 24h»; la colonna «p95» è una stima μ+1,645σ (components/SystemHealthLive.tsx:431)",
+   "gravita": "grave",
+   "classe": "etichetta-che-inganna",
+   "proposta": "«Richieste riuscite (24 h)»; il registro con le modifiche di configurazione e di permessi (audit dei ruoli) o il titolo «Azioni delle persone»; «p95 stimato»"
+  },
+  {
+   "criteri": [
+    "TB-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:306-342 la tabella dei tenant ha codice, stato, utenti e ultimo accesso: mancano errori e tempi per tenant",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Errori e richieste per tenant"
+  },
+  {
+   "criteri": [
+    "TB-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/common.json health.fleet: Azienda, Stato, Utenti, Ultima attività"
+  },
+  {
+   "criteri": [
+    "TB-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tabelle di 4 colonne; la tabella SQL tronca la query a 120 caratteri"
+  },
+  {
+   "criteri": [
+    "TB-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "due tenant e 10 istruzioni: nessun elenco lungo"
+  },
+  {
+   "criteri": [
+    "TB-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:316 tenant nell'ordine del server, colonne non ordinabili",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Ordine per errori o ultima attività"
+  },
+  {
+   "criteri": [
+    "TB-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "elenchi più corti di una pagina"
+  },
+  {
+   "criteri": [
+    "TB-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:309-312 lo Stato è la seconda colonna, prima di Utenti e Ultima attività",
+   "gravita": "lieve",
+   "classe": "stato-non-in-coda",
+   "proposta": "Stato in ultima colonna"
+  },
+  {
+   "criteri": [
+    "TB-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:428 e 438 colonne con lo stesso valore in ogni riga («app-db», «cumulato»)",
+   "gravita": "lieve",
+   "classe": "colonna-costante-o-vuota-per-costruzione",
+   "proposta": "Vedi VD-08"
+  },
+  {
+   "criteri": [
+    "TB-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:319-339 la riga del tenant non apre niente",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Apre la scheda del tenant"
+  },
+  {
+   "criteri": [
+    "TB-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:306 tabella scritta a mano senza ripiegamento",
+   "misura": "processo A: schermata a 390 px"
+  },
+  {
+   "criteri": [
+    "TB-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "tabelle piccole"
+  },
+  {
+   "criteri": [
+    "SP-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:467 il registro sta in una griglia `lg:grid-cols-5` e AuditFeed occupa `lg:col-span-2` (@heuresys/ui 1.7.2 dist/index.mjs:9379): tre quinti della scheda vuoti",
+   "gravita": "lieve",
+   "classe": "griglia-con-spazio-vuoto",
+   "proposta": "Il registro a tutta larghezza"
+  },
+  {
+   "criteri": [
+    "SP-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:195-286 il primo schermo è la sintesi"
+  },
+  {
+   "criteri": [
+    "SP-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:290-508 cinque schede orizzontali"
+  },
+  {
+   "criteri": [
+    "SP-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:185-193 PageHeader comune"
+  },
+  {
+   "criteri": [
+    "SP-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:183 contenitore `max-w-[1600px]`, le altre pagine `max-w-7xl`: larghezza diversa dalle sorelle",
+   "gravita": "lieve",
+   "classe": "griglia-con-spazio-vuoto",
+   "proposta": "max-w-7xl come le altre"
+  },
+  {
+   "criteri": [
+    "SP-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale di allarme in evidenza: un 5xx in aumento ha lo stesso peso del conto dei ruoli",
+   "gravita": "media",
+   "classe": "indicatore-senza-soglia",
+   "proposta": "Vedi VA-03"
+  },
+  {
+   "criteri": [
+    "IN-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:501-506 la scheda «Ruoli e permessi» contiene solo una frase e un collegamento a /admin/roles, e per scriverla la pagina scarica tutta la matrice ruoli×permessi (components/SystemHealthLive.tsx:152)",
+   "gravita": "media",
+   "classe": "scheda-che-rimanda-altrove",
+   "proposta": "Togliere la scheda (basta il collegamento) e la chiamata"
+  },
+  {
+   "criteri": [
+    "IN-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun pulsante finto: i comandi del componente SQL compaiono solo con i gestori, che la pagina non passa ({UI}:9471-9472)"
+  },
+  {
+   "criteri": [
+    "IN-03",
+    "RS-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:151 la scheda dei permessi solo con role_matrix:read"
+  },
+  {
+   "criteri": [
+    "IN-04",
+    "IN-05",
+    "IN-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna scrittura né lavoro bloccante"
+  },
+  {
+   "criteri": [
+    "IN-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna finestra di dettaglio: errori e tenant non si aprono",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Finestra con gli errori recenti dell'endpoint"
+  },
+  {
+   "criteri": [
+    "IN-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "niente sembra cliccabile senza esserlo"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/schede-pagina.tsx:30-44 la scheda aperta si scrive nell'indirizzo con router.replace"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:546 la voce passa per `inizialeMaiuscola` (lib/menu-testi), che alza solo la prima lettera: «Stato del sistema» invece di «Stato del Sistema»",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "lib/menu-testi.ts: iniziale maiuscola su ogni parola piena, articoli e preposizioni minuscoli (regola di Enzo del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "voce «Stato del sistema» (locales/it/shell.json nav.voci.system-health), titolo «Stato della piattaforma» (locales/it/common.json health.title)",
+   "gravita": "lieve",
+   "classe": "titolo-diverso-dalla-voce",
+   "proposta": "Stesse parole"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "system-health/page.tsx:30 la pagina monta solo con observability:read, lo stesso della voce"
+  },
+  {
+   "criteri": [
+    "NV-06",
+    "NV-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna rotta con parametro; pagina di primo livello"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "salute tecnica della piattaforma in Configurazione › Piattaforma"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "system-health/page.tsx:22-27 e components/SystemHealthLive.tsx:156-165 rotella a tutta altezza, non lo scheletro",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro della tabella o delle carte in components/stato-pagina.tsx, con le righe e le colonne della pagina"
+  },
+  {
+   "criteri": [
+    "ST-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:448-461 e 490-496 vuoti con motivo (estensione non caricata, nessun evento)"
+  },
+  {
+   "criteri": [
+    "ST-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:166-172 StatoErrore con Riprova"
+  },
+  {
+   "criteri": [
+    "ST-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "system-health/page.tsx:30 senza il permesso la pagina restituisce `null`: pagina bianca se la guardia del guscio non l'ha già fermata",
+   "gravita": "lieve",
+   "classe": "accesso-negato-silenzioso",
+   "proposta": "StatoNegato con il motivo"
+  },
+  {
+   "criteri": [
+    "ST-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:166 se /v1/observability/system-health fallisce cade tutta la pagina, anche se serie e istruzioni lente rispondono",
+   "gravita": "lieve",
+   "classe": "errore-di-una-vista-fa-cadere-tutto",
+   "proposta": "Ogni scheda con il suo stato"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:148-154 quattro chiamate in parallelo, una scarica la matrice intera",
+   "misura": "processo A: tempo alla pagina utilizzabile"
+  },
+  {
+   "criteri": [
+    "AG-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale degli agenti sullo stato della piattaforma",
+   "gravita": "media",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Una fascia «Che cosa hanno trovato gli agenti» in testa alla pagina, alimentata dal Capo della Divisione IT, con il perché e il collegamento alla riga"
+  },
+  {
+   "criteri": [
+    "AG-02",
+    "AG-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale né proposta"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:470-487 il registro non distingue azioni della persona e dell'agente per suo conto",
+   "gravita": "lieve",
+   "classe": "nessun-registro-delle-modifiche",
+   "proposta": "Marcare l'autore agente"
+  },
+  {
+   "criteri": [
+    "AG-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun testo d'agente"
+  },
+  {
+   "criteri": [
+    "AG-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna frase di sintesi («tutto regolare» o «errori del server raddoppiati nell'ultima ora»)",
+   "gravita": "media",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Frase di stato in testa"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "sola lettura",
+   "misura": "cercare uno strumento dell'agente su observability:read"
+  },
+  {
+   "criteri": [
+    "AC-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:325-326 lo stato del tenant ha pallino colorato e testo: OK; ma components/SystemHealthLive.tsx:266 il tono rosso dell'indicatore non ha un testo d'allarme",
+   "gravita": "lieve",
+   "classe": "indicatore-senza-soglia",
+   "proposta": "Testo «attenzione» accanto al colore"
+  },
+  {
+   "criteri": [
+    "AC-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:401 Sparkline con ariaLabel"
+  },
+  {
+   "criteri": [
+    "AC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:222, 239, 256, 269, 322, 334 testi dei dati a `text-[11px]`",
+   "gravita": "lieve",
+   "classe": "intestazioni-tabella-maiuscole-11px",
+   "proposta": "Almeno text-xs"
+  },
+  {
+   "criteri": [
+    "AC-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "@heuresys/ui 1.7.2 dist/index.mjs:9382 e 9775 AuditFeed ed ErrorRateBreakdown portano il proprio h2 dentro una scheda; il titolo della tabella dei tenant è h2 (components/SystemHealthLive.tsx:303): livelli non verificati",
+   "gravita": "lieve",
+   "classe": "testo-fisso-inglese-nel-componente",
+   "proposta": "Livelli dei titoli passati ai componenti"
+  },
+  {
+   "criteri": [
+    "RS-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuna classe mascherata"
+  },
+  {
+   "criteri": [
+    "RS-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "aggregati tecnici"
+  },
+  {
+   "criteri": [
+    "RS-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:484 il registro mostra il nome della persona e l'azione self-service (observability/repository.ts:185-200) a un mandato tecnico di piattaforma",
+   "gravita": "media",
+   "classe": "dato-di-persona-in-pagina-tecnica",
+   "proposta": "In una pagina tecnica basta tipo e conto delle azioni; il nome solo a chi ha un mandato sui dati della persona"
+  },
+  {
+   "criteri": [
+    "MK-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "SAP SuccessFactors mostra all'amministratore i controlli di «System Health» eseguiti periodicamente, con gravità e soluzione proposta (https://help.sap.com/doc/66762f12ca9a45b5830c3cb3ec465690/2605/en-US/SF_EC_Configuration_Check_Tool_en.pdf, letto il 2026-12-07). Noi mostriamo contatori dal vivo senza controlli né soluzioni",
+   "gravita": "media",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Controlli periodici con gravità e azione proposta"
+  },
+  {
+   "criteri": [
+    "MK-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "si capisce subito che è il quadro tecnico della piattaforma"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/SystemHealthLive.tsx:359-366 colonna delle tendenze vuota in ogni riga: segnaposto in vetrina",
+   "gravita": "lieve",
+   "classe": "colonna-costante-o-vuota-per-costruzione",
+   "proposta": "Vedi VD-08"
+  },
+  {
+   "criteri": [
+    "MK-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "stato istantaneo della piattaforma"
+  },
+  {
+   "criteri": [
+    "MK-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "componenti di @heuresys/ui con testi inglesi fissi accanto a testi italiani",
+   "gravita": "media",
+   "classe": "testo-fisso-inglese-nel-componente",
+   "proposta": "Vedi ET-04"
+  },
+  {
+   "criteri": [
+    "PC-09",
+    "VA-13",
+    "VA-14",
+    "VA-15",
+    "RA-11",
+    "ET-11",
+    "ET-12",
+    "SP-08",
+    "IN-11",
+    "AG-09",
+    "MK-06",
+    "MK-07"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

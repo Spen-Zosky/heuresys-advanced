@@ -1,0 +1,1059 @@
+{
+ "rotta": "/organization/hierarchy-levels",
+ "gruppo": "ORGANIZZAZIONE",
+ "sottogruppo": "Struttura",
+ "voce": "Livelli gerarchici",
+ "file": "apps/web/src/app/(authenticated)/organization/hierarchy-levels/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+  },
+  {
+   "criteri": [
+    "NV-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "contrasto e tastiera si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "errori di rete e console si vedono solo dal vivo",
+   "misura": "processo A: console e chiamate /v1/*"
+  },
+  {
+   "criteri": [
+    "TB-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+   "misura": "processo A: schermata a 1440 px della tabella"
+  },
+  {
+   "criteri": [
+    "TB-11"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
+   "misura": "processo A: schermata a 390 px"
+  },
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:17-28 il controllo riguarda la struttura del tenant: livello del responsabile contro livello delle persone della sua catena"
+  },
+  {
+   "criteri": [
+    "PC-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:72-77 i quattro riquadri non dicono il perimetro né il contratto da cui viene la scala; hierarchy-levels/service.ts:66-69 il perimetro è sempre il tenant intero, anche per chi vede una catena",
+   "gravita": "media",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "In testa: tenant, contratto collettivo (nome e fonte della scala), data del calcolo"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le sorelle di Struttura non condividono un'ossatura (vedi la tavola nella scheda): questa ha riquadri e schede, le altre tabelle nude o disegni",
+   "gravita": "media",
+   "classe": "sottogruppo-struttura-disomogeneo",
+   "proposta": "Ossatura comune di Struttura (sintesi con segnali, poi dettaglio)"
+  },
+  {
+   "criteri": [
+    "PC-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:72-95 sintesi a riquadri, poi avvisi (eccezioni), poi la scala e i non valutabili (dettaglio)"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:74 «Unità controllate» = tutte le unità attive (hierarchy-levels/repository.ts:141-147)",
+   "misura": "su RTL: Unità controllate = total di GET /v1/organization-units?isActive=true e = unità dell'organigramma"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "hierarchy-levels/routes.ts:12-15 permesso `organization_unit:read`, dato a molti ruoli (db/migrations/000005_auth_foundation.sql:445, 467, 494, 514); service.ts:66-69 legge l'intero tenant e la pagina scrive nomi e livelli contrattuali delle persone",
+   "misura": "ruoli di RTL con organization_unit:read e se un capo filiale apre la pagina vede livelli di persone fuori dalla sua catena"
+  },
+  {
+   "criteri": [
+    "PC-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina di struttura, non di contesto"
+  },
+  {
+   "criteri": [
+    "VD-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "le misure della pagina (avvisi, non valutabili) non compaiono in altre pagine"
+  },
+  {
+   "criteri": [
+    "VD-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:81-85 la fonte della scala si dichiara solo nel caso «CORSA»; mai la data del calcolo né il nome del contratto",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "«Scala del CCNL Credito, dal modello attivo; calcolato il …» sempre visibile"
+  },
+  {
+   "criteri": [
+    "VD-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:68-70 scala assente dichiarata come tale; organization/hierarchy-levels/page.tsx:103-104 e 174-175 zero avvisi e tutti valutabili con il motivo"
+  },
+  {
+   "criteri": [
+    "VD-04"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "livelli delle persone dal contratto attivo (hierarchy-levels/repository.ts:150-157)",
+   "misura": "su RTL: numero di avvisi e di non valutabili plausibile (non decine di avvisi per la stessa persona)"
+  },
+  {
+   "criteri": [
+    "VD-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:75 «Avvisi» conta coppie responsabile-persona su tutta la catena (hierarchy-levels/logic.ts:116-147): una persona sotto tre responsabili di livello inferiore vale tre avvisi, e il riquadro non dice su che cosa conta",
+   "gravita": "media",
+   "classe": "etichetta-che-inganna",
+   "proposta": "Due numeri: persone con un livello più alto del loro responsabile, e coppie da verificare; titolo che dice che cosa conta"
+  },
+  {
+   "criteri": [
+    "VD-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna misura di flusso"
+  },
+  {
+   "criteri": [
+    "VD-07"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:156-163 scala dal contratto collettivo del tenant (hierarchy-levels/repository.ts:12-24)",
+   "misura": "su RTL: la scala è quella del CCNL Credito (QD1-QD4, aree professionali, dirigenti)"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:162 minimo annuo «—» quando manca",
+   "misura": "su RTL: minimo annuo presente per ogni livello della scala"
+  },
+  {
+   "criteri": [
+    "VD-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun testo libero oltre ai nomi dal dato (giudicato in VD-04)"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:120 e 188 le tabelle disegnano tutte le righe senza paginazione né totale del server; i conteggi dei riquadri sono la lunghezza degli array: corretti, ma un elenco lungo diventa una colonna da scorrere",
+   "gravita": "lieve",
+   "classe": "tabella-a-mano-senza-paginazione",
+   "proposta": "EntityTable con paginazione a 25 righe"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuna data a video"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "hierarchy-levels/logic.ts:116-147 la stessa persona torna in una riga per ogni responsabile sopra di lei con livello più basso: righe ripetute senza dirlo",
+   "gravita": "media",
+   "classe": "etichetta-che-inganna",
+   "proposta": "Raggruppare per persona (una riga, con i responsabili coinvolti) o dichiarare che la riga è la coppia"
+  },
+  {
+   "criteri": [
+    "VA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:17-26 il commento dice chi la usa e il principio; la descrizione a video lo dice in una frase (locales/it/hr.json hierarchyLevels.description)"
+  },
+  {
+   "criteri": [
+    "VA-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "serve a una decisione: dove un responsabile ha un inquadramento inferiore a chi guida (principio #265)"
+  },
+  {
+   "criteri": [
+    "VA-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:86-94 quattro riquadri senza confronto (mese prima, unità sorelle)",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Avvisi di oggi contro il mese prima"
+  },
+  {
+   "criteri": [
+    "VA-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "solo lo stato di oggi (hierarchy-levels/service.ts:66-69)",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Andamento degli avvisi su 12 mesi"
+  },
+  {
+   "criteri": [
+    "VA-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:132 il perché c'è (motivazione), organization/hierarchy-levels/page.tsx:133 lo stato è sempre «Da verificare» e nessuna proposta (promozione, cambio di responsabile)",
+   "gravita": "media",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Per ogni avviso la proposta (rivedere l'inquadramento, cambiare responsabile) e il collegamento alla posizione"
+  },
+  {
+   "criteri": [
+    "VA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "porta in superficie un'incoerenza che l'anagrafica non mostra (responsabile con livello inferiore)"
+  },
+  {
+   "criteri": [
+    "VA-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:120-135 nessuna scomposizione per divisione o sede",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Avvisi per divisione e sede, con filtro"
+  },
+  {
+   "criteri": [
+    "VA-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:120 avvisi nell'ordine della visita delle unità (hierarchy-levels/repository.ts:147 per codice), non per distanza di livello",
+   "gravita": "lieve",
+   "classe": "tabella-a-mano-senza-paginazione",
+   "proposta": "Ordine per distanza fra i due livelli e per numero di persone"
+  },
+  {
+   "criteri": [
+    "VA-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "un controllo di regole: proiezione non pertinente"
+  },
+  {
+   "criteri": [
+    "VA-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:86-95 quattro riquadri compatti e schede"
+  },
+  {
+   "criteri": [
+    "VA-11"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:116 e 133 la colonna «Stato» vale sempre «Da verificare»: non distingue niente",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Togliere la colonna o farla diventare uno stato vero (aperto, visto, accettato)"
+  },
+  {
+   "criteri": [
+    "VA-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:125 e 128 la persona e il responsabile aprono la loro scheda (NomePersona), ma non c'è un passo per agire (posizione, proposta di inquadramento)",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Collegamento alla posizione e alla richiesta di revisione dell'inquadramento"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "testo per la motivazione, tabelle per le coppie e la scala"
+  },
+  {
+   "criteri": [
+    "RA-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:146-166 la scala è una tabella di tre colonne dove una scala verticale (gradini con il minimo) direbbe di più",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Scala disegnata a gradini con il numero di persone per livello"
+  },
+  {
+   "criteri": [
+    "RA-03",
+    "RA-04",
+    "RA-09",
+    "RA-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:207-217 il codice del livello diventa il nome del contratto; organization/hierarchy-levels/page.tsx:220-227 la motivazione riceve i nomi al posto dei codici"
+  },
+  {
+   "criteri": [
+    "RA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:158 e 162 numeri e importi con useFormat"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun colore scritto a mano"
+  },
+  {
+   "criteri": [
+    "RA-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:162 minimo annuo senza decimali (fmt.importo(…, 'EUR', 0))"
+  },
+  {
+   "criteri": [
+    "ET-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/hr.json hierarchyLevels.fields: «Livello del responsabile», «Persona dell'unità», «Perché»"
+  },
+  {
+   "criteri": [
+    "ET-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:107-118 e 148-153 intestazioni in `<th>` a mano: nessun aiuto del glossario (che ha «livello», locales/it/common.json glossario.concetti.livello)",
+   "gravita": "lieve",
+   "classe": "tabella-a-mano-senza-paginazione",
+   "proposta": "EntityTable, che porta da sé ConSpiegazione sulle intestazioni"
+  },
+  {
+   "criteri": [
+    "ET-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:212-217 se il livello non sta nella scala resta il codice com'è",
+   "misura": "su RTL: righe dei non valutabili con il codice grezzo del livello a video"
+  },
+  {
+   "criteri": [
+    "ET-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "hierarchy-levels/logic.ts:142-145 la motivazione è una frase italiana composta nel server; hierarchy-levels/repository.ts:182 «responsabile di …» pure: con l'inglese scelto restano in italiano",
+   "gravita": "media",
+   "classe": "testo-composto-nel-server",
+   "proposta": "Il server dà i codici (unità, posti, livelli); la frase la compone la pagina con t()"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«Livello» qui è l'inquadramento del contratto; in Mansioni la colonna «Livello» è la seniority (job-roles-panel.tsx:148, locales/it/admin.json jobCatalog.role.seniority); in Rete organizzativa «livello» è la distanza dal vertice (locales/it/analytics.json orgNetwork.depthLevel): tre concetti con lo stesso nome nello stesso sottogruppo",
+   "gravita": "media",
+   "classe": "stesso-nome-per-concetti-diversi",
+   "proposta": "Inquadramento (contratto), Seniority (mansione), Gradino gerarchico (distanza dal vertice); il glossario li separa"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:125 e 190 le persone passano da NomePersona, che scrive «Cognome, Nome» dalla rubrica (components/nome-persona.tsx:16-19); ordine giudicato in VA-08"
+  },
+  {
+   "criteri": [
+    "ET-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/hr.json hierarchyLevels: testi senza plurali composti"
+  },
+  {
+   "criteri": [
+    "ET-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/hr.json hierarchyLevels.tabs: «Avvisi», «Scala dei livelli», «Non valutabili»"
+  },
+  {
+   "criteri": [
+    "ET-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "locales/it/hr.json hierarchyLevels.noTenantDesc, noScaleDesc, noWarningsDesc: vuoti spiegati"
+  },
+  {
+   "criteri": [
+    "ET-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:75 il riquadro «Avvisi» conta coppie, non persone né unità (vedi VD-05)",
+   "gravita": "media",
+   "classe": "etichetta-che-inganna",
+   "proposta": "«Coppie da verificare» o, meglio, «Persone con un livello più alto del loro responsabile»"
+  },
+  {
+   "criteri": [
+    "TB-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:110-116 unità, responsabile e livello, persona e livello, motivazione: le colonne della decisione"
+  },
+  {
+   "criteri": [
+    "TB-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:150 «Posizione nella scala» per il rango numerico: con «posizione» che nel prodotto è il posto di lavoro, l'intestazione confonde",
+   "gravita": "lieve",
+   "classe": "stesso-nome-per-concetti-diversi",
+   "proposta": "«Gradino» o «Ordine»"
+  },
+  {
+   "criteri": [
+    "TB-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:106 `overflow-x-auto` su sette colonne con una motivazione lunga",
+   "gravita": "media",
+   "classe": "tabella-a-mano-senza-paginazione",
+   "proposta": "Motivazione nella scheda della riga; in tabella le colonne brevi"
+  },
+  {
+   "criteri": [
+    "TB-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:120 e 188 `.map` su tutte le righe senza paginazione",
+   "gravita": "media",
+   "classe": "tabella-a-mano-senza-paginazione",
+   "proposta": "EntityTable con 25 righe per pagina"
+  },
+  {
+   "criteri": [
+    "TB-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:107-118 intestazioni statiche: nessun ordinamento per colonna",
+   "gravita": "lieve",
+   "classe": "tabella-a-mano-senza-paginazione",
+   "proposta": "Ordinamento sulle colonne"
+  },
+  {
+   "criteri": [
+    "TB-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:97-201 nessuna ricerca né filtro (unità, divisione) sugli avvisi",
+   "gravita": "lieve",
+   "classe": "tabella-a-mano-senza-paginazione",
+   "proposta": "Ricerca per persona o unità e filtro per divisione"
+  },
+  {
+   "criteri": [
+    "TB-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:116 lo stato è l'ultima colonna"
+  },
+  {
+   "criteri": [
+    "TB-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:125 e 190 «—» al posto del nome quando l'oggetto è un modello, senza motivo; organization/hierarchy-levels/page.tsx:133 colonna costante",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Togliere la colonna costante; cella vuota con il motivo al passaggio"
+  },
+  {
+   "criteri": [
+    "TB-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:123 l'unità apre la sua scheda (Riferimento) e le persone la loro (NomePersona)"
+  },
+  {
+   "criteri": [
+    "TB-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna colonna da sommare"
+  },
+  {
+   "criteri": [
+    "SP-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna sezione affiancata di altezza diversa: riquadri uguali, poi schede"
+  },
+  {
+   "criteri": [
+    "SP-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:86-95 il primo schermo ha i riquadri e la scheda degli avvisi"
+  },
+  {
+   "criteri": [
+    "SP-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:97-202 tre schede orizzontali"
+  },
+  {
+   "criteri": [
+    "SP-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:44 PageHeader comune"
+  },
+  {
+   "criteri": [
+    "SP-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:43 `max-w-7xl` e carte come le sorelle a tabella"
+  },
+  {
+   "criteri": [
+    "SP-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:86-94 il numero degli avvisi ha lo stesso peso di «Livelli nella scala»",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "In evidenza gli avvisi; la scala in piccolo"
+  },
+  {
+   "criteri": [
+    "IN-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:86-94 i riquadri non si aprono: «Avvisi» non porta agli avvisi",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Clic sul riquadro apre la scheda corrispondente"
+  },
+  {
+   "criteri": [
+    "IN-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx: nessun pulsante finto"
+  },
+  {
+   "criteri": [
+    "IN-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuna azione"
+  },
+  {
+   "criteri": [
+    "IN-04",
+    "IN-05",
+    "IN-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna azione né scrittura"
+  },
+  {
+   "criteri": [
+    "IN-06"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "le schede dell'unità e della persona sono quelle a cascata di scheda-rapida.tsx",
+   "misura": "processo A: aprire unità e persona da una riga di avviso"
+  },
+  {
+   "criteri": [
+    "IN-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:120-135 le righe non sono cliccabili ma la tabella somiglia alle altre, che lo sono (data-table-panel.tsx:259)",
+   "gravita": "lieve",
+   "classe": "tabella-a-mano-senza-paginazione",
+   "proposta": "Stessa tabella del prodotto, con la riga che apre il dettaglio"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "SchedePagina tiene la scheda aperta nell'indirizzo (components/schede-pagina.tsx:28-40)"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "layout.tsx:546 `inizialeMaiuscola` mette maiuscola solo la prima lettera; locales/it/shell.json nav.voci: «Livelli gerarchici» invece di «Livelli Gerarchici»",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "Etichetta «Livelli Gerarchici» (regola NV-02), nel file shell.json o in una funzione unica"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "voce e titolo «Livelli gerarchici» (locales/it/hr.json hierarchyLevels.title)"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:45-46 senza permesso la pagina lo dice (StatoNegato); la voce segue lo stesso permesso"
+  },
+  {
+   "criteri": [
+    "NV-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "rotta della barra (lib/menu-albero.ts:259)"
+  },
+  {
+   "criteri": [
+    "NV-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "pagina di primo livello"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "coerenza della struttura gerarchica in Struttura"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:48 e 52; components/stato-pagina.tsx:32-46 StatoCaricamento è una riga con la rotella, non lo scheletro",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro della pagina (Skeleton di @heuresys/ui) con la forma delle sezioni"
+  },
+  {
+   "criteri": [
+    "ST-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:49-50 e 68-69 vuoti con il motivo"
+  },
+  {
+   "criteri": [
+    "ST-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:53-54 StatoErrore con «Riprova»"
+  },
+  {
+   "criteri": [
+    "ST-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:45-46 StatoNegato"
+  },
+  {
+   "criteri": [
+    "ST-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "una sola chiamata di dati"
+  },
+  {
+   "criteri": [
+    "AG-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:24-25 il commento dice che «l'agente lo legge e lo segnala», ma a video non c'è nessun segnale d'agente",
+   "gravita": "grave",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Il capo HR ghost segnala i nuovi avvisi con la proposta"
+  },
+  {
+   "criteri": [
+    "AG-02",
+    "AG-03",
+    "AG-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale, proposta o modifica a video"
+  },
+  {
+   "criteri": [
+    "AG-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun testo d'agente a video"
+  },
+  {
+   "criteri": [
+    "AG-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:72-95 solo numeri e righe",
+   "gravita": "media",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Una o due frasi generate sui dati del perimetro: che cosa non torna, dove, che cosa fare"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "GET /v1/hierarchy-levels/check è una rotta; non è verificato lo strumento dell'agente",
+   "misura": "cercare in agent-capabilities lo strumento che chiama il controllo dei livelli"
+  },
+  {
+   "criteri": [
+    "AC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:133 lo stato è testo, non solo colore"
+  },
+  {
+   "criteri": [
+    "AC-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun pulsante a sola icona"
+  },
+  {
+   "criteri": [
+    "AC-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:107 testo dei dati `text-sm`, intestazioni `text-xs` (12 px)"
+  },
+  {
+   "criteri": [
+    "AC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:44 PageHeader con h1"
+  },
+  {
+   "criteri": [
+    "RS-01"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:125-131 nomi e livello contrattuale di ogni persona; il livello determina il minimo retributivo mostrato in organization/hierarchy-levels/page.tsx:162",
+   "misura": "classe del dato di sys_user_contracts.user_contract_ccnl_level (COMPENSATION?) in sys.sys_data_classification e se PLATFORM_ADMIN la vede mascherata"
+  },
+  {
+   "criteri": [
+    "RS-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun aggregato su gruppi piccoli: righe per coppia"
+  },
+  {
+   "criteri": [
+    "RS-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "nomi di persone con il loro livello per chiunque abbia organization_unit:read (vedi PC-06)",
+   "misura": "ruoli di RTL che aprono la pagina e se il livello altrui rientra nel loro perimetro"
+  },
+  {
+   "criteri": [
+    "RS-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun comando"
+  },
+  {
+   "criteri": [
+    "MK-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "SAP SuccessFactors e Workday gestiscono la coerenza fra posizione e inquadramento dentro la scheda della posizione; non ho trovato una pagina equivalente letta: qui il controllo è un punto originale di Heuresys, ma senza proposta né andamento",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Proposta per ogni avviso e andamento; è un vantaggio da far vedere"
+  },
+  {
+   "criteri": [
+    "MK-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "in dieci secondi si capisce che cosa controlla e quanti casi ci sono"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "DA-VERIFICARE",
+   "sezione": "tutte",
+   "evidenza": "con RTL popolata la scala e gli avvisi dovrebbero esserci",
+   "misura": "su RTL: scala presente (fonte MODELLO o ATTIVAZIONI) e conteggio degli avvisi"
+  },
+  {
+   "criteri": [
+    "MK-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna storia",
+   "gravita": "lieve",
+   "classe": "misura-senza-valore-decisionale",
+   "proposta": "Avvisi aperti e chiusi negli ultimi 12 mesi"
+  },
+  {
+   "criteri": [
+    "MK-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:106-200 tabelle a mano con uno stile diverso da EntityTable delle altre pagine",
+   "gravita": "lieve",
+   "classe": "tabella-a-mano-senza-paginazione",
+   "proposta": "EntityTable comune"
+  },
+  {
+   "criteri": [
+    "PC-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "organization/hierarchy-levels/page.tsx:44 e 72-95 sotto il titolo né il tenant, né il contratto collettivo della scala, né la data del calcolo",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Riga di perimetro: tenant, contratto, data"
+  },
+  {
+   "criteri": [
+    "ET-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "«Livello» qui è l'inquadramento del contratto; in Mansioni la colonna «Livello» è la seniority (job-roles-panel.tsx:148, locales/it/admin.json jobCatalog.role.seniority); in Rete organizzativa «livello» è la distanza dal vertice (locales/it/analytics.json orgNetwork.depthLevel): tre concetti con lo stesso nome nello stesso sottogruppo",
+   "gravita": "media",
+   "classe": "stesso-nome-per-concetti-diversi",
+   "proposta": "Inquadramento (contratto), Seniority (mansione), Gradino gerarchico (distanza dal vertice); il glossario li separa"
+  },
+  {
+   "criteri": [
+    "PC-09",
+    "VA-13",
+    "VA-14",
+    "VA-15",
+    "RA-11",
+    "ET-11",
+    "SP-08",
+    "IN-11",
+    "AG-09",
+    "MK-06",
+    "MK-07"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
+  }
+ ]
+}

@@ -1119,6 +1119,25 @@
    "gravita": "media",
    "classe": "cruscotto-di-famiglia-generico",
    "proposta": "Portare la pagina sul disegno della Panoramica o toglierla (PC-08)"
+  },
+  {
+   "criteri": [
+    "PC-09",
+    "VA-13",
+    "VA-14",
+    "VA-15",
+    "RA-11",
+    "ET-11",
+    "ET-12",
+    "SP-08",
+    "IN-11",
+    "AG-09",
+    "MK-06",
+    "MK-07"
+   ],
+   "verdetto": "RINVIATO",
+   "sezione": "tutte",
+   "evidenza": "criteri aggiunti a CRITERI.md dopo il giudizio di questa pagina (rinviati il 2026-12-07): li giudica il ripasso finale"
   }
  ]
 }

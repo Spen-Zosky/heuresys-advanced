@@ -2,9 +2,9 @@
 
 Lista viva dei criteri con cui si giudica ogni pagina, ogni sezione e ogni dato del frontend di heuresys-advanced. La usa la skill `collaudo-frontend` nel processo B (collaudo dal codice) e nel processo C; il processo A ne usa gli identificativi per classificare ciò che trova. La lista non si consulta a campione: nel processo B ogni criterio si applica a ogni pagina del perimetro, e dove non si applica si scrive perché.
 
-Criteri attivi: 156
+Criteri attivi: 157
 
-Ultimo aggiornamento: 2026-12-07 (prima versione, thread «Estendere la skill di collaudo del frontend»; NV-07 affinato e NV-09, NV-10, NV-11 nuovi dal thread «Proporre una navigazione coerente fra pagine»; PC-11 nuovo dal thread «Limitare Il mio spazio ai dati dell'utente»).
+Ultimo aggiornamento: 2026-12-07 (prima versione, thread «Estendere la skill di collaudo del frontend»; NV-07 affinato e NV-09, NV-10, NV-11 nuovi dal thread «Proporre una navigazione coerente fra pagine»; PC-11 e PC-12 nuovi dal thread «Limitare Il mio spazio ai dati dell'utente»).
 
 ## Come è fatto un criterio
 
@@ -84,6 +84,12 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Difetto tipico:** «La mia posizione» apre l'organigramma di tutto il cliente (/me/org-chart); «Occupazioni compatibili» ha una ricerca libera in tutto il catalogo ESCO che non parla della persona (/me/matching); un mandato di piattaforma sceglie la posizione obiettivo, il percorso o la competenza fra quelle di tutti i clienti (/me/career/target, /me/learning/catalogue, /me/skills/self-assessment); «Il mio team» scarica la rubrica dell'intera azienda per scrivere i nomi della squadra (/me/team).
 - **Nel codice:** sotto `app/(authenticated)/me/` una chiamata che non è `/v1/me/*` (`/v1/positions`, `/v1/skills`, `/v1/learning-paths`, `/v1/matching/search`), un rimando a una pagina di governo, un componente condiviso che legge il perimetro di chi guarda (`useRubrica`, organigramma), un servizio che per `PLATFORM_ADMIN` toglie il filtro del tenant anche sulle rotte personali.
 - **Origine:** Enzo, 2026-12-07 19:11 UTC, thread «Limitare Il mio spazio ai dati dell'utente»: «in quel gruppo e nei suoi sottogruppi i dati da gestire e presentare sono solo quelli che riguardano il dominio e il perimetro dell'utente loggato, altrimenti non ha senso chiamarlo IL MIO SPAZIO».
+
+### PC-12 · Una proposta di carriera è una crescita
+- **Domanda:** ogni posizione, percorso, ruolo o occupazione che la pagina propone alla persona collegata come sviluppo porta a una crescita professionale e retributiva rispetto alla sua posizione attuale (fascia, livello, ruolo superiore), e dice il motivo, la distanza, il salto di livello e di retribuzione (con la riservatezza dovuta) e il primo passo da fare? La mobilità orizzontale compare solo ai livelli medio-bassi e con un beneficio dichiarato; a chi guida una divisione, una direzione o lo staff della Direzione Generale si propongono solo il ruolo superiore, i bacini di successione in cui è candidato e una rotazione solo se è una tappa esplicita verso l'alto.
+- **Difetto tipico:** a un Responsabile di Divisione «Obiettivo di carriera» propone dieci posizioni compatibili tutte in fasce inferiori alla sua e, come «passo 1 del tuo percorso», il Cassiere (/me/career/target); i passi dei percorsi puntano a posizioni non più attive.
+- **Nel codice:** candidati scelti per sola somiglianza di profilo (`embedding <=>`) o per appartenenza a un percorso, senza confronto della fascia (`sys_position_compensation_profiles.compensation_band_id`), della seniority del ruolo o del riporto con la posizione della persona; passi di percorso senza filtro `position_is_active` né ordine rispetto al passo della persona.
+- **Origine:** Enzo, 2026-12-07 20:51 e 20:54 UTC, thread «Limitare Il mio spazio ai dati dell'utente»: «all'utente loggato devono essere messe in relazioni percorsi di carriera e sviluppi professionali che puntino ad un livello superiore di quello che ha già» e «muovere, spostare, proporre carriere allo user loggato ha senso solo se c'è una corrispondente crescita professionale e retributiva».
 
 ## VD — Verità del dato
 
@@ -959,3 +965,4 @@ Una riga per ogni criterio aggiunto, corretto o ritirato dopo la prima versione:
 | 2026-12-07 | NV-10 | aggiunto: schede e barra seguono una regola sola | Enzo, 2026-12-07 17:11 UTC, thread «Proporre una navigazione coerente fra pagine» | /career-succession, /admin/roles |
 | 2026-12-07 | NV-11 | aggiunto: la navigazione si giudica sull'intero sistema | Enzo, 2026-12-07 17:11 UTC, thread «Proporre una navigazione coerente fra pagine» | barra delle schede, tutte le pagine |
 | 2026-12-07 | PC-11 | aggiunto: Il mio spazio mostra e gestisce solo il dominio e il perimetro della persona collegata | Enzo, 2026-12-07 19:11 UTC, thread «Limitare Il mio spazio ai dati dell'utente» | /me/org-chart, /me/matching, /me/team, /me/career/target |
+| 2026-12-07 | PC-12 | aggiunto: una proposta di carriera alla persona è una crescita professionale e retributiva, con motivo, distanza, salto e primo passo | Enzo, 2026-12-07 20:51 e 20:54 UTC, thread «Limitare Il mio spazio ai dati dell'utente» | /me/career/target, /me/career, /me/matching |

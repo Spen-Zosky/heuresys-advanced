@@ -1042,7 +1042,7 @@
   },
   "dashboard": {
     "title": "Overview",
-    "description": "The platform at a glance: data health, your scope in numbers and, for those who govern the tenant, full control.",
+    "description": "The company at a glance: data health, what the agents found, the Company dashboard views and, for those who govern the tenant, full control.",
     "error": "Unable to load the dashboard.",
     "scope": "Scope {{kind}} · {{role}}",
     "trendDesc": "vs previous week",
@@ -3069,7 +3069,30 @@
       "descrizione": "The staff units of the top management (control functions and staff directions) with their heads, people, positions and vacancies, from the live org chart.",
       "quante": "Staff units",
       "vuoto": "No staff units"
-    }
+    },
+    "sede": {
+      "titolo": "Head office",
+      "descrizione": "Everything that is not the branch network: the General Management with its divisions, the staff departments and the Operations Center, with who leads them, people, positions and vacancies, from the live org chart.",
+      "quante": "Head office units",
+      "vuoto": "No head office unit"
+    },
+    "filiali": {
+      "titolo": "Branches",
+      "descrizione": "The client's branches with who leads them, people, positions and vacancies, from the live org chart.",
+      "quante": "Branches",
+      "vuoto": "No branch"
+    },
+    "sedi": {
+      "titolo": "Sites",
+      "descrizione": "The addresses registered for the head office units.",
+      "col": {
+        "unita": "Unit",
+        "indirizzo": "Address",
+        "citta": "City"
+      },
+      "vuoto": "No site registered for the head office units"
+    },
+    "viste": "Dashboard views"
   },
   "cockpitPagina": {
     "titolo": "Cockpit",
@@ -3085,5 +3108,188 @@
     "descrizione": "Approval requests linked to projects: start, closure, changes.",
     "vuoto": "No project approvals",
     "vuotoPerche": "There are no approval requests linked to a project."
+  },
+  "risorseUmane": {
+    "titolo": "Human Resources",
+    "perimetro": "{{persone}} people in {{unita}} units of {{cliente}}, compared with the whole company ({{azienda}} people).",
+    "catena": "You see your organizational chain: the numbers are those of the units you lead.",
+    "calcolato": "Computed on {{ora}}",
+    "aggiorna": "Refresh",
+    "errore": "The Human Resources section could not be read",
+    "azienda": "company {{valore}}",
+    "mascherati": {
+      "entrambi": "Pay and evaluations are restricted for your profile: the figures derived from them are not shown and the server does not read them.",
+      "valutazioni": "Evaluations (performance, flight risk, talent) are restricted for your profile: they are not shown and the server does not read them.",
+      "retribuzioni": "Pay is restricted for your profile: merit-versus-pay comparisons are not shown and the server does not read pay."
+    },
+    "gravita": {
+      "ALTA": "High",
+      "MEDIA": "Medium",
+      "INFO": "Information"
+    },
+    "scoperte": {
+      "titolo": "What the agents found",
+      "conteggio": "{{alta}} serious, {{media}} to follow up, {{info}} for information",
+      "nessuna": "The agents found nothing to report in this scope.",
+      "vediPersone_one": "See the person",
+      "vediPersone_other": "See the {{count}} people",
+      "tutte_one": "Show the finding",
+      "tutte_other": "Show all {{count}} findings",
+      "menoScoperte": "Show only the main ones",
+      "frasi": {
+        "CERT_REGOLAMENTARI": "{{scadute}} certifications required by law or by the supervisor have expired, across {{tipi}} types; the most exposed is «{{primo}}», with {{primoScadute}} expiries.",
+        "CERT_IN_SCADENZA": "No regulatory certification has expired; {{persone}} people have one expiring within 90 days.",
+        "DATO_DA_VERIFICARE": "«{{primo}}» shows as expired for {{primoScadute}} people out of {{persone}}. It happens across almost the whole company: more likely the renewal was not recorded than a breach, and it should be checked before acting (other types in the same situation: {{altri}}).",
+        "SUCCESSIONE": "{{senzaProntoOra}} critical positions out of {{critiche}} have no successor ready now: a departure would leave the role uncovered.",
+        "TALENTI_A_RISCHIO": "{{talentiARischio}} of the {{talenti}} talents (high performance or high potential) have a medium or high flight risk.",
+        "RISCHIO_CONCENTRATO": "In {{unita}} flight risk is concentrated: {{aRischio}} people out of {{persone}} ({{quota}} %), against {{quotaAzienda}} % for the company.",
+        "RISCHIO_SOPRA_AZIENDA": "Here flight risk is more than twice the company's: {{aRischio}} people out of {{persone}} ({{quota}} % against {{quotaAzienda}} %).",
+        "USCITE_SOPRA_AZIENDA": "In the last 12 months leavers were {{tasso}} % of headcount, against {{tassoAzienda}} % for the company.",
+        "MERITO_PAGA": "{{altoSotto}} people rated high (4 or more) are paid below the median of their grade, and {{bassoSopra}} rated below 3 are above it: the first place to look in the next pay review.",
+        "GENERE_EQUO": "At the same contractual grade, pay for men and women differs by {{divario}} %: equity verified.",
+        "GENERE_DIVARIO": "At the same contractual grade, pay for men and women differs by {{divario}} %: it needs explaining grade by grade.",
+        "OBBLIGATORI": "{{persone}} people have at least one mandatory training overdue.",
+        "OBBLIGATORI_CONCENTRATI": "{{persone}} people have mandatory training overdue, and in {{unita}} it is {{unitaPersone}} out of {{unitaTotale}}: more than twice the company average.",
+        "FERIE": "{{persone}} people took fewer than 10 days of holiday in the last 12 months: fatigue ahead and leave piling up.",
+        "CLIMA_FERMO": "The last climate survey dates from {{data}}, more than three months ago: today's wellbeing is not measured.",
+        "STRAORDINARI_CONCENTRATI": "10 % of people do {{quota}} % of the overtime: the load falls on a few.",
+        "STRAORDINARI_DISTRIBUITI": "Overtime is spread out: the 10 % of people who do the most do {{quota}} % of it.",
+        "MALATTIA_SOPRA": "In {{unita}} sick leave is {{quota}} % of working days, against {{quotaAzienda}} % for the company.",
+        "VACANTI_OLTRE_90": "{{vacantiOltre90}} of the {{vacanti}} vacant positions have been open for more than 90 days; open requisitions are {{richiesteAperte}}."
+      }
+    },
+    "azioni": {
+      "certificazioni": "Mandatory training",
+      "obbligatori": "Mandatory training",
+      "successione": "Succession plans",
+      "talenti": "Talent review",
+      "retribuzioni": "Pay analysis",
+      "ferie": "Time off",
+      "clima": "Climate and engagement",
+      "presenze": "Attendance analysis",
+      "assunzioni": "Job requisitions"
+    },
+    "elenchi": {
+      "aRischio": "People with medium or high flight risk",
+      "talentiARischio": "Talents at risk of leaving",
+      "obbligScaduti": "People with overdue mandatory training",
+      "certCritiche": "People with expired or expiring certifications",
+      "ferieMeno10": "People with fewer than 10 days of holiday in a year",
+      "straordinariTop": "The 10 % of people with the most overtime",
+      "altoSottoMediana": "High rating and pay below the grade median",
+      "bassoSopraMediana": "Rating below 3 and pay above the grade median"
+    },
+    "elenco": {
+      "descrizione_one": "One person, by surname. The name opens their profile.",
+      "descrizione_other": "{{count}} people, by surname. The name opens their profile."
+    },
+    "riquadri": {
+      "organico": {
+        "titolo": "Headcount"
+      },
+      "uscite": {
+        "titolo": "Leavers and retention"
+      },
+      "continuita": {
+        "titolo": "Role continuity"
+      },
+      "merito": {
+        "titolo": "Performance and merit"
+      },
+      "conformita": {
+        "titolo": "Compliance and skills"
+      },
+      "tempo": {
+        "titolo": "Time and wellbeing"
+      }
+    },
+    "organico": {
+      "persone": "People employed",
+      "posizioni": "Active positions",
+      "vacanti": "Vacant positions",
+      "vacantiValore": "{{n}}, of which {{oltre}} for over 90 days",
+      "eta": "Average age, in years",
+      "anzianita": "Average tenure, in years",
+      "donne": "Women",
+      "riporti": "Direct reports per manager",
+      "riportiValore": "{{medi}} on average, up to {{max}}"
+    },
+    "uscite": {
+      "uscite": "Leavers in the last 12 months",
+      "usciteValore": "{{n}} ({{dimissioni}} resignations, {{pensionamenti}} retirements)",
+      "tasso": "Leaver rate",
+      "assunti": "Hires in the last 12 months",
+      "aRischio": "Medium or high flight risk",
+      "talenti": "Talents",
+      "talentiARischio": "Talents at risk of leaving",
+      "calcolatoIl": "Flight risk computed by the agent on {{data}}."
+    },
+    "continuita": {
+      "critiche": "Critical positions",
+      "senzaProntoOra": "Without a successor ready now",
+      "senzaCandidati": "Without any candidate",
+      "richieste": "Open job requisitions",
+      "segnali": "Open agent signals",
+      "nota": "Signals are those the agents opened on positions in scope: uncovered positions, critical roles without a successor, span of control."
+    },
+    "merito": {
+      "valutati": "People evaluated",
+      "voto": "Average rating of the last annual review",
+      "distribuzione": "People by rating, from 1 to 5",
+      "altoSotto": "High rating, pay below the median",
+      "bassoSopra": "Low rating, pay above the median",
+      "divario": "Gender pay gap at the same grade",
+      "divarioDonne": "{{n}} % in favor of women",
+      "divarioUomini": "{{n}} % in favor of men",
+      "retribuzione": "Average gross annual pay",
+      "mascherato": "Evaluations are restricted for your profile: this panel does not show performance and merit."
+    },
+    "conformita": {
+      "certScadute": "Expired certifications",
+      "certInScadenza": "Certifications expiring within 90 days",
+      "personeCert": "People with expired or expiring certifications",
+      "obbligatori": "People with overdue mandatory training",
+      "lacune": "People with a significant skill gap",
+      "perTipo": "{{scadute}} expired, {{inScadenza}} expiring"
+    },
+    "tempo": {
+      "straordinari": "Overtime hours in the last 90 days",
+      "straordinariValore": "{{ore}} in total, {{pro}} per person",
+      "proCapite": "{{pro}} per person",
+      "concentrazione": "Share done by the top 10 %",
+      "malattia": "Sick days",
+      "remoto": "Remote days (90 days)",
+      "ferie": "Fewer than 10 days of holiday in a year",
+      "clima": "Climate",
+      "climaValore": "mood {{umore}} out of 5",
+      "climaIl": "Last climate survey on {{data}}, {{risposte}} answers in the previous 90 days.",
+      "climaMai": "Climate has never been surveyed."
+    },
+    "unita": {
+      "titolo": "Units compared",
+      "descrizione": "Each unit with the units below it. A cell that departs from the company (twice the risk or the overdue mandatory training, one and a third times the sick leave) marks the unit to look at.",
+      "vuoto": "No unit in scope",
+      "col": {
+        "unita": "Unit",
+        "persone": "People",
+        "aRischio": "At risk of leaving",
+        "talentiARischio": "Talents at risk",
+        "obbligatori": "Mandatory training overdue",
+        "certificazioni": "Critical certifications",
+        "malattia": "Sick leave",
+        "straordinari": "Overtime per person",
+        "voto": "Average rating",
+        "stato": "Status"
+      },
+      "stato": {
+        "inLinea": "In line with the company",
+        "daGuardare_one": "To look at: one signal",
+        "daGuardare_other": "To look at: {{count}} signals"
+      }
+    },
+    "breve": {
+      "titolo": "What the agents found in {{cliente}}",
+      "vaiAlGenerale": "Open the General context"
+    }
   }
 }

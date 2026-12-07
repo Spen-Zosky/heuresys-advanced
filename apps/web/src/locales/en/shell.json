@@ -27,7 +27,7 @@
       "dashboard_process": "Processes overview",
       "dashboard_tenant": "Tenant management",
       "process-owner": "Process owner",
-      "org-director": "Organisational Context",
+      "org-director": "General context",
       "org-director_advisor": "Organisation advisor",
       "org-director_health": "Organizational health",
       "org-director_vrio": "VRIO scorecard",
@@ -157,7 +157,8 @@
       "tenant-projects": "Tenant projects",
       "dashboard_projects": "Project progress",
       "project-catalog": "Project catalog",
-      "project-approvals": "Project approvals"
+      "project-approvals": "Project approvals",
+      "dashboard_headquarters": "Head office"
     },
     "rami": {
       "dash_aree": "Contexts",

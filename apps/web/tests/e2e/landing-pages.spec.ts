@@ -87,7 +87,7 @@ test.describe("MVP-2a landing pages — live data", () => {
   test.describe("as tenantAdmin", () => {
     test.use({ storageState: storageStateFor("tenantAdmin") });
 
-    test("/dashboard shows TENANT scope, counters, and admin nav", async ({ page }) => {
+    test("/dashboard shows the company only (no personal scope) and admin nav", async ({ page }) => {
       await page.goto("/dashboard");
 
       await expect(page.getByTestId("nav-dashboard")).toBeVisible({ timeout: 15_000 });
@@ -97,20 +97,18 @@ test.describe("MVP-2a landing pages — live data", () => {
 
       await expect(page.getByTestId("dashboard-page")).toBeVisible();
       await expect(page.getByTestId("dashboard-title")).toBeVisible();
-      await expect(page.getByTestId("dashboard-scope")).toContainText("TENANT");
-      await expect(page.getByTestId("counter-users")).toBeVisible();
-      await expect(page.getByTestId("counter-positions")).toBeVisible();
-      await expect(page.getByTestId("counter-tenants")).toHaveCount(0);
+      // 7/12/2026 (Enzo): la Panoramica mostra solo contesti generali; «Il tuo ambito in cifre» è uscito.
+      await expect(page.getByTestId("dashboard-ambito")).toHaveCount(0);
     });
   });
 
   test.describe("as platformAdmin", () => {
     test.use({ storageState: storageStateFor("platformAdmin") });
 
-    test("/dashboard shows PLATFORM scope + tenants counter", async ({ page }) => {
+    test("/dashboard shows the company only, without the personal scope", async ({ page }) => {
       await page.goto("/dashboard");
-      await expect(page.getByTestId("dashboard-scope")).toContainText("PLATFORM");
-      await expect(page.getByTestId("counter-tenants")).toBeVisible();
+      await expect(page.getByTestId("dashboard-page")).toBeVisible({ timeout: 15_000 });
+      await expect(page.getByTestId("dashboard-ambito")).toHaveCount(0);
     });
   });
 });

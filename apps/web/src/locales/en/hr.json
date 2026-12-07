@@ -180,8 +180,8 @@
     "periodEnded": "period ended"
   },
   "orgDirector": {
-    "title": "Organization design",
-    "description": "Capability and maturity per org unit, from the MLCE and Maturity engines.",
+    "title": "General context",
+    "description": "The whole tenant: Human Resources across the company, with the agents' findings, and capability and maturity per organizational unit.",
     "count": "{{count}} units",
     "count_one": "{{count}} unit",
     "errorMessage": "Failed to load capability/maturity",
@@ -234,7 +234,8 @@
     },
     "tabs": {
       "units": "Organizational units",
-      "essential": "Essential capabilities"
+      "essential": "Essential capabilities",
+      "risorseUmane": "Human Resources"
     },
     "maturityLevels": {
       "L0": "Ad hoc",

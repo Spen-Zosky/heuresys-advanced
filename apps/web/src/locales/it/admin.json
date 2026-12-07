@@ -1042,7 +1042,7 @@
   },
   "dashboard": {
     "title": "Panoramica",
-    "description": "Lo stato della piattaforma a colpo d'occhio: la salute dei dati, il tuo ambito in cifre e, per chi governa il tenant, il pieno controllo.",
+    "description": "Lo stato dell'azienda a colpo d'occhio: la salute dei dati, ciò che hanno trovato gli agenti, le viste del cruscotto Azienda e, per chi governa il tenant, il pieno controllo.",
     "error": "Impossibile caricare il dashboard.",
     "scope": "Ambito {{kind}} · {{role}}",
     "trendDesc": "vs settimana prec.",
@@ -3069,7 +3069,30 @@
       "descrizione": "Le unità a staff del vertice (funzioni di controllo e direzioni a staff) con chi le guida, le persone, le posizioni e le scoperte, dall'organigramma vivo.",
       "quante": "Unità a staff",
       "vuoto": "Nessuna unità a staff"
-    }
+    },
+    "sede": {
+      "titolo": "Sede Centrale",
+      "descrizione": "Tutto ciò che non è rete delle filiali: la Direzione Generale con le divisioni, le direzioni a staff e il Centro Operativo, con chi le guida, le persone, le posizioni e le scoperte, dall'organigramma vivo.",
+      "quante": "Unità della sede",
+      "vuoto": "Nessuna unità della sede"
+    },
+    "filiali": {
+      "titolo": "Filiali",
+      "descrizione": "Le filiali del cliente con chi le guida, le persone, le posizioni e le scoperte, dall'organigramma vivo.",
+      "quante": "Filiali",
+      "vuoto": "Nessuna filiale"
+    },
+    "sedi": {
+      "titolo": "Le sedi",
+      "descrizione": "Gli indirizzi registrati per le unità della sede.",
+      "col": {
+        "unita": "Unità",
+        "indirizzo": "Indirizzo",
+        "citta": "Città"
+      },
+      "vuoto": "Nessuna sede registrata per le unità della sede"
+    },
+    "viste": "Viste del cruscotto"
   },
   "cockpitPagina": {
     "titolo": "Cockpit",
@@ -3085,5 +3108,188 @@
     "descrizione": "Le richieste di approvazione legate ai progetti: avvio, chiusura, variazioni.",
     "vuoto": "Nessuna approvazione sui progetti",
     "vuotoPerche": "Non ci sono richieste di approvazione collegate a un progetto."
+  },
+  "risorseUmane": {
+    "titolo": "Risorse Umane",
+    "perimetro": "{{persone}} persone in {{unita}} unità di {{cliente}}, confrontate con l'azienda intera ({{azienda}} persone).",
+    "catena": "Vedi la tua catena organizzativa: i numeri sono quelli delle unità che guidi.",
+    "calcolato": "Calcolato il {{ora}}",
+    "aggiorna": "Aggiorna",
+    "errore": "La sezione Risorse Umane non si è potuta leggere",
+    "azienda": "azienda {{valore}}",
+    "mascherati": {
+      "entrambi": "Retribuzioni e valutazioni sono riservate al tuo profilo: i numeri che ne derivano non sono mostrati e il server non li legge.",
+      "valutazioni": "Le valutazioni (prestazione, rischio d'uscita, talento) sono riservate al tuo profilo: non sono mostrate e il server non le legge.",
+      "retribuzioni": "Le retribuzioni sono riservate al tuo profilo: i confronti fra merito e paga non sono mostrati e il server non le legge."
+    },
+    "gravita": {
+      "ALTA": "Alta",
+      "MEDIA": "Media",
+      "INFO": "Informazione"
+    },
+    "scoperte": {
+      "titolo": "Cosa hanno trovato gli agenti",
+      "conteggio": "{{alta}} gravi, {{media}} da seguire, {{info}} informazioni",
+      "nessuna": "Gli agenti non hanno trovato niente da segnalare in questo perimetro.",
+      "vediPersone_one": "Vedi la persona",
+      "vediPersone_other": "Vedi le {{count}} persone",
+      "tutte_one": "Mostra la scoperta",
+      "tutte_other": "Mostra tutte le {{count}} scoperte",
+      "menoScoperte": "Mostra solo le principali",
+      "frasi": {
+        "CERT_REGOLAMENTARI": "{{scadute}} certificazioni richieste dalla legge o dalla vigilanza sono scadute, in {{tipi}} tipi diversi; la più esposta è «{{primo}}», con {{primoScadute}} scadenze.",
+        "CERT_IN_SCADENZA": "Nessuna certificazione regolamentare scaduta; {{persone}} persone ne hanno una che scade entro 90 giorni.",
+        "DATO_DA_VERIFICARE": "«{{primo}}» risulta scaduta per {{primoScadute}} persone su {{persone}}. Succede in quasi tutta l'azienda: più probabilmente il rinnovo non è stato registrato che un'inadempienza, e va verificato prima di agire (tipi nella stessa situazione oltre a questo: {{altri}}).",
+        "SUCCESSIONE": "{{senzaProntoOra}} posizioni critiche su {{critiche}} non hanno un successore pronto subito: un'uscita lascerebbe il ruolo scoperto.",
+        "TALENTI_A_RISCHIO": "{{talentiARischio}} dei {{talenti}} talenti (alta prestazione o alto potenziale) hanno un rischio d'uscita medio o alto.",
+        "RISCHIO_CONCENTRATO": "In {{unita}} il rischio d'uscita si concentra: {{aRischio}} persone su {{persone}} ({{quota}} %), contro il {{quotaAzienda}} % dell'azienda.",
+        "RISCHIO_SOPRA_AZIENDA": "Qui il rischio d'uscita è più del doppio dell'azienda: {{aRischio}} persone su {{persone}} ({{quota}} % contro {{quotaAzienda}} %).",
+        "USCITE_SOPRA_AZIENDA": "Negli ultimi 12 mesi sono uscite persone pari al {{tasso}} % dell'organico, contro il {{tassoAzienda}} % dell'azienda.",
+        "MERITO_PAGA": "{{altoSotto}} persone con valutazione alta (4 o più) sono pagate sotto la mediana del loro livello, e {{bassoSopra}} con valutazione sotto 3 sono sopra: è il primo posto da guardare nella prossima revisione retributiva.",
+        "GENERE_EQUO": "A parità di livello contrattuale la retribuzione di uomini e donne differisce del {{divario}} %: equità verificata.",
+        "GENERE_DIVARIO": "A parità di livello contrattuale la retribuzione di uomini e donne differisce del {{divario}} %: va spiegato livello per livello.",
+        "OBBLIGATORI": "{{persone}} persone hanno almeno una formazione obbligatoria scaduta.",
+        "OBBLIGATORI_CONCENTRATI": "{{persone}} persone hanno una formazione obbligatoria scaduta, e in {{unita}} sono {{unitaPersone}} su {{unitaTotale}}: più del doppio della media dell'azienda.",
+        "FERIE": "{{persone}} persone hanno fatto meno di 10 giorni di ferie negli ultimi 12 mesi: stanchezza in arrivo e ferie che si accumulano.",
+        "CLIMA_FERMO": "L'ultima rilevazione del clima risale al {{data}}, più di tre mesi fa: il benessere di oggi non è misurato.",
+        "STRAORDINARI_CONCENTRATI": "Il 10 % delle persone fa il {{quota}} % degli straordinari: il carico pesa su pochi.",
+        "STRAORDINARI_DISTRIBUITI": "Gli straordinari sono distribuiti: il 10 % delle persone che ne fa di più ne fa il {{quota}} %.",
+        "MALATTIA_SOPRA": "In {{unita}} le assenze per malattia sono il {{quota}} % delle giornate, contro il {{quotaAzienda}} % dell'azienda.",
+        "VACANTI_OLTRE_90": "{{vacantiOltre90}} delle {{vacanti}} posizioni vacanti lo sono da più di 90 giorni; le richieste di assunzione aperte sono {{richiesteAperte}}."
+      }
+    },
+    "azioni": {
+      "certificazioni": "Formazione obbligatoria",
+      "obbligatori": "Formazione obbligatoria",
+      "successione": "Piani di successione",
+      "talenti": "Revisione dei talenti",
+      "retribuzioni": "Analisi delle retribuzioni",
+      "ferie": "Ferie e permessi",
+      "clima": "Clima e coinvolgimento",
+      "presenze": "Analisi delle presenze",
+      "assunzioni": "Richieste di assunzione"
+    },
+    "elenchi": {
+      "aRischio": "Persone con rischio d'uscita medio o alto",
+      "talentiARischio": "Talenti a rischio d'uscita",
+      "obbligScaduti": "Persone con formazione obbligatoria scaduta",
+      "certCritiche": "Persone con certificazioni scadute o in scadenza",
+      "ferieMeno10": "Persone con meno di 10 giorni di ferie in un anno",
+      "straordinariTop": "Il 10 % delle persone con più straordinari",
+      "altoSottoMediana": "Valutazione alta e retribuzione sotto la mediana del livello",
+      "bassoSopraMediana": "Valutazione sotto 3 e retribuzione sopra la mediana del livello"
+    },
+    "elenco": {
+      "descrizione_one": "Una persona, in ordine di cognome. Il nome apre la sua scheda.",
+      "descrizione_other": "{{count}} persone, in ordine di cognome. Il nome apre la sua scheda."
+    },
+    "riquadri": {
+      "organico": {
+        "titolo": "Organico"
+      },
+      "uscite": {
+        "titolo": "Uscite e permanenza"
+      },
+      "continuita": {
+        "titolo": "Continuità dei ruoli"
+      },
+      "merito": {
+        "titolo": "Prestazione e merito"
+      },
+      "conformita": {
+        "titolo": "Conformità e competenze"
+      },
+      "tempo": {
+        "titolo": "Tempo e benessere"
+      }
+    },
+    "organico": {
+      "persone": "Persone in forza",
+      "posizioni": "Posizioni attive",
+      "vacanti": "Posizioni vacanti",
+      "vacantiValore": "{{n}}, di cui {{oltre}} da oltre 90 giorni",
+      "eta": "Età media, in anni",
+      "anzianita": "Anzianità media, in anni",
+      "donne": "Donne",
+      "riporti": "Riporti diretti per responsabile",
+      "riportiValore": "{{medi}} in media, fino a {{max}}"
+    },
+    "uscite": {
+      "uscite": "Uscite negli ultimi 12 mesi",
+      "usciteValore": "{{n}} ({{dimissioni}} dimissioni, {{pensionamenti}} pensionamenti)",
+      "tasso": "Tasso di uscita",
+      "assunti": "Assunzioni negli ultimi 12 mesi",
+      "aRischio": "Rischio d'uscita medio o alto",
+      "talenti": "Talenti",
+      "talentiARischio": "Talenti a rischio d'uscita",
+      "calcolatoIl": "Rischio d'uscita calcolato dall'agente il {{data}}."
+    },
+    "continuita": {
+      "critiche": "Posizioni critiche",
+      "senzaProntoOra": "Senza successore pronto subito",
+      "senzaCandidati": "Senza nessun candidato",
+      "richieste": "Richieste di assunzione aperte",
+      "segnali": "Segnalazioni aperte degli agenti",
+      "nota": "Le segnalazioni sono quelle aperte dagli agenti sulle posizioni del perimetro: posizioni scoperte, critiche senza successore, ampiezza di controllo."
+    },
+    "merito": {
+      "valutati": "Persone valutate",
+      "voto": "Voto medio dell'ultima valutazione annuale",
+      "distribuzione": "Persone per voto, da 1 a 5",
+      "altoSotto": "Valutazione alta, paga sotto la mediana",
+      "bassoSopra": "Valutazione bassa, paga sopra la mediana",
+      "divario": "Divario uomini e donne a parità di livello",
+      "divarioDonne": "{{n}} % a favore delle donne",
+      "divarioUomini": "{{n}} % a favore degli uomini",
+      "retribuzione": "Retribuzione annua lorda media",
+      "mascherato": "Le valutazioni sono riservate al tuo profilo: il riquadro non mostra prestazione e merito."
+    },
+    "conformita": {
+      "certScadute": "Certificazioni scadute",
+      "certInScadenza": "Certificazioni in scadenza entro 90 giorni",
+      "personeCert": "Persone con certificazioni scadute o in scadenza",
+      "obbligatori": "Persone con formazione obbligatoria scaduta",
+      "lacune": "Persone con un divario di competenze rilevante",
+      "perTipo": "{{scadute}} scadute, {{inScadenza}} in scadenza"
+    },
+    "tempo": {
+      "straordinari": "Ore di straordinario negli ultimi 90 giorni",
+      "straordinariValore": "{{ore}} in tutto, {{pro}} a persona",
+      "proCapite": "{{pro}} a persona",
+      "concentrazione": "Quota fatta dal 10 % con più ore",
+      "malattia": "Giornate di malattia",
+      "remoto": "Giornate da remoto (90 giorni)",
+      "ferie": "Meno di 10 giorni di ferie in un anno",
+      "clima": "Clima",
+      "climaValore": "umore {{umore}} su 5",
+      "climaIl": "Ultima rilevazione del clima il {{data}}, {{risposte}} risposte nei 90 giorni precedenti.",
+      "climaMai": "Il clima non è mai stato rilevato."
+    },
+    "unita": {
+      "titolo": "Le unità a confronto",
+      "descrizione": "Ogni unità con le unità sotto di lei. Una cella che si scosta dall'azienda (il doppio del rischio o degli obbligatori scaduti, una volta e un terzo la malattia) rende l'unità da guardare.",
+      "vuoto": "Nessuna unità nel perimetro",
+      "col": {
+        "unita": "Unità",
+        "persone": "Persone",
+        "aRischio": "A rischio d'uscita",
+        "talentiARischio": "Talenti a rischio",
+        "obbligatori": "Obbligatori scaduti",
+        "certificazioni": "Certificazioni critiche",
+        "malattia": "Malattia",
+        "straordinari": "Straordinari a persona",
+        "voto": "Voto medio",
+        "stato": "Stato"
+      },
+      "stato": {
+        "inLinea": "In linea con l'azienda",
+        "daGuardare_one": "Da guardare: un segnale",
+        "daGuardare_other": "Da guardare: {{count}} segnali"
+      }
+    },
+    "breve": {
+      "titolo": "Cosa hanno trovato gli agenti in {{cliente}}",
+      "vaiAlGenerale": "Apri il Contesto Generale"
+    }
   }
 }

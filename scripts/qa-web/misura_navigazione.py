@@ -77,7 +77,7 @@ for r, d in sorted(pages.items()):
             te = entry(tgt)
             rows.append((r, src or "", os.path.relpath(f, REPO), line, tgt, te or "", rel(src, te)))
 with open(os.path.join(OUT, "collegamenti.tsv"), "w", newline="") as fh:
-    w = csv.writer(fh, delimiter="\t"); w.writerow(["pagina","voce_accesa_pagina","file","riga","destinazione","voce_accesa_destinazione","relazione"]); w.writerows(rows)
+    w = csv.writer(fh, delimiter="\t", lineterminator="\n"); w.writerow(["pagina","voce_accesa_pagina","file","riga","destinazione","voce_accesa_destinazione","relazione"]); w.writerows(rows)
 # riepiloghi
 byrel = collections.Counter(x[6] for x in rows)
 pages_by_rel = collections.defaultdict(set)

@@ -2,7 +2,7 @@
 
 Lista viva dei criteri con cui si giudica ogni pagina, ogni sezione e ogni dato del frontend di heuresys-advanced. La usa la skill `collaudo-frontend` nel processo B (collaudo dal codice) e nel processo C; il processo A ne usa gli identificativi per classificare ciò che trova. La lista non si consulta a campione: nel processo B ogni criterio si applica a ogni pagina del perimetro, e dove non si applica si scrive perché.
 
-Criteri attivi: 117
+Criteri attivi: 118
 
 Ultimo aggiornamento: 2026-12-07 (prima versione, thread «Estendere la skill di collaudo del frontend»).
 
@@ -308,6 +308,12 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Domanda:** messaggi di vuoto, errore e accesso negato spiegano con parole umane perché e che cosa fare, senza percorsi tecnici o codici?
 - **Difetto tipico:** pagine di errore con `NOT_FOUND` e un UUID; accesso negato con il percorso tecnico.
 - **Origine:** classi K06 e K28 del 2026-11-23.
+
+### ET-10 · Il nome dice la misura vera
+- **Domanda:** leggendo la query o il calcolo che produce il dato, il nome della sezione, del contatore o della colonna dice esattamente ciò che si calcola (che cosa si conta, su quale base, in quale periodo), senza promettere una misura diversa e più ricca?
+- **Difetto tipico:** «Copertura delle competenze» che elenca le 15 competenze più diffuse invece della copertura rispetto al fabbisogno; «Andamento delle valutazioni» che conta quante valutazioni si chiudono per trimestre invece di come vanno; «Salute del sistema» che conta aziende, persone e competenze a catalogo; «Job e corse pianificate» che elenca corse già concluse (DASHBOARD › Azienda).
+- **Nel codice:** confrontare l'etichetta in `locales/<lingua>/*.json` o nella migrazione del catalogo con la `SELECT` del fornitore (`count(*)`, `LIMIT`, `ORDER BY`, filtri di stato e di periodo).
+- **Origine:** collaudo B del 2026-12-07, gruppo DASHBOARD › Azienda (/dashboard/company, /dashboard/platform).
 
 ## TB — Tabelle ed elenchi
 
@@ -673,3 +679,4 @@ Una riga per ogni criterio aggiunto, corretto o ritirato dopo la prima versione:
 | data | criterio | cambiamento | origine | pagina |
 |---|---|---|---|---|
 | 2026-12-07 | PC-01 | prima versione della lista: 117 criteri in 14 famiglie | messaggi di Enzo del 2026-12-07 (00:51 e 01:24 UTC), aggiunte del coordinatore, regole del repo, aggiunte di Claude | Panoramica, Contesti |
+| 2026-12-07 | ET-10 | aggiunto: il nome dice la misura vera (etichette che promettono una misura diversa da quella calcolata) | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo» | /dashboard/company, /dashboard/platform |

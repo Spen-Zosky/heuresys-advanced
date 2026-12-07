@@ -30,7 +30,9 @@ export function StatsCard(props: StatsCardProps) {
   const label = l.testo(props.label);
   const s = spiegazioneDi(label, i18n.language);
   const carta = (
-    <StatsCardUi {...props} label={label} value={value} animate={false} />
+    // La carta di @heuresys/ui copia il valore nello stato solo al primo disegno: senza la chiave un
+    // indicatore nato «…» durante il caricamento resterebbe «…» anche a dato arrivato.
+    <StatsCardUi key={typeof value === "string" || typeof value === "number" ? String(value) : undefined} {...props} label={label} value={value} animate={false} />
   );
   if (!s) return carta;
   /* C13: l'indicatore dice che cosa misura, con l'icona nell'angolo */

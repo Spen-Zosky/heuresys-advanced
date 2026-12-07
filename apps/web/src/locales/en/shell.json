@@ -18,7 +18,7 @@
       "agenti": "Agents and assistants"
     },
     "voci": {
-      "dashboard": "Outlook",
+      "dashboard": "Overview",
       "dashboard_branch": "Branches",
       "dashboard_company": "Company overview",
       "dashboard_hr": "HRMS Context",
@@ -141,7 +141,23 @@
       "recruiting_internal-mobility": "Internal mobility",
       "analytics_workforce-planning": "Workforce planning",
       "agents_tokens": "Agent access",
-      "dashboard_staff": "CEO Staff"
+      "dashboard_staff": "CEO Staff",
+      "dashboard_divisions": "Divisions",
+      "dashboard_directions": "Directions",
+      "agents_cockpit": "Cockpit",
+      "assessments": "People assessments",
+      "mentorship": "Mentoring",
+      "tenant-processes_ispeziona": "Inspect processes",
+      "projects_ispeziona": "Inspect projects",
+      "performance_cycles": "Review cycles",
+      "performance_calibration": "Calibration",
+      "career-paths": "Career paths",
+      "succession_pools": "Succession pools",
+      "organization_operating-models": "Operating models",
+      "tenant-projects": "Tenant projects",
+      "dashboard_projects": "Project progress",
+      "project-catalog": "Project catalog",
+      "project-approvals": "Project approvals"
     },
     "rami": {
       "dash_aree": "Contexts",
@@ -214,7 +230,16 @@
       "salva": "Save",
       "scegli": "Choose…",
       "errore": "The draft could not be saved",
-      "copiaSuffisso": "copy"
+      "copiaSuffisso": "copy",
+      "icona": "Icon (name, e.g. Boxes)",
+      "esporta": "Export",
+      "importa": "Import",
+      "importato": "Structure imported into the draft: {{nodi}} nodes, {{fuori}} entries without a page left out, {{nascoste}} pages not mentioned added hidden.",
+      "importatoFuori": "Left out",
+      "importErrore": "File not imported",
+      "nuovoGruppo": "New group",
+      "nuovoGruppoIt": "Group name in Italian",
+      "nuovoGruppoEn": "Group name in English"
     }
   },
   "tabs": {

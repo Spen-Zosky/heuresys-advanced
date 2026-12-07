@@ -946,8 +946,7 @@
       "performance_review": "Performance reviews",
       "review_cycle": "Review cycles",
       "ghost_unit": "Backstage",
-      "cockpit": "Role cockpits",
-      "ui_structure": "Sidebar structure"
+      "cockpit": "Role cockpits"
     },
     "actions": {
       "activate": "activate",
@@ -1042,8 +1041,8 @@
     }
   },
   "dashboard": {
-    "title": "Dashboard",
-    "description": "Cross-module overview of your operating scope.",
+    "title": "Overview",
+    "description": "The platform at a glance: data health, your scope in numbers and, for those who govern the tenant, full control.",
     "error": "Unable to load the dashboard.",
     "scope": "Scope {{kind}} · {{role}}",
     "trendDesc": "vs previous week",
@@ -1242,6 +1241,174 @@
         "CERTIFICATION_EARNED": "Certification earned: {{subject}}",
         "HIRE": "Hired as {{subject}}"
       }
+    },
+    "ambitoTitolo": "Your scope in numbers",
+    "aziendaTitolo": "The company",
+    "pienoControllo": {
+      "titolo": "Full control: the HR Direction cockpit",
+      "sottotitolo": "Flight instruments, alarms and interventions of the agent squads, the same as in the Backstage.",
+      "apri": "Open the cockpit",
+      "chiudi": "Close the cockpit"
+    },
+    "qualita": {
+      "titolo": "Data health",
+      "sottotitolo": "Four axes measured live on the tenant's data: how complete, consistent and up to date it is, and how much agent work is still open. Every number opens on the rows behind it.",
+      "caricamento": "Measuring data health…",
+      "errore": "Unable to measure data health.",
+      "indice": "Health index",
+      "indiceSu100": "out of 100",
+      "indiceAria": "Data health index: {{v}} out of 100",
+      "tenant": "Client: {{nome}}",
+      "misurato": "measured on {{quando}}",
+      "aggiorna": "Measure again",
+      "aggiornando": "Measuring…",
+      "nonMisurato": "Not measured",
+      "toni": {
+        "BUONO": "Good",
+        "ATTENZIONE": "To review",
+        "CRITICO": "Critical",
+        "NON_MISURATO": "Not measured"
+      },
+      "base": {
+        "persone": "People employed",
+        "posizioni": "Active positions",
+        "unita": "Active units"
+      },
+      "assi": {
+        "COMPLETEZZA": {
+          "nome": "Completeness",
+          "spiega": "How many rows have what they need. The shortest bars are on top; a click opens the rows to complete."
+        },
+        "COERENZA": {
+          "nome": "Consistency",
+          "spiega": "{{puliti}} clean checks out of {{n}}: each light is a check the database runs on its own data."
+        },
+        "FRESCHEZZA": {
+          "nome": "Freshness",
+          "spiega": "How long since each domain was updated. The area is the domain's weight; a click goes to its page."
+        },
+        "AGENTI": {
+          "nome": "Agent work",
+          "spiega": "The signalers' findings, by type and status. Last run {{quando}}.",
+          "maiGirati": "The agents have not looked at this tenant yet."
+        }
+      },
+      "misure": {
+        "persone-con-posizione": "People with a position",
+        "posizioni-con-titolare": "Positions with a holder",
+        "unita-con-responsabile": "Units with a manager",
+        "posizioni-con-requisiti": "Positions with skill requirements",
+        "posizioni-con-criticita": "Positions with criticality",
+        "posizioni-con-ruolo": "Positions with a catalog role",
+        "unita-con-organico-pianificato": "Units with planned headcount",
+        "titolari-valutabili": "Holders assessable on critical skills",
+        "domini-aggiornati": "Domains up to date",
+        "segnalazioni-chiuse": "Closed findings"
+      },
+      "controlli": {
+        "v_tenant_industry_incoerente": "Client industry consistent with the profile",
+        "v_contenuto_fuori_settore": "Content within the client's industry",
+        "v_valutazione_completata_non_condivisa": "Completed reviews shared",
+        "v_agent_signals_fuori_perimetro": "Agent findings within the right scope",
+        "v_contratto_a_termine_durata_incoerente": "Fixed-term contracts with consistent length",
+        "v_contratto_a_termine_fuori_ammissibilita": "Admissible fixed-term contracts",
+        "v_concessioni_fuori_cliente_senza_motivo": "Role grants with a reason",
+        "v_revoche_fuori_cliente_senza_traccia": "Role revocations traced",
+        "v_ruoli_fuori_modello": "Roles within the model",
+        "v_esenzione_mfa_scaduta_o_senza_autore": "Valid second-factor exemptions",
+        "v_mandato_revisione_scaduta": "Mandates with a valid review",
+        "v_pavimento_area_personale_mancante": "Complete personal area for everyone",
+        "v_decisioni_consolidamento_fuori_cliente_senza_motivo": "Consolidation decisions with a reason",
+        "v_tenant_boundary_violations": "Assignments within their own client",
+        "v_tenant_processes_parent_defects": "Processes with the right parent",
+        "v_tenant_process_facets_defects": "Processes with complete facets",
+        "v_tenant_process_step_mappings_defects": "Process steps linked",
+        "v_titoli_responsabili_fuori_forma": "Manager titles in the right form",
+        "v_user_census_deviation": "People census aligned",
+        "v_reward_gate_completeness": "Complete reward gates",
+        "v_registro_provenienza_orfano": "Provenance register without orphan rows"
+      },
+      "domini": {
+        "persone": "People",
+        "organizzazione": "Organization",
+        "presenze": "Attendance and leave",
+        "retribuzione": "Pay",
+        "obiettivi": "Goals",
+        "valutazioni": "Reviews",
+        "formazione": "Learning",
+        "competenze": "Skills",
+        "processi": "Processes",
+        "welfare": "Welfare",
+        "approvazioni": "Approvals"
+      },
+      "segnalatori": {
+        "POSIZIONE_CRITICA_SENZA_SUCCESSORE": "Critical positions without a successor",
+        "AMPIEZZA_DI_CONTROLLO": "Span of control",
+        "POSIZIONE_SCOPERTA": "Vacant positions"
+      },
+      "stati": {
+        "APERTA": "Open",
+        "RISOLTA": "Resolved",
+        "RITIRATA": "Withdrawn",
+        "SCADUTA": "Expired"
+      },
+      "valori": {
+        "POSIZIONE_CRITICA_SENZA_SUCCESSORE": "Critical position without a successor",
+        "AMPIEZZA_DI_CONTROLLO": "Span of control",
+        "POSIZIONE_SCOPERTA": "Vacant position",
+        "CRITICAL": "Critical",
+        "HIGH": "High",
+        "MEDIUM": "Medium",
+        "LOW": "Low",
+        "INFO": "Informational",
+        "ACTIVE": "Active",
+        "DEACTIVATED": "Deactivated"
+      },
+      "colonne": {
+        "persona": "Person",
+        "stato": "Status",
+        "posizione": "Position",
+        "unita": "Unit",
+        "criticita": "Criticality",
+        "tipo": "Type",
+        "titolare": "Holder",
+        "segnalatore": "Finding",
+        "gravita": "Severity",
+        "soggetto": "Subject",
+        "dal": "Since",
+        "perche": "Why",
+        "motivo": "Reason",
+        "tabella": "Table",
+        "nel_registro": "In the register",
+        "righe_reali": "Actual rows",
+        "orfani_totale": "Orphans",
+        "orfani_per_riga": "Orphans per row",
+        "missing_gates": "Missing gates",
+        "tenant_code": "Client",
+        "rifiuto": "Rejection"
+      },
+      "suggerimentoBarra": "{{nome}}: {{buone}} of {{totale}}",
+      "suggerimentoDominio": "{{dominio}}: {{righe}} rows, updated {{quando}}",
+      "giorniFa_one": "{{count}} day ago",
+      "giorniFa_other": "{{count}} days ago",
+      "giorniFa_zero": "today",
+      "mai": "never",
+      "daSistemare": "{{nome}}: {{n}} to fix",
+      "pulito": "Clean",
+      "tuttaLaPiattaforma": "Check on the whole platform",
+      "legendaFreschezza": {
+        "BUONO": "Updated in the last 7 days",
+        "ATTENZIONE": "Between 8 and 30 days",
+        "CRITICO": "Idle for over 30 days"
+      },
+      "nessunaSegnalazione": "No agent findings for this tenant.",
+      "aperte": "Open",
+      "chiuse": "Closed",
+      "vediAperte": "Open findings",
+      "righeDettaglio_one": "{{count}} row",
+      "righeDettaglio_other": "{{count}} rows",
+      "si": "Yes",
+      "no": "No"
     }
   },
   "visualizations": {
@@ -2857,5 +3024,66 @@
       },
       "unitaChiusa": "unit no longer open"
     }
+  },
+  "cruscottoUnita": {
+    "cliente": "Client",
+    "aggiorna": "Refresh",
+    "organigramma": "Open the org chart",
+    "senzaResponsabile": "No head",
+    "vuotoPerche": "The client's live org chart has no units of this type in your scope.",
+    "col": {
+      "unita": "Unit",
+      "responsabile": "Head",
+      "dipende": "Reports to",
+      "persone": "People",
+      "posizioni": "Positions",
+      "scoperte": "Vacant",
+      "sotto": "Units below",
+      "stato": "Status"
+    },
+    "stato": {
+      "senzaGuida": "No head",
+      "scoperte": "With vacant positions",
+      "coperta": "Covered"
+    },
+    "kpi": {
+      "persone": "People",
+      "posizioni": "Positions",
+      "scoperte": "Vacant positions",
+      "senzaGuida": "No head"
+    },
+    "divisioni": {
+      "titolo": "Divisions",
+      "descrizione": "The client's divisions with their heads, people (including the units below), positions and vacancies, from the live org chart.",
+      "quante": "Divisions",
+      "vuoto": "No divisions"
+    },
+    "direzioni": {
+      "titolo": "Directions",
+      "descrizione": "The client's directions with their heads, people, positions and vacancies, from the live org chart.",
+      "quante": "Directions",
+      "vuoto": "No directions"
+    },
+    "staff": {
+      "titolo": "CEO staff",
+      "descrizione": "The staff units of the top management (control functions and staff directions) with their heads, people, positions and vacancies, from the live org chart.",
+      "quante": "Staff units",
+      "vuoto": "No staff units"
+    }
+  },
+  "cockpitPagina": {
+    "titolo": "Cockpit",
+    "descrizione": "The ghost organisation's cockpit full page: today's indicators, headcount, parameters, alarms and interventions, and the role cockpit models with their status. Live data of the selected client.",
+    "backstage": "Back to Backstage"
+  },
+  "modelliOperativiPagina": {
+    "titolo": "Operating models",
+    "descrizione": "The catalog of operating models that describe how a tenant works."
+  },
+  "approvazioniProgetti": {
+    "titolo": "Project approvals",
+    "descrizione": "Approval requests linked to projects: start, closure, changes.",
+    "vuoto": "No project approvals",
+    "vuotoPerche": "There are no approval requests linked to a project."
   }
 }

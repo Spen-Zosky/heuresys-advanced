@@ -138,7 +138,7 @@ describe("/v1/teams/* + /v1/me/team integration (WS-4 R1b)", () => {
     expect(cfo!.members.some((m) => m.email === "antonio.parisi@rtl-bank.org" && m.role === "MEMBER")).toBe(true);
   });
 
-  it("GET /v1/me/team: solo la squadra di oggi, con «Cognome, Nome» e posizione (Il mio spazio, PC-10)", async () => {
+  it("GET /v1/me/team: solo la squadra di oggi, con «Cognome, Nome» e posizione (Il mio spazio, PC-11)", async () => {
     const r = await suite.app.inject({
       method: "GET", url: "/v1/me/team", headers: { cookie: ch(memberS.cookies) },
     });

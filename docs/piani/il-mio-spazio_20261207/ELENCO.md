@@ -8,7 +8,7 @@ sintesi: Il mio spazio misurato dal codice pagina per pagina e scheda per scheda
 
 # Il mio spazio: solo i dati della persona collegata
 
-Regola di Enzo, 2026-12-07 19:11 UTC: «in quel gruppo e nei suoi sottogruppi i dati da gestire e presentare sono solo quelli che riguardano il dominio e il perimetro dell'utente loggato, altrimenti non ha senso chiamarlo IL MIO SPAZIO». Ora è il criterio PC-10 di `.claude/skills/collaudo-frontend/CRITERI.md`.
+Regola di Enzo, 2026-12-07 19:11 UTC: «in quel gruppo e nei suoi sottogruppi i dati da gestire e presentare sono solo quelli che riguardano il dominio e il perimetro dell'utente loggato, altrimenti non ha senso chiamarlo IL MIO SPAZIO». Ora è il criterio PC-11 di `.claude/skills/collaudo-frontend/CRITERI.md`.
 
 Metodo: partenza dai verdetti del gruppo 6 del collaudo B (`docs/piani/collaudo-frontend_20261207/REGISTRO.tsv`, righe con gruppo IL MIO SPAZIO e criteri PC e RS), poi per ognuna delle 28 voci (righe 105-132 di `PERIMETRO.tsv`) e per ogni scheda: le chiamate che la pagina fa (`grep -rnoE "/v1/[^\"'?]*"` sotto `apps/web/src/app/(authenticated)/me/`), il filtro della rotta e del repository, i componenti condivisi montati (quadro degli insight, rubrica, ricerca semantica). Permessi del ruolo base misurati in produzione il 2026-12-07 in sola lettura: USER ha `position:read`, `skill:read`, `learning:read`, `matching:read`, `me:content:read`, `team:read:self`.
 

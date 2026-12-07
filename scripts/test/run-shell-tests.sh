@@ -2348,7 +2348,10 @@ cat > "$BR/gh" <<'GHFINTO'
 #!/usr/bin/env bash
 echo "$*" >> "$BR_LOG"
 case "$*" in
-  "pr list"*statusCheckRollup*) cat "$BR_ROLLUP" 2>/dev/null || true ;;
+  "pr list"*statusCheckRollup*)
+    [ -z "${BR_LISTA_ROTTA:-}" ] || exit 1
+    # con BR_JSON il gh finto applica con jq vero il filtro passato dallo script (ultimo argomento)
+    if [ -n "${BR_JSON:-}" ]; then jq -r "${!#}" "$BR_JSON"; else cat "$BR_ROLLUP" 2>/dev/null || true; fi ;;
   "pr list"*) printf '%s\n' aaa111 bbb222 ;;
   *"statuses/${BR_ROTTA:-nessuna}"*) exit 1 ;;
 esac
@@ -2396,7 +2399,31 @@ printf '%s\n' 'aaa111 MANCA' 'bbb222 MANCA' > "$BR/rollup"
 br arma 99; printf '%s\n' 'ddd444 MANCA' 'eee555 FAILURE' > "$BR/rollup"
 : > "$BR/log"; br riconcilia
 [ "$(stati failure)" = 1 ] && grep -q "statuses/ddd444 .*state=failure" "$BR/log" && ok "con rilascio armato la PR nuova riceve failure" || fail "PR nuova con blocco ($(stati failure))"
+# l'unica transizione che sbaglierebbe verso l'aperto: blocco armato, testa rimasta «success»
+printf '%s\n' 'fff666 SUCCESS' > "$BR/rollup"
+: > "$BR/log"; br riconcilia
+[ "$(stati failure)" = 1 ] && grep -q "statuses/fff666 .*state=failure" "$BR/log" && ok "armato + testa gia' success: parte una failure" || fail "success lasciata aperta con blocco ($(stati failure))"
+printf '%s\n' 'ggg777 PENDING' 'hhh888 ERROR' > "$BR/rollup"
+: > "$BR/log"; br riconcilia
+[ "$(stati failure)" = 2 ] && ok "stato pending o error: si ripubblica" || fail "pending/error non ripubblicati ($(stati failure))"
 br togli prova
+: > "$BR/log"
+out="$(BR_LOG="$BR/log" BR_LISTA_ROTTA=1 BLOCCO_GH="$BR/gh" BLOCCO_FILE="$BR/stato/rilascio-armato" BLOCCO_REPO=o/r BLOCCO_TAG_REMOTE= \
+       bash "$ROOT/scripts/blocco-rilascio.sh" riconcilia 2>&1)"; e=$?
+[ $e = 0 ] && ! grep -q "statuses/" "$BR/log" && printf '%s' "$out" | grep -q "non controllato" \
+  && ok "elenco delle PR che fallisce: esce 0, nessuna pubblicazione, lo dice" || fail "elenco fallito (exit $e: $out)"
+# il filtro jq VERO dello script: un check-run omonimo non vale come stato, lo StatusContext si'
+cat > "$BR/rollup.json" <<'ROLLUP'
+[{"headRefOid":"iii999","statusCheckRollup":[
+   {"__typename":"CheckRun","name":"rilascio-libero","conclusion":"FAILURE"},
+   {"__typename":"StatusContext","context":"rilascio-libero","state":"SUCCESS"}]},
+ {"headRefOid":"jjj000","statusCheckRollup":[
+   {"__typename":"CheckRun","name":"rilascio-libero","conclusion":"SUCCESS"}]},
+ {"headRefOid":"kkk111","statusCheckRollup":[]}]
+ROLLUP
+: > "$BR/log"; BR_JSON="$BR/rollup.json" br riconcilia
+[ "$(stati success)" = 2 ] && ! grep -q "statuses/iii999 " "$BR/log" && grep -q "statuses/jjj000 " "$BR/log" && grep -q "statuses/kkk111 " "$BR/log" \
+  && ok "filtro jq reale: legge lo StatusContext e ignora il check-run omonimo" || fail "filtro jq ($(stati success): $(grep statuses/ "$BR/log" | tr '\n' ' '))"
 rm -rf "$BR"
 # ------------------------------------------------- guardia dei valori J3* (20/11/2026)
 section "guardia valori: un testo che il codice o le migrazioni leggono non si traduce"

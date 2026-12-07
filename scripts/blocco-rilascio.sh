@@ -28,6 +28,10 @@
 #        cambiato dall'ultima volta, ripubblica «rilascio-libero» su tutte le PR aperte; altrimenti
 #        pubblica solo sulle teste aperte che non ce l'hanno o ce l'hanno diverso (GitHub limita gli
 #        stati per commit: dove e' gia' giusto non si ripubblica)
+#        FINESTRA NOTA (fino al giro dopo, al massimo il periodo di deploy-watch, 5 minuti): un commit
+#        che ha gia' «success», la cui PR era chiusa quando il rilascio si e' armato e viene riaperta
+#        (o riusato da una PR nuova) subito dopo, resta «success» finche' `riconcilia` non ripassa e
+#        pubblica «failure». Si accetta: main resta comunque ferma per accordo durante un rilascio armato.
 #   bash scripts/blocco-rilascio.sh stato-pr <sha>    pubblica «rilascio-libero» su un solo commit
 #
 # Env: BLOCCO_FILE (default ~/.local/state/heuresys-advanced/rilascio-armato) · BLOCCO_SCADENZA

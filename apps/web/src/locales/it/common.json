@@ -1170,6 +1170,12 @@
     }
   },
   "agente": {
+    "pulsante": {
+      "chiedi": "Chiedi a Heuresys AI",
+      "lavoro": "Sta lavorando…",
+      "decisione": "Una decisione per te",
+      "barra": "Chiedi all'assistente su questa pagina…"
+    },
     "nome": "Assistente",
     "cronologia": "Conversazioni",
     "mostraCronologia": "Mostra le conversazioni",

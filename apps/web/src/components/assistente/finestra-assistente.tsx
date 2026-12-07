@@ -22,7 +22,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { usePathname } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { ChevronsRight, History, Lock, Maximize2, Minimize2, PanelLeftClose, SendHorizontal, Square, SquarePen, X } from "lucide-react";
-import { AgentLauncher, AgentSymbol, Button, type AgentActivityStatus } from "@heuresys/ui";
+import { AgentSymbol, Button, type AgentActivityStatus } from "@heuresys/ui";
 import { AGENT_DEV_ENABLED, useAgentStream, type PendingApproval } from "@/lib/use-agent-stream";
 import { paginaIdonea } from "@/lib/agente/idoneita";
 import {
@@ -43,6 +43,8 @@ import { IspettoreAssistente, type ContenutoIspezionabile } from "./ispettore-as
 import { RispostaAssistente } from "./risposta-assistente";
 import { AllegaDocumento, type BozzaPronta } from "./allega-documento";
 import { ElencoConversazioni } from "./elenco-conversazioni";
+import { PulsanteAssistente } from "./pulsante-assistente";
+import { EVENTO_APRI_ASSISTENTE, eScorciatoiaAssistente, statoPulsante } from "@/lib/agente/apertura";
 
 const LARGHEZZA_DEFAULT = 880;
 const LARGHEZZA_MINIMA = 420;
@@ -204,17 +206,44 @@ function FinestraAssistente({ pathname, idonea }: { pathname: string; idonea: bo
     setAperto((a) => !a);
   };
 
+  // La barra dell'intestazione e la scorciatoia (Ctrl+J, ⌘J) aprono la finestra con il campo della
+  // domanda pronto; la scorciatoia, a finestra aperta, la chiude.
+  const apriChiudiOra = useRef(apriChiudi);
+  useLayoutEffect(() => {
+    apriChiudiOra.current = apriChiudi;
+  });
+  const apertoOra = useRef(aperto);
+  const idoneaOra = useRef(idonea);
+  useEffect(() => {
+    apertoOra.current = aperto;
+    idoneaOra.current = idonea;
+  }, [aperto, idonea]);
+  useEffect(() => {
+    const pronto = () => window.requestAnimationFrame(() => document.getElementById("agente-prompt")?.focus());
+    const apri = () => {
+      if (!apertoOra.current) apriChiudiOra.current();
+      pronto();
+    };
+    const tasto = (e: KeyboardEvent) => {
+      // Fuori dalle pagine dove l'assistente lavora la scorciatoia non apre niente, chiude soltanto.
+      if (!eScorciatoiaAssistente(e) || (!idoneaOra.current && !apertoOra.current)) return;
+      e.preventDefault();
+      const eraAperto = apertoOra.current;
+      apriChiudiOra.current();
+      if (!eraAperto) pronto();
+    };
+    window.addEventListener(EVENTO_APRI_ASSISTENTE, apri);
+    window.addEventListener("keydown", tasto);
+    return () => {
+      window.removeEventListener(EVENTO_APRI_ASSISTENTE, apri);
+      window.removeEventListener("keydown", tasto);
+    };
+  }, []);
+
   return (
     <>
       {mostraSimbolo && (
-        <AgentLauncher
-          testIdPrefix="agente"
-          label={t("agente.title")}
-          busyLabel={t("agente.inCorso")}
-          open={aperto}
-          busy={occupato}
-          onToggle={apriChiudi}
-        />
+        <PulsanteAssistente aperto={aperto} stato={statoPulsante(agent.running, agent.approval !== null)} onToggle={apriChiudi} />
       )}
       {aperto && (
         <section

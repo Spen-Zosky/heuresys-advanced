@@ -480,9 +480,9 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Origine:** istruzioni del progetto; Enzo, 2026-12-07.
 
 ### NV-02 · Sottogruppi e voci con l'iniziale di ogni parola maiuscola
-- **Domanda:** le voci di sottogruppo e di pagina hanno l'iniziale maiuscola su ogni parola piena («Contesto Generale», «Sede Centrale»)? Lettura adottata finché Enzo non dice diversamente: articoli e preposizioni restano minuscoli («Catene di Sicurezza»).
+- **Domanda:** le voci di sottogruppo e di pagina hanno l'iniziale maiuscola su ogni parola piena («Contesto Generale», «Sede Centrale»), con articoli e preposizioni minuscoli («Catene di Sicurezza»)?
 - **Difetto tipico:** «Contesto organizzativo» invece di «Contesto Generale».
-- **Origine:** Enzo, 2026-12-07 (precisa la regola «voci con iniziale maiuscola» delle istruzioni del progetto).
+- **Origine:** Enzo, 2026-12-07 (precisa la regola «voci con iniziale maiuscola» delle istruzioni del progetto; articoli e preposizioni minuscoli confermati da Enzo il 2026-12-07 alle 01:46 UTC).
 
 ### NV-03 · Il titolo è il nome della voce
 - **Domanda:** il titolo della pagina usa le stesse parole della voce di menu che la apre, nella stessa lingua?
@@ -679,4 +679,5 @@ Una riga per ogni criterio aggiunto, corretto o ritirato dopo la prima versione:
 | data | criterio | cambiamento | origine | pagina |
 |---|---|---|---|---|
 | 2026-12-07 | PC-01 | prima versione della lista: 117 criteri in 14 famiglie | messaggi di Enzo del 2026-12-07 (00:51 e 01:24 UTC), aggiunte del coordinatore, regole del repo, aggiunte di Claude | Panoramica, Contesti |
+| 2026-12-07 | NV-02 | articoli e preposizioni minuscoli: da lettura adottata a regola confermata | Enzo, 2026-12-07 01:46 UTC: «articoli e preposizioni restano minuscoli, come in «Catene di Sicurezza»» | barra laterale |
 | 2026-12-07 | ET-10 | aggiunto: il nome dice la misura vera (etichette che promettono una misura diversa da quella calcolata) | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo» | /dashboard/company, /dashboard/platform |

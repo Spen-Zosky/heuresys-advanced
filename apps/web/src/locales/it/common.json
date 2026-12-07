@@ -2002,6 +2002,36 @@
   "dettaglio": {
     "riga": "Dettaglio della riga"
   },
+  "miaPosizione": {
+    "title": "La mia posizione",
+    "description": "Dove stai nell'organizzazione: la catena delle unità dalla Direzione Generale alla tua, e la linea di riporto fino alla tua posizione. Calcolata dai dati di oggi.",
+    "posizione": "Posizione",
+    "unita": "Unità",
+    "riportiA": "Riporti a",
+    "tiRiportano": "Ti riportano",
+    "nessuno": "nessuno",
+    "posizioni_one": "{{count}} posizione",
+    "posizioni_other": "{{count}} posizioni",
+    "altrePosizioni_one": "Hai anche un'altra posizione: qui è disegnata quella in cui guidi un'unità, o la prima.",
+    "altrePosizioni_other": "Hai anche altre {{count}} posizioni: qui è disegnata quella in cui guidi un'unità, o la prima.",
+    "legenda": "A sinistra le unità, dalla Direzione Generale alla tua; a destra chi riporta a chi, fino a te. In risalto la tua unità e la tua posizione. Doppio clic su un riquadro per aprirne la scheda.",
+    "societa": "La società è {{societa}}.",
+    "catenaUnita": "La catena delle unità",
+    "lineaRiporto": "La linea di riporto delle posizioni",
+    "senzaResponsabile": "senza responsabile",
+    "vacante": "Posizione vacante",
+    "senzaPosizione": "Nessuna posizione attiva",
+    "senzaPosizioneMotivo": "Non hai una posizione assegnata nell'organizzazione del tuo cliente: la catena si disegna quando ne hai una.",
+    "aria": "La tua catena nell'organizzazione e la tua linea di riporto",
+    "livello": {
+      "GENERAL_MANAGEMENT": "Direzione Generale",
+      "DIVISION": "Divisione",
+      "DEPARTMENT": "Direzione",
+      "OFFICE": "Ufficio",
+      "BRANCH": "Filiale",
+      "altro": "Unità"
+    }
+  },
   "organigramma": {
     "riepilogoStaff": "{{staff}} unità di staff, {{persone}} persone (con il vertice)",
     "riepilogoDivisioni_one": "{{count}} divisione, {{persone}} persone",

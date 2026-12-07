@@ -2002,6 +2002,36 @@
   "dettaglio": {
     "riga": "Row detail"
   },
+  "miaPosizione": {
+    "title": "My position",
+    "description": "Where you sit in the organization: the chain of units from General Management down to yours, and the reporting line up to your position. Calculated from today's data.",
+    "posizione": "Position",
+    "unita": "Unit",
+    "riportiA": "You report to",
+    "tiRiportano": "Reporting to you",
+    "nessuno": "nobody",
+    "posizioni_one": "{{count}} position",
+    "posizioni_other": "{{count}} positions",
+    "altrePosizioni_one": "You also hold another position: the one drawn here is the unit you lead, or the first.",
+    "altrePosizioni_other": "You also hold {{count}} other positions: the one drawn here is the unit you lead, or the first.",
+    "legenda": "On the left the units, from General Management down to yours; on the right who reports to whom, up to you. Your unit and your position are highlighted. Double-click a box to open its card.",
+    "societa": "The company is {{societa}}.",
+    "catenaUnita": "The chain of units",
+    "lineaRiporto": "The reporting line of positions",
+    "senzaResponsabile": "no manager",
+    "vacante": "Vacant position",
+    "senzaPosizione": "No active position",
+    "senzaPosizioneMotivo": "You have no position assigned in your client's organization: the chain is drawn once you have one.",
+    "aria": "Your chain in the organization and your reporting line",
+    "livello": {
+      "GENERAL_MANAGEMENT": "General Management",
+      "DIVISION": "Division",
+      "DEPARTMENT": "Department",
+      "OFFICE": "Office",
+      "BRANCH": "Branch",
+      "altro": "Unit"
+    }
+  },
   "organigramma": {
     "riepilogoStaff": "{{staff}} staff units, {{persone}} people (including the top)",
     "riepilogoDivisioni_one": "{{count}} division, {{persone}} people",

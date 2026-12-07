@@ -2,7 +2,7 @@
 
 Lista viva dei criteri con cui si giudica ogni pagina, ogni sezione e ogni dato del frontend di heuresys-advanced. La usa la skill `collaudo-frontend` nel processo B (collaudo dal codice) e nel processo C; il processo A ne usa gli identificativi per classificare ciò che trova. La lista non si consulta a campione: nel processo B ogni criterio si applica a ogni pagina del perimetro, e dove non si applica si scrive perché.
 
-Criteri attivi: 155
+Criteri attivi: 156
 
 Ultimo aggiornamento: 2026-12-07 (prima versione, thread «Estendere la skill di collaudo del frontend»; NV-07 affinato e NV-09, NV-10, NV-11 nuovi dal thread «Proporre una navigazione coerente fra pagine»).
 
@@ -78,6 +78,12 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Difetto tipico:** in Struttura le famiglie di mansione sono quelle di piattaforma, senza tenant, e i ruoli uniscono catalogo comune e ruoli del tenant: chi guarda RTL vede il catalogo di tutti (/job-catalog); i modelli operativi sono l'elenco intero, senza dire quale ha scelto il tenant (/organization/operating-models).
 - **Nel codice:** repository senza filtro `tenant_id` sulla tabella del catalogo, `UNION` fra catalogo comune e righe del tenant senza una colonna d'uso, nessun conteggio delle posizioni collegate.
 - **Origine:** collaudo B del 2026-12-07, gruppo ORGANIZZAZIONE › Struttura (/job-catalog, /organization/operating-models).
+
+### PC-10 · Una voce personale mostra la persona, non il tutto
+- **Domanda:** una voce del gruppo IL MIO SPAZIO che parla della persona collegata («La mia posizione», «Il mio team») mostra solo ciò che la riguarda (la sua catena, la sua posizione, chi le riporta), invece di rimandare a una pagina del tenant intero?
+- **Difetto tipico:** «La mia posizione» rimandava all'organigramma completo di Organizzazione › Struttura, con la propria unità solo evidenziata fra decine di riquadri (/me/org-chart, rimando del 5/12).
+- **Nel codice:** una pagina `/me/*` fatta di un solo `redirect()` verso una pagina di un altro gruppo, o che monta la vista completa di un contesto (per esempio `VistaOrganigramma`) senza ridurla alla persona.
+- **Origine:** Enzo, 2026-12-07 19:07 UTC, thread «Rifare la pagina La mia posizione»: «ci vuole una pagina che si ispira a quella ma che contiene solo i dati relativi alla persona loggata [...] riprodurre l'organigramma completo non ha senso».
 
 ## VD — Verità del dato
 
@@ -952,3 +958,4 @@ Una riga per ogni criterio aggiunto, corretto o ritirato dopo la prima versione:
 | 2026-12-07 | NV-09 | aggiunto: un clic nella pagina non cambia contesto senza dirlo | Enzo, 2026-12-07 17:11 UTC, thread «Proporre una navigazione coerente fra pagine» | /admin/roles, /recruiting/requisitions |
 | 2026-12-07 | NV-10 | aggiunto: schede e barra seguono una regola sola | Enzo, 2026-12-07 17:11 UTC, thread «Proporre una navigazione coerente fra pagine» | /career-succession, /admin/roles |
 | 2026-12-07 | NV-11 | aggiunto: la navigazione si giudica sull'intero sistema | Enzo, 2026-12-07 17:11 UTC, thread «Proporre una navigazione coerente fra pagine» | barra delle schede, tutte le pagine |
+| 2026-12-07 | PC-10 | aggiunto: una voce personale mostra la persona, non il tutto | Enzo, 2026-12-07 19:07 UTC, thread «Rifare la pagina La mia posizione» | /me/org-chart |

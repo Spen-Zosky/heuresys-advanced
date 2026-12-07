@@ -1,20 +1,18 @@
 "use client";
 
 /**
- * apps/web/src/components/assistente/pulsante-assistente.tsx — il pulsante dell'assistente e la barra
- * «Chiedi all'assistente» dell'intestazione (richiesta di Enzo del 2026-12-07: il fumetto di prima
- * era «troppo anonimo e poco visibile»; proposta A + C con l'icona delle scintille).
- *
- * Il pulsante è una pillola luminosa in basso a destra con il nome e tre stati: a riposo, al lavoro
- * (l'icona e l'alone si animano, solo se il sistema non chiede movimento ridotto) e una decisione che
- * aspetta la persona (contorno e distintivo ambra). Sul telefono resta il solo cerchio con l'icona.
- * La barra sta nell'intestazione sugli schermi larghi e apre la stessa finestra. Componenti di questa
- * applicazione: le parole vengono dalle traduzioni e l'apertura da `lib/agente/apertura.ts`.
+ * apps/web/src/components/assistente/pulsante-assistente.tsx — il pulsante dell'assistente, scelto da
+ * Enzo il 2026-12-07 fra gli esempi (`/mnt/project-files/assistente-pulsante/`, variante 3 con
+ * l'icona F): un'etichetta compatta «AI» con la H di Heuresys, in basso a destra, tenue e senza
+ * alone, con tre stati. A riposo «AI»; al lavoro «AI…» con un piccolo cerchio che gira (solo se il
+ * sistema non chiede movimento ridotto: il testo dice comunque che sta lavorando); una decisione che
+ * aspetta la persona con il distintivo ambra. Il nome intero («Chiedi a Heuresys AI», con la
+ * scorciatoia) sta nel nome accessibile e nel suggerimento. Componente di questa applicazione: le
+ * parole vengono dalle traduzioni.
  */
-import { useSyncExternalStore } from "react";
+import { useId, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
-import { Sparkles } from "lucide-react";
-import { chiediAperturaAssistente, etichettaScorciatoia, type StatoPulsante } from "@/lib/agente/apertura";
+import { etichettaScorciatoia, type StatoPulsante } from "@/lib/agente/apertura";
 
 const nessunCambio = () => () => {};
 
@@ -24,7 +22,23 @@ function useScorciatoia(): string {
   return piattaforma === null ? "" : etichettaScorciatoia(piattaforma);
 }
 
-const SFONDO = "bg-[linear-gradient(135deg,#3b6fd8_0%,#5b4fd6_55%,#8a45d6_100%)]";
+/** La H di Heuresys con la scintilla, nel colore di marca sfumato (icona F degli esempi). */
+function SegnoHeuresysAI({ className }: { className?: string }) {
+  const id = useId();
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke={`url(#${id})`} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#6aa8ff" />
+          <stop offset="0.55" stopColor="#8b7cf8" />
+          <stop offset="1" stopColor="#c07af5" />
+        </linearGradient>
+      </defs>
+      <path d="M5 4v16M14 9v11M5 12h9" />
+      <path d="M18.5 2.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill={`url(#${id})`} strokeWidth={1} />
+    </svg>
+  );
+}
 
 export function PulsanteAssistente({
   aperto,
@@ -37,9 +51,9 @@ export function PulsanteAssistente({
 }) {
   const { t } = useTranslation("common");
   const scorciatoia = useScorciatoia();
-  const testo =
-    stato === "decisione" ? t("agente.pulsante.decisione") : stato === "lavoro" ? t("agente.pulsante.lavoro") : t("agente.pulsante.chiedi");
-  const nome = stato === "riposo" ? testo : `${t("agente.pulsante.chiedi")}, ${testo}`;
+  const chiedi = t("agente.pulsante.chiedi");
+  const nome =
+    stato === "decisione" ? `${chiedi}, ${t("agente.pulsante.decisione")}` : stato === "lavoro" ? `${chiedi}, ${t("agente.pulsante.lavoro")}` : chiedi;
   return (
     <button
       type="button"
@@ -49,59 +63,33 @@ export function PulsanteAssistente({
       aria-expanded={aperto}
       aria-haspopup="dialog"
       aria-keyshortcuts="Control+J Meta+J"
-      title={scorciatoia ? `${t("agente.pulsante.chiedi")} (${scorciatoia})` : t("agente.pulsante.chiedi")}
+      title={scorciatoia ? `${nome} (${scorciatoia})` : nome}
       onClick={onToggle}
       className={[
-        "group fixed bottom-5 right-5 z-40 inline-flex h-12 items-center gap-2 rounded-full text-white",
-        "w-12 justify-center sm:w-auto sm:justify-start sm:pl-3 sm:pr-4",
-        SFONDO,
-        "shadow-[0_10px_30px_-8px_rgba(91,79,214,0.75)] transition-transform",
-        "hover:-translate-y-0.5 hover:shadow-[0_14px_36px_-8px_rgba(91,79,214,0.9)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-        stato === "decisione" ? "ring-2 ring-amber-400" : "ring-1 ring-white/25",
+        "fixed bottom-5 right-5 z-40 inline-flex h-[34px] items-center gap-1.5 rounded-full pl-2.5 pr-3 text-[13px] font-semibold",
+        "border border-primary/45 bg-background text-primary shadow-sm transition-colors",
+        "hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
       ].join(" ")}
     >
-      {stato !== "riposo" && (
+      {/* Il velo di colore sta sopra un fondo opaco: le righe delle tabelle sotto non trapelano. */}
+      <span aria-hidden className={`pointer-events-none absolute inset-0 rounded-full ${aperto ? "bg-primary/20" : "bg-primary/10"}`} />
+      <SegnoHeuresysAI className="relative h-4 w-4 shrink-0" />
+      <span className="relative">{stato === "lavoro" ? t("agente.pulsante.etichettaLavoro") : t("agente.pulsante.etichetta")}</span>
+      {stato === "lavoro" && (
         <span
           aria-hidden
           data-testid="agente-launcher-busy"
-          className={`pointer-events-none absolute inset-0 rounded-full motion-safe:animate-ping motion-reduce:hidden ${stato === "decisione" ? "bg-amber-400/25" : "bg-white/20"}`}
+          className="relative h-3 w-3 shrink-0 rounded-full border-2 border-primary/30 border-t-primary motion-safe:animate-spin motion-reduce:hidden"
         />
-      )}
-      <Sparkles aria-hidden className={`relative h-5 w-5 shrink-0 ${stato === "lavoro" ? "motion-safe:animate-spin [animation-duration:2.4s]" : ""}`} />
-      <span className="relative hidden whitespace-nowrap text-sm font-semibold sm:inline">{testo}</span>
-      {stato === "riposo" && scorciatoia && (
-        <kbd className="relative hidden rounded border border-white/30 bg-white/15 px-1.5 py-0.5 font-sans text-[11px] font-medium sm:inline">
-          {scorciatoia}
-        </kbd>
       )}
       {stato === "decisione" && (
         <span
           aria-hidden
-          className="absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-background bg-amber-400 px-1 text-[11px] font-bold text-black"
+          data-testid="agente-launcher-busy"
+          className="absolute -right-1.5 -top-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full border-2 border-background bg-amber-400 px-0.5 text-[10px] font-bold text-black"
         >
           1
         </span>
-      )}
-    </button>
-  );
-}
-
-/** La barra dell'intestazione: invita a chiedere senza cercare il pulsante. Solo su schermi larghi. */
-export function BarraChiediAssistente() {
-  const { t } = useTranslation("common");
-  const scorciatoia = useScorciatoia();
-  return (
-    <button
-      type="button"
-      data-testid="agente-barra-chiedi"
-      aria-keyshortcuts="Control+J Meta+J"
-      onClick={chiediAperturaAssistente}
-      className="ml-2 hidden h-9 w-80 items-center gap-2 rounded-full border border-primary/40 bg-[linear-gradient(90deg,rgba(59,111,216,0.10),rgba(138,69,214,0.10))] px-3 text-left text-sm text-muted-foreground transition-colors hover:border-primary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring xl:flex"
-    >
-      <Sparkles aria-hidden className="h-4 w-4 shrink-0 text-primary" />
-      <span className="min-w-0 flex-1 truncate">{t("agente.pulsante.barra")}</span>
-      {scorciatoia && (
-        <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-sans text-[11px] font-medium text-muted-foreground">{scorciatoia}</kbd>
       )}
     </button>
   );

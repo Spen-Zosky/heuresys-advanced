@@ -44,7 +44,7 @@ import { RispostaAssistente } from "./risposta-assistente";
 import { AllegaDocumento, type BozzaPronta } from "./allega-documento";
 import { ElencoConversazioni } from "./elenco-conversazioni";
 import { PulsanteAssistente } from "./pulsante-assistente";
-import { EVENTO_APRI_ASSISTENTE, eScorciatoiaAssistente, statoPulsante } from "@/lib/agente/apertura";
+import { eScorciatoiaAssistente, statoPulsante } from "@/lib/agente/apertura";
 
 const LARGHEZZA_DEFAULT = 880;
 const LARGHEZZA_MINIMA = 420;
@@ -206,8 +206,8 @@ function FinestraAssistente({ pathname, idonea }: { pathname: string; idonea: bo
     setAperto((a) => !a);
   };
 
-  // La barra dell'intestazione e la scorciatoia (Ctrl+J, ⌘J) aprono la finestra con il campo della
-  // domanda pronto; la scorciatoia, a finestra aperta, la chiude.
+  // La scorciatoia (Ctrl+J, ⌘J) apre la finestra con il campo della domanda pronto e, a finestra
+  // aperta, la chiude.
   const apriChiudiOra = useRef(apriChiudi);
   useLayoutEffect(() => {
     apriChiudiOra.current = apriChiudi;
@@ -220,10 +220,6 @@ function FinestraAssistente({ pathname, idonea }: { pathname: string; idonea: bo
   }, [aperto, idonea]);
   useEffect(() => {
     const pronto = () => window.requestAnimationFrame(() => document.getElementById("agente-prompt")?.focus());
-    const apri = () => {
-      if (!apertoOra.current) apriChiudiOra.current();
-      pronto();
-    };
     const tasto = (e: KeyboardEvent) => {
       // Fuori dalle pagine dove l'assistente lavora la scorciatoia non apre niente, chiude soltanto.
       if (!eScorciatoiaAssistente(e) || (!idoneaOra.current && !apertoOra.current)) return;
@@ -232,12 +228,8 @@ function FinestraAssistente({ pathname, idonea }: { pathname: string; idonea: bo
       apriChiudiOra.current();
       if (!eraAperto) pronto();
     };
-    window.addEventListener(EVENTO_APRI_ASSISTENTE, apri);
     window.addEventListener("keydown", tasto);
-    return () => {
-      window.removeEventListener(EVENTO_APRI_ASSISTENTE, apri);
-      window.removeEventListener("keydown", tasto);
-    };
+    return () => window.removeEventListener("keydown", tasto);
   }, []);
 
   return (

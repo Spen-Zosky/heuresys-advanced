@@ -173,9 +173,6 @@ import { StepUpDialog } from "../../components/step-up-dialog";
 import { SectionTabs, SECTION_TAB_GROUPS, SECTION_TABS } from "../../components/section-tabs";
 import { chiaviNomePaginaNegata, pageVerdict, permessiGuardiaScheda } from "../../lib/page-guard";
 import { PannelloAgente } from "../../components/assistente/finestra-assistente";
-import { BarraChiediAssistente } from "../../components/assistente/pulsante-assistente";
-import { AGENT_DEV_ENABLED } from "@/lib/use-agent-stream";
-import { paginaIdonea } from "@/lib/agente/idoneita";
 import { ContestoAgenteProvider } from "../../lib/agente/contesto";
 import { SchedeProvider } from "@/components/scheda-rapida";
 import { CorpoGruppo, useScorrimentoMenu } from "../../components/menu-laterale";
@@ -657,9 +654,6 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
           // nome è la violazione `label-content-name-mismatch` misurata su 97 pagine. È
           // decorativo: si nasconde ai lettori di schermo invece di cambiare il nome.
           logoBadge={<HeuresysLogoBadge aria-hidden="true">{t("shell:brand.badge")}</HeuresysLogoBadge>}
-          // La barra «Chiedi all'assistente» (richiesta di Enzo del 2026-12-07): sugli schermi larghi
-          // e solo dove l'assistente lavora; apre la stessa finestra del pulsante in basso a destra.
-          leftExtras={AGENT_DEV_ENABLED && paginaIdonea(pathname) !== null ? <BarraChiediAssistente /> : undefined}
           rightExtras={<AvvisoBozzaConsolidamento abilitato={(ifaces.data?.routes ?? []).some((r) => r.route === "/consolidation" && r.allowed)} />}
         />
       }

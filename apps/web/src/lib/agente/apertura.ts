@@ -1,19 +1,8 @@
 /**
- * apps/web/src/lib/agente/apertura.ts — come si apre l'assistente da qualunque punto della pagina
- * (richiesta di Enzo del 2026-12-07: un pulsante che dica «strumento potente», più una barra
- * «Chiedi all'assistente» nell'intestazione).
- *
- * L'intestazione e la finestra dell'assistente sono montate in due rami diversi del layout: la barra
- * chiede l'apertura con un evento del browser, la finestra lo ascolta. La scorciatoia è Ctrl+J (⌘J
- * sul Mac): Ctrl+K è già la ricerca dei comandi dell'intestazione.
+ * apps/web/src/lib/agente/apertura.ts — la scorciatoia e lo stato del pulsante dell'assistente
+ * (richiesta di Enzo del 2026-12-07). La scorciatoia è Ctrl+J (⌘J sul Mac): Ctrl+K è già la ricerca
+ * dei comandi dell'intestazione.
  */
-export const EVENTO_APRI_ASSISTENTE = "heuresys:apri-assistente";
-
-/** Chiede alla finestra dell'assistente di aprirsi con il campo della domanda pronto. */
-export function chiediAperturaAssistente(): void {
-  if (typeof window === "undefined") return;
-  window.dispatchEvent(new CustomEvent(EVENTO_APRI_ASSISTENTE));
-}
 
 type Tasto = { key: string; ctrlKey: boolean; metaKey: boolean; altKey: boolean; shiftKey: boolean };
 

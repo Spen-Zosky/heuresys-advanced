@@ -1174,7 +1174,8 @@
       "chiedi": "Ask Heuresys AI",
       "lavoro": "Working…",
       "decisione": "A decision for you",
-      "barra": "Ask the assistant about this page…"
+      "etichetta": "AI",
+      "etichettaLavoro": "AI…"
     },
     "nome": "Assistant",
     "cronologia": "Conversations",

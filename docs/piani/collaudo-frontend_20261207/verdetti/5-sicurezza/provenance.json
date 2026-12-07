@@ -1,0 +1,1083 @@
+{
+  "rotta": "/provenance",
+  "gruppo": "SICUREZZA E CONFORMITÀ",
+  "sottogruppo": "Registri",
+  "voce": "Registro di provenienza",
+  "file": "apps/web/src/app/(authenticated)/provenance/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 il nome del gruppo SICUREZZA E CONFORMITÀ è in maiuscolo"
+    },
+    {
+      "criteri": [
+        "NV-05",
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "la divisione dello spazio fra le colonne si vede solo a schermo",
+      "misura": "processo A: schermata a 1440 px della tabella",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento si vede solo a schermo",
+      "misura": "processo A: schermata a 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a schermo",
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il tempo si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "gli errori di rete e di console si leggono dal vivo",
+      "misura": "processo A: console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "la conformità WCAG si misura dal vivo",
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il contesto dell'assistente si prova dal vivo",
+      "misura": "processo A: domanda all'assistente «da dove vengono le competenze di RTL e quante sono in conflitto?» con il DATA_STEWARD di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:101-150 provenienza delle righe: perimetro di Registri"
+    },
+    {
+      "criteri": [
+        "PC-02",
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:103 titolo e descrizione senza azienda né data; le due sezioni (provenance/page.tsx:108, provenance/page.tsx:124) non dicono di quale azienda parlano",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Perimetro e data sotto il titolo: «RTL Bank · righe importate al …»"
+    },
+    {
+      "criteri": [
+        "PC-03",
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:36-40 qui le tabelle hanno il loro nome in parole, nella sorella Registro delle righe generate restano nomi tecnici (generated-origins/page.tsx:54); le ossature sono uguali (tavola B5 nella scheda)",
+      "gravita": "lieve",
+      "classe": "sottogruppo-registri-disomogeneo",
+      "proposta": "Lo stesso nome parlante delle tabelle nei due registri"
+    },
+    {
+      "criteri": [
+        "PC-04",
+        "VA-03",
+        "VA-04",
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:81-91 sintesi e provenance/page.tsx:93-99 scomposizione per tabella, ma nessuna tendenza (righe per mese, conflitti aperti e chiusi) e nessun confronto",
+      "gravita": "media",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Andamento delle importazioni e dei conflitti per mese, e la data dell'ultima importazione per tabella"
+    },
+    {
+      "criteri": [
+        "PC-05",
+        "VD-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:89 il riquadro «In conflitto» conta i soli conflitti, provenance/page.tsx:98 la colonna «In conflitto» somma conflitti e respinte: le parti non tornano al tutto",
+      "gravita": "media",
+      "classe": "stessa-misura-da-calcolatori-diversi",
+      "proposta": "Due misure con due nomi: «In conflitto» e «Respinte», uguali in riquadro e tabella"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/provenance/service.ts:15-20 chi è di piattaforma vede le righe di tutte le aziende; schemas/provenance.ts:16 l'azienda arriva e la pagina non ha né colonna né filtro Azienda",
+      "gravita": "media",
+      "classe": "mandato-piattaforma-senza-tenant",
+      "proposta": "Colonna e filtro Azienda per chi guarda più aziende"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una pagina per la provenienza delle righe importate"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è un catalogo comune"
+    },
+    {
+      "criteri": [
+        "VD-02",
+        "VA-13",
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "schemas/provenance.ts:14-33 sistema d'origine, riga d'origine, corsa d'importazione, data, chi ha approvato arrivano e la tabella mostra solo tabelle, confidenza, marcatori e stato (provenance/page.tsx:42-58); schemas/provenance.ts:53-63 superate, assistite e approvate per tabella si calcolano e non si mostrano",
+      "gravita": "media",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Colonne: sistema d'origine, data, corsa, approvato da; nella sintesi per tabella anche superate e approvate"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:86 una confidenza assente è «—», non zero; provenance/page.tsx:117 il vuoto ha il suo testo"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "la credibilità di confidenze e conteggi si vede sui dati",
+      "misura": "processo A: confidenza media e conteggi con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:86-88 percentuali con la loro base: le righe del registro"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:81-91 i riquadri contano tutto il registro da sempre, senza dirlo",
+      "gravita": "lieve",
+      "classe": "misura-senza-periodo",
+      "proposta": "«dal … al …» accanto ai riquadri"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "registro tecnico, non dato d'industria"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:48-54 i marcatori sono vuoti quando nessuna riga è assistita o approvata",
+      "misura": "processo A: colonne Tabella sorgente e Marcatori con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "righe di prova non si vedono dal codice",
+      "misura": "processo A: righe di prova nel registro di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/provenance/repository.ts:100-110 conteggi calcolati dal server su tutto l'insieme"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra date (la data scartata è in VD-02)"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:143 una riga per legame"
+    },
+    {
+      "criteri": [
+        "VD-13",
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun raggiungimento né previsione"
+    },
+    {
+      "criteri": [
+        "VA-01",
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la domanda di ADR-0041 e dell'invariante I23 è «questo dato è nativo, importato o ibrido?»: il glossario la definisce (common.json:2415) e la pagina non la usa; mostra tabelle e stati di convalida, non la natura del dato",
+      "gravita": "media",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Per ogni tabella la sua natura (nativa, importata, ibrida) e la quota di righe importate"
+    },
+    {
+      "criteri": [
+        "VA-02",
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin.json:1861 la pagina si presenta come audit «AI-Act / GDPR art.22», ma il DPO non ha provenance:read (000423_r2_dpo_nucleo_gdpr.sql:47-53) e il registro descrive righe importate, non decisioni automatizzate su persone; provenance/page.tsx:19-23 lo stesso nel commento",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Descrizione per ciò che è: «Da dove vengono le righe importate e quanto sono affidabili»; il DPO fra i lettori, se la pagina serve all'audit"
+    },
+    {
+      "criteri": [
+        "VA-05",
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lib/quadro-aree.ts:53-69 /provenance non ha nessuna area del quadro: conflitti e righe superate non diventano un segnale con il perché e la proposta",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una lente «righe in conflitto da risolvere» con l'elenco e chi deve decidere (il DATA_STEWARD)"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:93-99 scomposizione per tabella di destinazione"
+    },
+    {
+      "criteri": [
+        "VA-08",
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/provenance/repository.ts:79 le righe sono in ordine di data, non di urgenza; dalle righe in conflitto nessun passo verso la loro risoluzione",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Prima le righe in conflitto, con il rimando alla coda del DATA_STEWARD"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proiezione"
+    },
+    {
+      "criteri": [
+        "VA-10",
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "densità piena, niente di superfluo"
+    },
+    {
+      "criteri": [
+        "VA-14",
+        "VA-15",
+        "VA-16",
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano, coda, obbligo o scenario"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "riquadri, sintesi per tabella ed elenco"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico, organigramma o grafo"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:36-40 il nome delle tabelle in parole"
+    },
+    {
+      "criteri": [
+        "RA-06",
+        "RA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:46 e provenance/page.tsx:86 percentuali col formato comune e un decimale"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:87 il riquadro degli approvati ha sempre il colore del successo, anche quando la quota è bassa",
+      "gravita": "lieve",
+      "classe": "stato-senza-colore-di-significato",
+      "proposta": "Colore secondo una soglia dichiarata"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin.json:1881 «Marcatori», admin.json:1879 «Confidenza»: non dicono a chi guarda che cosa significano",
+      "gravita": "lieve",
+      "classe": "testo-tecnico-a-video",
+      "proposta": "«Chi l'ha trattata» (assistente, persona); «Affidabilità della corrispondenza»"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin.json:1871 «Confidenza media»: nessuna spiegazione di come si calcola la confidenza di corrispondenza",
+      "gravita": "lieve",
+      "classe": "indicatore-senza-glossario",
+      "proposta": "Aiuto sul riquadro con il metodo"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin.json:1883 «Conf. media», abbreviazione; provenance/page.tsx:39 una tabella non censita mostra il nome tecnico",
+      "gravita": "lieve",
+      "classe": "codice-tecnico-a-video",
+      "proposta": "«Affidabilità media»; censire tutte le tabelle"
+    },
+    {
+      "criteri": [
+        "ET-04",
+        "ET-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin.json:1861 «Lineage di ingestione», «record», «mapping», «AI-Act»; admin.json:1863 il titolo della sezione è «Record»",
+      "gravita": "lieve",
+      "classe": "termine-inglese-nel-testo-italiano",
+      "proposta": "«Provenienza delle righe importate»; sezione «Le righe»"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "un termine per concetto"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna persona a video"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin.json:1887 lo stato della singola riga è «Valide», «Superate», «Respinte» al plurale (admin.json:1888-1890)",
+      "gravita": "lieve",
+      "classe": "plurale-senza-singolare",
+      "proposta": "Stato al singolare per la riga, plurale nelle intestazioni dei conteggi"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json:1864-1865 il vuoto e l'errore hanno un testo"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aiuto presente: la mancanza è in ET-02"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun nome per due concetti"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json:1877-1884 intestazioni in parole"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:42-58 cinque colonne"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:73-77 e provenance/page.tsx:142 pagine dal server"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/provenance/repository.ts:79 ordine fisso per data, nessun ordinamento per colonna",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ordinamento per confidenza e per stato"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "schemas/provenance.ts:36-45 l'API accetta tabella, origine, corsa, confidenza minima, assistita, approvata; provenance/page.tsx:125-134 la pagina offre solo lo stato",
+      "gravita": "lieve",
+      "classe": "filtri-dell-api-non-esposti",
+      "proposta": "Filtri per tabella, confidenza e corsa"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:56-57 lo stato chiude la riga"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:86 «—» per la confidenza assente"
+    },
+    {
+      "criteri": [
+        "TB-10",
+        "IN-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:240-300 il clic sulla riga apre la scheda che ripete le colonne: non porta alla riga di destinazione né alla corsa d'importazione",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "La riga apre il dato di destinazione e la corsa che l'ha importata"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:95 totale per tabella"
+    },
+    {
+      "criteri": [
+        "SP-01",
+        "SP-08",
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna sezione affiancata, modulo di scrittura o scheda"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:105 i riquadri di sintesi aprono la pagina"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tre blocchi corti: riquadri, sintesi, righe paginate"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:103 PageHeader"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:102 max-w-7xl"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "gerarchia di titolo, riquadri, sezioni"
+    },
+    {
+      "criteri": [
+        "IN-02",
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando finto né destinato al diniego: la pagina legge soltanto"
+    },
+    {
+      "criteri": [
+        "IN-04",
+        "IN-05",
+        "IN-06",
+        "IN-08",
+        "IN-11",
+        "IN-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di sola lettura senza finestre né rimandi"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il filtro si presenta come tale"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:66 il filtro di stato vive nella pagina e non nell'indirizzo",
+      "gravita": "lieve",
+      "classe": "filtri-fuori-dall-indirizzo",
+      "proposta": "Stato nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "shell.json:77 «Registro di provenienza» con «provenienza» minuscolo; app/(authenticated)/layout.tsx:546 inizialeMaiuscola alza solo la prima lettera",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "«Registro di Provenienza»"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json:1860 il titolo è il nome della voce"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "provenance:read l'hanno PLATFORM_ADMIN, TENANT_ADMIN (000171_provenance_permission_seed_and_ui.sql:13-20), PLATFORM_OPERATOR (000422_r9_platform_operator_e_sales.sql:67) e DATA_STEWARD (000449_r6b_data_steward.sql:13)",
+      "misura": "processo A: voce e pagina con il DATA_STEWARD e il TENANT_ADMIN di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "shell.json:77 la voce è nella barra laterale"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il percorso visibile si vede dal vivo",
+      "misura": "processo A: percorso visibile e ritorno a Sicurezza e conformità",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la provenienza è del perimetro Registri"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:145-147 rotella (StatoCaricamento)",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro con la forma della tabella"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin.json:1865 «Nessun record di lineage.» senza motivo né passo dopo",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Perché è vuoto e da dove arrivano le righe"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:148-157 StatoErrore con l'errore dell'API"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:136-148 nessun motivo di diniego passato alla tabella",
+      "misura": "processo A: pagina aperta da un ruolo senza provenance:read",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:142 pagine e totale dal server"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale sulla pagina: la mancanza è in AG-01"
+    },
+    {
+      "criteri": [
+        "AG-03",
+        "AG-06",
+        "AG-09",
+        "AG-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta, testo d'agente o verifica dichiarata"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "schemas/provenance.ts:23 e schemas/provenance.ts:31 corsa d'importazione e approvatore arrivano e non si mostrano: non si vede chi ha importato o approvato una riga né quando",
+      "gravita": "media",
+      "classe": "nessun-registro-delle-modifiche",
+      "proposta": "Colonne «importata il, dalla corsa» e «approvata da»"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:81-91 cinque riquadri e nessuna frase",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "«N righe importate; M in conflitto da risolvere, la più vecchia del …»"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "parità fra assistente e pagina",
+      "misura": "python docs/kb/tools/check_concetti_agente.py e una domanda all'assistente sulla provenienza con il DATA_STEWARD di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:57 lo stato è scritto, non solo colorato"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:127 il filtro ha il suo nome accessibile"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:45 tabella sorgente in text-xs grigio",
+      "misura": "processo A: misura del testo",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "ordine dei titoli",
+      "misura": "processo A: axe heading-order",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-02",
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato sensibile né aggregato"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun dato di persona: metadati di importazione"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "000171_provenance_permission_seed_and_ui.sql:13 la voce chiede provenance:read; la pagina non mostra classi di dato HR"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il TENANT_ADMIN legge metadati di importazione, non contenuti HR"
+    },
+    {
+      "criteri": [
+        "MK-01",
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "provenance/page.tsx:42-58 né chi né quando: il Change Audit di SAP SuccessFactors dice chi ha cambiato che cosa e quando, anche per importazioni e API",
+      "gravita": "media",
+      "classe": "nessun-registro-delle-modifiche",
+      "proposta": "Chi, che cosa, quando per ogni riga importata, con il nome della persona"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "segnaposto si vedono dal vivo",
+      "misura": "processo A: pagina con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'ingestione dal vecchio sistema è chiusa (ADR-0038): se il registro riceve ancora righe dipende dalle corse d'importazione",
+      "misura": "processo A: data dell'ultima riga del registro con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione a video"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina mostra righe di un registro, non regole o impostazioni in vigore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna soglia né confronto su grandezze che maturano"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra a una persona un punteggio calcolato su di lei (rischio, capacità, potenziale): ADR-0031 non ha qui un oggetto"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non tiene decisioni in attesa"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è una pagina di controllo degli agenti e non mostra agenti da governare"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Assistito AI» compare solo sulle righe che registrano il modello che le ha mappate (provenance/page.tsx:51, modules/provenance/repository.ts:108): l'etichetta dice il vero"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina nomina un modello di mappatura, non un agente con un mandato"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la rotta non apre nessuna area del quadro (lib/quadro-aree.ts:21-70 non la elenca) e il quadro senza aree non si disegna (components/quadro-insight.tsx:93): la pagina non mostra segnali degli agenti"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale né proposta di agenti nella pagina"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la riga porta il tenant (modules/provenance/repository.ts:29) e la lettura lo filtra per il perimetro di chi guarda (modules/provenance/repository.ts:52-54, modules/provenance/service.ts:15-20)"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina mostra origini e identificativi di righe, non valori riservati"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha un modulo in cui la persona scriva qualcosa di sé"
+    }
+  ]
+}

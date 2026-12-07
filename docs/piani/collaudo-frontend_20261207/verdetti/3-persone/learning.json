@@ -1,0 +1,895 @@
+{
+  "rotta": "/learning",
+  "gruppo": "GESTIONE DELLE PERSONE",
+  "sottogruppo": "Formazione",
+  "voce": "Panoramica della formazione",
+  "file": "apps/web/src/app/(authenticated)/learning/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-05",
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "chiamate e console si leggono solo a pagina aperta",
+      "misura": "processo A: rete e console all'apertura e a ogni comando della pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "catalogo dei moduli formativi della banca e della piattaforma: dati del sottogruppo Formazione"
+    },
+    {
+      "criteri": [
+        "PC-02",
+        "PC-05",
+        "PC-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "learning/page.tsx:83-91 il conteggio separa i moduli di piattaforma da quelli dell'azienda e le parti sommano il totale per costruzione (locales/it/hr.json:808)"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Panoramica è una DataTablePanel con schede dentro (learning/page.tsx:77-132), Obbligatoria una pagina con carte e tabella a mano (learning/mandatory/page.tsx:57-133), Percorsi una carta (learning/paths/page.tsx:21-23), Iniziative una DataTablePanel con moduli (learning/training-initiatives/page.tsx:50-74)",
+      "gravita": "media",
+      "classe": "sottogruppo-formazione-disomogeneo",
+      "proposta": "ossatura comune del sottogruppo: sintesi, tendenza, eccezioni, dettaglio, con la Panoramica che riassume le sorelle"
+    },
+    {
+      "criteri": [
+        "PC-04",
+        "SP-02",
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "learning/page.tsx:107-131 una «Panoramica» che si apre con ricerca, modulo di creazione e tabella del catalogo: niente sintesi, tendenza o eccezioni",
+      "gravita": "grave",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "panoramica vera: ore di formazione, completamenti, obbligatoria in regola, iniziative in calendario, con l'andamento a 36 mesi; il catalogo in una scheda"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "catalogo senza dati di persona; il filtro di tenant sta nell'API dei moduli, che qui non ho letto",
+      "misura": "su RTL e su Heuresys System: /v1/learning-modules non mostra moduli dell'altro tenant",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "learning/page.tsx:62-67 il catalogo comune (77 moduli di piattaforma, misura scritta nel codice) arriva intero accanto ai 15 dell'azienda senza dire quali la banca usa davvero né con quante persone",
+      "gravita": "media",
+      "classe": "catalogo-senza-scelta-del-tenant",
+      "proposta": "colonne Iscritti e Completamenti per modulo; i moduli comuni mai usati in una scheda «Catalogo comune»"
+    },
+    {
+      "criteri": [
+        "VD-01",
+        "VD-04",
+        "VD-07",
+        "VD-09",
+        "VD-12"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "learning/page.tsx:63 il commento misura 92 moduli (77 più 15) al 2026-08-17; titoli e durate arrivano dal database",
+      "misura": "su RTL: totale e ripartizione oggi, titoli doppi fra moduli comuni e dell'azienda, durate plausibili, presenza dei moduli del credito (antiriciclaggio, MiFID, IVASS, sicurezza sul lavoro), nessun residuo di prova",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-02",
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "packages/shared/src/schemas/learning-modules.ts:32-45 descrizione, tipo, modalità di erogazione e date arrivano e non si vedono; learning-modules.ts:48-54 l'API accetta i filtri per origine, tipo e modalità, la pagina manda solo la ricerca (learning/page.tsx:57-61)",
+      "gravita": "media",
+      "classe": "filtri-dell-api-non-esposti",
+      "proposta": "colonne Tipo ed Erogazione, filtri Origine, Tipo, Erogazione con «Tutti»"
+    },
+    {
+      "criteri": [
+        "VD-03",
+        "VD-05",
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "learning/page.tsx:83-91 conteggio solo a dati arrivati, dal totale dell'API; «Durata (min)» dichiara l'unità (locales/it/hr.json:815)"
+    },
+    {
+      "criteri": [
+        "VD-06",
+        "VD-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura di flusso e nessuna data a video"
+    },
+    {
+      "criteri": [
+        "VD-08",
+        "TB-09"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "learning/page.tsx:26 la durata è «—» quando manca",
+      "misura": "su RTL: quanti moduli senza durata",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VA-01",
+        "VA-02",
+        "VA-03",
+        "VA-04",
+        "VA-07",
+        "VA-09",
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la voce promette la panoramica della formazione e la pagina risponde «quali moduli esistono»: nessuna domanda di lavoro (quanta formazione, chi è indietro, quanto costa), nessun confronto, andamento a 36 mesi, scomposizione o proiezione",
+      "gravita": "grave",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "rispondere a «la banca forma abbastanza e le persone giuste?»: ore per persona e per unità, andamento, confronto con l'anno prima, piano dell'anno"
+    },
+    {
+      "criteri": [
+        "VA-05",
+        "VA-06",
+        "VA-08",
+        "AG-01",
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale né frase di sintesi: obbligatoria scaduta, moduli senza iscritti, unità senza formazione nell'anno",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "segnali dell'agente della formazione con il perché e la proposta"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "learning/page.tsx:110-124 ricerca e modulo di creazione occupano la prima scheda, la tabella sta sotto",
+      "gravita": "lieve",
+      "classe": "modulo-di-creazione-sopra-il-titolo",
+      "proposta": "creazione dietro un pulsante nell'intestazione"
+    },
+    {
+      "criteri": [
+        "VA-11",
+        "ET-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "learning/page.tsx:22-23 il codice è colonna secondaria, visibile solo nel dettaglio"
+    },
+    {
+      "criteri": [
+        "VA-12",
+        "TB-10",
+        "IN-01",
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la riga non apre iscritti, completamenti, percorsi che contengono il modulo: si apre la scheda di riga che ripete le colonne (components/data-table-panel.tsx:297-311)",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "finestra del modulo con iscritti, esiti, percorsi e competenze che sviluppa"
+    },
+    {
+      "criteri": [
+        "VA-14",
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano né coda in pagina"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "una panoramica resa come tabulato",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "indicatori e andamento in testa"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-08",
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05",
+        "RA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "learning/page.tsx:26 la durata in minuti grezzi senza formato («480» invece di «8 ore»)",
+      "gravita": "lieve",
+      "classe": "periodo-grezzo-a-video",
+      "proposta": "durata in ore e minuti con `fmt`"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "learning/page.tsx:31-33 pastiglia dell'origine con il testo"
+    },
+    {
+      "criteri": [
+        "ET-01",
+        "ET-08",
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Panoramica della formazione» (locales/it/shell.json:71), titolo «Catalogo moduli» (hr.json:806): il nome promette una sintesi, la pagina è il catalogo",
+      "gravita": "grave",
+      "classe": "etichetta-che-inganna",
+      "proposta": "o la panoramica vera, o la voce «Catalogo dei Corsi»"
+    },
+    {
+      "criteri": [
+        "ET-02",
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore oltre al conteggio, che dice la sua ripartizione"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«globali e di tenant» nella descrizione italiana (locales/it/hr.json:807)",
+      "gravita": "lieve",
+      "classe": "termine-inglese-nel-testo-italiano",
+      "proposta": "«della piattaforma e dell'azienda»"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lo stesso oggetto è «modulo» qui (hr.json:806) e «Corso» nella formazione obbligatoria (hr.json:2229)",
+      "gravita": "lieve",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "«corso» ovunque"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna persona"
+    },
+    {
+      "criteri": [
+        "ET-07",
+        "TB-02",
+        "AC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:247 intestazioni in maiuscolo a 11 px",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "intestazioni in tondo a 12 px"
+    },
+    {
+      "criteri": [
+        "ET-09",
+        "ST-02",
+        "MK-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/hr.json:812 «Non ci sono moduli formativi.» senza il perché né il passo dopo",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "dire se la ricerca non trova o il catalogo è vuoto, con il comando"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna parola con due concetti in pagina"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "learning/page.tsx:19-46 nome, codice, durata, perimetro: mancano tipo, erogazione, iscritti e completamenti",
+      "gravita": "media",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "colonne Corso, Tipo, Erogazione, Durata, Iscritti, Completati, Origine"
+    },
+    {
+      "criteri": [
+        "TB-03",
+        "TB-11",
+        "TB-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "larghezze, ripiegamento e ordinamento a pagina aperta",
+      "misura": "processo A: 1440 e 390 px; ordine predefinito e clic sulle intestazioni",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-04",
+        "TB-05",
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "cinque colonne, impaginazione dal server (learning/page.tsx:57-61), pastiglia dell'origine in coda"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "learning/page.tsx:111-122 solo la ricerca testuale, dentro la prima scheda",
+      "gravita": "media",
+      "classe": "filtri-dell-api-non-esposti",
+      "proposta": "filtri Origine, Tipo, Erogazione accanto alla tabella"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura da sommare"
+    },
+    {
+      "criteri": [
+        "SP-01",
+        "SP-04",
+        "SP-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una colonna; intestazione comune (components/data-table-panel.tsx:381-382); creazione dietro un pulsante, chiusa di default (learning/_components/learning-forms.tsx:62-67)"
+    },
+    {
+      "criteri": [
+        "SP-03",
+        "IN-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le schede «Moduli» e «Percorsi» (learning/page.tsx:107-130) non contengono la tabella dei moduli, che DataTablePanel disegna dopo i figli (components/data-table-panel.tsx:393-394): scegliendo «Percorsi» si vedono i percorsi e sotto ancora il catalogo dei moduli",
+      "gravita": "media",
+      "classe": "schede-che-non-contengono-la-tabella",
+      "proposta": "tabella dei moduli dentro la scheda «Moduli»; i percorsi solo nella loro voce"
+    },
+    {
+      "criteri": [
+        "SP-05",
+        "PC-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "learning/page.tsx:128 la scheda «Percorsi» monta lo stesso pannello della voce «Percorsi formativi» (learning/paths/page.tsx:23), con un secondo titolo e un secondo conteggio sotto quelli della pagina",
+      "gravita": "media",
+      "classe": "pagina-doppione",
+      "proposta": "togliere la scheda «Percorsi» dalla Panoramica"
+    },
+    {
+      "criteri": [
+        "IN-02",
+        "IN-04",
+        "IN-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "creazione e modifica chiamano l'API e aggiornano l'elenco (learning/_components/learning-forms.tsx:93, :242); nessun lavoro che blocca"
+    },
+    {
+      "criteri": [
+        "IN-03",
+        "RS-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "learning/page.tsx:39-43 «Modifica» su ogni modulo dell'azienda anche a chi ha la sola lettura (learning:read a tutti, db/migrations/000005_auth_foundation.sql:448); il pannello che apre è in sola lettura (learning/_components/learning-forms.tsx:202-203)",
+      "gravita": "lieve",
+      "classe": "comando-mostrato-senza-permesso",
+      "proposta": "«Modifica» solo con learning:update, «Apri» per gli altri"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna cancellazione o scrittura massiva in pagina; il salvataggio è un comando esplicito del modulo"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "learning/page.tsx:52-53 ricerca e modulo aperto nello stato del componente; la scheda aperta va nell'indirizzo con SchedePagina",
+      "gravita": "lieve",
+      "classe": "stato-non-nell-indirizzo",
+      "proposta": "`?cerca=` e `?modulo=` nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "un modulo creato qui deve comparire nella scelta del corso delle iniziative e dei passi dei percorsi",
+      "misura": "su RTL: creare un modulo e cercarlo in «Nuova iniziativa» e nei passi di un percorso",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Panoramica della formazione» (locales/it/shell.json:71); app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza solo la prima lettera",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "«Panoramica della Formazione»"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Panoramica della formazione» (shell.json:71), titolo «Catalogo moduli» (hr.json:806)",
+      "gravita": "media",
+      "classe": "titolo-diverso-dalla-voce",
+      "proposta": "titolo uguale alla voce"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "learning:read a tutti i ruoli (db/migrations/000005_auth_foundation.sql:448, :472, :497, :517, :542, :571; 000432_r6_people_manager.sql:144) e voce con lo stesso permesso (000050_sys_ui_interfaces_registry.sql:73)"
+    },
+    {
+      "criteri": [
+        "NV-06",
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina senza parametri"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il catalogo della formazione sta nel sottogruppo Formazione"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:145-146 spinner al posto dello scheletro",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "scheletro delle righe"
+    },
+    {
+      "criteri": [
+        "ST-03",
+        "ST-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:150-155 errore con StatoErrore; il conteggio dell'azienda è una seconda chiamata che, se cade, toglie solo il conteggio (learning/page.tsx:83-91)"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "lettura permessa a tutti i ruoli"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "due chiamate più il pannello dei percorsi",
+      "misura": "processo A: tempo di apertura su RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AG-02",
+        "AG-03",
+        "AG-06",
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale, proposta o testo d'agente"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "chi ha creato o cambiato un modulo non si vede (createdAt e updatedAt arrivano, learning-modules.ts:43-44)",
+      "gravita": "lieve",
+      "classe": "nessun-registro-delle-modifiche",
+      "proposta": "autore e data della modifica"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "creazione e modifica sono rotte /v1/learning-modules",
+      "misura": "processo A: chiedere all'assistente di creare un modulo",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-02",
+        "AC-03",
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pastiglie con testo; ricerca con etichetta (learning/page.tsx:112-121); titolo della pagina comune"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-02",
+        "RS-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "catalogo senza dati di persona"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Workday Learning tiene insieme assegnazioni richieste, scadenze e un rapporto per il responsabile con scadenze, stato di completamento e voci in ritardo della squadra (https://doc.workday.com/workday-education/en-us/course-manuals/learning-for-administrators/administer-learning.html e https://hr.virginia.edu/manager-essentials, estratti letti il 2026-12-07); qui la «panoramica» è il catalogo",
+      "gravita": "grave",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "panoramica per il responsabile: completamenti, ritardi, scadenze della squadra"
+    },
+    {
+      "criteri": [
+        "MK-02",
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in dieci secondi: un catalogo con ricerca e modulo di creazione, e sotto la scheda «Percorsi» ancora il catalogo",
+      "gravita": "media",
+      "classe": "schede-che-non-contengono-la-tabella",
+      "proposta": "aprire sulla sintesi"
+    },
+    {
+      "criteri": [
+        "MK-06",
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "alimentata dal catalogo dei moduli; nessuno strumento di lavorazione a video"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le schede «Moduli» e «Percorsi» (learning/page.tsx:107-130) non contengono la tabella dei moduli, che DataTablePanel disegna dopo i figli (components/data-table-panel.tsx:393-394): scegliendo «Percorsi» si vedono i percorsi e sotto ancora il catalogo dei moduli",
+      "gravita": "media",
+      "classe": "schede-che-non-contengono-la-tabella",
+      "proposta": "tabella dei moduli dentro la scheda «Moduli»; i percorsi solo nella loro voce"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun raggiungimento di obiettivi o di indicatori sulla pagina"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna previsione né scenario sulla pagina"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non elenca obblighi: il quadro ne conta soltanto i ritardi (modules/quadro/lenti.ts:384-401), e l'elenco degli obblighi è /learning/mandatory, giudicata lì"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari what-if"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina monta il quadro sotto il titolo (components/intestazione-pagina.tsx:43) con l'area formazione (lib/quadro-aree.ts:47): «Formazione» delle certificazioni in scadenza e della formazione in ritardo porta a /learning (modules/quadro/lenti.ts:281 e :400), il catalogo di moduli e percorsi (app/(authenticated)/learning/page.tsx:19-46 e :107-128), che non mostra né certificazioni né assegnazioni in ritardo; gli obblighi scaduti stanno in /learning/mandatory",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Ogni rimando del quadro porta alla pagina che mostra il dato nominato (contratti in scadenza per persona, riporti per responsabile, obblighi in ritardo in /learning/mandatory), oppure si toglie finché quella pagina non c'è"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le lenti delle aree di questa pagina (lib/quadro-aree.ts:47) filtrano sul perimetro di chi guarda (modules/quadro/lenti.ts:24-28) e quelle riservate ai mandati HR non si scelgono per gli altri (modules/quadro/service.ts:55-60): nessuna verifica esclusa dal perimetro entra nel conto (modules/quadro/service.ts:96)"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun campo mascherato per riservatezza sulla pagina"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce dichiara SKILL (db/migrations/000315_classi_di_dato_delle_voci_di_menu.sql:68) e la pagina mostra moduli e percorsi"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "catalogo di competenze o di formazione: nessuna retribuzione, offerta, valutazione o scenario sulle persone"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato di regola, permesso o impostazione mostrato come in vigore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna grandezza che matura o si consuma nell'anno: le soglie del quadro di questa pagina sono finestre di scadenza o conteggi di struttura, certificazioni in scadenza entro 60 giorni (modules/quadro/lenti.ts:273) e percorsi oltre la scadenza (modules/quadro/lenti.ts:390)"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun punteggio calcolato su una persona e mostrato a lei"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna coda di decisioni a nome di chi guarda"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "AG-12",
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "gli avvisi del quadro sono query fisse a soglia (per questa pagina, l'area formazione: per esempio modules/quadro/lenti.ts:384-401), ma il loro «Risolvi» (components/quadro-insight.tsx:53-68) apre un percorso che dice «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111): una regola chiamata agente, contro ADR-0063 D9 (docs/architecture/adr/0063_heuresys_ai_driven_l_organizzazione_ghost.md:90); l'agente nominato non ha una scheda che si apra, il solo collegamento del percorso è l'azione dell'avviso (components/percorso-risoluzione.tsx:112-114)",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Chiamare «regola» le lenti e dirne la soglia; «agente» solo dove un Capo ghost ragiona, con la sua scheda (mandato, perimetro, versione, strumenti, prove, consumo)"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il «Catalogo moduli» (locales/it/hr.json:806) riceve l'area formazione (lib/quadro-aree.ts:47) e i suoi avvisi operativi su certificazioni e formazione in ritardo (modules/quadro/lenti.ts:269-282 e :384-401), contro la regola scritta che le pagine di catalogo non ne aprono (lib/quadro-aree.ts:9-10)",
+      "gravita": "lieve",
+      "classe": "segnali-non-pertinenti-alla-pagina",
+      "proposta": "Avvisi di formazione dove si agisce (/learning/mandatory), non sul catalogo"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le voci del quadro (lib/quadro-aree.ts:47) si leggono e si risolvono (components/quadro-insight.tsx:34-77), ma nessuna si può dire utile o inutile, né sbagliata perché…: il giudizio che ADR-0063 D7 vuole restituire agli agenti (docs/architecture/adr/0063_heuresys_ai_driven_l_organizzazione_ghost.md:86) non ha dove nascere",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "«Utile», «inutile», «sbagliata perché…» su ogni voce del quadro, registrati per la lente o l'agente che l'ha prodotta (ADR-0063 D7)"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni lettura della pagina filtra il tenant di chi guarda: modules/learning-modules/repository.ts:58-60 e modules/learning-paths/repository.ts:54-56"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno dei dati riservati del criterio (valutazione, rischio d'uscita, retribuzione, successione) sulla pagina"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo in cui la persona scrive qualcosa di sé"
+    }
+  ]
+}

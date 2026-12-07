@@ -1,0 +1,913 @@
+{
+  "rotta": "/org-director/advisor",
+  "gruppo": "AGENTI E ASSISTENTI",
+  "sottogruppo": "Assistenti",
+  "voce": "Consulente organizzativo",
+  "file": "apps/web/src/app/(authenticated)/org-director/advisor/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «AGENTI E ASSISTENTI» (locales/it/shell.json:18)"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Consulente organizzativo» (locales/it/shell.json:31) e sottogruppo «Assistenti» (locales/it/shell.json:190): `inizialeMaiuscola` (app/(authenticated)/layout.tsx:546) alza solo la prima lettera",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "«Consulente Organizzativo»"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con il Responsabile Direzione HR di RTL e con un PLATFORM_ADMIN",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "i nomi accessibili dei comandi si leggono a pagina aperta",
+      "misura": "processo A: axe-core, regole button-name e link-name",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "raccomandazioni sull'organizzazione con la loro fonte (locales/it/hr.json:1058)"
+    },
+    {
+      "criteri": [
+        "PC-02",
+        "PC-06",
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "per il mandato di piattaforma la lettura è cross-tenant e «resta piena» (modules/advisor/service.ts:42-44), ma la tabella non ha la colonna del cliente né la pagina un filtro (org-director/advisor/page.tsx:80-124, org-director/advisor/page.tsx:129-132): raccomandazioni di clienti diversi si mescolano senza dirlo",
+      "gravita": "media",
+      "classe": "mandato-piattaforma-senza-tenant",
+      "proposta": "Cliente in testa o scelta del cliente con «Tutti» e colonna del cliente"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le due pagine di Assistenti non si somigliano e non si parlano: il Consulente è una tabella comune di raccomandazioni calcolate da regole (org-director/advisor/page.tsx:153-167), le Conversazioni una tabella a mano dei dialoghi con l'assistente (agents/conversations/page.tsx:58-107); dalla raccomandazione non si apre una conversazione e dalla conversazione non si vede quale consiglio l'ha mossa: vedi la tavola B5 nella scheda",
+      "gravita": "media",
+      "classe": "sottogruppo-assistenti-disomogeneo",
+      "proposta": "Una sola ossatura per gli assistenti: che cosa ho chiesto o che cosa mi si propone, con le fonti, lo stato della proposta e il posto dove la confermo"
+    },
+    {
+      "criteri": [
+        "PC-04",
+        "VA-04",
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "a ogni apertura le raccomandazioni si ricalcolano e sostituiscono le precedenti (modules/advisor/service.ts:46): non si vede che cosa è cambiato dall'ultima volta, che cosa è stato fatto e che cosa resta",
+      "gravita": "media",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Storia delle raccomandazioni: nuove, ancora aperte, risolte, con la data"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scomposizione di un totale"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una pagina per i consigli sull'organizzazione"
+    },
+    {
+      "criteri": [
+        "PC-09",
+        "VD-06",
+        "VD-13",
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun catalogo, misura di flusso, raggiungimento o previsione"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "le fonti sono le scorecard di capability, VRIO e salute organizzativa",
+      "misura": "su RTL: valori citati qui contro Salute organizzativa e scorecard VRIO",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-02",
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'API dice quando le raccomandazioni sono state calcolate (modules/advisor/service.ts:55) e la pagina non lo mostra (org-director/advisor/page.tsx:169-178)",
+      "gravita": "lieve",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "«Calcolate il … alle …» accanto al metodo"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "vuoto con il motivo: «non è un errore: è l'assenza di casi» (locales/it/hr.json:1062-1063)"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "le priorità si giudicano sul dato",
+      "misura": "su RTL: distribuzione delle priorità e raccomandazioni per soggetto",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le citazioni dicono fonte, soggetto, campo e valore formattato (org-director/advisor/page.tsx:49-61)"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "le fonti sono del cliente",
+      "misura": "su RTL: capability e VRIO citate coerenti con l'industria bancaria",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "colonne piene per costruzione"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "residui di prova si vedono solo nel dato",
+      "misura": "su RTL: soggetti di prova fra le raccomandazioni",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il conteggio è il totale calcolato dal server (modules/advisor/service.ts:51)"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna data a video: l'assenza della data di calcolo è in VD-02"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una riga per regola e soggetto (org-director/advisor/page.tsx:160)"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«che cosa dovrei cambiare nell'organizzazione, e perché?» (locales/it/hr.json:1058)"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le raccomandazioni servono a decidere interventi"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le raccomandazioni nascono già dal confronto con le soglie delle regole"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni riga è una situazione da guardare con la sua azione (org-director/advisor/page.tsx:95-102)"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "scorecard incrociate che altrove non si vedono insieme"
+    },
+    {
+      "criteri": [
+        "VA-07",
+        "VA-09",
+        "VA-14",
+        "VA-15",
+        "VA-16",
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scomposizione, proiezione, piano, coda, obbligo o scenario"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ordine per priorità, detto nella didascalia (locales/it/hr.json:1061)"
+    },
+    {
+      "criteri": [
+        "VA-10",
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "cinque colonne con ciò che serve"
+    },
+    {
+      "criteri": [
+        "VA-12",
+        "AG-03",
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la raccomandazione propone un'azione (org-director/advisor/page.tsx:95-102) ma non porta da nessuna parte: il soggetto è testo (org-director/advisor/page.tsx:82-85), non c'è un comando per aprire la posizione o l'unità, avviare l'intervento, prenderlo in carico o scartarlo con il motivo. SAP People Intelligence lega le azioni raccomandate ai flussi dove si eseguono (scheda B6)",
+      "gravita": "media",
+      "classe": "proposta-senza-luogo-di-conferma",
+      "proposta": "Per riga: apri il soggetto, porta all'assistente, prendi in carico o scarta con il motivo"
+    },
+    {
+      "criteri": [
+        "RA-01",
+        "RA-05",
+        "RA-06",
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella con frasi in parole, numeri e quote formattati (org-director/advisor/page.tsx:38-47) e priorità con il colore di soglia (org-director/advisor/page.tsx:21-22)"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-08",
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico; i decimali passano dal formattatore"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«scorecard di capability» nella descrizione (locales/it/hr.json:1058)",
+      "gravita": "lieve",
+      "classe": "termine-inglese-nel-testo-italiano",
+      "proposta": "«schede delle capacità»"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la priorità è un numero da 0 a 100 in una pillola (org-director/advisor/page.tsx:113-122) senza dire come si calcola",
+      "gravita": "lieve",
+      "classe": "indicatore-senza-glossario",
+      "proposta": "Voce di glossario della priorità del consulente: regole, pesi, soglie"
+    },
+    {
+      "criteri": [
+        "ET-03",
+        "AG-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "sotto la tabella «Modello advisor-rules-v1» (locales/it/hr.json:1117, org-director/advisor/page.tsx:169-178): la versione delle regole stampata come codice, e chiamata modello",
+      "gravita": "lieve",
+      "classe": "codice-tecnico-a-video",
+      "proposta": "«Regole versione 1», con il rimando all'elenco delle regole"
+    },
+    {
+      "criteri": [
+        "ET-04",
+        "ET-08",
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazioni e frasi parlanti"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la voce dice «Consulente organizzativo» (locales/it/shell.json:31), il registro delle interfacce «Consigli operativi» (db/migrations/000484_la_barra_laterale_per_funzione.sql:87), la pagina parla di raccomandazioni (locales/it/hr.json:1059)",
+      "gravita": "lieve",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Un nome solo per la pagina e per ciò che produce"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun nome di persona a video"
+    },
+    {
+      "criteri": [
+        "ET-07",
+        "AC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "intestazioni della tabella comune a 11 px in maiuscolo (components/data-table-panel.tsx:247)",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "Intestazioni a 12 px in maiuscolo solo iniziale"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "l'errore dice che cosa non si è potuto fare (locales/it/hr.json:1064)"
+    },
+    {
+      "criteri": [
+        "ET-10",
+        "NV-08",
+        "AG-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina sta sotto «Assistenti» (locales/it/shell.json:190) accanto alle conversazioni con l'agente, ma dichiara che «niente è generato da un modello linguistico» (locales/it/hr.json:1058): le raccomandazioni le calcolano regole fisse (modules/advisor/service.ts:33-57). ADR-0063 D9 vuole che una regola si chiami regola e che un consigliere sia nominato come tale (0063_heuresys_ai_driven_l_organizzazione_ghost.md:90)",
+      "gravita": "grave",
+      "classe": "regola-chiamata-agente",
+      "proposta": "O il consulente diventa un agente che legge le raccomandazioni e ne discute, o la pagina esce da Assistenti e si chiama «Raccomandazioni dalle regole»"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'intestazione «Priorità» apre la spiegazione del glossario (components/data-table-panel.tsx:251) che dice «quanto presto va decisa la richiesta» (locales/it/common.json:2206-2207), mentre qui è un punteggio da 0 a 100 (org-director/advisor/page.tsx:113-122)",
+      "gravita": "lieve",
+      "classe": "spiegazione-per-omonimia",
+      "proposta": "Spiegazione propria della priorità del consulente"
+    },
+    {
+      "criteri": [
+        "TB-01",
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "colonne per decidere: soggetto, regola, azione, fonti, priorità (org-director/advisor/page.tsx:80-124)"
+    },
+    {
+      "criteri": [
+        "TB-03",
+        "TB-04",
+        "TB-11"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "larghezze, scorrimento e ripiegamento della tabella comune a pagina aperta",
+      "misura": "processo A: tabella del Consulente a 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pagine da 10 righe (org-director/advisor/page.tsx:159)"
+    },
+    {
+      "criteri": [
+        "TB-06",
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la tabella comune non ha ricerca, filtro per regola o soggetto né ordinamento per colonna",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Filtro per regola e ordinamento per priorità e soggetto"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la priorità chiude la riga (org-director/advisor/page.tsx:113-122)"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "celle piene per costruzione"
+    },
+    {
+      "criteri": [
+        "TB-10",
+        "IN-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la riga si apre sulla scheda della tabella comune (components/data-table-panel.tsx:266-271), che ripete le stesse colonne; il soggetto non è un collegamento (org-director/advisor/page.tsx:82-85)",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Il soggetto apre la posizione o l'unità; la scheda porta la storia della raccomandazione"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna colonna da sommare"
+    },
+    {
+      "criteri": [
+        "SP-01",
+        "SP-08",
+        "SP-09",
+        "IN-04",
+        "IN-05",
+        "IN-06",
+        "IN-08",
+        "IN-10",
+        "IN-11",
+        "IN-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna sezione affiancata, scrittura, scheda, lavoro lungo, filtro o rimando"
+    },
+    {
+      "criteri": [
+        "SP-02",
+        "SP-03",
+        "SP-04",
+        "SP-05",
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "conteggio in testa, una tabella, intestazione e larghezza comuni (org-director/advisor/page.tsx:139-151)"
+    },
+    {
+      "criteri": [
+        "IN-02",
+        "IN-03",
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando finto né riservato"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo «Consulente organizzativo» (locales/it/hr.json:1057) uguale alla voce (locales/it/shell.json:31)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce e la rotta chiedono lo stesso permesso `org_director:read` (db/migrations/000230_advisor_interface.sql:19, modules/advisor/routes.ts:23)"
+    },
+    {
+      "criteri": [
+        "NV-06",
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello senza parametri"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "caricamento con la sola rotella della tabella comune (components/data-table-panel.tsx:145-146)",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro della tabella"
+    },
+    {
+      "criteri": [
+        "ST-02",
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "vuoto con il motivo (locales/it/hr.json:1063) ed errore dichiarato (locales/it/hr.json:1064)"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina non controlla il permesso: senza `org_director:read` (modules/advisor/routes.ts:23) si vede «Non è stato possibile calcolare le raccomandazioni» (locales/it/hr.json:1064) invece dell'accesso negato",
+      "gravita": "lieve",
+      "classe": "accesso-negato-silenzioso",
+      "proposta": "Accesso negato con il motivo prima della lettura"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una sola lettura"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le situazioni trovate dalle regole sono in testa alla pagina, in ordine di priorità"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le fonti sono citate con campo e valore (org-director/advisor/page.tsx:49-61) ma non si aprono: nessun rimando alla scorecard da cui vengono (org-director/advisor/page.tsx:103-112); ADR-0063 vuole le fonti cliccabili (0063_heuresys_ai_driven_l_organizzazione_ghost.md:84)",
+      "gravita": "lieve",
+      "classe": "segnale-che-non-apre-il-suo-elenco",
+      "proposta": "Ogni citazione apre la scheda della fonte sul soggetto"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "l'azione è una frase con i numeri (org-director/advisor/page.tsx:95-102)"
+    },
+    {
+      "criteri": [
+        "AG-04",
+        "AG-08",
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura né strumento dell'agente nella pagina"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il metodo dice quante regole hanno girato e quante raccomandazioni sono state scartate dal controllo delle fonti (locales/it/hr.json:1117)"
+    },
+    {
+      "criteri": [
+        "AC-02",
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la priorità ha il numero oltre al colore; h1 dall'intestazione comune"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-02",
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato di persona o mascherato"
+    },
+    {
+      "criteri": [
+        "RS-03",
+        "RS-04",
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun nome di persona, nessun comando; posizioni e unità come soggetto"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "TENANT_ADMIN conserva `org_director:read` (db/migrations/000145_capability_rbac_seed.sql:51, db/migrations/000210_tenant_admin_permission_allowlist.sql:172) e la voce si apre con quel permesso (db/migrations/000230_advisor_interface.sql:19): il mandato tecnico legge raccomandazioni sull'organizzazione e sulle capacità del cliente, contro la decisione di Enzo che lo vuole senza ruolo sui contenuti (ADR-0067)",
+      "gravita": "media",
+      "classe": "mandato-tecnico-vede-contenuti-hr",
+      "proposta": "Togliere `org_director:read` a TENANT_ADMIN, come per i cataloghi di contenuto (000539)"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "in dieci secondi: che cosa conviene cambiare e perché"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'elenco può essere vuoto",
+      "misura": "su RTL: raccomandazioni per il Responsabile Direzione HR",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella comune"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "le raccomandazioni si ricalcolano dai dati del cliente",
+      "misura": "su RTL: raccomandazioni e regole che hanno prodotto almeno un caso",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione interna a video"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra regole o impostazioni come vigenti"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "le regole giudicano per percentile fra le capacità del tenant, non grandezze che maturano nell'anno (modules/advisor/engine.ts:82)"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "le raccomandazioni riguardano capacità e unità (packages/shared/src/schemas/advisor-suggestions.ts:41), non una persona"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non tiene decisioni in attesa"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non nomina un agente: le raccomandazioni vengono da un motore a regole (org-director/advisor/page.tsx:13-15), giudicato in AG-12"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "/org-director apre organizzazione, posizioni e persone (lib/quadro-aree.ts:24): sopra le raccomandazioni sulle capacità compaiono anche i contratti in scadenza e il rischio di uscita (modules/quadro/lenti.ts:234-235, modules/quadro/lenti.ts:250-251), che non sono l'argomento della pagina",
+      "gravita": "lieve",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "Dare al Consulente le aree delle capacità e dell'organizzazione, senza quella delle persone"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la raccomandazione si legge e basta (org-director/advisor/page.tsx:82-122): lo schema non ha un campo di giudizio (packages/shared/src/schemas/advisor-suggestions.ts:64-75) e ogni apertura sostituisce le raccomandazioni precedenti (modules/advisor/service.ts:44-46), così un giudizio non avrebbe dove restare",
+      "gravita": "media",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "«Utile / inutile / sbagliata perché…» su ogni raccomandazione, conservato per regola e soggetto e usato per tarare la priorità"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "PLATFORM_ADMIN ha `org_director:read` (db/migrations/000145_capability_rbac_seed.sql:50-51) e per lui la lettura è di tutti i tenant (modules/advisor/service.ts:42-44, modules/capability-composition/service.ts:96), ma la raccomandazione non porta il tenant (packages/shared/src/schemas/advisor-suggestions.ts:64-68): righe di clienti diversi si mescolano senza poterle distinguere",
+      "gravita": "media",
+      "classe": "mandato-piattaforma-senza-tenant",
+      "proposta": "La raccomandazione porta il tenant e la pagina, per la piattaforma, chiede il cliente o mostra la colonna con il filtro «Tutti»"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "i soggetti sono capacità e unità (packages/shared/src/schemas/advisor-suggestions.ts:41): nessun dato riservato di una persona"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha un modulo in cui la persona scriva qualcosa di sé"
+    }
+  ]
+}

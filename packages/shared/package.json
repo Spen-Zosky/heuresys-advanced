@@ -92,6 +92,11 @@
       "heuresys-source": "./src/schemas/organigramma.ts",
       "default": "./dist/schemas/organigramma.js"
     },
+    "./schemas/contesti-risorse-umane": {
+      "types": "./dist/schemas/contesti-risorse-umane.d.ts",
+      "heuresys-source": "./src/schemas/contesti-risorse-umane.ts",
+      "default": "./dist/schemas/contesti-risorse-umane.js"
+    },
     "./schemas/risoluzione": {
       "types": "./dist/schemas/risoluzione.d.ts",
       "heuresys-source": "./src/schemas/risoluzione.ts",

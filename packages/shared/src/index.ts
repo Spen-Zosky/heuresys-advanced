@@ -157,5 +157,6 @@ export * from "./schemas/talent-review.js";
 export * from "./schemas/valore.js";
 export * from "./schemas/rubrica.js";
 export * from "./schemas/organigramma.js";
+export * from "./schemas/contesti-risorse-umane.js";
 export * from "./schemas/quadro.js";
 export * from "./schemas/risoluzione.js";

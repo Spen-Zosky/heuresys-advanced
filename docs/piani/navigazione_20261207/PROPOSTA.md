@@ -1,7 +1,7 @@
 ---
 dominio: frontend-ux
 natura: piano
-stato: proposta
+stato: approvato
 aggiornato_il: 2026-12-07
 sintesi: Proposta per una navigazione coerente fra pagine del frontend advanced - misura dal codice di schede e collegamenti che cambiano contesto, tre strategie con l'effetto sull'intero sistema, raccomandazione ibrida (schede generate dal sottogruppo della barra, ispezione nello stesso contesto con pannello, filo e pulsante di ritorno), costo, rischio ed esempi su tre pagine di RTL; da decidere.
 ---
@@ -9,6 +9,8 @@ sintesi: Proposta per una navigazione coerente fra pagine del frontend advanced 
 # Navigazione coerente fra pagine: proposta
 
 Richiesta di Enzo del 2026-12-07 (thread «Proporre una navigazione coerente fra pagine»): le schede e i collegamenti di molte pagine portano in pagine di altri gruppi o sottogruppi, la voce accesa della barra si sposta e non c'è niente che riporti al punto di partenza; inoltre le stesse pagine si raggiungono a volte dalla scheda e a volte dalla barra, senza una regola. Serve una strategia unica, giudicata sull'intero sistema. Questo documento è una proposta: niente è stato cambiato nel codice dell'interfaccia.
+
+**Decisione di Enzo del 2026-12-07 alle 17:22 UTC (18:22 Roma): adottata la strategia A + C, «Schede dal sottogruppo + pannello».** Resta da decidere la sorte delle tre schede senza voce (sezione «Che cosa serve da Enzo»).
 
 ## La raccomandazione, in breve
 

@@ -135,13 +135,25 @@ describe("000563 — l'amministratore del tenant non ha i dati HR delle persone 
   });
 
   it("dal servizio: l'amministratore del tenant riceve 403 sui dati HR delle persone e sui cataloghi HR", async () => {
-    const rotte = [
-      "/v1/performance-reviews?limit=1", "/v1/talent-review/nine-box?limit=1", "/v1/predictions/models?limit=1",
-      "/v1/time-off/requests?limit=1", "/v1/learning-gaps?limit=1", "/v1/user-timeline?limit=1",
-      "/v1/engagement/surveys", "/v1/skills?limit=1", "/v1/kpi-definitions?limit=1",
-      "/v1/learning-modules?limit=1", "/v1/training-initiatives?limit=1",
+    // La sessione porta il profilo e USER (ADR-0066): una superficie che USER apre per sé (per
+    // esempio il catalogo delle competenze in lettura) resta aperta, e qui non si prova.
+    const rotte: Array<[string, string]> = [
+      ["/v1/performance-reviews?limit=1", "performance-review:read"],
+      ["/v1/talent-review/nine-box?limit=1", "talent:read"],
+      ["/v1/predictions/models?limit=1", "predictions:read"],
+      ["/v1/time-off/requests?limit=1", "leave:read"],
+      ["/v1/learning-gaps?limit=1", "gap_analysis:read"],
+      ["/v1/user-timeline?limit=1", "timeline:read"],
+      ["/v1/engagement/surveys", "surveys:read"],
+      ["/v1/skills?limit=1", "skill:read"],
+      ["/v1/kpi-definitions?limit=1", "kpi:read"],
+      ["/v1/learning-modules?limit=1", "learning:read"],
+      ["/v1/training-initiatives?limit=1", "training_initiative:list"],
     ];
-    for (const url of rotte) {
+    const sessione = { roles: ["TENANT_ADMIN", "USER"] as RoleCode[] };
+    const daProvare = rotte.filter(([, perm]) => !userHasPermission(sessione, perm));
+    expect(daProvare.length, "quasi tutte le superfici le apre USER: la prova non discrimina").toBeGreaterThanOrEqual(6);
+    for (const [url] of daProvare) {
       const r = await suite.app.inject({ method: "GET", url, headers: { cookie: cookieTa } });
       expect(r.statusCode, `${url}: ${r.body.slice(0, 160)}`).toBe(403);
     }
@@ -161,8 +173,10 @@ describe("P1.4 — la matrice dei ruoli mostra solo le concessioni attive", () =
         WHERE rp.revoked_at IS NULL AND r.retired_at IS NULL
         ORDER BY 1`,
     );
+    // Si ordinano entrambi in JavaScript: l'ORDER BY del database segue la collazione, e
+    // «me:preferences» e «mentorship» cadono in ordine diverso.
     const viste = body.items.map((i) => `${i.roleCode}|${i.permissionCode}`).sort();
-    expect(viste).toEqual(atteso.rows.map((x) => x.k));
+    expect(viste).toEqual(atteso.rows.map((x) => x.k).sort());
     // I due casi che il collaudo ha visto: un permesso ritirato da 000423 e uno da 000560.
     expect(viste).not.toContain("HRMS_MANAGER|gdpr:erase");
     expect(viste).not.toContain("TENANT_ADMIN|gdpr:export");

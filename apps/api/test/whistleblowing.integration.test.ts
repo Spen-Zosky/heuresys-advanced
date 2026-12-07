@@ -72,6 +72,9 @@ describe("#51 E1 — whistleblowing (D.Lgs 24/2023)", () => {
     await closePool();
   });
 
+  /** Il codice della segnalazione del primo test, riletto dalla prova P1.1 (limite di 5 invii al minuto). */
+  let primoCodice = "";
+
   async function submit(payload: Record<string, unknown>) {
     return suite.app.inject({
       method: "POST", url: "/v1/whistleblowing",
@@ -86,6 +89,7 @@ describe("#51 E1 — whistleblowing (D.Lgs 24/2023)", () => {
     expect(r.statusCode).toBe(200);
     const code = (r.json() as { trackingCode: string }).trackingCode;
     expect(code).toMatch(/^WB-/);
+    primoCodice = code;
 
     // Stored row carries no user id (anonymity is structural).
     const row = await pool.query<{ contact: string | null; assignee: string | null }>(
@@ -99,9 +103,10 @@ describe("#51 E1 — whistleblowing (D.Lgs 24/2023)", () => {
   });
 
   it("P1.1 — the report is born with the company of the channel, and an unknown channel is a 404", async () => {
-    const r = await submit({ category: "OTHER", subject: "Company of the channel", body: "Body long enough to validate the company attribution." });
-    expect(r.statusCode).toBe(200);
-    const code = (r.json() as { trackingCode: string }).trackingCode;
+    // Si guarda la segnalazione del primo test invece di inviarne un'altra: il canale pubblico
+    // accetta 5 invii al minuto per indirizzo, e un sesto invio in questo file risponde 429.
+    const code = primoCodice;
+    expect(code).toMatch(/^WB-/);
     const row = await pool.query<{ codice: string | null }>(
       `SELECT t.tenant_code AS codice
          FROM sys.sys_whistleblowing_reports w

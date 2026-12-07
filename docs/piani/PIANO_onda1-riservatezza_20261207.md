@@ -1,0 +1,35 @@
+# Piano: onda 1 del collaudo B, riservatezza (7/12/2026)
+
+Stato: IN CORSO. Mandato: scelta di Enzo «Sì, dall'onda 1» sulla carta «Avvio le correzioni del frontend secondo il piano?» (7/12/2026, 16:55 Roma). Fonte delle voci: `docs/piani/collaudo-frontend_20261207/PIANO.md` (voci P1.1-P1.7) e le righe di causa M10 del registro del collaudo. Il rilascio di advanced è in pausa per decisione di Enzo (7/12, 01:29 Roma): qui si preparano PR, CI e prova G5; il rilascio in produzione aspetta il suo sì.
+
+## Voci
+
+| id | cosa | file | chi la completa | fatta quando | stato |
+|---|---|---|---|---|---|
+| P1.1 | Le segnalazioni di illeciti nascono con l'azienda del canale e il custode legge solo quelle del proprio tenant | `apps/api/src/modules/whistleblowing/*`, `packages/shared/src/schemas/whistleblowing.ts`, `apps/web/src/app/whistleblowing/page.tsx`, locali `landing.json` | Claude | prova di integrazione e prova di pagina verdi in CI | fatto nel codice, CI da vedere |
+| P1.1-dati | Attribuire l'azienda alle segnalazioni già nate senza | produzione, sola lettura | Claude, tramite il governatore | misura in produzione | chiusa senza scrittura: 0 segnalazioni senza azienda su 2 (misura del governatore, 7/12 17:11 Roma) |
+| P1.2 | /me/analytics mostra il voto dell'ultima valutazione comunicata (ADR-0036 §5) | `apps/api/src/modules/me/repository.ts` | Claude | prova in `me-performance-reviews` verde | fatto nel codice, CI da vedere |
+| P1.3 | TENANT_ADMIN perde 41 permessi sui contenuti HR (ADR-0067), ritirati con data | `db/migrations/000560_*.sql`; emendate 000210 (commento), 000420 (eccezioni G-D2), 000423 e 000427 (post-condizioni) | Claude | catena verde in CI e prova G5 `ci-rehearsal --from-prod` verde | fatto nel codice, CI e G5 da vedere |
+| P1.4 | La matrice dei ruoli (/admin/roles) mostra solo le concessioni attive | `apps/api/src/modules/auth/repository.ts` | Claude | `tenant-admin-contenuti-hr.integration.test.ts` verde | fatto nel codice, CI da vedere |
+| P1.5 | Analisi: un perimetro di squadra vuoto non apre il tenant; il livello TENANT senza mandato HR non legge importi | `apps/api/src/modules/analytics/*`, `apps/api/src/modules/insights/*`, `packages/shared/src/schemas/analytics.ts` | Claude | prova PROCESS_OWNER in `analytics.integration.test.ts` verde | fatto nel codice, CI da vedere |
+| P1.6 | Le proprie valutazioni non comunicate non si leggono da /v1/performance-reviews | `apps/api/src/modules/performance-reviews/*` | Claude | prova in `performance-reviews.integration.test.ts` verde | fatto nel codice, CI da vedere |
+| P1.7 | Livelli gerarchici: ognuno legge la propria catena, il resto si conta | `apps/api/src/modules/hierarchy-levels/service.ts`, schema condiviso, pagina e locali `hr.json` | Claude | prova in `hierarchy-levels.integration.test.ts` verde | fatto nel codice, CI da vedere |
+| T | Prove allineate: le prove che usavano l'amministratore del tenant come mandato HR passano a `responsabile-hr@collaudo.invalid` (API) e a `hrManager` (pagine); `gdpr` prova il 403 dell'amministratore e l'esportazione del DPO | `apps/api/test/*`, `apps/web/tests/e2e/*`, `db/scripts/ruoli-dei-test.json` | Claude | CI verde | in corso |
+| R | Rilascio in produzione | `scripts/rilascia.sh` | Enzo dà il via, poi il thread | DEPLOYATO e verifica dal vivo | aspetta Enzo |
+
+## Simulazione
+
+- P1.3: la catena si riapplica a ogni deploy. 000210 rigira con `INSERT ... ON CONFLICT DO NOTHING` (la riga revocata esiste, non si riapre) e cancella solo ciò che sta fuori dall'elenco: i 41 codici restano nell'elenco apposta, così la riga resta con la sua data di ritiro. 000420 conta le eccezioni ammesse alla guardia G-D2 (ora 43). 000423 e 000427 accettano le concessioni ritirate da 000560. Su un database nuovo 000560 trova le concessioni create dalla catena e le ritira. Ritorno indietro: `UPDATE ... SET revoked_at = NULL, revoked_by_migration = NULL WHERE revoked_by_migration = '000560'` più il ritiro delle righe di 000420 (scritto nel file).
+- HRMS_MANAGER ha 40 dei 41 permessi (misura in produzione): l'unico che non ha è `gdpr:erase`, che dal 18/9 (000423) spetta al DPO. Le prove dell'esportazione usano il DPO.
+- Le prove di integrazione non girano su questa macchina (la catena da zero si ferma a 000049): girano in CI, e la prova G5 la fa il governatore sulla VM.
+
+## Che cosa non si chiude in questa sessione
+
+- Il rilascio in produzione: aspetta il sì di Enzo.
+- La prova dal vivo sulle pagine con il browser (voce P7 del piano del collaudo).
+
+## Fuori da questo ciclo (da proporre una volta)
+
+- TENANT_ADMIN tiene ancora permessi che toccano contenuti HR fuori dalle righe del collaudo (per esempio `performance-review:read`, `performance-review:write`, `calibration:manage`, `talent:read`, `candidate:read`, `job-requisition:manage`, `predictions:read`, `leave:read`, `surveys:*`): è la stessa decisione di ADR-0067 estesa ai casi analoghi, e serve il sì di Enzo sull'elenco.
+- Il cruscotto (`dashboard`) usa lo stesso schema del perimetro di squadra vuoto corretto in P1.5.
+- Le valutazioni non comunicate lette dal mandato HR (eccezioni di 000396): scelta aperta.

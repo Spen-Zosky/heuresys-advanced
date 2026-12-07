@@ -43,7 +43,7 @@ async function deleteHeaders(page: Page): Promise<Record<string, string>> {
 }
 
 test.describe("percorsi formativi", () => {
-  // 000561: i cataloghi HR sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
+  // 000563: i cataloghi HR sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
   test.use({ storageState: storageStateFor("hrManager") });
 
   test("compone un percorso con due moduli, ne inverte l'ordine e lo smonta", async ({ page, request }) => {

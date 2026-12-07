@@ -117,7 +117,7 @@ describe("D7-P0 pgvector semantic-matching substrate", () => {
         WHERE p.auth_permission_code = 'matching:read' AND rp.revoked_at IS NULL
         ORDER BY r.auth_role_code`,
     );
-    // 000561 (Enzo, 2026-12-07): TENANT_ADMIN non ha più la ricerca semantica (ADR-0067); la sua
+    // 000563 (Enzo, 2026-12-07): TENANT_ADMIN non ha più la ricerca semantica (ADR-0067); la sua
     // concessione resta come riga ritirata, quindi si contano le sole attive.
     expect(rows.map((r) => r.role)).toEqual([
       "BLUEPRINT_MANAGER",

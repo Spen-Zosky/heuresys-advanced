@@ -31,7 +31,7 @@ async function login(t: TestApp, email: string): Promise<S> {
 const hdr = (s: S) => ({ cookie: ch(s.cookies), "x-csrf-token": s.csrfToken, "content-type": "application/json" });
 
 let suite: TestApp;
-let rtlAdmin: S; // HRMS_MANAGER di RTL Bank (000561 toglie i cataloghi HR a TENANT_ADMIN) = «tenant B» rispetto alla competenza di Heuresys System
+let rtlAdmin: S; // HRMS_MANAGER di RTL Bank (000563 toglie i cataloghi HR a TENANT_ADMIN) = «tenant B» rispetto alla competenza di Heuresys System
 let skillDiA: string; // competenza del tenant A (Heuresys System), seminata via SQL nella transazione del file
 let skillDiB: string; // competenza del tenant B (RTL), creata dal suo admin via API
 let skillGlobale: string; // competenza globale (skill_tenant_id NULL, is_global true), seminata via SQL

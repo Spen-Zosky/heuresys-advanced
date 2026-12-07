@@ -11,7 +11,7 @@ import { storageStateFor } from "./fixtures";
 
 test.describe("MVP-2a admin catalogues — live data", () => {
   test.describe("as tenantAdmin", () => {
-    // 000561: i cataloghi HR sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
+    // 000563: i cataloghi HR sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
     test.use({ storageState: storageStateFor("hrManager") });
 
     test("/skills shows catalogue with rows", async ({ page }) => {

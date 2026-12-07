@@ -38,7 +38,7 @@ async function totale(page: Page, percorso: string): Promise<number> {
 }
 
 test.describe("#92 F7 — il ciclo di valutazione, lato di chi lo conduce", () => {
-  // 000561: i dati HR delle persone sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
+  // 000563: i dati HR delle persone sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
   test.use({ storageState: storageStateFor("hrManager") });
 
   test("le tre sezioni mostrano esattamente ciò che l'API risponde", async ({ page }) => {

@@ -21,7 +21,7 @@ import { cifra } from "./cifra";
 import { test, expect } from "@playwright/test";
 import { storageStateFor, PERSONAS, API_BASE, passwordFor, totpFor } from "./fixtures";
 
-// 000561: i cataloghi HR sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
+// 000563: i cataloghi HR sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
 
 test.use({ storageState: storageStateFor("hrManager") });
 test.describe.configure({ retries: 1 });

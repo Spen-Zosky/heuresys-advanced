@@ -6,7 +6,7 @@
     {
       "email": "federica.marchetti@rtl-bank.org",
       "ruolo": "TENANT_ADMIN",
-      "motivo": "L'amministratore del tenant nominato dai test. Dal 2026-12-01 (ADR-0067) non è più il mandato HR e dal 2026-12-07 (000560 e 000561) non ha i contenuti HR, i dati HR delle persone né i cataloghi HR: le prove del mandato HR usano responsabile-hr@collaudo.invalid (HRMS_MANAGER).",
+      "motivo": "L'amministratore del tenant nominato dai test. Dal 2026-12-01 (ADR-0067) non è più il mandato HR e dal 2026-12-07 (000560 e 000563) non ha i contenuti HR, i dati HR delle persone né i cataloghi HR: le prove del mandato HR usano responsabile-hr@collaudo.invalid (HRMS_MANAGER).",
       "test": [
         "approvals-elenco-completo", "delegations", "mfa-policy", "organization-unit-processes", "scope-org"
       ]

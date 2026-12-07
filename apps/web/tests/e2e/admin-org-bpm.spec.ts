@@ -45,7 +45,7 @@ test.describe("MVP-2a admin org + bpm — live data", () => {
 });
 
 test.describe("MVP-2a admin org + bpm — le iniziative di formazione, il mandato HR", () => {
-  // 000561: i cataloghi HR sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
+  // 000563: i cataloghi HR sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
   test.use({ storageState: storageStateFor("hrManager") });
 
   test("/learning/training-initiatives lists scheduled sessions", async ({ page }) => {

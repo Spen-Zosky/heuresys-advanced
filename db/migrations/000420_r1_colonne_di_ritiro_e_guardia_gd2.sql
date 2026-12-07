@@ -89,7 +89,7 @@ VALUES ('HRMS_MANAGER', 'gdpr:erase', 'R-2'),
        ('TENANT_ADMIN', 'content:delete', 'P1.3'),
        ('TENANT_ADMIN', 'agent_capability:read', 'P1.3'),
        -- P1.3b (2026-12-07): quarta eccezione, decisa da Enzo sull'elenco dei permessi rimasti a
-       -- TENANT_ADMIN («ritira anche quelli», gruppo A, dati HR delle persone). I 19 ritiri del gruppo A e i 32 del gruppo B sono in 000561.
+       -- TENANT_ADMIN («ritira anche quelli», gruppo A, dati HR delle persone). I 19 ritiri del gruppo A e i 32 del gruppo B sono in 000563.
        ('TENANT_ADMIN', 'performance-review:read', 'P1.3b'),
        ('TENANT_ADMIN', 'performance-review:write', 'P1.3b'),
        ('TENANT_ADMIN', 'calibration:manage', 'P1.3b'),

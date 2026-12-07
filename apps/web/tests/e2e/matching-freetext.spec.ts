@@ -48,7 +48,7 @@ test.describe("free-text semantic search (#40)", () => {
   });
 
   test.describe("tenant admin on /skills", () => {
-    // 000561: i cataloghi HR sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
+    // 000563: i cataloghi HR sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
     test.use({ storageState: storageStateFor("hrManager") });
 
     test("semantic catalog search returns results on the skills page", async ({ page }) => {

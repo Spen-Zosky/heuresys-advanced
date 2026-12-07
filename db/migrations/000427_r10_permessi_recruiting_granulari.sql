@@ -205,8 +205,8 @@ BEGIN
     FROM sys.sys_auth_role_permissions rp
     JOIN sys.sys_auth_permissions p ON p.auth_permission_id = rp.auth_permission_id
    WHERE p.auth_permission_code IN ('job-requisition:read', 'job-requisition:manage')
-     -- [Emendata il 2026-12-07, P1.3b] le due concessioni di TENANT_ADMIN le ritira poi la 000561
-     AND (rp.revoked_at IS NULL OR rp.revoked_by_migration = '000561');
+     -- [Emendata il 2026-12-07, P1.3b] le due concessioni di TENANT_ADMIN le ritira poi la 000563
+     AND (rp.revoked_at IS NULL OR rp.revoked_by_migration = '000563');
   IF n_vecchi_grant <> 6 THEN
     RAISE EXCEPTION '000427: job-requisition:read/:manage devono restare a 6 concessioni (nessun ritiro), trovate %', n_vecchi_grant;
   END IF;

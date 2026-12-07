@@ -34,7 +34,7 @@ test.describe("MVP-2a pipelines — live data", () => {
 });
 
 test.describe("MVP-2a pipelines — /gaps, il mandato HR", () => {
-  // 000561 (Enzo, 2026-12-07): i divari di competenze delle persone sono del mandato HR,
+  // 000563 (Enzo, 2026-12-07): i divari di competenze delle persone sono del mandato HR,
   // non dell'amministratore del tenant (ADR-0067).
   test.use({ storageState: storageStateFor("hrManager") });
 

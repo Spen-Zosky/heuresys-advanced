@@ -1,5 +1,5 @@
 -- ============================================================================================
--- 000561 — L'amministratore tenant non ha i dati HR delle persone né i cataloghi HR: secondo ritiro con data.
+-- 000563 — L'amministratore tenant non ha i dati HR delle persone né i cataloghi HR: secondo ritiro con data.
 --
 -- DECISIONE DI ENZO. Dopo la 000560 (41 permessi sui contenuti HR, voce P1.3 del piano di
 -- correzione del collaudo B) Enzo ha visto l'elenco dei permessi rimasti a TENANT_ADMIN
@@ -15,7 +15,7 @@
 --
 -- CHE COSA FA
 --   1. RITIRA (ADR-0035: ritirare non è cancellare) i 51 legami (19 del gruppo A e 32 del gruppo B) di TENANT_ADMIN dell'elenco:
---      `revoked_at = now()`, `revoked_by_migration = '000561'`. La riga resta come storia; la cache
+--      `revoked_at = now()`, `revoked_by_migration = '000563'`. La riga resta come storia; la cache
 --      dei permessi (apps/api/src/modules/auth/cache-loader.ts) e la matrice dei ruoli la escludono.
 --      Un legame già ritirato non si tocca: la data del primo ritiro resta.
 --   2. Non tocca nient'altro: né i permessi tecnici di TENANT_ADMIN (utenze, organizzazione,
@@ -33,7 +33,7 @@
 --
 -- ROLLBACK. Riaprire le sole righe di questo file:
 --   UPDATE sys.sys_auth_role_permissions SET revoked_at = NULL, revoked_by_migration = NULL
---    WHERE revoked_by_migration = '000561';
+--    WHERE revoked_by_migration = '000563';
 -- e togliere le 51 righe da sys_ritiri_ammessi (e dalla 000420), poi riavviare l'API (la cache).
 -- IDEMPOTENTE. NESSUNA CANCELLAZIONE.
 -- ============================================================================================
@@ -42,8 +42,8 @@
 
 BEGIN;
 
-CREATE TEMP TABLE _ritiro_561 (codice text PRIMARY KEY, motivo text NOT NULL) ON COMMIT DROP;
-INSERT INTO _ritiro_561 (codice, motivo) VALUES
+CREATE TEMP TABLE _ritiro_563 (codice text PRIMARY KEY, motivo text NOT NULL) ON COMMIT DROP;
+INSERT INTO _ritiro_563 (codice, motivo) VALUES
     ('performance-review:read', 'Valutazioni delle persone, cicli e calibrazioni'),
     ('performance-review:write', 'Valutazioni delle persone: scrittura'),
     ('calibration:manage', 'Sessioni di calibrazione delle valutazioni'),
@@ -101,13 +101,13 @@ INSERT INTO _ritiro_561 (codice, motivo) VALUES
 DO $$
 DECLARE n int;
 BEGIN
-  SELECT count(*) INTO n FROM _ritiro_561 x
+  SELECT count(*) INTO n FROM _ritiro_563 x
    WHERE NOT EXISTS (SELECT 1 FROM sys.sys_auth_permissions p WHERE p.auth_permission_code = x.codice);
-  IF n <> 0 THEN RAISE EXCEPTION '000561: % codici dell''elenco non esistono come permesso', n; END IF;
+  IF n <> 0 THEN RAISE EXCEPTION '000563: % codici dell''elenco non esistono come permesso', n; END IF;
 END $$;
 
 -- Fotografia dei legami attivi degli altri ruoli: non devono cambiare.
-CREATE TEMP TABLE _altri_prima_561 ON COMMIT DROP AS
+CREATE TEMP TABLE _altri_prima_563 ON COMMIT DROP AS
 SELECT r.auth_role_code AS ruolo, p.auth_permission_code AS permesso
   FROM sys.sys_auth_role_permissions rp
   JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
@@ -115,29 +115,29 @@ SELECT r.auth_role_code AS ruolo, p.auth_permission_code AS permesso
  WHERE rp.revoked_at IS NULL AND r.auth_role_code <> 'TENANT_ADMIN';
 
 -- I permessi di TENANT_ADMIN che NON sono nell'elenco: attivi prima, attivi dopo.
-CREATE TEMP TABLE _ta_restano_561 ON COMMIT DROP AS
+CREATE TEMP TABLE _ta_restano_563 ON COMMIT DROP AS
 SELECT p.auth_permission_code AS permesso
   FROM sys.sys_auth_role_permissions rp
   JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
   JOIN sys.sys_auth_permissions p ON p.auth_permission_id = rp.auth_permission_id
  WHERE rp.revoked_at IS NULL AND r.auth_role_code = 'TENANT_ADMIN'
-   AND p.auth_permission_code NOT IN (SELECT codice FROM _ritiro_561);
+   AND p.auth_permission_code NOT IN (SELECT codice FROM _ritiro_563);
 
 -- 1. Il ritiro.
 UPDATE sys.sys_auth_role_permissions rp
-   SET revoked_at = now(), revoked_by_migration = '000561'
+   SET revoked_at = now(), revoked_by_migration = '000563'
   FROM sys.sys_auth_roles r, sys.sys_auth_permissions p
  WHERE rp.auth_role_id = r.auth_role_id
    AND rp.auth_permission_id = p.auth_permission_id
    AND r.auth_role_code = 'TENANT_ADMIN'
-   AND p.auth_permission_code IN (SELECT codice FROM _ritiro_561)
+   AND p.auth_permission_code IN (SELECT codice FROM _ritiro_563)
    AND rp.revoked_at IS NULL;
 
 -- Post-condizioni.
 DO $$
 DECLARE n int; n_attesi int;
 BEGIN
-  SELECT count(*) INTO n_attesi FROM _ritiro_561;
+  SELECT count(*) INTO n_attesi FROM _ritiro_563;
 
   -- (a) nessun permesso dell'elenco resta attivo a TENANT_ADMIN
   SELECT count(*) INTO n
@@ -145,8 +145,8 @@ BEGIN
     JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
     JOIN sys.sys_auth_permissions p ON p.auth_permission_id = rp.auth_permission_id
    WHERE r.auth_role_code = 'TENANT_ADMIN' AND rp.revoked_at IS NULL
-     AND p.auth_permission_code IN (SELECT codice FROM _ritiro_561);
-  IF n <> 0 THEN RAISE EXCEPTION '000561: TENANT_ADMIN ha ancora attivi % permessi dell''elenco', n; END IF;
+     AND p.auth_permission_code IN (SELECT codice FROM _ritiro_563);
+  IF n <> 0 THEN RAISE EXCEPTION '000563: TENANT_ADMIN ha ancora attivi % permessi dell''elenco', n; END IF;
 
   -- (b) ogni permesso dell'elenco ha la sua riga ritirata (storia, non cancellazione)
   SELECT count(*) INTO n
@@ -154,56 +154,56 @@ BEGIN
     JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
     JOIN sys.sys_auth_permissions p ON p.auth_permission_id = rp.auth_permission_id
    WHERE r.auth_role_code = 'TENANT_ADMIN' AND rp.revoked_at IS NOT NULL
-     AND p.auth_permission_code IN (SELECT codice FROM _ritiro_561);
+     AND p.auth_permission_code IN (SELECT codice FROM _ritiro_563);
   IF n <> n_attesi THEN
-    RAISE EXCEPTION '000561: righe ritirate di TENANT_ADMIN sull''elenco % invece di %', n, n_attesi;
+    RAISE EXCEPTION '000563: righe ritirate di TENANT_ADMIN sull''elenco % invece di %', n, n_attesi;
   END IF;
 
   -- (c) questo file ha ritirato solo legami di TENANT_ADMIN
   SELECT count(*) INTO n
     FROM sys.sys_auth_role_permissions rp
     JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
-   WHERE rp.revoked_by_migration = '000561' AND r.auth_role_code <> 'TENANT_ADMIN';
-  IF n <> 0 THEN RAISE EXCEPTION '000561: % legami di altri ruoli marcati da questo file', n; END IF;
+   WHERE rp.revoked_by_migration = '000563' AND r.auth_role_code <> 'TENANT_ADMIN';
+  IF n <> 0 THEN RAISE EXCEPTION '000563: % legami di altri ruoli marcati da questo file', n; END IF;
 
   -- (d) i permessi tecnici di TENANT_ADMIN restano tutti
-  SELECT count(*) INTO n FROM _ta_restano_561 t
+  SELECT count(*) INTO n FROM _ta_restano_563 t
    WHERE NOT EXISTS (
      SELECT 1 FROM sys.sys_auth_role_permissions rp
        JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
        JOIN sys.sys_auth_permissions p ON p.auth_permission_id = rp.auth_permission_id
       WHERE r.auth_role_code = 'TENANT_ADMIN' AND rp.revoked_at IS NULL
         AND p.auth_permission_code = t.permesso);
-  IF n <> 0 THEN RAISE EXCEPTION '000561: TENANT_ADMIN ha perso % permessi fuori dall''elenco', n; END IF;
+  IF n <> 0 THEN RAISE EXCEPTION '000563: TENANT_ADMIN ha perso % permessi fuori dall''elenco', n; END IF;
   IF NOT EXISTS (
     SELECT 1 FROM sys.sys_auth_role_permissions rp
       JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
       JOIN sys.sys_auth_permissions p ON p.auth_permission_id = rp.auth_permission_id
      WHERE r.auth_role_code = 'TENANT_ADMIN' AND rp.revoked_at IS NULL
        AND p.auth_permission_code = 'operating_model:read') THEN
-    RAISE EXCEPTION '000561: operating_model:read deve restare al TENANT_ADMIN (onboarding, 000539)';
+    RAISE EXCEPTION '000563: operating_model:read deve restare al TENANT_ADMIN (onboarding, 000539)';
   END IF;
 
   -- (e) i legami attivi degli altri ruoli sono gli stessi
   SELECT count(*) INTO n FROM (
-    SELECT ruolo, permesso FROM _altri_prima_561
+    SELECT ruolo, permesso FROM _altri_prima_563
     EXCEPT
     SELECT r.auth_role_code, p.auth_permission_code
       FROM sys.sys_auth_role_permissions rp
       JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
       JOIN sys.sys_auth_permissions p ON p.auth_permission_id = rp.auth_permission_id
      WHERE rp.revoked_at IS NULL AND r.auth_role_code <> 'TENANT_ADMIN') d;
-  IF n <> 0 THEN RAISE EXCEPTION '000561: % legami attivi di altri ruoli sono cambiati', n; END IF;
+  IF n <> 0 THEN RAISE EXCEPTION '000563: % legami attivi di altri ruoli sono cambiati', n; END IF;
 
   -- (f) G-D2: ogni ritiro di questo file è un'eccezione dichiarata (000420, voce P1.3b)
-  SELECT count(*) INTO n FROM _ritiro_561 x
+  SELECT count(*) INTO n FROM _ritiro_563 x
    WHERE NOT EXISTS (SELECT 1 FROM sys.sys_ritiri_ammessi ra
                       WHERE ra.role_code = 'TENANT_ADMIN' AND ra.permission_code = x.codice);
-  IF n <> 0 THEN RAISE EXCEPTION '000561: % ritiri senza la riga di eccezione in sys_ritiri_ammessi (000420)', n; END IF;
+  IF n <> 0 THEN RAISE EXCEPTION '000563: % ritiri senza la riga di eccezione in sys_ritiri_ammessi (000420)', n; END IF;
   SELECT count(*) INTO n FROM sys.v_permessi_ritirati_a_ruoli_preesistenti;
-  IF n <> 0 THEN RAISE EXCEPTION '000561: la guardia G-D2 ha % righe, attese 0', n; END IF;
+  IF n <> 0 THEN RAISE EXCEPTION '000563: la guardia G-D2 ha % righe, attese 0', n; END IF;
 
-  RAISE NOTICE '000561: TENANT_ADMIN senza i % permessi sui dati HR delle persone e sui cataloghi HR (ritirati con data, righe conservate); permessi tecnici e altri ruoli intatti; G-D2 a zero', n_attesi;
+  RAISE NOTICE '000563: TENANT_ADMIN senza i % permessi sui dati HR delle persone e sui cataloghi HR (ritirati con data, righe conservate); permessi tecnici e altri ruoli intatti; G-D2 a zero', n_attesi;
 END $$;
 
 COMMIT;

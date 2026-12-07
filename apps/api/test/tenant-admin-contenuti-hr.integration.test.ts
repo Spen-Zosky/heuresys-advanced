@@ -10,7 +10,7 @@
  * delle persone (valutazioni, talento, candidati, previsioni, assenze, divari, cronologia, risultati
  * dei sondaggi, punteggi, cruscotto HR) e poi anche i 32 sui cataloghi e gli strumenti HR (formazione,
  * sondaggi, indicatori, competenze, ruoli professionali, ricerca semantica, analisi, approvazioni,
- * cruscotti aziendale, organizzativo e dei processi): li ritira la 000561, nello stesso modo.
+ * cruscotti aziendale, organizzativo e dei processi): li ritira la 000563, nello stesso modo.
  *
  * E la matrice dei ruoli (/admin/roles) mostrava come concessi anche i permessi ritirati: la lettura
  * non guardava `revoked_at`. Qui si prova che la matrice coincide con le concessioni ATTIVE.
@@ -27,9 +27,9 @@ import type { RoleCode } from "../src/config/constants.js";
 
 const TA = "governo@collaudo.invalid"; // TENANT_ADMIN di RTL (collaudo-access.mjs)
 
-/** I permessi che 000560 e 000561 ritirano: letti dalla migrazione applicata, non ricopiati. */
+/** I permessi che 000560 e 000563 ritirano: letti dalla migrazione applicata, non ricopiati. */
 let ritirati: string[] = [];
-let ritirati561: string[] = [];
+let ritirati563: string[] = [];
 
 let suite: TestApp;
 let cookieTa = "";
@@ -50,10 +50,10 @@ beforeAll(async () => {
        FROM sys.sys_auth_role_permissions rp
        JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
        JOIN sys.sys_auth_permissions p ON p.auth_permission_id = rp.auth_permission_id
-      WHERE r.auth_role_code = 'TENANT_ADMIN' AND rp.revoked_by_migration = '000561'
+      WHERE r.auth_role_code = 'TENANT_ADMIN' AND rp.revoked_by_migration = '000563'
       ORDER BY 1`,
   );
-  ritirati561 = r2.rows.map((x) => x.code);
+  ritirati563 = r2.rows.map((x) => x.code);
   suite = await buildTestApp();
   const l = await loginRaw(suite.app, TA);
   cookieTa = l.cookies.map((c: { name: string; value: string }) => `${c.name}=${c.value}`).join("; ");
@@ -96,24 +96,24 @@ describe("000560 — l'amministratore del tenant non ha i contenuti HR", () => {
   });
 });
 
-describe("000561 — l'amministratore del tenant non ha i dati HR delle persone né i cataloghi HR", () => {
+describe("000563 — l'amministratore del tenant non ha i dati HR delle persone né i cataloghi HR", () => {
   it("la migrazione ha ritirato con data i 51 permessi, e le righe restano", async () => {
-    expect(ritirati561).toHaveLength(51);
-    expect(ritirati561).toEqual(expect.arrayContaining([
+    expect(ritirati563).toHaveLength(51);
+    expect(ritirati563).toEqual(expect.arrayContaining([
       "performance-review:read", "talent:read", "leave:read", "timeline:read",
       "learning:read", "skill:create", "kpi:read", "approval:decide", "analytics:view",
     ]));
     const vive = await pool.query<{ n: string }>(
       `SELECT count(*)::text AS n FROM sys.sys_auth_role_permissions rp
          JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
-        WHERE r.auth_role_code = 'TENANT_ADMIN' AND rp.revoked_by_migration = '000561' AND rp.revoked_at IS NULL`,
+        WHERE r.auth_role_code = 'TENANT_ADMIN' AND rp.revoked_by_migration = '000563' AND rp.revoked_at IS NULL`,
     );
     expect(Number(vive.rows[0]!.n)).toBe(0);
   });
 
   it("la cache non li concede più all'amministratore, e restano le tre voci del suo lavoro tecnico", () => {
     const ta = { roles: ["TENANT_ADMIN"] as RoleCode[] };
-    for (const code of ritirati561) expect(userHasPermission(ta, code), code).toBe(false);
+    for (const code of ritirati563) expect(userHasPermission(ta, code), code).toBe(false);
     for (const code of ["user:read", "dashboard:view", "dashboard_tenant:view", "user:list", "role:assign"]) {
       expect(userHasPermission(ta, code), code).toBe(true);
     }
@@ -129,7 +129,7 @@ describe("000561 — l'amministratore del tenant non ha i dati HR delle persone 
                            WHERE rp.auth_permission_id = p.auth_permission_id
                              AND rp.revoked_at IS NULL AND r.retired_at IS NULL
                              AND r.auth_role_code <> 'TENANT_ADMIN')`,
-      [ritirati561],
+      [ritirati563],
     );
     expect(orfani.rows.map((r) => r.code)).toEqual([]);
   });

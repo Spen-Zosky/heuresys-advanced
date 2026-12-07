@@ -14,7 +14,7 @@ import { storageStateFor } from "./fixtures";
 
 test.describe("D5 (#49) — la storia della persona", () => {
   test.describe("nella scheda di una persona", () => {
-    // 000561: i dati HR delle persone sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
+    // 000563: i dati HR delle persone sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
     test.use({ storageState: storageStateFor("hrManager") });
 
     test("mostra i fatti importati, in ordine e filtrabili", async ({ page }) => {

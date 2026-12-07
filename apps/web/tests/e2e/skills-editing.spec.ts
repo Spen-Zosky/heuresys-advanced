@@ -26,7 +26,7 @@ async function cookieHeader(page: Page): Promise<string> {
 }
 
 test.describe("catalogo competenze — creazione e correzione", () => {
-  // 000561: i cataloghi HR sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
+  // 000563: i cataloghi HR sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
   test.use({ storageState: storageStateFor("hrManager") });
 
   test("crea una competenza, la ritrova cercandola, la rinomina e rilegge dal database", async ({ page, request }) => {

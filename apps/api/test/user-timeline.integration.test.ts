@@ -27,7 +27,7 @@ async function login(t: TestApp, email: string): Promise<S> {
 }
 
 let suite: TestApp;
-let federica: S;   // HRMS_MANAGER (responsabile-hr) — mandato HR; 000561 toglie timeline:read a TENANT_ADMIN, vede tutto il tenant
+let federica: S;   // HRMS_MANAGER (responsabile-hr) — mandato HR; 000563 toglie timeline:read a TENANT_ADMIN, vede tutto il tenant
 let paolo: S;      // MANAGER — org-scoped sul proprio sotto-albero
 let tommaso: S;    // USER — nessun timeline:read, solo la propria storia
 let tommasoUserId: string;

@@ -2,9 +2,9 @@
 
 Lista viva dei criteri con cui si giudica ogni pagina, ogni sezione e ogni dato del frontend di heuresys-advanced. La usa la skill `collaudo-frontend` nel processo B (collaudo dal codice) e nel processo C; il processo A ne usa gli identificativi per classificare ciò che trova. La lista non si consulta a campione: nel processo B ogni criterio si applica a ogni pagina del perimetro, e dove non si applica si scrive perché.
 
-Criteri attivi: 152
+Criteri attivi: 155
 
-Ultimo aggiornamento: 2026-12-07 (prima versione, thread «Estendere la skill di collaudo del frontend»).
+Ultimo aggiornamento: 2026-12-07 (prima versione, thread «Estendere la skill di collaudo del frontend»; NV-07 affinato e NV-09, NV-10, NV-11 nuovi dal thread «Proporre una navigazione coerente fra pagine»).
 
 ## Come è fatto un criterio
 
@@ -621,14 +621,33 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Origine:** skill qa-web (righe P-NON-RAGGIUNTA), 2026-11-06.
 
 ### NV-07 · Si sa dove si è e si torna indietro
-- **Domanda:** in una pagina di dettaglio si capisce da dove si viene e c'è un modo evidente di tornare?
-- **Difetto tipico:** scheda di una posizione senza riferimento all'unità né ritorno all'elenco.
-- **Origine:** Claude, 2026-12-07.
+- **Domanda:** in ogni pagina si legge dove si è nella barra (gruppo, sottogruppo, pagina), e in una pagina a cui si è arrivati da un'altra c'è un pulsante evidente che riporta al punto di partenza, con la scheda e i filtri di prima?
+- **Difetto tipico:** scheda di una posizione senza riferimento all'unità né ritorno all'elenco; da «Richieste di assunzione» un clic sul nome della posizione apre la pagina della posizione e per tornare resta solo il tasto indietro del browser (/recruiting/requisitions → /positions/[id]).
+- **Nel codice:** nessun filo della posizione nell'intestazione comune; nessun `router.back`, `?da=` o pulsante «Torna a»; pagine di dettaglio con un collegamento fisso al proprio elenco invece che al punto di partenza.
+- **Origine:** Claude, 2026-12-07. Affinato con il rilievo di Enzo del 2026-12-07 17:11 UTC: «non ha alcuno strumento/pulsante che possa riportarlo al punto in cui effettivamente si trovava quando ha cliccato».
 
 ### NV-08 · Il gruppo contiene solo ciò che è del suo perimetro
 - **Domanda:** ogni voce del gruppo è coerente con il perimetro di indagine del gruppo e del sottogruppo?
 - **Difetto tipico:** una pagina personale dentro il gruppo DASHBOARD; una pagina di configurazione dentro un gruppo di analisi.
 - **Origine:** Enzo, 2026-12-07.
+
+### NV-09 · Un clic nella pagina non cambia contesto senza dirlo
+- **Domanda:** ogni scheda e ogni collegamento della pagina resta nel sottogruppo della barra da cui si è partiti, oppure, se porta in un altro sottogruppo o gruppo, apre l'oggetto in un pannello nello stesso contesto o porta a una pagina che dice da dove si arriva e riporta lì?
+- **Difetto tipico:** le schede «Capacità dell'agente» e «Richieste dell'agente» di «Ruoli e permessi» (Sicurezza e conformità) portano in «Agenti e assistenti»: la voce accesa salta di gruppo e niente riporta indietro (/admin/roles); il nome della posizione in «Richieste di assunzione» porta in «Organizzazione» (/recruiting/requisitions).
+- **Nel codice:** `python3 scripts/qa-web/misura_navigazione.py`, righe con relazione `altro-sottogruppo` o `altro-gruppo`; gruppi di `components/section-tabs.tsx` con schede in sottogruppi diversi; `href` del quadro (`apps/api/src/modules/quadro/lenti.ts`) e della scheda rapida senza ritorno.
+- **Origine:** Enzo, 2026-12-07 17:11 UTC: «queste tab o link portano ad altre pagine (spesso anche di altro gruppo o sottogruppo) per cui anche il puntatore della sidebar si sposta … l'utente perde il flusso e l'orientamento».
+
+### NV-10 · Schede e barra seguono una regola sola
+- **Domanda:** se la pagina ha schede che portano ad altre pagine, quelle schede sono esattamente le voci del suo sottogruppo nella barra (tutte e sole quelle che il ruolo vede, con gli stessi nomi e nello stesso ordine), e le pagine sorelle dello stesso sottogruppo mostrano la stessa riga di schede?
+- **Difetto tipico:** «Carriera e successione» ha tre schede su quattro voci di «Sviluppo» e la prima si chiama «Carriera» invece di «Carriera e successione» (/career-succession); «Ruoli e permessi» non ha per scheda la sorella «Autenticazione a più fattori» (/admin/roles); su 38 sottogruppi, 3 hanno tutte le voci in schede, 11 solo alcune, 24 nessuna (misura del 2026-12-07).
+- **Nel codice:** gruppi scritti a mano in `components/section-tabs.tsx` (`MERGE_GROUPS`) invece che ricavati dalla struttura della barra; etichette delle schede in `shell:tabs.*` diverse da `shell:nav.voci.*`; un elenco di permessi delle schede (`permessoDellaScheda`) separato da quello delle voci.
+- **Origine:** Enzo, 2026-12-07 17:11 UTC: «per andare alla pagina collegata posso utilizzare sia la tab/link che la voce della sidebar … non garantisce omogeneità … se si vuole adottare il doppio binario, allora ogni pagina di un ramo genitore deve riportare le tab delle pagine figlie».
+
+### NV-11 · La navigazione si giudica sull'intero sistema
+- **Domanda:** una scelta sulla navigazione della pagina (schede, collegamenti, voce, pannello) regge per tutti i ruoli che la aprono, senza 403, nelle due lingue, sul telefono, con l'assistente e con gli indirizzi salvati, e le pagine che condividono la stessa barra di schede o lo stesso componente si comportano allo stesso modo?
+- **Difetto tipico:** una scheda aggiunta per un ruolo che porta in 403 un altro ruolo, perché i permessi delle schede sono un elenco a parte (rilievo S-02 del 2026-11-15, /organization → /analytics/org-network); una correzione di una pagina che lascia le sorelle con la regola vecchia.
+- **Nel codice:** cambi a `section-tabs.tsx`, `layout.tsx`, `menu-albero.ts`, `intestazione-pagina.tsx` o `scheda-rapida.tsx` senza la rilettura delle pagine che li usano; nessuna prova per ruolo sulla barra delle schede.
+- **Origine:** Enzo, 2026-12-07 17:11 UTC: «ogni decisione non deve essere presa solo sul singolo aspetto ma comprendendo come la decisione si riflette sull'intero sistema: altrimenti quando miglioriamo qualcosa peggioriamo altre cose e questo non è accettabile».
 
 ## ST — Stati e prestazioni
 
@@ -929,3 +948,7 @@ Una riga per ogni criterio aggiunto, corretto o ritirato dopo la prima versione:
 | 2026-12-07 | VA-16 | affinato: anche i casi con un termine di legge, con la scadenza calcolata dalla data di nascita | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo SICUREZZA E CONFORMITÀ | /whistleblowing-console, /admin/gdpr |
 | 2026-12-07 | TB-10 | affinato: un documento elencato si apre o si scarica | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo IL MIO SPAZIO | /me/documents |
 | 2026-12-07 | IN-11 | affinato: chi ha scritto lo ritrova nelle sue pagine | collaudo B, thread «Collaudare il frontend dal codice, gruppo per gruppo», gruppo IL MIO SPAZIO | /me/career/target |
+| 2026-12-07 | NV-07 | affinato: il filo della posizione in ogni pagina e il ritorno al punto di partenza, non solo all'elenco | Enzo, 2026-12-07 17:11 UTC, thread «Proporre una navigazione coerente fra pagine» | /recruiting/requisitions → /positions/[id] |
+| 2026-12-07 | NV-09 | aggiunto: un clic nella pagina non cambia contesto senza dirlo | Enzo, 2026-12-07 17:11 UTC, thread «Proporre una navigazione coerente fra pagine» | /admin/roles, /recruiting/requisitions |
+| 2026-12-07 | NV-10 | aggiunto: schede e barra seguono una regola sola | Enzo, 2026-12-07 17:11 UTC, thread «Proporre una navigazione coerente fra pagine» | /career-succession, /admin/roles |
+| 2026-12-07 | NV-11 | aggiunto: la navigazione si giudica sull'intero sistema | Enzo, 2026-12-07 17:11 UTC, thread «Proporre una navigazione coerente fra pagine» | barra delle schede, tutte le pagine |

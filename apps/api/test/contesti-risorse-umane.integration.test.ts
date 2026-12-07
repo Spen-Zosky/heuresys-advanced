@@ -132,4 +132,14 @@ describe("GET /v1/contesti/risorse-umane", () => {
     if (b.mascherati.retribuzioni) expect(b.persone.altoSottoMediana).toBeUndefined();
     expect(b.mascherati.retribuzioni || b.mascherati.valutazioni).toBe(true);
   });
+
+  it("la scheda di un'unità senza cliente dichiarato legge il cliente dell'unità", async () => {
+    const u = await pool.query<{ id: string }>(
+      `SELECT organization_unit_id AS id FROM sys.sys_organization_units
+        WHERE organization_unit_tenant_id = $1 AND organization_unit_is_active
+        ORDER BY organization_unit_name LIMIT 1`, [tenantId]);
+    const r = await leggi(await login(app, PIATTAFORMA), `contesto=unita&unitaId=${u.rows[0]!.id}`);
+    expect(r.statusCode).toBe(200);
+    expect((r.json() as RisorseUmaneResponse).tenantId).toBe(tenantId);
+  });
 });

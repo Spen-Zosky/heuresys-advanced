@@ -32,6 +32,12 @@ import type { RubricaResponse } from "@heuresys/shared";
 import { useRubrica } from "@/lib/leggibile";
 import { usePuoAprire } from "@/lib/pagina-aperta";
 import { useEnumLabel } from "@/lib/enum-labels";
+import { useCan } from "@/lib/api/auth";
+import dynamic from "next/dynamic";
+
+// La sezione Risorse Umane dell'unità (7/12/2026): caricata solo quando si apre, e senza un import
+// statico, perché la sezione a sua volta usa i Riferimenti di questo file.
+const SezioneRisorseUmane = dynamic(() => import("@/components/sezione-risorse-umane").then((m) => m.SezioneRisorseUmane), { ssr: false });
 
 export type TipoScheda = "persona" | "posizione" | "unita";
 interface Passo { tipo: TipoScheda; id: string }
@@ -188,6 +194,9 @@ function CorpoUnita({ id, ix, blocchi, rif }: {
   // vivo (la stessa richiesta della vista, già in cache quando la scheda si apre da lì).
   const org = useOrganigramma();
   const vivo = org.data?.unita.find((x) => x.id === id);
+  // Le Risorse Umane dell'unità le apre chi apre un Contesto (stessi permessi del servizio).
+  const vedeRu = [useCan("dashboard_org:view"), useCan("dashboard_hr:view"), useCan("org_director:read"), useCan("dashboard_branch:view")].some(Boolean);
+  const [ruAperta, setRuAperta] = useState(false);
   const u = ix.unita.get(id);
   if (!u) return <p className="text-sm text-muted-foreground">{t("schedaRapida.unitaFuori")}</p>;
   const figlie = [...ix.unita.values()].filter((x) => x.padreId === u.id && x.attiva);
@@ -230,6 +239,20 @@ function CorpoUnita({ id, ix, blocchi, rif }: {
         <section className="mt-4" data-testid="scheda-struttura">
           <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("organigramma.scheda.struttura", { count: sotto.length })}</h3>
           <OrganigrammaBlocchi unita={sotto} {...(s ? { onApri: (x: string) => s.apri("unita", x) } : {})} nomeFile={`unita_${u.codice ?? u.id}`} ariaLabel={u.nome} altezzaMax="45vh" />
+        </section>
+      ) : null}
+      {vedeRu ? (
+        <section className="mt-4" data-testid="scheda-risorse-umane">
+          <button
+            type="button"
+            aria-expanded={ruAperta}
+            onClick={() => setRuAperta((x) => !x)}
+            className="flex w-full items-center gap-1.5 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground"
+          >
+            <ChevronRight className={`h-3.5 w-3.5 transition-transform ${ruAperta ? "rotate-90" : ""}`} aria-hidden />
+            {t("schedaRapida.risorseUmane")}
+          </button>
+          {ruAperta ? <div className="mt-2"><SezioneRisorseUmane contesto="unita" unitaId={u.id} /></div> : null}
         </section>
       ) : null}
       <Elenco titolo={t("schedaRapida.unitaSotto")} voci={figlie.map((f) => ({ tipo: "unita", id: f.id, nome: f.nome }))} />

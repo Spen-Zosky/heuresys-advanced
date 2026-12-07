@@ -2667,7 +2667,8 @@
     "posizioniScoperte_one": ", of which {{count}} vacant",
     "unitaSotto": "Units below",
     "scopertaMin": "vacant",
-    "caricamento": "Loading…"
+    "caricamento": "Loading…",
+    "risorseUmane": "Human Resources of the unit"
   },
   "quadroInsight": {
     "daGuardare": "To look at",

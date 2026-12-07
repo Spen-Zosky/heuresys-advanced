@@ -2667,7 +2667,8 @@
     "posizioniScoperte_one": ", di cui {{count}} scoperta",
     "unitaSotto": "Unità sotto",
     "scopertaMin": "scoperta",
-    "caricamento": "Caricamento…"
+    "caricamento": "Caricamento…",
+    "risorseUmane": "Risorse Umane dell'unità"
   },
   "quadroInsight": {
     "daGuardare": "Da guardare",

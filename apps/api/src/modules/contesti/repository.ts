@@ -214,6 +214,13 @@ export async function nomeCliente(q: Queryable, t: string): Promise<string | nul
   return r.rows[0]?.nome ?? null;
 }
 
+/** Il tenant di un'unità (la scheda di un'unità non sa di quale cliente è: lo dice l'unità stessa). */
+export async function tenantDellUnita(q: Queryable, unitaId: string): Promise<string | null> {
+  const r = await q.query<{ t: string }>(
+    `SELECT organization_unit_tenant_id AS t FROM sys.sys_organization_units WHERE organization_unit_id = $1`, [unitaId]);
+  return r.rows[0]?.t ?? null;
+}
+
 /** La data dell'ultima rilevazione breve del clima nel tenant. */
 export async function ultimoClima(q: Queryable, t: string): Promise<string | null> {
   const r = await q.query<{ il: string | null }>(

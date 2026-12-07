@@ -27,8 +27,11 @@ export const PERMESSI_DEI_CONTESTI = ["dashboard_org:view", "dashboard_hr:view",
 
 /* ---------- il servizio ---------- */
 
-async function risolviCliente(actor: ActorContext, richiesto?: string): Promise<{ t: string; cliente: string }> {
-  const t = richiesto ?? actor.tenantId;
+async function risolviCliente(actor: ActorContext, q: RisorseUmaneQuery): Promise<{ t: string; cliente: string }> {
+  // Per una sola unità senza cliente dichiarato il cliente è quello dell'unità (la scheda dell'unità non lo
+  // conosce); la visibilità del cliente si controlla comunque qui sotto.
+  const dallUnita = !q.tenantId && q.contesto === "unita" && q.unitaId ? await repo.tenantDellUnita(pool, q.unitaId) : null;
+  const t = q.tenantId ?? dallUnita ?? actor.tenantId;
   if (!t) throw new ForbiddenError("A tenantId is required", "TENANT_ID_REQUIRED");
   if (!puoVedereCliente(actor, t)) throw new NotFoundError("Tenant");
   const cliente = await repo.nomeCliente(pool, t);
@@ -42,7 +45,7 @@ export const contestiService = {
     if (!PERMESSI_DEI_CONTESTI.some((p) => permessi.has(p))) {
       throw new ForbiddenError(`Manca uno dei permessi ${PERMESSI_DEI_CONTESTI.join(", ")}`, "FORBIDDEN");
     }
-    const { t, cliente } = await risolviCliente(actor, q.tenantId);
+    const { t, cliente } = await risolviCliente(actor, q);
     const { tier } = await scopeTierAndRole(pool, actor, "dashboard");
     const domini = await dominiCheApronoUnaSuperficie(pool, actor);
     const aperte = {

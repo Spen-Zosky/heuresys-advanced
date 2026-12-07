@@ -47,55 +47,67 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-      "misura": "processo A: domanda all'assistente su un dato della pagina con il Responsabile Direzione HR di RTL e con un PLATFORM_ADMIN"
+      "misura": "processo A: domanda all'assistente su un dato della pagina con il Responsabile Direzione HR di RTL e con un PLATFORM_ADMIN",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
-      "misura": "processo A: axe-core sulla pagina"
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "i nomi accessibili dei comandi si leggono a pagina aperta",
-      "misura": "processo A: axe-core, regole button-name e link-name"
+      "misura": "processo A: axe-core, regole button-name e link-name",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-      "misura": "processo A: 1440, 1280 e 390 px"
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
-      "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "errori di rete e console si vedono solo dal vivo",
-      "misura": "processo A: console e chiamate /v1/*"
+      "misura": "processo A: console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -142,10 +154,12 @@
       "criteri": [
         "PC-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "i totali li dà il server, le righe per persona pure",
-      "misura": "su RTL: somma per persona di letture, scritture e fermate contro i totali in testa"
+      "misura": "su RTL: somma per persona di letture, scritture e fermate contro i totali in testa",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -190,10 +204,12 @@
       "criteri": [
         "VD-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "le stesse scritture compaiono nel Riepilogo settimanale",
-      "misura": "su RTL: scritture confermate qui contro il Riepilogo settimanale della stessa settimana"
+      "misura": "su RTL: scritture confermate qui contro il Riepilogo settimanale della stessa settimana",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -215,10 +231,12 @@
       "criteri": [
         "VD-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "i conti si giudicano sul dato",
-      "misura": "su RTL: letture e scritture per persona plausibili per l'uso dell'assistente"
+      "misura": "su RTL: letture e scritture per persona plausibili per l'uso dell'assistente",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -240,19 +258,23 @@
       "criteri": [
         "VD-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "un'operazione può restare «senza nome nel catalogo» (locales/it/hr.json:2442)",
-      "misura": "su RTL: quante decisioni hanno l'operazione senza nome"
+      "misura": "su RTL: quante decisioni hanno l'operazione senza nome",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "VD-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "residui di prova si vedono solo nel dato",
-      "misura": "su RTL: persone o tenant di prova nel registro"
+      "misura": "su RTL: persone o tenant di prova nel registro",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -428,10 +450,12 @@
       "criteri": [
         "ET-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il nome della persona arriva dal server",
-      "misura": "su RTL: forma «Cognome, Nome» nelle due tabelle"
+      "misura": "su RTL: forma «Cognome, Nome» nelle due tabelle",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -477,10 +501,12 @@
       "criteri": [
         "TB-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "larghezze delle colonne a pagina aperta",
-      "misura": "processo A: tabelle degli Accessi a 1440 px"
+      "misura": "processo A: tabelle degli Accessi a 1440 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -754,19 +780,23 @@
       "criteri": [
         "MK-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il registro può essere vuoto",
-      "misura": "su RTL: decisioni del cancello negli ultimi 30 giorni"
+      "misura": "su RTL: decisioni del cancello negli ultimi 30 giorni",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "MK-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il registro lo alimenta l'assistente quando lavora",
-      "misura": "su RTL: decisioni del cancello nell'ultima settimana"
+      "misura": "su RTL: decisioni del cancello nell'ultima settimana",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

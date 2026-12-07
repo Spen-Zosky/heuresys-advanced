@@ -56,37 +56,45 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "lib/agente/pagine-idonee.generated.ts:123 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
-      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo di filiale)"
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo di filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
-      "misura": "processo A: axe-core sulla pagina a 1280 e 390 px"
+      "misura": "processo A: axe-core sulla pagina a 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-      "misura": "processo A: 1440, 1280 e 390 px"
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "chiamate e console si leggono solo a pagina aperta",
-      "misura": "processo A: rete e console all'apertura e a ogni comando della pagina"
+      "misura": "processo A: rete e console all'apertura e a ogni comando della pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -167,10 +175,12 @@
       "criteri": [
         "VD-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "page.tsx:97 straordinari per persona",
-      "misura": "su RTL: somma degli straordinari della tabella uguale allo straordinario delle presenze nella stessa finestra"
+      "misura": "su RTL: somma degli straordinari della tabella uguale allo straordinario delle presenze nella stessa finestra",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -193,10 +203,12 @@
         "VD-04",
         "VD-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "locales/it/hr.json:2354 turni ricavati dalle presenze arrotondate alla mezz'ora",
-      "misura": "su RTL: turni coerenti con l'orario bancario (8:30-17), poche notti"
+      "misura": "su RTL: turni coerenti con l'orario bancario (8:30-17), poche notti",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -211,10 +223,12 @@
         "VD-08",
         "VD-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "righe dal dato",
-      "misura": "su RTL: nessuna persona di prova; turno abituale «—» solo per chi non ha presenze"
+      "misura": "su RTL: nessuna persona di prova; turno abituale «—» solo per chi non ha presenze",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -392,10 +406,12 @@
       "criteri": [
         "ET-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "testi in locales/it e locales/en",
-      "misura": "processo A: pagina in inglese"
+      "misura": "processo A: pagina in inglese",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -487,10 +503,12 @@
       "criteri": [
         "TB-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "nove colonne in 1280 px",
-      "misura": "processo A: nessuna colonna schiacciata a 1280 px"
+      "misura": "processo A: nessuna colonna schiacciata a 1280 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -562,10 +580,12 @@
       "criteri": [
         "IN-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "components/scheda-rapida.tsx:46 scheda rapida dell'unità",
-      "misura": "processo A: la finestra è ampia e spiega"
+      "misura": "processo A: la finestra è ampia e spiega",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -582,10 +602,12 @@
       "criteri": [
         "NV-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "`leave:read` (page.tsx:29) anche a BLUEPRINT_MANAGER e PROCESS_OWNER (db/migrations/000173_time_off_leave_permission_seed_and_ui.sql:22)",
-      "misura": "processo A: con un Responsabile del modello"
+      "misura": "processo A: con un Responsabile del modello",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -610,10 +632,12 @@
       "criteri": [
         "ST-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "page.tsx:46-47 StatoNegato generico",
-      "misura": "processo A: con un ruolo senza leave:read"
+      "misura": "processo A: con un ruolo senza leave:read",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -627,10 +651,12 @@
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "righe di tutte le persone del perimetro senza pagine",
-      "misura": "processo A: tempo con il mandato HR e la finestra di 12 mesi"
+      "misura": "processo A: tempo con il mandato HR e la finestra di 12 mesi",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -662,10 +688,12 @@
       "criteri": [
         "AG-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "rotta /v1/shifts",
-      "misura": "processo A: l'assistente legge gli stessi orari con lo stesso perimetro"
+      "misura": "processo A: l'assistente legge gli stessi orari con lo stesso perimetro",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -719,19 +747,23 @@
       "criteri": [
         "MK-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "tabelle dal dato",
-      "misura": "su RTL: tabelle piene con la finestra di 3 mesi"
+      "misura": "su RTL: tabelle piene con la finestra di 3 mesi",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "MK-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "locales/it/hr.json:2354 «la pianificazione dei turni non c'è ancora»",
-      "misura": "su RTL: presenze con entrata e uscita negli ultimi 3 mesi"
+      "misura": "su RTL: presenze con entrata e uscita negli ultimi 3 mesi",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

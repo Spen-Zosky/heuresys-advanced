@@ -29,37 +29,45 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
-      "misura": "processo A: axe-core sulla pagina"
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-      "misura": "processo A: 1440, 1280 e 390 px"
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "chiamate e console si leggono solo a pagina aperta",
-      "misura": "processo A: rete e console all'apertura e a ogni comando della pagina"
+      "misura": "processo A: rete e console all'apertura e a ogni comando della pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -164,10 +172,12 @@
         "VD-07",
         "VD-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "nomi dei gruppi ESCO dal catalogo",
-      "misura": "su RTL: i primi 25 gruppi, coerenti con il credito, con il nome e non il codice"
+      "misura": "su RTL: i primi 25 gruppi, coerenti con il credito, con il nome e non il codice",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -183,10 +193,12 @@
       "criteri": [
         "VD-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "analytics/skills-group-share/page.tsx:46 e :135 il nome del gruppo ripiega sul codice quando manca (modules/analytics/repository.ts:1222-1226)",
-      "misura": "su RTL: quanti dei primi 25 gruppi arrivano senza nome"
+      "misura": "su RTL: quanti dei primi 25 gruppi arrivano senza nome",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -293,10 +305,12 @@
       "criteri": [
         "RA-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "25 nomi di gruppi ESCO lunghi sull'asse delle barre",
-      "misura": "processo A: leggibilità delle etichette a 1280 px"
+      "misura": "processo A: leggibilità delle etichette a 1280 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -346,10 +360,12 @@
       "criteri": [
         "ET-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "modules/analytics/repository.ts:1196-1208 i nomi dei gruppi vengono dal catalogo",
-      "misura": "processo A: pagina in inglese, nomi dei gruppi"
+      "misura": "processo A: pagina in inglese, nomi dei gruppi",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -417,10 +433,12 @@
         "TB-03",
         "TB-11"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "larghezze e ripiegamento a pagina aperta",
-      "misura": "processo A: 1440 e 390 px"
+      "misura": "processo A: 1440 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -514,10 +532,12 @@
       "criteri": [
         "NV-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "analytics:view a sei ruoli (db/migrations/000057_analytics_permission_seed.sql:21-29)",
-      "misura": "processo A: voce e pagina con un capo filiale"
+      "misura": "processo A: voce e pagina con un capo filiale",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -569,10 +589,12 @@
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "una chiamata aggregata sul catalogo",
-      "misura": "processo A: tempo di risposta su RTL"
+      "misura": "processo A: tempo di risposta su RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -590,10 +612,12 @@
       "criteri": [
         "AG-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "pagina di lettura",
-      "misura": "processo A: l'assistente legge le stesse quote con lo stesso perimetro?"
+      "misura": "processo A: l'assistente legge le stesse quote con lo stesso perimetro?",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

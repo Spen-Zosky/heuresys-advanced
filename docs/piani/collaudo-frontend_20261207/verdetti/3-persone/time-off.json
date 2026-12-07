@@ -56,37 +56,45 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "lib/agente/pagine-idonee.generated.ts:138 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
-      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo di filiale)"
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo di filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
-      "misura": "processo A: axe-core sulla pagina a 1280 e 390 px"
+      "misura": "processo A: axe-core sulla pagina a 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-      "misura": "processo A: 1440, 1280 e 390 px"
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "chiamate e console si leggono solo a pagina aperta",
-      "misura": "processo A: rete e console all'apertura e a ogni comando della pagina"
+      "misura": "processo A: rete e console all'apertura e a ogni comando della pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -168,10 +176,12 @@
       "criteri": [
         "VD-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "page.tsx:95 richieste",
-      "misura": "su RTL: richieste in attesa uguali al quadro «richieste di assenza in attesa» (modules/quadro/lenti.ts:288-291)"
+      "misura": "su RTL: richieste in attesa uguali al quadro «richieste di assenza in attesa» (modules/quadro/lenti.ts:288-291)",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -198,10 +208,12 @@
         "VD-04",
         "VD-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "richieste e regole dal dato",
-      "misura": "su RTL: regole di maturazione coerenti con il CCNL del credito (ferie e permessi ex festività)"
+      "misura": "su RTL: regole di maturazione coerenti con il CCNL del credito (ferie e permessi ex festività)",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -215,19 +227,23 @@
       "criteri": [
         "VD-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "page.tsx:62-63 descrizione e riferimento possono mancare",
-      "misura": "su RTL: quante righe dei movimenti hanno descrizione «—»"
+      "misura": "su RTL: quante righe dei movimenti hanno descrizione «—»",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "VD-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "righe dal dato",
-      "misura": "su RTL: nessuna richiesta di prova"
+      "misura": "su RTL: nessuna richiesta di prova",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -241,19 +257,23 @@
       "criteri": [
         "VD-11"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "page.tsx:40 periodo dal … al …",
-      "misura": "su RTL: nessuna richiesta con fine prima dell'inizio"
+      "misura": "su RTL: nessuna richiesta con fine prima dell'inizio",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "VD-12"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "una riga per richiesta e per movimento",
-      "misura": "su RTL: richieste doppie per persona e periodo"
+      "misura": "su RTL: richieste doppie per persona e periodo",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -491,10 +511,12 @@
       "criteri": [
         "ET-11"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "lib/glossario.ts:45-56 l'aiuto si lega per parola all'intestazione",
-      "misura": "processo A: aiuto su «Quantità», «Metodo», «Riferimento»"
+      "misura": "processo A: aiuto su «Quantità», «Metodo», «Riferimento»",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -544,10 +566,12 @@
       "criteri": [
         "TB-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "cinque colonne",
-      "misura": "processo A: a 1280 px nessuna colonna schiacciata"
+      "misura": "processo A: a 1280 px nessuna colonna schiacciata",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -631,10 +655,12 @@
       "criteri": [
         "NV-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "`leave:read` va anche a BLUEPRINT_MANAGER e PROCESS_OWNER (db/migrations/000173_time_off_leave_permission_seed_and_ui.sql:22)",
-      "misura": "processo A: con un Responsabile del modello la voce compare e che cosa mostra"
+      "misura": "processo A: con un Responsabile del modello la voce compare e che cosa mostra",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -659,28 +685,34 @@
       "criteri": [
         "ST-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "components/stato-pagina.tsx:130 un 403 diventa accesso negato",
-      "misura": "processo A: con un ruolo senza leave:read"
+      "misura": "processo A: con un ruolo senza leave:read",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "tre letture indipendenti",
-      "misura": "processo A: una lettura in errore e le altre schede restano"
+      "misura": "processo A: una lettura in errore e le altre schede restano",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "tre letture impaginate dal server",
-      "misura": "processo A: tempo alla pagina utilizzabile con il mandato HR"
+      "misura": "processo A: tempo alla pagina utilizzabile con il mandato HR",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -726,10 +758,12 @@
       "criteri": [
         "AG-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "rotte /v1/time-off/* in sola lettura (modules/time-off/routes.ts:18-38)",
-      "misura": "processo A: l'assistente legge richieste e movimenti con lo stesso perimetro"
+      "misura": "processo A: l'assistente legge richieste e movimenti con lo stesso perimetro",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -759,10 +793,12 @@
       "criteri": [
         "RS-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "page.tsx:39 il tipo d'assenza mostra «Malattia», «Maternità» (locales/it/common.json:566, 568) a chi ha leave:read nel suo perimetro; la classe della voce è PERSONAL (db/migrations/000315_classi_di_dato_delle_voci_di_menu.sql:109) e la matrice dà SPECIAL_CATEGORY «none» al capo (lib/scope/matrix.ts:76)",
-      "misura": "decidere con il DPO se il tipo d'assenza per salute è categoria particolare; su RTL: che cosa vede un capo di filiale nella colonna del tipo"
+      "misura": "decidere con il DPO se il tipo d'assenza per salute è categoria particolare; su RTL: che cosa vede un capo di filiale nella colonna del tipo",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -792,10 +828,12 @@
       "criteri": [
         "MK-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "tabelle dal dato",
-      "misura": "su RTL: le tre schede sono piene"
+      "misura": "su RTL: le tre schede sono piene",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -809,10 +847,12 @@
       "criteri": [
         "MK-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "richieste, regole e movimenti",
-      "misura": "su RTL: richieste dell'ultimo mese e movimenti di maturazione del mese"
+      "misura": "su RTL: richieste dell'ultimo mese e movimenti di maturazione del mese",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -929,10 +969,12 @@
       "criteri": [
         "RS-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la voce dichiara PERSONAL (db/migrations/000315_classi_di_dato_delle_voci_di_menu.sql:109) e la colonna del tipo di assenza (page.tsx:39) può valere SICK (db/migrations/000040_sys_time_leave_scaffold.sql:266): se la malattia di un altro è un dato di salute, la classe è SPECIAL_CATEGORY, che nessun dominio apre (scope/data-classes.ts:52)",
-      "misura": "Contare le richieste di tipo SICK nel perimetro di un capo e aprire /time-off con lui; se compaiono con il tipo, decidere con il DPO se «malattia» è categoria particolare e dichiararlo sulla voce"
+      "misura": "Contare le richieste di tipo SICK nel perimetro di un capo e aprire /time-off con lui; se compaiono con il tipo, decidere con il DPO se «malattia» è categoria particolare e dichiararlo sulla voce",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

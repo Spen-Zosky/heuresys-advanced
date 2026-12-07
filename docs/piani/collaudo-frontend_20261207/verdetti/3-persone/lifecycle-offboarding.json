@@ -56,37 +56,45 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "lib/agente/pagine-idonee.generated.ts:58 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
-      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo di filiale)"
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo di filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
-      "misura": "processo A: axe-core sulla pagina a 1280 e 390 px"
+      "misura": "processo A: axe-core sulla pagina a 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-      "misura": "processo A: 1440, 1280 e 390 px"
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "chiamate e console si leggono solo a pagina aperta",
-      "misura": "processo A: rete e console all'apertura e a ogni comando della pagina"
+      "misura": "processo A: rete e console all'apertura e a ogni comando della pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -152,28 +160,34 @@
       "criteri": [
         "VD-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "righe dal dato",
-      "misura": "su RTL: nessuna persona di prova o di collaudo fra le righe della finestra di 36 mesi"
+      "misura": "su RTL: nessuna persona di prova o di collaudo fra le righe della finestra di 36 mesi",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "VD-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "posizioni e unità dal dato",
-      "misura": "su RTL: posizioni e unità coerenti con una banca (filiali, crediti, operations)"
+      "misura": "su RTL: posizioni e unità coerenti con una banca (filiali, crediti, operations)",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "VD-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "page.tsx:72-73 posizione e unità possono mancare e scrivono «—»",
-      "misura": "su RTL: quante righe hanno posizione o unità «—»"
+      "misura": "su RTL: quante righe hanno posizione o unità «—»",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -240,10 +254,12 @@
       "criteri": [
         "ET-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "testi in locales/it e locales/en",
-      "misura": "processo A: pagina in inglese"
+      "misura": "processo A: pagina in inglese",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -275,10 +291,12 @@
       "criteri": [
         "TB-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "spazio fra le colonne",
-      "misura": "processo A: a 1280 px nessuna colonna schiacciata"
+      "misura": "processo A: a 1280 px nessuna colonna schiacciata",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -369,10 +387,12 @@
       "criteri": [
         "IN-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "components/scheda-rapida.tsx:46 la scheda rapida della posizione e dell'unità",
-      "misura": "processo A: la finestra è ampia e spiega posizione e unità"
+      "misura": "processo A: la finestra è ampia e spiega posizione e unità",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -389,10 +409,12 @@
       "criteri": [
         "NV-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la pagina e la rotta chiedono `user:list` (modules/lifecycle/routes.ts:21), concesso anche a BLUEPRINT_MANAGER e PROCESS_OWNER (db/migrations/000005_auth_foundation.sql:452, :500); per chi non dirige unità il risolutore dà il perimetro «self» (modules/lifecycle/service.ts:22) e la voce mostra al più sé stesso",
-      "misura": "processo A: con un Responsabile del modello di RTL la voce compare? se sì, la pagina deve dirgli che vede solo sé stesso"
+      "misura": "processo A: con un Responsabile del modello di RTL la voce compare? se sì, la pagina deve dirgli che vede solo sé stesso",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -417,10 +439,12 @@
       "criteri": [
         "ST-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "page.tsx:37-38 StatoNegato con il testo generico (locales/it/common.json:1108-1109)",
-      "misura": "processo A: con un ruolo senza user:list la voce non compare e l'indirizzo diretto dice perché"
+      "misura": "processo A: con un ruolo senza user:list la voce non compare e l'indirizzo diretto dice perché",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -434,10 +458,12 @@
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "una chiamata, righe di tutta la finestra senza pagine",
-      "misura": "processo A: tempo alla pagina utilizzabile con la finestra di 36 mesi"
+      "misura": "processo A: tempo alla pagina utilizzabile con la finestra di 36 mesi",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -469,10 +495,12 @@
       "criteri": [
         "AG-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "rotta /v1/lifecycle/* in sola lettura",
-      "misura": "processo A: l'assistente elenca le righe della finestra con lo stesso perimetro della persona"
+      "misura": "processo A: l'assistente elenca le righe della finestra con lo stesso perimetro della persona",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -587,10 +615,12 @@
       "criteri": [
         "VD-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "page.tsx:45 conteggio delle uscite",
-      "misura": "su RTL: uscite di 12 mesi uguali alla colonna delle uscite del piano della forza lavoro"
+      "misura": "su RTL: uscite di 12 mesi uguali alla colonna delle uscite del piano della forza lavoro",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -604,10 +634,12 @@
       "criteri": [
         "VD-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "modules/lifecycle/repository.ts:153 l'anzianità parte dal primo incarico registrato, non dalla data d'anzianità (db/migrations/000164_user_anagraphic_satellites.sql:203); l'uscita è la fine dell'ultimo incarico (modules/lifecycle/repository.ts:160-161), non la data di cessazione (db/migrations/000164_user_anagraphic_satellites.sql:206)",
-      "misura": "su RTL: anzianità e ultimo giorno contro user_employment_seniority_date e user_employment_termination_date delle uscite di 36 mesi"
+      "misura": "su RTL: anzianità e ultimo giorno contro user_employment_seniority_date e user_employment_termination_date delle uscite di 36 mesi",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -621,10 +653,12 @@
       "criteri": [
         "VD-11"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "page.tsx:74 ultimo giorno",
-      "misura": "su RTL: nessun ultimo giorno futuro"
+      "misura": "su RTL: nessun ultimo giorno futuro",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -808,19 +842,23 @@
       "criteri": [
         "MK-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "righe dal dato",
-      "misura": "su RTL: la tabella non è vuota con la finestra di 12 mesi"
+      "misura": "su RTL: la tabella non è vuota con la finestra di 12 mesi",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "MK-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "modules/lifecycle/repository.ts:133-140 le uscite vengono dalla fine degli incarichi",
-      "misura": "su RTL: persone senza incarico attivo il cui ultimo finisce negli ultimi 12 mesi"
+      "misura": "su RTL: persone senza incarico attivo il cui ultimo finisce negli ultimi 12 mesi",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

@@ -29,64 +29,78 @@
       "criteri": [
         "TB-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la divisione dello spazio fra le colonne si vede solo a schermo",
-      "misura": "processo A: schermata a 1440 px della tabella"
+      "misura": "processo A: schermata a 1440 px della tabella",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "TB-11"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il ripiegamento si vede solo a schermo",
-      "misura": "processo A: schermata a 390 px"
+      "misura": "processo A: schermata a 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'uscita dal guscio si vede solo a schermo",
-      "misura": "processo A: 1440, 1280 e 390 px"
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il tempo si misura dal vivo",
-      "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "gli errori di rete e di console si leggono dal vivo",
-      "misura": "processo A: console e chiamate /v1/*"
+      "misura": "processo A: console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la conformità WCAG si misura dal vivo",
-      "misura": "processo A: axe-core sulla pagina"
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il contesto dell'assistente si prova dal vivo",
-      "misura": "processo A: domanda all'assistente «quante righe di RTL sono ancora generate e da quale fascicolo?» con il TENANT_ADMIN di RTL"
+      "misura": "processo A: domanda all'assistente «quante righe di RTL sono ancora generate e da quale fascicolo?» con il TENANT_ADMIN di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -189,10 +203,12 @@
       "criteri": [
         "VD-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la credibilità dei conteggi si vede sui dati",
-      "misura": "processo A: conteggi del registro con RTL"
+      "misura": "processo A: conteggi del registro con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -215,19 +231,23 @@
       "criteri": [
         "VD-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "generated-origins/page.tsx:66 la ragione può mancare per ogni riga",
-      "misura": "processo A: righe senza ragione nel registro di RTL"
+      "misura": "processo A: righe senza ragione nel registro di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "VD-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "righe di prova non si vedono dal codice",
-      "misura": "processo A: righe di prova nel registro di RTL"
+      "misura": "processo A: righe di prova nel registro di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -674,10 +694,12 @@
       "criteri": [
         "NV-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "000322_voce_di_menu_del_registro_origini.sql:51 la voce chiede provenance:read",
-      "misura": "processo A: voce e pagina con il DATA_STEWARD e il TENANT_ADMIN di RTL"
+      "misura": "processo A: voce e pagina con il DATA_STEWARD e il TENANT_ADMIN di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -691,10 +713,12 @@
       "criteri": [
         "NV-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il percorso visibile si vede dal vivo",
-      "misura": "processo A: percorso visibile e ritorno a Sicurezza e conformità"
+      "misura": "processo A: percorso visibile e ritorno a Sicurezza e conformità",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -735,10 +759,12 @@
       "criteri": [
         "ST-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "generated-origins/page.tsx:197-209 nessun motivo di diniego passato alla tabella",
-      "misura": "processo A: pagina aperta da un ruolo senza provenance:read"
+      "misura": "processo A: pagina aperta da un ruolo senza provenance:read",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -786,10 +812,12 @@
       "criteri": [
         "AG-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "parità fra assistente e pagina",
-      "misura": "python docs/kb/tools/check_concetti_agente.py e una domanda all'assistente sulle righe generate con il TENANT_ADMIN di RTL"
+      "misura": "python docs/kb/tools/check_concetti_agente.py e una domanda all'assistente sulle righe generate con il TENANT_ADMIN di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -811,19 +839,23 @@
       "criteri": [
         "AC-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "generated-origins/page.tsx:54 e generated-origins/page.tsx:59 testi in text-xs",
-      "misura": "processo A: misura del testo"
+      "misura": "processo A: misura del testo",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "ordine dei titoli",
-      "misura": "processo A: axe heading-order"
+      "misura": "processo A: axe heading-order",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -883,10 +915,12 @@
       "criteri": [
         "MK-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "segnaposto si vedono dal vivo",
-      "misura": "processo A: pagina con RTL"
+      "misura": "processo A: pagina con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

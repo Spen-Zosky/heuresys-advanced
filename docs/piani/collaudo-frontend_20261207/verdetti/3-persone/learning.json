@@ -29,37 +29,45 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
-      "misura": "processo A: axe-core sulla pagina"
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-      "misura": "processo A: 1440, 1280 e 390 px"
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "chiamate e console si leggono solo a pagina aperta",
-      "misura": "processo A: rete e console all'apertura e a ogni comando della pagina"
+      "misura": "processo A: rete e console all'apertura e a ogni comando della pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -107,10 +115,12 @@
       "criteri": [
         "PC-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "catalogo senza dati di persona; il filtro di tenant sta nell'API dei moduli, che qui non ho letto",
-      "misura": "su RTL e su Heuresys System: /v1/learning-modules non mostra moduli dell'altro tenant"
+      "misura": "su RTL e su Heuresys System: /v1/learning-modules non mostra moduli dell'altro tenant",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -131,10 +141,12 @@
         "VD-09",
         "VD-12"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "learning/page.tsx:63 il commento misura 92 moduli (77 più 15) al 2026-08-17; titoli e durate arrivano dal database",
-      "misura": "su RTL: totale e ripartizione oggi, titoli doppi fra moduli comuni e dell'azienda, durate plausibili, presenza dei moduli del credito (antiriciclaggio, MiFID, IVASS, sicurezza sul lavoro), nessun residuo di prova"
+      "misura": "su RTL: totale e ripartizione oggi, titoli doppi fra moduli comuni e dell'azienda, durate plausibili, presenza dei moduli del credito (antiriciclaggio, MiFID, IVASS, sicurezza sul lavoro), nessun residuo di prova",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -172,10 +184,12 @@
         "VD-08",
         "TB-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "learning/page.tsx:26 la durata è «—» quando manca",
-      "misura": "su RTL: quanti moduli senza durata"
+      "misura": "su RTL: quanti moduli senza durata",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -400,10 +414,12 @@
         "TB-11",
         "TB-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "larghezze, ripiegamento e ordinamento a pagina aperta",
-      "misura": "processo A: 1440 e 390 px; ordine predefinito e clic sulle intestazioni"
+      "misura": "processo A: 1440 e 390 px; ordine predefinito e clic sulle intestazioni",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -513,10 +529,12 @@
       "criteri": [
         "IN-11"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "un modulo creato qui deve comparire nella scelta del corso delle iniziative e dei passi dei percorsi",
-      "misura": "su RTL: creare un modulo e cercarlo in «Nuova iniziativa» e nei passi di un percorso"
+      "misura": "su RTL: creare un modulo e cercarlo in «Nuova iniziativa» e nei passi di un percorso",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -597,10 +615,12 @@
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "due chiamate più il pannello dei percorsi",
-      "misura": "processo A: tempo di apertura su RTL"
+      "misura": "processo A: tempo di apertura su RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -628,10 +648,12 @@
       "criteri": [
         "AG-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "creazione e modifica sono rotte /v1/learning-modules",
-      "misura": "processo A: chiedere all'assistente di creare un modulo"
+      "misura": "processo A: chiedere all'assistente di creare un modulo",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

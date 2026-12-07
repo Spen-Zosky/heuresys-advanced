@@ -117,10 +117,12 @@
       "criteri": [
         "VD-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "date di rilascio e scadenza inserite a mano",
-      "misura": "processo A: date plausibili nelle certificazioni di tre persone di RTL"
+      "misura": "processo A: date plausibili nelle certificazioni di tre persone di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -137,28 +139,34 @@
       "criteri": [
         "VD-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "nomi ed enti liberi",
-      "misura": "processo A: certificazioni di RTL coerenti con il credito (abilitazioni, albi)"
+      "misura": "processo A: certificazioni di RTL coerenti con il credito (abilitazioni, albi)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "VD-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "me/certifications/page.tsx:104 «—» per la credenziale mancante",
-      "misura": "quota di certificazioni di RTL senza credenziale e senza documento"
+      "misura": "quota di certificazioni di RTL senza credenziale e senza documento",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "VD-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "residui di prova si vedono solo nel dato",
-      "misura": "processo A: certificazioni di tre persone di RTL"
+      "misura": "processo A: certificazioni di tre persone di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -186,10 +194,12 @@
       "criteri": [
         "VD-12"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la stessa certificazione si può registrare due volte: il modulo non lo controlla",
-      "misura": "righe uguali per nome ed ente nelle certificazioni di RTL"
+      "misura": "righe uguali per nome ed ente nelle certificazioni di RTL",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -458,10 +468,12 @@
       "criteri": [
         "TB-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-      "misura": "processo A: schermata a 1440 px della tabella"
+      "misura": "processo A: schermata a 1440 px della tabella",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -531,10 +543,12 @@
       "criteri": [
         "TB-11"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
-      "misura": "processo A: schermata a 390 px"
+      "misura": "processo A: schermata a 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -594,10 +608,12 @@
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-      "misura": "processo A: 1440, 1280 e 390 px"
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -726,10 +742,12 @@
       "criteri": [
         "NV-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la lettura chiede `certification:read:self` (modules/me/routes.ts:578)",
-      "misura": "per ogni ruolo che vede la voce, /v1/me/certifications risponde 200"
+      "misura": "per ogni ruolo che vede la voce, /v1/me/certifications risponde 200",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -794,10 +812,12 @@
       "criteri": [
         "ST-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "chi non ha la lettura riceve l'errore della tabella",
-      "misura": "processo A: utenza senza `certification:read:self`"
+      "misura": "processo A: utenza senza `certification:read:self`",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -811,19 +831,23 @@
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
-      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL"
+      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "errori di rete e console si vedono solo dal vivo",
-      "misura": "processo A: console e chiamate /v1/* con una persona di RTL"
+      "misura": "processo A: console e chiamate /v1/* con una persona di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -861,10 +885,12 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (un impiegato di filiale)"
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (un impiegato di filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -889,10 +915,12 @@
       "criteri": [
         "AG-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "pagina idonea al pannello dell'agente (lib/agente/pagine-idonee.generated.ts:65)",
-      "misura": "python docs/kb/tools/check_concetti_agente.py e una richiesta all'assistente di registrare una certificazione, con conferma"
+      "misura": "python docs/kb/tools/check_concetti_agente.py e una richiesta all'assistente di registrare una certificazione, con conferma",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -910,10 +938,12 @@
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto e tastiera si misurano dal vivo",
-      "misura": "processo A: axe-core sulla pagina"
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -1024,10 +1054,12 @@
       "criteri": [
         "MK-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la tabella esiste se le persone hanno registrato certificazioni",
-      "misura": "quota delle persone di RTL con almeno una certificazione"
+      "misura": "quota delle persone di RTL con almeno una certificazione",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

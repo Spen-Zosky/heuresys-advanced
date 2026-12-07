@@ -47,55 +47,67 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-      "misura": "processo A: domanda all'assistente su un dato della pagina con il Responsabile Direzione HR di RTL e con un PLATFORM_ADMIN"
+      "misura": "processo A: domanda all'assistente su un dato della pagina con il Responsabile Direzione HR di RTL e con un PLATFORM_ADMIN",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
-      "misura": "processo A: axe-core sulla pagina"
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "i nomi accessibili dei comandi si leggono a pagina aperta",
-      "misura": "processo A: axe-core, regole button-name e link-name"
+      "misura": "processo A: axe-core, regole button-name e link-name",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-      "misura": "processo A: 1440, 1280 e 390 px"
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
-      "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "errori di rete e console si vedono solo dal vivo",
-      "misura": "processo A: console e chiamate /v1/*"
+      "misura": "processo A: console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -207,10 +219,12 @@
       "criteri": [
         "VD-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il limite di righe per giro si giudica sul dato",
-      "misura": "su RTL: limite di righe per giro di ogni capacità pubblicata"
+      "misura": "su RTL: limite di righe per giro di ogni capacità pubblicata",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -224,19 +238,23 @@
       "criteri": [
         "VD-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "operazioni mancanti dichiarate (admin/agent-capabilities/page.tsx:80)",
-      "misura": "su RTL: capacità pubblicate senza operazioni"
+      "misura": "su RTL: capacità pubblicate senza operazioni",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "VD-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "residui di prova si vedono solo nel dato",
-      "misura": "su RTL: capacità in bozza con codici di prova"
+      "misura": "su RTL: capacità in bozza con codici di prova",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -583,10 +601,12 @@
       "criteri": [
         "IN-11"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la capacità pubblicata deve comparire fra gli strumenti dell'assistente e nel cancello degli Accessi",
-      "misura": "su RTL: pubblicare una capacità in bozza su una copia e rileggerla negli Accessi degli agenti"
+      "misura": "su RTL: pubblicare una capacità in bozza su una copia e rileggerla negli Accessi degli agenti",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -793,10 +813,12 @@
       "criteri": [
         "MK-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il registro può essere vuoto o di sole bozze",
-      "misura": "su RTL: quante capacità pubblicate ha RTL"
+      "misura": "su RTL: quante capacità pubblicate ha RTL",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -813,10 +835,12 @@
       "criteri": [
         "MK-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'uso di ogni capacità viene dal registro delle chiamate",
-      "misura": "su RTL: capacità pubblicate e chiamate dell'ultimo mese"
+      "misura": "su RTL: capacità pubblicate e chiamate dell'ultimo mese",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

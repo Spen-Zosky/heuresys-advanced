@@ -40,46 +40,56 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "lib/agente/pagine-idonee.generated.ts:87 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
-      "misura": "processo A: domanda all'assistente su un dato della pagina con due persone di RTL (un impiegato di filiale e un capo con persone in catena)"
+      "misura": "processo A: domanda all'assistente su un dato della pagina con due persone di RTL (un impiegato di filiale e un capo con persone in catena)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il tempo di risposta delle chiamate non si legge dal codice",
-      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL, annotando le chiamate /v1/* lente"
+      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL, annotando le chiamate /v1/* lente",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "gli errori di rete e di console si vedono solo dal vivo",
-      "misura": "processo A: aprire e usare la pagina con una persona di RTL e leggere rete e console"
+      "misura": "processo A: aprire e usare la pagina con una persona di RTL e leggere rete e console",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "le uscite dal guscio si vedono solo a video",
-      "misura": "processo A: schermate a 1440, 1280 e 390 px"
+      "misura": "processo A: schermate a 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto, tastiera e fuoco si misurano solo dal vivo",
-      "misura": "processo A: axe e giro da tastiera sulla pagina"
+      "misura": "processo A: axe e giro da tastiera sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -190,10 +200,12 @@
         "VD-04",
         "VD-12"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "nomi e squadre di RTL dipendono dal dato",
-      "misura": "query su RTL: membri doppi nella stessa squadra (sys_team_members per squadra e persona)"
+      "misura": "query su RTL: membri doppi nella stessa squadra (sys_team_members per squadra e persona)",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -498,10 +510,12 @@
       "criteri": [
         "TB-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "una carta per squadra con tutti i membri (page.tsx:61), senza pagine; la lunghezza dipende dalle squadre di RTL",
-      "misura": "processo A: numero di membri della squadra più grande di RTL"
+      "misura": "processo A: numero di membri della squadra più grande di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -737,10 +751,12 @@
       "criteri": [
         "RS-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la pagina carica la rubrica di tutto il perimetro del tenant (page.tsx:28; rubrica/repository.ts:40) per scrivere i nomi della squadra; se nomi e posizioni di tutti siano ammessi per chi guarda lo dicono le regole della rubrica, non lette",
-      "misura": "leggere il permesso di /v1/me/rubrica (me/routes.ts:496-500) con ADR-0036 e misurare in rete, con un impiegato di RTL, quante persone arrivano"
+      "misura": "leggere il permesso di /v1/me/rubrica (me/routes.ts:496-500) con ADR-0036 e misurare in rete, con un impiegato di RTL, quante persone arrivano",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

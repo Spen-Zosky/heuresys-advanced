@@ -53,10 +53,12 @@
    "criteri": [
     "PC-05"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "analytics/kpi/page.tsx:41-44 media nel browser delle medie per indicatore",
-   "misura": "su RTL: media della pagina contro media di tutti i traguardi calcolata nel database"
+   "misura": "su RTL: media della pagina contro media di tutti i traguardi calcolata nel database",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -163,10 +165,12 @@
    "criteri": [
     "VD-07"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "nomi e titoli dal dato",
-   "misura": "su RTL: nomi coerenti con una banca"
+   "misura": "su RTL: nomi coerenti con una banca",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -180,10 +184,12 @@
    "criteri": [
     "VD-09"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "righe dal dato",
-   "misura": "su RTL: nessuna riga di prova o di collaudo"
+   "misura": "su RTL: nessuna riga di prova o di collaudo",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -399,10 +405,12 @@
    "criteri": [
     "RA-04"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "analytics/kpi/page.tsx:114 altezza fissa 240 px per qualunque numero di indicatori",
-   "misura": "processo A: con gli indicatori di RTL le etichette si leggono tutte"
+   "misura": "processo A: con gli indicatori di RTL le etichette si leggono tutte",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -416,10 +424,12 @@
    "criteri": [
     "RA-06"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "percentuali arrotondate",
-   "misura": "processo A: separatori italiani nel cerchio e nelle etichette"
+   "misura": "processo A: separatori italiani nel cerchio e nelle etichette",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -444,10 +454,12 @@
    "criteri": [
     "RA-09"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "asse dal valore",
-   "misura": "processo A: asse delle barre da zero"
+   "misura": "processo A: asse delle barre da zero",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -739,10 +751,12 @@
    "criteri": [
     "SP-07"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: 1440, 1280 e 390 px"
+   "misura": "processo A: 1440, 1280 e 390 px",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -874,10 +888,12 @@
    "criteri": [
     "NV-04"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "modules/analytics/routes.ts:46-52 `analytics:view`",
-   "misura": "voce visibile solo a chi ha analytics:view (migrazioni 000163 e 000484)"
+   "misura": "voce visibile solo a chi ha analytics:view (migrazioni 000163 e 000484)",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -945,10 +961,12 @@
    "criteri": [
     "ST-04"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "StatoErrore",
-   "misura": "processo A: ruolo senza analytics:view"
+   "misura": "processo A: ruolo senza analytics:view",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -962,19 +980,23 @@
    "criteri": [
     "ST-06"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
-   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+   "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
     "ST-07"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "errori di rete e console si vedono solo dal vivo",
-   "misura": "processo A: console e chiamate /v1/*"
+   "misura": "processo A: console e chiamate /v1/*",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -1015,10 +1037,12 @@
    "criteri": [
     "AG-05"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -1043,10 +1067,12 @@
    "criteri": [
     "AG-08"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "GET /v1/analytics/kpi",
-   "misura": "processo A: l'assistente legge lo stesso numero della pagina"
+   "misura": "processo A: l'assistente legge lo stesso numero della pagina",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -1060,10 +1086,12 @@
    "criteri": [
     "AC-01"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "contrasto e tastiera si misurano dal vivo",
-   "misura": "processo A: axe-core sulla pagina"
+   "misura": "processo A: axe-core sulla pagina",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -1085,10 +1113,12 @@
    "criteri": [
     "AC-04"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "caratteri del grafico dalla libreria",
-   "misura": "processo A: etichette del grafico ad almeno 12 px"
+   "misura": "processo A: etichette del grafico ad almeno 12 px",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -1110,10 +1140,12 @@
    "criteri": [
     "RS-02"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "modules/analytics/repository.ts:160-169 media per indicatore senza numero minimo di traguardi; i traguardi possono essere per persona (db/migrations/000015_kpi_model.sql:110)",
-   "misura": "su RTL: indicatori con 1-3 traguardi per persona: la media rivela il risultato del singolo, anche fuori catena (PC-06)"
+   "misura": "su RTL: indicatori con 1-3 traguardi per persona: la media rivela il risultato del singolo, anche fuori catena (PC-06)",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -1157,10 +1189,12 @@
    "criteri": [
     "MK-03"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "con RTL popolata le righe sono piene",
-   "misura": "su RTL: nessuna colonna vuota per costruzione né testo segnaposto"
+   "misura": "su RTL: nessuna colonna vuota per costruzione né testo segnaposto",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [

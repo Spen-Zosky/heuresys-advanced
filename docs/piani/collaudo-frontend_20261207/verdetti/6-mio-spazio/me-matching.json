@@ -89,10 +89,12 @@
       "criteri": [
         "VD-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la stessa affinità persona-ruolo compare in «Posizioni compatibili» e «Ruoli compatibili» (stesso calcolo: semantic-matching/repository.ts:243 e :310)",
-      "misura": "per una persona di RTL, la stessa affinità qui e nell'abbinamento interno di /recruiting/matching"
+      "misura": "per una persona di RTL, la stessa affinità qui e nell'abbinamento interno di /recruiting/matching",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -118,10 +120,12 @@
       "criteri": [
         "VD-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "le occupazioni proposte dipendono dai vettori",
-      "misura": "processo A: le dieci occupazioni proposte a un impiegato di filiale di RTL sono credibili?"
+      "misura": "processo A: le dieci occupazioni proposte a un impiegato di filiale di RTL sono credibili?",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -150,28 +154,34 @@
       "criteri": [
         "VD-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "le occupazioni non sono filtrate per settore (semantic-matching/repository.ts:169)",
-      "misura": "quante delle dieci occupazioni proposte a tre persone di RTL sono del credito"
+      "misura": "quante delle dieci occupazioni proposte a tre persone di RTL sono del credito",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "VD-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'anzianità del ruolo può mancare (me/matching/page.tsx:115)",
-      "misura": "quota di ruoli di RTL senza livello di anzianità"
+      "misura": "quota di ruoli di RTL senza livello di anzianità",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "VD-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "residui di prova si vedono solo nel dato",
-      "misura": "processo A: posizioni e ruoli proposti a tre persone di RTL"
+      "misura": "processo A: posizioni e ruoli proposti a tre persone di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -189,10 +199,12 @@
       "criteri": [
         "VD-12"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "le posizioni prendono l'affinità del loro ruolo (semantic-matching/repository.ts:243-245): posizioni dello stesso ruolo hanno lo stesso numero e possono riempire l'elenco",
-      "misura": "quante delle dieci posizioni proposte a una persona di RTL condividono il ruolo"
+      "misura": "quante delle dieci posizioni proposte a una persona di RTL condividono il ruolo",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -350,10 +362,12 @@
       "criteri": [
         "RA-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'anzianità è il codice del ruolo (me/matching/page.tsx:115; ENTRY…EXECUTIVE, db/migrations/000010_job_role_model.sql:40); la rete di leggibilità riconosce i codici (lib/leggibile-nucleo.ts:16) e potrebbe tradurli",
-      "misura": "processo A: colonna Anzianità con una persona di RTL"
+      "misura": "processo A: colonna Anzianità con una persona di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -496,10 +510,12 @@
       "criteri": [
         "TB-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-      "misura": "processo A: schermata a 1440 px della tabella"
+      "misura": "processo A: schermata a 1440 px della tabella",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -560,10 +576,12 @@
       "criteri": [
         "TB-11"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
-      "misura": "processo A: schermata a 390 px"
+      "misura": "processo A: schermata a 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -621,20 +639,24 @@
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-      "misura": "processo A: 1440, 1280 e 390 px"
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "IN-02",
         "IN-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la ricerca semantica a testo libero è spenta per difetto (apps/api/src/config/env.ts:201): il riquadro si mostra e a ricerca fatta dice «disabilitata su questo ambiente» (components/semantic-search-panel.tsx:130-131)",
-      "misura": "MATCHING_FREETEXT_ENABLED nell'ambiente di produzione e una ricerca dal vivo con una persona di RTL"
+      "misura": "MATCHING_FREETEXT_ENABLED nell'ambiente di produzione e una ricerca dal vivo con una persona di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -724,10 +746,12 @@
       "criteri": [
         "NV-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "le tre letture chiedono `matching:read` (semantic-matching/routes.ts:45), dato al ruolo USER (db/migrations/000060_pgvector_substrate.sql:131)",
-      "misura": "per ogni ruolo che vede la voce, le tre chiamate rispondono 200"
+      "misura": "per ogni ruolo che vede la voce, le tre chiamate rispondono 200",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -787,28 +811,34 @@
       "criteri": [
         "ST-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "chi non ha `matching:read` vede tre errori e nessun riquadro di ricerca (components/semantic-search-panel.tsx:103)",
-      "misura": "processo A: utenza senza il permesso"
+      "misura": "processo A: utenza senza il permesso",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
-      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL"
+      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "errori di rete e console si vedono solo dal vivo",
-      "misura": "processo A: console e chiamate /v1/* con una persona di RTL"
+      "misura": "processo A: console e chiamate /v1/* con una persona di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -835,10 +865,12 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (un impiegato di filiale)"
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (un impiegato di filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -863,10 +895,12 @@
       "criteri": [
         "AG-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "pagina idonea al pannello dell'agente (lib/agente/pagine-idonee.generated.ts:76)",
-      "misura": "python docs/kb/tools/check_concetti_agente.py e una domanda all'assistente: «che cosa mi manca per il ruolo X?»"
+      "misura": "python docs/kb/tools/check_concetti_agente.py e una domanda all'assistente: «che cosa mi manca per il ruolo X?»",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -884,10 +918,12 @@
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto e tastiera si misurano dal vivo",
-      "misura": "processo A: axe-core sulla pagina"
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -971,10 +1007,12 @@
       "criteri": [
         "RS-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "per PLATFORM_ADMIN le posizioni compatibili non hanno filtro di tenant (semantic-matching/service.ts:104)",
-      "misura": "/v1/matching/me/positions con un'utenza PLATFORM_ADMIN: tenant delle righe restituite"
+      "misura": "/v1/matching/me/positions con un'utenza PLATFORM_ADMIN: tenant delle righe restituite",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -1002,10 +1040,12 @@
       "criteri": [
         "MK-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il riquadro di ricerca può mostrare «disabilitata su questo ambiente» (locales/it/common.json:119)",
-      "misura": "come IN-02"
+      "misura": "come IN-02",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -1027,10 +1067,12 @@
       "criteri": [
         "MK-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il profilo si ricalcola solo dal lavoro dei vettori (semantic-matching/repository.ts:139, chiamato da semantic-matching/backfill.ts:94), che il timer settimanale lancia (deploy/systemd/heuresys-advanced-reindex.service:14) e che dichiara di non fare niente sulla VM senza la chiave del servizio di vettori (deploy/systemd/heuresys-advanced-reindex.service:8-12)",
-      "misura": "esito dell'ultima corsa di heuresys-advanced-reindex sulla VM e data dell'ultimo profilo derivato per le persone di RTL"
+      "misura": "esito dell'ultima corsa di heuresys-advanced-reindex sulla VM e data dell'ultimo profilo derivato per le persone di RTL",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -1127,10 +1169,12 @@
       "criteri": [
         "RS-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la pagina mostra alla persona la sua affinità con le posizioni (page.tsx:86-103), mentre il faldone le chiude l'aderenza alle posizioni come dato riservato (faldone/classi.ts:174); se le due misure siano lo stesso dato non si legge dal codice della pagina",
-      "misura": "leggere chi scrive sys.sys_employee_position_fit_scores e se parte dalle stesse impronte di sys.sys_user_profile_embeddings; se sì, una regola sola"
+      "misura": "leggere chi scrive sys.sys_employee_position_fit_scores e se parte dalle stesse impronte di sys.sys_user_profile_embeddings; se sì, una regola sola",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

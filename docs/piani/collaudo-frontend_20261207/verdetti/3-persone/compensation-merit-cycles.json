@@ -56,37 +56,45 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "lib/agente/pagine-idonee.generated.ts:36 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
-      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo di filiale)"
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo di filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
-      "misura": "processo A: axe-core sulla pagina a 1280 e 390 px"
+      "misura": "processo A: axe-core sulla pagina a 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-      "misura": "processo A: 1440, 1280 e 390 px"
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "chiamate e console si leggono solo a pagina aperta",
-      "misura": "processo A: rete e console all'apertura e a ogni comando della pagina"
+      "misura": "processo A: rete e console all'apertura e a ogni comando della pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -178,10 +186,12 @@
       "criteri": [
         "VD-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "page.tsx:90 proposte per ciclo",
-      "misura": "su RTL: proposte del ciclo uguali alle raccomandazioni dello stesso periodo nella scheda di Retribuzioni e premi"
+      "misura": "su RTL: proposte del ciclo uguali alle raccomandazioni dello stesso periodo nella scheda di Retribuzioni e premi",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -209,10 +219,12 @@
         "VD-04",
         "VD-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "importi dal dato",
-      "misura": "su RTL: aumenti proposti coerenti con il CCNL del credito (scatti, percentuali plausibili)"
+      "misura": "su RTL: aumenti proposti coerenti con il CCNL del credito (scatti, percentuali plausibili)",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -235,10 +247,12 @@
         "VD-08",
         "VD-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "righe dal dato",
-      "misura": "su RTL: nessuna proposta di prova; posizione e unità «—» solo dove l'incarico manca"
+      "misura": "su RTL: nessuna proposta di prova; posizione e unità «—» solo dove l'incarico manca",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -252,10 +266,12 @@
       "criteri": [
         "VD-11"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "periodi delle proposte",
-      "misura": "su RTL: nessun periodo con fine prima dell'inizio"
+      "misura": "su RTL: nessun periodo con fine prima dell'inizio",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -416,10 +432,12 @@
       "criteri": [
         "ET-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "testi in locales/it e locales/en",
-      "misura": "processo A: pagina in inglese"
+      "misura": "processo A: pagina in inglese",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -504,10 +522,12 @@
       "criteri": [
         "TB-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "otto colonne dei cicli",
-      "misura": "processo A: a 1280 px nessuna colonna schiacciata"
+      "misura": "processo A: a 1280 px nessuna colonna schiacciata",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -597,10 +617,12 @@
       "criteri": [
         "IN-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "components/scheda-rapida.tsx:46 scheda rapida di posizione e unità",
-      "misura": "processo A: finestra ampia che spiega"
+      "misura": "processo A: finestra ampia che spiega",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -617,10 +639,12 @@
       "criteri": [
         "NV-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "`compensation_intelligence:read` (page.tsx:35) a HRMS_MANAGER, PEOPLE_MANAGER, CEO e TENANT_ADMIN (db/migrations/000005_auth_foundation.sql:477, db/migrations/000432_r6_people_manager.sql:69, db/migrations/000045_rbac_role_category_and_ceo.sql:78, db/migrations/000210_tenant_admin_permission_allowlist.sql:88)",
-      "misura": "processo A: con il TENANT_ADMIN di RTL la voce compare e che cosa mostra"
+      "misura": "processo A: con il TENANT_ADMIN di RTL la voce compare e che cosa mostra",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -645,19 +669,23 @@
       "criteri": [
         "ST-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "page.tsx:55-56 StatoNegato generico",
-      "misura": "processo A: con un ruolo senza il permesso"
+      "misura": "processo A: con un ruolo senza il permesso",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "modules/compensation/service.ts:118 un livello di catena per ogni persona distinta, in parallelo (N letture ricorsive), e tutte le proposte senza pagine",
-      "misura": "processo A: tempo alla pagina utilizzabile con il mandato HR di RTL"
+      "misura": "processo A: tempo alla pagina utilizzabile con il mandato HR di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -692,10 +720,12 @@
       "criteri": [
         "AG-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "rotta /v1/compensation/merit-cycles",
-      "misura": "processo A: l'assistente legge i cicli con lo stesso perimetro e la stessa maschera"
+      "misura": "processo A: l'assistente legge i cicli con lo stesso perimetro e la stessa maschera",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -712,10 +742,12 @@
       "criteri": [
         "RS-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "modules/compensation/service.ts:111-122 la maschera della paga copre solo il mandato di piattaforma e i vertici; la matrice dà al capo di catena COMPENSATION «mask», «fascia sì, importo esatto no» (lib/scope/matrix.ts:74-75); i Cicli mostrano gli importi esatti (page.tsx:144) a chi ha il permesso e non è vertice",
-      "misura": "su RTL: con il CEO e con il TENANT_ADMIN, gli importi delle proposte sono in chiaro o nascosti; deciderne la regola"
+      "misura": "su RTL: con il CEO e con il TENANT_ADMIN, gli importi delle proposte sono in chiaro o nascosti; deciderne la regola",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -756,19 +788,23 @@
       "criteri": [
         "MK-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "righe dal dato",
-      "misura": "su RTL: almeno un ciclo con proposte"
+      "misura": "su RTL: almeno un ciclo con proposte",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "MK-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "proposte da sys_compensation_recommendations",
-      "misura": "su RTL: proposte registrate negli ultimi 12 mesi; se zero, la voce non ha flusso"
+      "misura": "su RTL: proposte registrate negli ultimi 12 mesi; se zero, la voce non ha flusso",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

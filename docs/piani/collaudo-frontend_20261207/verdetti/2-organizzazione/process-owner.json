@@ -53,19 +53,23 @@
       "criteri": [
         "PC-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "organization-unit-processes/repository.ts:105-109 le assegnazioni nuove non scrivono org_unit_process_tenant_process_id, che la matrice (processes/repository.ts:57-58) e il cruscotto (blocchi.ts:299-300) leggono",
-      "misura": "SELECT count(*) FILTER (WHERE org_unit_process_tenant_process_id IS NULL), count(*) FROM sys.sys_organization_unit_processes WHERE tenant = RTL"
+      "misura": "SELECT count(*) FILTER (WHERE org_unit_process_tenant_process_id IS NULL), count(*) FROM sys.sys_organization_unit_processes WHERE tenant = RTL",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "PC-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "000149_process_owner_ui_interface.sql:15 voce con process_owner:read; scrittura con organization_unit_processes:create/delete (assegna-unita.tsx:34-37)",
-      "misura": "su RTL: quali ruoli hanno process_owner:read e organization_unit_processes:create"
+      "misura": "su RTL: quali ruoli hanno process_owner:read e organization_unit_processes:create",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -120,10 +124,12 @@
       "criteri": [
         "VD-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "ruoli RACI per processo",
-      "misura": "su RTL: ogni processo ha una e una sola unità OWNER?"
+      "misura": "su RTL: ogni processo ha una e una sola unità OWNER?",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -145,10 +151,12 @@
       "criteri": [
         "VD-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "processi del modello",
-      "misura": "su RTL: modello bancario"
+      "misura": "su RTL: modello bancario",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -162,10 +170,12 @@
       "criteri": [
         "VD-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "nomi",
-      "misura": "su RTL: nessuna unità di prova"
+      "misura": "su RTL: nessuna unità di prova",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -515,10 +525,12 @@
       "criteri": [
         "TB-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-      "misura": "processo A: schermata a 1440 px della tabella"
+      "misura": "processo A: schermata a 1440 px della tabella",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -589,10 +601,12 @@
       "criteri": [
         "TB-11"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta (data-table-panel.tsx:205 sceglie le colonne su mobile)",
-      "misura": "processo A: schermata a 390 px"
+      "misura": "processo A: schermata a 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -666,10 +680,12 @@
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-      "misura": "processo A: schermate a 1440, 1280 e 390 px"
+      "misura": "processo A: schermate a 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -886,19 +902,23 @@
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "process-owner/assegna-unita.tsx:24-32 l'elenco delle unità si scarica tutto a pagine da 200 al primo uso",
-      "misura": "processo A: tempo di apertura del modulo di assegnazione su RTL"
+      "misura": "processo A: tempo di apertura del modulo di assegnazione su RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "errori di rete e di console si vedono solo dal vivo",
-      "misura": "processo A: aprire la pagina e usarne ogni comando registrando console e chiamate /v1/*"
+      "misura": "processo A: aprire la pagina e usarne ogni comando registrando console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -942,10 +962,12 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa quale contesto riceve",
-      "misura": "processo A: chiedere all'assistente sulla pagina «quali elementi vedi qui?» e confrontare con il perimetro della persona"
+      "misura": "processo A: chiedere all'assistente sulla pagina «quali elementi vedi qui?» e confrontare con il perimetro della persona",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -970,19 +992,23 @@
       "criteri": [
         "AG-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "assegnazione e rimozione sono API",
-      "misura": "strumenti del gateway: l'agente propone un'assegnazione RACI da confermare?"
+      "misura": "strumenti del gateway: l'agente propone un'assegnazione RACI da confermare?",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
-      "misura": "processo A: axe-core e giro da tastiera sulla pagina a 1440 px"
+      "misura": "processo A: axe-core e giro da tastiera sulla pagina a 1440 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -1080,10 +1106,12 @@
       "criteri": [
         "MK-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il dettaglio è vuoto se il processo del modello non ha assegnazioni",
-      "misura": "su RTL: processi del modello senza alcuna riga in sys_organization_unit_processes"
+      "misura": "su RTL: processi del modello senza alcuna riga in sys_organization_unit_processes",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -1384,10 +1412,12 @@
       "criteri": [
         "RS-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "con le aree TUTTE il quadro conta valutazioni aperte e obiettivi a rischio sul perimetro di chi guarda e il rischio d'uscita solo per i mandati HR (lenti.ts:250-252): riepiloghi di dati riservati con una regola propria",
-      "misura": "login con un capo di catena senza mandato HR: confrontare i conteggi del quadro (valutazioni aperte, obiettivi a rischio) con ciò che le pagine delle valutazioni e degli obiettivi gli mostrano delle stesse persone, e verificare se il rischio d'uscita, riservato nel quadro ai mandati HR, gli è visibile altrove"
+      "misura": "login con un capo di catena senza mandato HR: confrontare i conteggi del quadro (valutazioni aperte, obiettivi a rischio) con ciò che le pagine delle valutazioni e degli obiettivi gli mostrano delle stesse persone, e verificare se il rischio d'uscita, riservato nel quadro ai mandati HR, gli è visibile altrove",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

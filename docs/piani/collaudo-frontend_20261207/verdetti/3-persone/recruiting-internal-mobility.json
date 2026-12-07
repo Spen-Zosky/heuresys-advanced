@@ -93,10 +93,12 @@
       "criteri": [
         "VD-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "recruiting/internal-mobility/page.tsx:27 i passaggi sono i cambi con unità diversa; le stesse uscite e gli stessi cambi alimentano le pagine del ciclo di vita",
-      "misura": "processo A: confronto del numero con la pagina dei cambi del ciclo di vita, con RTL"
+      "misura": "processo A: confronto del numero con la pagina dei cambi del ciclo di vita, con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -118,10 +120,12 @@
       "criteri": [
         "VD-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "passaggi dal dato",
-      "misura": "processo A: confronto a campione con la storia di RTL"
+      "misura": "processo A: confronto a campione con la storia di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -143,28 +147,34 @@
       "criteri": [
         "VD-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "titoli e unità dal dato",
-      "misura": "processo A: elenco con RTL"
+      "misura": "processo A: elenco con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "VD-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "posizione di partenza mancante per chi entra da fuori",
-      "misura": "processo A: righe con partenza vuota in RTL"
+      "misura": "processo A: righe con partenza vuota in RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "VD-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "residui di prova si vedono solo nel dato",
-      "misura": "processo A: cercare righe di prova in RTL"
+      "misura": "processo A: cercare righe di prova in RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -187,10 +197,12 @@
       "criteri": [
         "VD-12"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "lifecycle/_comune.tsx:76 la chiave di riga è persona, data e posizione: due cambi lo stesso giorno",
-      "misura": "processo A: righe doppie con RTL"
+      "misura": "processo A: righe doppie con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -267,10 +279,12 @@
       "criteri": [
         "VA-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "lifecycle/repository.ts:107 ordine del server",
-      "misura": "processo A: i più recenti per primi?"
+      "misura": "processo A: i più recenti per primi?",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -300,10 +314,12 @@
       "criteri": [
         "VA-12"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "lifecycle/_comune.tsx:77-81 persona, posizioni e unità passano per NomePersona e per i riferimenti",
-      "misura": "processo A: clic su persona e posizione"
+      "misura": "processo A: clic su persona e posizione",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -409,10 +425,12 @@
       "criteri": [
         "ET-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "testi in locales/it",
-      "misura": "processo A: pagina in italiano e in inglese"
+      "misura": "processo A: pagina in italiano e in inglese",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -505,19 +523,23 @@
       "criteri": [
         "TB-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-      "misura": "processo A: schermata a 1440 px della tabella"
+      "misura": "processo A: schermata a 1440 px della tabella",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "TB-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "lifecycle/_comune.tsx:61 sette colonne in un riquadro con scorrimento",
-      "misura": "processo A: tabella a 1280 px"
+      "misura": "processo A: tabella a 1280 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -572,19 +594,23 @@
       "criteri": [
         "TB-10"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "lifecycle/_comune.tsx:77-81 persona, posizioni e unità",
-      "misura": "processo A: dove porta il clic sulla riga"
+      "misura": "processo A: dove porta il clic sulla riga",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "TB-11"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
-      "misura": "processo A: schermata a 390 px"
+      "misura": "processo A: schermata a 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -617,10 +643,12 @@
       "criteri": [
         "SP-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "a 36 mesi la pagina diventa lunga (vedi TB-05)",
-      "misura": "processo A: altezza della pagina a 36 mesi"
+      "misura": "processo A: altezza della pagina a 36 mesi",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -653,10 +681,12 @@
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-      "misura": "processo A: 1440, 1280 e 390 px"
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -767,10 +797,12 @@
       "criteri": [
         "NV-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "db/migrations/000545_le_voci_del_ciclo_di_vita_della_selezione_interna_e_dell_organico.sql:53 la voce chiede `user:list`, classe PERSONAL (db/migrations/000545_le_voci_del_ciclo_di_vita_della_selezione_interna_e_dell_organico.sql:87); lifecycle/routes.ts:26-27 la stessa per l'API",
-      "misura": "processo A: voce e pagina con un capo filiale e con la Responsabile Direzione HR di RTL"
+      "misura": "processo A: voce e pagina con un capo filiale e con la Responsabile Direzione HR di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -792,10 +824,12 @@
       "criteri": [
         "NV-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "ritorno alla panoramica affidato al guscio",
-      "misura": "processo A: percorso visibile e ritorno a /recruiting"
+      "misura": "processo A: percorso visibile e ritorno a /recruiting",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -844,19 +878,23 @@
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
-      "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "errori di rete e console si vedono solo dal vivo",
-      "misura": "processo A: console e chiamate /v1/*"
+      "misura": "processo A: console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -873,10 +911,12 @@
       "criteri": [
         "AG-02"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il quadro dell'area «selezione» mostra la sola lente delle selezioni lunghe (quadro/lenti.ts:404-422)",
-      "misura": "processo A: quadro sulla pagina"
+      "misura": "processo A: quadro sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -898,10 +938,12 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-      "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+      "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -926,10 +968,12 @@
       "criteri": [
         "AG-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "lifecycle/routes.ts:26-27 la lettura è una chiamata /v1 con `user:list`; se l'agente la ha fra i suoi concetti non si vede dalla pagina",
-      "misura": "python docs/kb/tools/check_concetti_agente.py e una domanda all'assistente sulla stessa vista"
+      "misura": "python docs/kb/tools/check_concetti_agente.py e una domanda all'assistente sulla stessa vista",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -943,10 +987,12 @@
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto e tastiera si misurano dal vivo",
-      "misura": "processo A: axe-core sulla pagina"
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -968,19 +1014,23 @@
       "criteri": [
         "AC-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "intestazioni `text-xs` in maiuscolo; corpo `text-sm`",
-      "misura": "processo A: misura del testo"
+      "misura": "processo A: misura del testo",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "PageHeader con h1; i livelli degli stati si misurano",
-      "misura": "processo A: axe heading-order"
+      "misura": "processo A: axe heading-order",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -1040,10 +1090,12 @@
       "criteri": [
         "MK-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "con RTL popolata l'elenco è pieno",
-      "misura": "processo A: pagina con RTL"
+      "misura": "processo A: pagina con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

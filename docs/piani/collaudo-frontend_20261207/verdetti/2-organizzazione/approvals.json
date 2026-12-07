@@ -50,19 +50,23 @@
       "criteri": [
         "PC-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "approvals/page.tsx:282-286 la tendina dei processi porta il conteggio per processo",
-      "misura": "su RTL: la somma dei conteggi per processo più le richieste «Fuori processo» deve dare il totale"
+      "misura": "su RTL: la somma dei conteggi per processo più le richieste «Fuori processo» deve dare il totale",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "PC-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "approvals/service.ts:243-255 si vede una richiesta se l'autore è nel proprio ambito o se si è approvatori",
-      "misura": "login con un capo di filiale: vede solo le richieste della sua catena e quelle su cui decide"
+      "misura": "login con un capo di filiale: vede solo le richieste della sua catena e quelle su cui decide",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -87,10 +91,12 @@
       "criteri": [
         "VD-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "lo stesso numero di richieste in attesa è in /dashboard/process (blocchi.ts:362-371, tenant intero) e qui (perimetro di chi guarda)",
-      "misura": "su RTL con HRMS_MANAGER: confronto fra il contatore e il filtro «In attesa»"
+      "misura": "su RTL con HRMS_MANAGER: confronto fra il contatore e il filtro «In attesa»",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -112,10 +118,12 @@
       "criteri": [
         "VD-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "numero di richieste e passi",
-      "misura": "su RTL: distribuzione per stato (il commento di blocchi.ts:359-361 cita 578 applicate, 138 approvate, 25 respinte)"
+      "misura": "su RTL: distribuzione per stato (il commento di blocchi.ts:359-361 cita 578 applicate, 138 approvate, 25 respinte)",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -140,28 +148,34 @@
       "criteri": [
         "VD-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "titoli delle richieste",
-      "misura": "su RTL: le richieste sono del credito (I21)"
+      "misura": "su RTL: le richieste sono del credito (I21)",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "VD-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "approvals/page.tsx:100 richiedente «—» se manca",
-      "misura": "su RTL: quante richieste senza richiedente o senza processo («Fuori processo»)"
+      "misura": "su RTL: quante richieste senza richiedente o senza processo («Fuori processo»)",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "VD-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "titoli delle richieste",
-      "misura": "su RTL: nessuna richiesta di prova (E2E)"
+      "misura": "su RTL: nessuna richiesta di prova (E2E)",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -502,19 +516,23 @@
       "criteri": [
         "TB-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-      "misura": "processo A: schermata a 1440 px della tabella"
+      "misura": "processo A: schermata a 1440 px della tabella",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "TB-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "approvals/page.tsx:89-145 otto colonne in max-w-7xl",
-      "misura": "processo A: a 1440 px nessuna barra orizzontale"
+      "misura": "processo A: a 1440 px nessuna barra orizzontale",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -574,10 +592,12 @@
       "criteri": [
         "TB-11"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta (data-table-panel.tsx:205 sceglie le colonne su mobile)",
-      "misura": "processo A: schermata a 390 px"
+      "misura": "processo A: schermata a 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -645,10 +665,12 @@
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-      "misura": "processo A: schermate a 1440, 1280 e 390 px"
+      "misura": "processo A: schermate a 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -856,19 +878,23 @@
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "approvals/repository.ts:344-356 tre sottoquery per riga",
-      "misura": "processo A: tempo di /v1/approvals su RTL"
+      "misura": "processo A: tempo di /v1/approvals su RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "errori di rete e di console si vedono solo dal vivo",
-      "misura": "processo A: aprire la pagina e usarne ogni comando registrando console e chiamate /v1/*"
+      "misura": "processo A: aprire la pagina e usarne ogni comando registrando console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -912,10 +938,12 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa quale contesto riceve",
-      "misura": "processo A: chiedere all'assistente sulla pagina «quali elementi vedi qui?» e confrontare con il perimetro della persona"
+      "misura": "processo A: chiedere all'assistente sulla pagina «quali elementi vedi qui?» e confrontare con il perimetro della persona",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -940,19 +968,23 @@
       "criteri": [
         "AG-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "creazione e decisione sono API (/v1/approvals)",
-      "misura": "strumenti del gateway: l'agente prepara una decisione con lo stesso permesso dell'approvatore?"
+      "misura": "strumenti del gateway: l'agente prepara una decisione con lo stesso permesso dell'approvatore?",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
-      "misura": "processo A: axe-core e giro da tastiera sulla pagina a 1440 px"
+      "misura": "processo A: axe-core e giro da tastiera sulla pagina a 1440 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -1044,10 +1076,12 @@
       "criteri": [
         "MK-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "con il filtro «In attesa» la tabella può essere vuota",
-      "misura": "su RTL: count PENDING"
+      "misura": "su RTL: count PENDING",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

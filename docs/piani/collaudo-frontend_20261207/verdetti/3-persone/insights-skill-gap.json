@@ -29,37 +29,45 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
-      "misura": "processo A: axe-core sulla pagina"
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-      "misura": "processo A: 1440, 1280 e 390 px"
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "chiamate e console si leggono solo a pagina aperta",
-      "misura": "processo A: rete e console all'apertura e a ogni comando della pagina"
+      "misura": "processo A: rete e console all'apertura e a ogni comando della pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -120,10 +128,12 @@
       "criteri": [
         "VD-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "«{{count}} persone valutate» (locales/it/admin.json:1757) conta le righe calcolate, una per persona e posizione principale (modules/insights/service.ts:557)",
-      "misura": "su RTL, come Responsabile Direzione HR: persone valutate contro le 158 in servizio; la differenza va detta"
+      "misura": "su RTL, come Responsabile Direzione HR: persone valutate contro le 158 in servizio; la differenza va detta",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -151,10 +161,12 @@
         "VD-07",
         "VD-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "i punteggi dipendono dalle evidenze e dall'affinità di ruolo",
-      "misura": "su RTL: distribuzione dei segmenti (se quasi tutti «Divario grande» la regola non distingue), ruoli attuali del credito, nessuna persona di prova"
+      "misura": "su RTL: distribuzione dei segmenti (se quasi tutti «Divario grande» la regola non distingue), ruoli attuali del credito, nessuna persona di prova",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -180,10 +192,12 @@
       "criteri": [
         "VD-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "insights/skill-gap/page.tsx:38 il ruolo ripiega sul codice della posizione e poi su «senza nome»",
-      "misura": "su RTL: righe con ruolo senza titolo"
+      "misura": "su RTL: righe con ruolo senza titolo",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -197,10 +211,12 @@
       "criteri": [
         "VD-12"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "una riga per persona e posizione (`rowKey`, insights/skill-gap/page.tsx:113)",
-      "misura": "su RTL: persone che compaiono due volte"
+      "misura": "su RTL: persone che compaiono due volte",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -445,10 +461,12 @@
         "TB-03",
         "TB-11"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "larghezze e ripiegamento a pagina aperta",
-      "misura": "processo A: 1440 e 390 px"
+      "misura": "processo A: 1440 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -588,10 +606,12 @@
       "criteri": [
         "NV-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "insights:view a sei ruoli (db/migrations/000083_insights_permission_seed.sql:27-28), anche a TENANT_ADMIN (000210_tenant_admin_permission_allowlist.sql:128), che fuori dai mandati HR vede solo sé stesso (lib/scope/resolver.ts:28-37)",
-      "misura": "processo A: pagina con TENANT_ADMIN e con un capo filiale; per TENANT_ADMIN (ADR-0067) la voce dovrebbe sparire"
+      "misura": "processo A: pagina con TENANT_ADMIN e con un capo filiale; per TENANT_ADMIN (ADR-0067) la voce dovrebbe sparire",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -644,10 +664,12 @@
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "una chiamata, fino a 5.000 righe",
-      "misura": "processo A: tempo di risposta su RTL"
+      "misura": "processo A: tempo di risposta su RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -706,10 +728,12 @@
       "criteri": [
         "AG-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "lettura e ricalcolo sono rotte /v1/insights; non si legge se l'agente le ha come strumenti",
-      "misura": "processo A: chiedere all'assistente i divari della propria catena"
+      "misura": "processo A: chiedere all'assistente i divari della propria catena",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -781,10 +805,12 @@
       "criteri": [
         "MK-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "i punteggi nascono dal ricalcolo a mano (modules/insights/service.ts:563-582); dal codice della pagina non si vede un ricalcolo pianificato",
-      "misura": "su RTL: data dell'ultimo calcolo; se vecchia, la voce non è alimentata"
+      "misura": "su RTL: data dell'ultimo calcolo; se vecchia, la voce non è alimentata",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

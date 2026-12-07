@@ -36,46 +36,56 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-      "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+      "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto e tastiera si misurano dal vivo",
-      "misura": "processo A: axe-core sulla pagina"
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-      "misura": "processo A: 1440, 1280 e 390 px"
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
-      "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "errori di rete e console si vedono solo dal vivo",
-      "misura": "processo A: console e chiamate /v1/*"
+      "misura": "processo A: console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -122,10 +132,12 @@
       "criteri": [
         "PC-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "modules/analytics/repository.ts:100-130 totale e gruppi usano la stessa clausola di perimetro; una persona con due assegnazioni primarie attive conterebbe in due barre",
-      "misura": "su RTL: somma delle barre per unità e per titolo = Organico totale (158)"
+      "misura": "su RTL: somma delle barre per unità e per titolo = Organico totale (158)",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -169,10 +181,12 @@
       "criteri": [
         "VD-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "«Organico totale» con la sua query (modules/analytics/repository.ts:100-105, filtro delle persone in forza a 66)",
-      "misura": "su RTL: Organico totale uguale alla somma delle «Persone in forza» di /analytics/workforce-planning e all'organico del cockpit, alla stessa data"
+      "misura": "su RTL: Organico totale uguale alla somma delle «Persone in forza» di /analytics/workforce-planning e all'organico del cockpit, alla stessa data",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -197,10 +211,12 @@
       "criteri": [
         "VD-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "conteggi dal dato",
-      "misura": "su RTL: 158 persone, 91 in Sede Centrale e 67 nelle filiali, ripartite in modo plausibile"
+      "misura": "su RTL: 158 persone, 91 in Sede Centrale e 67 nelle filiali, ripartite in modo plausibile",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -222,19 +238,23 @@
       "criteri": [
         "VD-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "titoli delle posizioni dal dato",
-      "misura": "su RTL: titoli coerenti con una banca"
+      "misura": "su RTL: titoli coerenti con una banca",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "VD-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "le barre «(senza unità)» e «Senza posizione» (modules/analytics/repository.ts:109, 122) dicono quante persone non hanno assegnazione",
-      "misura": "su RTL: quante persone stanno in quelle due barre"
+      "misura": "su RTL: quante persone stanno in quelle due barre",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -264,10 +284,12 @@
       "criteri": [
         "VD-12"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "modules/analytics/repository.ts:116 il raggruppamento per nome fonde due unità omonime in una sola barra",
-      "misura": "su RTL: nomi di unità attive ripetuti (count per organization_unit_name maggiore di 1)"
+      "misura": "su RTL: nomi di unità attive ripetuti (count per organization_unit_name maggiore di 1)",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -449,10 +471,12 @@
       "criteri": [
         "RA-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "lib/altezza-grafico.ts:69-85 l'altezza cresce con le categorie; due grafici affiancati a mezza larghezza (analytics/workforce/page.tsx:114) con nomi di unità lunghi",
-      "misura": "processo A: schermata a 1440 px con le unità di RTL, etichette troncate o no"
+      "misura": "processo A: schermata a 1440 px con le unità di RTL, etichette troncate o no",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -630,10 +654,12 @@
       "criteri": [
         "SP-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "analytics/workforce/page.tsx:114 due grafici affiancati la cui altezza cresce con il numero delle categorie (lib/altezza-grafico.ts:69-85): unità e titoli sono in numero diverso",
-      "misura": "processo A: altezza dei due riquadri a 1440 px con RTL"
+      "misura": "processo A: altezza dei due riquadri a 1440 px con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -756,10 +782,12 @@
       "criteri": [
         "NV-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "voce registrata con `analytics:view` (db/migrations/000059_analytics_ui_interface.sql:24), lo stesso permesso della rotta (modules/analytics/routes.ts:40); chi non ha un dominio riceve NoScopeTierError (lib/scope/domains.ts:282)",
-      "misura": "processo A: aprire la voce con un capo filiale e con un ruolo senza dominio: pagina piena o divieto detto in parole"
+      "misura": "processo A: aprire la voce con un capo filiale e con un ruolo senza dominio: pagina piena o divieto detto in parole",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -816,10 +844,12 @@
       "criteri": [
         "ST-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la pagina non ha uno stato di accesso negato proprio: un 403 dell'API cade nell'errore",
-      "misura": "processo A: aprire con un ruolo senza analytics:view e con uno senza dominio"
+      "misura": "processo A: aprire con un ruolo senza analytics:view e con uno senza dominio",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -961,10 +991,12 @@
       "criteri": [
         "MK-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "con RTL popolata i grafici sono pieni",
-      "misura": "su RTL: grafici pieni, barre «(senza unità)» e «Senza posizione» piccole"
+      "misura": "su RTL: grafici pieni, barre «(senza unità)» e «Senza posizione» piccole",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

@@ -36,64 +36,78 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-      "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+      "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto e tastiera si misurano dal vivo",
-      "misura": "processo A: axe-core sulla pagina"
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-      "misura": "processo A: 1440, 1280 e 390 px"
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
-      "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "errori di rete e console si vedono solo dal vivo",
-      "misura": "processo A: console e chiamate /v1/*"
+      "misura": "processo A: console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "TB-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-      "misura": "processo A: schermata a 1440 px della tabella"
+      "misura": "processo A: schermata a 1440 px della tabella",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "TB-11"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
-      "misura": "processo A: schermata a 390 px"
+      "misura": "processo A: schermata a 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -137,19 +151,23 @@
       "criteri": [
         "PC-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "organization/hierarchy-levels/page.tsx:74 «Unità controllate» = tutte le unità attive (hierarchy-levels/repository.ts:141-147)",
-      "misura": "su RTL: Unità controllate = total di GET /v1/organization-units?isActive=true e = unità dell'organigramma"
+      "misura": "su RTL: Unità controllate = total di GET /v1/organization-units?isActive=true e = unità dell'organigramma",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "PC-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "hierarchy-levels/routes.ts:12-15 permesso `organization_unit:read`, dato a molti ruoli (db/migrations/000005_auth_foundation.sql:445, 467, 494, 514); service.ts:66-69 legge l'intero tenant e la pagina scrive nomi e livelli contrattuali delle persone",
-      "misura": "ruoli di RTL con organization_unit:read e se un capo filiale apre la pagina vede livelli di persone fuori dalla sua catena"
+      "misura": "ruoli di RTL con organization_unit:read e se un capo filiale apre la pagina vede livelli di persone fuori dalla sua catena",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -190,10 +208,12 @@
       "criteri": [
         "VD-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "livelli delle persone dal contratto attivo (hierarchy-levels/repository.ts:150-157)",
-      "misura": "su RTL: numero di avvisi e di non valutabili plausibile (non decine di avvisi per la stessa persona)"
+      "misura": "su RTL: numero di avvisi e di non valutabili plausibile (non decine di avvisi per la stessa persona)",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -218,19 +238,23 @@
       "criteri": [
         "VD-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "organization/hierarchy-levels/page.tsx:156-163 scala dal contratto collettivo del tenant (hierarchy-levels/repository.ts:12-24)",
-      "misura": "su RTL: la scala è quella del CCNL Credito (QD1-QD4, aree professionali, dirigenti)"
+      "misura": "su RTL: la scala è quella del CCNL Credito (QD1-QD4, aree professionali, dirigenti)",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "VD-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "organization/hierarchy-levels/page.tsx:162 minimo annuo «—» quando manca",
-      "misura": "su RTL: minimo annuo presente per ogni livello della scala"
+      "misura": "su RTL: minimo annuo presente per ogni livello della scala",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -472,10 +496,12 @@
       "criteri": [
         "ET-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "organization/hierarchy-levels/page.tsx:212-217 se il livello non sta nella scala resta il codice com'è",
-      "misura": "su RTL: righe dei non valutabili con il codice grezzo del livello a video"
+      "misura": "su RTL: righe dei non valutabili con il codice grezzo del livello a video",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -732,10 +758,12 @@
       "criteri": [
         "IN-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "le schede dell'unità e della persona sono quelle a cascata di scheda-rapida.tsx",
-      "misura": "processo A: aprire unità e persona da una riga di avviso"
+      "misura": "processo A: aprire unità e persona da una riga di avviso",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -894,10 +922,12 @@
       "criteri": [
         "AG-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "GET /v1/hierarchy-levels/check è una rotta; non è verificato lo strumento dell'agente",
-      "misura": "cercare in agent-capabilities lo strumento che chiama il controllo dei livelli"
+      "misura": "cercare in agent-capabilities lo strumento che chiama il controllo dei livelli",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -935,10 +965,12 @@
       "criteri": [
         "RS-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "organization/hierarchy-levels/page.tsx:125-131 nomi e livello contrattuale di ogni persona; il livello determina il minimo retributivo mostrato in organization/hierarchy-levels/page.tsx:162",
-      "misura": "classe del dato di sys_user_contracts.user_contract_ccnl_level (COMPENSATION?) in sys.sys_data_classification e se PLATFORM_ADMIN la vede mascherata"
+      "misura": "classe del dato di sys_user_contracts.user_contract_ccnl_level (COMPENSATION?) in sys.sys_data_classification e se PLATFORM_ADMIN la vede mascherata",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -952,10 +984,12 @@
       "criteri": [
         "RS-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "nomi di persone con il loro livello per chiunque abbia organization_unit:read (vedi PC-06)",
-      "misura": "ruoli di RTL che aprono la pagina e se il livello altrui rientra nel loro perimetro"
+      "misura": "ruoli di RTL che aprono la pagina e se il livello altrui rientra nel loro perimetro",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -988,10 +1022,12 @@
       "criteri": [
         "MK-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "con RTL popolata la scala e gli avvisi dovrebbero esserci",
-      "misura": "su RTL: scala presente (fonte MODELLO o ATTIVAZIONI) e conteggio degli avvisi"
+      "misura": "su RTL: scala presente (fonte MODELLO o ATTIVAZIONI) e conteggio degli avvisi",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

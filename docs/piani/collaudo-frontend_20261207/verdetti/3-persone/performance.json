@@ -53,19 +53,23 @@
    "criteri": [
     "PC-05"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "performance/_vista.tsx:99-119 conteggi della striscia",
-   "misura": "su RTL: valutazioni della striscia uguali al total di GET /v1/performance-reviews (548 secondo il commento di {PV}:4-22)"
+   "misura": "su RTL: valutazioni della striscia uguali al total di GET /v1/performance-reviews (548 secondo il commento di {PV}:4-22)",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
     "PC-06"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "modules/performance-reviews/routes.ts:20 `performance-review:read`; modules/performance-reviews/service.ts:32-46 catena; per il perimetro «all» nessun filtro di tenant",
-   "misura": "ruoli con performance-review:read (db/migrations/000558_le_voci_da_creare_della_sidebar_v7.sql:13-16) e, se il mandato di piattaforma lo ha, righe di più tenant senza colonna Tenant"
+   "misura": "ruoli con performance-review:read (db/migrations/000558_le_voci_da_creare_della_sidebar_v7.sql:13-16) e, se il mandato di piattaforma lo ha, righe di più tenant senza colonna Tenant",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -101,10 +105,12 @@
    "criteri": [
     "VD-01"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "performance/_vista.tsx:137-186 giudizio dal campo overallRating",
-   "misura": "su RTL: giudizio uguale qui, nella calibrazione e nella scheda della persona"
+   "misura": "su RTL: giudizio uguale qui, nella calibrazione e nella scheda della persona",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -129,10 +135,12 @@
    "criteri": [
     "VD-04"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "giudizi e stati dal dato",
-   "misura": "su RTL: distribuzione dei giudizi credibile (non tutti uguali)"
+   "misura": "su RTL: distribuzione dei giudizi credibile (non tutti uguali)",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -157,28 +165,34 @@
    "criteri": [
     "VD-07"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "nomi di cicli e sessioni",
-   "misura": "su RTL: nomi coerenti con una banca"
+   "misura": "su RTL: nomi coerenti con una banca",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
     "VD-08"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "«Comunicata il» o «Non comunicata»",
-   "misura": "su RTL: valutazioni senza data di comunicazione (2 di 548 secondo ADR-0036 §5)"
+   "misura": "su RTL: valutazioni senza data di comunicazione (2 di 548 secondo ADR-0036 §5)",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
     "VD-09"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "righe dal dato",
-   "misura": "su RTL: nessuna riga di prova o di collaudo"
+   "misura": "su RTL: nessuna riga di prova o di collaudo",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -195,19 +209,23 @@
    "criteri": [
     "VD-11"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "performance/_vista.tsx:122-135 periodi e date",
-   "misura": "su RTL: periodi dei cicli coerenti con le valutazioni"
+   "misura": "su RTL: periodi dei cicli coerenti con le valutazioni",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
     "VD-12"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "una riga per ciclo, valutazione, sessione",
-   "misura": "su RTL: righe doppie per persona e periodo"
+   "misura": "su RTL: righe doppie per persona e periodo",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -420,10 +438,12 @@
    "criteri": [
     "RA-07"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "stati con EnumStatusPill",
-   "misura": "processo A: colori di stato costanti fra le tre tabelle"
+   "misura": "processo A: colori di stato costanti fra le tre tabelle",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -488,10 +508,12 @@
    "criteri": [
     "ET-04"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "testi in locales/it e locales/en",
-   "misura": "processo A: pagina in inglese"
+   "misura": "processo A: pagina in inglese",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -589,10 +611,12 @@
    "criteri": [
     "TB-03"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 1440 px delle tabelle"
+   "misura": "processo A: schermata a 1440 px delle tabelle",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -669,10 +693,12 @@
    "criteri": [
     "TB-11"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 390 px"
+   "misura": "processo A: schermata a 390 px",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -743,10 +769,12 @@
    "criteri": [
     "SP-07"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: 1440, 1280 e 390 px"
+   "misura": "processo A: 1440, 1280 e 390 px",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -779,28 +807,34 @@
    "criteri": [
     "IN-03"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "avanza-ciclo.tsx:18-26 la macchina a stati è una copia locale di quella del server",
-   "misura": "su RTL: ogni passo offerto dal pulsante è accettato dall'API"
+   "misura": "su RTL: ogni passo offerto dal pulsante è accettato dall'API",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
     "IN-04"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "avanza-ciclo.tsx dopo la scrittura",
-   "misura": "processo A: la tabella mostra il nuovo stato"
+   "misura": "processo A: la tabella mostra il nuovo stato",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
     "IN-05"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "scrittura breve",
-   "misura": "processo A: pulsante bloccato durante la scrittura"
+   "misura": "processo A: pulsante bloccato durante la scrittura",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -852,10 +886,12 @@
    "criteri": [
     "IN-11"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "avanza-ciclo.tsx",
-   "misura": "processo A: il ciclo avanzato compare col nuovo stato"
+   "misura": "processo A: il ciclo avanzato compare col nuovo stato",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -885,10 +921,12 @@
    "criteri": [
     "NV-04"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "modules/performance-reviews/routes.ts:20 `performance-review:read`",
-   "misura": "voce visibile con performance-review:read (migrazione 000313)"
+   "misura": "voce visibile con performance-review:read (migrazione 000313)",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -940,10 +978,12 @@
    "criteri": [
     "ST-02"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "vuoti delle tabelle",
-   "misura": "processo A: sezione senza righe"
+   "misura": "processo A: sezione senza righe",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -957,37 +997,45 @@
    "criteri": [
     "ST-04"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "StatoErrore",
-   "misura": "processo A: ruolo senza performance-review:read"
+   "misura": "processo A: ruolo senza performance-review:read",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
     "ST-05"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "performance/_vista.tsx:80-96 tre letture indipendenti",
-   "misura": "processo A: una lettura in errore e le altre sezioni restano"
+   "misura": "processo A: una lettura in errore e le altre sezioni restano",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
     "ST-06"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
-   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+   "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
     "ST-07"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "errori di rete e console si vedono solo dal vivo",
-   "misura": "processo A: console e chiamate /v1/*"
+   "misura": "processo A: console e chiamate /v1/*",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -1031,10 +1079,12 @@
    "criteri": [
     "AG-05"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -1059,10 +1109,12 @@
    "criteri": [
     "AG-08"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "rotte /v1/review-cycles",
-   "misura": "processo A: l'assistente fa avanzare un ciclo con conferma"
+   "misura": "processo A: l'assistente fa avanzare un ciclo con conferma",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -1076,10 +1128,12 @@
    "criteri": [
     "AC-01"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "contrasto e tastiera si misurano dal vivo",
-   "misura": "processo A: axe-core sulla pagina"
+   "misura": "processo A: axe-core sulla pagina",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -1174,10 +1228,12 @@
    "criteri": [
     "MK-03"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "con RTL popolata le valutazioni sono 548",
-   "misura": "su RTL: sezione dei cicli non vuota (il commento di performance/_vista.tsx:4-22 la dava vuota)"
+   "misura": "su RTL: sezione dei cicli non vuota (il commento di performance/_vista.tsx:4-22 la dava vuota)",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -1202,10 +1258,12 @@
    "criteri": [
     "MK-06"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "performance/_vista.tsx:4-22 il commento registra cicli vuoti al 2026-08-15",
-   "misura": "su RTL: righe in sys_review_cycles; se zero, la sezione non ha flusso"
+   "misura": "su RTL: righe in sys_review_cycles; se zero, la sezione non ha flusso",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [

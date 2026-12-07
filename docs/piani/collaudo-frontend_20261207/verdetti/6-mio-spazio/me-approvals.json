@@ -40,64 +40,78 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "lib/agente/pagine-idonee.generated.ts:62 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
-      "misura": "processo A: domanda all'assistente su un dato della pagina con due persone di RTL (un impiegato di filiale e un capo con persone in catena)"
+      "misura": "processo A: domanda all'assistente su un dato della pagina con due persone di RTL (un impiegato di filiale e un capo con persone in catena)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il tempo di risposta delle chiamate non si legge dal codice",
-      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL, annotando le chiamate /v1/* lente"
+      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL, annotando le chiamate /v1/* lente",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "gli errori di rete e di console si vedono solo dal vivo",
-      "misura": "processo A: aprire e usare la pagina con una persona di RTL e leggere rete e console"
+      "misura": "processo A: aprire e usare la pagina con una persona di RTL e leggere rete e console",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "le uscite dal guscio si vedono solo a video",
-      "misura": "processo A: schermate a 1440, 1280 e 390 px"
+      "misura": "processo A: schermate a 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto, tastiera e fuoco si misurano solo dal vivo",
-      "misura": "processo A: axe e giro da tastiera sulla pagina"
+      "misura": "processo A: axe e giro da tastiera sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "TB-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la larghezza delle colonne dipende dai dati di RTL",
-      "misura": "processo A: larghezze delle colonne a 1440 px con i dati di una persona di RTL"
+      "misura": "processo A: larghezze delle colonne a 1440 px con i dati di una persona di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "TB-11"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il ripiegamento a 390 px si vede solo a video",
-      "misura": "processo A: la tabella a 390 px"
+      "misura": "processo A: la tabella a 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -193,10 +207,12 @@
       "criteri": [
         "VD-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "«In attesa» qui (me/repository.ts:728) e «in attesa» in Le mie richieste (me/requests/page.tsx:119) contano insiemi diversi (tutti i tipi contro due tipi, me-requests/repository.ts:73)",
-      "misura": "con una persona di RTL: confrontare i due numeri «in attesa» e spiegare la differenza"
+      "misura": "con una persona di RTL: confrontare i due numeri «in attesa» e spiegare la differenza",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -224,10 +240,12 @@
       "criteri": [
         "VD-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "i titoli e gli stati sono dati di RTL",
-      "misura": "processo A: le richieste di una persona di RTL, controllando che titoli e stati abbiano senso"
+      "misura": "processo A: le richieste di una persona di RTL, controllando che titoli e stati abbiano senso",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -826,10 +844,12 @@
       "criteri": [
         "NV-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la voce non chiede permessi (000168_me_f5_personal_area.sql:49) e la rotta chiede approval:read:self (me/routes.ts:333), dato a PLATFORM_ADMIN, TENANT_ADMIN, READ_ONLY e USER (000168_me_f5_personal_area.sql:34-35)",
-      "misura": "query su RTL: persone attive senza un ruolo che porti approval:read:self; con una di loro aprire la voce"
+      "misura": "query su RTL: persone attive senza un ruolo che porti approval:read:self; con una di loro aprire la voce",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

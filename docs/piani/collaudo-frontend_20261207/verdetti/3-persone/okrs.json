@@ -53,10 +53,12 @@
    "criteri": [
     "PC-05"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "okrs/page.tsx:59 conteggio dal server",
-   "misura": "su RTL: total di GET /v1/okrs uguale alla somma per stato"
+   "misura": "su RTL: total di GET /v1/okrs uguale alla somma per stato",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -100,10 +102,12 @@
    "criteri": [
     "VD-01"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "okrs/page.tsx:34 overallProgress dall'API",
-   "misura": "su RTL: avanzamento dell'OKR uguale alla media pesata dei suoi risultati chiave"
+   "misura": "su RTL: avanzamento dell'OKR uguale alla media pesata dei suoi risultati chiave",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -131,10 +135,12 @@
    "criteri": [
     "VD-04"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "avanzamento dal dato",
-   "misura": "su RTL: distribuzione credibile di stato e avanzamento"
+   "misura": "su RTL: distribuzione credibile di stato e avanzamento",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -156,28 +162,34 @@
    "criteri": [
     "VD-07"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "nomi e titoli dal dato",
-   "misura": "su RTL: nomi coerenti con una banca"
+   "misura": "su RTL: nomi coerenti con una banca",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
     "VD-08"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "colonne dal dato",
-   "misura": "su RTL: tipo e periodo pieni"
+   "misura": "su RTL: tipo e periodo pieni",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
     "VD-09"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "righe dal dato",
-   "misura": "su RTL: nessuna riga di prova o di collaudo"
+   "misura": "su RTL: nessuna riga di prova o di collaudo",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -199,10 +211,12 @@
    "criteri": [
     "VD-12"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "una riga per OKR",
-   "misura": "su RTL: OKR con lo stesso obiettivo e periodo"
+   "misura": "su RTL: OKR con lo stesso obiettivo e periodo",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -479,10 +493,12 @@
    "criteri": [
     "ET-04"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "testi in locales/it e locales/en",
-   "misura": "processo A: pagina in inglese"
+   "misura": "processo A: pagina in inglese",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -574,10 +590,12 @@
    "criteri": [
     "TB-03"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 1440 px delle tabelle"
+   "misura": "processo A: schermata a 1440 px delle tabelle",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -651,10 +669,12 @@
    "criteri": [
     "TB-11"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 390 px"
+   "misura": "processo A: schermata a 390 px",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -722,10 +742,12 @@
    "criteri": [
     "SP-07"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: 1440, 1280 e 390 px"
+   "misura": "processo A: 1440, 1280 e 390 px",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -866,10 +888,12 @@
    "criteri": [
     "NV-04"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "modules/okrs/routes.ts:17-19 `okr:read`",
-   "misura": "voce visibile solo a chi ha okr:read (migrazione 000144)"
+   "misura": "voce visibile solo a chi ha okr:read (migrazione 000144)",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -934,10 +958,12 @@
    "criteri": [
     "ST-04"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "StatoErrore del pannello",
-   "misura": "processo A: ruolo senza okr:read"
+   "misura": "processo A: ruolo senza okr:read",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -951,19 +977,23 @@
    "criteri": [
     "ST-06"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
-   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+   "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
     "ST-07"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "errori di rete e console si vedono solo dal vivo",
-   "misura": "processo A: console e chiamate /v1/*"
+   "misura": "processo A: console e chiamate /v1/*",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -996,19 +1026,23 @@
    "criteri": [
     "AG-04"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "components/okr-checkins-dialog.tsx:30 aggiornamenti fino a 200",
-   "misura": "processo A: ogni aggiornamento dice chi l'ha scritto"
+   "misura": "processo A: ogni aggiornamento dice chi l'ha scritto",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
     "AG-05"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -1049,10 +1083,12 @@
    "criteri": [
     "AC-01"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "contrasto e tastiera si misurano dal vivo",
-   "misura": "processo A: axe-core sulla pagina"
+   "misura": "processo A: axe-core sulla pagina",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -1147,10 +1183,12 @@
    "criteri": [
     "MK-03"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "con RTL popolata le righe sono piene",
-   "misura": "su RTL: nessuna colonna vuota per costruzione né testo segnaposto"
+   "misura": "su RTL: nessuna colonna vuota per costruzione né testo segnaposto",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -1175,10 +1213,12 @@
    "criteri": [
     "MK-06"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "okrs/page.tsx:53 /v1/okrs",
-   "misura": "su RTL: aggiornamenti degli OKR negli ultimi 90 giorni"
+   "misura": "su RTL: aggiornamenti degli OKR negli ultimi 90 giorni",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [

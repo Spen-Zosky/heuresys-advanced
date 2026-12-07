@@ -47,55 +47,67 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-      "misura": "processo A: domanda all'assistente su un dato della pagina con il Responsabile Direzione HR di RTL e con un PLATFORM_ADMIN"
+      "misura": "processo A: domanda all'assistente su un dato della pagina con il Responsabile Direzione HR di RTL e con un PLATFORM_ADMIN",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
-      "misura": "processo A: axe-core sulla pagina"
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "i nomi accessibili dei comandi si leggono a pagina aperta",
-      "misura": "processo A: axe-core, regole button-name e link-name"
+      "misura": "processo A: axe-core, regole button-name e link-name",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-      "misura": "processo A: 1440, 1280 e 390 px"
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
-      "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "errori di rete e console si vedono solo dal vivo",
-      "misura": "processo A: console e chiamate /v1/*"
+      "misura": "processo A: console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -327,92 +339,112 @@
       "criteri": [
         "RS-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il cockpit ha squadre su retribuzioni e valutazioni (locales/it/admin.json:2879, locales/it/admin.json:2883) e lo apre anche il mandato di piattaforma",
-      "misura": "su RTL con un PLATFORM_ADMIN: gli strumenti delle squadre Amministrazione e retribuzioni e Obiettivi e valutazioni escono mascherati"
+      "misura": "su RTL con un PLATFORM_ADMIN: gli strumenti delle squadre Amministrazione e retribuzioni e Obiettivi e valutazioni escono mascherati",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "VD-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "i valori degli strumenti si giudicano sul dato",
-      "misura": "su RTL con il Responsabile Direzione HR: età media, riporti per responsabile, contratti a termine e vacanti del cockpit contro l'anagrafica"
+      "misura": "su RTL con il Responsabile Direzione HR: età media, riporti per responsabile, contratti a termine e vacanti del cockpit contro l'anagrafica",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "VD-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la cadenza di ogni strumento sta nella sua scheda (backstage/_components/cockpit.tsx:517-552); dal codice non si sa se la riga dei Parametri di volo dice il periodo",
-      "misura": "su RTL: aprire i Parametri di volo e controllare che ogni misura di flusso dichiari il periodo nella riga"
+      "misura": "su RTL: aprire i Parametri di volo e controllare che ogni misura di flusso dichiari il periodo nella riga",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "VD-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il modello di cockpit può mancare per costruzione: stato «Da preparare» (schemas/cockpit.ts:168), cella «Nessun modello ancora» (backstage/_components/cockpit-ruoli.tsx:81)",
-      "misura": "su RTL: quanti ruoli del Cockpit dei ruoli hanno «Nessun modello ancora»"
+      "misura": "su RTL: quanti ruoli del Cockpit dei ruoli hanno «Nessun modello ancora»",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "RA-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "età media e riporti con un decimale (backstage/_components/cockpit.tsx:265-272); le percentuali degli strumenti si vedono solo dal vivo",
-      "misura": "su RTL: decimali delle percentuali nei Parametri di volo"
+      "misura": "su RTL: decimali delle percentuali nei Parametri di volo",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "MK-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "gli strumenti mancanti si elencano con «Calcolo in arrivo» e simili (locales/it/admin.json:2931, backstage/_components/cockpit.tsx:486-515)",
-      "misura": "su RTL: quanti strumenti del cockpit sono fra i mancanti"
+      "misura": "su RTL: quanti strumenti del cockpit sono fra i mancanti",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "MK-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "gli interventi si leggono da una tabella (modules/cockpit/repository.ts:713-727); dal codice della pagina non si vede quale corsa li prepara",
-      "misura": "su RTL: quanti interventi preparati esistono e quale agente o regola li ha scritti"
+      "misura": "su RTL: quanti interventi preparati esistono e quale agente o regola li ha scritti",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "SP-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "pannelli affiancati di lunghezza diversa (backstage/_components/cockpit.tsx:353-515)",
-      "misura": "processo A: altezze dei pannelli affiancati del cockpit a 1440 px"
+      "misura": "processo A: altezze dei pannelli affiancati del cockpit a 1440 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "TB-03",
         "TB-11"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "larghezze delle colonne e ripiegamento si vedono a pagina aperta",
-      "misura": "processo A: Cockpit dei ruoli a 1440 e 390 px"
+      "misura": "processo A: Cockpit dei ruoli a 1440 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AG-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la decisione sul cockpit è negata all'agente di proposito (modules/cockpit/service.ts:141); se l'agente legga cockpit e Backstage con lo stesso permesso non si vede dalla pagina",
-      "misura": "nel catalogo degli strumenti dell'agente: lettura di /v1/ghost-units e /v1/cockpit con il permesso della persona"
+      "misura": "nel catalogo degli strumenti dell'agente: lettura di /v1/ghost-units e /v1/cockpit con il permesso della persona",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -553,10 +585,12 @@
       "criteri": [
         "VD-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "lo stesso organico compare nel Backstage, in Panoramica e in Organigramma",
-      "misura": "su RTL: persone attive e posizioni del cockpit (backstage/_components/cockpit.tsx:262-263) contro Panoramica alla stessa data"
+      "misura": "su RTL: persone attive e posizioni del cockpit (backstage/_components/cockpit.tsx:262-263) contro Panoramica alla stessa data",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -570,10 +604,12 @@
       "criteri": [
         "VD-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "residui di collaudo si vedono solo nel dato",
-      "misura": "su RTL: ruoli e interventi senza dati di prova"
+      "misura": "su RTL: ruoli e interventi senza dati di prova",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -729,10 +765,12 @@
       "criteri": [
         "ET-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "«Cognome, Nome» di chi ha fatto l'ultimo passaggio secondo lo schema (schemas/cockpit.ts:170-171)",
-      "misura": "su RTL: forma dei nomi nell'ultimo passaggio"
+      "misura": "su RTL: forma dei nomi nell'ultimo passaggio",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -1212,10 +1250,12 @@
       "criteri": [
         "RS-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il cockpit calcola divario retributivo di genere, retribuzioni sotto banda e rischio di uscita alto (modules/cockpit/repository.ts:577, 608-609) e il servizio controlla solo il tenant (modules/cockpit/service.ts:17-25), senza la mascheratura che il mandato di piattaforma riceve sulle classi COMPENSATION ed EVALUATION (lib/scope/mask.ts:97)",
-      "misura": "Con un PLATFORM_ADMIN aprire il cockpit di RTL e la pagina /analytics/compensation dello stesso tenant: se il cockpit dà in chiaro divario e persone sotto banda mentre l'analisi retributiva le maschera, la regola diverge (DIFETTO, regola-di-riservatezza-contraddittoria); se anche l'analisi le dà in chiaro sui soli aggregati, OK"
+      "misura": "Con un PLATFORM_ADMIN aprire il cockpit di RTL e la pagina /analytics/compensation dello stesso tenant: se il cockpit dà in chiaro divario e persone sotto banda mentre l'analisi retributiva le maschera, la regola diverge (DIFETTO, regola-di-riservatezza-contraddittoria); se anche l'analisi le dà in chiaro sui soli aggregati, OK",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

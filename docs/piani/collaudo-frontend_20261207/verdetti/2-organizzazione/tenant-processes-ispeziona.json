@@ -58,10 +58,12 @@
       "criteri": [
         "PC-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "ispeziona/pagina.tsx:34-35 l'elenco viene da /v1/processes?level=1 (tutto il tenant)",
-      "misura": "login con un capo di filiale e con un membro di progetto: che cosa compare nella tendina"
+      "misura": "login con un capo di filiale e con un membro di progetto: che cosa compare nella tendina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -113,10 +115,12 @@
       "criteri": [
         "VD-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "ore per ciclo o date del piano dal database",
-      "misura": "su RTL: per tre processi confrontare le ore tipiche (tenant_process_step_typical_hours_per_cycle) con la durata plausibile"
+      "misura": "su RTL: per tre processi confrontare le ore tipiche (tenant_process_step_typical_hours_per_cycle) con la durata plausibile",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -138,28 +142,34 @@
       "criteri": [
         "VD-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "nomi delle attività e delle unità",
-      "misura": "su RTL: le attività del processo scelto sono attività del credito"
+      "misura": "su RTL: le attività del processo scelto sono attività del credito",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "VD-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "unità mancanti sulle voci (ispeziona/modello.ts:108-117 «Senza unità»)",
-      "misura": "su RTL: quante attività hanno tenant_process_step_org_unit_id NULL"
+      "misura": "su RTL: quante attività hanno tenant_process_step_org_unit_id NULL",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "VD-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "nomi dei soggetti nella tendina",
-      "misura": "su RTL: nessun processo di prova nella tendina"
+      "misura": "su RTL: nessun processo di prova nella tendina",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -497,10 +507,12 @@
       "criteri": [
         "TB-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la colonna «Quali» concatena tutte le coppie (ispeziona/pagina.tsx:105)",
-      "misura": "processo A: schermata della tabella delle interazioni a 1440 px"
+      "misura": "processo A: schermata della tabella delle interazioni a 1440 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -571,10 +583,12 @@
       "criteri": [
         "TB-11"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "tabella semplice senza ripiegamento",
-      "misura": "processo A: schermata a 390 px"
+      "misura": "processo A: schermata a 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -642,10 +656,12 @@
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-      "misura": "processo A: schermate a 1440, 1280 e 390 px"
+      "misura": "processo A: schermate a 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -856,19 +872,23 @@
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "ispeziona/viste.tsx:129-146 il grafo fa 500 giri di forze su tutte le coppie di voci nel browser",
-      "misura": "processo A: tempo di disegno della vista Grafo sul processo con più voci di RTL"
+      "misura": "processo A: tempo di disegno della vista Grafo sul processo con più voci di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "errori di rete e di console si vedono solo dal vivo",
-      "misura": "processo A: aprire la pagina e usarne ogni comando registrando console e chiamate /v1/*"
+      "misura": "processo A: aprire la pagina e usarne ogni comando registrando console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -909,10 +929,12 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa quale contesto riceve",
-      "misura": "processo A: chiedere all'assistente sulla pagina «quali elementi vedi qui?» e confrontare con il perimetro della persona"
+      "misura": "processo A: chiedere all'assistente sulla pagina «quali elementi vedi qui?» e confrontare con il perimetro della persona",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -937,19 +959,23 @@
       "criteri": [
         "AG-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la scheda è un'API (/v1/processes/:id/scheda); le viste sono calcolo del browser (ispeziona/modello.ts)",
-      "misura": "strumenti del gateway: l'agente legge la stessa scheda? i passaggi fra unità esistono come dato per l'agente?"
+      "misura": "strumenti del gateway: l'agente legge la stessa scheda? i passaggi fra unità esistono come dato per l'agente?",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
-      "misura": "processo A: axe-core e giro da tastiera sulla pagina a 1440 px"
+      "misura": "processo A: axe-core e giro da tastiera sulla pagina a 1440 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -1044,10 +1070,12 @@
       "criteri": [
         "MK-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "vuoto se il soggetto non ha voci (hr.json ispeziona.vuoto)",
-      "misura": "su RTL: quanti processi attivi hanno zero attività"
+      "misura": "su RTL: quanti processi attivi hanno zero attività",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -1317,10 +1345,12 @@
       "criteri": [
         "AG-13"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "ispeziona/pagina.tsx:152 l'esecutore è un testo (ispeziona/modello.ts:57); un'attività può essere eseguita da un AGENTE (000462_le_attivita_appartengono_a_un_processo.sql:104) e il nome non apre nessuna scheda",
-      "misura": "su RTL: quante attività hanno tenant_process_step_executor_kind = 'AGENTE'; se più di zero, l'esecutore deve aprire la scheda dell'agente"
+      "misura": "su RTL: quante attività hanno tenant_process_step_executor_kind = 'AGENTE'; se più di zero, l'esecutore deve aprire la scheda dell'agente",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

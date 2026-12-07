@@ -64,10 +64,12 @@
    "criteri": [
     "PC-06"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "admin/catalogo-kpi/page.tsx:216-217 permessi di sezione; `process_kpi_template:read` deriva da bpm_process:read (db/migrations/000199_rbac_g2_residual_permissions.sql:75)",
-   "misura": "ruoli di RTL che vedono la pagina e se la voce di Risultati la mostra a chi non governa i processi"
+   "misura": "ruoli di RTL che vedono la pagina e se la voce di Risultati la mostra a chi non governa i processi",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -106,10 +108,12 @@
    "criteri": [
     "VD-01"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "admin/catalogo-kpi/page.tsx:84 conteggio degli abbinamenti",
-   "misura": "su RTL: abbinamenti uguali a GET /v1/process-kpi-templates e /v1/organization-unit-kpi-templates"
+   "misura": "su RTL: abbinamenti uguali a GET /v1/process-kpi-templates e /v1/organization-unit-kpi-templates",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -134,10 +138,12 @@
    "criteri": [
     "VD-04"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "pesi dal dato",
-   "misura": "su RTL: pesi fra 0 e 1 e somma per processo credibile"
+   "misura": "su RTL: pesi fra 0 e 1 e somma per processo credibile",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -162,28 +168,34 @@
    "criteri": [
     "VD-07"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "nomi e titoli dal dato",
-   "misura": "su RTL: nomi coerenti con una banca"
+   "misura": "su RTL: nomi coerenti con una banca",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
     "VD-08"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "admin/catalogo-kpi/page.tsx:39-51 nomi risolti nel browser",
-   "misura": "su RTL: nessun processo o KPI mostrato con l'identificativo al posto del nome"
+   "misura": "su RTL: nessun processo o KPI mostrato con l'identificativo al posto del nome",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
     "VD-09"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "righe dal dato",
-   "misura": "su RTL: nessuna riga di prova o di collaudo"
+   "misura": "su RTL: nessuna riga di prova o di collaudo",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -205,10 +217,12 @@
    "criteri": [
     "VD-12"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "una riga per abbinamento",
-   "misura": "su RTL: stesso KPI abbinato due volte allo stesso processo"
+   "misura": "su RTL: stesso KPI abbinato due volte allo stesso processo",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -461,10 +475,12 @@
    "criteri": [
     "ET-04"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "testi in locales/it e locales/en",
-   "misura": "processo A: pagina in inglese"
+   "misura": "processo A: pagina in inglese",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -556,10 +572,12 @@
    "criteri": [
     "TB-03"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "larghezze delle tre colonne",
-   "misura": "processo A: schermata a 1440 px"
+   "misura": "processo A: schermata a 1440 px",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -633,10 +651,12 @@
    "criteri": [
     "TB-11"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "ripiegamento delle tabelle a mano",
-   "misura": "processo A: schermata a 390 px"
+   "misura": "processo A: schermata a 390 px",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -650,10 +670,12 @@
    "criteri": [
     "SP-01"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "admin/catalogo-kpi/page.tsx:53-131 e 133-210 due carte una sotto l'altra",
-   "misura": "processo A: due carte affiancate o impilate"
+   "misura": "processo A: due carte affiancate o impilate",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -702,10 +724,12 @@
    "criteri": [
     "SP-07"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: 1440, 1280 e 390 px"
+   "misura": "processo A: 1440, 1280 e 390 px",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -735,10 +759,12 @@
    "criteri": [
     "IN-03"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "admin/catalogo-kpi/page.tsx:58 i moduli si mostrano a chi scrive in piattaforma (useScriveInPiattaforma); modules/process-kpi-templates/service.ts:23-24 e 29 scrivono solo col mandato di piattaforma",
-   "misura": "processo A: Registra con un ruolo del tenant che vede il modulo delle unità"
+   "misura": "processo A: Registra con un ruolo del tenant che vede il modulo delle unità",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -752,10 +778,12 @@
    "criteri": [
     "IN-05"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "scritture brevi",
-   "misura": "processo A: il pulsante si blocca durante la scrittura"
+   "misura": "processo A: il pulsante si blocca durante la scrittura",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -842,10 +870,12 @@
    "criteri": [
     "NV-04"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "admin/catalogo-kpi/page.tsx:222 StatoNegato per chi non ha i permessi",
-   "misura": "voce visibile solo a chi legge i modelli (registro delle interfacce)"
+   "misura": "voce visibile solo a chi legge i modelli (registro delle interfacce)",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -900,10 +930,12 @@
    "criteri": [
     "ST-02"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "nessun vuoto dedicato",
-   "misura": "processo A: carta senza abbinamenti"
+   "misura": "processo A: carta senza abbinamenti",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -925,28 +957,34 @@
    "criteri": [
     "ST-05"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "due letture indipendenti per carta",
-   "misura": "processo A: una delle due letture in errore e l'altra carta resta"
+   "misura": "processo A: una delle due letture in errore e l'altra carta resta",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
     "ST-06"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
-   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+   "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
     "ST-07"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "errori di rete e console si vedono solo dal vivo",
-   "misura": "processo A: console e chiamate /v1/*"
+   "misura": "processo A: console e chiamate /v1/*",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -990,10 +1028,12 @@
    "criteri": [
     "AG-05"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -1018,10 +1058,12 @@
    "criteri": [
     "AG-08"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "rotte /v1/process-kpi-templates e /v1/organization-unit-kpi-templates",
-   "misura": "processo A: l'assistente sa aggiungere un abbinamento e chiede conferma"
+   "misura": "processo A: l'assistente sa aggiungere un abbinamento e chiede conferma",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -1035,10 +1077,12 @@
    "criteri": [
     "AC-01"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "contrasto e tastiera si misurano dal vivo",
-   "misura": "processo A: axe-core sulla pagina"
+   "misura": "processo A: axe-core sulla pagina",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -1130,10 +1174,12 @@
    "criteri": [
     "MK-03"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "con RTL popolata le righe sono piene",
-   "misura": "su RTL: nessuna colonna vuota per costruzione né testo segnaposto"
+   "misura": "su RTL: nessuna colonna vuota per costruzione né testo segnaposto",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -1158,10 +1204,12 @@
    "criteri": [
     "MK-06"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "abbinamenti dal modello",
-   "misura": "su RTL: almeno un processo e un'unità con indicatori misurati"
+   "misura": "su RTL: almeno un processo e un'unità con indicatori misurati",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [

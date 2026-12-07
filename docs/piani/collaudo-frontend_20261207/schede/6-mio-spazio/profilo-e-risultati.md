@@ -218,6 +218,10 @@ Tre ricerche del 2026-12-07. Cito solo ciò che ho letto.
 
 **Indicatori.** Nei testi letti gli obiettivi di SAP hanno stato e scadenza (scheda Performance Goals, stessa fonte). I nostri indicatori hanno l'obiettivo ma non lo stato.
 
+**Manuale del dipendente** (ricerca aggiunta alla chiusura, 2026-12-07). In Workday Help ogni articolo ha categoria, pubblico per ruolo e sede, parole chiave, fino a tre articoli correlati e la domanda alla persona se le è stato utile, e lo si trova anche dall'assistente (https://doc.workday.com/admin-guide/en-us/human-capital-management/hcm-innovation-services/workday-help/knowledge-management/pcp1603232719464.html e https://doc.workday.com/admin-guide/en-us/human-capital-management/hcm-innovation-services/workday-help/knowledge-management/gcw1596141664140.html). Il nostro manuale è un elenco con titolo, tipo e data, senza filtro per tipo, novità, correlati né giudizio di utilità.
+
+**Sicurezza dell'account** (ricerca aggiunta alla chiusura, 2026-12-07). SAP dice alla persona che la sua scelta sul secondo fattore può essere scavalcata dall'amministratore (https://support.sap.com/en/my-support/mfa.html); Workday mostra le sessioni aperte, manda avvisi di sicurezza per posta e chiede due modi di recupero (https://doc.workday.com/user-guide/en-us/workday-central-login-wcl-/future-faq--security-settings.html). Noi abbiamo più canali e le sessioni con il dispositivo in chiaro, ma non diciamo la regola dell'azienda.
+
 **Il punto originale.** Nessuno dei testi letti mostra alla persona i propri punteggi calcolati con i fattori, come fa Il mio sviluppo (ADR-0031). È un vantaggio a patto di sistemare tre cose: il verso dell'indice, la fascia detta in parole e una regola di riservatezza uguale in tutte le pagine.
 
 ## Fuori dal perimetro, annotato

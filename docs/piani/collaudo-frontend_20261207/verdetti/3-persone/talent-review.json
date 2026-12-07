@@ -53,10 +53,12 @@
    "criteri": [
     "PC-05"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "talent-review/page.tsx:152-159 conteggi della striscia",
-   "misura": "su RTL: «Valutati» uguale alle persone distinte della griglia"
+   "misura": "su RTL: «Valutati» uguale alle persone distinte della griglia",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -130,10 +132,12 @@
    "criteri": [
     "VD-04"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "punteggi importati",
-   "misura": "su RTL: distribuzione credibile nelle nove caselle"
+   "misura": "su RTL: distribuzione credibile nelle nove caselle",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -150,37 +154,45 @@
    "criteri": [
     "VD-06"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "righe di periodi diversi",
-   "misura": "su RTL: data di calcolo delle righe della griglia (tutte dello stesso periodo?)"
+   "misura": "su RTL: data di calcolo delle righe della griglia (tutte dello stesso periodo?)",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
     "VD-07"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "nomi e titoli dal dato",
-   "misura": "su RTL: nomi coerenti con una banca"
+   "misura": "su RTL: nomi coerenti con una banca",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
     "VD-08"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "talent-review/page.tsx:187-191 righe non posizionabili dichiarate",
-   "misura": "su RTL: quante righe non entrano nella griglia"
+   "misura": "su RTL: quante righe non entrano nella griglia",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
     "VD-09"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "righe dal dato",
-   "misura": "su RTL: nessuna riga di prova o di collaudo"
+   "misura": "su RTL: nessuna riga di prova o di collaudo",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -205,10 +217,12 @@
    "criteri": [
     "VD-12"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "modules/talent-review/repository.ts:71-107 tutte le righe di sys_talent_scores, ordinate per data, senza «l'ultima per persona»",
-   "misura": "su RTL: persone con più di una riga in sys_talent_scores (comparirebbero due volte nella griglia)"
+   "misura": "su RTL: persone con più di una riga in sys_talent_scores (comparirebbero due volte nella griglia)",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -385,10 +399,12 @@
    "criteri": [
     "RA-04"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "griglia in HTML",
-   "misura": "processo A: griglia leggibile a 1280 px con i nomi"
+   "misura": "processo A: griglia leggibile a 1280 px con i nomi",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -410,19 +426,23 @@
    "criteri": [
     "RA-07"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "colori delle caselle",
-   "misura": "processo A: colori costanti per significato"
+   "misura": "processo A: colori costanti per significato",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
     "RA-08"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "punteggi grezzi",
-   "misura": "processo A: decimali dei punteggi"
+   "misura": "processo A: decimali dei punteggi",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -528,10 +548,12 @@
    "criteri": [
     "ET-09"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "vuoti delle schede",
-   "misura": "processo A: scheda senza righe"
+   "misura": "processo A: scheda senza righe",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -586,10 +608,12 @@
    "criteri": [
     "TB-03"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 1440 px delle tabelle"
+   "misura": "processo A: schermata a 1440 px delle tabelle",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -663,10 +687,12 @@
    "criteri": [
     "TB-11"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
-   "misura": "processo A: schermata a 390 px"
+   "misura": "processo A: schermata a 390 px",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -680,10 +706,12 @@
    "criteri": [
     "SP-01"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "griglia e schede",
-   "misura": "processo A: altezze delle caselle uniformi"
+   "misura": "processo A: altezze delle caselle uniformi",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -713,10 +741,12 @@
    "criteri": [
     "SP-05"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "larghezza della pagina",
-   "misura": "processo A: stessa larghezza delle sorelle"
+   "misura": "processo A: stessa larghezza delle sorelle",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -730,10 +760,12 @@
    "criteri": [
     "SP-07"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-   "misura": "processo A: 1440, 1280 e 390 px"
+   "misura": "processo A: 1440, 1280 e 390 px",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -871,10 +903,12 @@
    "criteri": [
     "NV-04"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "modules/talent-review/routes.ts:22-69 `talent:read`",
-   "misura": "voce visibile con talent:read (migrazione 000174)"
+   "misura": "voce visibile con talent:read (migrazione 000174)",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -923,10 +957,12 @@
    "criteri": [
     "ST-02"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "vuoto della griglia",
-   "misura": "processo A: perimetro senza righe"
+   "misura": "processo A: perimetro senza righe",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -940,37 +976,45 @@
    "criteri": [
     "ST-04"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "StatoErrore",
-   "misura": "processo A: ruolo senza talent:read"
+   "misura": "processo A: ruolo senza talent:read",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
     "ST-05"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "sei letture indipendenti",
-   "misura": "processo A: una scheda in errore e le altre restano"
+   "misura": "processo A: una scheda in errore e le altre restano",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
     "ST-06"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
-   "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+   "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
     "ST-07"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "errori di rete e console si vedono solo dal vivo",
-   "misura": "processo A: console e chiamate /v1/*"
+   "misura": "processo A: console e chiamate /v1/*",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -1011,10 +1055,12 @@
    "criteri": [
     "AG-05"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -1055,19 +1101,23 @@
    "criteri": [
     "AC-01"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "contrasto e tastiera si misurano dal vivo",
-   "misura": "processo A: axe-core sulla pagina"
+   "misura": "processo A: axe-core sulla pagina",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
     "AC-02"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "caselle a colore",
-   "misura": "processo A: casella con etichetta oltre al colore"
+   "misura": "processo A: casella con etichetta oltre al colore",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -1108,10 +1158,12 @@
    "criteri": [
     "RS-02"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "conteggi per casella con nomi",
-   "misura": "su RTL: caselle con 1-2 persone per un ruolo che vede solo aggregati"
+   "misura": "su RTL: caselle con 1-2 persone per un ruolo che vede solo aggregati",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -1155,10 +1207,12 @@
    "criteri": [
     "MK-03"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "con RTL popolata le righe sono piene",
-   "misura": "su RTL: nessuna colonna vuota per costruzione né testo segnaposto"
+   "misura": "su RTL: nessuna colonna vuota per costruzione né testo segnaposto",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [
@@ -1183,10 +1237,12 @@
    "criteri": [
     "MK-06"
    ],
-   "verdetto": "DA-VERIFICARE",
+   "verdetto": "NON-VERIFICATO",
    "sezione": "tutte",
    "evidenza": "punteggi importati (talentReview.description)",
-   "misura": "su RTL: data dell'ultima importazione; se ferma, la voce non ha flusso"
+   "misura": "su RTL: data dell'ultima importazione; se ferma, la voce non ha flusso",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
   },
   {
    "criteri": [

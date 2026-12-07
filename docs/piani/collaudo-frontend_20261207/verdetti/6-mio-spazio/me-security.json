@@ -117,10 +117,12 @@
       "criteri": [
         "VD-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "sessioni dal dato",
-      "misura": "su RTL: sessioni con dispositivo riconosciuto"
+      "misura": "su RTL: sessioni con dispositivo riconosciuto",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -158,10 +160,12 @@
       "criteri": [
         "VD-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "righe dal dato",
-      "misura": "su RTL: nessuna riga di prova o di collaudo"
+      "misura": "su RTL: nessuna riga di prova o di collaudo",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -183,10 +187,12 @@
       "criteri": [
         "VD-12"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "una riga per famiglia di sessione",
-      "misura": "su RTL: sessioni doppie dello stesso dispositivo"
+      "misura": "su RTL: sessioni doppie dello stesso dispositivo",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -313,10 +319,12 @@
       "criteri": [
         "VA-13"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "i contratti dei fattori e delle sessioni non sono stati letti per intero",
-      "misura": "lettura di MfaFactorListItem e ActiveSession: campi restituiti e non mostrati"
+      "misura": "lettura di MfaFactorListItem e ActiveSession: campi restituiti e non mostrati",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -709,10 +717,12 @@
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-      "misura": "processo A: 1440, 1280 e 390 px"
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -946,19 +956,23 @@
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
-      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL"
+      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "errori di rete e console si vedono solo dal vivo",
-      "misura": "processo A: console e chiamate /v1/*"
+      "misura": "processo A: console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -1003,10 +1017,12 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "lib/agente/pagine-idonee.generated.ts:82 la rotta è fra le pagine idonee all'assistente; quale contesto riceve non si legge dal codice della pagina",
-      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL"
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -1032,10 +1048,12 @@
       "criteri": [
         "AG-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "revoca e iscrizione sono rotte /v1/me/security/*",
-      "misura": "registro degli strumenti dell'agente: revoca di una sessione con lo stesso permesso"
+      "misura": "registro degli strumenti dell'agente: revoca di una sessione con lo stesso permesso",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -1057,10 +1075,12 @@
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto e tastiera si misurano dal vivo",
-      "misura": "processo A: axe-core sulla pagina"
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -1154,10 +1174,12 @@
       "criteri": [
         "MK-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "DIFETTO",
       "sezione": "tutte",
-      "evidenza": "nessuna ricerca di mercato su questa pagina",
-      "misura": "confronto con la pagina di sicurezza dell'account di Workday o SAP SuccessFactors"
+      "evidenza": "SAP (support.sap.com, pagina «How to enable Multi-Factor Authentication», letta il 2026-12-07) dice alla persona che la sua scelta sul secondo fattore può essere scavalcata dall'amministratore che lo impone; Workday Central Login (doc.workday.com, «FAQ: Security Settings», letta il 2026-12-07) mostra le sessioni aperte, manda avvisi di sicurezza per posta e chiede due modi di recupero, posta e cellulare, e l'amministratore fissa quanti accessi restano prima dell'iscrizione obbligatoria. Noi abbiamo più canali (autenticatore, posta, SMS, telefono, passkey) e le sessioni con il dispositivo in chiaro (page.tsx:890-894), ma la pagina non dice la regola dell'azienda, che legge solo il login (lib/secondo-fattore-tenant.ts:41)",
+      "gravita": "lieve",
+      "classe": "regola-del-tenant-non-dichiarata",
+      "proposta": "In testa la regola dell'azienda (chiesto o non chiesto all'accesso, entro quanti accessi), poi lo stato dei modi di recupero, e un avviso per posta quando si apre una sessione da un dispositivo nuovo"
     },
     {
       "criteri": [
@@ -1174,10 +1196,12 @@
       "criteri": [
         "MK-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "elenchi dal dato",
-      "misura": "su RTL: almeno la sessione corrente a video"
+      "misura": "su RTL: almeno la sessione corrente a video",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

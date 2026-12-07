@@ -50,19 +50,23 @@
       "criteri": [
         "PC-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la matrice conta «processi e sottoprocessi» (matrice-processi.tsx:58) mentre l'elenco conta i soli processi di primo livello (tenant-processes/page.tsx:96)",
-      "misura": "GET /v1/processes?level=1 e GET /v1/processes/matrice su RTL: il numero di processi di livello 1 deve coincidere nelle due risposte"
+      "misura": "GET /v1/processes?level=1 e GET /v1/processes/matrice su RTL: il numero di processi di livello 1 deve coincidere nelle due risposte",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "PC-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "processes/routes.ts:21-25 richiede organization_unit_processes:read; processes/service.ts:15 filtra solo sul tenant: chi ha il permesso vede tutti i processi del tenant",
-      "misura": "SELECT r.auth_role_code FROM sys.sys_auth_role_permissions … WHERE permission = 'organization_unit_processes:read' su RTL: quali ruoli vedono la voce, e se un capo di filiale la vede"
+      "misura": "SELECT r.auth_role_code FROM sys.sys_auth_role_permissions … WHERE permission = 'organization_unit_processes:read' su RTL: quali ruoli vedono la voce, e se un capo di filiale la vede",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -90,10 +94,12 @@
       "criteri": [
         "VD-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "lo stesso «numero di unità per processo» è calcolato due volte: processes/repository.ts:57-58 e blocchi.ts:299-300",
-      "misura": "su RTL confrontare unitCount di /v1/processes?level=1 con il dettaglio di /v1/dashboard/catalog/process/data per ogni processo"
+      "misura": "su RTL confrontare unitCount di /v1/processes?level=1 con il dettaglio di /v1/dashboard/catalog/process/data per ogni processo",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -118,10 +124,12 @@
       "criteri": [
         "VD-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "numeri di sottoprocessi, attività e unità",
-      "misura": "su RTL: GET /v1/processes?level=1 e controllo che nessun processo abbia 0 attività o 0 unità senza motivo"
+      "misura": "su RTL: GET /v1/processes?level=1 e controllo che nessun processo abbia 0 attività o 0 unità senza motivo",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -143,28 +151,34 @@
       "criteri": [
         "VD-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "i nomi dei processi vengono dal modello di settore",
-      "misura": "su RTL: elenco dei 21 processi di livello 1 e controllo che siano processi del credito (I21)"
+      "misura": "su RTL: elenco dei 21 processi di livello 1 e controllo che siano processi del credito (I21)",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "VD-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la colonna Responsabile dipende da tenant_process_owner_position_id (processes/repository.ts:40-49)",
-      "misura": "SELECT count(*) FILTER (WHERE tenant_process_owner_position_id IS NULL) FROM sys.sys_tenant_processes WHERE tenant = RTL AND level = 1"
+      "misura": "SELECT count(*) FILTER (WHERE tenant_process_owner_position_id IS NULL) FROM sys.sys_tenant_processes WHERE tenant = RTL AND level = 1",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "VD-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "nomi dei processi dal database",
-      "misura": "su RTL: nessun processo con nome di prova (E2E, ZZZ, test)"
+      "misura": "su RTL: nessun processo con nome di prova (E2E, ZZZ, test)",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -186,10 +200,12 @@
       "criteri": [
         "VD-12"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "processes/repository.ts:65-76 nessun DISTINCT necessario (una riga per processo), ma il nome può ripetersi fra processi",
-      "misura": "su RTL: SELECT tenant_process_name, count(*) … GROUP BY 1 HAVING count(*) > 1 al livello 1"
+      "misura": "su RTL: SELECT tenant_process_name, count(*) … GROUP BY 1 HAVING count(*) > 1 al livello 1",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -509,10 +525,12 @@
       "criteri": [
         "TB-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-      "misura": "processo A: schermata a 1440 px della tabella"
+      "misura": "processo A: schermata a 1440 px della tabella",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -580,10 +598,12 @@
       "criteri": [
         "TB-11"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta (data-table-panel.tsx:205 sceglie le colonne su mobile)",
-      "misura": "processo A: schermata a 390 px"
+      "misura": "processo A: schermata a 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -651,10 +671,12 @@
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-      "misura": "processo A: schermate a 1440, 1280 e 390 px"
+      "misura": "processo A: schermate a 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -859,19 +881,23 @@
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "una chiamata per l'elenco con quattro sottoquery per riga (processes/repository.ts:40-58)",
-      "misura": "processo A: tempo di /v1/processes?level=1 e /v1/processes/matrice su RTL"
+      "misura": "processo A: tempo di /v1/processes?level=1 e /v1/processes/matrice su RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "errori di rete e di console si vedono solo dal vivo",
-      "misura": "processo A: aprire la pagina e usarne ogni comando registrando console e chiamate /v1/*"
+      "misura": "processo A: aprire la pagina e usarne ogni comando registrando console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -912,10 +938,12 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa quale contesto riceve",
-      "misura": "processo A: chiedere all'assistente sulla pagina «quali elementi vedi qui?» e confrontare con il perimetro della persona"
+      "misura": "processo A: chiedere all'assistente sulla pagina «quali elementi vedi qui?» e confrontare con il perimetro della persona",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -940,19 +968,23 @@
       "criteri": [
         "AG-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "le letture sono API (/v1/processes); data-table-panel.tsx:121-123 dichiara la tabella all'assistente",
-      "misura": "elenco degli strumenti del gateway dell'agente: esiste la lettura di /v1/processes e /v1/processes/matrice con lo stesso permesso?"
+      "misura": "elenco degli strumenti del gateway dell'agente: esiste la lettura di /v1/processes e /v1/processes/matrice con lo stesso permesso?",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
-      "misura": "processo A: axe-core e giro da tastiera sulla pagina a 1440 px"
+      "misura": "processo A: axe-core e giro da tastiera sulla pagina a 1440 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -1044,10 +1076,12 @@
       "criteri": [
         "MK-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la matrice può essere vuota se nessuna unità ha il legame al processo del tenant (processes/repository.ts:57-58)",
-      "misura": "su RTL: GET /v1/processes/matrice, numero di celle e di unità"
+      "misura": "su RTL: GET /v1/processes/matrice, numero di celle e di unità",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

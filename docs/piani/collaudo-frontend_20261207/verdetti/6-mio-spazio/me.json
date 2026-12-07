@@ -40,46 +40,56 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "lib/agente/pagine-idonee.generated.ts:60 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
-      "misura": "processo A: domanda all'assistente su un dato della pagina con due persone di RTL (un impiegato di filiale e un capo con persone in catena)"
+      "misura": "processo A: domanda all'assistente su un dato della pagina con due persone di RTL (un impiegato di filiale e un capo con persone in catena)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il tempo di risposta delle chiamate non si legge dal codice",
-      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL, annotando le chiamate /v1/* lente"
+      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL, annotando le chiamate /v1/* lente",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "gli errori di rete e di console si vedono solo dal vivo",
-      "misura": "processo A: aprire e usare la pagina con una persona di RTL e leggere rete e console"
+      "misura": "processo A: aprire e usare la pagina con una persona di RTL e leggere rete e console",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "le uscite dal guscio si vedono solo a video",
-      "misura": "processo A: schermate a 1440, 1280 e 390 px"
+      "misura": "processo A: schermate a 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto, tastiera e fuoco si misurano solo dal vivo",
-      "misura": "processo A: axe e giro da tastiera sulla pagina"
+      "misura": "processo A: axe e giro da tastiera sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -196,10 +206,12 @@
       "criteri": [
         "VD-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "giorni, ore e voti vengono dal dato di RTL: la loro plausibilità non si legge dal codice",
-      "misura": "processo A: con una persona di RTL confrontare saldi, ore e voti di questa pagina con la sua scheda in Gestione delle persone"
+      "misura": "processo A: con una persona di RTL confrontare saldi, ore e voti di questa pagina con la sua scheda in Gestione delle persone",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -270,10 +282,12 @@
       "criteri": [
         "VD-12"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "un saldo per tipo e anno e una timbratura per giorno dipendono dal dato (me/repository.ts:503-504)",
-      "misura": "query su RTL: righe di sys_time_off_balances doppie per persona, tipo e anno, e righe di sys_attendance doppie per persona e giorno"
+      "misura": "query su RTL: righe di sys_time_off_balances doppie per persona, tipo e anno, e righe di sys_attendance doppie per persona e giorno",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -758,10 +772,12 @@
       "criteri": [
         "IN-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il rimando al faldone (page.tsx:36) si offre a tutti; il permesso della pagina di arrivo non è stato letto",
-      "misura": "processo A: aprire «faldone» da /me con una persona del solo ruolo USER e con un ruolo tecnico"
+      "misura": "processo A: aprire «faldone» da /me con una persona del solo ruolo USER e con un ruolo tecnico",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -794,10 +810,12 @@
       "criteri": [
         "IN-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "le carte del Riepilogo (me/_components/summary-tab.tsx:63) non aprono niente; se sembrino cliccabili si vede solo a video",
-      "misura": "processo A: passaggio del mouse sulle carte del Riepilogo (cursore, ombra)"
+      "misura": "processo A: passaggio del mouse sulle carte del Riepilogo (cursore, ombra)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -849,10 +867,12 @@
       "criteri": [
         "NV-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la voce non chiede permessi (000050_sys_ui_interfaces_registry.sql:63) mentre le chiamate chiedono permessi self diversi (me/routes.ts:254-255 per la formazione)",
-      "misura": "processo A: aprire /me con una persona del solo ruolo USER e con TENANT_ADMIN, e contare le chiamate /v1/me/* che rispondono 403"
+      "misura": "processo A: aprire /me con una persona del solo ruolo USER e con TENANT_ADMIN, e contare le chiamate /v1/me/* che rispondono 403",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -965,10 +985,12 @@
       "criteri": [
         "AG-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la Storia (page.tsx:27) mostra gli eventi della persona; se un evento fatto da un agente per suo conto si distingua non si legge dalla pagina",
-      "misura": "processo A: nella scheda Storia di una persona di RTL, cercare un evento scritto da un agente e vedere se è firmato come tale"
+      "misura": "processo A: nella scheda Storia di una persona di RTL, cercare un evento scritto da un agente e vedere se è firmato come tale",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -1070,10 +1092,12 @@
       "criteri": [
         "RS-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il rimando al faldone (page.tsx:36) si mostra a tutti",
-      "misura": "processo A: aprirlo con una persona del solo ruolo USER"
+      "misura": "processo A: aprirlo con una persona del solo ruolo USER",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -1117,10 +1141,12 @@
       "criteri": [
         "MK-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "le carte scrivono 0 anche quando la chiamata fallisce (me/_components/summary-tab.tsx:30-31); se su RTL compaiano zeri o «—» lo dice il dato",
-      "misura": "processo A: la panoramica di tre persone di RTL (impiegato, capo, HR) e il conto di carte a 0 o «—»"
+      "misura": "processo A: la panoramica di tre persone di RTL (impiegato, capo, HR) e il conto di carte a 0 o «—»",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

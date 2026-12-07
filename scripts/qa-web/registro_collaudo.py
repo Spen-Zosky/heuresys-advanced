@@ -11,6 +11,8 @@ colonne della skill e controlla che il collaudo sia completo:
 - un DIFETTO porta gravità, classe e proposta; un DA-VERIFICARE porta la misura da fare;
 - con `--chiusura`, nessun DA-VERIFICARE resta aperto: alla chiusura un numero o è stato visto
   (OK o DIFETTO) o è dichiarato NON-VERIFICATO; e nessun RINVIATO resta aperto;
+- un NON-VERIFICATO dice perché (`motivo`); se nasce da un DA-VERIFICARE rimandato conserva la `misura`
+  e la sua `via` (pagina aperta, dato), e il registro le riporta, così il collaudo che segue le ritrova;
 - con `--base <cartella>`, ogni citazione `file:riga` dell'evidenza punta a un file del codice giudicato
   e a una riga che esiste (un nome nudo come `page.tsx:40` si cerca prima accanto al file della pagina).
 
@@ -186,6 +188,8 @@ def main():
                     errori.append(f"{dove}: DA-VERIFICARE senza la misura da fare")
                 if chiusura:
                     errori.append(f"{dove}: DA-VERIFICARE ancora aperto alla chiusura")
+            if verdetto == "NON-VERIFICATO" and not pulito(v.get("motivo")):
+                errori.append(f"{dove}: NON-VERIFICATO senza il motivo")
             for c in ids:
                 if c not in noti:
                     errori.append(f"{dove}: criterio {c} sconosciuto o ritirato")
@@ -194,6 +198,11 @@ def main():
                 evidenza = pulito(v.get("evidenza"))
                 if verdetto == "DA-VERIFICARE":
                     evidenza = f"{evidenza} | misura: {pulito(v.get('misura'))}"
+                elif verdetto == "NON-VERIFICATO":
+                    if pulito(v.get("misura")):
+                        via = f" ({pulito(v.get('via'))})" if pulito(v.get("via")) else ""
+                        evidenza = f"{evidenza} | misura rimandata{via}: {pulito(v.get('misura'))}"
+                    evidenza = f"{evidenza} | motivo: {pulito(v.get('motivo'))}"
                 righe.append({
                     "data": d.get("data", ""), "processo": d.get("processo", "B"),
                     "gruppo": d.get("gruppo", ""), "sottogruppo": d.get("sottogruppo", ""),

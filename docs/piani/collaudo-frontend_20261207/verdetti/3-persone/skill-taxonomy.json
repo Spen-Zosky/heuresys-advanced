@@ -29,37 +29,45 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
-      "misura": "processo A: axe-core sulla pagina"
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-      "misura": "processo A: 1440, 1280 e 390 px"
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "chiamate e console si leggono solo a pagina aperta",
-      "misura": "processo A: rete e console all'apertura e a ogni comando della pagina"
+      "misura": "processo A: rete e console all'apertura e a ogni comando della pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -129,10 +137,12 @@
       "criteri": [
         "VD-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la scala dei livelli si legge da una tabella (modules/skill-proficiency-levels/repository.ts:40-49); il glossario dice «un livello da 1 a 5» (locales/it/common.json:2476) e le evidenze ammettono sei livelli (db/migrations/000006_user_profiles_and_evidence.sql:240)",
-      "misura": "su RTL: righe di sys_skill_proficiency_levels confrontate con i sei valori delle evidenze e con il glossario"
+      "misura": "su RTL: righe di sys_skill_proficiency_levels confrontate con i sei valori delle evidenze e con il glossario",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -151,10 +161,12 @@
         "VD-07",
         "VD-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "nomi e codici di famiglie e categorie arrivano dal database",
-      "misura": "su RTL: elenco delle famiglie e delle categorie, che siano parlanti, in italiano, coerenti col credito e senza residui di prova"
+      "misura": "su RTL: elenco delle famiglie e delle categorie, che siano parlanti, in italiano, coerenti col credito e senza residui di prova",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -177,10 +189,12 @@
       "criteri": [
         "VD-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la descrizione è una colonna che può restare «—» (skill-taxonomy/_components/taxonomy-panels.tsx:577)",
-      "misura": "su RTL: quante famiglie, categorie e livelli hanno la descrizione vuota"
+      "misura": "su RTL: quante famiglie, categorie e livelli hanno la descrizione vuota",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -433,10 +447,12 @@
         "TB-03",
         "TB-11"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "larghezze e ripiegamento si vedono solo a pagina aperta",
-      "misura": "processo A: 1440 e 390 px"
+      "misura": "processo A: 1440 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -461,10 +477,12 @@
       "criteri": [
         "TB-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'ordine lo decide il server; non si legge un ordinamento per colonna",
-      "misura": "processo A: ordine delle categorie e clic sulle intestazioni"
+      "misura": "processo A: ordine delle categorie e clic sulle intestazioni",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -487,10 +505,12 @@
       "criteri": [
         "TB-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "skill-taxonomy/_components/taxonomy-panels.tsx:328 e :577 celle «—» per famiglia o descrizione mancanti",
-      "misura": "su RTL: quante righe hanno «—»; se tutte, la colonna va tolta"
+      "misura": "su RTL: quante righe hanno «—»; se tutte, la colonna va tolta",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -564,19 +584,23 @@
       "criteri": [
         "IN-10"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "page.tsx:39-45 SchedePagina; ricerca e filtro di famiglia stanno nello stato del componente (skill-taxonomy/_components/taxonomy-panels.tsx:64, :318)",
-      "misura": "processo A: la scheda aperta resta nell'indirizzo? ricerca e filtro si perdono tornando indietro?"
+      "misura": "processo A: la scheda aperta resta nell'indirizzo? ricerca e filtro si perdono tornando indietro?",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "IN-11"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "una categoria creata qui deve comparire nella scelta della categoria delle competenze (skills/_components/skill-forms.tsx)",
-      "misura": "su RTL, con il mandato di piattaforma: creare una categoria e cercarla nel modulo della competenza"
+      "misura": "su RTL, con il mandato di piattaforma: creare una categoria e cercarla nel modulo della competenza",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -646,10 +670,12 @@
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "tre chiamate, una per scheda, con un tetto di 200 righe",
-      "misura": "processo A: tempo di apertura delle tre schede"
+      "misura": "processo A: tempo di apertura delle tre schede",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -689,10 +715,12 @@
       "criteri": [
         "AG-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "le scritture sono rotte /v1/skill-families e /v1/skill-categories; dalla pagina non si sa se l'agente le ha",
-      "misura": "processo A: chiedere all'assistente di creare una categoria con il mandato di piattaforma"
+      "misura": "processo A: chiedere all'assistente di creare una categoria con il mandato di piattaforma",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

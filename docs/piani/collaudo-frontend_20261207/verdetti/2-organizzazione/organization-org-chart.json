@@ -36,46 +36,56 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-      "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)"
+      "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto e tastiera si misurano dal vivo",
-      "misura": "processo A: axe-core sulla pagina"
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-      "misura": "processo A: 1440, 1280 e 390 px"
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
-      "misura": "processo A: tempo alla pagina utilizzabile con RTL"
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "errori di rete e console si vedono solo dal vivo",
-      "misura": "processo A: console e chiamate /v1/*"
+      "misura": "processo A: console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -127,19 +137,23 @@
       "criteri": [
         "PC-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "organigramma/vista.tsx:93 le persone sono la somma delle persone per unità, contate da organigramma/comporre.ts:40-48 sulle assegnazioni ACTIVE di posizioni attive (organigramma/repository.ts:49-61); una persona con due posizioni in due unità conta due volte",
-      "misura": "su RTL: somma di unita[].persone.length di GET /v1/me/organigramma confrontata con 158 persone in servizio e con il numero di persone distinte (SELECT count(DISTINCT a.user_position_assignment_user_id) FROM sys.sys_user_position_assignments a JOIN sys.sys_positions p ON p.position_id=a.user_position_assignment_position_id WHERE p.position_tenant_id=<RTL> AND p.position_is_active AND a.user_position_assignment_status='ACTIVE')"
+      "misura": "su RTL: somma di unita[].persone.length di GET /v1/me/organigramma confrontata con 158 persone in servizio e con il numero di persone distinte (SELECT count(DISTINCT a.user_position_assignment_user_id) FROM sys.sys_user_position_assignments a JOIN sys.sys_positions p ON p.position_id=a.user_position_assignment_position_id WHERE p.position_tenant_id=<RTL> AND p.position_is_active AND a.user_position_assignment_status='ACTIVE')",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "PC-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "me/routes.ts:505-510 il permesso è `user_profile:read:self`, il pavimento di ogni ruolo: ogni persona vede tutto l'organigramma del tenant con i nomi, come la rubrica (scelta dichiarata nel commento); per un mandato di piattaforma organigramma/service.ts:16-27 limita ai clienti assegnati",
-      "misura": "con un capo filiale di RTL: GET /v1/me/organigramma risponde con tutte le unità (atteso per un organigramma aziendale) e con un mandato di piattaforma senza clienti risponde senzaCliente"
+      "misura": "con un capo filiale di RTL: GET /v1/me/organigramma risponde con tutte le unità (atteso per un organigramma aziendale) e con un mandato di piattaforma senza clienti risponde senzaCliente",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -153,10 +167,12 @@
       "criteri": [
         "VD-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "organigramma/vista.tsx:162 «N unità, M persone» calcolato nel browser sulle unità attive; altre pagine contano le persone con query proprie",
-      "misura": "su RTL: persone dell'organigramma = 158 di /users e della Panoramica; unità = total di GET /v1/organization-units?isActive=true"
+      "misura": "su RTL: persone dell'organigramma = 158 di /users e della Panoramica; unità = total di GET /v1/organization-units?isActive=true",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -178,10 +194,12 @@
       "criteri": [
         "VD-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "nomi di unità e di persone dal dato",
-      "misura": "su RTL: nessuna unità con nome di prova, nessuna persona fuori dal credito, vertice = Direttore Generale"
+      "misura": "su RTL: nessuna unità con nome di prova, nessuna persona fuori dal credito, vertice = Direttore Generale",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -222,10 +240,12 @@
       "criteri": [
         "VD-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "unità e persone dal dato",
-      "misura": "su RTL: nessuna unità o persona di collaudo (nomi con E2E, ZZZ, prova) in GET /v1/me/organigramma"
+      "misura": "su RTL: nessuna unità o persona di collaudo (nomi con E2E, ZZZ, prova) in GET /v1/me/organigramma",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -481,10 +501,12 @@
       "criteri": [
         "ET-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "testi in locales/it e locales/en (organigramma.*); nomi di unità dal dato, solo in italiano",
-      "misura": "processo A: pagina in inglese, controllare che nessun testo resti italiano oltre ai nomi propri delle unità"
+      "misura": "processo A: pagina in inglese, controllare che nessun testo resti italiano oltre ai nomi propri delle unità",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -659,10 +681,12 @@
       "criteri": [
         "IN-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "scheda-rapida.tsx:257-260 la scheda dell'unità usa MODALE.grande e si apre a cascata con «Indietro»; la ridimensionabilità dipende dalla classe MODALE",
-      "misura": "processo A: aprire tre schede a cascata e provare a ridimensionare la finestra"
+      "misura": "processo A: aprire tre schede a cascata e provare a ridimensionare la finestra",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -825,10 +849,12 @@
       "criteri": [
         "AG-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "GET /v1/me/organigramma (me/routes.ts:507) è una rotta; non è verificato che l'agente abbia lo strumento equivalente",
-      "misura": "cercare in apps/api/src/modules/agent-capabilities lo strumento che legge l'organigramma vivo"
+      "misura": "cercare in apps/api/src/modules/agent-capabilities lo strumento che legge l'organigramma vivo",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -923,10 +949,12 @@
       "criteri": [
         "MK-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "con RTL popolata il disegno dovrebbe essere pieno",
-      "misura": "su RTL: nessun riquadro con 0 persone che non sia una unità di raggruppamento dichiarata"
+      "misura": "su RTL: nessun riquadro con 0 persone che non sia una unità di raggruppamento dichiarata",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

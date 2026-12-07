@@ -40,46 +40,56 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "lib/agente/pagine-idonee.generated.ts:66 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
-      "misura": "processo A: domanda all'assistente su un dato della pagina con due persone di RTL (un impiegato di filiale e un capo con persone in catena)"
+      "misura": "processo A: domanda all'assistente su un dato della pagina con due persone di RTL (un impiegato di filiale e un capo con persone in catena)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il tempo di risposta delle chiamate non si legge dal codice",
-      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL, annotando le chiamate /v1/* lente"
+      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL, annotando le chiamate /v1/* lente",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "gli errori di rete e di console si vedono solo dal vivo",
-      "misura": "processo A: aprire e usare la pagina con una persona di RTL e leggere rete e console"
+      "misura": "processo A: aprire e usare la pagina con una persona di RTL e leggere rete e console",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "le uscite dal guscio si vedono solo a video",
-      "misura": "processo A: schermate a 1440, 1280 e 390 px"
+      "misura": "processo A: schermate a 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto, tastiera e fuoco si misurano solo dal vivo",
-      "misura": "processo A: axe e giro da tastiera sulla pagina"
+      "misura": "processo A: axe e giro da tastiera sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -131,10 +141,12 @@
       "criteri": [
         "PC-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la casella per conto di altri legge i passi aperti assegnati al delegante (delegations/repository.ts:306-336) e la regola di ADR-0051 vuole che la delega non dia più di quanto abbia chi delega (0051_attivita_delegate_lungo_la_catena.md:63); il filtro del delegante lo fa il servizio, non letto per intero",
-      "misura": "con un delegato di RTL: aprire la casella per conto e confrontare ogni richiesta con le approvazioni del delegante nella sua posta"
+      "misura": "con un delegato di RTL: aprire la casella per conto e confrontare ogni richiesta con le approvazioni del delegante nella sua posta",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -161,10 +173,12 @@
         "VD-01",
         "VD-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "«hai N richieste da approvare» nella proposta (delegations/service.ts:319-320) conta i passi aperti di ferie e formazione (delegations/service.ts:302), che la casella della posta conta in un altro modo (me/inbox/page.tsx:128-130)",
-      "misura": "con un capo di RTL: confrontare N della proposta con le approvazioni in attesa della sua posta e della pagina Approvazioni"
+      "misura": "con un capo di RTL: confrontare N della proposta con le approvazioni in attesa della sua posta e della pagina Approvazioni",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -256,10 +270,12 @@
       "criteri": [
         "VD-12"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "una delega per riga, dall'API (page.tsx:270)",
-      "misura": "query su RTL: deleghe doppie per delegante, delegato, oggetto e periodo"
+      "misura": "query su RTL: deleghe doppie per delegante, delegato, oggetto e periodo",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -528,10 +544,12 @@
       "criteri": [
         "TB-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "elenchi senza pagine (page.tsx:269-308); la lunghezza dipende dalle deleghe di RTL",
-      "misura": "query su RTL: numero massimo di deleghe conferite o ricevute da una persona"
+      "misura": "query su RTL: numero massimo di deleghe conferite o ricevute da una persona",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -718,10 +736,12 @@
       "criteri": [
         "NV-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la voce non chiede permessi (000468_le_attivita_delegate_lungo_la_catena.sql:97); le rotte chiedono approval:read:self (me/routes.ts:532), dato a PLATFORM_ADMIN, TENANT_ADMIN, READ_ONLY e USER (000168_me_f5_personal_area.sql:34-35)",
-      "misura": "query su RTL: persone attive senza un ruolo che porti approval:read:self; con una di loro aprire la voce"
+      "misura": "query su RTL: persone attive senza un ruolo che porti approval:read:self; con una di loro aprire la voce",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -847,10 +867,12 @@
       "criteri": [
         "AG-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "le rotte /v1/me/delegations* esistono per la persona (me/routes.ts:531-575); se l'assistente abbia gli stessi strumenti non si legge da qui",
-      "misura": "python docs/kb/tools/check_concetti_agente.py e l'elenco degli strumenti dell'assistente per «delega»"
+      "misura": "python docs/kb/tools/check_concetti_agente.py e l'elenco degli strumenti dell'assistente per «delega»",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -901,10 +923,12 @@
         "RS-01",
         "RS-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il delegato, che sta sotto il delegante nella catena, vede il titolo delle richieste di ferie dei colleghi, con il tipo (time-off/service.ts:125), malattia compresa fra i tipi ammessi (schemas/me.ts:308-311); ADR-0051 esclude dalla delega COMPENSATION, EVALUATION e SPECIAL_CATEGORY (0051_attivita_delegate_lungo_la_catena.md:65), ma le assenze sono classificate PERSONAL (lib/scope/data-classes.ts:356)",
-      "misura": "decisione da prendere e misura: la malattia e la maternità nel titolo di una richiesta sono categoria particolare (ADR-0036 §5)? Con un delegato di RTL, contare le richieste di malattia visibili nella casella per conto"
+      "misura": "decisione da prendere e misura: la malattia e la maternità nel titolo di una richiesta sono categoria particolare (ADR-0036 §5)? Con un delegato di RTL, contare le richieste di malattia visibili nella casella per conto",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

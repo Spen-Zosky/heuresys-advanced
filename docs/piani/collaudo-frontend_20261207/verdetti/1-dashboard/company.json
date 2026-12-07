@@ -126,10 +126,12 @@
       "criteri": [
         "TB-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-      "misura": "processo A: schermata a 1440 px delle tabelle della pagina"
+      "misura": "processo A: schermata a 1440 px delle tabelle della pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -159,10 +161,12 @@
       "criteri": [
         "TB-11"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
-      "misura": "processo A: schermata a 390 px"
+      "misura": "processo A: schermata a 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -214,10 +218,12 @@
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-      "misura": "processo A: 1440, 1280 e 390 px"
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -392,19 +398,23 @@
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "dashboard/[famiglia]/page.tsx:46-62 due chiamate in cascata (catalogo, poi dati)",
-      "misura": "processo A: tempo alla pagina utilizzabile"
+      "misura": "processo A: tempo alla pagina utilizzabile",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "errori di rete e console si vedono solo dal vivo",
-      "misura": "processo A: console e chiamate /v1/*"
+      "misura": "processo A: console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -426,10 +436,12 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-      "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL"
+      "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -443,19 +455,23 @@
       "criteri": [
         "AG-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "i dati arrivano da /v1/dashboard/catalog/:code/data (dashboard/service.ts); non è verificato che l'agente abbia lo strumento equivalente",
-      "misura": "cercare lo strumento dell'agente che legge il catalogo dei cruscotti (apps/api/src/modules/advisor, agent-capabilities)"
+      "misura": "cercare lo strumento dell'agente che legge il catalogo dei cruscotti (apps/api/src/modules/advisor, agent-capabilities)",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto e tastiera si misurano dal vivo",
-      "misura": "processo A: axe-core sulla pagina"
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -539,19 +555,23 @@
       "criteri": [
         "PC-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "dashboard/blocchi.ts:158-196 «Persone in servizio» e dashboard/blocchi.ts:201-231 ultimo punto dell'andamento sono calcolati da due query diverse",
-      "misura": "su RTL: ultimo punto di company/andamento-organico = company/headcount.attivi = 158 del Contesto Generale"
+      "misura": "su RTL: ultimo punto di company/andamento-organico = company/headcount.attivi = 158 del Contesto Generale",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "PC-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "000316_modello_dei_cruscotti.sql:156 e 444 danno dashboard_company:view a TENANT_ADMIN, che per ADR-0067 è un mandato tecnico senza ruolo sui contenuti HR",
-      "misura": "permessi e domini effettivi di TENANT_ADMIN (Gallo, Pietro) su dashboard_company:view e sulle classi PERSONAL ed EVALUATION in produzione"
+      "misura": "permessi e domini effettivi di TENANT_ADMIN (Gallo, Pietro) su dashboard_company:view e sulle classi PERSONAL ed EVALUATION in produzione",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -568,19 +588,23 @@
       "criteri": [
         "VD-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "dashboard/blocchi.ts:158-196 «Persone in servizio» ha una query propria, diversa da quelle di /users, della Panoramica e dei Contesti",
-      "misura": "su RTL lo stesso numero (158) in /dashboard/company, /users, Contesto Generale e Panoramica"
+      "misura": "su RTL lo stesso numero (158) in /dashboard/company, /users, Contesto Generale e Panoramica",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "VD-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "valori dei contatori e delle due serie",
-      "misura": "su RTL: contatori di company/headcount e punti delle serie plausibili (nessun salto da consolidamento)"
+      "misura": "su RTL: contatori di company/headcount e punti delle serie plausibili (nessun salto da consolidamento)",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -597,10 +621,12 @@
       "criteri": [
         "VD-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "dashboard/blocchi.ts:233-262 le 15 competenze più diffuse",
-      "misura": "su RTL: le 15 competenze sono del credito e non di altre industrie"
+      "misura": "su RTL: le 15 competenze sono del credito e non di altre industrie",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -614,10 +640,12 @@
       "criteri": [
         "VD-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "nomi delle competenze del perimetro",
-      "misura": "su RTL: nessuna competenza di prova fra le 15"
+      "misura": "su RTL: nessuna competenza di prova fra le 15",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -642,10 +670,12 @@
       "criteri": [
         "VD-12"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "dashboard/blocchi.ts:259 GROUP BY sull'identificativo: due competenze con lo stesso nome in catalogo globale e del tenant comparirebbero due volte",
-      "misura": "su RTL: nomi ripetuti fra le 15 righe"
+      "misura": "su RTL: nomi ripetuti fra le 15 righe",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -813,10 +843,12 @@
       "criteri": [
         "RA-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "dashboard/blocchi.ts:254 «livello prevalente: <user_skill_proficiency>» passa il valore grezzo della colonna varchar; dashboard/_components/vista-cruscotto.tsx:147 lo legge testoLeggibile, che traduce solo i codici MAIUSCOLI o con trattino basso",
-      "misura": "su RTL: valori di user_skill_proficiency e come appaiono a video"
+      "misura": "su RTL: valori di user_skill_proficiency e come appaiono a video",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -866,10 +898,12 @@
       "criteri": [
         "ET-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "dashboard/blocchi.ts:254 il livello di competenza è il valore della colonna",
-      "misura": "su RTL: il dettaglio «livello prevalente» mostra parole, non codici"
+      "misura": "su RTL: il dettaglio «livello prevalente» mostra parole, non codici",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -1093,10 +1127,12 @@
       "criteri": [
         "MK-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "con RTL popolata le viste dovrebbero essere piene",
-      "misura": "su RTL: nessuna vista vuota o a zero"
+      "misura": "su RTL: nessuna vista vuota o a zero",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

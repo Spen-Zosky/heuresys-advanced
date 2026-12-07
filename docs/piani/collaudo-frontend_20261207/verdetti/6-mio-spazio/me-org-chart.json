@@ -40,46 +40,56 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "lib/agente/pagine-idonee.generated.ts:99 la rotta di arrivo /organization/org-chart è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
-      "misura": "processo A: domanda all'assistente su un dato della pagina con due persone di RTL (un impiegato di filiale e un capo con persone in catena)"
+      "misura": "processo A: domanda all'assistente su un dato della pagina con due persone di RTL (un impiegato di filiale e un capo con persone in catena)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il tempo di risposta delle chiamate non si legge dal codice",
-      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL, annotando le chiamate /v1/* lente"
+      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL, annotando le chiamate /v1/* lente",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "gli errori di rete e di console si vedono solo dal vivo",
-      "misura": "processo A: aprire e usare la pagina con una persona di RTL e leggere rete e console"
+      "misura": "processo A: aprire e usare la pagina con una persona di RTL e leggere rete e console",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "le uscite dal guscio si vedono solo a video",
-      "misura": "processo A: schermate a 1440, 1280 e 390 px"
+      "misura": "processo A: schermate a 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto, tastiera e fuoco si misurano solo dal vivo",
-      "misura": "processo A: axe e giro da tastiera sulla pagina"
+      "misura": "processo A: axe e giro da tastiera sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -137,10 +147,12 @@
       "criteri": [
         "PC-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'organigramma si legge da /v1/me/organigramma (organization/org-chart/page.tsx:10) e mostra le persone di ogni unità (components/organigramma/blocchi.tsx:155-159); quali nomi veda chi non ha mandato HR dipende dalle regole di quella rotta, non lette in questo collaudo",
-      "misura": "leggere la rotta /v1/me/organigramma e le regole di perimetro (ADR-0036); poi aprire la voce con un impiegato di filiale di RTL e contare le persone visibili fuori dalla sua catena"
+      "misura": "leggere la rotta /v1/me/organigramma e le regole di perimetro (ADR-0036); poi aprire la voce con un impiegato di filiale di RTL e contare le persone visibili fuori dalla sua catena",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -177,10 +189,12 @@
         "VD-01",
         "VD-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "le persone per unità del disegno (components/organigramma/blocchi.tsx:164-166) dipendono dal dato di RTL",
-      "misura": "processo A: confrontare il numero di persone di un'unità nel disegno con la stessa unità in Organizzazione"
+      "misura": "processo A: confrontare il numero di persone di un'unità nel disegno con la stessa unità in Organizzazione",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -236,10 +250,12 @@
         "VD-09",
         "VD-12"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "nomi e unità del disegno vengono dal dato del tenant",
-      "misura": "processo A: unità senza nome o persone doppie nel disegno di RTL aperto dalla voce"
+      "misura": "processo A: unità senza nome o persone doppie nel disegno di RTL aperto dalla voce",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -348,10 +364,12 @@
       "criteri": [
         "VA-13"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la pagina di arrivo usa /v1/me/profile solo per l'identità (organization/org-chart/page.tsx:49); quali campi di /v1/me/organigramma restino fuori non è stato misurato",
-      "misura": "confrontare la risposta di /v1/me/organigramma con i campi disegnati da components/organigramma/blocchi.tsx"
+      "misura": "confrontare la risposta di /v1/me/organigramma con i campi disegnati da components/organigramma/blocchi.tsx",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -402,10 +420,12 @@
       "criteri": [
         "RA-11"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "i legami disegnati vengono dall'albero delle unità calcolato dall'API",
-      "misura": "processo A: confrontare tre legami del disegno con il padre delle unità in Organizzazione"
+      "misura": "processo A: confrontare tre legami del disegno con il padre delle unità in Organizzazione",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -451,10 +471,12 @@
       "criteri": [
         "ET-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'etichetta delle persone nel blocco (components/organigramma/blocchi.tsx:159) viene dall'API",
-      "misura": "processo A: verificare «Cognome, Nome» nei blocchi di RTL"
+      "misura": "processo A: verificare «Cognome, Nome» nei blocchi di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -590,10 +612,12 @@
       "criteri": [
         "IN-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il Backstage si offre solo con ghost_unit:read (organization/org-chart/page.tsx:56, organization/org-chart/page.tsx:66); l'elenco dei clienti chiama /v1/tenants (organization/org-chart/page.tsx:37) anche per un impiegato",
-      "misura": "processo A: aprire la voce con un impiegato di RTL e leggere se /v1/tenants risponde 403 in console"
+      "misura": "processo A: aprire la voce con un impiegato di RTL e leggere se /v1/tenants risponde 403 in console",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -644,10 +668,12 @@
       "criteri": [
         "NV-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la voce non chiede permessi (000168_me_f5_personal_area.sql:48), la pagina di arrivo chiede organization_unit read (000306_nessuna_pagina_irraggiungibile.sql:80), che il ruolo USER ha (000005_auth_foundation.sql:538)",
-      "misura": "processo A: aprire la voce con ogni ruolo di RTL che non porta USER e vedere se arriva un 403"
+      "misura": "processo A: aprire la voce con ogni ruolo di RTL che non porta USER e vedere se arriva un 403",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -690,10 +716,12 @@
         "ST-04",
         "ST-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "gli stati di caricamento, vuoto ed errore stanno nel componente del disegno (organization/org-chart/page.tsx:95), non letto riga per riga in questo collaudo",
-      "misura": "processo A: aprire la voce con rete lenta e con /v1/me/organigramma in errore"
+      "misura": "processo A: aprire la voce con rete lenta e con /v1/me/organigramma in errore",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -747,10 +775,12 @@
       "criteri": [
         "AC-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "i nomi accessibili dei blocchi stanno nel componente del disegno",
-      "misura": "processo A: axe sul disegno"
+      "misura": "processo A: axe sul disegno",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -776,10 +806,12 @@
         "RS-01",
         "RS-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la pagina mostra i nomi delle persone di ogni unità (components/organigramma/blocchi.tsx:155-159); che cosa possa vedere chi non ha mandato HR lo dicono le regole di /v1/me/organigramma, non lette",
-      "misura": "leggere la rotta /v1/me/organigramma con ADR-0036 e aprire la voce con un impiegato di RTL"
+      "misura": "leggere la rotta /v1/me/organigramma con ADR-0036 e aprire la voce con un impiegato di RTL",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

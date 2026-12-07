@@ -29,46 +29,56 @@
       "criteri": [
         "AG-05"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
-      "misura": "processo A: domanda all'assistente su un dato della pagina con Amministratore di piattaforma (PLATFORM_ADMIN) e TENANT_ADMIN di RTL"
+      "misura": "processo A: domanda all'assistente su un dato della pagina con Amministratore di piattaforma (PLATFORM_ADMIN) e TENANT_ADMIN di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "AC-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
-      "misura": "processo A: axe-core sulla pagina"
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "SP-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
-      "misura": "processo A: 1440, 1280 e 390 px"
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "ST-07"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "errori di rete e console si vedono solo dal vivo",
-      "misura": "processo A: console e chiamate /v1/* della pagina"
+      "misura": "processo A: console e chiamate /v1/* della pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "TB-03"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
-      "misura": "processo A: schermata a 1440 px delle tabelle"
+      "misura": "processo A: schermata a 1440 px delle tabelle",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -123,10 +133,12 @@
       "criteri": [
         "PC-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "tenants/service.ts:68-74 restringe l'elenco ai tenant dell'attore che non è di piattaforma; la pagina non ha colonna né filtro Tenant perché le righe sono i tenant stessi",
-      "misura": "con TENANT_ADMIN di RTL: /v1/tenants restituisce solo RTL Bank; con PLATFORM_ADMIN: tutti e due i tenant"
+      "misura": "con TENANT_ADMIN di RTL: /v1/tenants restituisce solo RTL Bank; con PLATFORM_ADMIN: tutti e due i tenant",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -151,10 +163,12 @@
       "criteri": [
         "VD-01"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "il numero dei tenant compare anche in Stato del sistema (components/SystemHealthLive.tsx:249-252, «Tenant attivi» su tenantFleet) con una query diversa (observability/service.ts:65)",
-      "misura": "su RTL/piattaforma: conto di /v1/tenants uguale a tenantFleet.length di /v1/observability/system-health"
+      "misura": "su RTL/piattaforma: conto di /v1/tenants uguale a tenantFleet.length di /v1/observability/system-health",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -179,10 +193,12 @@
       "criteri": [
         "VD-04"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "nomi, paesi e dimensioni arrivano dal database",
-      "misura": "su produzione: /v1/tenants restituisce RTL Bank (IT, dimensione coerente con 158 persone) e Heuresys System"
+      "misura": "su produzione: /v1/tenants restituisce RTL Bank (IT, dimensione coerente con 158 persone) e Heuresys System",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -215,19 +231,23 @@
       "criteri": [
         "VD-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "tenants/page.tsx:93-97 paese e dimensione possono essere vuoti",
-      "misura": "su produzione: tenant_country_code e tenant_size_band valorizzati in sys.sys_tenancies per i due tenant"
+      "misura": "su produzione: tenant_country_code e tenant_size_band valorizzati in sys.sys_tenancies per i due tenant",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
         "VD-09"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "le righe sono i tenant del database",
-      "misura": "su produzione: `select tenant_code, tenant_name from sys.sys_tenancies` senza tenant di collaudo (E2E, prova)"
+      "misura": "su produzione: `select tenant_code, tenant_name from sys.sys_tenancies` senza tenant di collaudo (E2E, prova)",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -564,10 +584,12 @@
       "criteri": [
         "TB-11"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "components/data-table-panel.tsx:204-215 sotto md la riga si ripiega in scheda",
-      "misura": "processo A: schermata a 390 px"
+      "misura": "processo A: schermata a 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -826,10 +848,12 @@
       "criteri": [
         "ST-06"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "tenants/page.tsx:44 e 73 due chiamate indipendenti",
-      "misura": "processo A: tempo alla pagina utilizzabile"
+      "misura": "processo A: tempo alla pagina utilizzabile",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [
@@ -885,10 +909,12 @@
       "criteri": [
         "AG-08"
       ],
-      "verdetto": "DA-VERIFICARE",
+      "verdetto": "NON-VERIFICATO",
       "sezione": "tutte",
       "evidenza": "le azioni sono POST e DELETE /v1/tenants; non è verificato che l'agente abbia gli strumenti equivalenti con lo stesso permesso",
-      "misura": "cercare gli strumenti dell'agente su tenant:create e tenant:delete in apps/api/src/modules/agent-capabilities"
+      "misura": "cercare gli strumenti dell'agente su tenant:create e tenant:delete in apps/api/src/modules/agent-capabilities",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
     },
     {
       "criteri": [

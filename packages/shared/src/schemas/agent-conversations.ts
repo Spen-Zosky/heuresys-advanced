@@ -52,7 +52,7 @@ export const AGENT_CONVERSATION_ERRORS = {
   ACTIVITY_CLOSED: "AGENT_ACTIVITY_CLOSED",
   /** La conversazione ha già un giro aperto: uno alla volta (000513). */
   CONVERSATION_BUSY: "AGENT_CONVERSATION_BUSY",
-  /** Un gettone d'agente non archivia né elimina le conversazioni: lo fa solo la persona (000557). */
+  /** Un gettone d'agente non archivia né elimina le conversazioni: lo fa solo la persona (000561). */
   AGENT_CANNOT_MANAGE: "AGENT_CANNOT_MANAGE_CONVERSATIONS",
   /** Il database ha rifiutato la riga (forma, misura, scadenza). */
   RULE: "AGENT_CONVERSATION_RULE",
@@ -84,7 +84,7 @@ export const AgentConversationSummarySchema = z.object({
   updatedAt: z.string(),
   /** Lo stato dell'ultima attività, `null` se non ce n'è ancora una. */
   lastActivityStatus: AgentActivityStatusSchema.nullable(),
-  /** Quando la persona l'ha archiviata; `null` = attiva (000557). */
+  /** Quando la persona l'ha archiviata; `null` = attiva (000561). */
   archivedAt: z.string().nullable(),
 });
 export type AgentConversationSummary = z.infer<typeof AgentConversationSummarySchema>;

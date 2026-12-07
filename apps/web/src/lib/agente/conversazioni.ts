@@ -5,7 +5,7 @@
  * con la sessione della persona: è ciò che la finestra ritrova quando si riapre. Le scritture del
  * giro le fa il gateway con il gettone d'agente, e le decisioni sulle proposte passano dal gateway
  * (`/agent/approve`), che le registra qui prima di sbloccare il giro. La sola scrittura della
- * persona da qui è mettere in ordine l'elenco: archiviare, ripristinare, eliminare (000557).
+ * persona da qui è mettere in ordine l'elenco: archiviare, ripristinare, eliminare (000561).
  *
  * Funzioni pure accanto alle letture, perché sono la parte che può sbagliare in silenzio:
  * quale proposta mostrare per prima e come riconoscere un'attività ancora aperta.
@@ -34,7 +34,7 @@ export async function elencoConversazioni(archiviate = false): Promise<AgentConv
   return r.items;
 }
 
-/** Archivia, ripristina o elimina conversazioni, una o tante (000557). */
+/** Archivia, ripristina o elimina conversazioni, una o tante (000561). */
 export async function gestisciConversazioni(
   azione: ManageAgentConversationsBody["azione"],
   ids: string[],

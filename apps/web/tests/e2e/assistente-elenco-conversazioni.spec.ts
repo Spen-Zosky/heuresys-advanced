@@ -1,6 +1,6 @@
 /**
  * apps/web/tests/e2e/assistente-elenco-conversazioni.spec.ts — l'elenco delle conversazioni
- * dell'assistente si mette in ordine (richiesta di Enzo del 2026-12-07, migrazione 000557).
+ * dell'assistente si mette in ordine (richiesta di Enzo del 2026-12-07, migrazione 000561).
  *
  * La persona (tenantAdmin) ha tre conversazioni create dall'API con la sua sessione. Nella finestra
  * dell'assistente: le sceglie con le caselle, prova «Seleziona tutto» e «Annulla selezione», ne
@@ -23,7 +23,7 @@ async function elenco(request: APIRequestContext, archiviate: boolean): Promise<
   return ((await r.json()) as { items: Voce[] }).items;
 }
 
-test.describe("000557 — archiviare, ripristinare ed eliminare le conversazioni", () => {
+test.describe("000561 — archiviare, ripristinare ed eliminare le conversazioni", () => {
   test.use({ storageState: storageStateFor("tenantAdmin") });
   test.skip(!ASSISTENTE, "la finestra dell'assistente esiste solo con NEXT_PUBLIC_ENABLE_AGENT_DEV=1");
   test.setTimeout(120_000);

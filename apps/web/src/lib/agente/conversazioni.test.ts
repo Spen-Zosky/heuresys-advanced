@@ -36,7 +36,7 @@ describe("attività aperta e ultima", () => {
   });
 });
 
-describe("selezioneVisibile (000557)", () => {
+describe("selezioneVisibile (000561)", () => {
   it("tiene scelte solo le conversazioni ancora nell'elenco", () => {
     const r = selezioneVisibile(new Set(["a", "b", "c"]), [{ id: "b" }, { id: "c" }, { id: "d" }]);
     expect([...r].sort()).toEqual(["b", "c"]);

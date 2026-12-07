@@ -67,7 +67,7 @@ export const agentConversationsService = {
   },
 
   /**
-   * Archivia, ripristina o elimina conversazioni, una o tante (000557). Le decide solo la persona:
+   * Archivia, ripristina o elimina conversazioni, una o tante (000561). Le decide solo la persona:
    * un gettone d'agente riceve AGENT_CANNOT_MANAGE. Una conversazione con un giro aperto resta com'è
    * e torna fra le saltate; un identificativo che non è della persona non esiste per lei e non compare
    * in nessuna delle due liste.

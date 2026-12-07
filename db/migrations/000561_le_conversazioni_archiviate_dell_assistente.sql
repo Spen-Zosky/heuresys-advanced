@@ -1,5 +1,5 @@
 -- ============================================================================================
--- 000557 — Le conversazioni dell'assistente si archiviano (richiesta di Enzo del 2026-12-07).
+-- 000561 — Le conversazioni dell'assistente si archiviano (richiesta di Enzo del 2026-12-07).
 --
 -- IL BISOGNO. L'elenco delle conversazioni nella finestra dell'assistente cresce senza fine: la
 -- persona vuole toglierne dalla vista una o tante insieme, senza perderle (archiviare), oppure
@@ -27,7 +27,7 @@ ALTER TABLE sys.sys_agent_conversations
   ADD COLUMN IF NOT EXISTS agent_conversation_archived_at timestamptz;
 
 COMMENT ON COLUMN sys.sys_agent_conversations.agent_conversation_archived_at IS
-  'Quando la persona ha archiviato la conversazione; NULL = attiva (000557, richiesta di Enzo del 2026-12-07).';
+  'Quando la persona ha archiviato la conversazione; NULL = attiva (000561, richiesta di Enzo del 2026-12-07).';
 
 -- L'elenco si legge per persona, separando attive e archiviate, dalla più recente.
 CREATE INDEX IF NOT EXISTS sys_agent_conversations_attive_ix

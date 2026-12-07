@@ -91,7 +91,7 @@ const ULTIMO_STATO = `(SELECT ${STATO_ATTIVITA} FROM sys.sys_agent_activities a
     WHERE a.agent_activity_conversation_id = c.agent_conversation_id
     ORDER BY a.agent_activity_started_at DESC LIMIT 1)`;
 
-/** Le conversazioni della persona: le attive, oppure (con `archiviate`) quelle messe da parte (000557). */
+/** Le conversazioni della persona: le attive, oppure (con `archiviate`) quelle messe da parte (000561). */
 export async function list(db: Q, chi: Proprietario, archiviate = false): Promise<AgentConversationSummary[]> {
   const r = await db.query(
     `SELECT c.*, ${ULTIMO_STATO} AS ultimo_stato
@@ -125,7 +125,7 @@ export async function conGiroAperto(db: Q, chi: Proprietario, ids: string[]): Pr
 }
 
 /**
- * Archivia, ripristina o elimina le conversazioni della persona fra `ids` (000557). Le righe di un
+ * Archivia, ripristina o elimina le conversazioni della persona fra `ids` (000561). Le righe di un
  * altro non si toccano: il filtro su tenant e persona sta nella stessa istruzione. Torna gli
  * identificativi davvero cambiati.
  */
@@ -234,7 +234,7 @@ export async function closeStaleActivities(db: Q, chi: Proprietario, conversatio
 export async function createActivity(db: Q, chi: Proprietario, conversationId: string, prompt: string): Promise<string | undefined> {
   const r = await db.query<{ id: string }>(
     `WITH c AS (
-       -- una domanda nuova in una conversazione archiviata la riporta fra le attive (000557)
+       -- una domanda nuova in una conversazione archiviata la riporta fra le attive (000561)
        UPDATE sys.sys_agent_conversations SET agent_conversation_updated_at = now(), agent_conversation_archived_at = NULL
         WHERE agent_conversation_id = $1
           AND agent_conversation_tenant_id = $2 AND agent_conversation_user_id = $3

@@ -243,7 +243,7 @@ describe("attività, eventi e proposte", () => {
   });
 });
 
-describe("archiviare, ripristinare ed eliminare (000557)", () => {
+describe("archiviare, ripristinare ed eliminare (000561)", () => {
   it("la persona archivia e ripristina, una o tante; l'elenco separa attive e archiviate", async () => {
     const c1 = await svc.create(anna, { agentCode: "assistente-hr", title: "Da archiviare 1" });
     const c2 = await svc.create(anna, { agentCode: "assistente-hr", title: "Da archiviare 2" });

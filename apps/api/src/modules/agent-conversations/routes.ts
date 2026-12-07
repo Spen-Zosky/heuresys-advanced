@@ -41,7 +41,7 @@ export const agentConversationsRoutes: FastifyPluginAsyncZod = async (app) => {
     schema: { querystring: AgentConversationListQuerySchema, response: { 200: AgentConversationListResponseSchema } },
   }, async (req) => ({ items: await svc.list(actor(req), req.query.archiviate) }));
 
-  // Archiviare, ripristinare o eliminare, una o tante (000557): solo la persona, mai l'assistente.
+  // Archiviare, ripristinare o eliminare, una o tante (000561): solo la persona, mai l'assistente.
   app.post("/manage", {
     preHandler: [app.verifyCsrf, USA],
     schema: { body: ManageAgentConversationsBodySchema, response: { 200: ManageAgentConversationsResponseSchema } },

@@ -10,7 +10,7 @@
  * selezione» e le stesse azioni in blocco. Eliminare chiede una conferma, perché non si torna
  * indietro; archiviare no, perché si ripristina. Un pulsante comprime l'elenco.
  *
- * Le azioni passano da `POST /v1/agent-conversations/manage` con la sessione della persona (000557):
+ * Le azioni passano da `POST /v1/agent-conversations/manage` con la sessione della persona (000561):
  * una conversazione su cui l'assistente sta ancora lavorando resta com'è, e lo si dice. Mentre
  * l'azione è in corso si vede l'attesa animata (regola delle attese che bloccano).
  */

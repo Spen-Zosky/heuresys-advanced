@@ -2,9 +2,9 @@
 
 Lista viva dei criteri con cui si giudica ogni pagina, ogni sezione e ogni dato del frontend di heuresys-advanced. La usa la skill `collaudo-frontend` nel processo B (collaudo dal codice) e nel processo C; il processo A ne usa gli identificativi per classificare ciò che trova. La lista non si consulta a campione: nel processo B ogni criterio si applica a ogni pagina del perimetro, e dove non si applica si scrive perché.
 
-Criteri attivi: 155
+Criteri attivi: 157
 
-Ultimo aggiornamento: 2026-12-07 (prima versione, thread «Estendere la skill di collaudo del frontend»; NV-07 affinato e NV-09, NV-10, NV-11 nuovi dal thread «Proporre una navigazione coerente fra pagine»).
+Ultimo aggiornamento: 2026-12-07 (prima versione, thread «Estendere la skill di collaudo del frontend»; NV-07 affinato e NV-09, NV-10, NV-11 nuovi dal thread «Proporre una navigazione coerente fra pagine»; PC-13 e PC-14 dal thread «Rendere i dati coerenti con il profilo del tenant»).
 
 ## Come è fatto un criterio
 
@@ -78,6 +78,18 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Difetto tipico:** in Struttura le famiglie di mansione sono quelle di piattaforma, senza tenant, e i ruoli uniscono catalogo comune e ruoli del tenant: chi guarda RTL vede il catalogo di tutti (/job-catalog); i modelli operativi sono l'elenco intero, senza dire quale ha scelto il tenant (/organization/operating-models).
 - **Nel codice:** repository senza filtro `tenant_id` sulla tabella del catalogo, `UNION` fra catalogo comune e righe del tenant senza una colonna d'uso, nessun conteggio delle posizioni collegate.
 - **Origine:** collaudo B del 2026-12-07, gruppo ORGANIZZAZIONE › Struttura (/job-catalog, /organization/operating-models).
+
+### PC-13 · Solo ciò che è proprio della tipologia del tenant
+- **Domanda:** ogni voce di catalogo che la pagina mostra, cerca, propone, conta o passa a un agente (competenze, ruoli, mansioni, occupazioni ESCO, posizioni tipo, obiettivi e indicatori, corsi e percorsi, processi, modelli) è propria della tipologia del tenant (per RTL una banca retail regionale con CCNL del credito), e la ricerca libera, la ricerca per significato, le liste di scelta, i conteggi aggregati dei cruscotti e le risposte dell'assistente restringono i candidati al perimetro del tenant prima di ordinarli, invece di filtrarli dopo o di non filtrarli affatto?
+- **Difetto tipico:** dentro RTL la ricerca delle competenze attinge a 14.003 voci comuni, fra cui 334 di edilizia, agricoltura, pasticceria e simili («guidare le macchine agricole», «produrre articoli di pasticceria»): cercando «vendit» escono 78 voci e solo 28 sono nel perimetro di banca del datastore (/skills, /me/skills/self-assessment, /analytics/skills-graph); le occupazioni compatibili si cercano su 3.045 occupazioni ESCO invece delle 155 del perimetro (/me/matching); una persona di RTL ha fra le sue competenze «regolamentazione della sosta».
+- **Nel codice:** un repository di catalogo con `(x_is_global = true OR x_tenant_id = $1)` o senza nessun filtro, una ricerca `ILIKE` o `embedding <=>` su tutta la tabella del catalogo, un `count(*)` del catalogo mostrato come numero del tenant, una rotta di catalogo che non passa da `lib/scope/profilo.ts` (o dal risolutore di perimetro di ADR-0046) e una risorsa che non sta in `RISORSE_DI_CATALOGO` di `lib/scope/gate.ts`.
+- **Origine:** Enzo, 2026-12-07 21:00 e 21:02 UTC, thread «Rendere i dati coerenti con il profilo del tenant»: «se stiamo lavorando all'interno di un tenant che ha un profilo preciso (ad esempio RTL: Banca retail regionale), che senso ha riportare info, skill, posizioni, ruoli eccetera che si applicherebbero ad una impresa di costruzioni o ad una società di consulenza, o a un'azienda ortofrutticola?» e «sono significativi solo i dati e i criteri che sono propri della tipologia specifica del tenant». Generalizza PC-09 a ogni catalogo, ricerca, aggregato e agente; regole in ADR-0039, ADR-0043 (I21) e ADR-0046.
+
+### PC-14 · Ogni spostamento proposto è una crescita, a ogni livello
+- **Domanda:** ogni spostamento, carriera, percorso, successione, mobilità o scenario che la piattaforma propone o calcola per una persona, in qualunque pagina (non solo in IL MIO SPAZIO: cruscotti, talento e successione, scenari what-if, agenti, assistente), porta a una crescita professionale e retributiva dichiarata (fascia, livello CCNL, anzianità del ruolo, peso economico), e una mobilità orizzontale compare solo per i livelli medio-bassi e con il beneficio scritto?
+- **Difetto tipico:** fra le dieci «posizioni compatibili» di ogni persona di RTL, 375 su 1.560 sono in una fascia superiore e 564 in una inferiore (misura del 2026-12-07); due passi dei percorsi di carriera di RTL scendono di fascia e 42 su 59 portano a posizioni senza fascia; lo scenario «la persona si sposta» misura la differenza di criticità, non di livello.
+- **Nel codice:** candidati scelti per sola somiglianza (`embedding <=>`) o per appartenenza a un percorso, senza confronto con `sys_position_compensation_profiles.compensation_band_id`, `sys_job_roles.job_role_seniority_level`, `sys_user_contracts.user_contract_ccnl_level` o `position_economic_weight`; `job_role_seniority_level` restituito ma non usato per filtrare.
+- **Origine:** Enzo, 2026-12-07 20:54 UTC: «muovere, spostare, proporre carriere allo user loggato ha senso solo se c'è una corrispondente crescita professionale e retributiva. Passaggi di ruolo in orizzontale e senza benefici (anche economici) non sarebbero appetibili per uno user»; il coordinatore lo ha esteso a tutta la piattaforma il 2026-12-07 21:01 UTC. Generalizza PC-12 (thread «Limitare Il mio spazio ai dati dell'utente»).
 
 ## VD — Verità del dato
 
@@ -952,3 +964,5 @@ Una riga per ogni criterio aggiunto, corretto o ritirato dopo la prima versione:
 | 2026-12-07 | NV-09 | aggiunto: un clic nella pagina non cambia contesto senza dirlo | Enzo, 2026-12-07 17:11 UTC, thread «Proporre una navigazione coerente fra pagine» | /admin/roles, /recruiting/requisitions |
 | 2026-12-07 | NV-10 | aggiunto: schede e barra seguono una regola sola | Enzo, 2026-12-07 17:11 UTC, thread «Proporre una navigazione coerente fra pagine» | /career-succession, /admin/roles |
 | 2026-12-07 | NV-11 | aggiunto: la navigazione si giudica sull'intero sistema | Enzo, 2026-12-07 17:11 UTC, thread «Proporre una navigazione coerente fra pagine» | barra delle schede, tutte le pagine |
+| 2026-12-07 | PC-13 | aggiunto: solo ciò che è proprio della tipologia del tenant (cataloghi, ricerche, aggregati, agenti) | Enzo, 2026-12-07 21:00 e 21:02 UTC, thread «Rendere i dati coerenti con il profilo del tenant» | /skills, /me/matching, /analytics/skills-graph, /learning |
+| 2026-12-07 | PC-14 | aggiunto: ogni spostamento proposto è una crescita, a ogni livello | Enzo, 2026-12-07 20:54 UTC, esteso a tutta la piattaforma dal coordinatore alle 21:01 UTC | /me/career/target, /career-succession, /scenarios |

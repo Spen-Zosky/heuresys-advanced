@@ -173,11 +173,14 @@ Incoerenze trovate (da correggere nella stessa onda o segnalate al thread «Ripe
 | V1 | Misura dello stato in produzione | Claude | `misure/ESITI_20261208.md` | fatta |
 | V2 | Questo piano con il catalogo dei 14 modelli | Claude | file su main tramite PR | fatta (in bozza) |
 | V3 | Prototipi navigabili dei 14 cockpit con i dati veri di RTL | Claude | pagina allegata nel thread, vista da Enzo | fatto il 2026-12-08: `prototipo/cockpit-backstage.html` (14 ruoli in una pagina con il selettore, italiano e inglese, provata con Playwright su tutte le viste); aspetta lo sguardo di Enzo |
-| V4 | Scelta di Enzo sulle misure di business di RTL (D1) | Enzo | risposta sulla scheda | aspetta Enzo |
+| V4 | Scelta di Enzo sulle misure di business di RTL (D1) | Enzo | risposta sulla scheda | fatto il 2026-12-08 alle 03:50 Roma: scelta C, prima l'import mensile, poi la storia di RTL caricata attraverso l'import |
 | V5 | Calcolatori con perimetro (D3) e strumenti delle persone riusati | Claude | API: `GET /v1/cockpit/oggi?ghost=<codice>` risponde per ogni unità; prova di integrazione rossa prima e verde dopo | da fare dopo V3 |
 | V6 | Migrazione dei 14 modelli e dei loro strumenti, cockpit agganciati in stato PROTOTIPO | Claude | migrazione provata con la catena intera su copia della produzione; numero dal governatore | da fare dopo l'approvazione dei prototipi |
 | V7 | Pagina del Backstage: il cockpit di ogni unità ghost, con «come lo vede» | Claude | anteprima :3023 con login di una persona vera per ruolo | da fare dopo V6 |
-| V8 | Misure di business di RTL secondo la scelta V4 | Claude | storia coerente provata su copia e custodia storia36 verde | dopo V4 |
+| V8a | Import mensile delle misure: `POST /v1/kpi-definitions/measurements/import` e `kpi:importa` (JSON o CSV), anteprima e scrittura | Claude | prove unitarie viste rosse e poi verdi, prove d'integrazione verdi in CI | scritto il 2026-12-08, 10 prove unitarie verdi; integrazione in CI |
+| V8b | Storia di RTL: `db/seeds/storia36/kpi_business/genera_misure.py`, 50 indicatori su 55, 36 mesi, 1.800 misure; 5 esclusi perché si ricavano da dati del tenant | Claude | caricata attraverso l'import su una copia fresca della produzione: anteprima senza scarti, seconda corsa tutta UGUALE, custodia storia36 verde | scritto il 2026-12-08; prova su copia sulla VM da fare |
+| V8c | Caricamento in produzione | Claude | backup verificato, anteprima, scrittura, conteggio dal vivo | dopo V8b e dopo il via di Enzo al rilascio |
+| V8d | Avanzamento mensile delle misure (il mese appena chiuso) dentro `storia36.sh avanzamento` | Claude | il mese nuovo compare da sé il primo del mese | dopo V8c |
 | V9 | Cockpit dei 3 ruoli di Heuresys | Claude | stessi modelli agganciati | dopo V7 |
 
 Non si chiude in questa sessione: V5-V9 (codice, migrazione, anteprima e rilascio). Il rilascio di advanced è in pausa per decisione di Enzo; la PR resterà in bozza finché lui non approva i prototipi.

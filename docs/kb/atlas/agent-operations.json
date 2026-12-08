@@ -2379,6 +2379,12 @@
      "path": "/quadro",
      "permission": "user_profile:read:self"
     },
+    "get_quadro_by_chiave_risoluzione": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/quadro/:chiave/risoluzione",
+     "permission": "user_profile:read:self"
+    },
     "get_requests": {
      "classe": "A",
      "method": "GET",

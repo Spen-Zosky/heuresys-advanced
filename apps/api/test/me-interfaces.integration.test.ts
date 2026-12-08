@@ -28,6 +28,7 @@ import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 import { dominiCheApronoUnaSuperficie } from "../src/lib/scope/domains.js";
 import { almenoUnaCellaAperta } from "../src/lib/scope/matrix.js";
 import type { DataClass } from "../src/lib/scope/data-classes.js";
+import { PAGINE_SPENTE } from "@heuresys/shared";
 import type { RoleCode } from "../src/config/constants.js";
 import { PARTECIPANTI_OGGI_SQL } from "../src/lib/scope/functional.js";
 
@@ -69,7 +70,12 @@ function allCodes(b: Body): string[] {
 type Reg = {
   code: string; perspective: string; requiresAdmin: boolean; reqPair: string | null;
   classi: DataClass[];
+  route: string;
 };
+
+/** Giro 1 del ragionamento (8/12/2026): le pagine dei giudizi spenti non entrano nel menu di
+ *  nessuno, ma la guardia le lascia aperte, perché la pagina spiega da sé perché è spenta. */
+const nonSpenta = (r: Reg): boolean => !PAGINE_SPENTE.has(r.route);
 
 /** The active sidebar registry — mirrors the active rows of repo.loadInterfaces. `reqPair` is the
  *  `resource:action` string the service tests against the caller's permission codes; `classi`
@@ -82,6 +88,7 @@ type Reg = {
 async function loadActiveRegistry(): Promise<Reg[]> {
   const r = await pool.query<Reg>(
     `SELECT ui_interface_code        AS code,
+            ui_interface_route       AS route,
             ui_interface_perspective AS perspective,
             ui_interface_requires_admin AS "requiresAdmin",
             CASE WHEN ui_interface_required_resource IS NULL OR ui_interface_required_action IS NULL
@@ -226,7 +233,7 @@ describe("/v1/me/interfaces", () => {
     const adminPerms = await permsForEmail("platform-test-admin@collaudo.invalid");
     const m1Admin = await passaM1("platform-test-admin@collaudo.invalid", registry);
     const atteso = registry.filter(
-      (r) => (r.reqPair === null || adminPerms.has(r.reqPair)) && m1Admin.has(r.code));
+      (r) => (r.reqPair === null || adminPerms.has(r.reqPair)) && m1Admin.has(r.code) && nonSpenta(r));
     expect(allCodes(b).sort()).toEqual(atteso.map((r) => r.code).sort());
     // e il caso che rende la verifica non cieca: c'e' almeno una voce che l'admin NON vede
     expect(registry.some((r) => r.reqPair !== null && !adminPerms.has(r.reqPair))).toBe(true);
@@ -262,7 +269,7 @@ describe("/v1/me/interfaces", () => {
     const m1User = await passaM1(userEmail, registry);
     const ess = registry.filter((r) => !r.requiresAdmin
       && (r.reqPair === null || userPerms.has(r.reqPair))
-      && m1User.has(r.code));
+      && m1User.has(r.code) && nonSpenta(r));
     for (const section of SECTIONS) {
       const expected = ess.filter((r) => r.perspective === section).map((r) => r.code).sort();
       expect(codes(b, section).sort()).toEqual(expected);
@@ -293,7 +300,7 @@ describe("/v1/me/interfaces", () => {
     // This catches both over-exposure (sees something it lacks the perm for) and under-exposure.
     for (const i of registry) {
       if (!i.requiresAdmin) continue; // ESS covered by the USER test
-      const shouldSee = (i.reqPair === null || managerPerms.has(i.reqPair)) && m1Manager.has(i.code);
+      const shouldSee = (i.reqPair === null || managerPerms.has(i.reqPair)) && m1Manager.has(i.code) && nonSpenta(i);
       expect(visible.has(i.code), `${i.code} (reqPair=${i.reqPair ?? "none"})`).toBe(shouldSee);
     }
   });
@@ -314,10 +321,18 @@ describe("/v1/me/interfaces", () => {
       for (const r of nelMenu) expect(aperte.has(r), `${r} è nel menu ma la guardia la chiude`).toBe(true);
       const attive = new Set(tutte.rows.filter((r) => r.active).map((r) => r.route));
       for (const r of b.routes) {
-        if (attive.has(r.route) && !nelMenu.has(r.route)) {
+        // una pagina spenta non è nel menu ma resta aperta: è lei a dire che il giudizio è spento
+        if (attive.has(r.route) && !nelMenu.has(r.route) && !PAGINE_SPENTE.has(r.route)) {
           expect(r.allowed, `${r.route} non è nel menu ma la guardia la apre`).toBe(false);
         }
       }
+    }
+    // e nessuna pagina spenta è nel menu di nessuno (non cieca: il registro ne ha almeno una attiva)
+    expect([...PAGINE_SPENTE].some((r) => tutte.rows.some((x) => x.route === r && x.active))).toBe(true);
+    for (const c of [adminC, managerC, userC]) {
+      const b = await interfaces(suite, c);
+      const nelMenu = b.perspectives.flatMap((p) => p.interfaces.map((i) => i.route));
+      expect(nelMenu.filter((r) => PAGINE_SPENTE.has(r))).toEqual([]);
     }
     // la verifica non è cieca: la persona senza deleghe ha almeno una rotta chiusa
     const b = await interfaces(suite, userC);

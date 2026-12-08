@@ -571,7 +571,7 @@ SELECT (SELECT run_id FROM corsa), 'sys_reference_translations', reference_trans
 -- POST-CONDIZIONI
 -- ---------------------------------------------------------------------------
 DO $$
-DECLARE r record; n int; m int; elenco text; t uuid := (SELECT tenant_id FROM corsa);
+DECLARE r record; n int; m int; elenco text; tid uuid := (SELECT tenant_id FROM corsa);
 BEGIN
   FOR r IN
     SELECT i.cosa, i.n, i.h, x.n AS n2, x.h AS h2 FROM impronta_prima i JOIN (
@@ -610,7 +610,7 @@ BEGIN
 
   -- Ogni sottoprocesso del catalogo c'e', attivo, al livello 2, sotto il suo genitore.
   SELECT string_agg(c.codice, ', ') INTO elenco FROM cat_proc c
-    LEFT JOIN sys.sys_tenant_processes tp ON tp.tenant_process_tenant_id = t AND tp.tenant_process_code = c.codice
+    LEFT JOIN sys.sys_tenant_processes tp ON tp.tenant_process_tenant_id = tid AND tp.tenant_process_code = c.codice
     LEFT JOIN sys.sys_tenant_processes par ON par.tenant_process_id = tp.tenant_process_parent_id
    WHERE tp.tenant_process_id IS NULL OR NOT tp.tenant_process_is_active OR tp.tenant_process_level <> c.livello
       OR par.tenant_process_code IS DISTINCT FROM c.padre OR tp.tenant_process_name <> c.nome;
@@ -628,7 +628,7 @@ BEGIN
   SELECT string_agg(tp.tenant_process_code || '/' || st.tenant_process_step_code, ', ') INTO elenco
     FROM sys.sys_tenant_process_steps st
     JOIN sys.sys_tenant_processes tp ON tp.tenant_process_id = st.tenant_process_step_process_id
-   WHERE st.tenant_process_step_tenant_id = t
+   WHERE st.tenant_process_step_tenant_id = tid
      AND NOT EXISTS (SELECT 1 FROM cat_att c WHERE c.codice = st.tenant_process_step_code AND c.sotto = tp.tenant_process_code)
      AND NOT EXISTS (SELECT 1 FROM passi p WHERE p.id = st.tenant_process_step_id AND (p.citata_forte OR p.citata_fase));
   IF elenco IS NOT NULL THEN RAISE EXCEPTION 'post-condizione: attivita'' fuori catalogo e non citate: %', elenco; END IF;

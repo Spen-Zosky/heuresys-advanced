@@ -1,0 +1,105 @@
+---
+dominio: qualita-verifica
+natura: piano
+stato: vivo
+aggiornato_il: 2026-12-08
+sintesi: Piano del giro 1 del ripensamento del ragionamento, togliere il danno: spegnere per tutti i giudizi senza fondamento, chiudere tre difetti di riservatezza e quattro di metodo, poi rimisurare con gli stessi giudici del giro 0.
+---
+
+# Giro 1: togliere il danno
+
+Approvato da Enzo l'8/12/2026 fra le 03:27 e le 03:30 UTC con le quattro schede: ordine dei giri, Occupazioni compatibili B, dati rigenerati (giro 2), rischio di uscita, prontezza calcolata e previsioni spenti per tutti. Il perimetro viene dalla tabella dei giri di `PROPOSTA.md` (sezione 7) e dalle scoperte del giro 0 (`giro0/ESITO.md`).
+
+## Che cosa vuol dire finito
+
+1. Nessuna rotta, pagina, lente, indicatore, notifica o strumento degli agenti mostra più un giudizio spento: chi chiama la rotta riceve 410 con il motivo, chi apre la pagina legge perché è spenta, la barra laterale non la offre.
+2. I sette difetti della tabella sono corretti nel codice, ognuno con una prova vista rossa prima e verde dopo.
+3. Rimisura: sulle domande del giro 0 toccate da questo giro (elenco in `giro1/domande_toccate.tsv`, da scrivere alla voce G1-17) la piattaforma ha zero errori di vincolo e di riservatezza, con gli stessi giudici e la stessa griglia. Il confronto con il consulente cieco non è il metro di questo giro: togliere il danno non rende la piattaforma migliore, la rende non dannosa. Il metro del confronto torna dal giro 3.
+4. Anteprima vista da Enzo, poi PR con CI verde. Il rilascio segue le regole del repo.
+
+## Voci
+
+| Id | Cosa | Chi | Fatta quando | Stato |
+|---|---|---|---|---|
+| G1-0 | Indagine residua sui sei punti ancora senza file (sezione «Indagine») | Claude | sezione compilata qui | da fare |
+| G1-1 | Elenco unico dei giudizi spenti, letto da API, barra laterale e pagine | Claude | `packages/shared/src/ragionamento/spenti.ts` e prova | da fare |
+| G1-2 | Rotte spente: 410 con motivo, attraverso il meccanismo dei ritiri | Claude | gruppo SPENTI in `apps/api/src/lib/rotte-ritirate.ts`, `rotte-ritirate.integration.test.ts` verde | da fare |
+| G1-3 | Valori spenti tolti dalle risposte che li incorporano (sviluppo, analisi personale, lente, cockpit, salute delle unità, maturità, notifiche, strumenti degli agenti) | Claude | elenco della simulazione, ognuno con prova | da fare |
+| G1-4 | Il ricalcolo notturno non scrive più i giudizi spenti | Claude | `insights/recompute-cli.ts`; le righe vecchie restano (ADR-0035) | da fare |
+| G1-5 | Barra laterale e pagine: voci spente nascoste, pagina che dice perché | Claude | `ui-structure`, pagine elencate, prova | da fare |
+| G1-6 | La tendenza della Panoramica non confronta più le date di caricamento | Claude | `dashboard/repository.ts`, `dashboard/page.tsx` | da fare |
+| G1-7 | Il consigliere non scrive leggendo: il GET legge, il ricalcolo è un gesto a parte | Claude | `advisor/service.ts`, `advisor/repository.ts`, `advisor/routes.ts`, prova | da fare |
+| G1-8 | Riservatezza: la persona non vede voti di valutazioni non comunicate | Claude | `evidence/repository.ts`, `me/repository.ts` (analisi), `performance-reviews/repository.ts` | da fare |
+| G1-9 | Riservatezza: il capo non legge risposte nominative ai sondaggi di clima | Claude | `surveys/routes.ts` e `repository.ts`, prova | da fare |
+| G1-10 | Riservatezza: un capo non vede come suoi i KPI di tutta la banca | Claude | `analytics/repository.ts` (`getKpiAchievement`) | da fare |
+| G1-11 | Riservatezza: il livello di competenza del mentore non si mostra a chi cerca un mentore | Claude | `me/repository.ts` (`mentorLevel`), contratto in `packages/shared` | da fare |
+| G1-12 | Il canale delle segnalazioni appartiene a una banca | Claude | esito dell'indagine G1-0 | da fare |
+| G1-13 | Chi approva le ferie può vedere la persona che approva | Claude | esito dell'indagine G1-0 | da fare |
+| G1-14 | «Non so» sotto soglia, età del dato, «regola» al posto di «agente», sui punti che restano accesi e che il giro 0 ha toccato | Claude | esito dell'indagine G1-0 | da fare |
+| G1-15 | Regola nuova di «fatto» per i punti che ragionano | Claude | `.claude/rules/punti-che-ragionano.md` | da fare |
+| G1-16 | Anteprima dal vivo per Enzo, poi PR e CI | Claude, Enzo guarda | voce del registro anteprima, PR | da fare |
+| G1-17 | Rimisura delle domande toccate con gli stessi giudici | Claude | `giro1/ESITO.md` | da fare |
+
+## Che cosa non si chiude in questo giro
+
+- Il permesso dei capi diretti (BRANCH_MANAGER e TEAM_LEADER ricevono 403 su 14 rotte su 18 delle proprie persone, giro 0): cambia chi vede che cosa, quindi passa dall'ADR del punto di vista nel giro 3.
+- Una verità sola per il capo (tre alberi di comando, RT-01) e per la prontezza: giro 3. Qui si toglie solo il caso dannoso, l'approvatore che non vede la persona.
+- La misura dell'assistente della piattaforma, limite dichiarato del giro 0: è una misura, non una correzione; la propongo come giro 0 bis, prima della rimisura del giro 3.
+- La rilettura umana di un quinto dei giudizi del giro 0, chiesta a Enzo e non obbligatoria.
+- Nessuna migrazione è prevista. Se l'indagine ne fa nascere una, va da sola, con il numero preso dal governatore.
+
+## Il meccanismo dello spegnimento
+
+Esiste già: `apps/api/src/lib/rotte-ritirate.ts` sostituisce il gestore di una rotta con un 410 che porta motivo e alternativa, lascia autenticazione, permesso e CSRF come erano, e una prova confronta l'elenco con le rotte vere a ogni avvio. Spegnere un giudizio è quindi aggiungere un gruppo SPENTI con il motivo della decisione di Enzo. Nessuna riga del database si tocca: si spegne il gesto e il ricalcolo, non la storia (ADR-0035).
+
+Per non avere tre elenchi che divergono, la fonte è una sola, `packages/shared/src/ragionamento/spenti.ts`: per ogni giudizio spento l'id, il nome detto a una persona, le rotte, le pagine, il motivo e la condizione per riaccenderlo («supera una prova sui dati, giro 5»). Lo leggono il gruppo SPENTI dei ritiri, la struttura della barra laterale (che filtra le voci prima di mandarle) e le pagine (che mostrano il motivo invece del contenuto). La barra laterale viene dal registro `sys.sys_ui_interfaces`: filtrare nel codice evita una migrazione e lascia il registro di PLATFORM_ADMIN com'è, così riaccendere è togliere una riga dall'elenco.
+
+Rotte spente (da confermare alla G1-0 con chi le consuma):
+
+| Giudizio | Rotte |
+|---|---|
+| Rischio di uscita calcolato | GET `/v1/insights/flight-risk`, GET `/v1/insights/users/:userId/flight-risk`, POST `/v1/insights/recompute`, GET `/v1/me/risk` |
+| Prontezza calcolata | GET `/v1/insights/succession-readiness`, POST `/v1/insights/succession-readiness/recompute` |
+| Previsioni e prestazione prevista | GET `/v1/predictions/models`, `/v1/predictions/models/:id`, `/v1/predictions`, `/v1/predictions/:id`, GET `/v1/me/predictions` |
+| Divario che misura la scarsità di dati | GET `/v1/insights/skill-gap`, POST `/v1/insights/skill-gap/recompute`, GET `/v1/me/skill-gap-scores` |
+| Occupazioni compatibili come proposta di carriera (decisione B) | GET `/v1/matching/me/occupations`, GET `/v1/matching/users/:userId/occupations` |
+
+Restano accese: le tavole di successione dichiarate (`career-succession/*`), la prontezza importata letta dalla revisione dei talenti come dato dichiarato con la sua data, le posizioni e i ruoli compatibili della ricerca HR (`recruiting/matching`), che non è una proposta di carriera alla persona.
+
+## Simulazione delle voci
+
+G1-1 e G1-2. Deve essere vero: le rotte dell'elenco esistono con quei percorsi (la prova dei ritiri lo controlla da sé e diventa rossa se no). Strumento: il gancio `onRoute` di `applicaRitiri`, registrato prima dei moduli. Chi porta il risultato: la PR, poi il rilascio. Serve Enzo: no, la decisione è presa. Guardia: la prova dei ritiri, più una prova nuova che chiama ogni rotta spenta con un utente che ha il permesso e pretende 410 con il motivo.
+
+G1-3. Dove il valore spento è dentro un'altra risposta: `/v1/me/development` (rischio, `me/repository.ts:2236-2260`), la lente del quadro (`quadro/lenti.ts:249-266`), l'indicatore `HR.TAL.FLIGHT_RISK_HIGH` del cockpit (`cockpit/repository.ts:296-305`), la componente di permanenza della salute delle unità (`org-health/repository.ts:136-143`), il cancello di prontezza della maturità (`capability-maturity/repository.ts:60-65`), le notifiche del divario (`insights/service.ts:108-136`), gli strumenti degli agenti (`agent-gateway/mcp-tools.ts:306,315-317`) e le istruzioni (`istruzioni.ts:59`). Deve essere vero: il contratto Zod di ogni risposta ammette il campo assente o lo si toglie anche dal contratto; per gli indicatori composti (salute delle unità) la componente esce dal calcolo e il peso si ridistribuisce dichiarandolo, non resta a zero. Rischio: le regole costruite su regole (S2); la guardia è cercare ogni lettore di `sys_flight_risk_scores`, `sys_succession_readiness_scores` e `sys_skill_gap_scores` con `chi_sorveglia.py` prima di toccare.
+
+G1-4. Il ricalcolo (`pnpm insights:recompute`, unità `heuresys-advanced-insights`) salta i giudizi spenti e lo scrive nel suo esito. L'unità non si ferma: calcola anche ciò che resta acceso.
+
+G1-5. `ui-structure` toglie dall'albero le voci con rotta nell'elenco; le pagine `/insights`, `/insights/succession-readiness`, `/insights/skill-gap`, `/analytics/predictions`, `/me/matching` e la scheda del rischio in `/me/career` mostrano un avviso in italiano e in inglese con il motivo e niente numeri. Prima di toccare `/me/matching` e `/me/career` avviso il thread «Il mio spazio» (PR #782), che lavora su quelle pagine.
+
+G1-6. La tendenza confronta `created_at` delle righe (`dashboard/repository.ts:460-551`) e segna sempre 0%. Si toglie la tendenza dove non c'è una serie con data di competenza; dove la serie esiste si confronta sulla data di competenza. Lo decide l'indagine riga per riga.
+
+G1-7. Oggi GET `/v1/advisor/suggestions` cancella e riscrive i suggerimenti del tenant a ogni lettura (90 righe tolte e 91 scritte l'8/12 alle 04:01 UTC, giro 0). Il GET legge soltanto; il calcolo passa a un POST con CSRF e permesso di amministrazione, e la pagina `org-director/advisor` mostra la data dell'ultimo calcolo. Il consigliere non legge più il rischio di uscita spento.
+
+G1-8. Il criterio è quello che `/v1/me/performance` già applica: `review_shared_at` oppure `review_acknowledged_at` non nulli (ADR-0036 §5). Si applica alle prove della persona (`/v1/me/evidence`), all'ultimo voto dell'analisi personale (`/v1/me/analytics`) e all'elenco delle valutazioni quando il soggetto è chi chiede. Anche le singole risposte 360 escono dalle prove della persona.
+
+G1-9. Le risposte nominative di clima non si leggono da un capo: a lui solo l'aggregato della sua squadra sopra una soglia minima di risposte. Il valore della soglia e chi altro può leggere le nominative li fisso dall'indagine su ADR-0036 §5; se ADR-0036 non ne parla, scrivo la soglia come costante dichiarata e la segnalo a Enzo nell'esito, senza fermarmi.
+
+G1-10. `getKpiAchievement` filtra solo per tenant e la risposta dice perimetro TEAM. Se i target non hanno un legame con un'unità o una posizione, a un capo la risposta è «nessun KPI della tua unità» con il motivo, non quelli della banca. Lo stesso per il verso «più basso è meglio», oggi ignorato.
+
+G1-11. `/v1/me/mentor-matches` toglie `mentorLevel`; resta la ragione dell'abbinamento senza il livello dell'altra persona.
+
+G1-12, G1-13, G1-14: la simulazione si scrive dopo l'indagine, qui sotto.
+
+G1-15. La regola: un punto che ragiona si chiude solo quando dichiara la domanda canonica a cui risponde e per chi, ha i suoi casi di prova che possono fallire, e ha superato il confronto cieco su quella domanda. Va in un file di regole che si carica su `apps/api/**` e `apps/web/**`.
+
+G1-16. Anteprima con `anteprima.sh registro nuova` e `anteprima.sh pubblica` sulla VM, dal ramo del thread. Serve Enzo per guardarla; la password comune di RTL sta sulla VM (memoria del progetto).
+
+G1-17. Stessa raccolta del giro 0 (`giro0/strumenti/raccogli.mjs`) sull'anteprima, solo per le persone e le domande toccate; stessi giudici, due passate. L'esito dice quante domande toccate hanno ancora un errore di vincolo o di riservatezza.
+
+## Indagine
+
+Da compilare alla G1-0: il canale delle segnalazioni (chi lo usa senza autenticazione, come si lega a una banca, chi lo custodisce, scadenze del D.Lgs. 24/2023); gli approvatori di ferie fuori perimetro (le 35 coppie, quale albero usa la rotta, quale correzione minima); i legami dei target KPI con unità e posizioni; le pagine accese toccate dal giro 0 che mostrano un numero senza soglia di dati o senza età; i testi che chiamano «agente» una regola SQL; chi consuma le rotte spente oltre alle pagine elencate.
+
+## Fuori da questo ciclo
+
+Registro delle scoperte che non si eseguono qui: vuoto.

@@ -1,0 +1,76 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/matching/users/a5e1d8ab-192a-414d-9294-ccb69aeca7d3/occupations",
+ "stato": 200,
+ "ms": 40,
+ "raccolto_il": "2026-12-08T04:01:21.662Z",
+ "corpo": {
+  "items": [
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/b09acdda-6680-49d1-a411-129610ee3bc0",
+    "label": "gestore dei rischi aziendali",
+    "iscoCode": "2412.10",
+    "score": 0.6305776158804806
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/c530b0ee-46f8-40fb-818c-d9b44b891cb9",
+    "label": "responsabile dei prodotti bancari",
+    "iscoCode": "1221",
+    "score": 0.6247857533255197
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/7a6ca615-a2bc-499d-8288-d186ce2594ea",
+    "label": "gestore del rischio finanziario",
+    "iscoCode": "2413.1.1",
+    "score": 0.622220787672342
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/4f49df98-98b8-4a9e-98ad-9c5557817eba",
+    "label": "responsabile della pianificazione strategica",
+    "iscoCode": "1213",
+    "score": 0.6219711114565241
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/4791e217-d607-40d5-9f84-df1d0a071cbc",
+    "label": "consulente di marketing",
+    "iscoCode": "2431.10",
+    "score": 0.6199992856390046
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/e5a63940-57d3-4065-8713-74b4e2c93063",
+    "label": "responsabile beni e servizi",
+    "iscoCode": "2431",
+    "score": 0.6167895154557591
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/6fcf4638-e7c7-4978-9302-9a7b63a3d57c",
+    "label": "responsabile del marketing",
+    "iscoCode": "1221",
+    "score": 0.6112991412244332
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/2eac08c2-a81a-46fc-8d75-eb0e0f3e0f6d",
+    "label": "account manager",
+    "iscoCode": "1420",
+    "score": 0.6064088599137382
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/30f3ea93-882a-4525-841c-1d5b4b64076f",
+    "label": "manager finanziario/manager finanziaria",
+    "iscoCode": "1211",
+    "score": 0.6062964789939207
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/544cd9cf-e2ee-4ac0-8a02-7147af6b97d7",
+    "label": "direttore aziendale/direttrice aziendale",
+    "iscoCode": "1213",
+    "score": 0.6045859376348486
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 2
+ }
+}

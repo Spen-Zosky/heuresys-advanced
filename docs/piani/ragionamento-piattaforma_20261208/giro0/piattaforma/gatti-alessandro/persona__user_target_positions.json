@@ -1,0 +1,18 @@
+{
+ "vista": "persona",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Gatti, Alessandro",
+ "metodo": "GET",
+ "path": "/v1/user-target-positions",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T04:06:44.173Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "f2816768-408d-4769-a4de-ea9b49eca71c"
+  }
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con BRANCH_MANAGER pi\u00f9 USER"
+}

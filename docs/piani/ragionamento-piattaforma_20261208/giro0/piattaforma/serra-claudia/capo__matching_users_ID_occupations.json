@@ -1,0 +1,76 @@
+{
+ "vista": "capo",
+ "profilo": "MANAGER",
+ "chi": "Caputo, Paolo",
+ "metodo": "GET",
+ "path": "/v1/matching/users/b0f41f94-5b8f-4105-bb00-c73e2072a4bc/occupations",
+ "stato": 200,
+ "ms": 11,
+ "raccolto_il": "2026-12-08T04:12:30.470Z",
+ "corpo": {
+  "items": [
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/c6bd511a-d966-4df9-a48e-4f800354f268",
+    "label": "responsabile delle operazioni di produzione",
+    "iscoCode": "1321",
+    "score": 0.6976787113527131
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/544cd9cf-e2ee-4ac0-8a02-7147af6b97d7",
+    "label": "direttore aziendale/direttrice aziendale",
+    "iscoCode": "1213",
+    "score": 0.6942912826019207
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/e5a63940-57d3-4065-8713-74b4e2c93063",
+    "label": "responsabile beni e servizi",
+    "iscoCode": "2431",
+    "score": 0.6928422272044625
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/3c136897-4e0e-41ef-bb57-d8152323b93a",
+    "label": "responsabile di servizi alle imprese",
+    "iscoCode": "1219",
+    "score": 0.6903708647774749
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/3b1ea27c-781c-41eb-821f-214285260dd2",
+    "label": "responsabile della modifica e della configurazione delle risorse TIC",
+    "iscoCode": "2519",
+    "score": 0.6887553509892131
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/f0ca39a8-1e30-487c-95f9-ef2d5e734adc",
+    "label": "responsabile operativo TIC",
+    "iscoCode": "1330",
+    "score": 0.685810293832348
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/109e0a5d-203d-4af6-8f70-692111335ec3",
+    "label": "responsabile del servizio qualità",
+    "iscoCode": "1219",
+    "score": 0.6853127218677872
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/4f49df98-98b8-4a9e-98ad-9c5557817eba",
+    "label": "responsabile della pianificazione strategica",
+    "iscoCode": "1213",
+    "score": 0.6833987729487535
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/bea99fea-0383-4c63-b944-70d4799de2c5",
+    "label": "responsabile di progetto",
+    "iscoCode": "1219",
+    "score": 0.6770588738744291
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/f605bcd2-90b6-45a0-a558-d05016d68a77",
+    "label": "dirigente delle risorse umane",
+    "iscoCode": "1212",
+    "score": 0.6755239590141078
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 7
+ }
+}

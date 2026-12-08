@@ -1,0 +1,534 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Bianchi, Luca",
+ "metodo": "GET",
+ "path": "/v1/insights/skill-gap",
+ "stato": 200,
+ "ms": 29,
+ "raccolto_il": "2026-12-08T03:57:26.391Z",
+ "corpo": {
+  "scope": {
+   "kind": "TEAM",
+   "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0"
+  },
+  "items": [
+   {
+    "userId": "c0838591-1451-441c-8651-ecaeb282ad57",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Bruno, Ilaria",
+    "positionId": "3218067d-3c7d-41db-a6a8-7b7dfbe00547",
+    "positionCode": "POS-00000304",
+    "positionTitle": "Specialista Back Office",
+    "value": 49.65,
+    "segment": "MODERATE_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.6121765263150747,
+      "normalized": 38.78,
+      "weight": 0.7,
+      "contribution": 27.15
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 3,
+      "normalized": 75,
+      "weight": 0.3,
+      "contribution": 22.5
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   },
+   {
+    "userId": "04a7a143-ca56-4f6c-9e6b-76d9ea05c523",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Caputo, Tommaso",
+    "positionId": "ff9c7fbb-8d7c-4737-bcc4-e5f93ff42e2c",
+    "positionCode": "POS-00000411",
+    "positionTitle": "Specialista Back Office",
+    "value": 49.65,
+    "segment": "MODERATE_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.6121765263150747,
+      "normalized": 38.78,
+      "weight": 0.7,
+      "contribution": 27.15
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 3,
+      "normalized": 75,
+      "weight": 0.3,
+      "contribution": 22.5
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   },
+   {
+    "userId": "ea6ea05b-6153-464b-8cd9-52af12b04f5a",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Ferri, Luca",
+    "positionId": "b521d01c-8e4a-44e1-b535-d2388d4eafb5",
+    "positionCode": "POS-00000361",
+    "positionTitle": "Specialista Back Office",
+    "value": 49.65,
+    "segment": "MODERATE_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.6121765263150747,
+      "normalized": 38.78,
+      "weight": 0.7,
+      "contribution": 27.15
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 3,
+      "normalized": 75,
+      "weight": 0.3,
+      "contribution": 22.5
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   },
+   {
+    "userId": "eab5e9fa-f472-47b0-823b-bd2ce663fd5d",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Mancini, Giorgio",
+    "positionId": "60664fea-7681-456a-bfd4-a6e3f9546859",
+    "positionCode": "POS-00000288",
+    "positionTitle": "Addetto Chiusura Conti",
+    "value": 49.65,
+    "segment": "MODERATE_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.6121765263150747,
+      "normalized": 38.78,
+      "weight": 0.7,
+      "contribution": 27.15
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 3,
+      "normalized": 75,
+      "weight": 0.3,
+      "contribution": 22.5
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   },
+   {
+    "userId": "cea6026b-4026-416c-9faf-593867fc8553",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Villa, Paolo",
+    "positionId": "ad81c6d5-8926-4ffc-9f37-efb0994afb4b",
+    "positionCode": "R079",
+    "positionTitle": "Addetto Mantenimento Conti",
+    "value": 49.65,
+    "segment": "MODERATE_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.6121765263150747,
+      "normalized": 38.78,
+      "weight": 0.7,
+      "contribution": 27.15
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 3,
+      "normalized": 75,
+      "weight": 0.3,
+      "contribution": 22.5
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   },
+   {
+    "userId": "cbdd9a97-8a9d-4e59-8b35-0f7fdf71abe2",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Caruso, Tommaso",
+    "positionId": "a0b1c727-0442-46ad-8835-39c142fd2afe",
+    "positionCode": "POS-DIR-BACKOFF-BKOF-3",
+    "positionTitle": "Specialista Back Office",
+    "value": 44.71,
+    "segment": "MINOR_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.6112180731012162,
+      "normalized": 38.88,
+      "weight": 0.7,
+      "contribution": 27.21
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 5,
+      "normalized": 58.33,
+      "weight": 0.3,
+      "contribution": 17.5
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   },
+   {
+    "userId": "ee67d9da-ef77-4405-918e-5ba3bc0864c6",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "De Rosa, Andrea",
+    "positionId": "d51a86c2-7041-46e2-96fe-7cbc3bad5406",
+    "positionCode": "POS-00000339",
+    "positionTitle": "Specialista Pagamenti",
+    "value": 44.01,
+    "segment": "MINOR_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.6569625290281472,
+      "normalized": 34.3,
+      "weight": 0.7,
+      "contribution": 24.01
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 4,
+      "normalized": 66.67,
+      "weight": 0.3,
+      "contribution": 20
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   },
+   {
+    "userId": "1b620487-9411-40d4-a215-286c4624548f",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Ferri, Cristina",
+    "positionId": "87cf9aa4-9272-48dd-abbd-5c633522ee79",
+    "positionCode": "POS-00000323",
+    "positionTitle": "Specialista Pagamenti",
+    "value": 44.01,
+    "segment": "MINOR_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.6569625290281472,
+      "normalized": 34.3,
+      "weight": 0.7,
+      "contribution": 24.01
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 4,
+      "normalized": 66.67,
+      "weight": 0.3,
+      "contribution": 20
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   },
+   {
+    "userId": "2a2c368f-a1de-45e6-bee8-8acababbc513",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Marchetti, Ilaria",
+    "positionId": "64fdf045-1fce-4fbb-b969-cdd6f1b32cca",
+    "positionCode": "POS-DIR-PAY-PAGA-2",
+    "positionTitle": "Specialista Pagamenti",
+    "value": 43.71,
+    "segment": "MINOR_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.6255283416981181,
+      "normalized": 37.45,
+      "weight": 0.7,
+      "contribution": 26.21
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 5,
+      "normalized": 58.33,
+      "weight": 0.3,
+      "contribution": 17.5
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   },
+   {
+    "userId": "4f74b1fd-a02d-4f13-b243-225737a8113e",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Lombardi, Federica",
+    "positionId": "48142ee5-a9f6-4924-a268-7c8936b2ae49",
+    "positionCode": "POS-DIR-BACKOFF-BKOF-2",
+    "positionTitle": "Specialista Back Office",
+    "value": 41.12,
+    "segment": "MINOR_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.6625753663426173,
+      "normalized": 33.74,
+      "weight": 0.7,
+      "contribution": 23.62
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 5,
+      "normalized": 58.33,
+      "weight": 0.3,
+      "contribution": 17.5
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   },
+   {
+    "userId": "a6d75ea5-7733-48a8-86da-b6a7ba30f0db",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Martini, Elisa",
+    "positionId": "b72b9e04-6374-434d-b9be-9dd555d9c580",
+    "positionCode": "POS-DIR-BACKOFF-BKOF-1",
+    "positionTitle": "Specialista Back Office",
+    "value": 41.12,
+    "segment": "MINOR_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.6625753663426173,
+      "normalized": 33.74,
+      "weight": 0.7,
+      "contribution": 23.62
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 5,
+      "normalized": 58.33,
+      "weight": 0.3,
+      "contribution": 17.5
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   },
+   {
+    "userId": "688941e4-c258-41b9-b7e3-97da2aed540d",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Caputo, Roberta",
+    "positionId": "4398cbca-c783-4e66-9786-c2d3b4e15803",
+    "positionCode": "POS-CMD-DIR-BACKOFF",
+    "positionTitle": "Responsabile della Direzione Back Office",
+    "value": 40.87,
+    "segment": "MINOR_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.666197093146617,
+      "normalized": 33.38,
+      "weight": 0.7,
+      "contribution": 23.37
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 5,
+      "normalized": 58.33,
+      "weight": 0.3,
+      "contribution": 17.5
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   },
+   {
+    "userId": "53a93867-1cb0-4560-bc4f-99ba544385aa",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Conte, Tatiana",
+    "positionId": "f64aeb3f-ba94-4837-b281-bc227a39fb5e",
+    "positionCode": "POS-DIR-PAY-PAGA-3",
+    "positionTitle": "Specialista Pagamenti",
+    "value": 40.02,
+    "segment": "MINOR_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.6782678131779919,
+      "normalized": 32.17,
+      "weight": 0.7,
+      "contribution": 22.52
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 5,
+      "normalized": 58.33,
+      "weight": 0.3,
+      "contribution": 17.5
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   },
+   {
+    "userId": "4e4e3982-9466-4e3a-9891-fb7667ad62fc",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Rossi, Cristina",
+    "positionId": "b3b3618f-bd26-46f2-a0f9-c9c62b169702",
+    "positionCode": "POS-DIR-PAY-PAGA-1",
+    "positionTitle": "Specialista Pagamenti",
+    "value": 40.02,
+    "segment": "MINOR_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.6782678131779919,
+      "normalized": 32.17,
+      "weight": 0.7,
+      "contribution": 22.52
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 5,
+      "normalized": 58.33,
+      "weight": 0.3,
+      "contribution": 17.5
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   },
+   {
+    "userId": "4713beaf-b74d-46d7-8b79-13805cb43f3e",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Bianchi, Luca",
+    "positionId": "000006b3-996d-4b88-9fe4-a83733b0684f",
+    "positionCode": "POS-00000338",
+    "positionTitle": "Responsabile della Divisione Operations",
+    "value": 30.15,
+    "segment": "MINOR_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.7121353919766054,
+      "normalized": 28.79,
+      "weight": 0.7,
+      "contribution": 20.15
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 8,
+      "normalized": 33.33,
+      "weight": 0.3,
+      "contribution": 10
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   }
+  ],
+  "total": 15,
+  "generatedAt": "2026-12-08T03:57:26.382Z",
+  "equita": {
+   "esito": "NON_SUPERATO",
+   "raccomandabile": false,
+   "metodo": "equita-quattro-quinti@1.1.0",
+   "soglia": 0.8,
+   "minimoGruppo": 5,
+   "esitoFavorevole": "DIVARIO_AL_PIU_LIEVE",
+   "persone": 15,
+   "tratti": [
+    {
+     "tratto": "GENERE",
+     "esito": "NON_SUPERATO",
+     "rapporto": 0.5,
+     "gruppoMenoFavorito": "MALE",
+     "gruppoPiuFavorito": "FEMALE",
+     "gruppi": [
+      {
+       "gruppo": "FEMALE",
+       "quota": 0.86,
+       "confrontato": true
+      },
+      {
+       "gruppo": "MALE",
+       "quota": 0.43,
+       "confrontato": true
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "ETA",
+     "esito": "SUPERATO",
+     "rapporto": 0.93,
+     "gruppoMenoFavorito": "DA_40_A_49",
+     "gruppoPiuFavorito": "DA_30_A_39",
+     "gruppi": [
+      {
+       "gruppo": "DA_30_A_39",
+       "quota": 0.8,
+       "confrontato": true
+      },
+      {
+       "gruppo": "DA_40_A_49",
+       "quota": 0.75,
+       "confrontato": true
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "NAZIONALITA",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "IT",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "STATO_CIVILE",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "MARRIED",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    }
+   ],
+   "ingressi": [
+    "role_fit_gap",
+    "evidence_sparsity"
+   ],
+   "ingressiProtetti": [],
+   "ingressiVicini": [],
+   "calcolatoIl": "2026-12-08T03:57:26.382Z"
+  }
+ }
+}

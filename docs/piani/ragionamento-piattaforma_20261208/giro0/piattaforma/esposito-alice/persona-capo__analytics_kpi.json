@@ -1,0 +1,17 @@
+{
+ "vista": "persona-capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Esposito, Alice",
+ "metodo": "GET",
+ "path": "/v1/analytics/kpi",
+ "stato": 403,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T04:03:15.187Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: analytics:view",
+   "requestId": "e7a6a0af-7650-4b31-a321-33c26d5c8617"
+  }
+ }
+}

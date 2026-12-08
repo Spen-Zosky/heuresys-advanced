@@ -1,0 +1,36 @@
+{
+ "vista": "persona",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Gatti, Alessandro",
+ "metodo": "GET",
+ "path": "/v1/me/positions",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T04:06:40.492Z",
+ "corpo": {
+  "items": [
+   {
+    "userPositionAssignmentId": "b8bee484-fadd-47c8-8e78-50fb5b485543",
+    "positionId": "d786cfe9-ed90-43f1-853c-7c305fa94232",
+    "positionCode": "POS-CMD-FIL-MB-MON",
+    "positionTitle": "Direttore di Filiale",
+    "isPrimary": true,
+    "status": "ACTIVE",
+    "startDate": "2026-08-04",
+    "endDate": null
+   },
+   {
+    "userPositionAssignmentId": "9e73ea06-4470-4c78-98bf-30e426274178",
+    "positionId": "21a6006c-5e1a-43b1-a0fb-05ac0d47c08c",
+    "positionCode": "POS-00000359",
+    "positionTitle": "Direttore di Filiale",
+    "isPrimary": true,
+    "status": "ENDED",
+    "startDate": "2008-11-27",
+    "endDate": "2026-08-03"
+   }
+  ],
+  "total": 2
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con BRANCH_MANAGER pi\u00f9 USER"
+}

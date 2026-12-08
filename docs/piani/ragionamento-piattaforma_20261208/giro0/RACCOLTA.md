@@ -65,6 +65,52 @@ Livello e impiego sono coerenti fra contratto e rapporto di impiego in tutta RTL
 
 ## 3. Risposte della piattaforma
 
-In attesa: la password comune di RTL non è disponibile ai thread sulla VM (non è nel `.env` del repo né in quello della copia di produzione; dal 1/12/2026 le password derivate non sono più correnti). Lo strumento `strumenti/raccogli.mjs` è pronto e parte da solo con `strumenti/lancia_raccolta.sh` quando Enzo deposita la password in `~/.config/mod-collaudo/rtl-password-comune` (permessi 600), senza che passi dal contesto o dai log.
+Fatte: corsa principale dalle 03:56:15 alle 04:12:33 UTC dell'8/12/2026, più una ripresa dalle 04:13:17 alle 04:13:56 per due persone. Accessi: 30 (28 nella corsa, 2 nella ripresa), tutti accettati al primo passo e senza secondo fattore, distanziati di 35 secondi per il limite di 10 ogni 5 minuti. Chiamate GET registrate: 1.335, di cui 1.105 con 200 e 230 con 403; nessun 404, nessun 5xx. Ogni chiamata è un file in `piattaforma/<cognome-nome>/<vista>__<rotta>.json` (stato, tempo, corpo), e il registro riga per riga è `piattaforma/_registro.tsv`. La password comune è stata letta dal file depositato da Enzo e non compare in nessun file né log.
 
-Rotte e parametri vengono dall'atlante (`docs/kb/atlas/atlas.yaml`, letto con `strumenti/rotte_atlas.py`); per capo e HR le prontezze dichiarate si leggono per candidatura (`successor-readiness?candidateId=`), perché la rotta non accetta un filtro sulla persona. Le GET senza l'intestazione di superficie non scrivono la riga d'uso (`apps/api/src/lib/valore/registro.ts`); lo strumento legge i contatori di scrittura del database prima e dopo (`strumenti/scritture.sql`).
+Il profilo. USER non è un profilo che si sceglie: ogni sessione lavora con un profilo più USER (ADR-0066 D1, `apps/api/src/modules/auth/profili.ts`). Per chi ha solo USER la vista «persona» è quella di base; per chi ha anche un ruolo di capo la piattaforma non offre una sessione senza quel ruolo, quindi la vista «persona» è stata raccolta con il profilo meno ampio che la persona ha: il ruolo di capo per chi ne ha uno solo, PROCESS_OWNER per Bianchi Luca, MANAGER per Conti Valentina (non HRMS_MANAGER). Nella corsa principale lo strumento etichettava come USER le viste «persona» dei sei capi con un solo profilo: dopo la corsa ho corretto l'etichetta in quei 156 file e nel registro (campo `nota_profilo`). Per Bianchi e Conti, che devono scegliere fra due profili, la richiesta di USER è stata rifiutata (403) e la vista «persona» è stata rifatta nella ripresa. L'elenco degli esiti della corsa principale è in `piattaforma/_esiti.json`, ricostruito dalla console (`piattaforma/_console_corsa1.txt`) perché la ripresa l'aveva sovrascritto; quello della ripresa è `piattaforma/_esiti_ripresa.json`.
+
+Chiamate per persona e punto di vista (profilo: totale, per stato):
+
+| Persona | Persona stessa | Persona come capo | Il suo capo | HR |
+|---|---|---|---|---|
+| barbieri-riccardo | USER: 26 (24×200, 2×403) | — | TEAM_LEADER: 18 (4×200, 14×403) | HRMS_MANAGER: 18 (18×200) |
+| bianchi-luca | PROCESS_OWNER: 26 (24×200, 2×403) | MANAGER: 12 (12×200) | CEO: 18 (14×200, 4×403) | HRMS_MANAGER: 18 (18×200) |
+| bruno-noemi | USER: 26 (24×200, 2×403) | — | BRANCH_MANAGER: 18 (4×200, 14×403) | HRMS_MANAGER: 18 (18×200) |
+| cattaneo-davide | USER: 26 (24×200, 2×403) | — | BRANCH_MANAGER: 18 (4×200, 14×403) | HRMS_MANAGER: 18 (18×200) |
+| conti-valentina | MANAGER: 26 (26×200) | MANAGER: 12 (12×200) | CEO: 19 (15×200, 4×403) | HRMS_MANAGER: 19 (19×200) |
+| de-rosa-andrea | USER: 26 (24×200, 2×403) | — | TEAM_LEADER: 18 (4×200, 14×403) | HRMS_MANAGER: 18 (18×200) |
+| esposito-alice | TEAM_LEADER: 26 (24×200, 2×403) | TEAM_LEADER: 12 (3×200, 9×403) | CEO: 18 (14×200, 4×403) | HRMS_MANAGER: 18 (18×200) |
+| fiore-gabriele | USER: 26 (24×200, 2×403) | — | BRANCH_MANAGER: 18 (4×200, 14×403) | HRMS_MANAGER: 18 (18×200) |
+| fiore-tommaso | BRANCH_MANAGER: 26 (24×200, 2×403) | BRANCH_MANAGER: 12 (3×200, 9×403) | MANAGER: 18 (18×200) | HRMS_MANAGER: 18 (18×200) |
+| gallo-roberta | USER: 26 (24×200, 2×403) | — | BRANCH_MANAGER: 18 (4×200, 14×403) | HRMS_MANAGER: 18 (18×200) |
+| gatti-alessandro | BRANCH_MANAGER: 26 (24×200, 2×403) | BRANCH_MANAGER: 12 (3×200, 9×403) | MANAGER: 18 (18×200) | HRMS_MANAGER: 18 (18×200) |
+| giuliani-walter | USER: 26 (24×200, 2×403) | — | TEAM_LEADER: 18 (4×200, 14×403) | HRMS_MANAGER: 19 (19×200) |
+| longo-yuri | USER: 26 (24×200, 2×403) | — | BRANCH_MANAGER: 18 (4×200, 14×403) | HRMS_MANAGER: 18 (18×200) |
+| marchetti-federica | CEO: 26 (26×200) | CEO: 12 (9×200, 3×403) | — | HRMS_MANAGER: 18 (18×200) |
+| mariani-elisa | USER: 26 (24×200, 2×403) | — | BRANCH_MANAGER: 18 (4×200, 14×403) | HRMS_MANAGER: 18 (18×200) |
+| martini-riccardo | MANAGER: 26 (26×200) | MANAGER: 12 (12×200) | MANAGER: 19 (19×200) | HRMS_MANAGER: 19 (19×200) |
+| messina-alberto | USER: 26 (24×200, 2×403) | — | TEAM_LEADER: 18 (4×200, 14×403) | HRMS_MANAGER: 18 (18×200) |
+| moretti-valentina | USER: 26 (24×200, 2×403) | — | MANAGER: 18 (18×200) | HRMS_MANAGER: 18 (18×200) |
+| rossi-roberta | USER: 26 (24×200, 2×403) | — | TEAM_LEADER: 18 (4×200, 14×403) | HRMS_MANAGER: 18 (18×200) |
+| serra-claudia | MANAGER: 26 (26×200) | MANAGER: 12 (12×200) | MANAGER: 18 (18×200) | HRMS_MANAGER: 18 (18×200) |
+| _hr (una volta) | | | | HRMS_MANAGER: 7 (7×200) |
+| _vertice (una volta) | | | | CEO: 5 (3×200, 2×403) |
+
+Che cosa dicono i 403, già come risultato del giro:
+
+- Il capo diretto con profilo BRANCH_MANAGER o TEAM_LEADER (11 persone su 20) non legge niente della persona oltre ai quattro confronti di matching: 14 rotte su 18 rifiutate, comprese valutazioni, obiettivi, candidature di successione e piani di carriera.
+- La direttrice generale (CEO) come capo non legge rischio di uscita, previsioni, evidenze e sintesi della storia delle persone; nella vista una volta sola non legge lo stato di salute dell'organizzazione né i suggerimenti del consigliere (`/v1/org-health` e `/v1/advisor/suggestions` rispondono 403).
+- Da capo, BRANCH_MANAGER e TEAM_LEADER non leggono le analisi della propria struttura (presenze, straordinari, KPI, forza lavoro, rischio, lacune, nine-box); il CEO non legge i tre insights.
+- `/v1/user-career-plans` e `/v1/user-target-positions` senza filtro rispondono 403 a ogni persona: non sono rotte personali, e la persona vede il proprio obiettivo di carriera solo da `/v1/me/career`.
+
+Non raccolto: niente. Il capo di Marchetti Federica non esiste (vertice), quindi per lei non c'è la vista del capo. `/v1/successor-readiness` si è chiamata per ogni candidatura restituita a quel punto di vista; dove la candidatura è rifiutata (403) la prontezza non si è potuta chiedere.
+
+### Scritture causate dalla raccolta
+
+Contatori di scrittura del database letti prima e dopo la corsa principale (`piattaforma/_scritture_prima.txt`, `_scritture_dopo.txt`); la ripresa non è coperta dai contatori. Cambiano solo quattro tabelle:
+
+- `sys.sys_auth_login_events` +45 e `sys.sys_auth_refresh_tokens` +43 inserite e +15 aggiornate: gli accessi e le sessioni (la tabella conta anche gli accessi di altri nello stesso intervallo).
+- `audit.registro_scritture` +37 nell'intervallo dei contatori, 39 in tutto il giro: le richieste di scelta del profilo (`POST /v1/auth/active-role`, 19 accettate e 20 rifiutate), registrate come ogni scrittura.
+- `sys.sys_advisor_suggestions` 91 righe inserite e 90 cancellate alle 04:01 UTC: le ha scritte la GET `/v1/advisor/suggestions` della vista HR, perché il servizio rigenera e registra i suggerimenti del tenant a ogni lettura (`apps/api/src/modules/advisor/service.ts`, `replaceSuggestions`). Non è una scrittura oltre l'accesso voluta dal giro, ma una GET che scrive per costruzione; il risultato è funzione delle scorecard, quindi la stessa chiamata di un utente HR avrebbe dato lo stesso stato. La segnalo come difetto di classe (una lettura che scrive) per il giro 1.
+
+Le GET senza l'intestazione di superficie non hanno scritto righe d'uso in `audit.valore_eventi` (contatore invariato).

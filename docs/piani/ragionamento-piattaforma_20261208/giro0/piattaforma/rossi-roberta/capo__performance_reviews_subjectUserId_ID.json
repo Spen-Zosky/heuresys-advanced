@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Cattaneo, Benedetta",
+ "metodo": "GET",
+ "path": "/v1/performance-reviews?subjectUserId=3d8156ce-c028-4412-b342-5b1dc9e63d29",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T04:10:14.818Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: performance-review:read",
+   "requestId": "1ed1794e-111e-4084-8541-9e2d8a43b430"
+  }
+ }
+}

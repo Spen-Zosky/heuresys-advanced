@@ -1,0 +1,31 @@
+{
+ "vista": "persona",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fiore, Tommaso",
+ "metodo": "GET",
+ "path": "/v1/me/profile",
+ "stato": 200,
+ "ms": 15,
+ "raccolto_il": "2026-12-08T04:04:19.806Z",
+ "corpo": {
+  "userId": "a5e1d8ab-192a-414d-9294-ccb69aeca7d3",
+  "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+  "email": "tommaso.fiore@rtl-bank.org",
+  "displayName": "Tommaso Fiore",
+  "locale": "it-IT",
+  "timezone": "Europe/Rome",
+  "roles": [
+   "BRANCH_MANAGER",
+   "USER"
+  ],
+  "bio": "Hello world",
+  "pictureUri": null,
+  "phone": null,
+  "linkedinUri": null,
+  "contactPrefs": {},
+  "metadata": {},
+  "createdAt": "2026-05-30T17:09:32.739Z",
+  "updatedAt": "2026-08-27T10:09:39.022Z"
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con BRANCH_MANAGER pi\u00f9 USER"
+}

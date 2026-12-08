@@ -1,0 +1,179 @@
+{
+ "vista": "persona",
+ "profilo": "TEAM_LEADER",
+ "chi": "Esposito, Alice",
+ "metodo": "GET",
+ "path": "/v1/me/certifications",
+ "stato": 200,
+ "ms": 22,
+ "raccolto_il": "2026-12-08T04:03:11.583Z",
+ "corpo": {
+  "items": [
+   {
+    "userCertificationId": "6abe35df-5ddc-41f6-8588-85c2ada8be41",
+    "name": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+    "issuer": "INAIL",
+    "issuedDate": "2026-11-11",
+    "expiresDate": "2031-11-11",
+    "credentialId": null,
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "allinea": "N",
+     "validity_months": "60"
+    },
+    "createdAt": "2026-11-11T17:42:04.996Z",
+    "updatedAt": "2026-11-11T17:42:04.996Z"
+   },
+   {
+    "userCertificationId": "302c5bcc-9a13-58a2-9954-908d76dd4427",
+    "name": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+    "issuer": "INAIL",
+    "issuedDate": "2025-07-14",
+    "expiresDate": "2027-07-31",
+    "credentialId": "ATT-0B5359DA10",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 3
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "b9443f6c-0f61-4f04-93bb-dd8f1a82ec89",
+    "name": "Antiriciclaggio AML Specialist",
+    "issuer": "AICOM",
+    "issuedDate": "2024-12-08",
+    "expiresDate": "2028-06-26",
+    "credentialId": "CRED-51e989a2-8a56",
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "validity_months": "24",
+     "verification_status": "verified",
+     "legacy_employee_certification_id": "a340c2da-4ace-42ae-b202-39ef3790df29"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "08671852-4a03-40dd-9573-66eb7f012475",
+    "name": "Certificazione Interna Leadership",
+    "issuer": "Internal",
+    "issuedDate": "2024-06-17",
+    "expiresDate": "2027-12-16",
+    "credentialId": "CRED-51e989a2-7603",
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "t",
+     "verification_status": "verified",
+     "legacy_employee_certification_id": "6f30699d-606b-4dbe-98b2-822facaf3d05"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "2d98450b-13e1-5038-a63e-bb0f0097bcb2",
+    "name": "Formazione dirigenti per la sicurezza (D.Lgs 81/08)",
+    "issuer": "INAIL",
+    "issuedDate": "2023-07-21",
+    "expiresDate": "2028-07-30",
+    "credentialId": "ATT-0D49DC851D",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 2
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "7627ed21-351e-5e7f-8fc6-687ff878e1b4",
+    "name": "Sicurezza Base D.Lgs 81/08",
+    "issuer": "INAIL",
+    "issuedDate": "2023-07-15",
+    "expiresDate": "2028-07-30",
+    "credentialId": "ATT-0B949E4E0D",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 2
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "37b9afb6-1ba8-5106-a11b-670284d63602",
+    "name": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+    "issuer": "INAIL",
+    "issuedDate": "2023-07-13",
+    "expiresDate": "2025-07-31",
+    "credentialId": "ATT-FA3CA92FC4",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 2
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "26c00100-262d-55a3-bbcb-237076f6048b",
+    "name": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+    "issuer": "INAIL",
+    "issuedDate": "2021-07-17",
+    "expiresDate": "2023-08-01",
+    "credentialId": "ATT-F35759DB67",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "d433f03f-474e-5875-b079-d3e7d4e121db",
+    "name": "Formazione dirigenti per la sicurezza (D.Lgs 81/08)",
+    "issuer": "INAIL",
+    "issuedDate": "2018-07-25",
+    "expiresDate": "2023-08-01",
+    "credentialId": "ATT-8E01F97FBC",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "0793c314-5f80-522e-9a57-3d9eaa24589f",
+    "name": "Sicurezza Base D.Lgs 81/08",
+    "issuer": "INAIL",
+    "issuedDate": "2018-07-23",
+    "expiresDate": "2023-08-01",
+    "credentialId": "ATT-F7B7E6ECA2",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   }
+  ],
+  "total": 10
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con TEAM_LEADER pi\u00f9 USER"
+}

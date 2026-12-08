@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Cattaneo, Benedetta",
+ "metodo": "GET",
+ "path": "/v1/insights/users/20b9f687-8b9a-41b9-a677-ec6d55fe2de2/flight-risk",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T04:10:10.686Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: insights:view",
+   "requestId": "09c174fc-be67-4058-bec6-7bdb75a82ae2"
+  }
+ }
+}

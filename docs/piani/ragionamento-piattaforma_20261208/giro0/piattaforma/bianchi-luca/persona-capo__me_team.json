@@ -1,0 +1,159 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Bianchi, Luca",
+ "metodo": "GET",
+ "path": "/v1/me/team",
+ "stato": 200,
+ "ms": 30,
+ "raccolto_il": "2026-12-08T03:57:25.523Z",
+ "corpo": {
+  "teams": [
+   {
+    "teamId": "027ac6a8-5830-4b18-adef-4cb68186bcf6",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "code": "TM-BACKOFF",
+    "name": "Squadra Back Office",
+    "organizationUnitId": "52c07fa8-a3dc-480a-ad1c-33c0a97d2212",
+    "leadUserId": "4713beaf-b74d-46d7-8b79-13805cb43f3e",
+    "isActive": true,
+    "metadata": {
+     "ou_code": "DIR-BACKOFF",
+     "derived_from": "organization_unit"
+    },
+    "memberCount": 7,
+    "createdAt": "2026-06-01T22:52:36.725Z",
+    "updatedAt": "2026-08-04T19:50:09.417Z",
+    "members": [
+     {
+      "userId": "4713beaf-b74d-46d7-8b79-13805cb43f3e",
+      "role": "LEAD",
+      "email": "luca.bianchi@rtl-bank.org",
+      "fullName": "Luca Bianchi",
+      "isActive": true
+     },
+     {
+      "userId": "eab5e9fa-f472-47b0-823b-bd2ce663fd5d",
+      "role": "MEMBER",
+      "email": "giorgio.mancini@rtl-bank.org",
+      "fullName": "Giorgio Mancini",
+      "isActive": true
+     },
+     {
+      "userId": "35debc04-d8a5-420e-a628-8246010008fa",
+      "role": "MEMBER",
+      "email": "giuseppe.ferri@rtl-bank.org",
+      "fullName": "Giuseppe Ferri",
+      "isActive": true
+     },
+     {
+      "userId": "c0838591-1451-441c-8651-ecaeb282ad57",
+      "role": "MEMBER",
+      "email": "ilaria.bruno@rtl-bank.org",
+      "fullName": "Ilaria Bruno",
+      "isActive": true
+     },
+     {
+      "userId": "ea6ea05b-6153-464b-8cd9-52af12b04f5a",
+      "role": "MEMBER",
+      "email": "luca.ferri@rtl-bank.org",
+      "fullName": "Luca Ferri",
+      "isActive": true
+     },
+     {
+      "userId": "cea6026b-4026-416c-9faf-593867fc8553",
+      "role": "MEMBER",
+      "email": "paolo.villa@rtl-bank.org",
+      "fullName": "Paolo Villa",
+      "isActive": true
+     },
+     {
+      "userId": "04a7a143-ca56-4f6c-9e6b-76d9ea05c523",
+      "role": "MEMBER",
+      "email": "tommaso.caputo@rtl-bank.org",
+      "fullName": "Tommaso Caputo",
+      "isActive": true
+     }
+    ]
+   },
+   {
+    "teamId": "e975b7ee-2349-47d6-85a7-ac3b1cbbcb24",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "code": "TM-OPS",
+    "name": "Squadra Operations",
+    "organizationUnitId": "3143be6b-fe95-4a00-9039-98edf7bf98bb",
+    "leadUserId": "4713beaf-b74d-46d7-8b79-13805cb43f3e",
+    "isActive": true,
+    "metadata": {
+     "ou_code": "DIV-OPS",
+     "derived_from": "organization_unit"
+    },
+    "memberCount": 2,
+    "createdAt": "2026-06-01T22:52:36.725Z",
+    "updatedAt": "2026-08-04T19:50:09.417Z",
+    "members": [
+     {
+      "userId": "4713beaf-b74d-46d7-8b79-13805cb43f3e",
+      "role": "LEAD",
+      "email": "luca.bianchi@rtl-bank.org",
+      "fullName": "Luca Bianchi",
+      "isActive": true
+     },
+     {
+      "userId": "7469f887-163d-4dce-ac22-e4105325e9b1",
+      "role": "MEMBER",
+      "email": "paolo.caputo@rtl-bank.org",
+      "fullName": "Paolo Caputo",
+      "isActive": true
+     }
+    ]
+   },
+   {
+    "teamId": "ad996888-4ea5-4fd7-85a2-36068f71096c",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "code": "TM-PAY",
+    "name": "Squadra Pagamenti",
+    "organizationUnitId": "aba2ff30-7350-4119-accb-549a68e537aa",
+    "leadUserId": "4713beaf-b74d-46d7-8b79-13805cb43f3e",
+    "isActive": true,
+    "metadata": {
+     "ou_code": "DIR-PAY",
+     "derived_from": "organization_unit"
+    },
+    "memberCount": 4,
+    "createdAt": "2026-06-01T22:52:36.725Z",
+    "updatedAt": "2026-08-04T19:50:09.417Z",
+    "members": [
+     {
+      "userId": "4713beaf-b74d-46d7-8b79-13805cb43f3e",
+      "role": "LEAD",
+      "email": "luca.bianchi@rtl-bank.org",
+      "fullName": "Luca Bianchi",
+      "isActive": true
+     },
+     {
+      "userId": "ee67d9da-ef77-4405-918e-5ba3bc0864c6",
+      "role": "MEMBER",
+      "email": "andrea.derosa@rtl-bank.org",
+      "fullName": "Andrea De Rosa",
+      "isActive": true
+     },
+     {
+      "userId": "1b620487-9411-40d4-a215-286c4624548f",
+      "role": "MEMBER",
+      "email": "cristina.ferri@rtl-bank.org",
+      "fullName": "Cristina Ferri",
+      "isActive": true
+     },
+     {
+      "userId": "97a6afee-d961-426b-8bcd-16c0b118b1a9",
+      "role": "MEMBER",
+      "email": "marta.russo@rtl-bank.org",
+      "fullName": "Marta Russo",
+      "isActive": true
+     }
+    ]
+   }
+  ]
+ }
+}

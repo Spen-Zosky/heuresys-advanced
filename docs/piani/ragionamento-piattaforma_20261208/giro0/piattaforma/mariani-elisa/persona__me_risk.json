@@ -1,0 +1,44 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Mariani, Elisa",
+ "metodo": "GET",
+ "path": "/v1/me/risk",
+ "stato": 200,
+ "ms": 18,
+ "raccolto_il": "2026-12-08T04:08:26.878Z",
+ "corpo": {
+  "flightRisk": {
+   "value": 18.74,
+   "band": "LOW",
+   "modelVersion": "flight-risk-v1",
+   "computedAt": "2026-12-08T02:17:05.758Z"
+  },
+  "succession": [
+   {
+    "positionId": "3c4f333f-174f-4ed0-8eca-158bf5dcafd7",
+    "positionTitle": "Responsabile della Divisione Finanza e Amministrazione",
+    "value": 86.01,
+    "horizon": "READY_NOW",
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "positionId": "3cbdf10f-c4fd-4063-b20e-88ede2d2a3af",
+    "positionTitle": "Gestore Piccole Imprese",
+    "value": 85.92,
+    "horizon": "READY_NOW",
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "positionId": "ac64f13a-8709-4764-a867-3ba95d6ddcd3",
+    "positionTitle": "Analista Bilancio e Segnalazioni",
+    "value": 85.94,
+    "horizon": "READY_NOW",
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   }
+  ]
+ }
+}

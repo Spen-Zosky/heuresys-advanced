@@ -1,0 +1,162 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/learning-gaps?userId=ff58929e-7740-4529-b82d-8f3a36ad95cb",
+ "stato": 200,
+ "ms": 12,
+ "raccolto_il": "2026-12-08T04:01:36.089Z",
+ "corpo": {
+  "items": [
+   {
+    "learningGapId": "880ffdd8-f654-44ce-b595-87d565e8ceb6",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "ff58929e-7740-4529-b82d-8f3a36ad95cb",
+    "userName": "Longo, Yuri",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Leadership",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 2,
+      "gapSeverity": null
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 1,
+      "gapSeverity": null
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 54.6,
+    "severity": "HIGH",
+    "detectedAt": "2026-02-16T16:43:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "c67029a6-9d31-4cbc-b98e-a0600d7b588e",
+      "skill_gaps": [
+       {
+        "gap": 2,
+        "skill": "Leadership"
+       },
+       {
+        "gap": 1,
+        "skill": "Project Management"
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "individual",
+      "coverage_score": 43.8,
+      "proficiency_score": 87.1
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   },
+   {
+    "learningGapId": "2f124b28-9b0f-4ae5-914e-1cfba5fa97fb",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "ff58929e-7740-4529-b82d-8f3a36ad95cb",
+    "userName": "Longo, Yuri",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Data Analysis",
+      "currentLevel": 1,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "moderate"
+     },
+     {
+      "skillName": "Customer Insight",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Risk Management",
+      "currentLevel": 3,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Regulatory Knowledge",
+      "currentLevel": 1,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Risk Management",
+      "currentLevel": 3,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "significant"
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 75.72,
+    "severity": "MEDIUM",
+    "detectedAt": "2025-06-11T14:08:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "cec5101b-e3b3-4a8a-af6a-c19c64268cec",
+      "skill_gaps": [
+       {
+        "skill_name": "Data Analysis",
+        "gap_severity": "moderate",
+        "target_level": 3,
+        "current_level": 1
+       },
+       {
+        "skill_name": "Customer Insight",
+        "gap_severity": "significant",
+        "target_level": 3,
+        "current_level": 3
+       },
+       {
+        "skill_name": "Risk Management",
+        "gap_severity": "minor",
+        "target_level": 4,
+        "current_level": 3
+       },
+       {
+        "skill_name": "Regulatory Knowledge",
+        "gap_severity": "significant",
+        "target_level": 5,
+        "current_level": 1
+       },
+       {
+        "skill_name": "Risk Management",
+        "gap_severity": "significant",
+        "target_level": 4,
+        "current_level": 3
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "succession_readiness",
+      "coverage_score": 95,
+      "proficiency_score": 71.41
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   }
+  ],
+  "total": 2
+ }
+}

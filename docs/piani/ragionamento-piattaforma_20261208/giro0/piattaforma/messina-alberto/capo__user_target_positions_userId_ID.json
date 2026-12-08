@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Cattaneo, Benedetta",
+ "metodo": "GET",
+ "path": "/v1/user-target-positions?userId=20b9f687-8b9a-41b9-a677-ec6d55fe2de2",
+ "stato": 403,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T04:10:12.565Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "b5b6d68c-7a19-4eea-ab8d-b79102d14ece"
+  }
+ }
+}

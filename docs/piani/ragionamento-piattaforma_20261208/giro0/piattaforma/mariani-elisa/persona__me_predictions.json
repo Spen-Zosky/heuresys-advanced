@@ -1,0 +1,51 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Mariani, Elisa",
+ "metodo": "GET",
+ "path": "/v1/me/predictions",
+ "stato": 200,
+ "ms": 10,
+ "raccolto_il": "2026-12-08T04:08:27.198Z",
+ "corpo": {
+  "items": [
+   {
+    "predictionId": "3aa37753-88e0-4973-9e3d-5e3a14af7f3d",
+    "type": "GENERIC",
+    "value": 0.995,
+    "label": "low_risk",
+    "confidence": 0.91,
+    "computedAt": "2025-12-12T04:34:03.615Z",
+    "validUntil": "2026-01-11T04:34:03.615Z",
+    "modelName": null,
+    "modelVersion": null,
+    "modelAlgorithm": null
+   },
+   {
+    "predictionId": "7852a13d-d2e5-4b6c-9aad-4a99e2f9c2de",
+    "type": "PERFORMANCE",
+    "value": 2.22,
+    "label": null,
+    "confidence": null,
+    "computedAt": "2025-12-12T04:30:21.133Z",
+    "validUntil": null,
+    "modelName": "Previsione delle prestazioni",
+    "modelVersion": "1",
+    "modelAlgorithm": "gradient_boosting"
+   },
+   {
+    "predictionId": "5462c26b-a603-48a4-8204-1f4783912871",
+    "type": "TURNOVER",
+    "value": 0.8978,
+    "label": "medium",
+    "confidence": 0.8978,
+    "computedAt": "2025-12-12T04:30:10.235Z",
+    "validUntil": "2026-01-11T04:30:10.235Z",
+    "modelName": "Modello di rischio di uscita",
+    "modelVersion": "1",
+    "modelAlgorithm": "random_forest"
+   }
+  ],
+  "total": 3
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fabbri, Daniela",
+ "metodo": "GET",
+ "path": "/v1/matching/users/69a302ac-46fb-4428-8b1f-b94e80a5e048/occupations",
+ "stato": 200,
+ "ms": 17,
+ "raccolto_il": "2026-12-08T04:06:05.206Z",
+ "corpo": {
+  "items": [
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/109e0a5d-203d-4af6-8f70-692111335ec3",
+    "label": "responsabile del servizio qualità",
+    "iscoCode": "1219",
+    "score": 0.6554557700493295
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/3c136897-4e0e-41ef-bb57-d8152323b93a",
+    "label": "responsabile di servizi alle imprese",
+    "iscoCode": "1219",
+    "score": 0.6552237867524541
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/e5a63940-57d3-4065-8713-74b4e2c93063",
+    "label": "responsabile beni e servizi",
+    "iscoCode": "2431",
+    "score": 0.6505627277074503
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/60082a99-d8ef-4e84-9290-78902681b6ed",
+    "label": "analista di business",
+    "iscoCode": "2421",
+    "score": 0.6419844446796259
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/5fd2980e-22c4-4ace-a394-190c76f4f539",
+    "label": "responsabile della documentazione TIC",
+    "iscoCode": "1330",
+    "score": 0.6406473941317611
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/89b85c45-ddc7-4fe1-be5a-d3db2be11f3b",
+    "label": "account manager per le TIC",
+    "iscoCode": "2434",
+    "score": 0.6405291561386468
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/a2ade835-81c2-452e-a4d8-a90348bbe378",
+    "label": "responsabile dei servizi post vendita",
+    "iscoCode": "1221",
+    "score": 0.6383031726815414
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/1242d99a-47f1-4a62-b884-33746db8a6ca",
+    "label": "responsabile del servizio di assistenza TIC",
+    "iscoCode": "3512",
+    "score": 0.6362209766986097
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/aaeec9a7-dc57-4485-890c-86b3eef735f9",
+    "label": "operatore del servizio assistenza TIC/operatrice del servizio assistenza TIC",
+    "iscoCode": "3512",
+    "score": 0.6362140087023082
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/f0ca39a8-1e30-487c-95f9-ef2d5e734adc",
+    "label": "responsabile operativo TIC",
+    "iscoCode": "1330",
+    "score": 0.6359712948925462
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 5
+ }
+}

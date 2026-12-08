@@ -1,0 +1,151 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Serra, Claudia",
+ "metodo": "GET",
+ "path": "/v1/me/career-paths",
+ "stato": 200,
+ "ms": 17,
+ "raccolto_il": "2026-12-08T04:11:55.489Z",
+ "corpo": {
+  "fromPositionTitle": "Responsabile della Direzione Istruttoria ed Erogazione",
+  "paths": [
+   {
+    "careerPathId": "c243c37d-843d-406c-a7f1-949208842726",
+    "code": "CAR-TJB-002",
+    "name": "Carriera nella Direzione Crediti: da Analista a Capo Divisione",
+    "kind": "VERTICAL",
+    "steps": [
+     {
+      "ordinal": 1,
+      "originPositionTitle": null,
+      "targetPositionTitle": "Analista Crediti",
+      "typicalDurationMonths": 24
+     },
+     {
+      "ordinal": 2,
+      "originPositionTitle": "Analista Crediti",
+      "targetPositionTitle": "Analista Crediti",
+      "typicalDurationMonths": 24
+     },
+     {
+      "ordinal": 3,
+      "originPositionTitle": "Analista Crediti",
+      "targetPositionTitle": "Responsabile della Direzione Istruttoria ed Erogazione",
+      "typicalDurationMonths": 24
+     },
+     {
+      "ordinal": 4,
+      "originPositionTitle": "Responsabile della Direzione Istruttoria ed Erogazione",
+      "targetPositionTitle": "Responsabile della Divisione Crediti",
+      "typicalDurationMonths": 24
+     }
+    ]
+   },
+   {
+    "careerPathId": "2e1734d2-9605-4160-9acd-4c1816bae6e0",
+    "code": "CAR-TJB-007",
+    "name": "Da Consulente di Filiale a Capo Divisione Crediti e Finanza",
+    "kind": "CROSS_FUNCTIONAL",
+    "steps": [
+     {
+      "ordinal": 1,
+      "originPositionTitle": null,
+      "targetPositionTitle": "Consulente Clientela",
+      "typicalDurationMonths": 24
+     },
+     {
+      "ordinal": 2,
+      "originPositionTitle": "Consulente Clientela",
+      "targetPositionTitle": "Analista Crediti",
+      "typicalDurationMonths": 24
+     },
+     {
+      "ordinal": 3,
+      "originPositionTitle": "Analista Crediti",
+      "targetPositionTitle": "Responsabile della Direzione Istruttoria ed Erogazione",
+      "typicalDurationMonths": 24
+     }
+    ]
+   },
+   {
+    "careerPathId": "0d0bdb44-1f0d-4302-99fe-2abeba8c3b38",
+    "code": "LEGACY_CP::aa6b90a6-b011-42c8-88e5-c2a93b5efbf4",
+    "name": "Percorso Corporate Banking",
+    "kind": "VERTICAL",
+    "steps": [
+     {
+      "ordinal": 1,
+      "originPositionTitle": null,
+      "targetPositionTitle": "Direttore di Filiale",
+      "typicalDurationMonths": 24
+     },
+     {
+      "ordinal": 2,
+      "originPositionTitle": "Direttore di Filiale",
+      "targetPositionTitle": "Analista Finanziario",
+      "typicalDurationMonths": 30
+     },
+     {
+      "ordinal": 3,
+      "originPositionTitle": "Analista Finanziario",
+      "targetPositionTitle": "Consulente Investimenti",
+      "typicalDurationMonths": 36
+     },
+     {
+      "ordinal": 4,
+      "originPositionTitle": "Consulente Investimenti",
+      "targetPositionTitle": "Analista Finanziario",
+      "typicalDurationMonths": 42
+     },
+     {
+      "ordinal": 5,
+      "originPositionTitle": "Analista Finanziario",
+      "targetPositionTitle": "Responsabile della Divisione Finanza e Amministrazione",
+      "typicalDurationMonths": 48
+     }
+    ]
+   },
+   {
+    "careerPathId": "85d2d43b-d347-47cc-a522-8e8ea432b4cb",
+    "code": "LEGACY_CP::3c0456f4-cc7f-4adb-9bf8-e1026ef08f42",
+    "name": "Percorso Direttivo",
+    "kind": "CROSS_FUNCTIONAL",
+    "steps": [
+     {
+      "ordinal": 1,
+      "originPositionTitle": null,
+      "targetPositionTitle": "Direttore di Filiale",
+      "typicalDurationMonths": 24
+     },
+     {
+      "ordinal": 2,
+      "originPositionTitle": "Direttore di Filiale",
+      "targetPositionTitle": "Direttore di Filiale",
+      "typicalDurationMonths": 30
+     },
+     {
+      "ordinal": 3,
+      "originPositionTitle": "Direttore di Filiale",
+      "targetPositionTitle": "Direttore di Filiale",
+      "typicalDurationMonths": 36
+     },
+     {
+      "ordinal": 4,
+      "originPositionTitle": "Direttore di Filiale",
+      "targetPositionTitle": "Direttore Rischi",
+      "typicalDurationMonths": 42
+     },
+     {
+      "ordinal": 5,
+      "originPositionTitle": "Direttore Rischi",
+      "targetPositionTitle": "Direttore Generale",
+      "typicalDurationMonths": 48
+     }
+    ]
+   }
+  ],
+  "plans": []
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con MANAGER pi\u00f9 USER"
+}

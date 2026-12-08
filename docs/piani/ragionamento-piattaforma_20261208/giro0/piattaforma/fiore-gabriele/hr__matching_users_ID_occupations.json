@@ -1,0 +1,76 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/matching/users/b4499c61-10d5-4a91-b81f-cc4205376d2e/occupations",
+ "stato": 200,
+ "ms": 11,
+ "raccolto_il": "2026-12-08T04:01:18.698Z",
+ "corpo": {
+  "items": [
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/5e5b1b61-1351-4d3b-a293-deb3661715dd",
+    "label": "controllore finanziario",
+    "iscoCode": "2411",
+    "score": 0.6192895411664333
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/1ad59946-d13e-441e-9b36-56e1df055e21",
+    "label": "revisore finanziario",
+    "iscoCode": "2411",
+    "score": 0.612305788982173
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/60082a99-d8ef-4e84-9290-78902681b6ed",
+    "label": "analista di business",
+    "iscoCode": "2421",
+    "score": 0.6090503864019222
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/caafca69-9faa-4850-8930-a3fa07fea4e6",
+    "label": "analista contabile",
+    "iscoCode": "2411",
+    "score": 0.6079745062050811
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/207d7b18-6540-432e-8aa6-785ed434572f",
+    "label": "responsabile business intelligence",
+    "iscoCode": "2421",
+    "score": 0.6044141004307128
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/8d586ee9-0ab1-4155-a3b0-2ca786c8e48c",
+    "label": "analista finanziario/analista finanziaria",
+    "iscoCode": "2413",
+    "score": 0.6007407276314563
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/4e4a291d-1d38-4c5a-812a-5827d0691b11",
+    "label": "analista di bilancio",
+    "iscoCode": "2411",
+    "score": 0.5971903374954243
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/4b3201cb-ffc5-4f61-9fc3-5c0f0038fa5f",
+    "label": "responsabile dell’analisi commerciale TIC",
+    "iscoCode": "2511",
+    "score": 0.594662073253889
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/84871c2a-abd1-45eb-b03a-65e51a26fd84",
+    "label": "analista dei costi",
+    "iscoCode": "2411",
+    "score": 0.5888841160651913
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+    "label": "analista dei dati",
+    "iscoCode": "2511",
+    "score": 0.5877789660259133
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 5
+ }
+}

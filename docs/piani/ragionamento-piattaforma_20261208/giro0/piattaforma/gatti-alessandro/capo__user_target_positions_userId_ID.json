@@ -1,0 +1,45 @@
+{
+ "vista": "capo",
+ "profilo": "MANAGER",
+ "chi": "Martini, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/user-target-positions?userId=6dfdd588-013c-488f-822b-31ade7a0b8b7",
+ "stato": 200,
+ "ms": 10,
+ "raccolto_il": "2026-12-08T04:05:04.853Z",
+ "corpo": {
+  "items": [
+   {
+    "userTargetPositionId": "3af40f3b-5c61-5180-984b-dbfdfde1efd8",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "6dfdd588-013c-488f-822b-31ade7a0b8b7",
+    "positionId": "bed6bf77-eb00-400b-a614-50e378a3a7ae",
+    "horizon": "LONG_TERM",
+    "reviewStatus": "APPROVED",
+    "reviewerUserId": "a6494c95-206d-45d8-b19f-12eb20a0a230",
+    "reviewNotes": "Obiettivo condiviso in sede di colloquio di sviluppo.",
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-08-07T10:54:55.320Z",
+    "updatedAt": "2026-11-11T17:42:04.996Z"
+   },
+   {
+    "userTargetPositionId": "43e53834-ef57-5cb6-8bb2-47791bb38263",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "6dfdd588-013c-488f-822b-31ade7a0b8b7",
+    "positionId": "000006b3-996d-4b88-9fe4-a83733b0684f",
+    "horizon": "LONG_TERM",
+    "reviewStatus": "APPROVED",
+    "reviewerUserId": "72c5d9ca-d2dd-4a89-bfcc-5df7b0c11413",
+    "reviewNotes": "Obiettivo condiviso in sede di colloquio di sviluppo.",
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-07-28T16:27:02.629Z",
+    "updatedAt": "2026-07-28T16:27:02.629Z"
+   }
+  ],
+  "total": 2
+ }
+}

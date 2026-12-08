@@ -1,0 +1,63 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Moretti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/me/gaps",
+ "stato": 200,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T04:10:46.319Z",
+ "corpo": {
+  "items": [
+   {
+    "learningGapId": "d2101cbe-d55a-4ae2-8b03-1716575314b5",
+    "skillId": null,
+    "positionId": null,
+    "skillGaps": [
+     {
+      "skillName": "Leadership",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 2,
+      "gapSeverity": null
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 1,
+      "gapSeverity": null
+     }
+    ],
+    "severity": "MEDIUM",
+    "score": 81.4,
+    "detectedAt": "2026-04-13T11:10:00.000Z"
+   },
+   {
+    "learningGapId": "83878ef1-0ebd-4361-b24e-361be412b5b7",
+    "skillId": null,
+    "positionId": null,
+    "skillGaps": [
+     {
+      "skillName": "Negotiation",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Customer Insight",
+      "currentLevel": 2,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "significant"
+     }
+    ],
+    "severity": "MEDIUM",
+    "score": 72.58,
+    "detectedAt": "2026-03-19T17:51:00.000Z"
+   }
+  ],
+  "total": 2
+ }
+}

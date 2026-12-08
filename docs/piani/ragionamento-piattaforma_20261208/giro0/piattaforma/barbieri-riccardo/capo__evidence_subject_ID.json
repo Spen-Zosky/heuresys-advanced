@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Lombardi, Matteo",
+ "metodo": "GET",
+ "path": "/v1/evidence/subject/ccaf1a08-0766-4735-80fe-9d46b050cd36",
+ "stato": 403,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T03:56:51.125Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: evidence:read",
+   "requestId": "d17aacf1-2d0c-4963-a3cd-47b64b0ceacf"
+  }
+ }
+}

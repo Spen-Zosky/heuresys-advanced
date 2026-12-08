@@ -1,0 +1,17 @@
+{
+ "vista": "persona-capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fiore, Tommaso",
+ "metodo": "GET",
+ "path": "/v1/insights/flight-risk",
+ "stato": 403,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T04:04:24.719Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: insights:view",
+   "requestId": "c9c0c4c8-6ce4-4175-b727-74274c876f69"
+  }
+ }
+}

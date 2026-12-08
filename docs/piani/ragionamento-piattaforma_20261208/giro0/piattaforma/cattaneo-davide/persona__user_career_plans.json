@@ -1,0 +1,17 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Cattaneo, Davide",
+ "metodo": "GET",
+ "path": "/v1/user-career-plans",
+ "stato": 403,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T03:59:49.235Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "1e62bda8-9c7f-4236-ab98-1c78ad0b596a"
+  }
+ }
+}

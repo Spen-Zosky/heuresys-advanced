@@ -1,0 +1,86 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/matching/users/b4499c61-10d5-4a91-b81f-cc4205376d2e/job-roles",
+ "stato": 200,
+ "ms": 13,
+ "raccolto_il": "2026-12-08T04:01:18.536Z",
+ "corpo": {
+  "items": [
+   {
+    "jobRoleId": "e25e8391-a72d-4516-918d-0aa2744f173e",
+    "jobRoleCode": "PROTO-2-13",
+    "jobRoleName": "controllore finanziario",
+    "seniorityLevel": "MID",
+    "score": 0.7082594513127217
+   },
+   {
+    "jobRoleId": "208df728-9931-4e5a-a732-ab3c2bf1246a",
+    "jobRoleCode": "RTL-ROLE-ANALISTA-BILANCIO",
+    "jobRoleName": "Analista Bilancio e Segnalazioni",
+    "seniorityLevel": "MID",
+    "score": 0.7047245707987329
+   },
+   {
+    "jobRoleId": "ea359f3f-84ff-424b-bd37-ff43d2e405f4",
+    "jobRoleCode": "PROTO-2-9",
+    "jobRoleName": "analista dei costi",
+    "seniorityLevel": "MID",
+    "score": 0.701466739550433
+   },
+   {
+    "jobRoleId": "a1efe9c2-8d2d-4cf7-afad-df0d9e7265a6",
+    "jobRoleCode": "RTL-FIN-RPT",
+    "jobRoleName": "analista financial reporting",
+    "seniorityLevel": "MID",
+    "score": 0.6937167326401908
+   },
+   {
+    "jobRoleId": "3966e441-f4ed-4912-a68e-ab7db1125ef2",
+    "jobRoleCode": "PROTO-2-2",
+    "jobRoleName": "consulente finanziario corporate",
+    "seniorityLevel": "MID",
+    "score": 0.6788789780892976
+   },
+   {
+    "jobRoleId": "b4e25125-83d8-4555-96d7-c462e0874b96",
+    "jobRoleCode": "PROTO-2-8",
+    "jobRoleName": "consulente finanziario corporate",
+    "seniorityLevel": "MID",
+    "score": 0.6788789780892976
+   },
+   {
+    "jobRoleId": "eeedf705-2cb4-4897-b80e-e16fb1e9ee7b",
+    "jobRoleCode": "RTL-ROLE-ANALISTA-FINANZIARIO",
+    "jobRoleName": "Analista Finanziario",
+    "seniorityLevel": "MID",
+    "score": 0.6710292294739055
+   },
+   {
+    "jobRoleId": "5b04c121-1211-451d-a9f5-4e6ac0ec3eed",
+    "jobRoleCode": "RTL-ROLE-ANALISTA-MONITORAGGIO",
+    "jobRoleName": "Analista Monitoraggio Crediti",
+    "seniorityLevel": "MID",
+    "score": 0.6706485626608437
+   },
+   {
+    "jobRoleId": "140c7b31-bb5a-4495-865c-590512d5fc29",
+    "jobRoleCode": "PROTO-2-3",
+    "jobRoleName": "pianificatore finanziario",
+    "seniorityLevel": "MID",
+    "score": 0.668171244761215
+   },
+   {
+    "jobRoleId": "ac80c5fd-8bc9-44f7-8d3b-a44e7026d976",
+    "jobRoleCode": "RTL-ROLE-RESP-BILANCIO",
+    "jobRoleName": "Responsabile Direzione Bilancio e Segnalazioni",
+    "seniorityLevel": "LEAD",
+    "score": 0.6647386668805393
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 5
+ }
+}

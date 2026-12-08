@@ -1,0 +1,147 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/talent-review/readiness?userId=a5e1d8ab-192a-414d-9294-ccb69aeca7d3",
+ "stato": 200,
+ "ms": 12,
+ "raccolto_il": "2026-12-08T04:01:22.659Z",
+ "corpo": {
+  "items": [
+   {
+    "readinessScoreId": "368ce89e-ae95-45b5-bc6c-ae9640c7a5ce",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "a5e1d8ab-192a-414d-9294-ccb69aeca7d3",
+    "subjectUserName": "Fiore, Tommaso",
+    "positionId": "d7c8854c-7d8c-44f9-9886-b09ce189d43f",
+    "positionTitle": "Operatore Titoli",
+    "horizon": "READY_1_YEAR",
+    "value": 66,
+    "payload": {
+     "legacy": {
+      "source_id": "98e9b4c2-87dd-49e1-91a2-effa4f765fb4",
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_1_year"
+     }
+    },
+    "computedAt": "2026-06-03T20:53:49.563Z",
+    "createdAt": "2026-06-03T20:53:49.563Z"
+   }
+  ],
+  "total": 1,
+  "equita": {
+   "esito": "NON_SUPERATO",
+   "raccomandabile": false,
+   "metodo": "equita-quattro-quinti@1.1.0",
+   "soglia": 0.8,
+   "minimoGruppo": 5,
+   "esitoFavorevole": "PRONTO_ENTRO_6_MESI",
+   "persone": 88,
+   "tratti": [
+    {
+     "tratto": "GENERE",
+     "esito": "SUPERATO",
+     "rapporto": 0.95,
+     "gruppoMenoFavorito": "MALE",
+     "gruppoPiuFavorito": "FEMALE",
+     "gruppi": [
+      {
+       "gruppo": "FEMALE",
+       "quota": 0.21,
+       "confrontato": true
+      },
+      {
+       "gruppo": "MALE",
+       "quota": 0.2,
+       "confrontato": true
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "ETA",
+     "esito": "NON_SUPERATO",
+     "rapporto": 0.41,
+     "gruppoMenoFavorito": "DA_40_A_49",
+     "gruppoPiuFavorito": "DA_50_IN_SU",
+     "gruppi": [
+      {
+       "gruppo": "DA_30_A_39",
+       "quota": 0.22,
+       "confrontato": true
+      },
+      {
+       "gruppo": "DA_40_A_49",
+       "quota": 0.17,
+       "confrontato": true
+      },
+      {
+       "gruppo": "DA_50_IN_SU",
+       "quota": 0.4,
+       "confrontato": true
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "NAZIONALITA",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "IT",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "STATO_CIVILE",
+     "esito": "NON_SUPERATO",
+     "rapporto": 0.58,
+     "gruppoMenoFavorito": "SINGLE",
+     "gruppoPiuFavorito": "DIVORCED",
+     "gruppi": [
+      {
+       "gruppo": "DIVORCED",
+       "quota": 0.29,
+       "confrontato": true
+      },
+      {
+       "gruppo": "MARRIED",
+       "quota": 0.19,
+       "confrontato": true
+      },
+      {
+       "gruppo": "SINGLE",
+       "quota": 0.17,
+       "confrontato": true
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    }
+   ],
+   "ingressi": [
+    "readiness_level"
+   ],
+   "ingressiProtetti": [],
+   "ingressiVicini": [],
+   "calcolatoIl": "2026-12-08T04:01:22.653Z"
+  }
+ }
+}

@@ -1,0 +1,183 @@
+{
+ "vista": "persona",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fiore, Tommaso",
+ "metodo": "GET",
+ "path": "/v1/mandatory-training",
+ "stato": 200,
+ "ms": 36,
+ "raccolto_il": "2026-12-08T04:04:23.708Z",
+ "corpo": {
+  "totals": {
+   "all": 112,
+   "people": 5,
+   "byState": {
+    "COMPLETATA": 99,
+    "ESONERATA": 0,
+    "SCADUTA": 0,
+    "IN_SCADENZA": 0,
+    "IN_CORSO": 10,
+    "DA_INIZIARE": 3
+   }
+  },
+  "items": [
+   {
+    "assignmentId": "a94eb118-0a85-41c5-b924-fa789ba76227",
+    "userId": "38357093-dfb6-4346-9114-f7139152263b",
+    "userName": "Caruso, Simone",
+    "unitId": "f98f184c-db68-41f0-9c5a-5bbf78d51437",
+    "unitName": "Filiale Varese",
+    "title": "FRM Parte I - Fondamenti del Financial Risk Manager",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "DA_INIZIARE"
+   },
+   {
+    "assignmentId": "6ff6f71d-df41-4b5f-b6cc-8bad67650f92",
+    "userId": "38357093-dfb6-4346-9114-f7139152263b",
+    "userName": "Caruso, Simone",
+    "unitId": "f98f184c-db68-41f0-9c5a-5bbf78d51437",
+    "unitName": "Filiale Varese",
+    "title": "Onboarding completo per nuovi assunti",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "c2732485-cd0a-4a6a-b87b-fb0e82dfaf0d",
+    "userId": "38357093-dfb6-4346-9114-f7139152263b",
+    "userName": "Caruso, Simone",
+    "unitId": "f98f184c-db68-41f0-9c5a-5bbf78d51437",
+    "unitName": "Filiale Varese",
+    "title": "Sviluppo competenze di leadership per team leader",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "70e6b91d-a566-4597-a01d-e6ee87eb1b11",
+    "userId": "a5e1d8ab-192a-414d-9294-ccb69aeca7d3",
+    "userName": "Fiore, Tommaso",
+    "unitId": "f98f184c-db68-41f0-9c5a-5bbf78d51437",
+    "unitName": "Filiale Varese",
+    "title": "Fondamenti di gestione del portafoglio",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "DA_INIZIARE"
+   },
+   {
+    "assignmentId": "863b55ae-d175-4cfe-8c3c-b86d6b10b5ab",
+    "userId": "a5e1d8ab-192a-414d-9294-ccb69aeca7d3",
+    "userName": "Fiore, Tommaso",
+    "unitId": "f98f184c-db68-41f0-9c5a-5bbf78d51437",
+    "unitName": "Filiale Varese",
+    "title": "Gestione del rischio di mercato",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "DA_INIZIARE"
+   },
+   {
+    "assignmentId": "3b4ffa6b-388a-44c9-87ac-53e94fcca644",
+    "userId": "d826e680-f8cc-45ea-a759-a375477858fe",
+    "userName": "Marino, Antonio",
+    "unitId": "f98f184c-db68-41f0-9c5a-5bbf78d51437",
+    "unitName": "Filiale Varese",
+    "title": "Analisi avanzata dei dati",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "1abdddd4-311d-449f-99e1-548039e3d548",
+    "userId": "d826e680-f8cc-45ea-a759-a375477858fe",
+    "userName": "Marino, Antonio",
+    "unitId": "f98f184c-db68-41f0-9c5a-5bbf78d51437",
+    "unitName": "Filiale Varese",
+    "title": "Competenze per la trasformazione digitale",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "286fb811-a66f-480a-9815-e348d82ad867",
+    "userId": "d826e680-f8cc-45ea-a759-a375477858fe",
+    "userName": "Marino, Antonio",
+    "unitId": "f98f184c-db68-41f0-9c5a-5bbf78d51437",
+    "unitName": "Filiale Varese",
+    "title": "Da principiante ad esperto di analisi dati",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "2109c21e-d339-4866-935c-9e3207b2a65c",
+    "userId": "d826e680-f8cc-45ea-a759-a375477858fe",
+    "userName": "Marino, Antonio",
+    "unitId": "f98f184c-db68-41f0-9c5a-5bbf78d51437",
+    "unitName": "Filiale Varese",
+    "title": "Sviluppo competenze di leadership per team leader",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "ecb00edf-358d-46f8-9649-952d9d9451be",
+    "userId": "23158267-d9fb-4dee-9dc3-10e34e6b1ece",
+    "userName": "Romano, Claudia",
+    "unitId": "f98f184c-db68-41f0-9c5a-5bbf78d51437",
+    "unitName": "Filiale Varese",
+    "title": "Da principiante ad esperto di analisi dati",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "10ec7733-afe4-4b02-8936-30c57dc8f415",
+    "userId": "35afda4d-e169-48ab-934b-1cebc1990f7c",
+    "userName": "Russo, Simone",
+    "unitId": "f98f184c-db68-41f0-9c5a-5bbf78d51437",
+    "unitName": "Filiale Varese",
+    "title": "Fondamenti di KYC - Conosci il tuo cliente",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "abf93d5b-0015-40a5-b1f3-66a724fb973a",
+    "userId": "35afda4d-e169-48ab-934b-1cebc1990f7c",
+    "userName": "Russo, Simone",
+    "unitId": "f98f184c-db68-41f0-9c5a-5bbf78d51437",
+    "unitName": "Filiale Varese",
+    "title": "Formazione obbligatoria annuale",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "f9089959-bc1f-46e4-8fa3-f2389587cdef",
+    "userId": "35afda4d-e169-48ab-934b-1cebc1990f7c",
+    "userName": "Russo, Simone",
+    "unitId": "f98f184c-db68-41f0-9c5a-5bbf78d51437",
+    "unitName": "Filiale Varese",
+    "title": "Gestione del contante e riconoscimento delle banconote false",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   }
+  ]
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con BRANCH_MANAGER pi\u00f9 USER"
+}

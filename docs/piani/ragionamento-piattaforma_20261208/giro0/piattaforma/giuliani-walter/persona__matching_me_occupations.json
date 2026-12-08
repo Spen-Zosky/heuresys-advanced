@@ -1,0 +1,76 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Giuliani, Walter",
+ "metodo": "GET",
+ "path": "/v1/matching/me/occupations",
+ "stato": 200,
+ "ms": 17,
+ "raccolto_il": "2026-12-08T04:07:18.553Z",
+ "corpo": {
+  "items": [
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/60082a99-d8ef-4e84-9290-78902681b6ed",
+    "label": "analista di business",
+    "iscoCode": "2421",
+    "score": 0.6624480475805019
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/7a6ca615-a2bc-499d-8288-d186ce2594ea",
+    "label": "gestore del rischio finanziario",
+    "iscoCode": "2413.1.1",
+    "score": 0.6569788497249616
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/8d586ee9-0ab1-4155-a3b0-2ca786c8e48c",
+    "label": "analista finanziario/analista finanziaria",
+    "iscoCode": "2413",
+    "score": 0.6466831294411531
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/207d7b18-6540-432e-8aa6-785ed434572f",
+    "label": "responsabile business intelligence",
+    "iscoCode": "2421",
+    "score": 0.6440998507969516
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/b3ce981c-5b32-4de2-8e53-502a6357b2bc",
+    "label": "analista del rischio di credito",
+    "iscoCode": "3312",
+    "score": 0.6436447046926268
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/4b3201cb-ffc5-4f61-9fc3-5c0f0038fa5f",
+    "label": "responsabile dell’analisi commerciale TIC",
+    "iscoCode": "2511",
+    "score": 0.6382294716142501
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/5e5b1b61-1351-4d3b-a293-deb3661715dd",
+    "label": "controllore finanziario",
+    "iscoCode": "2411",
+    "score": 0.6331312825909234
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+    "label": "analista dei dati",
+    "iscoCode": "2511",
+    "score": 0.6282509074192391
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/1ad59946-d13e-441e-9b36-56e1df055e21",
+    "label": "revisore finanziario",
+    "iscoCode": "2411",
+    "score": 0.6265294115665511
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/075e4d25-74b3-46fb-9b6e-6b53cdb196e7",
+    "label": "analista creditizio/analista creditizia",
+    "iscoCode": "3312",
+    "score": 0.6262404144675789
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 5
+ }
+}

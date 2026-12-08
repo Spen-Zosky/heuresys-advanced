@@ -1,0 +1,69 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Messina, Alberto",
+ "metodo": "GET",
+ "path": "/v1/me/development",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T04:09:37.169Z",
+ "corpo": {
+  "flightRisk": {
+   "value": 41.62,
+   "band": "MEDIUM",
+   "modelVersion": "flight-risk-v1",
+   "computedAt": "2026-12-08T02:17:05.758Z",
+   "factors": [
+    {
+     "feature": "tenure",
+     "weight": 0.15,
+     "raw": 13.015742642026009,
+     "normalized": 34.33,
+     "contribution": 5.15
+    },
+    {
+     "feature": "attendance",
+     "weight": 0.2,
+     "raw": 0.016837195049285825,
+     "normalized": 3.93,
+     "contribution": 0.79
+    },
+    {
+     "feature": "kpi",
+     "weight": 0.25,
+     "raw": 0.8242352941176471,
+     "normalized": 35.15,
+     "contribution": 8.79
+    },
+    {
+     "feature": "engagement",
+     "weight": 0.25,
+     "raw": 2.2703239504143555,
+     "normalized": 68.24,
+     "contribution": 17.06
+    },
+    {
+     "feature": "comp",
+     "weight": 0.1,
+     "raw": 0.5161290322580645,
+     "normalized": 48.39,
+     "contribution": 4.84
+    },
+    {
+     "feature": "promotion",
+     "weight": 0.05,
+     "raw": 4754,
+     "normalized": 100,
+     "contribution": 5
+    }
+   ]
+  },
+  "capability": {
+   "value": 65.56,
+   "coverage": 55.56,
+   "modelVersion": "capability-composition-v1",
+   "computedAt": "2026-08-02T20:27:12.694Z"
+  },
+  "generatedAt": "2026-12-08T04:09:37.167Z"
+ }
+}

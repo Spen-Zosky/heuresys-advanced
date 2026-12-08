@@ -1,0 +1,17 @@
+{
+ "vista": "persona-capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Gatti, Alessandro",
+ "metodo": "GET",
+ "path": "/v1/learning-gaps/summary",
+ "stato": 403,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T04:06:45.953Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: gap_analysis:read",
+   "requestId": "ef6b8fc9-eccf-4c6e-8b93-dd22471fcdb5"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "vista": "persona-capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Gatti, Alessandro",
+ "metodo": "GET",
+ "path": "/v1/insights/succession-readiness",
+ "stato": 403,
+ "ms": 18,
+ "raccolto_il": "2026-12-08T04:06:45.163Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: insights:view",
+   "requestId": "93c371e1-766c-42ff-8850-f9da794546ef"
+  }
+ }
+}

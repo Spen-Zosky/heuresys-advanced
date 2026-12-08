@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/insights/users/15c601d0-c78e-4b86-8eb6-5f664c7046d1/flight-risk",
+ "stato": 403,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T03:58:08.811Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: insights:view",
+   "requestId": "a77b3198-1db9-45b3-be9b-192dbbe4c9e2"
+  }
+ }
+}

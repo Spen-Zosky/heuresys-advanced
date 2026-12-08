@@ -1,0 +1,34 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/talent-review/fit?userId=b4499c61-10d5-4a91-b81f-cc4205376d2e",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T04:01:19.530Z",
+ "corpo": {
+  "items": [
+   {
+    "fitScoreId": "92d86c78-9797-4daf-ad5d-596848c91023",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "b4499c61-10d5-4a91-b81f-cc4205376d2e",
+    "subjectUserName": "Fiore, Gabriele",
+    "positionId": "4848a722-262b-4814-8a1b-8c214ca75334",
+    "positionTitle": "Analista Finanziario",
+    "dimension": "OVERALL",
+    "score": 91.23,
+    "payload": {
+     "source_id": "403d164c-641f-4f8a-b32d-cf47a951b41b",
+     "source_table": "skill_gap_analyses",
+     "analysis_type": "team_benchmark",
+     "coverage_score": 64.77,
+     "proficiency_score": 86.44
+    },
+    "computedAt": "2026-05-13T00:00:00.000Z",
+    "createdAt": "2026-06-03T20:50:57.274Z"
+   }
+  ],
+  "total": 1
+ }
+}

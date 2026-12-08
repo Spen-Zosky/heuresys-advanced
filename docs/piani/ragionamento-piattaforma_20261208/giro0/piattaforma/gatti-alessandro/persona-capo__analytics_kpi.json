@@ -1,0 +1,17 @@
+{
+ "vista": "persona-capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Gatti, Alessandro",
+ "metodo": "GET",
+ "path": "/v1/analytics/kpi",
+ "stato": 403,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T04:06:45.320Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: analytics:view",
+   "requestId": "2a22d1c9-ad26-4f65-9f78-6378a247705f"
+  }
+ }
+}

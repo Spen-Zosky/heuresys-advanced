@@ -12,6 +12,7 @@ const opt = (k, d) => { const i = args.indexOf(`--${k}`); return i >= 0 ? args[i
 const [pianoFile, OUT] = args;
 const BASE = opt("base", "https://www.heuresys.com").replace(/\/$/, "");
 const SOLO = (opt("solo", "") || "").split(",").filter(Boolean);
+const VISTE = (opt("viste", "") || "").split(",").filter(Boolean); // es. --viste persona: solo quei compiti
 const PAUSA_LOGIN_MS = Number(opt("pausa", "35000")); // 10 accessi ogni 5 minuti per indirizzo
 const piano = JSON.parse(readFileSync(pianoFile, "utf8"));
 const LOG = join(OUT, "_registro.tsv");
@@ -132,15 +133,24 @@ async function suPersona(s, dir, vista, prof, u) {
 // ---- accessi raggruppati per identità
 const PRIO = ["CEO", "HRMS_MANAGER", "MANAGER", "BRANCH_MANAGER", "TEAM_LEADER"];
 const capoRuolo = (ruoli) => PRIO.filter((r) => r !== "HRMS_MANAGER").find((r) => (ruoli ?? "").split(",").includes(r)) ?? null;
+// USER non è un profilo selezionabile (ADR-0066 D1): chi ha altri ruoli ha sempre uno di essi più USER.
+// Il profilo di base è quello meno ampio: prima un ruolo che non è né di capo né HR, poi il ruolo di capo, HR per ultimo.
+const baseRuolo = (ruoli) => {
+  const r = (ruoli ?? "").split(",").filter((x) => x && x !== "USER");
+  if (!r.length) return "USER";
+  return r.find((x) => !PRIO.includes(x)) ?? capoRuolo(ruoli) ?? r[0];
+};
 const ident = new Map(); // email -> {persona, compiti: [{ruolo, fn}]}
 const aggiungi = (persona, ruolo, etichetta, fn) => {
+  if (VISTE.length && !VISTE.includes(etichetta.split(" ")[0])) return;
   if (!ident.has(persona.email)) ident.set(persona.email, { persona, compiti: [] });
   ident.get(persona.email).compiti.push({ ruolo, etichetta, fn });
 };
 const campione = piano.filter((p) => !SOLO.length || SOLO.includes(p.uid));
 for (const p of campione) {
   const dir = join(OUT, cartella(p.nome));
-  aggiungi(p, "USER", `persona ${p.nome}`, (s) => giro(s, dir, "persona", "USER", SELF));
+  const base = baseRuolo(p.ruoli);
+  aggiungi(p, base, `persona ${p.nome}`, (s) => giro(s, dir, "persona", base, SELF));
   const cr = capoRuolo(p.ruoli);
   if (cr) aggiungi(p, cr, `persona-capo ${p.nome}`, (s) => giro(s, dir, "persona-capo", cr, CAPO_SELF));
   if (p.capo_email) {
@@ -166,14 +176,14 @@ for (const { persona, compiti } of ident.values()) {
   console.log(`${ora()} accesso ${persona.nome}: ${s.esitoLogin}; profili ${JSON.stringify(s.profili)}`);
   if (!s.ok) { for (const c of compiti) esiti.push({ chi: persona.nome, compito: c.etichetta, esito: `accesso ${s.esitoLogin}` }); continue; }
   // Ordine: prima il profilo di base, poi gli altri (stesso profilo = un solo cambio).
-  const ordinati = [...compiti].sort((a, b) => (a.ruolo === "USER" ? -1 : 0) - (b.ruolo === "USER" ? -1 : 0));
+  const ordinati = [...compiti].sort((a, b) => (a.etichetta.startsWith("persona ") ? -1 : 0) - (b.etichetta.startsWith("persona ") ? -1 : 0));
   let attivo = null;
   for (const c of ordinati) {
     if (c.ruolo !== attivo) {
       const e = await profilo(s, c.ruolo);
       if (e !== "ok") {
         // Chi ha un solo profilo non deve sceglierlo: si registra e si prosegue con la sessione com'è.
-        if (!s.daScegliere && c.ruolo === "USER" && attivo === null) { attivo = "USER"; }
+        if (!s.daScegliere && attivo === null && c.ruolo === "USER") { attivo = "USER"; }
         else { esiti.push({ chi: persona.nome, compito: c.etichetta, esito: `profilo ${c.ruolo}: ${e}` }); continue; }
       } else attivo = c.ruolo;
     }

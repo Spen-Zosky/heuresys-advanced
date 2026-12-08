@@ -1,0 +1,70 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Giuliani, Walter",
+ "metodo": "GET",
+ "path": "/v1/me/skills",
+ "stato": 200,
+ "ms": 14,
+ "raccolto_il": "2026-12-08T04:07:16.060Z",
+ "corpo": {
+  "items": [
+   {
+    "userSkillEvidenceId": "bdd40cd9-b13e-43ac-a50b-1ee6b1ebf156",
+    "skillId": "418f26c0-da0e-470a-ae6b-43a14143142a",
+    "skillCode": "ESCO::b4ad7308-2989-4b64-bb7b-2ffeb6f396c5",
+    "skillName": "Gestione del rischio",
+    "declaredProficiency": "PROFICIENT",
+    "source": "MANAGER_ASSESSMENT",
+    "assessedAt": "2026-02-02T15:08:00.000Z",
+    "score": 0.9,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "c1f01ed2-efd8-4c17-8611-1366732fb205",
+    "skillId": "31a0241d-377e-4351-bfd6-fe4f684dc08c",
+    "skillCode": "ESCO::9c12dba5-36e2-4fb7-90cc-d071aa9355b9",
+    "skillName": "analisi finanziaria",
+    "declaredProficiency": "COMPETENT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2026-01-12T12:54:00.000Z",
+    "score": 0.8,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "347e1cb2-ddab-4b0a-9752-3d6947bbd3b9",
+    "skillId": "ba879ce8-45a2-41fb-a777-e6cfbb0a37fd",
+    "skillCode": "ESCO::64d14a63-b807-467f-ab61-3d6e167477e7",
+    "skillName": "Analisi dei dati",
+    "declaredProficiency": "COMPETENT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2025-06-17T13:00:00.000Z",
+    "score": 0.8,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "5a0dfa45-5485-45a1-a0be-7c75fe70a9c4",
+    "skillId": "f07a9f93-f266-41c9-a220-20ad6ccc82f6",
+    "skillCode": "ESCO::f6e1f0d4-9312-4243-b8c5-8a2ef7ee21f2",
+    "skillName": "garantire il rispetto della normativa aziendale",
+    "declaredProficiency": "COMPETENT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2025-01-02T13:31:00.000Z",
+    "score": 0.8,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "8f3e391e-16eb-4264-94fb-f62a9bc1c6f8",
+    "skillId": "9d9eecca-de01-43cc-8e1f-774ee70a8dc3",
+    "skillCode": "ESCO::b1493ec0-cb42-407d-9ad6-96c34f77438b",
+    "skillName": "pensare in modo analitico",
+    "declaredProficiency": "PROFICIENT",
+    "source": "MANAGER_ASSESSMENT",
+    "assessedAt": "2024-12-02T17:11:00.000Z",
+    "score": 0.9,
+    "comment": null
+   }
+  ],
+  "total": 5
+ }
+}

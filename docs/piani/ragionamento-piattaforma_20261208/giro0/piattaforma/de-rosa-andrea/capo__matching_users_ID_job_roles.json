@@ -1,0 +1,86 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Ferri, Giuseppe",
+ "metodo": "GET",
+ "path": "/v1/matching/users/ee67d9da-ef77-4405-918e-5ba3bc0864c6/job-roles",
+ "stato": 200,
+ "ms": 20,
+ "raccolto_il": "2026-12-08T04:02:34.896Z",
+ "corpo": {
+  "items": [
+   {
+    "jobRoleId": "b26f6c70-7b0a-4752-a90d-28a37d199fb4",
+    "jobRoleCode": "DEPT-OPS-2-MGR",
+    "jobRoleName": "Manager",
+    "seniorityLevel": "MID",
+    "score": 0.7204657165994144
+   },
+   {
+    "jobRoleId": "81780ad2-74e0-429e-bf9c-aa44e4f53f58",
+    "jobRoleCode": "DEPT-AFC-1-MGR",
+    "jobRoleName": "Manager",
+    "seniorityLevel": "MID",
+    "score": 0.7204656951278625
+   },
+   {
+    "jobRoleId": "770316c8-efaf-4146-97ad-546e848a6759",
+    "jobRoleCode": "DEPT-AFC-2-MGR",
+    "jobRoleName": "Manager",
+    "seniorityLevel": "MID",
+    "score": 0.7204656951278625
+   },
+   {
+    "jobRoleId": "785341f2-8c6d-42db-824b-94bb132fe95d",
+    "jobRoleCode": "DEPT-COMM-1-MGR",
+    "jobRoleName": "Manager",
+    "seniorityLevel": "MID",
+    "score": 0.7204656951278625
+   },
+   {
+    "jobRoleId": "d80e2697-91d9-4bce-ab3e-0ed8c52734d7",
+    "jobRoleCode": "DEPT-COMM-2-MGR",
+    "jobRoleName": "Manager",
+    "seniorityLevel": "MID",
+    "score": 0.7204656951278625
+   },
+   {
+    "jobRoleId": "3732e9cf-7237-4760-a83d-9cfc7cad103e",
+    "jobRoleCode": "DEPT-CORP-1-MGR",
+    "jobRoleName": "Manager",
+    "seniorityLevel": "MID",
+    "score": 0.7204656951278625
+   },
+   {
+    "jobRoleId": "e977c1af-0753-4bd0-a58a-fd29bfc7876f",
+    "jobRoleCode": "DEPT-CORP-2-MGR",
+    "jobRoleName": "Manager",
+    "seniorityLevel": "MID",
+    "score": 0.7204656951278625
+   },
+   {
+    "jobRoleId": "85b0dbb2-a181-417e-b0ea-a02f695c1171",
+    "jobRoleCode": "DEPT-HR-1-MGR",
+    "jobRoleName": "Manager",
+    "seniorityLevel": "MID",
+    "score": 0.7204656951278625
+   },
+   {
+    "jobRoleId": "5ebb5f54-3a7d-4f0d-ae30-45139a04ab1b",
+    "jobRoleCode": "DEPT-HR-2-MGR",
+    "jobRoleName": "Manager",
+    "seniorityLevel": "MID",
+    "score": 0.7204656951278625
+   },
+   {
+    "jobRoleId": "97f3a3a2-11b5-49d5-b000-b7c86ec5a119",
+    "jobRoleCode": "DEPT-IT-1-MGR",
+    "jobRoleName": "Manager",
+    "seniorityLevel": "MID",
+    "score": 0.7204656951278625
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 4
+ }
+}

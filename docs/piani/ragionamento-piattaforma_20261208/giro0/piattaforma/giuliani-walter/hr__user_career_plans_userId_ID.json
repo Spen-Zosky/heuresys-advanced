@@ -1,0 +1,36 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/user-career-plans?userId=4f22996f-7a39-4a08-88d3-dc4cd5645f35",
+ "stato": 200,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T04:01:32.628Z",
+ "corpo": {
+  "items": [
+   {
+    "userCareerPlanId": "ebec4f3a-5110-4866-9e3c-d3a0ade3a794",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "4f22996f-7a39-4a08-88d3-dc4cd5645f35",
+    "pathId": "0d8d4333-9a0f-43e3-bc41-4c0849eb0a2d",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "COMPLETED",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "completed",
+      "source_id": "2bf1ab05-4b15-46a3-b167-020f5cfd3854",
+      "started_at": "2021-12-02T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2024-12-02"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   }
+  ],
+  "total": 1
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Rossi, Roberta",
+ "metodo": "GET",
+ "path": "/v1/mandatory-training",
+ "stato": 200,
+ "ms": 16,
+ "raccolto_il": "2026-12-08T04:11:23.766Z",
+ "corpo": {
+  "totals": {
+   "all": 15,
+   "people": 1,
+   "byState": {
+    "COMPLETATA": 13,
+    "ESONERATA": 0,
+    "SCADUTA": 0,
+    "IN_SCADENZA": 0,
+    "IN_CORSO": 0,
+    "DA_INIZIARE": 2
+   }
+  },
+  "items": [
+   {
+    "assignmentId": "aa7f3e07-3bea-4c93-885b-805a49666996",
+    "userId": "3d8156ce-c028-4412-b342-5b1dc9e63d29",
+    "userName": "Rossi, Roberta",
+    "unitId": "3e55922c-db35-5a56-ab9b-f86b4474c390",
+    "unitName": "Direzione Tesoreria e Mercati",
+    "title": "Conformità MiFID II per i servizi di investimento",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "DA_INIZIARE"
+   },
+   {
+    "assignmentId": "50d96541-13dd-4538-ace2-680e64c13f8a",
+    "userId": "3d8156ce-c028-4412-b342-5b1dc9e63d29",
+    "userName": "Rossi, Roberta",
+    "unitId": "3e55922c-db35-5a56-ab9b-f86b4474c390",
+    "unitName": "Direzione Tesoreria e Mercati",
+    "title": "Gestione del rischio di mercato",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "DA_INIZIARE"
+   }
+  ]
+ }
+}

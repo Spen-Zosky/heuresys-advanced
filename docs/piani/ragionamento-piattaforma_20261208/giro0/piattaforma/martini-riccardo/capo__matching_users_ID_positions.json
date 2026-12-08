@@ -1,0 +1,86 @@
+{
+ "vista": "capo",
+ "profilo": "MANAGER",
+ "chi": "Caputo, Sergio",
+ "metodo": "GET",
+ "path": "/v1/matching/users/9b1e08c1-225a-4d4a-945e-90568c15b753/positions",
+ "stato": 200,
+ "ms": 17,
+ "raccolto_il": "2026-12-08T04:08:59.986Z",
+ "corpo": {
+  "items": [
+   {
+    "positionId": "000006b3-996d-4b88-9fe4-a83733b0684f",
+    "positionCode": "POS-00000338",
+    "positionTitle": "Responsabile della Divisione Operations",
+    "jobRoleId": "81818377-eb33-4b0e-a67d-73797a109cd1",
+    "score": 0.7409269062742276
+   },
+   {
+    "positionId": "3cbdf10f-c4fd-4063-b20e-88ede2d2a3af",
+    "positionCode": "POS-FIL-BG-CEN-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.7350198115983223
+   },
+   {
+    "positionId": "6d97a85b-20ec-476a-a050-0e9351a464f5",
+    "positionCode": "POS-FIL-BG-DAL-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.7350198115983223
+   },
+   {
+    "positionId": "e0baab63-5b98-4e22-ac7c-67c332447c20",
+    "positionCode": "POS-FIL-CO-CEN-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.7350198115983223
+   },
+   {
+    "positionId": "5e8e7f78-c120-42a0-b519-d72dfa5b1fa2",
+    "positionCode": "POS-FIL-MB-MON-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.7350198115983223
+   },
+   {
+    "positionId": "cd9f1ca2-786f-4523-a90a-99306eb59a62",
+    "positionCode": "POS-FIL-MI-CEN-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.7350198115983223
+   },
+   {
+    "positionId": "b7ebd780-8812-49cb-a44a-0af3831c4c7d",
+    "positionCode": "POS-FIL-MI-PRO-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.7350198115983223
+   },
+   {
+    "positionId": "618acf1a-91fb-4b31-9047-d5a7ededb14e",
+    "positionCode": "POS-FIL-MI-SEM-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.7350198115983223
+   },
+   {
+    "positionId": "e5c20767-b409-4c73-a43a-415c0d441273",
+    "positionCode": "POS-FIL-MI-SSG-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.7350198115983223
+   },
+   {
+    "positionId": "76ca24f8-cd51-49b3-a771-8e0af64b065e",
+    "positionCode": "POS-FIL-VA-CEN-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.7350198115983223
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 7
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Bianchi, Luca",
+ "metodo": "GET",
+ "path": "/v1/analytics/workforce",
+ "stato": 200,
+ "ms": 22,
+ "raccolto_il": "2026-12-08T03:57:26.919Z",
+ "corpo": {
+  "scope": {
+   "kind": "TEAM",
+   "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0"
+  },
+  "totalHeadcount": 16,
+  "byOrgUnit": [
+   {
+    "dimension": "Direzione Back Office",
+    "headcount": 9
+   },
+   {
+    "dimension": "Direzione Pagamenti",
+    "headcount": 6
+   },
+   {
+    "dimension": "Divisione Operations",
+    "headcount": 1
+   }
+  ],
+  "byJobRole": [
+   {
+    "dimension": "Specialista Back Office",
+    "headcount": 6
+   },
+   {
+    "dimension": "Specialista Pagamenti",
+    "headcount": 5
+   },
+   {
+    "dimension": "Responsabile della Direzione Back Office",
+    "headcount": 1
+   },
+   {
+    "dimension": "Addetto Chiusura Conti",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Divisione Operations",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Direzione Pagamenti",
+    "headcount": 1
+   },
+   {
+    "dimension": "Addetto Mantenimento Conti",
+    "headcount": 1
+   }
+  ],
+  "generatedAt": "2026-12-08T03:57:26.914Z"
+ }
+}

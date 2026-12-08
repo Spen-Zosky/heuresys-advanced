@@ -1,0 +1,1255 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Serra, Claudia",
+ "metodo": "GET",
+ "path": "/v1/insights/succession-readiness",
+ "stato": 200,
+ "ms": 29,
+ "raccolto_il": "2026-12-08T04:12:00.362Z",
+ "corpo": {
+  "scope": {
+   "kind": "TEAM",
+   "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0"
+  },
+  "items": [
+   {
+    "userId": "f174e0d6-0436-4477-85f6-5384d27feacf",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Costa, Alessio",
+    "positionId": "ac64f13a-8709-4764-a867-3ba95d6ddcd3",
+    "positionCode": "POS-DIR-BILAN-ANBI-1",
+    "positionTitle": "Analista Bilancio e Segnalazioni",
+    "positionOrgUnitName": "Direzione Bilancio e Segnalazioni",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 4,
+    "value": 83.96,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.7276066349662319,
+      "normalized": 72.76,
+      "weight": 0.5,
+      "contribution": 36.38
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9516842105263158,
+      "normalized": 91.95,
+      "weight": 0.3,
+      "contribution": 27.58
+     },
+     {
+      "feature": "tenure",
+      "raw": 6.006844626967831,
+      "normalized": 100,
+      "weight": 0.2,
+      "contribution": 20
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "f174e0d6-0436-4477-85f6-5384d27feacf",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Costa, Alessio",
+    "positionId": "3bcd2589-eb2a-49ba-845c-073b4b331f93",
+    "positionCode": "POS-DIR-MONIT-ANMO-1",
+    "positionTitle": "Analista Monitoraggio Crediti",
+    "positionOrgUnitName": "Direzione Monitoraggio e Crediti Deteriorati",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 3,
+    "value": 83.81,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.7245260870434083,
+      "normalized": 72.45,
+      "weight": 0.5,
+      "contribution": 36.23
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9516842105263158,
+      "normalized": 91.95,
+      "weight": 0.3,
+      "contribution": 27.58
+     },
+     {
+      "feature": "tenure",
+      "raw": 6.006844626967831,
+      "normalized": 100,
+      "weight": 0.2,
+      "contribution": 20
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "f174e0d6-0436-4477-85f6-5384d27feacf",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Costa, Alessio",
+    "positionId": "ef0ab971-b7fc-4573-bc1d-4ec9f5cfd4e2",
+    "positionCode": "POS-DIR-RISKM-ANRI-1",
+    "positionTitle": "Analista Rischio",
+    "positionOrgUnitName": "Direzione Gestione dei Rischi",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 2,
+    "value": 83.62,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.7207367287674389,
+      "normalized": 72.07,
+      "weight": 0.5,
+      "contribution": 36.04
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9516842105263158,
+      "normalized": 91.95,
+      "weight": 0.3,
+      "contribution": 27.58
+     },
+     {
+      "feature": "tenure",
+      "raw": 6.006844626967831,
+      "normalized": 100,
+      "weight": 0.2,
+      "contribution": 20
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "74994558-9f53-4945-a000-d4fa53961539",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Fontana, Gabriele",
+    "positionId": "ac64f13a-8709-4764-a867-3ba95d6ddcd3",
+    "positionCode": "POS-DIR-BILAN-ANBI-1",
+    "positionTitle": "Analista Bilancio e Segnalazioni",
+    "positionOrgUnitName": "Direzione Bilancio e Segnalazioni",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 4,
+    "value": 82.08,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.7276066349662319,
+      "normalized": 72.76,
+      "weight": 0.5,
+      "contribution": 36.38
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9139318885448916,
+      "normalized": 85.66,
+      "weight": 0.3,
+      "contribution": 25.7
+     },
+     {
+      "feature": "tenure",
+      "raw": 14.85284052019165,
+      "normalized": 100,
+      "weight": 0.2,
+      "contribution": 20
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "74994558-9f53-4945-a000-d4fa53961539",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Fontana, Gabriele",
+    "positionId": "3bcd2589-eb2a-49ba-845c-073b4b331f93",
+    "positionCode": "POS-DIR-MONIT-ANMO-1",
+    "positionTitle": "Analista Monitoraggio Crediti",
+    "positionOrgUnitName": "Direzione Monitoraggio e Crediti Deteriorati",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 3,
+    "value": 81.92,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.7245260870434083,
+      "normalized": 72.45,
+      "weight": 0.5,
+      "contribution": 36.23
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9139318885448916,
+      "normalized": 85.66,
+      "weight": 0.3,
+      "contribution": 25.7
+     },
+     {
+      "feature": "tenure",
+      "raw": 14.85284052019165,
+      "normalized": 100,
+      "weight": 0.2,
+      "contribution": 20
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "74994558-9f53-4945-a000-d4fa53961539",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Fontana, Gabriele",
+    "positionId": "ef0ab971-b7fc-4573-bc1d-4ec9f5cfd4e2",
+    "positionCode": "POS-DIR-RISKM-ANRI-1",
+    "positionTitle": "Analista Rischio",
+    "positionOrgUnitName": "Direzione Gestione dei Rischi",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 2,
+    "value": 81.73,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.7207367287674389,
+      "normalized": 72.07,
+      "weight": 0.5,
+      "contribution": 36.04
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9139318885448916,
+      "normalized": 85.66,
+      "weight": 0.3,
+      "contribution": 25.7
+     },
+     {
+      "feature": "tenure",
+      "raw": 14.85284052019165,
+      "normalized": 100,
+      "weight": 0.2,
+      "contribution": 20
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "eadde5b8-e8c6-411d-bdba-b2c2347fdf10",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Leone, Luca",
+    "positionId": "000006b3-996d-4b88-9fe4-a83733b0684f",
+    "positionCode": "POS-00000338",
+    "positionTitle": "Responsabile della Divisione Operations",
+    "positionOrgUnitName": "Divisione Operations",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 1,
+    "value": 81.49,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.7409269062742276,
+      "normalized": 74.09,
+      "weight": 0.7143,
+      "contribution": 52.92
+     },
+     {
+      "feature": "kpi",
+      "raw": null,
+      "normalized": null,
+      "weight": 0,
+      "contribution": 0
+     },
+     {
+      "feature": "tenure",
+      "raw": 6.236824093086927,
+      "normalized": 100,
+      "weight": 0.2857,
+      "contribution": 28.57
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "b0f41f94-5b8f-4105-bb00-c73e2072a4bc",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Serra, Claudia",
+    "positionId": "000006b3-996d-4b88-9fe4-a83733b0684f",
+    "positionCode": "POS-00000338",
+    "positionTitle": "Responsabile della Divisione Operations",
+    "positionOrgUnitName": "Divisione Operations",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 1,
+    "value": 81.49,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.7409269062742276,
+      "normalized": 74.09,
+      "weight": 0.7143,
+      "contribution": 52.92
+     },
+     {
+      "feature": "kpi",
+      "raw": null,
+      "normalized": null,
+      "weight": 0,
+      "contribution": 0
+     },
+     {
+      "feature": "tenure",
+      "raw": 12.260095824777549,
+      "normalized": 100,
+      "weight": 0.2857,
+      "contribution": 28.57
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "c3a88ffe-9ff8-42f9-96fc-03bfedcdc0a4",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Fontana, Dario",
+    "positionId": "ac64f13a-8709-4764-a867-3ba95d6ddcd3",
+    "positionCode": "POS-DIR-BILAN-ANBI-1",
+    "positionTitle": "Analista Bilancio e Segnalazioni",
+    "positionOrgUnitName": "Direzione Bilancio e Segnalazioni",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 4,
+    "value": 81.45,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.7276066349662319,
+      "normalized": 72.76,
+      "weight": 0.5,
+      "contribution": 36.38
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9014736842105263,
+      "normalized": 83.58,
+      "weight": 0.3,
+      "contribution": 25.07
+     },
+     {
+      "feature": "tenure",
+      "raw": 11.704312114989733,
+      "normalized": 100,
+      "weight": 0.2,
+      "contribution": 20
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "c3a88ffe-9ff8-42f9-96fc-03bfedcdc0a4",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Fontana, Dario",
+    "positionId": "3bcd2589-eb2a-49ba-845c-073b4b331f93",
+    "positionCode": "POS-DIR-MONIT-ANMO-1",
+    "positionTitle": "Analista Monitoraggio Crediti",
+    "positionOrgUnitName": "Direzione Monitoraggio e Crediti Deteriorati",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 3,
+    "value": 81.3,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.7245260870434083,
+      "normalized": 72.45,
+      "weight": 0.5,
+      "contribution": 36.23
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9014736842105263,
+      "normalized": 83.58,
+      "weight": 0.3,
+      "contribution": 25.07
+     },
+     {
+      "feature": "tenure",
+      "raw": 11.704312114989733,
+      "normalized": 100,
+      "weight": 0.2,
+      "contribution": 20
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "c3a88ffe-9ff8-42f9-96fc-03bfedcdc0a4",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Fontana, Dario",
+    "positionId": "ef0ab971-b7fc-4573-bc1d-4ec9f5cfd4e2",
+    "positionCode": "POS-DIR-RISKM-ANRI-1",
+    "positionTitle": "Analista Rischio",
+    "positionOrgUnitName": "Direzione Gestione dei Rischi",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 2,
+    "value": 81.11,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.7207367287674389,
+      "normalized": 72.07,
+      "weight": 0.5,
+      "contribution": 36.04
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9014736842105263,
+      "normalized": 83.58,
+      "weight": 0.3,
+      "contribution": 25.07
+     },
+     {
+      "feature": "tenure",
+      "raw": 11.704312114989733,
+      "normalized": 100,
+      "weight": 0.2,
+      "contribution": 20
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "eadde5b8-e8c6-411d-bdba-b2c2347fdf10",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Leone, Luca",
+    "positionId": "3cbdf10f-c4fd-4063-b20e-88ede2d2a3af",
+    "positionCode": "POS-FIL-BG-CEN-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "positionOrgUnitName": "Filiale Bergamo Centro",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 1,
+    "value": 81.07,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.7350198115983223,
+      "normalized": 73.5,
+      "weight": 0.7143,
+      "contribution": 52.5
+     },
+     {
+      "feature": "kpi",
+      "raw": null,
+      "normalized": null,
+      "weight": 0,
+      "contribution": 0
+     },
+     {
+      "feature": "tenure",
+      "raw": 6.236824093086927,
+      "normalized": 100,
+      "weight": 0.2857,
+      "contribution": 28.57
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "eadde5b8-e8c6-411d-bdba-b2c2347fdf10",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Leone, Luca",
+    "positionId": "6d97a85b-20ec-476a-a050-0e9351a464f5",
+    "positionCode": "POS-FIL-BG-DAL-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "positionOrgUnitName": "Filiale Dalmine",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 1,
+    "value": 81.07,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.7350198115983223,
+      "normalized": 73.5,
+      "weight": 0.7143,
+      "contribution": 52.5
+     },
+     {
+      "feature": "kpi",
+      "raw": null,
+      "normalized": null,
+      "weight": 0,
+      "contribution": 0
+     },
+     {
+      "feature": "tenure",
+      "raw": 6.236824093086927,
+      "normalized": 100,
+      "weight": 0.2857,
+      "contribution": 28.57
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "b0f41f94-5b8f-4105-bb00-c73e2072a4bc",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Serra, Claudia",
+    "positionId": "3cbdf10f-c4fd-4063-b20e-88ede2d2a3af",
+    "positionCode": "POS-FIL-BG-CEN-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "positionOrgUnitName": "Filiale Bergamo Centro",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 1,
+    "value": 81.07,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.7350198115983223,
+      "normalized": 73.5,
+      "weight": 0.7143,
+      "contribution": 52.5
+     },
+     {
+      "feature": "kpi",
+      "raw": null,
+      "normalized": null,
+      "weight": 0,
+      "contribution": 0
+     },
+     {
+      "feature": "tenure",
+      "raw": 12.260095824777549,
+      "normalized": 100,
+      "weight": 0.2857,
+      "contribution": 28.57
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "b0f41f94-5b8f-4105-bb00-c73e2072a4bc",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Serra, Claudia",
+    "positionId": "6d97a85b-20ec-476a-a050-0e9351a464f5",
+    "positionCode": "POS-FIL-BG-DAL-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "positionOrgUnitName": "Filiale Dalmine",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 1,
+    "value": 81.07,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.7350198115983223,
+      "normalized": 73.5,
+      "weight": 0.7143,
+      "contribution": 52.5
+     },
+     {
+      "feature": "kpi",
+      "raw": null,
+      "normalized": null,
+      "weight": 0,
+      "contribution": 0
+     },
+     {
+      "feature": "tenure",
+      "raw": 12.260095824777549,
+      "normalized": 100,
+      "weight": 0.2857,
+      "contribution": 28.57
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "cf26b6a2-262f-4078-aa3d-67877798c006",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Ricci, Giorgio",
+    "positionId": "ac64f13a-8709-4764-a867-3ba95d6ddcd3",
+    "positionCode": "POS-DIR-BILAN-ANBI-1",
+    "positionTitle": "Analista Bilancio e Segnalazioni",
+    "positionOrgUnitName": "Direzione Bilancio e Segnalazioni",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 4,
+    "value": 80.99,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.7047245707987329,
+      "normalized": 70.47,
+      "weight": 0.5,
+      "contribution": 35.24
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9149803921568628,
+      "normalized": 85.83,
+      "weight": 0.3,
+      "contribution": 25.75
+     },
+     {
+      "feature": "tenure",
+      "raw": 8.553045859000685,
+      "normalized": 100,
+      "weight": 0.2,
+      "contribution": 20
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "dde33a15-80cf-4bec-ab3c-4417f81894f6",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Ricci, Martina",
+    "positionId": "ac64f13a-8709-4764-a867-3ba95d6ddcd3",
+    "positionCode": "POS-DIR-BILAN-ANBI-1",
+    "positionTitle": "Analista Bilancio e Segnalazioni",
+    "positionOrgUnitName": "Direzione Bilancio e Segnalazioni",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 4,
+    "value": 80.65,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.7047245707987329,
+      "normalized": 70.47,
+      "weight": 0.5,
+      "contribution": 35.24
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9081928104575163,
+      "normalized": 84.7,
+      "weight": 0.3,
+      "contribution": 25.41
+     },
+     {
+      "feature": "tenure",
+      "raw": 9.875427789185489,
+      "normalized": 100,
+      "weight": 0.2,
+      "contribution": 20
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "6e815bb9-81f3-46b5-b234-0d807fdbe518",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Parisi, Antonio",
+    "positionId": "ac64f13a-8709-4764-a867-3ba95d6ddcd3",
+    "positionCode": "POS-DIR-BILAN-ANBI-1",
+    "positionTitle": "Analista Bilancio e Segnalazioni",
+    "positionOrgUnitName": "Direzione Bilancio e Segnalazioni",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 4,
+    "value": 80.1,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.7047245707987329,
+      "normalized": 70.47,
+      "weight": 0.5,
+      "contribution": 35.24
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8971928104575163,
+      "normalized": 82.87,
+      "weight": 0.3,
+      "contribution": 24.86
+     },
+     {
+      "feature": "tenure",
+      "raw": 17.587953456536617,
+      "normalized": 100,
+      "weight": 0.2,
+      "contribution": 20
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "cf26b6a2-262f-4078-aa3d-67877798c006",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Ricci, Giorgio",
+    "positionId": "b6d23c7d-79c2-4ac4-a103-bef441528885",
+    "positionCode": "POS-DIR-TREAS-ANFI-91",
+    "positionTitle": "Analista Finanziario",
+    "positionOrgUnitName": "Direzione Tesoreria e Mercati",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 1,
+    "value": 79.3,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.6710292294739055,
+      "normalized": 67.1,
+      "weight": 0.5,
+      "contribution": 33.55
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9149803921568628,
+      "normalized": 85.83,
+      "weight": 0.3,
+      "contribution": 25.75
+     },
+     {
+      "feature": "tenure",
+      "raw": 8.553045859000685,
+      "normalized": 100,
+      "weight": 0.2,
+      "contribution": 20
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "cf26b6a2-262f-4078-aa3d-67877798c006",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Ricci, Giorgio",
+    "positionId": "3bcd2589-eb2a-49ba-845c-073b4b331f93",
+    "positionCode": "POS-DIR-MONIT-ANMO-1",
+    "positionTitle": "Analista Monitoraggio Crediti",
+    "positionOrgUnitName": "Direzione Monitoraggio e Crediti Deteriorati",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 3,
+    "value": 79.28,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.6706485626608437,
+      "normalized": 67.06,
+      "weight": 0.5,
+      "contribution": 33.53
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9149803921568628,
+      "normalized": 85.83,
+      "weight": 0.3,
+      "contribution": 25.75
+     },
+     {
+      "feature": "tenure",
+      "raw": 8.553045859000685,
+      "normalized": 100,
+      "weight": 0.2,
+      "contribution": 20
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "dde33a15-80cf-4bec-ab3c-4417f81894f6",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Ricci, Martina",
+    "positionId": "b6d23c7d-79c2-4ac4-a103-bef441528885",
+    "positionCode": "POS-DIR-TREAS-ANFI-91",
+    "positionTitle": "Analista Finanziario",
+    "positionOrgUnitName": "Direzione Tesoreria e Mercati",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 1,
+    "value": 78.96,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.6710292294739055,
+      "normalized": 67.1,
+      "weight": 0.5,
+      "contribution": 33.55
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9081928104575163,
+      "normalized": 84.7,
+      "weight": 0.3,
+      "contribution": 25.41
+     },
+     {
+      "feature": "tenure",
+      "raw": 9.875427789185489,
+      "normalized": 100,
+      "weight": 0.2,
+      "contribution": 20
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "dde33a15-80cf-4bec-ab3c-4417f81894f6",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Ricci, Martina",
+    "positionId": "3bcd2589-eb2a-49ba-845c-073b4b331f93",
+    "positionCode": "POS-DIR-MONIT-ANMO-1",
+    "positionTitle": "Analista Monitoraggio Crediti",
+    "positionOrgUnitName": "Direzione Monitoraggio e Crediti Deteriorati",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 3,
+    "value": 78.94,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.6706485626608437,
+      "normalized": 67.06,
+      "weight": 0.5,
+      "contribution": 33.53
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9081928104575163,
+      "normalized": 84.7,
+      "weight": 0.3,
+      "contribution": 25.41
+     },
+     {
+      "feature": "tenure",
+      "raw": 9.875427789185489,
+      "normalized": 100,
+      "weight": 0.2,
+      "contribution": 20
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "3f849138-f3ae-41f4-ac50-1079ff760c5e",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Lombardi, Cristina",
+    "positionId": "000006b3-996d-4b88-9fe4-a83733b0684f",
+    "positionCode": "POS-00000338",
+    "positionTitle": "Responsabile della Divisione Operations",
+    "positionOrgUnitName": "Divisione Operations",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 1,
+    "value": 78.57,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.7409269062742276,
+      "normalized": 74.09,
+      "weight": 0.5,
+      "contribution": 37.05
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8305294117647058,
+      "normalized": 71.75,
+      "weight": 0.3,
+      "contribution": 21.53
+     },
+     {
+      "feature": "tenure",
+      "raw": 14.661190965092402,
+      "normalized": 100,
+      "weight": 0.2,
+      "contribution": 20
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "6e815bb9-81f3-46b5-b234-0d807fdbe518",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Parisi, Antonio",
+    "positionId": "b6d23c7d-79c2-4ac4-a103-bef441528885",
+    "positionCode": "POS-DIR-TREAS-ANFI-91",
+    "positionTitle": "Analista Finanziario",
+    "positionOrgUnitName": "Direzione Tesoreria e Mercati",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 1,
+    "value": 78.41,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.6710292294739055,
+      "normalized": 67.1,
+      "weight": 0.5,
+      "contribution": 33.55
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8971928104575163,
+      "normalized": 82.87,
+      "weight": 0.3,
+      "contribution": 24.86
+     },
+     {
+      "feature": "tenure",
+      "raw": 17.587953456536617,
+      "normalized": 100,
+      "weight": 0.2,
+      "contribution": 20
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "6e815bb9-81f3-46b5-b234-0d807fdbe518",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Parisi, Antonio",
+    "positionId": "3bcd2589-eb2a-49ba-845c-073b4b331f93",
+    "positionCode": "POS-DIR-MONIT-ANMO-1",
+    "positionTitle": "Analista Monitoraggio Crediti",
+    "positionOrgUnitName": "Direzione Monitoraggio e Crediti Deteriorati",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 3,
+    "value": 78.39,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.6706485626608437,
+      "normalized": 67.06,
+      "weight": 0.5,
+      "contribution": 33.53
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8971928104575163,
+      "normalized": 82.87,
+      "weight": 0.3,
+      "contribution": 24.86
+     },
+     {
+      "feature": "tenure",
+      "raw": 17.587953456536617,
+      "normalized": 100,
+      "weight": 0.2,
+      "contribution": 20
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "3f849138-f3ae-41f4-ac50-1079ff760c5e",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Lombardi, Cristina",
+    "positionId": "3cbdf10f-c4fd-4063-b20e-88ede2d2a3af",
+    "positionCode": "POS-FIL-BG-CEN-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "positionOrgUnitName": "Filiale Bergamo Centro",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 1,
+    "value": 78.28,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.7350198115983223,
+      "normalized": 73.5,
+      "weight": 0.5,
+      "contribution": 36.75
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8305294117647058,
+      "normalized": 71.75,
+      "weight": 0.3,
+      "contribution": 21.53
+     },
+     {
+      "feature": "tenure",
+      "raw": 14.661190965092402,
+      "normalized": 100,
+      "weight": 0.2,
+      "contribution": 20
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "3f849138-f3ae-41f4-ac50-1079ff760c5e",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Lombardi, Cristina",
+    "positionId": "6d97a85b-20ec-476a-a050-0e9351a464f5",
+    "positionCode": "POS-FIL-BG-DAL-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "positionOrgUnitName": "Filiale Dalmine",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 1,
+    "value": 78.28,
+    "horizon": "READY_6_MONTHS",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.7350198115983223,
+      "normalized": 73.5,
+      "weight": 0.5,
+      "contribution": 36.75
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8305294117647058,
+      "normalized": 71.75,
+      "weight": 0.3,
+      "contribution": 21.53
+     },
+     {
+      "feature": "tenure",
+      "raw": 14.661190965092402,
+      "normalized": 100,
+      "weight": 0.2,
+      "contribution": 20
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "349c8315-037a-45c5-9a29-f6acff42883a",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Pagano, Jessica",
+    "positionId": "ac64f13a-8709-4764-a867-3ba95d6ddcd3",
+    "positionCode": "POS-DIR-BILAN-ANBI-1",
+    "positionTitle": "Analista Bilancio e Segnalazioni",
+    "positionOrgUnitName": "Direzione Bilancio e Segnalazioni",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 4,
+    "value": 65.32,
+    "horizon": "READY_1_YEAR",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.7047245707987329,
+      "normalized": 70.47,
+      "weight": 0.5,
+      "contribution": 35.24
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8670522875816994,
+      "normalized": 77.84,
+      "weight": 0.3,
+      "contribution": 23.35
+     },
+     {
+      "feature": "tenure",
+      "raw": 2.015058179329227,
+      "normalized": 33.67,
+      "weight": 0.2,
+      "contribution": 6.73
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "349c8315-037a-45c5-9a29-f6acff42883a",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Pagano, Jessica",
+    "positionId": "b6d23c7d-79c2-4ac4-a103-bef441528885",
+    "positionCode": "POS-DIR-TREAS-ANFI-91",
+    "positionTitle": "Analista Finanziario",
+    "positionOrgUnitName": "Direzione Tesoreria e Mercati",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 1,
+    "value": 63.64,
+    "horizon": "READY_1_YEAR",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.6710292294739055,
+      "normalized": 67.1,
+      "weight": 0.5,
+      "contribution": 33.55
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8670522875816994,
+      "normalized": 77.84,
+      "weight": 0.3,
+      "contribution": 23.35
+     },
+     {
+      "feature": "tenure",
+      "raw": 2.015058179329227,
+      "normalized": 33.67,
+      "weight": 0.2,
+      "contribution": 6.73
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "userId": "349c8315-037a-45c5-9a29-f6acff42883a",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Pagano, Jessica",
+    "positionId": "3bcd2589-eb2a-49ba-845c-073b4b331f93",
+    "positionCode": "POS-DIR-MONIT-ANMO-1",
+    "positionTitle": "Analista Monitoraggio Crediti",
+    "positionOrgUnitName": "Direzione Monitoraggio e Crediti Deteriorati",
+    "positionSeatNumber": 1,
+    "positionSeatCount": 3,
+    "value": 63.62,
+    "horizon": "READY_1_YEAR",
+    "features": [
+     {
+      "feature": "position_fit",
+      "raw": 0.6706485626608437,
+      "normalized": 67.06,
+      "weight": 0.5,
+      "contribution": 33.53
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8670522875816994,
+      "normalized": 77.84,
+      "weight": 0.3,
+      "contribution": 23.35
+     },
+     {
+      "feature": "tenure",
+      "raw": 2.015058179329227,
+      "normalized": 33.67,
+      "weight": 0.2,
+      "contribution": 6.73
+     }
+    ],
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   }
+  ],
+  "total": 30,
+  "generatedAt": "2026-12-08T04:12:00.356Z",
+  "equita": {
+   "esito": "DATI_INSUFFICIENTI",
+   "raccomandabile": true,
+   "metodo": "equita-quattro-quinti@1.1.0",
+   "soglia": 0.8,
+   "minimoGruppo": 5,
+   "esitoFavorevole": "PRONTO_ENTRO_6_MESI",
+   "persone": 10,
+   "tratti": [
+    {
+     "tratto": "GENERE",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "MALE",
+       "quota": null,
+       "confrontato": false
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "ETA",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "DA_40_A_49",
+       "quota": null,
+       "confrontato": false
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "NAZIONALITA",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "IT",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "STATO_CIVILE",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "MARRIED",
+       "quota": null,
+       "confrontato": false
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    }
+   ],
+   "ingressi": [
+    "position_fit",
+    "kpi",
+    "tenure"
+   ],
+   "ingressiProtetti": [],
+   "ingressiVicini": [
+    {
+     "ingresso": "tenure",
+     "tratto": "ETA"
+    }
+   ],
+   "calcolatoIl": "2026-12-08T04:12:00.356Z"
+  }
+ }
+}

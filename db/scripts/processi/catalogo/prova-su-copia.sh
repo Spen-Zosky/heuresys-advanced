@@ -9,7 +9,7 @@
 # l'inversa rimette i valori di prima.
 set -euo pipefail
 DB="${1:?serve il nome del database di prova}"
-case "$DB" in heuresys_rehearsal_*) ;; *) echo "rifiuto: $DB non e' una copia di prova (heuresys_rehearsal_*)"; exit 2;; esac
+case "$DB" in heuresys_rehearsal_*|heuresys_processi_prova_*) ;; *) echo "rifiuto: $DB non e' una copia di prova"; exit 2;; esac
 PSQL=(sudo -n -u postgres psql -X -q -v ON_ERROR_STOP=1 -d "$DB")
 # postgres legge i file per percorso relativo: la cartella di casa non gli e' attraversabile.
 cd "$(dirname "$0")/.."

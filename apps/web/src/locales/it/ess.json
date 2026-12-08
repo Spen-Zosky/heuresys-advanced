@@ -188,6 +188,7 @@
     "colDistance": "Distanza",
     "colFirstStep": "Primo passo",
     "whySuperior": "il tuo responsabile diretto",
+    "whySuperiorSuccession": "il tuo responsabile diretto, e sei nel suo piano di successione, {{prontezza}}",
     "whySuccession": "piano di successione",
     "whySuccessionReady": "piano di successione, {{prontezza}}",
     "whyStepPath": "passo {{step}} del percorso «{{percorso}}»",

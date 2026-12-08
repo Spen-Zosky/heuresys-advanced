@@ -162,6 +162,7 @@
     "colDistance": "Distance",
     "colFirstStep": "First step",
     "whySuperior": "your direct manager",
+    "whySuperiorSuccession": "your direct manager, and you are in its succession plan, {{prontezza}}",
     "whySuccession": "succession plan",
     "whySuccessionReady": "succession plan, {{prontezza}}",
     "whyStepPath": "step {{step}} of the path “{{percorso}}”",

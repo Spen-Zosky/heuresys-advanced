@@ -64,7 +64,9 @@ export default function MeCareerTargetPage() {
   const fascia = (nome: string | null) => (nome ?? "").replace(/^Fascia\s+/i, "");
   const perche = (c: MeCareerCandidate) => {
     switch (c.reason) {
-      case "SUPERIORE": return t("careerTarget.whySuperior");
+      case "SUPERIORE": return c.readiness
+        ? t("careerTarget.whySuperiorSuccession", { prontezza: t(`common:enums.horizon.${c.readiness}`) })
+        : t("careerTarget.whySuperior");
       case "SUCCESSIONE": return c.readiness
         ? t("careerTarget.whySuccessionReady", { prontezza: t(`common:enums.horizon.${c.readiness}`) })
         : t("careerTarget.whySuccession");

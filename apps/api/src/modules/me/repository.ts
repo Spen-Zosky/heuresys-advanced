@@ -2577,7 +2577,7 @@ export async function listMyCareerCandidates(
           AND ${CRESCITA_SQL}
         ORDER BY fo.pid, fo.ordine, fo.passo)
      SELECT p.position_id, p.position_title, p.position_code, ou.organization_unit_name AS unit_name,
-            c.motivo, c.passo, c.percorso, c.prontezza,
+            c.motivo, c.passo, c.percorso, COALESCE(c.prontezza, pr.prontezza) AS prontezza,
             CASE WHEN jre.embedding IS NULL OR NOT EXISTS (SELECT 1 FROM me) THEN NULL
                  ELSE (1 - (jre.embedding <=> (SELECT embedding FROM me)))::text END AS score,
             f.nome AS fascia,
@@ -2591,6 +2591,17 @@ export async function listMyCareerCandidates(
        JOIN fasce f ON f.position_id = c.pid
        LEFT JOIN sys.sys_organization_units ou ON ou.organization_unit_id = p.position_organization_unit_id
        LEFT JOIN sys.sys_job_role_embeddings jre ON jre.job_role_id = p.position_job_role_id
+       -- La prontezza si cerca a parte: se il ruolo superiore è anche nel piano di successione,
+       -- DISTINCT ON tiene il motivo SUPERIORE e senza questo la prontezza andrebbe persa.
+       LEFT JOIN LATERAL (
+         SELECT sc.successor_candidate_readiness_level AS prontezza
+           FROM sys.sys_successor_candidates sc
+           JOIN sys.sys_succession_pools sp ON sp.succession_pool_id = sc.successor_candidate_pool_id
+          WHERE sc.successor_candidate_user_id = $1 AND sc.successor_candidate_tenant_id = $2
+            AND sp.succession_pool_position_id = c.pid
+          ORDER BY CASE sc.successor_candidate_readiness_level WHEN 'READY_NOW' THEN 0 WHEN 'READY_6_MONTHS' THEN 1
+                   WHEN 'READY_1_YEAR' THEN 2 WHEN 'READY_2_YEARS' THEN 3 ELSE 4 END
+          LIMIT 1) pr ON true
        CROSS JOIN LATERAL (
          SELECT count(*) AS richieste,
                 count(*) FILTER (WHERE lu.skill_proficiency_level_rank >= lr.skill_proficiency_level_rank) AS coperte

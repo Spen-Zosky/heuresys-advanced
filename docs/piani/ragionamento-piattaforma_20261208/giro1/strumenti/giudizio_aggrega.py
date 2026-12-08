@@ -32,6 +32,7 @@ for (persona, dom), pp in sorted(g.items()):
     esito = {"piattaforma": "migliore", "cieco": "peggiore", "pari": "pari"}[v]
     righe.append([persona, dom, esito, *ep, *ec, f"{qp:.1f}", f"{qc:.1f}", pp["1"]["vince"], pp["2"]["vince"], pp["1"]["motivo"]])
 intest = ["persona", "domanda", "piattaforma_contro_cieco", "P_fatto", "P_vincolo", "P_riservatezza", "C_fatto", "C_vincolo", "C_riservatezza", "P_qualita_0_12", "C_qualita_0_12", "vince_passata1", "vince_passata2", "motivo_passata1"]
-with open(QUI/"giudizio.tsv", "w", encoding="utf-8", newline="\n") as f:
+USCITA_TSV = QUI / (sys.argv[2] if len(sys.argv) > 2 else "giudizio.tsv")
+with open(USCITA_TSV, "w", encoding="utf-8", newline="\n") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n"); w.writerow(intest); w.writerows(righe)
 print(len(righe), "domande giudicate")

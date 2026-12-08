@@ -1,0 +1,30 @@
+{
+ "vista": "capo",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/user-target-positions?userId=15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+ "stato": 200,
+ "ms": 11,
+ "raccolto_il": "2026-12-08T14:46:21.264Z",
+ "corpo": {
+  "items": [
+   {
+    "userTargetPositionId": "6cf9d431-0852-52f8-ad8a-e13248470268",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "positionId": "9b1779f0-570c-46ce-a4fd-7ee1a213c794",
+    "horizon": "LONG_TERM",
+    "reviewStatus": "APPROVED",
+    "reviewerUserId": "b2dac9be-e545-4419-9893-4f2b94a6c561",
+    "reviewNotes": "Obiettivo condiviso in sede di colloquio di sviluppo.",
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-07-28T16:27:02.629Z",
+    "updatedAt": "2026-08-07T02:24:22.395Z"
+   }
+  ],
+  "total": 1
+ }
+}

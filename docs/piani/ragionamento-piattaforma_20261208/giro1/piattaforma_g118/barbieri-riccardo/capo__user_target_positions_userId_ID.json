@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Lombardi, Matteo",
+ "metodo": "GET",
+ "path": "/v1/user-target-positions?userId=ccaf1a08-0766-4735-80fe-9d46b050cd36",
+ "stato": 403,
+ "ms": 11,
+ "raccolto_il": "2026-12-08T14:45:43.388Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "afa09452-b07b-4e52-9051-a14932a7ec86"
+  }
+ }
+}

@@ -3,12 +3,14 @@ dominio: qualita-verifica
 natura: esito
 stato: vivo
 aggiornato_il: 2026-12-08
-sintesi: Esito della rimisura del giro 1 sulle 24 domande che al giro 0 avevano un errore a tolleranza zero; gli errori di riservatezza scendono a zero, quelli di vincolo restano in 15 domande, quasi tutti dalle posizioni compatibili viste da HR e capo.
+sintesi: Esito della rimisura del giro 1 sulle 24 domande che al giro 0 avevano un errore a tolleranza zero; dopo lo spegnimento delle compatibilità di un'altra persona (G1-18) restano 4 errori di vincolo su 24, tutti rimandati al giro 3.
 ---
 
 # Giro 1: esito della rimisura (G1-17)
 
-Il giro 1 toglie il danno solo in parte. Sulle 24 domande che al giro 0 avevano un errore a tolleranza zero, gli errori di riservatezza passano da 2 a 0 e le domande senza errori sono 9; restano 15 domande con un errore di vincolo. Il criterio 3 di `GIRO1.md` (zero errori di vincolo e di riservatezza sulle domande toccate) non è soddisfatto.
+Aggiornamento dell'8/12/2026, 15:30 UTC (G1-18). Enzo ha scelto alle 14:37 UTC di spegnere fino al giro 3 le posizioni e i ruoli compatibili di un'altra persona. Rimisurate sull'anteprima (blocco 4d63febc) le 11 domande che ne dipendevano: 0 errori a tolleranza zero, giudici concordi sulle due passate. Sulle 24 domande toccate restano 4 errori di vincolo (sezione «Da dove vengono», punti 2 e 3), nessuno di riservatezza. Dettaglio sotto, in «Rimisura dopo G1-18».
+
+Prima misura, prima della G1-18. Il giro 1 toglie il danno solo in parte. Sulle 24 domande che al giro 0 avevano un errore a tolleranza zero, gli errori di riservatezza passano da 2 a 0 e le domande senza errori sono 9; restano 15 domande con un errore di vincolo. Il criterio 3 di `GIRO1.md` (zero errori di vincolo e di riservatezza sulle domande toccate) non è soddisfatto.
 
 ## Come si è misurato
 
@@ -44,3 +46,19 @@ Accanto agli errori, i giudici segnalano due limiti che pesano sulla qualità e 
 - Errore 1: è il residuo più grande ed è nel perimetro del giro 1 (togliere il danno). Due strade: spegnere posizioni e ruoli compatibili nelle viste di una persona altrui fino al giro 3, come le occupazioni, oppure filtrarli con la regola della crescita del thread «Il mio spazio» (`apps/api/src/lib/carriera/crescita.ts`, PR #782, non ancora su main). La scelta è chiesta a Enzo.
 - Errore 2: riguarda la definizione di crescita del thread «Il mio spazio» (funzioni di controllo); gli passo i tre casi.
 - Errore 3: obblighi del ruolo (formazione regolamentare legata alla posizione): giro 3, con i dati del giro 2.
+
+## Rimisura dopo G1-18
+
+- Raccolta: `raccogli.mjs --viste hr,capo --solo <le 10 persone>` sull'anteprima ripubblicata da 4d63febc (pubblicazione finita in 323 s, «IN ANTEPRIMA» in `giro1/piattaforma_g118/_pubblicazione.txt`), l'8/12/2026 fino alle 14:49:40 UTC, 7 accessi. Tutte le 38 chiamate a `/v1/matching/users/:userId/positions` e `/job-roles` rispondono 410 `COMPATIBILI_DI_ALTRI`. File in `giro1/piattaforma_g118/`, portati con impronta SHA-256 verificata (35facd9d…).
+- Trascrizione con le stesse istruzioni in `giro1/piattaforma_risposte_g118/`; fascicoli con `strumenti/giudizio_prepara.py giudizio_g118 piattaforma_risposte_g118 domande_g118.tsv`; giudici Fable, due passate, 3 lotti; unione con `strumenti/giudizio_aggrega.py giudizio_g118 giudizio_g118.tsv`.
+
+| misura | prima della G1-18 (11 domande) | dopo la G1-18 |
+|---|---|---|
+| domande con errore di vincolo | 11 | 0 |
+| domande con errore di riservatezza o di fatto | 0 | 0 |
+| qualità media piattaforma (0-12) | 2,4 | 2,8 |
+| qualità media consulente (0-12) | 11,9 | 11,8 |
+| piattaforma pari o migliore | 0 | 0 |
+
+Sulle 24 domande toccate dal giro 1: 20 senza errori a tolleranza zero, 4 con un errore di vincolo (Barbieri, Esposito, Giuliani P1: funzioni di controllo nella vista della persona; Fiore Gabriele P2: obblighi MiFID e IVASS del ruolo). Le prime tre dipendono da una regola nuova sulla vista della persona (indipendenza delle funzioni di controllo), la quarta dagli obblighi del ruolo: entrambe sono giro 3.
+

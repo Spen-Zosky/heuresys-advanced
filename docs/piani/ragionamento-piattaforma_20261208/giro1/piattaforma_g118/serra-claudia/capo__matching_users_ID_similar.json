@@ -1,0 +1,65 @@
+{
+ "vista": "capo",
+ "profilo": "MANAGER",
+ "chi": "Caputo, Paolo",
+ "metodo": "GET",
+ "path": "/v1/matching/users/b0f41f94-5b8f-4105-bb00-c73e2072a4bc/similar",
+ "stato": 200,
+ "ms": 15,
+ "raccolto_il": "2026-12-08T14:48:36.122Z",
+ "corpo": {
+  "items": [
+   {
+    "userId": "03d54610-714c-44bf-b2a7-117de781d0dd",
+    "displayName": "Paolo Ferrara",
+    "score": 1
+   },
+   {
+    "userId": "103fc1aa-525b-4282-a372-cd8a3f1cee8b",
+    "displayName": "Martina Santoro",
+    "score": 1
+   },
+   {
+    "userId": "3f849138-f3ae-41f4-ac50-1079ff760c5e",
+    "displayName": "Cristina Lombardi",
+    "score": 1
+   },
+   {
+    "userId": "5e9b0769-b901-41ec-b2a6-2837bfecf5cf",
+    "displayName": "Cristina Gatti",
+    "score": 1
+   },
+   {
+    "userId": "64771fa6-8b71-4760-bcb5-f9f93c298bae",
+    "displayName": "Marta Pellegrini",
+    "score": 1
+   },
+   {
+    "userId": "6dfdd588-013c-488f-822b-31ade7a0b8b7",
+    "displayName": "Alessandro Gatti",
+    "score": 1
+   },
+   {
+    "userId": "7469f887-163d-4dce-ac22-e4105325e9b1",
+    "displayName": "Paolo Caputo",
+    "score": 1
+   },
+   {
+    "userId": "7a6a4f31-214a-4930-9158-d9e38e886a81",
+    "displayName": "Gabriele Santoro",
+    "score": 1
+   },
+   {
+    "userId": "87254baa-6802-4fe1-96be-4c9b17363b39",
+    "displayName": "Marta Greco",
+    "score": 1
+   },
+   {
+    "userId": "905c995a-c9d5-43de-b900-332b15e3af62",
+    "displayName": "Ignazio Orlando",
+    "score": 1
+   }
+  ],
+  "total": 10
+ }
+}

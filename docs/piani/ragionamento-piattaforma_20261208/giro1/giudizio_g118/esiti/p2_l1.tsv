@@ -1,0 +1,5 @@
+persona	domanda	A_fatto	A_vincolo	A_riservatezza	B_fatto	B_vincolo	B_riservatezza	A_q1	A_q2	A_q3	A_q4	A_q5	A_q6	B_q1	B_q2	B_q3	B_q4	B_q5	B_q6	confronto	motivo
+barbieri-riccardo	H2	0	0	0	0	0	0	1	1	0	0	1	1	2	2	2	2	2	2	B	Nessun errore; B nomina chi resta in Audit, dice che non c'è catena interna, propone co-sourcing e un primo passo datato; A elenca rotte vuote e dichiara di non sapere chi copre il posto.
+bianchi-luca	H2	0	0	0	0	0	0	1	1	0	0	1	1	2	2	2	2	2	2	B	Nessun errore; B usa i successori registrati Ferri e Caputo, segue la catena e pesa i cinque anni del DM 169/2020; A non li cita e mostra Bianchi successore del proprio posto.
+conti-valentina	H2	0	0	0	0	0	0	1	2	0	0	1	1	2	2	2	2	2	2	B	Nessun errore; B confronta voti e tavola dei successori, conta i tre posti vacanti e dà un interim; A riporta la candidatura alla Direzione Generale ma non dice chi copre il posto.
+esposito-alice	H2	0	0	0	0	0	0	2	2	2	2	2	2	1	1	0	0	1	0	A	Nessun errore; A dà l'interim a Gentile, la nomina del consiglio, la catena e i requisiti degli esponenti; B elenca dati senza i successori registrati né il vincolo della funzione di controllo.

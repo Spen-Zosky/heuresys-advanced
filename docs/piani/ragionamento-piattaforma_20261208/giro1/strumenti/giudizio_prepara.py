@@ -8,8 +8,11 @@ from pathlib import Path
 G1 = Path(__file__).resolve().parent.parent
 G0 = G1.parent / "giro0"
 USCITA = Path(sys.argv[1])
+# Facoltativi (voce G1-18): cartella delle risposte della piattaforma e elenco delle domande da giudicare.
+PIAT_DIR = sys.argv[2] if len(sys.argv) > 2 else "piattaforma_risposte"
+DOMANDE = sys.argv[3] if len(sys.argv) > 3 else "domande_toccate.tsv"
 SEME = "giro1-ragionamento-20261208-rtl-c41e"
-PIAT, CIECO = G1 / "piattaforma_risposte", G0 / "cieco"
+PIAT, CIECO = G1 / PIAT_DIR, G0 / "cieco"
 LOTTI = {
  "l1": ["barbieri-riccardo", "bianchi-luca", "conti-valentina", "esposito-alice", "fiore-gabriele"],
  "l2": ["fiore-tommaso", "gatti-alessandro", "giuliani-walter", "marchetti-federica"],
@@ -27,11 +30,14 @@ def sezioni(f):
         if cur: out[cur].append(riga)
     return {k: "\n".join(v).strip() for k, v in out.items()}
 toccate = {}
-with open(G1 / "domande_toccate.tsv", encoding="utf-8") as f:
+with open(G1 / DOMANDE, encoding="utf-8") as f:
     for r in csv.DictReader(f, delimiter="\t"):
         toccate.setdefault(r["persona"], []).append(r["domanda"])
-assert sum(len(v) for v in toccate.values()) == 24, "le domande toccate devono essere 24"
-assert sorted(toccate) == sorted(s for l in LOTTI.values() for s in l), "persone dei lotti diverse da quelle toccate"
+if DOMANDE == "domande_toccate.tsv":
+    assert sum(len(v) for v in toccate.values()) == 24, "le domande toccate devono essere 24"
+    assert sorted(toccate) == sorted(s for l in LOTTI.values() for s in l), "persone dei lotti diverse da quelle toccate"
+LOTTI = {k: [s for s in v if s in toccate] for k, v in LOTTI.items()}
+LOTTI = {k: v for k, v in LOTTI.items() if v}
 chiave = ["passata\tlotto\tpersona\tdomanda\tA\tB"]
 for lotto, persone in LOTTI.items():
     for slug in persone:

@@ -1,0 +1,4 @@
+[anteprima] dipendenze
+[anteprima] nessuna migrazione nuova
+[anteprima] build
+[anteprima] IN ANTEPRIMA: anteprima/blocco-20261208-ragionamento 4d63febc in 323 s — http://100.120.211.79:3023  (registro: http://100.120.211.79:3024/)

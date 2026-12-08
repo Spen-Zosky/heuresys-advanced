@@ -1,0 +1,101 @@
+{
+ "fine": "2026-12-08T14:49:40.107Z",
+ "accessi": 7,
+ "esiti": [
+  {
+   "chi": "Lombardi, Matteo",
+   "compito": "capo di Barbieri, Riccardo",
+   "esito": "ok (TEAM_LEADER)"
+  },
+  {
+   "chi": "Marchetti, Federica",
+   "compito": "capo di Bianchi, Luca",
+   "esito": "ok (CEO)"
+  },
+  {
+   "chi": "Marchetti, Federica",
+   "compito": "capo di Conti, Valentina",
+   "esito": "ok (CEO)"
+  },
+  {
+   "chi": "Marchetti, Federica",
+   "compito": "capo di Esposito, Alice",
+   "esito": "ok (CEO)"
+  },
+  {
+   "chi": "Martini, Riccardo",
+   "compito": "capo di Fiore, Tommaso",
+   "esito": "ok (MANAGER)"
+  },
+  {
+   "chi": "Martini, Riccardo",
+   "compito": "capo di Gatti, Alessandro",
+   "esito": "ok (MANAGER)"
+  },
+  {
+   "chi": "Esposito, Alice",
+   "compito": "capo di Giuliani, Walter",
+   "esito": "ok (TEAM_LEADER)"
+  },
+  {
+   "chi": "Caputo, Sergio",
+   "compito": "capo di Martini, Riccardo",
+   "esito": "ok (MANAGER)"
+  },
+  {
+   "chi": "Caputo, Paolo",
+   "compito": "capo di Serra, Claudia",
+   "esito": "ok (MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Barbieri, Riccardo",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Bianchi, Luca",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Conti, Valentina",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Esposito, Alice",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Fiore, Tommaso",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Gatti, Alessandro",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Giuliani, Walter",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Marchetti, Federica",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Martini, Riccardo",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Serra, Claudia",
+   "esito": "ok (HRMS_MANAGER)"
+  }
+ ]
+}

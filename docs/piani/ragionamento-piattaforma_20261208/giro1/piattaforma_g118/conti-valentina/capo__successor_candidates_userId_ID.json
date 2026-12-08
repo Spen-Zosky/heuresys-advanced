@@ -1,0 +1,30 @@
+{
+ "vista": "capo",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/successor-candidates?userId=15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+ "stato": 200,
+ "ms": 12,
+ "raccolto_il": "2026-12-08T14:46:19.597Z",
+ "corpo": {
+  "items": [
+   {
+    "successorCandidateId": "60719253-5379-564d-b2fb-67de8e690d7a",
+    "poolId": "93eaeb39-67d8-40dd-bcd7-b99c0776a5d7",
+    "poolName": "Successione — Direttore Generale",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "userName": "Conti, Valentina",
+    "status": "CANDIDATE",
+    "readinessLevel": "READY_2_YEARS",
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-08-07T10:54:55.320Z",
+    "updatedAt": "2026-08-07T10:54:55.320Z"
+   }
+  ],
+  "total": 1
+ }
+}

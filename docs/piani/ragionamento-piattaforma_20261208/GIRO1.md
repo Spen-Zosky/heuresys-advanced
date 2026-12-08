@@ -129,12 +129,12 @@ Registro delle scoperte che non si eseguono qui, da proporre a Enzo una volta so
 1. Le didascalie della dimostrazione (`apps/web/src/locales/*/demo.json`, quadri s05 e s08) e una riga della pagina d'ingresso (`landing.json`) descrivono ancora rischio di uscita, prontezza e abbinamento ESCO come funzioni accese.
 2. Il DPO (perimetro del tenant mascherato) legge ancora le risposte nominative dei sondaggi: la G1-9 ha chiuso il capo, non il DPO, perché ADR-0036 §5 non dice niente dei sondaggi.
 3. Il perimetro TEAM vuoto che restituiva i dati di tutta la banca è corretto solo per i KPI (G1-10): le altre viste di analisi con lo stesso schema vanno misurate una per una.
-4. Le segnalazioni già registrate senza azienda (tenant nullo) ora le vede solo il mandato di piattaforma: vanno contate e attribuite.
-5. «Non so» ed età del dato su tutti i punti accesi, oltre ai quattro di questo giro (giro 3, con i contesti).
+4. «Non so» ed età del dato su tutti i punti accesi, oltre ai quattro di questo giro (giro 3, con i contesti).
 
 ## Scelte dichiarate in questo giro
 
 - Il faldone dell'utente continua a elencare i punteggi conservati: è l'inventario dei dati della persona, non un giudizio mostrato come fatto.
 - L'atlante delle operazioni degli agenti non si rigenera per le rotte spente: rispondono 410 e il motivo è nella risposta.
 - La tendenza delle persone nella Panoramica conta le persone presenti a fine settimana alla data di validità, e può differire dal contatore, che conta le utenze.
+- Le segnalazioni già registrate hanno tutte la loro azienda (misura in sola lettura dell'8/12, `SELECT (whistleblowing_report_tenant_id IS NULL), count(*) FROM sys.sys_whistleblowing_reports GROUP BY 1`): il nuovo perimetro non ne nasconde nessuna.
 - Una tendenza che parte da zero non ha una percentuale: la pagina mostra la serie senza la variazione.

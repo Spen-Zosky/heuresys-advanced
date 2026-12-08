@@ -2,9 +2,9 @@
 
 Lista viva dei criteri con cui si giudica ogni pagina, ogni sezione e ogni dato del frontend di heuresys-advanced. La usa la skill `collaudo-frontend` nel processo B (collaudo dal codice) e nel processo C; il processo A ne usa gli identificativi per classificare ciò che trova. La lista non si consulta a campione: nel processo B ogni criterio si applica a ogni pagina del perimetro, e dove non si applica si scrive perché.
 
-Criteri attivi: 157
+Criteri attivi: 158
 
-Ultimo aggiornamento: 2026-12-07 (prima versione, thread «Estendere la skill di collaudo del frontend»; NV-07 affinato e NV-09, NV-10, NV-11 nuovi dal thread «Proporre una navigazione coerente fra pagine»; PC-13 e PC-14 dal thread «Rendere i dati coerenti con il profilo del tenant»).
+Ultimo aggiornamento: 2026-12-07 (prima versione, thread «Estendere la skill di collaudo del frontend»; NV-07 affinato e NV-09, NV-10, NV-11 nuovi dal thread «Proporre una navigazione coerente fra pagine»; PC-13, PC-14 e VA-19 dal thread «Rendere i dati coerenti con il profilo del tenant»).
 
 ## Come è fatto un criterio
 
@@ -280,6 +280,12 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Difetto tipico:** la pagina della carriera mostra alla persona il suo «Rischio di abbandono» come una fascia colorata, senza fattori né passi possibili (/me/career).
 - **Nel codice:** etichette come «rischio», «fuga», «abbandono» nei dizionari dell'area personale (`locales/it/ess.json`); il componente che mostra la fascia senza i fattori che l'API manda.
 - **Origine:** ADR-0031; collaudo B del 2026-12-07, gruppo IL MIO SPAZIO (/me/career, /me/analytics).
+
+### VA-19 · La proposta nasce da un ragionamento, non da una somiglianza
+- **Domanda:** una proposta che riguarda una persona (carriera, occupazione, posizione, successione, formazione) nasce da un ragionamento gestionale e previsionale dichiarato (dove sta la persona, dove può andare nel tenant, che cosa serve all'azienda, quanto è distante, quando sarà pronta), con poche proposte motivate, invece che dall'ordinamento per affinità di un confronto fra vettori mostrato come percentuale?
+- **Difetto tipico:** a Valentina Conti, Capo della Divisione Risorse Umane (fascia EX-2, Dirigente), «Occupazioni compatibili» propone «responsabile della modifica e della configurazione delle risorse TIC», «responsabile di progetto», «responsabile operativo TIC» al 65-67%, da un profilo costruito su 8 evidenze; la crescita vera è una sola, la Direzione Generale, dove è già candidata con prontezza a due anni e le mancano 14 delle 15 competenze richieste (/me/matching, misure m06 e m07 del 2026-12-08).
+- **Nel codice:** `ORDER BY embedding <=> ...` come unico criterio di scelta, percentuale di affinità come sola spiegazione, nessuna lettura di successione, fascia, catena, competenze richieste dalla posizione bersaglio, prestazione o potenziale; nessuna soglia minima di evidenze del profilo.
+- **Origine:** Enzo, 2026-12-08 01:42 UTC, sulla pagina Occupazioni compatibili di Valentina Conti: «Sono risultati del tutto ridicoli perché non c'è nessuna logica gestionale e previsionale alla base ma solo delle banali comparazioni di vari dati messi insieme senza una logica. Come è possibile accostare ad un Capo Divisione occupazioni marginali [...] che potrebbero essere assegnate anche ad un impiegato?».
 
 ## RA — Rappresentazione
 
@@ -966,3 +972,4 @@ Una riga per ogni criterio aggiunto, corretto o ritirato dopo la prima versione:
 | 2026-12-07 | NV-11 | aggiunto: la navigazione si giudica sull'intero sistema | Enzo, 2026-12-07 17:11 UTC, thread «Proporre una navigazione coerente fra pagine» | barra delle schede, tutte le pagine |
 | 2026-12-07 | PC-13 | aggiunto: solo ciò che è proprio della tipologia del tenant (cataloghi, ricerche, aggregati, agenti) | Enzo, 2026-12-07 21:00 e 21:02 UTC, thread «Rendere i dati coerenti con il profilo del tenant» | /skills, /me/matching, /analytics/skills-graph, /learning |
 | 2026-12-07 | PC-14 | aggiunto: ogni spostamento proposto è una crescita, a ogni livello | Enzo, 2026-12-07 20:54 UTC, esteso a tutta la piattaforma dal coordinatore alle 21:01 UTC | /me/career/target, /career-succession, /scenarios |
+| 2026-12-08 | VA-19 | aggiunto: la proposta nasce da un ragionamento, non da una somiglianza | Enzo, 2026-12-08 01:42 UTC, caso di Valentina Conti | /me/matching |

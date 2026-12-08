@@ -2,7 +2,7 @@
 dominio: catalogo
 natura: misura
 stato: fotografia del 2026-12-07
-aggiornato_il: 2026-12-07
+aggiornato_il: 2026-12-08
 sintesi: Misure in sola lettura su RTL Bank (produzione advanced) e censimento dal codice dei lettori di catalogo e delle proposte di carriera, a sostegno di PROPOSTA.md.
 ---
 
@@ -73,3 +73,8 @@ Agenti e assistente: gli strumenti `hrx_*` del gateway leggono con le rotte dell
 Proposte di spostamento senza nessun confronto di fascia, livello o anzianità: matching di posizioni, ruoli e occupazioni (`semantic-matching/repository.ts:228-314`), `/me/career-paths` e `/me/career/target-positions` (`me/repository.ts`), candidati interni (`user-target-positions/service.ts:41`), percorsi e piani di carriera, candidati alla successione (`successor-candidates/service.ts:101`), scenario «la persona si sposta» (`scenari/calcolatori/sotto-vincoli.ts:168-169`, che misura la differenza di criticità). `job_role_seniority_level` è restituito ma non usato per filtrare.
 
 Pagine web con ricerca o liste di scelta sui cataloghi: /skills, /me/skills/self-assessment, /positions/[id] (requisiti), /analytics/skills-graph, /admin/tassonomie, /skill-taxonomy, /job-catalog, /kpis, /admin/catalogo-kpi, /learning (moduli, percorsi, iniziative), /me/learning/catalogue, /career-succession, /me/matching, /recruiting/matching, /me/career/target, /tenants/[id]/enterprise-typing, /tenant-blueprints/[id].
+
+## Il caso di Valentina Conti (m06, m07, 2026-12-08 alle 01:50 UTC)
+
+Posizione «Responsabile della Divisione Risorse Umane e Organizzazione», unità di tipo DIVISION, fascia EX-2 (punto medio 150.000 EUR), ruolo «Direttore Risorse Umane» di anzianità EXECUTIVE, criticità CRITICAL, contratto Dirigente. Sopra di lei: Direttore Generale (EX-1), unica posizione attiva di RTL con fascia superiore alla sua. È candidata alla successione della Direzione Generale con prontezza READY_2_YEARS (gli altri due candidati non si riportano). Competenze richieste dalla Direzione Generale: 15, di cui una (Leadership, EXPERT) posseduta al livello; le altre 14 non risultano fra le sue 9 competenze (4 verificate). Titolare della Direzione Generale in carica dal 2006-08-06. Profilo vettoriale costruito su 8 evidenze. Le dieci occupazioni ESCO di oggi, con il gruppo ISCO: 2519, 1213, 2431, 1219, 1321, 2523, 1219, 1219, 1213, 1330, affinità 65-67%; nessuna è 1212 (direttore delle risorse umane). Nel catalogo le occupazioni ISCO 11 e 12 sono 92, di cui 28 nel perimetro di banca. Tabelle già presenti per prestazione e potenziale: `sys_nine_box_grid`, `sys_talent_scores`, `sys_performance_reviews`.
+

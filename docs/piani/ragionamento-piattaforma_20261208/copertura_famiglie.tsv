@@ -1,0 +1,242 @@
+id	dominio	natura	osservatore	oggetto	famiglia	domanda	testo_domanda
+G1-011	CRUSCOTTI_E_INSIGHT	PROPOSTA	PIU(HR,VERTICE)	GET /v1/advisor/suggestions	5	D17	Che cosa non va nella banca, dove si interviene per primo e chi lo fa?
+G1-026	ASSISTENTE_E_AGENTI	RISPOSTA	PIU(PERSONA,CAPO,HR,VERTICE)	GET /v1/agent-conversations/activities/:activityId/events	5	D18	Domanda libera all'assistente, con risposta dentro una delle famiglie
+G1-028	ASSISTENTE_E_AGENTI	SCRITTURA_DERIVATA	AGENTE	POST /v1/agent-conversations/activities/:activityId/proposals	5	D18	Domanda libera all'assistente, con risposta dentro una delle famiglie
+G1-035	ASSISTENTE_E_AGENTI	GIUDIZIO	PIU(CAPO,HR)	GET /v1/agent-signals	5	D17	Che cosa non va nella banca, dove si interviene per primo e chi lo fa?
+G1-036	ASSISTENTE_E_AGENTI	AGGREGATO	PIU(HR,PIATTAFORMA)	GET /v1/agent-weekly-summary	5	D17	Che cosa non va nella banca, dove si interviene per primo e chi lo fa?
+G1-038	TEMPO_E_PRESENZE	AGGREGATO	PIU(CAPO,HR)	GET /v1/analytics/attendance	5	D15	Come va la mia unità: risultati, obiettivi, presenze, clima, costo?
+G1-039	RETRIBUZIONE_E_FASCE	AGGREGATO	PIU(HR,VERTICE)	GET /v1/analytics/compensation	1	D04	La retribuzione della persona e della squadra è giusta, equa e sostenibile?
+G1-040	OBIETTIVI_E_KPI	AGGREGATO	PIU(CAPO,HR,VERTICE)	GET /v1/analytics/kpi	5	D15	Come va la mia unità: risultati, obiettivi, presenze, clima, costo?
+G1-041	ORGANIZZAZIONE	AGGREGATO	PIU(HR,VERTICE)	GET /v1/analytics/org-network	5	D15	Come va la mia unità: risultati, obiettivi, presenze, clima, costo?
+G1-042	TEMPO_E_PRESENZE	AGGREGATO	PIU(CAPO,HR)	GET /v1/analytics/overtime	5	D15	Come va la mia unità: risultati, obiettivi, presenze, clima, costo?
+G1-043	COMPETENZE	AGGREGATO	PIU(CAPO,HR)	GET /v1/analytics/skills	4	D12	La struttura è quella giusta: unità, riporti, capacità, maturità?
+G1-044	COMPETENZE	AGGREGATO	PIU(CAPO,HR)	GET /v1/analytics/skills-by-category	4	D12	La struttura è quella giusta: unità, riporti, capacità, maturità?
+G1-045	CATALOGHI_E_TASSONOMIE	AGGREGATO	PIU(HR,PIATTAFORMA)	GET /v1/analytics/skills-group-share	6	D20	Quale perimetro di cataloghi e classificazioni vale per questo tenant?
+G1-046	ORGANIZZAZIONE	AGGREGATO	PIU(CAPO,HR,VERTICE)	GET /v1/analytics/workforce	5	D15	Come va la mia unità: risultati, obiettivi, presenze, clima, costo?
+G1-061	ASSISTENTE_E_AGENTI	AGGREGATO	PIATTAFORMA	GET /v1/assistant-knowledge/coverage	6	D22	Che cosa sa l'assistente e che cosa gli manca?
+G1-062	ASSISTENTE_E_AGENTI	PROPOSTA	PIATTAFORMA	GET /v1/assistant-knowledge/proposals	6	D22	Che cosa sa l'assistente e che cosa gli manca?
+G1-122	PROCESSI	GIUDIZIO	PIATTAFORMA	GET /v1/blueprint-processes/pubblicabilita	4	D13	I processi dell'unità funzionano, chi li fa e con quale misura?
+G1-141	COMPETENZE	GIUDIZIO	PIU(CAPO,HR,VERTICE)	GET /v1/capability/composition	1	D02	Che cosa serve a questa persona per crescere, e che cosa le propongo?
+G1-142	COMPETENZE	GIUDIZIO	PIU(CAPO,HR)	GET /v1/capability/composition/:subjectType/:subjectId	1	D02	Che cosa serve a questa persona per crescere, e che cosa le propongo?
+G1-143	COMPETENZE	GIUDIZIO	PIU(HR,VERTICE)	GET /v1/capability/composition/essential-ranking	4	D12	La struttura è quella giusta: unità, riporti, capacità, maturità?
+G1-144	COMPETENZE	SCRITTURA_DERIVATA	PIU(HR,PIATTAFORMA)	POST /v1/capability/composition/recompute	4	D12	La struttura è quella giusta: unità, riporti, capacità, maturità?
+G1-145	COMPETENZE	GIUDIZIO	PIU(HR,VERTICE)	GET /v1/capability/composition/vrio	4	D12	La struttura è quella giusta: unità, riporti, capacità, maturità?
+G1-146	COMPETENZE	GIUDIZIO	PIU(HR,VERTICE)	GET /v1/capability/maturity	4	D12	La struttura è quella giusta: unità, riporti, capacità, maturità?
+G1-147	COMPETENZE	GIUDIZIO	PIU(CAPO,HR)	GET /v1/capability/maturity/org-units/:orgUnitId	4	D12	La struttura è quella giusta: unità, riporti, capacità, maturità?
+G1-148	COMPETENZE	SCRITTURA_DERIVATA	PIU(HR,PIATTAFORMA)	POST /v1/capability/maturity/recompute	4	D12	La struttura è quella giusta: unità, riporti, capacità, maturità?
+G1-159	CRUSCOTTI_E_INSIGHT	AGGREGATO	PIU(HR,PIATTAFORMA)	GET /v1/cockpit/oggi	5	D17	Che cosa non va nella banca, dove si interviene per primo e chi lo fa?
+G1-163	WELFARE_E_BENEFIT	AGGREGATO	PIU(CAPO,HR)	GET /v1/compensation/benefits	1	D04	La retribuzione della persona e della squadra è giusta, equa e sostenibile?
+G1-165	RETRIBUZIONE_E_FASCE	AGGREGATO	HR	GET /v1/compensation/distribution	1	D04	La retribuzione della persona e della squadra è giusta, equa e sostenibile?
+G1-168	RETRIBUZIONE_E_FASCE	AGGREGATO	PIU(CAPO,HR)	GET /v1/compensation/merit-cycles	1	D04	La retribuzione della persona e della squadra è giusta, equa e sostenibile?
+G1-177	RETRIBUZIONE_E_FASCE	GIUDIZIO	PIU(CAPO,HR)	GET /v1/compensation/variable-pay/:id/evaluation	1	D04	La retribuzione della persona e della squadra è giusta, equa e sostenibile?
+G1-208	CRUSCOTTI_E_INSIGHT	AGGREGATO	PIU(PERSONA,CAPO,HR,VERTICE)	GET /v1/dashboard/catalog/:code/data	5	D15	Come va la mia unità: risultati, obiettivi, presenze, clima, costo?
+G1-209	CRUSCOTTI_E_INSIGHT	AGGREGATO	PIU(CAPO,HR,VERTICE)	GET /v1/dashboard/widgets	5	D15	Come va la mia unità: risultati, obiettivi, presenze, clima, costo?
+G1-215	RISCHIO_USCITA_E_ENGAGEMENT	AGGREGATO	PIU(CAPO,HR)	GET /v1/engagement/pulse	5	D15	Come va la mia unità: risultati, obiettivi, presenze, clima, costo?
+G1-217	RISCHIO_USCITA_E_ENGAGEMENT	AGGREGATO	HR	GET /v1/engagement/surveys/:surveyId/results	5	D15	Come va la mia unità: risultati, obiettivi, presenze, clima, costo?
+G2-019	PRESTAZIONE_E_VALUTAZIONI	GIUDIZIO	PIU(CAPO,HR)	GET /v1/evidence/for-score	1	D03	Come lavora questa persona e quanto vale oggi per la banca?
+G2-039	CONSOLIDAMENTO_TENANT	AGGREGATO	PIATTAFORMA	GET /v1/generated-origins/summary	6	D23	I dati della struttura e delle persone sono integri e di provenienza nota?
+G2-041	ORGANIZZAZIONE	AGGREGATO	PIU(VERTICE,HR)	GET /v1/ghost-units/deriva	5	D17	Che cosa non va nella banca, dove si interviene per primo e chi lo fa?
+G2-056	CONTRATTO_E_CCNL	GIUDIZIO	PIU(HR,VERTICE)	GET /v1/hierarchy-levels/check	3	D10	Chi è fuori regola o lo sarà presto (contratti, abilitazioni, formazione obbligatoria, mandati, orari), e che cosa si fa?
+G2-057	RISCHIO_USCITA_E_ENGAGEMENT	GIUDIZIO	PIU(CAPO,HR)	GET /v1/insights/flight-risk	1	D06	Chi rischiamo di perdere, perché, e che cosa facciamo?
+G2-058	RISCHIO_USCITA_E_ENGAGEMENT	SCRITTURA_DERIVATA	HR	POST /v1/insights/recompute	1	D06	Chi rischiamo di perdere, perché, e che cosa facciamo?
+G2-059	COMPETENZE	GIUDIZIO	PIU(CAPO,HR)	GET /v1/insights/skill-gap	1	D02	Che cosa serve a questa persona per crescere, e che cosa le propongo?
+G2-060	COMPETENZE	SCRITTURA_DERIVATA	HR	POST /v1/insights/skill-gap/recompute	1	D02	Che cosa serve a questa persona per crescere, e che cosa le propongo?
+G2-061	SUCCESSIONE	GIUDIZIO	PIU(CAPO,HR)	GET /v1/insights/succession-readiness	2	D07	Chi copre questo posto quando si libera, e che cosa succede a catena?
+G2-062	SUCCESSIONE	SCRITTURA_DERIVATA	HR	POST /v1/insights/succession-readiness/recompute	2	D07	Chi copre questo posto quando si libera, e che cosa succede a catena?
+G2-063	RISCHIO_USCITA_E_ENGAGEMENT	GIUDIZIO	PIU(CAPO,HR)	GET /v1/insights/users/:userId/flight-risk	1	D06	Chi rischiamo di perdere, perché, e che cosa facciamo?
+G2-113	FORMAZIONE	AGGREGATO	PIU(CAPO,HR)	GET /v1/learning-gaps/summary	1	D05	Che cosa devo imparare, da chi e entro quando?
+G2-132	ORGANIZZAZIONE	AGGREGATO	PIU(CAPO,HR,VERTICE)	GET /v1/lifecycle/plan	5	D15	Come va la mia unità: risultati, obiettivi, presenze, clima, costo?
+G2-140	CRUSCOTTI_E_INSIGHT	AGGREGATO	PERSONA	GET /v1/me/analytics	5	D16	Come sto andando io, e che cosa mi aspetta questa settimana?
+G2-145	CARRIERA_E_MOBILITA	PROPOSTA	PERSONA	GET /v1/me/career-paths	1	D01	Dove sono e dove posso arrivare qui, con quale primo passo?
+G2-162	CARICO_E_ATTIVITA	PROPOSTA	CAPO	GET /v1/me/delegations/proposals	2	D08	Chi lavora quando: turni, ferie, assenze, deleghe e sostituzioni?
+G2-163	RISCHIO_USCITA_E_ENGAGEMENT	GIUDIZIO	PERSONA	GET /v1/me/development	1	D01	Dove sono e dove posso arrivare qui, con quale primo passo?
+G2-175	OBIETTIVI_E_KPI	AGGREGATO	PERSONA	GET /v1/me/kpis	5	D16	Come sto andando io, e che cosa mi aspetta questa settimana?
+G2-178	FORMAZIONE	PROPOSTA	PERSONA	GET /v1/me/mentor-matches	1	D05	Che cosa devo imparare, da chi e entro quando?
+G2-187	SCENARI_E_PREVISIONI	GIUDIZIO	PERSONA	GET /v1/me/predictions	1	D01	Dove sono e dove posso arrivare qui, con quale primo passo?
+G2-191	PROCESSI	AGGREGATO	CAPO	GET /v1/me/processes/:organizationUnitProcessId/activities	4	D13	I processi dell'unità funzionano, chi li fa e con quale misura?
+G2-198	CRUSCOTTI_E_INSIGHT	AGGREGATO	PIU(PERSONA,CAPO,HR)	GET /v1/me/quadro	5	D16	Come sto andando io, e che cosa mi aspetta questa settimana?
+G2-199	CRUSCOTTI_E_INSIGHT	PROPOSTA	PIU(PERSONA,CAPO,HR)	GET /v1/me/quadro/:chiave/risoluzione	5	D16	Come sto andando io, e che cosa mi aspetta questa settimana?
+G2-202	SUCCESSIONE	GIUDIZIO	PERSONA	GET /v1/me/risk	1	D01	Dove sono e dove posso arrivare qui, con quale primo passo?
+G2-207	COMPETENZE	GIUDIZIO	PERSONA	GET /v1/me/skill-gap-scores	1	D01	Dove sono e dove posso arrivare qui, con quale primo passo?
+G2-218	CARRIERA_E_MOBILITA	AGGREGATO	PERSONA	GET /v1/me/timeline/summary	5	D16	Come sto andando io, e che cosa mi aspetta questa settimana?
+G3-008	FORMAZIONE	SCRITTURA_DERIVATA	HR	POST /v1/mentorship/pairings	1	D02	Che cosa serve a questa persona per crescere, e che cosa le propongo?
+G3-009	FORMAZIONE	SCRITTURA_DERIVATA	HR	PATCH /v1/mentorship/pairings/:id	1	D02	Che cosa serve a questa persona per crescere, e che cosa le propongo?
+G3-016	FORMAZIONE	PROPOSTA	PIU(PERSONA,CAPO,HR)	GET /v1/mentorship/match-scores	1	D02	Che cosa serve a questa persona per crescere, e che cosa le propongo?
+G3-037	OBIETTIVI_E_KPI	SCRITTURA_DERIVATA	HR	PATCH /v1/okrs/:id	5	D15	Come va la mia unità: risultati, obiettivi, presenze, clima, costo?
+G3-043	CRUSCOTTI_E_INSIGHT	AGGREGATO	PIU(VERTICE,HR)	GET /v1/org-health	5	D15	Come va la mia unità: risultati, obiettivi, presenze, clima, costo?
+G3-071	SUCCESSIONE	SCRITTURA_DERIVATA	HR	PUT /v1/position-succession-relevance	2	D07	Chi copre questo posto quando si libera, e che cosa succede a catena?
+G3-076	POSIZIONE_E_RUOLO	SCRITTURA_DERIVATA	HR	PATCH /v1/positions/:id	2	D09	Questo bisogno si copre dentro o fuori, con chi e a che costo?
+G3-084	FORMAZIONE	PROPOSTA	PIU(CAPO,HR,PERSONA)	GET /v1/positions/:id/learning-modules	1	D02	Che cosa serve a questa persona per crescere, e che cosa le propongo?
+G3-091	SCENARI_E_PREVISIONI	GIUDIZIO	PIU(HR,CAPO,PERSONA)	GET /v1/predictions	1	D03	Come lavora questa persona e quanto vale oggi per la banca?
+G3-098	PROCESSI	AGGREGATO	PIU(HR,VERTICE)	GET /v1/processes/matrice	4	D13	I processi dell'unità funzionano, chi li fa e con quale misura?
+G3-099	PROCESSI	AGGREGATO	PIU(HR,VERTICE,CAPO)	GET /v1/processes/:id/scheda	4	D13	I processi dell'unità funzionano, chi li fa e con quale misura?
+G3-104	PROGETTI	SCRITTURA_DERIVATA	PIU(CAPO,HR)	PATCH /v1/projects/:id/progress	4	D13	I processi dell'unità funzionano, chi li fa e con quale misura?
+G3-114	RISERVATEZZA_E_GDPR	AGGREGATO	PIATTAFORMA	GET /v1/provenance/summary	6	D23	I dati della struttura e delle persone sono integri e di provenienza nota?
+G3-128	SCENARI_E_PREVISIONI	PROPOSTA	PIU(HR,VERTICE)	POST /v1/scenari/uscite	4	D14	Che cosa succede se cambio organico, persone o vincoli?
+G3-129	SCENARI_E_PREVISIONI	PROPOSTA	PIU(HR,VERTICE)	POST /v1/scenari/nel-tempo	4	D14	Che cosa succede se cambio organico, persone o vincoli?
+G3-130	SCENARI_E_PREVISIONI	PROPOSTA	PIU(HR,VERTICE)	POST /v1/scenari/sotto-vincoli	4	D14	Che cosa succede se cambio organico, persone o vincoli?
+G3-145	CARRIERA_E_MOBILITA	PROPOSTA	PERSONA	GET /v1/matching/me/occupations	1	D01	Dove sono e dove posso arrivare qui, con quale primo passo?
+G3-146	CARRIERA_E_MOBILITA	PROPOSTA	PIU(CAPO,HR,AGENTE)	GET /v1/matching/users/:userId/occupations	1	D02	Che cosa serve a questa persona per crescere, e che cosa le propongo?
+G3-147	CARRIERA_E_MOBILITA	PROPOSTA	PERSONA	GET /v1/matching/me/positions	1	D01	Dove sono e dove posso arrivare qui, con quale primo passo?
+G3-148	CARRIERA_E_MOBILITA	PROPOSTA	PIU(CAPO,HR,AGENTE)	GET /v1/matching/users/:userId/positions	1	D02	Che cosa serve a questa persona per crescere, e che cosa le propongo?
+G3-149	CARRIERA_E_MOBILITA	PROPOSTA	PERSONA	GET /v1/matching/me/job-roles	1	D01	Dove sono e dove posso arrivare qui, con quale primo passo?
+G3-150	CARRIERA_E_MOBILITA	PROPOSTA	PIU(CAPO,HR,AGENTE)	GET /v1/matching/users/:userId/job-roles	1	D02	Che cosa serve a questa persona per crescere, e che cosa le propongo?
+G3-151	SUCCESSIONE	PROPOSTA	PIU(CAPO,HR)	GET /v1/matching/users/:userId/similar	1	D02	Che cosa serve a questa persona per crescere, e che cosa le propongo?
+G3-154	COMPETENZE	SCRITTURA_DERIVATA	PIATTAFORMA	POST /v1/matching/reindex	-	TEC	Tecnico: manutenzione della storia dimostrativa o indice; non è una domanda, non si collauda
+G3-155	TEMPO_E_PRESENZE	AGGREGATO	PIU(CAPO,HR)	GET /v1/shifts	2	D08	Chi lavora quando: turni, ferie, assenze, deleghe e sostituzioni?
+G3-186	SUCCESSIONE	GIUDIZIO	PIU(HR,CAPO)	GET /v1/successor-candidates	2	D07	Chi copre questo posto quando si libera, e che cosa succede a catena?
+G3-187	SUCCESSIONE	AGGREGATO	PIU(HR,VERTICE,CAPO)	GET /v1/successor-candidates/readiness-distribution	2	D07	Chi copre questo posto quando si libera, e che cosa succede a catena?
+G3-189	SUCCESSIONE	SCRITTURA_DERIVATA	HR	POST /v1/successor-candidates	2	D07	Chi copre questo posto quando si libera, e che cosa succede a catena?
+G3-190	SUCCESSIONE	SCRITTURA_DERIVATA	HR	PATCH /v1/successor-candidates/:id	2	D07	Chi copre questo posto quando si libera, e che cosa succede a catena?
+G3-192	SUCCESSIONE	GIUDIZIO	PIU(HR,CAPO)	GET /v1/successor-readiness	2	D07	Chi copre questo posto quando si libera, e che cosa succede a catena?
+G3-194	SUCCESSIONE	SCRITTURA_DERIVATA	HR	POST /v1/successor-readiness	2	D07	Chi copre questo posto quando si libera, e che cosa succede a catena?
+G3-207	PRESTAZIONE_E_VALUTAZIONI	GIUDIZIO	PIU(HR,CAPO,VERTICE)	GET /v1/talent-review/nine-box	1	D03	Come lavora questa persona e quanto vale oggi per la banca?
+G3-208	CARRIERA_E_MOBILITA	GIUDIZIO	PIU(HR,CAPO,VERTICE)	GET /v1/talent-review/fit	1	D02	Che cosa serve a questa persona per crescere, e che cosa le propongo?
+G3-209	SUCCESSIONE	GIUDIZIO	PIU(HR,CAPO,VERTICE)	GET /v1/talent-review/readiness	2	D07	Chi copre questo posto quando si libera, e che cosa succede a catena?
+G3-210	SUCCESSIONE	GIUDIZIO	PIU(HR,CAPO,VERTICE)	GET /v1/talent-review/succession	2	D07	Chi copre questo posto quando si libera, e che cosa succede a catena?
+G3-212	SUCCESSIONE	AGGREGATO	PIU(HR,CAPO,VERTICE)	GET /v1/talent-review/critical-coverage	2	D07	Chi copre questo posto quando si libera, e che cosa succede a catena?
+G4-015	CONSOLIDAMENTO_TENANT	PROPOSTA	HR	GET /v1/consolidation-runs/:runId/alignment	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?
+G4-020	CONSOLIDAMENTO_TENANT	AGGREGATO	PIU(HR,AGENTE)	GET /v1/consolidation-runs/:runId/distance	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?
+G4-067	CONSOLIDAMENTO_TENANT	SCRITTURA_DERIVATA	PIATTAFORMA	POST /v1/tenant-blueprints/:id/versions/:number/apply-research	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?
+G4-068	CONSOLIDAMENTO_TENANT	AGGREGATO	PIATTAFORMA	GET /v1/tenant-blueprints/:id/versions/:number/build-plan	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?
+G4-069	CONSOLIDAMENTO_TENANT	AGGREGATO	PIATTAFORMA	GET /v1/tenant-blueprints/:id/versions/:number/diff	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?
+G4-072	CONSOLIDAMENTO_TENANT	PROPOSTA	PIATTAFORMA	GET /v1/tenant-blueprints/:id/versions/:number/model-proposal	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?
+G4-076	CONSOLIDAMENTO_TENANT	PROPOSTA	PIU(PIATTAFORMA,AGENTE)	POST /v1/tenant-blueprints/:id/versions/:number/research	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?
+G4-086	CONSOLIDAMENTO_TENANT	SCRITTURA_DERIVATA	HR	POST /v1/tenant-consolidations/:id/groups/:group/close	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?
+G4-087	CONSOLIDAMENTO_TENANT	SCRITTURA_DERIVATA	PIU(HR,AGENTE)	POST /v1/tenant-consolidations/:id/groups/:group/run	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?
+G4-088	CONSOLIDAMENTO_TENANT	AGGREGATO	HR	GET /v1/tenant-consolidations/:id/pending-changes	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?
+G4-089	CONSOLIDAMENTO_TENANT	AGGREGATO	HR	POST /v1/tenant-consolidations/:id/preview-changes	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?
+G4-090	CONSOLIDAMENTO_TENANT	AGGREGATO	HR	GET /v1/tenant-consolidations/:id/progress	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?
+G4-091	CONSOLIDAMENTO_TENANT	PROPOSTA	PIU(HR,AGENTE)	GET /v1/tenant-consolidations/:id/proposals	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?
+G4-101	CONSOLIDAMENTO_TENANT	AGGREGATO	HR	GET /v1/tenant-consolidations/pending-approval	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?
+G4-103	CONSOLIDAMENTO_TENANT	PROPOSTA	HR	GET /v1/tenant-consolidations/proposals/:proposalId/cascade	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?
+G4-106	CONSOLIDAMENTO_TENANT	SCRITTURA_DERIVATA	HR	POST /v1/tenant-consolidations/proposals/confirm-certain	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?
+G4-109	SELEZIONE	SCRITTURA_DERIVATA	PIU(HR,PIATTAFORMA)	POST /v1/tenant-import-runs	2	D09	Questo bisogno si copre dentro o fuori, con chi e a che costo?
+G4-117	PROCESSI	PROPOSTA	PIU(HR,CAPO,AGENTE)	GET /v1/tenant-processes/:id/faccette	4	D13	I processi dell'unità funzionano, chi li fa e con quale misura?
+G4-126	CONTRATTO_E_CCNL	AGGREGATO	PIU(HR,PIATTAFORMA)	GET /v1/tenants/:id/contracts	6	D23	I dati della struttura e delle persone sono integri e di provenienza nota?
+G4-161	CARRIERA_E_MOBILITA	AGGREGATO	PIU(PERSONA,CAPO,HR)	GET /v1/user-timeline/summary	1	D02	Che cosa serve a questa persona per crescere, e che cosa le propongo?
+G4-186	ORGANIZZAZIONE	SCRITTURA_DERIVATA	PIU(HR,PIATTAFORMA)	POST /v1/visualization-graphs/:id/rigenera	4	D12	La struttura è quella giusta: unità, riporti, capacità, maturità?
+G5-005	PRESTAZIONE_E_VALUTAZIONI	GIUDIZIO	PIU(CAPO,HR)	sys.sys_nine_box_grid	1	D03	Come lavora questa persona e quanto vale oggi per la banca?
+G5-023	OBIETTIVI_E_KPI	GIUDIZIO	PIATTAFORMA	sys.v_contenuto_fuori_settore	6	D23	I dati della struttura e delle persone sono integri e di provenienza nota?
+G5-024	CONTRATTO_E_CCNL	GIUDIZIO	HR	sys.v_contratto_a_termine_durata_incoerente	3	D10	Chi è fuori regola o lo sarà presto (contratti, abilitazioni, formazione obbligatoria, mandati, orari), e che cosa si fa?
+G5-025	CONTRATTO_E_CCNL	GIUDIZIO	HR	sys.v_contratto_a_termine_fuori_ammissibilita	3	D10	Chi è fuori regola o lo sarà presto (contratti, abilitazioni, formazione obbligatoria, mandati, orari), e che cosa si fa?
+G5-026	SUCCESSIONE	AGGREGATO	HR	sys.v_critical_role_coverage_live	2	D07	Chi copre questo posto quando si libera, e che cosa succede a catena?
+G5-041	CONTRATTO_E_CCNL	GIUDIZIO	HR	sys.v_incarico_attivo_senza_contratto	3	D10	Chi è fuori regola o lo sarà presto (contratti, abilitazioni, formazione obbligatoria, mandati, orari), e che cosa si fa?
+G5-044	ACCESSI_E_PERMESSI	GIUDIZIO	PIU(HR,PIATTAFORMA)	sys.v_mandato_da_riconfermare	3	D10	Chi è fuori regola o lo sarà presto (contratti, abilitazioni, formazione obbligatoria, mandati, orari), e che cosa si fa?
+G5-045	ACCESSI_E_PERMESSI	GIUDIZIO	PIU(HR,PIATTAFORMA)	sys.v_mandato_revisione_scaduta	3	D10	Chi è fuori regola o lo sarà presto (contratti, abilitazioni, formazione obbligatoria, mandati, orari), e che cosa si fa?
+G5-048	ORGANIZZAZIONE	GIUDIZIO	HR	sys.v_organization_unit_integrity	6	D23	I dati della struttura e delle persone sono integri e di provenienza nota?
+G5-051	RETRIBUZIONE_E_FASCE	GIUDIZIO	HR	sys.v_payslip_contract_mismatch	3	D10	Chi è fuori regola o lo sarà presto (contratti, abilitazioni, formazione obbligatoria, mandati, orari), e che cosa si fa?
+G5-056	POSIZIONE_E_RUOLO	AGGREGATO	HR	sys.v_pip_completeness	6	D23	I dati della struttura e delle persone sono integri e di provenienza nota?
+G5-057	COMPETENZE	GIUDIZIO	PIU(CAPO,HR)	sys.v_positions_with_critical_skill_gap	1	D02	Che cosa serve a questa persona per crescere, e che cosa le propongo?
+G5-060	PROCESSI	AGGREGATO	PIU(HR,PIATTAFORMA)	sys.v_processi_senza_kpi	4	D13	I processi dell'unità funzionano, chi li fa e con quale misura?
+G5-064	CONTRATTO_E_CCNL	AGGREGATO	HR	sys.v_quota_contratti_a_termine	3	D10	Chi è fuori regola o lo sarà presto (contratti, abilitazioni, formazione obbligatoria, mandati, orari), e che cosa si fa?
+G5-076	ACCESSI_E_PERMESSI	GIUDIZIO	PIATTAFORMA	sys.v_ruoli_di_comando_attesi	3	D10	Chi è fuori regola o lo sarà presto (contratti, abilitazioni, formazione obbligatoria, mandati, orari), e che cosa si fa?
+G5-082	TEMPO_E_PRESENZE	GIUDIZIO	PIU(CAPO,HR)	sys.v_straordinari_non_autorizzati	3	D10	Chi è fuori regola o lo sarà presto (contratti, abilitazioni, formazione obbligatoria, mandati, orari), e che cosa si fa?
+G5-086	CONSOLIDAMENTO_TENANT	GIUDIZIO	PIATTAFORMA	sys.v_tenant_industry_incoerente	6	D23	I dati della struttura e delle persone sono integri e di provenienza nota?
+G5-098	PRESTAZIONE_E_VALUTAZIONI	GIUDIZIO	HR	sys.v_valutazione_completata_non_condivisa	3	D10	Chi è fuori regola o lo sarà presto (contratti, abilitazioni, formazione obbligatoria, mandati, orari), e che cosa si fa?
+G5-110	CONTRATTO_E_CCNL	SCRITTURA_DERIVATA	PIATTAFORMA	staging.contratti_rinnova_scaduti	-	TEC	Tecnico: manutenzione della storia dimostrativa o indice; non è una domanda, non si collauda
+G5-117	RISCHIO_USCITA_E_ENGAGEMENT	SCRITTURA_DERIVATA	PIATTAFORMA	staging.rilevazione_clima_rinnova	-	TEC	Tecnico: manutenzione della storia dimostrativa o indice; non è una domanda, non si collauda
+G5-120	TEMPO_E_PRESENZE	SCRITTURA_DERIVATA	PIATTAFORMA	staging.saldi_ferie_rinnova	-	TEC	Tecnico: manutenzione della storia dimostrativa o indice; non è una domanda, non si collauda
+G5-122	TEMPO_E_PRESENZE	GIUDIZIO	PIU(PERSONA,HR)	staging.saldo_ferie_diritto	2	D08	Chi lavora quando: turni, ferie, assenze, deleghe e sostituzioni?
+G5-123	TEMPO_E_PRESENZE	AGGREGATO	PIU(PERSONA,HR)	staging.saldo_goduto	2	D08	Chi lavora quando: turni, ferie, assenze, deleghe e sostituzioni?
+G5-142	PROCESSI	SCRITTURA_DERIVATA	PIATTAFORMA	sys.fn_approval_request_process_from_rule	4	D13	I processi dell'unità funzionano, chi li fa e con quale misura?
+G5-145	ORGANIZZAZIONE	AGGREGATO	PIATTAFORMA	sys.fn_organization_integrity_violations	6	D23	I dati della struttura e delle persone sono integri e di provenienza nota?
+G5-179	ASSISTENTE_E_AGENTI	SCRITTURA_DERIVATA	PIATTAFORMA	sys.sys_ghost_riforma	5	D17	Che cosa non va nella banca, dove si interviene per primo e chi lo fa?
+G5-181	SUCCESSIONE	SCRITTURA_DERIVATA	PIATTAFORMA	sys.sys_posizione_allinea_registro	6	D23	I dati della struttura e delle persone sono integri e di provenienza nota?
+G5-182	SUCCESSIONE	SCRITTURA_DERIVATA	PIATTAFORMA	sys.sys_registro_critiche_allinea	6	D23	I dati della struttura e delle persone sono integri e di provenienza nota?
+G5-184	SCENARI_E_PREVISIONI	SCRITTURA_DERIVATA	PIU(HR,VERTICE)	sys.sys_scenario_fotografa	4	D14	Che cosa succede se cambio organico, persone o vincoli?
+G5-193	SUCCESSIONE	PROPOSTA	PIU(CAPO,HR)	agent-signals (ogni giorno 06:45)	5	D17	Che cosa non va nella banca, dove si interviene per primo e chi lo fa?
+G5-194	ASSISTENTE_E_AGENTI	AGGREGATO	PIATTAFORMA	agent-weekly-summary (lunedi 07:30)	5	D17	Che cosa non va nella banca, dove si interviene per primo e chi lo fa?
+G5-195	PROCESSI	SCRITTURA_DERIVATA	PIU(CAPO,HR)	approvals-sla (ogni ora :20)	2	D08	Chi lavora quando: turni, ferie, assenze, deleghe e sostituzioni?
+G5-196	ASSISTENTE_E_AGENTI	SCRITTURA_DERIVATA	PIATTAFORMA	assistant-knowledge (ogni 15 minuti)	6	D22	Che cosa sa l'assistente e che cosa gli manca?
+G5-198	ASSISTENTE_E_AGENTI	PROPOSTA	PIATTAFORMA	assistant-proposals (lunedi 06:30)	6	D22	Che cosa sa l'assistente e che cosa gli manca?
+G5-199	RISCHIO_USCITA_E_ENGAGEMENT	GIUDIZIO	PIU(PERSONA,CAPO,HR)	insights flight-risk (ogni giorno 02:15)	1	D06	Chi rischiamo di perdere, perché, e che cosa facciamo?
+G5-200	SUCCESSIONE	GIUDIZIO	PIU(CAPO,HR)	insights readiness (ogni giorno 02:15)	2	D07	Chi copre questo posto quando si libera, e che cosa succede a catena?
+G5-201	COMPETENZE	GIUDIZIO	PIU(PERSONA,CAPO)	insights skill-gap (ogni giorno 02:15)	1	D02	Che cosa serve a questa persona per crescere, e che cosa le propongo?
+G5-202	CARICO_E_ATTIVITA	AGGREGATO	PERSONA	notifications-digest (ogni giorno 02:45)	5	D16	Come sto andando io, e che cosa mi aspetta questa settimana?
+G5-203	COMPETENZE	SCRITTURA_DERIVATA	PIATTAFORMA	reindex (domenica 04:30)	-	TEC	Tecnico: manutenzione della storia dimostrativa o indice; non è una domanda, non si collauda
+G5-205	TEMPO_E_PRESENZE	SCRITTURA_DERIVATA	PIATTAFORMA	storia36-avanzamento (ogni giorno 03:45)	-	TEC	Tecnico: manutenzione della storia dimostrativa o indice; non è una domanda, non si collauda
+G5-209	ASSISTENTE_E_AGENTI	RISPOSTA	PIU(PERSONA,CAPO,HR)	hrx_entity_query	5	D18	Domanda libera all'assistente, con risposta dentro una delle famiglie
+G5-233	SCENARI_E_PREVISIONI	GIUDIZIO	PIU(CAPO,HR)	hrx_predictions_list	1	D03	Come lavora questa persona e quanto vale oggi per la banca?
+G5-234	SCENARI_E_PREVISIONI	GIUDIZIO	PIU(CAPO,HR)	hrx_predictions_get	1	D03	Come lavora questa persona e quanto vale oggi per la banca?
+G5-235	ORGANIZZAZIONE	AGGREGATO	PIU(HR,VERTICE)	hrx_capability_composition	4	D12	La struttura è quella giusta: unità, riporti, capacità, maturità?
+G5-236	ORGANIZZAZIONE	GIUDIZIO	PIU(HR,VERTICE)	hrx_capability_essential_ranking	4	D12	La struttura è quella giusta: unità, riporti, capacità, maturità?
+G5-237	ORGANIZZAZIONE	GIUDIZIO	PIU(HR,VERTICE)	hrx_capability_vrio	4	D12	La struttura è quella giusta: unità, riporti, capacità, maturità?
+G5-238	ORGANIZZAZIONE	GIUDIZIO	PIU(HR,VERTICE)	hrx_capability_maturity	4	D12	La struttura è quella giusta: unità, riporti, capacità, maturità?
+G5-239	CARRIERA_E_MOBILITA	PROPOSTA	PERSONA	hrx_matching_my_positions	1	D01	Dove sono e dove posso arrivare qui, con quale primo passo?
+G5-240	CARRIERA_E_MOBILITA	PROPOSTA	PERSONA	hrx_matching_job_roles	1	D01	Dove sono e dove posso arrivare qui, con quale primo passo?
+G5-241	CARRIERA_E_MOBILITA	PROPOSTA	PERSONA	hrx_matching_occupations	1	D01	Dove sono e dove posso arrivare qui, con quale primo passo?
+G5-242	ASSISTENTE_E_AGENTI	RISPOSTA	PIU(PERSONA,CAPO,HR)	hrx_conoscenza_cerca	5	D18	Domanda libera all'assistente, con risposta dentro una delle famiglie
+G5-261	ASSISTENTE_E_AGENTI	RISPOSTA	PIU(PERSONA,CAPO,HR)	ISTRUZIONI_ASSISTENTE (prompt di sistema)	5	D18	Domanda libera all'assistente, con risposta dentro una delle famiglie
+G5-262	CATALOGHI_E_TASSONOMIE	PROPOSTA	PIATTAFORMA	prompt research-propose (ISTRUZIONI_COMUNI)	6	D20	Quale perimetro di cataloghi e classificazioni vale per questo tenant?
+G5-263	CONSOLIDAMENTO_TENANT	GIUDIZIO	PIATTAFORMA	prompt consolidation-propose (giudice del consolidamento)	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?
+G5-269	ASSISTENTE_E_AGENTI	RISPOSTA	PIU(PERSONA,CAPO,HR)	biblioteca RAG dell'assistente (indice, ADR-0065)	6	D22	Che cosa sa l'assistente e che cosa gli manca?
+G5-270	ASSISTENTE_E_AGENTI	PROPOSTA	PIU(PERSONA,CAPO,HR)	applet dell'assistente (ADR-0060)	5	D18	Domanda libera all'assistente, con risposta dentro una delle famiglie
+G5-271	OBIETTIVI_E_KPI	AGGREGATO	PIU(CAPO,HR)	tono e media dei KPI	5	D15	Come va la mia unità: risultati, obiettivi, presenze, clima, costo?
+G5-272	ORGANIZZAZIONE	GIUDIZIO	VERTICE	toneForLevel e rapporto dei divari	5	D15	Come va la mia unità: risultati, obiettivi, presenze, clima, costo?
+G5-273	ORGANIZZAZIONE	GIUDIZIO	VERTICE	PRIORITY_TONE dei consigli	5	D15	Come va la mia unità: risultati, obiettivi, presenze, clima, costo?
+G5-274	ORGANIZZAZIONE	AGGREGATO	VERTICE	punteggio di salute organizzativa	5	D15	Come va la mia unità: risultati, obiettivi, presenze, clima, costo?
+G5-275	ORGANIZZAZIONE	GIUDIZIO	VERTICE	pesi VRIO nella pagina	5	D15	Come va la mia unità: risultati, obiettivi, presenze, clima, costo?
+G5-276	RETRIBUZIONE_E_FASCE	AGGREGATO	HR	ampiezza della banda retributiva	1	D04	La retribuzione della persona e della squadra è giusta, equa e sostenibile?
+G5-277	RISCHIO_USCITA_E_ENGAGEMENT	AGGREGATO	PIU(CAPO,HR)	media del clima in scala 10	5	D15	Come va la mia unità: risultati, obiettivi, presenze, clima, costo?
+G5-278	PRESTAZIONE_E_VALUTAZIONI	GIUDIZIO	PIU(CAPO,HR)	griglia 9-box costruita nel client	1	D03	Come lavora questa persona e quanto vale oggi per la banca?
+G5-279	POSIZIONE_E_RUOLO	AGGREGATO	PIU(HR,VERTICE)	vacanti e saldo netto	2	D09	Questo bisogno si copre dentro o fuori, con chi e a che costo?
+G5-281	ASSISTENTE_E_AGENTI	AGGREGATO	PIATTAFORMA	tono della copertura della biblioteca	6	D22	Che cosa sa l'assistente e che cosa gli manca?
+G5-282	ASSISTENTE_E_AGENTI	AGGREGATO	PIATTAFORMA	somme delle unità ghost (posizioni, scoperte, addetti)	5	D17	Che cosa non va nella banca, dove si interviene per primo e chi lo fa?
+G5-285	FORMAZIONE	AGGREGATO	PERSONA	formazione completata della persona	1	D05	Che cosa devo imparare, da chi e entro quando?
+G5-286	TEMPO_E_PRESENZE	AGGREGATO	CAPO	giorni totali dei turni	2	D08	Chi lavora quando: turni, ferie, assenze, deleghe e sostituzioni?
+G5-287	SELEZIONE	AGGREGATO	HR	conteggi delle selezioni	2	D09	Questo bisogno si copre dentro o fuori, con chi e a che costo?
+G5-290	SUCCESSIONE	AGGREGATO	HR	distribuzione della prontezza	2	D07	Chi copre questo posto quando si libera, e che cosa succede a catena?
+G5-294	OBIETTIVI_E_KPI	GIUDIZIO	PIU(PERSONA,CAPO)	colore di stato per obiettivi, OKR, assenze	5	D16	Come sto andando io, e che cosa mi aspetta questa settimana?
+G5-295	TEMPO_E_PRESENZE	AGGREGATO	PIU(CAPO,HR)	totali e ordinamenti delle presenze	5	D15	Come va la mia unità: risultati, obiettivi, presenze, clima, costo?
+G5-307	CATALOGHI_E_TASSONOMIE	RISPOSTA	PIATTAFORMA	GET /v1/concetti/cammino	6	D20	Quale perimetro di cataloghi e classificazioni vale per questo tenant?
+G5-308	CATALOGHI_E_TASSONOMIE	RISPOSTA	PIATTAFORMA	GET /v1/cerca	6	D20	Quale perimetro di cataloghi e classificazioni vale per questo tenant?
+G5-309	CATALOGHI_E_TASSONOMIE	RISPOSTA	PIATTAFORMA	GET /v1/spiegazione	6	D20	Quale perimetro di cataloghi e classificazioni vale per questo tenant?
+G5-311	CONTRATTO_E_CCNL	AGGREGATO	PIATTAFORMA	GET /v1/contratti/lacune	3	D11	Quali obblighi discendono dal settore e dal contratto per ogni ruolo?
+G5-313	CATALOGHI_E_TASSONOMIE	AGGREGATO	PIATTAFORMA	GET /v1/ponti	6	D20	Quale perimetro di cataloghi e classificazioni vale per questo tenant?
+G5-314	CATALOGHI_E_TASSONOMIE	AGGREGATO	PIATTAFORMA	GET /v1/edizioni	6	D20	Quale perimetro di cataloghi e classificazioni vale per questo tenant?
+G5-315	CATALOGHI_E_TASSONOMIE	AGGREGATO	PIATTAFORMA	GET /v1/distribuzione	6	D20	Quale perimetro di cataloghi e classificazioni vale per questo tenant?
+G5-316	CATALOGHI_E_TASSONOMIE	AGGREGATO	PIATTAFORMA	GET /v1/classi-dimensionali	6	D20	Quale perimetro di cataloghi e classificazioni vale per questo tenant?
+G5-328	CONSOLIDAMENTO_TENANT	PROPOSTA	PIATTAFORMA	POST /v1/ateco/candidati	6	D20	Quale perimetro di cataloghi e classificazioni vale per questo tenant?
+G5-329	PROCESSI	PROPOSTA	PIATTAFORMA	GET /v1/processi/proposti	4	D13	I processi dell'unità funzionano, chi li fa e con quale misura?
+G5-330	CONTRATTO_E_CCNL	PROPOSTA	PIATTAFORMA	GET /v1/contratti/per-attivita	3	D11	Quali obblighi discendono dal settore e dal contratto per ogni ruolo?
+G5-332	CONSOLIDAMENTO_TENANT	PROPOSTA	PIATTAFORMA	POST /v1/modelli/proposti	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?
+G5-333	CONSOLIDAMENTO_TENANT	PROPOSTA	PIATTAFORMA	POST /v1/intervista	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?
+G5-334	CATALOGHI_E_TASSONOMIE	PROPOSTA	PIATTAFORMA	POST /v1/ricerche/esegui	6	D20	Quale perimetro di cataloghi e classificazioni vale per questo tenant?
+G5-335	ASSISTENTE_E_AGENTI	RISPOSTA	PIATTAFORMA	POST /v1/assistente/chiedi	5	D18	Domanda libera all'assistente, con risposta dentro una delle famiglie
+G5-340	CONSOLIDAMENTO_TENANT	SCRITTURA_DERIVATA	PIATTAFORMA	POST /v1/banco/pacchetti	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?
+G5-341	CONSOLIDAMENTO_TENANT	SCRITTURA_DERIVATA	PIATTAFORMA	POST /v1/banco/pacchetti/verifica	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?
+G5-342	CONTRATTO_E_CCNL	PROPOSTA	PIATTAFORMA	POST /v1/passi/ccnl	3	D11	Quali obblighi discendono dal settore e dal contratto per ogni ruolo?
+G5-343	CONTRATTO_E_CCNL	PROPOSTA	PIATTAFORMA	POST /v1/passi/inquadramento	3	D11	Quali obblighi discendono dal settore e dal contratto per ogni ruolo?
+G5-344	COMPETENZE	PROPOSTA	PIATTAFORMA	POST /v1/passi/skill	6	D21	Come è fatta di solito un'azienda di questo settore (unità, ruoli, processi, obblighi, metriche)?
+G5-345	CATALOGHI_E_TASSONOMIE	PROPOSTA	PIATTAFORMA	POST /v1/passi/ateco	6	D20	Quale perimetro di cataloghi e classificazioni vale per questo tenant?
+G5-346	CONSOLIDAMENTO_TENANT	GIUDIZIO	PIATTAFORMA	POST /v1/passi/classe	6	D21	Come è fatta di solito un'azienda di questo settore (unità, ruoli, processi, obblighi, metriche)?
+G5-347	PROCESSI	PROPOSTA	PIATTAFORMA	POST /v1/passi/processi	6	D21	Come è fatta di solito un'azienda di questo settore (unità, ruoli, processi, obblighi, metriche)?
+G5-348	ORGANIZZAZIONE	PROPOSTA	PIATTAFORMA	POST /v1/passi/unita	6	D21	Come è fatta di solito un'azienda di questo settore (unità, ruoli, processi, obblighi, metriche)?
+G5-349	ORGANIZZAZIONE	PROPOSTA	PIATTAFORMA	POST /v1/passi/organigramma	6	D21	Come è fatta di solito un'azienda di questo settore (unità, ruoli, processi, obblighi, metriche)?
+G5-350	POSIZIONE_E_RUOLO	PROPOSTA	PIATTAFORMA	POST /v1/passi/ruoli	6	D21	Come è fatta di solito un'azienda di questo settore (unità, ruoli, processi, obblighi, metriche)?
+G5-351	PROCESSI	PROPOSTA	PIATTAFORMA	POST /v1/passi/fasi	6	D21	Come è fatta di solito un'azienda di questo settore (unità, ruoli, processi, obblighi, metriche)?
+G5-352	OBIETTIVI_E_KPI	PROPOSTA	PIATTAFORMA	POST /v1/passi/obiettivi	6	D21	Come è fatta di solito un'azienda di questo settore (unità, ruoli, processi, obblighi, metriche)?
+G5-353	OBIETTIVI_E_KPI	PROPOSTA	PIATTAFORMA	POST /v1/passi/metriche	6	D21	Come è fatta di solito un'azienda di questo settore (unità, ruoli, processi, obblighi, metriche)?
+G5-354	POSIZIONE_E_RUOLO	SCRITTURA_DERIVATA	PIATTAFORMA	POST /v1/passi/derivati	6	D21	Come è fatta di solito un'azienda di questo settore (unità, ruoli, processi, obblighi, metriche)?
+G5-355	OBIETTIVI_E_KPI	PROPOSTA	PIATTAFORMA	POST /v1/passi/bersagli	6	D21	Come è fatta di solito un'azienda di questo settore (unità, ruoli, processi, obblighi, metriche)?
+G5-356	CONFORMITA_E_VIGILANZA	PROPOSTA	PIATTAFORMA	POST /v1/passi/obblighi	3	D11	Quali obblighi discendono dal settore e dal contratto per ogni ruolo?
+G5-357	CONFORMITA_E_VIGILANZA	GIUDIZIO	PIATTAFORMA	POST /v1/passi/copertura	3	D11	Quali obblighi discendono dal settore e dal contratto per ogni ruolo?
+G5-358	FORMAZIONE	PROPOSTA	PIATTAFORMA	POST /v1/passi/formazione	6	D21	Come è fatta di solito un'azienda di questo settore (unità, ruoli, processi, obblighi, metriche)?
+G5-359	CARRIERA_E_MOBILITA	PROPOSTA	PIATTAFORMA	POST /v1/passi/carriere	6	D21	Come è fatta di solito un'azienda di questo settore (unità, ruoli, processi, obblighi, metriche)?
+G5-360	WELFARE_E_BENEFIT	PROPOSTA	PIATTAFORMA	POST /v1/passi/incentivi	6	D21	Come è fatta di solito un'azienda di questo settore (unità, ruoli, processi, obblighi, metriche)?
+G5-361	PROCESSI	PROPOSTA	PIATTAFORMA	POST /v1/passi/commesse	6	D21	Come è fatta di solito un'azienda di questo settore (unità, ruoli, processi, obblighi, metriche)?
+G5-362	SUCCESSIONE	GIUDIZIO	PIATTAFORMA	POST /v1/passi/criticita	6	D21	Come è fatta di solito un'azienda di questo settore (unità, ruoli, processi, obblighi, metriche)?
+G5-363	CONTRATTO_E_CCNL	PROPOSTA	PIATTAFORMA	POST /v1/passi/condizioni	3	D11	Quali obblighi discendono dal settore e dal contratto per ogni ruolo?
+G5-367	SCENARI_E_PREVISIONI	PROPOSTA	PIATTAFORMA	POST /v1/passi/strategia	6	D21	Come è fatta di solito un'azienda di questo settore (unità, ruoli, processi, obblighi, metriche)?
+G5-368	ORGANIZZAZIONE	PROPOSTA	PIATTAFORMA	POST /v1/passi/capability	6	D21	Come è fatta di solito un'azienda di questo settore (unità, ruoli, processi, obblighi, metriche)?
+G5-369	POSIZIONE_E_RUOLO	PROPOSTA	PIATTAFORMA	POST /v1/passi/mestieri	6	D21	Come è fatta di solito un'azienda di questo settore (unità, ruoli, processi, obblighi, metriche)?
+G5-370	PROCESSI	PROPOSTA	PIATTAFORMA	POST /v1/passi/decisioni	6	D21	Come è fatta di solito un'azienda di questo settore (unità, ruoli, processi, obblighi, metriche)?
+G5-371	ASSISTENTE_E_AGENTI	PROPOSTA	PIATTAFORMA	POST /v1/passi/agenti	6	D21	Come è fatta di solito un'azienda di questo settore (unità, ruoli, processi, obblighi, metriche)?
+G5-372	ORGANIZZAZIONE	PROPOSTA	PIATTAFORMA	POST /v1/passi/principi	6	D21	Come è fatta di solito un'azienda di questo settore (unità, ruoli, processi, obblighi, metriche)?
+G5-374	CONSOLIDAMENTO_TENANT	SCRITTURA_DERIVATA	PIATTAFORMA	POST /v1/fascicoli/:prototipo/consegna	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?
+G5-386	CONSOLIDAMENTO_TENANT	SCRITTURA_DERIVATA	PIATTAFORMA	POST /v1/banco/prototipi/:id/passi/:passo/esegui	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?
+G5-387	CONSOLIDAMENTO_TENANT	SCRITTURA_DERIVATA	PIATTAFORMA	POST /v1/banco/prototipi/:id/rete	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?
+G5-388	CONSOLIDAMENTO_TENANT	SCRITTURA_DERIVATA	PIATTAFORMA	POST /v1/banco/prototipi/:id/cascata	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?
+G5-408	CONSOLIDAMENTO_TENANT	AGGREGATO	PIATTAFORMA	GET 3104 /vuoti (API RTL per advanced)	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?
+G5-409	CONSOLIDAMENTO_TENANT	AGGREGATO	PIATTAFORMA	GET 3104 /confronto-grezzi (API RTL per advanced)	6	D19	I dati del tenant sono allineati al suo modello di settore, e che cosa si propone di cambiare?

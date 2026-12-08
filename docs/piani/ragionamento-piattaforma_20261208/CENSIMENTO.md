@@ -27,7 +27,7 @@ Ogni punto ha: natura, dominio, chi lo guarda, di chi parla, quali dati della pe
 | Natura | Punti |
 |---|---|
 | Scrittura semplice | 332 |
-| Tecnico (accessi, salute, esportazioni) | 240 |
+| Tecnico (accessi, salute, esportazioni) | 233 |
 | Dettaglio (legge un record così com'è) | 199 |
 | Filtro o ricerca (sceglie che cosa mostrare e a chi) | 205 |
 | Aggregato (conteggio, indicatore, tendenza) | 72 |
@@ -113,7 +113,7 @@ Carenze che limitano il ragionamento, per priorità (dettaglio e ondate di arric
 
 ## Il collaudo cieco
 
-Delle 446 voci che ragionano, 271 hanno già la domanda da porre a un agente che non conosce il codice; le altre sono filtri tecnici o cataloghi di piattaforma. Chi le pone: HR 162, capo 108, piattaforma 73, persona 58, vertice 41, agente 11. Per la decina di persone RTL scelte (vertici, quadri, aree professionali, filiale e sede) le domande si raggruppano per punto di vista e per dominio, così che l'agente cieco risponda all'intera gestione della persona e non a quattro argomenti; la piattaforma supera il collaudo quando la sua uscita è equivalente o migliore, persona per persona e punto per punto.
+Delle 446 voci che ragionano, 271 hanno già la domanda (263 distinte) da porre a un agente che non conosce il codice; le altre sono filtri tecnici o cataloghi di piattaforma. Chi le pone: HR 162, capo 108, piattaforma 73, persona 58, vertice 41, agente 11. Per la decina di persone RTL scelte (vertici, quadri, aree professionali, filiale e sede) le domande si raggruppano per punto di vista e per dominio, così che l'agente cieco risponda all'intera gestione della persona e non a quattro argomenti; le domande si riconducono alle 23 domande canoniche dell'allegato tecnico (`PROPOSTA.md`, sezione 4.2, con l'assegnazione di ogni punto in `copertura_famiglie.tsv`), e la soglia per superare il collaudo è scritta nella sezione 6 dello stesso allegato.
 
 ## Che cosa viene dopo
 

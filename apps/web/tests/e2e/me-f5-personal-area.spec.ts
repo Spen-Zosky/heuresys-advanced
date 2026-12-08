@@ -18,6 +18,16 @@ test.describe("/me F5 personal area — live data", () => {
     await expect(page.getByTestId("analytics-summary")).toBeVisible();
     await expect(page.getByTestId("analytics-kpi-goals")).toBeVisible();
     await expect(page.getByTestId("analytics-trend")).toBeVisible(); // tommaso has attendance
+
+    // Giro 1 del ragionamento (8/12/2026): il rischio di uscita calcolato è spento per tutti, e
+    // la sezione «il mio sviluppo» non ha più la sua scheda. Si aspetta che la sezione abbia
+    // risposto (la capacità o lo stato vuoto), o l'assenza passerebbe anche a dati non arrivati.
+    const sviluppo = page.getByTestId("me-development");
+    await expect(sviluppo).toBeVisible();
+    await expect(
+      sviluppo.getByTestId("me-development-capability").or(sviluppo.getByTestId("me-development-empty")),
+    ).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByTestId("me-development-stability")).toHaveCount(0);
   });
 
   test("/me/org-chart porta all'organigramma di Struttura, con la propria unità in risalto", async ({ page }) => {

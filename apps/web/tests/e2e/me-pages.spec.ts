@@ -112,17 +112,24 @@ test.describe("MVP-2a ESS pages — live data", () => {
     await expect(page.getByTestId("me-inbox-count")).toContainText(/\d+\s+notifiche/);
   });
 
-  test("/me/matching shows live ESCO occupation matches", async ({ page }) => {
-    // tommaso.fiore has a real profile embedding (derived_from_evidence_count=2),
-    // so the live kNN endpoint returns ranked ESCO occupation matches.
+  test("/me/matching: occupazioni spente, posizioni e ruoli dal vivo", async ({ page }) => {
+    // Giro 1 del ragionamento (8/12/2026, scelta B di Enzo): le occupazioni del catalogo europeo
+    // non sono più una proposta di carriera. Prima qui si pretendevano il conteggio delle
+    // occupazioni e le righe con l'affinità; oggi la rotta risponde 410 e la sezione mostra lo
+    // stato spento OCCUPAZIONI_COMPATIBILI, senza conteggio né righe.
+    const occ = await page.request.get("/api/v1/matching/me/occupations");
+    expect(occ.status()).toBe(410);
+    expect(((await occ.json()) as { error?: { code?: string } }).error?.code).toBe("JUDGMENT_SWITCHED_OFF");
+
     await page.goto("/me/matching");
     await expect(page.getByTestId("me-matching-page")).toBeVisible();
     await expect(page.getByTestId("me-matching-title")).toBeVisible();
-    await expect(page.getByTestId("me-matching-count")).toContainText(/\d+\s+occupazioni/);
-    const rows = page.getByTestId("me-match-row");
-    await expect(rows.first()).toBeVisible();
-    // Affinity is rendered as an integer percentage in the right-most column.
-    await expect(rows.first()).toContainText(/%/);
+    const spento = page.locator('[data-testid="stato-spento"][data-giudizio="OCCUPAZIONI_COMPATIBILI"]');
+    await expect(spento).toBeVisible();
+    await expect(spento).not.toContainText("giudizioSpento.");
+    await expect(page.getByTestId("me-matching-count")).toHaveCount(0);
+    await expect(page.getByTestId("me-match-row")).toHaveCount(0);
+    await expect(page.getByTestId("me-matching-empty")).toHaveCount(0);
 
     // AI ②·Fase 3: the positions panel is fed by GET /v1/matching/me/positions.
     // tommaso's profile + RTL_BANK positions (all have a job_role embedding) → live matches.

@@ -94,7 +94,7 @@ test.describe("Processi del tenant — dati vivi", () => {
     await page.getByRole("tab", { name: /Classificazione/ }).click();
     await expect(page.getByTestId("classificazione-riga")).toHaveCount(7);
     await expect(page.getByTestId("classificazione-valore")).toHaveCount(faccette.items.length);
-    // Le proposte dell'agente si approvano anche in blocco: il pulsante c'è solo se ce ne sono.
+    // Le proposte della regola automatica si approvano anche in blocco: il pulsante c'è solo se ce ne sono.
     const conProposte = faccette.canEdit && faccette.items.some((x) => x.status === "PROPOSTA");
     await expect(page.getByTestId("classificazione-approva-tutte")).toHaveCount(conProposte ? 1 : 0);
   });

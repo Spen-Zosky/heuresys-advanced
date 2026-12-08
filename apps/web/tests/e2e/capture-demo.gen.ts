@@ -27,9 +27,15 @@ const STEPS: Step[] = [
   { state: "tenantAdmin", route: "/organization/org-chart", file: "02-org-chart.png" },
   { state: "tenantAdmin", route: "/positions", file: "03-positions.png" },
   { state: "tenantAdmin", route: "/analytics/skills", file: "04-skills.png" },
-  { state: "tenantAdmin", route: "/insights/succession-readiness", file: "05-succession.png" },
+  // Giro 1 del ragionamento (8/12/2026): la prontezza calcolata è spenta per tutti e
+  // /insights/succession-readiness mostra solo lo stato spento. La successione si cattura dove
+  // restano le tavole dichiarate dalle persone. La didascalia s05 di locales/<lingua>/demo.json
+  // parla ancora di prontezza «spiegabile per feature»: va riscritta nel frontend.
+  { state: "tenantAdmin", route: "/career-succession", file: "05-succession.png" },
   { state: "tenantAdmin", route: "/org-director", file: "06-maturity.png" },
   { state: "tenantAdmin", route: "/process-owner", file: "07-raci.png" },
+  // Dal giro 1 /me/matching non mostra più le occupazioni ESCO (stato spento), ma posizioni e ruoli:
+  // anche la didascalia s08 di demo.json va riscritta nel frontend.
   { state: "employee", route: "/me/matching", file: "08-matching.png" },
   { state: "manager", route: "/me/team", file: "09-team.png" },
   { state: "tenantAdmin", route: "/dashboard", file: "10-dashboard.png" },

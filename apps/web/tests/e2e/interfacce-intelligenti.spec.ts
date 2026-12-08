@@ -35,11 +35,14 @@ test.describe("Repertorio interfacce intelligenti (R3, R4, R5) — cricchetto", 
       await page.goto(route);
       expect(new URL(page.url()).pathname, `sessione morta: chiesta ${route}`).toBe(route);
       // Si aspetta il contenuto, non la rete: una tabella con almeno una riga, o lo stato vuoto.
+      // Una pagina di un giudizio spento (giro 1 del ragionamento, 8/12/2026: /analytics/predictions)
+      // non ha tabelle: il suo contenuto è lo stato spento, e lo si aspetta come gli altri.
       await page
         .waitForFunction(
           () =>
             document.querySelector("main tbody tr") != null ||
             document.querySelector("[data-testid='page-no-access']") != null ||
+            document.querySelector("[data-testid='pagina-spenta']") != null ||
             document.querySelector("[data-testid$='-empty']") != null,
           undefined,
           { timeout: 30_000 },

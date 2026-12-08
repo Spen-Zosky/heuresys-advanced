@@ -450,7 +450,7 @@ export const meService = {
 
   /** #27 (S1018): own evidence (I17). Private continuous feedback excluded (safe default). */
   async getEvidence(actor: SelfActor, types: string | undefined, limit: number, offset: number) {
-    return evidenceRepo.listEvidenceForSubject(pool, actor.userId, types ? types.split(",").map((s) => s.trim()).filter(Boolean) as Parameters<typeof evidenceRepo.listEvidenceForSubject>[2] : [], false, limit, offset);
+    return evidenceRepo.listEvidenceForSubject(pool, actor.userId, types ? types.split(",").map((s) => s.trim()).filter(Boolean) as Parameters<typeof evidenceRepo.listEvidenceForSubject>[2] : [], false, limit, offset, true);
   },
 
   async listAssessments(actor: SelfActor) {

@@ -6,9 +6,9 @@
  * vengono rimossi e dichiarati (ADR-0032). La riga resta: soggetto, periodo,
  * tipo, stato e le date di workflow.
  *
- * Nota di perimetro dichiarata: il qualificatore «valutazione non comunicata»
- * (ADR-0036 §5, criterio shared_at OR acknowledged_at) e' #99 F5 e si applichera'
- * a TUTTE le superfici EVALUATION insieme, non qui da solo.
+ * Il qualificatore «valutazione non comunicata» (ADR-0036 §5, criterio shared_at OR
+ * acknowledged_at) vale qui dal giro 1 del ragionamento (G1-8, 8/12/2026): la persona vede
+ * che la propria valutazione esiste e a che punto è, ma non i giudizi finché non le è comunicata.
  */
 import { pool } from "../../db/client.js";
 import type { ActorContext } from "../../lib/actor.js";
@@ -44,8 +44,12 @@ async function orgFilter(
   }
 }
 
+/** La propria valutazione non ancora comunicata (ADR-0036 §5). */
+const propriaNonComunicata = (actor: ActorContext, r: PerformanceReview): boolean =>
+  r.subjectUserId === actor.userId && !r.sharedAt && !r.acknowledgedAt;
+
 function seal(actor: ActorContext, r: PerformanceReview): Masked<PerformanceReview> {
-  return masksUnderPlatformMandate(actor, "EVALUATION", r.subjectUserId)
+  return masksUnderPlatformMandate(actor, "EVALUATION", r.subjectUserId) || propriaNonComunicata(actor, r)
     ? maskFields(r, REVIEW_JUDGMENT_FIELDS)
     : r;
 }

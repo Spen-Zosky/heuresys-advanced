@@ -1,7 +1,8 @@
 /**
  * apps/api/src/modules/advisor/routes.ts
  * /v1/advisor — #58 F4 fase 1, raccomandazioni prescrittive con citazioni obbligatorie.
- *   GET /suggestions  — deriva dalle scorecard, registra la traccia, restituisce
+ *   GET /suggestions         — deriva dalle scorecard e restituisce, senza scrivere (giro 1, G1-7)
+ *   POST /suggestions/record — registra la traccia delle raccomandazioni di oggi (gesto esplicito)
  *   GET /audit        — la traccia registrata, così com'è a database
  *
  * Read = `org_director:read`, la stessa porta delle scorecard che l'advisor cita: chi non
@@ -24,6 +25,16 @@ export const advisorRoutes: FastifyPluginAsyncZod = async (app) => {
       schema: { response: { 200: AdvisorSuggestionsResponseSchema } },
     },
     async (req) => advisorService.suggestions(actor(req)),
+  );
+
+  app.post(
+    "/suggestions/record",
+    {
+      config: { orgGate: "aggregate", tenantGate: "service" },
+      preHandler: [app.verifyCsrf, requirePermission("org_director:read")],
+      schema: { response: { 200: AdvisorSuggestionsResponseSchema } },
+    },
+    async (req) => advisorService.record(actor(req)),
   );
 
   app.get(

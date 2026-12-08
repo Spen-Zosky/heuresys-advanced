@@ -1138,7 +1138,8 @@ export const MeMentorMatchSchema = z.object({
   matchId: z.uuid(),
   skillName: z.string().nullable(),
   myLevel: z.number().nullable(),
-  mentorLevel: z.number().nullable(),
+  // mentorLevel tolto (giro 1 del ragionamento, G1-11): il livello di competenza di un'altra
+  // persona è un suo dato di valutazione, non si mostra a chi cerca un mentore.
   score: z.number().nullable(),
   isRecommended: z.boolean(),
   mentorName: z.string().nullable(),

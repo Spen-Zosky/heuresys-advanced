@@ -673,8 +673,11 @@ export async function loadMyAnalytics(q: DbConnector, userId: string): Promise<M
     q.query<{ n: string }>(`SELECT count(*) AS n FROM sys.sys_goals WHERE goal_subject_user_id = $1`, [userId]),
     q.query<{ n: string }>(`SELECT count(*) AS n FROM sys.sys_user_skills WHERE user_skill_user_id = $1`, [userId]),
     q.query<{ rating: string | null }>(
+      // Giro 1 (G1-8, ADR-0036 §5): solo le valutazioni COMUNICATE, come /v1/me/performance.
       `SELECT review_overall_rating AS rating FROM sys.sys_performance_reviews
-        WHERE review_subject_user_id = $1 ORDER BY review_period_end DESC NULLS LAST LIMIT 1`, [userId]),
+        WHERE review_subject_user_id = $1
+          AND (review_shared_at IS NOT NULL OR review_acknowledged_at IS NOT NULL)
+        ORDER BY review_period_end DESC NULLS LAST LIMIT 1`, [userId]),
     q.query<{ days: string | null }>(
       `SELECT sum(balance_total_days + COALESCE(balance_carryover_days, 0) - COALESCE(balance_used_days, 0)) AS days
          FROM sys.sys_time_off_balances
@@ -2358,7 +2361,7 @@ export async function listMyPredictions(
 
 export interface MyMentorMatchRow {
   matchId: string; skillName: string | null; myLevel: number | null;
-  mentorLevel: number | null; score: number | null; isRecommended: boolean;
+  score: number | null; isRecommended: boolean;
   mentorName: string | null; expiresAt: string | null;
 }
 
@@ -2374,11 +2377,11 @@ export async function listMyMentorMatches(
 ): Promise<MyMentorMatchRow[]> {
   const res = await q.query<{
     match_id: string; match_skill_name: string | null;
-    match_mentee_level: string | null; match_mentor_level: string | null;
+    match_mentee_level: string | null;
     match_score: string | null; match_is_recommended: boolean;
     mentor_name: string | null; match_expires_at: Date | null;
   }>(
-    `SELECT mm.match_id, mm.match_skill_name, mm.match_mentee_level, mm.match_mentor_level,
+    `SELECT mm.match_id, mm.match_skill_name, mm.match_mentee_level,
             mm.match_score, mm.match_is_recommended, mm.match_expires_at,
             nullif(trim(coalesce(u.user_first_name, '') || ' ' || coalesce(u.user_last_name, '')), '')
               AS mentor_name
@@ -2393,7 +2396,6 @@ export async function listMyMentorMatches(
     matchId: r.match_id,
     skillName: r.match_skill_name,
     myLevel: r.match_mentee_level === null ? null : Number(r.match_mentee_level),
-    mentorLevel: r.match_mentor_level === null ? null : Number(r.match_mentor_level),
     score: r.match_score === null ? null : Number(r.match_score),
     isRecommended: r.match_is_recommended,
     mentorName: r.mentor_name,

@@ -150,6 +150,19 @@ export async function getKpiAchievement(
     params.push(scope.tenantId);
     where = `t.kpi_target_tenant_id = $1`;
   }
+  // Giro 1 del ragionamento (G1-10, 8/12/2026): un capo vede i target della SUA squadra, cioè
+  // delle posizioni che guida e delle persone che le occupano. Prima la risposta diceva TEAM e
+  // conteneva i KPI di tutta la banca. Se la squadra non ha target, la risposta è vuota.
+  if (scope.teamPositionIds.length > 0) {
+    params.push(scope.teamPositionIds);
+    const n = params.length;
+    where += ` AND (t.kpi_target_position_id = ANY($${n}::uuid[])
+                OR t.kpi_target_user_id IN (SELECT a.user_position_assignment_user_id
+                                              FROM sys.sys_user_position_assignments a
+                                             WHERE a.user_position_assignment_kind = 'PRIMARY'
+                                               AND a.user_position_assignment_status = 'ACTIVE'
+                                               AND a.user_position_assignment_position_id = ANY($${n}::uuid[])))`;
+  }
 
   const rows = await q.query<{
     kpicode: string;
@@ -160,8 +173,13 @@ export async function getKpiAchievement(
     `SELECT k.kpi_definition_code AS kpicode,
             k.kpi_definition_name AS kpiname,
             count(*)::text AS cnt,
-            avg((t.kpi_target_metadata #>> '{legacy,actual_value}')::numeric
-                / NULLIF(t.kpi_target_target_value, 0) * 100)::text AS avgpct
+            -- il verso del KPI conta (G1-10): per «più basso è meglio» il raggiungimento è
+            -- target / effettivo, non effettivo / target.
+            avg(CASE WHEN k.kpi_definition_polarity = 'LOWER_IS_BETTER'
+                     THEN t.kpi_target_target_value
+                          / NULLIF((t.kpi_target_metadata #>> '{legacy,actual_value}')::numeric, 0) * 100
+                     ELSE (t.kpi_target_metadata #>> '{legacy,actual_value}')::numeric
+                          / NULLIF(t.kpi_target_target_value, 0) * 100 END)::text AS avgpct
        FROM sys.sys_kpi_targets t
        JOIN sys.sys_kpi_definitions k ON k.kpi_definition_id = t.kpi_target_kpi_id
       WHERE ${where}

@@ -58,7 +58,7 @@ export const evidenceService = {
       throw new NotFoundError("Evidence");
     }
     const page = await repo.listEvidenceForSubject(
-      pool, subjectUserId, parseKinds(types), await includePrivateFor(a), limit, offset);
+      pool, subjectUserId, parseKinds(types), await includePrivateFor(a), limit, offset, a.userId === subjectUserId);
     // #124 — il soggetto e' il parametro della rotta: I17 (le mie evidenze le
     // vedo) e' gia' dentro `masksUnderPlatformMandate`, e vale per tutta la pagina.
     if (!masksUnderPlatformMandate(a, "EVALUATION", subjectUserId)) return page;
@@ -67,7 +67,7 @@ export const evidenceService = {
 
   /** Self view (I17) — own evidence; private feedback excluded (safe default). */
   async listForSelf(a: ActorContext, types: string | undefined, limit: number, offset: number) {
-    return repo.listEvidenceForSubject(pool, a.userId, parseKinds(types), false, limit, offset);
+    return repo.listEvidenceForSubject(pool, a.userId, parseKinds(types), false, limit, offset, true);
   },
 
   /** "Why this score" — resolve the score, org-gate its subject, return the explaining evidence. */

@@ -6,6 +6,9 @@
  * previsioni di prestazione si spengono per la persona, il capo e l'HR finché non superano una
  * prova sui dati; 03:27 UTC: le Occupazioni compatibili non sono più una proposta di carriera
  * (scelta B). Il divario che misura la scarsità di dati si spegne con loro (PROPOSTA.md, sezione 7).
+ * Voce G1-18 (rimisura del giro 1, giro1/ESITO.md): le posizioni e i ruoli compatibili di una persona visti
+ * da HR e capo proponevano posti senza crescita in 11 domande su 15 ancora in errore; si spengono fino al
+ * giro 3, quando tornano filtrati dalla funzione unica di crescita.
  *
  * Fonte UNICA: la leggono l'API (le rotte rispondono 410 attraverso `lib/rotte-ritirate.ts`), le
  * voci della barra laterale (`/v1/me/interfaces`) e le pagine (che mostrano il motivo invece dei
@@ -13,7 +16,7 @@
  * Nessuna riga del database si tocca (ADR-0035): si spengono il gesto e il ricalcolo, non la storia.
  */
 
-export type GiudizioSpentoId = "RISCHIO_USCITA" | "PRONTEZZA_CALCOLATA" | "PREVISIONI" | "DIVARIO_COMPETENZE" | "OCCUPAZIONI_COMPATIBILI";
+export type GiudizioSpentoId = "RISCHIO_USCITA" | "PRONTEZZA_CALCOLATA" | "PREVISIONI" | "DIVARIO_COMPETENZE" | "OCCUPAZIONI_COMPATIBILI" | "COMPATIBILI_DI_ALTRI";
 
 export interface GiudizioSpento {
   id: GiudizioSpentoId;
@@ -78,6 +81,15 @@ export const GIUDIZI_SPENTI: readonly GiudizioSpento[] = Object.freeze([
       { metodo: "GET", percorso: "/v1/matching/users/:userId/occupations" },
     ],
     pagine: [],
+  },
+  {
+    id: "COMPATIBILI_DI_ALTRI",
+    motivo: "Le posizioni e i ruoli compatibili di un'altra persona sono spenti dall'8/12/2026: misuravano solo la somiglianza delle competenze e proponevano a chi guida una struttura posti sotto il suo, e a chi lavora in una funzione di controllo posti di business senza dirlo. Tornano quando mostreranno solo posti di crescita (giro 3 del piano). Restano le tavole di successione dichiarate e le posizioni della propria crescita.",
+    rotte: [
+      { metodo: "GET", percorso: "/v1/matching/users/:userId/positions" },
+      { metodo: "GET", percorso: "/v1/matching/users/:userId/job-roles" },
+    ],
+    pagine: ["/recruiting/matching"],
   },
 ]);
 

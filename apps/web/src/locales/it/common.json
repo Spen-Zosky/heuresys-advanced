@@ -2926,14 +2926,16 @@
       "PRONTEZZA_CALCOLATA": "La prontezza calcolata è spenta",
       "PREVISIONI": "Le previsioni di prestazione sono spente",
       "DIVARIO_COMPETENZE": "Il punteggio del divario di competenze è spento",
-      "OCCUPAZIONI_COMPATIBILI": "Le occupazioni compatibili non sono più una proposta di carriera"
+      "OCCUPAZIONI_COMPATIBILI": "Le occupazioni compatibili non sono più una proposta di carriera",
+      "COMPATIBILI_DI_ALTRI": "Le compatibilità di un'altra persona sono spente"
     },
     "motivo": {
       "RISCHIO_USCITA": "Dall'8 dicembre 2026, per tutti: il calcolo non arrivava mai ad «alto» mentre sette persone sono uscite in dodici mesi, e penalizzava i livelli bassi. Tornerà solo dopo una prova sui dati.",
       "PRONTEZZA_CALCOLATA": "Dall'8 dicembre 2026, per tutti: era una somiglianza, diceva «pronto» a quasi tutti e indicava posti inferiori a chi guida una struttura. Restano le tavole di successione dichiarate dalle persone. Tornerà solo dopo una prova sui dati.",
       "PREVISIONI": "Dall'8 dicembre 2026, per tutti: erano righe importate, in gran parte scadute, senza relazione con le valutazioni vere. Tornerà solo dopo una prova sui dati.",
       "DIVARIO_COMPETENZE": "Dall'8 dicembre 2026, per tutti: misurava quante prove mancano, non quali competenze mancano. Tornerà solo dopo una prova sui dati.",
-      "OCCUPAZIONI_COMPATIBILI": "Dall'8 dicembre 2026: un mestiere del catalogo europeo non è un posto in azienda. Restano le posizioni e i ruoli della tua crescita; il catalogo europeo descrive il mercato di ogni posizione."
+      "OCCUPAZIONI_COMPATIBILI": "Dall'8 dicembre 2026: un mestiere del catalogo europeo non è un posto in azienda. Restano le posizioni e i ruoli della tua crescita; il catalogo europeo descrive il mercato di ogni posizione.",
+      "COMPATIBILI_DI_ALTRI": "Dall'8 dicembre 2026: misuravano solo la somiglianza delle competenze e proponevano a chi guida una struttura posti sotto il suo, e a chi lavora in una funzione di controllo posti di business senza dirlo. Tornano quando mostreranno solo posti di crescita. Restano le tavole di successione dichiarate."
     }
   }
 }

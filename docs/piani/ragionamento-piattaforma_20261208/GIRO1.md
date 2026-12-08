@@ -39,7 +39,7 @@ Approvato da Enzo l'8/12/2026 fra le 03:27 e le 03:30 UTC con le quattro schede:
 | G1-15 | Regola nuova di «fatto» per i punti che ragionano | Claude | `.claude/rules/punti-che-ragionano.md` | fatta |
 | G1-16 | Anteprima dal vivo per Enzo, poi PR e CI | Claude, Enzo guarda | voce del registro anteprima, PR | in corso |
 | G1-17 | Rimisura delle domande toccate con gli stessi giudici | Claude | `giro1/ESITO.md` | fatta: riservatezza 2→0, vincolo 22→15, criterio 3 non soddisfatto |
-| G1-18 | Togliere le 11 proposte senza crescita di `GET /v1/matching/users/:userId/positions` e `/job-roles` (viste HR e capo), poi rimisura delle 15 domande | Claude, Enzo sceglie come | scelta di Enzo: spegnerle fino al giro 3 o filtrarle con la crescita della PR #782 | aspetta Enzo |
+| G1-18 | Togliere le 11 proposte senza crescita di `GET /v1/matching/users/:userId/positions` e `/job-roles` (viste HR e capo), poi rimisura delle 15 domande | Claude, Enzo sceglie come | scelta di Enzo: spegnerle fino al giro 3 o filtrarle con la crescita della PR #782 | in corso: preparata in locale la strada raccomandata (giudizio `COMPATIBILI_DI_ALTRI`), aspetta la scelta di Enzo |
 
 ## Che cosa non si chiude in questo giro
 
@@ -48,6 +48,8 @@ Approvato da Enzo l'8/12/2026 fra le 03:27 e le 03:30 UTC con le quattro schede:
 - La misura dell'assistente della piattaforma, limite dichiarato del giro 0: è una misura, non una correzione; la propongo come giro 0 bis, prima della rimisura del giro 3.
 - La rilettura umana di un quinto dei giudizi del giro 0: Enzo ha risposto «No» l'8/12/2026 alle 07:26 (ora di Roma). Non la fa e non serve l'esperto HR; i giudizi restano quelli dei giudici Fable, con le due passate concordi.
 - Nessuna migrazione è prevista. Se l'indagine ne fa nascere una, va da sola, con il numero preso dal governatore.
+- Il vincolo di indipendenza delle funzioni di controllo (e i requisiti degli esponenti, DM 169/2020) nella vista della persona: 3 domande del giro 1 (Barbieri, Esposito, Giuliani, `giro1/ESITO.md`). Il thread «Il mio spazio» non lo tocca nella PR #782: è una regola nuova che cambia ciò che la persona vede, quindi va a Enzo come scelta, e il filtro sta sulla posizione di partenza (`funzione_controllo`) in entrambe le fonti di `crescita.ts` (compatibili e ruoli, motivo SUPERIORE/SUCCESSIONE). Giro 3.
+- Gli obblighi formativi di legge legati al ruolo (MiFID, IVASS): 1 domanda del giro 1 (Fiore Gabriele). Giro 3, con i dati del giro 2.
 
 ## Il meccanismo dello spegnimento
 

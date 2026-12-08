@@ -8,6 +8,10 @@ import { FakeEmbedder, fakeVector } from "../src/modules/semantic-matching/voyag
 import type { SemanticMatchingDeps } from "../src/modules/semantic-matching/service.js";
 import type { BackfillSummary } from "../src/modules/semantic-matching/backfill.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
+import { semanticMatchingService } from "../src/modules/semantic-matching/service.js";
+import { NotFoundError, ForbiddenError } from "../src/errors/index.js";
+import type { ActorContext } from "../src/lib/actor.js";
+import type { RoleCode } from "../src/config/constants.js";
 
 // AI ② P1 — semantic-matching API (/v1/matching/*). Real login + live DB (SSH tunnel).
 // DATA-CONTENT assertions run on THROWAWAY entities (users/occupations/skills created here and
@@ -16,13 +20,50 @@ import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 // only for auth/scope status assertions, never for content that a backfill would change.
 
 const PWD = TEST_PERSONA_PASSWORD;
-interface S { cookies: Map<string, string>; csrfToken: string }
+interface S { cookies: Map<string, string>; csrfToken: string; actor: ActorContext }
 const ch = (c: Map<string, string>) => [...c.entries()].map(([n, v]) => `${n}=${v}`).join("; ");
 async function login(t: TestApp, email: string): Promise<S> {
   const r = await loginRaw(t.app, email, PWD);
   const cookies = new Map<string, string>();
   for (const c of r.cookies) cookies.set(c.name, c.value);
-  return { cookies, csrfToken: (r.json() as { csrfToken: string }).csrfToken };
+  const body = r.json() as { csrfToken: string; user: { userId: string } };
+  const u = await pool.query<{ tenant: string | null; ruoli: string[] }>(
+    `SELECT u.user_tenant_id AS tenant,
+            coalesce(array_agg(ar.auth_role_code ORDER BY ar.auth_role_code)
+                     FILTER (WHERE ar.auth_role_code IS NOT NULL), '{}') AS ruoli
+       FROM sys.sys_users u
+       LEFT JOIN sys.sys_user_auth_roles uar
+              ON uar.user_auth_role_user_id = u.user_id AND uar.user_auth_role_revoked_at IS NULL
+       LEFT JOIN sys.sys_auth_roles ar ON ar.auth_role_id = uar.user_auth_role_role_id
+      WHERE u.user_id = $1
+      GROUP BY u.user_tenant_id`,
+    [body.user.userId],
+  );
+  const actor: ActorContext = { userId: body.user.userId, tenantId: u.rows[0]?.tenant ?? null, roles: (u.rows[0]?.ruoli ?? []) as RoleCode[] };
+  return { cookies, csrfToken: body.csrfToken, actor };
+}
+
+/**
+ * Giro 1, voce G1-18 (docs/piani/ragionamento-piattaforma_20261208/giro1/ESITO.md): le rotte
+ * `/v1/matching/users/:userId/positions` e `/job-roles` sono spente (`COMPATIBILI_DI_ALTRI`, 410 per
+ * chi le poteva chiamare, provato in `giudizi-spenti.integration.test.ts`). Il servizio resta e
+ * tornerà al giro 3 filtrato dalla crescita: le prove del suo contenuto (ordine, perimetro del
+ * profilo C4, isolamento dei clienti I5, scala del solo-sé) lo chiamano qui direttamente, con
+ * l'attore della stessa persona, e traducono gli errori negli stati che la rotta dava.
+ */
+async function compatibili(s: S, bersaglio: string, tipo: "positions" | "job-roles", limit = 10): Promise<{ statusCode: number; json: () => unknown }> {
+  try {
+    const q = { limit };
+    const { items, evidenceCount } = tipo === "positions"
+      ? await semanticMatchingService.userPositions(s.actor, bersaglio, q)
+      : await semanticMatchingService.userJobRoles(s.actor, bersaglio, q);
+    const corpo = { items, total: items.length, evidenceCount };
+    return { statusCode: 200, json: () => corpo };
+  } catch (e) {
+    if (e instanceof NotFoundError) return { statusCode: 404, json: () => ({ error: { code: "NOT_FOUND" } }) };
+    if (e instanceof ForbiddenError) return { statusCode: 403, json: () => ({ error: { code: "FORBIDDEN" } }) };
+    throw e;
+  }
 }
 
 // 1024-dim unit vector with a 1 at index i (rest 0) — controls cosine ordering deterministically.
@@ -250,7 +291,7 @@ describe("semantic-matching API", () => {
     // may target uHas; federica's HR mandate keeps the legitimate tenant-wide reach a plain MANAGER
     // no longer has. Only the RTL throwaway position is visible (the Heuresys one is cross-tenant).
     // unit(0) role vs near(0) profile ≈ 0.999, far above any real position's score, so it ranks first.
-    const r = await suite.app.inject({ method: "GET", url: `/v1/matching/users/${uHas}/positions?limit=50`, headers: { cookie: ch(tenantAdmin.cookies) } });
+    const r = await compatibili(tenantAdmin, uHas, "positions", 50);
     expect(r.statusCode).toBe(200);
     const body = r.json() as { items: { positionId: string; positionCode: string; jobRoleId: string | null; score: number }[]; evidenceCount: number };
     expect(body.items[0]?.positionCode).toBe("IT_MATCH_POS_RTL");
@@ -260,7 +301,7 @@ describe("semantic-matching API", () => {
   });
 
   it("returns an honest empty-state (positions) for a user with no profile", async () => {
-    const r = await suite.app.inject({ method: "GET", url: `/v1/matching/users/${uNone}/positions`, headers: { cookie: ch(admin.cookies) } });
+    const r = await compatibili(admin, uNone, "positions");
     expect(r.statusCode).toBe(200);
     const body = r.json() as { items: unknown[]; evidenceCount: number };
     expect(body.items).toHaveLength(0);
@@ -270,7 +311,7 @@ describe("semantic-matching API", () => {
   it("positions are tenant-scoped (I5): an HR-mandated actor sees the in-tenant position but NOT the cross-tenant one", async () => {
     // Post-F3 (ADR-0027) per-target endpoints are org-gated; an HR-mandated actor (TENANT_ADMIN)
     // retains tenant-wide reach, so this still exercises the I5 tenant filter on the results.
-    const r = await suite.app.inject({ method: "GET", url: `/v1/matching/users/${uHas}/positions?limit=50`, headers: { cookie: ch(tenantAdmin.cookies) } });
+    const r = await compatibili(tenantAdmin, uHas, "positions", 50);
     expect(r.statusCode).toBe(200);
     const codes = (r.json() as { items: { positionCode: string }[] }).items.map((x) => x.positionCode);
     expect(codes).toContain("IT_MATCH_POS_RTL");      // RTL-owned → visible to the RTL manager
@@ -278,7 +319,7 @@ describe("semantic-matching API", () => {
   });
 
   it("PLATFORM_ADMIN sees positions across tenants (both throwaway positions)", async () => {
-    const r = await suite.app.inject({ method: "GET", url: `/v1/matching/users/${uHas}/positions?limit=50`, headers: { cookie: ch(admin.cookies) } });
+    const r = await compatibili(admin, uHas, "positions", 50);
     expect(r.statusCode).toBe(200);
     const codes = (r.json() as { items: { positionCode: string }[] }).items.map((x) => x.positionCode);
     expect(codes).toContain("IT_MATCH_POS_RTL");
@@ -286,16 +327,16 @@ describe("semantic-matching API", () => {
   });
 
   it("TENANT_ADMIN positions: in-tenant 200, cross-tenant user 404 (no enumeration)", async () => {
-    const inT = await suite.app.inject({ method: "GET", url: `/v1/matching/users/${uHas}/positions`, headers: { cookie: ch(tenantAdmin.cookies) } });
+    const inT = await compatibili(tenantAdmin, uHas, "positions");
     expect(inT.statusCode).toBe(200);
-    const xT = await suite.app.inject({ method: "GET", url: `/v1/matching/users/${uOther}/positions`, headers: { cookie: ch(tenantAdmin.cookies) } });
+    const xT = await compatibili(tenantAdmin, uOther, "positions");
     expect(xT.statusCode).toBe(404);
   });
 
   it("a plain USER may only target its own positions (peer → 404, self → 200) [option b]", async () => {
-    const peer = await suite.app.inject({ method: "GET", url: `/v1/matching/users/${uHas}/positions`, headers: { cookie: ch(plainUser.cookies) } });
+    const peer = await compatibili(plainUser, uHas, "positions");
     expect(peer.statusCode).toBe(404);
-    const self = await suite.app.inject({ method: "GET", url: `/v1/matching/users/${antonioId}/positions`, headers: { cookie: ch(plainUser.cookies) } });
+    const self = await compatibili(plainUser, antonioId, "positions");
     expect(self.statusCode).toBe(200);
   });
 
@@ -314,7 +355,7 @@ describe("semantic-matching API", () => {
 
   // ── AI ②·Fase 2: person → job_roles ──
   it("ranks the near job_role first for a user's profile + carries code/score (job-roles)", async () => {
-    const r = await suite.app.inject({ method: "GET", url: `/v1/matching/users/${uHas}/job-roles?limit=50`, headers: { cookie: ch(tenantAdmin.cookies) } });
+    const r = await compatibili(tenantAdmin, uHas, "job-roles", 50);
     expect(r.statusCode).toBe(200);
     const body = r.json() as { items: { jobRoleId: string; jobRoleCode: string; score: number }[]; evidenceCount: number };
     expect(body.items[0]?.jobRoleCode).toBe("IT_MATCH_JR_NEAR"); // unit(0) vs near(0) ≈ 0.999 → rank 1
@@ -324,7 +365,7 @@ describe("semantic-matching API", () => {
   });
 
   it("job-roles passano dal PROFILO del cliente (C4): l'attore vede il ruolo del proprio profilo, non quello fuori", async () => {
-    const r = await suite.app.inject({ method: "GET", url: `/v1/matching/users/${uHas}/job-roles?limit=50`, headers: { cookie: ch(tenantAdmin.cookies) } });
+    const r = await compatibili(tenantAdmin, uHas, "job-roles", 50);
     expect(r.statusCode).toBe(200);
     const codes = (r.json() as { items: { jobRoleCode: string }[] }).items.map((x) => x.jobRoleCode);
     expect(codes).toContain("IT_MATCH_JR_NEAR");      // nel PROFILO della banca → visibile
@@ -332,7 +373,7 @@ describe("semantic-matching API", () => {
   });
 
   it("PLATFORM_ADMIN sees both throwaway job_roles (incl. the cross-tenant-only one)", async () => {
-    const r = await suite.app.inject({ method: "GET", url: `/v1/matching/users/${uHas}/job-roles?limit=50`, headers: { cookie: ch(admin.cookies) } });
+    const r = await compatibili(admin, uHas, "job-roles", 50);
     expect(r.statusCode).toBe(200);
     const codes = (r.json() as { items: { jobRoleCode: string }[] }).items.map((x) => x.jobRoleCode);
     expect(codes).toContain("IT_MATCH_JR_NEAR");
@@ -375,11 +416,7 @@ describe("semantic-matching API", () => {
     ).toBeGreaterThan(0);
     const codiciFuori = new Set(fuori.rows.map((r) => r.code));
 
-    const banca = await suite.app.inject({
-      method: "GET",
-      url: `/v1/matching/users/${uHas}/job-roles?limit=50`,
-      headers: { cookie: ch(tenantAdmin.cookies) },
-    });
+    const banca = await compatibili(tenantAdmin, uHas, "job-roles", 50);
     expect(banca.statusCode).toBe(200);
     const visti = (banca.json() as { items: { jobRoleCode: string }[] }).items.map((x) => x.jobRoleCode);
     const trapelati = visti.filter((c) => codiciFuori.has(c));
@@ -389,11 +426,7 @@ describe("semantic-matching API", () => {
     // non un artefatto del taglio: con lo STESSO limite (50, il massimo del contratto) chi
     // amministra la piattaforma ne vede comunque almeno uno. Se non ne vedesse nessuno, lo
     // zero della banca potrebbe venire dall'ordinamento invece che dal filtro.
-    const piattaforma = await suite.app.inject({
-      method: "GET",
-      url: `/v1/matching/users/${uHas}/job-roles?limit=50`,
-      headers: { cookie: ch(admin.cookies) },
-    });
+    const piattaforma = await compatibili(admin, uHas, "job-roles", 50);
     expect(piattaforma.statusCode).toBe(200);
     const daPiattaforma = new Set(
       (piattaforma.json() as { items: { jobRoleCode: string }[] }).items.map((x) => x.jobRoleCode),
@@ -404,9 +437,9 @@ describe("semantic-matching API", () => {
   });
 
   it("a plain USER may only target its own job-roles (peer → 404, self → 200) [option b]", async () => {
-    const peer = await suite.app.inject({ method: "GET", url: `/v1/matching/users/${uHas}/job-roles`, headers: { cookie: ch(plainUser.cookies) } });
+    const peer = await compatibili(plainUser, uHas, "job-roles");
     expect(peer.statusCode).toBe(404);
-    const self = await suite.app.inject({ method: "GET", url: `/v1/matching/users/${antonioId}/job-roles`, headers: { cookie: ch(plainUser.cookies) } });
+    const self = await compatibili(plainUser, antonioId, "job-roles");
     expect(self.statusCode).toBe(200);
   });
 

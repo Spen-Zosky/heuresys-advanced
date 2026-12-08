@@ -3,7 +3,8 @@
  *
  * Giro 1 del ragionamento (decisione di Enzo dell'8/12/2026, piano
  * docs/piani/ragionamento-piattaforma_20261208/GIRO1.md): rischio di uscita calcolato, prontezza
- * calcolata, previsioni, divario di competenze e occupazioni compatibili sono spenti per tutti
+ * calcolata, previsioni, divario di competenze, occupazioni compatibili e compatibilità di un'altra
+ * persona (voce G1-18) sono spenti per tutti
  * (`GIUDIZI_SPENTI` di @heuresys/shared). Le rotte API rispondono 410 `JUDGMENT_SWITCHED_OFF`; le
  * pagine che esistevano solo per quei giudizi mostrano `pagina-spenta` con lo `stato-spento` del
  * giudizio, e nessuna tabella; la barra laterale e le schede di sezione non le offrono più.
@@ -18,7 +19,8 @@ export type GiudizioSpento =
   | "PRONTEZZA_CALCOLATA"
   | "PREVISIONI"
   | "DIVARIO_COMPETENZE"
-  | "OCCUPAZIONI_COMPATIBILI";
+  | "OCCUPAZIONI_COMPATIBILI"
+  | "COMPATIBILI_DI_ALTRI";
 
 /** La rotta API del giudizio risponde 410 con il codice e il giudizio giusti (attraverso il proxy `/api`). */
 export async function attendiRottaSpenta(request: APIRequestContext, percorso: string, giudizio: GiudizioSpento): Promise<void> {

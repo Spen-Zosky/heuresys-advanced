@@ -51,6 +51,8 @@ const PERMESSO: Readonly<Record<string, string>> = {
   "GET /v1/me/skill-gap-scores": "gap_analysis:read:self",
   "GET /v1/matching/me/occupations": "matching:read",
   "GET /v1/matching/users/:userId/occupations": "matching:read",
+  "GET /v1/matching/users/:userId/positions": "matching:read",
+  "GET /v1/matching/users/:userId/job-roles": "matching:read",
 };
 
 /**

@@ -64,15 +64,12 @@ UPDATE sys.sys_reference_translations t SET text = r.text, source = r.source, up
          WHERE g.tabella = 'sys_reference_translations' AND g.azione = 'MODIFICA') r
  WHERE t.reference_translation_id = r.reference_translation_id;
 
--- 2. Partecipanti creati o cambiati.
+-- 2. Partecipanti creati dalla corsa.
 DELETE FROM sys.sys_process_participants pp USING g
  WHERE g.tabella = 'sys_process_participants' AND g.azione = 'CREA' AND pp.process_participant_id = g.riga_id;
-UPDATE sys.sys_process_participants pp SET process_participant_role = r.process_participant_role, updated_at = r.updated_at
-  FROM (SELECT (jsonb_populate_record(NULL::sys.sys_process_participants, g.prima)).* FROM g
-         WHERE g.tabella = 'sys_process_participants' AND g.azione = 'MODIFICA') r
- WHERE pp.process_participant_id = r.process_participant_id;
 
--- 3. Unita' di processo: create via, cambiate di ruolo indietro, cancellate di nuovo dentro (con i loro partecipanti).
+-- 3. Unita' di processo: create via, cambiate di ruolo indietro, cancellate di nuovo dentro con i loro
+--    partecipanti; poi i partecipanti cambiati (ruolo, riga) tornano com'erano.
 DELETE FROM sys.sys_organization_unit_processes o USING g
  WHERE g.tabella = 'sys_organization_unit_processes' AND g.azione = 'CREA' AND o.organization_unit_process_id = g.riga_id;
 UPDATE sys.sys_organization_unit_processes o SET org_unit_process_role = r.org_unit_process_role, updated_at = r.updated_at
@@ -85,6 +82,14 @@ SELECT (jsonb_populate_record(NULL::sys.sys_organization_unit_processes, g.prima
 INSERT INTO sys.sys_process_participants
 SELECT (jsonb_populate_record(NULL::sys.sys_process_participants, g.prima)).* FROM g
  WHERE g.tabella = 'sys_process_participants' AND g.azione = 'CANCELLA';
+UPDATE sys.sys_process_participants pp
+   SET process_participant_role = r.process_participant_role,
+       process_participant_org_unit_process_id = r.process_participant_org_unit_process_id,
+       updated_at = r.updated_at
+  FROM (SELECT DISTINCT ON (g.riga_id) (jsonb_populate_record(NULL::sys.sys_process_participants, g.prima)).* FROM g
+         WHERE g.tabella = 'sys_process_participants' AND g.azione = 'MODIFICA'
+         ORDER BY g.riga_id, g.undo_id) r  -- la prima riga di giornale e' lo stato di prima della corsa
+ WHERE pp.process_participant_id = r.process_participant_id;
 
 -- 4. Attivita': create via; cambiate indietro (i codici si parcheggiano prima, sono unici per processo);
 --    cancellate di nuovo dentro, con le loro corrispondenze APQC e le loro traduzioni.

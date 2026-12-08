@@ -25,7 +25,7 @@
 --   4. La partecipazione delle unita' ai 21 processi (sys_organization_unit_processes) come la scheda:
 --      il responsabile OWNER, le altre CONTRIBUTOR, CONSULTED o INFORMED; «Filiali» = le dieci filiali.
 --      Le righe di unita' fuori dalla scheda si cancellano con le loro partecipazioni di persona
---      (cascata). Le partecipazioni di persona OWNER seguono il ruolo della riga; una riga che diventa
+--      (cascata); una riga doppia della stessa unita' passa prima i suoi partecipanti alla riga tenuta. Le partecipazioni di persona OWNER seguono il ruolo della riga; una riga che diventa
 --      OWNER riceve il posto responsabile come partecipante OWNER, se non ne ha uno attivo.
 --   5. L'inglese (sys_reference_translations, source LLM) di nome e descrizione dei processi e del nome
 --      delle attivita' scritte qui: la traduzione segue il testo (il glossario dell'API cerca per testo).
@@ -432,6 +432,31 @@ SELECT DISTINCT ON (o.processo_id, o.unita_id) o.id, o.processo_id, o.unita_id, 
 
 CREATE TEMP TABLE oup_da_cancellare ON COMMIT DROP AS
 SELECT id FROM oup_oggi WHERE id NOT IN (SELECT id FROM oup_tenuta);
+
+-- Una riga doppia (stessa unita' e stesso processo, che resta nella scheda) passa i suoi partecipanti
+-- alla riga tenuta, salvo chi c'e' gia' (stesso posto o stessa persona): quelli sono un doppione.
+CREATE TEMP TABLE pp_spostati ON COMMIT DROP AS
+SELECT pp.process_participant_id AS id, t.id AS verso
+  FROM sys.sys_process_participants pp
+  JOIN oup_da_cancellare d ON d.id = pp.process_participant_org_unit_process_id
+  JOIN oup_oggi o ON o.id = d.id
+  JOIN oup_tenuta t ON t.processo_id = o.processo_id AND t.unita_id = o.unita_id
+ WHERE NOT EXISTS (SELECT 1 FROM sys.sys_process_participants x
+                    WHERE x.process_participant_org_unit_process_id = t.id
+                      AND (x.process_participant_position_id = pp.process_participant_position_id
+                           OR x.process_participant_user_id = pp.process_participant_user_id));
+-- fra i doppioni della stessa riga, uno solo per posto e per persona
+DELETE FROM pp_spostati s USING sys.sys_process_participants a, sys.sys_process_participants b, pp_spostati s2
+ WHERE a.process_participant_id = s.id AND b.process_participant_id = s2.id AND s2.verso = s.verso
+   AND s2.id < s.id
+   AND (a.process_participant_position_id = b.process_participant_position_id
+        OR a.process_participant_user_id = b.process_participant_user_id);
+
+INSERT INTO staging.catalogo_processi_undo (run_id, tabella, riga_id, azione, prima)
+SELECT (SELECT run_id FROM corsa), 'sys_process_participants', pp.process_participant_id, 'MODIFICA', to_jsonb(pp)
+  FROM sys.sys_process_participants pp JOIN pp_spostati s ON s.id = pp.process_participant_id;
+UPDATE sys.sys_process_participants pp SET process_participant_org_unit_process_id = s.verso
+  FROM pp_spostati s WHERE pp.process_participant_id = s.id;
 
 INSERT INTO staging.catalogo_processi_undo (run_id, tabella, riga_id, azione, prima)
 SELECT (SELECT run_id FROM corsa), 'sys_process_participants', pp.process_participant_id, 'CANCELLA', to_jsonb(pp)

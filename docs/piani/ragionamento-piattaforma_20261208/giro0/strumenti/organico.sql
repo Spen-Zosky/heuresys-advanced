@@ -8,9 +8,9 @@ div as (select o.organization_unit_id ou, (with recursive up(id, par, typ, nm, d
     union all select x.organization_unit_id, x.organization_unit_parent_id, x.organization_unit_type, x.organization_unit_name, up.d+1 from up join sys.sys_organization_units x on x.organization_unit_id=up.par where up.d<12)
     select nm from up where typ in ('DIVISION','GENERAL_MANAGEMENT') order by d limit 1) divisione
   from sys.sys_organization_units o where o.organization_unit_tenant_id='86ba7a65-217f-48ba-8ce5-5c09b40a66b0')
-select 'persona','assunzione','livello','posizione','in_posizione_dal','unita','tipo_unita','unita_madre','divisione','funzione_controllo','guida_unita','ultima_valutazione','voto','potenziale','fascia','ral'
+select 'persona','anno_nascita','assunzione','livello','posizione','in_posizione_dal','unita','tipo_unita','unita_madre','divisione','funzione_controllo','guida_unita','ultima_valutazione','voto','potenziale','fascia','ral'
 union all
-select u.user_last_name||', '||u.user_first_name, e.user_employment_hire_date::text, k.user_contract_ccnl_level, p.position_title, pa.dal::text, o.organization_unit_name, o.organization_unit_type,
+select u.user_last_name||', '||u.user_first_name, (select extract(year from dm.user_demographics_birth_date)::int::text from sys.sys_user_demographics dm where dm.user_demographics_user_id=u.user_id limit 1), e.user_employment_hire_date::text, k.user_contract_ccnl_level, p.position_title, pa.dal::text, o.organization_unit_name, o.organization_unit_type,
   po.organization_unit_name, dv.divisione, coalesce(o.organization_unit_control_function::text,''),
   coalesce((select string_agg(g.organization_unit_name, '; ') from sys.sys_organization_units g where g.organization_unit_manager_user_id=u.user_id and g.organization_unit_is_active),''),
   r.review_period_end::text, r.review_overall_rating::text, r.review_potential_rating,

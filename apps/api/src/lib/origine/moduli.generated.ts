@@ -181,6 +181,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
     "tabelle": [
       "sys_assistant_knowledge_chunks",
       "sys_assistant_knowledge_proposals",
+      "sys_assistant_knowledge_refresh_queue",
       "sys_assistant_knowledge_sources",
       "sys_assistant_knowledge_texts",
       "sys_assistant_question_routes",
@@ -797,11 +798,18 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "/v1/kpi-definitions"
     ],
     "tabelle": [
+      "sys_auth_permissions",
+      "sys_auth_role_permissions",
+      "sys_auth_roles",
       "sys_kpi_assessment_methods",
       "sys_kpi_definitions",
       "sys_kpi_measurements",
       "sys_kpi_metric_definitions",
-      "sys_kpi_weighting_rules"
+      "sys_kpi_targets",
+      "sys_kpi_weighting_rules",
+      "sys_positions",
+      "sys_tenancies",
+      "sys_users"
     ]
   },
   "leads": {

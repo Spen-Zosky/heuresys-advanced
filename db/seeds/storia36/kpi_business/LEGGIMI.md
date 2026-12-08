@@ -8,7 +8,7 @@ sintesi: Come entra in RTL la storia mensile dei KPI di business (scelta C di En
 
 # Storia mensile dei KPI di business di RTL
 
-Scelta C di Enzo del 2026-12-08: prima l'import mensile delle misure (rotta `POST /v1/kpi-definitions/measurements/import` e script `kpi:importa`), poi la storia di RTL caricata attraverso l'import, così l'import che useranno i tenant veri è collaudato con dati completi.
+Scelta C di Enzo del 2026-12-08: prima l'import mensile delle misure (script `kpi:importa`, modulo `apps/api/src/modules/kpi-measurements/`, senza rotta HTTP: le misure sono una tabella «importato» e il mandato K vuole che nessuna rotta di scrittura la tocchi), poi la storia di RTL caricata attraverso l'import, così l'import che useranno i tenant veri è collaudato con dati completi.
 
 ## Che cosa genera
 

@@ -1856,12 +1856,6 @@
      "method": "POST",
      "path": "/",
      "permission": "kpi:create"
-    },
-    "post_measurements_import": {
-     "classe": "B",
-     "method": "POST",
-     "path": "/measurements/import",
-     "permission": "kpi:update"
     }
    },
    "solaLettura": false

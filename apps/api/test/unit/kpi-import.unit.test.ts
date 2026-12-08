@@ -3,7 +3,7 @@
  */
 import { describe, it, expect } from "vitest";
 import { KpiMeasurementImportBodySchema } from "@heuresys/shared";
-import { classify, counts, measurementId, monthBounds, uuidV5, type ImportContext } from "../../src/modules/kpi-definitions/import.js";
+import { classify, counts, measurementId, monthBounds, uuidV5, type ImportContext } from "../../src/modules/kpi-measurements/import.js";
 
 const T = "11111111-1111-4111-8111-111111111111";
 const K1 = "22222222-2222-4222-8222-222222222222";
@@ -84,7 +84,7 @@ describe("classify", () => {
 
 describe("leggiCsv", () => {
   it("un lotto per mese, separatore punto e virgola, virgola decimale, colonne facoltative", async () => {
-    const { leggiCsv } = await import("../../src/modules/kpi-definitions/import.js");
+    const { leggiCsv } = await import("../../src/modules/kpi-measurements/import.js");
     const l = leggiCsv("﻿mese;indicatore;posizione;valore;unita\r\n2026-10;NPL;POS-CRED;3,4;%\r\n2026-11;NPL;POS-CRED;3,1;\r\n", "file prova.csv");
     expect(l).toEqual([
       { period: "2026-10", origin: "file prova.csv", rows: [{ kpiCode: "NPL", positionCode: "POS-CRED", value: 3.4, unit: "%" }] },
@@ -92,7 +92,7 @@ describe("leggiCsv", () => {
     ]);
   });
   it("senza una colonna obbligatoria si ferma e la nomina", async () => {
-    const { leggiCsv } = await import("../../src/modules/kpi-definitions/import.js");
+    const { leggiCsv } = await import("../../src/modules/kpi-measurements/import.js");
     expect(() => leggiCsv("mese,indicatore,valore\n2026-10,NPL,3", "x")).toThrow(/posizione/);
   });
 });

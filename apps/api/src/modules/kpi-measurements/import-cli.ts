@@ -1,7 +1,7 @@
 /**
- * apps/api/src/modules/kpi-definitions/import-cli.ts — l'import mensile delle misure dei KPI
- * da riga di comando (scelta C di Enzo, 2026-12-08). Passa dallo STESSO servizio della rotta
- * POST /v1/kpi-definitions/measurements/import: stesse regole, stessi esiti, stessa scrittura.
+ * apps/api/src/modules/kpi-measurements/import-cli.ts — l'import mensile delle misure dei KPI
+ * da riga di comando (scelta C di Enzo, 2026-12-08). È l'unica porta d'ingresso: le misure sono
+ * una tabella «importato» (000429) e nessuna rotta HTTP la scrive (mandato K, DIF-4).
  *
  *   pnpm --filter @heuresys/api kpi:importa -- --chi <email> --file <lotti.json|misure.csv>
  *        [--tenant <codice>] [--applica]
@@ -18,7 +18,7 @@ import { pool, closePool } from "../../db/client.js";
 import { getUserRoleGrants } from "../auth/repository.js";
 import { KpiMeasurementImportBodySchema, type KpiMeasurementImportBody } from "@heuresys/shared";
 import type { RoleCode } from "../../config/constants.js";
-import { kpiDefinitionsService } from "./service.js";
+import { kpiMeasurementsService } from "./service.js";
 import { leggiCsv, type LottoGrezzo } from "./import.js";
 
 function argomento(nome: string): string | undefined {
@@ -26,16 +26,11 @@ function argomento(nome: string): string | undefined {
   return i >= 0 ? process.argv[i + 1] : undefined;
 }
 
-export async function runImportCli(): Promise<Record<string, unknown>> {
-  const chi = argomento("chi");
-  const file = argomento("file");
-  if (!chi || !file) throw new Error("servono --chi <email> e --file <percorso>");
-  const applica = process.argv.includes("--applica");
-  const testo = readFileSync(file, "utf8");
-  const grezzi: LottoGrezzo[] = file.toLowerCase().endsWith(".csv")
-    ? leggiCsv(testo, `file ${file.split("/").pop()}`)
-    : ((JSON.parse(testo) as { lotti: LottoGrezzo[] }).lotti);
-
+/**
+ * La persona che importa, con i suoi ruoli veri: deve avere il permesso kpi:update (ADR-0063: la
+ * scrittura parte dalla conferma di una persona). Altrimenti l'import non parte.
+ */
+export async function attoreDaEmail(chi: string): Promise<{ userId: string; tenantId: string | null; roles: RoleCode[] }> {
   const u = await pool.query<{ id: string; t: string | null }>(
     `SELECT user_id AS id, user_tenant_id AS t FROM sys.sys_users
       WHERE lower(user_email) = lower($1) AND user_status = 'ACTIVE'`, [chi]);
@@ -49,6 +44,20 @@ export async function runImportCli(): Promise<Record<string, unknown>> {
        JOIN sys.sys_auth_permissions p ON p.auth_permission_id = rp.auth_permission_id
       WHERE p.auth_permission_code = 'kpi:update' AND r.auth_role_code = ANY($1::text[]) LIMIT 1`, [roles]);
   if (perm.rowCount === 0) throw new Error(`${chi} non ha il permesso kpi:update: l'import non parte`);
+  return { userId: persona.id, tenantId: persona.t, roles };
+}
+
+export async function runImportCli(): Promise<Record<string, unknown>> {
+  const chi = argomento("chi");
+  const file = argomento("file");
+  if (!chi || !file) throw new Error("servono --chi <email> e --file <percorso>");
+  const applica = process.argv.includes("--applica");
+  const testo = readFileSync(file, "utf8");
+  const grezzi: LottoGrezzo[] = file.toLowerCase().endsWith(".csv")
+    ? leggiCsv(testo, `file ${file.split("/").pop()}`)
+    : ((JSON.parse(testo) as { lotti: LottoGrezzo[] }).lotti);
+
+  const actor = await attoreDaEmail(chi);
 
   let tenantId: string | undefined;
   const codiceTenant = argomento("tenant");
@@ -57,7 +66,6 @@ export async function runImportCli(): Promise<Record<string, unknown>> {
     if (!t.rows[0]) throw new Error(`tenant non trovato: ${codiceTenant}`);
     tenantId = t.rows[0].id;
   }
-  const actor = { userId: persona.id, tenantId: persona.t, roles };
 
   const esiti: {
     mese: string; applicato: boolean; lotto: string; nuove: number; aggiornate: number; uguali: number;
@@ -69,7 +77,7 @@ export async function runImportCli(): Promise<Record<string, unknown>> {
       ...(g.recordedAt ? { recordedAt: g.recordedAt } : {}),
       ...(tenantId ? { tenantId } : {}),
     });
-    const r = await kpiDefinitionsService.importMeasurements(actor, body);
+    const r = await kpiMeasurementsService.importMeasurements(actor, body);
     esiti.push({
       mese: r.period, applicato: r.applied, lotto: r.batchId,
       nuove: r.counts.nuove, aggiornate: r.counts.aggiornate, uguali: r.counts.uguali,

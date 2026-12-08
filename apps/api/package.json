@@ -33,7 +33,7 @@
     "consolidation:run": "tsx src/modules/tenant-consolidation/giri-cli.ts",
     "consolidation:translate-reasons": "tsx src/modules/tenant-consolidation/motivi-cli.ts",
     "consolidation:distance": "tsx src/modules/tenant-consolidation/distanza-cli.ts",
-    "kpi:importa": "tsx src/modules/kpi-definitions/import-cli.ts"
+    "kpi:importa": "tsx src/modules/kpi-measurements/import-cli.ts"
   },
   "dependencies": {
     "@fastify/cookie": "11.1.5",

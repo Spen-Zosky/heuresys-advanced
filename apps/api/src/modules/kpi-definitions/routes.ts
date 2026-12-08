@@ -19,8 +19,6 @@ import {
   KpiWeightingRuleListResponseSchema,
   KpiMeasurementListQuerySchema,
   KpiMeasurementListResponseSchema,
-  KpiMeasurementImportBodySchema,
-  KpiMeasurementImportResponseSchema,
 } from "@heuresys/shared";
 import { kpiDefinitionsService } from "./service.js";
 import { requirePermission } from "../../middleware/rbac.js";
@@ -63,14 +61,6 @@ export const kpiDefinitionsRoutes: FastifyPluginAsyncZod = async (app) => {
     preHandler: [requirePermission("kpi:read")],
     schema: { params: KpiDefinitionIdParamSchema, querystring: KpiMeasurementListQuerySchema, response: { 200: KpiMeasurementListResponseSchema } },
   }, async (req) => kpiDefinitionsService.listMeasurements(actor(req), req.params.id, req.query));
-
-  // Import mensile delle misure dei KPI di business (scelta C di Enzo, 2026-12-08).
-  // `apply: false` è l'anteprima; la scrittura parte solo con `apply: true`.
-  // Rotta letterale prima di "/:id": Fastify la preferisce comunque, qui sta per chi legge.
-  app.post("/measurements/import", {
-    preHandler: [app.verifyCsrf, requirePermission("kpi:update")],
-    schema: { body: KpiMeasurementImportBodySchema, response: { 200: KpiMeasurementImportResponseSchema } },
-  }, async (req) => kpiDefinitionsService.importMeasurements(actor(req), req.body));
 
   app.post("/", {
     preHandler: [app.verifyCsrf, requirePermission("kpi:create")],

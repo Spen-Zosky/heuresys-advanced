@@ -1,39 +1,30 @@
 /**
  * apps/api/test/kpi-measurements-import.integration.test.ts
- * POST /v1/kpi-definitions/measurements/import — import mensile delle misure dei KPI
- * di business (scelta C di Enzo, 2026-12-08): anteprima che non scrive, scrittura
- * idempotente, confine del tenant, mandato di piattaforma con il tenant esplicito.
+ * L'import mensile delle misure dei KPI di business (scelta C di Enzo, 2026-12-08), dallo stesso
+ * servizio e con la stessa persona che usa la riga di comando `kpi:importa`: anteprima che non
+ * scrive, scrittura idempotente, confine del tenant, mandato di piattaforma con il tenant esplicito.
+ * Nessuna rotta HTTP: le misure sono una tabella «importato» (000429) e il mandato K vuole che
+ * nessuna rotta di scrittura la tocchi (data-steward, DIF-4); la prova lo controlla.
  */
 
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { randomUUID } from "node:crypto";
+import type { KpiMeasurementImportBody } from "@heuresys/shared";
+import { KpiMeasurementImportBodySchema } from "@heuresys/shared";
 import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
-import { loginRaw } from "./helpers/login.js";
 import { pool, closePool } from "../src/db/client.js";
-import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
+import { ForbiddenError, ValidationError } from "../src/errors/index.js";
+import { kpiMeasurementsService } from "../src/modules/kpi-measurements/service.js";
+import { attoreDaEmail } from "../src/modules/kpi-measurements/import-cli.js";
 
 const PREFIX = `IT_KPIIMP_${randomUUID().slice(0, 8).toUpperCase()}`;
-const URL = "/v1/kpi-definitions/measurements/import";
-
-interface S { cookies: Map<string, string>; csrfToken: string }
-function ch(c: Map<string, string>) { return [...c.entries()].map(([n, v]) => `${n}=${v}`).join("; "); }
-async function login(t: TestApp, email: string): Promise<S> {
-  const r = await loginRaw(t.app, email, TEST_PERSONA_PASSWORD);
-  const cookies = new Map<string, string>();
-  for (const c of r.cookies) cookies.set(c.name, c.value);
-  return { cookies, csrfToken: (r.json() as { csrfToken: string }).csrfToken };
-}
-interface Res { statusCode: number; json: () => unknown }
-async function post(t: TestApp, s: S, payload: unknown): Promise<Res> {
-  return t.app.inject({
-    method: "POST", url: URL, payload: payload as Record<string, unknown>,
-    headers: { cookie: ch(s.cookies), "x-csrf-token": s.csrfToken, "content-type": "application/json" },
-  });
-}
+type Attore = Awaited<ReturnType<typeof attoreDaEmail>>;
+const importa = (a: Attore, body: Record<string, unknown>) =>
+  kpiMeasurementsService.importMeasurements(a, KpiMeasurementImportBodySchema.parse(body) as KpiMeasurementImportBody);
 
 let suite: TestApp;
-let tenantS: S;
-let platformS: S;
+let tenantA: Attore;
+let platformA: Attore;
 let tenantId = "";
 let kpiId = "";
 let positionCode = "";
@@ -47,11 +38,11 @@ async function measuresOfKpi(): Promise<{ v: string; src: string; lotto: string 
   return r.rows;
 }
 
-describe("POST /v1/kpi-definitions/measurements/import", () => {
+describe("import mensile delle misure dei KPI (kpi:importa)", () => {
   beforeAll(async () => {
     suite = await buildTestApp();
-    tenantS = await login(suite, "governo@collaudo.invalid");
-    platformS = await login(suite, "platform-test-admin@collaudo.invalid");
+    tenantA = await attoreDaEmail("governo@collaudo.invalid");
+    platformA = await attoreDaEmail("platform-test-admin@collaudo.invalid");
     const u = await pool.query<{ t: string }>(
       `SELECT user_tenant_id AS t FROM sys.sys_users WHERE lower(user_email) = 'governo@collaudo.invalid' AND user_tenant_id IS NOT NULL LIMIT 1`);
     tenantId = u.rows[0]!.t;
@@ -77,12 +68,10 @@ describe("POST /v1/kpi-definitions/measurements/import", () => {
   });
 
   it("l'anteprima classifica le righe e non scrive niente", async () => {
-    const r = await post(suite, tenantS, { period: PERIOD, origin: "prova", rows: [
+    const b = await importa(tenantA, { period: PERIOD, origin: "prova", rows: [
       { kpiCode: PREFIX, positionCode, value: 3.4 },
       { kpiCode: `${PREFIX}_NO`, positionCode, value: 1 },
     ] });
-    expect(r.statusCode).toBe(200);
-    const b = r.json() as { applied: boolean; counts: Record<string, number>; rows: { outcome: string; reason: string | null; target: number | null }[] };
     expect(b.applied).toBe(false);
     expect(b.counts).toEqual({ nuove: 1, aggiornate: 0, uguali: 0, scartate: 1 });
     expect(b.rows[0]).toMatchObject({ outcome: "NUOVA", reason: null, target: 3 });
@@ -92,20 +81,17 @@ describe("POST /v1/kpi-definitions/measurements/import", () => {
 
   it("con apply scrive una misura sola, e ripetere il lotto non la duplica", async () => {
     const payload = { period: PERIOD, origin: "prova", apply: true, rows: [{ kpiCode: PREFIX, positionCode, value: 3.4 }] };
-    const first = await post(suite, tenantS, payload);
-    expect(first.statusCode).toBe(200);
-    const fb = first.json() as { applied: boolean; batchId: string };
+    const fb = await importa(tenantA, payload);
     expect(fb.applied).toBe(true);
     const rows = await measuresOfKpi();
     expect(rows).toEqual([{ v: "3.4000", src: "IMPORT_MENSILE", lotto: fb.batchId }]);
-    const again = await post(suite, tenantS, payload);
-    expect((again.json() as { counts: Record<string, number> }).counts).toEqual({ nuove: 0, aggiornate: 0, uguali: 1, scartate: 0 });
+    const again = await importa(tenantA, payload);
+    expect(again.counts).toEqual({ nuove: 0, aggiornate: 0, uguali: 1, scartate: 0 });
     expect(await measuresOfKpi()).toHaveLength(1);
   });
 
   it("un valore nuovo per lo stesso mese aggiorna la misura e conserva il precedente", async () => {
-    const r = await post(suite, tenantS, { period: PERIOD, origin: "prova", apply: true, rows: [{ kpiCode: PREFIX, positionCode, value: 2.9 }] });
-    const b = r.json() as { rows: { outcome: string; previousValue: number | null }[] };
+    const b = await importa(tenantA, { period: PERIOD, origin: "prova", apply: true, rows: [{ kpiCode: PREFIX, positionCode, value: 2.9 }] });
     expect(b.rows[0]).toMatchObject({ outcome: "AGGIORNATA", previousValue: 3.4 });
     const m = await pool.query<{ v: string; prev: string }>(
       `SELECT kpi_measurement_value::text AS v, kpi_measurement_metadata->>'valore_precedente' AS prev
@@ -115,37 +101,37 @@ describe("POST /v1/kpi-definitions/measurements/import", () => {
 
   it("recordedAt: la registrazione di un mese passato segue il fatto, mai prima della fine del mese né nel futuro", async () => {
     const riga = [{ kpiCode: PREFIX, positionCode, value: 1.5 }];
-    const futuro = await post(suite, tenantS, { period: "2026-02", origin: "prova", apply: true, recordedAt: new Date(Date.now() + 86_400_000).toISOString(), rows: riga });
-    expect(futuro.statusCode).toBe(400);
-    const prima = await post(suite, tenantS, { period: "2026-02", origin: "prova", apply: true, recordedAt: "2026-02-10T10:00:00+01:00", rows: riga });
-    expect(prima.statusCode).toBe(400);
-    const ok = await post(suite, tenantS, { period: "2026-02", origin: "prova", apply: true, recordedAt: "2026-03-04T10:15:00+01:00", rows: riga });
-    expect(ok.statusCode).toBe(200);
+    await expect(importa(tenantA, { period: "2026-02", origin: "prova", apply: true, recordedAt: new Date(Date.now() + 86_400_000).toISOString(), rows: riga }))
+      .rejects.toBeInstanceOf(ValidationError);
+    await expect(importa(tenantA, { period: "2026-02", origin: "prova", apply: true, recordedAt: "2026-02-10T10:00:00+01:00", rows: riga }))
+      .rejects.toBeInstanceOf(ValidationError);
+    const ok = await importa(tenantA, { period: "2026-02", origin: "prova", apply: true, recordedAt: "2026-03-04T10:15:00+01:00", rows: riga });
+    expect(ok.applied).toBe(true);
     const m = await pool.query<{ t: string }>(
       `SELECT to_char(kpi_measurement_recorded_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI') AS t
          FROM sys.sys_kpi_measurements WHERE kpi_measurement_kpi_id = $1 AND kpi_measurement_period_start = '2026-02-01'`, [kpiId]);
     expect(m.rows).toEqual([{ t: "2026-03-04T09:15" }]);
   });
 
-  it("un tenant che non è il proprio: 403 PERMISSION_DENIED", async () => {
+  it("un tenant che non è il proprio: PERMISSION_DENIED", async () => {
     const other = await pool.query<{ id: string }>(`SELECT tenant_id AS id FROM sys.sys_tenancies WHERE tenant_id <> $1 LIMIT 1`, [tenantId]);
-    const r = await post(suite, tenantS, { period: PERIOD, origin: "prova", tenantId: other.rows[0]!.id, rows: [{ kpiCode: PREFIX, positionCode, value: 1 }] });
-    expect(r.statusCode).toBe(403);
-    expect((r.json() as { error: { code: string } }).error.code).toBe("PERMISSION_DENIED");
+    const errore = await importa(tenantA, { period: PERIOD, origin: "prova", tenantId: other.rows[0]!.id, rows: [{ kpiCode: PREFIX, positionCode, value: 1 }] })
+      .then(() => null, (e: unknown) => e);
+    expect(errore).toBeInstanceOf(ForbiddenError);
+    expect((errore as ForbiddenError).code).toBe("PERMISSION_DENIED");
   });
 
   it("il mandato di piattaforma deve dire il tenant", async () => {
-    const senza = await post(suite, platformS, { period: PERIOD, origin: "prova", rows: [{ kpiCode: PREFIX, positionCode, value: 1 }] });
-    expect(senza.statusCode).toBe(400);
-    const con = await post(suite, platformS, { period: PERIOD, origin: "prova", tenantId, rows: [{ kpiCode: PREFIX, positionCode, value: 2.9 }] });
-    expect(con.statusCode).toBe(200);
-    expect((con.json() as { rows: { outcome: string }[] }).rows[0]!.outcome).toBe("UGUALE");
+    await expect(importa(platformA, { period: PERIOD, origin: "prova", rows: [{ kpiCode: PREFIX, positionCode, value: 1 }] }))
+      .rejects.toBeInstanceOf(ValidationError);
+    const con = await importa(platformA, { period: PERIOD, origin: "prova", tenantId, rows: [{ kpiCode: PREFIX, positionCode, value: 2.9 }] });
+    expect(con.rows[0]!.outcome).toBe("UGUALE");
   });
 
-  it("senza CSRF la scrittura è rifiutata", async () => {
-    const r = await suite.app.inject({ method: "POST", url: URL, headers: { cookie: ch(tenantS.cookies), "content-type": "application/json" },
+  it("nessuna rotta HTTP scrive le misure: la porta è solo la riga di comando", async () => {
+    const r = await suite.app.inject({ method: "POST", url: "/v1/kpi-definitions/measurements/import", headers: { "content-type": "application/json" },
       payload: { period: PERIOD, origin: "prova", apply: true, rows: [{ kpiCode: PREFIX, positionCode, value: 9 }] } });
-    expect(r.statusCode).toBe(403);
+    expect(r.statusCode).not.toBe(200);
     const m = await measuresOfKpi();
     expect(m.map((x) => x.v).sort()).toEqual(["1.5000", "2.9000"]); // gennaio e febbraio, nessun 9
   });

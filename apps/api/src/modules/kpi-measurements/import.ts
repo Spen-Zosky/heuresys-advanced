@@ -1,5 +1,5 @@
 /**
- * apps/api/src/modules/kpi-definitions/import.ts
+ * apps/api/src/modules/kpi-measurements/import.ts
  * Import mensile delle misure dei KPI di business (scelta C di Enzo, 2026-12-08):
  * la parte che decide, riga per riga, che cosa succede. Non tocca il database:
  * riceve ciò che il repository ha letto e restituisce gli esiti, così si prova da sola.

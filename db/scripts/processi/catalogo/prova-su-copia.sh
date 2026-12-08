@@ -5,6 +5,8 @@
 # Passi: impronta F0 delle righe di RTL nelle tabelle toccate; carico; seconda passata (deve
 # scrivere zero righe di giornale); inversa; impronta F1 = F0; di nuovo carico (lo stato finale
 # della copia e' quello della produzione dopo il carico, pronto per la catena delle migrazioni).
+# L'impronta lascia fuori updated_at: gli inneschi *_set_updated_at lo riscrivono anche quando
+# l'inversa rimette i valori di prima.
 set -euo pipefail
 DB="${1:?serve il nome del database di prova}"
 case "$DB" in heuresys_rehearsal_*) ;; *) echo "rifiuto: $DB non e' una copia di prova (heuresys_rehearsal_*)"; exit 2;; esac
@@ -16,12 +18,12 @@ impronta() {
   "${PSQL[@]}" -At <<'SQL'
 WITH t AS (SELECT tenant_id FROM sys.sys_tenancies WHERE tenant_code = 'RTL_BANK')
 SELECT md5(string_agg(x, '|' ORDER BY x)) || ' ' || count(*) FROM (
-  SELECT 'P' || to_jsonb(p)::text x FROM sys.sys_tenant_processes p, t WHERE p.tenant_process_tenant_id = t.tenant_id
-  UNION ALL SELECT 'S' || to_jsonb(s)::text FROM sys.sys_tenant_process_steps s, t WHERE s.tenant_process_step_tenant_id = t.tenant_id
-  UNION ALL SELECT 'O' || to_jsonb(o)::text FROM sys.sys_organization_unit_processes o, t WHERE o.org_unit_process_tenant_id = t.tenant_id
-  UNION ALL SELECT 'Q' || to_jsonb(q)::text FROM sys.sys_process_participants q, t WHERE q.process_participant_tenant_id = t.tenant_id
-  UNION ALL SELECT 'M' || to_jsonb(m)::text FROM sys.sys_tenant_process_step_mappings m
-  UNION ALL SELECT 'T' || to_jsonb(r)::text FROM sys.sys_reference_translations r
+  SELECT 'P' || (to_jsonb(p) - 'updated_at')::text x FROM sys.sys_tenant_processes p, t WHERE p.tenant_process_tenant_id = t.tenant_id
+  UNION ALL SELECT 'S' || (to_jsonb(s) - 'updated_at')::text FROM sys.sys_tenant_process_steps s, t WHERE s.tenant_process_step_tenant_id = t.tenant_id
+  UNION ALL SELECT 'O' || (to_jsonb(o) - 'updated_at')::text FROM sys.sys_organization_unit_processes o, t WHERE o.org_unit_process_tenant_id = t.tenant_id
+  UNION ALL SELECT 'Q' || (to_jsonb(q) - 'updated_at')::text FROM sys.sys_process_participants q, t WHERE q.process_participant_tenant_id = t.tenant_id
+  UNION ALL SELECT 'M' || (to_jsonb(m) - 'updated_at')::text FROM sys.sys_tenant_process_step_mappings m
+  UNION ALL SELECT 'T' || (to_jsonb(r) - 'updated_at')::text FROM sys.sys_reference_translations r
    WHERE r.entity_table IN ('sys_tenant_processes', 'sys_tenant_process_steps')) y;
 SQL
 }

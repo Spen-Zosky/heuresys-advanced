@@ -2765,7 +2765,8 @@
         "NESSUNA_BASE": "Nessuna base da misurare",
         "CICLO_IN_BOZZA": "Il ciclo annuale è ancora in bozza",
         "NESSUN_CICLO_ANNUALE": "Nessun ciclo annuale avviato",
-        "NESSUNA_RILEVAZIONE_CHIUSA": "Nessuna rilevazione di clima chiusa"
+        "NESSUNA_RILEVAZIONE_CHIUSA": "Nessuna rilevazione di clima chiusa",
+        "GIUDIZIO_SPENTO": "Spento: il giudizio da cui dipende non ha ancora superato una prova sui dati"
       },
       "base": "{{num}} su {{den}}",
       "baseMedia": "media su {{den}}",

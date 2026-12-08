@@ -30,6 +30,8 @@ export const COCKPIT_LIGHT_VALUES = ["NORMALE", "ATTENZIONE", "AVVISO", "NON_MIS
  */
 export const COCKPIT_MISSING_REASON_VALUES = [
   "CALCOLO_NON_DISPONIBILE", "NESSUNA_BASE", "CICLO_IN_BOZZA", "NESSUN_CICLO_ANNUALE", "NESSUNA_RILEVAZIONE_CHIUSA",
+  // Giro 1 del ragionamento (8/12/2026): l'indicatore legge un giudizio spento per tutti (GIUDIZI_SPENTI).
+  "GIUDIZIO_SPENTO",
 ] as const;
 export const CockpitMissingReasonSchema = z.enum(COCKPIT_MISSING_REASON_VALUES);
 export type CockpitMissingReason = z.infer<typeof CockpitMissingReasonSchema>;

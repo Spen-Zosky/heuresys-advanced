@@ -9,7 +9,8 @@
  */
 import { pool } from "../../db/client.js";
 import type { ActorContext } from "../../lib/actor.js";
-import { NotFoundError } from "../../errors/index.js";
+import { NotFoundError, GoneError } from "../../errors/index.js";
+import { GIUDIZI_SPENTI, type GiudizioSpentoId } from "@heuresys/shared";
 import type {
   EvidenceKind, EvidenceScoreType, EvidenceForScoreResponse,
 } from "@heuresys/shared";
@@ -42,6 +43,13 @@ async function includePrivateFor(a: ActorContext): Promise<boolean> {
   return scope.kind === "all" || scope.kind === "tenant";
 }
 
+/** Giro 1 del ragionamento (8/12/2026): i punteggi spenti per tutti non si spiegano più. */
+const PUNTEGGI_SPENTI: Partial<Record<EvidenceScoreType, GiudizioSpentoId>> = {
+  FLIGHT_RISK_SCORE: "RISCHIO_USCITA",
+  SUCCESSION_READINESS_SCORE: "PRONTEZZA_CALCOLATA",
+  SKILL_GAP_SCORE: "DIVARIO_COMPETENZE",
+};
+
 export const evidenceService = {
   /** Per-subject evidence — org-gated; 404 across the boundary (I19). */
   async listForSubject(a: ActorContext, subjectUserId: string, types: string | undefined, limit: number, offset: number) {
@@ -64,6 +72,11 @@ export const evidenceService = {
 
   /** "Why this score" — resolve the score, org-gate its subject, return the explaining evidence. */
   async forScore(a: ActorContext, scoreType: EvidenceScoreType, scoreId: string): Promise<EvidenceForScoreResponse> {
+    const spento = PUNTEGGI_SPENTI[scoreType];
+    if (spento) {
+      const g = GIUDIZI_SPENTI.find((x) => x.id === spento)!;
+      throw new GoneError(`Giudizio spento: ${g.motivo}`, { alternativa: null, motivo: g.motivo, spento }, "JUDGMENT_SWITCHED_OFF");
+    }
     const score = await repo.resolveScore(pool, scoreType, scoreId);
     if (!score) throw new NotFoundError("Score");
     if (!(await canReadOrgTarget(pool, a, score.subjectUserId, score.tenantId))) {

@@ -42,6 +42,9 @@ function bandFor(index: number): OrgHealthStatus {
   return "CRITICAL";
 }
 
+/** Giro 1 del ragionamento (8/12/2026): `retention` era il rischio di uscita calcolato, spento per tutti. */
+const DIMENSIONI_SPENTE: ReadonlySet<OrgHealthDimension> = new Set<OrgHealthDimension>(["retention"]);
+
 /** Pure: turns one repository row into a scored unit. No I/O, no clock. */
 export function scoreUnit(row: repo.OrgHealthUnitRow): OrgHealthUnit {
   const raw: Record<OrgHealthDimension, { score: number | null; sample: number }> = {
@@ -58,7 +61,9 @@ export function scoreUnit(row: repo.OrgHealthUnitRow): OrgHealthUnit {
     (acc, d) => acc + (raw[d].score === null ? 0 : W[d]),
     0,
   );
-  const totalWeight = ORG_HEALTH_DIMENSIONS.reduce((acc, d) => acc + W[d], 0);
+  // Una dimensione SPENTA non è un dato mancante: esce anche dalla base della copertura,
+  // altrimenti ogni unità sembrerebbe meno misurata di quanto è.
+  const totalWeight = ORG_HEALTH_DIMENSIONS.reduce((acc, d) => acc + (DIMENSIONI_SPENTE.has(d) ? 0 : W[d]), 0);
   const coverage = totalWeight > 0 ? availableWeight / totalWeight : 0;
 
   const dimensions: OrgHealthDimensionScore[] = ORG_HEALTH_DIMENSIONS.map((d) => {

@@ -63,8 +63,6 @@ export const CLASSI_STRUMENTI: Readonly<Record<string, ClasseAzione>> = Object.f
   hrx_performance_reviews_list: "A",
   hrx_performance_reviews_get: "A",
   hrx_kpi_measurements_list: "A",
-  hrx_predictions_list: "A",
-  hrx_predictions_get: "A",
   hrx_org_unit_processes_list: "A",
   hrx_capability_composition: "A",
   hrx_capability_essential_ranking: "A",
@@ -72,7 +70,6 @@ export const CLASSI_STRUMENTI: Readonly<Record<string, ClasseAzione>> = Object.f
   hrx_capability_maturity: "A",
   hrx_matching_my_positions: "A",
   hrx_matching_my_job_roles: "A",
-  hrx_matching_my_occupations: "A",
   hrx_tenant_consolidations_list: "A",
   hrx_conoscenza_cerca: "A",
 

@@ -303,8 +303,7 @@ export function buildHeuresysMcp(
       rdQ("hrx_performance_reviews_list", "Valutazioni delle prestazioni (filtri: ciclo, persona, stato, limit)", "/performance-reviews"),
       rdSotto("hrx_performance_reviews_get", "Una valutazione delle prestazioni", "/performance-reviews", ""),
       rdSotto("hrx_kpi_measurements_list", "Le misure registrate di un KPI (id della definizione)", "/kpi-definitions", "/measurements"),
-      rdQ("hrx_predictions_list", "Predizioni dei modelli (rischio di uscita, prontezza, …)", "/predictions"),
-      rdSotto("hrx_predictions_get", "Una predizione", "/predictions", ""),
+      // Predizioni e professioni ESCO tolte: giudizi spenti per tutti (giro 1 del ragionamento, 8/12/2026).
       rdSotto("hrx_org_unit_processes_list", "I processi di un'unità organizzativa del tenant (id dell'unità)", "/organization-unit-processes/by-ou", ""),
       // --- I3, piano dell'assistente nelle interfacce: le pagine del menu che l'assistente non leggeva ---
       // (docs/kb/tools/check_letture_agente.py). Stessi permessi della persona, nessuna scrittura.
@@ -314,7 +313,6 @@ export function buildHeuresysMcp(
       rdQ("hrx_capability_maturity", "Maturità delle capacità per unità organizzativa", "/capability/maturity"),
       rdQ("hrx_matching_my_positions", "Le posizioni più vicine al profilo della persona", "/matching/me/positions"),
       rdQ("hrx_matching_my_job_roles", "I ruoli più vicini al profilo della persona", "/matching/me/job-roles"),
-      rdQ("hrx_matching_my_occupations", "Le professioni (ESCO) più vicine al profilo della persona", "/matching/me/occupations"),
       rdQ("hrx_tenant_consolidations_list", "Le consolidazioni del tenant e il loro stato", "/tenant-consolidations"),
       // ADR-0065 R2, R4 e R4b: la biblioteca dell'assistente. Cerca per parole e per significato nei
       // documenti della piattaforma, nell'organizzazione e nei documenti aziendali del tenant che la persona può leggere

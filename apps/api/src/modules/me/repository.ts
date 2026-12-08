@@ -2223,14 +2223,6 @@ export async function upsertPreferences(
 
 /* --- #59 F/F5 (ADR-0031): il mio sviluppo — score calcolati self ------------ */
 
-interface FlightRiskFeatureRow {
-  feature?: unknown;
-  weight?: unknown;
-  raw?: unknown;
-  normalized?: unknown;
-  contribution?: unknown;
-}
-
 /** The caller's OWN flight-risk score + capability (EMPLOYEE) score, evidence
  *  included (the model's derivation payload). Self-scope by construction. */
 export async function readMyDevelopment(
@@ -2243,20 +2235,9 @@ export async function readMyDevelopment(
   } | null;
   capability: { value: number; coverage: number | null; modelVersion: string; computedAt: string } | null;
 }> {
-  const fr = await q.query<{
-    value: string; band: string; model_version: string; computed_at: Date;
-    payload: { derivation?: { features?: FlightRiskFeatureRow[] } } | null;
-  }>(
-    `SELECT flight_risk_score_value AS value, flight_risk_score_band AS band,
-            flight_risk_score_model_version AS model_version,
-            flight_risk_score_computed_at   AS computed_at,
-            flight_risk_score_payload       AS payload
-       FROM sys.sys_flight_risk_scores
-      WHERE flight_risk_score_user_id = $1
-      ORDER BY flight_risk_score_computed_at DESC
-      LIMIT 1`,
-    [userId],
-  );
+  // Giro 1 del ragionamento (decisione di Enzo dell'8/12/2026): il rischio di uscita calcolato è
+  // SPENTO per tutti (`GIUDIZI_SPENTI`, RISCHIO_USCITA). Il campo resta nel contratto e vale null;
+  // le righe di sys_flight_risk_scores restano dove sono (ADR-0035).
   const cap = await q.query<{
     value: string; coverage: string | null; model_version: string; computed_at: Date;
   }>(
@@ -2271,28 +2252,10 @@ export async function readMyDevelopment(
     [userId],
   );
 
-  const frRow = fr.rows[0];
   const capRow = cap.rows[0];
-  const num = (v: unknown): number | null =>
-    typeof v === "number" && Number.isFinite(v) ? v : null;
 
   return {
-    flightRisk: frRow
-      ? {
-          value: Number(frRow.value),
-          // CHECK-constrained column (RD-08) — the union is the live domain
-          band: frRow.band as "LOW" | "MEDIUM" | "HIGH",
-          modelVersion: frRow.model_version,
-          computedAt: frRow.computed_at.toISOString(),
-          factors: (frRow.payload?.derivation?.features ?? []).map((f) => ({
-            feature: String(f.feature ?? "unknown"),
-            weight: num(f.weight) ?? 0,
-            raw: num(f.raw),
-            normalized: num(f.normalized),
-            contribution: num(f.contribution) ?? 0,
-          })),
-        }
-      : null,
+    flightRisk: null,
     capability: capRow
       ? {
           value: Number(capRow.value),

@@ -293,16 +293,14 @@ const coverageCalcAge: Calculator = async (q, t) => media(await uno(q,
           to_char(max(critical_role_coverage_computed_at), 'YYYY-MM-DD') AS as_of
      FROM sys.sys_critical_role_coverage_status WHERE critical_role_coverage_status_tenant_id = $1`, t), 0);
 
-/** Persone in forza il cui punteggio di rischio di uscita più recente è nella fascia alta. */
-const flightRiskHigh: Calculator = async (q, t) => conto(await uno(q,
-  `WITH ultimo AS (
-     SELECT DISTINCT ON (f.flight_risk_score_user_id) f.flight_risk_score_band AS fascia, f.flight_risk_score_computed_at AS il
-       FROM sys.sys_flight_risk_scores f
-       JOIN sys.sys_users u ON u.user_id = f.flight_risk_score_user_id
-      WHERE f.flight_risk_score_tenant_id = $1 AND ${IN_FORZA}
-      ORDER BY f.flight_risk_score_user_id, f.flight_risk_score_computed_at DESC)
-   SELECT count(*) FILTER (WHERE fascia = 'HIGH') AS num, count(*) AS den,
-          to_char(max(il), 'YYYY-MM-DD') AS as_of FROM ultimo`, t));
+/**
+ * Persone in forza con rischio di uscita alto: SPENTO (giro 1 del ragionamento, decisione di Enzo
+ * dell'8/12/2026). Il rischio calcolato non arrivava mai ad «alto»: l'indicatore dichiara di essere
+ * spento invece di contare zero.
+ */
+const flightRiskHigh: Calculator = async () => ({
+  value: null, numerator: null, denominator: null, reference: null, dataAsOf: null, missingReason: "GIUDIZIO_SPENTO",
+});
 
 /**
  * La matrice prestazione e potenziale dell'ultimo ciclo chiuso: le valutazioni concluse con le due

@@ -12,7 +12,8 @@
  */
 import { randomBytes } from "node:crypto";
 import { pool } from "../../db/client.js";
-import { type ActorContext, isPlatform } from "../../lib/actor.js";
+import type { ActorContext } from "../../lib/actor.js";
+import { haMandatoPiattaforma } from "../../lib/scope/mandati.js";
 import { NotFoundError, ValidationError } from "../../errors/index.js";
 import type {
   WhistleblowingSubmit, WhistleblowingSubmitResponse, WhistleblowingStatusResponse,
@@ -34,7 +35,7 @@ function generateTrackingCode(): string {
  * tutti. Un mandato di piattaforma (nessuna azienda) le vede tutte. Fuori perimetro = 404.
  */
 function perimetro(actor: ActorContext): string | null {
-  if (isPlatform(actor)) return null;
+  if (haMandatoPiattaforma(actor)) return null;
   return actor.tenantId ?? "00000000-0000-0000-0000-000000000000";
 }
 

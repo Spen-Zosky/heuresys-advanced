@@ -23,9 +23,9 @@
  */
 
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
-import { loginRaw } from "./helpers/login.js";
-import { pool, closePool } from "../src/db/client.js";
+import { buildTestApp, type TestApp } from "../helpers/build-test-app.js";
+import { loginRaw } from "../helpers/login.js";
+import { pool, closePool } from "../../src/db/client.js";
 
 const PLATFORM_EMAIL = "platform-test-admin@collaudo.invalid";
 const HR_MANDATE_EMAIL = "federica.marchetti@rtl-bank.org";

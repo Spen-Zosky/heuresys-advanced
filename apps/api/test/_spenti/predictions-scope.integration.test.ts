@@ -42,12 +42,12 @@
 
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { randomUUID } from "node:crypto";
-import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
-import { loginRaw } from "./helpers/login.js";
-import { pool, closePool } from "../src/db/client.js";
-import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
-import { unSottopostoOrganizzativo, unEstraneoOrganizzativo } from "./helpers/org-actors.js";
-import { attoriDiScena } from "./helpers/attori-di-scena.js";
+import { buildTestApp, type TestApp } from "../helpers/build-test-app.js";
+import { loginRaw } from "../helpers/login.js";
+import { pool, closePool } from "../../src/db/client.js";
+import { TEST_PERSONA_PASSWORD } from "../helpers/personas.js";
+import { unSottopostoOrganizzativo, unEstraneoOrganizzativo } from "../helpers/org-actors.js";
+import { attoriDiScena } from "../helpers/attori-di-scena.js";
 /**
  * I cinque ruoli di scena, derivati dal dato di oggi invece che scritti a mano (#147).
  * Non sono cinque persone: sono cinque CARATTERISTICHE, e ognuna e' verificata alla

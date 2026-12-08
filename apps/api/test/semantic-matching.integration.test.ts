@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { loginRaw } from "./helpers/login.js";
 import { pool } from "../src/db/client.js";
-import { toVectorLiteral } from "../src/modules/semantic-matching/repository.js";
+import { toVectorLiteral, knnOccupationsForUser } from "../src/modules/semantic-matching/repository.js";
 import { env } from "../src/config/env.js";
 import { FakeEmbedder, fakeVector } from "../src/modules/semantic-matching/voyage-client.js";
 import type { SemanticMatchingDeps } from "../src/modules/semantic-matching/service.js";
@@ -181,47 +181,46 @@ const TIMEOUT_SCANSIONE_ESATTA = 60_000;
 
 describe("semantic-matching API", () => {
   // ── kNN content (throwaway entities; robust to a populated table) ──
-  it("ranks the most-similar occupation first for a user's profile", async () => {
-    const r = await suite.app.inject({ method: "GET", url: `/v1/matching/users/${uHas}/occupations?limit=10`, headers: { cookie: ch(admin.cookies) } });
-    expect(r.statusCode).toBe(200);
-    const body = r.json() as { items: { escoUri: string; score: number }[]; evidenceCount: number };
-    expect(body.items[0]?.escoUri).toBe(URI_FIN); // unit(0) vs near(0) ≈ 0.999 → always rank 1
-    expect(body.items[0]!.score).toBeGreaterThan(0.9);
-    expect(body.evidenceCount).toBe(4);
+  // Giro 1 (decisione di Enzo dell'8/12/2026): le occupazioni ESCO non sono più una proposta di
+  // carriera, e le due rotte `/occupations` rispondono 410 a chi ha il permesso (GIUDIZI_SPENTI).
+  // Il MOTORE resta (il catalogo europeo descrive ancora le posizioni): il suo ordinamento si prova
+  // chiamando il repository, non la rotta spenta.
+  it("motore: l'occupazione più vicina al profilo esce prima (repository, senza la rotta spenta)", async () => {
+    const r = await knnOccupationsForUser(pool, uHas, 10);
+    expect(r.items[0]?.escoUri).toBe(URI_FIN); // unit(0) vs near(0) ≈ 0.999 → always rank 1
+    expect(r.items[0]!.score).toBeGreaterThan(0.9);
+    expect(r.evidenceCount).toBe(4);
   });
 
-  it("returns an honest empty-state for a user with no profile", async () => {
-    const r = await suite.app.inject({ method: "GET", url: `/v1/matching/users/${uNone}/occupations`, headers: { cookie: ch(admin.cookies) } });
-    expect(r.statusCode).toBe(200);
-    const body = r.json() as { items: unknown[]; evidenceCount: number };
-    expect(body.items).toHaveLength(0);
-    expect(body.evidenceCount).toBe(0);
+  it("motore: un utente senza profilo ha un elenco vuoto dichiarato", async () => {
+    const r = await knnOccupationsForUser(pool, uNone, 10);
+    expect(r.items).toHaveLength(0);
+    expect(r.evidenceCount).toBe(0);
   });
 
-  // ── scope (status only) ──
-  it("TENANT_ADMIN sees an in-tenant user but is blocked cross-tenant (404, no enumeration)", async () => {
-    const inT = await suite.app.inject({ method: "GET", url: `/v1/matching/users/${uHas}/occupations`, headers: { cookie: ch(tenantAdmin.cookies) } });
-    expect(inT.statusCode).toBe(200);
-    const xT = await suite.app.inject({ method: "GET", url: `/v1/matching/users/${uOther}/occupations`, headers: { cookie: ch(tenantAdmin.cookies) } });
-    expect(xT.statusCode).toBe(404);
+  it("giro 1: le occupazioni per persona rispondono 410 JUDGMENT_SWITCHED_OFF, anche dentro il perimetro e su sé", async () => {
+    const casi: Array<[string, S, string]> = [
+      ["piattaforma", admin, uHas],
+      ["mandato HR", tenantAdmin, uHas],
+      ["utente su sé", plainUser, antonioId],
+    ];
+    for (const [chi, s, target] of casi) {
+      const r = await suite.app.inject({ method: "GET", url: `/v1/matching/users/${target}/occupations`, headers: { cookie: ch(s.cookies) } });
+      expect(r.statusCode, chi).toBe(410);
+      const b = r.json() as { error: { code: string; details: { spento: string; alternativa: null } } };
+      expect(b.error.code, chi).toBe("JUDGMENT_SWITCHED_OFF");
+      expect(b.error.details.spento, chi).toBe("OCCUPAZIONI_COMPATIBILI");
+      expect(b.error.details.alternativa, chi).toBeNull();
+    }
   });
 
-  it("a plain USER may only target itself (peer → 404, self → 200) [option b]", async () => {
-    const peer = await suite.app.inject({ method: "GET", url: `/v1/matching/users/${uHas}/occupations`, headers: { cookie: ch(plainUser.cookies) } });
-    expect(peer.statusCode).toBe(404);
-    const self = await suite.app.inject({ method: "GET", url: `/v1/matching/users/${antonioId}/occupations`, headers: { cookie: ch(plainUser.cookies) } });
-    expect(self.statusCode).toBe(200);
-  });
-
-  it("GET /me/occupations — wired + authed, returns the response shape", async () => {
+  it("giro 1: GET /me/occupations risponde 410 JUDGMENT_SWITCHED_OFF", async () => {
     const r = await suite.app.inject({ method: "GET", url: "/v1/matching/me/occupations", headers: { cookie: ch(manager.cookies) } });
-    expect(r.statusCode).toBe(200);
-    const body = r.json() as { items: unknown[]; total: number; evidenceCount: number };
-    expect(Array.isArray(body.items)).toBe(true);
-    expect(typeof body.evidenceCount).toBe("number");
+    expect(r.statusCode).toBe(410);
+    expect((r.json() as { error: { code: string } }).error.code).toBe("JUDGMENT_SWITCHED_OFF");
   });
 
-  it("unauthenticated request → 401", async () => {
+  it("unauthenticated request → 401 (la rotta spenta tiene la sua autenticazione)", async () => {
     const r = await suite.app.inject({ method: "GET", url: "/v1/matching/me/occupations" });
     expect(r.statusCode).toBe(401);
   });

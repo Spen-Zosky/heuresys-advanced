@@ -64,8 +64,13 @@ const ATTORI = await attoriDiScena();
 
 const PWD = TEST_PERSONA_PASSWORD;
 
-/** The four per-person read surfaces of the matching module — all org-gated by the F3 fix. */
-const PER_TARGET_ENDPOINTS = ["occupations", "positions", "job-roles", "similar"] as const;
+/**
+ * The per-person read surfaces of the matching module — all org-gated by the F3 fix.
+ * Giro 1 (decisione di Enzo dell'8/12/2026): le occupazioni ESCO non sono più una proposta di
+ * carriera e `/users/:userId/occupations` risponde 410 a tutti (`GIUDIZI_SPENTI`, provato in
+ * `giudizi-spenti.integration.test.ts`); l'isolamento si prova sulle tre superfici ancora accese.
+ */
+const PER_TARGET_ENDPOINTS = ["positions", "job-roles", "similar"] as const;
 
 interface S {
   cookies: Map<string, string>;
@@ -150,11 +155,12 @@ describe("/v1/matching — F3 org-axis isolation (ADR-0027, D-50)", () => {
     // The matching module has no multi-subject list; "sees only self" = a plain user may target only
     // its own userId. tommaso holds matching:read, so a peer read is a 404 (service self-only ladder),
     // not a 403 (route permission). Self is always allowed (I17).
-    const peer = await readMatch(suite.app, tommaso, antonio.userId, "occupations");
+    // Giro 1: la prova passa dalle posizioni, perché le occupazioni sono spente (410 per tutti).
+    const peer = await readMatch(suite.app, tommaso, antonio.userId, "positions");
     expect(peer.statusCode).toBe(404);
     expect((peer.json() as { error: { code: string } }).error.code).toBe("NOT_FOUND");
 
-    const self = await readMatch(suite.app, tommaso, tommaso.userId, "occupations");
+    const self = await readMatch(suite.app, tommaso, tommaso.userId, "positions");
     expect(self.statusCode).toBe(200);
   });
 
@@ -170,7 +176,7 @@ describe("/v1/matching — F3 org-axis isolation (ADR-0027, D-50)", () => {
   });
 
   it("admin (PLATFORM_ADMIN) CAN read antonio's matches → 200 (cross-boundary sanity)", async () => {
-    const r = await readMatch(suite.app, admin, antonio.userId, "occupations");
+    const r = await readMatch(suite.app, admin, antonio.userId, "positions");
     expect(r.statusCode).toBe(200);
   });
 });

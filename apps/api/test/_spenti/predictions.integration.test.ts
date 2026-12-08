@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
-import { loginRaw } from "./helpers/login.js";
-import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
+import { buildTestApp, type TestApp } from "../helpers/build-test-app.js";
+import { loginRaw } from "../helpers/login.js";
+import { TEST_PERSONA_PASSWORD } from "../helpers/personas.js";
 
 // S973 #2·m3 — PredictionsML read-model API (/v1/predictions/*). Real login + live DB (SSH tunnel).
 // READ-ONLY surface: reads need predictions:read (6 HRMS roles). No writes.

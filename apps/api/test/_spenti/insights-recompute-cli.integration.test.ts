@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll } from "vitest";
-import { pool } from "../src/db/client.js";
-import { runInsightsRecomputeCli } from "../src/modules/insights/recompute-cli.js";
+import { pool } from "../../src/db/client.js";
+import { runInsightsRecomputeCli } from "../../src/modules/insights/recompute-cli.js";
 
 // Cap③ data-mining — scheduled-recompute CLI (the systemd-timer entrypoint).
 // The CLI runs PLATFORM-scoped (all tenants/subjects) via a synthetic system actor,

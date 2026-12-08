@@ -79,35 +79,48 @@ describe("GET /v1/dashboard/widgets integration", () => {
     expect(new Date(body.generatedAt).getTime()).toBeGreaterThan(0);
   });
 
-  it("PLATFORM trends expose 8-week cumulative series for StatsCard sparklines", async () => {
+  // Giro 1 del ragionamento (G1-6, 8/12/2026): le tendenze contano ciò che era IN ESSERE alla fine
+  // di ogni settimana (data di competenza), non le righe per data di caricamento. Restano persone,
+  // posizioni e unità; i percorsi formativi (un catalogo) e i divari formativi non hanno più una
+  // tendenza. La serie non è più cumulativa: chi esce la fa scendere.
+  it("PLATFORM trends: solo persone, posizioni e unità, 8 settimane alla data di competenza", async () => {
     const r = await suite.app.inject({
       method: "GET", url: "/v1/dashboard/widgets",
       headers: { cookie: ch(platformS.cookies) },
     });
     expect(r.statusCode).toBe(200);
     const body = r.json() as {
-      counters: { users: number };
       trends: Array<{
         key: string; current: number; previousWeek: number;
         deltaPct: number; direction: string; series: number[]; weeks: number;
       }>;
     };
-    expect(Array.isArray(body.trends)).toBe(true);
-    expect([...body.trends].map((t) => t.key).sort()).toEqual([
-      "learningGaps", "learningPaths", "organizationUnits", "positions", "users",
-    ]);
+    expect([...body.trends].map((t) => t.key).sort()).toEqual(["organizationUnits", "positions", "users"]);
     for (const t of body.trends) {
       expect(t.weeks).toBe(8);
       expect(t.series.length).toBe(8);
       expect(["up", "down", "flat"]).toContain(t.direction);
-      // Cumulative count series must be non-decreasing and end at `current`.
-      for (let i = 1; i < t.series.length; i++) {
-        expect(t.series[i]!).toBeGreaterThanOrEqual(t.series[i - 1]!);
-      }
       expect(t.series[t.series.length - 1]).toBe(t.current);
+      expect(t.series[t.series.length - 2]).toBe(t.previousWeek);
     }
-    const usersTrend = body.trends.find((t) => t.key === "users")!;
-    expect(usersTrend.current).toBe(body.counters.users);
+
+    // Oracolo indipendente: le persone in forza alla fine della PRIMA settimana della serie,
+    // contate dai rapporti di lavoro (assunte entro quella data e non ancora cessate). Con il
+    // vecchio conteggio per data di caricamento questo numero non tornava.
+    const fine = `least((date_trunc('week', now()) - 7 * interval '1 week' + interval '6 days')::date, current_date)`;
+    const persone = await pool.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM sys.sys_users t
+        WHERE t.user_type IS DISTINCT FROM 'SERVICE' AND EXISTS (
+          SELECT 1 FROM sys.sys_user_employment e
+           WHERE e.user_employment_user_id = t.user_id
+             AND e.user_employment_hire_date <= ${fine}
+             AND (e.user_employment_termination_date IS NULL OR e.user_employment_termination_date > ${fine}))`);
+    expect(body.trends.find((t) => t.key === "users")!.series[0]).toBe(persone.rows[0]!.n);
+    const posizioni = await pool.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM sys.sys_positions t
+        WHERE t.position_effective_from <= ${fine}
+          AND (t.position_effective_to IS NULL OR t.position_effective_to > ${fine})`);
+    expect(body.trends.find((t) => t.key === "positions")!.series[0]).toBe(posizioni.rows[0]!.n);
   });
 
   it("HRMS_MANAGER sees TENANT scope filtered to own tenant", async () => {

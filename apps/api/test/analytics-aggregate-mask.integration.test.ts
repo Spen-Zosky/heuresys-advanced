@@ -9,7 +9,8 @@
  *     con titolo, banda e mediana. MISURATO 2026-08-12: **280 posizioni su 299
  *     hanno un solo titolare**, quindi quel punto E' la retribuzione di quella
  *     persona, con nome ricavabile dal titolo della posizione.
- *  2. `/v1/org-health/` — `retention` e' 1 - media(rischio di fuga)/100 e
+ *  2. `/v1/org-health/` — `retention` era 1 - media(rischio di fuga)/100 (spenta per tutti dal
+ *     giro 1 dell'8/12/2026) e
  *     `performance` e' una media di valutazioni. Su un'unita' con campione 1 la
  *     media E' il punteggio individuale, e si ricava invertendo l'aritmetica.
  *     Sono gli stessi punteggi che `insights` gia' maschera allo stesso attore.
@@ -140,7 +141,10 @@ describe("#124 — vincolo 5: gli aggregati su una classe mascherata", () => {
     }
   });
 
-  it("org-health: al mandato HR le due dimensioni portano ancora un punteggio", async () => {
+  // Giro 1 del ragionamento (8/12/2026): `retention` era il rischio di uscita calcolato, SPENTO per
+  // tutti, quindi non ha punteggio nemmeno per il mandato HR. La controprova della maschera resta
+  // sulla dimensione ancora accesa, `performance`.
+  it("org-health: al mandato HR la performance porta ancora un punteggio; retention è spenta per tutti", async () => {
     const r = await get(hrMandate, "/v1/org-health/");
     expect(r.status).toBe(200);
     const b = JSON.parse(r.raw) as {
@@ -149,8 +153,11 @@ describe("#124 — vincolo 5: gli aggregati su una classe mascherata", () => {
     };
     expect(b.masked).toBeUndefined();
     const conPunteggio = b.units.some((u) =>
-      u.dimensions.some((d) => (d.dimension === "retention" || d.dimension === "performance") && d.score !== null),
+      u.dimensions.some((d) => d.dimension === "performance" && d.score !== null),
     );
-    expect(conPunteggio, "nessuna unita' porta i punteggi: la prova non potrebbe fallire").toBe(true);
+    expect(conPunteggio, "nessuna unita' porta il punteggio di performance: la prova non potrebbe fallire").toBe(true);
+    for (const u of b.units) {
+      for (const d of u.dimensions) if (d.dimension === "retention") expect(d.score).toBeNull();
+    }
   });
 });

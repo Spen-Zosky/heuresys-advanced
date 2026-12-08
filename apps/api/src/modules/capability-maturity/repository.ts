@@ -4,8 +4,8 @@
  *
  * READS: loadMaturityInputs gathers the per-org-unit MLCE composite (from
  * sys_capability_scores, ORG_UNIT) + the per-user gate metrics from live data —
- * KPI achievement (sys_user_kpi_evidence measured/target), succession readiness
- * (sys_succession_readiness_scores), skill-gap segment (sys_skill_gap_scores) —
+ * KPI achievement (sys_user_kpi_evidence measured/target), declared succession readiness
+ * (sys_successor_candidates; il calcolo e il divario sono spenti dal giro 1) —
  * plus the OU tree + PRIMARY-ACTIVE assignments so the service can aggregate the
  * gate metrics over each OU's SUBTREE incumbents (consistent with the composite).
  * WRITES: replaceMaturity is a bounded per-tenant delete-then-insert (D-18).

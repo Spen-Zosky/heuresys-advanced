@@ -1,9 +1,9 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
-import { loginRaw } from "./helpers/login.js";
-import { pool } from "../src/db/client.js";
+import { buildTestApp, type TestApp } from "../helpers/build-test-app.js";
+import { loginRaw } from "../helpers/login.js";
+import { pool } from "../../src/db/client.js";
 import { EquitaDichiarazioneSchema } from "@heuresys/shared";
-import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
+import { TEST_PERSONA_PASSWORD } from "../helpers/personas.js";
 
 // Cap③ data-mining P2 — succession-readiness (slice B) + skill-gap (slice C).
 // In-platform-derived over the ② embedding substrate; admin/manager-only (insights:view,

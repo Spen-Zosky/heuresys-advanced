@@ -56,3 +56,12 @@ describe("quadro: il singolare con uno (giudizio qa-web 16/11, A2)", () => {
     expect(lente.leggi(3, 4, testoPer("en"))!.titolo).toMatch(/^3 of 4 positions have no holder/);
   });
 });
+
+// Giro 1 del ragionamento (decisione di Enzo dell'8/12/2026): il rischio di uscita calcolato è
+// spento per tutti (GIUDIZI_SPENTI), e la sua lente esce dal quadro invece di contare zero.
+describe("quadro: giudizi spenti", () => {
+  it("la lente «rischio-di-uscita» non c'è più, e nessuna lente legge i punteggi di rischio", () => {
+    expect(LENTI.map((l) => l.chiave)).not.toContain("rischio-di-uscita");
+    for (const l of LENTI) expect(l.sql, l.chiave).not.toMatch(/sys_flight_risk_scores/);
+  });
+});

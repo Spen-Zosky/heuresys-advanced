@@ -45,13 +45,13 @@
  */
 
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
-import { loginRaw } from "./helpers/login.js";
-import { pool, closePool } from "../src/db/client.js";
-import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
-import { unSottopostoOrganizzativo, unEstraneoOrganizzativo } from "./helpers/org-actors.js";
-import { attoriDiScena } from "./helpers/attori-di-scena.js";
-import { senzaCacheDiSessione } from "./helpers/session-cache.js";
+import { buildTestApp, type TestApp } from "../helpers/build-test-app.js";
+import { loginRaw } from "../helpers/login.js";
+import { pool, closePool } from "../../src/db/client.js";
+import { TEST_PERSONA_PASSWORD } from "../helpers/personas.js";
+import { unSottopostoOrganizzativo, unEstraneoOrganizzativo } from "../helpers/org-actors.js";
+import { attoriDiScena } from "../helpers/attori-di-scena.js";
+import { senzaCacheDiSessione } from "../helpers/session-cache.js";
 
 // Z-251 F2 — fuori dalla cache delle sessioni. Questo file o ragiona sulla SESSIONE stessa
 // (elenco/revoca delle famiglie), oppure MUTA i ruoli dell'attore: in entrambi i casi una

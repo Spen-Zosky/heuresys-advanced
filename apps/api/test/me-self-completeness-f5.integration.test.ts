@@ -183,24 +183,18 @@ describe("#99 F5 — le quattro superfici self che mancavano", () => {
       "una partecipazione esce senza ruolo").toBe(true);
   });
 
-  it("/v1/me/skill-gap-scores — col MODELLO e la DATA, non il punteggio nudo", async () => {
+  // Giro 1 (decisione di Enzo dell'8/12/2026, GIUDIZI_SPENTI): il punteggio del divario misurava
+  // quante prove mancano, non quali competenze mancano, ed è spento per tutti. La rotta resta
+  // registrata con il suo permesso self e risponde 410 con il motivo; le righe restano (ADR-0035).
+  it("/v1/me/skill-gap-scores — spenta: 410 JUDGMENT_SWITCHED_OFF, il punteggio non esce", async () => {
     const s = conPunteggio!;
     const r = await t.app.inject({
       method: "GET", url: "/v1/me/skill-gap-scores", headers: { cookie: await entra(s.email) },
     });
-    expect(r.statusCode, `${r.statusCode} ${r.body.slice(0, 200)}`).toBe(200);
-
-    const body = r.json() as {
-      items: { score: string | null; modelVersion: string | null; computedAt: string | null }[];
-      total: number;
-    };
-    expect(body.total).toBe(s.attesi);
-    // La prescrizione di Enzo (2026-08-04) per le predizioni, applicata qui: un punteggio
-    // senza sapere chi e quando l'ha calcolato non è una spiegazione, è un verdetto.
-    for (const p of body.items) {
-      expect(p.computedAt, "il punteggio esce senza la data del calcolo").not.toBeNull();
-      expect("modelVersion" in p, "il campo `modelVersion` non è arrivato al client").toBe(true);
-    }
+    expect(r.statusCode, `${r.statusCode} ${r.body.slice(0, 200)}`).toBe(410);
+    const body = r.json() as { error: { code: string; details: { spento: string } } };
+    expect(body.error.code).toBe("JUDGMENT_SWITCHED_OFF");
+    expect(body.error.details.spento).toBe("DIVARIO_COMPETENZE");
   });
 
   it("/v1/me/kpis — ora dice anche DOVE dovevo arrivare, non solo a che punto sono", async () => {
@@ -250,9 +244,13 @@ describe("#99 F5 — le quattro superfici self che mancavano", () => {
     if (!email) throw new Error("nessuna persona priva di mandati: il pavimento non è verificabile");
 
     const cookie = await entra(email);
-    for (const url of ["/v1/me/mentorships", "/v1/me/processes", "/v1/me/skill-gap-scores", "/v1/me/kpis"]) {
+    for (const url of ["/v1/me/mentorships", "/v1/me/processes", "/v1/me/kpis"]) {
       const res = await t.app.inject({ method: "GET", url, headers: { cookie } });
       expect(res.statusCode, `${url} risponde ${res.statusCode} al ruolo base: I17 non regge`).toBe(200);
     }
+    // Giro 1: la rotta spenta passa ancora il permesso self (410, non 403): il pavimento
+    // regge anche lì, ed è il giudizio a essere spento, non l'accesso.
+    const spenta = await t.app.inject({ method: "GET", url: "/v1/me/skill-gap-scores", headers: { cookie } });
+    expect(spenta.statusCode, `/v1/me/skill-gap-scores risponde ${spenta.statusCode} al ruolo base`).toBe(410);
   });
 });

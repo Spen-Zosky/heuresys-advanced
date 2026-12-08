@@ -74,7 +74,10 @@ export const analyticsService = {
 
   async kpi(a: ActorContext): Promise<KpiAnalyticsResponse> {
     const s = await buildScope(a);
-    const k = await repo.getKpiAchievement(pool, s.filter);
+    // G1-10: un capo senza posizioni nel perimetro non ha una squadra: niente target, non quelli della banca.
+    const k = s.kind === "TEAM" && s.filter.teamPositionIds.length === 0
+      ? { totalTargets: 0, distinctKpis: 0, byKpi: [] }
+      : await repo.getKpiAchievement(pool, s.filter);
     return {
       scope: { kind: s.kind, tenantId: s.tenantId },
       totalTargets: k.totalTargets,

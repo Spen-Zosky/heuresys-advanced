@@ -57,7 +57,7 @@ Il database di RTL si contraddice e ha buchi che limitano qualunque ragionamento
 - Il giudice riconosce la forma. Le risposte della piattaforma sono dati di rotte, quelle del consulente sono testi: l'ordine scambiato e il modello diverso proteggono dall'effetto posizione, non dal riconoscere chi ha scritto. Con un divario di 2,8 contro 11,6 il risultato non dipende da questo, ma al collaudo finale servirà una forma comune.
 - Si sono misurate le rotte di lettura, non le pagine né l'assistente. L'assistente della piattaforma non è stato interrogato: una sua risposta potrebbe stare fra le due. Va misurato nel giro 0 bis o all'inizio del giro 1.
 - Le trascrizioni sono state fatte da agenti con una regola di fedeltà e non sono state ricontrollate a mano riga per riga.
-- Manca la rilettura umana di un quinto dei giudizi da parte di Enzo o di un esperto HR di banca, prevista dal piano.
+- La rilettura umana di un quinto dei giudizi, prevista dal piano, non si fa: Enzo ha risposto «No» l'8/12/2026 alle 07:26 (ora di Roma), senza esperto HR al suo posto.
 - Le domande chiamano «lunedì» l'8 dicembre 2026, che è un martedì: nessun effetto sui giudizi.
 
 ## Scheda per persona

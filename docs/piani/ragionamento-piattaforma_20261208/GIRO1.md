@@ -45,7 +45,7 @@ Approvato da Enzo l'8/12/2026 fra le 03:27 e le 03:30 UTC con le quattro schede:
 - Il permesso dei capi diretti (BRANCH_MANAGER e TEAM_LEADER ricevono 403 su 14 rotte su 18 delle proprie persone, giro 0): cambia chi vede che cosa, quindi passa dall'ADR del punto di vista nel giro 3.
 - Una verità sola per il capo (tre alberi di comando, RT-01) e per la prontezza: giro 3. Qui si toglie solo il caso dannoso, l'approvatore che non vede la persona.
 - La misura dell'assistente della piattaforma, limite dichiarato del giro 0: è una misura, non una correzione; la propongo come giro 0 bis, prima della rimisura del giro 3.
-- La rilettura umana di un quinto dei giudizi del giro 0, chiesta a Enzo e non obbligatoria.
+- La rilettura umana di un quinto dei giudizi del giro 0: Enzo ha risposto «No» l'8/12/2026 alle 07:26 (ora di Roma). Non la fa e non serve l'esperto HR; i giudizi restano quelli dei giudici Fable, con le due passate concordi.
 - Nessuna migrazione è prevista. Se l'indagine ne fa nascere una, va da sola, con il numero preso dal governatore.
 
 ## Il meccanismo dello spegnimento

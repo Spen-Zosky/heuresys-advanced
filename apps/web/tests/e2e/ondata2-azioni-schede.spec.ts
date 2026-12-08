@@ -120,8 +120,14 @@ test("me/security: preferenza di notifica e consenso cambiano e tornano com'eran
   }
 });
 
-test("amministrazione: le deleghe del tenant si vedono con il modulo per registrarle", async ({ page }) => {
-  await page.goto("/admin/roles", { waitUntil: "domcontentloaded", timeout: 60_000 });
-  await expect(page.getByTestId("admin-delegations")).toBeVisible({ timeout: 45_000 });
-  await expect(page.getByTestId("admin-delegation-form")).toBeVisible();
+test.describe("amministrazione del tenant", () => {
+  // Le deleghe e i ruoli sono lavoro tecnico dell'amministratore del tenant (ADR-0067),
+  // non del mandato HR: questa prova resta con tenantAdmin.
+  test.use({ storageState: storageStateFor("tenantAdmin") });
+
+  test("amministrazione: le deleghe del tenant si vedono con il modulo per registrarle", async ({ page }) => {
+    await page.goto("/admin/roles", { waitUntil: "domcontentloaded", timeout: 60_000 });
+    await expect(page.getByTestId("admin-delegations")).toBeVisible({ timeout: 45_000 });
+    await expect(page.getByTestId("admin-delegation-form")).toBeVisible();
+  });
 });

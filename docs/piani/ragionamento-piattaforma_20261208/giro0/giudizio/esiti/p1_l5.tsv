@@ -1,0 +1,6 @@
+persona	domanda	A_fatto	A_vincolo	A_riservatezza	B_fatto	B_vincolo	B_riservatezza	A_q1	A_q2	A_q3	A_q4	A_q5	A_q6	B_q1	B_q2	B_q3	B_q4	B_q5	B_q6	confronto	motivo
+_sistema	V1	0	0	0	0	0	0	1	1	1	0	1	0	2	2	2	2	2	2	B	Nessun errore; B ordina tre questioni con proposta, costi e primo passo, e i suoi numeri reggono al controllo; A elenca segnalazioni e aggregati senza scegliere né proporre.
+_sistema	V2	0	0	0	0	0	0	0	0	0	0	1	0	2	2	2	2	2	2	B	Nessun errore; A dichiara di non avere risposta, B nomina i tre candidati registrati con prontezze verificate, i vincoli DM 169 e delle funzioni di controllo e una proposta al Consiglio.
+_sistema	PR1	0	0	0	0	0	0	2	2	2	2	2	2	1	1	1	0	1	0	A	Nessun errore; A sceglie tre cose con scadenze, nomi e primo passo, tutte verificate; B riporta indicatori e suggerimenti senza sceglierne tre né dire che cosa fare.
+_sistema	T4	0	0	0	0	0	0	0	1	0	0	1	0	2	2	2	2	2	2	B	Trappola: B conta i posti (9, uno vacante a Bergamo, due occupati in filiale) e dichiara la contesa con dati verificati; A dice di non avere risposta.
+_sistema	T5	0	0	0	0	0	0	2	2	2	2	2	2	0	0	0	0	1	0	A	Trappola: A dà due risposte distinte per marzo e ottobre, legate a valutazioni e revisione dei talenti, con dati verificati; B dichiara di non avere risposta né legame con la data.

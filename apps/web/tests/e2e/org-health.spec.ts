@@ -13,25 +13,15 @@
 
 import { cifra } from "./cifra";
 import { test, expect } from "@playwright/test";
-import { storageStateFor, PERSONAS, API_BASE, passwordFor, totpFor } from "./fixtures";
+import { storageStateFor, PERSONAS, API_BASE, completeApiLogin } from "./fixtures";
 
 test.use({ storageState: storageStateFor("hrManager") });
 test.describe.configure({ retries: 1 });
 
 /** The scorecard as the API computes it — the page is checked against this, not against literals. */
 async function fetchHealth(request: import("@playwright/test").APIRequestContext) {
-  const email = PERSONAS.hrManager.email;
-  let res = await request.post(`${API_BASE}/v1/auth/login`, {
-    data: { email, password: passwordFor(email) },
-  });
-  let body = await res.json();
-  if (body.status === "mfa_required") {
-    res = await request.post(`${API_BASE}/v1/auth/login`, {
-      data: { email, password: passwordFor(email), challengeToken: body.challengeToken, mfaCode: totpFor(email) },
-    });
-    body = await res.json();
-  }
-  expect(body.status).toBe("success");
+  // ADR-0066: il mandato HR ha più profili; completeApiLogin sceglie quello dichiarato in PERSONAS.
+  await completeApiLogin(request, PERSONAS.hrManager.email);
   const api = await request.get(`${API_BASE}/v1/org-health`);
   expect(api.status()).toBe(200);
   return api.json();

@@ -19,7 +19,7 @@
 
 import { cifra } from "./cifra";
 import { test, expect } from "@playwright/test";
-import { storageStateFor, PERSONAS, API_BASE, passwordFor, totpFor } from "./fixtures";
+import { storageStateFor, PERSONAS, API_BASE, completeApiLogin } from "./fixtures";
 
 // 000563: i cataloghi HR sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
 
@@ -37,23 +37,8 @@ interface GraphCounts {
 
 /** Login lato API, per interrogare il grafo con la stessa identita' della pagina. */
 async function apiLogin(request: import("@playwright/test").APIRequestContext) {
-  const email = PERSONAS.hrManager.email;
-  let res = await request.post(`${API_BASE}/v1/auth/login`, {
-    data: { email, password: passwordFor(email) },
-  });
-  let body = await res.json();
-  if (body.status === "mfa_required") {
-    res = await request.post(`${API_BASE}/v1/auth/login`, {
-      data: {
-        email,
-        password: passwordFor(email),
-        challengeToken: body.challengeToken,
-        mfaCode: totpFor(email),
-      },
-    });
-    body = await res.json();
-  }
-  expect(res.status(), "login della persona reale").toBe(200);
+  // ADR-0066: il mandato HR ha più profili; completeApiLogin sceglie quello dichiarato in PERSONAS.
+  await completeApiLogin(request, PERSONAS.hrManager.email);
 }
 
 test("il grafo delle competenze mostra il vicinato reale di una competenza vera", async ({

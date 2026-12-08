@@ -11,7 +11,7 @@
  */
 
 import { test, expect } from "@playwright/test";
-import { storageStateFor, PERSONAS, API_BASE, passwordFor, totpFor } from "./fixtures";
+import { storageStateFor, PERSONAS, API_BASE, completeApiLogin } from "./fixtures";
 
 test.use({ storageState: storageStateFor("hrManager") });
 test.describe.configure({ retries: 1 });
@@ -19,16 +19,8 @@ test.describe.configure({ retries: 1 });
 interface Band { compensationBandId: string; name: string; code: string; minEur: string | null; midEur: string | null; maxEur: string | null }
 
 async function fetchBands(request: import("@playwright/test").APIRequestContext) {
-  const email = PERSONAS.hrManager.email;
-  let res = await request.post(`${API_BASE}/v1/auth/login`, { data: { email, password: passwordFor(email) } });
-  let body = await res.json();
-  if (body.status === "mfa_required") {
-    res = await request.post(`${API_BASE}/v1/auth/login`, {
-      data: { email, password: passwordFor(email), challengeToken: body.challengeToken, mfaCode: totpFor(email) },
-    });
-    body = await res.json();
-  }
-  expect(body.status).toBe("success");
+  // ADR-0066: il mandato HR ha più profili; completeApiLogin sceglie quello dichiarato in PERSONAS.
+  await completeApiLogin(request, PERSONAS.hrManager.email);
   const api = await request.get(`${API_BASE}/v1/compensation/bands?limit=200`);
   expect(api.status()).toBe(200);
   return (await api.json()) as { items: Band[]; total: number; totalIncludingValueless: number };

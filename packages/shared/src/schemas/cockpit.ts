@@ -30,6 +30,9 @@ export const COCKPIT_LIGHT_VALUES = ["NORMALE", "ATTENZIONE", "AVVISO", "NON_MIS
  */
 export const COCKPIT_MISSING_REASON_VALUES = [
   "CALCOLO_NON_DISPONIBILE", "NESSUNA_BASE", "CICLO_IN_BOZZA", "NESSUN_CICLO_ANNUALE", "NESSUNA_RILEVAZIONE_CHIUSA",
+  // cockpit di unità (costruzione del 2026-12-08): lo strumento parla del tenant e non si restringe
+  // a un'unità; l'obiettivo di business c'è ma la sua misura no
+  "PERIMETRO_NON_SUPPORTATO", "MISURA_MANCANTE",
 ] as const;
 export const CockpitMissingReasonSchema = z.enum(COCKPIT_MISSING_REASON_VALUES);
 export type CockpitMissingReason = z.infer<typeof CockpitMissingReasonSchema>;
@@ -40,6 +43,11 @@ export type CockpitLight = z.infer<typeof CockpitLightSchema>;
 export const CockpitQuerySchema = z.object({
   /** Il tenant: chi ha il mandato di piattaforma lo nomina, gli altri leggono il proprio. */
   tenantId: z.uuid().optional(),
+  /**
+   * Il ruolo ghost di cui si vuole il cockpit (codice dell'unità ghost, per esempio DIV-CRED): gli
+   * strumenti si restringono al suo perimetro. Senza, il cockpit HR su tutto il tenant.
+   */
+  ghost: z.string().trim().min(1).max(128).optional(),
 });
 export type CockpitQuery = z.infer<typeof CockpitQuerySchema>;
 
@@ -135,9 +143,61 @@ export const CockpitInterventionSchema = z.object({
 });
 export type CockpitIntervention = z.infer<typeof CockpitInterventionSchema>;
 
+/** Il ruolo ghost di un cockpit di unità e il suo perimetro. */
+export const CockpitGhostScopeSchema = z.object({
+  ghostCode: z.string(),
+  ghostName: z.string(),
+  ghostKind: z.enum(["VERTICE", "DIVISIONE", "DIREZIONE", "FILIALE"]),
+  /** Le unità organizzative attive del perimetro (il sottoalbero, o le filiali servite). */
+  unitCount: z.number().int(),
+  /** null se il ruolo non ha ancora un modello agganciato nel tenant. */
+  modelCode: z.string().nullable(),
+  deploymentStatus: z.enum(["PROTOTIPO", "IN_PROVA", "APPROVATO", "DA_PREPARARE"]),
+  /** Falso per il cockpit HR, che guarda tutto il tenant. */
+  scoped: z.boolean(),
+});
+export type CockpitGhostScope = z.infer<typeof CockpitGhostScopeSchema>;
+
+/**
+ * Un obiettivo di business del tenant assegnato a una posizione del perimetro, con l'ultima misura
+ * (import mensile delle misure dei KPI). Lo stato confronta la misura con l'obiettivo e il minimo
+ * dell'obiettivo stesso (spiaObiettivo nel servizio del cockpit).
+ */
+export const CockpitUnitKpiSchema = z.object({
+  targetId: z.uuid(),
+  kpiId: z.uuid(),
+  kpiCode: z.string(),
+  name: z.string(),
+  /** Inglese da sys_reference_translations, se c'è. */
+  nameEn: z.string().nullable(),
+  unit: z.string().nullable(),
+  polarity: z.enum(COCKPIT_POLARITY_VALUES).nullable(),
+  positionCode: z.string(),
+  positionTitle: z.string(),
+  unitName: z.string().nullable(),
+  target: z.number(),
+  minimum: z.number().nullable(),
+  stretch: z.number().nullable(),
+  periodStart: z.string(),
+  periodEnd: z.string(),
+  value: z.number().nullable(),
+  /** Il mese dell'ultima misura (AAAA-MM) e quando è stata registrata. */
+  measuredPeriod: z.string().nullable(),
+  recordedAt: z.string().nullable(),
+  /** Le misure degli ultimi 12 mesi, dal più vecchio. */
+  history: z.array(z.object({ period: z.string(), value: z.number() })),
+  light: CockpitLightSchema,
+  missingReason: CockpitMissingReasonSchema.nullable(),
+});
+export type CockpitUnitKpi = z.infer<typeof CockpitUnitKpiSchema>;
+
 export const CockpitTodayResponseSchema = z.object({
   tenantId: z.uuid(),
   computedAt: z.string(),
+  /** Il ruolo ghost e il perimetro, se il cockpit è di un'unità; null per il cockpit HR. */
+  ghost: CockpitGhostScopeSchema.nullable(),
+  /** Gli obiettivi di business del perimetro (vuoto per il cockpit HR). */
+  unitKpis: z.array(CockpitUnitKpiSchema),
   items: z.array(CockpitIndicatorSchema),
   total: z.number().int(),
   /** Quanti strumenti l'API calcola oggi, su quanti il catalogo ne dichiara. */

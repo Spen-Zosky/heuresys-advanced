@@ -19,7 +19,8 @@ import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { loginRaw } from "./helpers/login.js";
 import { pool, closePool } from "../src/db/client.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
-import { cockpitService, spia } from "../src/modules/cockpit/service.js";
+import { cockpitService, spia, spiaObiettivo } from "../src/modules/cockpit/service.js";
+import { SCOPED } from "../src/modules/cockpit/repository.js";
 import type { CockpitIndicator, CockpitRolesResponse, CockpitTodayResponse } from "@heuresys/shared";
 
 interface S { cookies: Map<string, string>; tenantId: string }
@@ -359,5 +360,106 @@ describe("/v1/cockpit integration", () => {
          FROM sys.sys_cockpit_deployment_events WHERE cockpit_deployment_id = $1`, [d.id, chi]);
     expect(Number(dopo.rows[0]?.n)).toBe(Number(prima.rows[0]?.n) + 2);
     expect(Number(dopo.rows[0]?.by)).toBeGreaterThanOrEqual(2);
+  });
+
+  // ── Cockpit di unità (costruzione del 2026-12-08, C1 e C2) ───────────────────────────────────
+
+  /** Il sottoalbero attivo dell'unità di origine di un ruolo ghost, contato qui in modo indipendente. */
+  async function sottoalbero(ghost: string): Promise<string[]> {
+    const r = await pool.query<{ id: string }>(
+      `WITH RECURSIVE a AS (
+         SELECT o.organization_unit_id AS id FROM sys.sys_ghost_units g
+           JOIN sys.sys_organization_units o ON o.organization_unit_id = g.ghost_unit_source_unit_id
+          WHERE g.ghost_unit_tenant_id = $1 AND g.ghost_unit_code = $2 AND g.ghost_unit_valid_to IS NULL
+         UNION
+         SELECT o.organization_unit_id FROM sys.sys_organization_units o JOIN a ON o.organization_unit_parent_id = a.id
+          WHERE o.organization_unit_is_active
+            AND (o.organization_unit_effective_to IS NULL OR o.organization_unit_effective_to >= current_date))
+       SELECT id FROM a`, [s.tenantId, ghost]);
+    return r.rows.map((x) => x.id);
+  }
+  async function oggiDi(ghost: string): Promise<{ statusCode: number; body: CockpitTodayResponse }> {
+    const r = await suite.app.inject({ method: "GET", url: `/v1/cockpit/oggi?ghost=${encodeURIComponent(ghost)}`, headers: { cookie: ch(s.cookies) } });
+    return { statusCode: r.statusCode, body: r.json() as CockpitTodayResponse };
+  }
+
+  it("UNITÀ: il cockpit dei Crediti guarda il solo sottoalbero dei Crediti, posizioni e persone comprese", async () => {
+    const unita = await sottoalbero("DIV-CRED");
+    expect(unita.length).toBeGreaterThan(0);
+    const { statusCode, body } = await oggiDi("DIV-CRED");
+    expect(statusCode).toBe(200);
+    expect(body.ghost).toMatchObject({ ghostCode: "DIV-CRED", scoped: true, unitCount: unita.length });
+    const pos = await pool.query<{ n: string }>(
+      `SELECT count(*) AS n FROM sys.sys_positions
+        WHERE position_tenant_id = $1 AND position_is_active AND position_organization_unit_id = ANY($2::uuid[])`,
+      [s.tenantId, unita]);
+    expect(body.headcount.activePositions).toBe(Number(pos.rows[0]?.n));
+    expect(body.headcount.activePositions).toBeLessThan(oggi.headcount.activePositions);
+    expect(body.headcount.activePeople).toBeLessThan(oggi.headcount.activePeople);
+    const coperte = body.items.find((i) => i.code === "HR.ORG.POSITIONS_FILLED");
+    expect(coperte?.denominator).toBe(body.headcount.activePositions);
+  });
+
+  it("UNITÀ: senza un modello agganciato il ruolo mostra gli strumenti delle persone che si restringono al perimetro", async () => {
+    const { body } = await oggiDi("DIV-CRED");
+    if (body.ghost?.modelCode !== null) return; // con il modello agganciato (C3) vale la prova del modello
+    expect(body.ghost?.deploymentStatus).toBe("DA_PREPARARE");
+    expect(new Set(body.items.map((i) => i.code))).toEqual(new Set([...SCOPED].filter((c) => oggi.items.some((i) => i.code === c))));
+    expect(body.items.every((i) => i.missingReason !== "PERIMETRO_NON_SUPPORTATO")).toBe(true);
+  });
+
+  it("UNITÀ: gli obiettivi di business sono quelli in vigore sulle posizioni del perimetro, e una misura che manca lo dice", async () => {
+    const unita = await sottoalbero("DIV-CRED");
+    const { body } = await oggiDi("DIV-CRED");
+    const attesi = await pool.query<{ id: string }>(
+      `SELECT k.kpi_target_id AS id FROM sys.sys_kpi_targets k
+         JOIN sys.sys_positions p ON p.position_id = k.kpi_target_position_id AND p.position_is_active
+        WHERE k.kpi_target_tenant_id = $1 AND p.position_organization_unit_id = ANY($2::uuid[])
+          AND k.kpi_target_period_start <= current_date AND k.kpi_target_period_end >= current_date`,
+      [s.tenantId, unita]);
+    expect(body.unitKpis.map((k) => k.targetId).sort()).toEqual(attesi.rows.map((x) => x.id).sort());
+    for (const k of body.unitKpis) {
+      if (k.value === null) {
+        expect(k.missingReason, k.kpiCode).toBe("MISURA_MANCANTE");
+        expect(k.light, k.kpiCode).toBe("NON_MISURATO");
+      } else {
+        expect(k.measuredPeriod, k.kpiCode).toMatch(/^\d{4}-\d{2}$/);
+        expect(k.history.length, k.kpiCode).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("UNITÀ: il Capo filiale guarda le filiali che serve; il cockpit HR resta su tutto il tenant", async () => {
+    const filiali = await pool.query<{ n: string }>(
+      `SELECT count(DISTINCT f.unit_id) AS n FROM sys.v_ghost_filiali_servite f WHERE f.tenant_id = $1`, [s.tenantId]);
+    const capo = await oggiDi("CAPO-FILIALE-DIV-RETAIL");
+    if (Number(filiali.rows[0]?.n) > 0) {
+      expect(capo.statusCode).toBe(200);
+      expect(capo.body.ghost?.unitCount).toBeGreaterThanOrEqual(Number(filiali.rows[0]?.n));
+    }
+    const hr = await oggiDi("DIV-HRO");
+    expect(hr.statusCode).toBe(200);
+    if (hr.body.ghost?.modelCode === "RISORSE_UMANE_ORGANIZZAZIONE") {
+      expect(hr.body.ghost.scoped).toBe(false);
+      expect(hr.body.headcount.activePeople).toBe(oggi.headcount.activePeople);
+      expect(hr.body.unitKpis).toEqual([]);
+    }
+    expect(oggi.ghost).toBeNull();
+    const ignoto = await oggiDi("NON-ESISTE");
+    expect(ignoto.statusCode).toBe(404);
+  });
+
+  it("SPIA DELL'OBIETTIVO: la misura contro l'obiettivo e il suo minimo, nei tre versi", () => {
+    expect(spiaObiettivo(null, "HIGHER_IS_BETTER", 10, 8, null)).toBe("NON_MISURATO");
+    expect(spiaObiettivo(10, "HIGHER_IS_BETTER", 10, 8, null)).toBe("NORMALE");
+    expect(spiaObiettivo(9, "HIGHER_IS_BETTER", 10, 8, null)).toBe("ATTENZIONE");
+    expect(spiaObiettivo(7, "HIGHER_IS_BETTER", 10, 8, null)).toBe("AVVISO");
+    expect(spiaObiettivo(3, "LOWER_IS_BETTER", 3, 4, null)).toBe("NORMALE");
+    expect(spiaObiettivo(3.5, "LOWER_IS_BETTER", 3, 4, null)).toBe("ATTENZIONE");
+    expect(spiaObiettivo(4.5, "LOWER_IS_BETTER", 3, 4, null)).toBe("AVVISO");
+    expect(spiaObiettivo(100, "TARGET_RANGE", 100, 95, 105)).toBe("NORMALE");
+    expect(spiaObiettivo(110, "TARGET_RANGE", 100, 95, 105)).toBe("ATTENZIONE");
+    expect(spiaObiettivo(3.2, "TARGET_RANGE", 3, null, null)).toBe("NORMALE");
+    expect(spiaObiettivo(3.5, "TARGET_RANGE", 3, null, null)).toBe("ATTENZIONE");
   });
 });

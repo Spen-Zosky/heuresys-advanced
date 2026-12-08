@@ -1,0 +1,39 @@
+---
+dominio: agenti-ia
+natura: piano
+stato: vivo
+aggiornato_il: 2026-12-08
+sintesi: Piano di costruzione dei cockpit del Backstage dopo l'approvazione dei prototipi da parte di Enzo (8/12/2026 04:31 Roma) - perimetro nei calcolatori, KPI di business dell'unità, modelli e squadre nel database, pagina, ruoli di Heuresys.
+---
+
+# Costruzione dei cockpit del Backstage
+
+Enzo, 2026-12-08 alle 04:31 Roma: «cockpit: vanno bene». I prototipi di `prototipo/cockpit-backstage.html` sono approvati; questo file scende dalle voci V5, V6, V7 e V9 di `PIANO.md` ai file e ai comandi. Il carico delle misure (V8c) lo coordina il governatore con il rilascio.
+
+## Scelte tecniche (di Claude, routine)
+
+- **Perimetro.** Un cockpit di unità guarda il sottoalbero attivo dell'unità di origine del ruolo ghost (`sys_ghost_units.ghost_unit_source_unit_id`); il Capo filiale guarda le filiali che serve (`sys.v_ghost_filiali_servite`). Il perimetro è un elenco di unità; `null` vuol dire tutto il tenant, ed è il caso del cockpit HR, che resta com'è.
+- **I calcolatori ricevono il perimetro** (`Calculator = (q, tenant, scope)`). Una persona sta nel perimetro se la sua assegnazione attiva è su una posizione di un'unità del perimetro; una posizione se la sua unità è nel perimetro. I calcolatori che non hanno senso su un'unità (scenari, mandati, catalogo dei processi del tenant) restano solo del cockpit HR e non entrano negli altri modelli.
+- **I KPI di business dell'unità non si copiano nel catalogo della piattaforma**: sono gli obiettivi del tenant assegnati alle posizioni del perimetro (`sys_kpi_targets`), con l'ultima misura (`sys_kpi_measurements`, l'import di V8a). Il modello dice le squadre; il tenant dice quale obiettivo va in quale squadra e quali sono parametri di volo, in una tabella di aggancio per cockpit del tenant. Un obiettivo senza aggancio va nella squadra «Obiettivi dell'unità». Così il modello resta riusabile in un'altra banca o in un altro settore.
+- **Squadre e strumenti per modello** in due tabelle nuove: le squadre del modello (con l'inglese nelle traduzioni) e lo strumento nel modello (squadra, ordine, parametro di volo). Uno strumento delle persone (posizioni coperte, successione, lacune critiche, formazione obbligatoria) è lo stesso in tutti i modelli: niente copie. Il cockpit HR continua a leggere la sua colonna `squad`.
+
+## Voci
+
+| id | cosa | file e comandi | fatta quando | stato |
+|---|---|---|---|---|
+| C1 | Perimetro e calcolatori con perimetro | `apps/api/src/modules/cockpit/repository.ts` (`loadScope`, firma dei calcolatori, filtro sulle persone e sulle posizioni), prova d'integrazione nuova | `GET /v1/cockpit/oggi?ghost=DIV-CRED` restituisce gli strumenti delle persone sul solo perimetro dei Crediti; la prova è rossa prima e verde dopo; il cockpit HR non cambia (stessa risposta) | in corso |
+| C2 | KPI di business dell'unità | `repository.ts` (`loadUnitKpis`), contratto in `packages/shared/src/schemas/cockpit.ts` | per ogni obiettivo del perimetro: valore, obiettivo, minimo, spia, data della misura; «misura mancante» se non c'è | da fare |
+| C3 | Migrazione: squadre, strumenti per modello, aggancio dei KPI, 14 modelli, 14 cockpit RTL in `PROTOTIPO` | `db/migrations/<numero dal governatore>_...sql`, allowlist storia36 se serve | catena intera su copia fresca della produzione (`ci-rehearsal.sh --from-prod`) | da fare, numero da chiedere |
+| C4 | Pagina: il cockpit di ogni ruolo dal Backstage | `apps/web/src/app/(authenticated)/organization/backstage/_components/cockpit*.tsx` | anteprima :3023, login di una persona vera (HRMS_MANAGER e PLATFORM_ADMIN), tutte le 15 unità, italiano e inglese | da fare |
+| C5 | «Come lo vede»: la persona che tiene il ruolo vede il suo perimetro | stessa pagina, scelta della persona | il responsabile di una filiale vede solo la sua filiale | da fare |
+| C6 | Ruoli di Heuresys (3) | stessa migrazione o una successiva | stessi modelli agganciati | da fare |
+
+## Simulazione
+
+- C1 prima di tutto deve essere vero che il ruolo ghost ha l'unità di origine: misurato l'8/12 in produzione, 17 ruoli su 18 ce l'hanno, il Capo filiale no (usa le filiali servite).
+- C3 tocca il database: numero di migrazione dal governatore (`governo.py prenota numero`), prova sulla catena intera, va da sola nel rilascio (regola dell'onda unica).
+- Chi porta il risultato in produzione: il governatore, con `rilascia.sh`, dopo la CI verde.
+
+## Che cosa non si chiude in questa sessione
+
+C4 e C5 vogliono l'anteprima sulla VM e la prova con persone vere; C6 viene dopo C4. Il ciclo resta aperto finché il cockpit di ogni unità non è visto dal vivo.

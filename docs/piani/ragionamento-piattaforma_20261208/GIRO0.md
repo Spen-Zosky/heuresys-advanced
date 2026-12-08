@@ -18,14 +18,14 @@ Per ognuna delle venti persone esiste una scheda con: le domande di collaudo per
 
 | Id | Cosa | Chi | Fatta quando | Stato |
 |---|---|---|---|---|
-| G0-1 | Seme, strati, griglia e soglia scritti e depositati prima del sorteggio | Claude | questo file su origin | in corso |
-| G0-2 | Sorteggio di 10 persone per strato con il seme, in SQL deterministico sulla produzione in sola lettura | Claude | elenco in `giro0/campione.tsv` | da fare |
-| G0-3 | Schede per persona e punto di vista (persona, capo, HR, vertice), solo con ciò che quel punto di vista vede, più le avvertenze sulla qualità dei dati | Claude | `giro0/schede/` | da fare |
-| G0-4 | Domande di collaudo dalle 23 canoniche, legate a una decisione e a una data, più le trappole | Claude | `giro0/domande.md` | da fare |
-| G0-5 | Risposte della piattaforma dai canali veri | Claude, con il via di Enzo sul modo di accesso | `giro0/piattaforma/` | aspetta la scelta di Enzo |
-| G0-6 | Risposte del consulente cieco (Opus 5.5, sforzo alto, ricerca web estesa, senza codice né documenti del progetto) | Claude | `giro0/cieco/` | da fare |
-| G0-7 | Giudizio: controlli di fatto dal codice, griglia, due passate con l'ordine scambiato | Claude | `giro0/giudizio.tsv` | da fare |
-| G0-8 | Schede per Enzo e riepilogo | Claude | `giro0/ESITO.md`, copia in `/mnt/project-files/ragionamento-piattaforma/` | da fare |
+| G0-1 | Seme, strati, griglia e soglia scritti e depositati prima del sorteggio | Claude | questo file su origin | fatta |
+| G0-2 | Sorteggio di 10 persone per strato con il seme, in SQL deterministico sulla produzione in sola lettura | Claude | elenco in `giro0/campione.tsv` | fatta |
+| G0-3 | Schede per persona e punto di vista (persona, capo, HR, vertice), solo con ciò che quel punto di vista vede, più le avvertenze sulla qualità dei dati | Claude | `giro0/schede/` | fatta |
+| G0-4 | Domande di collaudo dalle 23 canoniche, legate a una decisione e a una data, più le trappole | Claude | `giro0/domande.md` | fatta |
+| G0-5 | Risposte della piattaforma dai canali veri | Claude, con il via di Enzo sul modo di accesso | `giro0/piattaforma/` | fatta |
+| G0-6 | Risposte del consulente cieco (Opus 5.5, sforzo alto, ricerca web estesa, senza codice né documenti del progetto) | Claude | `giro0/cieco/` | fatta |
+| G0-7 | Giudizio: controlli di fatto dal codice, griglia, due passate con l'ordine scambiato | Claude | `giro0/giudizio.tsv` | fatta |
+| G0-8 | Schede per Enzo e riepilogo | Claude | `giro0/ESITO.md`, copia in `/mnt/project-files/ragionamento-piattaforma/` | fatta |
 
 Che cosa non si chiude in questo giro: la lettura di un quinto dei giudizi da parte di Enzo o di un esperto HR di banca (la si chiede con l'esito); la risposta giusta nascosta nel modello della banca, che nasce solo con il giro 2. Nel giro 0 il giudizio è quindi fra le due risposte, con i fatti controllati sul database.
 

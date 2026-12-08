@@ -1,0 +1,21 @@
+gruppo	strato	nome	user_id	posizione	unita
+ESTRATTA	AP-RETE-NO	Bruno, Noemi	046685d4-c58d-4a22-a03b-eb5e74d6f9c3	Gestore Piccole Imprese	Filiale Milano Centro
+ESTRATTA	AP-RETE-NO	Fiore, Gabriele	b4499c61-10d5-4a91-b81f-cc4205376d2e	Consulente di Filiale	Filiale Brescia Centro
+ESTRATTA	AP-RETE-NO	Gallo, Roberta	69a302ac-46fb-4428-8b1f-b94e80a5e048	Cassiere	Filiale Milano Porta Romana
+ESTRATTA	AP-SEDE-NO	Barbieri, Riccardo	ccaf1a08-0766-4735-80fe-9d46b050cd36	Internal Auditor	Direzione Internal Audit
+ESTRATTA	AP-SEDE-NO	De Rosa, Andrea	ee67d9da-ef77-4405-918e-5ba3bc0864c6	Specialista Pagamenti	Direzione Pagamenti
+ESTRATTA	AP-SEDE-NO	Moretti, Valentina	d9afa171-4c89-4c73-9f37-24acd5a7d828	Specialista Sviluppo Commerciale	Direzione Rete Commerciale
+ESTRATTA	QD-RETE-CAPO	Gatti, Alessandro	6dfdd588-013c-488f-822b-31ade7a0b8b7	Direttore di Filiale	Filiale Monza
+ESTRATTA	QD-RETE-NO	Mariani, Elisa	6b331339-93df-440d-aaf8-9e63ae211a64	Responsabile Ufficio Consulenza Clienti e Fidi	Filiale Monza
+ESTRATTA	QD-SEDE-CAPO	Serra, Claudia	b0f41f94-5b8f-4105-bb00-c73e2072a4bc	Responsabile della Direzione Istruttoria ed Erogazione	Direzione Istruttoria ed Erogazione
+ESTRATTA	QD-SEDE-NO	Rossi, Roberta	3d8156ce-c028-4412-b342-5b1dc9e63d29	Operatore Titoli	Direzione Tesoreria e Mercati
+NOTA	DIR-SEDE-CAPO	Marchetti, Federica	9f018d3b-438c-490f-85d3-dfb0723b6426	Direttore Generale	RTL Bank S.p.A.
+NOTA	DIR-SEDE-CAPO	Conti, Valentina	15c601d0-c78e-4b86-8eb6-5f664c7046d1	Responsabile della Divisione Risorse Umane e Organizzazione	Divisione Risorse Umane e Organizzazione
+NOTA	DIR-SEDE-CAPO	Bianchi, Luca	4713beaf-b74d-46d7-8b79-13805cb43f3e	Responsabile della Divisione Operations	Divisione Operations
+NOTA	QD-SEDE-CAPO	Martini, Riccardo	9b1e08c1-225a-4d4a-945e-90568c15b753	Responsabile della Direzione Rete Commerciale	Direzione Rete Commerciale
+NOTA	DIR-SEDE-CAPO	Esposito, Alice	f2ef1443-7752-4a99-949a-d13e31785cf1	Responsabile della Funzione Risk Management	Direzione Gestione dei Rischi
+NOTA	QD-RETE-CAPO	Fiore, Tommaso	a5e1d8ab-192a-414d-9294-ccb69aeca7d3	Direttore di Filiale	Filiale Varese
+NOTA	AP-SEDE-NO	Giuliani, Walter	4f22996f-7a39-4a08-88d3-dc4cd5645f35	Analista Rischio	Direzione Gestione dei Rischi
+NOTA	AP-RETE-NO	Longo, Yuri	ff58929e-7740-4529-b82d-8f3a36ad95cb	Cassiere	Filiale Milano Porta Romana
+NOTA	QD-SEDE-NO	Messina, Alberto	20b9f687-8b9a-41b9-a677-ec6d55fe2de2	Operatore Titoli	Direzione Tesoreria e Mercati
+NOTA	QD-RETE-NO	Cattaneo, Davide	e3db4cba-44f8-4d55-b61b-467246573190	Responsabile Ufficio Consulenza Clienti e Fidi	Filiale Brescia Centro

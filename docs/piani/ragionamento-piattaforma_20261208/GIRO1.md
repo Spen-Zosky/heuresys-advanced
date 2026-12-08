@@ -21,7 +21,7 @@ Approvato da Enzo l'8/12/2026 fra le 03:27 e le 03:30 UTC con le quattro schede:
 
 | Id | Cosa | Chi | Fatta quando | Stato |
 |---|---|---|---|---|
-| G1-0 | Indagine residua sui sei punti ancora senza file (sezione «Indagine») | Claude | sezione compilata qui | da fare |
+| G1-0 | Indagine residua sui sei punti ancora senza file (sezione «Indagine») | Claude | sezione compilata qui | fatta |
 | G1-1 | Elenco unico dei giudizi spenti, letto da API, barra laterale e pagine | Claude | `packages/shared/src/ragionamento/spenti.ts` e prova | da fare |
 | G1-2 | Rotte spente: 410 con motivo, attraverso il meccanismo dei ritiri | Claude | gruppo SPENTI in `apps/api/src/lib/rotte-ritirate.ts`, `rotte-ritirate.integration.test.ts` verde | da fare |
 | G1-3 | Valori spenti tolti dalle risposte che li incorporano (sviluppo, analisi personale, lente, cockpit, salute delle unità, maturità, notifiche, strumenti degli agenti) | Claude | elenco della simulazione, ognuno con prova | da fare |
@@ -98,7 +98,29 @@ G1-17. Stessa raccolta del giro 0 (`giro0/strumenti/raccogli.mjs`) sull'anteprim
 
 ## Indagine
 
-Da compilare alla G1-0: il canale delle segnalazioni (chi lo usa senza autenticazione, come si lega a una banca, chi lo custodisce, scadenze del D.Lgs. 24/2023); gli approvatori di ferie fuori perimetro (le 35 coppie, quale albero usa la rotta, quale correzione minima); i legami dei target KPI con unità e posizioni; le pagine accese toccate dal giro 0 che mostrano un numero senza soglia di dati o senza età; i testi che chiamano «agente» una regola SQL; chi consuma le rotte spente oltre alle pagine elencate.
+Fatta l'8/12 alle 05:15 UTC, solo lettura del codice (nessuna query). Esiti e scelte, voce per voce.
+
+Consumatori delle rotte spente. Oltre alle pagine elencate, leggono le stesse tabelle: `/v1/me/development` (rischio dentro lo sviluppo, mostrato in `me/analytics`), `/v1/me/risk` (porta anche la prontezza calcolata), il cockpit, la salute delle unità, la lente del quadro (che rimanda a `/insights`), il risolutore delle prove `/v1/evidence/for-score` (`evidence/repository.ts:235-247`), il faldone (`faldone/classi.ts:131,177-181,429-460`), il cancello della maturità (`capability-maturity/repository.ts:63-68`), le notifiche del divario (inviate dentro il ricalcolo, `insights/service.ts:580`), gli strumenti degli agenti (`mcp-tools.ts:306-307,317`, `istruzioni.ts:59`, e le operazioni generiche dell'atlante `docs/kb/atlas/agent-operations.json`), tre script di prova in `apps/api/scripts/`. Scelta: tutti entrano nella G1-3; gli script di prova vecchi restano e rispondono 410. `/v1/me/predictions` e `/v1/me/skill-gap-scores` non hanno pagine, solo l'operazione degli agenti. `/me/matching` chiama anche posizioni e ruoli compatibili: si spegne solo la scheda delle occupazioni; posizioni e ruoli restano al thread «Il mio spazio» (PR #782) e al giro 3.
+
+Segnalazioni (G1-12). Il canale pubblico non sa a quale banca appartiene la segnalazione: il servizio scrive sempre il tenant vuoto (`whistleblowing/service.ts:48`), e il custode, un ruolo del tenant (WHISTLEBLOWING_CUSTODIAN, in RTL Andrea Martino), legge le segnalazioni di tutti (`repository.ts:87`), mentre il quadro conta per tenant e trova sempre zero. Scelta: il collegamento pubblico porta il codice della banca (`tenant_code` di `sys_tenancies`), il servizio lo risolve e lo scrive; il custode legge solo il proprio tenant; il quadro torna a contare. Le segnalazioni già scritte senza tenant si contano prima di toccare e si dichiarano nell'esito: non si attribuiscono a una banca a mano. Nessuna migrazione: la colonna esiste già. Le scadenze del D.Lgs. 24/2023 (avviso entro 7 giorni, riscontro entro 3 mesi) entrano nel giro 4, «in regola».
+
+Ferie (G1-13). L'approvatore è il titolare della posizione a cui riporta la posizione della persona (`time-off/repository.ts:345-362`, albero delle posizioni); per leggere la persona serve stare sopra di lei nell'albero delle unità (`lib/scope/org.ts:155-187`). Scelta minima, che non decide quale albero vince (giro 3): se il capo per riporto può leggere la persona resta lui; se no, l'approvatore è il capo d'unità più vicino salendo (`capoPiuVicino`, oggi in `agent-signals/repository.ts:143-164`, da portare in `lib/scope/org.ts`). Prova: le 35 coppie misurate (RT-01) scendono a zero.
+
+KPI (G1-10). I target hanno una posizione o una persona (`sys_kpi_targets`, migrazione 000015), non un'unità; il calcolo ignora le posizioni della squadra, che lo stesso file usa altrove (`analytics/repository.ts:75`), e ignora il verso (`kpi_definition_polarity`). Scelta: a un capo solo i target delle posizioni della sua squadra e delle sue persone; il verso «più basso è meglio» si rispetta; se non ce n'è nessuno la risposta lo dice.
+
+Sondaggi (G1-9). Le risposte nominative le legge chi ha `surveys:read` nel proprio sottoalbero, quindi anche un capo; nessun sondaggio è anonimo. Il modulo del clima ha già una soglia, `K_ANONIMATO_MINIMO = 5` (`engagement/repository.ts:106`), e ADR-0036 §5 non parla di sondaggi. Scelta: le rotte delle risposte singole restano solo ai mandati HR (con il loro perimetro); un capo usa i risultati aggregati con la stessa soglia di 5. La soglia è già una costante del repo, non una scelta nuova.
+
+Valutazioni (G1-8). Escono tre fughe: le valutazioni di competenza del capo nelle prove della persona (`evidence/repository.ts:93-105`), le singole risposte 360 (`:106-118`), l'ultimo voto dell'analisi personale (`me/repository.ts:676-677`); in più `performance-reviews` restituisce a chi chiede le proprie valutazioni non comunicate (`repository.ts:86,116`, rinvio dichiarato in `service.ts:9-11`). Il criterio è quello di `me/repository.ts:466`.
+
+Mentore (G1-11). Il livello sta solo nel contratto (`packages/shared/src/schemas/me.ts:1141`) e nell'operazione degli agenti; nessuna pagina lo mostra. Si toglie dal contratto e dalla query.
+
+Consigliere (G1-7). Confermato: il GET cancella e riscrive, e lo fa anche quando lo chiama un agente. Legge la salute delle unità, che contiene il rischio di uscita: con la G1-3 quel pezzo esce.
+
+Tendenza (G1-6). Le cinque serie confrontano date di caricamento. Scelta: persone sulla data di assunzione e di cessazione, posizioni e unità sulla data di validità; i percorsi formativi sono un catalogo e perdono la tendenza; i divari formativi la tengono solo se la data di rilevazione non coincide con l'importazione (si misura prima).
+
+Regola chiamata agente (G1-14). Sette testi della pagina dicono «agente» dove decide una regola SQL o una somiglianza: classificazione dei processi del tenant, segnali del welfare, segnali degli agenti, proposte di delega, cockpit, abbinamento del recruiting, previsioni (che si spengono). Si riscrivono dicendo che cosa li produce, in italiano e in inglese. Il testo dell'allineamento resta finché non si verifica se lo produce un modello. «Non so» ed età del dato, in questo giro, si applicano ai punti che la G1 tocca e lascia accesi (KPI, consigliere, tendenza, risultati del clima): ognuno dice la data del dato e, sotto la soglia di dati, che non si sa. L'estensione a tutti i punti accesi va con i contesti del giro 3.
+
+Barra laterale e pagina spenta (G1-5). Le voci di una persona vengono da `/v1/me/interfaces` (`me/service.ts:133-215`, filtro `visible` intorno a :202): lì si tolgono le rotte spente. Nessuna pagina oggi sa mostrare un 410: serve uno stato nuovo accanto a `StatoNegato`, `StatoErrore` e `StatoVuoto` (`components/stato-pagina.tsx`), con le sue chiavi nelle due lingue.
 
 ## Fuori da questo ciclo
 

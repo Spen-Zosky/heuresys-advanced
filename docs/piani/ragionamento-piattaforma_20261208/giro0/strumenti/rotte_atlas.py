@@ -1,5 +1,5 @@
 """Elenca dalle rotte GET dell'atlante quelle che servono al giro 0, con i parametri di query (sola lettura del file)."""
-import re, sys, json, yaml
+import re, sys, yaml
 from pathlib import Path
 root = Path(__file__).resolve().parents[5]
 a = yaml.safe_load((root / "docs/kb/atlas/atlas.yaml").read_text())["api"]

@@ -6,12 +6,12 @@ from collections import defaultdict
 from pathlib import Path
 src = Path(sys.argv[1]); QUI = Path(__file__).resolve().parent.parent
 key = {}
-for r in csv.DictReader(open(src/"chiave.tsv", encoding="utf-8"), delimiter="\t"):
+for r in csv.DictReader((src/"chiave.tsv").read_text(encoding="utf-8").splitlines(), delimiter="\t"):
     key[(r["passata"], r["persona"], r["domanda"])] = r["A"]
 g = defaultdict(dict)
 for f in sorted((src/"esiti").glob("p*_l*.tsv")):
     p = f.name[1]
-    for r in csv.DictReader(open(f, encoding="utf-8"), delimiter="\t"):
+    for r in csv.DictReader(f.read_text(encoding="utf-8").splitlines(), delimiter="\t"):
         a = key[(p, r["persona"], r["domanda"])]; b = "cieco" if a == "piattaforma" else "piattaforma"
         d = {}
         for lato, fonte in (("A", a), ("B", b)):

@@ -168,7 +168,8 @@ const vert = piano.find((p) => p.nome === "Marchetti, Federica");
 if (vert && !SOLO.length) aggiungi(vert, "CEO", "vertice", (s) => giro(s, join(OUT, "_vertice"), "vertice", "CEO", VERTICE));
 
 mkdirSync(OUT, { recursive: true });
-if (!existsSync(LOG)) writeFileSync(LOG, "ora\tcartella\tvista\tprofilo\tchi\tpath\tstato\tms\n");
+// Intestazione solo se il registro non c'è ancora: «wx» crea il file in un gesto, senza controllo separato.
+try { writeFileSync(LOG, "ora\tcartella\tvista\tprofilo\tchi\tpath\tstato\tms\n", { flag: "wx" }); } catch (e) { if (e.code !== "EEXIST") throw e; }
 const esiti = [];
 console.log(`${ora()} inizio: ${ident.size} identità, base ${BASE}`);
 for (const { persona, compiti } of ident.values()) {

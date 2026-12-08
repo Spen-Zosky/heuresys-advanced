@@ -4,7 +4,7 @@ Scrive sistema/squadra_<cognome-nome>.tsv. Per la Direzione Generale la squadra 
 import csv
 from pathlib import Path
 QUI = Path(__file__).resolve().parent.parent
-righe = list(csv.DictReader(open(QUI / "sistema/organico.tsv", encoding="utf-8"), delimiter="\t"))
+righe = list(csv.DictReader((QUI / "sistema/organico.tsv").read_text(encoding="utf-8").splitlines(), delimiter="\t"))
 capi = ["Gatti, Alessandro", "Serra, Claudia", "Fiore, Tommaso", "Martini, Riccardo", "Bianchi, Luca", "Esposito, Alice", "Conti, Valentina", "Marchetti, Federica"]
 for capo in capi:
     r = next(x for x in righe if x["persona"] == capo)

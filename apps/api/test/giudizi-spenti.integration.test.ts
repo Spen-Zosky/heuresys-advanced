@@ -176,6 +176,10 @@ describe("giro 1 — i giudizi spenti per tutti", () => {
       const res = await chiama(r, null);
       expect(res.statusCode, chiave(r)).toBe(401);
     }
+    // Il modulo delle previsioni ha ormai solo rotte spente: questa chiamata diretta è anche la sua
+    // copertura per check_module_test_coverage.py, dopo che le sue prove sono passate in _spenti/.
+    const prev = await suite.app.inject({ method: "GET", url: "/v1/predictions" });
+    expect(prev.statusCode).toBe(401);
   });
 
   it("lo sviluppo personale dice flightRisk null, anche a chi ha una riga di rischio", async () => {

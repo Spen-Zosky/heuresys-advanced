@@ -9,7 +9,9 @@ set -euo pipefail
 DB="${1:?serve il nome del database di prova}"
 case "$DB" in heuresys_rehearsal_*) ;; *) echo "rifiuto: $DB non e' una copia di prova (heuresys_rehearsal_*)"; exit 2;; esac
 PSQL=(sudo -n -u postgres psql -X -q -v ON_ERROR_STOP=1 -d "$DB")
-DIR="$(cd "$(dirname "$0")/.." && pwd)"
+# postgres legge i file per percorso relativo: la cartella di casa non gli e' attraversabile.
+cd "$(dirname "$0")/.."
+DIR=.
 impronta() {
   "${PSQL[@]}" -At <<'SQL'
 WITH t AS (SELECT tenant_id FROM sys.sys_tenancies WHERE tenant_code = 'RTL_BANK')

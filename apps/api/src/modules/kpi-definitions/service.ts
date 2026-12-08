@@ -48,11 +48,11 @@ function currentRomePeriod(now = new Date()): string {
 
 async function importContext(q: DbConnector, tenantId: string, body: KpiMeasurementImportBody): Promise<ImportContext> {
   const { start, end } = monthBounds(body.period);
-  const [kpis, positions, targets] = await Promise.all([
-    repo.findKpisByCodes(q, tenantId, [...new Set(body.rows.map((r) => r.kpiCode))]),
-    repo.findPositionsByCodes(q, tenantId, [...new Set(body.rows.map((r) => r.positionCode))]),
-    repo.findTargetsForMonth(q, tenantId, start, end),
-  ]);
+  // In sequenza, non con Promise.all: dentro la transazione `q` è un solo client, e pg non accetta
+  // query in parallelo sullo stesso client (DeprecationWarning misurato sulla prova su copia dell'8/12).
+  const kpis = await repo.findKpisByCodes(q, tenantId, [...new Set(body.rows.map((r) => r.kpiCode))]);
+  const positions = await repo.findPositionsByCodes(q, tenantId, [...new Set(body.rows.map((r) => r.positionCode))]);
+  const targets = await repo.findTargetsForMonth(q, tenantId, start, end);
   const ids: string[] = [];
   for (const r of body.rows) {
     const k = kpis.get(r.kpiCode); const p = positions.get(r.positionCode);

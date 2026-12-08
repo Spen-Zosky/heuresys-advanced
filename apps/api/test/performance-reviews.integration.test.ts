@@ -129,11 +129,12 @@ describe("#92 passo 3/7 — /v1/performance-reviews", () => {
 
   it("G1-8: la propria valutazione non comunicata esce senza giudizi; la comunicata resta intera", async () => {
     // Chi legge: una persona impersonabile con performance-review:read e con almeno una propria
-    // valutazione NON comunicata (né condivisa né presa visione). Si sceglie dal database.
+    // valutazione. Il database della CI può non avere valutazioni non comunicate: la prova ne
+    // prepara una togliendo la comunicazione alla più recente, dentro la transazione del file
+    // (rollback a fine file, test/helpers/tx-isolation.ts). Una comunicata resta, se c'è.
     const candidati = (await pool.query<{ id: string; email: string }>(
       `SELECT DISTINCT u.user_id AS id, u.user_email AS email FROM sys.sys_users u
          JOIN sys.sys_performance_reviews r ON r.review_subject_user_id = u.user_id
-          AND r.review_shared_at IS NULL AND r.review_acknowledged_at IS NULL
         WHERE u.user_status = 'ACTIVE'
           AND EXISTS (SELECT 1 FROM sys.sys_auth_mfa_factors f WHERE f.auth_mfa_factor_user_id = u.user_id)
           AND EXISTS (SELECT 1 FROM sys.sys_user_auth_roles ur
@@ -142,8 +143,14 @@ describe("#92 passo 3/7 — /v1/performance-reviews", () => {
                       WHERE ur.user_auth_role_user_id = u.user_id AND ur.user_auth_role_revoked_at IS NULL
                         AND p.auth_permission_code = 'performance-review:read')
         ORDER BY u.user_email`)).rows.filter((c) => !isRealPerson(c.email));
-    expect(candidati.length, "nessuna persona impersonabile con una propria valutazione non comunicata: prova cieca").toBeGreaterThan(0);
+    expect(candidati.length, "nessuna persona impersonabile con una propria valutazione: prova cieca").toBeGreaterThan(0);
     const chi = candidati[0]!;
+    const preparata = await pool.query(
+      `UPDATE sys.sys_performance_reviews SET review_shared_at = NULL, review_acknowledged_at = NULL
+        WHERE review_id = (SELECT review_id FROM sys.sys_performance_reviews
+                            WHERE review_subject_user_id = $1
+                            ORDER BY review_period_end DESC NULLS LAST, review_id LIMIT 1)`, [chi.id]);
+    expect(preparata.rowCount, "la valutazione da rendere non comunicata non c'è").toBe(1);
     const cookie = await cookieOf(chi.email);
     const res = await t.app.inject({
       method: "GET", url: `/v1/performance-reviews/?limit=200&subjectUserId=${chi.id}`, headers: { cookie },

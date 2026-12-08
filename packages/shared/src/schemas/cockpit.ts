@@ -66,7 +66,11 @@ export type CockpitThreshold = z.infer<typeof CockpitThresholdSchema>;
 export const CockpitIndicatorSchema = z.object({
   indicatorId: z.uuid(),
   code: z.string(),
-  squad: z.enum(COCKPIT_SQUAD_VALUES),
+  /**
+   * La squadra del modello (000564): per il cockpit HR una di COCKPIT_SQUAD_VALUES, per un cockpit di
+   * unità un codice di `squads` (VENDITE, PERSONE, PROCESSI_PROGETTI…).
+   */
+  squad: z.string(),
   order: z.number().int(),
   unit: z.enum(COCKPIT_UNIT_VALUES),
   polarity: z.enum(COCKPIT_POLARITY_VALUES),
@@ -143,6 +147,18 @@ export const CockpitInterventionSchema = z.object({
 });
 export type CockpitIntervention = z.infer<typeof CockpitInterventionSchema>;
 
+export const COCKPIT_SQUAD_KIND_VALUES = ["MESTIERE", "OBIETTIVI", "PERSONE", "PROCESSI"] as const;
+
+/** Una squadra del modello del cockpit (000564), con l'inglese. */
+export const CockpitSquadSchema = z.object({
+  code: z.string(),
+  kind: z.enum(COCKPIT_SQUAD_KIND_VALUES),
+  name: z.string(),
+  nameEn: z.string().nullable(),
+  order: z.number().int(),
+});
+export type CockpitSquad = z.infer<typeof CockpitSquadSchema>;
+
 /** Il ruolo ghost di un cockpit di unità e il suo perimetro. */
 export const CockpitGhostScopeSchema = z.object({
   ghostCode: z.string(),
@@ -186,6 +202,11 @@ export const CockpitUnitKpiSchema = z.object({
   recordedAt: z.string().nullable(),
   /** Le misure degli ultimi 12 mesi, dal più vecchio. */
   history: z.array(z.object({ period: z.string(), value: z.number() })),
+  /** La squadra in cui il tenant lo ha agganciato; OBIETTIVI_UNITA se non è agganciato. */
+  squad: z.string(),
+  /** Parametro di volo: lo ha deciso l'aggancio del tenant. */
+  isPrimary: z.boolean(),
+  order: z.number().int(),
   light: CockpitLightSchema,
   missingReason: CockpitMissingReasonSchema.nullable(),
 });
@@ -196,6 +217,8 @@ export const CockpitTodayResponseSchema = z.object({
   computedAt: z.string(),
   /** Il ruolo ghost e il perimetro, se il cockpit è di un'unità; null per il cockpit HR. */
   ghost: CockpitGhostScopeSchema.nullable(),
+  /** Le squadre del modello, nel suo ordine; vuoto per un ruolo che non ha ancora un cockpit. */
+  squads: z.array(CockpitSquadSchema),
   /** Gli obiettivi di business del perimetro (vuoto per il cockpit HR). */
   unitKpis: z.array(CockpitUnitKpiSchema),
   items: z.array(CockpitIndicatorSchema),

@@ -20,7 +20,7 @@ import { loginRaw } from "./helpers/login.js";
 import { pool, closePool } from "../src/db/client.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 import { cockpitService, spia, spiaObiettivo } from "../src/modules/cockpit/service.js";
-import { SCOPED } from "../src/modules/cockpit/repository.js";
+import { PERSONE_SENZA_MODELLO } from "../src/modules/cockpit/repository.js";
 import type { CockpitIndicator, CockpitRolesResponse, CockpitTodayResponse } from "@heuresys/shared";
 
 interface S { cookies: Map<string, string>; tenantId: string }
@@ -65,10 +65,20 @@ describe("/v1/cockpit integration", () => {
     await closePool();
   });
 
-  it("OGGI: gli strumenti sono quelli attivi del catalogo, nell'ordine del catalogo, del proprio tenant", async () => {
+  it("OGGI: gli strumenti sono quelli attivi del modello HR, nell'ordine del modello, del proprio tenant", async () => {
+    // 000564: il cockpit HR legge gli strumenti del suo modello; quelli delle unità (UNIT.*) non entrano
     const cat = await pool.query<{ code: string }>(
-      `SELECT cockpit_indicator_code AS code FROM sys.sys_cockpit_indicators
-        WHERE cockpit_indicator_is_active ORDER BY cockpit_indicator_display_order, cockpit_indicator_code`);
+      `SELECT i.cockpit_indicator_code AS code
+         FROM sys.sys_cockpit_model_indicators x
+         JOIN sys.sys_cockpit_models m ON m.cockpit_model_id = x.cockpit_model_id
+         JOIN sys.sys_cockpit_indicators i ON i.cockpit_indicator_id = x.cockpit_indicator_id
+         JOIN sys.sys_cockpit_squads q ON q.cockpit_squad_id = x.cockpit_model_indicator_squad_id
+        WHERE m.cockpit_model_code = 'RISORSE_UMANE_ORGANIZZAZIONE' AND i.cockpit_indicator_is_active
+        ORDER BY q.cockpit_squad_display_order, x.cockpit_model_indicator_order, i.cockpit_indicator_code`);
+    expect(cat.rows.length).toBeGreaterThan(0);
+    expect(oggi.items.some((i) => i.code.startsWith("UNIT."))).toBe(false);
+    expect(oggi.squads.map((q) => q.code)).toEqual(
+      ["TALENTI", "COMPETENZE", "OBIETTIVI", "SELEZIONE", "ORGANIZZAZIONE", "PROCESSI", "AMMINISTRAZIONE"]);
     expect(oggi.tenantId).toBe(s.tenantId);
     expect(oggi.items.map((i) => i.code)).toEqual(cat.rows.map((x) => x.code));
     expect(oggi.total).toBe(cat.rows.length);
@@ -404,7 +414,11 @@ describe("/v1/cockpit integration", () => {
     const { body } = await oggiDi("DIV-CRED");
     if (body.ghost?.modelCode !== null) return; // con il modello agganciato (C3) vale la prova del modello
     expect(body.ghost?.deploymentStatus).toBe("DA_PREPARARE");
-    expect(new Set(body.items.map((i) => i.code))).toEqual(new Set([...SCOPED].filter((c) => oggi.items.some((i) => i.code === c))));
+    const attivi = await pool.query<{ code: string }>(
+      `SELECT cockpit_indicator_code AS code FROM sys.sys_cockpit_indicators WHERE cockpit_indicator_is_active`);
+    const vivi = new Set(attivi.rows.map((x) => x.code));
+    expect(new Set(body.items.map((i) => i.code))).toEqual(new Set([...PERSONE_SENZA_MODELLO].filter((c) => vivi.has(c))));
+    expect(body.items.some((i) => i.code === "HR.TAL.FLIGHT_RISK_HIGH")).toBe(false);
     expect(body.items.every((i) => i.missingReason !== "PERIMETRO_NON_SUPPORTATO")).toBe(true);
   });
 
@@ -418,6 +432,21 @@ describe("/v1/cockpit integration", () => {
           AND k.kpi_target_period_start <= current_date AND k.kpi_target_period_end >= current_date`,
       [s.tenantId, unita]);
     expect(body.unitKpis.map((k) => k.targetId).sort()).toEqual(attesi.rows.map((x) => x.id).sort());
+    // la squadra è quella dell'aggancio del cockpit del tenant (000564), altrimenti gli obiettivi dell'unità
+    const agganci = await pool.query<{ kpi_id: string; squad: string; prim: boolean }>(
+      `SELECT k.cockpit_deployment_kpi_definition_id AS kpi_id, q.cockpit_squad_code AS squad,
+              k.cockpit_deployment_kpi_is_primary AS prim
+         FROM sys.sys_cockpit_deployment_kpis k
+         JOIN sys.sys_cockpit_deployments d ON d.cockpit_deployment_id = k.cockpit_deployment_id
+         JOIN sys.sys_cockpit_squads q ON q.cockpit_squad_id = k.cockpit_deployment_kpi_squad_id
+        WHERE d.cockpit_deployment_tenant_id = $1 AND d.cockpit_deployment_ghost_code = 'DIV-CRED'
+          AND d.cockpit_deployment_status <> 'RITIRATO'`, [s.tenantId]);
+    const perKpi = new Map(agganci.rows.map((a) => [a.kpi_id, a]));
+    for (const k of body.unitKpis) {
+      const a = perKpi.get(k.kpiId);
+      expect(k.squad, k.kpiCode).toBe(a?.squad ?? "OBIETTIVI_UNITA");
+      expect(k.isPrimary, k.kpiCode).toBe(a?.prim ?? false);
+    }
     for (const k of body.unitKpis) {
       if (k.value === null) {
         expect(k.missingReason, k.kpiCode).toBe("MISURA_MANCANTE");
@@ -425,6 +454,45 @@ describe("/v1/cockpit integration", () => {
       } else {
         expect(k.measuredPeriod, k.kpiCode).toMatch(/^\d{4}-\d{2}$/);
         expect(k.history.length, k.kpiCode).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("MODELLI: un ruolo con il cockpit agganciato mostra gli strumenti e le squadre del suo modello, senza il rischio di uscita", async () => {
+    const vivi = await pool.query<{ ghost: string; model: string; mode: string; dep: string }>(
+      `SELECT d.cockpit_deployment_ghost_code AS ghost, m.cockpit_model_code AS model,
+              m.cockpit_model_kpi_mode AS mode, d.cockpit_deployment_id AS dep
+         FROM sys.sys_cockpit_deployments d
+         JOIN sys.sys_cockpit_models m ON m.cockpit_model_id = d.cockpit_deployment_model_id
+         JOIN sys.sys_ghost_units g ON g.ghost_unit_tenant_id = d.cockpit_deployment_tenant_id
+                                   AND g.ghost_unit_code = d.cockpit_deployment_ghost_code AND g.ghost_unit_valid_to IS NULL
+        WHERE d.cockpit_deployment_tenant_id = $1 AND d.cockpit_deployment_status <> 'RITIRATO'
+          AND m.cockpit_model_scope = 'UNITA'
+        ORDER BY m.cockpit_model_display_order`, [s.tenantId]);
+    for (const v of vivi.rows) {
+      const { statusCode, body } = await oggiDi(v.ghost);
+      expect(statusCode, v.ghost).toBe(200);
+      expect(body.ghost?.modelCode, v.ghost).toBe(v.model);
+      const legami = await pool.query<{ code: string; squad: string; prim: boolean }>(
+        `SELECT i.cockpit_indicator_code AS code, q.cockpit_squad_code AS squad, x.cockpit_model_indicator_is_primary AS prim
+           FROM sys.sys_cockpit_model_indicators x
+           JOIN sys.sys_cockpit_models m ON m.cockpit_model_id = x.cockpit_model_id
+           JOIN sys.sys_cockpit_indicators i ON i.cockpit_indicator_id = x.cockpit_indicator_id AND i.cockpit_indicator_is_active
+           JOIN sys.sys_cockpit_squads q ON q.cockpit_squad_id = x.cockpit_model_indicator_squad_id
+          WHERE m.cockpit_model_code = $1`, [v.model]);
+      expect(body.items.map((i) => `${i.code}|${i.squad}|${i.isPrimary}`).sort(), v.ghost)
+        .toEqual(legami.rows.map((l) => `${l.code}|${l.squad}|${l.prim}`).sort());
+      const squadre = new Set(body.squads.map((q) => q.code));
+      for (const i of body.items) expect(squadre.has(i.squad), `${v.ghost} ${i.code}`).toBe(true);
+      for (const k of body.unitKpis) expect(squadre.has(k.squad), `${v.ghost} ${k.kpiCode}`).toBe(true);
+      expect(body.items.some((i) => i.code === "HR.TAL.FLIGHT_RISK_HIGH"), v.ghost).toBe(false);
+      expect(body.items.every((i) => i.missingReason !== "PERIMETRO_NON_SUPPORTATO"), v.ghost).toBe(true);
+      expect(body.squads.every((q) => q.nameEn !== null), v.ghost).toBe(true);
+      if (v.mode === "AGGANCIATI") {
+        // vertice e direzione generale: solo gli obiettivi agganciati, non tutti quelli delle divisioni
+        const n = await pool.query<{ n: string }>(
+          `SELECT count(*) AS n FROM sys.sys_cockpit_deployment_kpis WHERE cockpit_deployment_id = $1`, [v.dep]);
+        expect(new Set(body.unitKpis.map((k) => k.kpiId)).size, v.ghost).toBeLessThanOrEqual(Number(n.rows[0]?.n));
       }
     }
   });

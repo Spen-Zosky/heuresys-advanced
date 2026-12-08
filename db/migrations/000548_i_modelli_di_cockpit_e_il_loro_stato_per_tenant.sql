@@ -367,6 +367,15 @@ DECLARE
   n_trad  int;
 BEGIN
   SELECT count(*) INTO n_senza FROM sys.sys_cockpit_indicators WHERE cockpit_indicator_model_id IS NULL;
+  -- EMENDATO per la mig 000564: uno strumento usato da più modelli (le persone e i processi
+  -- delle unità) lascia la colonna vuota e appartiene ai modelli per legame. La tabella dei legami
+  -- nasce dopo questo file: alla prima passata non c'è e vale la sola colonna.
+  IF n_senza > 0 AND to_regclass('sys.sys_cockpit_model_indicators') IS NOT NULL THEN
+    EXECUTE 'SELECT count(*) FROM sys.sys_cockpit_indicators i
+              WHERE i.cockpit_indicator_model_id IS NULL
+                AND NOT EXISTS (SELECT 1 FROM sys.sys_cockpit_model_indicators x
+                                 WHERE x.cockpit_indicator_id = i.cockpit_indicator_id)' INTO n_senza;
+  END IF;
   IF n_senza > 0 THEN
     RAISE EXCEPTION '000548: % strumenti senza modello', n_senza;
   END IF;

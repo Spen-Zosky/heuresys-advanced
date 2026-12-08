@@ -32,7 +32,7 @@ ALTER DEFAULT PRIVILEGES FOR ROLE heuresys IN SCHEMA sys, audit, staging, refere
 ALTER DEFAULT PRIVILEGES FOR ROLE heuresys IN SCHEMA sys, audit, staging, reference_sync
   GRANT USAGE, SELECT ON SEQUENCES TO heuresys_agenti;
 
--- Le eccezioni: le tabelle delle decisioni del cockpit (ADR-0063 D3, mig 000528-000530 e 000548). Gli
+-- Le eccezioni: le tabelle delle decisioni del cockpit (ADR-0063 D3, mig 000528-000530, 000548 e 000564). Gli
 -- agenti preparano e non decidono: niente UPDATE e DELETE, e sui riconoscimenti degli allarmi
 -- nemmeno INSERT. Le stesse revoche le fanno le migrazioni che creano le tabelle, a ogni deploy:
 -- qui servono perche' il GRANT qui sopra, rilanciato, le rimetterebbe.
@@ -47,7 +47,10 @@ BEGIN
       ('sys.sys_cockpit_interventions', 'UPDATE, DELETE'),
       ('sys.sys_cockpit_models', 'INSERT, UPDATE, DELETE'),
       ('sys.sys_cockpit_deployments', 'INSERT, UPDATE, DELETE'),
-      ('sys.sys_cockpit_deployment_events', 'INSERT, UPDATE, DELETE')) AS v(tabella, privilegi)
+      ('sys.sys_cockpit_deployment_events', 'INSERT, UPDATE, DELETE'),
+      ('sys.sys_cockpit_squads', 'INSERT, UPDATE, DELETE'),
+      ('sys.sys_cockpit_model_indicators', 'INSERT, UPDATE, DELETE'),
+      ('sys.sys_cockpit_deployment_kpis', 'INSERT, UPDATE, DELETE')) AS v(tabella, privilegi)
   LOOP
     IF to_regclass(r.tabella) IS NOT NULL THEN
       EXECUTE format('REVOKE %s ON %s FROM heuresys_agenti', r.privilegi, r.tabella);

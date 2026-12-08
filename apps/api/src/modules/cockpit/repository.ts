@@ -48,12 +48,23 @@ export async function tenantExists(q: Queryable, tenantId: string): Promise<bool
  * Il catalogo attivo con la soglia in vigore oggi per il tenant: quella approvata se c'è, altrimenti
  * la proposta. Una soglia ritirata o fuori validità non conta.
  */
-export async function loadCatalog(q: Queryable, tenantId: string, codes: readonly string[] | null = null): Promise<CatalogRow[]> {
+/**
+ * Il catalogo degli strumenti. Con un modello (000564): gli strumenti del modello, con la squadra,
+ * l'ordine e il parametro di volo del modello. Senza modello: gli strumenti dei codici dati, con la
+ * squadra della loro colonna (il ruolo ghost che non ha ancora un cockpit).
+ */
+export async function loadCatalog(
+  q: Queryable, tenantId: string, sel: { modelCode: string } | { codes: readonly string[] },
+): Promise<CatalogRow[]> {
+  const modelCode = "modelCode" in sel ? sel.modelCode : null;
+  const codes = "codes" in sel ? [...sel.codes] : null;
   const r = await q.query<CatalogRow>(
     `SELECT i.cockpit_indicator_id AS indicator_id, i.cockpit_indicator_code AS code,
-            i.cockpit_indicator_squad AS squad, i.cockpit_indicator_display_order AS display_order,
+            COALESCE(sq.cockpit_squad_code, i.cockpit_indicator_squad) AS squad,
+            COALESCE(mi.cockpit_model_indicator_order, i.cockpit_indicator_display_order) AS display_order,
             i.cockpit_indicator_unit AS unit, i.cockpit_indicator_polarity AS polarity,
-            i.cockpit_indicator_cadence AS cadence, i.cockpit_indicator_is_primary AS is_primary,
+            i.cockpit_indicator_cadence AS cadence,
+            COALESCE(mi.cockpit_model_indicator_is_primary, i.cockpit_indicator_is_primary) AS is_primary,
             i.cockpit_indicator_name AS name, i.cockpit_indicator_definition AS definition,
             tn.text AS name_en, td.text AS definition_en, i.cockpit_indicator_sources AS sources,
             s.cockpit_threshold_id AS threshold_id, s.cockpit_threshold_status AS threshold_status,
@@ -61,6 +72,10 @@ export async function loadCatalog(q: Queryable, tenantId: string, codes: readonl
             s.cockpit_threshold_amber_above AS amber_above, s.cockpit_threshold_red_above AS red_above,
             s.cockpit_threshold_rationale AS rationale, s.cockpit_threshold_approved_at AS approved_at
        FROM sys.sys_cockpit_indicators i
+       LEFT JOIN sys.sys_cockpit_models cm ON cm.cockpit_model_code = $3
+       LEFT JOIN sys.sys_cockpit_model_indicators mi
+              ON mi.cockpit_model_id = cm.cockpit_model_id AND mi.cockpit_indicator_id = i.cockpit_indicator_id
+       LEFT JOIN sys.sys_cockpit_squads sq ON sq.cockpit_squad_id = mi.cockpit_model_indicator_squad_id
        LEFT JOIN sys.sys_reference_translations tn
               ON tn.entity_table = 'sys_cockpit_indicators' AND tn.entity_id = i.cockpit_indicator_id
              AND tn.field = 'name' AND tn.locale = 'en'
@@ -76,10 +91,29 @@ export async function loadCatalog(q: Queryable, tenantId: string, codes: readonl
             AND (x.cockpit_threshold_valid_to IS NULL OR x.cockpit_threshold_valid_to >= current_date)
           ORDER BY (x.cockpit_threshold_status = 'APPROVATA') DESC, x.cockpit_threshold_valid_from DESC
           LIMIT 1) s ON true
-      WHERE i.cockpit_indicator_is_active AND ($2::text[] IS NULL OR i.cockpit_indicator_code = ANY($2::text[]))
-      ORDER BY i.cockpit_indicator_display_order, i.cockpit_indicator_code`,
-    [tenantId, codes],
+      WHERE i.cockpit_indicator_is_active
+        AND ($2::text[] IS NULL OR i.cockpit_indicator_code = ANY($2::text[]))
+        AND ($3::text IS NULL OR mi.cockpit_indicator_id IS NOT NULL)
+      ORDER BY sq.cockpit_squad_display_order NULLS FIRST, 4, i.cockpit_indicator_code`,
+    [tenantId, codes, modelCode],
   );
+  return r.rows;
+}
+
+export interface SquadRow { code: string; kind: string; name: string; name_en: string | null; display_order: number }
+
+/** Le squadre di un modello di cockpit (000564), nell'ordine del modello, con l'inglese. */
+export async function loadSquads(q: Queryable, modelCode: string): Promise<SquadRow[]> {
+  const r = await q.query<SquadRow>(
+    `SELECT s.cockpit_squad_code AS code, s.cockpit_squad_kind AS kind, s.cockpit_squad_name AS name,
+            tn.text AS name_en, s.cockpit_squad_display_order AS display_order
+       FROM sys.sys_cockpit_squads s
+       JOIN sys.sys_cockpit_models m ON m.cockpit_model_id = s.cockpit_squad_model_id
+       LEFT JOIN sys.sys_reference_translations tn
+              ON tn.entity_table = 'sys_cockpit_squads' AND tn.entity_id = s.cockpit_squad_id
+             AND tn.field = 'name' AND tn.locale = 'en'
+      WHERE m.cockpit_model_code = $1
+      ORDER BY s.cockpit_squad_display_order, s.cockpit_squad_code`, [modelCode]);
   return r.rows;
 }
 
@@ -685,6 +719,15 @@ export const SCOPED: ReadonlySet<string> = new Set([
   "UNIT.PRO.PROCESSES_OWNED", "UNIT.AMM.OVERTIME_90D_PER_HEAD",
 ]);
 
+/**
+ * Gli strumenti di un ruolo ghost che non ha ancora un cockpit: quelli che sanno restringersi al
+ * perimetro, senza il rischio di uscita (spento per tutti da Enzo l'8/12/2026, come nei modelli
+ * delle unità di 000564).
+ */
+export const PERSONE_SENZA_MODELLO: ReadonlySet<string> = new Set(
+  [...SCOPED].filter((c) => c !== "HR.TAL.FLIGHT_RISK_HIGH"),
+);
+
 export interface GhostScopeRow {
   ghost_unit_id: string; ghost_code: string; ghost_name: string; ghost_kind: string;
   source_unit_id: string | null; unit_ids: string[];
@@ -730,14 +773,19 @@ export interface UnitKpiRow {
   unit_name: string | null; target: string; minimum: string | null; stretch: string | null;
   period_start: string; period_end: string; value: string | null; measured_period: string | null;
   recorded_at: Date | null; history: { period: string; value: number }[];
+  squad: string; is_primary: boolean; display_order: number;
 }
 
 /**
  * Gli obiettivi di business in vigore oggi sulle posizioni attive del perimetro, con l'ultima misura
  * della stessa posizione e le misure degli ultimi 12 mesi. L'unità di misura è quella dell'obiettivo,
- * altrimenti quella dell'indicatore.
+ * altrimenti quella dell'indicatore. La squadra e il parametro di volo vengono dall'aggancio nel
+ * cockpit del tenant (000564); un obiettivo senza aggancio va negli «Obiettivi dell'unità», oppure
+ * resta fuori se il modello mostra solo gli agganciati (vertice, direzione generale).
  */
-export async function loadUnitKpis(q: Queryable, t: string, s: readonly string[]): Promise<UnitKpiRow[]> {
+export async function loadUnitKpis(
+  q: Queryable, t: string, s: readonly string[], deploymentId: string | null, soloAgganciati: boolean,
+): Promise<UnitKpiRow[]> {
   const r = await q.query<UnitKpiRow>(
     `SELECT k.kpi_target_id AS target_id, d.kpi_definition_id AS kpi_id, d.kpi_definition_code AS kpi_code,
             d.kpi_definition_name AS name, tn.text AS name_en,
@@ -748,11 +796,17 @@ export async function loadUnitKpis(q: Queryable, t: string, s: readonly string[]
             to_char(k.kpi_target_period_start, 'YYYY-MM-DD') AS period_start,
             to_char(k.kpi_target_period_end, 'YYYY-MM-DD') AS period_end,
             ul.value, ul.measured_period, ul.recorded_at,
-            COALESCE(st.history, '[]'::json) AS history
+            COALESCE(st.history, '[]'::json) AS history,
+            COALESCE(sq.cockpit_squad_code, 'OBIETTIVI_UNITA') AS squad,
+            COALESCE(ag.cockpit_deployment_kpi_is_primary, false) AS is_primary,
+            COALESCE(ag.cockpit_deployment_kpi_order, 0) AS display_order
        FROM sys.sys_kpi_targets k
        JOIN sys.sys_kpi_definitions d ON d.kpi_definition_id = k.kpi_target_kpi_id
        JOIN sys.sys_positions p ON p.position_id = k.kpi_target_position_id AND p.position_is_active
        LEFT JOIN sys.sys_organization_units o ON o.organization_unit_id = p.position_organization_unit_id
+       LEFT JOIN sys.sys_cockpit_deployment_kpis ag
+              ON ag.cockpit_deployment_id = $3::uuid AND ag.cockpit_deployment_kpi_definition_id = d.kpi_definition_id
+       LEFT JOIN sys.sys_cockpit_squads sq ON sq.cockpit_squad_id = ag.cockpit_deployment_kpi_squad_id
        LEFT JOIN sys.sys_reference_translations tn
               ON tn.entity_table = 'sys_kpi_definitions' AND tn.entity_id = d.kpi_definition_id
              AND tn.field = 'name' AND tn.locale = 'en'
@@ -775,8 +829,10 @@ export async function loadUnitKpis(q: Queryable, t: string, s: readonly string[]
       WHERE k.kpi_target_tenant_id = $1 AND k.kpi_target_position_id IS NOT NULL
         AND k.kpi_target_period_start <= current_date AND k.kpi_target_period_end >= current_date
         AND p.position_organization_unit_id = ANY($2::uuid[])
-      ORDER BY o.organization_unit_name NULLS LAST, p.position_code, d.kpi_definition_code`,
-    [t, s]);
+        AND (NOT $4::boolean OR ag.cockpit_deployment_kpi_id IS NOT NULL)
+      ORDER BY sq.cockpit_squad_display_order NULLS LAST, ag.cockpit_deployment_kpi_order NULLS LAST,
+               o.organization_unit_name NULLS LAST, p.position_code, d.kpi_definition_code`,
+    [t, s, deploymentId, soloAgganciati]);
   return r.rows;
 }
 
@@ -958,12 +1014,16 @@ export async function loadCockpitRoles(q: Queryable, t: string): Promise<Cockpit
   return r.rows;
 }
 
-export interface GhostDeploymentRow { model_code: string; status: string }
+export interface GhostDeploymentRow {
+  deployment_id: string; model_code: string; status: string; model_scope: string; kpi_mode: string;
+}
 
 /** Il cockpit vivo (non ritirato) di un ruolo ghost del tenant, se c'è. */
 export async function findGhostDeployment(q: Queryable, t: string, ghostCode: string): Promise<GhostDeploymentRow | null> {
   const r = await q.query<GhostDeploymentRow>(
-    `SELECT m.cockpit_model_code AS model_code, d.cockpit_deployment_status AS status
+    `SELECT d.cockpit_deployment_id AS deployment_id, m.cockpit_model_code AS model_code,
+            d.cockpit_deployment_status AS status, m.cockpit_model_scope AS model_scope,
+            m.cockpit_model_kpi_mode AS kpi_mode
        FROM sys.sys_cockpit_deployments d
        JOIN sys.sys_cockpit_models m ON m.cockpit_model_id = d.cockpit_deployment_model_id
       WHERE d.cockpit_deployment_tenant_id = $1 AND d.cockpit_deployment_ghost_code = $2

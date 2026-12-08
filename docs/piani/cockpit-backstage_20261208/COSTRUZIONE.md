@@ -21,12 +21,20 @@ Enzo, 2026-12-08 alle 04:31 Roma: «cockpit: vanno bene». I prototipi di `proto
 
 | id | cosa | file e comandi | fatta quando | stato |
 |---|---|---|---|---|
-| C1 | Perimetro e calcolatori con perimetro | `apps/api/src/modules/cockpit/repository.ts` (`loadScope`, firma dei calcolatori, filtro sulle persone e sulle posizioni), prova d'integrazione nuova | `GET /v1/cockpit/oggi?ghost=DIV-CRED` restituisce gli strumenti delle persone sul solo perimetro dei Crediti; la prova è rossa prima e verde dopo; il cockpit HR non cambia (stessa risposta) | in corso |
-| C2 | KPI di business dell'unità | `repository.ts` (`loadUnitKpis`), contratto in `packages/shared/src/schemas/cockpit.ts` | per ogni obiettivo del perimetro: valore, obiettivo, minimo, spia, data della misura; «misura mancante» se non c'è | da fare |
-| C3 | Migrazione: squadre, strumenti per modello, aggancio dei KPI, 14 modelli, 14 cockpit RTL in `PROTOTIPO` | `db/migrations/<numero dal governatore>_...sql`, allowlist storia36 se serve | catena intera su copia fresca della produzione (`ci-rehearsal.sh --from-prod`) | da fare, numero da chiedere |
+| C1 | Perimetro e calcolatori con perimetro | `apps/api/src/modules/cockpit/repository.ts` (`loadScope`, firma dei calcolatori, filtro sulle persone e sulle posizioni), prova d'integrazione nuova | `GET /v1/cockpit/oggi?ghost=DIV-CRED` restituisce gli strumenti delle persone sul solo perimetro dei Crediti; la prova è rossa prima e verde dopo; il cockpit HR non cambia (stessa risposta) | fatta, commit 8a4837e |
+| C2 | KPI di business dell'unità | `repository.ts` (`loadUnitKpis`), contratto in `packages/shared/src/schemas/cockpit.ts` | per ogni obiettivo del perimetro: valore, obiettivo, minimo, spia, data della misura; «misura mancante» se non c'è | fatta, commit 8a4837e |
+| C3 | Migrazione: squadre, strumenti per modello, aggancio dei KPI, 14 modelli, 14 cockpit RTL in `PROTOTIPO`; il servizio legge il catalogo dal modello | `db/migrations/000564_i_modelli_dei_cockpit_delle_unita.sql` (numero dal governatore), registri 000062 e 000429, emendamento della post-condizione di 000548, `deploy/postgres/ruolo-agenti.sql`, allowlist in `db/scripts/verify-storia36-dossier.sql`; `repository.ts` (`loadCatalog` per modello, `loadSquads`, agganci in `loadUnitKpis`), contratto `squads` e `squad` testuale | catena intera su copia fresca della produzione (`ci-rehearsal.sh --from-prod`) | scritta; provata due volte su un database ridotto (000528, 000548, 000564: idempotente, guardie rosse dove devono); manca la catena su copia della produzione |
 | C4 | Pagina: il cockpit di ogni ruolo dal Backstage | `apps/web/src/app/(authenticated)/organization/backstage/_components/cockpit*.tsx` | anteprima :3023, login di una persona vera (HRMS_MANAGER e PLATFORM_ADMIN), tutte le 15 unità, italiano e inglese | da fare |
 | C5 | «Come lo vede»: la persona che tiene il ruolo vede il suo perimetro | stessa pagina, scelta della persona | il responsabile di una filiale vede solo la sua filiale | da fare |
 | C6 | Ruoli di Heuresys (3) | stessa migrazione o una successiva | stessi modelli agganciati | da fare |
+
+## Scelte della voce C3 (di Claude, routine)
+
+- Il modello dice che cosa guarda (`cockpit_model_scope`: TENANT per il cockpit HR, UNITA per gli altri) e quali obiettivi mostra (`cockpit_model_kpi_mode`): PERIMETRO mostra tutti gli obiettivi del perimetro e mette quelli non agganciati in «Obiettivi dell'unità»; AGGANCIATI mostra solo gli agganciati, per vertice e direzione generale, il cui perimetro contiene gli obiettivi di tutte le divisioni.
+- Chi tiene i modelli: MANAGER per le unità, BRANCH_MANAGER per le filiali, CEO per direzione generale e vertice, la stessa regola di 000495.
+- Il rischio di uscita non entra in nessun modello di unità: Enzo l'ha spento per tutti l'8/12 alle 03:28 UTC.
+- I due strumenti nuovi (processi posseduti, straordinari pro capite) servono a più modelli: la colonna del modello resta vuota e l'appartenenza sta nella tabella dei legami; la post-condizione di 000548 è emendata per accettarlo.
+- Gli agganci di RTL vengono dal prototipo approvato e dagli obiettivi 2026 misurati in produzione l'8/12 (52 obiettivi su 15 ruoli); nascono una volta con il cockpit e poi li decide la persona.
 
 ## Simulazione
 

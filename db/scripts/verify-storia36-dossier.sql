@@ -167,6 +167,13 @@ BEGIN
                                                -- uguale per tutti i tenant, nessuna FK verso tenant o persone
                                                -- (chi l'ha scritta e' un uuid nudo, come in sys_mandate_act_audit).
     ('sys_ui_structure_nodes'),                -- i nodi di una versione: la loro unica FK sale alla versione.
+    ('sys_cockpit_model_indicators'),          -- strumenti di un modello di cockpit (mig 000564, ADR-0063 D2):
+                                               -- le sue FK salgono a modelli, strumenti e squadre, tutti
+                                               -- CATALOGO della piattaforma, e nessuno la referenzia; la
+                                               -- derivazione CATALOGO sale ai genitori e non scende ai figli
+                                               -- di un catalogo, come per sys_agent_capability_operations.
+                                               -- Il dato del tenant e' sys_cockpit_deployment_kpis, che il
+                                               -- dossier TENANT raggiunge da solo.
     ('sys_assistant_knowledge_proposals')      -- proposte settimanali per la mappa dei concetti dell'assistente
                                                -- (mig 000552, ADR-0065 R3b): aggregate su tutti i tenant
                                                -- (solo conteggi e domande rese generiche), nessuna colonna di

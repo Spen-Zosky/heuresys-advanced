@@ -946,8 +946,7 @@
       "performance_review": "Performance reviews",
       "review_cycle": "Review cycles",
       "ghost_unit": "Backstage",
-      "cockpit": "Role cockpits",
-      "ui_structure": "Sidebar structure"
+      "cockpit": "Role cockpits"
     },
     "actions": {
       "activate": "activate",
@@ -2765,7 +2764,9 @@
         "NESSUNA_BASE": "Nothing to measure",
         "CICLO_IN_BOZZA": "The annual cycle is still a draft",
         "NESSUN_CICLO_ANNUALE": "No annual cycle started",
-        "NESSUNA_RILEVAZIONE_CHIUSA": "No closed climate survey"
+        "NESSUNA_RILEVAZIONE_CHIUSA": "No closed climate survey",
+        "PERIMETRO_NON_SUPPORTATO": "Not measured on the unit’s scope",
+        "MISURA_MANCANTE": "Monthly measure missing"
       },
       "base": "{{num}} of {{den}}",
       "baseMedia": "average over {{den}}",
@@ -2809,6 +2810,26 @@
         "ORGANIZZAZIONE": "Organization, change and climate",
         "PROCESSI": "Processes and projects",
         "AMMINISTRAZIONE": "Administration and pay"
+      },
+      "unita": {
+        "titolo": "Cockpit: {{ruolo}}",
+        "sottotitolo": "Model “{{modello}}” · {{unita}} organizational units in scope · {{cliente}}",
+        "senzaModello": "This role has no cockpit attached yet: the people instruments of its scope are shown.",
+        "torna": "Back to the Human resources cockpit",
+        "squadraDi": "Team of the unit’s agent Head",
+        "obiettiviVuoti": "No business target in force in this team.",
+        "obiettivo": "target {{valore}}",
+        "minimo": "minimum {{valore}}",
+        "misuraDi": "measure of {{mese}}",
+        "posizione": "Position: {{posizione}}",
+        "nota": "People instruments look only at the role’s scope; business targets are those {{cliente}} assigned to the positions in scope, with the latest monthly measure.",
+        "unitaOrg": "Unit",
+        "periodo": "Target period",
+        "stretch": "stretch target {{valore}}",
+        "storia": "Measures of the last 12 months",
+        "storiaVuota": "No measure recorded",
+        "scheda": "Business target",
+        "senzaObiettivo": "no target"
       }
     },
     "cockpitRuoli": {
@@ -2821,7 +2842,8 @@
         "modello": "Cockpit model",
         "ultimoPassaggio": "Last change",
         "decisioni": "Decisions",
-        "stato": "Status"
+        "stato": "Status",
+        "cockpit": "Cockpit"
       },
       "nessunModello": "No model yet",
       "dallaCatena": "set by the platform",
@@ -2855,7 +2877,9 @@
         "inCorso": "Saving…",
         "errore": "The decision did not go through"
       },
-      "unitaChiusa": "unit no longer open"
+      "unitaChiusa": "unit no longer open",
+      "apri": "Open",
+      "aperto": "Open now"
     }
   }
 }

@@ -946,8 +946,7 @@
       "performance_review": "Valutazioni delle prestazioni",
       "review_cycle": "Cicli di valutazione",
       "ghost_unit": "Backstage",
-      "cockpit": "Cockpit dei ruoli",
-      "ui_structure": "Struttura della barra laterale"
+      "cockpit": "Cockpit dei ruoli"
     },
     "actions": {
       "activate": "attivare",
@@ -2765,7 +2764,9 @@
         "NESSUNA_BASE": "Nessuna base da misurare",
         "CICLO_IN_BOZZA": "Il ciclo annuale è ancora in bozza",
         "NESSUN_CICLO_ANNUALE": "Nessun ciclo annuale avviato",
-        "NESSUNA_RILEVAZIONE_CHIUSA": "Nessuna rilevazione di clima chiusa"
+        "NESSUNA_RILEVAZIONE_CHIUSA": "Nessuna rilevazione di clima chiusa",
+        "PERIMETRO_NON_SUPPORTATO": "Non si misura sul perimetro dell’unità",
+        "MISURA_MANCANTE": "Misura mensile mancante"
       },
       "base": "{{num}} su {{den}}",
       "baseMedia": "media su {{den}}",
@@ -2809,6 +2810,26 @@
         "ORGANIZZAZIONE": "Organizzazione, cambiamento e clima",
         "PROCESSI": "Processi e progetti",
         "AMMINISTRAZIONE": "Amministrazione e retribuzioni"
+      },
+      "unita": {
+        "titolo": "Cockpit: {{ruolo}}",
+        "sottotitolo": "Modello «{{modello}}» · {{unita}} unità organizzative nel perimetro · {{cliente}}",
+        "senzaModello": "Questo ruolo non ha ancora un cockpit agganciato: si vedono gli strumenti delle persone del suo perimetro.",
+        "torna": "Torna al cockpit Risorse umane",
+        "squadraDi": "Squadra del Capo agente dell’unità",
+        "obiettiviVuoti": "Nessun obiettivo di business in vigore in questa squadra.",
+        "obiettivo": "obiettivo {{valore}}",
+        "minimo": "minimo {{valore}}",
+        "misuraDi": "misura di {{mese}}",
+        "posizione": "Posizione: {{posizione}}",
+        "nota": "Gli strumenti delle persone guardano il solo perimetro del ruolo; gli obiettivi di business sono quelli che {{cliente}} ha assegnato alle posizioni del perimetro, con l’ultima misura mensile.",
+        "unitaOrg": "Unità",
+        "periodo": "Periodo dell’obiettivo",
+        "stretch": "obiettivo sfidante {{valore}}",
+        "storia": "Le misure degli ultimi 12 mesi",
+        "storiaVuota": "Nessuna misura registrata",
+        "scheda": "Obiettivo di business",
+        "senzaObiettivo": "senza obiettivo"
       }
     },
     "cockpitRuoli": {
@@ -2821,7 +2842,8 @@
         "modello": "Modello di cockpit",
         "ultimoPassaggio": "Ultimo passaggio",
         "decisioni": "Decisioni",
-        "stato": "Stato"
+        "stato": "Stato",
+        "cockpit": "Cockpit"
       },
       "nessunModello": "Nessun modello ancora",
       "dallaCatena": "impostato dalla piattaforma",
@@ -2855,7 +2877,9 @@
         "inCorso": "Registrazione in corso…",
         "errore": "La decisione non è passata"
       },
-      "unitaChiusa": "unità non più aperta"
+      "unitaChiusa": "unità non più aperta",
+      "apri": "Apri",
+      "aperto": "Aperto"
     }
   }
 }

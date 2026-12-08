@@ -21,13 +21,15 @@
 import { useRef, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { RefreshCw } from "lucide-react";
+import { ArrowLeft, RefreshCw } from "lucide-react";
 import {
   COCKPIT_SQUAD_VALUES,
   type CockpitIndicator,
   type CockpitLight,
+  type CockpitRole,
   type CockpitThreshold,
   type CockpitTodayResponse,
+  type CockpitUnitKpi,
 } from "@heuresys/shared";
 import { PassiRisoluzione } from "@/components/percorso-risoluzione";
 import { Button, Dialog, DialogContent, DialogDescription, DialogTitle } from "@heuresys/ui";
@@ -39,7 +41,6 @@ import { LavoroInCorso } from "@/components/lavoro-in-corso";
 import { StatoErrore } from "@/components/stato-pagina";
 import { StatusPill, type StatusTone } from "@/components/status-pill";
 
-type Squadra = (typeof COCKPIT_SQUAD_VALUES)[number];
 type Forma = "POSITIVO" | "NEUTRO" | "NEGATIVO" | "MANCA";
 
 const TONO: Record<CockpitLight, StatusTone> = { NORMALE: "success", ATTENZIONE: "warning", AVVISO: "danger", NON_MISURATO: "neutral" };
@@ -61,13 +62,74 @@ const TITOLO_PANNELLO = "text-sm font-bold uppercase tracking-wider";
 
 export const CHIAVE_COCKPIT = ["cockpit", "oggi"] as const;
 
-export function useCockpitOggi(tenantId: string | null) {
+/** Il cockpit di oggi: quello del Capo HR senza `ghost`, quello del ruolo ghost con il suo codice. */
+export function useCockpitOggi(tenantId: string | null, ghost: string | null = null) {
+  const parametri = new URLSearchParams();
+  if (tenantId) parametri.set("tenantId", tenantId);
+  if (ghost) parametri.set("ghost", ghost);
+  const qs = parametri.toString();
   return useQuery({
-    queryKey: [...CHIAVE_COCKPIT, tenantId],
-    queryFn: ({ signal }) =>
-      apiFetch<CockpitTodayResponse>(tenantId ? `/v1/cockpit/oggi?tenantId=${encodeURIComponent(tenantId)}` : "/v1/cockpit/oggi", { signal }),
+    queryKey: [...CHIAVE_COCKPIT, tenantId, ghost],
+    queryFn: ({ signal }) => apiFetch<CockpitTodayResponse>(qs ? `/v1/cockpit/oggi?${qs}` : "/v1/cockpit/oggi", { signal }),
     staleTime: 60_000,
   });
+}
+
+/**
+ * Le squadre del cockpit, nell'ordine del modello (000564), con il nome nella lingua della pagina.
+ * Un ruolo senza modello non ha squadre proprie: allora si raggruppano gli strumenti per la squadra
+ * in cui il catalogo li mette, nell'ordine delle squadre del Capo HR.
+ */
+function useSquadre(d: CockpitTodayResponse) {
+  const { t, i18n } = useTranslation("admin");
+  const inglese = i18n.language.startsWith("en");
+  const hr = COCKPIT_SQUAD_VALUES as readonly string[];
+  const codici = d.squads.length > 0
+    ? d.squads.map((s) => s.code)
+    : [...new Set(d.items.map((i) => i.squad))].sort((a, b) => hr.indexOf(a) - hr.indexOf(b));
+  const unita = d.ghost?.scoped ?? false;
+  return {
+    codici,
+    nome: (code: string) => {
+      const s = d.squads.find((x) => x.code === code);
+      if (s) return inglese && s.nameEn ? s.nameEn : s.name;
+      return hr.includes(code) ? t(`backstage.cockpit.squadre.${code}`) : code;
+    },
+    descrizione: (code: string) => (!unita && hr.includes(code) ? t(`backstage.cockpit.squadraDi.${code}`) : t("backstage.cockpit.unita.squadraDi")),
+  };
+}
+
+type Squadre = ReturnType<typeof useSquadre>;
+
+function formaObiettivo(k: CockpitUnitKpi): Forma {
+  if (k.value === null) return "MANCA";
+  if (k.light === "AVVISO" || k.light === "ATTENZIONE") return "NEGATIVO";
+  if (k.light === "NORMALE") return "POSITIVO";
+  return "NEUTRO";
+}
+
+/** Le funzioni di messa in forma di un obiettivo di business: il numero con la sua unità, il mese della misura. */
+function useFormaObiettivo() {
+  const { t, i18n } = useTranslation("admin");
+  const fmt = useFormat();
+  const inglese = i18n.language.startsWith("en");
+  const numero = (k: CockpitUnitKpi, v: number) => (k.unit?.trim() ? `${fmt.numero(v, 2)} ${k.unit.trim()}` : fmt.numero(v, 2));
+  const mese = (p: string) => {
+    const d = new Date(`${p}-01T00:00:00Z`);
+    return Number.isNaN(d.getTime()) ? p : new Intl.DateTimeFormat(inglese ? "en-GB" : "it-IT", { month: "short", year: "numeric", timeZone: "UTC" }).format(d);
+  };
+  return {
+    numero,
+    mese,
+    nome: (k: CockpitUnitKpi) => (inglese && k.nameEn ? k.nameEn : k.name),
+    valore: (k: CockpitUnitKpi) => (k.value === null ? null : numero(k, k.value)),
+    obiettivo: (k: CockpitUnitKpi) => [
+      t("backstage.cockpit.unita.obiettivo", { valore: numero(k, k.target) }),
+      k.minimum !== null ? t("backstage.cockpit.unita.minimo", { valore: numero(k, k.minimum) }) : null,
+    ].filter(Boolean).join(" · "),
+    misura: (k: CockpitUnitKpi) => (k.measuredPeriod ? t("backstage.cockpit.unita.misuraDi", { mese: mese(k.measuredPeriod) }) : ""),
+    mancanza: (k: CockpitUnitKpi) => (k.missingReason ? t(`backstage.cockpit.mancanze.${k.missingReason}`) : "—"),
+  };
 }
 
 /** La spia di uno strumento, ricalcolata per un valore qualsiasi: serve a colorare le fasce della barra. */
@@ -146,11 +208,20 @@ function useForma() {
   };
 }
 
-export function CockpitOggi({ tenantId, cliente }: { tenantId: string | null; cliente: string }) {
+/** Una riga dell'elenco degli allarmi: uno strumento o un obiettivo di business, con la sua spia. */
+type RigaAllarme = { chiave: string; luce: "AVVISO" | "ATTENZIONE"; testo: ReactNode; squadra: string; quando: string; apri: () => void };
+
+export function CockpitOggi({ tenantId, cliente, ruolo = null, onTorna }: {
+  tenantId: string | null;
+  cliente: string;
+  /** Il ruolo ghost scelto nell'elenco dei cockpit; null per il cockpit del Capo HR. */
+  ruolo?: CockpitRole | null;
+  onTorna?: () => void;
+}) {
   const { t } = useTranslation("admin");
-  const fmt = useFormat();
-  const q = useCockpitOggi(tenantId);
+  const q = useCockpitOggi(tenantId, ruolo?.ghostCode ?? null);
   const [aperto, setAperto] = useState<CockpitIndicator | null>(null);
+  const [obiettivoAperto, setObiettivoAperto] = useState<CockpitUnitKpi | null>(null);
   const allarmiRef = useRef<HTMLElement>(null);
 
   if (q.isLoading) {
@@ -159,21 +230,100 @@ export function CockpitOggi({ tenantId, cliente }: { tenantId: string | null; cl
   if (q.isError || !q.data) {
     return <StatoErrore errore={q.error} titolo={t("backstage.cockpit.errore")} testId="cockpit-errore" onRiprova={() => void q.refetch()} />;
   }
-  const d = q.data;
-  const avvisi = d.items.filter((i) => i.light === "AVVISO");
-  const attenzioni = d.items.filter((i) => i.light === "ATTENZIONE");
+  return (
+    <CockpitVista
+      d={q.data}
+      cliente={cliente}
+      ruolo={ruolo}
+      aggiornando={q.isFetching}
+      onAggiorna={() => void q.refetch()}
+      onTorna={onTorna}
+      onApri={setAperto}
+      onApriObiettivo={setObiettivoAperto}
+      allarmiRef={allarmiRef}
+    >
+      <Dialog open={aperto !== null} onOpenChange={(o) => { if (!o) setAperto(null); }}>
+        {aperto ? <SchedaStrumento i={aperto} misurato={q.data.computedAt} interventi={q.data.interventions} onChiudi={() => setAperto(null)} /> : null}
+      </Dialog>
+      <Dialog open={obiettivoAperto !== null} onOpenChange={(o) => { if (!o) setObiettivoAperto(null); }}>
+        {obiettivoAperto ? <SchedaObiettivo k={obiettivoAperto} onChiudi={() => setObiettivoAperto(null)} /> : null}
+      </Dialog>
+    </CockpitVista>
+  );
+}
+
+function CockpitVista({ d, cliente, ruolo, aggiornando, onAggiorna, onTorna, onApri, onApriObiettivo, allarmiRef, children }: {
+  d: CockpitTodayResponse;
+  cliente: string;
+  ruolo: CockpitRole | null;
+  aggiornando: boolean;
+  onAggiorna: () => void;
+  onTorna: (() => void) | undefined;
+  onApri: (i: CockpitIndicator) => void;
+  onApriObiettivo: (k: CockpitUnitKpi) => void;
+  allarmiRef: React.RefObject<HTMLElement | null>;
+  children: ReactNode;
+}) {
+  const { t, i18n } = useTranslation("admin");
+  const fmt = useFormat();
+  const forma = useForma();
+  const fo = useFormaObiettivo();
+  const squadre = useSquadre(d);
+  const g = d.ghost;
+  const diUnita = g?.scoped ?? false;
+  const inglese = i18n.language.startsWith("en");
+  const modello = ruolo ? (inglese ? ruolo.modelNameEn ?? ruolo.modelName : ruolo.modelName) : null;
+
+  const righe: RigaAllarme[] = [
+    ...d.items.filter((i): i is CockpitIndicator & { light: "AVVISO" | "ATTENZIONE" } => i.light === "AVVISO" || i.light === "ATTENZIONE").map((i) => ({
+      chiave: i.indicatorId,
+      luce: i.light,
+      testo: <>{forma.nome(i)}: <span className="font-mono tabular-nums">{forma.valore(i)}</span>{forma.base(i) ? <span className="text-muted-foreground"> ({forma.base(i)})</span> : null}</>,
+      squadra: squadre.nome(i.squad),
+      quando: fmt.data(i.dataAsOf ?? d.computedAt),
+      apri: () => onApri(i),
+    })),
+    ...d.unitKpis.filter((k): k is CockpitUnitKpi & { light: "AVVISO" | "ATTENZIONE" } => k.light === "AVVISO" || k.light === "ATTENZIONE").map((k) => ({
+      chiave: k.targetId,
+      luce: k.light,
+      testo: <>{fo.nome(k)}: <span className="font-mono tabular-nums">{fo.valore(k)}</span><span className="text-muted-foreground"> ({fo.obiettivo(k)})</span></>,
+      squadra: squadre.nome(k.squad),
+      quando: k.measuredPeriod ? fo.mese(k.measuredPeriod) : "",
+      apri: () => onApriObiettivo(k),
+    })),
+  ];
+  const avvisi = righe.filter((r) => r.luce === "AVVISO");
+  const attenzioni = righe.filter((r) => r.luce === "ATTENZIONE");
   const vaiAgliAllarmi = () => allarmiRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const inProva = !g || g.deploymentStatus !== "APPROVATO";
 
   return (
-    <div className="space-y-3" data-testid="cockpit">
+    <div className="space-y-3" data-testid="cockpit" data-ghost={g?.ghostCode ?? ""}>
       {/* intestazione: chi è, le spie maestre, la vista, la freschezza del dato */}
       <header className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-md border border-border bg-card p-3">
         <div className="min-w-0 flex-[1_1_18rem] space-y-1">
-          <h2 className="text-lg font-bold tracking-wide">{t("backstage.cockpit.titolo")}</h2>
-          <p className="text-xs text-muted-foreground">{t("backstage.cockpit.sottotitolo", { cliente })}</p>
-          <span className="inline-block rounded border border-dashed border-amber-600 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400" data-testid="cockpit-prova">
-            {t("backstage.cockpit.prova")}
-          </span>
+          {onTorna ? (
+            <Button type="button" variant="ghost" size="sm" className="-ml-2 h-7 px-2 text-xs" onClick={onTorna} data-testid="cockpit-torna">
+              <ArrowLeft className="mr-1 h-3.5 w-3.5" />{t("backstage.cockpit.unita.torna")}
+            </Button>
+          ) : null}
+          <h2 className="text-lg font-bold tracking-wide" data-testid="cockpit-titolo">
+            {g && ruolo ? t("backstage.cockpit.unita.titolo", { ruolo: g.ghostName }) : t("backstage.cockpit.titolo")}
+          </h2>
+          <p className="text-xs text-muted-foreground">
+            {g && ruolo
+              ? t("backstage.cockpit.unita.sottotitolo", { modello: modello ?? t("backstage.cockpitRuoli.nessunModello"), unita: fmt.numero(g.unitCount), cliente })
+              : t("backstage.cockpit.sottotitolo", { cliente })}
+          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            {g && ruolo ? <StatusPill tone={STATO_TONO[g.deploymentStatus]}>{t(`backstage.cockpitRuoli.stati.${g.deploymentStatus}`)}</StatusPill> : null}
+            {inProva ? (
+              <span className="inline-block rounded border border-dashed border-amber-600 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400" data-testid="cockpit-prova">
+                {t("backstage.cockpit.prova")}
+              </span>
+            ) : null}
+          </div>
+          {g && g.modelCode === null ? <p className="text-xs text-muted-foreground" data-testid="cockpit-senza-modello">{t("backstage.cockpit.unita.senzaModello")}</p> : null}
         </div>
         <div className="flex gap-2">
           <SpiaMaestra luce="AVVISO" quante={avvisi.length} onClick={vaiAgliAllarmi} />
@@ -190,36 +340,50 @@ export function CockpitOggi({ tenantId, cliente }: { tenantId: string | null; cl
         <span className="text-xs text-muted-foreground" data-testid="cockpit-calcolato">
           {t("backstage.cockpit.misurato", { quando: fmt.dataOra(d.computedAt) })}
         </span>
-        <Button type="button" variant="outline" size="sm" onClick={() => void q.refetch()} disabled={q.isFetching} data-testid="cockpit-aggiorna">
-          <RefreshCw className={`mr-1.5 h-3.5 w-3.5 ${q.isFetching ? "animate-spin" : ""}`} />
-          {q.isFetching ? t("backstage.cockpit.aggiornando") : t("backstage.cockpit.aggiorna")}
+        <Button type="button" variant="outline" size="sm" onClick={onAggiorna} disabled={aggiornando} data-testid="cockpit-aggiorna">
+          <RefreshCw className={`mr-1.5 h-3.5 w-3.5 ${aggiornando ? "animate-spin" : ""}`} />
+          {aggiornando ? t("backstage.cockpit.aggiornando") : t("backstage.cockpit.aggiorna")}
         </Button>
       </header>
 
       <Striscia d={d} />
 
       <div className="grid gap-3 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
-        <ParametriDiVolo d={d} onApri={setAperto} />
-        <Allarmi ref={allarmiRef} avvisi={avvisi} attenzioni={attenzioni} misurato={d.computedAt} onApri={setAperto} />
+        <ParametriDiVolo d={d} onApri={onApri} onApriObiettivo={onApriObiettivo} />
+        <Allarmi ref={allarmiRef} avvisi={avvisi} attenzioni={attenzioni} />
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {COCKPIT_SQUAD_VALUES.map((sq) => (
-          <PannelloSquadra key={sq} squadra={sq} items={d.items.filter((i) => i.squad === sq)} misurato={d.computedAt} onApri={setAperto} />
+        {squadre.codici.map((sq) => (
+          <PannelloSquadra
+            key={sq}
+            codice={sq}
+            squadre={squadre}
+            items={d.items.filter((i) => i.squad === sq)}
+            obiettivi={d.unitKpis.filter((k) => k.squad === sq)}
+            misurato={d.computedAt}
+            onApri={onApri}
+            onApriObiettivo={onApriObiettivo}
+          />
         ))}
         <Interventi d={d} />
       </div>
 
-      <Mancanti d={d} onApri={setAperto} />
+      <Mancanti d={d} squadre={squadre} onApri={onApri} />
 
-      <p className="text-xs text-muted-foreground">{t("backstage.cockpit.nota", { cliente })}</p>
+      <p className="text-xs text-muted-foreground">{diUnita ? t("backstage.cockpit.unita.nota", { cliente }) : t("backstage.cockpit.nota", { cliente })}</p>
 
-      <Dialog open={aperto !== null} onOpenChange={(o) => { if (!o) setAperto(null); }}>
-        {aperto ? <SchedaStrumento i={aperto} misurato={d.computedAt} interventi={d.interventions} onChiudi={() => setAperto(null)} /> : null}
-      </Dialog>
+      {children}
     </div>
   );
 }
+
+const STATO_TONO: Record<NonNullable<CockpitTodayResponse["ghost"]>["deploymentStatus"], StatusTone> = {
+  DA_PREPARARE: "neutral",
+  PROTOTIPO: "info",
+  IN_PROVA: "warning",
+  APPROVATO: "success",
+};
 
 function SpiaMaestra({ luce, quante, onClick }: { luce: "AVVISO" | "ATTENZIONE"; quante: number; onClick: () => void }) {
   const { t } = useTranslation("admin");
@@ -350,10 +514,13 @@ function Barra({ i }: { i: CockpitIndicator }) {
   );
 }
 
-function ParametriDiVolo({ d, onApri }: { d: CockpitTodayResponse; onApri: (i: CockpitIndicator) => void }) {
+function ParametriDiVolo({ d, onApri, onApriObiettivo }: { d: CockpitTodayResponse; onApri: (i: CockpitIndicator) => void; onApriObiettivo: (k: CockpitUnitKpi) => void }) {
   const { t } = useTranslation("admin");
   const forma = useForma();
+  const fo = useFormaObiettivo();
   const principali = d.items.filter((i) => i.isPrimary);
+  // gli obiettivi di business che l'aggancio del tenant ha fatto parametri di volo vengono per primi
+  const obiettivi = d.unitKpis.filter((k) => k.isPrimary);
   const tutteApprovate = principali.every((i) => i.threshold?.status === "APPROVATA");
   return (
     <Pannello
@@ -361,6 +528,26 @@ function ParametriDiVolo({ d, onApri }: { d: CockpitTodayResponse; onApri: (i: C
       destra={<span className={ETICHETTA}>{t(tutteApprovate ? "backstage.cockpit.volo.approvate" : "backstage.cockpit.volo.proposte")}</span>}
     >
       <div className="grid gap-px bg-border sm:grid-cols-2 xl:grid-cols-3" data-testid="cockpit-principali">
+        {obiettivi.map((k) => (
+          <button
+            key={k.targetId}
+            type="button"
+            onClick={() => onApriObiettivo(k)}
+            data-testid="cockpit-obiettivo-principale"
+            data-codice={k.kpiCode}
+            className="grid content-start gap-1.5 bg-card p-3 text-left hover:bg-muted/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+          >
+            <span className="flex items-start justify-between gap-2">
+              <span className="text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">{fo.nome(k)}</span>
+              <SegnoForma forma={formaObiettivo(k)} luce={k.light} />
+            </span>
+            {k.value === null
+              ? <span className="text-sm text-muted-foreground">{fo.mancanza(k)}</span>
+              : <span className="font-mono text-3xl leading-tight tabular-nums">{fo.valore(k)}</span>}
+            <span className="text-xs text-muted-foreground">{fo.obiettivo(k)}</span>
+            <span className="text-xs text-muted-foreground">{[k.positionTitle, fo.misura(k)].filter(Boolean).join(" · ")}</span>
+          </button>
+        ))}
         {principali.map((i) => (
           <button
             key={i.indicatorId}
@@ -386,27 +573,24 @@ function ParametriDiVolo({ d, onApri }: { d: CockpitTodayResponse; onApri: (i: C
   );
 }
 
-function Allarmi({ ref, avvisi, attenzioni, misurato, onApri }: {
-  ref: React.Ref<HTMLElement>; avvisi: CockpitIndicator[]; attenzioni: CockpitIndicator[]; misurato: string; onApri: (i: CockpitIndicator) => void;
-}) {
+function Allarmi({ ref, avvisi, attenzioni }: { ref: React.Ref<HTMLElement>; avvisi: RigaAllarme[]; attenzioni: RigaAllarme[] }) {
   const { t } = useTranslation("admin");
   const fmt = useFormat();
-  const forma = useForma();
-  const gruppo = (titolo: string, luce: "AVVISO" | "ATTENZIONE", items: CockpitIndicator[]) => (items.length === 0 ? null : (
+  const gruppo = (titolo: string, luce: "AVVISO" | "ATTENZIONE", righe: RigaAllarme[]) => (righe.length === 0 ? null : (
     <div className="space-y-1">
       <div className={ETICHETTA}>{titolo}</div>
       <ul className="space-y-1">
-        {items.map((i) => (
-          <li key={i.indicatorId}>
-            <button type="button" onClick={() => onApri(i)} data-testid="cockpit-allarme" className="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-2 rounded px-1 py-1 text-left hover:bg-muted/50">
+        {righe.map((r) => (
+          <li key={r.chiave}>
+            <button type="button" onClick={r.apri} data-testid="cockpit-allarme" className="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-2 rounded px-1 py-1 text-left hover:bg-muted/50">
               <span className={`rounded-sm px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${luce === "AVVISO" ? "bg-red-600 text-white" : "border border-amber-600 text-amber-700 dark:text-amber-400"}`}>
                 {t(`backstage.cockpit.maestre.${luce}`)}
               </span>
               <span className="min-w-0">
-                <span className="block text-sm">{forma.nome(i)}: <span className="font-mono tabular-nums">{forma.valore(i)}</span>{forma.base(i) ? <span className="text-muted-foreground"> ({forma.base(i)})</span> : null}</span>
-                <span className="block text-xs text-muted-foreground">{t(`backstage.cockpit.squadre.${i.squad}`)}</span>
+                <span className="block text-sm">{r.testo}</span>
+                <span className="block text-xs text-muted-foreground">{r.squadra}</span>
               </span>
-              <span className="font-mono text-xs tabular-nums text-muted-foreground">{fmt.data(i.dataAsOf ?? misurato)}</span>
+              <span className="font-mono text-xs tabular-nums text-muted-foreground">{r.quando}</span>
             </button>
           </li>
         ))}
@@ -428,14 +612,40 @@ function Allarmi({ ref, avvisi, attenzioni, misurato, onApri }: {
   );
 }
 
-function PannelloSquadra({ squadra, items, misurato, onApri }: { squadra: Squadra; items: CockpitIndicator[]; misurato: string; onApri: (i: CockpitIndicator) => void }) {
+function PannelloSquadra({ codice, squadre, items, obiettivi, misurato, onApri, onApriObiettivo }: {
+  codice: string;
+  squadre: Squadre;
+  items: CockpitIndicator[];
+  obiettivi: CockpitUnitKpi[];
+  misurato: string;
+  onApri: (i: CockpitIndicator) => void;
+  onApriObiettivo: (k: CockpitUnitKpi) => void;
+}) {
   const { t } = useTranslation("admin");
   const forma = useForma();
-  const p = formaPannello(items);
+  const fo = useFormaObiettivo();
+  // la forma del pannello guarda anche gli obiettivi: la loro spia vale quanto quella di uno strumento
+  const p = formaPannello([...items, ...obiettivi.map((k) => ({ light: k.light, value: k.value }) as CockpitIndicator)]);
+  const vuoto = items.length + obiettivi.length === 0;
   return (
-    <Pannello titolo={t(`backstage.cockpit.squadre.${squadra}`)} destra={<SegnoForma forma={p.forma} luce={p.luce} />} testId="cockpit-pannello">
-      <p className="px-3 pt-2 text-xs text-muted-foreground">{t(`backstage.cockpit.squadraDi.${squadra}`)}</p>
-      <ul className="divide-y divide-border">
+    <Pannello titolo={squadre.nome(codice)} destra={<SegnoForma forma={p.forma} luce={p.luce} />} testId="cockpit-pannello">
+      <p className="px-3 pt-2 text-xs text-muted-foreground">{squadre.descrizione(codice)}</p>
+      <ul className="divide-y divide-border" data-squadra={codice}>
+        {obiettivi.map((k) => (
+          <li key={k.targetId}>
+            <button type="button" onClick={() => onApriObiettivo(k)} data-testid="cockpit-obiettivo" data-codice={k.kpiCode} className="grid w-full grid-cols-[minmax(0,1fr)_auto] gap-x-2 gap-y-0.5 px-3 py-2 text-left hover:bg-muted/50">
+              <span className="text-sm">{fo.nome(k)}</span>
+              <span className="text-right font-mono text-sm tabular-nums">
+                {k.value === null ? <span className="text-xs text-muted-foreground">{fo.mancanza(k)}</span> : fo.valore(k)}
+              </span>
+              <span className="flex flex-wrap items-center gap-x-2">
+                <SegnoForma forma={formaObiettivo(k)} luce={k.light} piccolo />
+                <span className="text-[11px] text-muted-foreground">{fo.obiettivo(k)}</span>
+              </span>
+              <span className="text-right font-mono text-[11px] tabular-nums text-muted-foreground">{k.measuredPeriod ? fo.mese(k.measuredPeriod) : ""}</span>
+            </button>
+          </li>
+        ))}
         {items.map((i) => (
           <li key={i.indicatorId}>
             <button type="button" onClick={() => onApri(i)} data-testid="cockpit-riga" data-codice={i.code} className="grid w-full grid-cols-[minmax(0,1fr)_auto] gap-x-2 gap-y-0.5 px-3 py-2 text-left hover:bg-muted/50">
@@ -451,6 +661,7 @@ function PannelloSquadra({ squadra, items, misurato, onApri }: { squadra: Squadr
           </li>
         ))}
       </ul>
+      {vuoto ? <p className="px-3 pb-3 text-sm text-muted-foreground">{t("backstage.cockpit.unita.obiettiviVuoti")}</p> : null}
     </Pannello>
   );
 }
@@ -483,14 +694,14 @@ function Interventi({ d }: { d: CockpitTodayResponse }) {
   );
 }
 
-function Mancanti({ d, onApri }: { d: CockpitTodayResponse; onApri: (i: CockpitIndicator) => void }) {
+function Mancanti({ d, squadre, onApri }: { d: CockpitTodayResponse; squadre: Squadre; onApri: (i: CockpitIndicator) => void }) {
   const { t } = useTranslation("admin");
   const forma = useForma();
   const righe = d.items.filter((i) => i.value === null);
   const c = (k: string) => t(`backstage.cockpit.mancanti.colonne.${k}`);
   const colonne: DataColumn<CockpitIndicator>[] = [
     { header: c("strumento"), cell: (i) => <button type="button" className="text-left underline-offset-2 hover:underline" onClick={() => onApri(i)}>{forma.nome(i)}</button> },
-    { header: c("squadra"), cell: (i) => t(`backstage.cockpit.squadre.${i.squad}`) },
+    { header: c("squadra"), cell: (i) => squadre.nome(i.squad) },
     { header: c("perche"), cell: (i) => (i.missingReason ? t(`backstage.cockpit.mancanze.${i.missingReason}`) : "—") },
     { header: c("stato"), cell: (i) => <SegnoForma forma="MANCA" luce={i.light} piccolo /> },
   ];
@@ -544,6 +755,56 @@ function SchedaStrumento({ i, misurato, interventi, onChiudi }: { i: CockpitIndi
         ))}
       </dl>
       {i.light === "AVVISO" || i.light === "ATTENZIONE" ? <RisoluzioneStrumento i={i} interventi={interventi} /> : null}
+      <div className="mt-4 flex justify-end">
+        <Button type="button" variant="outline" size="sm" onClick={onChiudi}>{s("chiudi")}</Button>
+      </div>
+    </DialogContent>
+  );
+}
+
+/** La scheda di un obiettivo di business: chi lo porta, il traguardo, l'ultima misura e la storia dei 12 mesi. */
+function SchedaObiettivo({ k, onChiudi }: { k: CockpitUnitKpi; onChiudi: () => void }) {
+  const { t } = useTranslation("admin");
+  const fmt = useFormat();
+  const fo = useFormaObiettivo();
+  const s = (x: string) => t(`backstage.cockpit.scheda.${x}`);
+  const u = (x: string, o?: Record<string, unknown>) => t(`backstage.cockpit.unita.${x}`, o);
+  const traguardo = [fo.obiettivo(k), k.stretch !== null ? u("stretch", { valore: fo.numero(k, k.stretch) }) : null].filter(Boolean).join(" · ");
+  const righe: [string, ReactNode][] = [
+    [s("valore"), k.value === null ? "—" : fo.valore(k)],
+    [t("backstage.cockpit.unita.scheda"), traguardo],
+    [u("periodo"), `${fmt.data(k.periodStart)} – ${fmt.data(k.periodEnd)}`],
+    [u("posizione", { posizione: "" }).replace(/:\s*$/, ""), k.positionTitle],
+  ];
+  if (k.unitName) righe.push([u("unitaOrg"), k.unitName]);
+  if (k.missingReason) righe.push([s("perche"), fo.mancanza(k)]);
+  if (k.measuredPeriod) righe.push([s("dataDato"), fo.mese(k.measuredPeriod)]);
+  righe.push([s("spia"), <StatusPill key="spia" tone={TONO[k.light]}>{t(`backstage.cockpit.spie.${k.light}`)}</StatusPill>]);
+  return (
+    <DialogContent className={MODALE.media} data-testid="cockpit-scheda-obiettivo">
+      <DialogTitle>{fo.nome(k)}</DialogTitle>
+      <DialogDescription>{u("posizione", { posizione: k.positionTitle })}</DialogDescription>
+      <dl className="mt-3 grid grid-cols-[minmax(8rem,auto)_1fr] gap-x-4 gap-y-2 text-sm">
+        {righe.map(([x, v]) => (
+          <div key={x} className="contents">
+            <dt className="text-muted-foreground">{x}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+      <section className="mt-4 space-y-1 border-t pt-3">
+        <h3 className="text-sm font-semibold">{u("storia")}</h3>
+        {k.history.length === 0 ? <p className="text-xs text-muted-foreground">{u("storiaVuota")}</p> : (
+          <ol className="grid grid-cols-3 gap-x-4 gap-y-1 text-xs sm:grid-cols-4" data-testid="cockpit-obiettivo-storia">
+            {k.history.map((h) => (
+              <li key={h.period} className="flex justify-between gap-2">
+                <span className="text-muted-foreground">{fo.mese(h.period)}</span>
+                <span className="font-mono tabular-nums">{fo.numero(k, h.value)}</span>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
       <div className="mt-4 flex justify-end">
         <Button type="button" variant="outline" size="sm" onClick={onChiudi}>{s("chiudi")}</Button>
       </div>

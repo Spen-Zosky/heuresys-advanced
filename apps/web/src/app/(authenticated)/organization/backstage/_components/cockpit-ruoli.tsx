@@ -8,7 +8,7 @@
  * lo stato e basta. Dati da `GET /v1/cockpit/ruoli`, decisione con
  * `POST /v1/cockpit/ruoli/:id/decisione`, che passa solo se lo stato è ancora quello visto.
  */
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import type { CockpitRole, CockpitRolesResponse } from "@heuresys/shared";
@@ -19,7 +19,7 @@ import { MODALE } from "@/lib/modale";
 import { EntityTable, type DataColumn } from "@/components/data-table-panel";
 import { StatoErrore } from "@/components/stato-pagina";
 import { StatusPill, type StatusTone } from "@/components/status-pill";
-import { CHIAVE_COCKPIT } from "./cockpit";
+import { CHIAVE_COCKPIT, CockpitOggi } from "./cockpit";
 
 type Decisione = "APPROVA" | "RIPROVA" | "RITIRA";
 type Stato = CockpitRole["status"];
@@ -43,7 +43,29 @@ const DECISIONI: Record<Stato, Decisione[]> = {
   RITIRATO: [],
 };
 
-export function CockpitRuoli({ tenantId }: { tenantId: string | null }) {
+/**
+ * La scheda Cockpit del Backstage: l'elenco dei ruoli e, sotto, il cockpit del ruolo aperto
+ * (quello del Capo HR finché non se ne apre un altro). Il cockpit di un ruolo guarda il suo
+ * perimetro: strumenti delle persone dell'unità, mestiere e obiettivi di business del tenant.
+ */
+export function SchedaCockpit({ tenantId, cliente }: { tenantId: string | null; cliente: string }) {
+  const [ruolo, setRuolo] = useState<CockpitRole | null>(null);
+  const cockpitRef = useRef<HTMLDivElement>(null);
+  const apri = (r: CockpitRole | null) => {
+    setRuolo(r);
+    requestAnimationFrame(() => cockpitRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
+  return (
+    <div className="space-y-3">
+      <CockpitRuoli tenantId={tenantId} aperto={ruolo?.ghostCode ?? null} onApri={apri} />
+      <div ref={cockpitRef} className="scroll-mt-4">
+        <CockpitOggi tenantId={tenantId} cliente={cliente} ruolo={ruolo} onTorna={ruolo ? () => apri(null) : undefined} />
+      </div>
+    </div>
+  );
+}
+
+export function CockpitRuoli({ tenantId, aperto = null, onApri }: { tenantId: string | null; aperto?: string | null; onApri?: (r: CockpitRole) => void }) {
   const { t, i18n } = useTranslation("admin");
   const fmt = useFormat();
   const qc = useQueryClient();
@@ -78,6 +100,12 @@ export function CockpitRuoli({ tenantId }: { tenantId: string | null }) {
       cell: (r) => r.ghostOpen ? r.ghostName : <span>{r.ghostName} <span className="text-xs text-muted-foreground">({t("backstage.cockpitRuoli.unitaChiusa")})</span></span>,
     },
     { header: c("tipo"), cell: (r) => t(`backstage.tipi.${r.ghostKind}`) },
+    ...(onApri ? [{
+      header: c("cockpit"),
+      cell: (r: CockpitRole) => !r.ghostOpen ? "—" : aperto === r.ghostCode
+        ? <span className="text-xs font-semibold text-primary" data-testid="cockpit-ruolo-aperto">{t("backstage.cockpitRuoli.aperto")}</span>
+        : <Button type="button" size="sm" variant="outline" onClick={() => onApri(r)} data-testid="cockpit-ruolo-apri" data-ghost={r.ghostCode}>{t("backstage.cockpitRuoli.apri")}</Button>,
+    }] : []),
     { header: c("modello"), cell: (r) => (inglese ? r.modelNameEn ?? r.modelName : r.modelName) ?? t("backstage.cockpitRuoli.nessunModello") },
     {
       header: c("ultimoPassaggio"),

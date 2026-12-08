@@ -1,7 +1,8 @@
 -- ============================================================================================
 -- 000564 — I modelli dei cockpit delle unità: le squadre di ogni modello, gli strumenti che
 --          ogni modello usa, gli obiettivi del tenant agganciati alle squadre, i quattordici
---          modelli dei ruoli ghost di una banca e i quattordici cockpit di RTL in prototipo.
+--          modelli dei ruoli ghost di una banca, i quattordici cockpit di RTL e i tre di
+--          Heuresys in prototipo.
 --          (ADR-0063 D2-D3; prototipi dei cockpit del Backstage approvati da Enzo il
 --          2026-12-08 alle 04:31 Roma, «cockpit: vanno bene»; piano
 --          docs/piani/cockpit-backstage_20261208/COSTRUZIONE.md, voce C3)
@@ -673,6 +674,40 @@ BEGIN
   RAISE NOTICE '000564: % cockpit di RTL nati in prototipo, % obiettivi agganciati', n_nuovi, n_agganci;
 END $$;
 
+-- ── 7b. I tre cockpit di Heuresys in prototipo (voce C6) ──────────────────────────────────
+-- Gli stessi modelli, scelti fra quelli il cui mestiere vale anche per un'azienda di software:
+-- il vertice, finanza e amministrazione per Operations & Administration, IT e digitale per
+-- Product & Development. Heuresys non ha obiettivi di business: nessun aggancio. Nascono una
+-- volta, come quelli di RTL, e approvarli resta al mandato di piattaforma.
+CREATE TEMP TABLE _cockpit_heuresys_000564 (ghost varchar(128), model varchar(64)) ON COMMIT DROP;
+INSERT INTO _cockpit_heuresys_000564 VALUES
+  ('HS-CORP', 'VERTICE'), ('HS-MGMT', 'FINANZA_AMMINISTRAZIONE'), ('HS-PROD', 'IT_DIGITALE');
+
+DO $$
+DECLARE
+  v_tenant uuid; n_nuovi int;
+BEGIN
+  SELECT tenant_id INTO v_tenant FROM sys.sys_tenancies WHERE tenant_code = 'HEURESYS';
+  IF v_tenant IS NULL THEN
+    RAISE NOTICE '000564: Heuresys non c''è: i suoi cockpit di unità non nascono qui';
+    RETURN;
+  END IF;
+  INSERT INTO sys.sys_cockpit_deployments
+    (cockpit_deployment_tenant_id, cockpit_deployment_ghost_code, cockpit_deployment_model_id,
+     cockpit_deployment_status, cockpit_deployment_note)
+  SELECT v_tenant, c.ghost, m.cockpit_model_id, 'PROTOTIPO',
+         'Nasce prototipo (000564, voce C6): stessi modelli delle unità di RTL; approvare resta al mandato di piattaforma.'
+    FROM _cockpit_heuresys_000564 c
+    JOIN sys.sys_cockpit_models m ON m.cockpit_model_code = c.model
+   WHERE EXISTS (SELECT 1 FROM sys.sys_ghost_units g
+                  WHERE g.ghost_unit_tenant_id = v_tenant AND g.ghost_unit_code = c.ghost
+                    AND g.ghost_unit_valid_to IS NULL)
+     AND NOT EXISTS (SELECT 1 FROM sys.sys_cockpit_deployments d
+                      WHERE d.cockpit_deployment_tenant_id = v_tenant AND d.cockpit_deployment_ghost_code = c.ghost);
+  GET DIAGNOSTICS n_nuovi = ROW_COUNT;
+  RAISE NOTICE '000564: % cockpit di Heuresys nati in prototipo', n_nuovi;
+END $$;
+
 -- ── 8. Gli agenti non decidono ─────────────────────────────────────────────────────────────
 -- Come in 000548: il ruolo degli agenti prepara e non decide. Squadre e strumenti dei modelli li
 -- scrive la catena; gli agganci del tenant li decide la persona dall'API.
@@ -783,6 +818,20 @@ BEGIN
                         WHERE d.cockpit_deployment_tenant_id = v_tenant AND d.cockpit_deployment_ghost_code = c.ghost);
     IF v_testo IS NOT NULL THEN
       RAISE EXCEPTION '000564: unità ghost di RTL senza cockpit: %', v_testo;
+    END IF;
+  END IF;
+
+  -- Heuresys, se c'è: lo stesso
+  SELECT tenant_id INTO v_tenant FROM sys.sys_tenancies WHERE tenant_code = 'HEURESYS';
+  IF v_tenant IS NOT NULL THEN
+    SELECT string_agg(c.ghost, ', ') INTO v_testo
+      FROM _cockpit_heuresys_000564 c
+     WHERE EXISTS (SELECT 1 FROM sys.sys_ghost_units g
+                    WHERE g.ghost_unit_tenant_id = v_tenant AND g.ghost_unit_code = c.ghost AND g.ghost_unit_valid_to IS NULL)
+       AND NOT EXISTS (SELECT 1 FROM sys.sys_cockpit_deployments d
+                        WHERE d.cockpit_deployment_tenant_id = v_tenant AND d.cockpit_deployment_ghost_code = c.ghost);
+    IF v_testo IS NOT NULL THEN
+      RAISE EXCEPTION '000564: unità ghost di Heuresys senza cockpit: %', v_testo;
     END IF;
   END IF;
 

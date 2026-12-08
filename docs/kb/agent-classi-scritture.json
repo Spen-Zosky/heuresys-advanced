@@ -986,6 +986,12 @@
     "metodo": "POST",
     "percorso": "/",
     "ragione": "struttura del tenant, non una singola persona"
+   },
+   "post_measurements_import": {
+    "classe": "B",
+    "metodo": "POST",
+    "percorso": "/measurements/import",
+    "ragione": "misure mensili dei KPI per posizione (struttura del tenant, non una singola persona); annullabile: ogni riga tiene valore_precedente e il lotto, anteprima per default"
    }
   },
   "leads": {

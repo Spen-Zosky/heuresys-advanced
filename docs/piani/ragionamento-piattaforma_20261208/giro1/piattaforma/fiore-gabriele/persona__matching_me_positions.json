@@ -1,0 +1,86 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Fiore, Gabriele",
+ "metodo": "GET",
+ "path": "/v1/matching/me/positions",
+ "stato": 200,
+ "ms": 24,
+ "raccolto_il": "2026-12-08T06:22:10.572Z",
+ "corpo": {
+  "items": [
+   {
+    "positionId": "5388a32f-f008-4f25-a639-49296596852c",
+    "positionCode": "POS-CMD-DIR-BILAN",
+    "positionTitle": "Responsabile della Direzione Bilancio e Segnalazioni",
+    "jobRoleId": "ac80c5fd-8bc9-44f7-8d3b-a44e7026d976",
+    "score": 0.6647386668805393
+   },
+   {
+    "positionId": "cd9f1ca2-786f-4523-a90a-99306eb59a62",
+    "positionCode": "POS-FIL-MI-CEN-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.640565182345218
+   },
+   {
+    "positionId": "b7ebd780-8812-49cb-a44a-0af3831c4c7d",
+    "positionCode": "POS-FIL-MI-PRO-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.640565182345218
+   },
+   {
+    "positionId": "618acf1a-91fb-4b31-9047-d5a7ededb14e",
+    "positionCode": "POS-FIL-MI-SEM-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.640565182345218
+   },
+   {
+    "positionId": "04334068-a999-4808-bf13-4279b66424be",
+    "positionCode": "POS-DIR-AUDIT-AUDI-1",
+    "positionTitle": "Auditor",
+    "jobRoleId": "067e3232-ea51-427a-981c-adc9b278ee07",
+    "score": 0.6396988056952717
+   },
+   {
+    "positionId": "8c8a6953-cf93-42f9-89fc-0abf8ce495a3",
+    "positionCode": "POS-DIR-AUDIT-AUDI-2",
+    "positionTitle": "Internal Auditor",
+    "jobRoleId": "067e3232-ea51-427a-981c-adc9b278ee07",
+    "score": 0.6396988056952717
+   },
+   {
+    "positionId": "e55463af-592c-4130-af5e-91582f0f8941",
+    "positionCode": "POS-DIR-AUDIT-AUDI-3",
+    "positionTitle": "Internal Auditor",
+    "jobRoleId": "067e3232-ea51-427a-981c-adc9b278ee07",
+    "score": 0.6396988056952717
+   },
+   {
+    "positionId": "6f5f43b6-4b62-4c7d-a6ba-34cee2a2bacd",
+    "positionCode": "POS-DIR-MONIT-RECU-1",
+    "positionTitle": "Gestore Recupero Crediti",
+    "jobRoleId": "130f56c5-dfed-4ae3-884d-d2b45c7d85ff",
+    "score": 0.6329591894524463
+   },
+   {
+    "positionId": "d34285d2-3b97-43d9-8d3a-fc7dcd0e0801",
+    "positionCode": "POS-DIR-MONIT-RECU-2",
+    "positionTitle": "Gestore Recupero Crediti",
+    "jobRoleId": "130f56c5-dfed-4ae3-884d-d2b45c7d85ff",
+    "score": 0.6329591894524463
+   },
+   {
+    "positionId": "fef9aea4-40bb-42af-b431-f713b4f86ec2",
+    "positionCode": "POS-DIR-MONIT-RECU-3",
+    "positionTitle": "Gestore Recupero Crediti",
+    "jobRoleId": "130f56c5-dfed-4ae3-884d-d2b45c7d85ff",
+    "score": 0.6329591894524463
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 5
+ }
+}

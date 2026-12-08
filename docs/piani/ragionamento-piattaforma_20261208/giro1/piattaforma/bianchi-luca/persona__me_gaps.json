@@ -1,0 +1,87 @@
+{
+ "vista": "persona",
+ "profilo": "PROCESS_OWNER",
+ "chi": "Bianchi, Luca",
+ "metodo": "GET",
+ "path": "/v1/me/gaps",
+ "stato": 200,
+ "ms": 11,
+ "raccolto_il": "2026-12-08T06:15:46.955Z",
+ "corpo": {
+  "items": [
+   {
+    "learningGapId": "3b0bea3d-8117-4044-a87a-bf2e84ed60bb",
+    "skillId": null,
+    "positionId": null,
+    "skillGaps": [
+     {
+      "skillName": "Leadership",
+      "currentLevel": 1,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Stakeholder Communication",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "moderate"
+     }
+    ],
+    "severity": "HIGH",
+    "score": 66.31,
+    "detectedAt": "2026-05-04T09:58:00.000Z"
+   },
+   {
+    "learningGapId": "7da4dc27-c08a-401e-ae0b-93b3e576d1cd",
+    "skillId": null,
+    "positionId": null,
+    "skillGaps": [
+     {
+      "skillName": "Data Analysis",
+      "currentLevel": 2,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Risk Management",
+      "currentLevel": 1,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "moderate"
+     }
+    ],
+    "severity": "MEDIUM",
+    "score": 77.43,
+    "detectedAt": "2025-09-11T12:09:00.000Z"
+   },
+   {
+    "learningGapId": "1d2b711c-16e5-428a-bfc2-a86bf28266b0",
+    "skillId": null,
+    "positionId": null,
+    "skillGaps": [
+     {
+      "skillName": "Leadership",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 2,
+      "gapSeverity": null
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 1,
+      "gapSeverity": null
+     }
+    ],
+    "severity": "HIGH",
+    "score": 64.8,
+    "detectedAt": "2025-05-08T13:06:00.000Z"
+   }
+  ],
+  "total": 3
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Costa, Cristina",
+ "metodo": "GET",
+ "path": "/v1/user-career-plans?userId=e3db4cba-44f8-4d55-b61b-467246573190",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T06:18:43.115Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "20284429-c7bb-436f-af7a-9d72670be5b6"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "vista": "persona-capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Esposito, Alice",
+ "metodo": "GET",
+ "path": "/v1/analytics/attendance",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:21:37.839Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: analytics:view",
+   "requestId": "acab5387-0e80-4f58-b7b4-63c6643bfa54"
+  }
+ }
+}

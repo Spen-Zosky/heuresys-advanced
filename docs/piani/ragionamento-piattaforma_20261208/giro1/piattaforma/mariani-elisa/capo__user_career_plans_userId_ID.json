@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Gatti, Alessandro",
+ "metodo": "GET",
+ "path": "/v1/user-career-plans?userId=6b331339-93df-440d-aaf8-9e63ae211a64",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:25:10.985Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "9dabaa75-421c-4d9c-b869-e6229cfcc4ec"
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "De Rosa, Andrea",
+ "metodo": "GET",
+ "path": "/v1/me/career-paths",
+ "stato": 200,
+ "ms": 15,
+ "raccolto_il": "2026-12-08T06:20:22.658Z",
+ "corpo": {
+  "fromPositionTitle": "Specialista Pagamenti",
+  "paths": [],
+  "plans": [
+   {
+    "status": "ACTIVE",
+    "pathName": "Percorso Compliance e Legale",
+    "targetPositionTitle": null,
+    "horizonMonths": null
+   },
+   {
+    "status": "COMPLETED",
+    "pathName": "Percorso Gestione dei Rischi",
+    "targetPositionTitle": null,
+    "horizonMonths": null
+   },
+   {
+    "status": "ACTIVE",
+    "pathName": "Percorso Operations Bancarie",
+    "targetPositionTitle": null,
+    "horizonMonths": null
+   }
+  ]
+ }
+}

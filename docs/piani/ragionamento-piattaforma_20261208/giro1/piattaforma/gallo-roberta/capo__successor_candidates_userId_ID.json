@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fabbri, Daniela",
+ "metodo": "GET",
+ "path": "/v1/successor-candidates?userId=69a302ac-46fb-4428-8b1f-b94e80a5e048",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:24:28.409Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "ea5a2f79-494e-4b15-8aa2-6992b5a20684"
+  }
+ }
+}

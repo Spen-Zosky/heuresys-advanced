@@ -1,0 +1,154 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Longo, Yuri",
+ "metodo": "GET",
+ "path": "/v1/me/kpis",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T06:26:13.301Z",
+ "corpo": {
+  "items": [
+   {
+    "positionKpiRequirementId": "a913d9d0-f758-4089-8849-eeab6682e222",
+    "positionId": "87ebc7df-51a4-4943-ab23-0a3e639a77a9",
+    "kpiDefinitionId": "033a9432-3069-4830-8d2d-2486ee1c9898",
+    "kpiCode": "KPI4",
+    "kpiName": "Clienti",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {
+     "legacy": {
+      "kpi_code": "KPI4",
+      "source_table": "tenant_job_kpis"
+     },
+     "target_value": 85,
+     "min_acceptable": 70,
+     "stretch_target": 100
+    },
+    "weight": "0.250",
+    "latestMeasuredValue": "70.4800",
+    "latestTargetValue": "85.0000",
+    "latestRecordedAt": "2025-01-10T10:52:00.000Z",
+    "assignedTarget": {
+     "kpiTargetId": "5261aade-9d74-4e2a-ba68-23970beb1f63",
+     "periodStart": "2024-01-01",
+     "periodEnd": "2024-12-31",
+     "targetValue": "85.0000",
+     "minimumValue": "70.0000",
+     "stretchValue": "100.0000",
+     "unit": null
+    }
+   },
+   {
+    "positionKpiRequirementId": "ff7d6ba8-a6c2-4425-b0a0-17ab470a9695",
+    "positionId": "87ebc7df-51a4-4943-ab23-0a3e639a77a9",
+    "kpiDefinitionId": "2319ee0d-8ad8-448f-875f-e6467d02837c",
+    "kpiCode": "KPI1",
+    "kpiName": "Produttività",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {
+     "legacy": {
+      "kpi_code": "KPI1",
+      "source_table": "tenant_job_kpis"
+     },
+     "target_value": 85,
+     "min_acceptable": 70,
+     "stretch_target": 100
+    },
+    "weight": "0.250",
+    "latestMeasuredValue": "70.5100",
+    "latestTargetValue": "85.0000",
+    "latestRecordedAt": "2025-01-07T13:10:00.000Z",
+    "assignedTarget": {
+     "kpiTargetId": "b938a171-8919-4635-bdbc-2bfe2d95422f",
+     "periodStart": "2024-01-01",
+     "periodEnd": "2024-12-31",
+     "targetValue": "85.0000",
+     "minimumValue": "70.0000",
+     "stretchValue": "100.0000",
+     "unit": null
+    }
+   },
+   {
+    "positionKpiRequirementId": "79bd2ecc-d98f-40f3-b105-fe19f7ec4bd7",
+    "positionId": "87ebc7df-51a4-4943-ab23-0a3e639a77a9",
+    "kpiDefinitionId": "7df4588d-d836-42d8-bdc0-f90660290790",
+    "kpiCode": "KPI2",
+    "kpiName": "Qualità",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {
+     "legacy": {
+      "kpi_code": "KPI2",
+      "source_table": "tenant_job_kpis"
+     },
+     "target_value": 85,
+     "min_acceptable": 70,
+     "stretch_target": 100
+    },
+    "weight": "0.250",
+    "latestMeasuredValue": null,
+    "latestTargetValue": null,
+    "latestRecordedAt": null,
+    "assignedTarget": null
+   },
+   {
+    "positionKpiRequirementId": "2509e5bd-690a-4ba3-abf3-c549d6b77b72",
+    "positionId": "87ebc7df-51a4-4943-ab23-0a3e639a77a9",
+    "kpiDefinitionId": "bea71ff9-9d41-47ce-ad6f-1cd87e091384",
+    "kpiCode": "KPI3",
+    "kpiName": "Scadenze",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {
+     "legacy": {
+      "kpi_code": "KPI3",
+      "source_table": "tenant_job_kpis"
+     },
+     "target_value": 85,
+     "min_acceptable": 70,
+     "stretch_target": 100
+    },
+    "weight": "0.250",
+    "latestMeasuredValue": "70.3500",
+    "latestTargetValue": "85.0000",
+    "latestRecordedAt": "2025-01-08T13:16:00.000Z",
+    "assignedTarget": {
+     "kpiTargetId": "dfb6d8e0-649d-4ddf-a5bf-10aa8fab93f9",
+     "periodStart": "2024-01-01",
+     "periodEnd": "2024-12-31",
+     "targetValue": "85.0000",
+     "minimumValue": "70.0000",
+     "stretchValue": "100.0000",
+     "unit": null
+    }
+   },
+   {
+    "positionKpiRequirementId": null,
+    "positionId": null,
+    "kpiDefinitionId": "2435d5ad-3e5e-4d54-8671-207e639301a8",
+    "kpiCode": "TXN-ACCURACY",
+    "kpiName": "Tasso di accuratezza delle transazioni",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {},
+    "weight": "0",
+    "latestMeasuredValue": "98.7000",
+    "latestTargetValue": "99.5000",
+    "latestRecordedAt": "2026-01-05T14:04:00.000Z",
+    "assignedTarget": {
+     "kpiTargetId": "83c0da38-ad29-4f39-a088-52568f046228",
+     "periodStart": "2025-01-01",
+     "periodEnd": "2025-12-31",
+     "targetValue": "99.5000",
+     "minimumValue": null,
+     "stretchValue": null,
+     "unit": null
+    }
+   }
+  ],
+  "total": 5
+ }
+}

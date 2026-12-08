@@ -1,0 +1,17 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Messina, Alberto",
+ "metodo": "GET",
+ "path": "/v1/user-target-positions",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T06:28:01.905Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "4a8298e9-b6c1-48cc-b0ca-3d4fbbfbf558"
+  }
+ }
+}

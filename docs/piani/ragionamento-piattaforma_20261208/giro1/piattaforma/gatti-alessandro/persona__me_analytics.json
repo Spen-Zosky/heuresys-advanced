@@ -1,0 +1,220 @@
+{
+ "vista": "persona",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Gatti, Alessandro",
+ "metodo": "GET",
+ "path": "/v1/me/analytics",
+ "stato": 200,
+ "ms": 21,
+ "raccolto_il": "2026-12-08T06:25:05.072Z",
+ "corpo": {
+  "attendanceTrend": [
+   {
+    "month": "2023-08",
+    "regularHours": 97.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2023-09",
+    "regularHours": 157.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2023-10",
+    "regularHours": 135,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2023-11",
+    "regularHours": 157.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2023-12",
+    "regularHours": 97.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2024-01",
+    "regularHours": 157.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2024-02",
+    "regularHours": 157.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2024-03",
+    "regularHours": 157.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2024-04",
+    "regularHours": 135,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2024-05",
+    "regularHours": 165,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2024-06",
+    "regularHours": 150,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2024-07",
+    "regularHours": 165,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2024-08",
+    "regularHours": 105,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2024-09",
+    "regularHours": 157.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2024-10",
+    "regularHours": 127.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2024-11",
+    "regularHours": 135,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2024-12",
+    "regularHours": 112.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2025-01",
+    "regularHours": 157.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2025-02",
+    "regularHours": 150,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2025-03",
+    "regularHours": 150,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2025-04",
+    "regularHours": 150,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2025-05",
+    "regularHours": 150,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2025-06",
+    "regularHours": 150,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2025-07",
+    "regularHours": 157.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2025-08",
+    "regularHours": 97.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2025-09",
+    "regularHours": 165,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2025-10",
+    "regularHours": 157.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2025-11",
+    "regularHours": 150,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2025-12",
+    "regularHours": 105,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2026-01",
+    "regularHours": 142.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2026-02",
+    "regularHours": 120,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2026-03",
+    "regularHours": 165,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2026-04",
+    "regularHours": 135,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2026-05",
+    "regularHours": 150,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2026-06",
+    "regularHours": 157.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2026-07",
+    "regularHours": 135,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2026-08",
+    "regularHours": 90,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2026-09",
+    "regularHours": 165,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2026-10",
+    "regularHours": 165,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2026-11",
+    "regularHours": 150,
+    "overtimeHours": 0
+   }
+  ],
+  "summary": {
+   "goalsCount": 13,
+   "skillsCount": 12,
+   "latestPerformanceRating": 4.9,
+   "leaveBalanceDays": 13
+  }
+ }
+}

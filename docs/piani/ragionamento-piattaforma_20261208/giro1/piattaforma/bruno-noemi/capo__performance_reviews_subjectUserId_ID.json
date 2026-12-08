@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Gatti, Cristina",
+ "metodo": "GET",
+ "path": "/v1/performance-reviews?subjectUserId=046685d4-c58d-4a22-a03b-eb5e74d6f9c3",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:17:32.607Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: performance-review:read",
+   "requestId": "9ababa62-d0f2-4c52-9742-e8f0ae2110be"
+  }
+ }
+}

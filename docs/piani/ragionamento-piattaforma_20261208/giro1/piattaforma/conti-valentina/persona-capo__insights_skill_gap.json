@@ -1,0 +1,22 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/insights/skill-gap",
+ "stato": 410,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T06:19:20.651Z",
+ "corpo": {
+  "error": {
+   "code": "JUDGMENT_SWITCHED_OFF",
+   "message": "Giudizio spento: Il punteggio del divario di competenze è spento per tutti dall'8/12/2026: misurava quante prove mancano, non quali competenze mancano. Si riaccende solo dopo una prova sui dati (giro 5 del piano).",
+   "details": {
+    "alternativa": null,
+    "motivo": "Il punteggio del divario di competenze è spento per tutti dall'8/12/2026: misurava quante prove mancano, non quali competenze mancano. Si riaccende solo dopo una prova sui dati (giro 5 del piano).",
+    "spento": "DIVARIO_COMPETENZE"
+   },
+   "requestId": "c76cc790-48c0-48ab-9e88-42e9a28e66f8"
+  }
+ }
+}

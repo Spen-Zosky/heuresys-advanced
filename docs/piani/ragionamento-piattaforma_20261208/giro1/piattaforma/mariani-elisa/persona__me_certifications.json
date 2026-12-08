@@ -1,0 +1,156 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Mariani, Elisa",
+ "metodo": "GET",
+ "path": "/v1/me/certifications",
+ "stato": 200,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T06:26:49.253Z",
+ "corpo": {
+  "items": [
+   {
+    "userCertificationId": "9019b70c-5953-42d6-9431-fa9bbd3baa2a",
+    "name": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+    "issuer": "INAIL",
+    "issuedDate": "2026-11-11",
+    "expiresDate": "2031-11-11",
+    "credentialId": null,
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "allinea": "N",
+     "validity_months": "60"
+    },
+    "createdAt": "2026-11-11T17:42:04.996Z",
+    "updatedAt": "2026-11-11T17:42:04.996Z"
+   },
+   {
+    "userCertificationId": "3eb956b1-bfcc-49b6-83a4-db45b57988a2",
+    "name": "Chartered Financial Analyst (CFA)",
+    "issuer": "CFA Institute",
+    "issuedDate": "2025-07-02",
+    "expiresDate": "2028-12-14",
+    "credentialId": null,
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "verification_status": "unverified",
+     "legacy_employee_certification_id": "3429dbc8-2800-482f-a60b-4c5ad8176f80"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "fb6b2768-1ebd-4ab8-b22b-99cc83d0c770",
+    "name": "Chartered Financial Analyst (CFA)",
+    "issuer": "CFA Institute",
+    "issuedDate": "2024-06-07",
+    "expiresDate": "2027-02-16",
+    "credentialId": null,
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "verification_status": "unverified",
+     "legacy_employee_certification_id": "9ac41949-05d4-4322-845f-ac376fa8d5e6"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "b4c1ae4e-f199-5429-ac9b-a7b0e727c0cc",
+    "name": "Sicurezza Base D.Lgs 81/08",
+    "issuer": "INAIL",
+    "issuedDate": "2023-07-29",
+    "expiresDate": "2028-07-30",
+    "credentialId": "ATT-E930EA837E",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 2
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "52ce186a-4927-55ff-89a9-ab2921bbe91a",
+    "name": "Certificazione EFPA European Financial Advisor (MiFID II)",
+    "issuer": "EFPA Italia",
+    "issuedDate": "2022-05-03",
+    "expiresDate": "2027-05-13",
+    "credentialId": "EFPA-EFA-6B331339",
+    "documentUri": null,
+    "metadata": {
+     "storia36": "C4",
+     "rinnovo_di": "95328df1-6eb8-4626-8b06-09c3aca867bd",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T13:39:14.438Z",
+    "updatedAt": "2026-07-28T13:39:14.438Z"
+   },
+   {
+    "userCertificationId": "5b66363a-0b8a-5e31-a7a4-4a73a715aae5",
+    "name": "Iscrizione RUI - Sez. D (Banche e intermediari finanziari)",
+    "issuer": "IVASS",
+    "issuedDate": "2021-12-26",
+    "expiresDate": "2026-12-27",
+    "credentialId": "RUI-E-6B331339",
+    "documentUri": null,
+    "metadata": {
+     "storia36": "C4",
+     "rinnovo_di": "89c5f5d4-b1fa-44b5-b773-6847dfc9b302",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T13:39:14.438Z",
+    "updatedAt": "2026-07-28T13:39:14.438Z"
+   },
+   {
+    "userCertificationId": "16d475c0-f1fb-5349-b298-781604ef349b",
+    "name": "Sicurezza Base D.Lgs 81/08",
+    "issuer": "INAIL",
+    "issuedDate": "2018-07-18",
+    "expiresDate": "2023-08-01",
+    "credentialId": "ATT-DAE5E45DD2",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "95328df1-6eb8-4626-8b06-09c3aca867bd",
+    "name": "Certificazione EFPA European Financial Advisor (MiFID II)",
+    "issuer": "EFPA Italia",
+    "issuedDate": "2017-05-15",
+    "expiresDate": "2022-05-14",
+    "credentialId": "EFPA-EFA-6B331339",
+    "documentUri": null,
+    "metadata": {},
+    "createdAt": "2026-07-21T21:21:41.251Z",
+    "updatedAt": "2026-07-21T21:21:41.251Z"
+   },
+   {
+    "userCertificationId": "89c5f5d4-b1fa-44b5-b773-6847dfc9b302",
+    "name": "Iscrizione RUI - Sez. D (Banche e intermediari finanziari)",
+    "issuer": "IVASS",
+    "issuedDate": "2016-12-29",
+    "expiresDate": "2021-12-28",
+    "credentialId": "RUI-E-6B331339",
+    "documentUri": null,
+    "metadata": {
+     "nome_precedente": "Iscrizione RUI - Sez. E (Intermediari Assicurativi)",
+     "storia36_repair": "C4-sezione-rui"
+    },
+    "createdAt": "2026-07-21T21:21:41.251Z",
+    "updatedAt": "2026-07-28T13:37:27.349Z"
+   }
+  ],
+  "total": 9
+ }
+}

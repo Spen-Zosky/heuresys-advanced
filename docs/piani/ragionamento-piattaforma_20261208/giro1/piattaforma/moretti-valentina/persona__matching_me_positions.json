@@ -1,0 +1,86 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Moretti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/matching/me/positions",
+ "stato": 200,
+ "ms": 30,
+ "raccolto_il": "2026-12-08T06:29:10.926Z",
+ "corpo": {
+  "items": [
+   {
+    "positionId": "f1ddb5eb-8cad-4737-8639-d6c8a5400c8a",
+    "positionCode": "POS-DIR-RISKM-RSKM-1",
+    "positionTitle": "Responsabile Gestione Rischi",
+    "jobRoleId": "2b6a94e8-4934-4093-b0a1-221a19204185",
+    "score": 0.669065506595032
+   },
+   {
+    "positionId": "0088c2f9-2c13-5a7a-af68-9a2d062c2c9d",
+    "positionCode": "POS-AUDIT-HEAD",
+    "positionTitle": "Responsabile della Funzione Internal Audit",
+    "jobRoleId": "067e3232-ea51-427a-981c-adc9b278ee07",
+    "score": 0.654121034554937
+   },
+   {
+    "positionId": "20ab08da-6d2a-472d-9121-f875fb5aabcf",
+    "positionCode": "POS-CMD-DIR-COORD",
+    "positionTitle": "Responsabile della Direzione Rete Commerciale",
+    "jobRoleId": "a341b529-3911-41e8-9905-94fa8fa469a8",
+    "score": 0.6534693355199029
+   },
+   {
+    "positionId": "844dd941-652c-48b2-95a0-9e499e7a8efa",
+    "positionCode": "POS-CMD-UFF-CRED-PMI",
+    "positionTitle": "Responsabile dell'Ufficio Crediti PMI",
+    "jobRoleId": "68232354-a5e0-405b-a53d-da5ce695f146",
+    "score": 0.6516799399312657
+   },
+   {
+    "positionId": "674e3dcb-91c1-497c-9f39-655ac62c0940",
+    "positionCode": "POS-CMD-UFF-CRED-RETAIL",
+    "positionTitle": "Responsabile dell'Ufficio Crediti Retail",
+    "jobRoleId": "eb674639-6349-44b0-bd33-516586ae1efe",
+    "score": 0.6499721857797247
+   },
+   {
+    "positionId": "30d7df46-0f44-4da6-83e6-96358f1bf475",
+    "positionCode": "POS-CMD-DIR-CREDITI",
+    "positionTitle": "Responsabile della Direzione Istruttoria ed Erogazione",
+    "jobRoleId": "2bb81b9a-abbe-43a3-b717-f789fcf283fa",
+    "score": 0.6454435275411761
+   },
+   {
+    "positionId": "e63c9a87-459d-4782-ab80-2f8348fc437f",
+    "positionCode": "POS-CMD-DIR-MONIT",
+    "positionTitle": "Responsabile della Direzione Monitoraggio e Crediti Deteriorati",
+    "jobRoleId": "7cd7f026-e95a-4f14-806d-094c8cd231dd",
+    "score": 0.6447469106123668
+   },
+   {
+    "positionId": "f6400576-b355-5801-8953-5da0cbb6dadc",
+    "positionCode": "POS-LEGAL-HEAD",
+    "positionTitle": "Responsabile della Funzione Compliance",
+    "jobRoleId": "bf63b944-9911-4967-ac1a-4f1d9ca25dd1",
+    "score": 0.6429598745498449
+   },
+   {
+    "positionId": "7b318fd8-5551-479b-b06d-523b6fc9979a",
+    "positionCode": "POS-CMD-FIL-BG-CEN",
+    "positionTitle": "Direttore di Filiale",
+    "jobRoleId": "d82ebde0-a5d3-4775-986b-7406ea4bda51",
+    "score": 0.6398651839565744
+   },
+   {
+    "positionId": "441320b2-d9e0-426e-b165-b5ddeb034356",
+    "positionCode": "POS-CMD-FIL-BG-DAL",
+    "positionTitle": "Direttore di Filiale",
+    "jobRoleId": "d82ebde0-a5d3-4775-986b-7406ea4bda51",
+    "score": 0.6398651839565744
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 5
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "vista": "persona",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/me/skill-gap-scores",
+ "stato": 410,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T06:16:22.095Z",
+ "corpo": {
+  "error": {
+   "code": "JUDGMENT_SWITCHED_OFF",
+   "message": "Giudizio spento: Il punteggio del divario di competenze è spento per tutti dall'8/12/2026: misurava quante prove mancano, non quali competenze mancano. Si riaccende solo dopo una prova sui dati (giro 5 del piano).",
+   "details": {
+    "alternativa": null,
+    "motivo": "Il punteggio del divario di competenze è spento per tutti dall'8/12/2026: misurava quante prove mancano, non quali competenze mancano. Si riaccende solo dopo una prova sui dati (giro 5 del piano).",
+    "spento": "DIVARIO_COMPETENZE"
+   },
+   "requestId": "d5872905-d1dd-48f2-87c3-84036b261daa"
+  }
+ }
+}

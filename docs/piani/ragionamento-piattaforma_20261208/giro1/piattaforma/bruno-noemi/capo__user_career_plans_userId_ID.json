@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Gatti, Cristina",
+ "metodo": "GET",
+ "path": "/v1/user-career-plans?userId=046685d4-c58d-4a22-a03b-eb5e74d6f9c3",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T06:17:33.076Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "c77d1e5f-addf-413a-8739-ae669d5033c0"
+  }
+ }
+}

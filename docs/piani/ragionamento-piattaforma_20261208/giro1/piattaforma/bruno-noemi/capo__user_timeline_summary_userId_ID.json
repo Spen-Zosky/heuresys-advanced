@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Gatti, Cristina",
+ "metodo": "GET",
+ "path": "/v1/user-timeline/summary?userId=046685d4-c58d-4a22-a03b-eb5e74d6f9c3",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:17:32.919Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: timeline:read",
+   "requestId": "50d0fd80-46b9-4280-8f5b-e7be0531b2c1"
+  }
+ }
+}

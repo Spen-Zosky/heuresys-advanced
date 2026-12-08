@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Costa, Cristina",
+ "metodo": "GET",
+ "path": "/v1/performance-reviews?subjectUserId=b4499c61-10d5-4a91-b81f-cc4205376d2e",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T06:18:45.482Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: performance-review:read",
+   "requestId": "e59e2482-b5d6-4d60-b16f-637d9dfdc3bf"
+  }
+ }
+}

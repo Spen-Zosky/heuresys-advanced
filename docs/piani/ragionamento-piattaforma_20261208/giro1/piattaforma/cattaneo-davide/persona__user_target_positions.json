@@ -1,0 +1,17 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Cattaneo, Davide",
+ "metodo": "GET",
+ "path": "/v1/user-target-positions",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:18:09.765Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "6af40004-a07f-48f1-95e3-18390fa3de61"
+  }
+ }
+}

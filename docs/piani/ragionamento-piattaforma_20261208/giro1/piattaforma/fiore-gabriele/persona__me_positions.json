@@ -1,0 +1,35 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Fiore, Gabriele",
+ "metodo": "GET",
+ "path": "/v1/me/positions",
+ "stato": 200,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T06:22:07.847Z",
+ "corpo": {
+  "items": [
+   {
+    "userPositionAssignmentId": "784dd4cc-8aec-4e27-93d5-64f95ed619f4",
+    "positionId": "1a5ae4bb-6a7d-4cf3-ab3e-015443cf26a2",
+    "positionCode": "POS-FIL-BS-CEN-CONS-1",
+    "positionTitle": "Consulente di Filiale",
+    "isPrimary": true,
+    "status": "ACTIVE",
+    "startDate": "2026-08-04",
+    "endDate": null
+   },
+   {
+    "userPositionAssignmentId": "c789f120-d7a4-4520-80ec-069326d214cd",
+    "positionId": "4848a722-262b-4814-8a1b-8c214ca75334",
+    "positionCode": "POS-00000333",
+    "positionTitle": "Analista Finanziario",
+    "isPrimary": true,
+    "status": "ENDED",
+    "startDate": "2013-04-11",
+    "endDate": "2026-08-03"
+   }
+  ],
+  "total": 2
+ }
+}

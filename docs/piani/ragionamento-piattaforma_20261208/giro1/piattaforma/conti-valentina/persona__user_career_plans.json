@@ -1,0 +1,99 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/user-career-plans",
+ "stato": 200,
+ "ms": 10,
+ "raccolto_il": "2026-12-08T06:19:19.699Z",
+ "corpo": {
+  "items": [
+   {
+    "userCareerPlanId": "5575c300-5742-443e-aee7-c2252cbf0b9e",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "7202f53e-d7bb-41c4-ba80-094cb65559e3",
+    "pathId": "740e4352-dc44-4c28-ba7b-af93acf9a4b2",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "e2563f97-77a1-45f5-8711-c47f1315e78b",
+      "started_at": "2006-02-17T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2009-02-17"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "8315e830-df31-49e1-a7bc-ac4ecf250340",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "pathId": "b055a7f1-6651-4950-ae84-ee429e9696aa",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "b0cd7812-f581-451e-8445-f08bd5edf251",
+      "started_at": "2011-05-05T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2014-05-05"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "be696469-8295-41b0-8d42-0e3c63e8e23b",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "370f670e-776d-4b5f-ab78-73e6fb343e85",
+    "pathId": "740e4352-dc44-4c28-ba7b-af93acf9a4b2",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "COMPLETED",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "completed",
+      "source_id": "fe556346-ead9-443a-88cd-33d7ff0e7a76",
+      "started_at": "2006-04-21T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2009-04-21"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "cffc5ffa-b77d-4d4f-8ff9-d6be3b6ef609",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "7202f53e-d7bb-41c4-ba80-094cb65559e3",
+    "pathId": "6eff1ff1-a428-479d-ad12-9333e4cf186c",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "ffcf4ab4-9995-4772-a873-6b0141c611e2",
+      "started_at": "2006-02-17T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2009-02-17"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   }
+  ],
+  "total": 4
+ }
+}

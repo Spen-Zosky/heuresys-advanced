@@ -1,0 +1,86 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Giuliani, Walter",
+ "metodo": "GET",
+ "path": "/v1/matching/me/job-roles",
+ "stato": 200,
+ "ms": 20,
+ "raccolto_il": "2026-12-08T06:25:40.837Z",
+ "corpo": {
+  "items": [
+   {
+    "jobRoleId": "2b6a94e8-4934-4093-b0a1-221a19204185",
+    "jobRoleCode": "RTL-ROLE-RISK-MANAGER",
+    "jobRoleName": "Responsabile Gestione Rischi",
+    "seniorityLevel": "LEAD",
+    "score": 0.7072404953929238
+   },
+   {
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "jobRoleCode": "RTL-ROLE-GESTORE-PICCOLE-IMPRESE",
+    "jobRoleName": "Gestore Piccole Imprese",
+    "seniorityLevel": "MID",
+    "score": 0.6925519863085842
+   },
+   {
+    "jobRoleId": "067e3232-ea51-427a-981c-adc9b278ee07",
+    "jobRoleCode": "RTL-AUDIT",
+    "jobRoleName": "Revisore Interno",
+    "seniorityLevel": "MID",
+    "score": 0.6872784101397678
+   },
+   {
+    "jobRoleId": "7cd7f026-e95a-4f14-806d-094c8cd231dd",
+    "jobRoleCode": "RTL-ROLE-RESP-MONITORAGGIO",
+    "jobRoleName": "Responsabile Direzione Monitoraggio e Crediti Deteriorati",
+    "seniorityLevel": "LEAD",
+    "score": 0.6857752819586811
+   },
+   {
+    "jobRoleId": "2861a2ec-0b0c-4d96-8100-49b2da40c3f9",
+    "jobRoleCode": "RTL-ROLE-SPECIALISTA-FORMAZIONE",
+    "jobRoleName": "Specialista Formazione e Sviluppo",
+    "seniorityLevel": "MID",
+    "score": 0.6852720514858249
+   },
+   {
+    "jobRoleId": "dcaf40f2-2a57-4ef0-a501-dc89c83b90ab",
+    "jobRoleCode": "RTL-ROLE-SPECIALISTA-COMPLIANCE",
+    "jobRoleName": "Specialista Compliance",
+    "seniorityLevel": "MID",
+    "score": 0.6824979552359974
+   },
+   {
+    "jobRoleId": "130f56c5-dfed-4ae3-884d-d2b45c7d85ff",
+    "jobRoleCode": "RTL-ROLE-GESTORE-RECUPERO-CREDITI",
+    "jobRoleName": "Gestore Recupero Crediti",
+    "seniorityLevel": "MID",
+    "score": 0.682312786344645
+   },
+   {
+    "jobRoleId": "20d72ee0-6dfd-4707-829f-b22d82399db0",
+    "jobRoleCode": "RTL-ROLE-CONSULENTE-CLIENTELA",
+    "jobRoleName": "Consulente Clientela",
+    "seniorityLevel": "MID",
+    "score": 0.6813481938747517
+   },
+   {
+    "jobRoleId": "ac80c5fd-8bc9-44f7-8d3b-a44e7026d976",
+    "jobRoleCode": "RTL-ROLE-RESP-BILANCIO",
+    "jobRoleName": "Responsabile Direzione Bilancio e Segnalazioni",
+    "seniorityLevel": "LEAD",
+    "score": 0.681000545669951
+   },
+   {
+    "jobRoleId": "68232354-a5e0-405b-a53d-da5ce695f146",
+    "jobRoleCode": "RTL-ROLE-RESP-CREDITI-PMI",
+    "jobRoleName": "Responsabile Ufficio Crediti PMI",
+    "seniorityLevel": "LEAD",
+    "score": 0.6715529567616025
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 5
+ }
+}

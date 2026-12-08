@@ -1,0 +1,35 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Mariani, Elisa",
+ "metodo": "GET",
+ "path": "/v1/me/positions",
+ "stato": 200,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T06:26:47.989Z",
+ "corpo": {
+  "items": [
+   {
+    "userPositionAssignmentId": "01eed6a2-932c-4ee6-98a5-8dce361ec391",
+    "positionId": "92e93c02-a58e-4506-b652-e8c06bf55f1f",
+    "positionCode": "POS-FIL-MB-MON-CONS-1",
+    "positionTitle": "Responsabile Ufficio Consulenza Clienti e Fidi",
+    "isPrimary": true,
+    "status": "ACTIVE",
+    "startDate": "2026-08-04",
+    "endDate": null
+   },
+   {
+    "userPositionAssignmentId": "5dfafd13-5c3c-4ffe-b490-45e543696e8b",
+    "positionId": "0751e7c1-7b5a-4cdb-b275-b8834f6c6a7c",
+    "positionCode": "POS-00000413",
+    "positionTitle": "Consulente Investimenti",
+    "isPrimary": true,
+    "status": "ENDED",
+    "startDate": "2016-09-06",
+    "endDate": "2026-08-03"
+   }
+  ],
+  "total": 2
+ }
+}

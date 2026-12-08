@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Esposito, Alice",
+ "metodo": "GET",
+ "path": "/v1/user-target-positions?userId=4f22996f-7a39-4a08-88d3-dc4cd5645f35",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:21:40.969Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "03dfa41a-97d1-475b-b285-dc0c0a51408b"
+  }
+ }
+}

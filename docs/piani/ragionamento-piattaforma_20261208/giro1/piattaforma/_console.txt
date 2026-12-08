@@ -1,0 +1,100 @@
+(password comune letta da /home/ubuntu/.config/mod-collaudo/rtl-password-comune)
+2026-12-08T06:14:35.482Z inizio: 28 identità, base http://100.120.211.79:3023
+2026-12-08T06:14:35.730Z accesso Barbieri, Riccardo: 200 success; profili null
+2026-12-08T06:14:40.619Z   persona Barbieri, Riccardo: ok (USER)
+2026-12-08T06:15:10.626Z accesso Lombardi, Matteo: 200 success; profili null
+2026-12-08T06:15:13.590Z   capo di Barbieri, Riccardo: ok (TEAM_LEADER)
+2026-12-08T06:15:45.621Z accesso Bianchi, Luca: 200 role_selection_required; profili ["MANAGER","PROCESS_OWNER"]
+2026-12-08T06:15:50.269Z   persona Bianchi, Luca: ok (PROCESS_OWNER)
+2026-12-08T06:15:52.526Z   persona-capo Bianchi, Luca: ok (MANAGER)
+2026-12-08T06:16:20.628Z accesso Marchetti, Federica: 200 success; profili null
+2026-12-08T06:16:24.964Z   persona Marchetti, Federica: ok (CEO)
+2026-12-08T06:16:27.925Z   capo di Bianchi, Luca: ok (CEO)
+2026-12-08T06:16:31.011Z   capo di Conti, Valentina: ok (CEO)
+2026-12-08T06:16:33.922Z   capo di Esposito, Alice: ok (CEO)
+2026-12-08T06:16:36.084Z   persona-capo Marchetti, Federica: ok (CEO)
+2026-12-08T06:16:36.893Z   vertice: ok (CEO)
+2026-12-08T06:16:55.645Z accesso Bruno, Noemi: 200 success; profili null
+2026-12-08T06:16:59.832Z   persona Bruno, Noemi: ok (USER)
+2026-12-08T06:17:30.682Z accesso Gatti, Cristina: 200 success; profili null
+2026-12-08T06:17:33.545Z   capo di Bruno, Noemi: ok (BRANCH_MANAGER)
+2026-12-08T06:18:05.732Z accesso Cattaneo, Davide: 200 success; profili null
+2026-12-08T06:18:09.916Z   persona Cattaneo, Davide: ok (USER)
+2026-12-08T06:18:40.721Z accesso Costa, Cristina: 200 success; profili null
+2026-12-08T06:18:43.583Z   capo di Cattaneo, Davide: ok (BRANCH_MANAGER)
+2026-12-08T06:18:46.419Z   capo di Fiore, Gabriele: ok (BRANCH_MANAGER)
+2026-12-08T06:19:15.751Z accesso Conti, Valentina: 200 role_selection_required; profili ["HRMS_MANAGER","MANAGER"]
+2026-12-08T06:19:20.009Z   persona Conti, Valentina: ok (MANAGER)
+2026-12-08T06:19:21.984Z   persona-capo Conti, Valentina: ok (MANAGER)
+2026-12-08T06:19:25.039Z   hr su Barbieri, Riccardo: ok (HRMS_MANAGER)
+2026-12-08T06:19:27.963Z   hr su Bianchi, Luca: ok (HRMS_MANAGER)
+2026-12-08T06:19:30.872Z   hr su Bruno, Noemi: ok (HRMS_MANAGER)
+2026-12-08T06:19:33.773Z   hr su Cattaneo, Davide: ok (HRMS_MANAGER)
+2026-12-08T06:19:36.832Z   hr su Conti, Valentina: ok (HRMS_MANAGER)
+2026-12-08T06:19:39.746Z   hr su De Rosa, Andrea: ok (HRMS_MANAGER)
+2026-12-08T06:19:42.646Z   hr su Esposito, Alice: ok (HRMS_MANAGER)
+2026-12-08T06:19:45.553Z   hr su Fiore, Gabriele: ok (HRMS_MANAGER)
+2026-12-08T06:19:48.460Z   hr su Fiore, Tommaso: ok (HRMS_MANAGER)
+2026-12-08T06:19:51.360Z   hr su Gallo, Roberta: ok (HRMS_MANAGER)
+2026-12-08T06:19:54.253Z   hr su Gatti, Alessandro: ok (HRMS_MANAGER)
+2026-12-08T06:19:57.307Z   hr su Giuliani, Walter: ok (HRMS_MANAGER)
+2026-12-08T06:20:00.216Z   hr su Longo, Yuri: ok (HRMS_MANAGER)
+2026-12-08T06:20:03.119Z   hr su Marchetti, Federica: ok (HRMS_MANAGER)
+2026-12-08T06:20:06.020Z   hr su Mariani, Elisa: ok (HRMS_MANAGER)
+2026-12-08T06:20:09.122Z   hr su Martini, Riccardo: ok (HRMS_MANAGER)
+2026-12-08T06:20:12.023Z   hr su Messina, Alberto: ok (HRMS_MANAGER)
+2026-12-08T06:20:14.924Z   hr su Moretti, Valentina: ok (HRMS_MANAGER)
+2026-12-08T06:20:17.822Z   hr su Rossi, Roberta: ok (HRMS_MANAGER)
+2026-12-08T06:20:20.711Z   hr su Serra, Claudia: ok (HRMS_MANAGER)
+2026-12-08T06:20:22.234Z   hr una volta: ok (HRMS_MANAGER)
+2026-12-08T06:20:22.322Z accesso De Rosa, Andrea: 200 success; profili null
+2026-12-08T06:20:26.464Z   persona De Rosa, Andrea: ok (USER)
+2026-12-08T06:20:57.392Z accesso Ferri, Giuseppe: 200 success; profili null
+2026-12-08T06:21:00.252Z   capo di De Rosa, Andrea: ok (TEAM_LEADER)
+2026-12-08T06:21:32.352Z accesso Esposito, Alice: 200 success; profili null
+2026-12-08T06:21:36.580Z   persona Esposito, Alice: ok (TEAM_LEADER)
+2026-12-08T06:21:38.456Z   persona-capo Esposito, Alice: ok (TEAM_LEADER)
+2026-12-08T06:21:41.279Z   capo di Giuliani, Walter: ok (TEAM_LEADER)
+2026-12-08T06:22:07.352Z accesso Fiore, Gabriele: 200 success; profili null
+2026-12-08T06:22:11.525Z   persona Fiore, Gabriele: ok (USER)
+2026-12-08T06:22:42.389Z accesso Fiore, Tommaso: 200 success; profili null
+2026-12-08T06:22:46.603Z   persona Fiore, Tommaso: ok (BRANCH_MANAGER)
+2026-12-08T06:22:48.482Z   persona-capo Fiore, Tommaso: ok (BRANCH_MANAGER)
+2026-12-08T06:23:17.414Z accesso Martini, Riccardo: 200 success; profili null
+2026-12-08T06:23:21.659Z   persona Martini, Riccardo: ok (MANAGER)
+2026-12-08T06:23:24.605Z   capo di Fiore, Tommaso: ok (MANAGER)
+2026-12-08T06:23:27.516Z   capo di Gatti, Alessandro: ok (MANAGER)
+2026-12-08T06:23:29.605Z   persona-capo Martini, Riccardo: ok (MANAGER)
+2026-12-08T06:23:32.523Z   capo di Moretti, Valentina: ok (MANAGER)
+2026-12-08T06:23:52.413Z accesso Gallo, Roberta: 200 success; profili null
+2026-12-08T06:23:56.573Z   persona Gallo, Roberta: ok (USER)
+2026-12-08T06:24:27.431Z accesso Fabbri, Daniela: 200 success; profili null
+2026-12-08T06:24:30.273Z   capo di Gallo, Roberta: ok (BRANCH_MANAGER)
+2026-12-08T06:24:33.093Z   capo di Longo, Yuri: ok (BRANCH_MANAGER)
+2026-12-08T06:25:02.502Z accesso Gatti, Alessandro: 200 success; profili null
+2026-12-08T06:25:06.727Z   persona Gatti, Alessandro: ok (BRANCH_MANAGER)
+2026-12-08T06:25:08.611Z   persona-capo Gatti, Alessandro: ok (BRANCH_MANAGER)
+2026-12-08T06:25:11.452Z   capo di Mariani, Elisa: ok (BRANCH_MANAGER)
+2026-12-08T06:25:37.461Z accesso Giuliani, Walter: 200 success; profili null
+2026-12-08T06:25:41.618Z   persona Giuliani, Walter: ok (USER)
+2026-12-08T06:26:12.486Z accesso Longo, Yuri: 200 success; profili null
+2026-12-08T06:26:16.640Z   persona Longo, Yuri: ok (USER)
+2026-12-08T06:26:47.493Z accesso Mariani, Elisa: 200 success; profili null
+2026-12-08T06:26:51.647Z   persona Mariani, Elisa: ok (USER)
+2026-12-08T06:27:22.506Z accesso Caputo, Sergio: 200 success; profili null
+2026-12-08T06:27:25.622Z   capo di Martini, Riccardo: ok (MANAGER)
+2026-12-08T06:27:57.731Z accesso Messina, Alberto: 200 success; profili null
+2026-12-08T06:28:02.056Z   persona Messina, Alberto: ok (USER)
+2026-12-08T06:28:32.623Z accesso Cattaneo, Benedetta: 200 success; profili null
+2026-12-08T06:28:35.484Z   capo di Messina, Alberto: ok (TEAM_LEADER)
+2026-12-08T06:28:38.323Z   capo di Rossi, Roberta: ok (TEAM_LEADER)
+2026-12-08T06:29:07.665Z accesso Moretti, Valentina: 200 success; profili null
+2026-12-08T06:29:11.893Z   persona Moretti, Valentina: ok (USER)
+2026-12-08T06:29:42.641Z accesso Rossi, Roberta: 200 success; profili null
+2026-12-08T06:29:46.815Z   persona Rossi, Roberta: ok (USER)
+2026-12-08T06:30:17.614Z accesso Serra, Claudia: 200 success; profili null
+2026-12-08T06:30:21.851Z   persona Serra, Claudia: ok (MANAGER)
+2026-12-08T06:30:23.864Z   persona-capo Serra, Claudia: ok (MANAGER)
+2026-12-08T06:30:52.628Z accesso Caputo, Paolo: 200 success; profili null
+2026-12-08T06:30:55.562Z   capo di Serra, Claudia: ok (MANAGER)
+2026-12-08T06:30:55.562Z fine: 28 accessi

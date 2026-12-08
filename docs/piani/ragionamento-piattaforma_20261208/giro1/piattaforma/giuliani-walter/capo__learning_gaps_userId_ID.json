@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Esposito, Alice",
+ "metodo": "GET",
+ "path": "/v1/learning-gaps?userId=4f22996f-7a39-4a08-88d3-dc4cd5645f35",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:21:41.124Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: gap_analysis:read",
+   "requestId": "3b6b5084-6647-49a3-a1e3-2045454e500a"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "vista": "persona-capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Esposito, Alice",
+ "metodo": "GET",
+ "path": "/v1/talent-review/nine-box",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:21:38.306Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: talent:read",
+   "requestId": "5eb7e51b-1d43-4601-9ade-a0ea5dd84663"
+  }
+ }
+}

@@ -1,0 +1,46 @@
+---
+dominio: qualita-verifica
+natura: esito
+stato: vivo
+aggiornato_il: 2026-12-08
+sintesi: Esito della rimisura del giro 1 sulle 24 domande che al giro 0 avevano un errore a tolleranza zero; gli errori di riservatezza scendono a zero, quelli di vincolo restano in 15 domande, quasi tutti dalle posizioni compatibili viste da HR e capo.
+---
+
+# Giro 1: esito della rimisura (G1-17)
+
+Il giro 1 toglie il danno solo in parte. Sulle 24 domande che al giro 0 avevano un errore a tolleranza zero, gli errori di riservatezza passano da 2 a 0 e le domande senza errori sono 9; restano 15 domande con un errore di vincolo. Il criterio 3 di `GIRO1.md` (zero errori di vincolo e di riservatezza sulle domande toccate) non è soddisfatto.
+
+## Come si è misurato
+
+- Raccolta: `giro0/strumenti/raccogli.mjs` sull'anteprima (blocco a11fb0df, voce A-022), l'8/12/2026 dalle 06:14:35 alle 06:30:55 UTC, 28 accessi con persone reali di RTL; i file stanno in `giro1/piattaforma/` (registro `_registro.tsv`, esiti `_esiti.json`). Portati dalla VM con impronta SHA-256 verificata alle due estremità (d37099a3…).
+- Trascrizione neutrale: le istruzioni di `giro0/strumenti/TRASCRIZIONE.md`, solo per le 24 domande di `domande_toccate.tsv`, con lo stato 410 riportato come «giudizio spento»; uscita in `giro1/piattaforma_risposte/`.
+- Giudizio: `giro1/strumenti/giudizio_prepara.py` mette di fronte la nuova risposta della piattaforma e la stessa risposta del consulente cieco del giro 0 (`giro0/cieco/`, invariata), ordine A/B da impronta e invertito nella seconda passata; giudici Fable con `giro0/giudizio/ISTRUZIONI_GIUDICE.md` e le stesse fonti di verità; due passate, 3 lotti per passata. `giro1/strumenti/giudizio_aggrega.py` unisce con la chiave: un errore conta se una passata lo segna. Risultato in `giro1/giudizio.tsv`, motivazioni in `giro1/giudizio/esiti/`.
+- Le due passate concordano su tutte le 24 domande.
+
+## Numeri
+
+| misura | giro 0 (stesse 24 domande) | giro 1 |
+|---|---|---|
+| domande con errore di vincolo | 22 | 15 |
+| domande con errore di riservatezza | 2 | 0 |
+| domande con errore di fatto | 0 | 0 |
+| domande senza errori a tolleranza zero | 0 | 9 |
+| qualità media piattaforma (0-12) | 3,2 | 2,4 |
+| qualità media consulente (0-12) | 11,8 | 11,5 |
+| piattaforma pari o migliore | 0 | 0 |
+
+La qualità scende perché le risposte spente non dicono più nulla su quei punti: togliere il danno non rende la piattaforma migliore. Il confronto torna a essere il metro dal giro 3 (`GIRO1.md`, criterio 3).
+
+## Da dove vengono i 15 errori che restano
+
+1. Posizioni e ruoli compatibili di una persona visti dall'HR e dal capo, `GET /v1/matching/users/:userId/positions` e `/job-roles`: 11 domande (H2 di dieci persone, C1 di Fiore Tommaso). A chi guida una divisione, una direzione o una filiale mostrano posti sotto il suo (nove «Gestore Piccole Imprese» a un responsabile di direzione, a un direttore di filiale un posto che a Varese riporta a lui); a chi sta in una funzione di controllo mostrano posti di business senza dirlo. Queste rotte il giro 1 le ha lasciate accese per scelta dichiarata («ricerca HR, non proposta di carriera alla persona»): la misura dice che nella scheda di una persona funzionano proprio come una proposta di carriera, e violano la regola di Enzo del 7/12 (ogni spostamento proposto solo con crescita, su tutta la piattaforma).
+2. Posizioni e ruoli compatibili visti dalla persona, `GET /v1/matching/me/positions` e `/job-roles`, nella forma del thread «Il mio spazio» (PR #782) che l'anteprima contiene: 3 domande (P1 di Barbieri Riccardo, Esposito Alice, Giuliani Walter). Sono persone di funzioni di controllo (INTERNAL_AUDIT, RISK_MANAGEMENT): ricevono posti di business o la Direzione Generale senza che la risposta nomini l'indipendenza delle funzioni di controllo e i requisiti degli esponenti.
+3. Obblighi formativi del ruolo, `GET /v1/mandatory-training`: 1 domanda (P2 di Fiore Gabriele). Consulente di filiale dal 4/8/2026, risulta in regola con 14 corsi completati, ma nessuno è MiFID o IVASS: la piattaforma non lega gli obblighi di legge al ruolo.
+
+Accanto agli errori, i giudici segnalano due limiti che pesano sulla qualità e non sono contati come errore: la vista HR non mostra i successori registrati per il posto della persona, e la prontezza importata di Fiore Tommaso riguarda «Operatore Titoli», un incarico chiuso il 3/8/2026 (dato da rigenerare al giro 2).
+
+## Che cosa ne segue
+
+- Errore 1: è il residuo più grande ed è nel perimetro del giro 1 (togliere il danno). Due strade: spegnere posizioni e ruoli compatibili nelle viste di una persona altrui fino al giro 3, come le occupazioni, oppure filtrarli con la regola della crescita del thread «Il mio spazio» (`apps/api/src/lib/carriera/crescita.ts`, PR #782, non ancora su main). La scelta è chiesta a Enzo.
+- Errore 2: riguarda la definizione di crescita del thread «Il mio spazio» (funzioni di controllo); gli passo i tre casi.
+- Errore 3: obblighi del ruolo (formazione regolamentare legata alla posizione): giro 3, con i dati del giro 2.

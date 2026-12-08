@@ -1,0 +1,50 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Gallo, Roberta",
+ "metodo": "GET",
+ "path": "/v1/mandatory-training",
+ "stato": 200,
+ "ms": 12,
+ "raccolto_il": "2026-12-08T06:23:56.112Z",
+ "corpo": {
+  "totals": {
+   "all": 21,
+   "people": 1,
+   "byState": {
+    "COMPLETATA": 19,
+    "ESONERATA": 0,
+    "SCADUTA": 1,
+    "IN_SCADENZA": 0,
+    "IN_CORSO": 1,
+    "DA_INIZIARE": 0
+   }
+  },
+  "items": [
+   {
+    "assignmentId": "f7a9f9c3-5c2a-5db7-bc39-d0025adccea1",
+    "userId": "69a302ac-46fb-4428-8b1f-b94e80a5e048",
+    "userName": "Gallo, Roberta",
+    "unitId": "eca7f20e-c4aa-4923-b3f8-7d6d8d4c2fdc",
+    "unitName": "Filiale Milano Porta Romana",
+    "title": "Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula",
+    "kind": "MODULO",
+    "deadline": "2026-07-31",
+    "daysLeft": -130,
+    "state": "SCADUTA"
+   },
+   {
+    "assignmentId": "6fa2b702-54fd-4722-823a-2318c4753c0a",
+    "userId": "69a302ac-46fb-4428-8b1f-b94e80a5e048",
+    "userName": "Gallo, Roberta",
+    "unitId": "eca7f20e-c4aa-4923-b3f8-7d6d8d4c2fdc",
+    "unitName": "Filiale Milano Porta Romana",
+    "title": "Gestione del contante e riconoscimento delle banconote false",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   }
+  ]
+ }
+}

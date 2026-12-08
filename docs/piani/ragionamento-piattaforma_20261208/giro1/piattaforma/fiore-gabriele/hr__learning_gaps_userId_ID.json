@@ -1,0 +1,162 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/learning-gaps?userId=b4499c61-10d5-4a91-b81f-cc4205376d2e",
+ "stato": 200,
+ "ms": 10,
+ "raccolto_il": "2026-12-08T06:19:45.396Z",
+ "corpo": {
+  "items": [
+   {
+    "learningGapId": "c4cc4d53-f591-4651-8acf-1ef02a7ab9cf",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "b4499c61-10d5-4a91-b81f-cc4205376d2e",
+    "userName": "Fiore, Gabriele",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Negotiation",
+      "currentLevel": 3,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Leadership",
+      "currentLevel": 2,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": 1,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Technical Architecture",
+      "currentLevel": 2,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": 2,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "significant"
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 91.23,
+    "severity": "LOW",
+    "detectedAt": "2026-01-27T09:08:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "403d164c-641f-4f8a-b32d-cf47a951b41b",
+      "skill_gaps": [
+       {
+        "skill_name": "Negotiation",
+        "gap_severity": "minor",
+        "target_level": 4,
+        "current_level": 3
+       },
+       {
+        "skill_name": "Leadership",
+        "gap_severity": "minor",
+        "target_level": 4,
+        "current_level": 2
+       },
+       {
+        "skill_name": "Project Management",
+        "gap_severity": "minor",
+        "target_level": 5,
+        "current_level": 1
+       },
+       {
+        "skill_name": "Technical Architecture",
+        "gap_severity": "minor",
+        "target_level": 3,
+        "current_level": 2
+       },
+       {
+        "skill_name": "Project Management",
+        "gap_severity": "significant",
+        "target_level": 4,
+        "current_level": 2
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "team_benchmark",
+      "coverage_score": 64.77,
+      "proficiency_score": 86.44
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   },
+   {
+    "learningGapId": "473fcac6-5964-4d31-aad6-5d28e896f776",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "b4499c61-10d5-4a91-b81f-cc4205376d2e",
+    "userName": "Fiore, Gabriele",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Leadership",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 2,
+      "gapSeverity": null
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 1,
+      "gapSeverity": null
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 70.1,
+    "severity": "MEDIUM",
+    "detectedAt": "2025-03-31T13:38:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "0e751660-a24f-4031-ad4a-bd0ea54c36c0",
+      "skill_gaps": [
+       {
+        "gap": 2,
+        "skill": "Leadership"
+       },
+       {
+        "gap": 1,
+        "skill": "Project Management"
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "individual",
+      "coverage_score": 52.9,
+      "proficiency_score": 97.3
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   }
+  ],
+  "total": 2
+ }
+}

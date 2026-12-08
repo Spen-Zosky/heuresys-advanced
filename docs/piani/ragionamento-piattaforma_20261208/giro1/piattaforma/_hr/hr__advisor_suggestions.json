@@ -1,0 +1,3579 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/advisor/suggestions",
+ "stato": 200,
+ "ms": 146,
+ "raccolto_il": "2026-12-08T06:20:20.857Z",
+ "corpo": {
+  "items": [
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "fc9e23e1-eea9-53c8-b918-fed1f1f0c1b9",
+    "subjectLabel": "dirigere le attività operative",
+    "priority": 90.32,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "dirigere le attività operative",
+     "positions": 3,
+     "critical": 3
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "fc9e23e1-eea9-53c8-b918-fed1f1f0c1b9",
+      "subjectLabel": "dirigere le attività operative",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "fc9e23e1-eea9-53c8-b918-fed1f1f0c1b9",
+      "subjectLabel": "dirigere le attività operative",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "fc9e23e1-eea9-53c8-b918-fed1f1f0c1b9",
+      "subjectLabel": "dirigere le attività operative",
+      "field": "evidence.positionsRequiring",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "9902ea26-1efc-5e2a-aa38-7854d12218bc",
+    "subjectLabel": "fornire consulenza su questioni commerciali o operative",
+    "priority": 90.11,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "fornire consulenza su questioni commerciali o operative",
+     "positions": 1,
+     "critical": 1
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "9902ea26-1efc-5e2a-aa38-7854d12218bc",
+      "subjectLabel": "fornire consulenza su questioni commerciali o operative",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "9902ea26-1efc-5e2a-aa38-7854d12218bc",
+      "subjectLabel": "fornire consulenza su questioni commerciali o operative",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "9902ea26-1efc-5e2a-aa38-7854d12218bc",
+      "subjectLabel": "fornire consulenza su questioni commerciali o operative",
+      "field": "evidence.positionsRequiring",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "72bf246b-3a56-5591-b9d6-79913612164a",
+    "subjectLabel": "progettare sistemi e applicazioni tic",
+    "priority": 90.11,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "progettare sistemi e applicazioni tic",
+     "positions": 1,
+     "critical": 1
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "72bf246b-3a56-5591-b9d6-79913612164a",
+      "subjectLabel": "progettare sistemi e applicazioni tic",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "72bf246b-3a56-5591-b9d6-79913612164a",
+      "subjectLabel": "progettare sistemi e applicazioni tic",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "72bf246b-3a56-5591-b9d6-79913612164a",
+      "subjectLabel": "progettare sistemi e applicazioni tic",
+      "field": "evidence.positionsRequiring",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "6d51aaf3-3fcd-5de9-9f4e-af70dc0602d9",
+    "subjectLabel": "protezione delle persone e dei beni",
+    "priority": 90.11,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "protezione delle persone e dei beni",
+     "positions": 1,
+     "critical": 1
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "6d51aaf3-3fcd-5de9-9f4e-af70dc0602d9",
+      "subjectLabel": "protezione delle persone e dei beni",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "6d51aaf3-3fcd-5de9-9f4e-af70dc0602d9",
+      "subjectLabel": "protezione delle persone e dei beni",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "6d51aaf3-3fcd-5de9-9f4e-af70dc0602d9",
+      "subjectLabel": "protezione delle persone e dei beni",
+      "field": "evidence.positionsRequiring",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "68b70992-2a74-5fdd-8817-a79e4051ee13",
+    "subjectLabel": "sviluppare obiettivi e strategie",
+    "priority": 90.11,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "sviluppare obiettivi e strategie",
+     "positions": 1,
+     "critical": 1
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "68b70992-2a74-5fdd-8817-a79e4051ee13",
+      "subjectLabel": "sviluppare obiettivi e strategie",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "68b70992-2a74-5fdd-8817-a79e4051ee13",
+      "subjectLabel": "sviluppare obiettivi e strategie",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "68b70992-2a74-5fdd-8817-a79e4051ee13",
+      "subjectLabel": "sviluppare obiettivi e strategie",
+      "field": "evidence.positionsRequiring",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "c3f1417c-45b5-55ed-8dea-47d3b6694eee",
+    "subjectLabel": "monitorare gli sviluppi nel settore di competenza",
+    "priority": 82.93,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "monitorare gli sviluppi nel settore di competenza",
+     "positions": 4,
+     "critical": 3
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "c3f1417c-45b5-55ed-8dea-47d3b6694eee",
+      "subjectLabel": "monitorare gli sviluppi nel settore di competenza",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "c3f1417c-45b5-55ed-8dea-47d3b6694eee",
+      "subjectLabel": "monitorare gli sviluppi nel settore di competenza",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "c3f1417c-45b5-55ed-8dea-47d3b6694eee",
+      "subjectLabel": "monitorare gli sviluppi nel settore di competenza",
+      "field": "evidence.positionsRequiring",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "25b2c506-b1f7-5a9d-996a-7ef86d27ca9d",
+    "subjectLabel": "sviluppare piani di interventi di contingenza e di emergenza",
+    "priority": 82.93,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "sviluppare piani di interventi di contingenza e di emergenza",
+     "positions": 4,
+     "critical": 3
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "25b2c506-b1f7-5a9d-996a-7ef86d27ca9d",
+      "subjectLabel": "sviluppare piani di interventi di contingenza e di emergenza",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "25b2c506-b1f7-5a9d-996a-7ef86d27ca9d",
+      "subjectLabel": "sviluppare piani di interventi di contingenza e di emergenza",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "25b2c506-b1f7-5a9d-996a-7ef86d27ca9d",
+      "subjectLabel": "sviluppare piani di interventi di contingenza e di emergenza",
+      "field": "evidence.positionsRequiring",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "eca9fcc6-dca5-5136-be1a-d5c9fee253fe",
+    "subjectLabel": "proteggere dispositivi ict",
+    "priority": 80.32,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "proteggere dispositivi ict",
+     "positions": 3,
+     "critical": 2
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "eca9fcc6-dca5-5136-be1a-d5c9fee253fe",
+      "subjectLabel": "proteggere dispositivi ict",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "eca9fcc6-dca5-5136-be1a-d5c9fee253fe",
+      "subjectLabel": "proteggere dispositivi ict",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "eca9fcc6-dca5-5136-be1a-d5c9fee253fe",
+      "subjectLabel": "proteggere dispositivi ict",
+      "field": "evidence.positionsRequiring",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "ruleId": "LAGGING_UNIT_INTERVENE",
+    "subjectType": "ORG_UNIT",
+    "subjectId": "81768905-c4ac-4fec-8332-d5d2875a881c",
+    "subjectLabel": "Direzione Risorse Umane",
+    "priority": 80,
+    "headlineKey": "advisor.rule.laggingUnitIntervene",
+    "headlineParams": {
+     "unit": "Direzione Risorse Umane",
+     "index": 58.1,
+     "dimension": "stability",
+     "dimensionScore": 0
+    },
+    "citations": [
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "81768905-c4ac-4fec-8332-d5d2875a881c",
+      "subjectLabel": "Direzione Risorse Umane",
+      "field": "index",
+      "value": 58.11
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "81768905-c4ac-4fec-8332-d5d2875a881c",
+      "subjectLabel": "Direzione Risorse Umane",
+      "field": "standing",
+      "value": "LAGGING"
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "81768905-c4ac-4fec-8332-d5d2875a881c",
+      "subjectLabel": "Direzione Risorse Umane",
+      "field": "dimensions.stability.score",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "ruleId": "LAGGING_UNIT_INTERVENE",
+    "subjectType": "ORG_UNIT",
+    "subjectId": "d9e12877-0a83-48d1-948b-2dca7fcc5941",
+    "subjectLabel": "Ufficio Amministrazione del Personale",
+    "priority": 79.08,
+    "headlineKey": "advisor.rule.laggingUnitIntervene",
+    "headlineParams": {
+     "unit": "Ufficio Amministrazione del Personale",
+     "index": 70.5,
+     "dimension": "performance",
+     "dimensionScore": 34.3
+    },
+    "citations": [
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "d9e12877-0a83-48d1-948b-2dca7fcc5941",
+      "subjectLabel": "Ufficio Amministrazione del Personale",
+      "field": "index",
+      "value": 70.54
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "d9e12877-0a83-48d1-948b-2dca7fcc5941",
+      "subjectLabel": "Ufficio Amministrazione del Personale",
+      "field": "standing",
+      "value": "LAGGING"
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "d9e12877-0a83-48d1-948b-2dca7fcc5941",
+      "subjectLabel": "Ufficio Amministrazione del Personale",
+      "field": "dimensions.performance.score",
+      "value": 0.3433
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "91324804-049e-5518-b44f-3eeb739eafea",
+    "subjectLabel": "attuare nuove procedure o nuovi processi",
+    "priority": 78.53,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "attuare nuove procedure o nuovi processi",
+     "positions": 5,
+     "critical": 3
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "91324804-049e-5518-b44f-3eeb739eafea",
+      "subjectLabel": "attuare nuove procedure o nuovi processi",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "91324804-049e-5518-b44f-3eeb739eafea",
+      "subjectLabel": "attuare nuove procedure o nuovi processi",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "91324804-049e-5518-b44f-3eeb739eafea",
+      "subjectLabel": "attuare nuove procedure o nuovi processi",
+      "field": "evidence.positionsRequiring",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "ruleId": "LAGGING_UNIT_INTERVENE",
+    "subjectType": "ORG_UNIT",
+    "subjectId": "b3297610-3b98-4293-a6da-07677308764b",
+    "subjectLabel": "Direzione Organizzazione e Processi",
+    "priority": 78.16,
+    "headlineKey": "advisor.rule.laggingUnitIntervene",
+    "headlineParams": {
+     "unit": "Direzione Organizzazione e Processi",
+     "index": 71.8,
+     "dimension": "performance",
+     "dimensionScore": 39.3
+    },
+    "citations": [
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "b3297610-3b98-4293-a6da-07677308764b",
+      "subjectLabel": "Direzione Organizzazione e Processi",
+      "field": "index",
+      "value": 71.8
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "b3297610-3b98-4293-a6da-07677308764b",
+      "subjectLabel": "Direzione Organizzazione e Processi",
+      "field": "standing",
+      "value": "LAGGING"
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "b3297610-3b98-4293-a6da-07677308764b",
+      "subjectLabel": "Direzione Organizzazione e Processi",
+      "field": "dimensions.performance.score",
+      "value": 0.3931
+     }
+    ]
+   },
+   {
+    "ruleId": "LAGGING_UNIT_INTERVENE",
+    "subjectType": "ORG_UNIT",
+    "subjectId": "71a5c281-9ff3-4a65-a973-8339a8423ce2",
+    "subjectLabel": "Filiale Dalmine",
+    "priority": 77.24,
+    "headlineKey": "advisor.rule.laggingUnitIntervene",
+    "headlineParams": {
+     "unit": "Filiale Dalmine",
+     "index": 75.1,
+     "dimension": "performance",
+     "dimensionScore": 44.7
+    },
+    "citations": [
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "71a5c281-9ff3-4a65-a973-8339a8423ce2",
+      "subjectLabel": "Filiale Dalmine",
+      "field": "index",
+      "value": 75.05
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "71a5c281-9ff3-4a65-a973-8339a8423ce2",
+      "subjectLabel": "Filiale Dalmine",
+      "field": "standing",
+      "value": "LAGGING"
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "71a5c281-9ff3-4a65-a973-8339a8423ce2",
+      "subjectLabel": "Filiale Dalmine",
+      "field": "dimensions.performance.score",
+      "value": 0.4465
+     }
+    ]
+   },
+   {
+    "ruleId": "LAGGING_UNIT_INTERVENE",
+    "subjectType": "ORG_UNIT",
+    "subjectId": "3aaaff5a-f38c-4ec3-b880-3df88231b63a",
+    "subjectLabel": "Ufficio Sviluppo e Formazione",
+    "priority": 76.31,
+    "headlineKey": "advisor.rule.laggingUnitIntervene",
+    "headlineParams": {
+     "unit": "Ufficio Sviluppo e Formazione",
+     "index": 75.1,
+     "dimension": "performance",
+     "dimensionScore": 33.6
+    },
+    "citations": [
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "3aaaff5a-f38c-4ec3-b880-3df88231b63a",
+      "subjectLabel": "Ufficio Sviluppo e Formazione",
+      "field": "index",
+      "value": 75.06
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "3aaaff5a-f38c-4ec3-b880-3df88231b63a",
+      "subjectLabel": "Ufficio Sviluppo e Formazione",
+      "field": "standing",
+      "value": "LAGGING"
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "3aaaff5a-f38c-4ec3-b880-3df88231b63a",
+      "subjectLabel": "Ufficio Sviluppo e Formazione",
+      "field": "dimensions.performance.score",
+      "value": 0.3363
+     }
+    ]
+   },
+   {
+    "ruleId": "LAGGING_UNIT_INTERVENE",
+    "subjectType": "ORG_UNIT",
+    "subjectId": "705e9e85-1e8f-4981-9fc7-cc34d9c1f6a3",
+    "subjectLabel": "Filiale Milano Sempione",
+    "priority": 75.39,
+    "headlineKey": "advisor.rule.laggingUnitIntervene",
+    "headlineParams": {
+     "unit": "Filiale Milano Sempione",
+     "index": 76,
+     "dimension": "performance",
+     "dimensionScore": 51.1
+    },
+    "citations": [
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "705e9e85-1e8f-4981-9fc7-cc34d9c1f6a3",
+      "subjectLabel": "Filiale Milano Sempione",
+      "field": "index",
+      "value": 75.98
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "705e9e85-1e8f-4981-9fc7-cc34d9c1f6a3",
+      "subjectLabel": "Filiale Milano Sempione",
+      "field": "standing",
+      "value": "LAGGING"
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "705e9e85-1e8f-4981-9fc7-cc34d9c1f6a3",
+      "subjectLabel": "Filiale Milano Sempione",
+      "field": "dimensions.performance.score",
+      "value": 0.5112
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "c72007a9-8f41-54a4-b392-062b182ac40a",
+    "subjectLabel": "dirigere, supervisionare e coordinare progetti",
+    "priority": 75.21,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "dirigere, supervisionare e coordinare progetti",
+     "positions": 2,
+     "critical": 1
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "c72007a9-8f41-54a4-b392-062b182ac40a",
+      "subjectLabel": "dirigere, supervisionare e coordinare progetti",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "c72007a9-8f41-54a4-b392-062b182ac40a",
+      "subjectLabel": "dirigere, supervisionare e coordinare progetti",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "c72007a9-8f41-54a4-b392-062b182ac40a",
+      "subjectLabel": "dirigere, supervisionare e coordinare progetti",
+      "field": "evidence.positionsRequiring",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "776a07e0-0e41-50ff-8056-0e5d16aabeba",
+    "subjectLabel": "lavoro d'ufficio e di segreteria",
+    "priority": 75.21,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "lavoro d'ufficio e di segreteria",
+     "positions": 2,
+     "critical": 1
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "776a07e0-0e41-50ff-8056-0e5d16aabeba",
+      "subjectLabel": "lavoro d'ufficio e di segreteria",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "776a07e0-0e41-50ff-8056-0e5d16aabeba",
+      "subjectLabel": "lavoro d'ufficio e di segreteria",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "776a07e0-0e41-50ff-8056-0e5d16aabeba",
+      "subjectLabel": "lavoro d'ufficio e di segreteria",
+      "field": "evidence.positionsRequiring",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "debfc4ef-9224-599f-9e50-599fb0da1f30",
+    "subjectLabel": "sviluppare programmi educativi",
+    "priority": 75.21,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "sviluppare programmi educativi",
+     "positions": 2,
+     "critical": 1
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "debfc4ef-9224-599f-9e50-599fb0da1f30",
+      "subjectLabel": "sviluppare programmi educativi",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "debfc4ef-9224-599f-9e50-599fb0da1f30",
+      "subjectLabel": "sviluppare programmi educativi",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "debfc4ef-9224-599f-9e50-599fb0da1f30",
+      "subjectLabel": "sviluppare programmi educativi",
+      "field": "evidence.positionsRequiring",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "ruleId": "LAGGING_UNIT_INTERVENE",
+    "subjectType": "ORG_UNIT",
+    "subjectId": "c26c794a-e2e4-4453-ac6d-2d31f57c36e4",
+    "subjectLabel": "Direzione Compliance e Protezione Dati",
+    "priority": 74.47,
+    "headlineKey": "advisor.rule.laggingUnitIntervene",
+    "headlineParams": {
+     "unit": "Direzione Compliance e Protezione Dati",
+     "index": 76.4,
+     "dimension": "performance",
+     "dimensionScore": 53.6
+    },
+    "citations": [
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "c26c794a-e2e4-4453-ac6d-2d31f57c36e4",
+      "subjectLabel": "Direzione Compliance e Protezione Dati",
+      "field": "index",
+      "value": 76.42
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "c26c794a-e2e4-4453-ac6d-2d31f57c36e4",
+      "subjectLabel": "Direzione Compliance e Protezione Dati",
+      "field": "standing",
+      "value": "LAGGING"
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "c26c794a-e2e4-4453-ac6d-2d31f57c36e4",
+      "subjectLabel": "Direzione Compliance e Protezione Dati",
+      "field": "dimensions.performance.score",
+      "value": 0.5361
+     }
+    ]
+   },
+   {
+    "ruleId": "LAGGING_UNIT_INTERVENE",
+    "subjectType": "ORG_UNIT",
+    "subjectId": "8416e7d4-ded9-4f50-9199-b513ffa64da9",
+    "subjectLabel": "Filiale Sesto San Giovanni",
+    "priority": 73.55,
+    "headlineKey": "advisor.rule.laggingUnitIntervene",
+    "headlineParams": {
+     "unit": "Filiale Sesto San Giovanni",
+     "index": 76.7,
+     "dimension": "performance",
+     "dimensionScore": 53.4
+    },
+    "citations": [
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "8416e7d4-ded9-4f50-9199-b513ffa64da9",
+      "subjectLabel": "Filiale Sesto San Giovanni",
+      "field": "index",
+      "value": 76.65
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "8416e7d4-ded9-4f50-9199-b513ffa64da9",
+      "subjectLabel": "Filiale Sesto San Giovanni",
+      "field": "standing",
+      "value": "LAGGING"
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "8416e7d4-ded9-4f50-9199-b513ffa64da9",
+      "subjectLabel": "Filiale Sesto San Giovanni",
+      "field": "dimensions.performance.score",
+      "value": 0.5337
+     }
+    ]
+   },
+   {
+    "ruleId": "LAGGING_UNIT_INTERVENE",
+    "subjectType": "ORG_UNIT",
+    "subjectId": "ebd6d8a1-be2b-4ebc-af2e-cb9f29841760",
+    "subjectLabel": "Direzione Affari Legali e Societari",
+    "priority": 72.63,
+    "headlineKey": "advisor.rule.laggingUnitIntervene",
+    "headlineParams": {
+     "unit": "Direzione Affari Legali e Societari",
+     "index": 76.9,
+     "dimension": "performance",
+     "dimensionScore": 59.7
+    },
+    "citations": [
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "ebd6d8a1-be2b-4ebc-af2e-cb9f29841760",
+      "subjectLabel": "Direzione Affari Legali e Societari",
+      "field": "index",
+      "value": 76.85
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "ebd6d8a1-be2b-4ebc-af2e-cb9f29841760",
+      "subjectLabel": "Direzione Affari Legali e Societari",
+      "field": "standing",
+      "value": "LAGGING"
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "ebd6d8a1-be2b-4ebc-af2e-cb9f29841760",
+      "subjectLabel": "Direzione Affari Legali e Societari",
+      "field": "dimensions.performance.score",
+      "value": 0.5972
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "52b48bcd-3a41-5589-9994-14e431ab903f",
+    "subjectLabel": "elaborare politiche e procedure operative",
+    "priority": 72.53,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "elaborare politiche e procedure operative",
+     "positions": 5,
+     "critical": 2
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "52b48bcd-3a41-5589-9994-14e431ab903f",
+      "subjectLabel": "elaborare politiche e procedure operative",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "52b48bcd-3a41-5589-9994-14e431ab903f",
+      "subjectLabel": "elaborare politiche e procedure operative",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "52b48bcd-3a41-5589-9994-14e431ab903f",
+      "subjectLabel": "elaborare politiche e procedure operative",
+      "field": "evidence.positionsRequiring",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "ruleId": "LAGGING_UNIT_INTERVENE",
+    "subjectType": "ORG_UNIT",
+    "subjectId": "4a075f61-a36f-459e-aee1-f7a857a47ae1",
+    "subjectLabel": "Direzione Antiriciclaggio",
+    "priority": 71.71,
+    "headlineKey": "advisor.rule.laggingUnitIntervene",
+    "headlineParams": {
+     "unit": "Direzione Antiriciclaggio",
+     "index": 76.9,
+     "dimension": "performance",
+     "dimensionScore": 45.5
+    },
+    "citations": [
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "4a075f61-a36f-459e-aee1-f7a857a47ae1",
+      "subjectLabel": "Direzione Antiriciclaggio",
+      "field": "index",
+      "value": 76.87
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "4a075f61-a36f-459e-aee1-f7a857a47ae1",
+      "subjectLabel": "Direzione Antiriciclaggio",
+      "field": "standing",
+      "value": "LAGGING"
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "4a075f61-a36f-459e-aee1-f7a857a47ae1",
+      "subjectLabel": "Direzione Antiriciclaggio",
+      "field": "dimensions.performance.score",
+      "value": 0.4546
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "48d5e279-fa69-5a1d-b088-b3c5fe2a1f75",
+    "subjectLabel": "banca, finanza e assicurazioni",
+    "priority": 71.24,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "banca, finanza e assicurazioni",
+     "positions": 121,
+     "critical": 5
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "48d5e279-fa69-5a1d-b088-b3c5fe2a1f75",
+      "subjectLabel": "banca, finanza e assicurazioni",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "48d5e279-fa69-5a1d-b088-b3c5fe2a1f75",
+      "subjectLabel": "banca, finanza e assicurazioni",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "48d5e279-fa69-5a1d-b088-b3c5fe2a1f75",
+      "subjectLabel": "banca, finanza e assicurazioni",
+      "field": "evidence.positionsRequiring",
+      "value": 121
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "dbe39904-60e9-51a9-8013-5afb38d9702c",
+    "subjectLabel": "rispettare le procedure operative",
+    "priority": 71.19,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "rispettare le procedure operative",
+     "positions": 30,
+     "critical": 8
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "dbe39904-60e9-51a9-8013-5afb38d9702c",
+      "subjectLabel": "rispettare le procedure operative",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "dbe39904-60e9-51a9-8013-5afb38d9702c",
+      "subjectLabel": "rispettare le procedure operative",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "dbe39904-60e9-51a9-8013-5afb38d9702c",
+      "subjectLabel": "rispettare le procedure operative",
+      "field": "evidence.positionsRequiring",
+      "value": 30
+     }
+    ]
+   },
+   {
+    "ruleId": "LAGGING_UNIT_INTERVENE",
+    "subjectType": "ORG_UNIT",
+    "subjectId": "824d200c-35c8-5638-8ed2-b0a5580978ce",
+    "subjectLabel": "Direzione Internal Audit",
+    "priority": 70.79,
+    "headlineKey": "advisor.rule.laggingUnitIntervene",
+    "headlineParams": {
+     "unit": "Direzione Internal Audit",
+     "index": 77.2,
+     "dimension": "performance",
+     "dimensionScore": 52.3
+    },
+    "citations": [
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "824d200c-35c8-5638-8ed2-b0a5580978ce",
+      "subjectLabel": "Direzione Internal Audit",
+      "field": "index",
+      "value": 77.2
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "824d200c-35c8-5638-8ed2-b0a5580978ce",
+      "subjectLabel": "Direzione Internal Audit",
+      "field": "standing",
+      "value": "LAGGING"
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "824d200c-35c8-5638-8ed2-b0a5580978ce",
+      "subjectLabel": "Direzione Internal Audit",
+      "field": "dimensions.performance.score",
+      "value": 0.5227
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "2790bbf0-f661-5eb0-a2ef-ae9a91c1960f",
+    "subjectLabel": "collaborare e mantenere i contatti",
+    "priority": 70.61,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "collaborare e mantenere i contatti",
+     "positions": 13,
+     "critical": 4
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "2790bbf0-f661-5eb0-a2ef-ae9a91c1960f",
+      "subjectLabel": "collaborare e mantenere i contatti",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "2790bbf0-f661-5eb0-a2ef-ae9a91c1960f",
+      "subjectLabel": "collaborare e mantenere i contatti",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "2790bbf0-f661-5eb0-a2ef-ae9a91c1960f",
+      "subjectLabel": "collaborare e mantenere i contatti",
+      "field": "evidence.positionsRequiring",
+      "value": 13
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "06fa0115-a542-5522-a6d1-ebcab1ce706c",
+    "subjectLabel": "programmare sistemi per computer",
+    "priority": 70.32,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "programmare sistemi per computer",
+     "positions": 3,
+     "critical": 1
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "06fa0115-a542-5522-a6d1-ebcab1ce706c",
+      "subjectLabel": "programmare sistemi per computer",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "06fa0115-a542-5522-a6d1-ebcab1ce706c",
+      "subjectLabel": "programmare sistemi per computer",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "06fa0115-a542-5522-a6d1-ebcab1ce706c",
+      "subjectLabel": "programmare sistemi per computer",
+      "field": "evidence.positionsRequiring",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "ruleId": "INSUFFICIENT_COVERAGE_INSTRUMENT",
+    "subjectType": "ORG_UNIT",
+    "subjectId": "fb5f18d6-ec49-4c24-a25a-75c0deb8a614",
+    "subjectLabel": "Direzione Generale",
+    "priority": 70,
+    "headlineKey": "advisor.rule.insufficientCoverageInstrument",
+    "headlineParams": {
+     "unit": "Direzione Generale",
+     "coverage": 0,
+     "missing": "engagement, execution, retention, stability, performance, maturity"
+    },
+    "citations": [
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "fb5f18d6-ec49-4c24-a25a-75c0deb8a614",
+      "subjectLabel": "Direzione Generale",
+      "field": "coverage",
+      "value": 0
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "fb5f18d6-ec49-4c24-a25a-75c0deb8a614",
+      "subjectLabel": "Direzione Generale",
+      "field": "headcount",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "ruleId": "LAGGING_UNIT_INTERVENE",
+    "subjectType": "ORG_UNIT",
+    "subjectId": "aeee7c08-2681-4301-becd-a79d410054da",
+    "subjectLabel": "RTL Bank S.p.A.",
+    "priority": 69.87,
+    "headlineKey": "advisor.rule.laggingUnitIntervene",
+    "headlineParams": {
+     "unit": "RTL Bank S.p.A.",
+     "index": 77.3,
+     "dimension": "performance",
+     "dimensionScore": 57.1
+    },
+    "citations": [
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "aeee7c08-2681-4301-becd-a79d410054da",
+      "subjectLabel": "RTL Bank S.p.A.",
+      "field": "index",
+      "value": 77.3
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "aeee7c08-2681-4301-becd-a79d410054da",
+      "subjectLabel": "RTL Bank S.p.A.",
+      "field": "standing",
+      "value": "LAGGING"
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "aeee7c08-2681-4301-becd-a79d410054da",
+      "subjectLabel": "RTL Bank S.p.A.",
+      "field": "dimensions.performance.score",
+      "value": 0.5708
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "dbd13b46-56bf-5650-8030-7294e8888bef",
+    "subjectLabel": "sviluppare piani finanziari, aziendali o commerciali",
+    "priority": 69.38,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "sviluppare piani finanziari, aziendali o commerciali",
+     "positions": 21,
+     "critical": 5
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "dbd13b46-56bf-5650-8030-7294e8888bef",
+      "subjectLabel": "sviluppare piani finanziari, aziendali o commerciali",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "dbd13b46-56bf-5650-8030-7294e8888bef",
+      "subjectLabel": "sviluppare piani finanziari, aziendali o commerciali",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "dbd13b46-56bf-5650-8030-7294e8888bef",
+      "subjectLabel": "sviluppare piani finanziari, aziendali o commerciali",
+      "field": "evidence.positionsRequiring",
+      "value": 21
+     }
+    ]
+   },
+   {
+    "ruleId": "LAGGING_UNIT_INTERVENE",
+    "subjectType": "ORG_UNIT",
+    "subjectId": "2d86c517-1426-4f22-9ccb-330503fdc503",
+    "subjectLabel": "Direzione Bilancio e Segnalazioni",
+    "priority": 68.95,
+    "headlineKey": "advisor.rule.laggingUnitIntervene",
+    "headlineParams": {
+     "unit": "Direzione Bilancio e Segnalazioni",
+     "index": 77.3,
+     "dimension": "performance",
+     "dimensionScore": 51.6
+    },
+    "citations": [
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "2d86c517-1426-4f22-9ccb-330503fdc503",
+      "subjectLabel": "Direzione Bilancio e Segnalazioni",
+      "field": "index",
+      "value": 77.32
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "2d86c517-1426-4f22-9ccb-330503fdc503",
+      "subjectLabel": "Direzione Bilancio e Segnalazioni",
+      "field": "standing",
+      "value": "LAGGING"
+     },
+     {
+      "source": "ORG_HEALTH",
+      "endpoint": "/v1/org-health",
+      "subjectId": "2d86c517-1426-4f22-9ccb-330503fdc503",
+      "subjectLabel": "Direzione Bilancio e Segnalazioni",
+      "field": "dimensions.performance.score",
+      "value": 0.5157
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "573855b5-7cea-5f54-bca0-218abed484ec",
+    "subjectLabel": "analizzare e gestire il rischio",
+    "priority": 68.86,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "analizzare e gestire il rischio",
+     "positions": 48,
+     "critical": 6
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "573855b5-7cea-5f54-bca0-218abed484ec",
+      "subjectLabel": "analizzare e gestire il rischio",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "573855b5-7cea-5f54-bca0-218abed484ec",
+      "subjectLabel": "analizzare e gestire il rischio",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "573855b5-7cea-5f54-bca0-218abed484ec",
+      "subjectLabel": "analizzare e gestire il rischio",
+      "field": "evidence.positionsRequiring",
+      "value": 48
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "19a2acc1-c74b-5015-8bf1-7ab957603f5d",
+    "subjectLabel": "diritto",
+    "priority": 67.93,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "diritto",
+     "positions": 4,
+     "critical": 1
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "19a2acc1-c74b-5015-8bf1-7ab957603f5d",
+      "subjectLabel": "diritto",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "19a2acc1-c74b-5015-8bf1-7ab957603f5d",
+      "subjectLabel": "diritto",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "19a2acc1-c74b-5015-8bf1-7ab957603f5d",
+      "subjectLabel": "diritto",
+      "field": "evidence.positionsRequiring",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "3880a752-1e8d-53e5-9be4-c8a0163c3564",
+    "subjectLabel": "gestire e amministrare le risorse umane",
+    "priority": 67.93,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "gestire e amministrare le risorse umane",
+     "positions": 4,
+     "critical": 1
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "3880a752-1e8d-53e5-9be4-c8a0163c3564",
+      "subjectLabel": "gestire e amministrare le risorse umane",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "3880a752-1e8d-53e5-9be4-c8a0163c3564",
+      "subjectLabel": "gestire e amministrare le risorse umane",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "3880a752-1e8d-53e5-9be4-c8a0163c3564",
+      "subjectLabel": "gestire e amministrare le risorse umane",
+      "field": "evidence.positionsRequiring",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "aad21d90-bea3-530c-9124-9725a24fbf3f",
+    "subjectLabel": "analizzare dati finanziari ed economici",
+    "priority": 67.72,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "analizzare dati finanziari ed economici",
+     "positions": 58,
+     "critical": 3
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "aad21d90-bea3-530c-9124-9725a24fbf3f",
+      "subjectLabel": "analizzare dati finanziari ed economici",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "aad21d90-bea3-530c-9124-9725a24fbf3f",
+      "subjectLabel": "analizzare dati finanziari ed economici",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "aad21d90-bea3-530c-9124-9725a24fbf3f",
+      "subjectLabel": "analizzare dati finanziari ed economici",
+      "field": "evidence.positionsRequiring",
+      "value": 58
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "6204ece1-2671-5a02-8a01-bfc584504018",
+    "subjectLabel": "prendere decisioni",
+    "priority": 67.38,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "prendere decisioni",
+     "positions": 26,
+     "critical": 4
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "6204ece1-2671-5a02-8a01-bfc584504018",
+      "subjectLabel": "prendere decisioni",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "6204ece1-2671-5a02-8a01-bfc584504018",
+      "subjectLabel": "prendere decisioni",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "6204ece1-2671-5a02-8a01-bfc584504018",
+      "subjectLabel": "prendere decisioni",
+      "field": "evidence.positionsRequiring",
+      "value": 26
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "f60c631c-7a48-5044-a512-0a6b006c6731",
+    "subjectLabel": "fornire consulenza finanziaria",
+    "priority": 67.2,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "fornire consulenza finanziaria",
+     "positions": 58,
+     "critical": 2
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "f60c631c-7a48-5044-a512-0a6b006c6731",
+      "subjectLabel": "fornire consulenza finanziaria",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "f60c631c-7a48-5044-a512-0a6b006c6731",
+      "subjectLabel": "fornire consulenza finanziaria",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "f60c631c-7a48-5044-a512-0a6b006c6731",
+      "subjectLabel": "fornire consulenza finanziaria",
+      "field": "evidence.positionsRequiring",
+      "value": 58
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "5682c779-76f3-5880-b5ff-bb397a54371b",
+    "subjectLabel": "uso del computer",
+    "priority": 67.06,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "uso del computer",
+     "positions": 10,
+     "critical": 2
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "5682c779-76f3-5880-b5ff-bb397a54371b",
+      "subjectLabel": "uso del computer",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "5682c779-76f3-5880-b5ff-bb397a54371b",
+      "subjectLabel": "uso del computer",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "5682c779-76f3-5880-b5ff-bb397a54371b",
+      "subjectLabel": "uso del computer",
+      "field": "evidence.positionsRequiring",
+      "value": 10
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "de4f83eb-5cb4-5f9c-b145-37978e72e0b9",
+    "subjectLabel": "eseguire transazioni finanziarie",
+    "priority": 65,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "eseguire transazioni finanziarie",
+     "positions": 47,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "de4f83eb-5cb4-5f9c-b145-37978e72e0b9",
+      "subjectLabel": "eseguire transazioni finanziarie",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "de4f83eb-5cb4-5f9c-b145-37978e72e0b9",
+      "subjectLabel": "eseguire transazioni finanziarie",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "de4f83eb-5cb4-5f9c-b145-37978e72e0b9",
+      "subjectLabel": "eseguire transazioni finanziarie",
+      "field": "evidence.positionsRequiring",
+      "value": 47
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "d1b83324-4041-5ac0-8904-5f5e2bc292a6",
+    "subjectLabel": "sviluppare rapporti o reti professionali",
+    "priority": 64.68,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "sviluppare rapporti o reti professionali",
+     "positions": 44,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "d1b83324-4041-5ac0-8904-5f5e2bc292a6",
+      "subjectLabel": "sviluppare rapporti o reti professionali",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "d1b83324-4041-5ac0-8904-5f5e2bc292a6",
+      "subjectLabel": "sviluppare rapporti o reti professionali",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "d1b83324-4041-5ac0-8904-5f5e2bc292a6",
+      "subjectLabel": "sviluppare rapporti o reti professionali",
+      "field": "evidence.positionsRequiring",
+      "value": 44
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "afbb7068-6305-54ee-9b82-1317b4d8180f",
+    "subjectLabel": "fornire assistenza generale alle persone",
+    "priority": 64.29,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "fornire assistenza generale alle persone",
+     "positions": 9,
+     "critical": 1
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "afbb7068-6305-54ee-9b82-1317b4d8180f",
+      "subjectLabel": "fornire assistenza generale alle persone",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "afbb7068-6305-54ee-9b82-1317b4d8180f",
+      "subjectLabel": "fornire assistenza generale alle persone",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "afbb7068-6305-54ee-9b82-1317b4d8180f",
+      "subjectLabel": "fornire assistenza generale alle persone",
+      "field": "evidence.positionsRequiring",
+      "value": 9
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "8ada3a69-6179-54d1-abc5-216d23ff436e",
+    "subjectLabel": "analizzare operazioni commerciali",
+    "priority": 64.12,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "analizzare operazioni commerciali",
+     "positions": 29,
+     "critical": 1
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "8ada3a69-6179-54d1-abc5-216d23ff436e",
+      "subjectLabel": "analizzare operazioni commerciali",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "8ada3a69-6179-54d1-abc5-216d23ff436e",
+      "subjectLabel": "analizzare operazioni commerciali",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "8ada3a69-6179-54d1-abc5-216d23ff436e",
+      "subjectLabel": "analizzare operazioni commerciali",
+      "field": "evidence.positionsRequiring",
+      "value": 29
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "4a3573c8-b96d-558d-89f7-0edf889b2870",
+    "subjectLabel": "assumere e ingaggiare",
+    "priority": 63.78,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "assumere e ingaggiare",
+     "positions": 12,
+     "critical": 1
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "4a3573c8-b96d-558d-89f7-0edf889b2870",
+      "subjectLabel": "assumere e ingaggiare",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "4a3573c8-b96d-558d-89f7-0edf889b2870",
+      "subjectLabel": "assumere e ingaggiare",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "4a3573c8-b96d-558d-89f7-0edf889b2870",
+      "subjectLabel": "assumere e ingaggiare",
+      "field": "evidence.positionsRequiring",
+      "value": 12
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "5483e03d-3e0b-59b9-9f77-062583dffaaa",
+    "subjectLabel": "monitorare risorse e attività finanziarie ed economiche",
+    "priority": 63.63,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "monitorare risorse e attività finanziarie ed economiche",
+     "positions": 20,
+     "critical": 1
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "5483e03d-3e0b-59b9-9f77-062583dffaaa",
+      "subjectLabel": "monitorare risorse e attività finanziarie ed economiche",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "5483e03d-3e0b-59b9-9f77-062583dffaaa",
+      "subjectLabel": "monitorare risorse e attività finanziarie ed economiche",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "5483e03d-3e0b-59b9-9f77-062583dffaaa",
+      "subjectLabel": "monitorare risorse e attività finanziarie ed economiche",
+      "field": "evidence.positionsRequiring",
+      "value": 20
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "2010e387-0033-579f-8da7-7403505e79f3",
+    "subjectLabel": "supervisionare un’équipe o un gruppo",
+    "priority": 63.6,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "supervisionare un’équipe o un gruppo",
+     "positions": 15,
+     "critical": 1
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "2010e387-0033-579f-8da7-7403505e79f3",
+      "subjectLabel": "supervisionare un’équipe o un gruppo",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "2010e387-0033-579f-8da7-7403505e79f3",
+      "subjectLabel": "supervisionare un’équipe o un gruppo",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "2010e387-0033-579f-8da7-7403505e79f3",
+      "subjectLabel": "supervisionare un’équipe o un gruppo",
+      "field": "evidence.positionsRequiring",
+      "value": 15
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "09c8b19d-92a7-5d1a-9254-ecb98fd3a053",
+    "subjectLabel": "effettuare colloqui",
+    "priority": 62.55,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "effettuare colloqui",
+     "positions": 24,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "09c8b19d-92a7-5d1a-9254-ecb98fd3a053",
+      "subjectLabel": "effettuare colloqui",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "09c8b19d-92a7-5d1a-9254-ecb98fd3a053",
+      "subjectLabel": "effettuare colloqui",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "09c8b19d-92a7-5d1a-9254-ecb98fd3a053",
+      "subjectLabel": "effettuare colloqui",
+      "field": "evidence.positionsRequiring",
+      "value": 24
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "892a93a3-2050-556e-8437-530a584a169a",
+    "subjectLabel": "condurre ricerche accademiche o di mercato",
+    "priority": 62.45,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "condurre ricerche accademiche o di mercato",
+     "positions": 23,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "892a93a3-2050-556e-8437-530a584a169a",
+      "subjectLabel": "condurre ricerche accademiche o di mercato",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "892a93a3-2050-556e-8437-530a584a169a",
+      "subjectLabel": "condurre ricerche accademiche o di mercato",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "892a93a3-2050-556e-8437-530a584a169a",
+      "subjectLabel": "condurre ricerche accademiche o di mercato",
+      "field": "evidence.positionsRequiring",
+      "value": 23
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "2482badd-f9e8-54bf-84aa-330c39717100",
+    "subjectLabel": "monitorare attività operative",
+    "priority": 62.13,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "monitorare attività operative",
+     "positions": 20,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "2482badd-f9e8-54bf-84aa-330c39717100",
+      "subjectLabel": "monitorare attività operative",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "2482badd-f9e8-54bf-84aa-330c39717100",
+      "subjectLabel": "monitorare attività operative",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "2482badd-f9e8-54bf-84aa-330c39717100",
+      "subjectLabel": "monitorare attività operative",
+      "field": "evidence.positionsRequiring",
+      "value": 20
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "62dcdcba-b097-51de-a8bc-e7951817138e",
+    "subjectLabel": "raccogliere informazioni da fonti fisiche o elettroniche",
+    "priority": 61.38,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "raccogliere informazioni da fonti fisiche o elettroniche",
+     "positions": 13,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "62dcdcba-b097-51de-a8bc-e7951817138e",
+      "subjectLabel": "raccogliere informazioni da fonti fisiche o elettroniche",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "62dcdcba-b097-51de-a8bc-e7951817138e",
+      "subjectLabel": "raccogliere informazioni da fonti fisiche o elettroniche",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "62dcdcba-b097-51de-a8bc-e7951817138e",
+      "subjectLabel": "raccogliere informazioni da fonti fisiche o elettroniche",
+      "field": "evidence.positionsRequiring",
+      "value": 13
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "7823caf2-3631-5aa0-9c41-b13a5e90f1da",
+    "subjectLabel": "tenere registri operativi",
+    "priority": 61.17,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "tenere registri operativi",
+     "positions": 11,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "7823caf2-3631-5aa0-9c41-b13a5e90f1da",
+      "subjectLabel": "tenere registri operativi",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "7823caf2-3631-5aa0-9c41-b13a5e90f1da",
+      "subjectLabel": "tenere registri operativi",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "7823caf2-3631-5aa0-9c41-b13a5e90f1da",
+      "subjectLabel": "tenere registri operativi",
+      "field": "evidence.positionsRequiring",
+      "value": 11
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "1f02a1a5-e4dd-5e2e-89d9-5f6245abca36",
+    "subjectLabel": "gestire informazioni",
+    "priority": 61.06,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "gestire informazioni",
+     "positions": 10,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "1f02a1a5-e4dd-5e2e-89d9-5f6245abca36",
+      "subjectLabel": "gestire informazioni",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "1f02a1a5-e4dd-5e2e-89d9-5f6245abca36",
+      "subjectLabel": "gestire informazioni",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "1f02a1a5-e4dd-5e2e-89d9-5f6245abca36",
+      "subjectLabel": "gestire informazioni",
+      "field": "evidence.positionsRequiring",
+      "value": 10
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "39338f28-3396-5968-a33d-fdc91b433c41",
+    "subjectLabel": "negoziare e gestire contratti e accordi",
+    "priority": 61.06,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "negoziare e gestire contratti e accordi",
+     "positions": 10,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "39338f28-3396-5968-a33d-fdc91b433c41",
+      "subjectLabel": "negoziare e gestire contratti e accordi",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "39338f28-3396-5968-a33d-fdc91b433c41",
+      "subjectLabel": "negoziare e gestire contratti e accordi",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "39338f28-3396-5968-a33d-fdc91b433c41",
+      "subjectLabel": "negoziare e gestire contratti e accordi",
+      "field": "evidence.positionsRequiring",
+      "value": 10
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "bd80c5ba-d4b4-5ed8-ac9f-d05d1a418cb6",
+    "subjectLabel": "proteggere la vita privata e i dati personali",
+    "priority": 61.06,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "proteggere la vita privata e i dati personali",
+     "positions": 10,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "bd80c5ba-d4b4-5ed8-ac9f-d05d1a418cb6",
+      "subjectLabel": "proteggere la vita privata e i dati personali",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "bd80c5ba-d4b4-5ed8-ac9f-d05d1a418cb6",
+      "subjectLabel": "proteggere la vita privata e i dati personali",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "bd80c5ba-d4b4-5ed8-ac9f-d05d1a418cb6",
+      "subjectLabel": "proteggere la vita privata e i dati personali",
+      "field": "evidence.positionsRequiring",
+      "value": 10
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "ab9c6e9b-49c8-5ec0-aaa4-c42186b2cba1",
+    "subjectLabel": "effettuare indagini forensi e di polizia",
+    "priority": 60.96,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "effettuare indagini forensi e di polizia",
+     "positions": 9,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "ab9c6e9b-49c8-5ec0-aaa4-c42186b2cba1",
+      "subjectLabel": "effettuare indagini forensi e di polizia",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "ab9c6e9b-49c8-5ec0-aaa4-c42186b2cba1",
+      "subjectLabel": "effettuare indagini forensi e di polizia",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "ab9c6e9b-49c8-5ec0-aaa4-c42186b2cba1",
+      "subjectLabel": "effettuare indagini forensi e di polizia",
+      "field": "evidence.positionsRequiring",
+      "value": 9
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "8c9854e5-2277-5a7e-a122-97743b9e9e4a",
+    "subjectLabel": "sostenere le esigenze degli individui o delle comunità",
+    "priority": 60.85,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "sostenere le esigenze degli individui o delle comunità",
+     "positions": 8,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "8c9854e5-2277-5a7e-a122-97743b9e9e4a",
+      "subjectLabel": "sostenere le esigenze degli individui o delle comunità",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "8c9854e5-2277-5a7e-a122-97743b9e9e4a",
+      "subjectLabel": "sostenere le esigenze degli individui o delle comunità",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "8c9854e5-2277-5a7e-a122-97743b9e9e4a",
+      "subjectLabel": "sostenere le esigenze degli individui o delle comunità",
+      "field": "evidence.positionsRequiring",
+      "value": 8
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "da9af72b-2c03-52ed-921a-c662ef36417c",
+    "subjectLabel": "statistica",
+    "priority": 60.74,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "statistica",
+     "positions": 7,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "da9af72b-2c03-52ed-921a-c662ef36417c",
+      "subjectLabel": "statistica",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "da9af72b-2c03-52ed-921a-c662ef36417c",
+      "subjectLabel": "statistica",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "da9af72b-2c03-52ed-921a-c662ef36417c",
+      "subjectLabel": "statistica",
+      "field": "evidence.positionsRequiring",
+      "value": 7
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "fa351f73-7203-5e92-8cc7-cfa3194f63a9",
+    "subjectLabel": "comunicare con colleghi e clienti",
+    "priority": 60.53,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "comunicare con colleghi e clienti",
+     "positions": 5,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "fa351f73-7203-5e92-8cc7-cfa3194f63a9",
+      "subjectLabel": "comunicare con colleghi e clienti",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "fa351f73-7203-5e92-8cc7-cfa3194f63a9",
+      "subjectLabel": "comunicare con colleghi e clienti",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "fa351f73-7203-5e92-8cc7-cfa3194f63a9",
+      "subjectLabel": "comunicare con colleghi e clienti",
+      "field": "evidence.positionsRequiring",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "77cdab0c-98fd-52b7-b29c-774853ee4633",
+    "subjectLabel": "eseguire calcoli",
+    "priority": 60.53,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "eseguire calcoli",
+     "positions": 5,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "77cdab0c-98fd-52b7-b29c-774853ee4633",
+      "subjectLabel": "eseguire calcoli",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "77cdab0c-98fd-52b7-b29c-774853ee4633",
+      "subjectLabel": "eseguire calcoli",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "77cdab0c-98fd-52b7-b29c-774853ee4633",
+      "subjectLabel": "eseguire calcoli",
+      "field": "evidence.positionsRequiring",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "5cd79235-9f5b-5946-a43c-4bf6ac19a7d5",
+    "subjectLabel": "individuare opportunità",
+    "priority": 60.53,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "individuare opportunità",
+     "positions": 5,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "5cd79235-9f5b-5946-a43c-4bf6ac19a7d5",
+      "subjectLabel": "individuare opportunità",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "5cd79235-9f5b-5946-a43c-4bf6ac19a7d5",
+      "subjectLabel": "individuare opportunità",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "5cd79235-9f5b-5946-a43c-4bf6ac19a7d5",
+      "subjectLabel": "individuare opportunità",
+      "field": "evidence.positionsRequiring",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "67079e7c-27c7-51c3-86dc-ce9d399ab502",
+    "subjectLabel": "seguire istruzioni e procedure",
+    "priority": 60.53,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "seguire istruzioni e procedure",
+     "positions": 5,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "67079e7c-27c7-51c3-86dc-ce9d399ab502",
+      "subjectLabel": "seguire istruzioni e procedure",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "67079e7c-27c7-51c3-86dc-ce9d399ab502",
+      "subjectLabel": "seguire istruzioni e procedure",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "67079e7c-27c7-51c3-86dc-ce9d399ab502",
+      "subjectLabel": "seguire istruzioni e procedure",
+      "field": "evidence.positionsRequiring",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "08bf9ea6-7147-5054-87c9-dad61d37d736",
+    "subjectLabel": "ascoltare e porre domande",
+    "priority": 60.43,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "ascoltare e porre domande",
+     "positions": 4,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "08bf9ea6-7147-5054-87c9-dad61d37d736",
+      "subjectLabel": "ascoltare e porre domande",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "08bf9ea6-7147-5054-87c9-dad61d37d736",
+      "subjectLabel": "ascoltare e porre domande",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "08bf9ea6-7147-5054-87c9-dad61d37d736",
+      "subjectLabel": "ascoltare e porre domande",
+      "field": "evidence.positionsRequiring",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "aaa1de4f-ae44-5725-9bbb-9e606a7f0c1b",
+    "subjectLabel": "calcolare e stimare",
+    "priority": 60.43,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "calcolare e stimare",
+     "positions": 4,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "aaa1de4f-ae44-5725-9bbb-9e606a7f0c1b",
+      "subjectLabel": "calcolare e stimare",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "aaa1de4f-ae44-5725-9bbb-9e606a7f0c1b",
+      "subjectLabel": "calcolare e stimare",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "aaa1de4f-ae44-5725-9bbb-9e606a7f0c1b",
+      "subjectLabel": "calcolare e stimare",
+      "field": "evidence.positionsRequiring",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "0f34df86-58c9-535f-90a2-f3db743183e8",
+    "subjectLabel": "comporre testi tecnici o accademici",
+    "priority": 60.43,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "comporre testi tecnici o accademici",
+     "positions": 4,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "0f34df86-58c9-535f-90a2-f3db743183e8",
+      "subjectLabel": "comporre testi tecnici o accademici",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "0f34df86-58c9-535f-90a2-f3db743183e8",
+      "subjectLabel": "comporre testi tecnici o accademici",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "0f34df86-58c9-535f-90a2-f3db743183e8",
+      "subjectLabel": "comporre testi tecnici o accademici",
+      "field": "evidence.positionsRequiring",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "695ad9b0-b287-5925-9708-dcc60df98242",
+    "subjectLabel": "dialogare con gli altri per individuare le esigenze",
+    "priority": 60.43,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "dialogare con gli altri per individuare le esigenze",
+     "positions": 4,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "695ad9b0-b287-5925-9708-dcc60df98242",
+      "subjectLabel": "dialogare con gli altri per individuare le esigenze",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "695ad9b0-b287-5925-9708-dcc60df98242",
+      "subjectLabel": "dialogare con gli altri per individuare le esigenze",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "695ad9b0-b287-5925-9708-dcc60df98242",
+      "subjectLabel": "dialogare con gli altri per individuare le esigenze",
+      "field": "evidence.positionsRequiring",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "464f459f-37ca-5fc2-97a3-07605110603b",
+    "subjectLabel": "elettronica e automazione",
+    "priority": 60.43,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "elettronica e automazione",
+     "positions": 4,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "464f459f-37ca-5fc2-97a3-07605110603b",
+      "subjectLabel": "elettronica e automazione",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "464f459f-37ca-5fc2-97a3-07605110603b",
+      "subjectLabel": "elettronica e automazione",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "464f459f-37ca-5fc2-97a3-07605110603b",
+      "subjectLabel": "elettronica e automazione",
+      "field": "evidence.positionsRequiring",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "d7f9f8fa-1287-5311-b401-aec68133e9a5",
+    "subjectLabel": "lavorare in gruppo",
+    "priority": 60.43,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "lavorare in gruppo",
+     "positions": 4,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "d7f9f8fa-1287-5311-b401-aec68133e9a5",
+      "subjectLabel": "lavorare in gruppo",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "d7f9f8fa-1287-5311-b401-aec68133e9a5",
+      "subjectLabel": "lavorare in gruppo",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "d7f9f8fa-1287-5311-b401-aec68133e9a5",
+      "subjectLabel": "lavorare in gruppo",
+      "field": "evidence.positionsRequiring",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "88cc7c29-1da8-5828-948c-c0bdb8a53432",
+    "subjectLabel": "mediare e risolvere controversie",
+    "priority": 60.43,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "mediare e risolvere controversie",
+     "positions": 4,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "88cc7c29-1da8-5828-948c-c0bdb8a53432",
+      "subjectLabel": "mediare e risolvere controversie",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "88cc7c29-1da8-5828-948c-c0bdb8a53432",
+      "subjectLabel": "mediare e risolvere controversie",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "88cc7c29-1da8-5828-948c-c0bdb8a53432",
+      "subjectLabel": "mediare e risolvere controversie",
+      "field": "evidence.positionsRequiring",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "99cf06c3-a131-5c2c-844f-64b0bd892e18",
+    "subjectLabel": "preservare e far rispettare la sicurezza fisica",
+    "priority": 60.43,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "preservare e far rispettare la sicurezza fisica",
+     "positions": 4,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "99cf06c3-a131-5c2c-844f-64b0bd892e18",
+      "subjectLabel": "preservare e far rispettare la sicurezza fisica",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "99cf06c3-a131-5c2c-844f-64b0bd892e18",
+      "subjectLabel": "preservare e far rispettare la sicurezza fisica",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "99cf06c3-a131-5c2c-844f-64b0bd892e18",
+      "subjectLabel": "preservare e far rispettare la sicurezza fisica",
+      "field": "evidence.positionsRequiring",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "e23f3f52-240e-514e-8e85-11d42ba9c521",
+    "subjectLabel": "sviluppare soluzioni",
+    "priority": 60.43,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "sviluppare soluzioni",
+     "positions": 4,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "e23f3f52-240e-514e-8e85-11d42ba9c521",
+      "subjectLabel": "sviluppare soluzioni",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "e23f3f52-240e-514e-8e85-11d42ba9c521",
+      "subjectLabel": "sviluppare soluzioni",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "e23f3f52-240e-514e-8e85-11d42ba9c521",
+      "subjectLabel": "sviluppare soluzioni",
+      "field": "evidence.positionsRequiring",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "76546f1c-791f-57fb-a9d3-19e305cab90e",
+    "subjectLabel": "economia",
+    "priority": 60.32,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "economia",
+     "positions": 3,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "76546f1c-791f-57fb-a9d3-19e305cab90e",
+      "subjectLabel": "economia",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "76546f1c-791f-57fb-a9d3-19e305cab90e",
+      "subjectLabel": "economia",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "76546f1c-791f-57fb-a9d3-19e305cab90e",
+      "subjectLabel": "economia",
+      "field": "evidence.positionsRequiring",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "64b85679-bd81-5519-bef3-cda16ec2f691",
+    "subjectLabel": "impartire istruzioni",
+    "priority": 60.32,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "impartire istruzioni",
+     "positions": 3,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "64b85679-bd81-5519-bef3-cda16ec2f691",
+      "subjectLabel": "impartire istruzioni",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "64b85679-bd81-5519-bef3-cda16ec2f691",
+      "subjectLabel": "impartire istruzioni",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "64b85679-bd81-5519-bef3-cda16ec2f691",
+      "subjectLabel": "impartire istruzioni",
+      "field": "evidence.positionsRequiring",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "219e2637-c49f-5d8d-97c5-9af69162ffec",
+    "subjectLabel": "installare sistemi informatici",
+    "priority": 60.32,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "installare sistemi informatici",
+     "positions": 3,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "219e2637-c49f-5d8d-97c5-9af69162ffec",
+      "subjectLabel": "installare sistemi informatici",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "219e2637-c49f-5d8d-97c5-9af69162ffec",
+      "subjectLabel": "installare sistemi informatici",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "219e2637-c49f-5d8d-97c5-9af69162ffec",
+      "subjectLabel": "installare sistemi informatici",
+      "field": "evidence.positionsRequiring",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "3b2f8bf5-6fbb-5d49-a938-d5822dfcab68",
+    "subjectLabel": "svolgere mansioni generali di segreteria e amministrazione",
+    "priority": 60.32,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "svolgere mansioni generali di segreteria e amministrazione",
+     "positions": 3,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "3b2f8bf5-6fbb-5d49-a938-d5822dfcab68",
+      "subjectLabel": "svolgere mansioni generali di segreteria e amministrazione",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "3b2f8bf5-6fbb-5d49-a938-d5822dfcab68",
+      "subjectLabel": "svolgere mansioni generali di segreteria e amministrazione",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "3b2f8bf5-6fbb-5d49-a938-d5822dfcab68",
+      "subjectLabel": "svolgere mansioni generali di segreteria e amministrazione",
+      "field": "evidence.positionsRequiring",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "311f13c9-3583-5bfd-86de-6075c8ae1881",
+    "subjectLabel": "fornire informazioni e supporto al pubblico e ai clienti",
+    "priority": 60.21,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "fornire informazioni e supporto al pubblico e ai clienti",
+     "positions": 2,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "311f13c9-3583-5bfd-86de-6075c8ae1881",
+      "subjectLabel": "fornire informazioni e supporto al pubblico e ai clienti",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "311f13c9-3583-5bfd-86de-6075c8ae1881",
+      "subjectLabel": "fornire informazioni e supporto al pubblico e ai clienti",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "311f13c9-3583-5bfd-86de-6075c8ae1881",
+      "subjectLabel": "fornire informazioni e supporto al pubblico e ai clienti",
+      "field": "evidence.positionsRequiring",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "f6ae71be-5838-5002-915f-8ea133daff03",
+    "subjectLabel": "gestire, raccogliere e archiviare dati digitali",
+    "priority": 60.21,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "gestire, raccogliere e archiviare dati digitali",
+     "positions": 2,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "f6ae71be-5838-5002-915f-8ea133daff03",
+      "subjectLabel": "gestire, raccogliere e archiviare dati digitali",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "f6ae71be-5838-5002-915f-8ea133daff03",
+      "subjectLabel": "gestire, raccogliere e archiviare dati digitali",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "f6ae71be-5838-5002-915f-8ea133daff03",
+      "subjectLabel": "gestire, raccogliere e archiviare dati digitali",
+      "field": "evidence.positionsRequiring",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "cab8c1b9-7fae-53b2-8095-2e79f4b1247c",
+    "subjectLabel": "interpretare documentazione e diagrammi tecnici",
+    "priority": 60.21,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "interpretare documentazione e diagrammi tecnici",
+     "positions": 2,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "cab8c1b9-7fae-53b2-8095-2e79f4b1247c",
+      "subjectLabel": "interpretare documentazione e diagrammi tecnici",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "cab8c1b9-7fae-53b2-8095-2e79f4b1247c",
+      "subjectLabel": "interpretare documentazione e diagrammi tecnici",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "cab8c1b9-7fae-53b2-8095-2e79f4b1247c",
+      "subjectLabel": "interpretare documentazione e diagrammi tecnici",
+      "field": "evidence.positionsRequiring",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "6237d26b-cc00-5d58-bf62-fecb8bfd52d4",
+    "subjectLabel": "pianificare eventi e programmi",
+    "priority": 60.21,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "pianificare eventi e programmi",
+     "positions": 2,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "6237d26b-cc00-5d58-bf62-fecb8bfd52d4",
+      "subjectLabel": "pianificare eventi e programmi",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "6237d26b-cc00-5d58-bf62-fecb8bfd52d4",
+      "subjectLabel": "pianificare eventi e programmi",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "6237d26b-cc00-5d58-bf62-fecb8bfd52d4",
+      "subjectLabel": "pianificare eventi e programmi",
+      "field": "evidence.positionsRequiring",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "48c12f9a-646a-5fc8-86bc-5755dbab64cd",
+    "subjectLabel": "analizzare e valutare informazioni e dati",
+    "priority": 60.11,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "analizzare e valutare informazioni e dati",
+     "positions": 1,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "48c12f9a-646a-5fc8-86bc-5755dbab64cd",
+      "subjectLabel": "analizzare e valutare informazioni e dati",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "48c12f9a-646a-5fc8-86bc-5755dbab64cd",
+      "subjectLabel": "analizzare e valutare informazioni e dati",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "48c12f9a-646a-5fc8-86bc-5755dbab64cd",
+      "subjectLabel": "analizzare e valutare informazioni e dati",
+      "field": "evidence.positionsRequiring",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "513528be-c304-5ae9-932b-de0411f2141c",
+    "subjectLabel": "assistere e aiutare colleghi di lavoro",
+    "priority": 60.11,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "assistere e aiutare colleghi di lavoro",
+     "positions": 1,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "513528be-c304-5ae9-932b-de0411f2141c",
+      "subjectLabel": "assistere e aiutare colleghi di lavoro",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "513528be-c304-5ae9-932b-de0411f2141c",
+      "subjectLabel": "assistere e aiutare colleghi di lavoro",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "513528be-c304-5ae9-932b-de0411f2141c",
+      "subjectLabel": "assistere e aiutare colleghi di lavoro",
+      "field": "evidence.positionsRequiring",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "d9d4e1ba-e803-52b0-bcc0-5c6f89a342f2",
+    "subjectLabel": "comunicazione, collaborazione e creatività",
+    "priority": 60.11,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "comunicazione, collaborazione e creatività",
+     "positions": 1,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "d9d4e1ba-e803-52b0-bcc0-5c6f89a342f2",
+      "subjectLabel": "comunicazione, collaborazione e creatività",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "d9d4e1ba-e803-52b0-bcc0-5c6f89a342f2",
+      "subjectLabel": "comunicazione, collaborazione e creatività",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "d9d4e1ba-e803-52b0-bcc0-5c6f89a342f2",
+      "subjectLabel": "comunicazione, collaborazione e creatività",
+      "field": "evidence.positionsRequiring",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "ce074c65-375c-5cab-9ed1-16148da5f642",
+    "subjectLabel": "formazione per insegnanti specializzati in una materia",
+    "priority": 60.11,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "formazione per insegnanti specializzati in una materia",
+     "positions": 1,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "ce074c65-375c-5cab-9ed1-16148da5f642",
+      "subjectLabel": "formazione per insegnanti specializzati in una materia",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "ce074c65-375c-5cab-9ed1-16148da5f642",
+      "subjectLabel": "formazione per insegnanti specializzati in una materia",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "ce074c65-375c-5cab-9ed1-16148da5f642",
+      "subjectLabel": "formazione per insegnanti specializzati in una materia",
+      "field": "evidence.positionsRequiring",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "dc249710-970e-5ec2-99eb-cf13e90255e3",
+    "subjectLabel": "fornire consulenza in materia di istruzione o formazione professionale",
+    "priority": 60.11,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "fornire consulenza in materia di istruzione o formazione professionale",
+     "positions": 1,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "dc249710-970e-5ec2-99eb-cf13e90255e3",
+      "subjectLabel": "fornire consulenza in materia di istruzione o formazione professionale",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "dc249710-970e-5ec2-99eb-cf13e90255e3",
+      "subjectLabel": "fornire consulenza in materia di istruzione o formazione professionale",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "dc249710-970e-5ec2-99eb-cf13e90255e3",
+      "subjectLabel": "fornire consulenza in materia di istruzione o formazione professionale",
+      "field": "evidence.positionsRequiring",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "d881cd6c-58ff-5ffa-b425-63aa87f1050b",
+    "subjectLabel": "fornire riscontri",
+    "priority": 60.11,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "fornire riscontri",
+     "positions": 1,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "d881cd6c-58ff-5ffa-b425-63aa87f1050b",
+      "subjectLabel": "fornire riscontri",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "d881cd6c-58ff-5ffa-b425-63aa87f1050b",
+      "subjectLabel": "fornire riscontri",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "d881cd6c-58ff-5ffa-b425-63aa87f1050b",
+      "subjectLabel": "fornire riscontri",
+      "field": "evidence.positionsRequiring",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "2ecb91d9-df8b-58f9-a594-6f8b80f698e7",
+    "subjectLabel": "mantenere contatti e creare reti",
+    "priority": 60.11,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "mantenere contatti e creare reti",
+     "positions": 1,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "2ecb91d9-df8b-58f9-a594-6f8b80f698e7",
+      "subjectLabel": "mantenere contatti e creare reti",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "2ecb91d9-df8b-58f9-a594-6f8b80f698e7",
+      "subjectLabel": "mantenere contatti e creare reti",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "2ecb91d9-df8b-58f9-a594-6f8b80f698e7",
+      "subjectLabel": "mantenere contatti e creare reti",
+      "field": "evidence.positionsRequiring",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "444a93d4-1c00-54f6-abb1-cce566682dd8",
+    "subjectLabel": "matematica",
+    "priority": 60.11,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "matematica",
+     "positions": 1,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "444a93d4-1c00-54f6-abb1-cce566682dd8",
+      "subjectLabel": "matematica",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "444a93d4-1c00-54f6-abb1-cce566682dd8",
+      "subjectLabel": "matematica",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "444a93d4-1c00-54f6-abb1-cce566682dd8",
+      "subjectLabel": "matematica",
+      "field": "evidence.positionsRequiring",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "7f6fc9be-c0de-5307-a90e-f6ca875e568c",
+    "subjectLabel": "monitorare e valutare le prestazioni degli individui",
+    "priority": 60.11,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "monitorare e valutare le prestazioni degli individui",
+     "positions": 1,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "7f6fc9be-c0de-5307-a90e-f6ca875e568c",
+      "subjectLabel": "monitorare e valutare le prestazioni degli individui",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "7f6fc9be-c0de-5307-a90e-f6ca875e568c",
+      "subjectLabel": "monitorare e valutare le prestazioni degli individui",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "7f6fc9be-c0de-5307-a90e-f6ca875e568c",
+      "subjectLabel": "monitorare e valutare le prestazioni degli individui",
+      "field": "evidence.positionsRequiring",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "6db73d6d-f5a7-5d70-a798-1370e6d14b6f",
+    "subjectLabel": "programmi e qualifiche interdisciplinari inerenti alle scienze sociali, al giornalismo e all'informazione",
+    "priority": 60.11,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "programmi e qualifiche interdisciplinari inerenti alle scienze sociali, al giornalismo e all'informazione",
+     "positions": 1,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "6db73d6d-f5a7-5d70-a798-1370e6d14b6f",
+      "subjectLabel": "programmi e qualifiche interdisciplinari inerenti alle scienze sociali, al giornalismo e all'informazione",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "6db73d6d-f5a7-5d70-a798-1370e6d14b6f",
+      "subjectLabel": "programmi e qualifiche interdisciplinari inerenti alle scienze sociali, al giornalismo e all'informazione",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "6db73d6d-f5a7-5d70-a798-1370e6d14b6f",
+      "subjectLabel": "programmi e qualifiche interdisciplinari inerenti alle scienze sociali, al giornalismo e all'informazione",
+      "field": "evidence.positionsRequiring",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "09281325-452d-5713-bf6f-51309a868d5b",
+    "subjectLabel": "scienze politiche e educazione civica",
+    "priority": 60.11,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "scienze politiche e educazione civica",
+     "positions": 1,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "09281325-452d-5713-bf6f-51309a868d5b",
+      "subjectLabel": "scienze politiche e educazione civica",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "09281325-452d-5713-bf6f-51309a868d5b",
+      "subjectLabel": "scienze politiche e educazione civica",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "09281325-452d-5713-bf6f-51309a868d5b",
+      "subjectLabel": "scienze politiche e educazione civica",
+      "field": "evidence.positionsRequiring",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "4e13028b-aae9-5e1f-b863-eb999169b49c",
+    "subjectLabel": "sviluppare materiali informativi o promozionali",
+    "priority": 60.11,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "sviluppare materiali informativi o promozionali",
+     "positions": 1,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "4e13028b-aae9-5e1f-b863-eb999169b49c",
+      "subjectLabel": "sviluppare materiali informativi o promozionali",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "4e13028b-aae9-5e1f-b863-eb999169b49c",
+      "subjectLabel": "sviluppare materiali informativi o promozionali",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "4e13028b-aae9-5e1f-b863-eb999169b49c",
+      "subjectLabel": "sviluppare materiali informativi o promozionali",
+      "field": "evidence.positionsRequiring",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "ruleId": "CAPABILITY_GAP_ACQUIRE",
+    "subjectType": "CAPABILITY",
+    "subjectId": "95fd01cb-7968-573f-be12-abad0c74ef85",
+    "subjectLabel": "utilizzare strumenti digitali per la collaborazione e la produttività",
+    "priority": 60.11,
+    "headlineKey": "advisor.rule.capabilityGapAcquire",
+    "headlineParams": {
+     "capability": "utilizzare strumenti digitali per la collaborazione e la produttività",
+     "positions": 1,
+     "critical": 0
+    },
+    "citations": [
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "95fd01cb-7968-573f-be12-abad0c74ef85",
+      "subjectLabel": "utilizzare strumenti digitali per la collaborazione e la produttività",
+      "field": "verdict",
+      "value": "CAPABILITY_GAP"
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "95fd01cb-7968-573f-be12-abad0c74ef85",
+      "subjectLabel": "utilizzare strumenti digitali per la collaborazione e la produttività",
+      "field": "evidence.holders",
+      "value": 0
+     },
+     {
+      "source": "VRIO",
+      "endpoint": "/v1/capability/composition/vrio",
+      "subjectId": "95fd01cb-7968-573f-be12-abad0c74ef85",
+      "subjectLabel": "utilizzare strumenti digitali per la collaborazione e la produttività",
+      "field": "evidence.positionsRequiring",
+      "value": 1
+     }
+    ]
+   }
+  ],
+  "total": 91,
+  "rulesEvaluated": [
+   "CAPABILITY_GAP_ACQUIRE",
+   "UNUSED_ADVANTAGE_DEPLOY",
+   "ESSENTIAL_MASTERY_FRAGILE",
+   "LAGGING_UNIT_INTERVENE",
+   "INSUFFICIENT_COVERAGE_INSTRUMENT"
+  ],
+  "discarded": 0,
+  "modelVersion": "advisor-rules-v1",
+  "generatedAt": "2026-12-08T06:20:20.845Z"
+ }
+}

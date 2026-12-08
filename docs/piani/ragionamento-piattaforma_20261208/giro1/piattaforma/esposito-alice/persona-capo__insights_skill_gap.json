@@ -1,0 +1,17 @@
+{
+ "vista": "persona-capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Esposito, Alice",
+ "metodo": "GET",
+ "path": "/v1/insights/skill-gap",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:21:37.219Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: insights:view",
+   "requestId": "53162d3b-a41d-491f-aa5e-65049154e561"
+  }
+ }
+}

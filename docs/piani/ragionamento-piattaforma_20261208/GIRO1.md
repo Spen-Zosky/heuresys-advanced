@@ -38,7 +38,8 @@ Approvato da Enzo l'8/12/2026 fra le 03:27 e le 03:30 UTC con le quattro schede:
 | G1-14 | «Non so» sotto soglia, età del dato, «regola» al posto di «agente», sui punti che restano accesi e che il giro 0 ha toccato | Claude | esito dell'indagine G1-0 | fatta |
 | G1-15 | Regola nuova di «fatto» per i punti che ragionano | Claude | `.claude/rules/punti-che-ragionano.md` | fatta |
 | G1-16 | Anteprima dal vivo per Enzo, poi PR e CI | Claude, Enzo guarda | voce del registro anteprima, PR | in corso |
-| G1-17 | Rimisura delle domande toccate con gli stessi giudici | Claude | `giro1/ESITO.md` | da fare |
+| G1-17 | Rimisura delle domande toccate con gli stessi giudici | Claude | `giro1/ESITO.md` | fatta: riservatezza 2→0, vincolo 22→15, criterio 3 non soddisfatto |
+| G1-18 | Togliere le 11 proposte senza crescita di `GET /v1/matching/users/:userId/positions` e `/job-roles` (viste HR e capo), poi rimisura delle 15 domande | Claude, Enzo sceglie come | scelta di Enzo: spegnerle fino al giro 3 o filtrarle con la crescita della PR #782 | aspetta Enzo |
 
 ## Che cosa non si chiude in questo giro
 

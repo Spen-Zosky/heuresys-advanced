@@ -1,0 +1,59 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Martini, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/me/team",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T06:23:27.525Z",
+ "corpo": {
+  "teams": [
+   {
+    "teamId": "7737bb8a-3bcb-4657-a9eb-2a3560eec670",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "code": "TM-CRED-RETAIL",
+    "name": "Squadra Crediti Retail",
+    "organizationUnitId": "1ad5774b-20e1-4377-9b36-1f8fb204a7b0",
+    "leadUserId": "7469f887-163d-4dce-ac22-e4105325e9b1",
+    "isActive": true,
+    "metadata": {
+     "ou_code": "UFF-CRED-RETAIL",
+     "derived_from": "organization_unit"
+    },
+    "memberCount": 3,
+    "createdAt": "2026-06-01T22:52:36.725Z",
+    "updatedAt": "2026-08-04T19:50:09.417Z",
+    "members": [
+     {
+      "userId": "7469f887-163d-4dce-ac22-e4105325e9b1",
+      "role": "LEAD",
+      "email": "paolo.caputo@rtl-bank.org",
+      "fullName": "Paolo Caputo",
+      "isActive": true,
+      "etichetta": "Caputo, Paolo",
+      "posizione": "Responsabile della Divisione Crediti"
+     },
+     {
+      "userId": "3f849138-f3ae-41f4-ac50-1079ff760c5e",
+      "role": "MEMBER",
+      "email": "cristina.lombardi@rtl-bank.org",
+      "fullName": "Cristina Lombardi",
+      "isActive": true,
+      "etichetta": "Lombardi, Cristina",
+      "posizione": "Responsabile dell'Ufficio Crediti PMI"
+     },
+     {
+      "userId": "9b1e08c1-225a-4d4a-945e-90568c15b753",
+      "role": "MEMBER",
+      "email": "riccardo.martini@rtl-bank.org",
+      "fullName": "Riccardo Martini",
+      "isActive": true,
+      "etichetta": "Martini, Riccardo",
+      "posizione": "Responsabile della Direzione Rete Commerciale"
+     }
+    ]
+   }
+  ]
+ }
+}

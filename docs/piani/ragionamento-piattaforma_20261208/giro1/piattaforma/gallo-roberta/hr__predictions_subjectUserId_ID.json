@@ -1,0 +1,22 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/predictions?subjectUserId=69a302ac-46fb-4428-8b1f-b94e80a5e048",
+ "stato": 410,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:19:50.250Z",
+ "corpo": {
+  "error": {
+   "code": "JUDGMENT_SWITCHED_OFF",
+   "message": "Giudizio spento: Le previsioni di prestazione sono spente per tutti dall'8/12/2026: erano righe importate, in gran parte scadute, senza relazione con i voti veri e con le metriche di un modello che non esiste. Si riaccende solo dopo una prova sui dati (giro 5 del piano).",
+   "details": {
+    "alternativa": null,
+    "motivo": "Le previsioni di prestazione sono spente per tutti dall'8/12/2026: erano righe importate, in gran parte scadute, senza relazione con i voti veri e con le metriche di un modello che non esiste. Si riaccende solo dopo una prova sui dati (giro 5 del piano).",
+    "spento": "PREVISIONI"
+   },
+   "requestId": "a434bab9-4e0f-4e1b-a7a9-189f79447dec"
+  }
+ }
+}

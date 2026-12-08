@@ -1,0 +1,86 @@
+{
+ "vista": "capo",
+ "profilo": "MANAGER",
+ "chi": "Martini, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/matching/users/d9afa171-4c89-4c73-9f37-24acd5a7d828/positions",
+ "stato": 200,
+ "ms": 12,
+ "raccolto_il": "2026-12-08T06:23:29.617Z",
+ "corpo": {
+  "items": [
+   {
+    "positionId": "2d77b9bc-1668-4b7f-855c-4873bab7942f",
+    "positionCode": "POS-UFF-CRED-PMI-ANCR-1",
+    "positionTitle": "Analista Crediti",
+    "jobRoleId": "ae1f2a2e-e02b-44cf-998f-1f5a8f52acec",
+    "score": 0.6872065937976877
+   },
+   {
+    "positionId": "60e03a69-a711-42cb-a9e3-ec067bc51ccb",
+    "positionCode": "POS-UFF-CRED-PMI-ANCR-2",
+    "positionTitle": "Analista Crediti",
+    "jobRoleId": "ae1f2a2e-e02b-44cf-998f-1f5a8f52acec",
+    "score": 0.6872065937976877
+   },
+   {
+    "positionId": "cacd68ab-823c-517e-9413-00b5d6cb53d4",
+    "positionCode": "POS-UFF-CRED-PMI-ANCR-2-N05DC",
+    "positionTitle": "Analista Crediti",
+    "jobRoleId": "ae1f2a2e-e02b-44cf-998f-1f5a8f52acec",
+    "score": 0.6872065937976877
+   },
+   {
+    "positionId": "bdc017f7-0ab8-4368-be64-0b5ce23b3bae",
+    "positionCode": "POS-UFF-CRED-PMI-ANCR-3",
+    "positionTitle": "Analista Crediti",
+    "jobRoleId": "ae1f2a2e-e02b-44cf-998f-1f5a8f52acec",
+    "score": 0.6872065937976877
+   },
+   {
+    "positionId": "b520c374-7359-4b38-84fa-df701a87dc86",
+    "positionCode": "POS-UFF-CRED-PMI-ANCR-4",
+    "positionTitle": "Analista Crediti",
+    "jobRoleId": "ae1f2a2e-e02b-44cf-998f-1f5a8f52acec",
+    "score": 0.6872065937976877
+   },
+   {
+    "positionId": "374c5e8c-993d-4899-b978-68a647ead3de",
+    "positionCode": "POS-UFF-CRED-RETAIL-ANCR-1",
+    "positionTitle": "Analista Crediti",
+    "jobRoleId": "ae1f2a2e-e02b-44cf-998f-1f5a8f52acec",
+    "score": 0.6872065937976877
+   },
+   {
+    "positionId": "f6e33a07-a6e9-4e45-8737-51a74a92cc67",
+    "positionCode": "POS-UFF-CRED-RETAIL-ANCR-2",
+    "positionTitle": "Analista Crediti",
+    "jobRoleId": "ae1f2a2e-e02b-44cf-998f-1f5a8f52acec",
+    "score": 0.6872065937976877
+   },
+   {
+    "positionId": "277f0f1a-9adf-4b37-8bb6-6400df2569a3",
+    "positionCode": "POS-UFF-CRED-RETAIL-ANCR-3",
+    "positionTitle": "Analista Crediti",
+    "jobRoleId": "ae1f2a2e-e02b-44cf-998f-1f5a8f52acec",
+    "score": 0.6872065937976877
+   },
+   {
+    "positionId": "ef0ab971-b7fc-4573-bc1d-4ec9f5cfd4e2",
+    "positionCode": "POS-DIR-RISKM-ANRI-1",
+    "positionTitle": "Analista Rischio",
+    "jobRoleId": "b8ca37f4-6e7e-43a4-8da7-1a1eb7269d29",
+    "score": 0.6840277302739802
+   },
+   {
+    "positionId": "6f73394c-f45f-4f34-ae79-ff4d9ddd5fc7",
+    "positionCode": "POS-DIR-RISKM-ANRI-2",
+    "positionTitle": "Analista Rischio",
+    "jobRoleId": "b8ca37f4-6e7e-43a4-8da7-1a1eb7269d29",
+    "score": 0.6840277302739802
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 5
+ }
+}

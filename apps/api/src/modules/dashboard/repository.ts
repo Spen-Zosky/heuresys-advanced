@@ -490,11 +490,13 @@ const TREND_ENTITIES: ReadonlyArray<{
 ];
 
 function trendDelta(current: number, previousWeek: number): {
-  deltaPct: number;
+  deltaPct: number | null;
   direction: DashboardTrend["direction"];
 } {
   if (current === previousWeek) return { deltaPct: 0, direction: "flat" };
-  if (previousWeek === 0) return { deltaPct: current > 0 ? 100 : 0, direction: current > 0 ? "up" : "flat" };
+  // Giro 1 del ragionamento (G1-14): da zero non c'è una percentuale. Prima si scriveva +100%,
+  // un numero inventato; ora la variazione «non si sa» e la pagina non la mostra.
+  if (previousWeek === 0) return { deltaPct: null, direction: "up" };
   const pct = ((current - previousWeek) / previousWeek) * 100;
   return { deltaPct: Math.round(pct * 10) / 10, direction: current > previousWeek ? "up" : "down" };
 }

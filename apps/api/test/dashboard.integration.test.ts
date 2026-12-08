@@ -92,7 +92,7 @@ describe("GET /v1/dashboard/widgets integration", () => {
     const body = r.json() as {
       trends: Array<{
         key: string; current: number; previousWeek: number;
-        deltaPct: number; direction: string; series: number[]; weeks: number;
+        deltaPct: number | null; direction: string; series: number[]; weeks: number;
       }>;
     };
     expect([...body.trends].map((t) => t.key).sort()).toEqual(["organizationUnits", "positions", "users"]);

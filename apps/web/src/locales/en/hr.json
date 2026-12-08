@@ -1104,7 +1104,7 @@
       "VRIO": "VRIO scorecard",
       "ORG_HEALTH": "Organizational health"
     },
-    "method": "{{count}} recommendations from {{rules}} rules. Discarded by the source check: {{discarded}}. Model {{model}}.",
+    "method": "{{count}} recommendations from {{rules}} rules. Discarded by the source check: {{discarded}}. Model {{model}}. Rules evaluated on the data as of {{quando}}.",
     "method_one": "{{count}} recommendation from {{rules}} rules. Discarded by the source check: {{discarded}}. Model {{model}}.",
     "methodIdle": "No derivation available."
   },

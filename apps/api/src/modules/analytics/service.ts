@@ -76,12 +76,13 @@ export const analyticsService = {
     const s = await buildScope(a);
     // G1-10: un capo senza posizioni nel perimetro non ha una squadra: niente target, non quelli della banca.
     const k = s.kind === "TEAM" && s.filter.teamPositionIds.length === 0
-      ? { totalTargets: 0, distinctKpis: 0, byKpi: [] }
+      ? { totalTargets: 0, distinctKpis: 0, datoAl: null, byKpi: [] }
       : await repo.getKpiAchievement(pool, s.filter);
     return {
       scope: { kind: s.kind, tenantId: s.tenantId },
       totalTargets: k.totalTargets,
       distinctKpis: k.distinctKpis,
+      datoAl: k.datoAl,
       byKpi: k.byKpi,
       generatedAt: new Date().toISOString(),
     };

@@ -22,22 +22,22 @@ Approvato da Enzo l'8/12/2026 fra le 03:27 e le 03:30 UTC con le quattro schede:
 | Id | Cosa | Chi | Fatta quando | Stato |
 |---|---|---|---|---|
 | G1-0 | Indagine residua sui sei punti ancora senza file (sezione «Indagine») | Claude | sezione compilata qui | fatta |
-| G1-1 | Elenco unico dei giudizi spenti, letto da API, barra laterale e pagine | Claude | `packages/shared/src/ragionamento/spenti.ts` e prova | da fare |
-| G1-2 | Rotte spente: 410 con motivo, attraverso il meccanismo dei ritiri | Claude | gruppo SPENTI in `apps/api/src/lib/rotte-ritirate.ts`, `rotte-ritirate.integration.test.ts` verde | da fare |
-| G1-3 | Valori spenti tolti dalle risposte che li incorporano (sviluppo, analisi personale, lente, cockpit, salute delle unità, maturità, notifiche, strumenti degli agenti) | Claude | elenco della simulazione, ognuno con prova | da fare |
-| G1-4 | Il ricalcolo notturno non scrive più i giudizi spenti | Claude | `insights/recompute-cli.ts`; le righe vecchie restano (ADR-0035) | da fare |
-| G1-5 | Barra laterale e pagine: voci spente nascoste, pagina che dice perché | Claude | `ui-structure`, pagine elencate, prova | da fare |
-| G1-6 | La tendenza della Panoramica non confronta più le date di caricamento | Claude | `dashboard/repository.ts`, `dashboard/page.tsx` | da fare |
-| G1-7 | Il consigliere non scrive leggendo: il GET legge, il ricalcolo è un gesto a parte | Claude | `advisor/service.ts`, `advisor/repository.ts`, `advisor/routes.ts`, prova | da fare |
-| G1-8 | Riservatezza: la persona non vede voti di valutazioni non comunicate | Claude | `evidence/repository.ts`, `me/repository.ts` (analisi), `performance-reviews/repository.ts` | da fare |
-| G1-9 | Riservatezza: il capo non legge risposte nominative ai sondaggi di clima | Claude | `surveys/routes.ts` e `repository.ts`, prova | da fare |
-| G1-10 | Riservatezza: un capo non vede come suoi i KPI di tutta la banca | Claude | `analytics/repository.ts` (`getKpiAchievement`) | da fare |
-| G1-11 | Riservatezza: il livello di competenza del mentore non si mostra a chi cerca un mentore | Claude | `me/repository.ts` (`mentorLevel`), contratto in `packages/shared` | da fare |
-| G1-12 | Il canale delle segnalazioni appartiene a una banca | Claude | esito dell'indagine G1-0 | da fare |
-| G1-13 | Chi approva le ferie può vedere la persona che approva | Claude | esito dell'indagine G1-0 | da fare |
-| G1-14 | «Non so» sotto soglia, età del dato, «regola» al posto di «agente», sui punti che restano accesi e che il giro 0 ha toccato | Claude | esito dell'indagine G1-0 | da fare |
-| G1-15 | Regola nuova di «fatto» per i punti che ragionano | Claude | `.claude/rules/punti-che-ragionano.md` | da fare |
-| G1-16 | Anteprima dal vivo per Enzo, poi PR e CI | Claude, Enzo guarda | voce del registro anteprima, PR | da fare |
+| G1-1 | Elenco unico dei giudizi spenti, letto da API, barra laterale e pagine | Claude | `packages/shared/src/schemas/giudizi-spenti.ts` e prova | fatta |
+| G1-2 | Rotte spente: 410 con motivo, attraverso il meccanismo dei ritiri | Claude | gruppo SPENTI in `apps/api/src/lib/rotte-ritirate.ts`, `rotte-ritirate.integration.test.ts` verde | fatta |
+| G1-3 | Valori spenti tolti dalle risposte che li incorporano (sviluppo, analisi personale, lente, cockpit, salute delle unità, maturità, notifiche, strumenti degli agenti) | Claude | elenco della simulazione, ognuno con prova | fatta |
+| G1-4 | Il ricalcolo notturno non scrive più i giudizi spenti | Claude | `insights/recompute-cli.ts`; le righe vecchie restano (ADR-0035) | fatta |
+| G1-5 | Barra laterale e pagine: voci spente nascoste, pagina che dice perché | Claude | `ui-structure`, pagine elencate, prova | fatta |
+| G1-6 | La tendenza della Panoramica non confronta più le date di caricamento | Claude | `dashboard/repository.ts`, `dashboard/page.tsx` | fatta |
+| G1-7 | Il consigliere non scrive leggendo: il GET legge, il ricalcolo è un gesto a parte | Claude | `advisor/service.ts`, `advisor/repository.ts`, `advisor/routes.ts`, prova | fatta |
+| G1-8 | Riservatezza: la persona non vede voti di valutazioni non comunicate | Claude | `evidence/repository.ts`, `me/repository.ts` (analisi), `performance-reviews/repository.ts` | fatta |
+| G1-9 | Riservatezza: il capo non legge risposte nominative ai sondaggi di clima | Claude | `surveys/routes.ts` e `repository.ts`, prova | fatta |
+| G1-10 | Riservatezza: un capo non vede come suoi i KPI di tutta la banca | Claude | `analytics/repository.ts` (`getKpiAchievement`) | fatta |
+| G1-11 | Riservatezza: il livello di competenza del mentore non si mostra a chi cerca un mentore | Claude | `me/repository.ts` (`mentorLevel`), contratto in `packages/shared` | fatta |
+| G1-12 | Il canale delle segnalazioni appartiene a una banca | Claude | esito dell'indagine G1-0 | fatta |
+| G1-13 | Chi approva le ferie può vedere la persona che approva | Claude | esito dell'indagine G1-0 | fatta |
+| G1-14 | «Non so» sotto soglia, età del dato, «regola» al posto di «agente», sui punti che restano accesi e che il giro 0 ha toccato | Claude | esito dell'indagine G1-0 | fatta |
+| G1-15 | Regola nuova di «fatto» per i punti che ragionano | Claude | `.claude/rules/punti-che-ragionano.md` | fatta |
+| G1-16 | Anteprima dal vivo per Enzo, poi PR e CI | Claude, Enzo guarda | voce del registro anteprima, PR | in corso |
 | G1-17 | Rimisura delle domande toccate con gli stessi giudici | Claude | `giro1/ESITO.md` | da fare |
 
 ## Che cosa non si chiude in questo giro
@@ -52,7 +52,7 @@ Approvato da Enzo l'8/12/2026 fra le 03:27 e le 03:30 UTC con le quattro schede:
 
 Esiste già: `apps/api/src/lib/rotte-ritirate.ts` sostituisce il gestore di una rotta con un 410 che porta motivo e alternativa, lascia autenticazione, permesso e CSRF come erano, e una prova confronta l'elenco con le rotte vere a ogni avvio. Spegnere un giudizio è quindi aggiungere un gruppo SPENTI con il motivo della decisione di Enzo. Nessuna riga del database si tocca: si spegne il gesto e il ricalcolo, non la storia (ADR-0035).
 
-Per non avere tre elenchi che divergono, la fonte è una sola, `packages/shared/src/ragionamento/spenti.ts`: per ogni giudizio spento l'id, il nome detto a una persona, le rotte, le pagine, il motivo e la condizione per riaccenderlo («supera una prova sui dati, giro 5»). Lo leggono il gruppo SPENTI dei ritiri, la struttura della barra laterale (che filtra le voci prima di mandarle) e le pagine (che mostrano il motivo invece del contenuto). La barra laterale viene dal registro `sys.sys_ui_interfaces`: filtrare nel codice evita una migrazione e lascia il registro di PLATFORM_ADMIN com'è, così riaccendere è togliere una riga dall'elenco.
+Per non avere tre elenchi che divergono, la fonte è una sola, `packages/shared/src/schemas/giudizi-spenti.ts`: per ogni giudizio spento l'id, il nome detto a una persona, le rotte, le pagine, il motivo e la condizione per riaccenderlo («supera una prova sui dati, giro 5»). Lo leggono il gruppo SPENTI dei ritiri, la struttura della barra laterale (che filtra le voci prima di mandarle) e le pagine (che mostrano il motivo invece del contenuto). La barra laterale viene dal registro `sys.sys_ui_interfaces`: filtrare nel codice evita una migrazione e lascia il registro di PLATFORM_ADMIN com'è, così riaccendere è togliere una riga dall'elenco.
 
 Rotte spente (da confermare alla G1-0 con chi le consuma):
 
@@ -124,4 +124,17 @@ Barra laterale e pagina spenta (G1-5). Le voci di una persona vengono da `/v1/me
 
 ## Fuori da questo ciclo
 
-Registro delle scoperte che non si eseguono qui: vuoto.
+Registro delle scoperte che non si eseguono qui, da proporre a Enzo una volta sola:
+
+1. Le didascalie della dimostrazione (`apps/web/src/locales/*/demo.json`, quadri s05 e s08) e una riga della pagina d'ingresso (`landing.json`) descrivono ancora rischio di uscita, prontezza e abbinamento ESCO come funzioni accese.
+2. Il DPO (perimetro del tenant mascherato) legge ancora le risposte nominative dei sondaggi: la G1-9 ha chiuso il capo, non il DPO, perché ADR-0036 §5 non dice niente dei sondaggi.
+3. Il perimetro TEAM vuoto che restituiva i dati di tutta la banca è corretto solo per i KPI (G1-10): le altre viste di analisi con lo stesso schema vanno misurate una per una.
+4. Le segnalazioni già registrate senza azienda (tenant nullo) ora le vede solo il mandato di piattaforma: vanno contate e attribuite.
+5. «Non so» ed età del dato su tutti i punti accesi, oltre ai quattro di questo giro (giro 3, con i contesti).
+
+## Scelte dichiarate in questo giro
+
+- Il faldone dell'utente continua a elencare i punteggi conservati: è l'inventario dei dati della persona, non un giudizio mostrato come fatto.
+- L'atlante delle operazioni degli agenti non si rigenera per le rotte spente: rispondono 410 e il motivo è nella risposta.
+- La tendenza delle persone nella Panoramica conta le persone presenti a fine settimana alla data di validità, e può differire dal contatore, che conta le utenze.
+- Una tendenza che parte da zero non ha una percentuale: la pagina mostra la serie senza la variazione.

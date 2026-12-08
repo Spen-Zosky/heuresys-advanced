@@ -46,12 +46,16 @@ export interface KpiAchievementRow {
   kpiCode: string;
   kpiName: string;
   targetsCount: number;
+  /** quanti target hanno un risultato misurato: la media vale solo su questi */
+  measuredCount: number;
   avgAchievementPct: number | null;
 }
 
 export interface KpiAchievement {
   totalTargets: number;
   distinctKpis: number;
+  /** fine del periodo più recente fra i target misurati (G1-14: l'età del dato); null se nessuno */
+  datoAl: string | null;
   byKpi: KpiAchievementRow[];
 }
 
@@ -168,11 +172,13 @@ export async function getKpiAchievement(
     kpicode: string;
     kpiname: string;
     cnt: string;
+    misurati: string;
     avgpct: string | null;
   }>(
     `SELECT k.kpi_definition_code AS kpicode,
             k.kpi_definition_name AS kpiname,
             count(*)::text AS cnt,
+            count(t.kpi_target_metadata #>> '{legacy,actual_value}')::text AS misurati,
             -- il verso del KPI conta (G1-10): per «più basso è meglio» il raggiungimento è
             -- target / effettivo, non effettivo / target.
             avg(CASE WHEN k.kpi_definition_polarity = 'LOWER_IS_BETTER'
@@ -188,9 +194,11 @@ export async function getKpiAchievement(
     params,
   );
 
-  const totals = await q.query<{ total: string; distinct: string }>(
+  const totals = await q.query<{ total: string; distinct: string; dato_al: string | null }>(
     `SELECT count(*)::text AS total,
-            count(DISTINCT t.kpi_target_kpi_id)::text AS distinct
+            count(DISTINCT t.kpi_target_kpi_id)::text AS distinct,
+            to_char(max(t.kpi_target_period_end) FILTER (
+              WHERE t.kpi_target_metadata #>> '{legacy,actual_value}' IS NOT NULL), 'YYYY-MM-DD') AS dato_al
        FROM sys.sys_kpi_targets t
       WHERE ${where}`,
     params,
@@ -199,10 +207,12 @@ export async function getKpiAchievement(
   return {
     totalTargets: Number(totals.rows[0]?.total ?? 0),
     distinctKpis: Number(totals.rows[0]?.distinct ?? 0),
+    datoAl: totals.rows[0]?.dato_al ?? null,
     byKpi: rows.rows.map((r) => ({
       kpiCode: r.kpicode,
       kpiName: r.kpiname,
       targetsCount: Number(r.cnt),
+      measuredCount: Number(r.misurati),
       avgAchievementPct: r.avgpct === null ? null : Number(r.avgpct),
     })),
   };

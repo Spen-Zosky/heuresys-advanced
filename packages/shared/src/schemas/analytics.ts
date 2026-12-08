@@ -29,6 +29,7 @@ export const KpiAchievementRowSchema = z.object({
   kpiCode: z.string(),
   kpiName: z.string(),
   targetsCount: z.number().int(),
+  measuredCount: z.number().int(), // targets with an actual value: the mean holds only on these
   avgAchievementPct: z.number().nullable(), // mean(actual/target*100) where actual present
 });
 export type KpiAchievementRow = z.infer<typeof KpiAchievementRowSchema>;
@@ -37,6 +38,8 @@ export const KpiAnalyticsResponseSchema = z.object({
   scope: z.object({ kind: AnalyticsScopeKindSchema, tenantId: z.uuid().nullable() }),
   totalTargets: z.number().int(),
   distinctKpis: z.number().int(),
+  /** end of the most recent measured period (YYYY-MM-DD): how old the data is (giro 1, G1-14) */
+  datoAl: z.string().nullable(),
   byKpi: z.array(KpiAchievementRowSchema),
   generatedAt: z.string(),
 });

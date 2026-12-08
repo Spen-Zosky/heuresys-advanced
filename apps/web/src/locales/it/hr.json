@@ -1104,7 +1104,7 @@
       "VRIO": "Analisi VRIO",
       "ORG_HEALTH": "Salute organizzativa"
     },
-    "method": "{{count}} raccomandazioni da {{rules}} regole. Scartate dal controllo delle fonti: {{discarded}}. Modello {{model}}.",
+    "method": "{{count}} raccomandazioni da {{rules}} regole. Scartate dal controllo delle fonti: {{discarded}}. Modello {{model}}. Regole valutate sui dati del {{quando}}.",
     "method_one": "{{count}} raccomandazione da {{rules}} regole. Scartate dal controllo delle fonti: {{discarded}}. Modello {{model}}.",
     "methodIdle": "Nessuna derivazione disponibile."
   },

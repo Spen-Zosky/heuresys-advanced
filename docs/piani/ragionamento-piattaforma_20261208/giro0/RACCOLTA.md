@@ -1,6 +1,6 @@
 ---
 dominio: qualita-verifica
-natura: rapporto
+natura: esito
 stato: vivo
 aggiornato_il: 2026-12-08
 sintesi: Giro 0, voce G0-5 e fascicoli dei fatti: che cosa si è raccolto dalla piattaforma e dal database per le venti persone del campione, in sola lettura, e la qualità dei dati che ne esce.

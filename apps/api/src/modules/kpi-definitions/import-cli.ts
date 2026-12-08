@@ -10,7 +10,7 @@
  * avere il permesso kpi:update, e l'import agisce con i suoi ruoli veri (ADR-0063: la scrittura
  * parte dalla conferma di una persona). `--tenant` serve solo al mandato di piattaforma.
  *
- * File JSON: { "lotti": [ { "period": "AAAA-MM", "origin": "...", "rows": [ {kpiCode, positionCode, value, unit?, note?} ] } ] }
+ * File JSON: { "lotti": [ { "period": "AAAA-MM", "origin": "...", "recordedAt"?: "ISO con fuso", "rows": [ {kpiCode, positionCode, value, unit?, note?} ] } ] }
  * File CSV (separatore ; o ,): intestazione mese;indicatore;posizione;valore[;unita;nota], un lotto per mese.
  */
 import { readFileSync } from "node:fs";
@@ -66,6 +66,7 @@ export async function runImportCli(): Promise<Record<string, unknown>> {
   for (const g of grezzi) {
     const body: KpiMeasurementImportBody = KpiMeasurementImportBodySchema.parse({
       period: g.period, origin: g.origin ?? `file ${file.split("/").pop()}`, apply: applica, rows: g.rows,
+      ...(g.recordedAt ? { recordedAt: g.recordedAt } : {}),
       ...(tenantId ? { tenantId } : {}),
     });
     const r = await kpiDefinitionsService.importMeasurements(actor, body);

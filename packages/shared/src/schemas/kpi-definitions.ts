@@ -170,6 +170,12 @@ export const KpiMeasurementImportBodySchema = z.object({
   /** Solo per il mandato di piattaforma, che non ha un tenant proprio. */
   tenantId: z.uuid().optional(),
   apply: z.boolean().default(false),
+  /**
+   * Quando le misure del lotto sono state registrate, se non adesso: serve a chi carica mesi
+   * passati (una storia, un recupero) e vuole che la data di registrazione segua il fatto.
+   * Non prima dell'ultimo giorno del mese e non nel futuro; senza, vale l'istante dell'import.
+   */
+  recordedAt: z.iso.datetime({ offset: true }).optional(),
   rows: z.array(KpiMeasurementImportRowSchema).min(1).max(KPI_IMPORT_MAX_RIGHE),
 });
 export type KpiMeasurementImportBody = z.infer<typeof KpiMeasurementImportBodySchema>;

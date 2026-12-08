@@ -371,24 +371,25 @@ export interface MeasurementWrite {
  */
 export async function upsertMeasurements(
   q: DbConnector, tenantId: string, start: string, end: string, source: string, rows: MeasurementWrite[],
+  recordedAt: string | null = null,
 ): Promise<number> {
   if (rows.length === 0) return 0;
   const res = await q.query(
     `INSERT INTO sys.sys_kpi_measurements (
         kpi_measurement_id, kpi_measurement_tenant_id, kpi_measurement_kpi_id, kpi_measurement_position_id,
         kpi_measurement_period_start, kpi_measurement_period_end, kpi_measurement_value, kpi_measurement_unit,
-        kpi_measurement_source, kpi_measurement_metadata)
-     SELECT r.id, $1, r.kpi, r.pos, $2::date, $3::date, r.val, r.unit, $4, r.meta
+        kpi_measurement_source, kpi_measurement_metadata, kpi_measurement_recorded_at)
+     SELECT r.id, $1, r.kpi, r.pos, $2::date, $3::date, r.val, r.unit, $4, r.meta, COALESCE($6::timestamptz, now())
        FROM jsonb_to_recordset($5::jsonb) AS r(id uuid, kpi uuid, pos uuid, val numeric, unit text, meta jsonb)
      ON CONFLICT (kpi_measurement_id) DO UPDATE
         SET kpi_measurement_value = EXCLUDED.kpi_measurement_value,
             kpi_measurement_unit = EXCLUDED.kpi_measurement_unit,
             kpi_measurement_source = EXCLUDED.kpi_measurement_source,
-            kpi_measurement_recorded_at = now(),
+            kpi_measurement_recorded_at = EXCLUDED.kpi_measurement_recorded_at,
             kpi_measurement_metadata = sys.sys_kpi_measurements.kpi_measurement_metadata || EXCLUDED.kpi_measurement_metadata
       WHERE sys.sys_kpi_measurements.kpi_measurement_tenant_id = EXCLUDED.kpi_measurement_tenant_id`,
     [tenantId, start, end, source, JSON.stringify(rows.map((r) => ({
       id: r.measurementId, kpi: r.kpiId, pos: r.positionId, val: r.value, unit: r.unit, meta: r.metadata,
-    })))]);
+    }))), recordedAt]);
   return res.rowCount ?? 0;
 }

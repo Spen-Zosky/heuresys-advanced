@@ -80,6 +80,13 @@ export const kpiDefinitionsService = {
     }
     const batchId = randomUUID();
     const { start, end } = monthBounds(body.period);
+    if (body.recordedAt !== undefined) {
+      const quando = Date.parse(body.recordedAt);
+      if (quando < Date.parse(`${end}T00:00:00Z`) - 2 * 3600_000 || quando > Date.now() + 60_000) {
+        throw new ValidationError({ recordedAt: "not before the last day of the period and not in the future" },
+          "recordedAt must fall between the end of the period and now");
+      }
+    }
     const run = async (q: DbConnector) => {
       const ctx = await importContext(q, tenantId, body);
       const { outcomes, writes } = classify(body, ctx);
@@ -91,7 +98,7 @@ export const kpiDefinitionsService = {
             ...(w.note ? { nota: w.note } : {}),
             ...(w.previousValue !== null ? { valore_precedente: w.previousValue } : {}),
           },
-        })));
+        })), body.recordedAt ?? null);
       }
       return { period: body.period, applied: body.apply && writes.length > 0, batchId, counts: counts(outcomes), rows: outcomes };
     };

@@ -26,6 +26,8 @@ import json
 import math
 import random
 import sys
+from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 VERSIONE = "v1"
 ORIGINE = f"storia RTL 36 mesi, misure di business ({VERSIONE})"
@@ -121,6 +123,26 @@ ESCLUSI = {
 }
 
 
+FESTE_FISSE = {(1, 1), (1, 6), (4, 25), (5, 1), (6, 2), (8, 15), (11, 1), (12, 8), (12, 25), (12, 26)}
+
+
+def registrata(mese, adesso=None):
+    """Quando il consuntivo del mese si registra: pochi giorni lavorativi dopo la fine del mese,
+    in ora d'ufficio, deterministico (come la regola C12 della storia). None se cadrebbe nel
+    futuro: allora vale l'istante dell'import."""
+    y, m = map(int, mese.split("-"))
+    fine = (date(y + (m == 12), m % 12 + 1, 1) - timedelta(days=1))
+    h = int(hashlib.md5(f"KPIREG::{mese}".encode()).hexdigest()[:8], 16)
+    giorno = fine + timedelta(days=3 + h % 10)
+    while giorno.isoweekday() > 5 or (giorno.month, giorno.day) in FESTE_FISSE:
+        giorno += timedelta(days=1)
+    quando = datetime(giorno.year, giorno.month, giorno.day, 9 + (h // 7) % 9, (h // 13) % 60,
+                      tzinfo=ZoneInfo("Europe/Rome"))
+    if quando > (adesso or datetime.now(timezone.utc)):
+        return None
+    return quando.isoformat()
+
+
 def mesi(da, a):
     y, m = map(int, da.split("-"))
     ya, ma = map(int, a.split("-"))
@@ -189,7 +211,13 @@ def main(argv):
                     continue
                 for m in elenco:
                     righe[m].append({"kpiCode": kpi, "positionCode": pos, "value": valori[m]})
-    lotti = [{"period": m, "origin": ORIGINE, "rows": r} for m, r in righe.items()]
+    lotti = []
+    for m, r in righe.items():
+        lotto = {"period": m, "origin": ORIGINE}
+        quando = registrata(m)
+        if quando:
+            lotto["recordedAt"] = quando
+        lotti.append({**lotto, "rows": r})
     json.dump({"versione": VERSIONE, "lotti": lotti}, sys.stdout, ensure_ascii=False, indent=1)
     sys.stdout.write("\n")
     return 0

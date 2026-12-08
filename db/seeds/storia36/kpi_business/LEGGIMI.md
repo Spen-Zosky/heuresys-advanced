@@ -24,11 +24,10 @@ Prima l'anteprima, che non scrive niente, poi la scrittura con la conferma della
 python3 db/seeds/storia36/kpi_business/genera_misure.py > lotti.json
 pnpm --filter @heuresys/api kpi:importa -- --chi <email> --tenant RTL_BANK --file lotti.json
 pnpm --filter @heuresys/api kpi:importa -- --chi <email> --tenant RTL_BANK --file lotti.json --applica
-psql -h "$POSTGRES_HOST" -p "$POSTGRES_PORT" -U "$POSTGRES_USER" -d "$POSTGRES_DB" -X -f db/seeds/storia36/12_registration_dates.sql
 bash db/scripts/storia36.sh custodia
 ```
 
-Il terzo passo non è facoltativo. L'import registra ogni misura nuova con l'istante in cui la scrive, che per un mese appena chiuso è giusto; per la storia di 36 mesi invece metterebbe 1.800 registrazioni nello stesso giorno, e il controllo C12a della custodia diventa rosso (misurato sulla copia della produzione l'8/12: l'88% delle 2.048 misure in un giorno, soglia 40%). `12_registration_dates.sql` è il seed della storia che possiede la regola «la registrazione segue il fatto»: porta ogni misura di RTL a pochi giorni lavorativi dopo la fine del suo mese, in modo deterministico, e sulle righe già a posto non scrive niente.
+La data di registrazione segue il fatto. L'import registra ogni misura con l'istante in cui la scrive, giusto per il mese appena chiuso; per i mesi passati ogni lotto del generatore porta `recordedAt`, pochi giorni lavorativi dopo la fine del suo mese in ora d'ufficio, deterministico (stessa regola di C12 della storia). Il lotto il cui giorno di registrazione non è ancora arrivato esce senza `recordedAt` e prende l'istante dell'import. Senza questo, 1.800 registrazioni nello stesso giorno rendono rosso il controllo C12a della custodia (misurato sulla copia della produzione l'8/12: l'88% delle 2.048 misure in un giorno, soglia 40%). Non si usa `12_registration_dates.sql` per rimediare: ridata anche altre sette tabelle (sulla copia dell'8/12 ha spostato 31.849 righe e reso rosso C4f).
 
 L'anteprima segnala `SENZA_OBIETTIVO` sulle righe dei mesi da dicembre 2023 a dicembre 2025 (25 mesi per 50 righe, 1.250 avvisi): gli obiettivi di RTL esistono solo per il 2026. È un avviso, non uno scarto: la misura entra, e il confronto con l'obiettivo si fa solo dove l'obiettivo c'è.
 

@@ -113,6 +113,20 @@ describe("POST /v1/kpi-definitions/measurements/import", () => {
     expect(m.rows).toEqual([{ v: "2.9000", prev: "3.4" }]);
   });
 
+  it("recordedAt: la registrazione di un mese passato segue il fatto, mai prima della fine del mese né nel futuro", async () => {
+    const riga = [{ kpiCode: PREFIX, positionCode, value: 1.5 }];
+    const futuro = await post(suite, tenantS, { period: "2026-02", origin: "prova", apply: true, recordedAt: new Date(Date.now() + 86_400_000).toISOString(), rows: riga });
+    expect(futuro.statusCode).toBe(400);
+    const prima = await post(suite, tenantS, { period: "2026-02", origin: "prova", apply: true, recordedAt: "2026-02-10T10:00:00+01:00", rows: riga });
+    expect(prima.statusCode).toBe(400);
+    const ok = await post(suite, tenantS, { period: "2026-02", origin: "prova", apply: true, recordedAt: "2026-03-04T10:15:00+01:00", rows: riga });
+    expect(ok.statusCode).toBe(200);
+    const m = await pool.query<{ t: string }>(
+      `SELECT to_char(kpi_measurement_recorded_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI') AS t
+         FROM sys.sys_kpi_measurements WHERE kpi_measurement_kpi_id = $1 AND kpi_measurement_period_start = '2026-02-01'`, [kpiId]);
+    expect(m.rows).toEqual([{ t: "2026-03-04T09:15" }]);
+  });
+
   it("un tenant che non è il proprio: 403 PERMISSION_DENIED", async () => {
     const other = await pool.query<{ id: string }>(`SELECT tenant_id AS id FROM sys.sys_tenancies WHERE tenant_id <> $1 LIMIT 1`, [tenantId]);
     const r = await post(suite, tenantS, { period: PERIOD, origin: "prova", tenantId: other.rows[0]!.id, rows: [{ kpiCode: PREFIX, positionCode, value: 1 }] });
@@ -133,6 +147,6 @@ describe("POST /v1/kpi-definitions/measurements/import", () => {
       payload: { period: PERIOD, origin: "prova", apply: true, rows: [{ kpiCode: PREFIX, positionCode, value: 9 }] } });
     expect(r.statusCode).toBe(403);
     const m = await measuresOfKpi();
-    expect(m.map((x) => x.v)).toEqual(["2.9000"]);
+    expect(m.map((x) => x.v).sort()).toEqual(["1.5000", "2.9000"]); // gennaio e febbraio, nessun 9
   });
 });

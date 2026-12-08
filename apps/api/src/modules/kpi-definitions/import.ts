@@ -102,7 +102,7 @@ export function counts(outcomes: KpiMeasurementImportOutcome[]) {
 }
 
 /** Un CSV di misure (mese;indicatore;posizione;valore[;unita;nota]) diventa un lotto per mese. */
-export interface LottoGrezzo { period: string; origin?: string; rows: unknown[] }
+export interface LottoGrezzo { period: string; origin?: string; recordedAt?: string; rows: unknown[] }
 
 export function leggiCsv(testo: string, origine: string): LottoGrezzo[] {
   const righe = testo.replace(/^\uFEFF/, "").split(/\r?\n/).filter((r) => r.trim() !== "");

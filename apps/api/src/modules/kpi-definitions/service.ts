@@ -6,7 +6,7 @@
 
 import { pool, withTransaction } from "../../db/client.js";
 import { deleteInboxNotificationsForResource } from "../../lib/notifications/cleanup.js";
-import { isPlatform, type ActorContext } from "../../lib/actor.js";
+import { isPlatform, perimetroClienti, type ActorContext } from "../../lib/actor.js";
 import { masksUnderPlatformMandate, maskFields } from "../../lib/scope/mask.js";
 import { localize, localizeOne } from "../../lib/i18n/localize.js";
 import type { Locale } from "../../middleware/locale.js";
@@ -70,7 +70,8 @@ export const kpiDefinitionsService = {
    */
   async importMeasurements(actor: ActorContext, body: KpiMeasurementImportBody): Promise<KpiMeasurementImportResponse> {
     let tenantId: string;
-    if (isPlatform(actor)) {
+    // il mandato di piattaforma (nessun perimetro di clienti) nomina il tenant; gli altri scrivono nel proprio
+    if (perimetroClienti(actor) === undefined) {
       if (!body.tenantId) throw new ValidationError({ tenantId: "required for the platform mandate" }, "tenantId is required");
       tenantId = body.tenantId;
     } else {

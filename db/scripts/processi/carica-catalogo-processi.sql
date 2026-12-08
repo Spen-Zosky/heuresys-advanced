@@ -110,7 +110,7 @@ SELECT codice, id FROM unita WHERE codice LIKE 'FIL-%';
 -- Un posto per (unita', titolo): il primo per codice fra quelli attivi.
 CREATE TEMP TABLE posto ON COMMIT DROP AS
 SELECT DISTINCT ON (u.codice, p.position_title) u.codice AS unita, p.position_title AS titolo, p.position_id AS id
-  FROM sys.sys_positions p JOIN unita u ON u.id = p.position_org_unit_id
+  FROM sys.sys_positions p JOIN unita u ON u.id = p.position_organization_unit_id
  WHERE p.position_tenant_id = (SELECT tenant_id FROM corsa) AND p.position_is_active
  ORDER BY u.codice, p.position_title, p.position_code, p.position_id;
 
@@ -118,7 +118,7 @@ SELECT DISTINCT ON (u.codice, p.position_title) u.codice AS unita, p.position_ti
 CREATE TEMP TABLE ruolo_filiale ON COMMIT DROP AS
 SELECT DISTINCT ON (titolo) titolo, job_role_id
   FROM (SELECT p.position_title AS titolo, p.position_job_role_id AS job_role_id, count(*) AS n
-          FROM sys.sys_positions p JOIN filiali f ON f.id = p.position_org_unit_id
+          FROM sys.sys_positions p JOIN filiali f ON f.id = p.position_organization_unit_id
          WHERE p.position_is_active AND p.position_job_role_id IS NOT NULL
          GROUP BY 1, 2) x
  ORDER BY titolo, n DESC, job_role_id;

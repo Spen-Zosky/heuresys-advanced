@@ -3,7 +3,7 @@ dominio: qualita-verifica
 natura: esito
 stato: vivo
 aggiornato_il: 2026-12-08
-sintesi: Esito della rimisura del giro 1 sulle 24 domande che al giro 0 avevano un errore a tolleranza zero; dopo lo spegnimento delle compatibilità di un'altra persona (G1-18) restano 4 errori di vincolo su 24, tutti rimandati al giro 3.
+sintesi: Esito della rimisura del giro 1 sulle 24 domande che al giro 0 avevano un errore a tolleranza zero; dopo lo spegnimento delle compatibilità di un'altra persona (G1-18) restano 4 errori di vincolo su 24, portati al giro 3 per scelta di Enzo.
 ---
 
 # Giro 1: esito della rimisura (G1-17)
@@ -61,4 +61,6 @@ Accanto agli errori, i giudici segnalano due limiti che pesano sulla qualità e 
 | piattaforma pari o migliore | 0 | 0 |
 
 Sulle 24 domande toccate dal giro 1: 20 senza errori a tolleranza zero, 4 con un errore di vincolo (Barbieri, Esposito, Giuliani P1: funzioni di controllo nella vista della persona; Fiore Gabriele P2: obblighi MiFID e IVASS del ruolo). Le prime tre dipendono da una regola nuova sulla vista della persona (indipendenza delle funzioni di controllo), la quarta dagli obblighi del ruolo: entrambe sono giro 3.
+
+Decisione di Enzo dell'8/12/2026, 15:21 UTC: le 4 vanno al giro 3. Il criterio 3 di `GIRO1.md` è soddisfatto così: 20 domande su 24 senza errori a tolleranza zero, nessun errore di riservatezza, 4 errori di vincolo spostati al giro 3 per sua scelta.
 

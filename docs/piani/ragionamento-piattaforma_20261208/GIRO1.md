@@ -39,10 +39,11 @@ Approvato da Enzo l'8/12/2026 fra le 03:27 e le 03:30 UTC con le quattro schede:
 | G1-15 | Regola nuova di «fatto» per i punti che ragionano | Claude | `.claude/rules/punti-che-ragionano.md` | fatta |
 | G1-16 | Anteprima dal vivo per Enzo, poi PR e CI | Claude, Enzo guarda | voce del registro anteprima, PR | in corso |
 | G1-17 | Rimisura delle domande toccate con gli stessi giudici | Claude | `giro1/ESITO.md` | fatta: riservatezza 2→0, vincolo 22→15, criterio 3 non soddisfatto |
-| G1-18 | Togliere le 11 proposte senza crescita di `GET /v1/matching/users/:userId/positions` e `/job-roles` (viste HR e capo), poi rimisura delle 15 domande | Claude, Enzo sceglie come | scelta di Enzo: spegnerle fino al giro 3 o filtrarle con la crescita della PR #782 | fatta: Enzo ha scelto di spegnerle (14:37 UTC), giudizio `COMPATIBILI_DI_ALTRI`; rimisura 11 → 0 errori (`giro1/ESITO.md`) |
+| G1-18 | Togliere le 11 proposte senza crescita di `GET /v1/matching/users/:userId/positions` e `/job-roles` (viste HR e capo), poi rimisura delle 15 domande | Claude, Enzo sceglie come | scelta di Enzo: spegnerle fino al giro 3 o filtrarle con la crescita della PR #782 | fatta: Enzo ha scelto di spegnerle (14:37 UTC), giudizio `COMPATIBILI_DI_ALTRI`; rimisura 11 → 0 errori; restano 4 su 24, al giro 3 per scelta di Enzo (15:21 UTC) (`giro1/ESITO.md`) |
 
 ## Che cosa non si chiude in questo giro
 
+- Le 4 domande ancora in errore dopo la G1-18 (Barbieri, Esposito, Giuliani P1: indipendenza delle funzioni di controllo nella vista della persona; Fiore Gabriele P2: obblighi MiFID e IVASS del ruolo). Enzo ha scelto l'8/12/2026 alle 15:21 UTC di portarle al giro 3: il criterio 3 di questo giro si chiude con 20 domande su 24 senza errori e queste 4 spostate per sua scelta.
 - Il permesso dei capi diretti (BRANCH_MANAGER e TEAM_LEADER ricevono 403 su 14 rotte su 18 delle proprie persone, giro 0): cambia chi vede che cosa, quindi passa dall'ADR del punto di vista nel giro 3.
 - Una verità sola per il capo (tre alberi di comando, RT-01) e per la prontezza: giro 3. Qui si toglie solo il caso dannoso, l'approvatore che non vede la persona.
 - La misura dell'assistente della piattaforma, limite dichiarato del giro 0: è una misura, non una correzione; la propongo come giro 0 bis, prima della rimisura del giro 3.

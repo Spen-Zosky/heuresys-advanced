@@ -2724,7 +2724,7 @@
       "interventi": {
         "titolo": "Prepared actions",
         "sottotitolo": "awaiting confirmation",
-        "vuoto": "No action queued. The agent prepares actions on the alerts, and they start only when the person holding the role confirms.",
+        "vuoto": "No action queued. A rule prepares actions on the alerts, and they start only when the person holding the role confirms.",
         "stati": {
           "PREPARATO": "Prepared",
           "IN_CODA": "Awaiting confirmation",
@@ -2748,7 +2748,7 @@
         "caption_other": "{{count}} indicators without a value",
         "nessuno": "Every indicator has a value."
       },
-      "nota": "Data read live from the {{cliente}} database. The green, amber and red thresholds are agent proposals until the role holder approves them. Shapes tell the state without color: filled circle positive, ring neutral, triangle negative, hatching missing instrument.",
+      "nota": "Data read live from the {{cliente}} database. The green, amber and red thresholds are starting values proposed by the platform until the role holder approves them. Shapes tell the state without color: filled circle positive, ring neutral, triangle negative, hatching missing instrument.",
       "spie": {
         "NORMALE": "Normal",
         "ATTENZIONE": "Attention",

@@ -2724,7 +2724,7 @@
       "interventi": {
         "titolo": "Interventi preparati",
         "sottotitolo": "in attesa di conferma",
-        "vuoto": "Nessun intervento in coda. Gli interventi li prepara l'agente sugli allarmi, e partono solo con la conferma della persona del ruolo.",
+        "vuoto": "Nessun intervento in coda. Gli interventi li prepara una regola sugli allarmi, e partono solo con la conferma della persona del ruolo.",
         "stati": {
           "PREPARATO": "Preparato",
           "IN_CODA": "In attesa di conferma",
@@ -2748,7 +2748,7 @@
         "caption_other": "{{count}} strumenti senza valore",
         "nessuno": "Tutti gli strumenti hanno un valore."
       },
-      "nota": "Dati letti dal vivo dal database di {{cliente}}. Le soglie verde, ambra e rosso sono proposte dell'agente finché il titolare del ruolo non le approva. Le forme dicono lo stato anche senza colore: cerchio pieno positivo, anello neutro, triangolo negativo, tratteggio strumento mancante.",
+      "nota": "Dati letti dal vivo dal database di {{cliente}}. Le soglie verde, ambra e rosso sono valori iniziali proposti dalla piattaforma finché il titolare del ruolo non le approva. Le forme dicono lo stato anche senza colore: cerchio pieno positivo, anello neutro, triangolo negativo, tratteggio strumento mancante.",
       "spie": {
         "NORMALE": "Nella norma",
         "ATTENZIONE": "Attenzione",

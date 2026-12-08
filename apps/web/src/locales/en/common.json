@@ -2919,5 +2919,21 @@
       "verificaCockpit": "The indicator is recalculated: if it is back in range, the light turns green."
     },
     "mancanteCockpit": "The function that creates and confirms the action from here is still missing: prepared actions can only be read today."
+  },
+  "giudizioSpento": {
+    "titolo": {
+      "RISCHIO_USCITA": "The calculated risk of leaving is switched off",
+      "PRONTEZZA_CALCOLATA": "The calculated readiness is switched off",
+      "PREVISIONI": "Performance predictions are switched off",
+      "DIVARIO_COMPETENZE": "The skill gap score is switched off",
+      "OCCUPAZIONI_COMPATIBILI": "Compatible occupations are no longer a career proposal"
+    },
+    "motivo": {
+      "RISCHIO_USCITA": "Since 8 December 2026, for everyone: the calculation never reached «high» while seven people left in twelve months, and it penalized lower grades. It comes back only after a test on the data.",
+      "PRONTEZZA_CALCOLATA": "Since 8 December 2026, for everyone: it was a similarity, it called almost everyone «ready» and pointed leaders to lower posts. The succession plans declared by people remain. It comes back only after a test on the data.",
+      "PREVISIONI": "Since 8 December 2026, for everyone: they were imported rows, mostly expired, unrelated to the real reviews. They come back only after a test on the data.",
+      "DIVARIO_COMPETENZE": "Since 8 December 2026, for everyone: it measured how much evidence is missing, not which skills are missing. It comes back only after a test on the data.",
+      "OCCUPAZIONI_COMPATIBILI": "Since 8 December 2026: an occupation from the European catalog is not a post in the company. The positions and roles of your growth remain; the European catalog describes the market of each position."
+    }
   }
 }

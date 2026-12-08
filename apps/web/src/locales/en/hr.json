@@ -1975,7 +1975,7 @@
   },
   "agentSignals": {
     "title": "Agent signals",
-    "description": "What the agents of the ghost organization found and sent to you, through your chain or your mandate. Agents only signal: open the position or the unit to decide.",
+    "description": "What the control rules of the ghost organization's agents found and sent to you, through your chain or your mandate. Each signal comes from a readable rule; agents only signal: open the position or the unit to decide.",
     "error": "Signals could not be loaded",
     "emptyTitle": "No signals",
     "emptyDesc": "There are no signals for you in this status.",
@@ -2039,7 +2039,7 @@
   },
   "recruitingMatching": {
     "title": "Internal matching",
-    "description": "For a person in the company, the positions and roles their skills profile is closest to. The agent proposes, the choice stays yours.",
+    "description": "For a person in the company, the positions and roles their skills profile is closest to. It is a similarity between skills, not a judgment: the choice stays yours.",
     "searchLabel": "Person",
     "searchPlaceholder": "Type at least {{n}} letters of the surname or the name",
     "chooseTitle": "Choose a person",
@@ -2273,7 +2273,7 @@
     "noEnrollmentsDesc": "No enrollment matches the chosen filters.",
     "noSignals": "No flags",
     "noSignalsDesc": "Everyone under contract has the plans they are entitled to, and no enrollment outlives a terminated contract.",
-    "signalsIntro": "The agent compares enrollments with contracts: people with an active contract who lack a plan everyone is entitled to, and enrollments still active after termination. Flags are closed by recording or closing the enrollment in personnel administration.",
+    "signalsIntro": "A control rule compares enrollments with contracts: people with an active contract who lack a plan everyone is entitled to, and enrollments still active after termination. Flags are closed by recording or closing the enrollment in personnel administration.",
     "tabs": {
       "plans": "Plans",
       "enrollments": "Enrollments",

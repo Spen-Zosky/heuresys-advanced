@@ -576,7 +576,7 @@
       },
       "nessunValore": "Non ancora classificato",
       "stato": {
-        "proposta": "Proposta dall'agente, da approvare",
+        "proposta": "Proposta da una regola automatica, da approvare",
         "approvata": "Decisa da una persona"
       },
       "modifica": "Modifica",
@@ -587,7 +587,7 @@
       "salvataggio": "Salvataggio in corso…",
       "criterio": "Criterio",
       "criterioAiuto": "Perché questi valori: la regola o il fatto che li giustifica. Obbligatorio se scegli almeno un valore.",
-      "propostaAgente": "Questi valori sono una proposta dell'agente: controllali, correggili se serve e approvali. Diventano una decisione tua.",
+      "propostaAgente": "Questi valori li propone una regola automatica sul catalogo dei processi: controllali, correggili se serve e approvali. Diventano una decisione tua.",
       "errore": "Impossibile salvare la classificazione.",
       "faccette": {
         "FINALITA": {
@@ -625,13 +625,13 @@
     "apqc": {
       "voce": "voce {{codice}}",
       "daDichiarare": "tipo da dichiarare",
-      "proposta": "proposta dell'agente",
+      "proposta": "proposta da una regola automatica",
       "dichiara": "Dichiara",
       "modifica": "Modifica",
       "esamina": "Esamina",
       "titolo": "Corrispondenza con la voce APQC",
       "domanda": "Quanto l'attività «{{attivita}}» coincide con la voce APQC {{codice}} da cui viene?",
-      "propostaAgente": "Il tipo è una proposta dell'agente: confermalo o correggilo e salva per approvarlo.",
+      "propostaAgente": "Il tipo lo propone una regola automatica: confermalo o correggilo e salva per approvarlo.",
       "criterio": "Criterio",
       "criterioAiuto": "Perché la corrispondenza è di questo tipo: che cosa l'attività fa in più o in meno rispetto alla voce.",
       "errore": "Salvataggio non riuscito. Riprova.",

@@ -21,6 +21,7 @@ import { useTranslation } from "react-i18next";
 import { cn } from "@heuresys/ui";
 import { useCurrentUserPermissions, useMyInterfaces } from "@/lib/api/auth";
 import { pageVerdict } from "@/lib/page-guard";
+import { PAGINE_SPENTE } from "@heuresys/shared";
 
 type Tab = { href: string; key: string };
 type Group = { id: string; tabs: ReadonlyArray<Tab> };
@@ -149,6 +150,8 @@ export function SectionTabs() {
   // sempre (la pagina stessa dice «non hai accesso» se serve). Mentre i permessi si caricano, le
   // schede con un permesso compaiono dopo, non prima.
   const tabs = group.tabs.filter((tb) => {
+    // Giro 1 del ragionamento (8/12/2026): la scheda di un giudizio spento non si offre.
+    if (PAGINE_SPENTE.has(tb.href) && !matchHref(pathname, tb.href)) return false;
     // Una scheda che la guardia di pagina chiuderebbe (il registro la nega a questo ruolo) non si
     // mostra: il clic porterebbe a una pagina negata. Con il registro non ancora caricato non si nega niente.
     if (!matchHref(pathname, tb.href) && pageVerdict(tb.href, registro, SECTION_TAB_GROUPS).kind === "denied") return false;

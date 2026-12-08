@@ -1975,7 +1975,7 @@
   },
   "agentSignals": {
     "title": "Segnalazioni degli agenti",
-    "description": "Ciò che gli agenti dell'organizzazione ghost hanno trovato e mandato a te, per la tua catena o per il tuo mandato. Gli agenti segnalano: apri la posizione o l'unità per decidere.",
+    "description": "Ciò che le regole di controllo degli agenti dell'organizzazione ghost hanno trovato e mandato a te, per la tua catena o per il tuo mandato. Ogni segnalazione nasce da una regola che si può leggere; gli agenti segnalano: apri la posizione o l'unità per decidere.",
     "error": "Le segnalazioni non si sono potute leggere",
     "emptyTitle": "Nessuna segnalazione",
     "emptyDesc": "Non ci sono segnalazioni per te in questo stato.",
@@ -2039,7 +2039,7 @@
   },
   "recruitingMatching": {
     "title": "Abbinamento interno",
-    "description": "Per una persona dell'azienda, le posizioni e i ruoli a cui il suo profilo di competenze somiglia di più. L'agente propone, la scelta resta tua.",
+    "description": "Per una persona dell'azienda, le posizioni e i ruoli a cui il suo profilo di competenze somiglia di più. È una somiglianza fra competenze, non un giudizio: la scelta resta tua.",
     "searchLabel": "Persona",
     "searchPlaceholder": "Scrivi almeno {{n}} lettere del cognome o del nome",
     "chooseTitle": "Scegli una persona",
@@ -2273,7 +2273,7 @@
     "noEnrollmentsDesc": "Nessuna adesione corrisponde ai filtri scelti.",
     "noSignals": "Nessuna segnalazione",
     "noSignalsDesc": "Ogni persona sotto contratto ha i piani che le spettano, e nessuna adesione sopravvive a un contratto cessato.",
-    "signalsIntro": "L'agente confronta le adesioni con i contratti: chi ha un contratto attivo e non ha un piano che spetta a tutti, chi ha un'adesione ancora attiva dopo la cessazione. Le segnalazioni si chiudono registrando o chiudendo l'adesione nell'amministrazione del personale.",
+    "signalsIntro": "Una regola di controllo confronta le adesioni con i contratti: chi ha un contratto attivo e non ha un piano che spetta a tutti, chi ha un'adesione ancora attiva dopo la cessazione. Le segnalazioni si chiudono registrando o chiudendo l'adesione nell'amministrazione del personale.",
     "tabs": {
       "plans": "Piani",
       "enrollments": "Adesioni",

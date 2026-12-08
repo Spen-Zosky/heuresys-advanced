@@ -2830,6 +2830,12 @@
         "storiaVuota": "Nessuna misura registrata",
         "scheda": "Obiettivo di business",
         "senzaObiettivo": "senza obiettivo"
+      },
+      "comeLoVede": {
+        "etichetta": "Come lo vede",
+        "tutto_one": "Tutto il ruolo ({{count}} persona lo tiene)",
+        "tutto_other": "Tutto il ruolo ({{count}} persone lo tengono)",
+        "nota": "Il cockpit come lo vede {{persona}}: il perimetro è la sua catena, a partire da {{unita}}."
       }
     },
     "cockpitRuoli": {

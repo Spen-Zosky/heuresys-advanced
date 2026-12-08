@@ -63,13 +63,14 @@ const TITOLO_PANNELLO = "text-sm font-bold uppercase tracking-wider";
 export const CHIAVE_COCKPIT = ["cockpit", "oggi"] as const;
 
 /** Il cockpit di oggi: quello del Capo HR senza `ghost`, quello del ruolo ghost con il suo codice. */
-export function useCockpitOggi(tenantId: string | null, ghost: string | null = null) {
+export function useCockpitOggi(tenantId: string | null, ghost: string | null = null, persona: string | null = null) {
   const parametri = new URLSearchParams();
   if (tenantId) parametri.set("tenantId", tenantId);
   if (ghost) parametri.set("ghost", ghost);
+  if (ghost && persona) parametri.set("persona", persona);
   const qs = parametri.toString();
   return useQuery({
-    queryKey: [...CHIAVE_COCKPIT, tenantId, ghost],
+    queryKey: [...CHIAVE_COCKPIT, tenantId, ghost, persona],
     queryFn: ({ signal }) => apiFetch<CockpitTodayResponse>(qs ? `/v1/cockpit/oggi?${qs}` : "/v1/cockpit/oggi", { signal }),
     staleTime: 60_000,
   });
@@ -219,7 +220,9 @@ export function CockpitOggi({ tenantId, cliente, ruolo = null, onTorna }: {
   onTorna?: () => void;
 }) {
   const { t } = useTranslation("admin");
-  const q = useCockpitOggi(tenantId, ruolo?.ghostCode ?? null);
+  // «come lo vede» (C5): la persona che tiene il ruolo; null = tutto il ruolo
+  const [persona, setPersona] = useState<string | null>(null);
+  const q = useCockpitOggi(tenantId, ruolo?.ghostCode ?? null, persona);
   const [aperto, setAperto] = useState<CockpitIndicator | null>(null);
   const [obiettivoAperto, setObiettivoAperto] = useState<CockpitUnitKpi | null>(null);
   const allarmiRef = useRef<HTMLElement>(null);
@@ -238,6 +241,7 @@ export function CockpitOggi({ tenantId, cliente, ruolo = null, onTorna }: {
       aggiornando={q.isFetching}
       onAggiorna={() => void q.refetch()}
       onTorna={onTorna}
+      onPersona={setPersona}
       onApri={setAperto}
       onApriObiettivo={setObiettivoAperto}
       allarmiRef={allarmiRef}
@@ -252,13 +256,14 @@ export function CockpitOggi({ tenantId, cliente, ruolo = null, onTorna }: {
   );
 }
 
-function CockpitVista({ d, cliente, ruolo, aggiornando, onAggiorna, onTorna, onApri, onApriObiettivo, allarmiRef, children }: {
+function CockpitVista({ d, cliente, ruolo, aggiornando, onAggiorna, onTorna, onPersona, onApri, onApriObiettivo, allarmiRef, children }: {
   d: CockpitTodayResponse;
   cliente: string;
   ruolo: CockpitRole | null;
   aggiornando: boolean;
   onAggiorna: () => void;
   onTorna: (() => void) | undefined;
+  onPersona: (userId: string | null) => void;
   onApri: (i: CockpitIndicator) => void;
   onApriObiettivo: (k: CockpitUnitKpi) => void;
   allarmiRef: React.RefObject<HTMLElement | null>;
@@ -324,6 +329,22 @@ function CockpitVista({ d, cliente, ruolo, aggiornando, onAggiorna, onTorna, onA
             ) : null}
           </div>
           {g && g.modelCode === null ? <p className="text-xs text-muted-foreground" data-testid="cockpit-senza-modello">{t("backstage.cockpit.unita.senzaModello")}</p> : null}
+          {g && ruolo && diUnita && g.holders.length > 0 ? (
+            <label className="flex flex-wrap items-center gap-2 pt-1 text-xs">
+              <span className={ETICHETTA}>{t("backstage.cockpit.comeLoVede.etichetta")}</span>
+              <select
+                className="max-w-full rounded-control border border-border bg-card px-2 py-1 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                value={g.viewedAs?.userId ?? ""}
+                onChange={(e) => onPersona(e.target.value === "" ? null : e.target.value)}
+                disabled={aggiornando}
+                data-testid="cockpit-come-lo-vede"
+              >
+                <option value="">{t("backstage.cockpit.comeLoVede.tutto", { count: g.holders.length })}</option>
+                {g.holders.map((h) => <option key={h.userId} value={h.userId}>{`${h.name} · ${h.unitName}`}</option>)}
+              </select>
+            </label>
+          ) : null}
+          {g?.viewedAs ? <p className="text-xs text-muted-foreground" data-testid="cockpit-visto-da">{t("backstage.cockpit.comeLoVede.nota", { persona: g.viewedAs.name, unita: g.viewedAs.unitName })}</p> : null}
         </div>
         <div className="flex gap-2">
           <SpiaMaestra luce="AVVISO" quante={avvisi.length} onClick={vaiAgliAllarmi} />

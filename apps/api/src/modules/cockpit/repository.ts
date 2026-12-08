@@ -12,6 +12,7 @@
  */
 import type { Pool, PoolClient } from "pg";
 import type { CockpitMissingReason } from "@heuresys/shared";
+import { personaInForza } from "../../lib/scope/persone.js";
 
 type Queryable = Pool | PoolClient;
 
@@ -765,6 +766,63 @@ export async function loadGhostScope(q: Queryable, t: string, ghostCode: string)
        FROM g`,
     [t, ghostCode]);
   return r.rows[0] ?? null;
+}
+
+export interface HolderRow { user_id: string; name: string; unit_name: string }
+
+/**
+ * Chi tiene il ruolo (C5, «come lo vede»): chi dirige un'unità in testa al perimetro, cioè
+ * un'unità del perimetro il cui padre ne è fuori. Per una divisione è il suo direttore, per il
+ * Capo filiale il responsabile di ogni filiale servita. Solo persone in forza, in ordine di cognome.
+ */
+export async function loadHolders(q: Queryable, t: string, unitIds: string[]): Promise<HolderRow[]> {
+  if (unitIds.length === 0) return [];
+  const r = await q.query<HolderRow>(
+    `SELECT DISTINCT ON (u.user_last_name, u.user_first_name, u.user_id)
+            u.user_id,
+            CASE WHEN u.user_last_name IS NOT NULL AND u.user_first_name IS NOT NULL
+                   THEN u.user_last_name || ', ' || u.user_first_name
+                 ELSE u.user_display_name END AS name,
+            o.organization_unit_name AS unit_name
+       FROM sys.sys_organization_units o
+       JOIN sys.sys_users u ON u.user_id = o.organization_unit_manager_user_id AND u.user_tenant_id = $1
+      WHERE o.organization_unit_tenant_id = $1
+        AND o.organization_unit_id = ANY($2::uuid[])
+        AND (o.organization_unit_parent_id IS NULL OR NOT (o.organization_unit_parent_id = ANY($2::uuid[])))
+        AND ${personaInForza("u")}
+      ORDER BY u.user_last_name, u.user_first_name, u.user_id, o.organization_unit_name`,
+    [t, unitIds]);
+  return r.rows;
+}
+
+/**
+ * Il perimetro del ruolo visto da una persona che lo tiene: le unità del perimetro che dirige e il
+ * loro sottoalbero dentro il perimetro (la sua catena, ADR-0036). Vuoto se non ne dirige nessuna.
+ */
+export function holderScope(rows: { id: string; parent: string | null; manager: string | null }[], userId: string): string[] {
+  const figli = new Map<string, string[]>();
+  for (const r of rows) if (r.parent) figli.set(r.parent, [...(figli.get(r.parent) ?? []), r.id]);
+  const visti = new Set<string>();
+  const coda = rows.filter((r) => r.manager === userId).map((r) => r.id);
+  while (coda.length > 0) {
+    const id = coda.pop()!;
+    if (visti.has(id)) continue;
+    visti.add(id);
+    coda.push(...(figli.get(id) ?? []));
+  }
+  return [...visti];
+}
+
+/** Le unità del perimetro con il padre e chi le dirige: servono a {@link holderScope}. */
+export async function loadScopeUnits(q: Queryable, t: string, unitIds: string[]): Promise<{ id: string; parent: string | null; manager: string | null }[]> {
+  if (unitIds.length === 0) return [];
+  const r = await q.query<{ id: string; parent: string | null; manager: string | null }>(
+    `SELECT o.organization_unit_id::text AS id, o.organization_unit_parent_id::text AS parent,
+            o.organization_unit_manager_user_id::text AS manager
+       FROM sys.sys_organization_units o
+      WHERE o.organization_unit_tenant_id = $1 AND o.organization_unit_id = ANY($2::uuid[])`,
+    [t, unitIds]);
+  return r.rows;
 }
 
 export interface UnitKpiRow {

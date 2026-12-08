@@ -20,7 +20,7 @@ import { loginRaw } from "./helpers/login.js";
 import { pool, closePool } from "../src/db/client.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 import { cockpitService, spia, spiaObiettivo } from "../src/modules/cockpit/service.js";
-import { PERSONE_SENZA_MODELLO } from "../src/modules/cockpit/repository.js";
+import { PERSONE_SENZA_MODELLO, holderScope } from "../src/modules/cockpit/repository.js";
 import type { CockpitIndicator, CockpitRolesResponse, CockpitTodayResponse } from "@heuresys/shared";
 
 interface S { cookies: Map<string, string>; tenantId: string }
@@ -515,6 +515,67 @@ describe("/v1/cockpit integration", () => {
     expect(oggi.ghost).toBeNull();
     const ignoto = await oggiDi("NON-ESISTE");
     expect(ignoto.statusCode).toBe(404);
+  });
+
+  it("COME LO VEDE: chi tiene il ruolo è chi dirige un'unità in testa al perimetro, e vede la sola sua catena", async () => {
+    const capo = await oggiDi("CAPO-FILIALE-DIV-RETAIL");
+    if (capo.statusCode !== 200 || !capo.body.ghost) return;
+    const g = capo.body.ghost;
+    // le persone che tengono il ruolo, contate qui: i responsabili in forza delle filiali servite
+    const attesi = await pool.query<{ id: string }>(
+      `SELECT DISTINCT o.organization_unit_manager_user_id::text AS id
+         FROM sys.v_ghost_filiali_servite f
+         JOIN sys.sys_organization_units o ON o.organization_unit_id = f.unit_id
+         JOIN sys.sys_users u ON u.user_id = o.organization_unit_manager_user_id
+        WHERE f.tenant_id = $1 AND u.user_type IS DISTINCT FROM 'SERVICE' AND u.user_status IS DISTINCT FROM 'DEACTIVATED'
+          AND NOT EXISTS (SELECT 1 FROM sys.sys_user_employment e
+                           WHERE e.user_employment_user_id = u.user_id AND e.user_employment_termination_date <= current_date)`,
+      [s.tenantId]);
+    expect(new Set(g.holders.map((h) => h.userId))).toEqual(new Set(attesi.rows.map((x) => x.id)));
+    expect(g.viewedAs).toBeNull();
+    // in ordine di cognome, scritti «Cognome, Nome»
+    expect(g.holders.map((h) => h.name)).toEqual([...g.holders.map((h) => h.name)].sort((a, b) => a.localeCompare(b, "it")));
+    const uno = g.holders[0];
+    if (!uno) return;
+    const r = await suite.app.inject({
+      method: "GET", url: `/v1/cockpit/oggi?ghost=CAPO-FILIALE-DIV-RETAIL&persona=${uno.userId}`, headers: { cookie: ch(s.cookies) },
+    });
+    expect(r.statusCode).toBe(200);
+    const vista = r.json() as CockpitTodayResponse;
+    expect(vista.ghost?.viewedAs?.userId).toBe(uno.userId);
+    // la sua catena: le unità che dirige e il loro sottoalbero, mai più del ruolo intero
+    const catena = await pool.query<{ n: string; p: string }>(
+      `WITH RECURSIVE a AS (
+         SELECT o.organization_unit_id AS id FROM sys.sys_organization_units o
+          WHERE o.organization_unit_tenant_id = $1 AND o.organization_unit_manager_user_id = $2
+            AND o.organization_unit_id IN (SELECT f.unit_id FROM sys.v_ghost_filiali_servite f WHERE f.tenant_id = $1)
+         UNION
+         SELECT o.organization_unit_id FROM sys.sys_organization_units o JOIN a ON o.organization_unit_parent_id = a.id
+          WHERE o.organization_unit_is_active
+            AND (o.organization_unit_effective_to IS NULL OR o.organization_unit_effective_to >= current_date))
+       SELECT count(*) AS n,
+              (SELECT count(*) FROM sys.sys_positions p WHERE p.position_organization_unit_id IN (SELECT id FROM a) AND p.position_is_active) AS p
+         FROM a`, [s.tenantId, uno.userId]);
+    expect(vista.ghost?.unitCount).toBe(Number(catena.rows[0]?.n));
+    expect(vista.ghost?.unitCount ?? 0).toBeLessThanOrEqual(g.unitCount);
+    expect(vista.headcount.activePositions).toBe(Number(catena.rows[0]?.p));
+    // una persona che non tiene il ruolo non si sceglie; una persona senza ruolo non vale
+    const fuori = await suite.app.inject({
+      method: "GET", url: `/v1/cockpit/oggi?ghost=CAPO-FILIALE-DIV-RETAIL&persona=00000000-0000-4000-8000-000000000000`, headers: { cookie: ch(s.cookies) },
+    });
+    expect(fuori.statusCode).toBe(404);
+    const senzaRuolo = await suite.app.inject({ method: "GET", url: `/v1/cockpit/oggi?persona=${uno.userId}`, headers: { cookie: ch(s.cookies) } });
+    expect(senzaRuolo.statusCode).toBe(400);
+  });
+
+  it("COME LO VEDE: la catena dentro il perimetro scende dalle unità che la persona dirige", () => {
+    const u = [
+      { id: "a", parent: null, manager: "x" }, { id: "b", parent: "a", manager: "y" },
+      { id: "c", parent: "b", manager: null }, { id: "d", parent: "a", manager: null }, { id: "e", parent: null, manager: "y" },
+    ];
+    expect(new Set(holderScope(u, "x"))).toEqual(new Set(["a", "b", "c", "d"]));
+    expect(new Set(holderScope(u, "y"))).toEqual(new Set(["b", "c", "e"]));
+    expect(holderScope(u, "z")).toEqual([]);
   });
 
   it("SPIA DELL'OBIETTIVO: la misura contro l'obiettivo e il suo minimo, nei tre versi", () => {

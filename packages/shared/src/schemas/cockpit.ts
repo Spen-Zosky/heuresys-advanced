@@ -48,6 +48,12 @@ export const CockpitQuerySchema = z.object({
    * strumenti si restringono al suo perimetro. Senza, il cockpit HR su tutto il tenant.
    */
   ghost: z.string().trim().min(1).max(128).optional(),
+  /**
+   * «Come lo vede» (C5): una delle persone che tengono il ruolo (chi dirige un'unità in testa al
+   * perimetro). Il perimetro si restringe alla sua catena (ADR-0036): il responsabile di una
+   * filiale vede la sua filiale. Vale solo con `ghost`.
+   */
+  persona: z.uuid().optional(),
 });
 export type CockpitQuery = z.infer<typeof CockpitQuerySchema>;
 
@@ -159,6 +165,16 @@ export const CockpitSquadSchema = z.object({
 });
 export type CockpitSquad = z.infer<typeof CockpitSquadSchema>;
 
+/** Una persona che tiene il ruolo: dirige un'unità in testa al perimetro del ruolo ghost. */
+export const CockpitHolderSchema = z.object({
+  userId: z.uuid(),
+  /** «Cognome, Nome». */
+  name: z.string(),
+  /** L'unità che dirige in testa al perimetro (per il Capo filiale, la sua filiale). */
+  unitName: z.string(),
+});
+export type CockpitHolder = z.infer<typeof CockpitHolderSchema>;
+
 /** Il ruolo ghost di un cockpit di unità e il suo perimetro. */
 export const CockpitGhostScopeSchema = z.object({
   ghostCode: z.string(),
@@ -171,6 +187,10 @@ export const CockpitGhostScopeSchema = z.object({
   deploymentStatus: z.enum(["PROTOTIPO", "IN_PROVA", "APPROVATO", "DA_PREPARARE"]),
   /** Falso per il cockpit HR, che guarda tutto il tenant. */
   scoped: z.boolean(),
+  /** Le persone che tengono il ruolo, in ordine di cognome: fra queste si sceglie «come lo vede». */
+  holders: z.array(CockpitHolderSchema),
+  /** La persona di cui si guarda il cockpit: il perimetro è la sua catena; null = tutto il ruolo. */
+  viewedAs: CockpitHolderSchema.nullable(),
 });
 export type CockpitGhostScope = z.infer<typeof CockpitGhostScopeSchema>;
 

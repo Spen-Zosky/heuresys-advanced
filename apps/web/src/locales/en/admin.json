@@ -2830,6 +2830,12 @@
         "storiaVuota": "No measure recorded",
         "scheda": "Business target",
         "senzaObiettivo": "no target"
+      },
+      "comeLoVede": {
+        "etichetta": "As seen by",
+        "tutto_one": "The whole role ({{count}} person holds it)",
+        "tutto_other": "The whole role ({{count}} people hold it)",
+        "nota": "The cockpit as {{persona}} sees it: the scope is their chain, starting from {{unita}}."
       }
     },
     "cockpitRuoli": {

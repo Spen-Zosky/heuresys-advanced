@@ -9,9 +9,9 @@
 
 import { pool } from "../../db/client.js";
 import { puoVedereCliente, type ActorContext } from "../../lib/actor.js";
-import { ConflictError, ForbiddenError, NotFoundError } from "../../errors/index.js";
+import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from "../../errors/index.js";
 import { userHasPermission } from "../../middleware/rbac.js";
-import type { CockpitDecisionBody, CockpitDeploymentStatus, CockpitGhostScope, CockpitRole, CockpitRolesResponse, CockpitHeadcount, CockpitSquad, CockpitIndicator, CockpitIntervention, CockpitLight, CockpitThreshold, CockpitTodayResponse, CockpitUnitKpi } from "@heuresys/shared";
+import type { CockpitDecisionBody, CockpitDeploymentStatus, CockpitGhostScope, CockpitHolder, CockpitRole, CockpitRolesResponse, CockpitHeadcount, CockpitSquad, CockpitIndicator, CockpitIntervention, CockpitLight, CockpitThreshold, CockpitTodayResponse, CockpitUnitKpi } from "@heuresys/shared";
 import * as repo from "./repository.js";
 
 async function resolveTenant(actor: ActorContext, requested?: string): Promise<string> {
@@ -107,7 +107,10 @@ export const cockpitService = {
    * obiettivi agganciati dal tenant (C3, 000564). Un ruolo senza modello agganciato mostra gli
    * strumenti delle persone che sanno restringersi al perimetro.
    */
-  async today(actor: ActorContext, tenantId?: string, ghostCode?: string): Promise<CockpitTodayResponse> {
+  async today(actor: ActorContext, tenantId?: string, ghostCode?: string, personaId?: string): Promise<CockpitTodayResponse> {
+    if (personaId !== undefined && ghostCode === undefined) {
+      throw new ValidationError({ code: "COCKPIT_PERSONA_SENZA_RUOLO" }, "persona needs ghost: a person is seen through a role");
+    }
     const t = await resolveTenant(actor, tenantId);
     let scope: repo.Scope = null;
     let ghost: CockpitGhostScope | null = null;
@@ -121,11 +124,22 @@ export const cockpitService = {
       const delTenant = d !== null && d.model_scope === "TENANT";
       scope = delTenant ? null : g.unit_ids;
       modelCode = d?.model_code ?? null;
+      // «come lo vede» (C5): chi tiene il ruolo e, se scelto, il perimetro ristretto alla sua catena
+      const holders: CockpitHolder[] = (await repo.loadHolders(pool, t, g.unit_ids))
+        .map((h) => ({ userId: h.user_id, name: h.name, unitName: h.unit_name }));
+      let viewedAs: CockpitHolder | null = null;
+      if (personaId !== undefined) {
+        viewedAs = holders.find((h) => h.userId === personaId) ?? null;
+        if (!viewedAs) throw new NotFoundError("Holder of this role");
+        if (scope !== null) scope = repo.holderScope(await repo.loadScopeUnits(pool, t, g.unit_ids), personaId);
+      }
       ghost = {
         ghostCode: g.ghost_code, ghostName: g.ghost_name, ghostKind: g.ghost_kind as CockpitGhostScope["ghostKind"],
-        unitCount: g.unit_ids.length, modelCode,
+        unitCount: scope === null ? g.unit_ids.length : scope.length, modelCode,
         deploymentStatus: (d?.status ?? "DA_PREPARARE") as CockpitGhostScope["deploymentStatus"],
         scoped: !delTenant,
+        holders,
+        viewedAs,
       };
       if (scope !== null) {
         unitKpis = (await repo.loadUnitKpis(pool, t, scope, d?.deployment_id ?? null, d?.kpi_mode === "AGGANCIATI"))

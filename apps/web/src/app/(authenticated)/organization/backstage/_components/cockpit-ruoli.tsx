@@ -59,7 +59,7 @@ export function SchedaCockpit({ tenantId, cliente }: { tenantId: string | null; 
     <div className="space-y-3">
       <CockpitRuoli tenantId={tenantId} aperto={ruolo?.ghostCode ?? null} onApri={apri} />
       <div ref={cockpitRef} className="scroll-mt-4">
-        <CockpitOggi tenantId={tenantId} cliente={cliente} ruolo={ruolo} onTorna={ruolo ? () => apri(null) : undefined} />
+        <CockpitOggi key={ruolo?.ghostCode ?? ""} tenantId={tenantId} cliente={cliente} ruolo={ruolo} onTorna={ruolo ? () => apri(null) : undefined} />
       </div>
     </div>
   );

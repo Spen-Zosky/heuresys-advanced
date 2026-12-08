@@ -324,19 +324,6 @@ function renderStatic(){
 }
 function bandColor(b){return b==='g'?'var(--ok)':b==='a'?'var(--warn)':'var(--bad)';}
 function gaugeState(g){var v=g.v;for(var k=0;k<g.bands.length;k++){if(v<=g.bands[k][0]) return g.bands[k][1];}return g.bands[g.bands.length-1][1];}
-function renderPFD(){
-  q('#pfd').innerHTML=PFD.map(function(g){
-    var span=g.max-g.min, prev=g.min, segs='';
-    g.bands.forEach(function(b){var w=(Math.min(b[0],g.max)-prev)/span*100;segs+='<span class="b" style="width:'+w+'%;background:color-mix(in srgb,'+bandColor(b[1])+' 30%,transparent)"></span>';prev=b[0];});
-    var pos=Math.max(0,Math.min(100,(g.v-g.min)/span*100)), tg=(g.tgt-g.min)/span*100, st=gaugeState(g);
-    var lamp=st==='g'?lampHTML('pos'):lampHTML('neg',st==='r');
-    return '<button class="gauge" type="button" data-ind="'+g.ind+'"><div class="gtop"><span class="gname">'+esc(tx(g.n))+'</span>'+lamp+'</div>'+
-      '<div class="gval">'+nf(g.v,g.d)+'<small>'+g.u+'</small></div>'+
-      '<div class="bullet" role="img" aria-label="'+esc(tx(g.n))+'">'+segs+'<span class="bar" style="width:'+pos+'%"></span><span class="tgt" style="left:calc('+tg+'% - 1px)"></span></div>'+
-      '<div class="scale"><span>'+nf(g.min)+'</span><span>'+(LANG==='it'?'obiettivo ':'target ')+nf(g.tgt,g.tgt%1?1:0)+'</span><span>'+nf(g.max)+'</span></div>'+
-      '<div class="gnote">'+esc(tx(g.note))+'</div></button>';
-  }).join('');
-}
 function areaName(a){for(var k=0;k<AREAS.length;k++) if(AREAS[k].id===a) return tx(AREAS[k].n);return '';}
 function renderAlerts(){
   var groups=[['W',L('Avvisi: azione immediata','Warnings: immediate action')],['C',L('Attenzioni: azione nel breve','Cautions: action soon')],['A',L('Informazioni','Advisories')]];

@@ -1,4 +1,10 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cockpit dei ruoli del Backstage · RTL Bank · prototipo 8/12/2026</title>
+<meta name="claude:search" content="Prototipo navigabile dei cockpit dei ruoli agente del Backstage di una banca retail: un selettore sceglie il ruolo, ogni cockpit mostra parametri con soglie, allarmi, pannelli delle squadre, decisioni del mese e del trimestre e strumenti mancanti. Stile glass cockpit da plancia di volo, in italiano e inglese.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -174,8 +180,8 @@ a{color:var(--accent)}
 @media (max-width:560px){.systems,.period{grid-template-columns:minmax(0,1fr)}.pfd{grid-template-columns:minmax(0,1fr)}.mbtn{min-width:0}.master{width:100%}.mbtn{flex:1}}
 
 .rolerow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
-.rolesel{font-size:12px;color:var(--muted);display:inline-flex;gap:6px;align-items:center}
-.rolesel select{font:inherit;font-size:13px;color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:3px 6px;max-width:100%}
+.rolesel{font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center;min-width:0;flex:1 1 260px;max-width:460px}
+.rolesel select{font:inherit;font-size:13px;color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:3px 6px;width:100%;min-width:0}
 .bullet.inop{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--inop) 45%,transparent) 0 3px,transparent 3px 7px);border:1px solid var(--inop)}
 .gval.inop{color:var(--inop);font-size:20px}
 .cmp{width:100%}
@@ -186,6 +192,8 @@ a{color:var(--accent)}
 .alist li button{grid-template-columns:auto minmax(0,1fr) auto}
 .sev{min-width:76px}
 </style>
+</head>
+<body>
 
 <div class="wrap" id="app">
   <header class="panel glare">
@@ -482,3 +490,6 @@ useRole(decodeURIComponent((location.hash||'').slice(1)));
 renderAll();
 })();
 </script>
+
+</body>
+</html>

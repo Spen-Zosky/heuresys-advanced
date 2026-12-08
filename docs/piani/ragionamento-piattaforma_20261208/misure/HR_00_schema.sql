@@ -1,0 +1,2 @@
+select tenant_id, name from sys.sys_tenancies limit 5;
+select table_name, string_agg(column_name, ',' order by ordinal_position) from information_schema.columns where table_schema='sys' and table_name in ('sys_users','sys_positions','sys_user_position_assignments','sys_organization_units','sys_job_roles','sys_performance_reviews','sys_successor_candidates','sys_goals','sys_okrs','sys_user_skills','sys_mandatory_trainings','sys_talent_reviews','sys_employments','sys_employees') group by 1;

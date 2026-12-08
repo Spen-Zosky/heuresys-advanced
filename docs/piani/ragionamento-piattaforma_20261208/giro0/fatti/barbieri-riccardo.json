@@ -1,0 +1,1215 @@
+{
+ "user_id": "ccaf1a08-0766-4735-80fe-9d46b050cd36",
+ "nome": "Barbieri, Riccardo",
+ "stato": "ACTIVE",
+ "letto_il": "2026-12-08T03:42:35.986019+00:00",
+ "impiego": {
+  "assunzione": "2020-03-25",
+  "anzianita_dal": "2020-03-25",
+  "livello_impiego": "3A3L",
+  "gruppo": "CCNL_CRED_2024",
+  "retribuzione_impiego": 49583.0,
+  "part_time_pct": 100.0,
+  "stato": "ACTIVE"
+ },
+ "contratti": [
+  {
+   "tipo": "permanent",
+   "dal": "2020-03-25",
+   "al": null,
+   "ccnl": "CCNL Credito 2024",
+   "livello": "3A3L",
+   "ral": 49583.0,
+   "ore": 40.0,
+   "mansione": "Specialista Compliance",
+   "stato": "ACTIVE"
+  }
+ ],
+ "posizione": {
+  "position_id": "8c8a6953-cf93-42f9-89fc-0abf8ce495a3",
+  "codice": "POS-DIR-AUDIT-AUDI-2",
+  "titolo": "Internal Auditor",
+  "ruolo": "Revisore Interno",
+  "seniority_ruolo": "MID",
+  "criticita": "MEDIUM",
+  "peso_economico": null,
+  "esco": null,
+  "dal": "2026-08-04",
+  "anni_in_posizione": 0.3,
+  "unita": "Direzione Internal Audit",
+  "tipo_unita": "DEPARTMENT",
+  "funzione_controllo": "INTERNAL_AUDIT",
+  "riporta_a_posizione": "Responsabile della Funzione Internal Audit",
+  "titolare_riporto": "Lombardi, Matteo",
+  "fascia": {
+   "codice": "PR-1",
+   "nome": "Fascia Professionale 1",
+   "min": 55000.0,
+   "punto_medio": 67000.0,
+   "max": 82000.0,
+   "peso_profilo": null
+  },
+  "rilevanza_successione": null
+ },
+ "catena_unita": [
+  {
+   "livello": 0,
+   "unita": "Direzione Internal Audit",
+   "tipo": "DEPARTMENT",
+   "responsabile": "Lombardi, Matteo"
+  },
+  {
+   "livello": 1,
+   "unita": "RTL Bank S.p.A.",
+   "tipo": "HEADQUARTERS",
+   "responsabile": "Marchetti, Federica"
+  }
+ ],
+ "incarichi": [
+  {
+   "posizione": "Cassiere",
+   "unita": "Divisione Crediti",
+   "tipo": "PRIMARY",
+   "dal": "2020-03-25",
+   "al": "2024-02-06",
+   "stato": "ENDED",
+   "origine": "MATERIALIZZAZIONE"
+  },
+  {
+   "posizione": "Specialista Compliance",
+   "unita": "Divisione Rischi e Compliance",
+   "tipo": "PRIMARY",
+   "dal": "2024-02-07",
+   "al": "2026-08-03",
+   "stato": "ENDED",
+   "origine": "MATERIALIZZAZIONE"
+  },
+  {
+   "posizione": "Internal Auditor",
+   "unita": "Direzione Internal Audit",
+   "tipo": "PRIMARY",
+   "dal": "2026-08-04",
+   "al": null,
+   "stato": "ACTIVE",
+   "origine": "MATERIALIZZAZIONE"
+  }
+ ],
+ "valutazioni": [
+  {
+   "ciclo": null,
+   "dal": "2023-01-01",
+   "al": "2023-12-31",
+   "tipo": "ANNUAL",
+   "stato": "COMPLETED",
+   "complessivo": 2.23,
+   "potenziale": "LOW",
+   "obiettivi": 2.23,
+   "competenze": 2.43,
+   "autovalutazione": null,
+   "calibrato": null,
+   "box_performance": 1,
+   "box_potenziale": 1,
+   "valutatore": "Lombardi, Matteo",
+   "punti_di_forza": "Solida padronanza del ruolo e affidabilità costante",
+   "da_migliorare": "Consolidare la comunicazione proattiva verso gli stakeholder",
+   "commento_capo": "Risultati oltre le attese su più obiettivi assegnati.",
+   "commento_persona": null,
+   "piano_sviluppo": null,
+   "aspirazioni": null,
+   "azioni": []
+  },
+  {
+   "ciclo": null,
+   "dal": "2024-01-01",
+   "al": "2024-12-31",
+   "tipo": "ANNUAL",
+   "stato": "COMPLETED",
+   "complessivo": 2.41,
+   "potenziale": "LOW",
+   "obiettivi": 2.54,
+   "competenze": 2.62,
+   "autovalutazione": null,
+   "calibrato": null,
+   "box_performance": 1,
+   "box_potenziale": 2,
+   "valutatore": "Lombardi, Matteo",
+   "punti_di_forza": "Profonda conoscenza normativa bancaria (Basel, MiFID II, AML). Proattivo nel identificare gap di compliance. Efficace nella formazione del personale su temi regolamentari.",
+   "da_migliorare": "Rafforzare competenze su digital compliance. Sviluppare capacità di project management. Migliorare gestione dello stress in periodi audit.",
+   "commento_capo": "Performance solida in un anno impegnativo per regolamentazione. Candidato ideale per ruolo di Team Lead Compliance.",
+   "commento_persona": null,
+   "piano_sviluppo": null,
+   "aspirazioni": null,
+   "azioni": []
+  },
+  {
+   "ciclo": null,
+   "dal": "2025-01-01",
+   "al": "2025-12-31",
+   "tipo": "ANNUAL",
+   "stato": "COMPLETED",
+   "complessivo": 2.26,
+   "potenziale": "LOW",
+   "obiettivi": 2.06,
+   "competenze": 2.36,
+   "autovalutazione": null,
+   "calibrato": null,
+   "box_performance": 1,
+   "box_potenziale": 1,
+   "valutatore": "Lombardi, Matteo",
+   "punti_di_forza": "Ottima relazione con la clientela e spirito di squadra",
+   "da_migliorare": "Rafforzare la pianificazione delle attivita' di lungo periodo",
+   "commento_capo": "Percorso in linea con le attese; consolidare i risultati commerciali.",
+   "commento_persona": null,
+   "piano_sviluppo": null,
+   "aspirazioni": null,
+   "azioni": []
+  }
+ ],
+ "obiettivi": [
+  {
+   "titolo": "Riduzione dei tempi di istruttoria credito — MBO 2023",
+   "tipo": "EFFICIENCY",
+   "categoria": null,
+   "priorita": "MEDIUM",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.6,
+   "inizio": "2023-08-05",
+   "scadenza": "2023-12-31",
+   "completato_il": "2023-12-18T13:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Adozione strumenti di consulenza digitale — MBO 2023",
+   "tipo": "DEVELOPMENT",
+   "categoria": null,
+   "priorita": "MEDIUM",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.4,
+   "inizio": "2023-08-01",
+   "scadenza": "2023-12-31",
+   "completato_il": "2023-12-27T15:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Contenimento del cost/income di area — MBO 2024",
+   "tipo": "PERFORMANCE",
+   "categoria": null,
+   "priorita": "MEDIUM",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.4,
+   "inizio": "2024-01-16",
+   "scadenza": "2024-12-31",
+   "completato_il": "2024-12-24T11:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Digitalizzazione delle pratiche di fido — MBO 2024",
+   "tipo": "EFFICIENCY",
+   "categoria": null,
+   "priorita": "LOW",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.2,
+   "inizio": "2024-01-12",
+   "scadenza": "2024-12-31",
+   "completato_il": "2024-12-27T11:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Sviluppo competenze di credito specialistico — MBO 2024",
+   "tipo": "DEVELOPMENT",
+   "categoria": null,
+   "priorita": "MEDIUM",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.3,
+   "inizio": "2024-01-21",
+   "scadenza": "2024-12-31",
+   "completato_il": "2024-12-18T15:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Riduzione dei tempi di istruttoria credito — MBO 2024",
+   "tipo": "EFFICIENCY",
+   "categoria": null,
+   "priorita": "MEDIUM",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.1,
+   "inizio": "2024-01-11",
+   "scadenza": "2024-12-31",
+   "completato_il": "2024-12-24T09:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Ridurre del 10% i costi operativi - 4T 2025",
+   "tipo": "EFFICIENCY",
+   "categoria": "operations",
+   "priorita": "MEDIUM",
+   "stato": "IN_PROGRESS",
+   "avanzamento": 72,
+   "peso": 0.37,
+   "inizio": "2025-10-01",
+   "scadenza": "2025-12-31",
+   "completato_il": null,
+   "scaduto_aperto": true
+  },
+  {
+   "titolo": "Affiancare 2 colleghi junior - 4T 2025",
+   "tipo": "LEADERSHIP",
+   "categoria": "leadership",
+   "priorita": "MEDIUM",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.31,
+   "inizio": "2025-10-01",
+   "scadenza": "2025-12-31",
+   "completato_il": "2025-12-17T11:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Ridurre del 15% l'incidenza dei crediti deteriorati - 4T 2025",
+   "tipo": "PERFORMANCE",
+   "categoria": "gestione del rischio",
+   "priorita": "HIGH",
+   "stato": "IN_PROGRESS",
+   "avanzamento": 88,
+   "peso": 0.4,
+   "inizio": "2025-10-01",
+   "scadenza": "2025-12-31",
+   "completato_il": null,
+   "scaduto_aperto": true
+  },
+  {
+   "titolo": "Raggiungere 98% tasso risoluzione alert AML",
+   "tipo": "INDIVIDUAL",
+   "categoria": "compliance",
+   "priorita": "HIGH",
+   "stato": "IN_PROGRESS",
+   "avanzamento": 22,
+   "peso": 1.0,
+   "inizio": "2025-01-01",
+   "scadenza": "2025-12-31",
+   "completato_il": null,
+   "scaduto_aperto": true
+  },
+  {
+   "titolo": "Riduzione dei tempi di istruttoria credito — MBO 2026",
+   "tipo": "EFFICIENCY",
+   "categoria": null,
+   "priorita": "HIGH",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.5,
+   "inizio": "2026-01-20",
+   "scadenza": "2026-06-30",
+   "completato_il": "2026-06-19T12:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Rinnovo certificazione IVASS nei termini — MBO 2026",
+   "tipo": "COMPLIANCE",
+   "categoria": null,
+   "priorita": "LOW",
+   "stato": "IN_PROGRESS",
+   "avanzamento": 21,
+   "peso": 0.2,
+   "inizio": "2026-01-19",
+   "scadenza": "2026-12-31",
+   "completato_il": null,
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Adozione strumenti di consulenza digitale — MBO 2026",
+   "tipo": "DEVELOPMENT",
+   "categoria": null,
+   "priorita": "MEDIUM",
+   "stato": "IN_PROGRESS",
+   "avanzamento": 52,
+   "peso": 0.3,
+   "inizio": "2026-01-15",
+   "scadenza": "2026-12-31",
+   "completato_il": null,
+   "scaduto_aperto": false
+  }
+ ],
+ "kpi_misure": [
+  {
+   "kpi": "Clienti",
+   "unita_misura": null,
+   "polarita": "HIGHER_IS_BETTER",
+   "dal": "2024-01-01",
+   "al": "2024-12-31",
+   "valore": 70.85,
+   "fonte": "LEGACY_IMPORT",
+   "obiettivo": 85.0
+  },
+  {
+   "kpi": "Qualità",
+   "unita_misura": null,
+   "polarita": "HIGHER_IS_BETTER",
+   "dal": "2024-01-01",
+   "al": "2024-12-31",
+   "valore": 70.42,
+   "fonte": "LEGACY_IMPORT",
+   "obiettivo": 85.0
+  },
+  {
+   "kpi": "Tasso di risoluzione alert AML",
+   "unita_misura": null,
+   "polarita": "HIGHER_IS_BETTER",
+   "dal": "2025-01-01",
+   "al": "2025-12-31",
+   "valore": 96.79,
+   "fonte": "LEGACY_IMPORT",
+   "obiettivo": 98.0
+  }
+ ],
+ "kpi_evidenze": [
+  {
+   "kpi": "Qualità",
+   "dal": "2024-01-01",
+   "al": "2024-12-31",
+   "misurato": 70.42,
+   "obiettivo": 85.0
+  },
+  {
+   "kpi": "Clienti",
+   "dal": "2024-01-01",
+   "al": "2024-12-31",
+   "misurato": 70.85,
+   "obiettivo": 85.0
+  },
+  {
+   "kpi": "Tasso di risoluzione alert AML",
+   "dal": "2025-01-01",
+   "al": "2025-12-31",
+   "misurato": 96.79,
+   "obiettivo": 98.0
+  }
+ ],
+ "kpi_valutati": [
+  {
+   "kpi": "Qualità",
+   "dal": "2024-01-01",
+   "al": "2024-12-31",
+   "punteggio": 82.85
+  },
+  {
+   "kpi": "Clienti",
+   "dal": "2024-01-01",
+   "al": "2024-12-31",
+   "punteggio": 83.35
+  },
+  {
+   "kpi": "Tasso di risoluzione alert AML",
+   "dal": "2025-01-01",
+   "al": "2025-12-31",
+   "punteggio": 98.77
+  }
+ ],
+ "competenze": [
+  {
+   "competenza": "Conformità MiFID II",
+   "tipo": "KNOWLEDGE",
+   "livello": "COMPETENT",
+   "anni": 1.0,
+   "primaria": false,
+   "verificata": true,
+   "fonte": "MANAGER_OVERRIDE",
+   "confidenza": 0.87,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "PROFICIENT",
+    "peso": 1.0,
+    "criticita": "HIGH"
+   }
+  },
+  {
+   "competenza": "Due diligence KYC",
+   "tipo": "SKILL",
+   "livello": "PROFICIENT",
+   "anni": 3.0,
+   "primaria": true,
+   "verificata": false,
+   "fonte": "MANAGER_OVERRIDE",
+   "confidenza": 0.91,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "PROFICIENT",
+    "peso": 1.0,
+    "criticita": "HIGH"
+   }
+  },
+  {
+   "competenza": "Internal audit bancario",
+   "tipo": "SKILL",
+   "livello": "COMPETENT",
+   "anni": 5.0,
+   "primaria": true,
+   "verificata": false,
+   "fonte": "MANAGER_OVERRIDE",
+   "confidenza": 0.81,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "COMPETENT",
+    "peso": 1.0,
+    "criticita": "MEDIUM"
+   }
+  },
+  {
+   "competenza": "Orientamento ai risultati",
+   "tipo": null,
+   "livello": "BASIC",
+   "anni": 3.0,
+   "primaria": false,
+   "verificata": true,
+   "fonte": "MANAGER_OVERRIDE",
+   "confidenza": 0.89,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "COMPETENT",
+    "peso": 0.6,
+    "criticita": "MEDIUM"
+   }
+  },
+  {
+   "competenza": "audit interno",
+   "tipo": "KNOWLEDGE",
+   "livello": "PROFICIENT",
+   "anni": 5.0,
+   "primaria": false,
+   "verificata": true,
+   "fonte": "SELF_DECLARATION",
+   "confidenza": 0.9,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "EXPERT",
+    "peso": 1.0,
+    "criticita": "CRITICAL"
+   }
+  },
+  {
+   "competenza": "conformità al GDPR",
+   "tipo": "KNOWLEDGE",
+   "livello": "PROFICIENT",
+   "anni": 5.0,
+   "primaria": false,
+   "verificata": false,
+   "fonte": "SELF_DECLARATION",
+   "confidenza": 0.9,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "EXPERT",
+    "peso": 1.0,
+    "criticita": "CRITICAL"
+   }
+  },
+  {
+   "competenza": "garantire il rispetto della normativa aziendale",
+   "tipo": "SKILL",
+   "livello": "EXPERT",
+   "anni": 5.0,
+   "primaria": true,
+   "verificata": true,
+   "fonte": "MANAGER_OVERRIDE",
+   "confidenza": 1.0,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "EXPERT",
+    "peso": 1.0,
+    "criticita": "CRITICAL"
+   }
+  },
+  {
+   "competenza": "gestione della compliance",
+   "tipo": "COMPETENCE",
+   "livello": "EXPERT",
+   "anni": 5.0,
+   "primaria": true,
+   "verificata": true,
+   "fonte": "MANAGER_OVERRIDE",
+   "confidenza": 1.0,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "EXPERT",
+    "peso": 1.0,
+    "criticita": "CRITICAL"
+   }
+  },
+  {
+   "competenza": "problem solving",
+   "tipo": "COMPETENCE",
+   "livello": "PROFICIENT",
+   "anni": 5.0,
+   "primaria": false,
+   "verificata": false,
+   "fonte": "SELF_DECLARATION",
+   "confidenza": 0.9,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "EXPERT",
+    "peso": 1.0,
+    "criticita": "CRITICAL"
+   }
+  },
+  {
+   "competenza": "regolamentazione della sosta",
+   "tipo": "KNOWLEDGE",
+   "livello": "PROFICIENT",
+   "anni": 5.0,
+   "primaria": false,
+   "verificata": false,
+   "fonte": "SELF_DECLARATION",
+   "confidenza": 0.9,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": null
+  }
+ ],
+ "requisiti_posizione": [
+  {
+   "competenza": "Conformità MiFID II",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": "COMPETENT"
+  },
+  {
+   "competenza": "Due diligence KYC",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": "PROFICIENT"
+  },
+  {
+   "competenza": "Internal audit bancario",
+   "livello_richiesto": "COMPETENT",
+   "peso": 1.0,
+   "criticita": "MEDIUM",
+   "livello_persona": "COMPETENT"
+  },
+  {
+   "competenza": "Operazioni antiriciclaggio",
+   "livello_richiesto": "EXPERT",
+   "peso": 1.0,
+   "criticita": "CRITICAL",
+   "livello_persona": null
+  },
+  {
+   "competenza": "analizzare il rischio finanziario",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "audit interno",
+   "livello_richiesto": "EXPERT",
+   "peso": 1.0,
+   "criticita": "CRITICAL",
+   "livello_persona": "PROFICIENT"
+  },
+  {
+   "competenza": "conformità al GDPR",
+   "livello_richiesto": "EXPERT",
+   "peso": 1.0,
+   "criticita": "CRITICAL",
+   "livello_persona": "PROFICIENT"
+  },
+  {
+   "competenza": "effettuare la revisione dei conti",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "garantire il rispetto della normativa aziendale",
+   "livello_richiesto": "EXPERT",
+   "peso": 1.0,
+   "criticita": "CRITICAL",
+   "livello_persona": "EXPERT"
+  },
+  {
+   "competenza": "gestione della compliance",
+   "livello_richiesto": "EXPERT",
+   "peso": 1.0,
+   "criticita": "CRITICAL",
+   "livello_persona": "EXPERT"
+  },
+  {
+   "competenza": "interpretare i bilanci d’esercizio",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "monitorare le attività bancarie",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "preparare le relazioni di audit finanziario",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "problem solving",
+   "livello_richiesto": "EXPERT",
+   "peso": 1.0,
+   "criticita": "CRITICAL",
+   "livello_persona": "PROFICIENT"
+  },
+  {
+   "competenza": "rispettare la riservatezza",
+   "livello_richiesto": "COMPETENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "sviluppare un piano di audit",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "verificare le dichiarazioni dei redditi",
+   "livello_richiesto": "COMPETENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "verificare le scritture contabili",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "Orientamento ai risultati",
+   "livello_richiesto": "COMPETENT",
+   "peso": 0.6,
+   "criticita": "MEDIUM",
+   "livello_persona": "BASIC"
+  }
+ ],
+ "lacune_registrate": [
+  {
+   "competenza": null,
+   "richiesto": null,
+   "attuale": null,
+   "gravita": "LOW",
+   "rilevata_il": "2025-06-16T13:11:00+00:00"
+  }
+ ],
+ "formazione_assegnata": [
+  {
+   "modulo": "Sistemi di core banking e operatività di sportello — edizione in aula",
+   "percorso": null,
+   "obbligatoria": true,
+   "scadenza": "2023-08-29",
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": "MiFID II e tutela degli investitori — edizione in aula",
+   "percorso": null,
+   "obbligatoria": true,
+   "scadenza": "2025-01-31",
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": "Internal audit bancario — edizione in aula",
+   "percorso": null,
+   "obbligatoria": true,
+   "scadenza": "2025-02-28",
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": "Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula",
+   "percorso": null,
+   "obbligatoria": true,
+   "scadenza": "2025-05-30",
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": "Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula",
+   "percorso": null,
+   "obbligatoria": true,
+   "scadenza": "2026-05-28",
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": "MiFID II e tutela degli investitori — edizione in aula",
+   "percorso": null,
+   "obbligatoria": true,
+   "scadenza": "2026-06-30",
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "GDPR e Privacy",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Cybersecurity Awareness",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Diversity & Inclusion",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Antiriciclaggio AML",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Monitoraggio delle transazioni antiriciclaggio",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "GDPR per Operatori Bancari",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "PSD2 e Open Banking",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "IN_PROGRESS",
+   "scaduta_aperta": null
+  },
+  {
+   "modulo": null,
+   "percorso": "Conformità MiFID II per i servizi di investimento",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Basilea III - Requisiti patrimoniali",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "IN_PROGRESS",
+   "scaduta_aperta": null
+  },
+  {
+   "modulo": null,
+   "percorso": "Sicurezza sul Lavoro",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "CAMS - Preparazione alla certificazione antiriciclaggio",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Fondamenti di KYC - Conosci il tuo cliente",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "ASSIGNED",
+   "scaduta_aperta": null
+  }
+ ],
+ "formazione_fatta": [
+  {
+   "modulo": "Sistemi di core banking e operatività di sportello — edizione in aula",
+   "completata_il": "2023-08-21T14:33:00+00:00",
+   "punteggio": 84.0
+  },
+  {
+   "modulo": "Antiriciclaggio e contrasto al finanziamento del terrorismo",
+   "completata_il": "2023-09-20T13:09:00+00:00",
+   "punteggio": 89.0
+  },
+  {
+   "modulo": "Antiriciclaggio e contrasto al finanziamento del terrorismo",
+   "completata_il": "2024-02-28T14:19:00+00:00",
+   "punteggio": 99.0
+  },
+  {
+   "modulo": "MiFID II e tutela degli investitori",
+   "completata_il": "2024-04-24T11:02:00+00:00",
+   "punteggio": 98.0
+  },
+  {
+   "modulo": "Internal audit bancario",
+   "completata_il": "2024-07-26T10:12:00+00:00",
+   "punteggio": 84.0
+  },
+  {
+   "modulo": "Trade finance e operazioni con l'estero",
+   "completata_il": "2024-09-02T14:01:00+00:00",
+   "punteggio": 92.0
+  },
+  {
+   "modulo": "Il processo del credito: istruttoria, erogazione e monitoraggio",
+   "completata_il": "2024-12-04T15:11:00+00:00",
+   "punteggio": 78.0
+  },
+  {
+   "modulo": "MiFID II e tutela degli investitori — edizione in aula",
+   "completata_il": "2025-01-16T15:31:00+00:00",
+   "punteggio": 78.0
+  },
+  {
+   "modulo": "MiFID II e tutela degli investitori — edizione in aula",
+   "completata_il": "2025-01-24T15:02:00+00:00",
+   "punteggio": 72.0
+  },
+  {
+   "modulo": "Internal audit bancario — edizione in aula",
+   "completata_il": "2025-02-26T15:23:00+00:00",
+   "punteggio": 94.0
+  },
+  {
+   "modulo": "Fondamenti di analisi del rischio di credito",
+   "completata_il": "2025-03-23T00:00:00+00:00",
+   "punteggio": 93.0
+  },
+  {
+   "modulo": "Antiriciclaggio e contrasto al finanziamento del terrorismo",
+   "completata_il": "2025-03-27T10:08:00+00:00",
+   "punteggio": 77.0
+  },
+  {
+   "modulo": "Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula",
+   "completata_il": "2025-05-19T14:10:00+00:00",
+   "punteggio": 92.0
+  },
+  {
+   "modulo": "Conformità MiFID II per i servizi di investimento",
+   "completata_il": "2025-10-15T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "GDPR per Operatori Bancari",
+   "completata_il": "2025-10-19T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "PSD2 e Open Banking",
+   "completata_il": "2025-10-31T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Diversity & Inclusion",
+   "completata_il": "2025-11-05T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Monitoraggio delle transazioni antiriciclaggio",
+   "completata_il": "2025-12-25T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "GDPR e Privacy",
+   "completata_il": "2026-01-11T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Fondamenti di KYC - Conosci il tuo cliente",
+   "completata_il": "2026-01-15T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Antiriciclaggio e contrasto al finanziamento del terrorismo",
+   "completata_il": "2026-02-18T12:05:00+00:00",
+   "punteggio": 73.0
+  },
+  {
+   "modulo": "Antiriciclaggio AML",
+   "completata_il": "2026-03-01T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Cybersecurity Awareness",
+   "completata_il": "2026-03-10T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "CAMS - Preparazione alla certificazione antiriciclaggio",
+   "completata_il": "2026-03-15T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Sicurezza sul Lavoro",
+   "completata_il": "2026-03-30T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula",
+   "completata_il": "2026-05-25T14:35:00+00:00",
+   "punteggio": 99.0
+  },
+  {
+   "modulo": "MiFID II e tutela degli investitori — edizione in aula",
+   "completata_il": "2026-06-19T14:14:00+00:00",
+   "punteggio": 91.0
+  }
+ ],
+ "formazione_richiesta_dalla_posizione": [
+  {
+   "percorso": "GDPR per Operatori Bancari",
+   "obbligatoria": false,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Monitoraggio delle transazioni antiriciclaggio",
+   "obbligatoria": false,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "PSD2 e Open Banking",
+   "obbligatoria": false,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Diversity & Inclusion",
+   "obbligatoria": true,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Cybersecurity Awareness",
+   "obbligatoria": true,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "GDPR e Privacy",
+   "obbligatoria": true,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Fondamenti di KYC - Conosci il tuo cliente",
+   "obbligatoria": false,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "CAMS - Preparazione alla certificazione antiriciclaggio",
+   "obbligatoria": false,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Sicurezza sul Lavoro",
+   "obbligatoria": true,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Basilea III - Requisiti patrimoniali",
+   "obbligatoria": false,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Conformità MiFID II per i servizi di investimento",
+   "obbligatoria": false,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Antiriciclaggio AML",
+   "obbligatoria": true,
+   "regola_scadenza": {}
+  }
+ ],
+ "certificazioni": [
+  {
+   "nome": "Addetto primo soccorso - gruppo B (DM 388/2003)",
+   "ente": "INAIL",
+   "rilasciata": "2020-08-01",
+   "scade": "2023-08-01",
+   "scaduta": true
+  },
+  {
+   "nome": "Sicurezza Base D.Lgs 81/08",
+   "ente": "INAIL",
+   "rilasciata": "2020-03-25",
+   "scade": "2025-03-24",
+   "scaduta": true
+  },
+  {
+   "nome": "Addetto primo soccorso - gruppo B (DM 388/2003)",
+   "ente": "INAIL",
+   "rilasciata": "2023-07-22",
+   "scade": "2026-07-31",
+   "scaduta": true
+  },
+  {
+   "nome": "Certified Anti-Money Laundering Specialist (CAMS)",
+   "ente": "ACAMS",
+   "rilasciata": "2025-01-20",
+   "scade": "2027-02-24",
+   "scaduta": false
+  },
+  {
+   "nome": "Certified Anti-Money Laundering Specialist (CAMS)",
+   "ente": "ACAMS",
+   "rilasciata": "2025-02-02",
+   "scade": "2027-03-09",
+   "scaduta": false
+  },
+  {
+   "nome": "Antiriciclaggio AML Specialist",
+   "ente": "AICOM",
+   "rilasciata": "2024-12-29",
+   "scade": "2027-08-20",
+   "scaduta": false
+  },
+  {
+   "nome": "GDPR Data Protection Officer",
+   "ente": "TUV",
+   "rilasciata": "2025-12-18",
+   "scade": "2028-05-22",
+   "scaduta": false
+  },
+  {
+   "nome": "Addetto primo soccorso - gruppo B (DM 388/2003)",
+   "ente": "INAIL",
+   "rilasciata": "2026-07-27",
+   "scade": "2029-07-30",
+   "scaduta": false
+  },
+  {
+   "nome": "Sicurezza Base D.Lgs 81/08",
+   "ente": "INAIL",
+   "rilasciata": "2025-03-10",
+   "scade": "2030-03-23",
+   "scaduta": false
+  }
+ ],
+ "candidature_successione": null,
+ "successori_della_sua_posizione": null,
+ "obiettivo_di_carriera": [
+  {
+   "posizione": "Responsabile della Funzione Compliance",
+   "orizzonte": "MEDIUM_TERM",
+   "stato_revisione": "PENDING_REVIEW",
+   "note": null
+  }
+ ],
+ "piani_di_carriera": [
+  {
+   "percorso": "Percorso Corporate Banking",
+   "posizione_obiettivo": null,
+   "mesi": null,
+   "stato": "COMPLETED"
+  },
+  {
+   "percorso": "Percorso Gestione dei Rischi",
+   "posizione_obiettivo": null,
+   "mesi": null,
+   "stato": "ACTIVE"
+  }
+ ],
+ "presenze_12_mesi": {
+  "giorni": 252,
+  "ore_ordinarie": 1717.5,
+  "ore_straordinario": 26.0,
+  "ore_totali": 1743.5,
+  "per_stato": {
+   "VACATION": 18,
+   "SICK": 3,
+   "PAID_LEAVE": 2,
+   "REMOTE": 30,
+   "TRAINING": 2,
+   "PRESENT": 197
+  },
+  "primo": "2025-12-09",
+  "ultimo": "2026-12-04"
+ },
+ "straordinari_12_mesi": {
+  "richieste": 22,
+  "ore": 26.0,
+  "approvate": 22,
+  "importo": null
+ },
+ "buste_paga_12_mesi": {
+  "n": 12,
+  "lordo": 60017.8,
+  "ultima": "2026-11-30"
+ },
+ "guida": null,
+ "derivati_salvati": {
+  "talento": {
+   "performance": 48.2,
+   "potenziale": 30.0,
+   "fascia": "CORE",
+   "calcolato_il": "2026-06-03T21:02:33.192078+00:00"
+  },
+  "rischio_uscita": {
+   "valore": 24.07,
+   "fascia": "LOW",
+   "modello": "flight-risk-v1",
+   "calcolato_il": "2026-12-08T02:17:05.758571+00:00"
+  },
+  "prontezze_calcolate": [
+   {
+    "position_id": "0088c2f9-2c13-5a7a-af68-9a2d062c2c9d",
+    "posizione": "Responsabile della Funzione Internal Audit",
+    "valore": 80.71,
+    "orizzonte": "READY_6_MONTHS",
+    "calcolato_il": "2026-12-08T02:17:06.040079+00:00"
+   },
+   {
+    "position_id": "30fa8090-8c44-4fa9-b910-dfcd67a595c2",
+    "posizione": "Specialista Compliance",
+    "valore": 80.76,
+    "orizzonte": "READY_6_MONTHS",
+    "calcolato_il": "2026-12-08T02:17:06.040079+00:00"
+   },
+   {
+    "position_id": "cc53d151-3387-4fa9-ae0d-09708c8d6c55",
+    "posizione": "Specialista Compliance",
+    "valore": 80.76,
+    "orizzonte": "READY_6_MONTHS",
+    "calcolato_il": "2026-12-08T02:17:06.040079+00:00"
+   }
+  ]
+ }
+}

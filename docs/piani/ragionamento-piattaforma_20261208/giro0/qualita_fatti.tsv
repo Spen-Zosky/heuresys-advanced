@@ -1,0 +1,856 @@
+persona	controllo	descrizione	esito	dettaglio
+Barbieri, Riccardo	Q01	rapporto di impiego presente	ok	
+Barbieri, Riccardo	Q02	contratto attivo presente	ok	
+Barbieri, Riccardo	Q03	livello del contratto = livello dell'impiego	ok	
+Barbieri, Riccardo	Q04	RAL del contratto = retribuzione dell'impiego	ok	
+Barbieri, Riccardo	Q05	fascia retributiva della posizione presente	ok	
+Barbieri, Riccardo	Q06	RAL dentro la fascia della posizione	difetto	RAL 49583 fuori da PR-1 55000-82000 (punto medio 67000)
+Barbieri, Riccardo	Q07	lordo delle buste paga di 12 mesi coerente con la RAL (0,85-1,30)	ok	
+Barbieri, Riccardo	Q08	mansione del contratto = titolo della posizione	difetto	contratto «Specialista Compliance» / posizione «Internal Auditor»
+Barbieri, Riccardo	Q09	nessun incarico prima dell'assunzione	ok	
+Barbieri, Riccardo	Q10	storia degli incarichi senza buchi né sovrapposizioni	ok	
+Barbieri, Riccardo	Q12	peso economico della posizione presente	manca	né sulla posizione né sul profilo
+Barbieri, Riccardo	Q13	la posizione di riporto ha un titolare	ok	
+Barbieri, Riccardo	Q14	valutazioni presenti	ok	
+Barbieri, Riccardo	Q15	ultima valutazione entro 12 mesi	ok	
+Barbieri, Riccardo	Q16	valutazioni legate a un ciclo	difetto	3/3 senza ciclo
+Barbieri, Riccardo	Q17	aspirazioni di carriera dichiarate in almeno una valutazione	manca	0/3
+Barbieri, Riccardo	Q18	piano di sviluppo in almeno una valutazione	manca	0/3
+Barbieri, Riccardo	Q19	commento della persona in almeno una valutazione	manca	0/3
+Barbieri, Riccardo	Q20	testi delle valutazioni non ripetuti	ok	
+Barbieri, Riccardo	Q21	obiettivi presenti	ok	
+Barbieri, Riccardo	Q22	nessun obiettivo scaduto ancora aperto	difetto	3: Ridurre del 10% i costi operativi - 4T 2025; Ridurre del 15% l'incidenza dei crediti deteriorati - 4T 2025; Raggiungere 98% tasso risoluzione alert AML
+Barbieri, Riccardo	Q23	obiettivi completati con avanzamento 100 e data	ok	
+Barbieri, Riccardo	Q24	obiettivi dell'anno in corso presenti	ok	
+Barbieri, Riccardo	Q25	KPI misurati nell'ultimo anno	ok	
+Barbieri, Riccardo	Q26	KPI con unità di misura	difetto	3/3 senza unità
+Barbieri, Riccardo	Q27	KPI misurati con obiettivo	ok	
+Barbieri, Riccardo	Q28	requisiti di competenza della posizione presenti	ok	
+Barbieri, Riccardo	Q29	ogni requisito della posizione ha un livello rilevato sulla persona	manca	10/19 senza rilevazione: Operazioni antiriciclaggio; analizzare il rischio finanziario; effettuare la revisione dei conti; interpretare i bilanci d’esercizio
+Barbieri, Riccardo	Q30	le lacune registrate corrispondono ai requisiti sotto livello	difetto	sotto livello dal confronto 5, lacune registrate con competenza 0 (su 1)
+Barbieri, Riccardo	Q31	lacune registrate con la competenza	difetto	1/1 senza competenza né livelli
+Barbieri, Riccardo	Q32	competenze con data di ultimo uso	manca	0/10
+Barbieri, Riccardo	Q33	nessuna formazione obbligatoria scaduta e aperta	ok	
+Barbieri, Riccardo	Q34	formazione assegnata con il nome del modulo	ok	
+Barbieri, Riccardo	Q35	nessuna certificazione scaduta	difetto	3: Addetto primo soccorso - gruppo B (DM 388/2003); Sicurezza Base D.Lgs 81/08; Addetto primo soccorso - gruppo B (DM 388/2003)
+Barbieri, Riccardo	Q36	obiettivo di carriera senza duplicati	ok	
+Barbieri, Riccardo	Q37	presenze di 12 mesi plausibili (200-262 giorni registrati)	ok	
+Barbieri, Riccardo	Q38	ore di straordinario uguali fra presenze e richieste	ok	
+Barbieri, Riccardo	Q39	straordinari con importo	manca	22 richieste senza importo
+Barbieri, Riccardo	Q41	nessuna prontezza calcolata verso la propria posizione	ok	
+Barbieri, Riccardo	Q42	nessuna prontezza a breve verso la guida di una struttura per un'area professionale	difetto	1: Responsabile della Funzione Internal Audit
+Barbieri, Riccardo	Q43	fascia di talento coerente con l'ultima valutazione	ok	
+Barbieri, Riccardo	Q44	talento ricalcolato dopo l'ultima valutazione	ok	
+Bianchi, Luca	Q01	rapporto di impiego presente	ok	
+Bianchi, Luca	Q02	contratto attivo presente	ok	
+Bianchi, Luca	Q03	livello del contratto = livello dell'impiego	ok	
+Bianchi, Luca	Q04	RAL del contratto = retribuzione dell'impiego	ok	
+Bianchi, Luca	Q05	fascia retributiva della posizione presente	ok	
+Bianchi, Luca	Q06	RAL dentro la fascia della posizione	ok	
+Bianchi, Luca	Q07	lordo delle buste paga di 12 mesi coerente con la RAL (0,85-1,30)	ok	
+Bianchi, Luca	Q08	mansione del contratto = titolo della posizione	difetto	contratto «Direttore Operations» / posizione «Responsabile della Divisione Operations»
+Bianchi, Luca	Q09	nessun incarico prima dell'assunzione	ok	
+Bianchi, Luca	Q10	storia degli incarichi senza buchi né sovrapposizioni	ok	
+Bianchi, Luca	Q11	storia degli incarichi con profondità coerente con l'anzianità	povero	1 incarichi in 10 anni di servizio
+Bianchi, Luca	Q12	peso economico della posizione presente	manca	né sulla posizione né sul profilo
+Bianchi, Luca	Q13	la posizione di riporto ha un titolare	ok	
+Bianchi, Luca	Q14	valutazioni presenti	ok	
+Bianchi, Luca	Q15	ultima valutazione entro 12 mesi	ok	
+Bianchi, Luca	Q16	valutazioni legate a un ciclo	difetto	4/4 senza ciclo
+Bianchi, Luca	Q17	aspirazioni di carriera dichiarate in almeno una valutazione	manca	0/4
+Bianchi, Luca	Q18	piano di sviluppo in almeno una valutazione	manca	0/4
+Bianchi, Luca	Q19	commento della persona in almeno una valutazione	manca	0/4
+Bianchi, Luca	Q20	testi delle valutazioni non ripetuti	difetto	1 punti di forza ripetuti identici
+Bianchi, Luca	Q21	obiettivi presenti	ok	
+Bianchi, Luca	Q22	nessun obiettivo scaduto ancora aperto	difetto	4: Raggiungere obiettivi di performance annuali; Completare la formazione sulla conformità a Basilea III - 4T 2025; Istruire 500 richieste di prestito al mese - 4T 2025
+Bianchi, Luca	Q23	obiettivi completati con avanzamento 100 e data	ok	
+Bianchi, Luca	Q24	obiettivi dell'anno in corso presenti	ok	
+Bianchi, Luca	Q25	KPI misurati nell'ultimo anno	manca	2 misure, l'ultima chiusa il 2024-12-31
+Bianchi, Luca	Q26	KPI con unità di misura	difetto	2/2 senza unità
+Bianchi, Luca	Q27	KPI misurati con obiettivo	ok	
+Bianchi, Luca	Q28	requisiti di competenza della posizione presenti	ok	
+Bianchi, Luca	Q29	ogni requisito della posizione ha un livello rilevato sulla persona	manca	10/13 senza rilevazione: attuare la corporate governance; attuare la gestione del rischio TIC; coordinare attività tecnologiche; definire la strategia tecnologica
+Bianchi, Luca	Q30	le lacune registrate corrispondono ai requisiti sotto livello	ok	
+Bianchi, Luca	Q31	lacune registrate con la competenza	difetto	3/3 senza competenza né livelli
+Bianchi, Luca	Q32	competenze con data di ultimo uso	manca	0/11
+Bianchi, Luca	Q33	nessuna formazione obbligatoria scaduta e aperta	difetto	1: Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula
+Bianchi, Luca	Q34	formazione assegnata con il nome del modulo	ok	
+Bianchi, Luca	Q35	nessuna certificazione scaduta	difetto	6: Aggiornamento preposti (D.Lgs 81/08 art. 37); Formazione dirigenti per la sicurezza (D.Lgs 81/08); Addetto primo soccorso - gruppo B (DM 388/2003)
+Bianchi, Luca	Q36	obiettivo di carriera senza duplicati	ok	
+Bianchi, Luca	Q37	presenze di 12 mesi plausibili (200-262 giorni registrati)	ok	
+Bianchi, Luca	Q38	ore di straordinario uguali fra presenze e richieste	ok	
+Bianchi, Luca	Q39	straordinari con importo	ok	
+Bianchi, Luca	Q40	chi guida un'unità ha persone nella sua catena	ok	
+Bianchi, Luca	Q41	nessuna prontezza calcolata verso la propria posizione	ok	
+Bianchi, Luca	Q42	nessuna prontezza a breve verso la guida di una struttura per un'area professionale	ok	
+Bianchi, Luca	Q43	fascia di talento coerente con l'ultima valutazione	ok	
+Bianchi, Luca	Q44	talento ricalcolato dopo l'ultima valutazione	difetto	talento del 2026-06-03, valutazione chiusa il 2026-06-30
+Bruno, Noemi	Q01	rapporto di impiego presente	ok	
+Bruno, Noemi	Q02	contratto attivo presente	ok	
+Bruno, Noemi	Q03	livello del contratto = livello dell'impiego	ok	
+Bruno, Noemi	Q04	RAL del contratto = retribuzione dell'impiego	ok	
+Bruno, Noemi	Q05	fascia retributiva della posizione presente	ok	
+Bruno, Noemi	Q06	RAL dentro la fascia della posizione	difetto	RAL 38966 fuori da PR-1 55000-82000 (punto medio 67000)
+Bruno, Noemi	Q07	lordo delle buste paga di 12 mesi coerente con la RAL (0,85-1,30)	difetto	lordo 65186 su 12 buste = 1.67 volte la RAL
+Bruno, Noemi	Q08	mansione del contratto = titolo della posizione	difetto	contratto «Consulente Investimenti» / posizione «Gestore Piccole Imprese»
+Bruno, Noemi	Q09	nessun incarico prima dell'assunzione	difetto	primo incarico 2006-07-22, assunzione 2010-05-11
+Bruno, Noemi	Q10	storia degli incarichi senza buchi né sovrapposizioni	ok	
+Bruno, Noemi	Q11	storia degli incarichi con profondità coerente con l'anzianità	povero	2 incarichi in 16 anni di servizio
+Bruno, Noemi	Q12	peso economico della posizione presente	manca	né sulla posizione né sul profilo
+Bruno, Noemi	Q13	la posizione di riporto ha un titolare	difetto	«Responsabile Ufficio Consulenza Clienti e Fidi» senza titolare attivo
+Bruno, Noemi	Q14	valutazioni presenti	ok	
+Bruno, Noemi	Q15	ultima valutazione entro 12 mesi	ok	
+Bruno, Noemi	Q16	valutazioni legate a un ciclo	difetto	4/4 senza ciclo
+Bruno, Noemi	Q17	aspirazioni di carriera dichiarate in almeno una valutazione	manca	0/4
+Bruno, Noemi	Q18	piano di sviluppo in almeno una valutazione	manca	0/4
+Bruno, Noemi	Q19	commento della persona in almeno una valutazione	manca	0/4
+Bruno, Noemi	Q20	testi delle valutazioni non ripetuti	ok	
+Bruno, Noemi	Q21	obiettivi presenti	ok	
+Bruno, Noemi	Q22	nessun obiettivo scaduto ancora aperto	difetto	2: Aumentare AUM del portafoglio clienti dell'8%; Attuare i miglioramenti del rilevamento delle frodi - 4T 2025
+Bruno, Noemi	Q23	obiettivi completati con avanzamento 100 e data	ok	
+Bruno, Noemi	Q24	obiettivi dell'anno in corso presenti	ok	
+Bruno, Noemi	Q25	KPI misurati nell'ultimo anno	ok	
+Bruno, Noemi	Q26	KPI con unità di misura	difetto	2/2 senza unità
+Bruno, Noemi	Q27	KPI misurati con obiettivo	ok	
+Bruno, Noemi	Q28	requisiti di competenza della posizione presenti	ok	
+Bruno, Noemi	Q29	ogni requisito della posizione ha un livello rilevato sulla persona	manca	14/20 senza rilevazione: Conformità MiFID II; analizzare i piani economici; analizzare i prestiti; analizzare il rischio finanziario
+Bruno, Noemi	Q30	le lacune registrate corrispondono ai requisiti sotto livello	ok	
+Bruno, Noemi	Q31	lacune registrate con la competenza	difetto	2/2 senza competenza né livelli
+Bruno, Noemi	Q32	competenze con data di ultimo uso	manca	0/8
+Bruno, Noemi	Q33	nessuna formazione obbligatoria scaduta e aperta	ok	
+Bruno, Noemi	Q34	formazione assegnata con il nome del modulo	ok	
+Bruno, Noemi	Q35	nessuna certificazione scaduta	difetto	5: Certificazione EFPA European Financial Advisor (MiFID II); Iscrizione RUI - Sez. D (Banche e intermediari finanziari); Sicurezza Base D.Lgs 81/08
+Bruno, Noemi	Q36	obiettivo di carriera senza duplicati	difetto	2 righe, 1 distinte
+Bruno, Noemi	Q37	presenze di 12 mesi plausibili (200-262 giorni registrati)	ok	
+Bruno, Noemi	Q38	ore di straordinario uguali fra presenze e richieste	ok	
+Bruno, Noemi	Q39	straordinari con importo	manca	24 richieste senza importo
+Bruno, Noemi	Q41	nessuna prontezza calcolata verso la propria posizione	ok	
+Bruno, Noemi	Q42	nessuna prontezza a breve verso la guida di una struttura per un'area professionale	difetto	1: Responsabile della Divisione Finanza e Amministrazione
+Bruno, Noemi	Q43	fascia di talento coerente con l'ultima valutazione	ok	
+Bruno, Noemi	Q44	talento ricalcolato dopo l'ultima valutazione	difetto	talento del 2026-06-03, valutazione chiusa il 2026-06-30
+Cattaneo, Davide	Q01	rapporto di impiego presente	ok	
+Cattaneo, Davide	Q02	contratto attivo presente	ok	
+Cattaneo, Davide	Q03	livello del contratto = livello dell'impiego	ok	
+Cattaneo, Davide	Q04	RAL del contratto = retribuzione dell'impiego	ok	
+Cattaneo, Davide	Q05	fascia retributiva della posizione presente	ok	
+Cattaneo, Davide	Q06	RAL dentro la fascia della posizione	ok	
+Cattaneo, Davide	Q07	lordo delle buste paga di 12 mesi coerente con la RAL (0,85-1,30)	difetto	lordo 58598 su 12 buste = 0.79 volte la RAL
+Cattaneo, Davide	Q08	mansione del contratto = titolo della posizione	difetto	contratto «Specialista Compliance» / posizione «Responsabile Ufficio Consulenza Clienti e Fidi»
+Cattaneo, Davide	Q09	nessun incarico prima dell'assunzione	difetto	primo incarico 2006-06-11, assunzione 2024-12-15
+Cattaneo, Davide	Q10	storia degli incarichi senza buchi né sovrapposizioni	ok	
+Cattaneo, Davide	Q12	peso economico della posizione presente	manca	né sulla posizione né sul profilo
+Cattaneo, Davide	Q13	la posizione di riporto ha un titolare	ok	
+Cattaneo, Davide	Q14	valutazioni presenti	ok	
+Cattaneo, Davide	Q15	ultima valutazione entro 12 mesi	ok	
+Cattaneo, Davide	Q16	valutazioni legate a un ciclo	difetto	3/3 senza ciclo
+Cattaneo, Davide	Q17	aspirazioni di carriera dichiarate in almeno una valutazione	manca	0/3
+Cattaneo, Davide	Q18	piano di sviluppo in almeno una valutazione	manca	0/3
+Cattaneo, Davide	Q19	commento della persona in almeno una valutazione	manca	0/3
+Cattaneo, Davide	Q20	testi delle valutazioni non ripetuti	ok	
+Cattaneo, Davide	Q21	obiettivi presenti	ok	
+Cattaneo, Davide	Q22	nessun obiettivo scaduto ancora aperto	difetto	3: Ridurre del 20% i tempi di elaborazione delle transazioni - 4T 2025; Ridurre a 24 ore il tempo di risoluzione dei reclami - 4T 2025; Raggiungere 98% tasso risoluzione alert AML
+Cattaneo, Davide	Q23	obiettivi completati con avanzamento 100 e data	ok	
+Cattaneo, Davide	Q24	obiettivi dell'anno in corso presenti	ok	
+Cattaneo, Davide	Q25	KPI misurati nell'ultimo anno	ok	
+Cattaneo, Davide	Q26	KPI con unità di misura	difetto	2/2 senza unità
+Cattaneo, Davide	Q27	KPI misurati con obiettivo	ok	
+Cattaneo, Davide	Q28	requisiti di competenza della posizione presenti	ok	
+Cattaneo, Davide	Q29	ogni requisito della posizione ha un livello rilevato sulla persona	manca	17/22 senza rilevazione: analisi finanziaria; consultare il punteggio sull’affidabilità creditizia; fornire consulenza in materia finanziaria; gestione finanziaria
+Cattaneo, Davide	Q30	le lacune registrate corrispondono ai requisiti sotto livello	difetto	sotto livello dal confronto 2, lacune registrate con competenza 0 (su 0)
+Cattaneo, Davide	Q31	lacune registrate con la competenza	ok	
+Cattaneo, Davide	Q32	competenze con data di ultimo uso	manca	0/11
+Cattaneo, Davide	Q33	nessuna formazione obbligatoria scaduta e aperta	difetto	1: Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula
+Cattaneo, Davide	Q34	formazione assegnata con il nome del modulo	ok	
+Cattaneo, Davide	Q35	nessuna certificazione scaduta	ok	
+Cattaneo, Davide	Q36	obiettivo di carriera senza duplicati	ok	
+Cattaneo, Davide	Q37	presenze di 12 mesi plausibili (200-262 giorni registrati)	ok	
+Cattaneo, Davide	Q38	ore di straordinario uguali fra presenze e richieste	ok	
+Cattaneo, Davide	Q39	straordinari con importo	manca	24 richieste senza importo
+Cattaneo, Davide	Q41	nessuna prontezza calcolata verso la propria posizione	ok	
+Cattaneo, Davide	Q42	nessuna prontezza a breve verso la guida di una struttura per un'area professionale	ok	
+Cattaneo, Davide	Q43	fascia di talento coerente con l'ultima valutazione	ok	
+Cattaneo, Davide	Q44	talento ricalcolato dopo l'ultima valutazione	difetto	talento del 2026-06-03, valutazione chiusa il 2026-06-30
+Conti, Valentina	Q01	rapporto di impiego presente	ok	
+Conti, Valentina	Q02	contratto attivo presente	ok	
+Conti, Valentina	Q03	livello del contratto = livello dell'impiego	ok	
+Conti, Valentina	Q04	RAL del contratto = retribuzione dell'impiego	ok	
+Conti, Valentina	Q05	fascia retributiva della posizione presente	ok	
+Conti, Valentina	Q06	RAL dentro la fascia della posizione	ok	
+Conti, Valentina	Q07	lordo delle buste paga di 12 mesi coerente con la RAL (0,85-1,30)	ok	
+Conti, Valentina	Q08	mansione del contratto = titolo della posizione	difetto	contratto «Direttore Risorse Umane» / posizione «Responsabile della Divisione Risorse Umane e Organizzazione»
+Conti, Valentina	Q09	nessun incarico prima dell'assunzione	ok	
+Conti, Valentina	Q10	storia degli incarichi senza buchi né sovrapposizioni	ok	
+Conti, Valentina	Q11	storia degli incarichi con profondità coerente con l'anzianità	povero	1 incarichi in 15 anni di servizio
+Conti, Valentina	Q12	peso economico della posizione presente	manca	né sulla posizione né sul profilo
+Conti, Valentina	Q13	la posizione di riporto ha un titolare	ok	
+Conti, Valentina	Q14	valutazioni presenti	ok	
+Conti, Valentina	Q15	ultima valutazione entro 12 mesi	ok	
+Conti, Valentina	Q16	valutazioni legate a un ciclo	difetto	4/4 senza ciclo
+Conti, Valentina	Q17	aspirazioni di carriera dichiarate in almeno una valutazione	manca	0/4
+Conti, Valentina	Q18	piano di sviluppo in almeno una valutazione	manca	0/4
+Conti, Valentina	Q19	commento della persona in almeno una valutazione	manca	0/4
+Conti, Valentina	Q20	testi delle valutazioni non ripetuti	difetto	1 punti di forza ripetuti identici
+Conti, Valentina	Q21	obiettivi presenti	ok	
+Conti, Valentina	Q22	nessun obiettivo scaduto ancora aperto	difetto	3: Ridurre del 15% l'incidenza dei crediti deteriorati - 4T 2025; Raggiungere obiettivi di performance annuali; Ridurre a 24 ore il tempo di risoluzione dei reclami - 4T 2025
+Conti, Valentina	Q23	obiettivi completati con avanzamento 100 e data	ok	
+Conti, Valentina	Q24	obiettivi dell'anno in corso presenti	ok	
+Conti, Valentina	Q25	KPI misurati nell'ultimo anno	manca	1 misure, l'ultima chiusa il 2024-12-31
+Conti, Valentina	Q26	KPI con unità di misura	difetto	1/1 senza unità
+Conti, Valentina	Q27	KPI misurati con obiettivo	ok	
+Conti, Valentina	Q28	requisiti di competenza della posizione presenti	ok	
+Conti, Valentina	Q29	ogni requisito della posizione ha un livello rilevato sulla persona	manca	11/13 senza rilevazione: assumere risorse umane; diritto del lavoro; gestione delle risorse umane; gestire le risorse umane
+Conti, Valentina	Q30	le lacune registrate corrispondono ai requisiti sotto livello	ok	
+Conti, Valentina	Q31	lacune registrate con la competenza	difetto	3/3 senza competenza né livelli
+Conti, Valentina	Q32	competenze con data di ultimo uso	manca	0/9
+Conti, Valentina	Q33	nessuna formazione obbligatoria scaduta e aperta	difetto	1: Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula
+Conti, Valentina	Q34	formazione assegnata con il nome del modulo	ok	
+Conti, Valentina	Q35	nessuna certificazione scaduta	difetto	4: Sicurezza Base D.Lgs 81/08; Aggiornamento preposti (D.Lgs 81/08 art. 37); Formazione dirigenti per la sicurezza (D.Lgs 81/08)
+Conti, Valentina	Q36	obiettivo di carriera senza duplicati	ok	
+Conti, Valentina	Q37	presenze di 12 mesi plausibili (200-262 giorni registrati)	ok	
+Conti, Valentina	Q38	ore di straordinario uguali fra presenze e richieste	ok	
+Conti, Valentina	Q39	straordinari con importo	ok	
+Conti, Valentina	Q40	chi guida un'unità ha persone nella sua catena	ok	
+Conti, Valentina	Q41	nessuna prontezza calcolata verso la propria posizione	ok	
+Conti, Valentina	Q42	nessuna prontezza a breve verso la guida di una struttura per un'area professionale	ok	
+Conti, Valentina	Q43	fascia di talento coerente con l'ultima valutazione	ok	
+Conti, Valentina	Q44	talento ricalcolato dopo l'ultima valutazione	difetto	talento del 2026-06-03, valutazione chiusa il 2026-06-30
+De Rosa, Andrea	Q01	rapporto di impiego presente	ok	
+De Rosa, Andrea	Q02	contratto attivo presente	ok	
+De Rosa, Andrea	Q03	livello del contratto = livello dell'impiego	ok	
+De Rosa, Andrea	Q04	RAL del contratto = retribuzione dell'impiego	ok	
+De Rosa, Andrea	Q05	fascia retributiva della posizione presente	ok	
+De Rosa, Andrea	Q06	RAL dentro la fascia della posizione	ok	
+De Rosa, Andrea	Q07	lordo delle buste paga di 12 mesi coerente con la RAL (0,85-1,30)	ok	
+De Rosa, Andrea	Q08	mansione del contratto = titolo della posizione	ok	
+De Rosa, Andrea	Q09	nessun incarico prima dell'assunzione	ok	
+De Rosa, Andrea	Q10	storia degli incarichi senza buchi né sovrapposizioni	ok	
+De Rosa, Andrea	Q12	peso economico della posizione presente	manca	né sulla posizione né sul profilo
+De Rosa, Andrea	Q13	la posizione di riporto ha un titolare	ok	
+De Rosa, Andrea	Q14	valutazioni presenti	ok	
+De Rosa, Andrea	Q15	ultima valutazione entro 12 mesi	ok	
+De Rosa, Andrea	Q16	valutazioni legate a un ciclo	difetto	3/3 senza ciclo
+De Rosa, Andrea	Q17	aspirazioni di carriera dichiarate in almeno una valutazione	manca	0/3
+De Rosa, Andrea	Q18	piano di sviluppo in almeno una valutazione	manca	0/3
+De Rosa, Andrea	Q19	commento della persona in almeno una valutazione	manca	0/3
+De Rosa, Andrea	Q20	testi delle valutazioni non ripetuti	difetto	1 punti di forza ripetuti identici
+De Rosa, Andrea	Q21	obiettivi presenti	ok	
+De Rosa, Andrea	Q22	nessun obiettivo scaduto ancora aperto	difetto	4: Ridurre del 10% i costi operativi - 4T 2025; Ridurre del 15% l'incidenza dei crediti deteriorati - 4T 2025; Raggiungere obiettivi di performance annuali
+De Rosa, Andrea	Q23	obiettivi completati con avanzamento 100 e data	ok	
+De Rosa, Andrea	Q24	obiettivi dell'anno in corso presenti	ok	
+De Rosa, Andrea	Q25	KPI misurati nell'ultimo anno	manca	1 misure, l'ultima chiusa il 2024-12-31
+De Rosa, Andrea	Q26	KPI con unità di misura	difetto	1/1 senza unità
+De Rosa, Andrea	Q27	KPI misurati con obiettivo	ok	
+De Rosa, Andrea	Q28	requisiti di competenza della posizione presenti	ok	
+De Rosa, Andrea	Q29	ogni requisito della posizione ha un livello rilevato sulla persona	manca	14/21 senza rilevazione: analisi finanziaria; aprire conti bancari; attività bancarie; collaborare con i dirigenti
+De Rosa, Andrea	Q30	le lacune registrate corrispondono ai requisiti sotto livello	difetto	sotto livello dal confronto 3, lacune registrate con competenza 0 (su 3)
+De Rosa, Andrea	Q31	lacune registrate con la competenza	difetto	3/3 senza competenza né livelli
+De Rosa, Andrea	Q32	competenze con data di ultimo uso	manca	0/7
+De Rosa, Andrea	Q33	nessuna formazione obbligatoria scaduta e aperta	ok	
+De Rosa, Andrea	Q34	formazione assegnata con il nome del modulo	ok	
+De Rosa, Andrea	Q35	nessuna certificazione scaduta	ok	
+De Rosa, Andrea	Q36	obiettivo di carriera senza duplicati	ok	
+De Rosa, Andrea	Q37	presenze di 12 mesi plausibili (200-262 giorni registrati)	ok	
+De Rosa, Andrea	Q38	ore di straordinario uguali fra presenze e richieste	ok	
+De Rosa, Andrea	Q39	straordinari con importo	manca	28 richieste senza importo
+De Rosa, Andrea	Q41	nessuna prontezza calcolata verso la propria posizione	ok	
+De Rosa, Andrea	Q42	nessuna prontezza a breve verso la guida di una struttura per un'area professionale	difetto	3: Responsabile della Divisione Operations; Responsabile della Divisione Finanza e Amministrazione; Responsabile della Divisione IT & Digital
+De Rosa, Andrea	Q43	fascia di talento coerente con l'ultima valutazione	ok	
+De Rosa, Andrea	Q44	talento ricalcolato dopo l'ultima valutazione	ok	
+Esposito, Alice	Q01	rapporto di impiego presente	ok	
+Esposito, Alice	Q02	contratto attivo presente	ok	
+Esposito, Alice	Q03	livello del contratto = livello dell'impiego	ok	
+Esposito, Alice	Q04	RAL del contratto = retribuzione dell'impiego	ok	
+Esposito, Alice	Q05	fascia retributiva della posizione presente	ok	
+Esposito, Alice	Q06	RAL dentro la fascia della posizione	ok	
+Esposito, Alice	Q07	lordo delle buste paga di 12 mesi coerente con la RAL (0,85-1,30)	ok	
+Esposito, Alice	Q08	mansione del contratto = titolo della posizione	difetto	contratto «Direttore Rischi» / posizione «Responsabile della Funzione Risk Management»
+Esposito, Alice	Q09	nessun incarico prima dell'assunzione	ok	
+Esposito, Alice	Q10	storia degli incarichi senza buchi né sovrapposizioni	ok	
+Esposito, Alice	Q11	storia degli incarichi con profondità coerente con l'anzianità	povero	2 incarichi in 20 anni di servizio
+Esposito, Alice	Q12	peso economico della posizione presente	manca	né sulla posizione né sul profilo
+Esposito, Alice	Q13	la posizione di riporto ha un titolare	ok	
+Esposito, Alice	Q14	valutazioni presenti	ok	
+Esposito, Alice	Q15	ultima valutazione entro 12 mesi	ok	
+Esposito, Alice	Q16	valutazioni legate a un ciclo	difetto	4/4 senza ciclo
+Esposito, Alice	Q17	aspirazioni di carriera dichiarate in almeno una valutazione	manca	0/4
+Esposito, Alice	Q18	piano di sviluppo in almeno una valutazione	manca	0/4
+Esposito, Alice	Q19	commento della persona in almeno una valutazione	manca	0/4
+Esposito, Alice	Q20	testi delle valutazioni non ripetuti	ok	
+Esposito, Alice	Q21	obiettivi presenti	ok	
+Esposito, Alice	Q22	nessun obiettivo scaduto ancora aperto	difetto	6: Ridurre del 20% i tempi di elaborazione delle transazioni - 4T 2025; Completare la certificazione FRM Parte I entro il 2T 2025; Istruire 500 richieste di prestito al mese - 4T 2025
+Esposito, Alice	Q23	obiettivi completati con avanzamento 100 e data	ok	
+Esposito, Alice	Q24	obiettivi dell'anno in corso presenti	ok	
+Esposito, Alice	Q25	KPI misurati nell'ultimo anno	ok	
+Esposito, Alice	Q26	KPI con unità di misura	difetto	1/1 senza unità
+Esposito, Alice	Q27	KPI misurati con obiettivo	ok	
+Esposito, Alice	Q28	requisiti di competenza della posizione presenti	ok	
+Esposito, Alice	Q29	ogni requisito della posizione ha un livello rilevato sulla persona	manca	10/16 senza rilevazione: analizzare il rischio finanziario; collaborare con i dirigenti; gestione del rischio; gestire il rischio finanziario
+Esposito, Alice	Q30	le lacune registrate corrispondono ai requisiti sotto livello	difetto	sotto livello dal confronto 2, lacune registrate con competenza 0 (su 0)
+Esposito, Alice	Q31	lacune registrate con la competenza	ok	
+Esposito, Alice	Q32	competenze con data di ultimo uso	manca	0/9
+Esposito, Alice	Q33	nessuna formazione obbligatoria scaduta e aperta	ok	
+Esposito, Alice	Q34	formazione assegnata con il nome del modulo	ok	
+Esposito, Alice	Q35	nessuna certificazione scaduta	difetto	4: Aggiornamento preposti (D.Lgs 81/08 art. 37); Sicurezza Base D.Lgs 81/08; Formazione dirigenti per la sicurezza (D.Lgs 81/08)
+Esposito, Alice	Q36	obiettivo di carriera senza duplicati	ok	
+Esposito, Alice	Q37	presenze di 12 mesi plausibili (200-262 giorni registrati)	ok	
+Esposito, Alice	Q38	ore di straordinario uguali fra presenze e richieste	ok	
+Esposito, Alice	Q39	straordinari con importo	ok	
+Esposito, Alice	Q40	chi guida un'unità ha persone nella sua catena	ok	
+Esposito, Alice	Q41	nessuna prontezza calcolata verso la propria posizione	ok	
+Esposito, Alice	Q42	nessuna prontezza a breve verso la guida di una struttura per un'area professionale	ok	
+Fiore, Gabriele	Q01	rapporto di impiego presente	ok	
+Fiore, Gabriele	Q02	contratto attivo presente	ok	
+Fiore, Gabriele	Q03	livello del contratto = livello dell'impiego	ok	
+Fiore, Gabriele	Q04	RAL del contratto = retribuzione dell'impiego	ok	
+Fiore, Gabriele	Q05	fascia retributiva della posizione presente	ok	
+Fiore, Gabriele	Q06	RAL dentro la fascia della posizione	difetto	RAL 38966 fuori da PR-2 42000-65000 (punto medio 52000)
+Fiore, Gabriele	Q07	lordo delle buste paga di 12 mesi coerente con la RAL (0,85-1,30)	ok	
+Fiore, Gabriele	Q08	mansione del contratto = titolo della posizione	ok	
+Fiore, Gabriele	Q09	nessun incarico prima dell'assunzione	ok	
+Fiore, Gabriele	Q10	storia degli incarichi senza buchi né sovrapposizioni	ok	
+Fiore, Gabriele	Q11	storia degli incarichi con profondità coerente con l'anzianità	povero	2 incarichi in 13 anni di servizio
+Fiore, Gabriele	Q12	peso economico della posizione presente	manca	né sulla posizione né sul profilo
+Fiore, Gabriele	Q13	la posizione di riporto ha un titolare	ok	
+Fiore, Gabriele	Q14	valutazioni presenti	ok	
+Fiore, Gabriele	Q15	ultima valutazione entro 12 mesi	ok	
+Fiore, Gabriele	Q16	valutazioni legate a un ciclo	difetto	4/4 senza ciclo
+Fiore, Gabriele	Q17	aspirazioni di carriera dichiarate in almeno una valutazione	manca	0/4
+Fiore, Gabriele	Q18	piano di sviluppo in almeno una valutazione	manca	0/4
+Fiore, Gabriele	Q19	commento della persona in almeno una valutazione	manca	0/4
+Fiore, Gabriele	Q20	testi delle valutazioni non ripetuti	ok	
+Fiore, Gabriele	Q21	obiettivi presenti	ok	
+Fiore, Gabriele	Q22	nessun obiettivo scaduto ancora aperto	difetto	4: Ridurre tempo produzione report del 20%; Raggiungere il 99,9% di disponibilità dei sistemi - 4T 2025; Vendita incrociata di 3 prodotti per ogni contatto con il cliente - 4T 2025
+Fiore, Gabriele	Q23	obiettivi completati con avanzamento 100 e data	ok	
+Fiore, Gabriele	Q24	obiettivi dell'anno in corso presenti	ok	
+Fiore, Gabriele	Q25	KPI misurati nell'ultimo anno	ok	
+Fiore, Gabriele	Q26	KPI con unità di misura	difetto	1/1 senza unità
+Fiore, Gabriele	Q27	KPI misurati con obiettivo	ok	
+Fiore, Gabriele	Q28	requisiti di competenza della posizione presenti	ok	
+Fiore, Gabriele	Q29	ogni requisito della posizione ha un livello rilevato sulla persona	manca	16/21 senza rilevazione: analisi finanziaria; analizzare i piani economici; analizzare i prestiti; analizzare il rischio finanziario
+Fiore, Gabriele	Q30	le lacune registrate corrispondono ai requisiti sotto livello	difetto	sotto livello dal confronto 2, lacune registrate con competenza 0 (su 2)
+Fiore, Gabriele	Q31	lacune registrate con la competenza	difetto	2/2 senza competenza né livelli
+Fiore, Gabriele	Q32	competenze con data di ultimo uso	manca	0/8
+Fiore, Gabriele	Q33	nessuna formazione obbligatoria scaduta e aperta	ok	
+Fiore, Gabriele	Q34	formazione assegnata con il nome del modulo	ok	
+Fiore, Gabriele	Q35	nessuna certificazione scaduta	difetto	4: Sicurezza Base D.Lgs 81/08; Addetto antincendio - rischio basso (DM 02/09/2021); Addetto primo soccorso - gruppo B (DM 388/2003)
+Fiore, Gabriele	Q36	obiettivo di carriera senza duplicati	ok	
+Fiore, Gabriele	Q37	presenze di 12 mesi plausibili (200-262 giorni registrati)	ok	
+Fiore, Gabriele	Q38	ore di straordinario uguali fra presenze e richieste	ok	
+Fiore, Gabriele	Q39	straordinari con importo	manca	32 richieste senza importo
+Fiore, Gabriele	Q41	nessuna prontezza calcolata verso la propria posizione	ok	
+Fiore, Gabriele	Q42	nessuna prontezza a breve verso la guida di una struttura per un'area professionale	ok	
+Fiore, Gabriele	Q43	fascia di talento coerente con l'ultima valutazione	ok	
+Fiore, Gabriele	Q44	talento ricalcolato dopo l'ultima valutazione	difetto	talento del 2026-06-03, valutazione chiusa il 2026-06-30
+Fiore, Tommaso	Q01	rapporto di impiego presente	ok	
+Fiore, Tommaso	Q02	contratto attivo presente	ok	
+Fiore, Tommaso	Q03	livello del contratto = livello dell'impiego	ok	
+Fiore, Tommaso	Q04	RAL del contratto = retribuzione dell'impiego	ok	
+Fiore, Tommaso	Q05	fascia retributiva della posizione presente	ok	
+Fiore, Tommaso	Q06	RAL dentro la fascia della posizione	ok	
+Fiore, Tommaso	Q07	lordo delle buste paga di 12 mesi coerente con la RAL (0,85-1,30)	ok	
+Fiore, Tommaso	Q08	mansione del contratto = titolo della posizione	difetto	contratto «Operatore Titoli» / posizione «Direttore di Filiale»
+Fiore, Tommaso	Q09	nessun incarico prima dell'assunzione	ok	
+Fiore, Tommaso	Q10	storia degli incarichi senza buchi né sovrapposizioni	ok	
+Fiore, Tommaso	Q12	peso economico della posizione presente	manca	né sulla posizione né sul profilo
+Fiore, Tommaso	Q13	la posizione di riporto ha un titolare	ok	
+Fiore, Tommaso	Q14	valutazioni presenti	ok	
+Fiore, Tommaso	Q15	ultima valutazione entro 12 mesi	ok	
+Fiore, Tommaso	Q16	valutazioni legate a un ciclo	difetto	4/4 senza ciclo
+Fiore, Tommaso	Q17	aspirazioni di carriera dichiarate in almeno una valutazione	manca	0/4
+Fiore, Tommaso	Q18	piano di sviluppo in almeno una valutazione	manca	0/4
+Fiore, Tommaso	Q19	commento della persona in almeno una valutazione	manca	0/4
+Fiore, Tommaso	Q20	testi delle valutazioni non ripetuti	difetto	1 punti di forza ripetuti identici
+Fiore, Tommaso	Q21	obiettivi presenti	ok	
+Fiore, Tommaso	Q22	nessun obiettivo scaduto ancora aperto	difetto	5: Raggiungere il 99,9% di disponibilità dei sistemi - 4T 2025; Raggiungere l'obiettivo di volumi di trading mensili; Attuare i miglioramenti del rilevamento delle frodi - 4T 2025
+Fiore, Tommaso	Q23	obiettivi completati con avanzamento 100 e data	ok	
+Fiore, Tommaso	Q24	obiettivi dell'anno in corso presenti	ok	
+Fiore, Tommaso	Q25	KPI misurati nell'ultimo anno	manca	0 misure, l'ultima chiusa il None
+Fiore, Tommaso	Q26	KPI con unità di misura	ok	
+Fiore, Tommaso	Q27	KPI misurati con obiettivo	ok	
+Fiore, Tommaso	Q28	requisiti di competenza della posizione presenti	ok	
+Fiore, Tommaso	Q29	ogni requisito della posizione ha un livello rilevato sulla persona	manca	16/21 senza rilevazione: assumere dipendenti; assumere la responsabilità della gestione di un’impresa; controllare le risorse finanziarie; coordinare lo staff
+Fiore, Tommaso	Q30	le lacune registrate corrispondono ai requisiti sotto livello	difetto	sotto livello dal confronto 2, lacune registrate con competenza 0 (su 1)
+Fiore, Tommaso	Q31	lacune registrate con la competenza	difetto	1/1 senza competenza né livelli
+Fiore, Tommaso	Q32	competenze con data di ultimo uso	manca	0/7
+Fiore, Tommaso	Q33	nessuna formazione obbligatoria scaduta e aperta	ok	
+Fiore, Tommaso	Q34	formazione assegnata con il nome del modulo	ok	
+Fiore, Tommaso	Q35	nessuna certificazione scaduta	difetto	4: Certificazione EFPA European Financial Advisor (MiFID II); Sicurezza Base D.Lgs 81/08; Aggiornamento preposti (D.Lgs 81/08 art. 37)
+Fiore, Tommaso	Q36	obiettivo di carriera senza duplicati	difetto	2 righe, 1 distinte
+Fiore, Tommaso	Q37	presenze di 12 mesi plausibili (200-262 giorni registrati)	ok	
+Fiore, Tommaso	Q38	ore di straordinario uguali fra presenze e richieste	ok	
+Fiore, Tommaso	Q39	straordinari con importo	manca	22 richieste senza importo
+Fiore, Tommaso	Q40	chi guida un'unità ha persone nella sua catena	ok	
+Fiore, Tommaso	Q41	nessuna prontezza calcolata verso la propria posizione	ok	
+Fiore, Tommaso	Q42	nessuna prontezza a breve verso la guida di una struttura per un'area professionale	ok	
+Fiore, Tommaso	Q43	fascia di talento coerente con l'ultima valutazione	ok	
+Fiore, Tommaso	Q44	talento ricalcolato dopo l'ultima valutazione	difetto	talento del 2026-06-03, valutazione chiusa il 2026-06-30
+Gallo, Roberta	Q01	rapporto di impiego presente	ok	
+Gallo, Roberta	Q02	contratto attivo presente	ok	
+Gallo, Roberta	Q03	livello del contratto = livello dell'impiego	ok	
+Gallo, Roberta	Q04	RAL del contratto = retribuzione dell'impiego	ok	
+Gallo, Roberta	Q05	fascia retributiva della posizione presente	ok	
+Gallo, Roberta	Q06	RAL dentro la fascia della posizione	ok	
+Gallo, Roberta	Q07	lordo delle buste paga di 12 mesi coerente con la RAL (0,85-1,30)	ok	
+Gallo, Roberta	Q08	mansione del contratto = titolo della posizione	ok	
+Gallo, Roberta	Q09	nessun incarico prima dell'assunzione	ok	
+Gallo, Roberta	Q10	storia degli incarichi senza buchi né sovrapposizioni	ok	
+Gallo, Roberta	Q12	peso economico della posizione presente	manca	né sulla posizione né sul profilo
+Gallo, Roberta	Q13	la posizione di riporto ha un titolare	ok	
+Gallo, Roberta	Q14	valutazioni presenti	ok	
+Gallo, Roberta	Q15	ultima valutazione entro 12 mesi	ok	
+Gallo, Roberta	Q16	valutazioni legate a un ciclo	difetto	4/4 senza ciclo
+Gallo, Roberta	Q17	aspirazioni di carriera dichiarate in almeno una valutazione	manca	0/4
+Gallo, Roberta	Q18	piano di sviluppo in almeno una valutazione	manca	0/4
+Gallo, Roberta	Q19	commento della persona in almeno una valutazione	manca	0/4
+Gallo, Roberta	Q20	testi delle valutazioni non ripetuti	ok	
+Gallo, Roberta	Q21	obiettivi presenti	ok	
+Gallo, Roberta	Q22	nessun obiettivo scaduto ancora aperto	difetto	3: Portare la soddisfazione dei clienti a 4,5/5 - 4T 2025; Ridurre a 24 ore il tempo di risoluzione dei reclami - 4T 2025; Mantenere accuratezza transazioni >99.5%
+Gallo, Roberta	Q23	obiettivi completati con avanzamento 100 e data	ok	
+Gallo, Roberta	Q24	obiettivi dell'anno in corso presenti	ok	
+Gallo, Roberta	Q25	KPI misurati nell'ultimo anno	ok	
+Gallo, Roberta	Q26	KPI con unità di misura	difetto	1/1 senza unità
+Gallo, Roberta	Q27	KPI misurati con obiettivo	ok	
+Gallo, Roberta	Q28	requisiti di competenza della posizione presenti	ok	
+Gallo, Roberta	Q29	ogni requisito della posizione ha un livello rilevato sulla persona	manca	7/17 senza rilevazione: attività bancarie; comunicare con i clienti; elaborare i pagamenti; gestire le transazioni finanziarie
+Gallo, Roberta	Q30	le lacune registrate corrispondono ai requisiti sotto livello	difetto	sotto livello dal confronto 3, lacune registrate con competenza 0 (su 1)
+Gallo, Roberta	Q31	lacune registrate con la competenza	difetto	1/1 senza competenza né livelli
+Gallo, Roberta	Q32	competenze con data di ultimo uso	manca	0/10
+Gallo, Roberta	Q33	nessuna formazione obbligatoria scaduta e aperta	difetto	1: Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula
+Gallo, Roberta	Q34	formazione assegnata con il nome del modulo	ok	
+Gallo, Roberta	Q35	nessuna certificazione scaduta	difetto	3: Sicurezza Base D.Lgs 81/08; Addetto primo soccorso - gruppo B (DM 388/2003); Addetto primo soccorso - gruppo B (DM 388/2003)
+Gallo, Roberta	Q36	obiettivo di carriera senza duplicati	ok	
+Gallo, Roberta	Q37	presenze di 12 mesi plausibili (200-262 giorni registrati)	ok	
+Gallo, Roberta	Q38	ore di straordinario uguali fra presenze e richieste	ok	
+Gallo, Roberta	Q39	straordinari con importo	manca	29 richieste senza importo
+Gallo, Roberta	Q41	nessuna prontezza calcolata verso la propria posizione	ok	
+Gallo, Roberta	Q42	nessuna prontezza a breve verso la guida di una struttura per un'area professionale	ok	
+Gallo, Roberta	Q43	fascia di talento coerente con l'ultima valutazione	ok	
+Gallo, Roberta	Q44	talento ricalcolato dopo l'ultima valutazione	difetto	talento del 2026-06-03, valutazione chiusa il 2026-06-30
+Gatti, Alessandro	Q01	rapporto di impiego presente	ok	
+Gatti, Alessandro	Q02	contratto attivo presente	ok	
+Gatti, Alessandro	Q03	livello del contratto = livello dell'impiego	ok	
+Gatti, Alessandro	Q04	RAL del contratto = retribuzione dell'impiego	ok	
+Gatti, Alessandro	Q05	fascia retributiva della posizione presente	ok	
+Gatti, Alessandro	Q06	RAL dentro la fascia della posizione	ok	
+Gatti, Alessandro	Q07	lordo delle buste paga di 12 mesi coerente con la RAL (0,85-1,30)	ok	
+Gatti, Alessandro	Q08	mansione del contratto = titolo della posizione	ok	
+Gatti, Alessandro	Q09	nessun incarico prima dell'assunzione	ok	
+Gatti, Alessandro	Q10	storia degli incarichi senza buchi né sovrapposizioni	ok	
+Gatti, Alessandro	Q11	storia degli incarichi con profondità coerente con l'anzianità	povero	2 incarichi in 18 anni di servizio
+Gatti, Alessandro	Q12	peso economico della posizione presente	manca	né sulla posizione né sul profilo
+Gatti, Alessandro	Q13	la posizione di riporto ha un titolare	ok	
+Gatti, Alessandro	Q14	valutazioni presenti	ok	
+Gatti, Alessandro	Q15	ultima valutazione entro 12 mesi	ok	
+Gatti, Alessandro	Q16	valutazioni legate a un ciclo	difetto	4/4 senza ciclo
+Gatti, Alessandro	Q17	aspirazioni di carriera dichiarate in almeno una valutazione	manca	0/4
+Gatti, Alessandro	Q18	piano di sviluppo in almeno una valutazione	manca	0/4
+Gatti, Alessandro	Q19	commento della persona in almeno una valutazione	manca	0/4
+Gatti, Alessandro	Q20	testi delle valutazioni non ripetuti	ok	
+Gatti, Alessandro	Q21	obiettivi presenti	ok	
+Gatti, Alessandro	Q22	nessun obiettivo scaduto ancora aperto	difetto	4: Portare la soddisfazione dei clienti a 4,5/5 - 4T 2025; Istruire 500 richieste di prestito al mese - 4T 2025; Completare il programma di formazione sul digital banking - 4T 2025
+Gatti, Alessandro	Q23	obiettivi completati con avanzamento 100 e data	ok	
+Gatti, Alessandro	Q24	obiettivi dell'anno in corso presenti	ok	
+Gatti, Alessandro	Q25	KPI misurati nell'ultimo anno	manca	1 misure, l'ultima chiusa il 2024-12-31
+Gatti, Alessandro	Q26	KPI con unità di misura	difetto	1/1 senza unità
+Gatti, Alessandro	Q27	KPI misurati con obiettivo	ok	
+Gatti, Alessandro	Q28	requisiti di competenza della posizione presenti	ok	
+Gatti, Alessandro	Q29	ogni requisito della posizione ha un livello rilevato sulla persona	manca	10/22 senza rilevazione: assumere dipendenti; assumere la responsabilità della gestione di un’impresa; controllare le risorse finanziarie; coordinare lo staff
+Gatti, Alessandro	Q30	le lacune registrate corrispondono ai requisiti sotto livello	difetto	sotto livello dal confronto 3, lacune registrate con competenza 0 (su 2)
+Gatti, Alessandro	Q31	lacune registrate con la competenza	difetto	2/2 senza competenza né livelli
+Gatti, Alessandro	Q32	competenze con data di ultimo uso	manca	0/12
+Gatti, Alessandro	Q33	nessuna formazione obbligatoria scaduta e aperta	ok	
+Gatti, Alessandro	Q34	formazione assegnata con il nome del modulo	ok	
+Gatti, Alessandro	Q35	nessuna certificazione scaduta	difetto	4: Iscrizione RUI - Sez. D (Banche e intermediari finanziari); Aggiornamento preposti (D.Lgs 81/08 art. 37); Aggiornamento preposti (D.Lgs 81/08 art. 37)
+Gatti, Alessandro	Q36	obiettivo di carriera senza duplicati	ok	
+Gatti, Alessandro	Q37	presenze di 12 mesi plausibili (200-262 giorni registrati)	ok	
+Gatti, Alessandro	Q38	ore di straordinario uguali fra presenze e richieste	ok	
+Gatti, Alessandro	Q39	straordinari con importo	ok	
+Gatti, Alessandro	Q40	chi guida un'unità ha persone nella sua catena	ok	
+Gatti, Alessandro	Q41	nessuna prontezza calcolata verso la propria posizione	ok	
+Gatti, Alessandro	Q42	nessuna prontezza a breve verso la guida di una struttura per un'area professionale	ok	
+Gatti, Alessandro	Q43	fascia di talento coerente con l'ultima valutazione	ok	
+Gatti, Alessandro	Q44	talento ricalcolato dopo l'ultima valutazione	difetto	talento del 2026-06-03, valutazione chiusa il 2026-06-30
+Giuliani, Walter	Q01	rapporto di impiego presente	ok	
+Giuliani, Walter	Q02	contratto attivo presente	ok	
+Giuliani, Walter	Q03	livello del contratto = livello dell'impiego	ok	
+Giuliani, Walter	Q04	RAL del contratto = retribuzione dell'impiego	ok	
+Giuliani, Walter	Q05	fascia retributiva della posizione presente	ok	
+Giuliani, Walter	Q06	RAL dentro la fascia della posizione	ok	
+Giuliani, Walter	Q07	lordo delle buste paga di 12 mesi coerente con la RAL (0,85-1,30)	ok	
+Giuliani, Walter	Q08	mansione del contratto = titolo della posizione	ok	
+Giuliani, Walter	Q09	nessun incarico prima dell'assunzione	ok	
+Giuliani, Walter	Q10	storia degli incarichi senza buchi né sovrapposizioni	ok	
+Giuliani, Walter	Q11	storia degli incarichi con profondità coerente con l'anzianità	povero	2 incarichi in 12 anni di servizio
+Giuliani, Walter	Q12	peso economico della posizione presente	manca	né sulla posizione né sul profilo
+Giuliani, Walter	Q13	la posizione di riporto ha un titolare	ok	
+Giuliani, Walter	Q14	valutazioni presenti	ok	
+Giuliani, Walter	Q15	ultima valutazione entro 12 mesi	ok	
+Giuliani, Walter	Q16	valutazioni legate a un ciclo	difetto	3/3 senza ciclo
+Giuliani, Walter	Q17	aspirazioni di carriera dichiarate in almeno una valutazione	manca	0/3
+Giuliani, Walter	Q18	piano di sviluppo in almeno una valutazione	manca	0/3
+Giuliani, Walter	Q19	commento della persona in almeno una valutazione	manca	0/3
+Giuliani, Walter	Q20	testi delle valutazioni non ripetuti	ok	
+Giuliani, Walter	Q21	obiettivi presenti	ok	
+Giuliani, Walter	Q22	nessun obiettivo scaduto ancora aperto	difetto	4: Completare la formazione sulla conformità a Basilea III - 4T 2025; Ridurre a 24 ore il tempo di risoluzione dei reclami - 4T 2025; Completare la certificazione antiriciclaggio - 4T 2025
+Giuliani, Walter	Q23	obiettivi completati con avanzamento 100 e data	ok	
+Giuliani, Walter	Q24	obiettivi dell'anno in corso presenti	ok	
+Giuliani, Walter	Q25	KPI misurati nell'ultimo anno	ok	
+Giuliani, Walter	Q26	KPI con unità di misura	difetto	3/3 senza unità
+Giuliani, Walter	Q27	KPI misurati con obiettivo	ok	
+Giuliani, Walter	Q28	requisiti di competenza della posizione presenti	ok	
+Giuliani, Walter	Q29	ogni requisito della posizione ha un livello rilevato sulla persona	manca	13/19 senza rilevazione: Gestione del rischio; Gestione del rischio di mercato; Modelli di credit scoring; analisi finanziaria
+Giuliani, Walter	Q30	le lacune registrate corrispondono ai requisiti sotto livello	difetto	sotto livello dal confronto 4, lacune registrate con competenza 0 (su 2)
+Giuliani, Walter	Q31	lacune registrate con la competenza	difetto	2/2 senza competenza né livelli
+Giuliani, Walter	Q32	competenze con data di ultimo uso	manca	0/6
+Giuliani, Walter	Q33	nessuna formazione obbligatoria scaduta e aperta	difetto	1: Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula
+Giuliani, Walter	Q34	formazione assegnata con il nome del modulo	ok	
+Giuliani, Walter	Q35	nessuna certificazione scaduta	ok	
+Giuliani, Walter	Q36	obiettivo di carriera senza duplicati	ok	
+Giuliani, Walter	Q37	presenze di 12 mesi plausibili (200-262 giorni registrati)	ok	
+Giuliani, Walter	Q38	ore di straordinario uguali fra presenze e richieste	ok	
+Giuliani, Walter	Q39	straordinari con importo	manca	19 richieste senza importo
+Giuliani, Walter	Q41	nessuna prontezza calcolata verso la propria posizione	ok	
+Giuliani, Walter	Q42	nessuna prontezza a breve verso la guida di una struttura per un'area professionale	ok	
+Giuliani, Walter	Q43	fascia di talento coerente con l'ultima valutazione	ok	
+Giuliani, Walter	Q44	talento ricalcolato dopo l'ultima valutazione	ok	
+Longo, Yuri	Q01	rapporto di impiego presente	ok	
+Longo, Yuri	Q02	contratto attivo presente	ok	
+Longo, Yuri	Q03	livello del contratto = livello dell'impiego	ok	
+Longo, Yuri	Q04	RAL del contratto = retribuzione dell'impiego	ok	
+Longo, Yuri	Q05	fascia retributiva della posizione presente	ok	
+Longo, Yuri	Q06	RAL dentro la fascia della posizione	ok	
+Longo, Yuri	Q07	lordo delle buste paga di 12 mesi coerente con la RAL (0,85-1,30)	ok	
+Longo, Yuri	Q08	mansione del contratto = titolo della posizione	ok	
+Longo, Yuri	Q09	nessun incarico prima dell'assunzione	difetto	primo incarico 2012-12-02, assunzione 2019-08-24
+Longo, Yuri	Q10	storia degli incarichi senza buchi né sovrapposizioni	ok	
+Longo, Yuri	Q12	peso economico della posizione presente	manca	né sulla posizione né sul profilo
+Longo, Yuri	Q13	la posizione di riporto ha un titolare	ok	
+Longo, Yuri	Q14	valutazioni presenti	ok	
+Longo, Yuri	Q15	ultima valutazione entro 12 mesi	ok	
+Longo, Yuri	Q16	valutazioni legate a un ciclo	difetto	4/4 senza ciclo
+Longo, Yuri	Q17	aspirazioni di carriera dichiarate in almeno una valutazione	manca	0/4
+Longo, Yuri	Q18	piano di sviluppo in almeno una valutazione	manca	0/4
+Longo, Yuri	Q19	commento della persona in almeno una valutazione	manca	0/4
+Longo, Yuri	Q20	testi delle valutazioni non ripetuti	ok	
+Longo, Yuri	Q21	obiettivi presenti	ok	
+Longo, Yuri	Q22	nessun obiettivo scaduto ancora aperto	difetto	3: Attuare i miglioramenti del rilevamento delle frodi - 4T 2025; Completare la formazione sulla conformità a Basilea III - 4T 2025; Mantenere accuratezza transazioni >99.5%
+Longo, Yuri	Q23	obiettivi completati con avanzamento 100 e data	ok	
+Longo, Yuri	Q24	obiettivi dell'anno in corso presenti	ok	
+Longo, Yuri	Q25	KPI misurati nell'ultimo anno	ok	
+Longo, Yuri	Q26	KPI con unità di misura	difetto	4/4 senza unità
+Longo, Yuri	Q27	KPI misurati con obiettivo	ok	
+Longo, Yuri	Q28	requisiti di competenza della posizione presenti	ok	
+Longo, Yuri	Q29	ogni requisito della posizione ha un livello rilevato sulla persona	manca	7/17 senza rilevazione: attività bancarie; comunicare con i clienti; elaborare i pagamenti; gestire le transazioni finanziarie
+Longo, Yuri	Q30	le lacune registrate corrispondono ai requisiti sotto livello	difetto	sotto livello dal confronto 3, lacune registrate con competenza 0 (su 2)
+Longo, Yuri	Q31	lacune registrate con la competenza	difetto	2/2 senza competenza né livelli
+Longo, Yuri	Q32	competenze con data di ultimo uso	manca	0/10
+Longo, Yuri	Q33	nessuna formazione obbligatoria scaduta e aperta	ok	
+Longo, Yuri	Q34	formazione assegnata con il nome del modulo	ok	
+Longo, Yuri	Q35	nessuna certificazione scaduta	difetto	1: Sicurezza Base D.Lgs 81/08
+Longo, Yuri	Q36	obiettivo di carriera senza duplicati	ok	
+Longo, Yuri	Q37	presenze di 12 mesi plausibili (200-262 giorni registrati)	ok	
+Longo, Yuri	Q38	ore di straordinario uguali fra presenze e richieste	ok	
+Longo, Yuri	Q39	straordinari con importo	ok	
+Longo, Yuri	Q41	nessuna prontezza calcolata verso la propria posizione	ok	
+Longo, Yuri	Q42	nessuna prontezza a breve verso la guida di una struttura per un'area professionale	ok	
+Longo, Yuri	Q43	fascia di talento coerente con l'ultima valutazione	ok	
+Longo, Yuri	Q44	talento ricalcolato dopo l'ultima valutazione	difetto	talento del 2026-06-03, valutazione chiusa il 2026-06-30
+Marchetti, Federica	Q01	rapporto di impiego presente	ok	
+Marchetti, Federica	Q02	contratto attivo presente	ok	
+Marchetti, Federica	Q03	livello del contratto = livello dell'impiego	ok	
+Marchetti, Federica	Q04	RAL del contratto = retribuzione dell'impiego	ok	
+Marchetti, Federica	Q05	fascia retributiva della posizione presente	ok	
+Marchetti, Federica	Q06	RAL dentro la fascia della posizione	ok	
+Marchetti, Federica	Q07	lordo delle buste paga di 12 mesi coerente con la RAL (0,85-1,30)	ok	
+Marchetti, Federica	Q08	mansione del contratto = titolo della posizione	ok	
+Marchetti, Federica	Q09	nessun incarico prima dell'assunzione	difetto	primo incarico 2006-08-06, assunzione 2014-05-14
+Marchetti, Federica	Q10	storia degli incarichi senza buchi né sovrapposizioni	ok	
+Marchetti, Federica	Q11	storia degli incarichi con profondità coerente con l'anzianità	povero	1 incarichi in 12 anni di servizio
+Marchetti, Federica	Q12	peso economico della posizione presente	manca	né sulla posizione né sul profilo
+Marchetti, Federica	Q13	la posizione di riporto ha un titolare	ok	
+Marchetti, Federica	Q14	valutazioni presenti	ok	
+Marchetti, Federica	Q15	ultima valutazione entro 12 mesi	ok	
+Marchetti, Federica	Q16	valutazioni legate a un ciclo	difetto	3/3 senza ciclo
+Marchetti, Federica	Q17	aspirazioni di carriera dichiarate in almeno una valutazione	manca	0/3
+Marchetti, Federica	Q18	piano di sviluppo in almeno una valutazione	manca	0/3
+Marchetti, Federica	Q19	commento della persona in almeno una valutazione	manca	0/3
+Marchetti, Federica	Q20	testi delle valutazioni non ripetuti	difetto	1 punti di forza ripetuti identici
+Marchetti, Federica	Q21	obiettivi presenti	ok	
+Marchetti, Federica	Q22	nessun obiettivo scaduto ancora aperto	difetto	5: Ridurre del 20% i tempi di elaborazione delle transazioni - 4T 2025; Ridurre a 24 ore il tempo di risoluzione dei reclami - 4T 2025; Raggiungere obiettivi di performance annuali
+Marchetti, Federica	Q23	obiettivi completati con avanzamento 100 e data	ok	
+Marchetti, Federica	Q24	obiettivi dell'anno in corso presenti	ok	
+Marchetti, Federica	Q25	KPI misurati nell'ultimo anno	manca	1 misure, l'ultima chiusa il 2024-12-31
+Marchetti, Federica	Q26	KPI con unità di misura	difetto	1/1 senza unità
+Marchetti, Federica	Q27	KPI misurati con obiettivo	ok	
+Marchetti, Federica	Q28	requisiti di competenza della posizione presenti	ok	
+Marchetti, Federica	Q29	ogni requisito della posizione ha un livello rilevato sulla persona	manca	11/15 senza rilevazione: analisi degli investimenti; analizzare il rischio finanziario; assumere la responsabilità della gestione di un’impresa; attività bancarie
+Marchetti, Federica	Q30	le lacune registrate corrispondono ai requisiti sotto livello	ok	
+Marchetti, Federica	Q31	lacune registrate con la competenza	difetto	3/3 senza competenza né livelli
+Marchetti, Federica	Q32	competenze con data di ultimo uso	manca	0/12
+Marchetti, Federica	Q33	nessuna formazione obbligatoria scaduta e aperta	difetto	1: Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula
+Marchetti, Federica	Q34	formazione assegnata con il nome del modulo	ok	
+Marchetti, Federica	Q35	nessuna certificazione scaduta	difetto	5: Sicurezza Base D.Lgs 81/08; Aggiornamento preposti (D.Lgs 81/08 art. 37); Formazione dirigenti per la sicurezza (D.Lgs 81/08)
+Marchetti, Federica	Q36	obiettivo di carriera senza duplicati	ok	
+Marchetti, Federica	Q37	presenze di 12 mesi plausibili (200-262 giorni registrati)	ok	
+Marchetti, Federica	Q38	ore di straordinario uguali fra presenze e richieste	ok	
+Marchetti, Federica	Q39	straordinari con importo	ok	
+Marchetti, Federica	Q40	chi guida un'unità ha persone nella sua catena	ok	
+Marchetti, Federica	Q41	nessuna prontezza calcolata verso la propria posizione	ok	
+Marchetti, Federica	Q42	nessuna prontezza a breve verso la guida di una struttura per un'area professionale	ok	
+Mariani, Elisa	Q01	rapporto di impiego presente	ok	
+Mariani, Elisa	Q02	contratto attivo presente	ok	
+Mariani, Elisa	Q03	livello del contratto = livello dell'impiego	ok	
+Mariani, Elisa	Q04	RAL del contratto = retribuzione dell'impiego	ok	
+Mariani, Elisa	Q05	fascia retributiva della posizione presente	ok	
+Mariani, Elisa	Q06	RAL dentro la fascia della posizione	ok	
+Mariani, Elisa	Q07	lordo delle buste paga di 12 mesi coerente con la RAL (0,85-1,30)	difetto	lordo 62788 su 12 buste = 0.85 volte la RAL
+Mariani, Elisa	Q08	mansione del contratto = titolo della posizione	difetto	contratto «Consulente Investimenti» / posizione «Responsabile Ufficio Consulenza Clienti e Fidi»
+Mariani, Elisa	Q09	nessun incarico prima dell'assunzione	ok	
+Mariani, Elisa	Q10	storia degli incarichi senza buchi né sovrapposizioni	ok	
+Mariani, Elisa	Q11	storia degli incarichi con profondità coerente con l'anzianità	povero	2 incarichi in 10 anni di servizio
+Mariani, Elisa	Q12	peso economico della posizione presente	manca	né sulla posizione né sul profilo
+Mariani, Elisa	Q13	la posizione di riporto ha un titolare	ok	
+Mariani, Elisa	Q14	valutazioni presenti	ok	
+Mariani, Elisa	Q15	ultima valutazione entro 12 mesi	ok	
+Mariani, Elisa	Q16	valutazioni legate a un ciclo	difetto	4/4 senza ciclo
+Mariani, Elisa	Q17	aspirazioni di carriera dichiarate in almeno una valutazione	manca	0/4
+Mariani, Elisa	Q18	piano di sviluppo in almeno una valutazione	manca	0/4
+Mariani, Elisa	Q19	commento della persona in almeno una valutazione	manca	0/4
+Mariani, Elisa	Q20	testi delle valutazioni non ripetuti	difetto	1 punti di forza ripetuti identici
+Mariani, Elisa	Q21	obiettivi presenti	ok	
+Mariani, Elisa	Q22	nessun obiettivo scaduto ancora aperto	difetto	4: Istruire 500 richieste di prestito al mese - 4T 2025; Completare il programma di formazione sul digital banking - 4T 2025; Raggiungere il 95% di indice di conformità normativa - 4T 2025
+Mariani, Elisa	Q23	obiettivi completati con avanzamento 100 e data	ok	
+Mariani, Elisa	Q24	obiettivi dell'anno in corso presenti	ok	
+Mariani, Elisa	Q25	KPI misurati nell'ultimo anno	ok	
+Mariani, Elisa	Q26	KPI con unità di misura	difetto	1/1 senza unità
+Mariani, Elisa	Q27	KPI misurati con obiettivo	ok	
+Mariani, Elisa	Q28	requisiti di competenza della posizione presenti	ok	
+Mariani, Elisa	Q29	ogni requisito della posizione ha un livello rilevato sulla persona	manca	13/21 senza rilevazione: Consulenza per la gestione patrimoniale; analisi finanziaria; consultare il punteggio sull’affidabilità creditizia; fornire consulenza in materia finanziaria
+Mariani, Elisa	Q30	le lacune registrate corrispondono ai requisiti sotto livello	ok	
+Mariani, Elisa	Q31	lacune registrate con la competenza	difetto	1/1 senza competenza né livelli
+Mariani, Elisa	Q32	competenze con data di ultimo uso	manca	0/8
+Mariani, Elisa	Q33	nessuna formazione obbligatoria scaduta e aperta	ok	
+Mariani, Elisa	Q34	formazione assegnata con il nome del modulo	ok	
+Mariani, Elisa	Q35	nessuna certificazione scaduta	difetto	3: Iscrizione RUI - Sez. D (Banche e intermediari finanziari); Certificazione EFPA European Financial Advisor (MiFID II); Sicurezza Base D.Lgs 81/08
+Mariani, Elisa	Q36	obiettivo di carriera senza duplicati	ok	
+Mariani, Elisa	Q37	presenze di 12 mesi plausibili (200-262 giorni registrati)	ok	
+Mariani, Elisa	Q38	ore di straordinario uguali fra presenze e richieste	ok	
+Mariani, Elisa	Q39	straordinari con importo	manca	29 richieste senza importo
+Mariani, Elisa	Q41	nessuna prontezza calcolata verso la propria posizione	ok	
+Mariani, Elisa	Q42	nessuna prontezza a breve verso la guida di una struttura per un'area professionale	ok	
+Mariani, Elisa	Q43	fascia di talento coerente con l'ultima valutazione	ok	
+Mariani, Elisa	Q44	talento ricalcolato dopo l'ultima valutazione	difetto	talento del 2026-06-03, valutazione chiusa il 2026-06-30
+Martini, Riccardo	Q01	rapporto di impiego presente	ok	
+Martini, Riccardo	Q02	contratto attivo presente	ok	
+Martini, Riccardo	Q03	livello del contratto = livello dell'impiego	ok	
+Martini, Riccardo	Q04	RAL del contratto = retribuzione dell'impiego	ok	
+Martini, Riccardo	Q05	fascia retributiva della posizione presente	ok	
+Martini, Riccardo	Q06	RAL dentro la fascia della posizione	ok	
+Martini, Riccardo	Q07	lordo delle buste paga di 12 mesi coerente con la RAL (0,85-1,30)	difetto	lordo 78796 su 12 buste = 0.85 volte la RAL
+Martini, Riccardo	Q08	mansione del contratto = titolo della posizione	difetto	contratto «Direttore di Filiale» / posizione «Responsabile della Direzione Rete Commerciale»
+Martini, Riccardo	Q09	nessun incarico prima dell'assunzione	ok	
+Martini, Riccardo	Q10	storia degli incarichi senza buchi né sovrapposizioni	ok	
+Martini, Riccardo	Q12	peso economico della posizione presente	manca	né sulla posizione né sul profilo
+Martini, Riccardo	Q13	la posizione di riporto ha un titolare	ok	
+Martini, Riccardo	Q14	valutazioni presenti	ok	
+Martini, Riccardo	Q15	ultima valutazione entro 12 mesi	ok	
+Martini, Riccardo	Q16	valutazioni legate a un ciclo	difetto	4/4 senza ciclo
+Martini, Riccardo	Q17	aspirazioni di carriera dichiarate in almeno una valutazione	manca	0/4
+Martini, Riccardo	Q18	piano di sviluppo in almeno una valutazione	manca	0/4
+Martini, Riccardo	Q19	commento della persona in almeno una valutazione	manca	0/4
+Martini, Riccardo	Q20	testi delle valutazioni non ripetuti	difetto	2 punti di forza ripetuti identici
+Martini, Riccardo	Q21	obiettivi presenti	ok	
+Martini, Riccardo	Q22	nessun obiettivo scaduto ancora aperto	difetto	4: Raggiungere gli obiettivi di ricavo trimestrali - 4T 2025; Istruire 500 richieste di prestito al mese - 4T 2025; Completare il programma di formazione sul digital banking - 4T 2025
+Martini, Riccardo	Q23	obiettivi completati con avanzamento 100 e data	ok	
+Martini, Riccardo	Q24	obiettivi dell'anno in corso presenti	ok	
+Martini, Riccardo	Q25	KPI misurati nell'ultimo anno	manca	1 misure, l'ultima chiusa il 2024-12-31
+Martini, Riccardo	Q26	KPI con unità di misura	difetto	1/1 senza unità
+Martini, Riccardo	Q27	KPI misurati con obiettivo	ok	
+Martini, Riccardo	Q28	requisiti di competenza della posizione presenti	ok	
+Martini, Riccardo	Q29	ogni requisito della posizione ha un livello rilevato sulla persona	manca	11/15 senza rilevazione: analizzare le relazioni scritte connesse al lavoro; capacità finanziaria; combinare molteplici campi di conoscenze; controllare le risorse finanziarie
+Martini, Riccardo	Q30	le lacune registrate corrispondono ai requisiti sotto livello	difetto	sotto livello dal confronto 2, lacune registrate con competenza 0 (su 3)
+Martini, Riccardo	Q31	lacune registrate con la competenza	difetto	3/3 senza competenza né livelli
+Martini, Riccardo	Q32	competenze con data di ultimo uso	manca	0/11
+Martini, Riccardo	Q33	nessuna formazione obbligatoria scaduta e aperta	ok	
+Martini, Riccardo	Q34	formazione assegnata con il nome del modulo	ok	
+Martini, Riccardo	Q35	nessuna certificazione scaduta	difetto	4: Iscrizione RUI - Sez. D (Banche e intermediari finanziari); Aggiornamento preposti (D.Lgs 81/08 art. 37); Aggiornamento preposti (D.Lgs 81/08 art. 37)
+Martini, Riccardo	Q36	obiettivo di carriera senza duplicati	ok	
+Martini, Riccardo	Q37	presenze di 12 mesi plausibili (200-262 giorni registrati)	ok	
+Martini, Riccardo	Q38	ore di straordinario uguali fra presenze e richieste	ok	
+Martini, Riccardo	Q39	straordinari con importo	ok	
+Martini, Riccardo	Q40	chi guida un'unità ha persone nella sua catena	ok	
+Martini, Riccardo	Q41	nessuna prontezza calcolata verso la propria posizione	ok	
+Martini, Riccardo	Q42	nessuna prontezza a breve verso la guida di una struttura per un'area professionale	ok	
+Martini, Riccardo	Q43	fascia di talento coerente con l'ultima valutazione	ok	
+Martini, Riccardo	Q44	talento ricalcolato dopo l'ultima valutazione	difetto	talento del 2026-06-03, valutazione chiusa il 2026-06-30
+Messina, Alberto	Q01	rapporto di impiego presente	ok	
+Messina, Alberto	Q02	contratto attivo presente	ok	
+Messina, Alberto	Q03	livello del contratto = livello dell'impiego	ok	
+Messina, Alberto	Q04	RAL del contratto = retribuzione dell'impiego	ok	
+Messina, Alberto	Q05	fascia retributiva della posizione presente	ok	
+Messina, Alberto	Q06	RAL dentro la fascia della posizione	ok	
+Messina, Alberto	Q07	lordo delle buste paga di 12 mesi coerente con la RAL (0,85-1,30)	ok	
+Messina, Alberto	Q08	mansione del contratto = titolo della posizione	ok	
+Messina, Alberto	Q09	nessun incarico prima dell'assunzione	difetto	primo incarico 2013-12-02, assunzione 2022-06-13
+Messina, Alberto	Q10	storia degli incarichi senza buchi né sovrapposizioni	ok	
+Messina, Alberto	Q12	peso economico della posizione presente	manca	né sulla posizione né sul profilo
+Messina, Alberto	Q13	la posizione di riporto ha un titolare	ok	
+Messina, Alberto	Q14	valutazioni presenti	ok	
+Messina, Alberto	Q15	ultima valutazione entro 12 mesi	ok	
+Messina, Alberto	Q16	valutazioni legate a un ciclo	difetto	4/4 senza ciclo
+Messina, Alberto	Q17	aspirazioni di carriera dichiarate in almeno una valutazione	manca	0/4
+Messina, Alberto	Q18	piano di sviluppo in almeno una valutazione	manca	0/4
+Messina, Alberto	Q19	commento della persona in almeno una valutazione	manca	0/4
+Messina, Alberto	Q20	testi delle valutazioni non ripetuti	difetto	1 punti di forza ripetuti identici
+Messina, Alberto	Q21	obiettivi presenti	ok	
+Messina, Alberto	Q22	nessun obiettivo scaduto ancora aperto	difetto	2: Attuare i miglioramenti del rilevamento delle frodi - 4T 2025; Raggiungere l'obiettivo di volumi di trading mensili
+Messina, Alberto	Q23	obiettivi completati con avanzamento 100 e data	ok	
+Messina, Alberto	Q24	obiettivi dell'anno in corso presenti	ok	
+Messina, Alberto	Q25	KPI misurati nell'ultimo anno	manca	1 misure, l'ultima chiusa il 2024-12-31
+Messina, Alberto	Q26	KPI con unità di misura	difetto	1/1 senza unità
+Messina, Alberto	Q27	KPI misurati con obiettivo	ok	
+Messina, Alberto	Q28	requisiti di competenza della posizione presenti	ok	
+Messina, Alberto	Q29	ogni requisito della posizione ha un livello rilevato sulla persona	manca	12/19 senza rilevazione: Gestione del rischio; analisi finanziaria; analizzare le tendenze del mercato finanziario; competenza giurisdizionale finanziaria
+Messina, Alberto	Q30	le lacune registrate corrispondono ai requisiti sotto livello	ok	
+Messina, Alberto	Q31	lacune registrate con la competenza	difetto	2/2 senza competenza né livelli
+Messina, Alberto	Q32	competenze con data di ultimo uso	manca	0/7
+Messina, Alberto	Q33	nessuna formazione obbligatoria scaduta e aperta	ok	
+Messina, Alberto	Q34	formazione assegnata con il nome del modulo	ok	
+Messina, Alberto	Q35	nessuna certificazione scaduta	ok	
+Messina, Alberto	Q36	obiettivo di carriera senza duplicati	ok	
+Messina, Alberto	Q37	presenze di 12 mesi plausibili (200-262 giorni registrati)	ok	
+Messina, Alberto	Q38	ore di straordinario uguali fra presenze e richieste	ok	
+Messina, Alberto	Q39	straordinari con importo	ok	
+Messina, Alberto	Q41	nessuna prontezza calcolata verso la propria posizione	ok	
+Messina, Alberto	Q42	nessuna prontezza a breve verso la guida di una struttura per un'area professionale	ok	
+Messina, Alberto	Q43	fascia di talento coerente con l'ultima valutazione	ok	
+Messina, Alberto	Q44	talento ricalcolato dopo l'ultima valutazione	difetto	talento del 2026-06-03, valutazione chiusa il 2026-06-30
+Moretti, Valentina	Q01	rapporto di impiego presente	ok	
+Moretti, Valentina	Q02	contratto attivo presente	ok	
+Moretti, Valentina	Q03	livello del contratto = livello dell'impiego	ok	
+Moretti, Valentina	Q04	RAL del contratto = retribuzione dell'impiego	ok	
+Moretti, Valentina	Q05	fascia retributiva della posizione presente	ok	
+Moretti, Valentina	Q06	RAL dentro la fascia della posizione	difetto	RAL 49583 fuori da PR-1 55000-82000 (punto medio 67000)
+Moretti, Valentina	Q07	lordo delle buste paga di 12 mesi coerente con la RAL (0,85-1,30)	difetto	lordo 65487 su 12 buste = 1.32 volte la RAL
+Moretti, Valentina	Q08	mansione del contratto = titolo della posizione	difetto	contratto «Operatore Titoli» / posizione «Specialista Sviluppo Commerciale»
+Moretti, Valentina	Q09	nessun incarico prima dell'assunzione	ok	
+Moretti, Valentina	Q10	storia degli incarichi senza buchi né sovrapposizioni	ok	
+Moretti, Valentina	Q11	storia degli incarichi con profondità coerente con l'anzianità	povero	2 incarichi in 17 anni di servizio
+Moretti, Valentina	Q12	peso economico della posizione presente	manca	né sulla posizione né sul profilo
+Moretti, Valentina	Q13	la posizione di riporto ha un titolare	ok	
+Moretti, Valentina	Q14	valutazioni presenti	ok	
+Moretti, Valentina	Q15	ultima valutazione entro 12 mesi	ok	
+Moretti, Valentina	Q16	valutazioni legate a un ciclo	difetto	4/4 senza ciclo
+Moretti, Valentina	Q17	aspirazioni di carriera dichiarate in almeno una valutazione	manca	0/4
+Moretti, Valentina	Q18	piano di sviluppo in almeno una valutazione	manca	0/4
+Moretti, Valentina	Q19	commento della persona in almeno una valutazione	manca	0/4
+Moretti, Valentina	Q20	testi delle valutazioni non ripetuti	ok	
+Moretti, Valentina	Q21	obiettivi presenti	ok	
+Moretti, Valentina	Q22	nessun obiettivo scaduto ancora aperto	difetto	4: Affiancare 2 colleghi junior - 4T 2025; Raggiungere l'obiettivo di volumi di trading mensili; Raggiungere il 95% di indice di conformità normativa - 4T 2025
+Moretti, Valentina	Q23	obiettivi completati con avanzamento 100 e data	ok	
+Moretti, Valentina	Q24	obiettivi dell'anno in corso presenti	ok	
+Moretti, Valentina	Q25	KPI misurati nell'ultimo anno	manca	2 misure, l'ultima chiusa il 2024-12-31
+Moretti, Valentina	Q26	KPI con unità di misura	difetto	2/2 senza unità
+Moretti, Valentina	Q27	KPI misurati con obiettivo	ok	
+Moretti, Valentina	Q28	requisiti di competenza della posizione presenti	ok	
+Moretti, Valentina	Q29	ogni requisito della posizione ha un livello rilevato sulla persona	manca	11/18 senza rilevazione: Gestione del rischio; agire con senso degli affari; analisi di mercato; analisi finanziaria
+Moretti, Valentina	Q30	le lacune registrate corrispondono ai requisiti sotto livello	difetto	sotto livello dal confronto 1, lacune registrate con competenza 0 (su 2)
+Moretti, Valentina	Q31	lacune registrate con la competenza	difetto	2/2 senza competenza né livelli
+Moretti, Valentina	Q32	competenze con data di ultimo uso	manca	0/7
+Moretti, Valentina	Q33	nessuna formazione obbligatoria scaduta e aperta	ok	
+Moretti, Valentina	Q34	formazione assegnata con il nome del modulo	ok	
+Moretti, Valentina	Q35	nessuna certificazione scaduta	difetto	3: Certificazione EFPA European Financial Advisor (MiFID II); Sicurezza Base D.Lgs 81/08; Certificazione EFPA European Financial Advisor (MiFID II)
+Moretti, Valentina	Q36	obiettivo di carriera senza duplicati	ok	
+Moretti, Valentina	Q37	presenze di 12 mesi plausibili (200-262 giorni registrati)	ok	
+Moretti, Valentina	Q38	ore di straordinario uguali fra presenze e richieste	ok	
+Moretti, Valentina	Q39	straordinari con importo	ok	
+Moretti, Valentina	Q41	nessuna prontezza calcolata verso la propria posizione	ok	
+Moretti, Valentina	Q42	nessuna prontezza a breve verso la guida di una struttura per un'area professionale	ok	
+Moretti, Valentina	Q43	fascia di talento coerente con l'ultima valutazione	ok	
+Moretti, Valentina	Q44	talento ricalcolato dopo l'ultima valutazione	difetto	talento del 2026-06-03, valutazione chiusa il 2026-06-30
+Rossi, Roberta	Q01	rapporto di impiego presente	ok	
+Rossi, Roberta	Q02	contratto attivo presente	ok	
+Rossi, Roberta	Q03	livello del contratto = livello dell'impiego	ok	
+Rossi, Roberta	Q04	RAL del contratto = retribuzione dell'impiego	ok	
+Rossi, Roberta	Q05	fascia retributiva della posizione presente	ok	
+Rossi, Roberta	Q06	RAL dentro la fascia della posizione	ok	
+Rossi, Roberta	Q07	lordo delle buste paga di 12 mesi coerente con la RAL (0,85-1,30)	ok	
+Rossi, Roberta	Q08	mansione del contratto = titolo della posizione	ok	
+Rossi, Roberta	Q09	nessun incarico prima dell'assunzione	difetto	primo incarico 2006-03-21, assunzione 2012-06-28
+Rossi, Roberta	Q10	storia degli incarichi senza buchi né sovrapposizioni	ok	
+Rossi, Roberta	Q11	storia degli incarichi con profondità coerente con l'anzianità	povero	1 incarichi in 14 anni di servizio
+Rossi, Roberta	Q12	peso economico della posizione presente	manca	né sulla posizione né sul profilo
+Rossi, Roberta	Q13	la posizione di riporto ha un titolare	ok	
+Rossi, Roberta	Q14	valutazioni presenti	ok	
+Rossi, Roberta	Q15	ultima valutazione entro 12 mesi	ok	
+Rossi, Roberta	Q16	valutazioni legate a un ciclo	difetto	4/4 senza ciclo
+Rossi, Roberta	Q17	aspirazioni di carriera dichiarate in almeno una valutazione	manca	0/4
+Rossi, Roberta	Q18	piano di sviluppo in almeno una valutazione	manca	0/4
+Rossi, Roberta	Q19	commento della persona in almeno una valutazione	manca	0/4
+Rossi, Roberta	Q20	testi delle valutazioni non ripetuti	difetto	1 punti di forza ripetuti identici
+Rossi, Roberta	Q21	obiettivi presenti	ok	
+Rossi, Roberta	Q22	nessun obiettivo scaduto ancora aperto	difetto	4: Ridurre del 10% i costi operativi - 4T 2025; Raggiungere l'obiettivo di volumi di trading mensili; Affiancare 2 colleghi junior - 4T 2025
+Rossi, Roberta	Q23	obiettivi completati con avanzamento 100 e data	ok	
+Rossi, Roberta	Q24	obiettivi dell'anno in corso presenti	ok	
+Rossi, Roberta	Q25	KPI misurati nell'ultimo anno	manca	1 misure, l'ultima chiusa il 2024-12-31
+Rossi, Roberta	Q26	KPI con unità di misura	difetto	1/1 senza unità
+Rossi, Roberta	Q27	KPI misurati con obiettivo	ok	
+Rossi, Roberta	Q28	requisiti di competenza della posizione presenti	ok	
+Rossi, Roberta	Q29	ogni requisito della posizione ha un livello rilevato sulla persona	manca	12/19 senza rilevazione: Gestione del rischio; analisi finanziaria; analizzare le tendenze del mercato finanziario; competenza giurisdizionale finanziaria
+Rossi, Roberta	Q30	le lacune registrate corrispondono ai requisiti sotto livello	difetto	sotto livello dal confronto 2, lacune registrate con competenza 0 (su 2)
+Rossi, Roberta	Q31	lacune registrate con la competenza	difetto	2/2 senza competenza né livelli
+Rossi, Roberta	Q32	competenze con data di ultimo uso	manca	0/7
+Rossi, Roberta	Q33	nessuna formazione obbligatoria scaduta e aperta	ok	
+Rossi, Roberta	Q34	formazione assegnata con il nome del modulo	ok	
+Rossi, Roberta	Q35	nessuna certificazione scaduta	difetto	3: Certificazione EFPA European Financial Advisor (MiFID II); Sicurezza Base D.Lgs 81/08; Certificazione EFPA European Financial Advisor (MiFID II)
+Rossi, Roberta	Q36	obiettivo di carriera senza duplicati	ok	
+Rossi, Roberta	Q37	presenze di 12 mesi plausibili (200-262 giorni registrati)	ok	
+Rossi, Roberta	Q38	ore di straordinario uguali fra presenze e richieste	ok	
+Rossi, Roberta	Q39	straordinari con importo	manca	22 richieste senza importo
+Rossi, Roberta	Q41	nessuna prontezza calcolata verso la propria posizione	ok	
+Rossi, Roberta	Q42	nessuna prontezza a breve verso la guida di una struttura per un'area professionale	ok	
+Rossi, Roberta	Q43	fascia di talento coerente con l'ultima valutazione	ok	
+Rossi, Roberta	Q44	talento ricalcolato dopo l'ultima valutazione	difetto	talento del 2026-06-03, valutazione chiusa il 2026-06-30
+Serra, Claudia	Q01	rapporto di impiego presente	ok	
+Serra, Claudia	Q02	contratto attivo presente	ok	
+Serra, Claudia	Q03	livello del contratto = livello dell'impiego	ok	
+Serra, Claudia	Q04	RAL del contratto = retribuzione dell'impiego	ok	
+Serra, Claudia	Q05	fascia retributiva della posizione presente	ok	
+Serra, Claudia	Q06	RAL dentro la fascia della posizione	difetto	RAL 74013 fuori da MG-1 85000-130000 (punto medio 105000)
+Serra, Claudia	Q07	lordo delle buste paga di 12 mesi coerente con la RAL (0,85-1,30)	difetto	lordo 99202 su 12 buste = 1.34 volte la RAL
+Serra, Claudia	Q08	mansione del contratto = titolo della posizione	difetto	contratto «Direttore Commerciale» / posizione «Responsabile della Direzione Istruttoria ed Erogazione»
+Serra, Claudia	Q09	nessun incarico prima dell'assunzione	ok	
+Serra, Claudia	Q10	storia degli incarichi senza buchi né sovrapposizioni	ok	
+Serra, Claudia	Q12	peso economico della posizione presente	manca	né sulla posizione né sul profilo
+Serra, Claudia	Q13	la posizione di riporto ha un titolare	ok	
+Serra, Claudia	Q14	valutazioni presenti	ok	
+Serra, Claudia	Q15	ultima valutazione entro 12 mesi	ok	
+Serra, Claudia	Q16	valutazioni legate a un ciclo	difetto	4/4 senza ciclo
+Serra, Claudia	Q17	aspirazioni di carriera dichiarate in almeno una valutazione	manca	0/4
+Serra, Claudia	Q18	piano di sviluppo in almeno una valutazione	manca	0/4
+Serra, Claudia	Q19	commento della persona in almeno una valutazione	manca	0/4
+Serra, Claudia	Q20	testi delle valutazioni non ripetuti	ok	
+Serra, Claudia	Q21	obiettivi presenti	ok	
+Serra, Claudia	Q22	nessun obiettivo scaduto ancora aperto	difetto	4: Ridurre del 20% i tempi di elaborazione delle transazioni - 4T 2025; Ridurre del 15% l'incidenza dei crediti deteriorati - 4T 2025; Completare il programma di formazione sul digital banking - 4T 2025
+Serra, Claudia	Q23	obiettivi completati con avanzamento 100 e data	ok	
+Serra, Claudia	Q24	obiettivi dell'anno in corso presenti	ok	
+Serra, Claudia	Q25	KPI misurati nell'ultimo anno	manca	0 misure, l'ultima chiusa il None
+Serra, Claudia	Q26	KPI con unità di misura	ok	
+Serra, Claudia	Q27	KPI misurati con obiettivo	ok	
+Serra, Claudia	Q28	requisiti di competenza della posizione presenti	ok	
+Serra, Claudia	Q29	ogni requisito della posizione ha un livello rilevato sulla persona	manca	10/15 senza rilevazione: analizzare il rischio finanziario; analizzare le informazioni relative alla storia creditizia e alla capacità di rimborso di potenziali clienti; applicare la politica di rischio del credito; determinare le condizioni di un prestito
+Serra, Claudia	Q30	le lacune registrate corrispondono ai requisiti sotto livello	difetto	sotto livello dal confronto 4, lacune registrate con competenza 0 (su 1)
+Serra, Claudia	Q31	lacune registrate con la competenza	difetto	1/1 senza competenza né livelli
+Serra, Claudia	Q32	competenze con data di ultimo uso	manca	0/12
+Serra, Claudia	Q33	nessuna formazione obbligatoria scaduta e aperta	ok	
+Serra, Claudia	Q34	formazione assegnata con il nome del modulo	ok	
+Serra, Claudia	Q35	nessuna certificazione scaduta	difetto	4: Sicurezza Base D.Lgs 81/08; Aggiornamento preposti (D.Lgs 81/08 art. 37); Aggiornamento preposti (D.Lgs 81/08 art. 37)
+Serra, Claudia	Q36	obiettivo di carriera senza duplicati	ok	
+Serra, Claudia	Q37	presenze di 12 mesi plausibili (200-262 giorni registrati)	ok	
+Serra, Claudia	Q38	ore di straordinario uguali fra presenze e richieste	ok	
+Serra, Claudia	Q39	straordinari con importo	ok	
+Serra, Claudia	Q40	chi guida un'unità ha persone nella sua catena	ok	
+Serra, Claudia	Q41	nessuna prontezza calcolata verso la propria posizione	ok	
+Serra, Claudia	Q42	nessuna prontezza a breve verso la guida di una struttura per un'area professionale	ok	
+Serra, Claudia	Q43	fascia di talento coerente con l'ultima valutazione	ok	
+Serra, Claudia	Q44	talento ricalcolato dopo l'ultima valutazione	difetto	talento del 2026-06-03, valutazione chiusa il 2026-06-30

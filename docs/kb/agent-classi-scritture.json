@@ -149,6 +149,12 @@
     "percorso": "/:id/activities",
     "ragione": "il diario delle conversazioni lo scrive il gateway, non uno strumento del modello"
    },
+   "post_manage": {
+    "fuori": "governo-agenti",
+    "metodo": "POST",
+    "percorso": "/manage",
+    "ragione": "archiviare, ripristinare ed eliminare le proprie conversazioni lo fa la persona dalla finestra; il token dell'agente è rifiutato in codice (AGENT_CANNOT_MANAGE_CONVERSATIONS)"
+   },
    "post_proposals_by_proposalid_decision": {
     "fuori": "governo-agenti",
     "metodo": "POST",

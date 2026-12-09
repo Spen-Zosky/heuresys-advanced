@@ -18,6 +18,7 @@ import {
 } from "../../lib/api/auth";
 import { apiFetch } from "../../lib/api/fetch";
 import { csrfStore } from "../../lib/api/csrf-store";
+import { registraEsitoAccesso } from "../../lib/api/sessione-nota";
 import { isApiError } from "../../lib/api/errors";
 import { landingForPermissions } from "../../lib/landing";
 import { readNextParam } from "../../lib/next-param";
@@ -272,6 +273,7 @@ export default function LoginPage() {
       // Review fix S981: the verify rotated the CSRF cookie — seed the store like
       // useLogin does, or the first SPA mutation after a passkey login 403s.
       csrfStore.set(res.csrfToken);
+      registraEsitoAccesso(res.status);
       if (res.status === "role_selection_required") {
         vaiAllaScelta();
         return;

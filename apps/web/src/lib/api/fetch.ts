@@ -20,6 +20,7 @@ import { ApiError, NetworkError, SessionExpiredError, type ApiErrorBody } from "
 import { SUPERFICIE_HEADER, superficiePagina } from "@heuresys/shared/schemas/valore";
 import { segnalaPermessoNegato, svuotaCopiaDiSessione } from "./session-cache";
 import { chiediConferma, STEP_UP_REQUIRED_CODE } from "./step-up";
+import { segnaSessioneDiIscrizione } from "./sessione-nota";
 
 export type HttpMethod = "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
 
@@ -65,6 +66,8 @@ async function attemptRefresh(baseUrl: string): Promise<boolean> {
     if (!res.ok) return false;
     const body = (await res.json()) as { csrfToken?: string };
     if (body.csrfToken) csrfStore.set(body.csrfToken);
+    // Un rinnovo riuscito è una sessione piena: la sessione di sola iscrizione non ha il token.
+    segnaSessioneDiIscrizione(false);
     return true;
   } catch {
     return false;
@@ -80,7 +83,10 @@ export const CODICI_SESSIONE_RISTRETTA = new Set(["ROLE_SELECTION_REQUIRED", "MF
 async function eSessioneRistretta(response: Response): Promise<boolean> {
   try {
     const corpo = (await response.clone().json()) as ApiErrorBody | null;
-    return CODICI_SESSIONE_RISTRETTA.has(corpo?.error?.code ?? "");
+    const codice = corpo?.error?.code ?? "";
+    // Il browser impara che la sessione è di sola iscrizione: la sonda del login non la interroga più.
+    if (codice === "MFA_ENROLLMENT_ONLY") segnaSessioneDiIscrizione(true);
+    return CODICI_SESSIONE_RISTRETTA.has(codice);
   } catch {
     return false;
   }

@@ -73,4 +73,19 @@ describe("ADR-0066 D2 — una sessione ristretta non tenta il rinnovo", () => {
       expect(chiamate.map((c) => c.url)).toEqual(["/api/v1/me/permissions"]);
     });
   }
+
+  it("un 401 MFA_ENROLLMENT_ONLY insegna al browser che la sessione è di sola iscrizione", async () => {
+    const m = new Map<string, string>();
+    vi.stubGlobal("localStorage", {
+      getItem: (k: string) => m.get(k) ?? null,
+      setItem: (k: string, v: string) => { m.set(k, v); },
+      removeItem: (k: string) => { m.delete(k); },
+    });
+    vi.stubGlobal("fetch", vi.fn(async () => risposta(401, { error: { code: "MFA_ENROLLMENT_ONLY", message: "no" } })));
+    const { apiFetch } = await carica("hrx_csrf=della-iscrizione");
+    const { haUnaSessioneNota } = await import("./sessione-nota");
+    expect(haUnaSessioneNota()).toBe(true);
+    await apiFetch("/v1/auth/me").catch(() => undefined);
+    expect(haUnaSessioneNota()).toBe(false);
+  });
 });

@@ -15,7 +15,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { UserPreference, UpdateUserPreferenceBody } from "@heuresys/shared";
 import { apiFetch } from "./fetch";
 import { csrfStore } from "./csrf-store";
-import { haUnaSessioneNota } from "./sessione-nota";
+import { haUnaSessioneNota, registraEsitoAccesso, segnaSessioneDiIscrizione } from "./sessione-nota";
 import { FRESCHEZZA_MS, leggiCopia, scriviCopia, svuotaCopiaDiSessione } from "./session-cache";
 
 export interface AuthMeUser {
@@ -273,6 +273,7 @@ export function useLogin() {
         // must be able to POST the (CSRF-protected) enrollment endpoints.
         csrfStore.set(res.csrfToken);
       }
+      registraEsitoAccesso(res.status);
       return res;
     },
     onSuccess: async (res) => {
@@ -305,6 +306,7 @@ export function useSelectProfile() {
         body: { roleCode },
       });
       csrfStore.set(res.csrfToken);
+      registraEsitoAccesso(res.status);
       return res;
     },
     onSuccess: (res) => {
@@ -325,6 +327,7 @@ export function useLogout() {
     mutationFn: async () => {
       await apiFetch("/v1/auth/logout", { method: "POST" });
       csrfStore.clear();
+      segnaSessioneDiIscrizione(false);
     },
     onSettled: () => {
       svuotaCopiaDiSessione();

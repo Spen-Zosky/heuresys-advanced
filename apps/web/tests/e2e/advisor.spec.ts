@@ -83,8 +83,17 @@ test.describe("#58 F4 — consigli operativi", () => {
     const row = page.getByTestId("advisor-row").filter({ hasText: first.subjectLabel }).first();
     await expect(row.getByTestId("advisor-citation")).toHaveCount(first.citations.length);
     for (const c of first.citations) {
-      await expect(row.getByTestId("advisor-citations")).toContainText(c.field);
-      await expect(row.getByTestId("advisor-citations")).toContainText(comeAVideo(c.value));
+      // Il campo grezzo sta nell'attributo data-campo (K22 forense 23/11): a video c'è la sua etichetta.
+      const voce = row.locator(`[data-testid="advisor-citation"]:has([data-campo="${c.field}"])`).first();
+      await expect(voce).toBeVisible();
+      const valore = voce.locator("span").last();
+      if (typeof c.value === "number") {
+        await expect(voce).toContainText(comeAVideo(c.value));
+      } else {
+        // Un codice (per esempio il verdetto VRIO) si mostra con la sua etichetta, mai così com'è.
+        await expect(valore).not.toHaveText(/^\s*$/);
+        if (/^[A-Z][A-Z0-9_]+$/.test(String(c.value))) await expect(valore).not.toHaveText(String(c.value));
+      }
     }
   });
 

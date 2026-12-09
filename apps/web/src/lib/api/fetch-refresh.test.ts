@@ -56,3 +56,21 @@ describe("L7 — rinnovo della sessione su 401", () => {
     expect(intestazioni["x-csrf-token"]).toBe("vecchio");
   });
 });
+
+describe("ADR-0066 D2 — una sessione ristretta non tenta il rinnovo", () => {
+  for (const codice of ["ROLE_SELECTION_REQUIRED", "MFA_ENROLLMENT_ONLY"]) {
+    it(`su 401 ${codice} niente POST /v1/auth/refresh: il 401 resta col suo codice`, async () => {
+      vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => {
+        chiamate.push({ url, init });
+        return risposta(401, { error: { code: codice, message: "no" } });
+      }));
+      const { apiFetch } = await carica("hrx_csrf=della-scelta");
+      const { ApiError } = await import("./errors");
+      const errore = await apiFetch("/v1/me/permissions").catch((e: unknown) => e);
+      expect(errore).toBeInstanceOf(ApiError);
+      expect((errore as InstanceType<typeof ApiError>).status).toBe(401);
+      expect((errore as InstanceType<typeof ApiError>).code).toBe(codice);
+      expect(chiamate.map((c) => c.url)).toEqual(["/api/v1/me/permissions"]);
+    });
+  }
+});

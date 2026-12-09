@@ -11,8 +11,8 @@ import { QRCodeSVG } from "qrcode.react";
 import { Button, Card, CardContent, CardHeader, CardTitle, HeuresysWordmark, Input } from "@heuresys/ui";
 import {
   PAGINA_SCELTA_PROFILO,
-  useCurrentUserPermissions,
   useLogin,
+  useSondaDiSessione,
   type LoginRoleSelectionRequiredResponse,
   type LoginSuccessResponse,
 } from "../../lib/api/auth";
@@ -106,12 +106,20 @@ export default function LoginPage() {
   });
 
   // V-4 (D-23): chi ha gia' una sessione non resta sul modulo di accesso, va avanti alla sua
-  // pagina iniziale. Una sessione di sola iscrizione all'MFA non ha permessi, quindi resta qui.
-  const sessione = useCurrentUserPermissions({ soloConSessione: true });
+  // pagina iniziale; chi ha una sessione che aspetta il profilo va alla scelta (ADR-0066 D2). La
+  // sonda si decide all'apertura della pagina: un accesso fatto da qui non la riaccende, così fra
+  // il login e la scelta del profilo non parte nessuna lettura che l'API rifiuterebbe con 401.
+  const sonda = useSondaDiSessione();
   useEffect(() => {
-    const p = sessione.data?.permissions;
+    if (sonda.inScelta) {
+      vaiAllaScelta();
+      return;
+    }
+    const p = sonda.permessi;
     if (p && p.length > 0) router.replace(readNextParam() ?? landingForPermissions(p));
-  }, [sessione.data, router]);
+    // vaiAllaScelta legge solo il `next` e il router: le dipendenze sono queste.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sonda.inScelta, sonda.permessi, router]);
 
   // #116: the destination is derived from what the caller may DO, never from
   // which roles they hold — the login response carries the resolved permission

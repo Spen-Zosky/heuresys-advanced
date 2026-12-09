@@ -2,7 +2,7 @@
 dominio: dati-db
 natura: piano
 stato: vivo
-aggiornato_il: 2026-12-08
+aggiornato_il: 2026-12-09
 sintesi: Causa e prova su copia fresca della produzione della correzione che rende di nuovo idempotente il seed storia36 12_registration_dates.sql - ancora e tetto fissi invece del mese corrente, perimetro alle sole righe esistenti quando C12 fu applicato; esito atteso, passi, diagnosi in sola lettura.
 ---
 
@@ -21,7 +21,13 @@ Sulla copia fresca della produzione dell'8/12/2026 `db/seeds/storia36/12_registr
 - Perimetro: C12 data solo le righe con `created_at <= c_confine` (oggi `2026-07-31 00:00+02`). Le sezioni 9 e 10 misurano «sessanta» e «novanta giorni fa» dallo stesso confine, non da `current_date`.
 - I due valori vengono dalla storia del lavoro (C12 applicato in S1036, 29-30/7/2026) e si confermano con la diagnosi qui sotto prima della corsa vera: se la corsa a vuoto non scrive zero, la diagnosi dice quale mese e quale confine riproducono la produzione.
 
-## Esito atteso (definizione di fatto)
+## La prova in sola lettura (9/12/2026)
+
+La corsa vera e la corsa a vuoto con `ROLLBACK` creano la funzione `staging.storia36_stamp_al`, cioè DDL con il ruolo proprietario, che la guardia della VM riserva a Enzo. Per questo c'è `corsa-a-vuoto.sql`: conta, sezione per sezione, le righe che il seed del ramo scriverebbe, senza creare niente e senza scrivere, quindi gira anche con un ruolo di sola lettura sulla produzione. Usa la funzione storica `staging.storia36_stamp` chiusa da `least(…, c_limite)`, che dà lo stesso valore riga per riga. Provata in locale: con due righe spostate apposta conta 1 e 1, esattamente come la corsa a vuoto del seed vero.
+
+Atteso: tutte e 17 le righe a 0. La guardia G5 del rilascio non sostituisce questa prova: riapplica la catena delle migrazioni, e i seed storia36 non ne fanno parte.
+
+## Esito atteso della prova completa su copia (definizione di fatto)
 
 1. Diagnosi in sola lettura sulla copia (`diagnosi.sql`): la riga del mese `2026-07-01` della sezione 2 ha tutte le righe coincidenti in tutte e quattro le colonne; la sezione 1 mostra l'ultima corsa di C12 non oltre luglio 2026.
 2. Corsa a vuoto del seed di `main` (con `ROLLBACK` al posto di `COMMIT`): migliaia di righe ridatate, come il 31.849 del governatore senza le 1.800 misure dell'import. È il rosso di prima, visto sulla stessa copia.

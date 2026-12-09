@@ -146,7 +146,7 @@ export const TenantProcessProjectSchema = z.object({
 });
 
 /** La scheda del processo dal catalogo (9/12), nella lingua della richiesta. I codici delle unità
- * si risolvono con `unitsByCode` della scheda; i codici dei processi con `relatedProcesses`. */
+ * si risolvono con `citedUnits` della scheda; i codici dei processi con `relatedProcesses`. */
 export const TenantProcessCardSchema = z.object({
   purpose: z.string().nullable(),
   beneficiaries: z.array(z.string()),
@@ -180,8 +180,9 @@ export const TenantProcessSchedaSchema = z.object({
   projects: z.array(TenantProcessProjectSchema),
   /** la scheda del catalogo, se il processo ne ha una (9/12) */
   card: TenantProcessCardSchema.nullish(),
-  /** i codici di unità citati da scheda e attività, risolti nel tenant ("FILIALI" = le filiali, senza riga) */
-  unitsByCode: z.record(z.string(), TenantProcessUnitRefSchema).optional(),
+  /** i codici di unità citati da scheda e attività, risolti nel tenant ("FILIALI" = le filiali, senza riga).
+   * Il nome del campo non finisce in «Code»: il glossario inglese salta le chiavi che finiscono così. */
+  citedUnits: z.record(z.string(), TenantProcessUnitRefSchema).optional(),
   /** i processi citati dalle relazioni e dagli esiti delle decisioni, per codice */
   relatedProcesses: z.record(z.string(), TenantProcessRefSchema).optional(),
 });

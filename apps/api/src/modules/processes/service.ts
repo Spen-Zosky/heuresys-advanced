@@ -67,13 +67,13 @@ export const processService = {
     const dettagli = grezze.map((x) => activityFromMeta(x.meta, locale));
     const activities = grezze.map(({ meta: _meta, ...x }, i) => ({ ...x, ...dettagli[i]! }));
     const card = cardFromMeta(meta.it, meta.en, locale);
-    const [unitsByCode, relatedProcesses] = await Promise.all([
-      repo.unitsByCode(pool, tenantId, unitCodes(card, dettagli)),
+    const [citedUnits, relatedProcesses] = await Promise.all([
+      repo.citedUnits(pool, tenantId, unitCodes(card, dettagli)),
       repo.processesByCode(pool, tenantId, processCodes(card, dettagli, new Set(activities.map((x) => x.code)))),
     ]);
     const posizioni = [...new Set(activities.map((x) => x.executorPositionId).filter((x): x is string => x !== null))];
     const [kpis, skills] = await Promise.all([repo.loadKpis(pool, tenantId, modelli), repo.loadSkills(pool, tenantId, posizioni)]);
-    return { process, subprocesses, activities, units, kpis, skills, approvals, projects, card, unitsByCode, relatedProcesses };
+    return { process, subprocesses, activities, units, kpis, skills, approvals, projects, card, citedUnits, relatedProcesses };
   },
 };
 

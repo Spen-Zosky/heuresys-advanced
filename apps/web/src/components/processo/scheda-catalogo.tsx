@@ -54,7 +54,7 @@ export function UnitaPerCodice({ scheda, codice }: { scheda: TenantProcessScheda
   const { t } = useTranslation("blueprints");
   if (!codice) return <span className="text-muted-foreground">—</span>;
   if (codice === "FILIALI") return <span>{t("processiDelTenant.card.filiali")}</span>;
-  const u = scheda.unitsByCode?.[codice];
+  const u = scheda.citedUnits?.[codice];
   return u ? <Riferimento tipo="unita" id={u.unitId}>{u.name}</Riferimento> : <span className="text-muted-foreground">—</span>;
 }
 

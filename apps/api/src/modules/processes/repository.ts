@@ -317,7 +317,7 @@ export async function loadCardMeta(db: Db, processId: string): Promise<{ it: Rec
 }
 
 /** Le unità attive del tenant per codice. */
-export async function unitsByCode(db: Db, tenantId: string, codes: string[]): Promise<Record<string, { unitId: string; name: string }>> {
+export async function citedUnits(db: Db, tenantId: string, codes: string[]): Promise<Record<string, { unitId: string; name: string }>> {
   if (codes.length === 0) return {};
   const r = await db.query<{ code: string; unitId: string; name: string }>(
     `SELECT organization_unit_code AS code, organization_unit_id AS "unitId", organization_unit_name AS name

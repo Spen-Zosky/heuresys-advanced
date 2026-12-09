@@ -18,25 +18,16 @@
 
 import { comeAVideo } from "./cifra";
 import { test, expect } from "@playwright/test";
-import { storageStateFor, PERSONAS, API_BASE, passwordFor, totpFor } from "./fixtures";
+import { storageStateFor, PERSONAS, API_BASE, completeApiLogin } from "./fixtures";
 
 test.use({ storageState: storageStateFor("tenantAdmin") });
 test.describe.configure({ retries: 1 });
 
 /** Le raccomandazioni come le calcola l'API: la pagina si confronta con queste, non con letterali. */
 async function fetchAdvisor(request: import("@playwright/test").APIRequestContext, percorso = "/v1/advisor/suggestions") {
-  const email = PERSONAS.tenantAdmin.email;
-  let res = await request.post(`${API_BASE}/v1/auth/login`, {
-    data: { email, password: passwordFor(email) },
-  });
-  let body = await res.json();
-  if (body.status === "mfa_required") {
-    res = await request.post(`${API_BASE}/v1/auth/login`, {
-      data: { email, password: passwordFor(email), challengeToken: body.challengeToken, mfaCode: totpFor(email) },
-    });
-    body = await res.json();
-  }
-  expect(body.status).toBe("success");
+  // ADR-0066: chi ha più profili sceglie il profilo dopo il login; `completeApiLogin` fa MFA e
+  // scelta del profilo dichiarato in PERSONAS (TENANT_ADMIN), come la configurazione delle sessioni.
+  await completeApiLogin(request, PERSONAS.tenantAdmin.email);
   return leggiApi(request, percorso);
 }
 

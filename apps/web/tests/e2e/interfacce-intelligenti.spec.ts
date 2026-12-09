@@ -2,7 +2,7 @@
  * apps/web/tests/e2e/interfacce-intelligenti.spec.ts
  *
  * Il controllo automatico del repertorio interfacce (docs/kb/xtras/INTERFACCE_INTELLIGENTI.md,
- * regole di Enzo del 10/11/2026). Apre le pagine con tabelle come persona con mandato HR di RTL (TENANT_ADMIN + HRMS_MANAGER) e misura le
+ * regole di Enzo del 10/11/2026). Apre le pagine con tabelle come persona con mandato HR di RTL (HRMS_MANAGER) o, per le pagine tecniche che il mandato HR non vede, come amministrazione del tenant o della piattaforma, e misura le
  * regole che una macchina sa vedere (vedi `interfacce-intelligenti.regole.ts`: R3, R4, R5).
  *
  * È un CRICCHETTO, non una fotografia. `interfacce-intelligenti.debiti.json` elenca, pagina per
@@ -17,11 +17,12 @@
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import { storageStateFor } from "./fixtures";
 import { misuraPagina } from "./interfacce-intelligenti.regole";
 
-test.use({ storageState: storageStateFor("hrManager") });
+/** In ordine: il mandato HR prima, poi le amministrazioni tecniche (vedi il caso sotto). */
+const PERSONE_DEL_CONTROLLO = ["hrManager", "tenantAdmin", "platformAdmin"] as const;
 
 const DEBITI: Record<string, string[]> = JSON.parse(
   readFileSync(join(__dirname, "interfacce-intelligenti.debiti.json"), "utf8"),
@@ -31,25 +32,41 @@ const PAGINE = Object.keys(DEBITI);
 
 test.describe("Repertorio interfacce intelligenti (R3, R4, R5) — cricchetto", () => {
   for (const route of PAGINE) {
-    test(`${route} rispetta le regole o dichiara il suo debito`, async ({ page }) => {
-      await page.goto(route);
-      expect(new URL(page.url()).pathname, `sessione morta: chiesta ${route}`).toBe(route);
-      // Si aspetta il contenuto, non la rete: una tabella con almeno una riga, o lo stato vuoto.
-      // Una pagina di un giudizio spento (giro 1 del ragionamento, 8/12/2026: /analytics/predictions)
-      // non ha tabelle: il suo contenuto è lo stato spento, e lo si aspetta come gli altri.
-      await page
-        .waitForFunction(
-          () =>
-            document.querySelector("main tbody tr") != null ||
-            document.querySelector("[data-testid='page-no-access']") != null ||
-            document.querySelector("[data-testid='pagina-spenta']") != null ||
-            document.querySelector("[data-testid$='-empty']") != null,
-          undefined,
-          { timeout: 30_000 },
-        )
-        .catch(() => {});
-      // Una pagina negata non si misura: senza questo il caso passerebbe verde senza aver visto niente.
-      await expect(page.getByTestId("page-no-access"), `${route}: la persona del controllo non ha accesso`).toHaveCount(0);
+    test(`${route} rispetta le regole o dichiara il suo debito`, async ({ browser }) => {
+      // La pagina si misura con la prima persona del controllo che la vede: il mandato HR per le
+      // pagine di contenuto, l'amministrazione del tenant o della piattaforma per quelle tecniche
+      // (ADR-0067: TENANT_ADMIN è un mandato tecnico, HRMS_MANAGER non vede le pagine tecniche).
+      let page: Page | null = null;
+      const negate: string[] = [];
+      for (const persona of PERSONE_DEL_CONTROLLO) {
+        const ctx = await browser.newContext({ storageState: storageStateFor(persona) });
+        const p = await ctx.newPage();
+        await p.goto(route);
+        expect(new URL(p.url()).pathname, `sessione morta (${persona}): chiesta ${route}`).toBe(route);
+        // Si aspetta il contenuto, non la rete: una tabella con almeno una riga, o lo stato vuoto.
+        // Una pagina di un giudizio spento (giro 1 del ragionamento, 8/12/2026: /analytics/predictions)
+        // non ha tabelle: il suo contenuto è lo stato spento, e lo si aspetta come gli altri.
+        await p
+          .waitForFunction(
+            () =>
+              document.querySelector("main tbody tr") != null ||
+              document.querySelector("[data-testid='page-no-access']") != null ||
+              document.querySelector("[data-testid='pagina-spenta']") != null ||
+              document.querySelector("[data-testid$='-empty']") != null,
+            undefined,
+            { timeout: 30_000 },
+          )
+          .catch(() => {});
+        if ((await p.getByTestId("page-no-access").count()) === 0) {
+          page = p;
+          break;
+        }
+        negate.push(persona);
+        await ctx.close();
+      }
+      // Una pagina negata a tutti non si misura: senza questo il caso passerebbe verde senza aver visto niente.
+      expect(page, `${route}: nessuna persona del controllo ha accesso (${negate.join(", ")})`).not.toBeNull();
+      if (!page) return;
       const misura = await page.evaluate(misuraPagina);
       const attesi = new Set(DEBITI[route] ?? []);
       const nuovi = misura.rilievi.filter((r) => !attesi.has(r));
@@ -66,6 +83,7 @@ test.describe("Repertorio interfacce intelligenti (R3, R4, R5) — cricchetto", 
           description: `${route}: ${pagati.join(", ")} non si vede più, togliere dal registro`,
         });
       }
+      await page.context().close();
     });
   }
 });

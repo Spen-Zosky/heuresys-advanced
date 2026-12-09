@@ -44,8 +44,11 @@ test.describe("MVP-2a ESS pages — live data", () => {
     await expect(page.getByTestId("me-positions-count")).toContainText(/\d+\s+assegnazioni/);
     const rows = page.getByTestId("me-position-row");
     await expect(rows.first()).toBeVisible();
-    // Rebuilt real positions are coded POS-<pernr|id>; the synthetic TEST_SUB_POS no longer exists.
-    await expect(rows.first()).toContainText("POS-");
+    // R2/C1 (D2-10): il codice della posizione non è più la prima colonna, sta nel dettaglio della
+    // riga. La riga si confronta con ciò che l'API restituisce, non con un letterale: il primo titolo.
+    const api = (await (await page.request.get("/api/v1/me/positions")).json()) as { items: { positionTitle: string }[] };
+    expect(api.items.length).toBeGreaterThan(0);
+    await expect(rows.first()).toContainText(api.items[0]!.positionTitle);
   });
 
   test("/me/skills renders (empty state OK if no evidence yet)", async ({ page }) => {
@@ -76,13 +79,13 @@ test.describe("MVP-2a ESS pages — live data", () => {
   test("/me/gaps renders", async ({ page }) => {
     await page.goto("/me/gaps");
     await expect(page.getByTestId("me-gaps-page")).toBeVisible();
-    await expect(page.getByTestId("me-gaps-count")).toContainText(/\d+\s+aperti/);
+    await expect(page.getByTestId("me-gaps-count")).toContainText(/\d+\s+apert[oi]/);
   });
 
   test("/me/kpis renders", async ({ page }) => {
     await page.goto("/me/kpis");
     await expect(page.getByTestId("me-kpis-page")).toBeVisible();
-    await expect(page.getByTestId("me-kpis-count")).toContainText(/\d+\s+obiettivi/);
+    await expect(page.getByTestId("me-kpis-count")).toContainText(/\d+\s+obiettiv[oi]/);
   });
 
   test("/me/career renders", async ({ page }) => {

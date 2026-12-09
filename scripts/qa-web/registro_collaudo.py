@@ -125,19 +125,19 @@ def rinvia_nuovi(pagine, attivi):
 
 
 def main():
-    argomenti = [a for a in sys.argv[1:] if not a.startswith("--")]
+    # Il valore di --base non è la cartella del collaudo, in qualunque posizione stia l'opzione.
+    i_base = sys.argv.index("--base") if "--base" in sys.argv else None
+    if i_base is not None and (i_base + 1 >= len(sys.argv) or sys.argv[i_base + 1].startswith("--")):
+        print("ROSSO --base vuole la cartella del codice giudicato")
+        return 2
+    argomenti = [a for n, a in enumerate(sys.argv) if n > 0 and not a.startswith("--")
+                 and (i_base is None or n != i_base + 1)]
     chiusura = "--chiusura" in sys.argv
     if not argomenti:
         print(__doc__)
         return 2
     cartella = Path(argomenti[0])
-    codice = None
-    if "--base" in sys.argv:
-        i = sys.argv.index("--base")
-        if i + 1 >= len(sys.argv):
-            print("ROSSO --base vuole la cartella del codice giudicato")
-            return 2
-        codice = Codice(sys.argv[i + 1])
+    codice = Codice(sys.argv[i_base + 1]) if i_base is not None else None
     attivi = criteri_attivi()
     noti = set(attivi)
     errori, righe = [], []

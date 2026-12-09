@@ -445,7 +445,8 @@ export const qualitaService = {
     if (code.startsWith("controllo:")) {
       const vista = code.slice("controllo:".length);
       const c = COERENZA.find((x) => x.vista === vista);
-      const cols = c ? (await colonneDelleViste(q)).get(vista) : undefined;
+      // da qui in poi il nome della vista viene dall'elenco chiuso COERENZA, mai dalla richiesta
+      const cols = c ? (await colonneDelleViste(q)).get(c.vista) : undefined;
       if (!c || !cols) throw new NotFoundError("Quality check");
       const ct = filtroTenant(cols);
       if (ct === null && !isPlatform(actor)) throw new ForbiddenError("This check covers the whole platform", "PERMISSION_DENIED");
@@ -455,7 +456,7 @@ export const qualitaService = {
       const par: unknown[] = ct ? [t, LIMITE] : [LIMITE];
       const lim = ct ? "$2" : "$1";
       const r = await q.query<Record<string, unknown>>(
-        `SELECT *, count(*) OVER ()::int AS _totale FROM sys.${ident(vista)}${dove ? ` WHERE ${dove}` : ""} LIMIT ${lim}`, par,
+        `SELECT *, count(*) OVER ()::int AS _totale FROM sys.${ident(c.vista)}${dove ? ` WHERE ${dove}` : ""} LIMIT ${lim}`, par,
       );
       return {
         code, colonne: visibili,

@@ -37,6 +37,10 @@ export const TeamMemberSchema = z.object({
   email: z.string().nullable(),
   fullName: z.string().nullable(),
   isActive: z.boolean(),
+  /** Solo in /v1/me/team: «Cognome, Nome» e la posizione principale, così Il mio spazio non
+   *  scarica la rubrica di tutto il cliente per scrivere i nomi della propria squadra. */
+  etichetta: z.string().nullable().optional(),
+  posizione: z.string().nullable().optional(),
 });
 export type TeamMember = z.infer<typeof TeamMemberSchema>;
 

@@ -55,7 +55,9 @@ const SINTESI = `
            WHERE x.tenant_process_id = tp.tenant_process_id
               OR (x.tenant_process_parent_id = tp.tenant_process_id AND x.tenant_process_is_active)) AS "activityCount",
          (SELECT count(DISTINCT oup.org_unit_process_org_unit_id)::int FROM sys.sys_organization_unit_processes oup
-           WHERE oup.org_unit_process_tenant_process_id = tp.tenant_process_id) AS "unitCount"
+           WHERE oup.org_unit_process_tenant_process_id = tp.tenant_process_id) AS "unitCount",
+         nullif(tp.tenant_process_metadata->'scheda'->>'area', '') AS area,
+         nullif(tp.tenant_process_metadata->'scheda'->>'tipo', '') AS kind
     FROM sys.sys_tenant_processes tp
     JOIN sys.sys_tenancies tn ON tn.tenant_id = tp.tenant_process_tenant_id
     LEFT JOIN sys.sys_tenant_processes par ON par.tenant_process_id = tp.tenant_process_parent_id
@@ -69,7 +71,11 @@ export async function listProcesses(db: Db, tenantId: string | null, q: TenantPr
         AND tp.tenant_process_is_active
         AND ($2::int IS NULL OR tp.tenant_process_level = $2::int)
         AND ($3::uuid IS NULL OR tp.tenant_process_parent_id = $3::uuid)
-      ORDER BY tn.tenant_name, tp.tenant_process_name, tp.tenant_process_code`,
+      ORDER BY tn.tenant_name,
+               -- i sottoprocessi di un processo nell'ordine del catalogo (metadata.ordine, 9/12), poi per nome
+               CASE WHEN $3::uuid IS NOT NULL AND tp.tenant_process_metadata->>'ordine' ~ '^[0-9]+$'
+                    THEN (tp.tenant_process_metadata->>'ordine')::int END NULLS LAST,
+               tp.tenant_process_name, tp.tenant_process_code`,
     [tenantId, q.level ?? null, q.parentId ?? null],
   );
   return r.rows;
@@ -84,8 +90,10 @@ export async function findProcess(db: Db, tenantId: string | null, id: string): 
 }
 
 /** Le attività del processo e dei suoi sottoprocessi (un solo livello sotto, 000498). */
-export async function loadActivities(db: Db, ids: string[]): Promise<TenantProcessActivity[]> {
-  const r = await db.query<TenantProcessActivity & { typicalHoursPerCycle: string | number | null }>(
+export type AttivitaConMetadati = TenantProcessActivity & { meta: Record<string, unknown> | null };
+
+export async function loadActivities(db: Db, ids: string[]): Promise<AttivitaConMetadati[]> {
+  const r = await db.query<AttivitaConMetadati & { typicalHoursPerCycle: string | number | null }>(
     `SELECT st.tenant_process_step_id AS "activityId",
             st.tenant_process_step_process_id AS "processId",
             st.tenant_process_step_ordinal::int AS ordinal,
@@ -107,7 +115,8 @@ export async function loadActivities(db: Db, ids: string[]): Promise<TenantProce
             CASE WHEN m.tenant_process_step_mapping_id IS NULL THEN NULL
                  ELSE jsonb_build_object('kind', m.tenant_process_step_mapping_kind, 'criterion', m.tenant_process_step_mapping_criterion,
                                          'source', m.tenant_process_step_mapping_source, 'status', m.tenant_process_step_mapping_status)
-            END AS "apqcMatch"
+            END AS "apqcMatch",
+            st.tenant_process_step_metadata AS meta
        FROM sys.sys_tenant_process_steps st
        LEFT JOIN sys.sys_tenant_process_step_mappings m
               ON m.tenant_process_step_mapping_step_id = st.tenant_process_step_id AND m.tenant_process_step_mapping_scheme = 'APQC_PCF'
@@ -272,7 +281,12 @@ export async function loadMatrix(db: Db, tenantId: string): Promise<TenantProces
               oup.org_unit_process_org_unit_id AS "unitId",
               oup.org_unit_process_role AS role,
               ou.organization_unit_name AS "unitName",
-              ou.organization_unit_code AS "unitCode"
+              ou.organization_unit_code AS "unitCode",
+              (SELECT count(*)::int FROM sys.sys_tenant_process_steps st
+                 JOIN sys.sys_tenant_processes x ON x.tenant_process_id = st.tenant_process_step_process_id
+                WHERE st.tenant_process_step_org_unit_id = oup.org_unit_process_org_unit_id
+                  AND (x.tenant_process_id = tp.tenant_process_id
+                       OR (x.tenant_process_parent_id = tp.tenant_process_id AND x.tenant_process_is_active))) AS "activityCount"
          FROM sys.sys_organization_unit_processes oup
          JOIN sys.sys_tenant_processes tp ON tp.tenant_process_id = oup.org_unit_process_tenant_process_id AND tp.tenant_process_is_active
          JOIN sys.sys_organization_units ou ON ou.organization_unit_id = oup.org_unit_process_org_unit_id
@@ -288,6 +302,76 @@ export async function loadMatrix(db: Db, tenantId: string): Promise<TenantProces
     tenantId,
     processes: pr.rows,
     units: [...unita.values()].sort((a, b) => a.name.localeCompare(b.name, "it") || a.unitId.localeCompare(b.unitId)),
-    cells: ce.rows.map((c) => ({ processId: c.processId, unitId: c.unitId, role: c.role })),
+    cells: ce.rows.map((c) => ({ processId: c.processId, unitId: c.unitId, role: c.role, activityCount: c.activityCount ?? 0 })),
   };
+}
+
+/** La scheda del catalogo di un processo (metadata.scheda e, in inglese, metadata.scheda_en). */
+export async function loadCardMeta(db: Db, processId: string): Promise<{ it: Record<string, unknown> | null; en: Record<string, unknown> | null }> {
+  const r = await db.query<{ it: Record<string, unknown> | null; en: Record<string, unknown> | null }>(
+    `SELECT tenant_process_metadata->'scheda' AS it, tenant_process_metadata->'scheda_en' AS en
+       FROM sys.sys_tenant_processes WHERE tenant_process_id = $1::uuid`,
+    [processId],
+  );
+  return r.rows[0] ?? { it: null, en: null };
+}
+
+/** Le unità attive del tenant per codice. */
+export async function unitsByCode(db: Db, tenantId: string, codes: string[]): Promise<Record<string, { unitId: string; name: string }>> {
+  if (codes.length === 0) return {};
+  const r = await db.query<{ code: string; unitId: string; name: string }>(
+    `SELECT organization_unit_code AS code, organization_unit_id AS "unitId", organization_unit_name AS name
+       FROM sys.sys_organization_units
+      WHERE organization_unit_tenant_id = $1::uuid AND organization_unit_code = ANY($2::text[]) AND organization_unit_is_active`,
+    [tenantId, codes],
+  );
+  return Object.fromEntries(r.rows.map((x) => [x.code, { unitId: x.unitId, name: x.name }]));
+}
+
+/** I processi attivi del tenant per codice. */
+export async function processesByCode(db: Db, tenantId: string, codes: string[]): Promise<Record<string, { processId: string; code: string; name: string }>> {
+  if (codes.length === 0) return {};
+  const r = await db.query<{ processId: string; code: string; name: string }>(
+    `SELECT tenant_process_id AS "processId", tenant_process_code AS code, tenant_process_name AS name
+       FROM sys.sys_tenant_processes
+      WHERE tenant_process_tenant_id = $1::uuid AND tenant_process_code = ANY($2::text[]) AND tenant_process_is_active`,
+    [tenantId, codes],
+  );
+  return Object.fromEntries(r.rows.map((x) => [x.code, x]));
+}
+
+export type RigaMappa = {
+  processId: string; code: string; name: string; ownerUnitName: string | null; ownerPositionTitle: string | null;
+  it: Record<string, unknown> | null; en: Record<string, unknown> | null;
+  subprocesses: { processId: string; code: string; name: string; activityCount: number }[];
+  activityCount: number;
+};
+
+/** I processi di primo livello del tenant con i sottoprocessi in ordine e le loro attività (la mappa). */
+export async function loadMap(db: Db, tenantId: string): Promise<RigaMappa[]> {
+  const r = await db.query<RigaMappa>(
+    `SELECT tp.tenant_process_id AS "processId", tp.tenant_process_code AS code, tp.tenant_process_name AS name,
+            ou.organization_unit_name AS "ownerUnitName", op.position_title AS "ownerPositionTitle",
+            tp.tenant_process_metadata->'scheda' AS it, tp.tenant_process_metadata->'scheda_en' AS en,
+            coalesce((SELECT jsonb_agg(jsonb_build_object('processId', c.tenant_process_id, 'code', c.tenant_process_code,
+                                                          'name', c.tenant_process_name,
+                                                          'activityCount', (SELECT count(*) FROM sys.sys_tenant_process_steps st
+                                                                             WHERE st.tenant_process_step_process_id = c.tenant_process_id))
+                                       ORDER BY CASE WHEN c.tenant_process_metadata->>'ordine' ~ '^[0-9]+$'
+                                                     THEN (c.tenant_process_metadata->>'ordine')::int END NULLS LAST,
+                                                c.tenant_process_name)
+                        FROM sys.sys_tenant_processes c
+                       WHERE c.tenant_process_parent_id = tp.tenant_process_id AND c.tenant_process_is_active), '[]'::jsonb) AS subprocesses,
+            (SELECT count(*)::int FROM sys.sys_tenant_process_steps st
+               JOIN sys.sys_tenant_processes x ON x.tenant_process_id = st.tenant_process_step_process_id
+              WHERE x.tenant_process_id = tp.tenant_process_id
+                 OR (x.tenant_process_parent_id = tp.tenant_process_id AND x.tenant_process_is_active)) AS "activityCount"
+       FROM sys.sys_tenant_processes tp
+       LEFT JOIN sys.sys_positions op ON op.position_id = tp.tenant_process_owner_position_id
+       LEFT JOIN sys.sys_organization_units ou ON ou.organization_unit_id = op.position_organization_unit_id
+      WHERE tp.tenant_process_tenant_id = $1::uuid AND tp.tenant_process_is_active AND tp.tenant_process_level = 1
+      ORDER BY tp.tenant_process_code`,
+    [tenantId],
+  );
+  return r.rows;
 }

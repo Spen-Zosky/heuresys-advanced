@@ -5,7 +5,8 @@
  * loro sequenza, ognuna lunga quanto le ore tipiche per ciclo che il modello dichiara, una dopo l'altra.
  * Non è un calendario: il processo non ha date, ha una sequenza e un lavoro per ciclo. Le attività senza
  * ore dichiarate si vedono con un segno vuoto (e si contano nella nota), invece di una durata inventata.
- * Stessa area navigabile degli altri disegni; doppio clic su una barra apre l'attività.
+ * Stessa area navigabile degli altri disegni; doppio clic su una barra apre l'attività. Dal 9/12 la barra
+ * porta il colore della natura dell'attività (operativa, decisione, controllo, comunicazione), con la legenda.
  */
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -15,6 +16,8 @@ import { SCALA_APERTURA_PROCESSO } from "@/lib/navigazione-area";
 import { useFormat } from "@/lib/format";
 import { Esporta, useEsporta } from "@/components/progetto/gantt";
 import { attivitaInOrdine, propsApribili, unaRiga } from "./corsie-fasi";
+import { useEnumLabel } from "@/lib/enum-labels";
+import { Legenda, NATURE, coloreNatura } from "./colori-processi";
 
 const LW = 360, RH = 36, PX = 26, TESTA = 44;
 
@@ -23,6 +26,8 @@ export function TempiProcesso({ scheda, onApriAttivita, nomeFile, ariaLabel, tes
 }) {
   const { t } = useTranslation("blueprints");
   const fmt = useFormat();
+  const enumLabel = useEnumLabel();
+  const nature = NATURE.filter((n) => scheda.activities.some((a) => a.nature === n));
   const { ref, esporta } = useEsporta(nomeFile);
   const d = useMemo(() => {
     const att = attivitaInOrdine(scheda);
@@ -38,6 +43,7 @@ export function TempiProcesso({ scheda, onApriAttivita, nomeFile, ariaLabel, tes
 
   return (
     <div className="space-y-2">
+      {nature.length > 0 ? <Legenda voci={nature.map((n) => ({ testo: enumLabel("processStepNature", n), colore: coloreNatura(n) }))} /> : null}
       {d.senzaOre > 0 ? <p className="text-xs text-muted-foreground" data-testid="tempi-senza-ore">{t("processiDelTenant.scheda.tempiSenzaOre", { count: d.senzaOre })}</p> : null}
       <AreaNavigabile scalaMinFit={SCALA_APERTURA_PROCESSO} larghezza={d.larghezza} altezza={d.altezza} ariaLabel={ariaLabel} {...(testId ? { testId } : {})} strumenti={<Esporta onClick={esporta} />}>
         <svg ref={ref} role="group" aria-label={ariaLabel} width={d.larghezza} height={d.altezza} viewBox={`0 0 ${d.larghezza} ${d.altezza}`} fontFamily="Inter, Arial, Helvetica, sans-serif" className="block">
@@ -59,7 +65,7 @@ export function TempiProcesso({ scheda, onApriAttivita, nomeFile, ariaLabel, tes
                 <text x={8} y={y + 29} fontSize={11} style={{ fill: "var(--muted-foreground)" }}>{unaRiga(a.unitName ?? a.executorName ?? "", 52)}</text>
                 {a.typicalHoursPerCycle === null
                   ? <rect x={LW + da * PX} y={y + 9} width={14} height={18} rx={3} strokeDasharray="3 2" style={{ fill: "none", stroke: "var(--muted-foreground)", strokeWidth: 1.2 }} />
-                  : <rect x={LW + da * PX} y={y + 9} width={Math.max(3, ore * PX - 2)} height={18} rx={3} style={{ fill: "var(--primary)", fillOpacity: 0.75, stroke: "var(--foreground)", strokeWidth: 1 }} />}
+                  : <rect x={LW + da * PX} y={y + 9} width={Math.max(3, ore * PX - 2)} height={18} rx={3} style={{ fill: a.nature ? coloreNatura(a.nature) : "var(--primary)", fillOpacity: 0.8, stroke: "var(--foreground)", strokeWidth: 1 }} />}
                 <text x={LW + (da + ore) * PX + 8} y={y + 22} fontSize={11} style={{ fill: "var(--muted-foreground)" }}>
                   {a.typicalHoursPerCycle === null ? t("processiDelTenant.scheda.tempiNonDichiarate") : t("processiDelTenant.scheda.tempiOre", { ore: fmt.numero(ore, 1) })}
                 </text>

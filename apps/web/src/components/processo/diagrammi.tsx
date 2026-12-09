@@ -29,6 +29,8 @@ import { AreaNavigabile, ATTR_OGGETTO } from "@/components/organigramma/area-nav
 import { svgEsportabile } from "@/components/organigramma/blocchi";
 import { attivitaInOrdine, corsieFasi, dueRighe, etichettaAttivita, nomeAccessibile, propsApribili, unaRiga } from "./corsie-fasi";
 import { SCALA_APERTURA_PROCESSO } from "@/lib/navigazione-area";
+import { useEnumLabel } from "@/lib/enum-labels";
+import { COLORE_AGENTE, Legenda, NATURE, coloreArea, coloreNatura } from "./colori-processi";
 
 export { attivitaInOrdine, dueRighe };
 
@@ -75,8 +77,30 @@ const SP = " ";
 
 /* ------------------------------------------------------------------ flusso a corsie */
 
-const LW = 190; // larghezza dell'etichetta di corsia
-const BW = 176, BH = 62, GX = 34, LH = 86, TOP = 34;
+const LW = 200; // larghezza dell'etichetta di corsia
+const BW = 176, BH = 64, GX = 64, LH = 128, TOP = 38;
+
+type Att = TenantProcessScheda["activities"][number];
+
+/** La forma di un'attività secondo la sua natura (9/12, come nell'esploratore del catalogo). */
+function Forma({ a, x, y }: { a: Att; x: number; y: number }) {
+  const st = { fill: C.riquadro, stroke: a.nature ? coloreNatura(a.nature) : C.bordo, strokeWidth: a.nature ? 1.8 : 1 };
+  if (a.nature === "DECISIONE") return <polygon points={`${x + BW / 2},${y - 7} ${x + BW + 9},${y + BH / 2} ${x + BW / 2},${y + BH + 7} ${x - 9},${y + BH / 2}`} style={st} />;
+  if (a.nature === "CONTROLLO") return <path d={`M${x + 12},${y}H${x + BW - 12}L${x + BW},${y + BH / 2}L${x + BW - 12},${y + BH}H${x + 12}L${x},${y + BH / 2}Z`} style={st} />;
+  return <rect x={x} y={y} width={BW} height={BH} rx={a.nature === "COMUNICAZIONE" ? 20 : 6} style={st} />;
+}
+
+/**
+ * Dove porta un esito o il passo successivo: un'altra attività del disegno (per codice), oppure fuori, a un
+ * processo, a un sottoprocesso o alla fine. Fuori dal disegno si scrive in parole sotto l'attività.
+ */
+function destinazione(s: TenantProcessScheda, codice: string, indice: Map<string, number>, testi: { fine: string; verso: (nome: string) => string }) {
+  const i = indice.get(codice);
+  if (i !== undefined) return { i } as const;
+  if (codice === "FINE") return { fuori: testi.fine } as const;
+  const p = s.relatedProcesses?.[codice] ?? s.subprocesses.find((x) => x.code === codice);
+  return { fuori: testi.verso(p?.name ?? codice) } as const;
+}
 
 export function FlussoCorsie({
   scheda, senzaUnita, onApriAttivita, onApriUnita, nomeFile, ariaLabel, testId,
@@ -89,7 +113,10 @@ export function FlussoCorsie({
   ariaLabel: string;
   testId?: string;
 }) {
+  const { t } = useTranslation("blueprints");
+  const enumLabel = useEnumLabel();
   const { ref, esporta } = useEsporta(nomeFile);
+  const tc = (k: string, o?: Record<string, unknown>) => t(`processiDelTenant.corsie.${k}`, o);
   const d = useMemo(() => {
     const att = attivitaInOrdine(scheda);
     const { corsie, indice } = corsieFasi(scheda, att, senzaUnita);
@@ -99,78 +126,218 @@ export function FlussoCorsie({
       const f = fasce[fasce.length - 1];
       if (f && f.processId === a.processId) f.a = i; else fasce.push({ processId: a.processId, nome: nomi.get(a.processId) ?? "", da: i, a: i });
     });
-    const x = (i: number) => LW + 16 + i * (BW + GX);
-    const y = (corsia: number) => TOP + 10 + corsia * LH + (LH - BH) / 2;
+    const x = (i: number) => LW + 20 + i * (BW + GX);
+    const y = (corsia: number) => TOP + 10 + corsia * LH + 14;
+    const perCodice = new Map(att.map((a, i) => [a.code, i]));
+    const testi = { fine: tc("fine"), verso: (nome: string) => tc("versoProcesso", { nome }) };
+    // Gli archi: gli esiti di una decisione, oppure il passo dopo nell'ordine del catalogo.
+    const archi: Array<{ da: number; a: number; esito: string | null }> = [];
+    const fuori = new Map<number, string[]>();
+    att.forEach((a, i) => {
+      const esiti = a.decision?.outcomes ?? [];
+      const mete = esiti.length > 0 ? esiti.map((o) => ({ codice: o.next, esito: o.outcome as string | null })) : att[i + 1] ? [{ codice: att[i + 1]!.code, esito: null }] : [];
+      for (const m of mete) {
+        const dst = destinazione(scheda, m.codice, perCodice, testi);
+        if ("i" in dst && dst.i !== undefined) archi.push({ da: i, a: dst.i, esito: m.esito });
+        else if ("fuori" in dst) fuori.set(i, [...(fuori.get(i) ?? []), m.esito ? `${dst.fuori}: ${m.esito}` : dst.fuori]);
+      }
+    });
     const larghezza = Math.max(x(att.length) + 8, 480);
     const altezza = TOP + 10 + corsie.length * LH + 10;
-    return { att, corsie, indice, fasce, x, y, larghezza, altezza };
-  }, [scheda, senzaUnita]);
+    return { att, corsie, indice, fasce, x, y, archi, fuori, larghezza, altezza };
+  }, [scheda, senzaUnita, t]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const corsiaDi = (a: Att) => d.indice.get(a.unitId ?? `x:${a.unitName ?? a.executorName ?? ""}`)!;
+  const siglaAgente = tc("siglaAgente");
+  const nature = NATURE.filter((n) => d.att.some((a) => a.nature === n));
 
   return (
-    <AreaNavigabile scalaMinFit={SCALA_APERTURA_PROCESSO} larghezza={d.larghezza} altezza={d.altezza} ariaLabel={ariaLabel} {...(testId ? { testId } : {})} strumenti={<BottoneEsporta onClick={esporta} />}>
-      <svg ref={ref} role="group" aria-label={ariaLabel} width={d.larghezza} height={d.altezza} viewBox={`0 0 ${d.larghezza} ${d.altezza}`} fontFamily="Inter, Arial, Helvetica, sans-serif" className="block">
-        <defs>
-          <marker id="freccia-corsie" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" style={{ fill: C.bordo }} />
-          </marker>
-        </defs>
-        {d.fasce.map((f) => {
-          const x0 = d.x(f.da) - GX / 2 + 4, x1 = d.x(f.a) + BW + GX / 2 - 4;
-          return (
-            <g key={`${f.processId}-${f.da}`}>
-              <rect x={x0} y={4} width={x1 - x0} height={TOP - 4} rx={4} style={{ fill: C.fascia }} />
-              <text x={x0 + 8} y={TOP / 2 + 6} fontSize={12} fontWeight={600} style={{ fill: C.testo }}>
-                <title>{f.nome}</title>
-                {unaRiga(f.nome, Math.max(8, Math.floor((x1 - x0 - 16) / 7.5)))}
-              </text>
-            </g>
-          );
-        })}
-        {d.corsie.map((c, i) => {
-          const y0 = TOP + 10 + i * LH;
-          return (
-            <g key={c.chiave} data-testid="corsia">
-              <rect x={0} y={y0} width={d.larghezza} height={LH} style={{ fill: i % 2 ? C.fascia : "transparent", fillOpacity: 0.35 }} />
-              <line x1={0} x2={d.larghezza} y1={y0} y2={y0} style={{ stroke: C.bordo, strokeOpacity: 0.3 }} />
-              <g>
-                <title>{c.nome}</title>
-                <g {...(c.id && onApriUnita ? aprendo(dueRighe(c.nome, 24), c.nome, () => onApriUnita(c.id!)) : {})}>
-                  {dueRighe(c.nome, 24).map((r, k) => (
-                    <text key={k} x={10} y={y0 + LH / 2 + (k - 0.5) * 16 + 4} fontSize={13} fontWeight={600} style={{ fill: C.testo }}>{r}{SP}</text>
-                  ))}
+    <div className="space-y-2">
+      <Legenda voci={[
+        ...nature.map((n) => ({ testo: enumLabel("processStepNature", n), colore: coloreNatura(n) })),
+        ...(d.att.some((a) => a.agentTask) ? [{ testo: tc("legendaAgente"), colore: COLORE_AGENTE, segno: <span aria-hidden className="inline-flex h-4 w-4 items-center justify-center rounded-full text-[9px] font-bold" style={{ background: COLORE_AGENTE, color: "var(--warning-fg)" }}>{siglaAgente}</span> }] : []),
+        { testo: tc("ritorno"), colore: "var(--muted-foreground)", tratteggio: true },
+      ]} testId="flusso-legenda" />
+      <AreaNavigabile scalaMinFit={SCALA_APERTURA_PROCESSO} larghezza={d.larghezza} altezza={d.altezza} ariaLabel={ariaLabel} {...(testId ? { testId } : {})} strumenti={<BottoneEsporta onClick={esporta} />}>
+        <svg ref={ref} role="group" aria-label={ariaLabel} width={d.larghezza} height={d.altezza} viewBox={`0 0 ${d.larghezza} ${d.altezza}`} fontFamily="Inter, Arial, Helvetica, sans-serif" className="block">
+          <defs>
+            {["normale", "decisione"].map((m) => (
+              <marker key={m} id={`freccia-corsie-${m}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" style={{ fill: m === "decisione" ? coloreNatura("DECISIONE") : C.bordo }} />
+              </marker>
+            ))}
+          </defs>
+          {d.fasce.map((f) => {
+            const x0 = d.x(f.da) - GX / 2 + 4, x1 = d.x(f.a) + BW + GX / 2 - 4;
+            return (
+              <g key={`${f.processId}-${f.da}`}>
+                <rect x={x0} y={4} width={x1 - x0} height={TOP - 6} rx={6} style={{ fill: C.fascia }} />
+                <text x={x0 + 8} y={TOP / 2 + 6} fontSize={12} fontWeight={600} style={{ fill: C.testo }}>
+                  <title>{f.nome}</title>
+                  {unaRiga(f.nome, Math.max(8, Math.floor((x1 - x0 - 16) / 7.5)))}
+                </text>
+              </g>
+            );
+          })}
+          {d.corsie.map((c, i) => {
+            const y0 = TOP + 10 + i * LH;
+            return (
+              <g key={c.chiave} data-testid="corsia">
+                <rect x={0} y={y0} width={d.larghezza} height={LH} style={{ fill: i % 2 ? C.fascia : "transparent", fillOpacity: 0.35 }} />
+                <line x1={0} x2={d.larghezza} y1={y0} y2={y0} style={{ stroke: C.bordo, strokeOpacity: 0.3 }} />
+                <g>
+                  <title>{c.nome}</title>
+                  <g {...(c.id && onApriUnita ? aprendo(dueRighe(c.nome, 24), c.nome, () => onApriUnita(c.id!)) : {})}>
+                    {dueRighe(c.nome, 24).map((r, k) => (
+                      <text key={k} x={10} y={y0 + LH / 2 + (k - 0.5) * 16 + 4} fontSize={13} fontWeight={600} style={{ fill: C.testo }}>{r}{SP}</text>
+                    ))}
+                  </g>
                 </g>
               </g>
-            </g>
-          );
-        })}
-        {d.att.map((a, i) => {
-          const nx = d.att[i + 1];
-          if (!nx || nx.processId !== a.processId) return null;
-          const c0 = d.indice.get(a.unitId ?? `x:${a.unitName ?? a.executorName ?? ""}`)!;
-          const c1 = d.indice.get(nx.unitId ?? `x:${nx.unitName ?? nx.executorName ?? ""}`)!;
-          const x0 = d.x(i) + BW, y0 = d.y(c0) + BH / 2, x1 = d.x(i + 1), y1 = d.y(c1) + BH / 2;
-          const xm = (x0 + x1) / 2;
-          return <path key={`f-${a.activityId}`} d={`M${x0},${y0} H${xm} V${y1} H${x1 - 2}`} fill="none" markerEnd="url(#freccia-corsie)" style={{ stroke: C.bordo, strokeWidth: 1.4 }} />;
-        })}
-        {d.att.map((a, i) => {
-          const c = d.indice.get(a.unitId ?? `x:${a.unitName ?? a.executorName ?? ""}`)!;
-          const x = d.x(i), y = d.y(c);
-          const nome = dueRighe(a.name, 23);
-          return (
-            <g key={a.activityId}>
-              <title>{etichettaAttivita(a)}</title>
-              <g data-testid="flusso-attivita" {...aprendo([String(a.ordinal), ...nome], etichettaAttivita(a), () => onApriAttivita(a.activityId))}>
-                <rect x={x} y={y} width={BW} height={BH} rx={6} style={{ fill: C.riquadro, stroke: C.bordo, strokeWidth: 1 }} />
-                <text x={x + 8} y={y + 16} fontSize={12} style={{ fill: C.tenue }}>{a.ordinal}{SP}</text>
-                {nome.map((r, k) => (
-                  <text key={k} x={x + 8} y={y + 33 + k * 16} fontSize={12} style={{ fill: C.testo }}>{r}{SP}</text>
+            );
+          })}
+          {d.archi.map((e, k) => {
+            const a = d.att[e.da]!, b = d.att[e.a]!;
+            const xa = d.x(e.da), ya = d.y(corsiaDi(a)), xb = d.x(e.a), yb = d.y(corsiaDi(b));
+            const dec = Boolean(a.decision);
+            const stile = { stroke: dec ? coloreNatura("DECISIONE") : C.bordo, strokeWidth: 1.5 };
+            const marker = `url(#freccia-corsie-${dec ? "decisione" : "normale"})`;
+            if (e.a <= e.da) {
+              // un ritorno indietro: tratteggiato, sotto i riquadri
+              const p0x = xa + BW / 2, p0y = ya + BH + 7, p1x = xb + BW / 2, p1y = yb + BH + 2;
+              const fondo = Math.max(p0y, p1y) + 30;
+              return (
+                <g key={`r-${k}`}>
+                  <path d={`M${p0x},${p0y} C${p0x},${fondo} ${p1x},${fondo} ${p1x},${p1y}`} fill="none" strokeDasharray="5 4" markerEnd={marker} style={stile} />
+                  {e.esito ? <text x={(p0x + p1x) / 2} y={fondo - 2} fontSize={12} textAnchor="middle" style={{ fill: stile.stroke }}><title>{e.esito}</title>{unaRiga(e.esito, 26)}</text> : null}
+                </g>
+              );
+            }
+            const x0 = xa + BW + (a.nature === "DECISIONE" ? 9 : 0), y0 = ya + BH / 2, x1 = xb - (b.nature === "DECISIONE" ? 9 : 0) - 2, y1 = yb + BH / 2;
+            return (
+              <g key={`f-${k}`}>
+                <path d={`M${x0},${y0} C${x0 + 36},${y0} ${x1 - 36},${y1} ${x1},${y1}`} fill="none" markerEnd={marker} style={stile} />
+                {e.esito ? <text x={(x0 + x1) / 2} y={(y0 + y1) / 2 - 6} fontSize={12} textAnchor="middle" style={{ fill: stile.stroke, paintOrder: "stroke", stroke: "var(--background)", strokeWidth: 3 }}><title>{e.esito}</title>{unaRiga(e.esito, 22)}</text> : null}
+              </g>
+            );
+          })}
+          {d.att.map((a, i) => {
+            const x = d.x(i), y = d.y(corsiaDi(a));
+            const nome = dueRighe(a.name, 22);
+            const fuori = d.fuori.get(i) ?? [];
+            return (
+              <g key={a.activityId}>
+                <title>{etichettaAttivita(a)}</title>
+                <g data-testid="flusso-attivita" {...aprendo([String(a.ordinal), ...nome], etichettaAttivita(a), () => onApriAttivita(a.activityId))}>
+                  <Forma a={a} x={x} y={y} />
+                  <text x={x + BW / 2} y={y + 16} fontSize={12} textAnchor="middle" style={{ fill: C.tenue }}>{a.ordinal}{SP}</text>
+                  {nome.map((r, k) => (
+                    <text key={k} x={x + BW / 2} y={y + 34 + k * 15} fontSize={12} textAnchor="middle" style={{ fill: C.testo }}>{r}{SP}</text>
+                  ))}
+                  {a.agentTask ? (
+                    <g>
+                      <circle cx={x + BW - 4} cy={y + 2} r={12} style={{ fill: COLORE_AGENTE }} />
+                      <text x={x + BW - 4} y={y + 6} fontSize={12} fontWeight={700} textAnchor="middle" style={{ fill: "var(--warning-fg)" }}>{siglaAgente}{SP}</text>
+                    </g>
+                  ) : null}
+                </g>
+                {fuori.slice(0, 2).map((f, k) => (
+                  <text key={k} x={x} y={y + BH + 22 + k * 15} fontSize={12} style={{ fill: coloreNatura("DECISIONE") }}><title>{f}</title>{`→ ${unaRiga(f, 30)}`}</text>
                 ))}
               </g>
-            </g>
-          );
-        })}
-      </svg>
-    </AreaNavigabile>
+            );
+          })}
+        </svg>
+      </AreaNavigabile>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ blocchi */
+
+const KW = 300, KH = 100, KG = 20;
+
+/**
+ * I blocchi: il processo in testa, un sottoprocesso per colonna e le sue attività dall'alto in basso, il
+ * bordo colorato secondo la natura dell'attività (9/12, come nell'esploratore del catalogo).
+ */
+export function BlocchiProcesso({
+  scheda, onApriAttivita, onApriProcesso, nomeFile, ariaLabel, testId,
+}: {
+  scheda: TenantProcessScheda;
+  onApriAttivita: (id: string) => void;
+  onApriProcesso: (id: string) => void;
+  nomeFile: string;
+  ariaLabel: string;
+  testId?: string;
+}) {
+  const { t } = useTranslation("blueprints");
+  const enumLabel = useEnumLabel();
+  const { ref, esporta } = useEsporta(nomeFile);
+  const tb = (k: string, o?: Record<string, unknown>) => t(`processiDelTenant.blocchi.${k}`, o);
+  const d = useMemo(() => {
+    const att = attivitaInOrdine(scheda);
+    const colonne = [
+      ...(att.some((a) => a.processId === scheda.process.processId) ? [{ id: scheda.process.processId, nome: scheda.process.name, chi: scheda.process.ownerPositionTitle, processo: true }] : []),
+      ...scheda.subprocesses.map((p) => ({ id: p.processId, nome: p.name, chi: p.ownerPositionTitle, processo: false })),
+    ].map((c) => ({ ...c, attivita: att.filter((a) => a.processId === c.id) }));
+    const alta = Math.max(1, ...colonne.map((c) => c.attivita.length));
+    const larghezza = Math.max(colonne.length, 1) * (KW + KG);
+    const altezza = 80 + 96 + alta * (KH + 10) + 10;
+    return { colonne, larghezza, altezza };
+  }, [scheda]);
+  const colore = coloreArea(scheda.process.area);
+  const nature = NATURE.filter((n) => scheda.activities.some((a) => a.nature === n));
+  const chi = scheda.process.ownerPositionTitle ?? "";
+
+  return (
+    <div className="space-y-2">
+      <Legenda voci={nature.map((n) => ({ testo: enumLabel("processStepNature", n), colore: coloreNatura(n) }))} />
+      <AreaNavigabile scalaMinFit={SCALA_APERTURA_PROCESSO} larghezza={d.larghezza} altezza={d.altezza} ariaLabel={ariaLabel} {...(testId ? { testId } : {})} strumenti={<BottoneEsporta onClick={esporta} />}>
+        <svg ref={ref} role="group" aria-label={ariaLabel} width={d.larghezza} height={d.altezza} viewBox={`0 0 ${d.larghezza} ${d.altezza}`} fontFamily="Inter, Arial, Helvetica, sans-serif" className="block">
+          <rect x={0} y={0} width={d.larghezza - KG} height={62} rx={12} style={{ fill: colore, fillOpacity: 0.16, stroke: colore }} />
+          <text x={16} y={27} fontSize={17} fontWeight={700} style={{ fill: C.testo }}>{unaRiga(scheda.process.name, Math.floor((d.larghezza - 40) / 9))}</text>
+          {chi ? <text x={16} y={49} fontSize={12} style={{ fill: C.tenue }}>{unaRiga(tb("responsabile", { chi }), Math.floor((d.larghezza - 40) / 7))}</text> : null}
+          {d.colonne.map((c, ci) => {
+            const x = ci * (KW + KG);
+            const nome = dueRighe(c.nome, 36);
+            const y = 80;
+            return (
+              <g key={c.id} data-testid="blocchi-colonna">
+                <g>
+                  <title>{c.nome}</title>
+                  <g {...(c.processo ? {} : aprendo(nome, c.nome, () => onApriProcesso(c.id)))}>
+                    <rect x={x} y={y} width={KW} height={78} rx={10} style={{ fill: C.fascia, stroke: colore, strokeOpacity: 0.8 }} />
+                    {nome.map((r, k) => <text key={k} x={x + 12} y={y + 22 + k * 17} fontSize={13} fontWeight={700} style={{ fill: C.testo }}>{r}{SP}</text>)}
+                    {c.chi ? <text x={x + 12} y={y + 66} fontSize={12} style={{ fill: C.tenue }}>{unaRiga(c.chi, 44)}{SP}</text> : null}
+                  </g>
+                </g>
+                {c.attivita.map((a, j) => {
+                  const yy = y + 96 + j * (KH + 10);
+                  const n = dueRighe(a.name, 38);
+                  const esec = unaRiga([a.unitName, a.executorName].filter(Boolean).join(" · "), 46);
+                  const uscita = a.outputs?.[0] ?? a.output ?? null;
+                  const col = a.nature ? coloreNatura(a.nature) : C.bordo;
+                  return (
+                    <g key={a.activityId}>
+                      <title>{etichettaAttivita(a)}</title>
+                      <g data-testid="blocchi-attivita" {...aprendo([...n, ...(esec ? [esec] : [])], etichettaAttivita(a), () => onApriAttivita(a.activityId))}>
+                        <rect x={x} y={yy} width={KW} height={KH} rx={8} style={{ fill: C.riquadro, stroke: col, strokeWidth: 1.3 }} />
+                        <rect x={x} y={yy} width={6} height={KH} rx={2} style={{ fill: col }} />
+                        {n.map((r, k) => <text key={k} x={x + 16} y={yy + 21 + k * 16} fontSize={13} fontWeight={600} style={{ fill: C.testo }}>{r}{SP}</text>)}
+                        {esec ? <text x={x + 16} y={yy + 62} fontSize={12} style={{ fill: C.tenue }}>{esec}{SP}</text> : null}
+                        {uscita ? <text x={x + 16} y={yy + 82} fontSize={12} style={{ fill: C.tenue }}>{unaRiga(tb("uscita", { cosa: uscita }), 44)}{SP}</text> : null}
+                        {a.agentTask ? <text x={x + KW - 10} y={yy + 18} fontSize={12} fontWeight={700} textAnchor="end" style={{ fill: COLORE_AGENTE }}>{t("processiDelTenant.corsie.siglaAgente")}{SP}</text> : null}
+                      </g>
+                    </g>
+                  );
+                })}
+              </g>
+            );
+          })}
+        </svg>
+      </AreaNavigabile>
+    </div>
   );
 }
 

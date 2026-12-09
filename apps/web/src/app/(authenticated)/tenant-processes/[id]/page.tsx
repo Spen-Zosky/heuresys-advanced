@@ -28,7 +28,9 @@ import { CorrispondenzaApqc } from "@/components/processo/corrispondenza-apqc";
 import { SchedePagina } from "@/components/schede-pagina";
 import { Riferimento, useScheda } from "@/components/scheda-rapida";
 import { StatoCaricamento, StatoErrore } from "@/components/stato-pagina";
-import { DiagrammaFasi, FlussoCorsie, GrafoProcesso, attivitaInOrdine } from "@/components/processo/diagrammi";
+import { BlocchiProcesso, DiagrammaFasi, FlussoCorsie, GrafoProcesso, attivitaInOrdine } from "@/components/processo/diagrammi";
+import { SchedaCatalogo, UnitaPerCodice } from "@/components/processo/scheda-catalogo";
+import { COLORE_AGENTE, coloreNatura } from "@/components/processo/colori-processi";
 import { TempiProcesso } from "@/components/processo/tempi";
 import { NomePersona } from "@/components/nome-persona";
 import { colonneAttivitaVuote, type ColonnaAttivita } from "@/lib/attivita-processo";
@@ -59,6 +61,10 @@ function Tabella({ testId, intestazioni, righe, vuoto }: { testId: string; intes
       </table>
     </div>
   );
+}
+
+function Lista({ voci }: { voci: string[] }) {
+  return <ul className="ml-4 list-disc space-y-0.5">{voci.map((v) => <li key={v}>{v}</li>)}</ul>;
 }
 
 function Campo({ etichetta, children }: { etichetta: string; children: ReactNode }) {
@@ -106,6 +112,14 @@ export default function TenantProcessPage() {
   }
 
   const k = (x: string) => t(`processiDelTenant.scheda.colonne.${x}`);
+  const d = (x: string, o?: Record<string, unknown>) => t(`processiDelTenant.attivitaDettaglio.${x}`, o);
+  // Dove porta un esito: un'altra attività, un sottoprocesso, un processo o la fine (codici del catalogo).
+  const dove = (codice: string) => {
+    if (codice === "FINE") return t("processiDelTenant.corsie.fine");
+    const a = att.find((x) => x.code === codice);
+    if (a) return `${a.ordinal}. ${a.name}`;
+    return s.relatedProcesses?.[codice]?.name ?? s.subprocesses.find((x) => x.code === codice)?.name ?? codice;
+  };
   const p = s.process;
   const unita = (uid: string | null, nome: string | null) => (uid ? <Riferimento tipo="unita" id={uid}>{nome ?? ""}</Riferimento> : (nome ?? t("processiDelTenant.scheda.nessuno")));
   const apriUnita = schede ? (uid: string) => schede.apri("unita", uid) : undefined;
@@ -125,11 +139,12 @@ export default function TenantProcessPage() {
 
   const descrizione = (
     <div className="space-y-6" data-testid="tenant-process-descrizione">
+      {s.card ? <SchedaCatalogo scheda={s} card={s.card} /> : null}
       <Card>
         <CardContent className="grid gap-4 pt-6 sm:grid-cols-2">
-          <div className="sm:col-span-2">
+          {s.card?.purpose ? null : <div className="sm:col-span-2">
             <Campo etichetta={t("processiDelTenant.scheda.scopo")}>{p.description ?? <span className="text-muted-foreground">{t("processiDelTenant.scheda.senzaScopo")}</span>}</Campo>
-          </div>
+          </div>}
           <Campo etichetta={t("processiDelTenant.scheda.responsabile")}>
             {p.ownerPositionId ? (
               <span data-testid="tenant-process-owner">
@@ -291,6 +306,16 @@ export default function TenantProcessPage() {
             ),
           },
           {
+            id: "blocchi", titolo: t("processiDelTenant.scheda.tabs.blocchi"), nascosta: att.length === 0,
+            contenuto: (
+              <div className="space-y-2">
+                <p className="text-xs text-muted-foreground">{t("processiDelTenant.blocchi.nota")}</p>
+                <BlocchiProcesso scheda={s} onApriAttivita={setAperta} onApriProcesso={apriProcesso}
+                  nomeFile={`blocchi_${p.code}`} ariaLabel={t("processiDelTenant.blocchi.aria", { nome: p.name })} testId="tenant-process-blocchi" />
+              </div>
+            ),
+          },
+          {
             id: "fasi", titolo: t("processiDelTenant.scheda.tabs.fasi"), nascosta: att.length === 0,
             contenuto: (
               <div className="space-y-2">
@@ -331,9 +356,18 @@ export default function TenantProcessPage() {
           <DialogContent className={MODALE.media} data-testid="tenant-process-attivita-finestra">
             <DialogTitle className="text-lg font-bold leading-tight">{attivitaAperta.ordinal}. {attivitaAperta.name}</DialogTitle>
             <DialogDescription className="text-xs">{t("processiDelTenant.scheda.attivita")} · {nomeProcesso.get(attivitaAperta.processId)}</DialogDescription>
+            {attivitaAperta.description ? <p className="mt-3 text-sm leading-relaxed" data-testid="tenant-process-attivita-descrizione">{attivitaAperta.description}</p> : null}
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              <Campo etichetta={k("input")}>{attivitaAperta.input ?? "—"}</Campo>
-              <Campo etichetta={k("output")}>{attivitaAperta.output ?? "—"}</Campo>
+              {attivitaAperta.nature ? (
+                <Campo etichetta={d("natura")}>
+                  <span className="inline-flex items-center gap-1.5"><span aria-hidden className="inline-block h-3 w-3 rounded-sm" style={{ background: coloreNatura(attivitaAperta.nature) }} />{enumLabel("processStepNature", attivitaAperta.nature)}</span>
+                </Campo>
+              ) : null}
+              <Campo etichetta={k("input")}>{attivitaAperta.inputs?.length ? <Lista voci={attivitaAperta.inputs} /> : (attivitaAperta.input ?? "—")}</Campo>
+              <Campo etichetta={k("output")}>{attivitaAperta.outputs?.length ? <Lista voci={attivitaAperta.outputs} /> : (attivitaAperta.output ?? "—")}</Campo>
+              {attivitaAperta.systems?.length ? <Campo etichetta={d("sistemi")}><Lista voci={attivitaAperta.systems} /></Campo> : null}
+              {attivitaAperta.consulted?.length ? <Campo etichetta={d("consultate")}><ul className="space-y-0.5">{attivitaAperta.consulted.map((c) => <li key={c}><UnitaPerCodice scheda={s} codice={c} /></li>)}</ul></Campo> : null}
+              {attivitaAperta.informed?.length ? <Campo etichetta={d("informate")}><ul className="space-y-0.5">{attivitaAperta.informed.map((c) => <li key={c}><UnitaPerCodice scheda={s} codice={c} /></li>)}</ul></Campo> : null}
               <Campo etichetta={k("unit")}>{unita(attivitaAperta.unitId, attivitaAperta.unitName)}</Campo>
               <Campo etichetta={k("executor")}>
                 {attivitaAperta.executorPositionId ? <Riferimento tipo="posizione" id={attivitaAperta.executorPositionId}>{attivitaAperta.executorName ?? ""}</Riferimento> : (attivitaAperta.executorName ?? "—")}
@@ -343,6 +377,22 @@ export default function TenantProcessPage() {
               <Campo etichetta={k("delivery")}>{enumLabel("processDeliveryModel", attivitaAperta.deliveryModel)}</Campo>
               <Campo etichetta={k("hours")}>{attivitaAperta.typicalHoursPerCycle === null ? "—" : fmt.numero(attivitaAperta.typicalHoursPerCycle, 1)}</Campo>
             </div>
+            {attivitaAperta.decision ? (
+              <div className="mt-4 rounded-lg border p-3" style={{ borderColor: coloreNatura("DECISIONE") }} data-testid="tenant-process-attivita-decisione">
+                <p className="text-xs font-semibold text-muted-foreground">{d("decisione")}</p>
+                <p className="text-sm font-medium">{attivitaAperta.decision.question}</p>
+                <ul className="mt-2 space-y-1 text-sm">
+                  {attivitaAperta.decision.outcomes.map((o) => <li key={`${o.outcome}-${o.next}`}><span className="font-medium">{o.outcome}</span> <span className="text-muted-foreground">— {d("prosegueCon", { dove: dove(o.next) })}</span></li>)}
+                </ul>
+              </div>
+            ) : null}
+            {attivitaAperta.agentTask ? (
+              <div className="mt-4 rounded-lg border p-3" style={{ borderColor: COLORE_AGENTE }} data-testid="tenant-process-attivita-agente">
+                <p className="text-xs font-semibold text-muted-foreground">{d("agente")}</p>
+                <p className="text-sm">{attivitaAperta.agentTask}</p>
+                <p className="mt-1 text-xs text-muted-foreground">{d("agenteNota")}</p>
+              </div>
+            ) : null}
           </DialogContent>
         ) : null}
       </Dialog>

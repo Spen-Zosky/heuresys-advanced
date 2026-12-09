@@ -948,6 +948,56 @@
       "active": "Attivo",
       "archived": "Archiviato",
       "deprecated": "Superato"
+    },
+    "processArea": {
+      "GOVERNO": "Governo",
+      "OPERATIONS": "Operations",
+      "MARKETING_COMMERCIALE_SERVIZIO": "Marketing, commerciale e servizio",
+      "SUPPORTO": "Supporto"
+    },
+    "processKind": {
+      "PRIMARIO": "Primario",
+      "DI_SUPPORTO": "Di supporto",
+      "DIREZIONALE": "Direzionale"
+    },
+    "processStepNature": {
+      "OPERATIVA": "Operativa",
+      "DECISIONE": "Decisione",
+      "CONTROLLO": "Controllo",
+      "COMUNICAZIONE": "Comunicazione"
+    },
+    "processRelationKind": {
+      "ALIMENTA": "Alimenta",
+      "DIPENDE_DA": "Dipende da",
+      "CONTROLLA": "Controlla",
+      "E_CONTROLLATO_DA": "È controllato da"
+    },
+    "processControlLevel": {
+      "PRIMO": "Primo livello",
+      "SECONDO": "Secondo livello",
+      "TERZO": "Terzo livello"
+    },
+    "processFrequency": {
+      "GIORNALIERA": "Giornaliera",
+      "SETTIMANALE": "Settimanale",
+      "MENSILE": "Mensile",
+      "TRIMESTRALE": "Trimestrale",
+      "SEMESTRALE": "Semestrale",
+      "ANNUALE": "Annuale"
+    },
+    "processIndicatorDirection": {
+      "PIU_ALTO_MEGLIO": "Più alto è meglio",
+      "PIU_BASSO_MEGLIO": "Più basso è meglio",
+      "NELLA_SOGLIA": "Dentro la soglia"
+    },
+    "processSourceKind": {
+      "APQC_GENERALE": "APQC generale",
+      "APQC_BANKING": "APQC Banking",
+      "ABI_LAB": "ABI Lab",
+      "NORMA": "Norma",
+      "VIGILANZA": "Vigilanza",
+      "LINEE_GUIDA": "Linee guida",
+      "ALTRO": "Altro"
     }
   },
   "masked": "nascosto per il tuo profilo",

@@ -48,6 +48,9 @@ export function MatriceProcessi({ tenantId }: { tenantId?: string }) {
     return <p className="rounded-lg border border-dashed border-border bg-card p-3 text-sm text-foreground" data-testid="matrice-vuota">{m("vuota")}</p>;
   }
   const ruolo = new Map(d.cells.map((c) => [`${c.processId}|${c.unitId}`, c.role] as const));
+  // 9/12: il numero di attività che l'unità esegue nel processo; dove c'è, la cella esecutrice lo mostra
+  // al posto della sigla, come nell'esploratore del catalogo.
+  const quante = new Map(d.cells.map((c) => [`${c.processId}|${c.unitId}`, c.activityCount ?? 0] as const));
   const conta = (pid: string, r: Ruolo) => d.units.filter((u) => ruolo.get(`${pid}|${u.unitId}`) === r).length;
   const fermo = "sticky left-0 z-[1] border-r border-border bg-card";
   const nomeRuolo = (r: Ruolo) => m(`ruolo.${r}`);
@@ -87,7 +90,7 @@ export function MatriceProcessi({ tenantId }: { tenantId?: string }) {
                   return (
                     <td key={u.unitId} title={r ? `${nomeRuolo(r)}: ${u.name}` : m("nessunRuolo", { unita: u.name })} className={`h-6 w-6 min-w-6 border border-border/50 text-center ${r ? CELLA[r] : "text-muted-foreground/40"}`}>
                       {/* K15: la cella senza ruolo porta un segno tenue, e il suo perché nel suggerimento */}
-                      {r ? m(`sigla.${r}`) : "·"}
+                      {r === "CONTRIBUTOR" && (quante.get(`${p.processId}|${u.unitId}`) ?? 0) > 0 ? fmt.numero(quante.get(`${p.processId}|${u.unitId}`) ?? 0) : r ? m(`sigla.${r}`) : "·"}
                     </td>
                   );
                 })}

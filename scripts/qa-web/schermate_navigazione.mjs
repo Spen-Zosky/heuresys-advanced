@@ -77,6 +77,8 @@ if (await rif.count()) {
   await foto("3b_posizione_nella_scheda_rapida", null);
   await page.getByTestId("scheda-rapida").getByRole("link", { name: /Apri la (pagina della )?posizione/ }).click();
   await page.waitForURL(/\/positions\/.+da=/, { timeout: 20_000 });
+  await page.getByTestId("scheda-rapida").waitFor({ state: "detached", timeout: 10_000 }).catch(() => {});
+  nota(await page.getByTestId("scheda-rapida").count() === 0, "3c: la scheda rapida si chiude quando si segue il suo collegamento");
   const torna = page.getByTestId("torna-a");
   nota(await torna.count() === 1, "3c: la pagina della posizione mostra «Torna a»");
   await foto("3c_posizione_con_torna_a", null);

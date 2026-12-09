@@ -69,6 +69,21 @@ test.describe("navigazione a schede — ritorno", () => {
     await expect(page.getByTestId("torna-a")).toHaveCount(0);
   });
 
+  test("il collegamento della scheda rapida chiude la scheda, e «Torna a» si può cliccare", async ({ page }) => {
+    await page.goto("/recruiting/requisitions?scheda=elenco");
+    const rif = page.locator('[data-testid="requisition-row"] [data-riferimento="posizione"]').first();
+    await expect(rif).toBeVisible({ timeout: 30_000 });
+    await rif.click();
+    const scheda = page.getByTestId("scheda-rapida");
+    await expect(scheda).toBeVisible();
+    await scheda.getByRole("link", { name: /Apri la (pagina della )?posizione|Open the position/ }).click();
+    await expect(page).toHaveURL(/\/positions\/.+da=/);
+    // Prima del 9/12 la scheda restava aperta sopra la pagina nuova e ne prendeva i clic (A-019).
+    await expect(scheda).toHaveCount(0);
+    await page.getByTestId("torna-a").click();
+    await expect(page).toHaveURL(/\/recruiting\/requisitions/);
+  });
+
   test("un ritorno verso un altro sito si ignora", async ({ page }) => {
     await page.goto("/career-succession?da=https%3A%2F%2Fesempio.invalid");
     await expect(page.getByTestId("filo")).toBeVisible({ timeout: 30_000 });

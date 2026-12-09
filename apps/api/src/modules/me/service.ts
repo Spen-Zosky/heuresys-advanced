@@ -68,6 +68,15 @@ function requireTenant(a: SelfActor): string {
   return a.tenantId;
 }
 
+/** L'azienda della persona collegata: quella della sessione, o (mandato di piattaforma, senza
+ *  tenant di sessione) quella della sua utenza. Uno zero-uuid non trova niente: elenchi vuoti. */
+async function casaDi(a: SelfActor): Promise<string> {
+  if (a.tenantId) return a.tenantId;
+  const r = await pool.query<{ t: string | null }>(
+    "SELECT user_tenant_id AS t FROM sys.sys_users WHERE user_id = $1", [a.userId]);
+  return r.rows[0]?.t ?? "00000000-0000-0000-0000-000000000000";
+}
+
 /** One submitted answer (zod-validated shape). */
 type SurveyAnswerInput = SubmitMeSurveyResponseBody["answers"][number];
 
@@ -461,6 +470,20 @@ export const meService = {
 
   async listCareerTargets(actor: SelfActor) {
     return repo.listMyCareerTargets(pool, actor.userId);
+  },
+
+  /** Il mio spazio (Enzo, 7/12/2026, scelta 2B): da dove scelgo l'obiettivo. La mia azienda,
+   *  anche per un mandato di piattaforma (che qui guarda sé stesso). */
+  async listCareerCandidates(actor: SelfActor) {
+    return repo.listMyCareerCandidates(pool, actor.userId, await casaDi(actor), 10);
+  },
+
+  async listLearningCandidates(actor: SelfActor) {
+    return repo.listMyLearningCandidates(pool, actor.userId, await casaDi(actor));
+  },
+
+  async listSkillCandidates(actor: SelfActor) {
+    return repo.listMySkillCandidates(pool, actor.userId, await casaDi(actor));
   },
 
   async addCareerTarget(actor: SelfActor, body: CreateMeCareerTargetBody) {

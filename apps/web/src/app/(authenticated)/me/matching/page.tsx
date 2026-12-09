@@ -1,14 +1,13 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Badge } from "@heuresys/ui";
+import { Badge, Button, Input } from "@heuresys/ui";
 import { PageHeader } from "@/components/intestazione-pagina";
 import type { PositionMatch, JobRoleMatch } from "@heuresys/shared";
 import { apiFetch } from "@/lib/api/fetch";
 import { EntityTable, type DataColumn } from "@/components/data-table-panel";
-import { SemanticSearchPanel } from "@/components/semantic-search-panel";
 import { useFormat } from "@/lib/format";
 import { StatoSpento } from "@/components/stato-pagina";
 
@@ -26,6 +25,19 @@ interface JobRoleMatchListResponse {
   items: JobRoleMatch[];
   total: number;
   evidenceCount: number;
+}
+
+/** Una riga trovata dalla ricerca: sempre una delle compatibilità della persona. */
+interface Trovato {
+  chiave: string;
+  nome: string;
+  tipo: "posizione" | "ruolo";
+  score: number;
+}
+
+/** Minuscole e senza accenti: «paghe» trova «Paghe», «attivita» trova «attività». */
+function piano(testo: string): string {
+  return testo.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
 
 export default function MeMatchingPage() {
@@ -83,13 +95,83 @@ export default function MeMatchingPage() {
     [t, fmt],
   );
 
+  // Il mio spazio (Enzo, 7/12/2026, scelta 1B): la ricerca guarda solo fra le compatibilità della
+  // persona già caricate qui sotto, mai nel catalogo di tutti (prima: /v1/matching/search su ESCO).
+  // Le occupazioni non ci sono più: giro 1 del ragionamento, scelta B di Enzo dell'8/12/2026.
+  const [testo, setTesto] = useState("");
+  const [cercato, setCercato] = useState("");
+  const tipi = useMemo<Record<Trovato["tipo"], string>>(
+    () => ({
+      posizione: t("matching.ricerca.tipoPosizione"),
+      ruolo: t("matching.ricerca.tipoRuolo"),
+    }),
+    [t],
+  );
+  const trovati = useMemo<Trovato[]>(() => {
+    const ago = piano(cercato.trim());
+    if (ago.length < 2) return [];
+    const tutti: Trovato[] = [
+      ...(positions.data?.items ?? []).map((p) => ({ chiave: `p:${p.positionId}`, nome: p.positionTitle ?? p.positionCode, tipo: "posizione" as const, score: p.score })),
+      ...(jobRoles.data?.items ?? []).map((jr) => ({ chiave: `r:${jr.jobRoleId}`, nome: jr.jobRoleName ?? jr.jobRoleCode, tipo: "ruolo" as const, score: jr.score })),
+    ];
+    return tutti.filter((x) => piano(x.nome).includes(ago)).sort((a, b) => b.score - a.score);
+  }, [cercato, positions.data, jobRoles.data]);
+  const trovatiColumns = useMemo<DataColumn<Trovato>[]>(
+    () => [
+      { header: t("matching.ricerca.colTrovato"), cell: (x) => <span className="font-medium text-foreground">{x.nome}</span> },
+      { header: t("matching.ricerca.colTipo"), cell: (x) => <span className="text-xs text-muted-foreground">{tipi[x.tipo]}</span> },
+      {
+        header: t("matching.ricerca.colAffinita"),
+        align: "right",
+        cell: (x) => <span className="font-medium tabular-nums text-foreground">{`${fmt.percento(x.score, "0-1", 0)}`}</span>,
+      },
+    ],
+    [t, fmt, tipi],
+  );
+  const onCerca = (e: FormEvent) => {
+    e.preventDefault();
+    setCercato(testo.trim());
+  };
+
   const noPosEvidence = positions.data?.evidenceCount === 0;
   const noRoleEvidence = jobRoles.data?.evidenceCount === 0;
 
   return (
     <div data-testid="me-matching-page" className="mx-auto max-w-7xl space-y-8 px-6 pb-8">
-      {/* #40 (S1018): free-text semantic search — live pgvector + query-time Voyage embedding */}
-      <SemanticSearchPanel />
+      <section data-testid="me-matching-ricerca" className="space-y-4 rounded-card border border-border bg-card p-4 shadow-card">
+        <div>
+          <h2 className="text-sm font-semibold text-foreground">{t("matching.ricerca.titolo")}</h2>
+          <p className="text-xs text-muted-foreground">{t("matching.ricerca.sottotitolo")}</p>
+        </div>
+        <form onSubmit={onCerca} className="flex flex-wrap items-center gap-2">
+          <Input
+            data-testid="me-matching-ricerca-input"
+            value={testo}
+            onChange={(e) => setTesto(e.target.value)}
+            placeholder={t("matching.ricerca.segnaposto")}
+            aria-label={t("matching.ricerca.titolo")}
+            className="max-w-md flex-1"
+          />
+          <Button type="submit" data-testid="me-matching-ricerca-cerca" disabled={testo.trim().length < 2}>
+            {t("matching.ricerca.cerca")}
+          </Button>
+        </form>
+        {cercato.length >= 2 ? (
+          <EntityTable<Trovato>
+            originPath="/v1/matching/me/positions"
+            isLoading={false}
+            isError={false}
+            rows={trovati}
+            rowKey={(x) => x.chiave}
+            rowTestId="me-matching-ricerca-riga"
+            columns={trovatiColumns}
+            emptyTestId="me-matching-ricerca-vuoto"
+            emptyTitle={t("matching.ricerca.vuotoTitolo")}
+            emptyDescription={t("matching.ricerca.vuotoDesc", { testo: cercato })}
+            caption={t("matching.ricerca.didascalia")}
+          />
+        ) : null}
+      </section>
       <section className="space-y-6">
         <PageHeader
           data-testid="me-matching-title"
@@ -105,6 +187,7 @@ export default function MeMatchingPage() {
         <PageHeader
           data-testid="me-matching-positions-title"
           title={t("matching.positions.title")}
+          description={t("matching.positions.sottotitolo")}
           badges={
             positions.data != null ? (
               <Badge variant="secondary" data-testid="me-matching-positions-count">
@@ -133,6 +216,7 @@ export default function MeMatchingPage() {
         <PageHeader
           data-testid="me-matching-job-roles-title"
           title={t("matching.jobRoles.title")}
+          description={t("matching.jobRoles.sottotitolo")}
           badges={
             jobRoles.data != null ? (
               <Badge variant="secondary" data-testid="me-matching-job-roles-count">

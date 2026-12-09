@@ -104,8 +104,16 @@ BEGIN
   SELECT x.user_id, s.hire, x.nome
     FROM (
       SELECT sp.user_id, f.nome,
+             -- chi e' gia' addetto (attestato valido alla frontiera) resta addetto: la squadra
+             -- non cambia ne' cresce a ogni variazione della sede; il caso sceglie solo i
+             -- posti liberi (revisione di #760, platee che crescevano per hash)
              row_number() OVER (PARTITION BY sp.branch_code, f.nome
-                                ORDER BY pg_temp.h(sp.user_id::text || f.nome)) AS rango
+                                ORDER BY EXISTS (
+                                           SELECT 1 FROM sys.sys_user_certifications c
+                                            WHERE c.user_certification_user_id = sp.user_id
+                                              AND c.user_certification_name = f.nome
+                                              AND c.user_certification_expires_date >= c_to) DESC,
+                                         pg_temp.h(sp.user_id::text || f.nome)) AS rango
         FROM staging.storia36_sede_personale sp
         CROSS JOIN (VALUES
           ('Addetto antincendio - rischio basso (DM 02/09/2021)'),

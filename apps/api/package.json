@@ -19,6 +19,7 @@
     "embeddings:backfill": "tsx src/modules/semantic-matching/backfill.ts",
     "assistant-knowledge:carica": "tsx src/modules/assistant-knowledge/carica-piattaforma.ts",
     "assistant-knowledge:carica-tenant": "tsx src/modules/assistant-knowledge/carica-tenant.ts",
+    "assistant-knowledge:aggiorna": "tsx src/modules/assistant-knowledge/aggiorna.ts",
     "assistant-knowledge:proposte": "tsx src/modules/assistant-knowledge/proposte-settimanali.ts",
     "reference-sync:run": "tsx src/modules/reference-sync/sync-cli.ts",
     "insights:recompute": "tsx src/modules/insights/recompute-cli.ts",

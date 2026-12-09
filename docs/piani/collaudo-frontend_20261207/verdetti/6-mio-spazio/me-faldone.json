@@ -1,0 +1,1370 @@
+{
+  "rotta": "/me/faldone",
+  "gruppo": "IL MIO SPAZIO",
+  "sottogruppo": "Il mio profilo › La mia documentazione",
+  "voce": "Il mio faldone",
+  "file": "apps/web/src/app/(authenticated)/me/faldone/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "me/faldone/page.tsx:11-14 /v1/me/faldone: tutti i dati della persona collegata (components/faldone-vista.tsx:190-191)"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni sezione dice se sono dati della persona o righe in cui compare (components/faldone-vista.tsx:147-153)"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "sorelle di Il mio profilo con ossature diverse: schede di carte (me/profile/page.tsx:200-226), pannelli a tabella (me/documents/page.tsx:53, me/handbook/page.tsx:46), capitoli di tabelle (components/faldone-vista.tsx:207-220), carte impilate (me/security/page.tsx:450-929); larghezze 5xl, 7xl, nessuna e 3xl (tavola delle sorelle nella scheda)",
+      "gravita": "media",
+      "classe": "sottogruppo-mio-profilo-disomogeneo",
+      "proposta": "Ossatura comune per Il mio profilo: riga della persona, segnali sui propri dati, dettaglio a schede"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in testa cinque totali tecnici (components/faldone-vista.tsx:241-250: righe, sezioni, voci di catalogo, sezioni con campi non visibili), non una sintesi della persona; poi i capitoli",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Indice A-Z dei capitoli con il numero di voci e le eccezioni"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/faldone/service.ts:316-324 totali calcolati dal server sulle sezioni"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/faldone/service.ts:150-160 regole di visibilità per sé; modules/faldone/service.ts:188-199 valutazioni solo se comunicate (ADR-0036 §5)"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/faldone-vista.tsx:225 «Faldone di …» con il nome e components/faldone-vista.tsx:248 «Generato il»"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "un solo contesto: la persona"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è un catalogo di riferimento"
+    },
+    {
+      "criteri": [
+        "VD-01",
+        "RS-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il rischio di uscita qui è chiuso alla persona («dato di talento riservato: non si comunica alla persona», modules/faldone/service.ts:155; modules/faldone/classi.ts:177), mentre Le mie analisi lo mostra come «Indice di stabilità del percorso» (me/analytics/page.tsx:123-131, ADR-0031) e La mia carriera come «Rischio di abbandono» (locales/it/ess.json:131): lo stesso dato è riservato in una pagina e visibile in due altre",
+      "gravita": "media",
+      "classe": "regola-di-riservatezza-contraddittoria",
+      "proposta": "Una regola sola, decisa da Enzo, applicata alle tre pagine"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/faldone-vista.tsx:248 «Generato il»; ogni sezione dice classe e legame"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/faldone-vista.tsx:50 {omissis} come valore dichiarato con il motivo (components/faldone-vista.tsx:157-163); il vuoto è «—» (components/faldone-vista.tsx:51)"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "valori dal dato",
+      "misura": "su RTL: valori credibili nei capitoli Anagrafica e Retribuzione",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/faldone-vista.tsx:53 e 57 ogni numero passa da `fmt.numero`: una retribuzione senza valuta né periodo, un tempo senza unità",
+      "gravita": "media",
+      "classe": "numero-senza-formato",
+      "proposta": "Formato per tipo di colonna (importo, giorni, ore)"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "archivio di righe, nessuna misura affiancata"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "righe dal dato",
+      "misura": "su RTL: contratti e competenze del credito",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/faldone-vista.tsx:251-256 «Solo le sezioni con dati» toglie le sezioni vuote; components/data-table-panel.tsx:200-201 toglie le colonne vuote"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "righe dal dato",
+      "misura": "su RTL: nessuna riga di prova o di collaudo",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/faldone/service.ts:295-306 conteggi dal server su tutto"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/faldone-vista.tsx:55-56 date con fmt.data e fmt.dataOra"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "una riga per riga di tabella",
+      "misura": "su RTL: righe ripetute fra sezioni legate",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun raggiungimento calcolato"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna previsione a video"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "risponde a «che cosa sa l'azienda di me?»: tutte le tabelle che la riguardano, per capitolo (modules/faldone/classi.ts:40-60)"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "serve alla persona per verificare tutto ciò che è registrato su di lei"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "archivio"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "archivio"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "archivio"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "porta in superficie ciò che l'anagrafica non mostra (presenze, accessi, lavoro degli agenti)"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun totale da scomporre"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proiezione"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "cinque totali in carta in testa (components/faldone-vista.tsx:241-250), tre dei quali tecnici",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Un solo indice dei capitoli"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Voci di catalogo» è la somma delle colonne di tutte le tabelle (modules/faldone/service.ts:316) e ogni sezione dichiara classe e legame tecnici (components/faldone-vista.tsx:147-153): alla persona non dicono niente",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Togliere i totali tecnici; classe e legame nella scheda"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le righe in cui la persona compare «si aprono dal modulo di quell'oggetto» (modules/faldone/service.ts:18), ma la sezione non porta un collegamento a quel modulo",
+      "gravita": "lieve",
+      "classe": "scheda-che-rimanda-altrove",
+      "proposta": "Collegamento alla pagina dell'oggetto"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'API ordina i capitoli nell'ordine logico (modules/faldone/service.ts:286-292 con modules/faldone/classi.ts:40-60: Anagrafica, Rapporto di lavoro, Retribuzione…) e la pagina lo rifà in ordine alfabetico (components/faldone-vista.tsx:207-208)",
+      "gravita": "media",
+      "classe": "ordine-dell-api-disfatto-dalla-pagina",
+      "proposta": "Tenere l'ordine dei capitoli dell'API"
+    },
+    {
+      "criteri": [
+        "VA-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è un piano con fasi e scadenze"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una coda di decisioni"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun obbligo di norma a video"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabelle per sezione"
+    },
+    {
+      "criteri": [
+        "RA-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/faldone-vista.tsx:60-62 un valore strutturato è JSON grezzo troncato a 160 caratteri",
+      "gravita": "media",
+      "classe": "testo-tecnico-a-video",
+      "proposta": "Campi del JSON in chiaro, o nella scheda della riga"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/faldone-vista.tsx:53 e 57 importi senza il simbolo della valuta",
+      "gravita": "lieve",
+      "classe": "numero-senza-formato",
+      "proposta": "fmt.importo per le colonne di importo"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun colore di significato"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/faldone-vista.tsx:53 al più due decimali (lib/format.ts:116-118)"
+    },
+    {
+      "criteri": [
+        "RA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun organigramma o grafo"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun legame disegnato"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le intestazioni sono i nomi delle colonne tradotti parola per parola nell'ordine inglese (lib/faldone-parole.ts:255-268): da `review_overall_rating` esce «Valutazione complessivo giudizio» (lib/faldone-parole.ts:158, 123 e 144)",
+      "gravita": "media",
+      "classe": "etichetta-dal-nome-di-colonna",
+      "proposta": "Etichette scritte per le colonne del catalogo, non tradotte parola per parola"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "classi di dato e legami (components/faldone-vista.tsx:147-153), «Righe» e «Voci di catalogo» (locales/it/ess.json:1004 e 1007) sono parole del catalogo tecnico",
+      "gravita": "lieve",
+      "classe": "testo-tecnico-a-video",
+      "proposta": "Parole della persona"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la voce non ha la chiave `shell:nav.voci.me_faldone` (locales/it/shell.json:99-100 passa da me_profile a me_documents): in inglese resta «Il mio faldone» del registro (db/migrations/000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:82)",
+      "gravita": "lieve",
+      "classe": "traduzione-mancante-o-mista",
+      "proposta": "Chiave della voce in it e en"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "un nome per concetto fra capitoli e sezioni"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "le persone terze non si risolvono per la persona (modules/faldone/service.ts:27-29)"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Valutazione complessivo giudizio»: la traduzione parola per parola rompe le concordanze",
+      "gravita": "lieve",
+      "classe": "etichetta-dal-nome-di-colonna",
+      "proposta": "Etichette scritte"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "capitoli e sezioni con nomi di contenuto (modules/faldone/classi.ts:40-60)"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Nessun dato registrato» e il motivo dell'omissis (locales/it/ess.json faldone.vista.motivo)"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Voci di catalogo» conta le colonne delle tabelle (modules/faldone/service.ts:316)",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Togliere o chiamarlo per ciò che è"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "le intestazioni tradotte passano dal glossario per parola (components/data-table-panel.tsx:251)",
+      "misura": "processo A: spiegazioni che si aprono sulle intestazioni del faldone",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una sezione per tabella, un nome per sezione"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in tabella vanno le prime colonne del catalogo (components/faldone-vista.tsx:91-101), non quelle che servono alla persona",
+      "gravita": "media",
+      "classe": "etichetta-dal-nome-di-colonna",
+      "proposta": "Colonne scelte per sezione"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le intestazioni sono i nomi delle colonne tradotti parola per parola nell'ordine inglese (lib/faldone-parole.ts:255-268): da `review_overall_rating` esce «Valutazione complessivo giudizio» (lib/faldone-parole.ts:158, 123 e 144)",
+      "gravita": "media",
+      "classe": "etichetta-dal-nome-di-colonna",
+      "proposta": "Etichette scritte"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "larghezze dal contenuto",
+      "misura": "processo A: schermata a 1440 px di una sezione larga",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:205-216 le colonne in più vanno nella scheda della riga",
+      "misura": "processo A: una sezione con molte colonne a 1440 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/faldone-vista.tsx:115 pagine da 25 righe"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ordine delle righe del server, nessuna colonna ordinabile",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ordine per data, colonne ordinabili"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna ricerca dentro il faldone: per trovare un dato si aprono i capitoli uno a uno",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ricerca su tutto il faldone"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/faldone-vista.tsx:51 «—» per il vuoto"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:266-271 la riga apre la scheda che ripete le colonne",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Scheda con tutte le colonne in chiaro"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "ripiegamento del pannello comune",
+      "misura": "processo A: schermata a 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "archivio di righe"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "sezioni impilate"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo sono i totali tecnici e la prima scheda in ordine alfabetico, non l'Anagrafica (components/faldone-vista.tsx:207-208)",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Prima scheda: Anagrafica"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/faldone-vista.tsx:263 capitoli in schede; components/faldone-vista.tsx:199 la scheda resta nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/faldone-vista.tsx:224-228 PageHeader comune"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/faldone-vista.tsx:223 nessun `max-w`, mentre le sorelle hanno 5xl, 7xl e 3xl",
+      "gravita": "lieve",
+      "classe": "larghezze-di-pagina-diverse",
+      "proposta": "Una larghezza per l'area personale"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "i totali in grassetto (components/faldone-vista.tsx:272) pesano più dei dati",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Totali in tono minore"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo di scrittura"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/faldone-vista.tsx:213-219 ogni capitolo contiene le sue sezioni"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/faldone-vista.tsx:168-172 «Mostra le righe» apre la tabella della sezione"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "comandi veri"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/faldone-vista.tsx:258 «Aggiorna» rilegge"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/faldone-vista.tsx:104 attesa delle righe con StatoCaricamento"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:299 la scheda della riga è media e ripete le colonne",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Scheda ampia con le colonne in chiaro"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pulsanti e schede con l'aspetto del comando"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura: la conferma del secondo fattore non scrive dati"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Solo le sezioni con dati» e le sezioni aperte non sono nell'indirizzo (components/faldone-vista.tsx:193 e 251-256)",
+      "gravita": "lieve",
+      "classe": "stato-non-nell-indirizzo",
+      "proposta": "Filtro nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "components/intestazione-pagina.tsx:43 monta il quadro sotto il titolo e lib/quadro-aree.ts:51 dà a ogni pagina /me/* l'area «personale»: la lente degli obiettivi porta «I miei obiettivi» a /me/performance (modules/quadro/lenti.ts:640), che mostra valutazioni e non obiettivi; gli obiettivi della persona sono nella scheda «obiettivi» di La mia carriera (career/page.tsx:16)",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Azione della lente verso /me/career?tab=obiettivi"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «Il mio faldone» (etichetta del registro, db/migrations/000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:82)",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "Iniziale maiuscola su ogni parola piena della voce"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Il mio faldone», titolo «Faldone di {{nome}}» (locales/it/ess.json:971)",
+      "gravita": "lieve",
+      "classe": "titolo-diverso-dalla-voce",
+      "proposta": "Titolo «Il mio faldone» sulla rotta della persona"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce senza permesso richiesto (db/migrations/000555_le_voci_di_menu_delle_pagine_gia_esistenti_della_sidebar_v7.sql:82) e rotte con user_profile:read:self (modules/faldone/routes.ts:45-69)"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lib/menu-albero.ts:361 voce nel ramo La mia documentazione e collegamento dal profilo (me/profile/page.tsx:243-245)"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "me/faldone/page.tsx:13 rimando al profilo sopra il titolo"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dati della persona nel suo profilo"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/faldone-vista.tsx:195 StatoCaricamento (components/stato-pagina.tsx:32-46)",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro dei capitoli"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/faldone-vista.tsx:166 «Nessun dato registrato» per sezione e components/faldone-vista.tsx:263 vuoto della persona"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/faldone-vista.tsx:196 StatoErrore"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina della persona su sé stessa"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/faldone-vista.tsx:105 una sezione che non si legge mostra il suo errore, le altre restano"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "modules/faldone/service.ts:295-306 conteggi a blocchi di 60 rami per persona",
+      "misura": "processo A: tempo del faldone di una persona di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AG-01",
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "il quadro sotto il titolo riceve l'area «personale» (lib/quadro-aree.ts:51) e fa girare le lenti degli obiettivi e della formazione (modules/quadro/lenti.ts:622-661): nessun segnale su i propri dati (che cosa manca, che cosa non torna fra i capitoli)",
+      "gravita": "media",
+      "classe": "segnali-non-pertinenti-alla-pagina",
+      "proposta": "Lenti dell'area della pagina: i propri dati (che cosa manca, che cosa non torna fra i capitoli)"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "il segnale degli obiettivi dice la regola (modules/quadro/lenti.ts:637: a rischio, bloccati o oltre la scadenza) ma non la data del calcolo, e la sua azione non apre l'elenco degli obiettivi segnalati (modules/quadro/lenti.ts:640)",
+      "gravita": "lieve",
+      "classe": "segnale-che-non-apre-il-suo-elenco",
+      "proposta": "Data del calcolo nel segnale e azione verso l'elenco filtrato degli obiettivi"
+    },
+    {
+      "criteri": [
+        "AG-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta d'agente a video"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/faldone/classi.ts:57 il capitolo «Assistente e agenti» raccoglie ciò che gli agenti hanno fatto per la persona"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "lib/agente/pagine-idonee.generated.ts:68 la rotta è fra le pagine idonee all'assistente; quale contesto riceve non si legge dal codice della pagina",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "components/faldone-vista.tsx:60-62 ogni colonna strutturata è JSON grezzo, anche nel capitolo «Assistente e agenti»",
+      "misura": "su RTL: righe del capitolo «Assistente e agenti» con colonne JSON a video",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AG-07",
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "le frasi del quadro parlano di obiettivi e formazione (modules/quadro/lenti.ts:634-659); nessuna frase su il faldone (completezza, lacune)",
+      "gravita": "lieve",
+      "classe": "segnali-non-pertinenti-alla-pagina",
+      "proposta": "Frase di sintesi sui dati della pagina"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:121-123 ogni tabella si dichiara all'assistente; dati da /v1/me/faldone"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna approvazione di una proposta"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/quadro/service.ts:96 conta come fatte le sole lenti calcolate; che quelle verifiche non riguardino la pagina è giudicato in AG-01"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "contrasto e tastiera si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la visibilità è scritta («Visibile in parte»), non solo colorata"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/faldone-vista.tsx:252-255 casella con etichetta, pulsanti con testo"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "corpo dei dati `text-sm`/`text-xs`, almeno 12 px"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "PageHeader h1 e sezioni h2 (components/faldone-vista.tsx:142)"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/faldone-vista.tsx:50 {omissis} per le classi chiuse"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aggregato su un gruppo"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/faldone/service.ts:27-29 persone terze escluse per la persona"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando di scrittura"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/faldone-vista.tsx:157-163 il campo chiuso dice «non visibile» e il motivo"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "voce PERSONAL: le voci dell'area personale restano senza classi di dato per scelta (db/migrations/000315_classi_di_dato_delle_voci_di_menu.sql:24-25)"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina della persona su sé stessa: nessun mandato tecnico la apre su altri"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "SAP SuccessFactors: il Full Profile raccoglie tutti i dati della persona in un posto, per categorie (dati personali, lavoro, retribuzione, tempo, paghe, prestazione e obiettivi, successione, sviluppo, documenti), con una data «al giorno» (help.sap.com, letta il 2026-12-07). Il faldone è più completo (tutte le tabelle), ma in ordine alfabetico, con intestazioni tradotte dai nomi di colonna e senza data di riferimento",
+      "gravita": "media",
+      "classe": "etichetta-dal-nome-di-colonna",
+      "proposta": "Ordine dei capitoli, etichette scritte, data di riferimento"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "a colpo d'occhio sembra un estratto del database: totali tecnici, classi, legami, intestazioni di colonna",
+      "gravita": "media",
+      "classe": "etichetta-dal-nome-di-colonna",
+      "proposta": "Etichette e indice della persona"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "sezioni dal catalogo",
+      "misura": "su RTL: capitoli Anagrafica, Rapporto di lavoro e Retribuzione pieni",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tutte le righe di ogni tabella, storia compresa"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha la voce delle altre: parla il linguaggio del catalogo",
+      "gravita": "media",
+      "classe": "etichetta-dal-nome-di-colonna",
+      "proposta": "Etichette scritte"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni sezione mostra righe che i flussi del prodotto producono"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione interna a video"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le classi chiuse e i motivi a video vengono dalle regole che il servizio applica alla lettura (faldone/service.ts:154-168), non da una configurazione"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "la lente degli obiettivi conta solo quelli a rischio, bloccati o scaduti e altrimenti dice «I tuoi N obiettivi aperti sono nei tempi» (quadro/lenti.ts:627, 639): non confronta l'avanzamento con la quota di tempo trascorsa fra inizio e scadenza, che lo schema conserva (db/migrations/000037_sys_goals_okrs_scaffold.sql:129-132), così un obiettivo al 10% a un mese dalla scadenza risulta nei tempi",
+      "gravita": "media",
+      "classe": "calcolo-che-ignora-il-calendario",
+      "proposta": "Confrontare goal_progress_percent con la quota attesa a oggi fra goal_start_date e goal_due_date e dire in ritardo chi sta sotto di una soglia dichiarata"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il faldone apre alla persona i punteggi calcolati su di lei, come lacune di competenza e capacità (faldone/classi.ts:131, 186), e li mostra come numeri grezzi a due decimali o JSON tagliato a 160 caratteri (components/faldone-vista.tsx:50-62): niente fattori, modello o passo possibile",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Per le classi di punteggio un rimando alla pagina che li spiega in forma da allenatore (/me/analytics, /me/gaps) invece della riga grezza"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non elenca decisioni che la persona deve dare (approvazioni, firme, prese visione)"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è una pagina di controllo degli agenti: è area personale (ADR-0011) e non promette comandi per sospendere, ritirare o approvare agenti"
+    },
+    {
+      "criteri": [
+        "AG-12",
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "il quadro in testa mostra avvisi prodotti da regole SQL a soglia fissa (quadro/lenti.ts:624-663); il percorso di «Risolvi» dice che «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111; components/quadro-insight.tsx:53-64), ma nessun modello ragiona e il nome dell'agente non apre nessuna scheda con mandato, versione e consumo (ADR-0063 D9, D2)",
+      "gravita": "lieve",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Nel percorso chiamare regola ciò che è una regola e dirne la soglia; il nome di un agente compare solo quando un agente vero prepara la proposta, e apre la sua scheda"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "ogni voce del quadro ha titolo, dettaglio e «Risolvi» o il collegamento all'azione (components/quadro-insight.tsx:41-75), ma nessun comando per dire se l'avviso è stato utile o sbagliato e perché: il giudizio non torna a chi lo produce (ADR-0063 D7)",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Per voce: utile, inutile, sbagliato perché; il giudizio si registra e torna alla regola o all'agente che ha prodotto l'avviso"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la persona del faldone si legge con il suo tenant e la lettura passa da canReadOrgTarget sul tenant della riga (faldone/service.ts:233-243)"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "il faldone si legge soltanto"
+    }
+  ]
+}

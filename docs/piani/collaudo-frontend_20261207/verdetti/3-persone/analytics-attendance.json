@@ -1,0 +1,1048 @@
+{
+  "rotta": "/analytics/attendance",
+  "gruppo": "GESTIONE DELLE PERSONE",
+  "sottogruppo": "Tempo di lavoro",
+  "voce": "Presenze",
+  "file": "apps/web/src/app/(authenticated)/analytics/attendance/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «Gestione delle persone» (locales/it/shell.json:7) si legge in maiuscolo"
+    },
+    {
+      "criteri": [
+        "NV-05",
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «Presenze» (locales/it/shell.json:47) e sottogruppo «Tempo di lavoro» (locales/it/shell.json:169) restano con le parole piene in minuscolo",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "Iniziale maiuscola per ogni parola piena della voce e del sottogruppo («Tempo di Lavoro», «Ferie e Permessi»)"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lib/menu-albero.ts:294 la rotta è una voce della barra nel suo ramo"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello della voce: nessun dettaglio da cui tornare"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "lib/agente/pagine-idonee.generated.ts:15 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo di filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina a 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "chiamate e console si leggono solo a pagina aperta",
+      "misura": "processo A: rete e console all'apertura e a ogni comando della pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "PC-01",
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ore lavorate delle persone: stanno nel gruppo GESTIONE DELLE PERSONE"
+    },
+    {
+      "criteri": [
+        "PC-02",
+        "PC-07",
+        "ET-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:125 la pastiglia scrive «Ambito {{kind}}» (locales/it/analytics.json:3) con il codice del livello (TENANT, TEAM, PLATFORM)",
+      "gravita": "lieve",
+      "classe": "ambito-in-codice",
+      "proposta": "«Tutta l'azienda», «La tua catena: Filiale di Bari e sotto», «Tutti i tenant»"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le quattro sorelle di Tempo di lavoro non hanno un'ossatura comune: Presenze e Straordinari sono grafici senza finestra con l'ambito in codice, Ferie e permessi tre tabelle EntityTable senza finestra, Turni tabelle a mano con la finestra da 1 a 12 mesi (packages/shared/src/schemas/shifts.ts:12)",
+      "gravita": "media",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Ossatura comune per Tempo di lavoro: riga di perimetro, finestra uguale (da 1 a 36 mesi), sintesi con eccezioni, andamento, tabella EntityTable"
+    },
+    {
+      "criteri": [
+        "PC-04",
+        "VA-01",
+        "VA-02",
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:130-158 tre riquadri (ore totali, straordinario, ordinarie) di tutta la storia e due grafici: nessuna eccezione, nessuna assenza, nessun confronto con l'orario contrattuale; la pagina non risponde a «dove si lavora troppo o troppo poco?»",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Ore per persona e per unità nel mese contro l'orario contrattuale, assenze e straordinario sopra soglia in testa"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/repository.ts:293-300 i totali sono calcolati dal server con lo stesso filtro delle serie"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/service.ts:52-53 il livello TEAM prende le posizioni del sottoalbero delle unità dirette (modules/dashboard/repository.ts:393-419); chi è TEAM per un dominio funzionale (team_lead, process_owner: lib/scope/domains.ts:109-115) e non dirige unità ha l'elenco vuoto, e modules/analytics/repository.ts:227 con l'elenco vuoto non aggiunge il filtro: vede le ore di tutto il tenant",
+      "gravita": "media",
+      "classe": "perimetro-che-si-allarga-se-vuoto",
+      "proposta": "Elenco vuoto vuol dire nessuna riga; il dominio funzionale vede le attività della sua squadra, non le ore di tutti"
+    },
+    {
+      "criteri": [
+        "VA-07",
+        "PC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/repository.ts:224 per la piattaforma il filtro è TRUE: le ore di tutti i tenant sommate, senza scomposizione per tenant",
+      "gravita": "media",
+      "classe": "mandato-piattaforma-senza-tenant",
+      "proposta": "Scelta del tenant per il mandato di piattaforma, o serie per tenant"
+    },
+    {
+      "criteri": [
+        "PC-08",
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una pagina per le presenze; non è un catalogo"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:143 straordinario dalle presenze",
+      "misura": "su RTL: ore di straordinario delle presenze contro le ore delle richieste approvate (/analytics/overtime) nello stesso mese",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-02",
+        "VD-06",
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/repository.ts:293-300 i riquadri sommano tutta la storia senza finestra e senza dirlo; la data dei dati (generatedAt, modules/analytics/service.ts:104) arriva e non si mostra",
+      "gravita": "media",
+      "classe": "misura-senza-periodo",
+      "proposta": "Finestra in testa (mese, trimestre, 12 e 36 mesi) e data dei dati"
+    },
+    {
+      "criteri": [
+        "VD-03",
+        "ST-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/repository.ts:311-313 senza presenze i totali valgono 0, e page.tsx:130-158 disegna «0 h» prima del vuoto di page.tsx:222-227",
+      "gravita": "lieve",
+      "classe": "zero-per-mancante",
+      "proposta": "Senza presenze, riquadri «—» con il motivo"
+    },
+    {
+      "criteri": [
+        "VD-04",
+        "VD-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "ore per mese dal dato",
+      "misura": "su RTL: ore mensili coerenti con circa 1.700 ore annue a persona del CCNL del credito; nessun picco da caricamento",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:135, 144, 153 unità «h» nei riquadri; assi in ore"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna tabella di righe"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "ore dal dato",
+      "misura": "su RTL: nessuna presenza di prova",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/repository.ts:293-300 totali del server su tutto l'insieme"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/repository.ts:253 mesi dalle date delle presenze",
+      "misura": "su RTL: nessun mese futuro",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna riga di dettaglio"
+    },
+    {
+      "criteri": [
+        "VA-03",
+        "VA-08",
+        "VA-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun confronto con il mese prima o l'anno prima, nessuna graduatoria delle unità per scostamento, nessuna proiezione",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Scostamento dall'orario contrattuale per unità, ordinato per impatto, con l'anno prima"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:163-187 andamento mensile delle ore"
+    },
+    {
+      "criteri": [
+        "VA-05",
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro dell'area «assenze» (lib/quadro-aree.ts:29) porta qui i «giorni di assenza negli ultimi 30 giorni» con l'azione «Presenze» (modules/quadro/lenti.ts:324-338), ma la pagina non mostra assenze: solo ore lavorate",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Le assenze nella pagina delle presenze (giorni per tipo, per unità, nel mese), oppure l'azione verso dove sono"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/repository.ts:254-256 le ore ordinarie per mese arrivano (regularHours) e il grafico le lascia fuori (page.tsx:169-172)",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Ore ordinarie e straordinarie impilate per mese"
+    },
+    {
+      "criteri": [
+        "VA-07",
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/repository.ts:276-287 «Ore totali per unità organizzativa» (locales/it/analytics.json:53) mette tutte le ore di una persona sotto l'unità di oggi: chi ha cambiato unità porta con sé la sua storia",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Ore per l'unità del momento in cui sono state lavorate, o titolo «per unità attuale della persona»"
+    },
+    {
+      "criteri": [
+        "VA-10",
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "riquadri e due grafici, niente di superfluo"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:189-219 dall'unità non si va alle persone né al mese; i grafici non hanno un gestore del clic (app/(authenticated)/_charts-client.tsx:330-339): non si scende dal mese o dall'unità alle persone",
+      "gravita": "lieve",
+      "classe": "grafico-statico",
+      "proposta": "Clic sull'unità o sul mese verso le persone e le loro presenze"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/service.ts:104 generatedAt arriva e non si mostra",
+      "gravita": "lieve",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Data dei dati sotto il titolo"
+    },
+    {
+      "criteri": [
+        "VA-14",
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano e nessuna coda"
+    },
+    {
+      "criteri": [
+        "RA-01",
+        "RA-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:168-182 linea per l'andamento, page.tsx:198-209 barre per il confronto fra unità"
+    },
+    {
+      "criteri": [
+        "RA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "i grafici non hanno un gestore del clic (app/(authenticated)/_charts-client.tsx:330-339): non si scende dal mese o dall'unità alle persone",
+      "gravita": "lieve",
+      "classe": "grafico-statico",
+      "proposta": "Grafici che portano alle persone"
+    },
+    {
+      "criteri": [
+        "RA-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:200 altezza 280 per tutte le unità del perimetro",
+      "misura": "processo A: con il mandato HR di RTL tutte le unità si leggono, senza etichette tagliate",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "RA-05",
+        "RA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:34 e 180 i mesi arrivano come «2026-03» (modules/analytics/repository.ts:253) e così compaiono sull'asse e nella tabella",
+      "gravita": "lieve",
+      "classe": "periodo-grezzo-a-video",
+      "proposta": "«mar 2026»"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:49 e 57 due serie con due colori di palette fissi"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:134, 143, 152 ore arrotondate all'unità"
+    },
+    {
+      "criteri": [
+        "RA-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:38-41 asse di valore da zero"
+    },
+    {
+      "criteri": [
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun organigramma né grafo"
+    },
+    {
+      "criteri": [
+        "ET-01",
+        "ET-08",
+        "NV-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Presenze» (locales/it/shell.json:47), titolo «Presenze e straordinari» (locales/it/analytics.json:40)",
+      "gravita": "lieve",
+      "classe": "titolo-diverso-dalla-voce",
+      "proposta": "Titolo uguale alla voce"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/analytics.json:44, 46, 48 ogni riquadro dice che cosa somma"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/repository.ts:272 l'unità mancante è il testo italiano «(senza unità)» scritto nella query",
+      "gravita": "lieve",
+      "classe": "testo-composto-nel-server",
+      "proposta": "Codice dal server, testo dalla traduzione"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la stessa pagina si chiama «Presenze» (locales/it/shell.json:47), «Presenze e straordinari» (locales/it/analytics.json:40) e «Analisi presenze» (locales/it/analytics.json:198)",
+      "gravita": "lieve",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Un nome solo"
+    },
+    {
+      "criteri": [
+        "ET-06",
+        "ET-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun nome di persona; plurali delle ore fissati dalle unità"
+    },
+    {
+      "criteri": [
+        "ET-09",
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/analytics.json:58 «Non ci sono presenze registrate nel tuo ambito al momento.»: non dice il passo dopo",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Dire chi registra le presenze e dove"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:132-156 la descrizione dei riquadri",
+      "misura": "processo A: l'aiuto sui riquadri spiega la misura, non la parola",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "un nome per concetto"
+    },
+    {
+      "criteri": [
+        "TB-01",
+        "TB-02",
+        "TB-03",
+        "TB-04",
+        "TB-05",
+        "TB-06",
+        "TB-07",
+        "TB-08",
+        "TB-09",
+        "TB-10",
+        "TB-11",
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna tabella: le tabelle equivalenti dei grafici sono del componente comune"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:130 riquadri in griglia di uguale altezza"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pagina corta"
+    },
+    {
+      "criteri": [
+        "SP-04",
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:118-128 PageHeader e `max-w-7xl` comuni"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "riquadri, poi andamento, poi unità"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo di scrittura"
+    },
+    {
+      "criteri": [
+        "IN-01",
+        "IN-02",
+        "IN-03",
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando: solo lettura"
+    },
+    {
+      "criteri": [
+        "IN-04",
+        "IN-05",
+        "IN-06",
+        "IN-08",
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione né finestra"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun filtro o scheda da ricordare"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "la rotta chiede `analytics:view` (modules/analytics/routes.ts:58), che hanno anche TENANT_ADMIN, BLUEPRINT_MANAGER e PROCESS_OWNER (db/migrations/000057_analytics_permission_seed.sql:24-27); la voce dichiara PERSONAL (db/migrations/000315_classi_di_dato_delle_voci_di_menu.sql:105)",
+      "misura": "processo A: con un Responsabile del modello di RTL la voce compare e che cosa mostra",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:99-112 caricamento ed errore senza intestazione, con la rotella di components/stato-pagina.tsx:32-46",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Intestazione sempre presente e scheletro dei riquadri e dei grafici"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:109 StatoErrore con «Riprova»"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "components/stato-pagina.tsx:130 un 403 diventa accesso negato",
+      "misura": "processo A: con un ruolo senza analytics:view",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/repository.ts:247-300 tre letture su tutte le presenze della storia",
+      "misura": "processo A: tempo alla pagina utilizzabile con il mandato HR di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna frase di sintesi sulle presenze: il quadro parla di assenze, non di ore",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una frase: dove le ore escono dall'orario e perché"
+    },
+    {
+      "criteri": [
+        "AG-02",
+        "AG-03",
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "il quadro del guscio cita già la regola; nessuna proposta da confermare"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente grezzo"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "rotta /v1/analytics/attendance",
+      "misura": "processo A: l'assistente legge le stesse ore con lo stesso perimetro",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "serie distinte dalla legenda e dalla tabella equivalente"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:174 e 201 nome accessibile dei grafici"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "riquadri e tabelle equivalenti leggibili"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo h1 e sezioni h2 (page.tsx:163, 190)"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ore lavorate: classe PERSONAL, nessun dato retributivo"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pagina di aggregati, nessun nome"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione"
+    },
+    {
+      "criteri": [
+        "MK-01",
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Workday dà al capo un cruscotto con saldi e analisi del tempo («Time and absence dashboard showing time off balances and time analysis», https://www.workday.com/en-au/products/workforce-management/absence.html) e il calendario settimanale delle assenze dei suoi riporti (Time Off and Leave Calendar, https://doc.workday.com/admin-guide/en-us/human-capital-management/absence/time-off/time-off-reports-and-dashboards/ang1502721059774.html), letti il 2026-12-07; qui ore sommate da sempre",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Presenze del mese con eccezioni e chi è assente oggi"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "grafici dal dato",
+      "misura": "su RTL: grafici pieni con il mandato HR",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "EChartsCard e StatsCard comuni"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "sys_attendance",
+      "misura": "su RTL: presenze dell'ultimo mese, non solo della storia caricata",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/analytics.json:52 «eventuali picchi mensili (import massivi) restano in scala reale» parla a chi carica i dati",
+      "gravita": "lieve",
+      "classe": "testo-tecnico-a-video",
+      "proposta": "Togliere la nota o dire che cosa significa per chi legge"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro dell'area «assenze» (lib/quadro-aree.ts:29) porta qui i «giorni di assenza negli ultimi 30 giorni» con l'azione «Presenze» (modules/quadro/lenti.ts:324-338), ma la pagina non mostra assenze: solo ore lavorate",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Le assenze nella pagina delle presenze (giorni per tipo, per unità, nel mese), oppure l'azione verso dove sono"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina mostra ore lavorate, non raggiungimenti"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra regole, permessi o impostazioni come in vigore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro di questa pagina, area «assenze» (lib/quadro-aree.ts:29), porta lo stesso segnale: quadro/lenti.ts:309-311 segnala chi ha più di 20 giorni di ferie da godere in qualunque mese dell'anno, contando anche la quota non ancora maturata: a gennaio quasi tutti, a novembre in ritardo",
+      "gravita": "media",
+      "classe": "calcolo-che-ignora-il-calendario",
+      "proposta": "Confrontare il residuo con la quota attesa alla data (maturato meno goduto rispetto al mese) e con le scadenze di legge, non con un numero fisso"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro di questa pagina porta lo stesso segnale (lib/quadro-aree.ts:29): quadro/lenti.ts:317-318 dice che le ferie accumulate «vanno pianificate» senza la norma da cui nasce l'obbligo (D.Lgs. 66/2003 art. 10: due settimane nell'anno, il resto entro i diciotto mesi successivi) né la scadenza che ne deriva per ciascuna persona",
+      "gravita": "lieve",
+      "classe": "obbligo-senza-norma",
+      "proposta": "Citare la norma nel segnale e contare le persone per scadenza (anno in corso, diciotto mesi)"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra a chi guarda un punteggio calcolato su di lui"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è divisa in schede"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il conto delle richieste in attesa viene dalla tabella delle richieste (quadro/lenti.ts:288-291) e il percorso legge i passi aperti a nome di chi guarda (quadro/risoluzione.ts:50-56), non gli avvisi"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le tre lenti delle assenze contano sul perimetro di chi guarda (quadro/lenti.ts:24-28): nessuna è esclusa e contata come fatta"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lib/quadro-aree.ts:29 dà a una pagina sulle ore lavorate le lenti delle assenze, cioè richieste da approvare e ferie accumulate (quadro/lenti.ts:285-322); e chi arriva con analytics:view senza essere HR né capo (db/migrations/000057_analytics_permission_seed.sql:22-29) è `self` e riceve il ripiego personale (quadro/service.ts:61-65)",
+      "gravita": "media",
+      "classe": "segnali-non-pertinenti-alla-pagina",
+      "proposta": "Dare alla pagina lenti sulle ore (straordinari, presenze mancanti) e lasciare le assenze alla loro pagina"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha campi mascherati"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce dichiara PERSONAL (db/migrations/000315_classi_di_dato_delle_voci_di_menu.sql:105)"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "BLUEPRINT_MANAGER e PROCESS_OWNER hanno analytics:view (db/migrations/000057_analytics_permission_seed.sql:22-29) e il livello TENANT delle analisi (scope/domains.ts:267-271, :351-352): leggono le ore di tutto il cliente, filtrate solo per tenant (analytics/repository.ts:223-227)",
+      "gravita": "media",
+      "classe": "mandato-non-hr-su-dato-sensibile",
+      "proposta": "Togliere BLUEPRINT_MANAGER e PROCESS_OWNER dal livello TENANT delle analisi sulle persone, o mascherare per loro i dati di persona"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/repository.ts:226 filtra il tenant delle presenze per chi non è di piattaforma"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le ore di una persona nei turni seguono il perimetro organizzativo (shifts/service.ts:24-27), qui il livello delle analisi (scope/domains.ts:351-352), che per BLUEPRINT_MANAGER e PROCESS_OWNER è tutto il cliente: lo stesso dato si vede in una pagina e non nell'altra",
+      "gravita": "lieve",
+      "classe": "regola-di-riservatezza-contraddittoria",
+      "proposta": "Una sola regola per le ore di una persona: il perimetro organizzativo, anche nelle analisi"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "in questa pagina la persona non scrive niente di sé"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra previsioni né proiezioni"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari: non c'è un'ipotesi da porre"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di governo degli agenti: non c'è un agente da sospendere, riprendere o limitare"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/risoluzione.ts:111 il primo passo del percorso aperto da «Risolvi» (components/quadro-insight.tsx:53-63) dice «L'agente di area elenca che cosa è fuori posto e propone la correzione», ma chi elenca è una query SQL con soglie fisse (quadro/lenti.ts:4-7): una regola presentata come agente",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Chiamare il passo «Regola del quadro» e dire quale query conta, finché un agente con nome e scheda non fa davvero quel lavoro"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/risoluzione.ts:111 nomina «l'agente di area» senza un nome e senza un rimando alla sua scheda: chi guarda non sa quale Capo di divisione (ADR-0063) firma il segnale né dove leggerne il mandato",
+      "gravita": "lieve",
+      "classe": "organizzazione-ghost-senza-agenti",
+      "proposta": "Dare a ogni segnale l'agente che lo produce, con il nome e il collegamento alla sua scheda; finché l'agente non esiste, non nominarlo"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "shared/src/schemas/quadro.ts:39-51 l'insight non ha un campo di giudizio, e la voce del quadro (components/quadro-insight.tsx:34-77) offre solo «Risolvi» o il rimando: chi riceve il segnale non può dire se è stato utile né perché",
+      "gravita": "media",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Aggiungere a ogni voce del quadro «utile / inutile / sbagliato perché…», con una rotta che registri il giudizio e lo restituisca alla lente o all'agente (ADR-0063 D7)"
+    }
+  ]
+}

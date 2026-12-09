@@ -1,0 +1,29 @@
+# Template — placeholders (@@...@@) are rendered by scripts/vm-bootstrap.sh / vm-deploy.sh.
+# Do NOT install this file directly; run the bootstrap/deploy script instead.
+#
+# ADR-0065 D9 (RAG plan, item R5): the assistant's library refresh. A ONE-SHOT that reruns the two
+# loaders (shelf 1 from the repository of the copy in service, shelves 2 and 3 of every tenant):
+# each compares the fingerprint of every source and rewrites only what changed, so an RTL change is
+# searchable in its new form within 15 minutes and the first round after a release brings the new
+# ADRs and wiki. Writes one closed row per round in sys.sys_assistant_knowledge_refresh_queue, which
+# the freshness check of docs/kb/tools/db_health.py reads. Without VOYAGE_API_KEY vectors are
+# skipped and search stays lexical; the round does not fail. Activated by the 15-minute .timer.
+[Unit]
+Description=Heuresys Advanced — aggiornamento della biblioteca dell'assistente (R5, one-shot)
+Documentation=https://github.com/Spen-Zosky/heuresys-advanced
+OnFailure=heuresys-unit-failure@%n.service
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=@@REPO_DIR@@/apps/api
+Environment=PATH=@@NODE_BIN@@:/usr/local/bin:/usr/bin:/bin
+Environment=NODE_ENV=production
+Environment=HEURESYS_REPO_ROOT=@@REPO_DIR@@
+ExecStart=@@NODE_BIN@@/pnpm assistant-knowledge:aggiorna
+# A round that does not end in 10 minutes is a fault: the next one starts from scratch.
+TimeoutStartSec=600
+Nice=10

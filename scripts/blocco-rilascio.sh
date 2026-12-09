@@ -13,8 +13,11 @@
 # Chi lo legge:
 #   - scripts/atlante-automatico.sh: non apre e non unisce PR finche' c'e';
 #   - lo stato di commit «rilascio-libero» sulle PR aperte (failure con il blocco, success senza),
-#     pubblicato da `riconcilia` e dal workflow .github/workflows/rilascio-libero.yml: con il
-#     controllo richiesto su main, nessuna PR si unisce durante un rilascio armato.
+#     pubblicato da `riconcilia` (a ogni giro di deploy-watch, dalla VM): con il controllo richiesto
+#     su main, nessuna PR si unisce durante un rilascio armato.
+# 2026-12-07: le PR aperte o spinte dopo l'ultimo cambio di stato le copriva il workflow
+# rilascio-libero.yml (pull_request_target), che GitHub non avvia piu' sui repository pubblici: ora
+# `riconcilia` controlla a ogni giro ogni testa aperta e pubblica dove lo stato manca o e' diverso.
 #
 # Uso:
 #   bash scripts/blocco-rilascio.sh arma <sha>        scrive il blocco (rilascia.sh, dopo l'armo)
@@ -22,7 +25,13 @@
 #   bash scripts/blocco-rilascio.sh attivo            esce 0 se il blocco c'e' e non e' scaduto
 #   bash scripts/blocco-rilascio.sh riconcilia [sha-in-produzione]
 #        toglie il blocco se quello sha e' il commit armato o se e' scaduto, poi, se lo stato e'
-#        cambiato dall'ultima volta, ripubblica «rilascio-libero» su tutte le PR aperte
+#        cambiato dall'ultima volta, ripubblica «rilascio-libero» su tutte le PR aperte; altrimenti
+#        pubblica solo sulle teste aperte che non ce l'hanno o ce l'hanno diverso (GitHub limita gli
+#        stati per commit: dove e' gia' giusto non si ripubblica)
+#        FINESTRA NOTA (fino al giro dopo, al massimo il periodo di deploy-watch, 5 minuti): un commit
+#        che ha gia' «success», la cui PR era chiusa quando il rilascio si e' armato e viene riaperta
+#        (o riusato da una PR nuova) subito dopo, resta «success» finche' `riconcilia` non ripassa e
+#        pubblica «failure». Si accetta: main resta comunque ferma per accordo durante un rilascio armato.
 #   bash scripts/blocco-rilascio.sh stato-pr <sha>    pubblica «rilascio-libero» su un solo commit
 #
 # Env: BLOCCO_FILE (default ~/.local/state/heuresys-advanced/rilascio-armato) · BLOCCO_SCADENZA
@@ -71,17 +80,39 @@ stato_corrente() {
   if attivo; then echo "bloccato:$(sha_bloccato)"; else echo "libero"; fi
 }
 
-pubblica_tutte() {
-  local stato="$1" st desc sha
-  case "$stato" in
-    bloccato:*) st=failure; desc="rilascio armato su ${stato#bloccato:}: main fermo fino a DEPLOYATO" ;;
-    *)          st=success; desc="nessun rilascio armato" ;;
+esito_di() {  # esito_di <stato> -> imposta ST e DESC (lo stato di commit da pubblicare)
+  case "$1" in
+    bloccato:*) ST=failure; DESC="rilascio armato su ${1#bloccato:}: main fermo fino a DEPLOYATO" ;;
+    *)          ST=success; DESC="nessun rilascio armato" ;;
   esac
-  desc="${desc:0:140}"
+  DESC="${DESC:0:140}"
+}
+
+pubblica_tutte() {
+  local sha
+  esito_di "$1"
   "$GH" pr list --repo "$REPO" --state open --limit 200 --json headRefOid -q '.[].headRefOid' \
     | while read -r sha; do
-        [ -n "$sha" ] && { pubblica "$sha" "$st" "$desc" || say "non pubblicato su ${sha:0:8}"; }
+        [ -n "$sha" ] && { pubblica "$sha" "$ST" "$DESC" || say "non pubblicato su ${sha:0:8}"; }
       done
+}
+
+# Pubblica solo sulle teste aperte senza «rilascio-libero» o con uno stato diverso da quello atteso.
+assicura_aperte() {
+  local elenco sha ha filtro
+  esito_di "$1"
+  filtro=".[] | \"\\(.headRefOid) \\([.statusCheckRollup[]? | select(.context == \"$CONTESTO\") | .state] | first // \"MANCA\")\""
+  elenco="$("$GH" pr list --repo "$REPO" --state open --limit 200 --json headRefOid,statusCheckRollup -q "$filtro")" \
+    || return 1
+  while read -r sha ha; do
+    [ -n "$sha" ] || continue
+    [ "${ha,,}" = "$ST" ] && continue
+    if pubblica "$sha" "$ST" "$DESC"; then
+      say "$CONTESTO: $ST su ${sha:0:8} (era ${ha:-MANCA})"
+    else
+      say "non pubblicato su ${sha:0:8}"
+    fi
+  done <<<"$elenco"
 }
 
 cmd="${1:-}"; shift || true
@@ -153,6 +184,9 @@ case "$cmd" in
       else
         say "«$CONTESTO» non ripubblicato (gh non risponde su questa macchina): riprovo al prossimo giro"
       fi
+    else
+      # stato invariato: restano da coprire le PR aperte o spinte dopo l'ultima pubblicazione
+      assicura_aperte "$stato" || say "«$CONTESTO» non controllato (gh non risponde): riprovo al prossimo giro"
     fi
     ;;
   stato-pr)

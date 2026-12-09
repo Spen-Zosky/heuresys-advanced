@@ -1,0 +1,1383 @@
+{
+ "rotta": "/career-paths",
+ "gruppo": "GESTIONE DELLE PERSONE",
+ "sottogruppo": "Prestazioni e talento › Sviluppo",
+ "voce": "Percorsi di carriera",
+ "file": "apps/web/src/app/(authenticated)/career-paths/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:85-111 percorsi, bacini e candidati del tenant"
+  },
+  {
+   "criteri": [
+    "PC-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:159-164 il perimetro non si dichiara: modules/career-paths/service.ts:20-29 mostra i percorsi globali e quelli del tenant insieme",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Riga «percorsi del modello e di RTL Bank»"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "sorelle di Sviluppo con ossature diverse: tabelle a pannello, elenchi a mano, carte, riquadri e griglie (tavola delle sorelle nella scheda)",
+   "gravita": "media",
+   "classe": "sottogruppo-sviluppo-disomogeneo",
+   "proposta": "Ossatura comune per Sviluppo: riga di perimetro, sintesi con eccezioni, andamento, dettaglio"
+  },
+  {
+   "criteri": [
+    "PC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:46-51 solo l'elenco dei percorsi",
+   "gravita": "media",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Per percorso: tappe, persone in cammino, tempi medi"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:164 pagine del server",
+   "misura": "su RTL: percorsi contati uguali al total di GET /v1/career-paths",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/successor-candidates/service.ts:32-47 candidati per catena; modules/succession-pools/service.ts:26-36 bacini per titolare; permessi in db/migrations/000005_auth_foundation.sql:348, 476 e 521"
+  },
+  {
+   "criteri": [
+    "PC-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il perimetro non si legge",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Riga di perimetro"
+  },
+  {
+   "criteri": [
+    "PC-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "career-paths/page.tsx monta la sola scheda «paths» di career-succession/_vista.tsx, che /career-succession mostra già",
+   "gravita": "media",
+   "classe": "pagina-doppione",
+   "proposta": "Una pagina con schede nell'indirizzo e una voce; oppure pagine senza sovrapposizioni"
+  },
+  {
+   "criteri": [
+    "PC-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/career-paths/service.ts:20-29 percorsi globali e del tenant insieme, e `isGlobal` non si mostra: il tenant non sa quali sono suoi né sceglie quali adottare",
+   "gravita": "media",
+   "classe": "catalogo-senza-scelta-del-tenant",
+   "proposta": "Distinguere i percorsi del modello e quelli adottati dal tenant"
+  },
+  {
+   "criteri": [
+    "VD-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun numero oltre al conteggio"
+  },
+  {
+   "criteri": [
+    "VD-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna data dei dati",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Data dei dati"
+  },
+  {
+   "criteri": [
+    "VD-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun campo mascherato"
+  },
+  {
+   "criteri": [
+    "VD-04"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "dati delle successioni",
+   "misura": "su RTL: distribuzione credibile dei livelli di prontezza",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "VD-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna misura"
+  },
+  {
+   "criteri": [
+    "VD-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "fotografia di oggi"
+  },
+  {
+   "criteri": [
+    "VD-07"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "nomi e titoli dal dato",
+   "misura": "su RTL: nomi coerenti con una banca",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:46-51 nome e tipo",
+   "misura": "su RTL: percorsi senza tipo",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "VD-09"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "righe dal dato",
+   "misura": "su RTL: nessuna riga di prova o di collaudo",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:164, 182 e 217 pagine del server"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna data a video"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "una riga per candidato e bacino",
+   "misura": "su RTL: la stessa persona due volte nello stesso bacino",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "VA-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la domanda «quali percorsi ha davanti una persona, e chi li sta facendo?» non ha risposta: nome e tipo soltanto",
+   "gravita": "media",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Tappe e persone per percorso"
+  },
+  {
+   "criteri": [
+    "VA-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "un elenco di nomi di percorso",
+   "gravita": "media",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Vedi VA-01"
+  },
+  {
+   "criteri": [
+    "VA-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "catalogo di percorsi"
+  },
+  {
+   "criteri": [
+    "VA-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "catalogo di percorsi"
+  },
+  {
+   "criteri": [
+    "VA-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "catalogo di percorsi"
+  },
+  {
+   "criteri": [
+    "VA-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le tappe del percorso restano nell'API",
+   "gravita": "media",
+   "classe": "dato-disponibile-non-usato",
+   "proposta": "Tappe sotto il percorso"
+  },
+  {
+   "criteri": [
+    "VA-07"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "catalogo di percorsi"
+  },
+  {
+   "criteri": [
+    "VA-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "catalogo di percorsi"
+  },
+  {
+   "criteri": [
+    "VA-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "catalogo di percorsi"
+  },
+  {
+   "criteri": [
+    "VA-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun riquadro"
+  },
+  {
+   "criteri": [
+    "VA-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "colonne usate"
+  },
+  {
+   "criteri": [
+    "VA-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il percorso non si apre",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Clic verso le tappe"
+  },
+  {
+   "criteri": [
+    "VA-13"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "modules/career-paths/repository.ts:55-58 campi del percorso",
+   "misura": "processo A: campi restituiti da GET /v1/career-paths e non mostrati",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "VA-14"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non è un piano con fasi e scadenze"
+  },
+  {
+   "criteri": [
+    "VA-15"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non è una coda di decisioni"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tabella per un catalogo"
+  },
+  {
+   "criteri": [
+    "RA-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:42-44 i codici interni non si mostrano"
+  },
+  {
+   "criteri": [
+    "RA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun numero grezzo"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "stati con EnumStatusPill",
+   "misura": "processo A: colori di stato costanti",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "RA-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun decimale"
+  },
+  {
+   "criteri": [
+    "RA-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun organigramma o grafo"
+  },
+  {
+   "criteri": [
+    "RA-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun legame disegnato"
+  },
+  {
+   "criteri": [
+    "ET-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "locales/it/hr.json career.pagine.percorsi.descrizione «I percorsi fra mansioni, con le loro tappe», ma la tabella non mostra tappe e il modulo chiede «Dalla posizione / Alla posizione» (career-succession/gestione.tsx:212-215); più il rimando ad «Approfondimenti» di career.description",
+   "gravita": "lieve",
+   "classe": "etichetta-che-inganna",
+   "proposta": "Descrizione uguale a ciò che si vede"
+  },
+  {
+   "criteri": [
+    "ET-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun indicatore"
+  },
+  {
+   "criteri": [
+    "ET-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:42-44 codici nascosti"
+  },
+  {
+   "criteri": [
+    "ET-04"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "testi in locales/it e locales/en",
+   "misura": "processo A: pagina in inglese",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "mansioni nella descrizione, posizioni nel modulo (career-succession/gestione.tsx:212-215)",
+   "gravita": "lieve",
+   "classe": "un-concetto-molti-nomi",
+   "proposta": "Un termine"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/successor-candidates/repository.ts:101 «Cognome, Nome»"
+  },
+  {
+   "criteri": [
+    "ET-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "conteggi con le forme singolare e plurale di i18next"
+  },
+  {
+   "criteri": [
+    "ET-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "titolo «Percorsi di carriera» (locales/it/hr.json career.pagine.percorsi.titolo)"
+  },
+  {
+   "criteri": [
+    "ET-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "vuoti delle tabelle in parole"
+  },
+  {
+   "criteri": [
+    "ET-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "colonne descrittive"
+  },
+  {
+   "criteri": [
+    "ET-11"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "lib/glossario.ts:45-56 `spiegazioneDi` lega l'aiuto all'intestazione per parola (components/spiegazione.tsx:58-69)",
+   "misura": "processo A: aiuto sulle intestazioni Nome e Tipo",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "ET-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "la prontezza non compare su questa pagina"
+  },
+  {
+   "criteri": [
+    "TB-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:46-51 nome e tipo soltanto: mancano posizione di partenza, di arrivo e tappe",
+   "gravita": "media",
+   "classe": "dato-disponibile-non-usato",
+   "proposta": "Colonne: da, a, tappe, persone in cammino"
+  },
+  {
+   "criteri": [
+    "TB-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "intestazioni brevi"
+  },
+  {
+   "criteri": [
+    "TB-03"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+   "misura": "processo A: schermata a 1440 px delle tabelle",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "TB-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:205-216 sotto md le righe si ripiegano; nessuna tabella più larga della pagina nel codice"
+  },
+  {
+   "criteri": [
+    "TB-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:164, 182 e 217 pagine del server"
+  },
+  {
+   "criteri": [
+    "TB-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun ordinamento; percorsi e bacini per nome (modules/career-paths/repository.ts:85, modules/succession-pools/repository.ts:108)",
+   "gravita": "lieve",
+   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+   "proposta": "Ordinamento per criticità della posizione e prontezza"
+  },
+  {
+   "criteri": [
+    "TB-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna ricerca né filtro",
+   "gravita": "media",
+   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+   "proposta": "Ricerca per persona e posizione, filtro per prontezza"
+  },
+  {
+   "criteri": [
+    "TB-08"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "stato nelle colonne",
+   "misura": "processo A: lo stato chiude la riga",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "TB-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:200-201 una colonna vuota in tutte le righe esce dalla tabella"
+  },
+  {
+   "criteri": [
+    "TB-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:266-271 senza `onRowClick` il clic sulla riga apre la «scheda della riga» e components/data-table-panel.tsx:296-311 la riempie con le stesse colonne già visibili (MODALE.media, lib/modale.ts:25): niente in più",
+   "gravita": "media",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "La riga apre la sua catena (persona, ciclo, posizione) o la scheda ampia con ciò che la riga non mostra"
+  },
+  {
+   "criteri": [
+    "TB-11"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
+   "misura": "processo A: schermata a 390 px",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "TB-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna colonna da sommare"
+  },
+  {
+   "criteri": [
+    "SP-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "tabelle una per scheda"
+  },
+  {
+   "criteri": [
+    "SP-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il primo schermo è un elenco di nomi",
+   "gravita": "lieve",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Sintesi dei percorsi"
+  },
+  {
+   "criteri": [
+    "SP-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "una scheda"
+  },
+  {
+   "criteri": [
+    "SP-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:141 PageHeader"
+  },
+  {
+   "criteri": [
+    "SP-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:140 `max-w-7xl`"
+  },
+  {
+   "criteri": [
+    "SP-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "catalogo senza eccezioni"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "SP-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:139-155 titolo e schede vengono prima dei moduli di gestione (career-succession/gestione.tsx)"
+  },
+  {
+   "criteri": [
+    "IN-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:266-271 senza `onRowClick` il clic sulla riga apre la «scheda della riga» e components/data-table-panel.tsx:296-311 la riempie con le stesse colonne già visibili (MODALE.media, lib/modale.ts:25): niente in più",
+   "gravita": "media",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "Clic sulla riga verso la catena della riga"
+  },
+  {
+   "criteri": [
+    "IN-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "le tendine dei moduli di gestione scelgono fra le sole righe della pagina corrente (career-succession/gestione.tsx:78, 264 e 382): un percorso, un bacino o un candidato oltre la prima pagina non si può modificare",
+   "gravita": "media",
+   "classe": "nome-risolto-sulla-pagina-corrente",
+   "proposta": "Tendine con ricerca sul server"
+  },
+  {
+   "criteri": [
+    "IN-03"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "moduli di gestione mostrati nella vista",
+   "misura": "processo A: un ruolo con sola lettura non vede i moduli, o la scrittura non finisce in 403",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "IN-04"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "scritture dei moduli",
+   "misura": "processo A: dopo la scrittura la tabella mostra il cambio",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "IN-05"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "scritture brevi",
+   "misura": "processo A: pulsanti bloccati durante la scrittura",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "IN-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:296 la scheda della riga usa MODALE.media (lib/modale.ts:25) e ripete le colonne",
+   "gravita": "lieve",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "Scheda ampia (MODALE.grande) con la catena"
+  },
+  {
+   "criteri": [
+    "IN-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:259 la riga è cliccabile e lo sembra"
+  },
+  {
+   "criteri": [
+    "IN-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "career-succession/gestione.tsx:114-133, 285-294 e 403-416 creazioni e modifiche (POST, PATCH, PUT) partono senza conferma; solo le cancellazioni la chiedono (career-succession/gestione.tsx:235, 365 e 465)",
+   "gravita": "media",
+   "classe": "scrittura-senza-conferma",
+   "proposta": "Conferma con riepilogo per creazioni e modifiche"
+  },
+  {
+   "criteri": [
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "career-succession/_vista.tsx:85 la scheda interna è nello stato della pagina, non nell'indirizzo",
+   "gravita": "lieve",
+   "classe": "stato-non-nell-indirizzo",
+   "proposta": "Scheda nell'indirizzo"
+  },
+  {
+   "criteri": [
+    "IN-11"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "moduli di gestione",
+   "misura": "processo A: il bacino creato compare nella sua tabella",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` mette maiuscola la sola prima lettera: «Percorsi di carriera» ha più parole piene",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "Iniziale maiuscola per ogni parola piena della voce"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "voce e titolo «Percorsi di carriera»"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "permesso dei percorsi",
+   "misura": "voce visibile con career-path:read (db/migrations/000005_auth_foundation.sql:348)",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "NV-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "NV-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "lib/menu-albero.ts:311 voce della barra nel ramo talento_sviluppo"
+  },
+  {
+   "criteri": [
+    "NV-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "pagina di primo livello: la voce della barra dice dove si è"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "sviluppo delle persone in Sviluppo"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:144-146 (tabelle di career-succession/_vista.tsx:159-217); components/stato-pagina.tsx:32-46 StatoCaricamento è una riga con la rotella, non lo scheletro della pagina",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro con la forma della pagina (Skeleton di @heuresys/ui)"
+  },
+  {
+   "criteri": [
+    "ST-02"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "vuoti delle tabelle",
+   "misura": "processo A: scheda senza righe",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "ST-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:147-157 StatoErrore per tabella"
+  },
+  {
+   "criteri": [
+    "ST-04"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "StatoErrore",
+   "misura": "processo A: ruolo senza i permessi delle successioni",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "ST-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "una lettura"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+   "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "errori di rete e console si vedono solo dal vivo",
+   "misura": "processo A: console e chiamate /v1/*",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "AG-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale degli agenti: posizioni critiche senza successore pronto, bacini vuoti, candidati fermi allo stesso livello da anni",
+   "gravita": "grave",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Segnali del Capo HR ghost sulle posizioni critiche scoperte, con la proposta di candidati (dal calcolo della prontezza)"
+  },
+  {
+   "criteri": [
+    "AG-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale d'agente a video"
+  },
+  {
+   "criteri": [
+    "AG-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna proposta d'agente a video"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "chi ha creato o cambiato un percorso non si vede",
+   "gravita": "lieve",
+   "classe": "nessun-registro-delle-modifiche",
+   "proposta": "Autore e data"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "AG-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun testo d'agente a video"
+  },
+  {
+   "criteri": [
+    "AG-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la pagina non apre con una sintesi in frase",
+   "gravita": "media",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Una o due frasi generate sui dati del perimetro: che cosa non torna, dove, che cosa fare"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "rotte /v1/career-paths, /v1/succession-pools, /v1/successor-candidates",
+   "misura": "processo A: l'assistente aggiunge un candidato e chiede conferma",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "AG-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna approvazione di una proposta d'agente"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "contrasto e tastiera si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "AC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "stato in parole"
+  },
+  {
+   "criteri": [
+    "AC-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "collegamenti e moduli con testo"
+  },
+  {
+   "criteri": [
+    "AC-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:247 corpo `text-sm`"
+  },
+  {
+   "criteri": [
+    "AC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "PageHeader con il titolo h1 (components/intestazione-pagina)"
+  },
+  {
+   "criteri": [
+    "RS-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun dato sensibile"
+  },
+  {
+   "criteri": [
+    "RS-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun aggregato"
+  },
+  {
+   "criteri": [
+    "RS-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun dato personale"
+  },
+  {
+   "criteri": [
+    "RS-04"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "moduli di gestione",
+   "misura": "processo A: i moduli compaiono solo a chi può scrivere",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "MK-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nel mercato i percorsi sono legati ai profili e alle persone (Workday: rapporti «Find Positions Without Succession Plan», «Succession Plans for Critical Positions», «View Succession Plan for Position» (candidati con la prontezza) e «Succession Pool Membership Tracking» (chi ha aggiunto o tolto, quando) (https://doc.workday.com/admin-guide/en-us/human-capital-management/talent/succession/tre1456350736583.html, letto il 2026-12-07); SAP SuccessFactors: Succession Org Chart e confronto dei successori affiancati (https://help.sap.com/docs/successfactors-succession-and-development/implementing-and-managing-succession/succession-planning-with-sap-successfactors-succession-planning, letto il 2026-12-07)); qui un elenco di nomi",
+   "gravita": "media",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Percorso con tappe, requisiti e persone"
+  },
+  {
+   "criteri": [
+    "MK-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "un elenco di nomi di percorso",
+   "gravita": "media",
+   "classe": "configurazione-come-elenco-di-righe",
+   "proposta": "Vedi MK-01"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "percorsi dal dato",
+   "misura": "su RTL: percorsi del tenant presenti, non solo quelli globali",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "MK-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna storia delle successioni",
+   "gravita": "lieve",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Andamento della copertura"
+  },
+  {
+   "criteri": [
+    "MK-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "due barre di schede una sull'altra e moduli di gestione sotto le tabelle (career-succession/gestione.tsx)",
+   "gravita": "lieve",
+   "classe": "doppio-comando-per-la-stessa-cosa",
+   "proposta": "Una barra di schede"
+  },
+  {
+   "criteri": [
+    "MK-06"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "/v1/career-paths",
+   "misura": "su RTL: percorsi usati da almeno una persona o un bacino",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "MK-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuno strumento di lavorazione interna a video"
+  },
+  {
+   "criteri": [
+    "VA-16"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessun obbligo nato da una norma (formazione obbligatoria, adempimento, termine di legge): la pagina tratta il catalogo dei percorsi di carriera (career-paths/page.tsx:10-11, career-succession/_vista.tsx:157-174)."
+  },
+  {
+   "criteri": [
+    "VA-17"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Non è una pagina di scenari what-if: mostra il catalogo dei percorsi di carriera (career-paths/page.tsx:10-11, career-succession/_vista.tsx:157-174), senza leve né ipotesi da porre."
+  },
+  {
+   "criteri": [
+    "IN-13"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "La pagina non è una coda di decisioni a nome di chi guarda (approvazioni, firme, prese visione): mostra il catalogo dei percorsi di carriera (career-paths/page.tsx:10-11, career-succession/_vista.tsx:157-174)."
+  },
+  {
+   "criteri": [
+    "AG-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Non è una pagina di controllo degli agenti: mostra il catalogo dei percorsi di carriera (career-paths/page.tsx:10-11, career-succession/_vista.tsx:157-174), e non ha nemmeno il quadro dei segnali (/career-paths non ha aree in lib/quadro-aree.ts (la voce più lunga che vale è cercata a lib/quadro-aree.ts:81 e non ce n'è una))."
+  },
+  {
+   "criteri": [
+    "VD-13"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessuna percentuale di raggiungimento di un obiettivo o di un indicatore: la pagina mostra il catalogo dei percorsi di carriera (career-paths/page.tsx:10-11, career-succession/_vista.tsx:157-174)."
+  },
+  {
+   "criteri": [
+    "VD-14"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessuna previsione né scenario: la pagina mostra il catalogo dei percorsi di carriera (career-paths/page.tsx:10-11, career-succession/_vista.tsx:157-174)."
+  },
+  {
+   "criteri": [
+    "VD-15"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "La pagina non mostra un'impostazione, una regola o un permesso come in vigore: mostra il catalogo dei percorsi di carriera (career-paths/page.tsx:10-11, career-succession/_vista.tsx:157-174)."
+  },
+  {
+   "criteri": [
+    "VD-16"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessuna soglia fissa su una grandezza che matura durante l'anno: la pagina mostra il catalogo dei percorsi di carriera (career-paths/page.tsx:10-11, career-succession/_vista.tsx:157-174)."
+  },
+  {
+   "criteri": [
+    "VA-18"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessun punteggio calcolato dalla piattaforma su chi guarda e mostrato a lui: la pagina mostra il catalogo dei percorsi di carriera (career-paths/page.tsx:10-11, career-succession/_vista.tsx:157-174), valori dichiarati o registrati da una persona."
+  },
+  {
+   "criteri": [
+    "SP-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "La voce mostra una sola scheda, «paths» (career-paths/page.tsx:11), e la barra delle schede compare solo quando ce n'è più di una (career-succession/_vista.tsx:143-155)."
+  },
+  {
+   "criteri": [
+    "IN-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessun segnale e nessun rimando testuale a un'altra voce: la pagina mostra il catalogo dei percorsi di carriera (career-paths/page.tsx:10-11, career-succession/_vista.tsx:157-174), e non ha il quadro dei segnali (/career-paths non ha aree in lib/quadro-aree.ts (la voce più lunga che vale è cercata a lib/quadro-aree.ts:81 e non ce n'è una)); la descrizione (locales/it/hr.json:759) non nomina altre voci."
+  },
+  {
+   "criteri": [
+    "AG-10",
+    "AG-12",
+    "AG-13",
+    "AG-14",
+    "AG-15"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "/career-paths non ha aree in lib/quadro-aree.ts (la voce più lunga che vale è cercata a lib/quadro-aree.ts:81 e non ce n'è una), e senza aree il pannello non si monta (components/quadro-insight.tsx:93): la pagina non mostra segnali, non conta verifiche e non nomina agenti."
+  },
+  {
+   "criteri": [
+    "RS-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Catalogo dei percorsi, senza campi mascherati (career-succession/_vista.tsx:157-174)."
+  },
+  {
+   "criteri": [
+    "RS-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "La voce /career-paths dichiara EVALUATION (000558_le_voci_da_creare_della_sidebar_v7.sql:84), più stretta del catalogo che mostra."
+  },
+  {
+   "criteri": [
+    "RS-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "Catalogo dei percorsi, senza dati sulle persone (modules/career-paths/service.ts:27; career-succession/_vista.tsx:157-174): nessun contenuto HR su una persona da vedere o scrivere."
+  },
+  {
+   "criteri": [
+    "RS-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "Ciò che la pagina legge porta il tenant e la query lo filtra: modules/career-paths/service.ts:27."
+  },
+  {
+   "criteri": [
+    "RS-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessun dato riservato su una persona: la pagina mostra il catalogo dei percorsi di carriera (career-paths/page.tsx:10-11, career-succession/_vista.tsx:157-174)."
+  },
+  {
+   "criteri": [
+    "RS-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessun modulo in cui la persona scrive di sé (sondaggio, autovalutazione, segnalazione, commento): la pagina mostra il catalogo dei percorsi di carriera (career-paths/page.tsx:10-11, career-succession/_vista.tsx:157-174)."
+  }
+ ]
+}

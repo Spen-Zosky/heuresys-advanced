@@ -11,6 +11,9 @@
 import { test, expect, type Page } from "@playwright/test";
 import { storageStateFor } from "./fixtures";
 
+/** Un percorso dentro un'espressione regolare, con tutti i caratteri speciali protetti (anche «\\»). */
+const perRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
+
 /** Le voci della barra dentro il ramo (aperto) che contiene la voce accesa. */
 async function vociDelRamoAcceso(page: Page): Promise<string[]> {
   const accesa = page.locator('nav a[data-menu-attiva]').first();
@@ -46,7 +49,7 @@ test.describe("navigazione a schede — Responsabile HRMS", () => {
       await expect(page.getByTestId("filo")).toBeVisible();
 
       await schede.locator(`a[href="${p.sorella}"]`).click();
-      await expect(page).toHaveURL(new RegExp(`${p.sorella.replace(/\//g, "\\/")}(\\?|$)`));
+      await expect(page).toHaveURL(new RegExp(`${perRegExp(p.sorella)}(\\?|$)`));
       await expect(page.getByTestId("page-no-access")).toHaveCount(0);
       await expect(page.getByTestId("section-tabs").locator(`a[href="${p.rotta}"]`)).toBeVisible();
     });

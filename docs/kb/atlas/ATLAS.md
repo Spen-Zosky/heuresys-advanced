@@ -1,18 +1,18 @@
 # ATLAS — mappa cross-layer heuresys-advanced (GENERATO)
 
-> Generato da `docs/kb/tools/build_atlas.py` @ commit `85c107729` (2026-12-06T12:14:38+01:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
+> Generato da `docs/kb/tools/build_atlas.py` @ commit `f6f0a48f3` (2026-12-08T14:25:57+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
 
 ## Conteggi
 
 | Layer | Valore |
 |---|---|
 | Moduli API | 137 |
-| Route API | 802 |
+| Route API | 803 |
 | Pagine web | 175 |
 | Schemi shared | 154 |
-| Tabelle DB | 484 (vuote: 45) |
+| Tabelle DB | 485 (vuote: 45) |
 | Viste / matview | 102 / 0 |
-| Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 365 |
+| Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 366 |
 
 ## Moduli API
 
@@ -23,7 +23,7 @@
 | advisor | /v1/advisor | 2 | 1 | 1 | 1 |
 | agent-access | /v1/agent-access | 1 | 1 | 3 | 1 |
 | agent-capabilities | /v1/agent-capabilities | 7 | 0 | 5 | 1 |
-| agent-conversations | /v1/agent-conversations | 10 | 0 | 4 | 1 |
+| agent-conversations | /v1/agent-conversations | 11 | 0 | 4 | 1 |
 | agent-requests | /v1/agent-requests | 5 | 0 | 3 | 1 |
 | agent-signals | /v1/agent-signals | 1 | 1 | 10 | 1 |
 | agent-tokens | /v1/auth/agent-tokens | 1 | 0 | 2 | 0 |
@@ -33,7 +33,7 @@
 | assessment-methods | /v1/assessment-methods | 1 | 1 | 1 | 1 |
 | assessment-results | /v1/assessment-results | 3 | 2 | 2 | 2 |
 | assessments | /v1/assessments | 4 | 3 | 2 | 2 |
-| assistant-knowledge | /v1/assistant-knowledge | 7 | 1 | 19 | 5 |
+| assistant-knowledge | /v1/assistant-knowledge | 7 | 1 | 20 | 5 |
 | auth | /v1/auth, /v1/auth/mfa | 35 | 3 | 16 | 9 |
 | blueprint-activations | /v1/blueprint-activations | 5 | 3 | 4 | 1 |
 | blueprint-families | /v1/blueprint-families | 5 | 4 | 4 | 1 |

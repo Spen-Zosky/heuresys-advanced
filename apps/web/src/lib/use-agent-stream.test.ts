@@ -19,7 +19,7 @@
 
 import { describe, it, expect } from "vitest";
 
-import { lineaDaEvento, parseApprovalPayload, parseConversationPayload, parseNota, parseSseBlock } from "./use-agent-stream.js";
+import { lineaDaEvento, motoreNonRaggiungibile, parseApprovalPayload, parseConversationPayload, parseNota, parseSseBlock } from "./use-agent-stream.js";
 
 describe("parseSseBlock — l'interprete dei blocchi SSE", () => {
   it("legge tipo e dati da un blocco completo", () => {
@@ -175,5 +175,19 @@ describe("parseNota (blocco I4)", () => {
     expect(parseNota(JSON.stringify({ testo: "  " }))).toBeNull();
     expect(parseNota(JSON.stringify({ altro: 1 }))).toBeNull();
     expect(parseNota("non json")).toBeNull();
+  });
+});
+
+describe("motoreNonRaggiungibile (anteprima del 7/12)", () => {
+  it("il proxy di Next con il gateway spento: 500 «Internal Server Error» in testo", () => {
+    expect(motoreNonRaggiungibile(500, "text/plain; charset=utf-8", "Internal Server Error")).toBe(true);
+    expect(motoreNonRaggiungibile(502, null, "")).toBe(true);
+    expect(motoreNonRaggiungibile(503, null, "")).toBe(true);
+    expect(motoreNonRaggiungibile(504, null, "")).toBe(true);
+  });
+  it("un errore vero del gateway, in JSON, resta «Esecuzione fallita»", () => {
+    expect(motoreNonRaggiungibile(500, "application/json", '{"error":"X"}')).toBe(false);
+    expect(motoreNonRaggiungibile(500, null, '{"error":"X"}')).toBe(false);
+    expect(motoreNonRaggiungibile(400, "text/plain", "bad")).toBe(false);
   });
 });

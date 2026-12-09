@@ -505,9 +505,14 @@ describe("/v1/cockpit integration", () => {
       expect(capo.statusCode).toBe(200);
       expect(capo.body.ghost?.unitCount).toBeGreaterThanOrEqual(Number(filiali.rows[0]?.n));
     }
+    // DIV-HRO c'è in produzione ma non sempre nel database della CI (vedi DECISIONE): senza
+    // l'unità ghost aperta la risposta giusta è 404, come per un codice ignoto.
+    const hro = await pool.query(
+      `SELECT 1 FROM sys.sys_ghost_units
+        WHERE ghost_unit_tenant_id = $1 AND ghost_unit_code = 'DIV-HRO' AND ghost_unit_valid_to IS NULL`, [s.tenantId]);
     const hr = await oggiDi("DIV-HRO");
-    expect(hr.statusCode).toBe(200);
-    if (hr.body.ghost?.modelCode === "RISORSE_UMANE_ORGANIZZAZIONE") {
+    expect(hr.statusCode).toBe(hro.rowCount ? 200 : 404);
+    if (hr.statusCode === 200 && hr.body.ghost?.modelCode === "RISORSE_UMANE_ORGANIZZAZIONE") {
       expect(hr.body.ghost.scoped).toBe(false);
       expect(hr.body.headcount.activePeople).toBe(oggi.headcount.activePeople);
       expect(hr.body.unitKpis).toEqual([]);

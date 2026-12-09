@@ -1,7 +1,7 @@
 -- GENERATO da db/scripts/processi/catalogo/genera_dati.py: non si modifica a mano.
--- Fonte: heuresys-datastore src/carico/catalogo_processi, commit f633504.
+-- Fonte: heuresys-datastore src/carico/catalogo_processi, commit eda4621ce9eb42ed0eec4d03343e2cb2afa80fdd.
 -- 21 processi, 136 sottoprocessi, 698 attivita', 305 partecipazioni di unita'.
-CREATE TEMP TABLE cat_info ON COMMIT DROP AS SELECT 'f633504'::text AS commit_datastore;
+CREATE TEMP TABLE cat_info ON COMMIT DROP AS SELECT 'eda4621ce9eb42ed0eec4d03343e2cb2afa80fdd'::text AS commit_datastore;
 CREATE TEMP TABLE cat_proc (codice text PRIMARY KEY, livello int NOT NULL, padre text, ordine int NOT NULL,
   nome text NOT NULL, descrizione text NOT NULL, nome_en text NOT NULL, descrizione_en text NOT NULL,
   resp_unita text NOT NULL, resp_posizione text, metadata jsonb NOT NULL) ON COMMIT DROP;

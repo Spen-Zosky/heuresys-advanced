@@ -51,8 +51,9 @@ def chiama_v1(src: str, dirpath: str = "") -> bool:
             for imp in re.findall(r'from\s+"@/([a-zA-Z0-9/._-]+)"', src)]
     # …e gli import RELATIVI, che sono la forma piu' comune per i pannelli di una pagina
     # (`./_components/job-families-panel`). Senza questi, /job-catalog risultava muta.
+    # Anche `../` (2026-12-09): /career-paths e /succession/pools riusano la vista di una pagina sorella.
     basi += [os.path.normpath(os.path.join(dirpath, imp))
-             for imp in re.findall(r'from\s+"(\./[a-zA-Z0-9/._-]+)"', src)] if dirpath else []
+             for imp in re.findall(r'from\s+"(\.{1,2}/[a-zA-Z0-9/._-]+)"', src)] if dirpath else []
     for base in basi:
         for cand in (base + ".tsx", base + ".ts", os.path.join(base, "index.tsx")):
             if os.path.isfile(cand):

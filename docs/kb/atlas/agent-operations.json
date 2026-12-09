@@ -2133,6 +2133,12 @@
      "path": "/career-paths",
      "permission": "career_succession:read:self"
     },
+    "get_career_target_candidates": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/career/target-candidates",
+     "permission": "career_succession:read:self"
+    },
     "get_certifications": {
      "classe": "A",
      "method": "GET",
@@ -2271,6 +2277,12 @@
      "path": "/learning",
      "permission": "learning:read:self"
     },
+    "get_learning_catalogue": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/learning/catalogue",
+     "permission": "learning:read:self"
+    },
     "get_mentor_matches": {
      "classe": "A",
      "method": "GET",
@@ -2379,6 +2391,12 @@
      "path": "/quadro",
      "permission": "user_profile:read:self"
     },
+    "get_quadro_by_chiave_risoluzione": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/quadro/:chiave/risoluzione",
+     "permission": "user_profile:read:self"
+    },
     "get_requests": {
      "classe": "A",
      "method": "GET",
@@ -2413,6 +2431,12 @@
      "classe": "A",
      "method": "GET",
      "path": "/skills",
+     "permission": "skill:read:self"
+    },
+    "get_skills_candidates": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/skills/candidates",
      "permission": "skill:read:self"
     },
     "get_skills_possession": {

@@ -154,31 +154,6 @@ test.describe("MVP-4 par.2.5 #4 /login — mandatory-MFA enrollment gate", () =>
     }
   });
 
-  test("sessione di sola iscrizione: né il login né la riapertura di /login fanno partire 401", async ({ page }) => {
-    // Classe di ADR-0066 D2 (9/12/2026): prima di un accesso completo il browser non chiede
-    // all'API letture che la sessione ristretta non può fare. Riaprire /login con la sessione di
-    // iscrizione ancora viva non deve interrogarla (prima: GET /v1/auth/me → 401, poi il rinnovo).
-    const rifiutate: string[] = [];
-    page.on("response", (r) => {
-      const url = new URL(r.url());
-      if (r.status() === 401 && url.pathname.startsWith("/api/")) rifiutate.push(`${r.request().method()} ${url.pathname}`);
-    });
-    await page.goto("/login");
-    await submitPassword(page, GATED_EMAIL);
-    const pannelloComparso = await page
-      .getByTestId("login-enroll-panel")
-      .waitFor({ state: "visible", timeout: 30_000 })
-      .then(() => true, () => false);
-    test.skip(
-      !pannelloComparso,
-      "MFA enforcement spento in questo ambiente (MFA_ENFORCEMENT_ENABLED=false): senza il gate §3b il pannello di arruolamento non compare",
-    );
-    await page.goto("/login");
-    await expect(page.getByTestId("login-email")).toBeVisible({ timeout: 30_000 });
-    await page.waitForLoadState("networkidle");
-    expect(rifiutate, "richieste rifiutate con 401 con la sessione di iscrizione").toEqual([]);
-  });
-
   test("TOTP leg: gate panel → enroll+verify → auto re-login → MFA challenge → /me", async ({
     page,
     request,

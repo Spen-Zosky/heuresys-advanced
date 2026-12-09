@@ -28,6 +28,8 @@ async function fetchAdvisor(request: import("@playwright/test").APIRequestContex
 }
 
 const PER_PAGINA = 10;
+/** I campi che la pagina scrive come percentuale (advisor/page.tsx, CAMPI_QUOTA e i punteggi delle dimensioni). */
+const QUOTE = /^(evidence\.verifiedShare|coverage|dimensions\.\w+\.score)$/;
 
 interface Citation { source: string; field: string; value: number | string; subjectLabel: string }
 interface Suggestion { ruleId: string; subjectId: string; subjectLabel: string; priority: number; citations: Citation[] }
@@ -72,8 +74,13 @@ test.describe("#58 F4 — consigli operativi", () => {
     const row = page.getByTestId("advisor-row").filter({ hasText: first.subjectLabel }).first();
     await expect(row.getByTestId("advisor-citation")).toHaveCount(first.citations.length);
     for (const c of first.citations) {
-      await expect(row.getByTestId("advisor-citations")).toContainText(c.field);
-      await expect(row.getByTestId("advisor-citations")).toContainText(comeAVideo(c.value));
+      // Il campo tecnico sta nell'attributo data-campo (a video c'è la sua etichetta in parole).
+      await expect(row.locator(`[data-campo="${c.field}"]`).first()).toBeAttached();
+      // Il valore si confronta quando a video è il numero com'è: i codici (verdetto, posizione)
+      // compaiono tradotti e le quote 0-1 come percentuale.
+      if (typeof c.value === "number" && !QUOTE.test(c.field)) {
+        await expect(row.getByTestId("advisor-citations")).toContainText(comeAVideo(c.value));
+      }
     }
   });
 

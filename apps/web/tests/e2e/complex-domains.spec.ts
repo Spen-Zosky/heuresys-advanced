@@ -29,7 +29,7 @@ test.describe("MVP-2a complex domains — live data", () => {
   test("/compensation-intelligence shows 6 status counters", async ({ page }) => {
     await page.goto("/compensation-intelligence");
     await expect(page.getByTestId("compensation-page")).toBeVisible();
-    await expect(page.getByTestId("compensation-count")).toContainText(/\d+\s+reward gate/);
+    await expect(page.getByTestId("compensation-count")).toContainText(/\d+\s+proposte/);
 
     await expect(page.getByTestId("compensation-status-PASSED")).toBeVisible();
     await expect(page.getByTestId("compensation-status-WARNING")).toBeVisible();

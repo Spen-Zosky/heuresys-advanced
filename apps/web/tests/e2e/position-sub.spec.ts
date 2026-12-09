@@ -37,7 +37,7 @@ test.describe("MVP-2a position sub-resources — live data", () => {
     const positionId = await getFirstPositionId(page);
     await page.goto(`/positions/${positionId}/skills`);
     await expect(page.getByTestId("position-skills-page")).toBeVisible();
-    await expect(page.getByTestId("position-skills-count")).toContainText(/\d+\s+skill/);
+    await expect(page.getByTestId("position-skills-count")).toContainText(/\d+\s+competenze/);
     await expect(page.getByTestId("position-skills-back")).toBeVisible();
   });
 
@@ -45,7 +45,7 @@ test.describe("MVP-2a position sub-resources — live data", () => {
     const positionId = await getFirstPositionId(page);
     await page.goto(`/positions/${positionId}/kpis`);
     await expect(page.getByTestId("position-kpis-page")).toBeVisible();
-    await expect(page.getByTestId("position-kpis-count")).toContainText(/\d+\s+KPI/);
+    await expect(page.getByTestId("position-kpis-count")).toContainText(/\d+\s+indicatori/);
   });
 
   test("/positions/[id]/learning shows required paths + module coverage (#25, live data)", async ({

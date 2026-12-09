@@ -18,8 +18,9 @@ test.describe("engagement admin (live)", () => {
     await gotoAuthenticated(page, "/engagement");
     await expect(page.getByTestId("engagement-page")).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId("engagement-row").first()).toBeVisible();
-    // Open the Q4 Pulse survey (has questions + live responses).
-    await page.getByTestId("engagement-row-link").filter({ hasText: "Q4" }).first().click();
+    // Open the Q4 Pulse survey (has questions + live responses). Il titolo è tradotto sul dato di
+    // RTL («Indagine rapida 4T 2025», db/scripts/rtl-allinea): si accettano le due forme.
+    await page.getByTestId("engagement-row-link").filter({ hasText: /Q4 2025|4T 2025/ }).first().click();
     await expect(page.getByTestId("engagement-results-page")).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId("engagement-question-row").first()).toBeVisible();
   });

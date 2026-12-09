@@ -18,6 +18,10 @@
 
 import { test, expect, type APIRequestContext } from "@playwright/test";
 import { storageStateFor } from "./fixtures";
+import itCommon from "../../src/locales/it/common.json";
+
+/** «Ambito {{kind}}»: la pagina scrive il genere di perimetro in parole (src/lib/i18n.ts). */
+const AMBITI = (itCommon as { enums: { scopeKind: Record<string, string> } }).enums.scopeKind;
 
 import type { CompensationAnalyticsResponse } from "@heuresys/shared";
 
@@ -45,7 +49,7 @@ test.describe("BI P2 /analytics/compensation — live data (PLATFORM scope)", ()
     await expect(page.getByTestId("analytics-compensation-page")).toBeVisible({ timeout: 30_000 });
 
     // 3. Scope badge reflects the scope the API returned.
-    await expect(page.getByTestId("analytics-compensation-scope")).toContainText(api.scope.kind);
+    await expect(page.getByTestId("analytics-compensation-scope")).toContainText(AMBITI[api.scope.kind] ?? api.scope.kind);
 
     // 4. LIVE-DATA assertion: the banded-profile count the page renders MUST match
     //    the live API number (count-up animation + separators tolerated).

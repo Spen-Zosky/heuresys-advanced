@@ -19,6 +19,8 @@ import { storageStateFor, completeApiLogin, gotoAuthenticated, PERSONAS } from "
 
 // 000563: i cataloghi HR sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
 
+const ASSISTENTE = process.env.NEXT_PUBLIC_ENABLE_AGENT_DEV === "1";
+
 test.use({ storageState: storageStateFor("hrManager") });
 test.describe.configure({ retries: 0 });
 
@@ -27,6 +29,7 @@ test.describe("#159 F3 — /approvals/[id] consuma AgentPanel con un contesto ve
     page,
     request,
   }) => {
+    test.skip(!ASSISTENTE, "la finestra dell'assistente esiste solo con NEXT_PUBLIC_ENABLE_AGENT_DEV=1");
     test.setTimeout(300_000); // il modello risponde in 60-100 s: la prova aspetta lo stream, non la pagina
 
     await completeApiLogin(request, PERSONAS.hrManager.email);

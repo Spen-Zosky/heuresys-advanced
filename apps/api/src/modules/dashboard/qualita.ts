@@ -25,7 +25,8 @@ import type {
   DashboardQualitaTone,
 } from "@heuresys/shared";
 import { pool } from "../../db/client.js";
-import { isPlatform, puoVedereCliente, type ActorContext } from "../../lib/actor.js";
+import { puoVedereCliente, type ActorContext } from "../../lib/actor.js";
+import { haMandatoPiattaforma } from "../../lib/scope/mandati.js";
 import { ForbiddenError, NotFoundError } from "../../errors/index.js";
 import { personaInForza } from "../../lib/scope/persone.js";
 
@@ -243,7 +244,7 @@ const media = (xs: Array<number | null>): number | null => {
 
 async function risolviTenant(q: Q, actor: ActorContext, richiesto?: string): Promise<{ id: string; nome: string }> {
   let t = richiesto ?? null;
-  if (!t && isPlatform(actor)) {
+  if (!t && haMandatoPiattaforma(actor)) {
     // Il mandato di piattaforma senza un tenant scelto parte dal primo cliente attivo diverso dal
     // tenant della piattaforma (come il Backstage), non dal tenant di casa.
     const r = await q.query<{ tenant_id: string }>(
@@ -269,7 +270,7 @@ export const qualitaService = {
     const q = pool;
     const tenant = await risolviTenant(q, actor, tenantId);
     const t = tenant.id;
-    const piattaforma = isPlatform(actor);
+    const piattaforma = haMandatoPiattaforma(actor);
     const misure: DashboardQualitaMisura[] = [];
 
     // completezza
@@ -449,7 +450,7 @@ export const qualitaService = {
       const cols = c ? (await colonneDelleViste(q)).get(c.vista) : undefined;
       if (!c || !cols) throw new NotFoundError("Quality check");
       const ct = filtroTenant(cols);
-      if (ct === null && !isPlatform(actor)) throw new ForbiddenError("This check covers the whole platform", "PERMISSION_DENIED");
+      if (ct === null && !haMandatoPiattaforma(actor)) throw new ForbiddenError("This check covers the whole platform", "PERMISSION_DENIED");
       // a video niente identificativi tecnici: si tolgono gli uuid e le colonne del tenant
       const visibili = cols.filter((x) => x.tipo !== "uuid" && !x.nome.endsWith("tenant_id")).map((x) => x.nome);
       const dove = [ct, c.filtro ?? null].filter(Boolean).join(" AND ");

@@ -21,6 +21,8 @@ const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? proces
 const BASE = arg("--base", "http://127.0.0.1:3023");
 const OUT = arg("--out", join(process.cwd(), "schermate-navigazione"));
 const EMAIL = arg("--email", "valentina.conti@rtl-bank.org");
+// Ruoli e permessi è del mandato tecnico (ADR-0067): la si guarda con l'amministratore del tenant.
+const EMAIL_ADMIN = arg("--email-admin", "pietro.gallo@rtl-bank.org");
 const PW = process.env.RTL_PW;
 if (!PW) { console.error("manca RTL_PW"); process.exit(2); }
 mkdirSync(OUT, { recursive: true });
@@ -29,21 +31,23 @@ const esiti = [];
 const nota = (ok, cosa) => { esiti.push({ ok, cosa }); console.log(`${ok ? "ok " : "NO "} ${cosa}`); };
 
 const browser = await chromium.launch();
-const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, locale: "it-IT" });
-const page = await ctx.newPage();
 const errori = [];
-page.on("console", (m) => { if (m.type() === "error") errori.push(`${page.url()} ${m.text().slice(0, 200)}`); });
-
-await page.goto(`${BASE}/login`, { waitUntil: "networkidle" });
-await page.getByTestId("login-email").fill(EMAIL);
-await page.getByTestId("login-password").fill(PW);
-await page.getByTestId("login-submit").click();
-await page.waitForURL((u) => !u.pathname.startsWith("/login"), { timeout: 45_000 });
-if (new URL(page.url()).pathname.startsWith("/scegli-profilo")) {
-  // la Responsabile HRMS: il profilo del mandato HR
-  const hr = page.locator('[data-testid^="profilo-HRMS_MANAGER"], [data-testid="profilo-HRMS_MANAGER"]').first();
-  await (await hr.count() ? hr : page.locator('[data-testid^="profilo-"]').first()).click();
-  await page.waitForURL((u) => !u.pathname.startsWith("/scegli-profilo"), { timeout: 45_000 });
+let ctx, page;
+async function entra(email, profilo) {
+  if (ctx) await ctx.close();
+  ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, locale: "it-IT" });
+  page = await ctx.newPage();
+  page.on("console", (m) => { if (m.type() === "error") errori.push(`${page.url()} ${m.text().slice(0, 200)}`); });
+  await page.goto(`${BASE}/login`, { waitUntil: "networkidle" });
+  await page.getByTestId("login-email").fill(email);
+  await page.getByTestId("login-password").fill(PW);
+  await page.getByTestId("login-submit").click();
+  await page.waitForURL((u) => !u.pathname.startsWith("/login"), { timeout: 45_000 });
+  if (new URL(page.url()).pathname.startsWith("/scegli-profilo")) {
+    const scelto = page.locator(`[data-testid^="profilo-${profilo}"]`).first();
+    await (await scelto.count() ? scelto : page.locator('[data-testid^="profilo-"]').first()).click();
+    await page.waitForURL((u) => !u.pathname.startsWith("/scegli-profilo"), { timeout: 45_000 });
+  }
 }
 
 async function foto(nome, rotta, attese = {}) {
@@ -58,8 +62,10 @@ async function foto(nome, rotta, attese = {}) {
   await page.screenshot({ path: join(OUT, `${nome}.png`), fullPage: false });
 }
 
-// 1. Ruoli e permessi: le schede sono il sottogruppo «Accessi».
+// 1. Ruoli e permessi: le schede sono il sottogruppo «Accessi» (amministratore del tenant, ADR-0067).
+await entra(EMAIL_ADMIN, "TENANT_ADMIN");
 await foto("1_ruoli_e_permessi", "/admin/roles", { schede: ["/admin/roles", "/admin/mfa-policy"] });
+await entra(EMAIL, "HRMS_MANAGER");
 // 2. Carriera e successione: le schede sono le voci di «Sviluppo».
 await foto("2_carriera_e_successione", "/career-succession", { schede: ["/career-succession", "/talent-review"] });
 // 3. Richieste di assunzione: schede della «Selezione», posizione nella scheda rapida, pagina piena con il ritorno.
@@ -69,7 +75,7 @@ if (await rif.count()) {
   await rif.click();
   await page.getByTestId("scheda-rapida").waitFor({ timeout: 15_000 });
   await foto("3b_posizione_nella_scheda_rapida", null);
-  await page.getByTestId("scheda-rapida").getByRole("link", { name: /Apri la posizione/ }).click();
+  await page.getByTestId("scheda-rapida").getByRole("link", { name: /Apri la (pagina della )?posizione/ }).click();
   await page.waitForURL(/\/positions\/.+da=/, { timeout: 20_000 });
   const torna = page.getByTestId("torna-a");
   nota(await torna.count() === 1, "3c: la pagina della posizione mostra «Torna a»");

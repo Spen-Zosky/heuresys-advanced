@@ -24,17 +24,17 @@ async function vociDelRamoAcceso(page: Page): Promise<string[]> {
   });
 }
 
+// Ruoli e permessi è del mandato tecnico (ADR-0067): la guarda l'amministratore del tenant.
 const PAGINE = [
-  { rotta: "/admin/roles", sorella: "/admin/mfa-policy" },
-  { rotta: "/career-succession", sorella: "/talent-review" },
-  { rotta: "/recruiting/requisitions", sorella: "/recruiting" },
-];
+  { rotta: "/admin/roles", sorella: "/admin/mfa-policy", persona: "tenantAdmin" },
+  { rotta: "/career-succession", sorella: "/talent-review", persona: "hrManager" },
+  { rotta: "/recruiting/requisitions", sorella: "/recruiting", persona: "hrManager" },
+] as const;
 
-test.describe("navigazione a schede — Responsabile HRMS", () => {
-  test.use({ storageState: storageStateFor("hrManager") });
-
-  for (const p of PAGINE) {
-    test(`${p.rotta}: le schede sono le voci del sottogruppo`, async ({ page }) => {
+for (const p of PAGINE) {
+  test.describe(`navigazione a schede — ${p.rotta}`, () => {
+    test.use({ storageState: storageStateFor(p.persona) });
+    test("le schede sono le voci del sottogruppo", async ({ page }) => {
       await page.goto(p.rotta);
       const schede = page.getByTestId("section-tabs");
       await expect(schede).toBeVisible({ timeout: 30_000 });
@@ -53,20 +53,24 @@ test.describe("navigazione a schede — Responsabile HRMS", () => {
       await expect(page.getByTestId("page-no-access")).toHaveCount(0);
       await expect(page.getByTestId("section-tabs").locator(`a[href="${p.rotta}"]`)).toBeVisible();
     });
-  }
+  });
+}
+
+test.describe("navigazione a schede — ritorno", () => {
+  test.use({ storageState: storageStateFor("hrManager") });
 
   test("un collegamento verso un altro gruppo porta il ritorno, e «Torna a» riporta indietro", async ({ page }) => {
-    await page.goto("/recruiting/requisitions?da=%2Fadmin%2Froles");
+    await page.goto("/recruiting/requisitions?da=%2Fcareer-succession");
     const torna = page.getByTestId("torna-a");
     await expect(torna).toBeVisible({ timeout: 30_000 });
-    await expect(torna).toHaveAttribute("href", "/admin/roles");
+    await expect(torna).toHaveAttribute("href", "/career-succession");
     await torna.click();
-    await expect(page).toHaveURL(/\/admin\/roles$/);
+    await expect(page).toHaveURL(/\/career-succession$/);
     await expect(page.getByTestId("torna-a")).toHaveCount(0);
   });
 
   test("un ritorno verso un altro sito si ignora", async ({ page }) => {
-    await page.goto("/admin/roles?da=https%3A%2F%2Fesempio.invalid");
+    await page.goto("/career-succession?da=https%3A%2F%2Fesempio.invalid");
     await expect(page.getByTestId("filo")).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId("torna-a")).toHaveCount(0);
   });

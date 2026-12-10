@@ -38,5 +38,13 @@
       "motivo": "Il leader di squadra dei test di teams e del controllo a due assi fra alberi: in produzione dal 2026-10-31 non porta TEAM_LEADER.",
       "test": ["teams", "two-axis-f4-crosstree"]
     }
+  ],
+  "_senza_secondo_fattore": "Le persone di RTL che le prove E2E pretendono SENZA secondo fattore: la copia della CI viene dalla produzione, dove il provisioning derivato (Z-262) ha dato un fattore TOTP a ogni utente. Lo script toglie i loro fattori solo su un database di collaudo; la prova non può toglierli da sé perché il segreto del fattore derivato non sta nei segreti di collaudo.",
+  "senza_secondo_fattore": [
+    {
+      "email": "alberto.rossetti@rtl-bank.org",
+      "motivo": "Il pannello della prima attivazione del secondo fattore compare solo a chi non ne ha uno: il beforeAll della spec non può togliere il fattore derivato senza il suo segreto.",
+      "e2e": ["login-mfa-enrollment"]
+    }
   ]
 }

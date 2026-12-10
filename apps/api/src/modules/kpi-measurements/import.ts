@@ -111,14 +111,18 @@ export function leggiCsv(testo: string, origine: string): LottoGrezzo[] {
   const col = (n: string) => testa.indexOf(n);
   for (const n of ["mese", "indicatore", "posizione", "valore"]) if (col(n) < 0) throw new Error(`manca la colonna «${n}» nell'intestazione`);
   const perMese = new Map<string, unknown[]>();
-  righe.forEach((r) => {
+  righe.forEach((r, i) => {
     const c = r.split(sep).map((x) => x.trim());
+    // Una cella vuota non è uno zero: Number("") vale 0 e passerebbe il contratto (revisione #785, N2).
+    const grezzo = (c[col("valore")] ?? "").replace(",", ".");
+    const value = Number(grezzo);
+    if (grezzo === "" || !Number.isFinite(value)) throw new Error(`riga ${i + 2}: valore mancante o non numerico («${c[col("valore")] ?? ""}»)`);
     const mese = c[col("mese")]!;
     const unit = col("unita") >= 0 ? c[col("unita")] : undefined;
     const note = col("nota") >= 0 ? c[col("nota")] : undefined;
     const riga = {
       kpiCode: c[col("indicatore")], positionCode: c[col("posizione")],
-      value: Number((c[col("valore")] ?? "").replace(",", ".")),
+      value,
       ...(unit ? { unit } : {}), ...(note ? { note } : {}),
     };
     perMese.set(mese, [...(perMese.get(mese) ?? []), riga]);

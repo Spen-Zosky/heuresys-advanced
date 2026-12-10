@@ -11,3 +11,11 @@ export interface ConcessioneDiTest {
 
 export declare const RUOLI_DEI_TEST_PATH: string;
 export declare function leggiDichiarazione(percorso?: string): ConcessioneDiTest[];
+
+export interface PersonaSenzaSecondoFattore {
+  email: string;
+  motivo: string;
+  e2e: string[];
+}
+
+export declare function leggiSenzaSecondoFattore(percorso?: string): PersonaSenzaSecondoFattore[];

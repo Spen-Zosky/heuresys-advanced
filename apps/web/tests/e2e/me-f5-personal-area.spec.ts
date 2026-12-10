@@ -3,7 +3,7 @@
  *
  * Live-data E2E for the F5 Personal-area completion pages (S1011):
  *   /me/analytics  — attendance trend chart + KPI summary (tommaso has real data)
- *   /me/org-chart  — rimanda all'organigramma di Struttura (tolto da Il mio spazio)
+ *   /me/org-chart  — La mia posizione: catena delle unità e linea di riporto (bozza C, Enzo 7/12/2026)
  *   /me/approvals  — own approval requests, honest empty-state (0 requests)
  */
 import { test, expect } from "@playwright/test";
@@ -20,11 +20,17 @@ test.describe("/me F5 personal area — live data", () => {
     await expect(page.getByTestId("analytics-trend")).toBeVisible(); // tommaso has attendance
   });
 
-  test("/me/org-chart porta all'organigramma di Struttura, con la propria unità in risalto", async ({ page }) => {
+  test("/me/org-chart mostra la propria catena e la propria posizione, non l'organigramma del cliente", async ({ page }) => {
     await page.goto("/me/org-chart");
-    await expect(page).toHaveURL(/\/organization\/org-chart/);
-    await expect(page.getByTestId("org-chart-page")).toBeVisible();
-    await expect(page.getByTestId("org-chart-tua-unita")).toBeVisible({ timeout: 20_000 });
+    await expect(page).toHaveURL(/\/me\/org-chart/);
+    await expect(page.getByTestId("me-org-chart-page")).toBeVisible();
+    await expect(page.getByTestId("org-chart-page")).toHaveCount(0);
+    // La propria unità chiude la catena delle unità, la propria posizione chiude la linea di riporto.
+    await expect(page.locator("[data-mia-unita]")).toHaveCount(1, { timeout: 20_000 });
+    await expect(page.locator("[data-mia-posizione]")).toHaveCount(1);
+    // Solo la catena: al più quattro o cinque anelli, non le decine di unità del cliente.
+    expect(await page.locator("[data-anello-unita]").count()).toBeLessThanOrEqual(6);
+    await expect(page.getByTestId("mia-posizione-aggiorna")).toBeVisible();
   });
 
   test("/me/approvals — elenco e conteggi dicono la stessa cosa", async ({ page }) => {

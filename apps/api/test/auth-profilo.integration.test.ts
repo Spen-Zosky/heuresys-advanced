@@ -87,7 +87,16 @@ describe("ADR-0066 — un profilo alla volta", () => {
         GROUP BY u.user_email
         ORDER BY u.user_email`,
     );
-    const conFattore = (e: string) => Object.prototype.hasOwnProperty.call(FIXTURE_TOTP_SECRETS, e);
+    // Il fattore si misura davvero: il Proxy di FIXTURE_TOTP_SECRETS risponde «sì» a ogni
+    // indirizzo, e così la scelta cadeva su chi non ha un fattore (alberto.rossetti, che
+    // ruoli-dei-test lascia senza secondo fattore per la spec E2E della prima attivazione).
+    const conFattore = (e: string) => {
+      try {
+        return FIXTURE_TOTP_SECRETS[e] !== undefined;
+      } catch {
+        return false;
+      }
+    };
     const m = rows.find((r) => r.profili.length > 1 && conFattore(r.email));
     const s = rows.find((r) => r.profili.length === 1 && conFattore(r.email));
     if (!m || !s) throw new Error("servono una persona con più profili e una con un solo profilo, entrambe con il fattore di prova");

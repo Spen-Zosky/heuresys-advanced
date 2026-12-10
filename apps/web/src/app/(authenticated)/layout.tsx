@@ -410,7 +410,17 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
   const idratato = useSyncExternalStore(nienteDaAscoltare, () => true, () => false);
   useScorrimentoMenu(pathname, idratato && !!me.data && !!ifaces.data);
 
-  if (!idratato || me.isLoading || ifaces.isLoading || struttura.isLoading) {
+  // ADR-0066 D2: menu e struttura partono solo a profilo scelto (useSessionePronta); nel passaggio
+  // in cui l'identità è appena arrivata e le due letture non sono ancora partite si resta in attesa,
+  // invece di disegnare la pagina con un registro vuoto.
+  const profiloScelto = !!me.data && me.data.roleSelectionPending !== true;
+  if (
+    !idratato ||
+    me.isLoading ||
+    ifaces.isLoading ||
+    struttura.isLoading ||
+    (profiloScelto && (ifaces.isPending || struttura.isPending))
+  ) {
     return (
       <main className="min-h-screen flex items-center justify-center">
         <span data-testid="app-loading" className="text-sm text-muted-foreground">{t("loading")}</span>

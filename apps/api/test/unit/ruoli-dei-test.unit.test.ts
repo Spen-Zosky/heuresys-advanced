@@ -12,7 +12,7 @@ import { existsSync, mkdtempSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { leggiDichiarazione } from "../../scripts/ruoli-dei-test.mjs";
+import { leggiDichiarazione, leggiSenzaSecondoFattore } from "../../scripts/ruoli-dei-test.mjs";
 
 const testDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -60,3 +60,36 @@ describe("ruoli-dei-test.json", () => {
     expect(sorgente.indexOf("if (!eDiCollaudo())")).toBeLessThan(sorgente.indexOf("await db.connect()"));
   });
 });
+
+describe("ruoli-dei-test.json, persone senza secondo fattore", () => {
+  const persone = leggiSenzaSecondoFattore();
+  const e2eDir = resolve(testDir, "..", "..", "web", "tests", "e2e");
+
+  it("ogni persona ha motivo e spec E2E che esistono", () => {
+    expect(persone.length).toBeGreaterThan(0);
+    for (const p of persone) {
+      expect(p.motivo.length).toBeGreaterThanOrEqual(10);
+      for (const t of p.e2e) {
+        expect(existsSync(join(e2eDir, `${t}.spec.ts`)), `${p.email}: la spec ${t} non esiste più`).toBe(true);
+      }
+    }
+  });
+
+  it("rifiuta una riga senza motivo, ripetuta o su un'utenza di collaudo; la sezione è facoltativa", () => {
+    const concessioni = [{ email: "x.y@rtl-bank.org", ruolo: "MANAGER", motivo: "un motivo lungo abbastanza", test: ["dashboard"] }];
+    const base = { email: "x.y@rtl-bank.org", motivo: "un motivo lungo abbastanza", e2e: ["login-mfa-enrollment"] };
+    const con = (righe: unknown[]) => dichiarazioneDi({ concessioni, senza_secondo_fattore: righe });
+    expect(() => leggiSenzaSecondoFattore(con([{ ...base, motivo: "" }]))).toThrow(/motivo/);
+    expect(() => leggiSenzaSecondoFattore(con([base, base]))).toThrow(/ripetuta/);
+    expect(() => leggiSenzaSecondoFattore(con([{ ...base, e2e: [] }]))).toThrow(/spec E2E/);
+    expect(() => leggiSenzaSecondoFattore(con([{ ...base, email: "governo@collaudo.invalid" }]))).toThrow(/collaudo/);
+    expect(leggiSenzaSecondoFattore(dichiarazioneDi({ concessioni }))).toEqual([]);
+  });
+
+  it("lo script toglie solo i fattori elencati e ricontrolla quelli di tutti gli altri", () => {
+    const sorgente = readFileSync(resolve(testDir, "..", "..", "..", "db", "scripts", "ruoli-dei-test.ts"), "utf8");
+    expect(sorgente).toContain("DELETE FROM sys.sys_auth_mfa_factors WHERE auth_mfa_factor_id = ANY($1::uuid[])");
+    expect(sorgente).toContain("IMPRONTA_FATTORI_ALTRI");
+  });
+});
+

@@ -315,3 +315,16 @@ MSYS_NO_PATHCONV=1 ssh linux-pc "sudo -n -u postgres psql -d heuresys_ci -tAc 'S
 #   sudo -u postgres psql -c "ALTER SYSTEM SET shared_preload_libraries = '<current>,pg_stat_statements'"
 #   sudo systemctl restart postgresql
 ```
+
+---
+
+## §11 — CI pesante sulla VM: cluster di CI e controllo di macchina
+
+Decisione di Enzo del 2026-12-09 («Allora solo vm»). Sulla VM la CI che usa il database gira su un cluster PostgreSQL suo (`16/ci`, porta 5436), mai su quelli della produzione (5432 e 5435). Le protezioni sono due:
+
+1. nel repo, l'interlock di `db/scripts/ci-db-usa-e-getta.sh`;
+2. sulla macchina, `scripts/ci/runner-job-avviato.sh`, che il runner esegue prima del checkout di ogni job. Serve perché un ramo vecchio, un re-run o un lancio a mano portano con sé lo script senza interlock. Legge workflow e script al commit della corsa: se non può leggerli, ferma il job.
+
+Attivazione (solo con il via di Enzo), nell'ordine: copia dello script in una cartella fuori da `_work`; `ACTIONS_RUNNER_HOOK_JOB_STARTED=<percorso assoluto>`, `CI_PG_PORT=5436` e `POSTGRES_PORT=5436` nell'ambiente del runner; riavvio del runner a riposo; una corsa vera di prova; solo dopo, le etichette `off-prod` e `ci-meta`. Per tornare indietro si tolgono per prime le etichette. La copia sulla macchina non si aggiorna da sé: quando lo script cambia su `main` va ricopiata.
+
+Un job nuovo che non usa il database va aggiunto all'elenco `LEGGERI` dello script, altrimenti sulla VM viene trattato come pesante. Prova: `bash scripts/test/prova-runner-job-avviato.sh`.

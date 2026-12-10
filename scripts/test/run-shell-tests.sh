@@ -2450,6 +2450,8 @@ elif [ $r = 0 ]; then
 else
   fail "assegna-password: $(grep 'FAIL' <<<"$o" | tr '\n' ' ')"
 fi
+section "runner-job-avviato: sulla VM il codice vecchio si ferma, i lavori leggeri passano"
+if o="$(bash scripts/test/prova-runner-job-avviato.sh 2>&1)"; then ok "runner-job-avviato: tutti i casi"; else fail "runner-job-avviato: $(printf '%s' "$o" | tr '\n' ' ')"; fi
 # ------------------------------------------------- hook portabili (23/11/2026)
 section "hook di sessione: stesso comportamento su Linux e Windows, idempotenti"
 SB="scripts/hooks/session-boot.sh"

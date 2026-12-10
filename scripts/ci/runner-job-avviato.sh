@@ -29,6 +29,8 @@ LEGGERI=" atlas-freshness.yml:atlas-freshness attese-bloccanti.yml:censimento bu
  copertura-agente.yml:copertura-agente file-generati.yml:file-generati i18n-parity.yml:i18n-parity
  lint.yml:lint livello-agentico.yml:livello-agentico shell-tests.yml:shell-tests state-lint.yml:state-lint
  state-lint.yml:avviso test-integration.yml:test-integration typecheck.yml:typecheck "
+PESANTI=" playwright-smoke.yml:playwright-smoke playwright-integrale.yml:playwright-integrale
+ test-integration.yml:test-integration-meta "
 PARLA_COL_DB='psql|createdb|dropdb|pg_dump|pg_restore|ci-db-usa-e-getta|migrate|db:|POSTGRES_(DB|DATABASE|PORT|USER|PASSWORD)|PGPORT|PGHOST|sudo'
 
 TMP=""
@@ -91,11 +93,18 @@ if [ "$JOB" = tree ] && grep -qE '^[[:space:]]+uses: \./\.github/workflows/tree-
 fi
 # Le variabili scritte prima di `jobs:` valgono per tutti i job: si guardano insieme al blocco.
 sed '/^jobs:/,$d' "$TMP/flusso" | grep -vE '^[[:space:]]+- ' > "$TMP/testa"
-if [ "$leggero" = si ] && ! cat "$TMP/testa" "$TMP/blocco" | grep -qE "$PARLA_COL_DB"; then
+# Solo «nessuna corrispondenza» (1) fa passare: un errore di grep (2) non è un via libera. Niente pipe: con
+# pipefail un grep -q che esce presto farebbe fallire chi scrive, e il fallimento sembrerebbe un «non trovato».
+grep -qE "$PARLA_COL_DB" "$TMP/testa" "$TMP/blocco"; rc=$?
+if [ "$leggero" = si ] && [ "$rc" = 1 ]; then
   passa "$NOME non parla con il database"
 fi
 
-# --- job che parlano con il database, e job sconosciuti -----------------------------------------
+# --- job pesanti: solo quelli dell'elenco ---------------------------------------------------------
+case "$PESANTI" in
+  *[[:space:]]"$NOME"[[:space:]]*) ;;
+  *) ferma "$NOME parla con il database e non è fra i job pesanti noti, oppure è un job nuovo da mettere in elenco" ;;
+esac
 PORTA="${CI_PG_PORT:-}"
 [[ "$PORTA" =~ ^[0-9]+$ ]] || ferma "CI_PG_PORT assente dall'ambiente del runner"
 case "$PORTA" in 5432|5435|6432) ferma "CI_PG_PORT=$PORTA è un cluster della produzione" ;; esac
@@ -112,10 +121,29 @@ for c in crea controlla rimuovi; do
     || ferma "al commit ${GITHUB_SHA:0:8} '$c' non passa dall'interlock: il ramo va aggiornato con main"
 done
 grep -qF 'PORTA="${CI_PG_PORT:-5432}"' "$TMP/script" || ferma "al commit ${GITHUB_SHA:0:8} lo script non usa CI_PG_PORT"
-if grep -E 'sudo .*(psql|createdb|dropdb|pg_dump|pg_restore)' "$TMP/script" | grep -qvF -- '-p "$PORTA"'; then
-  ferma "al commit ${GITHUB_SHA:0:8} un comando verso PostgreSQL non porta la porta di CI"
-fi
-if grep -qE '(-p ?|PORT[:=] ?"?|localhost:|127\.0\.0\.1:)(5432|5435|6432)' "$TMP/flusso"; then
-  ferma "$FLUSSO ha scritta a mano la porta di un cluster della produzione: il ramo va aggiornato con main"
-fi
+CLIENTE='(psql|createdb|dropdb|pg_dump|pg_restore)'
+awk -v c="sudo .*$CLIENTE" '$0 ~ c && index($0, "-p \"$PORTA\"") == 0 { exit 3 }' "$TMP/script" \
+  || ferma "al commit ${GITHUB_SHA:0:8} un comando verso PostgreSQL non porta la porta di CI"
+
+# Il job stesso: prima crea la sua copia, poi la controlla, e solo dopo tocca il database; ogni cliente
+# PostgreSQL scritto nel workflow porta la porta della corsa, e nessun passo diventa l'utente postgres.
+awk -v c="(^|[^A-Za-z0-9_-])$CLIENTE " '
+  /ci-db-usa-e-getta\.sh|migrate\.sh|pnpm (run )?db:|vitest run|playwright test|e2e-blocchi|pnpm dev/ || $0 ~ c {
+    n++
+    if (n == 1 && $0 !~ /run: bash db\/scripts\/ci-db-usa-e-getta\.sh crea /) { ko = 1; exit }
+    if (n == 2 && $0 !~ /run: bash db\/scripts\/ci-db-usa-e-getta\.sh controlla *$/) { ko = 1; exit }
+  }
+  $0 ~ c && index($0, "-p \"$POSTGRES_PORT\"") == 0 { ko = 1; exit }
+  /sudo .*postgres/ { ko = 1; exit }
+  END { if (ko || n < 2) exit 3 }' "$TMP/blocco" \
+  || ferma "$NOME al commit ${GITHUB_SHA:0:8} tocca PostgreSQL fuori dalla copia della corsa: il ramo va aggiornato con main"
+
+# Le porte della produzione non compaiono in nessuna forma; l'unica ammessa è il valore di riserva, che non
+# scatta perché POSTGRES_PORT è già stata controllata qui sopra. Il workflow non può ridefinire la porta.
+sed 's/\${POSTGRES_PORT:-5432}//g' "$TMP/flusso" > "$TMP/porte" || ferma "lettura del workflow fallita"
+grep -qE '(^|[^0-9])(5432|5435|6432)([^0-9]|$)' "$TMP/porte"; [ $? = 1 ] \
+  || ferma "$FLUSSO ha scritta a mano la porta di un cluster della produzione: il ramo va aggiornato con main"
+grep -qE "(POSTGRES_PORT|PGPORT|CI_PG_PORT)[\"']?[[:space:]]*(:|=[^%])" "$TMP/porte"; [ $? = 1 ] \
+  || ferma "$FLUSSO ridefinisce la porta del database"
+[ -z "${GITHUB_ENV:-}" ] || printf 'PGPORT=%s\n' "$PORTA" >> "$GITHUB_ENV"
 passa "$NOME al commit ${GITHUB_SHA:0:8} usa il cluster di CI sulla porta $PORTA"

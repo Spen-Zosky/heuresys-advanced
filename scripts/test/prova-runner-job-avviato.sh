@@ -33,6 +33,27 @@ cp "$ROOT/$S" "$BANCO/repo/$S"
 sed -i 's/-p "\$POSTGRES_PORT"/-p 5432/' "$BANCO/repo/.github/workflows/playwright-smoke.yml"; PORTA_A_MANO="$(commit porta-a-mano)"
 cp "$ROOT/.github/workflows/playwright-smoke.yml" "$BANCO/repo/.github/workflows/"
 printf '      - run: psql -c "SELECT 1"\n' >> "$BANCO/repo/.github/workflows/lint.yml"
+LINT_COL_DB_E_INTERLOCK="$(commit lint-col-db-e-interlock)"
+# variante <nome> <espressione sed>: il commit con quella sola modifica al workflow dello smoke.
+F=.github/workflows/playwright-smoke.yml
+variante() {
+  cp "$ROOT/$F" "$BANCO/repo/$F"; sed -i "$2" "$BANCO/repo/$F"
+  if cmp -s "$ROOT/$F" "$BANCO/repo/$F"; then echo "variante $1 senza effetto" >&2; return 1; fi
+  commit "$1"
+}
+VARIANTI="$(variante porta-apici "s/-p \"\\\$POSTGRES_PORT\"/-p '5432'/")
+$(variante porta-lunga 's/-p "\$POSTGRES_PORT"/--port 5432/')
+$(variante senza-porta-psql 's/-p "\$POSTGRES_PORT"//')
+$(variante porta-ridefinita 's/^      POSTGRES_DB: heuresys_ci$/&\n      POSTGRES_PORT: "5499"/')
+$(variante porta-in-testa 's/^jobs:$/env:\n  PGPORT: 5499\njobs:/')
+$(variante come-postgres 's/^        run: pnpm db:seed-test-admin$/        run: sudo -u postgres psql -p "$POSTGRES_PORT" -c x/')
+$(variante senza-controlla '/ci-db-usa-e-getta.sh controlla/d')
+$(variante prima-di-crea 's/^        run: bash db.scripts.ci-db-usa-e-getta.sh crea .*/        run: pnpm db:seed-test-admin/')"
+cp "$ROOT/$F" "$BANCO/repo/$F"
+cp "$ROOT/.github/workflows/lint.yml" "$BANCO/repo/.github/workflows/"
+sed -i 's/^jobs:$/env:\n  POSTGRES_DB: heuresys_advanced\njobs:/' "$BANCO/repo/.github/workflows/lint.yml"; LINT_ENV_IN_TESTA="$(commit lint-env-in-testa)"
+cp "$ROOT/.github/workflows/lint.yml" "$BANCO/repo/.github/workflows/"
+printf '      - run: psql -c "SELECT 1"\n' >> "$BANCO/repo/.github/workflows/lint.yml"
 r rm -q --cached "$S"; mv "$BANCO/repo/$S" "$BANCO/tolto"; LINT_COL_DB="$(commit lint-col-db)"
 
 # prova <esito atteso> <descrizione> <commit> <workflow:job> [porta] [repo]
@@ -42,7 +63,7 @@ prova() {
   out="$(PATH="$BANCO/bin:$PATH" GITHUB_ENV="$env" GITHUB_REPOSITORY=Spen-Zosky/heuresys-advanced GITHUB_SHA="$3" \
     GITHUB_WORKFLOW_SHA="$3" GITHUB_WORKFLOW_REF="Spen-Zosky/heuresys-advanced/.github/workflows/${4%:*}.yml@refs/heads/x" \
     GITHUB_JOB="${4#*:}" CI_PG_PORT="$porta" POSTGRES_PORT="$porta" bash "$HOOK" "$origine" 2>&1)"; rc=$?
-  if [ "$1" = passa ] && [ $rc = 0 ] && [ ! -s "$env" ]; then return 0; fi
+  if [ "$1" = passa ] && [ $rc = 0 ] && ! grep -q '=1$' "$env"; then return 0; fi
   # Un rifiuto vale solo se lascia anche l'ambiente disarmato per i passi `if: always()`.
   if [ "$1" = ferma ] && [ $rc = 1 ] && grep -qx 'CI_PG_PORT=1' "$env" && grep -qx 'CI_DB_CORSA=' "$env"; then return 0; fi
   KO=$((KO + 1)); echo "$2: atteso $1, exit $rc — $(printf '%s' "$out" | tail -1)"
@@ -58,6 +79,10 @@ done
 prova ferma "porta scritta a mano nel workflow" "$PORTA_A_MANO" playwright-smoke:playwright-smoke
 prova ferma "GitHub non risponde" "$NUOVO" lint:lint 5436 "file://$BANCO/non-esiste"
 prova ferma "job leggero che comincia a usare il database" "$LINT_COL_DB" lint:lint
+prova ferma "job leggero col database e interlock presente" "$LINT_COL_DB_E_INTERLOCK" lint:lint
+prova ferma "database nell'env di testa di un job leggero" "$LINT_ENV_IN_TESTA" lint:lint
+[ "$(grep -cE '^[0-9a-f]{40}$' <<<"$VARIANTI")" = 8 ] || { KO=$((KO + 1)); echo "varianti: attese 8"; }
+while read -r v; do prova ferma "smoke $(r log -1 --format=%s "$v")" "$v" playwright-smoke:playwright-smoke; done <<<"$VARIANTI"
 prova ferma "job sconosciuto" "$NUOVO" lint:inesistente
 # Un ramo vecchio può comunque fare i lavori leggeri, anche senza porta di CI nell'ambiente.
 for j in atlas-freshness:atlas-freshness attese-bloccanti:censimento build-web:build-web copertura-agente:copertura-agente \

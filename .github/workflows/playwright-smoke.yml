@@ -81,6 +81,10 @@ jobs:
       # Le spec della PR scrivono (PATCH/POST): il controllo d'origine del CSRF le rifiuta con
       # ORIGIN_MISMATCH se l'origine del web di prova non e' dichiarata, come nella integrale.
       ADMIN_ORIGIN: "http://localhost:3187"
+      # Stessa specie per la cerimonia passkey: con il default (http://localhost:3000) la
+      # registrazione risponde 400 quando una spec della PR la esercita (login-mfa-enrollment,
+      # PR #799), come nella integrale dal suo sesto giro.
+      WEBAUTHN_ORIGINS: "http://localhost:3187"
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

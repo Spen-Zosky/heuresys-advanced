@@ -12,7 +12,7 @@ Scelta C di Enzo del 2026-12-08: prima l'import mensile delle misure (script `kp
 
 ## Che cosa genera
 
-`genera_misure.py` scrive i lotti mensili da dicembre 2023 a novembre 2026 per gli obiettivi KPI di business che RTL ha assegnato alle posizioni: un profilo per indicatore (partenza, arrivo, cadenza, stagionalità, rumore), scritto nel file e leggibile con `--elenco`. Deterministico: il rumore è seminato con il codice dell'indicatore. Un indicatore di banca misurato da più posizioni (l'LCR) ha una sola serie.
+`genera_misure.py` scrive i lotti mensili da dicembre 2023 a novembre 2026 per gli obiettivi KPI di business che RTL ha assegnato alle posizioni: un profilo per indicatore (partenza, arrivo, cadenza, stagionalità, rumore), scritto nel file e leggibile con `--elenco`. Deterministico e stabile nel tempo: la traiettoria è ancorata al calendario (dicembre 2023, 35 mesi) e il rumore di ogni mese è seminato con indicatore e mese, quindi allungare la storia o chiederne un pezzo non cambia nessun valore già generato (misurato il 2026-12-11: con la versione precedente allungare la finestra a giugno 2027 cambiava 1.334 valori passati su 1.800, ora nessuno). Un indicatore di banca misurato da più posizioni (l'LCR) ha una sola serie.
 
 Non genera gli indicatori che si ricavano da dati che il tenant ha già o avrà (successione, progetti, buste paga, formazione antirapina): sono elencati in `ESCLUSI` e diventano calcolatori. Non insegue gli obiettivi non plausibili: li nomina nella colonna `nota` del profilo, perché si correggano a parte.
 

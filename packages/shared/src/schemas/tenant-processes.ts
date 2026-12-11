@@ -44,6 +44,9 @@ export const TenantProcessSummarySchema = z.object({
   /** le attività del processo, comprese quelle dei suoi sottoprocessi attivi */
   activityCount: z.number().int().min(0),
   unitCount: z.number().int().min(0),
+  /** dalla scheda del catalogo (9/12): l'area (GOVERNO, OPERATIONS, ...) e il tipo (PRIMARIO, ...) */
+  area: z.string().nullish(),
+  kind: z.string().nullish(),
 });
 export type TenantProcessSummary = z.infer<typeof TenantProcessSummarySchema>;
 
@@ -87,6 +90,21 @@ export const TenantProcessActivitySchema = z.object({
   apqcCode: z.string().nullable(),
   /** ADR-0061 D7: il tipo di corrispondenza dichiarato; nullo = da dichiarare */
   apqcMatch: StepApqcMatchSchema.nullable(),
+  /** dal catalogo (9/12), nella lingua della richiesta: che cosa fa, la natura del passo, liste di
+   * ingressi, uscite e sistemi, le unità consultate e informate (codici), la decisione con i suoi
+   * esiti (che portano a un'altra attività per codice, o a un processo) e il compito dell'agente. */
+  description: z.string().nullish(),
+  nature: z.string().nullish(),
+  inputs: z.array(z.string()).optional(),
+  outputs: z.array(z.string()).optional(),
+  systems: z.array(z.string()).optional(),
+  consulted: z.array(z.string()).optional(),
+  informed: z.array(z.string()).optional(),
+  decision: z.object({
+    question: z.string(),
+    outcomes: z.array(z.object({ outcome: z.string(), next: z.string() })),
+  }).nullish(),
+  agentTask: z.string().nullish(),
 });
 export type TenantProcessActivity = z.infer<typeof TenantProcessActivitySchema>;
 
@@ -127,6 +145,29 @@ export const TenantProcessProjectSchema = z.object({
   status: z.string(),
 });
 
+/** La scheda del processo dal catalogo (9/12), nella lingua della richiesta. I codici delle unità
+ * si risolvono con `citedUnits` della scheda; i codici dei processi con `relatedProcesses`. */
+export const TenantProcessCardSchema = z.object({
+  purpose: z.string().nullable(),
+  beneficiaries: z.array(z.string()),
+  boundaries: z.object({ start: z.string().nullable(), end: z.string().nullable(), excludes: z.array(z.string()) }),
+  triggers: z.array(z.string()),
+  inputs: z.array(z.string()),
+  outputs: z.array(z.string()),
+  decisions: z.array(z.object({ decision: z.string(), unitCode: z.string().nullable(), position: z.string().nullable(), basis: z.string().nullable() })),
+  risks: z.array(z.object({ risk: z.string(), control: z.string(), level: z.string().nullable(), unitCode: z.string().nullable() })),
+  indicators: z.array(z.object({ name: z.string(), formula: z.string().nullable(), measure: z.string().nullable(), frequency: z.string().nullable(), direction: z.string().nullable() })),
+  norms: z.array(z.object({ reference: z.string(), requirement: z.string().nullable() })),
+  relations: z.array(z.object({ kind: z.string(), processCode: z.string(), what: z.string().nullable() })),
+  exceptions: z.array(z.string()),
+  skills: z.array(z.string()),
+  sources: z.array(z.object({ kind: z.string().nullable(), reference: z.string() })),
+});
+export type TenantProcessCard = z.infer<typeof TenantProcessCardSchema>;
+
+export const TenantProcessUnitRefSchema = z.object({ unitId: z.uuid(), name: z.string() });
+export const TenantProcessRefSchema = z.object({ processId: z.uuid(), code: z.string(), name: z.string() });
+
 export const TenantProcessSchedaSchema = z.object({
   process: TenantProcessSummarySchema,
   subprocesses: z.array(TenantProcessSummarySchema),
@@ -137,6 +178,13 @@ export const TenantProcessSchedaSchema = z.object({
   skills: z.array(TenantProcessSkillSchema),
   approvals: z.object({ pending: z.number().int().min(0), total: z.number().int().min(0) }),
   projects: z.array(TenantProcessProjectSchema),
+  /** la scheda del catalogo, se il processo ne ha una (9/12) */
+  card: TenantProcessCardSchema.nullish(),
+  /** i codici di unità citati da scheda e attività, risolti nel tenant ("FILIALI" = le filiali, senza riga).
+   * Il nome del campo non finisce in «Code»: il glossario inglese salta le chiavi che finiscono così. */
+  citedUnits: z.record(z.string(), TenantProcessUnitRefSchema).optional(),
+  /** i processi citati dalle relazioni e dagli esiti delle decisioni, per codice */
+  relatedProcesses: z.record(z.string(), TenantProcessRefSchema).optional(),
 });
 export type TenantProcessScheda = z.infer<typeof TenantProcessSchedaSchema>;
 
@@ -192,9 +240,36 @@ export const TenantProcessMatrixResponseSchema = z.object({
     parentId: z.uuid().nullable(),
   })),
   units: z.array(z.object({ unitId: z.uuid(), name: z.string(), code: z.string().nullable() })),
-  cells: z.array(z.object({ processId: z.uuid(), unitId: z.uuid(), role: TenantProcessUnitRoleSchema })),
+  cells: z.array(z.object({
+    processId: z.uuid(), unitId: z.uuid(), role: TenantProcessUnitRoleSchema,
+    /** le attività che l'unità esegue nel processo e nei suoi sottoprocessi (9/12) */
+    activityCount: z.number().int().min(0).optional(),
+  })),
 });
 export type TenantProcessMatrixResponse = z.infer<typeof TenantProcessMatrixResponseSchema>;
+
+/**
+ * La mappa dei processi del tenant (GET /v1/processes/mappa, 9/12): ogni processo con area, tipo,
+ * unità responsabile, sottoprocessi in ordine con le loro attività, quanti indicatori e le relazioni
+ * con gli altri processi. Serve alla mappa d'insieme e al grafo delle relazioni.
+ */
+export const TenantProcessMapResponseSchema = z.object({
+  tenantId: z.uuid().nullable(),
+  processes: z.array(z.object({
+    processId: z.uuid(),
+    code: z.string(),
+    name: z.string(),
+    area: z.string().nullable(),
+    kind: z.string().nullable(),
+    ownerUnitName: z.string().nullable(),
+    ownerPositionTitle: z.string().nullable(),
+    activityCount: z.number().int().min(0),
+    indicatorCount: z.number().int().min(0),
+    subprocesses: z.array(z.object({ processId: z.uuid(), code: z.string(), name: z.string(), activityCount: z.number().int().min(0) })),
+    relations: z.array(z.object({ kind: z.string(), processCode: z.string(), what: z.string().nullable() })),
+  })),
+});
+export type TenantProcessMapResponse = z.infer<typeof TenantProcessMapResponseSchema>;
 
 // ---------------------------------------------------------------------------------------------
 // ADR-0061 D4, passo 2 (000507): le faccette di un processo del tenant. Vocabolario chiuso di

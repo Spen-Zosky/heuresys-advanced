@@ -60,7 +60,8 @@ def main():
             sys.exit(f"{f.name}: codice inglese diverso")
         scheda = {k: p[k] for k in CHIAVI_SCHEDA if k in p}
         proc.append((c, 1, None, 0, p["nome"], p["finalita"], en["nome"], en["finalita"],
-                     p["responsabile"]["unita"], p["responsabile"].get("posizione"), {"scheda": scheda}))
+                     p["responsabile"]["unita"], p["responsabile"].get("posizione"),
+                     {"scheda": scheda, "scheda_en": en.get("scheda", {})}))
         # Partecipazione delle unita': il responsabile e' OWNER; le altre col ruolo della scheda.
         ruoli = {p["responsabile"]["unita"]: "OWNER"}
         for x in p["partecipanti"]:
@@ -69,7 +70,9 @@ def main():
             part.append((c, u, r))
         for i, s in enumerate(p["sottoprocessi"], 1):
             se = en["sottoprocessi"][s["codice"]]
-            meta = {"scheda": {"finalita": s["finalita"], "in_rtl_oggi": s.get("in_rtl_oggi", False),
+            # ordine: la posizione del sottoprocesso nel processo, che l'API usa per il flusso (9/12).
+            meta = {"ordine": i,
+                    "scheda": {"finalita": s["finalita"], "in_rtl_oggi": s.get("in_rtl_oggi", False),
                                "responsabile": s["responsabile"]}}
             proc.append((s["codice"], 2, c, i, s["nome"], s["finalita"], se["nome"], se["finalita"],
                          s["responsabile"]["unita"], s["responsabile"].get("posizione"), meta))
@@ -90,7 +93,9 @@ def main():
                     meta_a["decisione"] = a["decisione"]
                 if a.get("agente"):
                     meta_a["agente"] = a["agente"]
-                meta_a = {kk: vv for kk, vv in meta_a.items() if vv not in (None, [], "")}
+                # en: descrizione, ingressi, uscite, sistemi, decisione e agente in inglese (9/12).
+                meta_a["en"] = en.get("attivita_dettagli", {}).get(a["codice"])
+                meta_a = {kk: vv for kk, vv in meta_a.items() if vv not in (None, [], "", {})}
                 att.append((s["codice"], c, a["codice"], k, a["nome"], en["attivita"][a["codice"]],
                             es["unita"], es.get("posizione"), a.get("ore_tipiche"), bool(a.get("agente")),
                             elenco(a.get("ingressi", [])), elenco(a.get("uscite", [])), a.get("apqc", []), meta_a))

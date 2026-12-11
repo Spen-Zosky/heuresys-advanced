@@ -462,7 +462,7 @@
       "sottoprocessoDi": "Sottoprocesso di «{{nome}}»",
       "modello": "Processo del modello: {{nome}}",
       "tabs": {
-        "descrizione": "Descrizione",
+        "descrizione": "Scheda",
         "attivita": "Attività",
         "unita": "Unità e ruoli",
         "fasi": "Fasi",
@@ -471,7 +471,8 @@
         "indicatori": "Indicatori e competenze",
         "collegati": "Approvazioni e progetti",
         "classificazione": "Classificazione",
-        "tempi": "Tempi"
+        "tempi": "Tempi",
+        "blocchi": "Blocchi"
       },
       "scopo": "Scopo",
       "senzaScopo": "Lo scopo del processo non è descritto.",
@@ -543,7 +544,7 @@
       "titolo": "Matrice processi × unità",
       "scheda": "Matrice processi × unità",
       "elenco": "Elenco",
-      "spiega": "R = responsabile (pieno), E = esecutrice (grigio), C = consultata (tratteggio), I = informata (chiaro). La colonna E/C conta le unità esecutrici e consultate. Il nome intero di un'unità compare passando sopra l'intestazione; un clic sul codice di un processo ne apre la scheda.",
+      "spiega": "R = responsabile (pieno), il numero = quante attività l'unità esegue (grigio), C = consultata (tratteggio), I = informata (chiaro). La colonna E/C conta le unità esecutrici e consultate. Il nome intero di un'unità compare passando sopra l'intestazione; un clic sul codice di un processo ne apre la scheda.",
       "numeri": "{{processi}} processi e {{sottoprocessi}} sottoprocessi · {{unita}} unità coinvolte · {{celle}} partecipazioni",
       "processo": "Processo",
       "eC": "E/C",
@@ -657,6 +658,94 @@
           "descrizione": "L'attività e la voce si sovrappongono solo in parte: ognuna fa qualcosa che l'altra non fa."
         }
       }
+    },
+    "viste": {
+      "mappa": "Mappa d'insieme",
+      "grafo": "Grafo delle relazioni",
+      "mappaNota": "I processi per area. Ogni riquadro dice chi ne risponde e quanto lavoro contiene; la barra in fondo mostra i sottoprocessi, larghi quanto le loro attività. Doppio clic su un riquadro apre il processo.",
+      "grafoNota": "Come i processi si passano il lavoro: una freccia piena dice che un processo ne alimenta un altro, una tratteggiata che lo controlla. Un clic sceglie un processo e ne mette in evidenza i legami; il doppio clic lo apre.",
+      "ariaMappa": "Mappa d'insieme dei processi",
+      "ariaGrafo": "Grafo delle relazioni fra i processi",
+      "errore": "Impossibile caricare la mappa dei processi.",
+      "vuota": "Il tenant non ha ancora processi da disegnare.",
+      "conteggi": "{{sotto}} sottoprocessi · {{attivita}} attività · {{indicatori}} indicatori",
+      "legendaAlimenta": "alimenta",
+      "legendaControlla": "controlla",
+      "legendaScelto": "legami del processo scelto",
+      "senzaArea": "Senza area",
+      "relazione": "{{da}} {{tipo}} {{a}}",
+      "sottoprocessoBarra_one": "{{nome}}: 1 attività",
+      "sottoprocessoBarra_other": "{{nome}}: {{count}} attività"
+    },
+    "corsie": {
+      "legendaAgente": "un agente prepara il lavoro",
+      "esito": "esito",
+      "fine": "fine del processo",
+      "versoProcesso": "verso {{nome}}",
+      "ritorno": "un ritorno indietro è tratteggiato",
+      "siglaAgente": "IA"
+    },
+    "blocchi": {
+      "nota": "Il processo per sottoprocessi: una colonna ciascuno, con le sue attività dall'alto in basso. Il colore del bordo dice la natura dell'attività. Doppio clic su un blocco lo apre.",
+      "aria": "Blocchi del processo {{nome}}",
+      "responsabile": "Responsabile: {{chi}}",
+      "uscita": "produce: {{cosa}}"
+    },
+    "card": {
+      "finalita": "Finalità",
+      "areaTipo": "Area e tipo",
+      "inizio": "Inizio",
+      "fine": "Fine",
+      "nonComprende": "Non comprende",
+      "attivatori": "Lo attivano",
+      "beneficiari": "Beneficiari",
+      "ingressi": "Ingressi",
+      "uscite": "Uscite",
+      "decisioni": "Decisioni",
+      "chiDecide": "Chi decide",
+      "inBaseA": "In base a",
+      "rischi": "Rischi e controlli",
+      "rischio": "Rischio",
+      "controllo": "Controllo",
+      "livello": "Livello",
+      "chi": "Chi",
+      "indicatori": "Indicatori del processo",
+      "indicatore": "Indicatore",
+      "formula": "Formula",
+      "misura": "Misura",
+      "frequenza": "Frequenza",
+      "direzione": "Direzione",
+      "norme": "Norme",
+      "riferimento": "Riferimento",
+      "cheCosaImpone": "Che cosa impone",
+      "relazioni": "Relazioni con gli altri processi",
+      "eccezioni": "Eccezioni",
+      "competenze": "Competenze che servono",
+      "fonti": "Fonti",
+      "numeri": {
+        "sottoprocessi": "sottoprocessi",
+        "attivita": "attività",
+        "decisioni": "decisioni",
+        "controlli": "controlli",
+        "indicatori": "indicatori",
+        "agente": "attività con agente"
+      },
+      "nessuna": "Nessuna",
+      "filiali": "Filiali (tutte)"
+    },
+    "attivitaDettaglio": {
+      "descrizione": "Che cosa si fa",
+      "natura": "Natura",
+      "ingressi": "Ingressi",
+      "uscite": "Uscite",
+      "sistemi": "Sistemi",
+      "consultate": "Unità consultate",
+      "informate": "Unità informate",
+      "decisione": "Decisione",
+      "esiti": "Esiti",
+      "prosegueCon": "prosegue con {{dove}}",
+      "agente": "Che cosa prepara l'agente",
+      "agenteNota": "L'agente prepara e segnala; decide e scrive la persona."
     }
   }
 }

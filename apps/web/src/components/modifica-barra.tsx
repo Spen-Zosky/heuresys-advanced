@@ -12,9 +12,13 @@
  */
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowDown, ArrowUp, Copy, Eye, EyeOff, FolderPlus, PencilLine, Plus } from "lucide-react";
+import { ArrowDown, ArrowUp, Copy, Download, Eye, EyeOff, FolderPlus, PencilLine, Plus, Upload } from "lucide-react";
 import { useBozzaStruttura, useGestioneStruttura, usePagineAttive, useSalvaBozza, useStrutturaPubblicata } from "@/lib/api/ui-structure";
-import { aggiungiRamo, aggiungiVoce, bozzaDaCodice, copiaRamo, destinazioni, muoviIn, nascondi, rinomina, sposta, type Nodo } from "@/lib/menu-modifica";
+import { aggiungiGruppo, aggiungiRamo, aggiungiVoce, bozzaDaCodice, cambiaIcona, copiaRamo, destinazioni, esportaStruttura, importaStruttura, muoviIn, nascondi, rinomina, sposta, type Nodo } from "@/lib/menu-modifica";
+import { ICONA_GRUPPO, ICONA_RAMO, ICONA_VOCE } from "@/lib/menu-albero";
+
+/** I nomi di icona che la barra sa disegnare (proposti nella casella; la mappa del layout li conosce). */
+const ICONE_NOTE = [...new Set([...Object.values(ICONA_GRUPPO), ...Object.values(ICONA_RAMO), ...Object.values(ICONA_VOCE)])].sort();
 
 const pulsante = "inline-flex h-6 w-6 items-center justify-center rounded-control text-muted-foreground transition hover:bg-accent hover:text-foreground disabled:opacity-40";
 
@@ -25,6 +29,7 @@ function Riga({ n, livello, nodi, lingua, applica, pagine }: {
   const [inModifica, setInModifica] = useState(false);
   const [it, setIt] = useState(n.labelIt);
   const [en, setEn] = useState(n.labelEn);
+  const [icona, setIcona] = useState(n.icon ?? "");
   const dest = destinazioni(nodi, n.nodeKey);
   const nome = lingua === "en" ? n.labelEn : n.labelIt;
   return (
@@ -36,7 +41,7 @@ function Riga({ n, livello, nodi, lingua, applica, pagine }: {
         <div className="flex items-center gap-1 pt-0.5">
         <button type="button" className={pulsante} aria-label={t("shell:nav.modifica.su")} title={t("shell:nav.modifica.su")} onClick={() => applica(sposta(nodi, n.nodeKey, -1))}><ArrowUp className="h-3.5 w-3.5" /></button>
         <button type="button" className={pulsante} aria-label={t("shell:nav.modifica.giu")} title={t("shell:nav.modifica.giu")} onClick={() => applica(sposta(nodi, n.nodeKey, 1))}><ArrowDown className="h-3.5 w-3.5" /></button>
-        <button type="button" className={pulsante} aria-label={t("shell:nav.modifica.rinomina")} title={t("shell:nav.modifica.rinomina")} onClick={() => { setIt(n.labelIt); setEn(n.labelEn); setInModifica((x) => !x); }}><PencilLine className="h-3.5 w-3.5" /></button>
+        <button type="button" className={pulsante} aria-label={t("shell:nav.modifica.rinomina")} title={t("shell:nav.modifica.rinomina")} onClick={() => { setIt(n.labelIt); setEn(n.labelEn); setIcona(n.icon ?? ""); setInModifica((x) => !x); }}><PencilLine className="h-3.5 w-3.5" /></button>
         {n.kind === "BRANCH" ? (
           <button type="button" className={pulsante} aria-label={t("shell:nav.modifica.copia")} title={t("shell:nav.modifica.copia")} onClick={() => applica(copiaRamo(nodi, n.nodeKey, ` (${t("shell:nav.modifica.copiaSuffisso")})`, " (copy)"))}><Copy className="h-3.5 w-3.5" /></button>
         ) : null}
@@ -49,10 +54,11 @@ function Riga({ n, livello, nodi, lingua, applica, pagine }: {
         <form
           className="space-y-1 px-2 pb-1.5"
           style={{ paddingLeft: `${8 + livello * 12}px` }}
-          onSubmit={(e) => { e.preventDefault(); applica(rinomina(nodi, n.nodeKey, it, en)); setInModifica(false); }}
+          onSubmit={(e) => { e.preventDefault(); applica(cambiaIcona(rinomina(nodi, n.nodeKey, it, en), n.nodeKey, icona)); setInModifica(false); }}
         >
           <input aria-label={t("shell:nav.modifica.nomeIt")} placeholder={t("shell:nav.modifica.nomeIt")} className="w-full rounded-control border border-border bg-background px-2 py-1 text-sm" value={it} onChange={(e) => setIt(e.target.value)} maxLength={128} />
           <input aria-label={t("shell:nav.modifica.nomeEn")} placeholder={t("shell:nav.modifica.nomeEn")} className="w-full rounded-control border border-border bg-background px-2 py-1 text-sm" value={en} onChange={(e) => setEn(e.target.value)} maxLength={128} />
+          <input aria-label={t("shell:nav.modifica.icona")} placeholder={t("shell:nav.modifica.icona")} list="icone-barra" className="w-full rounded-control border border-border bg-background px-2 py-1 text-sm" value={icona} onChange={(e) => setIcona(e.target.value)} maxLength={64} />
           <button type="submit" className="rounded-control bg-primary px-2 py-1 text-xs text-primary-foreground">{t("shell:nav.modifica.salva")}</button>
         </form>
       ) : null}
@@ -146,6 +152,8 @@ export function ModificaBarra() {
     return bozzaDaCodice(pagine.data.items, (k, d) => String(fraIt(`shell:${k}`, { defaultValue: d })), (k, d) => String(fraEn(`shell:${k}`, { defaultValue: d })));
   }, [bozza.data, pagine.data, pubblicata.data, fraIt, fraEn]);
   const ultimoSalvato = useRef<string>("");
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [esitoImport, setEsitoImport] = useState<string | null>(null);
   // Si riallinea al server quando i dati cambiano (pubblica, annulla, ripristina) e non c'è un gesto in volo.
   const [visto, setVisto] = useState<Nodo[] | null>(null);
   if (iniziale && iniziale !== visto && !dirty && !salva.isPending) {
@@ -179,9 +187,43 @@ export function ModificaBarra() {
         <button type="button" disabled={!bozza.data?.published || gestione.ripristinaStandard.isPending} className="rounded-control border border-border px-2 py-1 text-xs disabled:opacity-40" onClick={() => { if (window.confirm(t("shell:nav.modifica.confermaStandard"))) gestione.ripristinaStandard.mutate(undefined, { onSuccess: ripartiDaServer }); }}>
           {t("shell:nav.modifica.ripristinaStandard")}
         </button>
+        <button type="button" disabled={nodi.length === 0} className="inline-flex items-center gap-1 rounded-control border border-border px-2 py-1 text-xs disabled:opacity-40" data-testid="modifica-esporta" onClick={() => {
+          const blob = new Blob([esportaStruttura(nodi)], { type: "application/json" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = `struttura-barra-${new Date().toISOString().slice(0, 10)}.json`;
+          a.click();
+          URL.revokeObjectURL(a.href);
+        }}><Download className="h-3.5 w-3.5" aria-hidden />{t("shell:nav.modifica.esporta")}</button>
+        <button type="button" disabled={!pagine.data || salva.isPending} className="inline-flex items-center gap-1 rounded-control border border-border px-2 py-1 text-xs disabled:opacity-40" data-testid="modifica-importa" onClick={() => fileRef.current?.click()}>
+          <Upload className="h-3.5 w-3.5" aria-hidden />{t("shell:nav.modifica.importa")}
+        </button>
+        <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" aria-hidden tabIndex={-1} onChange={(e) => {
+          const file = e.target.files?.[0];
+          e.target.value = "";
+          if (!file || !pagine.data) return;
+          void file.text().then((testo) => {
+            try {
+              const esito = importaStruttura(JSON.parse(testo), pagine.data!.items, (k, d) => String(fraIt(`shell:${k}`, { defaultValue: d })), (k, d) => String(fraEn(`shell:${k}`, { defaultValue: d })));
+              setEsitoImport(t("shell:nav.modifica.importato", { nodi: esito.nodi.length, fuori: esito.senzaPagina.length, nascoste: esito.aggiunteNascoste.length })
+                + (esito.senzaPagina.length > 0 ? ` ${t("shell:nav.modifica.importatoFuori")}: ${esito.senzaPagina.join(", ")}` : ""));
+              applica(esito.nodi);
+            } catch (err) {
+              setEsitoImport(`${t("shell:nav.modifica.importErrore")}: ${err instanceof Error ? err.message : String(err)}`);
+            }
+          });
+        }} />
+        <button type="button" className="inline-flex items-center gap-1 rounded-control border border-border px-2 py-1 text-xs" data-testid="modifica-nuovo-gruppo" onClick={() => {
+          const it = window.prompt(t("shell:nav.modifica.nuovoGruppoIt"))?.trim();
+          if (!it) return;
+          const en = window.prompt(t("shell:nav.modifica.nuovoGruppoEn"), it)?.trim() || it;
+          applica(aggiungiGruppo(nodi, it, en));
+        }}><FolderPlus className="h-3.5 w-3.5" aria-hidden />{t("shell:nav.modifica.nuovoGruppo")}</button>
         <span role="status" className="text-xs text-muted-foreground">{salva.isPending || dirty ? t("shell:nav.modifica.salvando") : ok && bozza.data?.draft ? t("shell:nav.modifica.bozza") : ""}</span>
       </div>
       {salva.isError ? <p role="alert" className="px-1 text-xs text-danger">{t("shell:nav.modifica.errore")}{salva.error instanceof Error ? `: ${salva.error.message}` : ""}</p> : null}
+      {esitoImport ? <p role="status" className="px-1 text-xs text-muted-foreground" data-testid="modifica-esito-import">{esitoImport}</p> : null}
+      <datalist id="icone-barra">{ICONE_NOTE.map((i) => <option key={i} value={i} />)}</datalist>
       <Figli padre={null} livello={0} nodi={nodi} lingua={lingua} applica={applica} pagine={elencoPagine} />
     </div>
   );

@@ -93,7 +93,8 @@
       "overtimeTitle": "Straordinari"
     },
     "learningDone": "{{count}} completati",
-    "learningDone_one": "{{count}} completato"
+    "learningDone_one": "{{count}} completato",
+    "rimandoValutazioni": "Le tue valutazioni e i tuoi obiettivi sono in"
   },
   "career": {
     "title": "La mia carriera",
@@ -665,7 +666,8 @@
         "years_one": "{{count}} anno",
         "months": "{{count}} mesi",
         "months_one": "{{count}} mese"
-      }
+      },
+      "rimandoDocumenti": "I tuoi documenti sono in"
     }
   },
   "security": {

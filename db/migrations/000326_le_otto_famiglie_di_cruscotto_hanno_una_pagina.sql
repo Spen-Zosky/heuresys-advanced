@@ -223,12 +223,17 @@ BEGIN
   END IF;
 
   -- 8. Le sette etichette hanno la loro traduzione inglese.
+  --    Emendato il 2026-12-06 (000557/000558, sidebar v7): contava ogni codice `dashboard-%`, e le
+  --    voci nuove (divisioni, direzioni, staff, progetti) lo rendevano rosso alla riapplicazione
+  --    della catena. Come il controllo 7, guarda solo i sette codici che questo file scrive.
   SELECT count(*) INTO n
     FROM sys.sys_ui_interfaces i
     JOIN sys.sys_reference_translations t
       ON t.entity_table = 'sys_ui_interfaces' AND t.entity_id = i.ui_interface_id
      AND t.field = 'ui_interface_label' AND t.locale = 'en'
-   WHERE i.ui_interface_code LIKE 'dashboard-%';
+   WHERE i.ui_interface_code IN ('dashboard-company','dashboard-process','dashboard-org',
+                                 'dashboard-branch','dashboard-hr','dashboard-platform',
+                                 'dashboard-tenant');
   IF n <> 7 THEN
     RAISE EXCEPTION '000326: attese 7 etichette tradotte, trovate %', n;
   END IF;

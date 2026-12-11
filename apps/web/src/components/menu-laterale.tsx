@@ -108,12 +108,12 @@ function ContenutoRamo({
   return (
     // La linea verticale del prototipo: una sottile guida che ricalca la gerarchia dei rami.
     <ul className="menu-figli space-y-0.5" style={{ ["--g" as string]: `${rientro(livello - 1) + 8}px` }}>
-      {ramo.voci.map((v) => (
-        <Voce key={v.id} v={v} attiva={v.href === attiva} icona={icone(v)} livello={livello} />
-      ))}
-      {ramo.rami.map((r) => (
-        <RamoMenu key={r.chiave} ramo={r} idPadre={idPadre} attiva={attiva} icone={icone} iconaRamo={iconaRamo} livello={livello} />
-      ))}
+      {/* Voci e rami fratelli nell'ordine della struttura (v6: «Progetti» viene dopo il ramo «Processi»):
+          a parità di ordine la voce precede il ramo, come prima. */}
+      {[
+        ...ramo.voci.map((v) => ({ o: v.ordine, r: 0, el: <Voce key={`v:${v.id}`} v={v} attiva={v.href === attiva} icona={icone(v)} livello={livello} /> })),
+        ...ramo.rami.map((r) => ({ o: r.ordine, r: 1, el: <RamoMenu key={`r:${r.chiave}`} ramo={r} idPadre={idPadre} attiva={attiva} icone={icone} iconaRamo={iconaRamo} livello={livello} /> })),
+      ].sort((a, b) => a.o - b.o || a.r - b.r).map((x) => x.el)}
     </ul>
   );
 }

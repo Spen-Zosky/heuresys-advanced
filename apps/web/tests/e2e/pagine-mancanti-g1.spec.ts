@@ -39,10 +39,13 @@ test.describe("pagine mancanti della barra, gruppo 1 — con il mandato HR", () 
     });
   }
 
-  test("colloqui e offerte sono schede della selezione", async ({ page }) => {
+  // Navigazione A + C (7/12): le schede sono le voci del sottogruppo «Selezione esterna», e solo quelle.
+  test("colloqui e offerte sono schede sorelle della selezione esterna", async ({ page }) => {
     await page.goto("/recruiting/interviews");
     await expect(page.getByTestId("section-tabs")).toBeVisible();
-    await expect(page.getByTestId("section-tab-recruiting.offers")).toBeVisible();
+    await expect(page.getByTestId("section-tab-recruiting_offers")).toBeVisible();
+    await expect(page.getByTestId("section-tab-recruiting_interviews")).toHaveAttribute("aria-current", "page");
+    await expect(page.getByTestId("section-tab-recruiting")).toHaveCount(0);
   });
 });
 

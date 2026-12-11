@@ -51,6 +51,7 @@ describe("K26: testi fissi in italiano fuori dai dizionari", () => {
       expect(f.motivoMasked, l).toBeTruthy();
       expect(f.motivoDenied, l).toBeTruthy();
     }
-    expect(leggi("app/(authenticated)/dashboard/[famiglia]/page.tsx")).toContain("dashboard.famiglie.motivoMasked");
+    // 6/12/2026: la vista è uscita dalla pagina della famiglia perché la usa anche la Panoramica.
+    expect(leggi("app/(authenticated)/dashboard/_components/vista-cruscotto.tsx")).toContain("dashboard.famiglie.motivoMasked");
   });
 });

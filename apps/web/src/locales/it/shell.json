@@ -18,7 +18,7 @@
       "agenti": "Agenti e assistenti"
     },
     "voci": {
-      "dashboard": "Outlook",
+      "dashboard": "Panoramica",
       "dashboard_branch": "Filiali",
       "dashboard_company": "Panoramica azienda",
       "dashboard_hr": "Contesto HRMS",
@@ -141,7 +141,23 @@
       "recruiting_internal-mobility": "Mobilità interna",
       "analytics_workforce-planning": "Pianificazione dell'organico",
       "agents_tokens": "Accessi degli agenti",
-      "dashboard_staff": "CEO Staff"
+      "dashboard_staff": "CEO Staff",
+      "dashboard_divisions": "Divisioni",
+      "dashboard_directions": "Direzioni",
+      "agents_cockpit": "Cockpit",
+      "assessments": "Valutazioni delle persone",
+      "mentorship": "Mentoring",
+      "tenant-processes_ispeziona": "Ispeziona i processi",
+      "projects_ispeziona": "Ispeziona i progetti",
+      "performance_cycles": "Cicli di valutazione",
+      "performance_calibration": "Calibrazione",
+      "career-paths": "Percorsi di carriera",
+      "succession_pools": "Tavole di rimpiazzo",
+      "organization_operating-models": "Modelli operativi",
+      "tenant-projects": "Progetti del tenant",
+      "dashboard_projects": "Andamento dei progetti",
+      "project-catalog": "Catalogo dei progetti",
+      "project-approvals": "Approvazioni dei progetti"
     },
     "rami": {
       "dash_aree": "Contesti",
@@ -214,66 +230,20 @@
       "salva": "Salva",
       "scegli": "Scegli…",
       "errore": "Non è stato possibile salvare la bozza",
-      "copiaSuffisso": "copia"
+      "copiaSuffisso": "copia",
+      "icona": "Icona (nome, es. Boxes)",
+      "esporta": "Esporta",
+      "importa": "Importa",
+      "importato": "Struttura importata nella bozza: {{nodi}} nodi, {{fuori}} voci senza pagina lasciate fuori, {{nascoste}} pagine non citate aggiunte nascoste.",
+      "importatoFuori": "Fuori",
+      "importErrore": "File non importato",
+      "nuovoGruppo": "Nuovo gruppo",
+      "nuovoGruppoIt": "Nome del gruppo in italiano",
+      "nuovoGruppoEn": "Nome del gruppo in inglese"
     }
   },
   "tabs": {
-    "label": "Navigazione sezione",
-    "org": {
-      "overview": "Organizzazione",
-      "network": "Rete organizzativa"
-    },
-    "attendance": {
-      "main": "Presenze",
-      "overtime": "Straordinari"
-    },
-    "skill": {
-      "coverage": "Copertura",
-      "category": "Per categoria",
-      "group": "Per gruppo",
-      "catalog": "Catalogo",
-      "gap": "Divari",
-      "skillGap": "Divario di competenze",
-      "graph": "Grafo",
-      "navigatore": "Navigatore"
-    },
-    "comp": {
-      "analytics": "Analisi",
-      "intelligence": "Retribuzioni"
-    },
-    "kpi": {
-      "analytics": "Analisi",
-      "catalog": "Catalogo KPI",
-      "templates": "Modelli dei KPI"
-    },
-    "career": {
-      "main": "Carriera",
-      "readiness": "Prontezza alla successione",
-      "mentorship": "Mentoring"
-    },
-    "recruiting": {
-      "pipeline": "Fasi della selezione",
-      "requisitions": "Richieste",
-      "postings": "Annunci",
-      "candidates": "Candidati",
-      "interviews": "Colloqui",
-      "offers": "Offerte"
-    },
-    "performance": {
-      "cycles": "Cicli e valutazioni",
-      "assessments": "Valutazioni delle persone"
-    },
-    "dati": {
-      "provenance": "Registro di provenienza",
-      "gdpr": "Dati personali (GDPR)",
-      "tassonomie": "Tassonomie",
-      "riferimento": "Fonti ufficiali"
-    },
-    "permessi": {
-      "roles": "Ruoli e permessi",
-      "agent": "Capacità dell'agente",
-      "requests": "Richieste dell'agente"
-    }
+    "label": "Navigazione sezione"
   },
   "session": {
     "error": "Non riesco a caricare la tua sessione. Riprova tra qualche istante."
@@ -363,5 +333,18 @@
     "drawerTitle": "Menu di navigazione",
     "drawerClose": "Chiudi",
     "website": "heuresys.com — apri il sito pubblico di Heuresys (nuova scheda)"
+  },
+  "navigazione": {
+    "filo": "Dove sei",
+    "tornaA": "Torna a {{pagina}}",
+    "tornaIndietro": "Torna alla pagina di prima",
+    "sezioni": "Sezioni della pagina",
+    "finestra": {
+      "cascata": "Pagine aperte nella finestra",
+      "pagina": "Pagina",
+      "indietro": "Indietro",
+      "paginaIntera": "Apri la pagina intera",
+      "chiudi": "Chiudi la finestra"
+    }
   }
 }

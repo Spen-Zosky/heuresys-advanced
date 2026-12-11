@@ -18,7 +18,7 @@
       "agenti": "Agents and assistants"
     },
     "voci": {
-      "dashboard": "Outlook",
+      "dashboard": "Overview",
       "dashboard_branch": "Branches",
       "dashboard_company": "Company overview",
       "dashboard_hr": "HRMS Context",
@@ -141,7 +141,23 @@
       "recruiting_internal-mobility": "Internal mobility",
       "analytics_workforce-planning": "Workforce planning",
       "agents_tokens": "Agent access",
-      "dashboard_staff": "CEO Staff"
+      "dashboard_staff": "CEO Staff",
+      "dashboard_divisions": "Divisions",
+      "dashboard_directions": "Directions",
+      "agents_cockpit": "Cockpit",
+      "assessments": "People assessments",
+      "mentorship": "Mentoring",
+      "tenant-processes_ispeziona": "Inspect processes",
+      "projects_ispeziona": "Inspect projects",
+      "performance_cycles": "Review cycles",
+      "performance_calibration": "Calibration",
+      "career-paths": "Career paths",
+      "succession_pools": "Succession pools",
+      "organization_operating-models": "Operating models",
+      "tenant-projects": "Tenant projects",
+      "dashboard_projects": "Project progress",
+      "project-catalog": "Project catalog",
+      "project-approvals": "Project approvals"
     },
     "rami": {
       "dash_aree": "Contexts",
@@ -214,66 +230,20 @@
       "salva": "Save",
       "scegli": "Choose…",
       "errore": "The draft could not be saved",
-      "copiaSuffisso": "copy"
+      "copiaSuffisso": "copy",
+      "icona": "Icon (name, e.g. Boxes)",
+      "esporta": "Export",
+      "importa": "Import",
+      "importato": "Structure imported into the draft: {{nodi}} nodes, {{fuori}} entries without a page left out, {{nascoste}} pages not mentioned added hidden.",
+      "importatoFuori": "Left out",
+      "importErrore": "File not imported",
+      "nuovoGruppo": "New group",
+      "nuovoGruppoIt": "Group name in Italian",
+      "nuovoGruppoEn": "Group name in English"
     }
   },
   "tabs": {
-    "label": "Section navigation",
-    "org": {
-      "overview": "Organization",
-      "network": "Org network"
-    },
-    "attendance": {
-      "main": "Attendance",
-      "overtime": "Overtime"
-    },
-    "skill": {
-      "coverage": "Coverage",
-      "category": "By category",
-      "group": "By group",
-      "catalog": "Catalog",
-      "gap": "Gap",
-      "skillGap": "Skill gap",
-      "graph": "Graph",
-      "navigatore": "Navigator"
-    },
-    "comp": {
-      "analytics": "Analytics",
-      "intelligence": "Compensation"
-    },
-    "kpi": {
-      "analytics": "Analytics",
-      "catalog": "KPI catalog",
-      "templates": "KPI templates"
-    },
-    "career": {
-      "main": "Career",
-      "readiness": "Succession readiness",
-      "mentorship": "Mentoring"
-    },
-    "recruiting": {
-      "pipeline": "Pipeline",
-      "requisitions": "Requisitions",
-      "postings": "Postings",
-      "candidates": "Candidates",
-      "interviews": "Interviews",
-      "offers": "Offers"
-    },
-    "performance": {
-      "cycles": "Cycles and reviews",
-      "assessments": "People assessments"
-    },
-    "dati": {
-      "provenance": "Provenance register",
-      "gdpr": "Personal data (GDPR)",
-      "tassonomie": "Taxonomies",
-      "riferimento": "Official sources"
-    },
-    "permessi": {
-      "roles": "Roles & permissions",
-      "agent": "Agent capabilities",
-      "requests": "Agent requests"
-    }
+    "label": "Section navigation"
   },
   "session": {
     "error": "Your session could not be loaded. Please try again in a moment."
@@ -363,5 +333,18 @@
     "drawerTitle": "Navigation menu",
     "drawerClose": "Close",
     "website": "heuresys.com — open the Heuresys public website (new tab)"
+  },
+  "navigazione": {
+    "filo": "You are here",
+    "tornaA": "Back to {{pagina}}",
+    "tornaIndietro": "Back to the previous page",
+    "sezioni": "Page sections",
+    "finestra": {
+      "cascata": "Pages open in the window",
+      "pagina": "Page",
+      "indietro": "Back",
+      "paginaIntera": "Open the full page",
+      "chiudi": "Close the window"
+    }
   }
 }

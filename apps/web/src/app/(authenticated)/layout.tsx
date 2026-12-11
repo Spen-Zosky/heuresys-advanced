@@ -161,17 +161,40 @@ import {
   ArrowLeftRight,
   RefreshCw,
   KeySquare,
+  Boxes,
+  Columns3,
+  LifeBuoy,
+  Joystick,
+  FolderOpenDot,
+  LibraryBig,
+  Cog,
+  RefreshCcwDot,
+  SlidersHorizontal,
+  Footprints,
+  FolderTree,
+  Orbit,
+  AlarmClock,
+  BadgeEuro,
+  LayoutList,
+  ChartBarStacked,
+  Scale,
+  Hourglass,
+  ClipboardPen,
+  ScanSearch,
+  ScanEye,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { PAGINA_SCELTA_PROFILO, useCurrentUser, useCurrentUserPermissions, useLogout, useMyInterfaces, useMyPreferences, useUpdateMyPreferences } from "../../lib/api/auth";
+import { PAGINA_SCELTA_PROFILO, useCurrentUser, useLogout, useMyInterfaces, useMyPreferences, useUpdateMyPreferences } from "../../lib/api/auth";
 import { isApiError, SessionExpiredError } from "../../lib/api/errors";
 import { setLocale } from "../../lib/i18n";
 import { primaryRoleOf } from "../../lib/role-precedence";
 import { cognomeNome } from "../../lib/person-label";
 import { PreferencesApplier } from "../../components/preferences-applier";
 import { StepUpDialog } from "../../components/step-up-dialog";
-import { SectionTabs, SECTION_TAB_GROUPS, SECTION_TABS } from "../../components/section-tabs";
-import { chiaviNomePaginaNegata, pageVerdict, permessiGuardiaScheda } from "../../lib/page-guard";
+import { NavigazionePagina, NavigazioneProvider } from "../../components/navigazione-pagina";
+import { useIncorniciata } from "../../components/finestra-pagina";
+import type { GruppoBarra } from "../../lib/navigazione";
+import { chiaviNomePaginaNegata, pageVerdict } from "../../lib/page-guard";
 import { PannelloAgente } from "../../components/assistente/finestra-assistente";
 import { ContestoAgenteProvider } from "../../lib/agente/contesto";
 import { SchedeProvider } from "@/components/scheda-rapida";
@@ -267,6 +290,28 @@ const ICON_MAP: Record<string, ReactNode> = {
   Users: <Users className={ICON} />,
   UsersRound: <UsersRound className={ICON} />,
   Workflow: <Workflow className={ICON} />,
+  /* Sidebar v6 (2026-12-06): le voci nuove o riaccese hanno un'icona propria. */
+  Boxes: <Boxes className={ICON} />,
+  Columns3: <Columns3 className={ICON} />,
+  LifeBuoy: <LifeBuoy className={ICON} />,
+  Joystick: <Joystick className={ICON} />,
+  FolderOpenDot: <FolderOpenDot className={ICON} />,
+  LibraryBig: <LibraryBig className={ICON} />,
+  Cog: <Cog className={ICON} />,
+  RefreshCcwDot: <RefreshCcwDot className={ICON} />,
+  SlidersHorizontal: <SlidersHorizontal className={ICON} />,
+  Footprints: <Footprints className={ICON} />,
+  FolderTree: <FolderTree className={ICON} />,
+  Orbit: <Orbit className={ICON} />,
+  AlarmClock: <AlarmClock className={ICON} />,
+  BadgeEuro: <BadgeEuro className={ICON} />,
+  LayoutList: <LayoutList className={ICON} />,
+  ChartBarStacked: <ChartBarStacked className={ICON} />,
+  Scale: <Scale className={ICON} />,
+  Hourglass: <Hourglass className={ICON} />,
+  ClipboardPen: <ClipboardPen className={ICON} />,
+  ScanSearch: <ScanSearch className={ICON} />,
+  ScanEye: <ScanEye className={ICON} />,
   AppWindow: <AppWindow className={ICON} />,
   Armchair: <Armchair className={ICON} />,
   BookCopy: <BookCopy className={ICON} />,
@@ -341,6 +386,9 @@ const ICON_MAP: Record<string, ReactNode> = {
 /** Shown when an entry declares no icon, or one this map does not know yet. */
 const FALLBACK_ICON = <Circle className={ICON} />;
 
+/** Voci entrate nella Panoramica (6/12/2026): non compaiono nel menu di chi ha la Panoramica. */
+const VOCI_ASSORBITE_DALLA_PANORAMICA: ReadonlySet<string> = new Set(["/dashboard/company"]);
+
 /** The 4 nav items the E2E suite targets by stable test-id. */
 const NAV_TESTID: Record<string, string> = {
   dashboard: "nav-dashboard",
@@ -399,7 +447,6 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
   const ifaces = useMyInterfaces();
   const struttura = useStrutturaPubblicata();
   const puoModificare = useHaMandatoPiattaforma();
-  const permessiPersona = useCurrentUserPermissions();
   const logout = useLogout();
   const updatePrefs = useUpdateMyPreferences();
   const prefs = useMyPreferences();
@@ -408,6 +455,8 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
   // «Caricamento», il primo disegno del client la pagina intera: HTML diverso, idratazione
   // rifiutata. Finché l'idratazione non è finita si disegna ciò che ha disegnato il server.
   const idratato = useSyncExternalStore(nienteDaAscoltare, () => true, () => false);
+  // Navigazione A + C: dentro la finestra ampia di un'altra pagina si disegna solo il contenuto.
+  const incorniciata = useIncorniciata();
   useScorrimentoMenu(pathname, idratato && !!me.data && !!ifaces.data);
 
   // ADR-0066 D2: menu e struttura partono solo a profilo scelto (useSessionePronta); nel passaggio
@@ -475,20 +524,24 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
   // order: groups are sorted by the smallest `order` of their entries, which the registry
   // declares in blocks of 100 per group. Every group is collapsible (DashboardSidebar keeps
   // the open/closed state per group id).
-  const sections = ifaces.data?.perspectives ?? [];
+  // 6/12/2026 (Enzo): «Panoramica azienda» è entrata nella Panoramica. Chi apre la Panoramica non ha
+  // più la voce dell'azienda; chi ha solo il cruscotto Azienda (nessun permesso sulla Panoramica) la tiene.
+  // (Calcolo semplice e non un hook: sopra ci sono uscite anticipate.)
+  const tutteLeSezioni = ifaces.data?.perspectives ?? [];
+  const conPanoramica = tutteLeSezioni.some((s) => s.interfaces.some((i) => i.route === "/dashboard"));
+  const sections = conPanoramica
+    ? tutteLeSezioni.map((s) => ({ ...s, interfaces: s.interfaces.filter((i) => !VOCI_ASSORBITE_DALLA_PANORAMICA.has(i.route)) }))
+    : tutteLeSezioni;
   // Una voce sola accesa: la rotta più lunga che contiene la pagina. Con la sola regola del
   // prefisso «/dashboard» restava accesa anche su «/dashboard/company», insieme alla sua voce.
   const allRoutes = sections.flatMap((s) => s.interfaces.map((i) => i.route));
   const perPrefisso = allRoutes
     .filter((r) => isActive(r))
     .reduce<string | null>((best, r) => (best === null || r.length > best.length ? r : best), null);
-  // Una scheda assorbita (regola S1009) accende la voce principale del suo gruppo, non la voce
-  // di un'altra pagina che ne e' solo il prefisso (/insights/skill-gap non e' «Rischio di abbandono»).
-  const gruppoScheda = SECTION_TAB_GROUPS.find((g) => g.includes(pathname));
-  const principale = gruppoScheda?.[0];
-  // Una pagina che ha la sua voce nel registro accende la sua voce, anche se è anche una scheda del gruppo
-  // (Colloqui, Offerte: voci dalla 000543): la voce principale si accende solo per le schede senza voce propria.
-  const activeRoute = principale && principale !== pathname && !allRoutes.includes(pathname) && allRoutes.includes(principale) ? principale : perPrefisso;
+  // Navigazione A + C (Enzo, 7/12): le schede sono le voci del sottogruppo, quindi ogni scheda è una voce e
+  // la voce accesa è sempre quella della pagina (la rotta più lunga che la contiene). Le schede scritte a mano
+  // di S1009, che accendevano la voce di un'altra pagina, non ci sono più.
+  const activeRoute = perPrefisso;
 
   // C6 (piano interfaccia sistematica): voci con Link di Next e rami più profondi, vedi
   // components/menu-laterale.tsx e lib/menu-albero.ts. I gruppi di primo livello restano quelli
@@ -508,17 +561,24 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
   }
   const minOrder = (items: Array<{ ordine: number }>) => Math.min(...items.map((i) => i.ordine));
   const iconaDi = (v: VoceMenu) => ICON_MAP[v.icona ?? ""] ?? FALLBACK_ICON;
+  const nomeRamo = (r: { chiave: string; etichetta?: string }) => r.etichetta ?? t(`shell:nav.rami.${r.chiave}`, { defaultValue: r.chiave });
   const iconaRamoDi = (chiave: string, icona?: string | null): ReactNode => ICON_MAP[icona ?? ICONA_RAMO[chiave] ?? ""] ?? null;
   const iconeGruppi: Record<string, ReactNode> = Object.fromEntries(
     [...byGroup.keys()].map((sub) => [`nav-${sub}`, ICON_MAP[ICONA_GRUPPO[sub] ?? ""] ?? FALLBACK_ICON]),
   );
-  const groupsDelCodice: NavGroup[] = [...byGroup.entries()]
+  // Gli alberi che la barra disegna servono anche alla testa della pagina (filo e schede del sottogruppo).
+  let gruppiBarra: GruppoBarra[] = [...byGroup.entries()]
     .sort(([, a], [, b]) => minOrder(a) - minOrder(b))
     .map(([sub, items]) => ({
-      id: `nav-${sub}`,
-      label: t(`shell:nav.groups.${sub === "me" ? "me_area" : sub}`, { defaultValue: sub }),
-      customContent: <CorpoGruppo id={`nav-${sub}`} albero={alberoDelGruppo(items)} attiva={activeRoute} icone={iconaDi} iconaRamo={iconaRamoDi} />,
+      id: sub,
+      etichetta: t(`shell:nav.groups.${sub === "me" ? "me_area" : sub}`, { defaultValue: sub }),
+      albero: alberoDelGruppo(items),
     }));
+  const groupsDelCodice: NavGroup[] = gruppiBarra.map((g) => ({
+    id: `nav-${g.id}`,
+    label: g.etichetta,
+    customContent: <CorpoGruppo id={`nav-${g.id}`} albero={g.albero} attiva={activeRoute} icone={iconaDi} iconaRamo={iconaRamoDi} />,
+  }));
 
   // Passo 2 del pennino: se esiste una struttura pubblicata nel database vale per tutti; senza,
   // resta quella del codice. La struttura non dà accesso: le voci sono quelle che il ruolo può aprire.
@@ -537,6 +597,7 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
       }
     }
     const daStruttura = costruisciDaStruttura(pubblicata.nodes, visibili, i18n.language);
+    gruppiBarra = daStruttura.map((g) => ({ id: g.id, etichetta: g.etichetta, albero: g.albero }));
     groups = daStruttura.map((g) => ({
       id: `nav-${g.id}`,
       label: g.etichetta,
@@ -571,15 +632,12 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
       </CommandPalette.Group>
     ));
 
-  const verdict = pageVerdict(pathname, ifaces.data?.routes ?? [], SECTION_TAB_GROUPS, {
-    permessi: permessiPersona.data?.permissions ?? null,
-    permessiDi: permessiGuardiaScheda,
-  });
+  const verdict = pageVerdict(pathname, ifaces.data?.routes ?? []);
   // La pagina negata si nomina a parole (voce di menu o scheda), mai col percorso tecnico, e mai
   // col nome della pagina principale del suo gruppo (K29).
   const nomePaginaNegata =
     verdict.kind === "denied"
-      ? chiaviNomePaginaNegata(pathname, verdict, SECTION_TABS)
+      ? chiaviNomePaginaNegata(pathname, verdict)
           .map((k) => t(k, { defaultValue: "" }))
           .find((n) => n !== "") ?? ""
       : "";
@@ -628,6 +686,39 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
     const next = i18n.language === "it" ? "en" : "it";
     setLocale(next);
     updatePrefs.mutate({ locale: next });
+  }
+
+  const paginaNegata = (
+        <div data-testid="page-no-access" className="mx-auto w-full min-w-0 max-w-2xl space-y-4 break-words px-6 py-10 [overflow-wrap:anywhere]">
+          <header className="space-y-1">
+            <h1 className="text-2xl font-bold tracking-tight">{t("shell:noAccess.title")}</h1>
+            <p className="text-sm text-muted-foreground">{nomePaginaNegata ? t("shell:noAccess.body", { pagina: nomePaginaNegata }) : t("shell:noAccess.bodyGenerico")}</p>
+          </header>
+          <Button variant="outline" size="sm" onClick={() => router.push("/me")}>
+            {t("shell:noAccess.home")}
+          </Button>
+        </div>
+  );
+
+  // Dentro la finestra ampia (finestra-pagina.tsx) la pagina è ospite di un'altra: niente barra, niente
+  // intestazione, niente ritorno né schede del sottogruppo, niente pannello dell'agente. Restano la guardia,
+  // la lingua e il tema della persona, la rete dei riferimenti e la scheda rapida.
+  if (incorniciata) {
+    return (
+      <main aria-label={t("shell:ui.content")} className="min-h-screen bg-background" data-incorniciata="">
+        <PreferencesApplier />
+        <StepUpDialog />
+        {verdict.kind === "denied" ? paginaNegata : (
+          <ContestoAgenteProvider>
+            <NavigazioneProvider gruppi={gruppiBarra} nomeRamo={nomeRamo} voceAccesa={activeRoute} incorniciata>
+              <SchedeProvider>
+                <div data-contenuto-pagina="" className="pb-6 pt-2"><ReteDiPagina>{children}</ReteDiPagina></div>
+              </SchedeProvider>
+            </NavigazioneProvider>
+          </ContestoAgenteProvider>
+        )}
+      </main>
+    );
   }
 
   return (
@@ -734,26 +825,22 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
           the session is known. Renders nothing. */}
       <PreferencesApplier />
       <StepUpDialog />
-      {/* S1009: in-page tab bar for the 6 merge groups; renders nothing off those routes. */}
+      {/* Navigazione A + C (7/12): ritorno, filo e schede del sottogruppo, sopra il contenuto (NavigazionePagina). */}
       {verdict.kind === "denied" ? (
-        <div data-testid="page-no-access" className="mx-auto w-full min-w-0 max-w-2xl space-y-4 break-words px-6 py-10 [overflow-wrap:anywhere]">
-          <header className="space-y-1">
-            <h1 className="text-2xl font-bold tracking-tight">{t("shell:noAccess.title")}</h1>
-            <p className="text-sm text-muted-foreground">{nomePaginaNegata ? t("shell:noAccess.body", { pagina: nomePaginaNegata }) : t("shell:noAccess.bodyGenerico")}</p>
-          </header>
-          <Button variant="outline" size="sm" onClick={() => router.push("/me")}>
-            {t("shell:noAccess.home")}
-          </Button>
-        </div>
+        paginaNegata
       ) : (
         <ContestoAgenteProvider>
+          <NavigazioneProvider gruppi={gruppiBarra} nomeRamo={nomeRamo} voceAccesa={activeRoute}>
           <SchedeProvider>
-          <SectionTabs />
+          <div data-contenuto-pagina="">
+          <NavigazionePagina />
           {/* L10 A-8: il pannello dell'agente, solo sulle pagine idonee e solo a flag acceso. */}
           <PannelloAgente />
           {/* spazio in fondo: il simbolo dell assistente e fisso in basso a destra e non deve coprire l ultima riga */}
           <div className="pb-16"><ReteDiPagina>{children}</ReteDiPagina></div>
+          </div>
           </SchedeProvider>
+          </NavigazioneProvider>
         </ContestoAgenteProvider>
       )}
     </DashboardShell>

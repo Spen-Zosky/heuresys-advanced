@@ -4,7 +4,8 @@
  * /admin/catalogo-kpi — quali KPI misurano un processo del modello e quali un'unità organizzativa,
  * con il loro peso (ondata 5a degli endpoint senza consumatori, 2026-11-18). `PUT` e `DELETE` di
  * `/v1/process-kpi-templates` e `/v1/organization-unit-kpi-templates` esistevano senza schermata.
- * Si entra dalla scheda «Modelli dei KPI» accanto al catalogo dei KPI.
+ * Due sezioni (navigazione A + C, Enzo 2026-12-07): i modelli dei KPI e il catalogo dei KPI, che
+ * era la pagina /kpis (scheda senza voce nella barra); il catalogo c'è solo per chi ha `kpi:read`.
  *
  * Un abbinamento è una riga di configurazione, non una storia: toglierlo lo rimuove, e lo si rimette
  * con lo stesso gesto. Gli elenchi di nomi si leggono interi, pagina dopo pagina (mai tronchi).
@@ -16,6 +17,8 @@ import { useTranslation } from "react-i18next";
 import { Button, Card, CardContent, CardHeader, CardTitle, Input } from "@heuresys/ui";
 import type { BlueprintProcess, KpiDefinition, OrganizationUnit, OrganizationUnitKpiTemplate, ProcessKpiTemplate } from "@heuresys/shared";
 import { PageHeader } from "@/components/intestazione-pagina";
+import { SezioniPagina } from "@/components/sezioni-pagina";
+import { CatalogoIndicatori } from "./_components/catalogo-indicatori";
 import { StatoCaricamento, StatoErrore, StatoNegato } from "@/components/stato-pagina";
 import { apiFetch } from "@/lib/api/fetch";
 import { useCurrentUserPermissions } from "@/lib/api/auth";
@@ -209,7 +212,7 @@ function PerUnita() {
   );
 }
 
-export default function CatalogoKpiPage() {
+function ModelliKpi() {
   const { t } = useTranslation("admin");
   const permessi = useCurrentUserPermissions();
   const perms = permessi.data?.permissions ?? [];
@@ -223,5 +226,19 @@ export default function CatalogoKpiPage() {
       {processi && <PerProcesso />}
       {unita && <PerUnita />}
     </div>
+  );
+}
+
+export default function CatalogoKpiPage() {
+  const { t } = useTranslation("admin");
+  const { t: tHr } = useTranslation("hr");
+  const perms = useCurrentUserPermissions().data?.permissions ?? [];
+  return (
+    <SezioniPagina
+      sezioni={[
+        { id: "modelli", titolo: t("catalogoKpi.titolo"), contenuto: <ModelliKpi /> },
+        { id: "indicatori", titolo: tHr("kpis.title"), contenuto: <CatalogoIndicatori />, nascosta: !perms.includes("kpi:read") },
+      ]}
+    />
   );
 }

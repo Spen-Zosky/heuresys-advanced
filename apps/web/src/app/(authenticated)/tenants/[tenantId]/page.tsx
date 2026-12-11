@@ -1,5 +1,6 @@
 "use client";
 
+import { LISTA_SCHEDE_INTERNE, schedaInterna } from "@/lib/stile-schede-interne";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -104,18 +105,15 @@ export default function TenantDetailPage() {
         }
       />
 
-      <nav className="flex gap-1 border-b border-border" data-testid="tenant-tabs">
+      <nav className={LISTA_SCHEDE_INTERNE} data-testid="tenant-tabs">
         {tabs.map((tt) => (
           <button
             key={tt.key}
             type="button"
             onClick={() => setTab(tt.key)}
             data-testid={`tenant-tab-${tt.key}`}
-            className={`px-3 py-2 text-sm transition-colors ${
-              tab === tt.key
-                ? "border-b-2 border-primary font-medium text-foreground"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
+            aria-pressed={tab === tt.key}
+            className={schedaInterna(tab === tt.key)}
           >
             {tt.label}
           </button>

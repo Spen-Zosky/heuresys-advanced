@@ -5,7 +5,7 @@
 # una volta a settimana un agente legge il wiki (docs/wiki/) e confronta le sue affermazioni con
 # il codice, gli ADR e i registri. Propone, non decide: scrive le contraddizioni in
 # docs/wiki/lint/<AAAAMMGG>.md, aggiunge una riga a docs/wiki/log.md e apre una PR in bozza di
-# soli documenti. Non unisce mai e non modifica nessun altro file.
+# soli documenti. Non unisce mai; aggiorna anche i due indici generati.
 #
 # Passi:
 #   1. copia di prova da origin/main (scripts/copia-prova.sh, nome riservato «lint-verita»);
@@ -97,8 +97,15 @@ ramo="lint-verita/$OGGI"
 git checkout -q -b "$ramo"
 msg="$(mktemp)"
 printf 'docs(wiki): controllo di verità del %s\n\nRapporto di scripts/lint-verita.sh: proposte, da rivedere prima di unire.\n' "$OGGI" > "$msg"
-git add "$RAPPORTO" docs/wiki/log.md
-git commit -q -F "$msg" -- "$RAPPORTO" docs/wiki/log.md
+# Il nuovo rapporto compare negli indici generati: versionali nello stesso commit.
+python3 docs/kb/tools/build_wiki.py
+python3 docs/kb/tools/build_wiki.py --check
+if ! git diff --quiet -- docs/wiki ':!docs/wiki/log.md' ':!docs/wiki/index.md' ':!docs/wiki/indice-analitico.md'; then
+  log "la rigenerazione ha cambiato altre pagine del wiki: non apro la PR"
+  exit 1
+fi
+git add "$RAPPORTO" docs/wiki/log.md docs/wiki/index.md docs/wiki/indice-analitico.md
+git commit -q -F "$msg" -- "$RAPPORTO" docs/wiki/log.md docs/wiki/index.md docs/wiki/indice-analitico.md
 rm -f "$msg"
 git push -q -u origin "$ramo"
 gh pr create --draft --base main --head "$ramo" --title "docs(wiki): controllo di verità del $OGGI" \

@@ -6,7 +6,7 @@
 
 | Layer | Valore |
 |---|---|
-| Moduli API | 137 |
+| Moduli API | 138 |
 | Route API | 806 |
 | Pagine web | 175 |
 | Schemi shared | 154 |
@@ -48,7 +48,7 @@
 | capability-maturity | /v1/capability | 3 | 2 | 8 | 2 |
 | career-path-steps | /v1/career-path-steps | 5 | 4 | 3 | 1 |
 | career-paths | /v1/career-paths | 5 | 4 | 2 | 2 |
-| cockpit | /v1/cockpit | 3 | 2 | 53 | 1 |
+| cockpit | /v1/cockpit | 3 | 2 | 59 | 1 |
 | compensation | /v1/compensation | 16 | 2 | 20 | 5 |
 | content | /v1/content | 23 | 5 | 7 | 5 |
 | content-blueprint-links | /v1/content-blueprint-links | 5 | 4 | 4 | 1 |
@@ -75,6 +75,7 @@
 | job-requisitions | /v1/job-requisitions | 4 | 2 | 2 | 1 |
 | job-roles | /v1/job-roles | 4 | 3 | 2 | 1 |
 | kpi-definitions | /v1/kpi-definitions | 9 | 4 | 5 | 1 |
+| kpi-measurements | — | 0 | 0 | 9 | 1 |
 | leads | /v1/leads | 3 | 2 | 1 | 1 |
 | learning-gaps | /v1/learning-gaps | 9 | 4 | 7 | 4 |
 | learning-modules | /v1/learning-modules | 5 | 4 | 1 | 1 |

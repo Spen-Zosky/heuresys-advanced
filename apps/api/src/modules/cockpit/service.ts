@@ -9,9 +9,9 @@
 
 import { pool } from "../../db/client.js";
 import { puoVedereCliente, type ActorContext } from "../../lib/actor.js";
-import { ConflictError, ForbiddenError, NotFoundError } from "../../errors/index.js";
+import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from "../../errors/index.js";
 import { userHasPermission } from "../../middleware/rbac.js";
-import type { CockpitDecisionBody, CockpitDeploymentStatus, CockpitRole, CockpitRolesResponse, CockpitHeadcount, CockpitIndicator, CockpitIntervention, CockpitLight, CockpitThreshold, CockpitTodayResponse } from "@heuresys/shared";
+import type { CockpitDecisionBody, CockpitDeploymentStatus, CockpitGhostScope, CockpitHolder, CockpitRole, CockpitRolesResponse, CockpitHeadcount, CockpitSquad, CockpitIndicator, CockpitIntervention, CockpitLight, CockpitThreshold, CockpitTodayResponse, CockpitUnitKpi } from "@heuresys/shared";
 import * as repo from "./repository.js";
 
 async function resolveTenant(actor: ActorContext, requested?: string): Promise<string> {
@@ -51,21 +51,121 @@ function soglia(r: repo.CatalogRow): CockpitThreshold | null {
   };
 }
 
+/** Il modello del cockpit HR: senza `ghost` la vista «Oggi» è la sua, su tutto il tenant. */
+const MODELLO_HR = "RISORSE_UMANE_ORGANIZZAZIONE";
+
+/**
+ * Lo stato di un obiettivo di business: la misura contro l'obiettivo e il minimo dell'obiettivo
+ * stesso. Sotto il minimo (sopra, se più basso è meglio) AVVISO; mancato l'obiettivo ATTENZIONE.
+ * Nella forchetta (TARGET_RANGE) conta stare fra minimo e massimo dichiarati, o entro il 10%
+ * dell'obiettivo se non sono dichiarati.
+ */
+export function spiaObiettivo(
+  value: number | null, polarity: string | null, target: number, minimum: number | null, stretch: number | null,
+): CockpitLight {
+  if (value === null) return "NON_MISURATO";
+  if (polarity === "LOWER_IS_BETTER") {
+    if (minimum !== null && minimum > target && value > minimum) return "AVVISO";
+    return value > target ? "ATTENZIONE" : "NORMALE";
+  }
+  if (polarity === "TARGET_RANGE") {
+    // la forchetta dichiarata dall'obiettivo; senza, il 10% attorno all'obiettivo (regola scritta
+    // qui finché gli obiettivi del tenant non portano minimo e massimo)
+    const lo = minimum !== null && stretch !== null ? Math.min(minimum, stretch) : target - Math.abs(target) * 0.1;
+    const hi = minimum !== null && stretch !== null ? Math.max(minimum, stretch) : target + Math.abs(target) * 0.1;
+    return value >= lo && value <= hi ? "NORMALE" : "ATTENZIONE";
+  }
+  if (minimum !== null && minimum < target && value < minimum) return "AVVISO";
+  return value < target ? "ATTENZIONE" : "NORMALE";
+}
+
+const POLARITA = new Set(["HIGHER_IS_BETTER", "LOWER_IS_BETTER", "TARGET_RANGE"]);
+
+function obiettivo(r: repo.UnitKpiRow): CockpitUnitKpi {
+  const value = num(r.value);
+  const target = Number(r.target);
+  const minimum = num(r.minimum);
+  const stretch = num(r.stretch);
+  return {
+    targetId: r.target_id, kpiId: r.kpi_id, kpiCode: r.kpi_code, name: r.name, nameEn: r.name_en,
+    unit: r.unit, polarity: r.polarity && POLARITA.has(r.polarity) ? (r.polarity as CockpitUnitKpi["polarity"]) : null,
+    positionCode: r.position_code, positionTitle: r.position_title, unitName: r.unit_name,
+    target, minimum, stretch, periodStart: r.period_start, periodEnd: r.period_end,
+    value, measuredPeriod: r.measured_period, recordedAt: r.recorded_at ? r.recorded_at.toISOString() : null,
+    history: r.history ?? [],
+    squad: r.squad, isPrimary: r.is_primary, order: r.display_order,
+    light: spiaObiettivo(value, r.polarity, target, minimum, stretch),
+    missingReason: value === null ? "MISURA_MANCANTE" : null,
+  };
+}
+
 export const cockpitService = {
-  async today(actor: ActorContext, tenantId?: string): Promise<CockpitTodayResponse> {
+  /**
+   * La vista «Oggi». Senza `ghost` è il cockpit HR su tutto il tenant, come prima. Con `ghost` è il
+   * cockpit di quel ruolo: gli strumenti del suo modello sul suo perimetro (C1, 2026-12-08), gli
+   * obiettivi di business delle posizioni del perimetro (C2) e le squadre del modello, con gli
+   * obiettivi agganciati dal tenant (C3, 000564). Un ruolo senza modello agganciato mostra gli
+   * strumenti delle persone che sanno restringersi al perimetro.
+   */
+  async today(actor: ActorContext, tenantId?: string, ghostCode?: string, personaId?: string): Promise<CockpitTodayResponse> {
+    if (personaId !== undefined && ghostCode === undefined) {
+      throw new ValidationError({ code: "COCKPIT_PERSONA_SENZA_RUOLO" }, "persona needs ghost: a person is seen through a role");
+    }
     const t = await resolveTenant(actor, tenantId);
-    const catalog = await repo.loadCatalog(pool, t);
+    let scope: repo.Scope = null;
+    let ghost: CockpitGhostScope | null = null;
+    let modelCode: string | null = MODELLO_HR;
+    let unitKpis: CockpitUnitKpi[] = [];
+    if (ghostCode !== undefined) {
+      const g = await repo.loadGhostScope(pool, t, ghostCode);
+      if (!g) throw new NotFoundError("Ghost unit");
+      const d = await repo.findGhostDeployment(pool, t, ghostCode);
+      // il modello dice che cosa guarda: tutto il tenant (HR) o il sottoalbero dell'unità (000564)
+      const delTenant = d !== null && d.model_scope === "TENANT";
+      scope = delTenant ? null : g.unit_ids;
+      modelCode = d?.model_code ?? null;
+      // «come lo vede» (C5): chi tiene il ruolo e, se scelto, il perimetro ristretto alla sua catena
+      const holders: CockpitHolder[] = (await repo.loadHolders(pool, t, g.unit_ids))
+        .map((h) => ({ userId: h.user_id, name: h.name, unitName: h.unit_name }));
+      let viewedAs: CockpitHolder | null = null;
+      if (personaId !== undefined) {
+        viewedAs = holders.find((h) => h.userId === personaId) ?? null;
+        if (!viewedAs) throw new NotFoundError("Holder of this role");
+        if (scope !== null) scope = repo.holderScope(await repo.loadScopeUnits(pool, t, g.unit_ids), personaId);
+      }
+      ghost = {
+        ghostCode: g.ghost_code, ghostName: g.ghost_name, ghostKind: g.ghost_kind as CockpitGhostScope["ghostKind"],
+        unitCount: scope === null ? g.unit_ids.length : scope.length, modelCode,
+        deploymentStatus: (d?.status ?? "DA_PREPARARE") as CockpitGhostScope["deploymentStatus"],
+        scoped: !delTenant,
+        holders,
+        viewedAs,
+      };
+      if (scope !== null) {
+        unitKpis = (await repo.loadUnitKpis(pool, t, scope, d?.deployment_id ?? null, d?.kpi_mode === "AGGANCIATI"))
+          .map(obiettivo);
+      }
+    }
+    // un ruolo senza cockpit agganciato vede gli strumenti delle persone che sanno restringersi al
+    // perimetro, con le squadre del catalogo HR
+    const catalog = await repo.loadCatalog(pool, t, modelCode !== null ? { modelCode } : { codes: [...repo.PERSONE_SENZA_MODELLO] });
+    const squads: CockpitSquad[] = modelCode !== null
+      ? (await repo.loadSquads(pool, modelCode)).map((q) => ({
+          code: q.code, kind: q.kind as CockpitSquad["kind"], name: q.name, nameEn: q.name_en, order: q.display_order,
+        }))
+      : [];
     const items: CockpitIndicator[] = await Promise.all(catalog.map(async (r) => {
       const calc = repo.CALCULATORS[r.code];
-      const m: repo.Measure = calc
-        ? await calc(pool, t)
+      const fuori = scope !== null && !repo.SCOPED.has(r.code);
+      const m: repo.Measure = calc && !fuori
+        ? await calc(pool, t, scope)
         : { value: null, numerator: null, denominator: null, reference: null, dataAsOf: null,
-            missingReason: "CALCOLO_NON_DISPONIBILE" as const };
+            missingReason: fuori ? "PERIMETRO_NON_SUPPORTATO" as const : "CALCOLO_NON_DISPONIBILE" as const };
       const s = soglia(r);
       return {
         indicatorId: r.indicator_id,
         code: r.code,
-        squad: r.squad as CockpitIndicator["squad"],
+        squad: r.squad,
         order: r.display_order,
         unit: r.unit as CockpitIndicator["unit"],
         polarity: r.polarity as CockpitIndicator["polarity"],
@@ -82,7 +182,9 @@ export const cockpitService = {
         light: spia(m.value, s),
       };
     }));
-    const [h, aperti] = await Promise.all([repo.loadHeadcount(pool, t), repo.loadOpenInterventions(pool, t)]);
+    const [h, tutti] = await Promise.all([repo.loadHeadcount(pool, t, scope), repo.loadOpenInterventions(pool, t)]);
+    const strumenti = new Set(catalog.map((c) => c.indicator_id));
+    const aperti = tutti.filter((x) => strumenti.has(x.indicator_id));
     const i = (v: string) => Number(v);
     const headcount: CockpitHeadcount = {
       activePeople: i(h.active_people), formerEmployees: i(h.former_employees),
@@ -104,6 +206,9 @@ export const cockpitService = {
     return {
       tenantId: t,
       computedAt: new Date().toISOString(),
+      ghost,
+      squads,
+      unitKpis,
       headcount,
       interventions,
       items,

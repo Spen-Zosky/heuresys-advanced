@@ -39,8 +39,7 @@ import { useOrganigramma } from "@/components/organigramma/dati";
 import { addettiDelRuolo, CHIAVE_GHOST, chiaveDeriva, chiaveGhost, ghostABlocchi, useDerivaGhost, useGhost, useStoriaGhost, type UnitaViva } from "./_components/dati";
 import { NomeGhost, SchedeGhostProvider, useSchedaGhost, valoreTratto, type DatiBackstage } from "./_components/scheda-ghost";
 import { GuidaBackstage } from "./_components/guida";
-import { CockpitOggi } from "./_components/cockpit";
-import { CockpitRuoli } from "./_components/cockpit-ruoli";
+import { SchedaCockpit } from "./_components/cockpit-ruoli";
 import { ConoscenzaAssistente } from "./_components/conoscenza";
 
 export default function BackstagePage() {
@@ -197,7 +196,7 @@ function Backstage({ tenantId }: { tenantId: string | null }) {
           <SchedePagina
             schede={[
               // Chi vede il cockpit (il mandato di piattaforma, che lo approva, e il Responsabile HRMS) lo trova per primo.
-              ...(vedeCockpit ? [{ id: "cockpit", titolo: t("backstage.schede.cockpit"), contenuto: <div className="space-y-3"><CockpitRuoli tenantId={tenantId} /><CockpitOggi tenantId={tenantId} cliente={org.data?.cliente ?? ""} /></div> }] : []),
+              ...(vedeCockpit ? [{ id: "cockpit", titolo: t("backstage.schede.cockpit"), contenuto: <SchedaCockpit key={tenantId ?? ""} tenantId={tenantId} cliente={org.data?.cliente ?? ""} /> }] : []),
               { id: "albero", titolo: t("backstage.schede.albero"), contenuto: <Albero dati={dati} /> },
               { id: "elenco", titolo: t("backstage.schede.elenco"), conteggio: attive.length, contenuto: <Elenco dati={dati} /> },
               { id: "storia", titolo: t("backstage.schede.storia"), conteggio: dati.storia.length, contenuto: <Storia dati={dati} isError={st.isError} error={st.error} /> },

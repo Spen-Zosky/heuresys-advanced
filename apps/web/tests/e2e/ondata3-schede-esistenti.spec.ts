@@ -19,7 +19,7 @@ async function leggi<T>(request: APIRequestContext, path: string): Promise<T> {
 }
 
 test.describe("Direttore HR", () => {
-  test.use({ storageState: storageStateFor("tenantAdmin") });
+  test.use({ storageState: storageStateFor("hrManager") });
 
   test("carriere: le schede mostrano la gestione di percorsi, bacini e candidati", async ({ page }) => {
     await page.goto("/career-succession", { waitUntil: "domcontentloaded", timeout: 60_000 });

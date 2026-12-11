@@ -102,7 +102,8 @@
       "validation": {
         "subjectLength": "The subject must be at least 3 characters long.",
         "bodyLength": "The description must be at least 10 characters long."
-      }
+      },
+      "errorChannel": "This company's channel was not found: check the link your company gave you."
     },
     "status": {
       "title": "Check your report status",
@@ -116,6 +117,10 @@
       "submittedAt": "Submitted on",
       "lastUpdateAt": "Last update",
       "publicMessageLabel": "Message from the handler"
+    },
+    "noCompany": {
+      "title": "Open your company's channel",
+      "body": "Each company has its own reporting channel: use the link your company gave you (it contains its code). From here you can still check the status of a report with its tracking code."
     }
   },
   "footer": {

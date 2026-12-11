@@ -33,7 +33,7 @@ let rtlTenantId: string; let tommasoId: string; let antonioId: string;
 describe("#27 evidence layer", () => {
   beforeAll(async () => {
     suite = await buildTestApp();
-    federica = await login(suite, "federica.marchetti@rtl-bank.org");
+    federica = await login(suite, "responsabile-hr@collaudo.invalid");
     paolo = await login(suite, "paolo.caputo@rtl-bank.org");
     // [S1043] Il sottoposto e l'estraneo NON sono piu' due indirizzi scritti qui: la
     // ricostruzione dell'organigramma ha invertito quei ruoli (tommaso.fiore dirige

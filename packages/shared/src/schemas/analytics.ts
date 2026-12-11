@@ -71,6 +71,8 @@ export const AttendanceAnalyticsResponseSchema = z.object({
   totalHours: z.number(),
   monthly: z.array(AttendanceMonthlyRowSchema), // chronological
   byOrgUnit: z.array(AttendanceByOrgUnitRowSchema), // total-hours desc
+  /** [collaudo B, P1.5] campi tolti a chi non ha un mandato sulle persone (svuotati e dichiarati qui). */
+  masked: z.array(z.string()).optional(),
   generatedAt: z.string(),
 });
 export type AttendanceAnalyticsResponse = z.infer<typeof AttendanceAnalyticsResponseSchema>;
@@ -326,6 +328,8 @@ export const OvertimeAnalyticsResponseSchema = z.object({
   byType: z.array(OvertimeByTypeRowSchema), // count desc
   monthly: z.array(OvertimeMonthlyRowSchema), // chronological
   byOrgUnit: z.array(OvertimeByOrgUnitRowSchema), // hours desc
+  /** [collaudo B, P1.5] campi tolti a chi non legge le retribuzioni in chiaro (null e dichiarati qui). */
+  masked: z.array(z.string()).optional(),
   generatedAt: z.string(),
 });
 export type OvertimeAnalyticsResponse = z.infer<typeof OvertimeAnalyticsResponseSchema>;

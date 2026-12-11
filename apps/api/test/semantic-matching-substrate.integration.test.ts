@@ -108,22 +108,23 @@ describe("D7-P0 pgvector semantic-matching substrate", () => {
     expect(rows.map((r) => r.code)).toEqual(["matching:admin", "matching:read"]);
   });
 
-  it("matching:read is granted to the 6 analytics admin roles PLUS USER (7 total, incl. USER for ESS)", async () => {
+  it("matching:read is granted to the 5 analytics admin roles PLUS USER (6 active, incl. USER for ESS)", async () => {
     const { rows } = await pool.query<{ role: string }>(
       `SELECT r.auth_role_code AS role
          FROM sys.sys_auth_role_permissions rp
          JOIN sys.sys_auth_permissions p ON p.auth_permission_id = rp.auth_permission_id
          JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
-        WHERE p.auth_permission_code = 'matching:read'
+        WHERE p.auth_permission_code = 'matching:read' AND rp.revoked_at IS NULL
         ORDER BY r.auth_role_code`,
     );
+    // 000563 (Enzo, 2026-12-07): TENANT_ADMIN non ha più la ricerca semantica (ADR-0067); la sua
+    // concessione resta come riga ritirata, quindi si contano le sole attive.
     expect(rows.map((r) => r.role)).toEqual([
       "BLUEPRINT_MANAGER",
       "HRMS_MANAGER",
       "MANAGER",
       "PLATFORM_ADMIN",
       "PROCESS_OWNER",
-      "TENANT_ADMIN",
       "USER",
     ]);
   });

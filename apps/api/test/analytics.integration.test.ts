@@ -18,6 +18,7 @@ import { loginRaw } from "./helpers/login.js";
 import { closePool, pool } from "../src/db/client.js";
 import { personaInForza } from "../src/lib/scope/persone.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
+import { userWithRole } from "./helpers/actors.js";
 
 const PWD = TEST_PERSONA_PASSWORD;
 
@@ -737,12 +738,24 @@ describe("GET /v1/analytics/* integration", () => {
   });
 
   it("D6: il compenso totale dello straordinario non somma le richieste respinte o annullate", async () => {
-    const body = await getJson<OvertimeBody>("/v1/analytics/overtime", platformS);
+    // [collaudo B, P1.5] Il compenso è retribuzione: lo legge in chiaro il mandato HR del tenant,
+    // non il mandato di piattaforma (ADR-0032). Si misura quindi sul tenant del mandato HR.
+    const body = await getJson<OvertimeBody>("/v1/analytics/overtime", tenantS);
     const atteso = await num(
-      `SELECT coalesce(round(sum(overtime_total_compensation), 2), 0)::text AS n
-         FROM sys.sys_overtime WHERE overtime_status NOT IN ('REJECTED', 'CANCELLED')`,
+      `SELECT coalesce(round(sum(o.overtime_total_compensation), 2), 0)::text AS n
+         FROM sys.sys_overtime o
+        WHERE o.overtime_status NOT IN ('REJECTED', 'CANCELLED')
+          AND o.overtime_tenant_id = (SELECT user_tenant_id FROM sys.sys_users
+                                       WHERE user_email = 'responsabile-hr@collaudo.invalid')`,
     );
+    expect(atteso, "nessun compenso di straordinario nel tenant: prova cieca").toBeGreaterThan(0);
     expect(body.totalCompensationEur ?? 0).toBeCloseTo(atteso, 1);
+  });
+
+  it("P1.5: al mandato di piattaforma il compenso dello straordinario arriva mascherato", async () => {
+    const body = await getJson<OvertimeBody & { masked?: string[] }>("/v1/analytics/overtime", platformS);
+    expect(body.totalCompensationEur).toBeNull();
+    expect(body.masked).toEqual(expect.arrayContaining(["totalCompensationEur"]));
   });
 
   it("overtime: PLATFORM_ADMIN sees the request rollup (derived live)", async () => {
@@ -912,5 +925,33 @@ describe("GET /v1/analytics/* integration", () => {
     expect(body.totalSkills).toBe(Number(held.rows[0]!.total));
     expect(body.totalGrouped).toBe(Number(held.rows[0]!.grouped));
     expect(body.totalGrouped).toBeLessThanOrEqual(platformBody.totalGrouped);
+  });
+  // [collaudo B, P1.5] Il livello TENANT lo danno anche PROCESS_OWNER e BLUEPRINT_MANAGER, per i
+  // processi e i cataloghi: quel livello legge statistiche, non le retribuzioni delle persone.
+  // Prima il responsabile di processo leggeva gli importi degli straordinari e la mappa delle
+  // retribuzioni come il Direttore HR. Ora i conteggi restano, gli importi no.
+  it("TENANT senza mandato HR (PROCESS_OWNER): conteggi sì, importi e scatter no", async () => {
+    const { rows: [rtl] } = await pool.query<{ id: string }>(`SELECT tenant_id AS id FROM sys.sys_tenancies WHERE tenant_code = 'RTL_BANK'`);
+    const po = await userWithRole("PROCESS_OWNER", { tenantId: rtl!.id });
+    const r = await loginRaw(suite.app, po.email, TEST_PERSONA_PASSWORD, { profilo: "PROCESS_OWNER" });
+    const cookies = new Map<string, string>();
+    for (const c of r.cookies) cookies.set(c.name, c.value);
+    const poS: S = { cookies };
+
+    const comp = await getJson<{ scope: { kind: string }; totalProfiles: number; scatter?: unknown; masked?: string[] }>(
+      "/v1/analytics/compensation", poS);
+    expect(comp.scope.kind).toBe("TENANT");
+    expect(comp.scatter).toBeUndefined();
+    expect(comp.masked).toContain("scatter");
+
+    const ot = await getJson<{ scope: { kind: string }; totalCompensationEur: number | null; masked?: string[] }>(
+      "/v1/analytics/overtime", poS);
+    expect(ot.scope.kind).toBe("TENANT");
+    expect(ot.totalCompensationEur).toBeNull();
+    expect(ot.masked).toContain("totalCompensationEur");
+
+    // Il Direttore HR, sullo stesso livello, li legge.
+    const hr = await getJson<{ totalCompensationEur: number | null; masked?: string[] }>("/v1/analytics/overtime", tenantS);
+    expect(hr.masked).toBeUndefined();
   });
 });

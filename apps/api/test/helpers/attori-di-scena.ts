@@ -24,7 +24,7 @@
  *               ALMENO UN sottoposto — la condizione e' verificata, non sperata.
  *   sottoposto  dentro l'albero delle UNITA' del capo, senza mandato proprio.
  *   estraneo    stesso tenant, FUORI da quell'albero, senza mandato proprio.
- *   hr          un TENANT_ADMIN: mandato HR, ampiezza di tenant (I20).
+ *   hr          un HRMS_MANAGER di RTL: mandato HR, ampiezza di tenant (I20, ADR-0067).
  *   piattaforma un PLATFORM_ADMIN: mandato tecnico, cross-tenant (ADR-0032).
  *
  * Tutti impersonabili (identita' attiva + secondo fattore): i test entrano davvero con

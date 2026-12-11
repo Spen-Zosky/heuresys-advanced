@@ -1,7 +1,7 @@
 /**
  * apps/web/tests/e2e/surveys-m2.spec.ts — Surveys-M2 (admin read + ESS self-response).
  *
- * LIVE-DATA-E2E-ONLY. Admin (tenantAdmin) reads the live engagement read-model;
+ * LIVE-DATA-E2E-ONLY. Admin (hrManager) reads the live engagement read-model;
  * ESS (employee tommaso) answers an ASSIGNED active survey ("Q4 2025 Pulse Survey",
  * seeded assignment) and the completion is verified via re-fetch. The completed
  * assignment + ESS responses are reset by global-teardown so the spec is re-runnable.
@@ -12,14 +12,15 @@ import { storageStateFor, gotoAuthenticated } from "./fixtures";
 test.describe.configure({ retries: 1 });
 
 test.describe("engagement admin (live)", () => {
-  test.use({ storageState: storageStateFor("tenantAdmin") });
+  test.use({ storageState: storageStateFor("hrManager") });
 
   test("surveys overview → per-survey results", async ({ page }) => {
     await gotoAuthenticated(page, "/engagement");
     await expect(page.getByTestId("engagement-page")).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId("engagement-row").first()).toBeVisible();
-    // Open the Q4 Pulse survey (has questions + live responses).
-    await page.getByTestId("engagement-row-link").filter({ hasText: "Q4" }).first().click();
+    // Open the Q4 Pulse survey (has questions + live responses). Il titolo è tradotto sul dato di
+    // RTL («Indagine rapida 4T 2025», db/scripts/rtl-allinea): si accettano le due forme.
+    await page.getByTestId("engagement-row-link").filter({ hasText: /Q4 2025|4T 2025/ }).first().click();
     await expect(page.getByTestId("engagement-results-page")).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId("engagement-question-row").first()).toBeVisible();
   });

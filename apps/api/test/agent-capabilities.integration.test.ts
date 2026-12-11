@@ -65,7 +65,8 @@ beforeAll(async () => {
   direttore = { userId: d.user_id, tenantId: d.user_tenant_id, roles: await ruoliDi(d.user_id) };
   agente = { ...direttore, agente: { codice: "assistente-hr", compito: "prova", permessi: null } };
   const t = await personaCon("TENANT_ADMIN", false);
-  if (t?.user_tenant_id) lettore = { userId: t.user_id, tenantId: t.user_tenant_id, roles: await ruoliDi(t.user_id) };
+  // ADR-0066: una sessione porta un profilo solo; qui si prova il profilo TENANT_ADMIN, non gli altri ruoli della persona.
+  if (t?.user_tenant_id) lettore = { userId: t.user_id, tenantId: t.user_tenant_id, roles: ["TENANT_ADMIN"] as RoleCode[] };
 });
 
 afterAll(async () => {
@@ -73,7 +74,7 @@ afterAll(async () => {
 });
 
 describe("i permessi del registro (000481)", () => {
-  it("il Direttore legge e decide, non scrive il catalogo; la piattaforma fa tutto; l'amministratore del tenant legge soltanto", () => {
+  it("il Direttore legge e decide, non scrive il catalogo; la piattaforma fa tutto; l'amministratore del tenant non lo legge (000560)", () => {
     expect(userHasPermission(direttore, "agent_capability:read")).toBe(true);
     expect(userHasPermission(direttore, "agent_capability:activate")).toBe(true);
     expect(userHasPermission(direttore, "agent_capability:manage")).toBe(false);
@@ -81,7 +82,9 @@ describe("i permessi del registro (000481)", () => {
       expect(userHasPermission(piattaforma, p)).toBe(true);
     }
     if (lettore && !lettore.roles.includes("HRMS_MANAGER")) {
-      expect(userHasPermission(lettore, "agent_capability:read")).toBe(true);
+      // ADR-0067 e 000560: il registro delle capacità degli agenti dice quali dati HR leggono e
+      // scrivono gli agenti: l'amministratore tecnico del tenant non lo legge più.
+      expect(userHasPermission(lettore, "agent_capability:read")).toBe(false);
       expect(userHasPermission(lettore, "agent_capability:activate")).toBe(false);
       expect(userHasPermission(lettore, "agent_capability:manage")).toBe(false);
     }

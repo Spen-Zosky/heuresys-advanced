@@ -64,7 +64,7 @@ async function scatta(page: Page, nome: string) {
 test.describe("storia36 — percorso dimostrativo su dati reali", () => {
   test.skip(!DEMO_ON, "cattura on-demand: STORIA36_DEMO=1");
   test.describe.configure({ mode: "serial" });
-  test.use({ storageState: storageStateFor("tenantAdmin") });
+  test.use({ storageState: storageStateFor("hrManager") });
 
   test.beforeAll(() => {
     mkdirSync(OUT, { recursive: true });

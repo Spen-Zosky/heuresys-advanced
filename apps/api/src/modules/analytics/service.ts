@@ -8,6 +8,7 @@
 import { pool } from "../../db/client.js";
 import { scopeTierOf } from "../../lib/scope/domains.js";
 import { masksUnderPlatformMandate, LIVELLO_VERTICE } from "../../lib/scope/mask.js";
+import { HR_MANDATED_ROLES } from "../../lib/scope/resolver.js";
 import { chainLevelOf, unitaEntroLivello } from "../../lib/scope/org.js";
 import type { ActorContext } from "../../lib/actor.js";
 
@@ -55,8 +56,24 @@ async function buildScope(
   return {
     kind,
     tenantId,
-    filter: { tenantId, teamPositionIds, isPlatformScope: isPlatform },
+    filter: { tenantId, teamPositionIds, teamOnly: kind === "TEAM", isPlatformScope: isPlatform },
   };
+}
+
+/**
+ * [collaudo B, P1.5] Chi legge in chiaro retribuzioni e dati di persona sulle analisi.
+ *
+ * Il livello TENANT delle analisi lo danno anche BLUEPRINT_MANAGER e PROCESS_OWNER
+ * (`TENANT_WIDE_MANDATES` in lib/scope/domains.ts), che lo hanno per i cataloghi e i processi:
+ * quel livello, lo dice lo stesso file, legge statistiche «without reading anyone's salary». Qui
+ * lo si rende vero: sul livello TENANT legge in chiaro solo chi ci arriva per un mandato HR
+ * (ADR-0036, I20); il mandato di piattaforma resta mascherato come prima (ADR-0032). Il livello
+ * TEAM è l'asse della catena (I18-I19) e non cambia.
+ */
+function leggeDatiDiPersonaInChiaro(a: ActorContext, kind: ScopeKind): boolean {
+  if (masksUnderPlatformMandate(a, "COMPENSATION", null)) return false;
+  if (kind === "TENANT" && !a.roles.some((r) => HR_MANDATED_ROLES.has(r))) return false;
+  return true;
 }
 
 export const analyticsService = {
@@ -100,7 +117,12 @@ export const analyticsService = {
         overtimeHours: m.overtimeHours,
         totalHours: m.totalHours,
       })),
-      byOrgUnit: at.byOrgUnit,
+      // [collaudo B, P1.5] Le ore per unità sono ore di persone riconoscibili nelle unità piccole:
+      // a chi arriva al livello TENANT senza un mandato HR (gestori dei modelli e dei processi)
+      // restano i totali, e l'elenco per unità si dichiara tolto. La piattaforma non cambia.
+      ...(s.kind === "TENANT" && !leggeDatiDiPersonaInChiaro(a, s.kind)
+        ? { byOrgUnit: [], masked: ["byOrgUnit"] }
+        : { byOrgUnit: at.byOrgUnit }),
       generatedAt: new Date().toISOString(),
     };
   },
@@ -139,7 +161,7 @@ export const analyticsService = {
     // piattaforma non deve leggerla. Restano visibili i CONTEGGI (quante
     // posizioni, quante unita'): dicono la forma dell'organizzazione senza
     // dire quanto prende nessuno.
-    if (masksUnderPlatformMandate(a, "COMPENSATION", null)) {
+    if (!leggeDatiDiPersonaInChiaro(a, s.kind)) {
       return {
         ...base,
         masked: [
@@ -237,19 +259,23 @@ export const analyticsService = {
   async overtime(a: ActorContext): Promise<OvertimeAnalyticsResponse> {
     const s = await buildScope(a);
     const o = await repo.getOvertimeRollups(pool, s.filter);
+    // [collaudo B, P1.5] Il compenso degli straordinari è retribuzione: la stessa regola delle
+    // analisi retributive. Prima usciva intero a ogni livello, piattaforma compresa.
+    const inChiaro = leggeDatiDiPersonaInChiaro(a, s.kind);
     // Repo carries status/type as string; the live values are guaranteed in the
     // CHECK domains — narrow to the schema unions here (same pattern as skills).
     return {
       scope: { kind: s.kind, tenantId: s.tenantId },
       totalRequests: o.totalRequests,
       totalHours: o.totalHours,
-      totalCompensationEur: o.totalCompensationEur,
+      totalCompensationEur: inChiaro ? o.totalCompensationEur : null,
       byStatus: o.byStatus.map((r) => ({
         status: r.status as OvertimeStatus,
         count: r.count,
         hours: r.hours,
-        compensationEur: r.compensationEur,
+        compensationEur: inChiaro ? r.compensationEur : null,
       })),
+      ...(inChiaro ? {} : { masked: ["totalCompensationEur", "byStatus.compensationEur"] }),
       byType: o.byType.map((r) => ({
         type: r.type as OvertimeType,
         count: r.count,

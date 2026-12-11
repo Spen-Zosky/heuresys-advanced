@@ -32,7 +32,8 @@ async function deleteHeaders(page: Page): Promise<Record<string, string>> {
 }
 
 test.describe("catalogo KPI — definizione e correzione", () => {
-  test.use({ storageState: storageStateFor("tenantAdmin") });
+  // 000563: i cataloghi HR sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
+  test.use({ storageState: storageStateFor("hrManager") });
 
   test("definisce un indicatore, lo ritrova cercandolo, lo corregge e lo rimuove", async ({
     page,

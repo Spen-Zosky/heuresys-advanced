@@ -7,7 +7,7 @@ import { storageStateFor } from "./fixtures";
 
 test.describe("goal/OKR life UI (#26)", () => {
   test.describe("admin", () => {
-    test.use({ storageState: storageStateFor("tenantAdmin") });
+    test.use({ storageState: storageStateFor("hrManager") });
 
     test("goals page: opening a row shows the activity timeline", async ({ page }) => {
       await page.goto("/goals");

@@ -5,8 +5,8 @@ import { pool } from "../src/db/client.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 
 // Cap④ CMS — tenant-scoped content (/v1/content/*). Real login + live DB.
-// content:read = 6 non-leaf roles; write (create/update/delete) = PLATFORM/TENANT_ADMIN/HRMS_MANAGER.
-// Author = TENANT_ADMIN (federica) — definitely has a tenant + content:create. Test rows are
+// content:read = 6 non-leaf roles; write (create/update/delete) = PLATFORM/HRMS_MANAGER (000560 toglie la scrittura a TENANT_ADMIN).
+// Author = HRMS_MANAGER (responsabile-hr di collaudo) — has a tenant + content:create (000560). Test rows are
 // prefixed ZZZCMSTEST and removed in afterAll (cascade drops versions).
 
 const PWD = TEST_PERSONA_PASSWORD;
@@ -22,7 +22,7 @@ async function login(t: TestApp, email: string): Promise<S> {
 
 let suite: TestApp;
 let admin: S;       // PLATFORM_ADMIN — sees all tenants
-let author: S;      // TENANT_ADMIN (RTL) — content author
+let author: S;      // HRMS_MANAGER (RTL) — content author
 let manager: S;     // MANAGER — content:read yes, content:create NO
 let plainUser: S;   // USER — no content perms
 let catId: string;  // categoria di prova: un documento si pubblica solo dentro una categoria (custodia C9b)
@@ -30,7 +30,7 @@ let catId: string;  // categoria di prova: un documento si pubblica solo dentro 
 beforeAll(async () => {
   suite = await buildTestApp();
   admin = await login(suite, "platform-test-admin@collaudo.invalid");
-  author = await login(suite, "federica.marchetti@rtl-bank.org");
+  author = await login(suite, "responsabile-hr@collaudo.invalid");
   manager = await login(suite, "paolo.caputo@rtl-bank.org");
   plainUser = await login(suite, "tommaso.fiore@rtl-bank.org");
   const c = await suite.app.inject({ method: "POST", url: "/v1/content/categories", headers: jhdr(author), payload: { name: `${PFX} Categoria di pubblicazione` } });
@@ -164,7 +164,7 @@ describe("content API (cap④ CMS)", () => {
     expect((del.json() as { deleted: boolean }).deleted).toBe(true);
   });
 
-  it("I5: TENANT_ADMIN list is single-tenant; PLATFORM_ADMIN is a superset; cross-tenant get → 404", async () => {
+  it("I5: the tenant author list is single-tenant; PLATFORM_ADMIN is a superset; cross-tenant get → 404", async () => {
     // ensure at least one author doc exists
     await suite.app.inject({ method: "POST", url: "/v1/content", headers: jhdr(author), payload: { title: `${PFX} scope`, body: "x" } });
     const mine = (await suite.app.inject({ method: "GET", url: "/v1/content?limit=200", headers: { cookie: ch(author.cookies) } })).json() as { items: { tenantId: string }[]; total: number };

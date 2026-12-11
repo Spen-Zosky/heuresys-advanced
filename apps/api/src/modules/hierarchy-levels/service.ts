@@ -10,6 +10,7 @@ import type { HierarchyLevelsCheckQuery, HierarchyLevelsCheckResponse } from "@h
 import type { DbConnector } from "../tenant-materialization/build-source.js";
 import { avvisiNuovi, conAssegnazione, verifica, type Avviso, type Scala, type Unita } from "./logic.js";
 import * as repo from "./repository.js";
+import { resolveOrgReadScope } from "../../lib/scope/resolver.js";
 
 export type { ActorContext };
 
@@ -35,6 +36,26 @@ export async function avvisiDelModello(q: DbConnector, versionId: string): Promi
   return verifica(await repo.unitaDelModello(q, versionId), scala).avvisi;
 }
 
+/**
+ * [collaudo B, P1.7] Il livello del contratto di una persona è un dato di persona: altrove si legge
+ * solo da lei stessa (me) o come conteggio per livello (tenants/contracts). Qui gli avvisi e i non
+ * valutabili nominano persone (l'id che la pagina trasforma in nome) con il loro livello, e la rotta
+ * si apre con `organization_unit:read`, che hanno tutti: senza questo filtro chiunque leggeva il
+ * livello di ogni persona del tenant. Con il filtro ognuno legge le righe della propria catena
+ * (I18-I19: sé stesso e il sottoalbero che dirige); il mandato HR (I20) e il DPO, che ha il
+ * perimetro del tenant, leggono tutto, il mandato di piattaforma pure (la scala non è una classe
+ * mascherata). Il resto non sparisce in silenzio: si conta in `fuoriPerimetro` (R5).
+ */
+async function nellaCatena(actor: ActorContext, r: HierarchyLevelsCheckResponse): Promise<HierarchyLevelsCheckResponse> {
+  const scope = await resolveOrgReadScope(pool, actor);
+  if (scope.kind === "all" || scope.kind === "tenant") return { ...r, fuoriPerimetro: 0 };
+  const ammessi = new Set(scope.userIdAllowList);
+  const avvisi = r.avvisi.filter((a) => ammessi.has(a.sottopostoId) && ammessi.has(a.responsabileId));
+  const nonValutabili = r.nonValutabili.filter((n) => ammessi.has(n.id));
+  const fuoriPerimetro = (r.avvisi.length - avvisi.length) + (r.nonValutabili.length - nonValutabili.length);
+  return { ...r, avvisi, nonValutabili, fuoriPerimetro };
+}
+
 export const hierarchyLevelsService = {
   async check(actor: ActorContext, query: HierarchyLevelsCheckQuery): Promise<HierarchyLevelsCheckResponse> {
     if (query.modelVersionId) {
@@ -49,8 +70,9 @@ export const hierarchyLevelsService = {
     }
     if (!actor.tenantId) throw new ForbiddenError("Tenant context required", "TENANT_ID_REQUIRED");
     const { fonte, versioni, scala } = await repo.scalaDelTenant(pool, actor.tenantId);
-    return esito("TENANT", fonte, scala, await repo.unitaDelTenant(pool, actor.tenantId),
+    const tutto = esito("TENANT", fonte, scala, await repo.unitaDelTenant(pool, actor.tenantId),
       scala.ordine.length > 0 ? await repo.dettagliDeiLivelli(pool, versioni) : new Map());
+    return nellaCatena(actor, tutto);
   },
 };
 

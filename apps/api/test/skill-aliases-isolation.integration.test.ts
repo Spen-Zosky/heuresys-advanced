@@ -31,7 +31,7 @@ async function login(t: TestApp, email: string): Promise<S> {
 const hdr = (s: S) => ({ cookie: ch(s.cookies), "x-csrf-token": s.csrfToken, "content-type": "application/json" });
 
 let suite: TestApp;
-let rtlAdmin: S; // TENANT_ADMIN di RTL Bank = «tenant B» rispetto alla competenza di Heuresys System
+let rtlAdmin: S; // HRMS_MANAGER di RTL Bank (000563 toglie i cataloghi HR a TENANT_ADMIN) = «tenant B» rispetto alla competenza di Heuresys System
 let skillDiA: string; // competenza del tenant A (Heuresys System), seminata via SQL nella transazione del file
 let skillDiB: string; // competenza del tenant B (RTL), creata dal suo admin via API
 let skillGlobale: string; // competenza globale (skill_tenant_id NULL, is_global true), seminata via SQL
@@ -42,7 +42,7 @@ let aliasDiA: string; // alias sulla competenza di A, seminato via SQL
 // rollbackata a fine file (D-52) e non dipende da nessuna persona di piattaforma.
 beforeAll(async () => {
   suite = await buildTestApp();
-  rtlAdmin = await login(suite, "governo@collaudo.invalid");
+  rtlAdmin = await login(suite, "responsabile-hr@collaudo.invalid");
   const hs = await pool.query<{ tenant_id: string }>("SELECT tenant_id FROM sys.sys_tenancies WHERE tenant_name = 'Heuresys System'");
   const tenantA = hs.rows[0]!.tenant_id;
   const a = await pool.query<{ id: string }>(

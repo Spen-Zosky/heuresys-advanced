@@ -1863,7 +1863,9 @@
     "why": {
       "LIVELLO_ASSENTE": "The contract does not state the level",
       "LIVELLO_FUORI_SCALA": "The level is not in the collective agreement's scale"
-    }
+    },
+    "outsideScope_one": "{{n}} row outside your chain is not shown: it names a person with their contract level.",
+    "outsideScope_other": "{{n}} rows outside your chain are not shown: they name people with their contract level."
   },
   "branches": {
     "title": "Branches and sites",

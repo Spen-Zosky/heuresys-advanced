@@ -27,6 +27,13 @@ export interface ScopeFilter {
   tenantId: string | null;
   /** When set (MANAGER), headcount restricts to users whose primary active assignment is one of these positions. */
   teamPositionIds: string[];
+  /**
+   * [collaudo B, P1.5] TEAM scope: il filtro per posizioni vale SEMPRE, anche quando l'elenco è
+   * vuoto. Prima una lista vuota (chi non dirige nessuna unità) toglieva il filtro e il perimetro
+   * di squadra diventava l'intero tenant, retribuzioni e compensi degli straordinari compresi.
+   * Perimetro vuoto vuol dire niente, non tutto.
+   */
+  teamOnly: boolean;
   /** PLATFORM scope = no tenant filter. */
   isPlatformScope: boolean;
 }
@@ -72,7 +79,7 @@ function userScopeClause(scope: ScopeFilter): { sql: string; params: unknown[] }
   }
   const params: unknown[] = [scope.tenantId];
   const clauses = [`u.user_tenant_id = $1`, ONLY_PEOPLE];
-  if (scope.teamPositionIds.length > 0) {
+  if (scope.teamOnly || scope.teamPositionIds.length > 0) {
     params.push(scope.teamPositionIds);
     clauses.push(`a.user_position_assignment_position_id = ANY($${params.length}::uuid[])`);
   }
@@ -224,7 +231,7 @@ function attendanceScopeClause(scope: ScopeFilter): { sql: string; params: unkno
   if (scope.isPlatformScope) return { sql: "TRUE", params: [] };
   const params: unknown[] = [scope.tenantId];
   const clauses = [`at.attendance_tenant_id = $1`];
-  if (scope.teamPositionIds.length > 0) {
+  if (scope.teamOnly || scope.teamPositionIds.length > 0) {
     params.push(scope.teamPositionIds);
     clauses.push(`EXISTS (
       SELECT 1 FROM sys.sys_user_position_assignments tap
@@ -367,7 +374,7 @@ function compensationScopeClause(
   if (!scope.isPlatformScope) {
     params.push(scope.tenantId);
     clauses.push(`pcp.position_compensation_profile_tenant_id = $${params.length}`);
-    if (scope.teamPositionIds.length > 0) {
+    if (scope.teamOnly || scope.teamPositionIds.length > 0) {
       params.push(scope.teamPositionIds);
       clauses.push(`p.position_id = ANY($${params.length}::uuid[])`);
     }
@@ -799,7 +806,7 @@ function orgNetworkScopeClause(scope: ScopeFilter): { sql: string; params: unkno
   if (scope.isPlatformScope) return { sql: "p.position_is_active", params: [] };
   const params: unknown[] = [scope.tenantId];
   const clauses = [`p.position_tenant_id = $1`, `p.position_is_active`];
-  if (scope.teamPositionIds.length > 0) {
+  if (scope.teamOnly || scope.teamPositionIds.length > 0) {
     params.push(scope.teamPositionIds);
     clauses.push(`p.position_id = ANY($${params.length}::uuid[])`);
   }
@@ -1011,7 +1018,7 @@ function overtimeScopeClause(scope: ScopeFilter): { sql: string; params: unknown
   if (scope.isPlatformScope) return { sql: "TRUE", params: [] };
   const params: unknown[] = [scope.tenantId];
   const clauses = [`ot.overtime_tenant_id = $1`];
-  if (scope.teamPositionIds.length > 0) {
+  if (scope.teamOnly || scope.teamPositionIds.length > 0) {
     params.push(scope.teamPositionIds);
     clauses.push(`EXISTS (
       SELECT 1 FROM sys.sys_user_position_assignments tap

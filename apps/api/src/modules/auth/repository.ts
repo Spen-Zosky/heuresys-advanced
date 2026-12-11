@@ -730,6 +730,13 @@ export async function listRolePermissions(
        FROM sys.sys_auth_role_permissions rp
        JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
        JOIN sys.sys_auth_permissions p ON p.auth_permission_id = rp.auth_permission_id
+      -- [collaudo B, P1.4] Lo stesso filtro della cache dei permessi (auth/cache-loader.ts):
+      -- un legame ritirato (ADR-0035, 000420) resta come riga di storia ma non è concesso.
+      -- Senza il filtro la matrice mostrava come concessi i permessi ritirati (per esempio
+      -- gdpr:erase a HRMS_MANAGER, ritirato da 000423) e chi governa gli accessi decideva su
+      -- un quadro falso.
+      WHERE rp.revoked_at IS NULL
+        AND r.retired_at IS NULL
       ORDER BY r.auth_role_code, p.auth_permission_code`,
   );
   return res.rows.map((row) => ({

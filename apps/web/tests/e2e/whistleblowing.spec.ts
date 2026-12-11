@@ -14,8 +14,16 @@ import { test, expect } from "@playwright/test";
 import { storageStateFor, gotoAuthenticated } from "./fixtures";
 
 test.describe("Whistleblowing — public channel (anonymous)", () => {
-  test("form renders with 7 categories; a too-short subject is blocked client-side; honeypot stays hidden", async ({ page }) => {
+  test("without the company in the address the form does not open and the page says where to find the channel", async ({ page }) => {
+    // [collaudo B, P1.1] ogni azienda ha il suo canale: la segnalazione nasce con l'azienda dell'indirizzo.
     await page.goto("/whistleblowing", { waitUntil: "networkidle", timeout: 60_000 });
+    await expect(page.getByTestId("wb-no-company")).toBeVisible();
+    await expect(page.getByTestId("wb-form")).toHaveCount(0);
+    await expect(page.getByTestId("wb-status-input")).toBeVisible();
+  });
+
+  test("form renders with 7 categories; a too-short subject is blocked client-side; honeypot stays hidden", async ({ page }) => {
+    await page.goto("/whistleblowing?azienda=RTL_BANK", { waitUntil: "networkidle", timeout: 60_000 });
     await expect(page.getByTestId("wb-page")).toBeVisible();
     await expect(page.getByTestId("wb-form")).toBeVisible();
 

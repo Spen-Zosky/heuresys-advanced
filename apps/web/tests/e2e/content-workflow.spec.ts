@@ -14,7 +14,7 @@ import { storageStateFor } from "./fixtures";
 test.describe.configure({ retries: 1 });
 
 test("admin submits → publishes; employee reads it in the handbook; draft stays hidden", async ({ browser }) => {
-  const adminCtx = await browser.newContext({ storageState: storageStateFor("tenantAdmin") });
+  const adminCtx = await browser.newContext({ storageState: storageStateFor("hrManager") });
   const admin = await adminCtx.newPage();
   const empCtx = await browser.newContext({ storageState: storageStateFor("employee") });
   const emp = await empCtx.newPage();

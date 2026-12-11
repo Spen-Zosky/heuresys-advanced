@@ -51,7 +51,7 @@ test.describe("cap③ insights /insights/succession-readiness — live data", ()
  *  è un mandato HR). Senza, rovesciare il caso sopra lascerebbe un buco: «non rende» e
  *  «rende solo a chi deve» resterebbero indistinguibili. */
 test.describe("cap③ insights /insights/succession-readiness — la spiegazione, a chi la può vedere", () => {
-  test.use({ storageState: storageStateFor("tenantAdmin") });
+  test.use({ storageState: storageStateFor("hrManager") });
 
   test("il mandato HR vede i contributi per-feature", async ({ page }) => {
     await page.goto("/insights/succession-readiness", { waitUntil: "domcontentloaded", timeout: 60_000 });

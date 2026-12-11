@@ -26,7 +26,7 @@ async function login(t: TestApp, email: string): Promise<S> {
 }
 
 let suite: TestApp;
-let director: S;   // TENANT_ADMIN RTL — ha org_director:read
+let director: S;   // HRMS_MANAGER RTL — ha org_director:read (000560 lo toglie a TENANT_ADMIN)
 let employee: S;   // USER — non ce l'ha
 
 async function get(s: S, url: string) {
@@ -76,7 +76,7 @@ let first: AdvisorSuggestionsResponse;
 
 beforeAll(async () => {
   suite = await buildTestApp();
-  director = await login(suite, "federica.marchetti@rtl-bank.org");
+  director = await login(suite, "responsabile-hr@collaudo.invalid");
   employee = await login(suite, "tommaso.fiore@rtl-bank.org");
   const r = await get(director, "/v1/advisor/suggestions");
   expect(r.statusCode).toBe(200);
@@ -145,7 +145,7 @@ describe("/v1/advisor — raccomandazioni prescrittive con citazioni (#58 F4)", 
       const r = await pool.query<{ n: string }>(
         `SELECT count(*)::text AS n FROM sys.sys_advisor_suggestions
           WHERE advisor_suggestion_tenant_id = (SELECT user_tenant_id FROM sys.sys_users WHERE user_email = $1)`,
-        ["federica.marchetti@rtl-bank.org"],
+        ["responsabile-hr@collaudo.invalid"],
       );
       return Number(r.rows[0]!.n);
     };

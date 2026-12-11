@@ -28,7 +28,7 @@ import { loginRaw } from "./helpers/login.js";
 import { pool, closePool } from "../src/db/client.js";
 
 const PLATFORM_EMAIL = "platform-test-admin@collaudo.invalid";
-const HR_MANDATE_EMAIL = "federica.marchetti@rtl-bank.org";
+const HR_MANDATE_EMAIL = "responsabile-hr@collaudo.invalid";
 
 const MASKED = ["confidence", "details", "label", "value"];
 

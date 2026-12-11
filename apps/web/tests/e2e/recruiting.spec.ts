@@ -36,8 +36,8 @@ async function attendiFeedbackOk(page: Page, testid: string): Promise<void> {
 }
 
 test.describe.serial("#54 F4 — recruiting, ciclo intero con login reale", () => {
-  test.describe("con un mandato HR (federica.marchetti)", () => {
-    test.use({ storageState: storageStateFor("tenantAdmin") });
+  test.describe("con un mandato HR (valentina.conti)", () => {
+    test.use({ storageState: storageStateFor("hrManager") });
 
     test("la voce di menu esiste e la pipeline si apre vuota o piena, mai rotta", async ({ page }) => {
       await page.goto("/recruiting");
@@ -142,7 +142,7 @@ test.describe.serial("#54 F4 — recruiting, ciclo intero con login reale", () =
       await expect(page.getByTestId("application-stage")).toHaveText(/Candidato|Applied/);
 
       await page.getByTestId("application-stage-select").selectOption("SCREENING");
-      await expect(page.getByTestId("application-stage")).toHaveText(/Screening/);
+      await expect(page.getByTestId("application-stage")).toHaveText(/Prima valutazione|Screening/);
 
       // colloquio
       await page.getByTestId("interview-kind").selectOption("TECHNICAL");

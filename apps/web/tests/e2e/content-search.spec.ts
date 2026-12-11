@@ -18,7 +18,7 @@ import { storageStateFor } from "./fixtures";
 test.describe.configure({ retries: 1 });
 
 test.describe("cap④ CMS /content full-text search — live data", () => {
-  test.use({ storageState: storageStateFor("tenantAdmin") });
+  test.use({ storageState: storageStateFor("hrManager") });
 
   test("search box returns ranked live hits with snippet highlight + empty state", async ({ page }) => {
     const token = `zqxsearch${Date.now()}`;

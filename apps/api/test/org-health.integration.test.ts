@@ -55,7 +55,7 @@ interface Scorecard {
 }
 
 let suite: TestApp;
-let tenantAdmin: S; // federica.marchetti — org_director:read
+let tenantAdmin: S; // HRMS_MANAGER di RTL — org_director:read (000560 lo toglie a TENANT_ADMIN)
 let plainUser: S; // tommaso.fiore — no org_director:read
 
 const health = (s: S) =>
@@ -64,7 +64,7 @@ const health = (s: S) =>
 describe("#57 F3 — organizational health index", () => {
   beforeAll(async () => {
     suite = await buildTestApp();
-    tenantAdmin = await login(suite, "governo@collaudo.invalid");
+    tenantAdmin = await login(suite, "responsabile-hr@collaudo.invalid") /* HRMS_MANAGER: 000560 toglie i contenuti HR a TENANT_ADMIN */;
     plainUser = await login(suite, "tommaso.fiore@rtl-bank.org");
   }, 60_000);
 

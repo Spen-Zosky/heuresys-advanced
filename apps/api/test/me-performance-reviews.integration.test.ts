@@ -118,6 +118,39 @@ describe("#92 F5 — /v1/me/performance: le proprie valutazioni", () => {
     expect(date).toEqual([...date].sort().reverse());
   });
 
+  // [collaudo B, P1.2] Il voto più recente di «/me/analytics» segue lo stesso criterio: prima
+  // prendeva l'ultima valutazione per data, comunicata o no, e la persona leggeva in un riquadro
+  // il voto che l'elenco qui sopra le nascondeva. Si prova su chi ha come valutazione più recente
+  // una NON comunicata, se il dato di oggi ne ha una: è il caso in cui il difetto si vede.
+  it("/me/analytics mostra il voto dell'ultima valutazione COMUNICATA, non dell'ultima scritta", async () => {
+    const q = await pool.query<{ email: string; atteso: string | null }>(
+      `WITH ultime AS (
+         SELECT DISTINCT ON (r.review_subject_user_id) r.review_subject_user_id AS uid,
+                (r.review_shared_at IS NOT NULL OR r.review_acknowledged_at IS NOT NULL) AS comunicata
+           FROM sys.sys_performance_reviews r
+          ORDER BY r.review_subject_user_id, r.review_period_end DESC NULLS LAST
+       )
+       SELECT u.user_email AS email,
+              (SELECT r2.review_overall_rating::text FROM sys.sys_performance_reviews r2
+                WHERE r2.review_subject_user_id = u.user_id
+                  AND (r2.review_shared_at IS NOT NULL OR r2.review_acknowledged_at IS NOT NULL)
+                ORDER BY r2.review_period_end DESC NULLS LAST LIMIT 1) AS atteso
+         FROM ultime x JOIN sys.sys_users u ON u.user_id = x.uid
+        WHERE u.user_status = 'ACTIVE'
+        ORDER BY x.comunicata, u.user_email`,
+    );
+    const scelto = q.rows.find((x) => !x.email.endsWith("@collaudo.invalid")) ?? undefined;
+    if (!scelto) throw new Error("nessuna persona con valutazioni: la verifica sarebbe cieca");
+    const r = await t.app.inject({
+      method: "GET",
+      url: "/v1/me/analytics",
+      headers: { cookie: await cookieDi(scelto.email) },
+    });
+    expect(r.statusCode, r.body).toBe(200);
+    const voto = (r.json() as { summary: { latestPerformanceRating: number | null } }).summary.latestPerformanceRating;
+    expect(voto).toBe(scelto.atteso == null ? null : Number(scelto.atteso));
+  });
+
   it("senza autenticazione non si legge nulla", async () => {
     const r = await t.app.inject({ method: "GET", url: "/v1/me/performance" });
     expect(r.statusCode).toBe(401);

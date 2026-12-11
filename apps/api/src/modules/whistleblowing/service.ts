@@ -13,7 +13,7 @@
 import { randomBytes } from "node:crypto";
 import { pool } from "../../db/client.js";
 import type { ActorContext } from "../../lib/actor.js";
-import { NotFoundError } from "../../errors/index.js";
+import { ForbiddenError, NotFoundError } from "../../errors/index.js";
 import type {
   WhistleblowingSubmit, WhistleblowingSubmitResponse, WhistleblowingStatusResponse,
   WhistleblowingListResponse, WhistleblowingReport, WhistleblowingUpdate,
@@ -27,6 +27,12 @@ export type { ActorContext };
 function generateTrackingCode(): string {
   const raw = randomBytes(9).toString("base64").replace(/[^A-Z0-9]/gi, "").toUpperCase().slice(0, 12);
   return `WB-${raw}`;
+}
+
+/** [collaudo B, P1.1] Il custode governa le segnalazioni della sola azienda per cui è custode (I5). */
+function tenantDelCustode(actor: ActorContext): string {
+  if (!actor.tenantId) throw new ForbiddenError("Tenant context required", "TENANT_REQUIRED");
+  return actor.tenantId;
 }
 
 export const whistleblowingService = {
@@ -44,9 +50,14 @@ export const whistleblowingService = {
       recordHoneypotTrip("whistleblowing");
       return { trackingCode };
     }
+    // [collaudo B, P1.1] La segnalazione nasce con l'azienda del canale (un canale per azienda,
+    // art. 4 del D.Lgs. 24/2023). Il codice viene dall'indirizzo del canale, non da chi segnala:
+    // l'anonimato resta strutturale. Un codice sconosciuto è un 404 «canale non trovato».
+    const tenantId = await repo.findChannelTenantId(pool, input.azienda);
+    if (!tenantId) throw new NotFoundError("Whistleblowing channel", "WHISTLEBLOWING_CHANNEL_NOT_FOUND");
     await repo.insertReport(pool, {
       trackingCode,
-      tenantId: null, // channel is tenant-agnostic; a report is not tied to the reporter's org
+      tenantId,
       category: input.category,
       subject: input.subject,
       body: input.body,
@@ -63,21 +74,21 @@ export const whistleblowingService = {
   },
 
   /** CUSTODIAN. Gated at the route by whistleblowing:read (custodian-only). */
-  async list(_actor: ActorContext): Promise<WhistleblowingListResponse> {
-    const items = await repo.listReports(pool);
+  async list(actor: ActorContext): Promise<WhistleblowingListResponse> {
+    const items = await repo.listReports(pool, tenantDelCustode(actor));
     return { items, total: items.length };
   },
 
-  /** CUSTODIAN. Gated by whistleblowing:read. */
-  async getById(_actor: ActorContext, id: string): Promise<WhistleblowingReport> {
-    const r = await repo.findReportById(pool, id);
+  /** CUSTODIAN. Gated by whistleblowing:read. Una segnalazione di un'altra azienda è un 404. */
+  async getById(actor: ActorContext, id: string): Promise<WhistleblowingReport> {
+    const r = await repo.findReportById(pool, tenantDelCustode(actor), id);
     if (!r) throw new NotFoundError("Whistleblowing report", "WHISTLEBLOWING_NOT_FOUND");
     return r;
   },
 
   /** CUSTODIAN. Gated by whistleblowing:manage. */
-  async update(_actor: ActorContext, id: string, patch: WhistleblowingUpdate): Promise<WhistleblowingReport> {
-    const r = await repo.updateReport(pool, id, patch);
+  async update(actor: ActorContext, id: string, patch: WhistleblowingUpdate): Promise<WhistleblowingReport> {
+    const r = await repo.updateReport(pool, tenantDelCustode(actor), id, patch);
     if (!r) throw new NotFoundError("Whistleblowing report", "WHISTLEBLOWING_NOT_FOUND");
     return r;
   },

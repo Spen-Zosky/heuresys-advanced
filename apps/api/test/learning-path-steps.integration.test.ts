@@ -33,7 +33,7 @@ const createdModuleIds: string[] = [];
 describe("/v1/learning-path-steps integration", () => {
   beforeAll(async () => {
     suite = await buildTestApp();
-    tenantS = await login(suite, "governo@collaudo.invalid");
+    tenantS = await login(suite, "responsabile-hr@collaudo.invalid");
 
     const mr = await suite.app.inject({
       method: "POST", url: "/v1/learning-modules",

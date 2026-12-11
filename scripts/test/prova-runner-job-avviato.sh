@@ -62,7 +62,7 @@ prova() {
   env="$BANCO/env"; : > "$env"
   out="$(PATH="$BANCO/bin:$PATH" GITHUB_ENV="$env" GITHUB_REPOSITORY=Spen-Zosky/heuresys-advanced GITHUB_SHA="$3" \
     GITHUB_WORKFLOW_SHA="$3" GITHUB_WORKFLOW_REF="Spen-Zosky/heuresys-advanced/.github/workflows/${4%:*}.yml@refs/heads/x" \
-    GITHUB_JOB="${4#*:}" CI_PG_PORT="$porta" POSTGRES_PORT="$porta" bash "$HOOK" "$origine" 2>&1)"; rc=$?
+    GITHUB_JOB="${4#*:}" CI_PG_PORT="$porta" POSTGRES_PORT="$porta" bash -e -o pipefail "$HOOK" "$origine" 2>&1)"; rc=$?
   if [ "$1" = passa ] && [ $rc = 0 ] && ! grep -q '=1$' "$env"; then return 0; fi
   # Un rifiuto vale solo se lascia anche l'ambiente disarmato per i passi `if: always()`.
   if [ "$1" = ferma ] && [ $rc = 1 ] && grep -qx 'CI_PG_PORT=1' "$env" && grep -qx 'CI_DB_CORSA=' "$env"; then return 0; fi

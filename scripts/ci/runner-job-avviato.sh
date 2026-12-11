@@ -21,6 +21,9 @@
 # ACTIONS_RUNNER_HOOK_JOB_STARTED=<percorso assoluto> e CI_PG_PORT/POSTGRES_PORT nell'ambiente del runner.
 # L'argomento facoltativo è l'indirizzo del repo e serve solo alle prove: il runner non passa argomenti.
 # ============================================================================
+# Il runner lancia il controllo con `bash -e -o pipefail`: qui gli esiti dei grep si leggono uno per uno, e -e
+# farebbe uscire al primo «non trovato» senza dire perché.
+set +e
 set -uo pipefail
 
 REPO=Spen-Zosky/heuresys-advanced

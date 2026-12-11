@@ -147,7 +147,7 @@ jobs:
 
       - name: Verify DB connectivity
         run: |
-          psql -h localhost -p 5432 -U $POSTGRES_USER -d $POSTGRES_DATABASE -c "SELECT 1" || \
+          psql -h localhost -p "$POSTGRES_PORT" -U $POSTGRES_USER -d $POSTGRES_DATABASE -c "SELECT 1" || \
             { echo "DB connectivity failed"; exit 1; }
 
       # heuresys_ci is a PROD clone frozen at provisioning time: without this
@@ -199,7 +199,7 @@ jobs:
       # the occupation tests run full instead of failing on an empty clone.
       - name: Load occupation-classifications dataset (idempotent)
         run: |
-          psql -h localhost -p 5432 -U $POSTGRES_USER -d $POSTGRES_DATABASE \
+          psql -h localhost -p "$POSTGRES_PORT" -U $POSTGRES_USER -d $POSTGRES_DATABASE \
             -v ON_ERROR_STOP=1 -f db/scripts/populate-occupation-classifications.sql
 
       - name: Run vitest integration suite

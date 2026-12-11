@@ -19,13 +19,40 @@
 # Il nome finisce in `_ci`: è il modo in cui le guardie dei seed (`collaudo-guard.mjs`) riconoscono un
 # database di collaudo, e il prefisso `heuresys_corsa_` è l'unico spazio in cui questo script cancella.
 # Si aggiorna il modello con db/scripts/setup-ci-database.sh, fuori dalle corse.
+#
+# LA PORTA (Enzo, 2026-12-09, «la CI pesante anche sulla VM»). Il cluster si sceglie con CI_PG_PORT
+# (predefinita 5432: sul gemello e sugli Z420 non cambia niente). Sulla VM di produzione la CI gira su
+# un cluster SUO (16/ci, porta 5436) e non deve avere nessuna strada verso il cluster della produzione:
+# ogni comando di questo script porta -p esplicito (sudo azzera l'ambiente, quindi un psql senza -p andrebbe
+# sul cluster predefinito), `crea` scrive POSTGRES_PORT e PGPORT in $GITHUB_ENV per tutti i passi dopo, e
+# l'INTERLOCK ferma la corsa sulla VM se la porta è 5432 oppure se nel cluster scelto c'è un database della
+# produzione. `interlock` si può chiamare anche da solo, come primo passo di un job.
 # ============================================================================
 set -euo pipefail
 
 MODELLO="${CI_DB_MODELLO:-heuresys_ci}"
 PROPRIETARIO="${CI_DB_PROPRIETARIO:-${POSTGRES_USER:-heuresys}}"
-pg() { sudo -n -u postgres psql -v ON_ERROR_STOP=1 -tA "$@"; }
+PORTA="${CI_PG_PORT:-5432}"
+pg() { sudo -n -u postgres psql -p "$PORTA" -v ON_ERROR_STOP=1 -tA "$@"; }
 die() { echo "[ci-db] FATALE: $*" >&2; exit 1; }
+
+# Vero sulla VM di produzione: processore ARM64 (il gemello e gli Z420 sono x86_64), nome della macchina
+# o nome del runner. Basta uno dei tre.
+sulla_vm() {
+  [ "$(uname -m)" = aarch64 ] || [ "$(hostname)" = main-server-base-configuration ] \
+    || case "${RUNNER_NAME:-}" in oracle-vm*|vm-*) true ;; *) false ;; esac
+}
+
+interlock() {
+  case "$PORTA" in ''|*[!0-9]*) die "CI_PG_PORT non è un numero: '$PORTA'" ;; esac
+  sulla_vm || return 0
+  [ "$PORTA" != 5432 ] || die "sulla VM la CI non usa la porta 5432 (cluster della produzione): imposta CI_PG_PORT al cluster di CI"
+  local prod
+  prod="$(pg -c "SELECT count(*) FROM pg_database WHERE datname IN ('heuresys_advanced','heuresys_advanced_anteprima','heuresys_datastore')")" \
+    || die "il cluster sulla porta $PORTA non risponde"
+  [ "$prod" = 0 ] || die "sulla porta $PORTA c'è un database della produzione: la CI non gira qui"
+  echo "[ci-db] interlock: VM, cluster di CI sulla porta $PORTA, nessun database della produzione"
+}
 
 nel_mio_spazio() {
   case "$1" in heuresys_corsa_*_ci) return 0 ;; *) return 1 ;; esac
@@ -40,7 +67,7 @@ spazza_vecchie() {
     case "$ts" in [0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]) ;; *) continue ;; esac
     if [ "$ts" \< "$soglia" ]; then
       echo "[ci-db] tolgo la copia rimasta di una corsa vecchia: $d"
-      sudo -n -u postgres dropdb --force --if-exists "$d" || true
+      sudo -n -u postgres dropdb -p "$PORTA" --force --if-exists "$d" || true
     fi
   done
 }
@@ -59,7 +86,7 @@ crea() {
   # La copia pretende zero connessioni sul modello: se una corsa vecchia (ramo che non ha ancora
   # questo script) ci sta lavorando, si aspetta invece di interromperla.
   for i in $(seq 1 40); do
-    if sudo -n -u postgres createdb -O "$PROPRIETARIO" -T "$MODELLO" "$nome" 2>/dev/null; then break; fi
+    if sudo -n -u postgres createdb -p "$PORTA" -O "$PROPRIETARIO" -T "$MODELLO" "$nome" 2>/dev/null; then break; fi
     [ "$i" = 40 ] && die "il modello $MODELLO resta occupato da 10 minuti: non posso copiarlo"
     echo "[ci-db] il modello è in uso, riprovo fra 15 secondi ($i/40)"
     sleep 15
@@ -77,7 +104,8 @@ crea() {
 
   echo "[ci-db] copia della corsa pronta: $nome (dal modello $MODELLO)"
   if [ -n "${GITHUB_ENV:-}" ]; then
-    { echo "POSTGRES_DB=$nome"; echo "POSTGRES_DATABASE=$nome"; echo "CI_DB_CORSA=$nome"; } >> "$GITHUB_ENV"
+    { echo "POSTGRES_DB=$nome"; echo "POSTGRES_DATABASE=$nome"; echo "CI_DB_CORSA=$nome"
+      echo "POSTGRES_PORT=$PORTA"; echo "PGPORT=$PORTA"; echo "CI_PG_PORT=$PORTA"; } >> "$GITHUB_ENV"
   else
     echo "$nome"
   fi
@@ -86,22 +114,24 @@ crea() {
 controlla() {
   local n="${CI_DB_CORSA:-}"
   [ -n "$n" ] && nel_mio_spazio "$n" || die "CI_DB_CORSA assente o fuori spazio: la copia della corsa non è stata creata"
+  [ "${POSTGRES_PORT:-}" = "$PORTA" ] || die "POSTGRES_PORT=${POSTGRES_PORT:-<vuoto>} invece di $PORTA: i passi andrebbero su un altro cluster"
   [ "${POSTGRES_DB:-}" = "$n" ] || die "POSTGRES_DB=${POSTGRES_DB:-<vuoto>} invece di $n: i passi andrebbero sul database sbagliato"
   [ "$(pg -c "SELECT count(*) FROM pg_database WHERE datname='$n'")" = "1" ] || die "la copia $n non esiste"
-  echo "[ci-db] i passi della corsa usano $n"
+  echo "[ci-db] i passi della corsa usano $n sulla porta $PORTA"
 }
 
 rimuovi() {
   local n="${CI_DB_CORSA:-}"
   if [ -z "$n" ]; then echo "[ci-db] nessuna copia da togliere"; return 0; fi
   nel_mio_spazio "$n" || die "rifiuto di cancellare $n: non è una copia di corsa"
-  sudo -n -u postgres dropdb --force --if-exists "$n"
+  sudo -n -u postgres dropdb -p "$PORTA" --force --if-exists "$n"
   echo "[ci-db] copia della corsa tolta: $n"
 }
 
 case "${1:-}" in
-  crea) shift; crea "$@" ;;
-  controlla) controlla ;;
-  rimuovi) rimuovi ;;
-  *) echo "uso: $0 crea <job> | controlla | rimuovi" >&2; exit 2 ;;
+  crea) shift; interlock; crea "$@" ;;
+  controlla) interlock; controlla ;;
+  rimuovi) interlock; rimuovi ;;
+  interlock) interlock ;;
+  *) echo "uso: $0 crea <job> | controlla | rimuovi | interlock" >&2; exit 2 ;;
 esac

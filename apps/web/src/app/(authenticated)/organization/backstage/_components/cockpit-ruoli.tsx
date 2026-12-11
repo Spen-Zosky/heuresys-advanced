@@ -102,7 +102,8 @@ export function CockpitRuoli({ tenantId, aperto = null, onApri }: { tenantId: st
     { header: c("tipo"), cell: (r) => t(`backstage.tipi.${r.ghostKind}`) },
     ...(onApri ? [{
       header: c("cockpit"),
-      cell: (r: CockpitRole) => !r.ghostOpen ? "—" : aperto === r.ghostCode
+      // un cockpit ritirato non si apre più (revisione #785, N8)
+      cell: (r: CockpitRole) => !r.ghostOpen || r.status === "RITIRATO" ? "—" : aperto === r.ghostCode
         ? <span className="text-xs font-semibold text-primary" data-testid="cockpit-ruolo-aperto">{t("backstage.cockpitRuoli.aperto")}</span>
         : <Button type="button" size="sm" variant="outline" onClick={() => onApri(r)} data-testid="cockpit-ruolo-apri" data-ghost={r.ghostCode}>{t("backstage.cockpitRuoli.apri")}</Button>,
     }] : []),

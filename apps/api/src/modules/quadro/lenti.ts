@@ -246,25 +246,8 @@ export const LENTI: Lente[] = [
             azione: { etichetta: L.t("Vedi le persone", "See the people"), href: "/users" },
           },
   },
-  {
-    chiave: "rischio-di-uscita",
-    aree: ["persone", "valutazioni"],
-    soloMandatoHR: true,
-    sql: `WITH ${PP} SELECT count(*)::int AS valore, NULL::int AS prima FROM (
-            SELECT DISTINCT ON (f.flight_risk_score_user_id) f.flight_risk_score_band
-              FROM sys.sys_flight_risk_scores f JOIN pp ON pp.user_id = f.flight_risk_score_user_id
-             ORDER BY f.flight_risk_score_user_id, f.flight_risk_score_computed_at DESC) x
-           WHERE x.flight_risk_score_band IN ('HIGH','CRITICAL')`,
-    leggi: (v, _p, L) =>
-      v === 0
-        ? null
-        : {
-            tono: "rischio",
-            titolo: L.t(`${L.n(v)} ${L.p(v, "persona ha", "persone hanno", "", "")} un rischio d'uscita alto`, `${L.n(v)} ${L.p(v, "", "", "person has", "people have")} a high risk of leaving`),
-            dettaglio: L.t("Il modello incrocia anzianità, straordinari, assenze, obiettivi, clima e posizione nella banda.", "The model combines tenure, overtime, absences, goals, climate and position within the band."),
-            azione: { etichetta: L.t("Vedi i segnali", "See the signals"), href: "/insights" },
-          },
-  },
+  // «rischio-di-uscita» SPENTA (giro 1 del ragionamento, decisione di Enzo dell'8/12/2026): il
+  // rischio di uscita calcolato è spento per tutti (GIUDIZI_SPENTI) e la lente non lo legge più.
   {
     chiave: "certificazioni-in-scadenza",
     aree: ["formazione", "persone"],

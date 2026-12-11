@@ -1,0 +1,300 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/analytics/attendance",
+ "stato": 200,
+ "ms": 50,
+ "raccolto_il": "2026-12-08T04:00:56.794Z",
+ "corpo": {
+  "scope": {
+   "kind": "TEAM",
+   "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0"
+  },
+  "totalRegularHours": 22725,
+  "totalOvertimeHours": 295.7,
+  "totalHours": 23020.7,
+  "monthly": [
+   {
+    "month": "2023-08",
+    "regularHours": 442.5,
+    "overtimeHours": 5.5,
+    "totalHours": 448
+   },
+   {
+    "month": "2023-09",
+    "regularHours": 555,
+    "overtimeHours": 8,
+    "totalHours": 563
+   },
+   {
+    "month": "2023-10",
+    "regularHours": 607.5,
+    "overtimeHours": 3,
+    "totalHours": 610.5
+   },
+   {
+    "month": "2023-11",
+    "regularHours": 592.5,
+    "overtimeHours": 6,
+    "totalHours": 598.5
+   },
+   {
+    "month": "2023-12",
+    "regularHours": 405,
+    "overtimeHours": 4,
+    "totalHours": 409
+   },
+   {
+    "month": "2024-01",
+    "regularHours": 630,
+    "overtimeHours": 5.5,
+    "totalHours": 635.5
+   },
+   {
+    "month": "2024-02",
+    "regularHours": 607.5,
+    "overtimeHours": 5,
+    "totalHours": 612.5
+   },
+   {
+    "month": "2024-03",
+    "regularHours": 622.5,
+    "overtimeHours": 8.5,
+    "totalHours": 631
+   },
+   {
+    "month": "2024-04",
+    "regularHours": 570,
+    "overtimeHours": 3.5,
+    "totalHours": 573.5
+   },
+   {
+    "month": "2024-05",
+    "regularHours": 652.5,
+    "overtimeHours": 10,
+    "totalHours": 662.5
+   },
+   {
+    "month": "2024-06",
+    "regularHours": 600,
+    "overtimeHours": 3.5,
+    "totalHours": 603.5
+   },
+   {
+    "month": "2024-07",
+    "regularHours": 660,
+    "overtimeHours": 6,
+    "totalHours": 666
+   },
+   {
+    "month": "2024-08",
+    "regularHours": 397.5,
+    "overtimeHours": 6,
+    "totalHours": 403.5
+   },
+   {
+    "month": "2024-09",
+    "regularHours": 607.5,
+    "overtimeHours": 4.5,
+    "totalHours": 612
+   },
+   {
+    "month": "2024-10",
+    "regularHours": 570,
+    "overtimeHours": 7,
+    "totalHours": 577
+   },
+   {
+    "month": "2024-11",
+    "regularHours": 562.5,
+    "overtimeHours": 14,
+    "totalHours": 576.5
+   },
+   {
+    "month": "2024-12",
+    "regularHours": 487.5,
+    "overtimeHours": 9,
+    "totalHours": 496.5
+   },
+   {
+    "month": "2025-01",
+    "regularHours": 600,
+    "overtimeHours": 3,
+    "totalHours": 603
+   },
+   {
+    "month": "2025-02",
+    "regularHours": 510,
+    "overtimeHours": 4,
+    "totalHours": 514
+   },
+   {
+    "month": "2025-03",
+    "regularHours": 540,
+    "overtimeHours": 3.5,
+    "totalHours": 543.5
+   },
+   {
+    "month": "2025-04",
+    "regularHours": 577.5,
+    "overtimeHours": 4,
+    "totalHours": 581.5
+   },
+   {
+    "month": "2025-05",
+    "regularHours": 622.5,
+    "overtimeHours": 8.5,
+    "totalHours": 631
+   },
+   {
+    "month": "2025-06",
+    "regularHours": 570,
+    "overtimeHours": 7.5,
+    "totalHours": 577.5
+   },
+   {
+    "month": "2025-07",
+    "regularHours": 690,
+    "overtimeHours": 7.5,
+    "totalHours": 697.5
+   },
+   {
+    "month": "2025-08",
+    "regularHours": 382.5,
+    "overtimeHours": 3,
+    "totalHours": 385.5
+   },
+   {
+    "month": "2025-09",
+    "regularHours": 585,
+    "overtimeHours": 4,
+    "totalHours": 589
+   },
+   {
+    "month": "2025-10",
+    "regularHours": 622.5,
+    "overtimeHours": 12.3,
+    "totalHours": 634.8
+   },
+   {
+    "month": "2025-11",
+    "regularHours": 547.5,
+    "overtimeHours": 39.5,
+    "totalHours": 587
+   },
+   {
+    "month": "2025-12",
+    "regularHours": 442.5,
+    "overtimeHours": 21.4,
+    "totalHours": 463.9
+   },
+   {
+    "month": "2026-01",
+    "regularHours": 555,
+    "overtimeHours": 10,
+    "totalHours": 565
+   },
+   {
+    "month": "2026-02",
+    "regularHours": 525,
+    "overtimeHours": 9,
+    "totalHours": 534
+   },
+   {
+    "month": "2026-03",
+    "regularHours": 645,
+    "overtimeHours": 9.5,
+    "totalHours": 654.5
+   },
+   {
+    "month": "2026-04",
+    "regularHours": 607.5,
+    "overtimeHours": 5,
+    "totalHours": 612.5
+   },
+   {
+    "month": "2026-05",
+    "regularHours": 592.5,
+    "overtimeHours": 4,
+    "totalHours": 596.5
+   },
+   {
+    "month": "2026-06",
+    "regularHours": 577.5,
+    "overtimeHours": 4.5,
+    "totalHours": 582
+   },
+   {
+    "month": "2026-07",
+    "regularHours": 630,
+    "overtimeHours": 7,
+    "totalHours": 637
+   },
+   {
+    "month": "2026-08",
+    "regularHours": 405,
+    "overtimeHours": 2.5,
+    "totalHours": 407.5
+   },
+   {
+    "month": "2026-09",
+    "regularHours": 577.5,
+    "overtimeHours": 4.5,
+    "totalHours": 582
+   },
+   {
+    "month": "2026-10",
+    "regularHours": 622.5,
+    "overtimeHours": 7,
+    "totalHours": 629.5
+   },
+   {
+    "month": "2026-11",
+    "regularHours": 607.5,
+    "overtimeHours": 5.5,
+    "totalHours": 613
+   },
+   {
+    "month": "2026-12",
+    "regularHours": 120,
+    "overtimeHours": 0,
+    "totalHours": 120
+   }
+  ],
+  "byOrgUnit": [
+   {
+    "dimension": "Ufficio Amministrazione del Personale",
+    "regularHours": 5790,
+    "overtimeHours": 108,
+    "totalHours": 5898
+   },
+   {
+    "dimension": "Ufficio Sviluppo e Formazione",
+    "regularHours": 5707.5,
+    "overtimeHours": 106.2,
+    "totalHours": 5813.7
+   },
+   {
+    "dimension": "Direzione Organizzazione e Processi",
+    "regularHours": 5655,
+    "overtimeHours": 81.5,
+    "totalHours": 5736.5
+   },
+   {
+    "dimension": "Divisione Risorse Umane e Organizzazione",
+    "regularHours": 5572.5,
+    "overtimeHours": 0,
+    "totalHours": 5572.5
+   },
+   {
+    "dimension": "Direzione Risorse Umane",
+    "regularHours": 0,
+    "overtimeHours": 0,
+    "totalHours": 0
+   }
+  ],
+  "generatedAt": "2026-12-08T04:00:56.791Z"
+ }
+}

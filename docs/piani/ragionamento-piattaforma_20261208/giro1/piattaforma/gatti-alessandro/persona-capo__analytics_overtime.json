@@ -1,0 +1,17 @@
+{
+ "vista": "persona-capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Gatti, Alessandro",
+ "metodo": "GET",
+ "path": "/v1/analytics/overtime",
+ "stato": 403,
+ "ms": 4,
+ "raccolto_il": "2026-12-08T06:25:08.147Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: analytics:view",
+   "requestId": "52d20d66-fe50-470c-9c77-3bc19ba1b041"
+  }
+ }
+}

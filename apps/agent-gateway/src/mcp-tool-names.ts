@@ -78,8 +78,6 @@ export const READ_TOOL_NAMES = [
   "hrx_performance_reviews_list",
   "hrx_performance_reviews_get",
   "hrx_kpi_measurements_list",
-  "hrx_predictions_list",
-  "hrx_predictions_get",
   "hrx_org_unit_processes_list",
   // I3 (piano dell'assistente nelle interfacce): le pagine del menu che l'assistente non leggeva.
   "hrx_capability_composition",
@@ -88,7 +86,6 @@ export const READ_TOOL_NAMES = [
   "hrx_capability_maturity",
   "hrx_matching_my_positions",
   "hrx_matching_my_job_roles",
-  "hrx_matching_my_occupations",
   "hrx_tenant_consolidations_list",
   // ADR-0065 R2: la ricerca nella biblioteca dell'assistente.
   "hrx_conoscenza_cerca",

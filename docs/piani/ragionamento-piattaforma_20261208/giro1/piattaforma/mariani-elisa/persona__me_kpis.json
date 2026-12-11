@@ -1,0 +1,38 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Mariani, Elisa",
+ "metodo": "GET",
+ "path": "/v1/me/kpis",
+ "stato": 200,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T06:26:48.305Z",
+ "corpo": {
+  "items": [
+   {
+    "positionKpiRequirementId": null,
+    "positionId": null,
+    "kpiDefinitionId": "c21a28ca-9aae-49f0-92a9-bd4e5713e028",
+    "kpiCode": "AUM-GROWTH",
+    "kpiName": "Tasso di crescita AUM",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {},
+    "weight": "0",
+    "latestMeasuredValue": "8.8700",
+    "latestTargetValue": "8.0000",
+    "latestRecordedAt": "2026-01-08T11:59:00.000Z",
+    "assignedTarget": {
+     "kpiTargetId": "66268960-3d52-40f6-bbbc-c9d17613e013",
+     "periodStart": "2025-01-01",
+     "periodEnd": "2025-12-31",
+     "targetValue": "8.0000",
+     "minimumValue": null,
+     "stretchValue": null,
+     "unit": null
+    }
+   }
+  ],
+  "total": 1
+ }
+}

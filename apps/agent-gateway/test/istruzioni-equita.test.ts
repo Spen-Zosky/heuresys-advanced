@@ -10,7 +10,10 @@ describe("l'assistente dichiara il controllo di equità sulle proposte che rigua
     expect(ISTRUZIONI_ASSISTENTE).toContain("campo equita");
   });
   it("dice quali letture portano il campo equita e che cosa scrivere quando manca", () => {
-    expect(ISTRUZIONI_ASSISTENTE).toContain("get_succession_readiness");
+    expect(ISTRUZIONI_ASSISTENTE).toContain("talent-review");
+    // Giro 1 del ragionamento (8/12/2026): i giudizi calcolati sono spenti, l'assistente lo sa.
+    expect(ISTRUZIONI_ASSISTENTE).toContain("SPENTI per tutti dall'8/12/2026");
+    expect(ISTRUZIONI_ASSISTENTE).not.toContain("get_succession_readiness");
     expect(ISTRUZIONI_ASSISTENTE).toContain("Il controllo di equità non è stato eseguito su questa lettura");
   });
   it("una lettura da confermare non chiude la risposta: prima si mostra ciò che si è letto", () => {

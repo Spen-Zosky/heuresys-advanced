@@ -1,0 +1,18 @@
+{
+ "vista": "persona",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fiore, Tommaso",
+ "metodo": "GET",
+ "path": "/v1/user-career-plans",
+ "stato": 403,
+ "ms": 12,
+ "raccolto_il": "2026-12-08T04:04:23.870Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "842e6356-b6fe-428b-98f0-ba855e7f0708"
+  }
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con BRANCH_MANAGER pi\u00f9 USER"
+}

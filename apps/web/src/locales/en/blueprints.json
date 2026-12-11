@@ -576,7 +576,7 @@
       },
       "nessunValore": "Not yet classified",
       "stato": {
-        "proposta": "Proposed by the agent, to approve",
+        "proposta": "Proposed by an automatic rule, to approve",
         "approvata": "Decided by a person"
       },
       "modifica": "Edit",
@@ -587,7 +587,7 @@
       "salvataggio": "Saving…",
       "criterio": "Criterion",
       "criterioAiuto": "Why these values: the rule or fact that justifies them. Required if you choose at least one value.",
-      "propostaAgente": "These values are a proposal by the agent: check them, correct them if needed and approve them. They become your decision.",
+      "propostaAgente": "An automatic rule on the process catalog proposes these values: check them, correct them if needed and approve them. They become your decision.",
       "errore": "Unable to save the classification.",
       "faccette": {
         "FINALITA": {
@@ -625,13 +625,13 @@
     "apqc": {
       "voce": "item {{codice}}",
       "daDichiarare": "type to be declared",
-      "proposta": "agent proposal",
+      "proposta": "automatic rule proposal",
       "dichiara": "Declare",
       "modifica": "Edit",
       "esamina": "Review",
       "titolo": "Correspondence with the APQC item",
       "domanda": "How closely does the activity “{{attivita}}” match the APQC item {{codice}} it comes from?",
-      "propostaAgente": "The type is an agent proposal: confirm or correct it and save to approve it.",
+      "propostaAgente": "An automatic rule proposes the type: confirm or correct it and save to approve it.",
       "criterio": "Criterion",
       "criterioAiuto": "Why the correspondence is of this type: what the activity does more or less than the item.",
       "errore": "Saving failed. Try again.",

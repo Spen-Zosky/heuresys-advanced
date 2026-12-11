@@ -1,0 +1,17 @@
+{
+ "vista": "persona-capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Esposito, Alice",
+ "metodo": "GET",
+ "path": "/v1/analytics/overtime",
+ "stato": 403,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T04:03:15.664Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: analytics:view",
+   "requestId": "e9b9922c-fa1e-423c-9fb4-d27630c6ce38"
+  }
+ }
+}

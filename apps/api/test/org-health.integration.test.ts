@@ -27,6 +27,9 @@ import {
 } from "@heuresys/shared";
 
 const PWD = TEST_PERSONA_PASSWORD;
+/** Giro 1 del ragionamento (decisione di Enzo dell'8/12/2026): dimensioni spente per tutti. */
+const DIMENSIONI_SPENTE: ReadonlySet<string> = new Set(["retention"]);
+
 interface S { cookies: Map<string, string> }
 const ch = (c: Map<string, string>) => [...c.entries()].map(([n, v]) => `${n}=${v}`).join("; ");
 async function login(t: TestApp, email: string): Promise<S> {
@@ -140,13 +143,31 @@ describe("#57 F3 — organizational health index", () => {
           expect(d.effectiveWeight).toBeGreaterThan(0);
         }
       }
-      // coverage is exactly the share of declared weight that had data
-      const totalW = Object.values(W).reduce((a, c) => a + c, 0);
+      // coverage is exactly the share of declared weight that had data.
+      // Giro 1 (8/12/2026): `retention` era il rischio di uscita calcolato, spento per tutti; una
+      // dimensione spenta non è un dato mancante ed esce anche dalla base della copertura.
+      const totalW = Object.entries(W).reduce((a, [d, c]) => a + (DIMENSIONI_SPENTE.has(d) ? 0 : c), 0);
       const availW = u.dimensions
         .filter((d) => d.score !== null)
         .reduce((acc, d) => acc + W[d.dimension as keyof typeof W], 0);
       expect(u.coverage).toBeCloseTo(availW / totalW, 3);
     }
+  });
+
+  it("giro 1: la dimensione retention è spenta, senza punteggio né peso su ogni unità", async () => {
+    const b = (await health(tenantAdmin)).json() as Scorecard;
+    expect(b.units.length).toBeGreaterThan(0);
+    for (const u of b.units) {
+      const r = u.dimensions.find((d) => d.dimension === "retention");
+      expect(r, `${u.orgUnitName}: la dimensione resta nel contratto`).toBeDefined();
+      expect(r!.score).toBeNull();
+      expect(r!.sampleSize).toBe(0);
+      expect(r!.effectiveWeight).toBe(0);
+    }
+    // Un'unità con tutte le dimensioni accese misurate ha copertura piena, non ridotta dal peso
+    // della dimensione spenta.
+    const piene = b.units.filter((u) => u.dimensions.every((d) => DIMENSIONI_SPENTE.has(d.dimension) || d.score !== null));
+    for (const u of piene) expect(u.coverage).toBeCloseTo(1, 3);
   });
 
   it("a unit whose model coverage is too thin gets no band, only the raw number", async () => {

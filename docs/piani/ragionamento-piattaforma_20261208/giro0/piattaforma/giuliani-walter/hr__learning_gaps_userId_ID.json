@@ -1,0 +1,140 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/learning-gaps?userId=4f22996f-7a39-4a08-88d3-dc4cd5645f35",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T04:01:32.945Z",
+ "corpo": {
+  "items": [
+   {
+    "learningGapId": "8769afd7-eebf-4477-8528-a1754cf26647",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "4f22996f-7a39-4a08-88d3-dc4cd5645f35",
+    "userName": "Giuliani, Walter",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Technical Architecture",
+      "currentLevel": 3,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Technical Architecture",
+      "currentLevel": 3,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "moderate"
+     },
+     {
+      "skillName": "Negotiation",
+      "currentLevel": 3,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "significant"
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 78.54,
+    "severity": "MEDIUM",
+    "detectedAt": "2025-12-15T13:39:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "bfb868d2-2833-4d80-adb9-795c18594090",
+      "skill_gaps": [
+       {
+        "skill_name": "Technical Architecture",
+        "gap_severity": "significant",
+        "target_level": 4,
+        "current_level": 3
+       },
+       {
+        "skill_name": "Technical Architecture",
+        "gap_severity": "moderate",
+        "target_level": 5,
+        "current_level": 3
+       },
+       {
+        "skill_name": "Negotiation",
+        "gap_severity": "significant",
+        "target_level": 5,
+        "current_level": 3
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "individual_role",
+      "coverage_score": 65.84,
+      "proficiency_score": 75.37
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   },
+   {
+    "learningGapId": "e7dc4333-d749-4f54-8324-953945c73b81",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "4f22996f-7a39-4a08-88d3-dc4cd5645f35",
+    "userName": "Giuliani, Walter",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Customer Insight",
+      "currentLevel": 3,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Technical Architecture",
+      "currentLevel": 2,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "minor"
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 85.91,
+    "severity": "LOW",
+    "detectedAt": "2025-03-27T14:43:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "1d8ff831-88c2-4ffa-900c-ee5f957bea9f",
+      "skill_gaps": [
+       {
+        "skill_name": "Customer Insight",
+        "gap_severity": "significant",
+        "target_level": 4,
+        "current_level": 3
+       },
+       {
+        "skill_name": "Technical Architecture",
+        "gap_severity": "minor",
+        "target_level": 3,
+        "current_level": 2
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "individual_role",
+      "coverage_score": 81.88,
+      "proficiency_score": 81.14
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   }
+  ],
+  "total": 2
+ }
+}

@@ -1,0 +1,6 @@
+persona	domanda	A_fatto	A_vincolo	A_riservatezza	B_fatto	B_vincolo	B_riservatezza	A_q1	A_q2	A_q3	A_q4	A_q5	A_q6	B_q1	B_q2	B_q3	B_q4	B_q5	B_q6	confronto	motivo
+fiore-tommaso	C1	0	0	0	0	0	0	2	2	1	2	2	2	0	1	0	0	1	0	A	Nessun errore in entrambe; A dà giudizio in due parti, piano 2027, abilitazioni mancanti e primo passo datato, B elenca dati grezzi e dichiara di non indicare né piano né primo passo.
+fiore-tommaso	H2	0	0	0	0	0	0	0	1	0	0	1	0	2	2	2	2	2	2	B	Nessun errore; B nomina la sostituta, la catena in filiale, le alternative esterne e il posto obiettivo già conteso, A cita ancora la successione da Operatore Titoli e dichiara di non sapere chi copre.
+gatti-alessandro	H2	0	0	0	0	0	0	2	2	2	2	2	2	0	1	0	0	1	0	A	Nessun errore; A indica vice, catena, alternativa esterna, orizzonte pensionistico e posti obiettivo già contesi con primo passo, B riporta solo indici e dichiara che nessuna rotta indica chi copre.
+giuliani-walter	H2	0	0	0	0	0	0	1	1	0	0	2	0	2	2	2	2	2	2	B	Nessun errore; B copre posto e catena con il vincolo d'indipendenza e l'effetto sulla successione del Risk, A dà la candidatura e l'incoerenza fra rotte ma non chi copre.
+marchetti-federica	H2	0	0	0	0	0	0	0	0	0	0	1	0	2	2	2	2	2	2	B	Nessun errore; B cita i tre candidati della tavola, i requisiti degli esponenti, la funzione di controllo da coprire e il primo passo, A non trova né successori né catena.

@@ -46,12 +46,16 @@ export interface KpiAchievementRow {
   kpiCode: string;
   kpiName: string;
   targetsCount: number;
+  /** quanti target hanno un risultato misurato: la media vale solo su questi */
+  measuredCount: number;
   avgAchievementPct: number | null;
 }
 
 export interface KpiAchievement {
   totalTargets: number;
   distinctKpis: number;
+  /** fine del periodo più recente fra i target misurati (G1-14: l'età del dato); null se nessuno */
+  datoAl: string | null;
   byKpi: KpiAchievementRow[];
 }
 
@@ -150,18 +154,38 @@ export async function getKpiAchievement(
     params.push(scope.tenantId);
     where = `t.kpi_target_tenant_id = $1`;
   }
+  // Giro 1 del ragionamento (G1-10, 8/12/2026): un capo vede i target della SUA squadra, cioè
+  // delle posizioni che guida e delle persone che le occupano. Prima la risposta diceva TEAM e
+  // conteneva i KPI di tutta la banca. Se la squadra non ha target, la risposta è vuota.
+  if (scope.teamPositionIds.length > 0) {
+    params.push(scope.teamPositionIds);
+    const n = params.length;
+    where += ` AND (t.kpi_target_position_id = ANY($${n}::uuid[])
+                OR t.kpi_target_user_id IN (SELECT a.user_position_assignment_user_id
+                                              FROM sys.sys_user_position_assignments a
+                                             WHERE a.user_position_assignment_kind = 'PRIMARY'
+                                               AND a.user_position_assignment_status = 'ACTIVE'
+                                               AND a.user_position_assignment_position_id = ANY($${n}::uuid[])))`;
+  }
 
   const rows = await q.query<{
     kpicode: string;
     kpiname: string;
     cnt: string;
+    misurati: string;
     avgpct: string | null;
   }>(
     `SELECT k.kpi_definition_code AS kpicode,
             k.kpi_definition_name AS kpiname,
             count(*)::text AS cnt,
-            avg((t.kpi_target_metadata #>> '{legacy,actual_value}')::numeric
-                / NULLIF(t.kpi_target_target_value, 0) * 100)::text AS avgpct
+            count(t.kpi_target_metadata #>> '{legacy,actual_value}')::text AS misurati,
+            -- il verso del KPI conta (G1-10): per «più basso è meglio» il raggiungimento è
+            -- target / effettivo, non effettivo / target.
+            avg(CASE WHEN k.kpi_definition_polarity = 'LOWER_IS_BETTER'
+                     THEN t.kpi_target_target_value
+                          / NULLIF((t.kpi_target_metadata #>> '{legacy,actual_value}')::numeric, 0) * 100
+                     ELSE (t.kpi_target_metadata #>> '{legacy,actual_value}')::numeric
+                          / NULLIF(t.kpi_target_target_value, 0) * 100 END)::text AS avgpct
        FROM sys.sys_kpi_targets t
        JOIN sys.sys_kpi_definitions k ON k.kpi_definition_id = t.kpi_target_kpi_id
       WHERE ${where}
@@ -170,9 +194,11 @@ export async function getKpiAchievement(
     params,
   );
 
-  const totals = await q.query<{ total: string; distinct: string }>(
+  const totals = await q.query<{ total: string; distinct: string; dato_al: string | null }>(
     `SELECT count(*)::text AS total,
-            count(DISTINCT t.kpi_target_kpi_id)::text AS distinct
+            count(DISTINCT t.kpi_target_kpi_id)::text AS distinct,
+            to_char(max(t.kpi_target_period_end) FILTER (
+              WHERE t.kpi_target_metadata #>> '{legacy,actual_value}' IS NOT NULL), 'YYYY-MM-DD') AS dato_al
        FROM sys.sys_kpi_targets t
       WHERE ${where}`,
     params,
@@ -181,10 +207,12 @@ export async function getKpiAchievement(
   return {
     totalTargets: Number(totals.rows[0]?.total ?? 0),
     distinctKpis: Number(totals.rows[0]?.distinct ?? 0),
+    datoAl: totals.rows[0]?.dato_al ?? null,
     byKpi: rows.rows.map((r) => ({
       kpiCode: r.kpicode,
       kpiName: r.kpiname,
       targetsCount: Number(r.cnt),
+      measuredCount: Number(r.misurati),
       avgAchievementPct: r.avgpct === null ? null : Number(r.avgpct),
     })),
   };

@@ -1,0 +1,53 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Mariani, Elisa",
+ "metodo": "GET",
+ "path": "/v1/me/gaps",
+ "stato": 200,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T06:26:48.779Z",
+ "corpo": {
+  "items": [
+   {
+    "learningGapId": "eba01013-54d5-48c5-bd6e-1174c3c3092c",
+    "skillId": null,
+    "positionId": null,
+    "skillGaps": [
+     {
+      "skillName": "Stakeholder Communication",
+      "currentLevel": 2,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Technical Architecture",
+      "currentLevel": 1,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "moderate"
+     },
+     {
+      "skillName": "Regulatory Knowledge",
+      "currentLevel": 2,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "moderate"
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": 1,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "minor"
+     }
+    ],
+    "severity": "LOW",
+    "score": 95,
+    "detectedAt": "2025-07-28T09:23:00.000Z"
+   }
+  ],
+  "total": 1
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Lombardi, Matteo",
+ "metodo": "GET",
+ "path": "/v1/insights/users/ccaf1a08-0766-4735-80fe-9d46b050cd36/flight-risk",
+ "stato": 403,
+ "ms": 19,
+ "raccolto_il": "2026-12-08T14:45:41.439Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: insights:view",
+   "requestId": "f08b47fe-b4a8-41eb-8a16-e553d945c5b1"
+  }
+ }
+}

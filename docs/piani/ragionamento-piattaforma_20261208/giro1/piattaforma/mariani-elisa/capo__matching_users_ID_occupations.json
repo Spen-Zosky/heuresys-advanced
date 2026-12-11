@@ -1,0 +1,22 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Gatti, Alessandro",
+ "metodo": "GET",
+ "path": "/v1/matching/users/6b331339-93df-440d-aaf8-9e63ae211a64/occupations",
+ "stato": 410,
+ "ms": 13,
+ "raccolto_il": "2026-12-08T06:25:08.955Z",
+ "corpo": {
+  "error": {
+   "code": "JUDGMENT_SWITCHED_OFF",
+   "message": "Giudizio spento: Le occupazioni del catalogo europeo non sono più una proposta di carriera dall'8/12/2026 (scelta di Enzo): un mestiere di catalogo non è un posto in azienda. Restano le posizioni e i ruoli della propria crescita, e il catalogo europeo come descrizione di mercato di ogni posizione.",
+   "details": {
+    "alternativa": null,
+    "motivo": "Le occupazioni del catalogo europeo non sono più una proposta di carriera dall'8/12/2026 (scelta di Enzo): un mestiere di catalogo non è un posto in azienda. Restano le posizioni e i ruoli della propria crescita, e il catalogo europeo come descrizione di mercato di ogni posizione.",
+    "spento": "OCCUPAZIONI_COMPATIBILI"
+   },
+   "requestId": "30879964-5c73-4be9-a27a-5a9b08d03d0d"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Costa, Cristina",
+ "metodo": "GET",
+ "path": "/v1/learning-gaps?userId=e3db4cba-44f8-4d55-b61b-467246573190",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T06:18:43.427Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: gap_analysis:read",
+   "requestId": "1a86bc70-ee05-49af-82c8-e5a391aa869f"
+  }
+ }
+}

@@ -101,8 +101,11 @@
       "errorRateLimited": "Too many attempts — wait a few minutes and try again.",
       "validation": {
         "subjectLength": "The subject must be at least 3 characters long.",
-        "bodyLength": "The description must be at least 10 characters long."
-      }
+        "bodyLength": "The description must be at least 10 characters long.",
+        "companyRequired": "Enter your company code."
+      },
+      "companyLabel": "Your company code",
+      "companyHint": "The report reaches only your company's channel. The code is in the link your company gave you, or ask the HR office."
     },
     "status": {
       "title": "Check your report status",

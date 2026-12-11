@@ -1,0 +1,63 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Gallo, Roberta",
+ "metodo": "GET",
+ "path": "/v1/me/performance",
+ "stato": 200,
+ "ms": 12,
+ "raccolto_il": "2026-12-08T04:05:30.753Z",
+ "corpo": {
+  "items": [
+   {
+    "type": "MID_YEAR",
+    "status": "COMPLETED",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-06-30",
+    "overallRating": 2.22,
+    "goalRating": 2.12,
+    "competencyRating": 2.42,
+    "potentialRating": "MEDIUM",
+    "performanceBox": 1,
+    "potentialBox": 2
+   },
+   {
+    "type": "ANNUAL",
+    "status": "COMPLETED",
+    "periodStart": "2025-01-01",
+    "periodEnd": "2025-12-31",
+    "overallRating": 2.5,
+    "goalRating": 2.7,
+    "competencyRating": 2.3,
+    "potentialRating": "MEDIUM",
+    "performanceBox": 2,
+    "potentialBox": 2
+   },
+   {
+    "type": "ANNUAL",
+    "status": "COMPLETED",
+    "periodStart": "2024-01-01",
+    "periodEnd": "2024-12-31",
+    "overallRating": 2.56,
+    "goalRating": 2.65,
+    "competencyRating": 2.44,
+    "potentialRating": "MEDIUM",
+    "performanceBox": 2,
+    "potentialBox": 1
+   },
+   {
+    "type": "ANNUAL",
+    "status": "COMPLETED",
+    "periodStart": "2023-01-01",
+    "periodEnd": "2023-12-31",
+    "overallRating": 2.83,
+    "goalRating": 2.93,
+    "competencyRating": 2.73,
+    "potentialRating": "MEDIUM",
+    "performanceBox": 2,
+    "potentialBox": 2
+   }
+  ],
+  "total": 4
+ }
+}

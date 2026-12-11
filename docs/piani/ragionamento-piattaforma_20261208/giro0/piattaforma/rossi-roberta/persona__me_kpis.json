@@ -1,0 +1,61 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Rossi, Roberta",
+ "metodo": "GET",
+ "path": "/v1/me/kpis",
+ "stato": 200,
+ "ms": 11,
+ "raccolto_il": "2026-12-08T04:11:20.858Z",
+ "corpo": {
+  "items": [
+   {
+    "positionKpiRequirementId": null,
+    "positionId": null,
+    "kpiDefinitionId": "2319ee0d-8ad8-448f-875f-e6467d02837c",
+    "kpiCode": "KPI1",
+    "kpiName": "Produttività",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {},
+    "weight": "0",
+    "latestMeasuredValue": "70.8000",
+    "latestTargetValue": "85.0000",
+    "latestRecordedAt": "2025-01-10T11:16:00.000Z",
+    "assignedTarget": {
+     "kpiTargetId": "78f3e631-91bd-4d27-8e47-e543de76caf9",
+     "periodStart": "2024-01-01",
+     "periodEnd": "2024-12-31",
+     "targetValue": "85.0000",
+     "minimumValue": "70.0000",
+     "stretchValue": "100.0000",
+     "unit": null
+    }
+   },
+   {
+    "positionKpiRequirementId": null,
+    "positionId": null,
+    "kpiDefinitionId": "8cf636b1-2818-4c5c-8e1b-9fab9ab27a4d",
+    "kpiCode": "BP-010-KPI-03",
+    "kpiName": "Scostamento del conto economico della negoziazione in cambi",
+    "unit": "EUR",
+    "polarity": "TARGET_RANGE",
+    "targetTemplate": {},
+    "weight": "0",
+    "latestMeasuredValue": null,
+    "latestTargetValue": null,
+    "latestRecordedAt": null,
+    "assignedTarget": {
+     "kpiTargetId": "892e9db9-3e15-5ebf-9ce4-75f17f726792",
+     "periodStart": "2026-01-01",
+     "periodEnd": "2026-12-31",
+     "targetValue": "150000.0000",
+     "minimumValue": "300000.0000",
+     "stretchValue": "50000.0000",
+     "unit": "EUR"
+    }
+   }
+  ],
+  "total": 2
+ }
+}

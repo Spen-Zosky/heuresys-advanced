@@ -1,0 +1,45 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Barbieri, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/me/positions",
+ "stato": 200,
+ "ms": 18,
+ "raccolto_il": "2026-12-08T03:56:16.030Z",
+ "corpo": {
+  "items": [
+   {
+    "userPositionAssignmentId": "d71410f2-47df-4eda-af9b-84dff20d7b27",
+    "positionId": "8c8a6953-cf93-42f9-89fc-0abf8ce495a3",
+    "positionCode": "POS-DIR-AUDIT-AUDI-2",
+    "positionTitle": "Internal Auditor",
+    "isPrimary": true,
+    "status": "ACTIVE",
+    "startDate": "2026-08-04",
+    "endDate": null
+   },
+   {
+    "userPositionAssignmentId": "44c190db-69d8-4307-b758-de34ee576047",
+    "positionId": "be4a2596-009a-4cba-8c81-a7b311e1929d",
+    "positionCode": "POS-00000357",
+    "positionTitle": "Specialista Compliance",
+    "isPrimary": true,
+    "status": "ENDED",
+    "startDate": "2024-02-07",
+    "endDate": "2026-08-03"
+   },
+   {
+    "userPositionAssignmentId": "7da74300-a452-5bdb-8d09-e9cf1e5cc628",
+    "positionId": "2035e773-8a2d-4691-8d57-3c2395f7cb16",
+    "positionCode": "POS-00000373",
+    "positionTitle": "Cassiere",
+    "isPrimary": true,
+    "status": "ENDED",
+    "startDate": "2020-03-25",
+    "endDate": "2024-02-06"
+   }
+  ],
+  "total": 3
+ }
+}

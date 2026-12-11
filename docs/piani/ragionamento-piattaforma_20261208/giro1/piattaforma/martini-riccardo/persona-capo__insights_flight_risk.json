@@ -1,0 +1,22 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Martini, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/insights/flight-risk",
+ "stato": 410,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:23:28.000Z",
+ "corpo": {
+  "error": {
+   "code": "JUDGMENT_SWITCHED_OFF",
+   "message": "Giudizio spento: Il rischio di uscita calcolato è spento per tutti dall'8/12/2026: non arrivava mai ad «alto» mentre sette persone sono uscite in dodici mesi, e penalizzava i livelli bassi. Si riaccende solo dopo una prova sui dati (giro 5 del piano).",
+   "details": {
+    "alternativa": null,
+    "motivo": "Il rischio di uscita calcolato è spento per tutti dall'8/12/2026: non arrivava mai ad «alto» mentre sette persone sono uscite in dodici mesi, e penalizzava i livelli bassi. Si riaccende solo dopo una prova sui dati (giro 5 del piano).",
+    "spento": "RISCHIO_USCITA"
+   },
+   "requestId": "6e2895d2-2e6c-4fb4-a8ad-f844aae7b3e1"
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Mariani, Elisa",
+ "metodo": "GET",
+ "path": "/v1/matching/me/job-roles",
+ "stato": 200,
+ "ms": 18,
+ "raccolto_il": "2026-12-08T06:26:50.868Z",
+ "corpo": {
+  "items": [
+   {
+    "jobRoleId": "2b6a94e8-4934-4093-b0a1-221a19204185",
+    "jobRoleCode": "RTL-ROLE-RISK-MANAGER",
+    "jobRoleName": "Responsabile Gestione Rischi",
+    "seniorityLevel": "LEAD",
+    "score": 0.7067379343423162
+   },
+   {
+    "jobRoleId": "a341b529-3911-41e8-9905-94fa8fa469a8",
+    "jobRoleCode": "RTL-ROLE-RESP-COORD-COMMERCIALE",
+    "jobRoleName": "Responsabile Direzione Coordinamento Commerciale",
+    "seniorityLevel": "LEAD",
+    "score": 0.6993530743956078
+   },
+   {
+    "jobRoleId": "ac80c5fd-8bc9-44f7-8d3b-a44e7026d976",
+    "jobRoleCode": "RTL-ROLE-RESP-BILANCIO",
+    "jobRoleName": "Responsabile Direzione Bilancio e Segnalazioni",
+    "seniorityLevel": "LEAD",
+    "score": 0.6967046854007758
+   },
+   {
+    "jobRoleId": "68232354-a5e0-405b-a53d-da5ce695f146",
+    "jobRoleCode": "RTL-ROLE-RESP-CREDITI-PMI",
+    "jobRoleName": "Responsabile Ufficio Crediti PMI",
+    "seniorityLevel": "LEAD",
+    "score": 0.6957847964504464
+   },
+   {
+    "jobRoleId": "eb674639-6349-44b0-bd33-516586ae1efe",
+    "jobRoleCode": "RTL-ROLE-RESP-CREDITI-RETAIL",
+    "jobRoleName": "Responsabile Ufficio Crediti Retail",
+    "seniorityLevel": "LEAD",
+    "score": 0.6921177981975963
+   },
+   {
+    "jobRoleId": "776a9b90-ecc4-4332-8f59-9c113fe5041b",
+    "jobRoleCode": "RTL-ROLE-RESP-PAGAMENTI",
+    "jobRoleName": "Responsabile Direzione Pagamenti",
+    "seniorityLevel": "LEAD",
+    "score": 0.689516274030401
+   },
+   {
+    "jobRoleId": "2bb81b9a-abbe-43a3-b717-f789fcf283fa",
+    "jobRoleCode": "RTL-ROLE-RESP-ISTRUTTORIA",
+    "jobRoleName": "Responsabile Direzione Istruttoria ed Erogazione",
+    "seniorityLevel": "LEAD",
+    "score": 0.6860900371563589
+   },
+   {
+    "jobRoleId": "dbaf1e6d-8e20-4022-aa5b-ef26dec6e42a",
+    "jobRoleCode": "RTL-ROLE-RESP-BACK-OFFICE",
+    "jobRoleName": "Responsabile Direzione Back Office",
+    "seniorityLevel": "LEAD",
+    "score": 0.6850713727593178
+   },
+   {
+    "jobRoleId": "1938ea45-2127-46a0-bff0-38800b7a7d9e",
+    "jobRoleCode": "RTL-ROLE-RESP-AFFARI-LEGALI",
+    "jobRoleName": "Responsabile Direzione Affari Legali e Societari",
+    "seniorityLevel": "LEAD",
+    "score": 0.6838779886859137
+   },
+   {
+    "jobRoleId": "067e3232-ea51-427a-981c-adc9b278ee07",
+    "jobRoleCode": "RTL-AUDIT",
+    "jobRoleName": "Revisore Interno",
+    "seniorityLevel": "MID",
+    "score": 0.6835055608705958
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 6
+ }
+}

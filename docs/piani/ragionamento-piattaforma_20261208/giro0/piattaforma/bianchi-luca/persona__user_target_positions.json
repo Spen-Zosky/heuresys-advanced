@@ -1,0 +1,17 @@
+{
+ "vista": "persona",
+ "profilo": "PROCESS_OWNER",
+ "chi": "Bianchi, Luca",
+ "metodo": "GET",
+ "path": "/v1/user-target-positions",
+ "stato": 403,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T04:13:21.850Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "d4da22d0-4272-44fe-bbff-4c64bb9dedfa"
+  }
+ }
+}

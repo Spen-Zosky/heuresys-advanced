@@ -1,0 +1,206 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/mandatory-training",
+ "stato": 200,
+ "ms": 19,
+ "raccolto_il": "2026-12-08T04:13:56.322Z",
+ "corpo": {
+  "totals": {
+   "all": 82,
+   "people": 5,
+   "byState": {
+    "COMPLETATA": 67,
+    "ESONERATA": 0,
+    "SCADUTA": 2,
+    "IN_SCADENZA": 0,
+    "IN_CORSO": 7,
+    "DA_INIZIARE": 6
+   }
+  },
+  "items": [
+   {
+    "assignmentId": "5fba1c53-aace-52e4-bc62-6a800015c699",
+    "userId": "636182b9-ea79-42de-89a7-9ccd8ee999b4",
+    "userName": "Barbieri, Paolo",
+    "unitId": "b3297610-3b98-4293-a6da-07677308764b",
+    "unitName": "Direzione Organizzazione e Processi",
+    "title": "Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula",
+    "kind": "MODULO",
+    "deadline": "2026-07-31",
+    "daysLeft": -130,
+    "state": "SCADUTA"
+   },
+   {
+    "assignmentId": "ea3f36a3-a279-5f55-8824-ba567db6d5b5",
+    "userId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "userName": "Conti, Valentina",
+    "unitId": "0e9de83d-9965-46bf-8293-6d8845bb5295",
+    "unitName": "Divisione Risorse Umane e Organizzazione",
+    "title": "Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula",
+    "kind": "MODULO",
+    "deadline": "2026-07-31",
+    "daysLeft": -130,
+    "state": "SCADUTA"
+   },
+   {
+    "assignmentId": "493d7eac-2b30-4b16-855c-7ac877ee301e",
+    "userId": "636182b9-ea79-42de-89a7-9ccd8ee999b4",
+    "userName": "Barbieri, Paolo",
+    "unitId": "b3297610-3b98-4293-a6da-07677308764b",
+    "unitName": "Direzione Organizzazione e Processi",
+    "title": "Basilea III - Requisiti patrimoniali",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "0a32ff89-55b5-4ff1-9177-5ec78cbeffe2",
+    "userId": "636182b9-ea79-42de-89a7-9ccd8ee999b4",
+    "userName": "Barbieri, Paolo",
+    "unitId": "b3297610-3b98-4293-a6da-07677308764b",
+    "unitName": "Direzione Organizzazione e Processi",
+    "title": "Onboarding completo per nuovi assunti",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "DA_INIZIARE"
+   },
+   {
+    "assignmentId": "afb208be-9a65-4d4e-b2e7-c71a8e1fd901",
+    "userId": "636182b9-ea79-42de-89a7-9ccd8ee999b4",
+    "userName": "Barbieri, Paolo",
+    "unitId": "b3297610-3b98-4293-a6da-07677308764b",
+    "unitName": "Direzione Organizzazione e Processi",
+    "title": "PSD2 e Open Banking",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "DA_INIZIARE"
+   },
+   {
+    "assignmentId": "6c8615c5-02ce-4b34-bce7-eba12a020d0e",
+    "userId": "7202f53e-d7bb-41c4-ba80-094cb65559e3",
+    "userName": "Bruno, Marco",
+    "unitId": "d9e12877-0a83-48d1-948b-2dca7fcc5941",
+    "unitName": "Ufficio Amministrazione del Personale",
+    "title": "Analisi avanzata dei dati",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "0fe8b7ce-f4cc-4083-92eb-892fbb1141e2",
+    "userId": "7202f53e-d7bb-41c4-ba80-094cb65559e3",
+    "userName": "Bruno, Marco",
+    "unitId": "d9e12877-0a83-48d1-948b-2dca7fcc5941",
+    "unitName": "Ufficio Amministrazione del Personale",
+    "title": "Analisi dei dati per il settore bancario",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "36901fac-9a38-45f5-8557-864eb0a77809",
+    "userId": "7202f53e-d7bb-41c4-ba80-094cb65559e3",
+    "userName": "Bruno, Marco",
+    "unitId": "d9e12877-0a83-48d1-948b-2dca7fcc5941",
+    "unitName": "Ufficio Amministrazione del Personale",
+    "title": "Fondamenti di gestione del portafoglio",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "1d789aac-9898-43e2-892d-55c5138fa160",
+    "userId": "7f4bc1a7-8003-4ae4-9f25-dd13571d6b39",
+    "userName": "Colombo, Maria",
+    "unitId": "81768905-c4ac-4fec-8332-d5d2875a881c",
+    "unitName": "Direzione Risorse Umane",
+    "title": "Comunicazione Efficace",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "DA_INIZIARE"
+   },
+   {
+    "assignmentId": "0e09a62b-45c9-4b17-8aa9-945238c2df2d",
+    "userId": "7f4bc1a7-8003-4ae4-9f25-dd13571d6b39",
+    "userName": "Colombo, Maria",
+    "unitId": "81768905-c4ac-4fec-8332-d5d2875a881c",
+    "unitName": "Direzione Risorse Umane",
+    "title": "Gestione del tempo",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "DA_INIZIARE"
+   },
+   {
+    "assignmentId": "a92a385c-3c94-4d26-962c-d1602292dd5a",
+    "userId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "userName": "Conti, Valentina",
+    "unitId": "0e9de83d-9965-46bf-8293-6d8845bb5295",
+    "unitName": "Divisione Risorse Umane e Organizzazione",
+    "title": "Comunicazione Efficace",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "5a004596-b4b4-4fc5-8505-7594f23b0573",
+    "userId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "userName": "Conti, Valentina",
+    "unitId": "0e9de83d-9965-46bf-8293-6d8845bb5295",
+    "unitName": "Divisione Risorse Umane e Organizzazione",
+    "title": "Gestione del tempo",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "ea07d5c7-d429-428e-82ed-401e3ac56aa3",
+    "userId": "370f670e-776d-4b5f-ab78-73e6fb343e85",
+    "userName": "Russo, Beatrice",
+    "unitId": "3aaaff5a-f38c-4ec3-b880-3df88231b63a",
+    "unitName": "Ufficio Sviluppo e Formazione",
+    "title": "Conformità MiFID II per i servizi di investimento",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "25186e46-ba09-4b09-96cf-213dd3d4fd3b",
+    "userId": "370f670e-776d-4b5f-ab78-73e6fb343e85",
+    "userName": "Russo, Beatrice",
+    "unitId": "3aaaff5a-f38c-4ec3-b880-3df88231b63a",
+    "unitName": "Ufficio Sviluppo e Formazione",
+    "title": "Fondamenti di gestione del portafoglio",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "DA_INIZIARE"
+   },
+   {
+    "assignmentId": "07b063be-5f46-4081-a10f-e4f81869bec7",
+    "userId": "370f670e-776d-4b5f-ab78-73e6fb343e85",
+    "userName": "Russo, Beatrice",
+    "unitId": "3aaaff5a-f38c-4ec3-b880-3df88231b63a",
+    "unitName": "Ufficio Sviluppo e Formazione",
+    "title": "Mercati mobiliari e negoziazione",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "DA_INIZIARE"
+   }
+  ]
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Moretti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/me/positions",
+ "stato": 200,
+ "ms": 10,
+ "raccolto_il": "2026-12-08T04:10:45.519Z",
+ "corpo": {
+  "items": [
+   {
+    "userPositionAssignmentId": "95b4af2b-0ba4-4bad-a1b4-eeb38cc2c4f5",
+    "positionId": "f2333c60-e5c4-4f74-98da-98c25d40d402",
+    "positionCode": "POS-DIR-COORD-SPCO-4",
+    "positionTitle": "Specialista Sviluppo Commerciale",
+    "isPrimary": true,
+    "status": "ACTIVE",
+    "startDate": "2026-08-04",
+    "endDate": null
+   },
+   {
+    "userPositionAssignmentId": "08ebf792-c4c2-47ea-8506-c6e699ef79a3",
+    "positionId": "7fe6f928-7ce2-4edb-b442-51d2ef59e088",
+    "positionCode": "POS-00000346",
+    "positionTitle": "Operatore Titoli",
+    "isPrimary": true,
+    "status": "ENDED",
+    "startDate": "2009-04-29",
+    "endDate": "2026-08-03"
+   }
+  ],
+  "total": 2
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/evidence/subject/f2ef1443-7752-4a99-949a-d13e31785cf1",
+ "stato": 403,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T03:58:12.156Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: evidence:read",
+   "requestId": "33c5e23b-92fd-4066-98fb-224869b59e23"
+  }
+ }
+}

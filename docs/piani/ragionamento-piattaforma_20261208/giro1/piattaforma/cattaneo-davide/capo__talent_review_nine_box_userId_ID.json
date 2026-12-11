@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Costa, Cristina",
+ "metodo": "GET",
+ "path": "/v1/talent-review/nine-box?userId=e3db4cba-44f8-4d55-b61b-467246573190",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T06:18:42.334Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: talent:read",
+   "requestId": "f89564b8-cf6a-4675-9465-c8b3c73a2002"
+  }
+ }
+}

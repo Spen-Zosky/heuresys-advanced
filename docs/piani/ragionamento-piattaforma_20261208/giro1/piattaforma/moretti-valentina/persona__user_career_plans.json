@@ -1,0 +1,17 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Moretti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/user-career-plans",
+ "stato": 403,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T06:29:11.585Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "de247e3c-5506-41ea-889c-14ceb7a166f2"
+  }
+ }
+}

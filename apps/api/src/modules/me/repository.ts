@@ -690,8 +690,11 @@ export async function loadMyAnalytics(q: DbConnector, userId: string): Promise<M
     q.query<{ n: string }>(`SELECT count(*) AS n FROM sys.sys_goals WHERE goal_subject_user_id = $1`, [userId]),
     q.query<{ n: string }>(`SELECT count(*) AS n FROM sys.sys_user_skills WHERE user_skill_user_id = $1`, [userId]),
     q.query<{ rating: string | null }>(
+      // Giro 1 (G1-8, ADR-0036 §5): solo le valutazioni COMUNICATE, come /v1/me/performance.
       `SELECT review_overall_rating AS rating FROM sys.sys_performance_reviews
-        WHERE review_subject_user_id = $1 ORDER BY review_period_end DESC NULLS LAST LIMIT 1`, [userId]),
+        WHERE review_subject_user_id = $1
+          AND (review_shared_at IS NOT NULL OR review_acknowledged_at IS NOT NULL)
+        ORDER BY review_period_end DESC NULLS LAST LIMIT 1`, [userId]),
     q.query<{ days: string | null }>(
       `SELECT sum(balance_total_days + COALESCE(balance_carryover_days, 0) - COALESCE(balance_used_days, 0)) AS days
          FROM sys.sys_time_off_balances
@@ -2240,14 +2243,6 @@ export async function upsertPreferences(
 
 /* --- #59 F/F5 (ADR-0031): il mio sviluppo — score calcolati self ------------ */
 
-interface FlightRiskFeatureRow {
-  feature?: unknown;
-  weight?: unknown;
-  raw?: unknown;
-  normalized?: unknown;
-  contribution?: unknown;
-}
-
 /** The caller's OWN flight-risk score + capability (EMPLOYEE) score, evidence
  *  included (the model's derivation payload). Self-scope by construction. */
 export async function readMyDevelopment(
@@ -2260,20 +2255,9 @@ export async function readMyDevelopment(
   } | null;
   capability: { value: number; coverage: number | null; modelVersion: string; computedAt: string } | null;
 }> {
-  const fr = await q.query<{
-    value: string; band: string; model_version: string; computed_at: Date;
-    payload: { derivation?: { features?: FlightRiskFeatureRow[] } } | null;
-  }>(
-    `SELECT flight_risk_score_value AS value, flight_risk_score_band AS band,
-            flight_risk_score_model_version AS model_version,
-            flight_risk_score_computed_at   AS computed_at,
-            flight_risk_score_payload       AS payload
-       FROM sys.sys_flight_risk_scores
-      WHERE flight_risk_score_user_id = $1
-      ORDER BY flight_risk_score_computed_at DESC
-      LIMIT 1`,
-    [userId],
-  );
+  // Giro 1 del ragionamento (decisione di Enzo dell'8/12/2026): il rischio di uscita calcolato è
+  // SPENTO per tutti (`GIUDIZI_SPENTI`, RISCHIO_USCITA). Il campo resta nel contratto e vale null;
+  // le righe di sys_flight_risk_scores restano dove sono (ADR-0035).
   const cap = await q.query<{
     value: string; coverage: string | null; model_version: string; computed_at: Date;
   }>(
@@ -2288,28 +2272,10 @@ export async function readMyDevelopment(
     [userId],
   );
 
-  const frRow = fr.rows[0];
   const capRow = cap.rows[0];
-  const num = (v: unknown): number | null =>
-    typeof v === "number" && Number.isFinite(v) ? v : null;
 
   return {
-    flightRisk: frRow
-      ? {
-          value: Number(frRow.value),
-          // CHECK-constrained column (RD-08) — the union is the live domain
-          band: frRow.band as "LOW" | "MEDIUM" | "HIGH",
-          modelVersion: frRow.model_version,
-          computedAt: frRow.computed_at.toISOString(),
-          factors: (frRow.payload?.derivation?.features ?? []).map((f) => ({
-            feature: String(f.feature ?? "unknown"),
-            weight: num(f.weight) ?? 0,
-            raw: num(f.raw),
-            normalized: num(f.normalized),
-            contribution: num(f.contribution) ?? 0,
-          })),
-        }
-      : null,
+    flightRisk: null,
     capability: capRow
       ? {
           value: Number(capRow.value),
@@ -2412,7 +2378,7 @@ export async function listMyPredictions(
 
 export interface MyMentorMatchRow {
   matchId: string; skillName: string | null; myLevel: number | null;
-  mentorLevel: number | null; score: number | null; isRecommended: boolean;
+  score: number | null; isRecommended: boolean;
   mentorName: string | null; expiresAt: string | null;
 }
 
@@ -2428,11 +2394,11 @@ export async function listMyMentorMatches(
 ): Promise<MyMentorMatchRow[]> {
   const res = await q.query<{
     match_id: string; match_skill_name: string | null;
-    match_mentee_level: string | null; match_mentor_level: string | null;
+    match_mentee_level: string | null;
     match_score: string | null; match_is_recommended: boolean;
     mentor_name: string | null; match_expires_at: Date | null;
   }>(
-    `SELECT mm.match_id, mm.match_skill_name, mm.match_mentee_level, mm.match_mentor_level,
+    `SELECT mm.match_id, mm.match_skill_name, mm.match_mentee_level,
             mm.match_score, mm.match_is_recommended, mm.match_expires_at,
             nullif(trim(coalesce(u.user_first_name, '') || ' ' || coalesce(u.user_last_name, '')), '')
               AS mentor_name
@@ -2447,7 +2413,6 @@ export async function listMyMentorMatches(
     matchId: r.match_id,
     skillName: r.match_skill_name,
     myLevel: r.match_mentee_level === null ? null : Number(r.match_mentee_level),
-    mentorLevel: r.match_mentor_level === null ? null : Number(r.match_mentor_level),
     score: r.match_score === null ? null : Number(r.match_score),
     isRecommended: r.match_is_recommended,
     mentorName: r.mentor_name,

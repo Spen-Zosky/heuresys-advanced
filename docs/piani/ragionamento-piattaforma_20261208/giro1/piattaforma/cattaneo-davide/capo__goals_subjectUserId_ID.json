@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Costa, Cristina",
+ "metodo": "GET",
+ "path": "/v1/goals?subjectUserId=e3db4cba-44f8-4d55-b61b-467246573190",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:18:42.802Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: goal:read",
+   "requestId": "c747c145-e0b0-4c54-b27d-7bd536ceb725"
+  }
+ }
+}

@@ -149,28 +149,79 @@ describe("#27 evidence layer", () => {
     expect(foreign.statusCode).toBe(403); // no evidence:read (only :self)
   });
 
-  it("for-score: resolves a live flight-risk score to its subject + explaining evidence", async () => {
-    const fr = await pool.query<{ id: string; uid: string }>(
-      `SELECT flight_risk_score_id AS id, flight_risk_score_user_id AS uid
-         FROM sys.sys_flight_risk_scores WHERE flight_risk_score_tenant_id = $1
-         ORDER BY flight_risk_score_computed_at DESC LIMIT 1`, [rtlTenantId]);
-    if (!fr.rows[0]) return; // no live flight-risk in this tenant — path covered by subject tests
-    const r = await suite.app.inject({
-      method: "GET", url: `/v1/evidence/for-score?scoreType=FLIGHT_RISK_SCORE&scoreId=${fr.rows[0].id}`,
-      headers: { cookie: ch(federica.cookies) },
-    });
-    expect(r.statusCode).toBe(200);
-    const body = r.json() as { score: { subjectUserId: string; type: string; derivation: unknown }; items: unknown[] };
-    expect(body.score.type).toBe("FLIGHT_RISK_SCORE");
-    expect(body.score.subjectUserId).toBe(fr.rows[0].uid);
-    expect(body.score.derivation).toBeTypeOf("object");
+  // Giro 1 del ragionamento (decisione di Enzo dell'8/12/2026, GIUDIZI_SPENTI): i tre punteggi
+  // calcolati sono spenti per tutti e «perché questo punteggio» non li spiega più: 410 prima ancora
+  // di cercare la riga, anche per il mandato HR. Le righe restano (ADR-0035).
+  it("for-score: i tre punteggi spenti rispondono 410 JUDGMENT_SWITCHED_OFF, anche a un id vero", async () => {
+    const fr = await pool.query<{ id: string }>(
+      `SELECT flight_risk_score_id AS id FROM sys.sys_flight_risk_scores
+        WHERE flight_risk_score_tenant_id = $1 ORDER BY flight_risk_score_computed_at DESC LIMIT 1`, [rtlTenantId]);
+    const casi: Array<[string, string, string]> = [
+      ["FLIGHT_RISK_SCORE", fr.rows[0]?.id ?? randomUUID(), "RISCHIO_USCITA"],
+      ["SUCCESSION_READINESS_SCORE", randomUUID(), "PRONTEZZA_CALCOLATA"],
+      ["SKILL_GAP_SCORE", randomUUID(), "DIVARIO_COMPETENZE"],
+    ];
+    for (const [tipo, id, spento] of casi) {
+      const r = await suite.app.inject({
+        method: "GET", url: `/v1/evidence/for-score?scoreType=${tipo}&scoreId=${id}`,
+        headers: { cookie: ch(federica.cookies) },
+      });
+      expect(r.statusCode, tipo).toBe(410);
+      const body = r.json() as { error: { code: string; details: { spento: string; alternativa: null } } };
+      expect(body.error.code, tipo).toBe("JUDGMENT_SWITCHED_OFF");
+      expect(body.error.details.spento, tipo).toBe(spento);
+      expect(body.error.details.alternativa, tipo).toBeNull();
+    }
   });
 
-  it("for-score: unknown score id → 404", async () => {
+  it("for-score: unknown score id → 404 (sul punteggio ancora acceso, la lacuna formativa)", async () => {
     const r = await suite.app.inject({
-      method: "GET", url: `/v1/evidence/for-score?scoreType=SKILL_GAP_SCORE&scoreId=${randomUUID()}`,
+      method: "GET", url: `/v1/evidence/for-score?scoreType=LEARNING_GAP&scoreId=${randomUUID()}`,
       headers: { cookie: ch(federica.cookies) },
     });
     expect(r.statusCode).toBe(404);
+  });
+
+  // G1-8 (giro 1, ADR-0036 §5): quando chi legge è il soggetto, i voti del capo valgono solo per le
+  // valutazioni COMUNICATE e le singole risposte 360 non si mostrano. Chi è nella catena le vede.
+  it("G1-8: la persona non vede il voto di una valutazione non comunicata né le risposte 360; il capo sì", async () => {
+    const nonCom = await pool.query<{ id: string }>(
+      `SELECT review_id AS id FROM sys.sys_performance_reviews
+        WHERE review_tenant_id = $1 AND review_shared_at IS NULL AND review_acknowledged_at IS NULL
+        ORDER BY (review_subject_user_id = $2) DESC, review_id LIMIT 1`, [rtlTenantId, tommasoId]);
+    const com = await pool.query<{ id: string }>(
+      `SELECT review_id AS id FROM sys.sys_performance_reviews
+        WHERE review_tenant_id = $1 AND (review_shared_at IS NOT NULL OR review_acknowledged_at IS NOT NULL)
+        ORDER BY (review_subject_user_id = $2) DESC, review_id LIMIT 1`, [rtlTenantId, tommasoId]);
+    expect(nonCom.rows.length, "nessuna valutazione non comunicata nel tenant: prova cieca").toBe(1);
+    expect(com.rows.length, "nessuna valutazione comunicata nel tenant: prova cieca").toBe(1);
+    const nascosta = `${PFX} voto non comunicato`;
+    const visibile = `${PFX} voto comunicato`;
+    for (const [review, nome] of [[nonCom.rows[0]!.id, nascosta], [com.rows[0]!.id, visibile]] as const) {
+      await pool.query(
+        `INSERT INTO sys.sys_performance_review_competency_ratings
+           (rating_tenant_id, rating_review_id, rating_subject_user_id, rating_natural_key,
+            rating_competency_name, rating_manager_rating)
+         VALUES ($1, $2, $3, $4, $5, 3.5)`,
+        [rtlTenantId, review, tommasoId, `${PFX}::${nome}`, nome]);
+    }
+
+    const titoli = async (s: S, url: string) => {
+      const r = await suite.app.inject({ method: "GET", url, headers: { cookie: ch(s.cookies) } });
+      expect(r.statusCode, url).toBe(200);
+      return (r.json() as { items: { kind: string; title: string }[] }).items;
+    };
+    // La persona, dalle due porte della vista di sé.
+    for (const url of [`/v1/me/evidence?limit=200`, `/v1/me/evidence?types=COMPETENCY_RATING,FEEDBACK_360&limit=200`]) {
+      const io = await titoli(tommaso, url);
+      expect(io.map((i) => i.title), url).not.toContain(nascosta);
+      expect(io.some((i) => i.kind === "FEEDBACK_360"), `${url}: risposte 360 nella vista di sé`).toBe(false);
+    }
+    const ioRating = await titoli(tommaso, `/v1/me/evidence?types=COMPETENCY_RATING&limit=200`);
+    expect(ioRating.map((i) => i.title)).toContain(visibile);
+    // Il capo nella catena legge entrambi i voti e la risposta 360 inserita in apertura.
+    const capo = await titoli(paolo, `/v1/evidence/subject/${tommasoId}?types=COMPETENCY_RATING,FEEDBACK_360&limit=200`);
+    expect(capo.map((i) => i.title)).toEqual(expect.arrayContaining([nascosta, visibile]));
+    expect(capo.some((i) => i.kind === "FEEDBACK_360")).toBe(true);
   });
 });

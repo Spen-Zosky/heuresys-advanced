@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Gatti, Alessandro",
+ "metodo": "GET",
+ "path": "/v1/predictions?subjectUserId=6b331339-93df-440d-aaf8-9e63ae211a64",
+ "stato": 403,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T04:06:48.033Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: predictions:read",
+   "requestId": "217270bc-d5ea-4a5c-b1e2-eb9a1912c635"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "vista": "persona-capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fiore, Tommaso",
+ "metodo": "GET",
+ "path": "/v1/analytics/workforce",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:22:47.709Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: analytics:view",
+   "requestId": "a773193f-ec90-42ad-83a3-f27dfd4b6a32"
+  }
+ }
+}

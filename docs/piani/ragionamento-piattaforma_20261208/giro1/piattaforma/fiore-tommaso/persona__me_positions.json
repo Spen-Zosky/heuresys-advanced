@@ -1,0 +1,35 @@
+{
+ "vista": "persona",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fiore, Tommaso",
+ "metodo": "GET",
+ "path": "/v1/me/positions",
+ "stato": 200,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T06:22:42.895Z",
+ "corpo": {
+  "items": [
+   {
+    "userPositionAssignmentId": "f20ae710-0841-448f-bd57-ef746c318bda",
+    "positionId": "77d1c0cf-4ac6-4bca-863e-0b2a227cfe0a",
+    "positionCode": "POS-CMD-FIL-VA-CEN",
+    "positionTitle": "Direttore di Filiale",
+    "isPrimary": true,
+    "status": "ACTIVE",
+    "startDate": "2026-08-04",
+    "endDate": null
+   },
+   {
+    "userPositionAssignmentId": "8f43d540-6368-4b5c-91c1-eab46e95f323",
+    "positionId": "d7c8854c-7d8c-44f9-9886-b09ce189d43f",
+    "positionCode": "POS-00000390",
+    "positionTitle": "Operatore Titoli",
+    "isPrimary": true,
+    "status": "ENDED",
+    "startDate": "2017-01-26",
+    "endDate": "2026-08-03"
+   }
+  ],
+  "total": 2
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "vista": "persona",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Gatti, Alessandro",
+ "metodo": "GET",
+ "path": "/v1/me/gaps",
+ "stato": 200,
+ "ms": 10,
+ "raccolto_il": "2026-12-08T04:06:41.315Z",
+ "corpo": {
+  "items": [
+   {
+    "learningGapId": "90081fb6-77fa-4598-8ac4-d5d3e16cbc0d",
+    "skillId": null,
+    "positionId": null,
+    "skillGaps": [
+     {
+      "skillName": "Regulatory Knowledge",
+      "currentLevel": 1,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Strategic Planning",
+      "currentLevel": 1,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "moderate"
+     },
+     {
+      "skillName": "Customer Insight",
+      "currentLevel": 3,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "significant"
+     }
+    ],
+    "severity": "MEDIUM",
+    "score": 78.43,
+    "detectedAt": "2026-05-27T15:07:00.000Z"
+   },
+   {
+    "learningGapId": "6adbb74e-9d0b-4976-93af-14562c441de9",
+    "skillId": null,
+    "positionId": null,
+    "skillGaps": [
+     {
+      "skillName": "Negotiation",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Customer Insight",
+      "currentLevel": 2,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "moderate"
+     }
+    ],
+    "severity": "HIGH",
+    "score": 67.95,
+    "detectedAt": "2025-12-01T13:31:00.000Z"
+   }
+  ],
+  "total": 2
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con BRANCH_MANAGER pi\u00f9 USER"
+}

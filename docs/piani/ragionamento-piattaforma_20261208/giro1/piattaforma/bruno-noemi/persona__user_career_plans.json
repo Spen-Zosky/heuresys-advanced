@@ -1,0 +1,17 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Bruno, Noemi",
+ "metodo": "GET",
+ "path": "/v1/user-career-plans",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T06:16:59.526Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "b3a511cf-f256-4765-ba37-50519fd322bd"
+  }
+ }
+}

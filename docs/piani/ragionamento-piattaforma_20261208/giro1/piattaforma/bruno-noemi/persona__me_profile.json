@@ -1,0 +1,39 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Bruno, Noemi",
+ "metodo": "GET",
+ "path": "/v1/me/profile",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T06:16:55.662Z",
+ "corpo": {
+  "userId": "046685d4-c58d-4a22-a03b-eb5e74d6f9c3",
+  "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+  "email": "noemi.bruno@rtl-bank.org",
+  "displayName": "Noemi Bruno",
+  "locale": "it-IT",
+  "timezone": "Europe/Rome",
+  "roles": [
+   "USER"
+  ],
+  "bio": null,
+  "pictureUri": null,
+  "phone": "+39 342 508 0308",
+  "linkedinUri": null,
+  "contactPrefs": {},
+  "metadata": {
+   "source": "ws1-rederive",
+   "phone_work": "+39 02 5663",
+   "address_city": "Milano",
+   "phone_mobile": "+39 342 508 0308",
+   "address_country": "IT",
+   "legacy_employee_id": "adf224d3-da12-4eba-a016-f7dc1bcce48f",
+   "emergency_contact_name": "Anna Bruno",
+   "emergency_contact_phone": "+39 331 639 4701",
+   "emergency_contact_relationship": "parent"
+  },
+  "createdAt": "2026-06-01T19:50:37.084Z",
+  "updatedAt": "2026-06-01T19:50:37.084Z"
+ }
+}

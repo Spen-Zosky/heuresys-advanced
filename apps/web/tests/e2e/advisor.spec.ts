@@ -9,30 +9,31 @@
  * pagina**: sono ciò che distingue questa pagina da un generatore di frasi plausibili. Una
  * pagina che mostrasse i consigli senza le citazioni supererebbe qualunque test di rendering
  * e avrebbe perso esattamente la proprietà per cui la capability esiste.
+ *
+ * Giro 1 del ragionamento (G1-7, 8/12/2026): la lettura non scrive più. Prima GET /suggestions
+ * cancellava e riscriveva la traccia del tenant a ogni apertura della pagina; oggi la traccia si
+ * registra solo con il gesto esplicito POST /v1/advisor/suggestions/record. L'ultimo caso del primo
+ * blocco lo prova dal lato della pagina: aprirla non cambia la traccia che /v1/advisor/audit rilegge.
  */
 
 import { comeAVideo } from "./cifra";
 import { test, expect } from "@playwright/test";
-import { storageStateFor, PERSONAS, API_BASE, passwordFor, totpFor } from "./fixtures";
+import { storageStateFor, PERSONAS, API_BASE, completeApiLogin } from "./fixtures";
 
 test.use({ storageState: storageStateFor("tenantAdmin") });
 test.describe.configure({ retries: 1 });
 
 /** Le raccomandazioni come le calcola l'API: la pagina si confronta con queste, non con letterali. */
-async function fetchAdvisor(request: import("@playwright/test").APIRequestContext) {
-  const email = PERSONAS.tenantAdmin.email;
-  let res = await request.post(`${API_BASE}/v1/auth/login`, {
-    data: { email, password: passwordFor(email) },
-  });
-  let body = await res.json();
-  if (body.status === "mfa_required") {
-    res = await request.post(`${API_BASE}/v1/auth/login`, {
-      data: { email, password: passwordFor(email), challengeToken: body.challengeToken, mfaCode: totpFor(email) },
-    });
-    body = await res.json();
-  }
-  expect(body.status).toBe("success");
-  const api = await request.get(`${API_BASE}/v1/advisor/suggestions`);
+async function fetchAdvisor(request: import("@playwright/test").APIRequestContext, percorso = "/v1/advisor/suggestions") {
+  // ADR-0066: chi ha più profili sceglie il profilo dopo il login; `completeApiLogin` fa MFA e
+  // scelta del profilo dichiarato in PERSONAS (TENANT_ADMIN), come la configurazione delle sessioni.
+  await completeApiLogin(request, PERSONAS.tenantAdmin.email);
+  return leggiApi(request, percorso);
+}
+
+/** Una lettura con la sessione già aperta da `fetchAdvisor`, senza un secondo login. */
+async function leggiApi(request: import("@playwright/test").APIRequestContext, percorso: string) {
+  const api = await request.get(`${API_BASE}${percorso}`);
   expect(api.status()).toBe(200);
   return api.json();
 }
@@ -82,8 +83,17 @@ test.describe("#58 F4 — consigli operativi", () => {
     const row = page.getByTestId("advisor-row").filter({ hasText: first.subjectLabel }).first();
     await expect(row.getByTestId("advisor-citation")).toHaveCount(first.citations.length);
     for (const c of first.citations) {
-      await expect(row.getByTestId("advisor-citations")).toContainText(c.field);
-      await expect(row.getByTestId("advisor-citations")).toContainText(comeAVideo(c.value));
+      // Il campo grezzo sta nell'attributo data-campo (K22 forense 23/11): a video c'è la sua etichetta.
+      const voce = row.locator(`[data-testid="advisor-citation"]:has([data-campo="${c.field}"])`).first();
+      await expect(voce).toBeVisible();
+      const valore = voce.locator("span").last();
+      if (typeof c.value === "number") {
+        await expect(voce).toContainText(comeAVideo(c.value));
+      } else {
+        // Un codice (per esempio il verdetto VRIO) si mostra con la sua etichetta, mai così com'è.
+        await expect(valore).not.toHaveText(/^\s*$/);
+        if (/^[A-Z][A-Z0-9_]+$/.test(String(c.value))) await expect(valore).not.toHaveText(String(c.value));
+      }
     }
   });
 
@@ -107,6 +117,22 @@ test.describe("#58 F4 — consigli operativi", () => {
     await page.goto("/org-director/advisor", { waitUntil: "domcontentloaded", timeout: 60_000 });
     await expect(page.getByTestId("advisor-method")).toBeVisible({ timeout: 45_000 });
     await expect(page.getByTestId("advisor-method")).toContainText("advisor-rules-v1");
+  });
+
+  test("aprire la pagina non scrive la traccia: /audit rilegge le stesse righe di prima", async ({ page, request }) => {
+    type Traccia = { total: number; items: Suggestion[]; generatedAt: string };
+    const impronta = (t: Traccia) => t.items.map((s) => `${s.ruleId}:${s.subjectId}:${s.priority}`).sort().join(",");
+    const prima = (await fetchAdvisor(request, "/v1/advisor/audit")) as Traccia;
+
+    await page.goto("/org-director/advisor", { waitUntil: "domcontentloaded", timeout: 60_000 });
+    await expect(page.getByTestId("advisor-method")).toBeVisible({ timeout: 45_000 });
+
+    const dopo = (await leggiApi(request, "/v1/advisor/audit")) as Traccia;
+    expect(dopo.total).toBe(prima.total);
+    expect(impronta(dopo)).toBe(impronta(prima));
+    // Con una traccia già registrata, la sua data è quella della riga: una riscrittura la
+    // sposterebbe. Senza righe l'API mette l'ora corrente, quindi lì la data non si confronta.
+    if (prima.total > 0) expect(dopo.generatedAt).toBe(prima.generatedAt);
   });
 });
 

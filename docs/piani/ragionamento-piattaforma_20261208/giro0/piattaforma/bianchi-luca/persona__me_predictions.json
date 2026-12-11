@@ -1,0 +1,51 @@
+{
+ "vista": "persona",
+ "profilo": "PROCESS_OWNER",
+ "chi": "Bianchi, Luca",
+ "metodo": "GET",
+ "path": "/v1/me/predictions",
+ "stato": 200,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T04:13:19.936Z",
+ "corpo": {
+  "items": [
+   {
+    "predictionId": "7cd9fde4-8bb4-4b81-bc5d-fc69bf95c66a",
+    "type": "GENERIC",
+    "value": 0.618,
+    "label": "low_risk",
+    "confidence": 0.73,
+    "computedAt": "2025-12-12T04:34:03.615Z",
+    "validUntil": "2026-01-11T04:34:03.615Z",
+    "modelName": null,
+    "modelVersion": null,
+    "modelAlgorithm": null
+   },
+   {
+    "predictionId": "0d479863-9cee-47a3-91b9-44ba6d646c3f",
+    "type": "PERFORMANCE",
+    "value": 3.91,
+    "label": null,
+    "confidence": null,
+    "computedAt": "2025-12-12T04:30:21.133Z",
+    "validUntil": null,
+    "modelName": "Previsione delle prestazioni",
+    "modelVersion": "1",
+    "modelAlgorithm": "gradient_boosting"
+   },
+   {
+    "predictionId": "03b33680-d0ad-44cf-980e-e05857d87e14",
+    "type": "TURNOVER",
+    "value": 0.0818,
+    "label": "medium",
+    "confidence": 0.0818,
+    "computedAt": "2025-12-12T04:30:10.235Z",
+    "validUntil": "2026-01-11T04:30:10.235Z",
+    "modelName": "Modello di rischio di uscita",
+    "modelVersion": "1",
+    "modelAlgorithm": "random_forest"
+   }
+  ],
+  "total": 3
+ }
+}

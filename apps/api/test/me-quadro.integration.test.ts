@@ -49,6 +49,9 @@ describe("GET /v1/me/quadro", () => {
     expect(b.verifiche).toBeGreaterThanOrEqual(20);
     const pesi = b.insight.map((i) => PESO[i.tono]!);
     expect(pesi).toEqual([...pesi].sort((a, c) => a - c));
+    // Giro 1 (8/12/2026): il rischio di uscita calcolato è spento per tutti, e la sua lente non
+    // arriva nemmeno al mandato HR.
+    expect(b.insight.map((i) => i.chiave)).not.toContain("rischio-di-uscita");
   });
 
   it("chi vede solo sé stesso riceve solo le lenti personali, anche su una pagina senza lenti personali", async () => {

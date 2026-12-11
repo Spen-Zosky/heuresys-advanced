@@ -1,0 +1,40 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/me/profile",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T04:13:52.484Z",
+ "corpo": {
+  "userId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+  "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+  "email": "valentina.conti@rtl-bank.org",
+  "displayName": "Valentina Conti",
+  "locale": "it-IT",
+  "timezone": "Europe/Rome",
+  "roles": [
+   "MANAGER",
+   "USER"
+  ],
+  "bio": null,
+  "pictureUri": null,
+  "phone": "+39 359 803 9208",
+  "linkedinUri": null,
+  "contactPrefs": {},
+  "metadata": {
+   "source": "ws1-rederive",
+   "phone_work": "+39 02 5695",
+   "address_city": "Milano",
+   "phone_mobile": "+39 359 803 9208",
+   "address_country": "IT",
+   "legacy_employee_id": "282dfaaf-5489-401f-a898-c055d10c6b0b",
+   "emergency_contact_name": "Roberto Conti",
+   "emergency_contact_phone": "+39 345 602 3317",
+   "emergency_contact_relationship": "parent"
+  },
+  "createdAt": "2026-06-01T19:50:37.084Z",
+  "updatedAt": "2026-06-01T19:50:37.084Z"
+ }
+}

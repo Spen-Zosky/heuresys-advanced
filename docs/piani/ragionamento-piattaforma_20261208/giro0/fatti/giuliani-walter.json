@@ -1,0 +1,1139 @@
+{
+ "user_id": "4f22996f-7a39-4a08-88d3-dc4cd5645f35",
+ "nome": "Giuliani, Walter",
+ "stato": "ACTIVE",
+ "letto_il": "2026-12-08T03:42:35.986019+00:00",
+ "impiego": {
+  "assunzione": "2014-07-23",
+  "anzianita_dal": "2014-07-23",
+  "livello_impiego": "3A3L",
+  "gruppo": "CCNL_CRED_2024",
+  "retribuzione_impiego": 48685.0,
+  "part_time_pct": 1.0,
+  "stato": "ACTIVE"
+ },
+ "contratti": [
+  {
+   "tipo": "permanent",
+   "dal": "2014-07-23",
+   "al": null,
+   "ccnl": "CCNL Credito 2024",
+   "livello": "3A3L",
+   "ral": 48685.0,
+   "ore": 40.0,
+   "mansione": "Analista Rischio",
+   "stato": "ACTIVE"
+  }
+ ],
+ "posizione": {
+  "position_id": "6f73394c-f45f-4f34-ae79-ff4d9ddd5fc7",
+  "codice": "POS-DIR-RISKM-ANRI-2",
+  "titolo": "Analista Rischio",
+  "ruolo": "Analista Rischio",
+  "seniority_ruolo": "MID",
+  "criticita": "MEDIUM",
+  "peso_economico": null,
+  "esco": null,
+  "dal": "2026-08-04",
+  "anni_in_posizione": 0.3,
+  "unita": "Direzione Gestione dei Rischi",
+  "tipo_unita": "DEPARTMENT",
+  "funzione_controllo": "RISK_MANAGEMENT",
+  "riporta_a_posizione": "Responsabile della Funzione Risk Management",
+  "titolare_riporto": "Esposito, Alice",
+  "fascia": {
+   "codice": "PR-2",
+   "nome": "Fascia Professionale 2",
+   "min": 42000.0,
+   "punto_medio": 52000.0,
+   "max": 65000.0,
+   "peso_profilo": null
+  },
+  "rilevanza_successione": null
+ },
+ "catena_unita": [
+  {
+   "livello": 0,
+   "unita": "Direzione Gestione dei Rischi",
+   "tipo": "DEPARTMENT",
+   "responsabile": "Esposito, Alice"
+  },
+  {
+   "livello": 1,
+   "unita": "RTL Bank S.p.A.",
+   "tipo": "HEADQUARTERS",
+   "responsabile": "Marchetti, Federica"
+  }
+ ],
+ "incarichi": [
+  {
+   "posizione": "Analista Rischio",
+   "unita": "Divisione Rischi e Compliance",
+   "tipo": "PRIMARY",
+   "dal": "2021-12-02",
+   "al": "2026-08-03",
+   "stato": "ENDED",
+   "origine": "MATERIALIZZAZIONE"
+  },
+  {
+   "posizione": "Analista Rischio",
+   "unita": "Direzione Gestione dei Rischi",
+   "tipo": "PRIMARY",
+   "dal": "2026-08-04",
+   "al": null,
+   "stato": "ACTIVE",
+   "origine": "MATERIALIZZAZIONE"
+  }
+ ],
+ "valutazioni": [
+  {
+   "ciclo": null,
+   "dal": "2023-01-01",
+   "al": "2023-12-31",
+   "tipo": "ANNUAL",
+   "stato": "COMPLETED",
+   "complessivo": 4.88,
+   "potenziale": "MEDIUM",
+   "obiettivi": 4.68,
+   "competenze": 4.78,
+   "autovalutazione": null,
+   "calibrato": null,
+   "box_performance": 3,
+   "box_potenziale": 2,
+   "valutatore": "Esposito, Alice",
+   "punti_di_forza": "Ottima relazione con la clientela e spirito di squadra",
+   "da_migliorare": "Sviluppare la visione cross-funzionale oltre il proprio presidio",
+   "commento_capo": "Risultati oltre le attese su più obiettivi assegnati.",
+   "commento_persona": null,
+   "piano_sviluppo": null,
+   "aspirazioni": null,
+   "azioni": []
+  },
+  {
+   "ciclo": null,
+   "dal": "2024-01-01",
+   "al": "2024-12-31",
+   "tipo": "ANNUAL",
+   "stato": "COMPLETED",
+   "complessivo": 4.82,
+   "potenziale": "HIGH",
+   "obiettivi": 4.83,
+   "competenze": 5.0,
+   "autovalutazione": null,
+   "calibrato": null,
+   "box_performance": 3,
+   "box_potenziale": 1,
+   "valutatore": "Esposito, Alice",
+   "punti_di_forza": "Eccellente capacità analitica nella valutazione dei rischi. Padronanza modelli VaR e stress testing. Ottima comunicazione con stakeholder su temi complessi di risk management.",
+   "da_migliorare": "Sviluppare competenze su rischi emergenti (cyber, climate). Migliorare presentazioni executive. Approfondire machine learning per risk modeling.",
+   "commento_capo": "Risorsa chiave per il team Risk. Raccomando percorso verso certificazione FRM e successiva crescita a Senior Risk Analyst.",
+   "commento_persona": null,
+   "piano_sviluppo": null,
+   "aspirazioni": null,
+   "azioni": []
+  },
+  {
+   "ciclo": null,
+   "dal": "2025-01-01",
+   "al": "2025-12-31",
+   "tipo": "ANNUAL",
+   "stato": "COMPLETED",
+   "complessivo": 4.58,
+   "potenziale": "MEDIUM",
+   "obiettivi": 4.38,
+   "competenze": 4.68,
+   "autovalutazione": null,
+   "calibrato": null,
+   "box_performance": 3,
+   "box_potenziale": 2,
+   "valutatore": "Esposito, Alice",
+   "punti_di_forza": "Buona autonomia operativa e gestione delle priorità",
+   "da_migliorare": "Approfondire gli strumenti digitali di nuova adozione",
+   "commento_capo": "Risultati oltre le attese su più obiettivi assegnati.",
+   "commento_persona": null,
+   "piano_sviluppo": null,
+   "aspirazioni": null,
+   "azioni": []
+  }
+ ],
+ "obiettivi": [
+  {
+   "titolo": "Adozione strumenti di consulenza digitale — MBO 2023",
+   "tipo": "DEVELOPMENT",
+   "categoria": null,
+   "priorita": "HIGH",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.6,
+   "inizio": "2023-08-04",
+   "scadenza": "2023-12-31",
+   "completato_il": "2023-12-18T09:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Rinnovo certificazione IVASS nei termini — MBO 2023",
+   "tipo": "COMPLIANCE",
+   "categoria": null,
+   "priorita": "LOW",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.4,
+   "inizio": "2023-08-13",
+   "scadenza": "2023-12-31",
+   "completato_il": "2023-12-20T16:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Qualità e completezza dei dati CRM — MBO 2024",
+   "tipo": "EFFICIENCY",
+   "categoria": null,
+   "priorita": "LOW",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.4,
+   "inizio": "2024-01-13",
+   "scadenza": "2024-12-31",
+   "completato_il": "2024-12-30T16:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Contenimento del cost/income di area — MBO 2024",
+   "tipo": "PERFORMANCE",
+   "categoria": null,
+   "priorita": "HIGH",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.3,
+   "inizio": "2024-01-19",
+   "scadenza": "2024-12-31",
+   "completato_il": "2024-12-24T09:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Digitalizzazione delle pratiche di fido — MBO 2024",
+   "tipo": "EFFICIENCY",
+   "categoria": null,
+   "priorita": "MEDIUM",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.1,
+   "inizio": "2024-01-15",
+   "scadenza": "2024-12-31",
+   "completato_il": "2024-12-31T09:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Sviluppo competenze di credito specialistico — MBO 2024",
+   "tipo": "DEVELOPMENT",
+   "categoria": null,
+   "priorita": "MEDIUM",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.2,
+   "inizio": "2024-01-27",
+   "scadenza": "2024-12-31",
+   "completato_il": "2024-12-18T10:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Completare la formazione sulla conformità a Basilea III - 4T 2025",
+   "tipo": "COMPLIANCE",
+   "categoria": "compliance",
+   "priorita": "HIGH",
+   "stato": "IN_PROGRESS",
+   "avanzamento": 100,
+   "peso": 0.31,
+   "inizio": "2025-10-01",
+   "scadenza": "2025-12-31",
+   "completato_il": null,
+   "scaduto_aperto": true
+  },
+  {
+   "titolo": "Ridurre a 24 ore il tempo di risoluzione dei reclami - 4T 2025",
+   "tipo": "CUSTOMER",
+   "categoria": "servizio al cliente",
+   "priorita": "MEDIUM",
+   "stato": "IN_PROGRESS",
+   "avanzamento": 24,
+   "peso": 0.49,
+   "inizio": "2025-10-01",
+   "scadenza": "2025-12-31",
+   "completato_il": null,
+   "scaduto_aperto": true
+  },
+  {
+   "titolo": "Completare la certificazione antiriciclaggio - 4T 2025",
+   "tipo": "DEVELOPMENT",
+   "categoria": "sviluppo professionale",
+   "priorita": "MEDIUM",
+   "stato": "IN_PROGRESS",
+   "avanzamento": 1,
+   "peso": 0.42,
+   "inizio": "2025-10-01",
+   "scadenza": "2025-12-31",
+   "completato_il": null,
+   "scaduto_aperto": true
+  },
+  {
+   "titolo": "Completare la certificazione FRM Parte I entro il 2T 2025",
+   "tipo": "INDIVIDUAL",
+   "categoria": "compliance",
+   "priorita": "MEDIUM",
+   "stato": "IN_PROGRESS",
+   "avanzamento": 38,
+   "peso": 1.0,
+   "inizio": "2025-01-01",
+   "scadenza": "2025-12-31",
+   "completato_il": null,
+   "scaduto_aperto": true
+  },
+  {
+   "titolo": "Contenimento del cost/income di area — MBO 2026",
+   "tipo": "PERFORMANCE",
+   "categoria": null,
+   "priorita": "MEDIUM",
+   "stato": "ON_TRACK",
+   "avanzamento": 66,
+   "peso": 0.3,
+   "inizio": "2026-01-21",
+   "scadenza": "2026-12-31",
+   "completato_il": null,
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Riduzione dei tempi di istruttoria credito — MBO 2026",
+   "tipo": "EFFICIENCY",
+   "categoria": null,
+   "priorita": "MEDIUM",
+   "stato": "ON_TRACK",
+   "avanzamento": 40,
+   "peso": 0.15,
+   "inizio": "2026-01-26",
+   "scadenza": "2026-12-31",
+   "completato_il": null,
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Digitalizzazione delle pratiche di fido — MBO 2026",
+   "tipo": "EFFICIENCY",
+   "categoria": null,
+   "priorita": "LOW",
+   "stato": "IN_PROGRESS",
+   "avanzamento": 25,
+   "peso": 0.2,
+   "inizio": "2026-01-19",
+   "scadenza": "2026-12-31",
+   "completato_il": null,
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Sviluppo competenze di credito specialistico — MBO 2026",
+   "tipo": "DEVELOPMENT",
+   "categoria": null,
+   "priorita": "HIGH",
+   "stato": "IN_PROGRESS",
+   "avanzamento": 33,
+   "peso": 0.25,
+   "inizio": "2026-01-18",
+   "scadenza": "2026-12-31",
+   "completato_il": null,
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Adozione strumenti di consulenza digitale — MBO 2026",
+   "tipo": "DEVELOPMENT",
+   "categoria": null,
+   "priorita": "HIGH",
+   "stato": "ON_TRACK",
+   "avanzamento": 56,
+   "peso": 0.1,
+   "inizio": "2026-01-17",
+   "scadenza": "2026-12-31",
+   "completato_il": null,
+   "scaduto_aperto": false
+  }
+ ],
+ "kpi_misure": [
+  {
+   "kpi": "Accuratezza della valutazione del rischio",
+   "unita_misura": null,
+   "polarita": "HIGHER_IS_BETTER",
+   "dal": "2025-01-01",
+   "al": "2025-12-31",
+   "valore": 95.98,
+   "fonte": "LEGACY_IMPORT",
+   "obiettivo": 95.0
+  },
+  {
+   "kpi": "Clienti",
+   "unita_misura": null,
+   "polarita": "HIGHER_IS_BETTER",
+   "dal": "2024-01-01",
+   "al": "2024-12-31",
+   "valore": 70.63,
+   "fonte": "LEGACY_IMPORT",
+   "obiettivo": 85.0
+  },
+  {
+   "kpi": "Qualità",
+   "unita_misura": null,
+   "polarita": "HIGHER_IS_BETTER",
+   "dal": "2024-01-01",
+   "al": "2024-12-31",
+   "valore": 70.38,
+   "fonte": "LEGACY_IMPORT",
+   "obiettivo": 85.0
+  }
+ ],
+ "kpi_evidenze": [
+  {
+   "kpi": "Qualità",
+   "dal": "2024-01-01",
+   "al": "2024-12-31",
+   "misurato": 70.38,
+   "obiettivo": 85.0
+  },
+  {
+   "kpi": "Clienti",
+   "dal": "2024-01-01",
+   "al": "2024-12-31",
+   "misurato": 70.63,
+   "obiettivo": 85.0
+  },
+  {
+   "kpi": "Accuratezza della valutazione del rischio",
+   "dal": "2025-01-01",
+   "al": "2025-12-31",
+   "misurato": 95.98,
+   "obiettivo": 95.0
+  }
+ ],
+ "kpi_valutati": [
+  {
+   "kpi": "Qualità",
+   "dal": "2024-01-01",
+   "al": "2024-12-31",
+   "punteggio": 82.8
+  },
+  {
+   "kpi": "Clienti",
+   "dal": "2024-01-01",
+   "al": "2024-12-31",
+   "punteggio": 83.09
+  },
+  {
+   "kpi": "Accuratezza della valutazione del rischio",
+   "dal": "2025-01-01",
+   "al": "2025-12-31",
+   "punteggio": 101.03
+  }
+ ],
+ "competenze": [
+  {
+   "competenza": "Analisi dei dati",
+   "tipo": "SKILL",
+   "livello": "COMPETENT",
+   "anni": 4.0,
+   "primaria": false,
+   "verificata": false,
+   "fonte": "SELF_DECLARATION",
+   "confidenza": 0.8,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "EXPERT",
+    "peso": 1.0,
+    "criticita": "CRITICAL"
+   }
+  },
+  {
+   "competenza": "Gestione del rischio operativo",
+   "tipo": "SKILL",
+   "livello": "PROFICIENT",
+   "anni": 3.0,
+   "primaria": true,
+   "verificata": true,
+   "fonte": "MANAGER_OVERRIDE",
+   "confidenza": 0.71,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "PROFICIENT",
+    "peso": 1.0,
+    "criticita": "HIGH"
+   }
+  },
+  {
+   "competenza": "Stress testing e analisi di scenario",
+   "tipo": "SKILL",
+   "livello": "COMPETENT",
+   "anni": 3.0,
+   "primaria": true,
+   "verificata": true,
+   "fonte": "MANAGER_OVERRIDE",
+   "confidenza": 0.73,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "COMPETENT",
+    "peso": 1.0,
+    "criticita": "MEDIUM"
+   }
+  },
+  {
+   "competenza": "garantire il rispetto della normativa aziendale",
+   "tipo": "SKILL",
+   "livello": "COMPETENT",
+   "anni": 4.0,
+   "primaria": false,
+   "verificata": false,
+   "fonte": "SELF_DECLARATION",
+   "confidenza": 0.8,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "EXPERT",
+    "peso": 1.0,
+    "criticita": "CRITICAL"
+   }
+  },
+  {
+   "competenza": "pensare in modo analitico",
+   "tipo": "SKILL",
+   "livello": "PROFICIENT",
+   "anni": 4.0,
+   "primaria": true,
+   "verificata": true,
+   "fonte": "MANAGER_OVERRIDE",
+   "confidenza": 0.9,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "EXPERT",
+    "peso": 1.0,
+    "criticita": "CRITICAL"
+   }
+  },
+  {
+   "competenza": "problem solving",
+   "tipo": "COMPETENCE",
+   "livello": "COMPETENT",
+   "anni": 13.0,
+   "primaria": false,
+   "verificata": true,
+   "fonte": "MANAGER_OVERRIDE",
+   "confidenza": 0.93,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "PROFICIENT",
+    "peso": 0.6,
+    "criticita": "HIGH"
+   }
+  }
+ ],
+ "requisiti_posizione": [
+  {
+   "competenza": "Analisi dei dati",
+   "livello_richiesto": "EXPERT",
+   "peso": 1.0,
+   "criticita": "CRITICAL",
+   "livello_persona": "COMPETENT"
+  },
+  {
+   "competenza": "Gestione del rischio",
+   "livello_richiesto": "EXPERT",
+   "peso": 1.0,
+   "criticita": "CRITICAL",
+   "livello_persona": null
+  },
+  {
+   "competenza": "Gestione del rischio di mercato",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "Gestione del rischio operativo",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": "PROFICIENT"
+  },
+  {
+   "competenza": "Modelli di credit scoring",
+   "livello_richiesto": "COMPETENT",
+   "peso": 1.0,
+   "criticita": "MEDIUM",
+   "livello_persona": null
+  },
+  {
+   "competenza": "Stress testing e analisi di scenario",
+   "livello_richiesto": "COMPETENT",
+   "peso": 1.0,
+   "criticita": "MEDIUM",
+   "livello_persona": "COMPETENT"
+  },
+  {
+   "competenza": "analisi finanziaria",
+   "livello_richiesto": "EXPERT",
+   "peso": 1.0,
+   "criticita": "CRITICAL",
+   "livello_persona": null
+  },
+  {
+   "competenza": "analizzare il rischio finanziario",
+   "livello_richiesto": "COMPETENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "analizzare le tendenze del mercato finanziario",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "garantire il rispetto della normativa aziendale",
+   "livello_richiesto": "EXPERT",
+   "peso": 1.0,
+   "criticita": "CRITICAL",
+   "livello_persona": "COMPETENT"
+  },
+  {
+   "competenza": "gestione del rischio",
+   "livello_richiesto": "COMPETENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "gestire il rischio finanziario",
+   "livello_richiesto": "COMPETENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "identificazione dei rischi",
+   "livello_richiesto": "COMPETENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "pensare in modo analitico",
+   "livello_richiesto": "EXPERT",
+   "peso": 1.0,
+   "criticita": "CRITICAL",
+   "livello_persona": "PROFICIENT"
+  },
+  {
+   "competenza": "raccogliere i dati finanziari",
+   "livello_richiesto": "COMPETENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "titoli",
+   "livello_richiesto": "COMPETENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "valutare i fattori di rischio",
+   "livello_richiesto": "COMPETENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "valutazione dei rischi e delle minacce",
+   "livello_richiesto": "COMPETENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "problem solving",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 0.6,
+   "criticita": "HIGH",
+   "livello_persona": "COMPETENT"
+  }
+ ],
+ "lacune_registrate": [
+  {
+   "competenza": null,
+   "richiesto": null,
+   "attuale": null,
+   "gravita": "MEDIUM",
+   "rilevata_il": "2025-12-15T13:39:00+00:00"
+  },
+  {
+   "competenza": null,
+   "richiesto": null,
+   "attuale": null,
+   "gravita": "LOW",
+   "rilevata_il": "2025-03-27T14:43:00+00:00"
+  }
+ ],
+ "formazione_assegnata": [
+  {
+   "modulo": "Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula",
+   "percorso": null,
+   "obbligatoria": true,
+   "scadenza": "2023-10-31",
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": "Private banking e gestione patrimoniale — edizione in aula",
+   "percorso": null,
+   "obbligatoria": true,
+   "scadenza": "2024-05-29",
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": "Private banking e gestione patrimoniale — edizione in aula",
+   "percorso": null,
+   "obbligatoria": true,
+   "scadenza": "2024-06-25",
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": "Internal audit bancario — edizione in aula",
+   "percorso": null,
+   "obbligatoria": true,
+   "scadenza": "2025-02-28",
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": "Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula",
+   "percorso": null,
+   "obbligatoria": true,
+   "scadenza": "2026-07-31",
+   "stato": "IN_PROGRESS",
+   "scaduta_aperta": true
+  },
+  {
+   "modulo": null,
+   "percorso": "Fondamenti di analisi del rischio di credito",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Basilea III - Requisiti patrimoniali",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "IN_PROGRESS",
+   "scaduta_aperta": null
+  },
+  {
+   "modulo": null,
+   "percorso": "FRM Parte II - Gestione avanzata del rischio",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Sicurezza sul Lavoro",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Antiriciclaggio AML",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Cybersecurity Awareness",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Diversity & Inclusion",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Gestione del rischio operativo",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "GDPR e Privacy",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Basilea IV - Le novità della regolamentazione bancaria",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Gestione del rischio di liquidità",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "IN_PROGRESS",
+   "scaduta_aperta": null
+  },
+  {
+   "modulo": null,
+   "percorso": "FRM Parte I - Fondamenti del Financial Risk Manager",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Gestione del rischio di mercato",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "ASSIGNED",
+   "scaduta_aperta": null
+  }
+ ],
+ "formazione_fatta": [
+  {
+   "modulo": "Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula",
+   "completata_il": "2023-10-06T14:51:00+00:00",
+   "punteggio": 84.0
+  },
+  {
+   "modulo": "Antiriciclaggio e contrasto al finanziamento del terrorismo",
+   "completata_il": "2023-10-25T11:59:00+00:00",
+   "punteggio": 72.0
+  },
+  {
+   "modulo": "Antiriciclaggio e contrasto al finanziamento del terrorismo",
+   "completata_il": "2024-01-25T11:48:00+00:00",
+   "punteggio": 80.0
+  },
+  {
+   "modulo": "Private banking e gestione patrimoniale — edizione in aula",
+   "completata_il": "2024-05-28T14:13:00+00:00",
+   "punteggio": 94.0
+  },
+  {
+   "modulo": "Gestione del rischio bancario",
+   "completata_il": "2024-06-05T11:48:00+00:00",
+   "punteggio": 72.0
+  },
+  {
+   "modulo": "Private banking e gestione patrimoniale — edizione in aula",
+   "completata_il": "2024-06-25T15:06:00+00:00",
+   "punteggio": 73.0
+  },
+  {
+   "modulo": "Il processo del credito: istruttoria, erogazione e monitoraggio",
+   "completata_il": "2024-09-27T09:02:00+00:00",
+   "punteggio": 92.0
+  },
+  {
+   "modulo": "Internal audit bancario — edizione in aula",
+   "completata_il": "2025-02-05T15:18:00+00:00",
+   "punteggio": 94.0
+  },
+  {
+   "modulo": "Internal audit bancario — edizione in aula",
+   "completata_il": "2025-02-14T15:50:00+00:00",
+   "punteggio": 86.0
+  },
+  {
+   "modulo": "Gestione del rischio operativo",
+   "completata_il": "2025-10-01T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "FRM Parte II - Gestione avanzata del rischio",
+   "completata_il": "2025-10-08T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Antiriciclaggio e contrasto al finanziamento del terrorismo",
+   "completata_il": "2025-10-10T12:02:00+00:00",
+   "punteggio": 81.0
+  },
+  {
+   "modulo": "Antiriciclaggio AML",
+   "completata_il": "2025-10-17T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Diversity & Inclusion",
+   "completata_il": "2025-10-28T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Gestione del rischio di liquidità",
+   "completata_il": "2025-12-22T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Gestione del rischio di mercato",
+   "completata_il": "2025-12-29T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Cybersecurity Awareness",
+   "completata_il": "2026-01-04T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Sicurezza sul Lavoro",
+   "completata_il": "2026-02-01T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "GDPR e Privacy",
+   "completata_il": "2026-04-07T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Fondamenti di analisi del rischio di credito",
+   "completata_il": "2026-04-09T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "FRM Parte I - Fondamenti del Financial Risk Manager",
+   "completata_il": "2026-04-15T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Antiriciclaggio e contrasto al finanziamento del terrorismo",
+   "completata_il": "2026-07-22T09:08:00+00:00",
+   "punteggio": 98.0
+  },
+  {
+   "modulo": "Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula",
+   "completata_il": "2026-07-24T14:23:00+00:00",
+   "punteggio": 98.0
+  }
+ ],
+ "formazione_richiesta_dalla_posizione": [
+  {
+   "percorso": "Gestione del rischio operativo",
+   "obbligatoria": false,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Diversity & Inclusion",
+   "obbligatoria": true,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Cybersecurity Awareness",
+   "obbligatoria": true,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "GDPR e Privacy",
+   "obbligatoria": true,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Sicurezza sul Lavoro",
+   "obbligatoria": true,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "FRM Parte II - Gestione avanzata del rischio",
+   "obbligatoria": false,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Basilea III - Requisiti patrimoniali",
+   "obbligatoria": false,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Fondamenti di analisi del rischio di credito",
+   "obbligatoria": false,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Gestione del rischio di mercato",
+   "obbligatoria": false,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "FRM Parte I - Fondamenti del Financial Risk Manager",
+   "obbligatoria": false,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Gestione del rischio di liquidità",
+   "obbligatoria": false,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Basilea IV - Le novità della regolamentazione bancaria",
+   "obbligatoria": false,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Antiriciclaggio AML",
+   "obbligatoria": true,
+   "regola_scadenza": {}
+  }
+ ],
+ "certificazioni": [
+  {
+   "nome": "Certified Anti-Money Laundering Specialist (CAMS)",
+   "ente": "ACAMS",
+   "rilasciata": "2024-04-18",
+   "scade": "2027-01-03",
+   "scaduta": false
+  },
+  {
+   "nome": "GDPR Data Protection Officer",
+   "ente": "TUV",
+   "rilasciata": "2025-09-27",
+   "scade": "2027-05-05",
+   "scaduta": false
+  },
+  {
+   "nome": "Certificazione Interna Leadership",
+   "ente": "Internal",
+   "rilasciata": "2024-11-03",
+   "scade": "2027-05-23",
+   "scaduta": false
+  },
+  {
+   "nome": "Sicurezza Base D.Lgs 81/08",
+   "ente": "INAIL",
+   "rilasciata": "2024-12-08",
+   "scade": "2028-03-10",
+   "scaduta": false
+  },
+  {
+   "nome": "Financial Risk Manager (FRM)",
+   "ente": "GARP",
+   "rilasciata": "2024-06-06",
+   "scade": "2028-08-27",
+   "scaduta": false
+  },
+  {
+   "nome": "Financial Risk Manager (FRM)",
+   "ente": "GARP",
+   "rilasciata": "2024-10-21",
+   "scade": "2028-09-12",
+   "scaduta": false
+  }
+ ],
+ "candidature_successione": [
+  {
+   "posizione": "Responsabile della Funzione Risk Management",
+   "unita": "Direzione Gestione dei Rischi",
+   "bacino": "Successione — Responsabile della Funzione Risk Management",
+   "stato": "CANDIDATE",
+   "prontezza": "READY_2_YEARS",
+   "titolare_attuale": "Esposito, Alice"
+  }
+ ],
+ "successori_della_sua_posizione": null,
+ "obiettivo_di_carriera": null,
+ "piani_di_carriera": [
+  {
+   "percorso": "Percorso Compliance e Legale",
+   "posizione_obiettivo": null,
+   "mesi": null,
+   "stato": "COMPLETED"
+  }
+ ],
+ "presenze_12_mesi": {
+  "giorni": 252,
+  "ore_ordinarie": 1732.5,
+  "ore_straordinario": 17.5,
+  "ore_totali": 1750.0,
+  "per_stato": {
+   "VACATION": 17,
+   "SICK": 2,
+   "PAID_LEAVE": 2,
+   "REMOTE": 23,
+   "TRAINING": 1,
+   "PRESENT": 207
+  },
+  "primo": "2025-12-09",
+  "ultimo": "2026-12-04"
+ },
+ "straordinari_12_mesi": {
+  "richieste": 19,
+  "ore": 17.5,
+  "approvate": 19,
+  "importo": null
+ },
+ "buste_paga_12_mesi": {
+  "n": 12,
+  "lordo": 48556.84,
+  "ultima": "2026-11-30"
+ },
+ "guida": null,
+ "derivati_salvati": {
+  "talento": {
+   "performance": 96.4,
+   "potenziale": 90.0,
+   "fascia": "STAR",
+   "calcolato_il": "2026-06-03T21:02:33.192078+00:00"
+  },
+  "rischio_uscita": {
+   "valore": 37.0,
+   "fascia": "LOW",
+   "modello": "flight-risk-v1",
+   "calcolato_il": "2026-12-08T02:17:05.758571+00:00"
+  },
+  "prontezze_calcolate": [
+   {
+    "position_id": "3bcd2589-eb2a-49ba-845c-073b4b331f93",
+    "posizione": "Analista Monitoraggio Crediti",
+    "valore": 80.71,
+    "orizzonte": "READY_6_MONTHS",
+    "calcolato_il": "2026-12-08T02:17:06.040079+00:00"
+   },
+   {
+    "position_id": "ac64f13a-8709-4764-a867-3ba95d6ddcd3",
+    "posizione": "Analista Bilancio e Segnalazioni",
+    "valore": 80.87,
+    "orizzonte": "READY_6_MONTHS",
+    "calcolato_il": "2026-12-08T02:17:06.040079+00:00"
+   },
+   {
+    "position_id": "ef0ab971-b7fc-4573-bc1d-4ec9f5cfd4e2",
+    "posizione": "Analista Rischio",
+    "valore": 80.52,
+    "orizzonte": "READY_6_MONTHS",
+    "calcolato_il": "2026-12-08T02:17:06.040079+00:00"
+   }
+  ]
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Giuliani, Walter",
+ "metodo": "GET",
+ "path": "/v1/me/mentor-matches",
+ "stato": 200,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T06:25:39.842Z",
+ "corpo": {
+  "items": [
+   {
+    "matchId": "ef254bb4-7898-4e3c-8614-8e3a30f571a0",
+    "skillName": "Analisi del rischio",
+    "myLevel": 1,
+    "score": 0.6,
+    "isRecommended": true,
+    "mentorName": "Alessandro Pellegrini",
+    "expiresAt": "2026-03-30T03:49:23.990Z"
+   }
+  ],
+  "total": 1
+ }
+}

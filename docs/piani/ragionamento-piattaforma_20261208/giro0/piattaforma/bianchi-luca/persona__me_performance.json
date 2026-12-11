@@ -1,0 +1,63 @@
+{
+ "vista": "persona",
+ "profilo": "PROCESS_OWNER",
+ "chi": "Bianchi, Luca",
+ "metodo": "GET",
+ "path": "/v1/me/performance",
+ "stato": 200,
+ "ms": 13,
+ "raccolto_il": "2026-12-08T04:13:18.610Z",
+ "corpo": {
+  "items": [
+   {
+    "type": "MID_YEAR",
+    "status": "COMPLETED",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-06-30",
+    "overallRating": 3.59,
+    "goalRating": 3.49,
+    "competencyRating": 3.79,
+    "potentialRating": "HIGH",
+    "performanceBox": 2,
+    "potentialBox": 3
+   },
+   {
+    "type": "ANNUAL",
+    "status": "COMPLETED",
+    "periodStart": "2025-01-01",
+    "periodEnd": "2025-12-31",
+    "overallRating": 4.07,
+    "goalRating": 3.97,
+    "competencyRating": 3.97,
+    "potentialRating": "MEDIUM",
+    "performanceBox": 3,
+    "potentialBox": 2
+   },
+   {
+    "type": "ANNUAL",
+    "status": "COMPLETED",
+    "periodStart": "2024-01-01",
+    "periodEnd": "2024-12-31",
+    "overallRating": 3.94,
+    "goalRating": 3.88,
+    "competencyRating": 3.81,
+    "potentialRating": "MEDIUM",
+    "performanceBox": 2,
+    "potentialBox": 1
+   },
+   {
+    "type": "ANNUAL",
+    "status": "COMPLETED",
+    "periodStart": "2023-01-01",
+    "periodEnd": "2023-12-31",
+    "overallRating": 3.7,
+    "goalRating": 3.7,
+    "competencyRating": 3.9,
+    "potentialRating": "MEDIUM",
+    "performanceBox": 2,
+    "potentialBox": 2
+   }
+  ],
+  "total": 4
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Serra, Claudia",
+ "metodo": "GET",
+ "path": "/v1/matching/me/job-roles",
+ "stato": 200,
+ "ms": 19,
+ "raccolto_il": "2026-12-08T06:30:21.057Z",
+ "corpo": {
+  "items": [
+   {
+    "jobRoleId": "153f269a-d158-415a-b2d3-78cc0304e0a7",
+    "jobRoleCode": "RTL-ROLE-DIRETTORE-CREDITI",
+    "jobRoleName": "Direttore Divisione Crediti",
+    "seniorityLevel": "EXECUTIVE",
+    "score": 0.6747876265199717
+   }
+  ],
+  "total": 1,
+  "evidenceCount": 7
+ }
+}

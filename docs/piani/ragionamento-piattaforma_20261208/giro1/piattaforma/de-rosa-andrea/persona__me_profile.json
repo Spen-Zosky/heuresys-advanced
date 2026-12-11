@@ -1,0 +1,39 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "De Rosa, Andrea",
+ "metodo": "GET",
+ "path": "/v1/me/profile",
+ "stato": 200,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T06:20:22.337Z",
+ "corpo": {
+  "userId": "ee67d9da-ef77-4405-918e-5ba3bc0864c6",
+  "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+  "email": "andrea.derosa@rtl-bank.org",
+  "displayName": "Andrea De Rosa",
+  "locale": "it-IT",
+  "timezone": "Europe/Rome",
+  "roles": [
+   "USER"
+  ],
+  "bio": null,
+  "pictureUri": null,
+  "phone": "+39 331 696 4322",
+  "linkedinUri": null,
+  "contactPrefs": {},
+  "metadata": {
+   "source": "ws1-rederive",
+   "phone_work": "+39 02 5701",
+   "address_city": "Milano",
+   "phone_mobile": "+39 331 696 4322",
+   "address_country": "IT",
+   "legacy_employee_id": "adf42752-4a76-4ce7-9bb2-c3df8578e235",
+   "emergency_contact_name": "Antonio De Rosa",
+   "emergency_contact_phone": "+39 340 499 8440",
+   "emergency_contact_relationship": "spouse"
+  },
+  "createdAt": "2026-06-01T19:50:37.084Z",
+  "updatedAt": "2026-06-01T19:50:37.084Z"
+ }
+}

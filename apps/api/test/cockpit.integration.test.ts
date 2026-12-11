@@ -217,6 +217,22 @@ describe("/v1/cockpit integration", () => {
     expect(["CICLO_IN_BOZZA", "NESSUN_CICLO_ANNUALE"]).toContain(i.missingReason);
   });
 
+  // Giro 1 del ragionamento (decisione di Enzo dell'8/12/2026): il rischio di uscita calcolato è
+  // spento per tutti. Lo strumento resta nel catalogo e dichiara di essere spento invece di contare
+  // zero (un conteggio zero direbbe «nessuno a rischio», che è un giudizio).
+  it("GIRO 1: il rischio di uscita alto è spento, senza valore e con il suo perché", async () => {
+    const i = per("HR.TAL.FLIGHT_RISK_HIGH");
+    expect(i.value).toBeNull();
+    expect(i.numerator).toBeNull();
+    expect(i.denominator).toBeNull();
+    expect(i.missingReason).toBe("GIUDIZIO_SPENTO");
+    expect(i.light).toBe("NON_MISURATO");
+    // Le righe dei punteggi esistono ancora (ADR-0035): lo strumento è spento, non vuoto.
+    const righe = await pool.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM sys.sys_flight_risk_scores WHERE flight_risk_score_tenant_id = $1`, [s.tenantId]);
+    if (righe.rows[0]!.n === 0) console.warn("cockpit: nessuna riga di rischio nel tenant, la prova di «spento, non vuoto» è debole");
+  });
+
   it("PERIMETRO: un tenant diverso dal proprio non si legge", async () => {
     const altro = await pool.query<{ id: string }>(
       `SELECT tenant_id AS id FROM sys.sys_tenancies WHERE tenant_id <> $1 LIMIT 1`, [s.tenantId]);

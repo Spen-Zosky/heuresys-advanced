@@ -1,0 +1,205 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/learning-gaps?userId=9f018d3b-438c-490f-85d3-dfb0723b6426",
+ "stato": 200,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T06:20:02.962Z",
+ "corpo": {
+  "items": [
+   {
+    "learningGapId": "9ea9a503-9d2e-44ca-84be-7ee59354e3df",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "9f018d3b-438c-490f-85d3-dfb0723b6426",
+    "userName": "Marchetti, Federica",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Leadership",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Negotiation",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Stakeholder Communication",
+      "currentLevel": 1,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Strategic Planning",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "significant"
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 58.68,
+    "severity": "HIGH",
+    "detectedAt": "2026-01-05T09:39:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "f2811498-3736-4e19-8005-840f311b4988",
+      "skill_gaps": [
+       {
+        "skill_name": "Leadership",
+        "gap_severity": "minor",
+        "target_level": 3,
+        "current_level": 3
+       },
+       {
+        "skill_name": "Negotiation",
+        "gap_severity": "significant",
+        "target_level": 3,
+        "current_level": 3
+       },
+       {
+        "skill_name": "Stakeholder Communication",
+        "gap_severity": "significant",
+        "target_level": 4,
+        "current_level": 1
+       },
+       {
+        "skill_name": "Strategic Planning",
+        "gap_severity": "significant",
+        "target_level": 3,
+        "current_level": 3
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "succession_readiness",
+      "coverage_score": 92.97,
+      "proficiency_score": 53.47
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   },
+   {
+    "learningGapId": "300e2c9a-5126-4ca0-837a-a8d571437257",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "9f018d3b-438c-490f-85d3-dfb0723b6426",
+    "userName": "Marchetti, Federica",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Leadership",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 2,
+      "gapSeverity": null
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 1,
+      "gapSeverity": null
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 88,
+    "severity": "LOW",
+    "detectedAt": "2025-09-22T14:27:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "47650591-3bd9-4287-985a-68c46930befa",
+      "skill_gaps": [
+       {
+        "gap": 2,
+        "skill": "Leadership"
+       },
+       {
+        "gap": 1,
+        "skill": "Project Management"
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "individual",
+      "coverage_score": 46.2,
+      "proficiency_score": 93.2
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   },
+   {
+    "learningGapId": "9317d1bb-a123-4938-903c-425d6a478dbe",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "9f018d3b-438c-490f-85d3-dfb0723b6426",
+    "userName": "Marchetti, Federica",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Regulatory Knowledge",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Data Analysis",
+      "currentLevel": 1,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "minor"
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 85.05,
+    "severity": "LOW",
+    "detectedAt": "2025-05-05T14:12:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "a9ed8e91-1ab2-480f-99fe-a0563f82f26f",
+      "skill_gaps": [
+       {
+        "skill_name": "Regulatory Knowledge",
+        "gap_severity": "significant",
+        "target_level": 3,
+        "current_level": 3
+       },
+       {
+        "skill_name": "Data Analysis",
+        "gap_severity": "minor",
+        "target_level": 4,
+        "current_level": 1
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "team_benchmark",
+      "coverage_score": 69.44,
+      "proficiency_score": 83.03
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   }
+  ],
+  "total": 3
+ }
+}

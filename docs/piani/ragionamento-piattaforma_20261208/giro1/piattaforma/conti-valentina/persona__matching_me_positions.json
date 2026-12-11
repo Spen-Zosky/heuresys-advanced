@@ -1,0 +1,23 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/matching/me/positions",
+ "stato": 200,
+ "ms": 22,
+ "raccolto_il": "2026-12-08T06:19:19.050Z",
+ "corpo": {
+  "items": [
+   {
+    "positionId": "9b1779f0-570c-46ce-a4fd-7ee1a213c794",
+    "positionCode": "POS-00000321",
+    "positionTitle": "Direttore Generale",
+    "jobRoleId": "ca1ac555-2382-43b9-bb4a-eb31fad244d9",
+    "score": 0.6953718470905306
+   }
+  ],
+  "total": 1,
+  "evidenceCount": 8
+ }
+}

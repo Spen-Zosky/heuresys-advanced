@@ -1,0 +1,169 @@
+{
+ "vista": "persona",
+ "profilo": "PROCESS_OWNER",
+ "chi": "Bianchi, Luca",
+ "metodo": "GET",
+ "path": "/v1/me/career-paths",
+ "stato": 200,
+ "ms": 20,
+ "raccolto_il": "2026-12-08T04:13:17.955Z",
+ "corpo": {
+  "fromPositionTitle": "Responsabile della Divisione Operations",
+  "paths": [
+   {
+    "careerPathId": "c825768a-f036-40ce-9c58-40a5c61aad17",
+    "code": "CAR-TJB-004",
+    "name": "Carriera IT: da Analista Programmatore a Capo Divisione Operations e IT",
+    "kind": "VERTICAL",
+    "steps": [
+     {
+      "ordinal": 1,
+      "originPositionTitle": null,
+      "targetPositionTitle": "Sviluppatore Software",
+      "typicalDurationMonths": 24
+     },
+     {
+      "ordinal": 2,
+      "originPositionTitle": "Sviluppatore Software",
+      "targetPositionTitle": "Responsabile della Direzione Sviluppo Software e Canali Digitali",
+      "typicalDurationMonths": 24
+     },
+     {
+      "ordinal": 3,
+      "originPositionTitle": "Responsabile della Direzione Sviluppo Software e Canali Digitali",
+      "targetPositionTitle": "Responsabile della Divisione IT & Digital",
+      "typicalDurationMonths": 24
+     },
+     {
+      "ordinal": 4,
+      "originPositionTitle": "Responsabile della Divisione IT & Digital",
+      "targetPositionTitle": "Responsabile della Divisione Operations",
+      "typicalDurationMonths": 24
+     }
+    ]
+   },
+   {
+    "careerPathId": "563515d5-8853-4272-b1b3-f1c1a07ab793",
+    "code": "CAR-TJB-001",
+    "name": "Dal Back Office Conti al Capo Divisione Operations e IT",
+    "kind": "VERTICAL",
+    "steps": [
+     {
+      "ordinal": 1,
+      "originPositionTitle": null,
+      "targetPositionTitle": "Specialista Back Office",
+      "typicalDurationMonths": 24
+     },
+     {
+      "ordinal": 2,
+      "originPositionTitle": "Specialista Back Office",
+      "targetPositionTitle": "Responsabile della Direzione Back Office",
+      "typicalDurationMonths": 24
+     },
+     {
+      "ordinal": 3,
+      "originPositionTitle": "Responsabile della Direzione Back Office",
+      "targetPositionTitle": "Responsabile della Divisione Operations",
+      "typicalDurationMonths": 24
+     }
+    ]
+   },
+   {
+    "careerPathId": "85d2d43b-d347-47cc-a522-8e8ea432b4cb",
+    "code": "LEGACY_CP::3c0456f4-cc7f-4adb-9bf8-e1026ef08f42",
+    "name": "Percorso Direttivo",
+    "kind": "CROSS_FUNCTIONAL",
+    "steps": [
+     {
+      "ordinal": 1,
+      "originPositionTitle": null,
+      "targetPositionTitle": "Direttore di Filiale",
+      "typicalDurationMonths": 24
+     },
+     {
+      "ordinal": 2,
+      "originPositionTitle": "Direttore di Filiale",
+      "targetPositionTitle": "Direttore di Filiale",
+      "typicalDurationMonths": 30
+     },
+     {
+      "ordinal": 3,
+      "originPositionTitle": "Direttore di Filiale",
+      "targetPositionTitle": "Direttore di Filiale",
+      "typicalDurationMonths": 36
+     },
+     {
+      "ordinal": 4,
+      "originPositionTitle": "Direttore di Filiale",
+      "targetPositionTitle": "Direttore Rischi",
+      "typicalDurationMonths": 42
+     },
+     {
+      "ordinal": 5,
+      "originPositionTitle": "Direttore Rischi",
+      "targetPositionTitle": "Direttore Generale",
+      "typicalDurationMonths": 48
+     }
+    ]
+   },
+   {
+    "careerPathId": "6eff1ff1-a428-479d-ad12-9333e4cf186c",
+    "code": "LEGACY_CP::32d41abe-6da7-4934-9ae0-a6aec5fca1e2",
+    "name": "Percorso Operations Bancarie",
+    "kind": "VERTICAL",
+    "steps": [
+     {
+      "ordinal": 1,
+      "originPositionTitle": null,
+      "targetPositionTitle": "Addetto Mantenimento Conti",
+      "typicalDurationMonths": 24
+     },
+     {
+      "ordinal": 2,
+      "originPositionTitle": "Addetto Mantenimento Conti",
+      "targetPositionTitle": "Direttore di Filiale",
+      "typicalDurationMonths": 30
+     },
+     {
+      "ordinal": 3,
+      "originPositionTitle": "Direttore di Filiale",
+      "targetPositionTitle": "Cassiere",
+      "typicalDurationMonths": 36
+     },
+     {
+      "ordinal": 4,
+      "originPositionTitle": "Cassiere",
+      "targetPositionTitle": "Direttore di Filiale",
+      "typicalDurationMonths": 42
+     },
+     {
+      "ordinal": 5,
+      "originPositionTitle": "Direttore di Filiale",
+      "targetPositionTitle": "Direttore di Filiale",
+      "typicalDurationMonths": 48
+     }
+    ]
+   }
+  ],
+  "plans": [
+   {
+    "status": "ACTIVE",
+    "pathName": "Percorso Compliance e Legale",
+    "targetPositionTitle": null,
+    "horizonMonths": null
+   },
+   {
+    "status": "ACTIVE",
+    "pathName": "Percorso Corporate Banking",
+    "targetPositionTitle": null,
+    "horizonMonths": null
+   },
+   {
+    "status": "ACTIVE",
+    "pathName": "Percorso Gestione dei Rischi",
+    "targetPositionTitle": null,
+    "horizonMonths": null
+   }
+  ]
+ }
+}

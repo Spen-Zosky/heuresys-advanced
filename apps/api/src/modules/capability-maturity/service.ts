@@ -41,11 +41,13 @@ export interface MaturityMetrics {
   skillCoverage: number;    // 0..1
   kpiAchievement: number;   // 0..1
   readinessCoverage: number;// 0..1
-  majorGapRatio: number;    // 0..1
+  majorGapRatio: number | null; // 0..1; null = segnale spento, il cancello non passa
 }
 
-interface Gate { metric: string; operator: ">=" | "=="; threshold: number; value: number }
-const passes = (g: Gate): boolean => (g.operator === ">=" ? g.value >= g.threshold : g.value === g.threshold);
+interface Gate { metric: string; operator: ">=" | "=="; threshold: number; value: number | null }
+/** Un cancello su un segnale spento non si valuta: non passa (giro 1 del ragionamento). */
+const passes = (g: Gate): boolean =>
+  g.value === null ? false : g.operator === ">=" ? g.value >= g.threshold : g.value === g.threshold;
 
 /** Derive the achieved level + the full audited criteria list (every level's gates
  *  with met flags) from a versioned rubric (default = the active version). The level
@@ -60,7 +62,7 @@ export function deriveLevel(m: MaturityMetrics, rubricVersion: string = RUBRIC_V
     const gates: Gate[] = rung.gates.map((g) => ({ metric: g.metric, operator: g.operator, threshold: g.threshold, value: m[g.metric] }));
     const allMet = gates.every(passes);
     for (const g of gates) {
-      criteria.push({ level: rung.level, label: LEVEL_LABEL[rung.level], met: passes(g), metric: g.metric, value: round4(g.value), threshold: g.threshold, operator: g.operator });
+      criteria.push({ level: rung.level, label: LEVEL_LABEL[rung.level], met: passes(g), metric: g.metric, value: g.value === null ? null : round4(g.value), threshold: g.threshold, operator: g.operator });
     }
     if (rung.level === "L0") { achieved = "L0"; continue; }
     if (stillClimbing && allMet) achieved = rung.level;
@@ -112,7 +114,8 @@ export function computeTenant(inputs: MaturityInputs): MaturityRow[] {
     const kpiVals = incumbents.map((u) => inputs.kpiByUser.get(u)).filter((v): v is number => v !== undefined);
     const kpiAchievement = kpiVals.length > 0 ? kpiVals.reduce((a, b) => a + b, 0) / kpiVals.length : 0;
     const readinessCoverage = n > 0 ? incumbents.filter((u) => inputs.readyUsers.has(u)).length / n : 0;
-    const majorGapRatio = n > 0 ? incumbents.filter((u) => inputs.majorGapUsers.has(u)).length / n : 0;
+    const gap = inputs.majorGapUsers;
+    const majorGapRatio = gap === null ? null : n > 0 ? incumbents.filter((u) => gap.has(u)).length / n : 0;
     const metrics: MaturityMetrics = {
       composite: comp.value, skillCoverage: comp.coverage / 100,
       kpiAchievement, readinessCoverage, majorGapRatio,
@@ -122,7 +125,7 @@ export function computeTenant(inputs: MaturityInputs): MaturityRow[] {
       tenantId: "", // set by recompute() per tenant (computeTenant is tenant-agnostic)
       orgUnitId: comp.ouId, capabilityRef: "OVERALL", level, composite: comp.value,
       rubricVersion: RUBRIC_VERSION, modelVersion: MODEL_VERSION,
-      payload: { derivation: { ruleId: "capability-maturity-v1", rubricVersion: RUBRIC_VERSION, composite: comp.value, metrics: { skillCoverage: round4(metrics.skillCoverage), kpiAchievement: round4(kpiAchievement), readinessCoverage: round4(readinessCoverage), majorGapRatio: round4(majorGapRatio), incumbents: n }, criteria } },
+      payload: { derivation: { ruleId: "capability-maturity-v1", rubricVersion: RUBRIC_VERSION, composite: comp.value, metrics: { skillCoverage: round4(metrics.skillCoverage), kpiAchievement: round4(kpiAchievement), readinessCoverage: round4(readinessCoverage), majorGapRatio: majorGapRatio === null ? null : round4(majorGapRatio), incumbents: n }, criteria } },
     });
   }
   return rows;

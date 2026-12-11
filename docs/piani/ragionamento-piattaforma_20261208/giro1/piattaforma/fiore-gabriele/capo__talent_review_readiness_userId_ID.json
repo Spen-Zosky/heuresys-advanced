@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Costa, Cristina",
+ "metodo": "GET",
+ "path": "/v1/talent-review/readiness?userId=b4499c61-10d5-4a91-b81f-cc4205376d2e",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T06:18:44.858Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: talent:read",
+   "requestId": "008a719b-780b-45e3-b3f9-79a2447648ad"
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Moretti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/me/inbox",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T04:10:48.099Z",
+ "corpo": {
+  "items": [
+   {
+    "notificationId": "55c5079c-813a-4dc1-99e2-59e5cfe5c998",
+    "type": "GAP_CLOSURE_DUE",
+    "subject": "Gap di competenze da colmare",
+    "body": "È stato rilevato un gap di competenze per la tua posizione (priorità MODERATE_GAP).",
+    "message": {
+     "code": "GAP_CLOSURE_DUE",
+     "params": {
+      "segment": "MODERATE_GAP"
+     }
+    },
+    "actionUrl": "/me/gaps",
+    "resourceType": "SKILL",
+    "resourceId": null,
+    "priority": "MEDIUM",
+    "status": "UNREAD",
+    "readAt": null,
+    "dismissedAt": null,
+    "createdAt": "2026-07-05T02:09:27.789Z"
+   }
+  ],
+  "total": 1
+ }
+}

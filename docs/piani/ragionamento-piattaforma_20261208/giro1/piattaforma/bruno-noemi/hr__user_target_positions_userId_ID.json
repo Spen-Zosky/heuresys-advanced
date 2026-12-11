@@ -1,0 +1,45 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/user-target-positions?userId=046685d4-c58d-4a22-a03b-eb5e74d6f9c3",
+ "stato": 200,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T06:19:30.556Z",
+ "corpo": {
+  "items": [
+   {
+    "userTargetPositionId": "e1624214-573a-50bc-95ad-fa190aef4f90",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "046685d4-c58d-4a22-a03b-eb5e74d6f9c3",
+    "positionId": "73e55119-eabb-4827-b95a-45b326533c3b",
+    "horizon": "LONG_TERM",
+    "reviewStatus": "PENDING_REVIEW",
+    "reviewerUserId": "5e9b0769-b901-41ec-b2a6-2837bfecf5cf",
+    "reviewNotes": null,
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-08-07T10:54:55.320Z",
+    "updatedAt": "2026-08-07T10:54:55.320Z"
+   },
+   {
+    "userTargetPositionId": "5029b4eb-16ca-5d59-87d1-e7c5eccbf9e6",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "046685d4-c58d-4a22-a03b-eb5e74d6f9c3",
+    "positionId": "73e55119-eabb-4827-b95a-45b326533c3b",
+    "horizon": "LONG_TERM",
+    "reviewStatus": "PENDING_REVIEW",
+    "reviewerUserId": "0281ede2-04fe-43fe-b8da-b75c5e320d85",
+    "reviewNotes": null,
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-07-28T16:27:02.629Z",
+    "updatedAt": "2026-08-07T02:24:22.395Z"
+   }
+  ],
+  "total": 2
+ }
+}

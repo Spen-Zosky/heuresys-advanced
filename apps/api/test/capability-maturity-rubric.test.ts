@@ -7,7 +7,7 @@
  */
 import { describe, it, expect } from "vitest";
 import { RUBRICS, V1_FULL, ACTIVE_RUBRIC_VERSION, getRubric } from "../src/modules/capability-maturity/rubric.js";
-import { deriveLevel, type MaturityMetrics } from "../src/modules/capability-maturity/service.js";
+import { deriveLevel, computeTenant, type MaturityMetrics } from "../src/modules/capability-maturity/service.js";
 
 describe("capability-maturity rubric registry (versioned, reviewable)", () => {
   it("v1-full is the active rubric with the original L0..L5 ladder", () => {
@@ -63,5 +63,40 @@ describe("capability-maturity rubric registry (versioned, reviewable)", () => {
     expect(deriveLevel(cases[1]!).level).toBe("L2");
     expect(deriveLevel(cases[2]!).level).toBe("L0");
     expect(deriveLevel(cases[3]!).level).toBe("L2");
+  });
+
+  // Giro 1 del ragionamento (decisione di Enzo dell'8/12/2026): il divario di competenze è spento
+  // per tutti, quindi `majorGapRatio` vale null. Un cancello su un segnale spento non si valuta e
+  // non passa: L5 non si raggiunge per assenza di prova, invece di passare da solo con zero.
+  it("giro 1: majorGapRatio null non passa il cancello di L5 (si ferma a L4), e il criterio lo dice", () => {
+    const m: MaturityMetrics = { composite: 95, skillCoverage: 1, kpiAchievement: 0.9, readinessCoverage: 0.8, majorGapRatio: null };
+    const d = deriveLevel(m);
+    expect(d.level).toBe("L4");
+    const gate = d.criteria.find((c) => c.level === "L5" && c.metric === "majorGapRatio");
+    expect(gate).toBeDefined();
+    expect(gate!.value).toBeNull();
+    expect(gate!.met).toBe(false);
+    // Gli altri cancelli di L5 restano valutati: è solo il segnale spento a non passare.
+    expect(d.criteria.filter((c) => c.level === "L5" && c.metric !== "majorGapRatio").every((c) => c.met)).toBe(true);
+  });
+
+  it("giro 1: computeTenant conta la prontezza dichiarata che riceve e scrive majorGapRatio null", () => {
+    // Unità con tre titolari, uno pronto per dichiarazione (readyUsers viene dalle candidature
+    // READY_NOW / READY_6_MONTHS di sys_successor_candidates, vedi loadMaturityInputs).
+    const rows = computeTenant({
+      orgUnits: [{ id: "ou-1", parentId: null, name: "Unità" }],
+      positions: [{ positionId: "p-1", ouId: "ou-1" }, { positionId: "p-2", ouId: "ou-1" }, { positionId: "p-3", ouId: "ou-1" }],
+      assignments: [{ userId: "u-1", positionId: "p-1" }, { userId: "u-2", positionId: "p-2" }, { userId: "u-3", positionId: "p-3" }],
+      composites: [{ ouId: "ou-1", value: 95, coverage: 100 }],
+      kpiByUser: new Map([["u-1", 0.9], ["u-2", 0.9], ["u-3", 0.9]]),
+      readyUsers: new Set(["u-2"]),
+      majorGapUsers: null,
+    });
+    expect(rows).toHaveLength(1);
+    const metrics = (rows[0]!.payload as { derivation: { metrics: Record<string, number | null> } }).derivation.metrics;
+    expect(metrics.readinessCoverage).toBeCloseTo(1 / 3, 4);
+    expect(metrics.majorGapRatio).toBeNull();
+    // Prontezza 1/3 < 0,5: il cancello di L4 non passa, e l'unità si ferma a L3.
+    expect(rows[0]!.level).toBe("L3");
   });
 });

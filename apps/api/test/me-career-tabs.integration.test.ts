@@ -2,7 +2,7 @@
  * apps/api/test/me-career-tabs.integration.test.ts
  * S1011 F3b — /me/career sub-tabs (Obiettivi | Percorsi | Rischio & Successione).
  *   GET /v1/me/goals          (goal:read:self, backfilled subject user mig 000166)
- *   GET /v1/me/risk           (career_succession:read:self)
+ *   GET /v1/me/risk           (career_succession:read:self) — spenta dal giro 1 (410)
  *   GET /v1/me/career-paths   (career_succession:read:self)
  *
  * Self-scope inherited from the me module: userId always from req.user, no :userId param.
@@ -15,7 +15,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { loginRaw } from "./helpers/login.js";
 import { pool, closePool } from "../src/db/client.js";
-import type { MeGoalsResponse, MeRiskResponse, MeCareerPathsResponse } from "@heuresys/shared";
+import type { MeGoalsResponse, MeCareerPathsResponse } from "@heuresys/shared";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 
 const PWD = TEST_PERSONA_PASSWORD;
@@ -62,31 +62,25 @@ describe("/v1/me/{goals,risk,career-paths} — F3b career sub-tabs", () => {
     expect(body.items[0]).toHaveProperty("progressPercent");
   });
 
-  it("GET /v1/me/risk returns own flight-risk (latest, DB-derived) + succession-readiness per position", async () => {
-    const latest = await pool.query<{ band: string; value: string }>(
-      `SELECT flight_risk_score_band AS band, flight_risk_score_value::text AS value
-         FROM sys.sys_flight_risk_scores
-        WHERE flight_risk_score_user_id = $1
-        ORDER BY flight_risk_score_computed_at DESC LIMIT 1`,
-      [employeeId],
-    );
-    const positions = await pool.query<{ n: number }>(
-      `SELECT count(DISTINCT succession_readiness_score_position_id)::int AS n
-         FROM sys.sys_succession_readiness_scores
-        WHERE succession_readiness_score_user_id = $1`,
+  // Giro 1 (decisione di Enzo dell'8/12/2026, GIUDIZI_SPENTI): il rischio di uscita calcolato e la
+  // prontezza calcolata sono spenti per tutti, anche per la persona stessa. /v1/me/risk sta fra le
+  // rotte di RISCHIO_USCITA e risponde 410 con il motivo; le righe dei punteggi restano (ADR-0035).
+  it("GET /v1/me/risk è spenta: 410 JUDGMENT_SWITCHED_OFF con il motivo, e le righe restano", async () => {
+    const prima = await pool.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM sys.sys_flight_risk_scores WHERE flight_risk_score_user_id = $1`,
       [employeeId],
     );
     const r = await get(suite, employee, "/v1/me/risk");
-    expect(r.statusCode).toBe(200);
-    const body = r.json() as MeRiskResponse;
-    expect(body.flightRisk).not.toBeNull();
-    expect(body.flightRisk?.band).toBe(latest.rows[0]!.band);
-    expect(typeof body.flightRisk?.value).toBe("number");
-    expect(body.flightRisk?.value).toBeCloseTo(Number(latest.rows[0]!.value), 2);
-    expect(body.succession.length).toBe(positions.rows[0]!.n);
-    expect(body.succession.length).toBeGreaterThan(0); // tommaso carries readiness rows
-    expect(body.succession[0]).toHaveProperty("positionTitle");
-    expect(body.succession[0]).toHaveProperty("horizon");
+    expect(r.statusCode).toBe(410);
+    const body = r.json() as { error: { code: string; details: { spento: string; motivo: string; alternativa: null } } };
+    expect(body.error.code).toBe("JUDGMENT_SWITCHED_OFF");
+    expect(body.error.details.spento).toBe("RISCHIO_USCITA");
+    expect(body.error.details.alternativa).toBeNull();
+    const dopo = await pool.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM sys.sys_flight_risk_scores WHERE flight_risk_score_user_id = $1`,
+      [employeeId],
+    );
+    expect(dopo.rows[0]!.n).toBe(prima.rows[0]!.n);
   });
 
   it("GET /v1/me/career-paths derives paths from the PRIMARY position", async () => {

@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Esposito, Alice",
+ "metodo": "GET",
+ "path": "/v1/user-timeline/summary?userId=4f22996f-7a39-4a08-88d3-dc4cd5645f35",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:21:40.659Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: timeline:read",
+   "requestId": "25aebbb8-84f9-4240-9c33-c66602b3847a"
+  }
+ }
+}

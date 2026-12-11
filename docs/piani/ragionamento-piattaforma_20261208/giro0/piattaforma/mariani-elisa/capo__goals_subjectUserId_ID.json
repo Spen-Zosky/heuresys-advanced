@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Gatti, Alessandro",
+ "metodo": "GET",
+ "path": "/v1/goals?subjectUserId=6b331339-93df-440d-aaf8-9e63ae211a64",
+ "stato": 403,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T04:06:48.347Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: goal:read",
+   "requestId": "8865ee56-82d1-43ba-ac5c-ad762af25912"
+  }
+ }
+}

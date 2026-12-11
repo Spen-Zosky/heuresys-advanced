@@ -1,0 +1,31 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Bruno, Noemi",
+ "metodo": "GET",
+ "path": "/v1/me/career",
+ "stato": 200,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T03:58:35.563Z",
+ "corpo": {
+  "items": [
+   {
+    "userTargetPositionId": "e1624214-573a-50bc-95ad-fa190aef4f90",
+    "positionId": "73e55119-eabb-4827-b95a-45b326533c3b",
+    "horizon": "LONG_TERM",
+    "reviewStatus": "PENDING_REVIEW",
+    "reviewNotes": null,
+    "createdAt": "2026-08-07T10:54:55.320Z"
+   },
+   {
+    "userTargetPositionId": "5029b4eb-16ca-5d59-87d1-e7c5eccbf9e6",
+    "positionId": "73e55119-eabb-4827-b95a-45b326533c3b",
+    "horizon": "LONG_TERM",
+    "reviewStatus": "PENDING_REVIEW",
+    "reviewNotes": null,
+    "createdAt": "2026-07-28T16:27:02.629Z"
+   }
+  ],
+  "total": 2
+ }
+}

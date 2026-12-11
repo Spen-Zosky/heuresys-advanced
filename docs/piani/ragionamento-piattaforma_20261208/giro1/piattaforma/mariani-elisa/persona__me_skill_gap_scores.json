@@ -1,0 +1,22 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Mariani, Elisa",
+ "metodo": "GET",
+ "path": "/v1/me/skill-gap-scores",
+ "stato": 410,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:26:48.935Z",
+ "corpo": {
+  "error": {
+   "code": "JUDGMENT_SWITCHED_OFF",
+   "message": "Giudizio spento: Il punteggio del divario di competenze è spento per tutti dall'8/12/2026: misurava quante prove mancano, non quali competenze mancano. Si riaccende solo dopo una prova sui dati (giro 5 del piano).",
+   "details": {
+    "alternativa": null,
+    "motivo": "Il punteggio del divario di competenze è spento per tutti dall'8/12/2026: misurava quante prove mancano, non quali competenze mancano. Si riaccende solo dopo una prova sui dati (giro 5 del piano).",
+    "spento": "DIVARIO_COMPETENZE"
+   },
+   "requestId": "c686326e-d6c2-4f83-92ca-61509a41cca9"
+  }
+ }
+}

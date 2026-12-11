@@ -1,0 +1,62 @@
+{
+ "vista": "persona",
+ "profilo": "TEAM_LEADER",
+ "chi": "Esposito, Alice",
+ "metodo": "GET",
+ "path": "/v1/me/kpis",
+ "stato": 200,
+ "ms": 14,
+ "raccolto_il": "2026-12-08T04:03:10.588Z",
+ "corpo": {
+  "items": [
+   {
+    "positionKpiRequirementId": null,
+    "positionId": null,
+    "kpiDefinitionId": "daad6327-44a4-4d8b-a3dc-03eefd5cffff",
+    "kpiCode": "RISK-ACCURACY",
+    "kpiName": "Accuratezza della valutazione del rischio",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {},
+    "weight": "0",
+    "latestMeasuredValue": "91.4800",
+    "latestTargetValue": "95.0000",
+    "latestRecordedAt": "2026-01-08T13:43:00.000Z",
+    "assignedTarget": {
+     "kpiTargetId": "b960dce6-a1b5-4603-864d-c689fee34fc2",
+     "periodStart": "2025-01-01",
+     "periodEnd": "2025-12-31",
+     "targetValue": "95.0000",
+     "minimumValue": null,
+     "stretchValue": null,
+     "unit": null
+    }
+   },
+   {
+    "positionKpiRequirementId": null,
+    "positionId": null,
+    "kpiDefinitionId": "f78fbe0d-05f1-4d35-b61a-9087138d3560",
+    "kpiCode": "KPI-005",
+    "kpiName": "NPL Ratio",
+    "unit": "percentage",
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {},
+    "weight": "0",
+    "latestMeasuredValue": null,
+    "latestTargetValue": null,
+    "latestRecordedAt": null,
+    "assignedTarget": {
+     "kpiTargetId": "28b106d5-8874-51c9-b771-79c507cc6429",
+     "periodStart": "2026-01-01",
+     "periodEnd": "2026-12-31",
+     "targetValue": "3.5000",
+     "minimumValue": "5.0000",
+     "stretchValue": "2.5000",
+     "unit": "%"
+    }
+   }
+  ],
+  "total": 2
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con TEAM_LEADER pi\u00f9 USER"
+}

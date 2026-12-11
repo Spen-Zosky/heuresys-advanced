@@ -1,0 +1,168 @@
+posizione	unita	tipo_unita	fascia	titolari	vacante
+Responsabile della Funzione Internal Audit	Direzione Internal Audit	DEPARTMENT	MG-1	1	no
+Responsabile della Direzione Marketing e Comunicazione	Direzione Marketing e Comunicazione	DEPARTMENT	MG-1	1	no
+Responsabile della Direzione Tesoreria e Mercati	Direzione Tesoreria e Mercati	DEPARTMENT	MG-1	1	no
+Operatore Titoli	Direzione Tesoreria e Mercati	DEPARTMENT	PR-1	1	no
+Sistemista	Direzione Infrastrutture	DEPARTMENT		0	sì
+Analista Crediti	Ufficio Crediti PMI	OFFICE		0	sì
+Responsabile Ufficio Consulenza Clienti e Fidi	Filiale Como	BRANCH	PR-1	1	no
+Cassiere	Filiale Brescia Centro	BRANCH	SP-1	1	no
+Responsabile Ufficio Sportello e Cassa	Filiale Brescia Centro	BRANCH	PR-2	1	no
+Responsabile Ufficio Sportello e Cassa	Filiale Bergamo Centro	BRANCH	PR-2	1	no
+Cassiere	Filiale Bergamo Centro	BRANCH	SP-1	1	no
+Cassiere	Filiale Bergamo Centro	BRANCH	SP-1	1	no
+Responsabile Ufficio Consulenza Clienti e Fidi	Filiale Brescia Centro	BRANCH	PR-1	1	no
+Responsabile Ufficio Consulenza Clienti e Fidi	Filiale Bergamo Centro	BRANCH	PR-1	1	no
+Cassiere	Filiale Brescia Centro	BRANCH	PR-2	1	no
+Responsabile Ufficio Consulenza Clienti e Fidi	Filiale Monza	BRANCH	PR-1	1	no
+Responsabile Ufficio Sportello e Cassa	Filiale Dalmine	BRANCH	PR-2	1	no
+Responsabile della Direzione Risorse Umane	Direzione Risorse Umane	DEPARTMENT		1	no
+Responsabile della Direzione Rete Commerciale	Direzione Rete Commerciale	DEPARTMENT	MG-2	1	no
+Addetto Amministrazione del Personale	Ufficio Amministrazione del Personale	OFFICE		0	sì
+Specialista Formazione e Sviluppo	Ufficio Sviluppo e Formazione	OFFICE		0	sì
+Responsabile della Divisione Risorse Umane e Organizzazione	Divisione Risorse Umane e Organizzazione	DIVISION	EX-2	1	no
+Responsabile della Funzione Risk Management	Direzione Gestione dei Rischi	DEPARTMENT	EX-2	1	no
+Responsabile della Divisione Crediti	Divisione Crediti	DIVISION	EX-2	1	no
+Responsabile della Direzione Pagamenti	Direzione Pagamenti	DEPARTMENT	MG-2	1	no
+Operatore Titoli	Direzione Tesoreria e Mercati	DEPARTMENT	PR-1	1	no
+Specialista Pagamenti	Direzione Pagamenti	DEPARTMENT	PR-3	1	no
+Responsabile Ufficio Sportello e Cassa	Filiale Milano Porta Romana	BRANCH	SP-1	1	no
+Responsabile Ufficio Sportello e Cassa	Filiale Milano Centro	BRANCH	SP-1	1	no
+Responsabile Ufficio Sportello e Cassa	Filiale Como	BRANCH	PR-2	1	no
+Specialista Assistenza Clienti e Gestione Reclami	Direzione Governo e Supporto Rete	DEPARTMENT	MG-2	1	no
+Addetto Customer Care e Qualità	Direzione Governo e Supporto Rete	DEPARTMENT	PR-1	1	no
+Analista Bilancio e Segnalazioni	Direzione Bilancio e Segnalazioni	DEPARTMENT	PR-2	1	no
+Responsabile della Direzione Back Office	Direzione Back Office	DEPARTMENT	MG-2	1	no
+Legale	Direzione Affari Legali e Societari	DEPARTMENT	PR-3	1	no
+Responsabile della Funzione Compliance	Direzione Compliance e Protezione Dati	DEPARTMENT	MG-1	1	no
+Analista Monitoraggio Crediti	Direzione Monitoraggio e Crediti Deteriorati	DEPARTMENT	PR-2	1	no
+Responsabile Ufficio Consulenza Clienti e Fidi	Filiale Milano Porta Romana	BRANCH	MG-2	1	no
+Analista Crediti	Ufficio Crediti Retail	OFFICE	PR-2	1	no
+Analista Rischio	Direzione Gestione dei Rischi	DEPARTMENT	PR-2	1	no
+Specialista Sviluppo Commerciale	Direzione Rete Commerciale	DEPARTMENT	PR-1	1	no
+Specialista Marketing e Comunicazione	Direzione Marketing e Comunicazione	DEPARTMENT	PR-1	1	no
+Analista Monitoraggio Crediti	Direzione Monitoraggio e Crediti Deteriorati	DEPARTMENT	PR-2	1	no
+Gestore Recupero Crediti	Direzione Monitoraggio e Crediti Deteriorati	DEPARTMENT	PR-1	1	no
+Gestore Recupero Crediti	Direzione Monitoraggio e Crediti Deteriorati	DEPARTMENT	PR-1	1	no
+Coordinatore territoriale Milano e Provincia	Direzione Rete Commerciale	DEPARTMENT	MG-2	1	no
+Responsabile della Direzione Organizzazione e Processi	Direzione Organizzazione e Processi	DEPARTMENT	MG-2	1	no
+Responsabile dell'Ufficio Amministrazione del Personale	Ufficio Amministrazione del Personale	OFFICE	MG-2	1	no
+Responsabile dell'Ufficio Sviluppo e Formazione	Ufficio Sviluppo e Formazione	OFFICE	PR-1	1	no
+Responsabile della Direzione Governo e Supporto Rete	Direzione Governo e Supporto Rete	DEPARTMENT	MG-2	1	no
+Responsabile della Direzione Monitoraggio e Crediti Deteriorati	Direzione Monitoraggio e Crediti Deteriorati	DEPARTMENT	MG-2	1	no
+Responsabile della Direzione Affari Legali e Societari	Direzione Affari Legali e Societari	DEPARTMENT	MG-2	1	no
+Responsabile dell'Ufficio Crediti PMI	Ufficio Crediti PMI	OFFICE	MG-2	1	no
+Direttore di Filiale	Filiale Varese	BRANCH	MG-2	1	no
+Direttore di Filiale	Filiale Brescia Centro	BRANCH	MG-2	1	no
+Direttore di Filiale	Filiale Como	BRANCH	MG-2	1	no
+Direttore di Filiale	Filiale Milano Centro	BRANCH	MG-2	1	no
+Direttore di Filiale	Filiale Sesto San Giovanni	BRANCH	MG-2	1	no
+Direttore di Filiale	Filiale Dalmine	BRANCH	MG-2	1	no
+Responsabile Ufficio Sportello e Cassa	Filiale Sesto San Giovanni	BRANCH	SP-1	1	no
+Addetto Amministrazione del Personale	Ufficio Amministrazione del Personale	OFFICE	PR-2	0	sì
+Responsabile della Divisione IT & Digital	Divisione IT & Digital	DIVISION	EX-2	1	no
+Responsabile Gestione Cassa e Pagamenti	Direzione Governo e Supporto Rete	DEPARTMENT		0	sì
+Responsabile Ufficio Consulenza Clienti e Fidi	Filiale Milano Centro	BRANCH		0	sì
+Cassiere	Filiale Monza	BRANCH	SP-1	1	no
+Cassiere	Filiale Sesto San Giovanni	BRANCH		0	sì
+Consulente Clientela	Filiale Bergamo Centro	BRANCH		0	sì
+Responsabile della Direzione Infrastrutture	Direzione Infrastrutture	DEPARTMENT	IT-2	1	no
+Gestore Piccole Imprese	Filiale Milano Sempione	BRANCH	PR-1	1	no
+Consulente Clientela	Filiale Milano Porta Romana	BRANCH	PR-1	1	no
+Gestore Piccole Imprese	Filiale Monza	BRANCH	SP-1	1	no
+Specialista Compliance	Direzione Compliance e Protezione Dati	DEPARTMENT	PR-1	1	no
+Direttore Generale	RTL Bank S.p.A.	HEADQUARTERS	EX-1	1	no
+Consulente Clientela	Filiale Milano Centro	BRANCH	PR-1	1	no
+Gestore Recupero Crediti	Direzione Monitoraggio e Crediti Deteriorati	DEPARTMENT	PR-1	1	no
+Consulente Clientela	Filiale Milano Sempione	BRANCH	PR-1	1	no
+Specialista Marketing e Comunicazione	Direzione Marketing e Comunicazione	DEPARTMENT	PR-1	1	no
+Responsabile Ufficio Consulenza Clienti e Fidi	Filiale Varese	BRANCH	PR-2	1	no
+Cassiere	Filiale Como	BRANCH	PR-2	1	no
+Gestore Piccole Imprese	Filiale Bergamo Centro	BRANCH	PR-2	1	no
+Analista Rischio	Direzione Gestione dei Rischi	DEPARTMENT	PR-2	1	no
+Cassiere	Filiale Varese	BRANCH	SP-1	1	no
+Analista Crediti	Ufficio Crediti PMI	OFFICE	PR-2	1	no
+Analista Bilancio e Segnalazioni	Direzione Bilancio e Segnalazioni	DEPARTMENT	PR-2	1	no
+Consulente Clientela	Filiale Brescia Centro	BRANCH	PR-2	1	no
+Gestore Piccole Imprese	Filiale Sesto San Giovanni	BRANCH	PR-2	1	no
+Consulente Clientela	Filiale Milano Porta Romana	BRANCH	PR-1	1	no
+Gestore Piccole Imprese	Filiale Milano Porta Romana	BRANCH	PR-1	1	no
+Responsabile Ufficio Sportello e Cassa	Filiale Varese	BRANCH	PR-2	1	no
+Gestore Piccole Imprese	Filiale Como	BRANCH	PR-2	1	no
+Cassiere	Filiale Milano Sempione	BRANCH	SP-1	1	no
+Consulente Clientela	Filiale Bergamo Centro	BRANCH	PR-1	1	no
+Operatore Cambi	Direzione Tesoreria e Mercati	DEPARTMENT	PR-1	1	no
+Cassiere	Filiale Dalmine	BRANCH	PR-2	1	no
+Responsabile Ufficio Consulenza Clienti e Fidi	Filiale Sesto San Giovanni	BRANCH	PR-1	1	no
+Specialista Back Office	Direzione Back Office	DEPARTMENT	PR-3	1	no
+Sistemista	Direzione Infrastrutture	DEPARTMENT	IT-2	1	no
+Legale	Direzione Affari Legali e Societari	DEPARTMENT	PR-1	1	no
+Analista Monitoraggio Crediti	Direzione Monitoraggio e Crediti Deteriorati	DEPARTMENT	PR-2	1	no
+Consulente di Filiale	Filiale Brescia Centro	BRANCH	PR-2	1	no
+Specialista Sviluppo Vendite	Direzione Rete Commerciale	DEPARTMENT	PR-1	1	no
+Specialista Qualità e Supporto Rete	Direzione Governo e Supporto Rete	DEPARTMENT	PR-2	1	no
+Sviluppatore Software	Direzione Sviluppo Software e Canali Digitali	DEPARTMENT	IT-2	1	no
+Sviluppatore Software	Direzione Sviluppo Software e Canali Digitali	DEPARTMENT	IT-2	1	no
+Responsabile Ufficio Sportello e Cassa	Filiale Monza	BRANCH	SP-1	1	no
+Responsabile della Direzione Bilancio e Segnalazioni	Direzione Bilancio e Segnalazioni	DEPARTMENT	MG-2	1	no
+Analista Finanziario	Direzione Tesoreria e Mercati	DEPARTMENT	PR-2	1	no
+Cassiere	Filiale Monza	BRANCH	SP-1	1	no
+Analista Crediti	Ufficio Crediti PMI	OFFICE	PR-2	1	no
+Consulente Clientela	Filiale Bergamo Centro	BRANCH	PR-2	1	no
+Specialista Sviluppo Commerciale	Direzione Rete Commerciale	DEPARTMENT	PR-1	1	no
+Analista Crediti	Ufficio Crediti Retail	OFFICE	PR-2	1	no
+Responsabile Ufficio Consulenza Clienti e Fidi	Filiale Milano Sempione	BRANCH	PR-1	1	no
+Cassiere	Filiale Milano Centro	BRANCH	SP-1	1	no
+Analista Crediti	Ufficio Crediti PMI	OFFICE	PR-2	1	no
+Gestore Piccole Imprese	Filiale Dalmine	BRANCH	PR-2	1	no
+Responsabile Gestione Rischi	Direzione Gestione dei Rischi	DEPARTMENT		1	no
+Specialista Pagamenti	Direzione Pagamenti	DEPARTMENT	PR-3	1	no
+Sviluppatore Software	Direzione Sviluppo Software e Canali Digitali	DEPARTMENT	IT-2	1	no
+Direttore di Filiale	Filiale Milano Sempione	BRANCH	MG-2	1	no
+Consulente Clientela	Filiale Milano Centro	BRANCH	PR-1	1	no
+Coordinatore territoriale Brescia-Bergamo	Direzione Rete Commerciale	DEPARTMENT	MG-2	1	no
+Specialista Qualità e Supporto Rete	Direzione Governo e Supporto Rete	DEPARTMENT	PR-2	1	no
+Specialista Compliance	Direzione Antiriciclaggio	DEPARTMENT	PR-1	1	no
+Addetto Chiusura Conti	Direzione Back Office	DEPARTMENT	PR-3	1	no
+Cassiere	Filiale Sesto San Giovanni	BRANCH	SP-1	1	no
+Cassiere	Filiale Milano Porta Romana	BRANCH	SP-1	1	no
+Cassiere	Filiale Milano Porta Romana	BRANCH	SP-1	1	no
+Responsabile Ufficio Sportello e Cassa	Filiale Milano Sempione	BRANCH	SP-1	1	no
+Specialista Pagamenti	Direzione Pagamenti	DEPARTMENT	PR-2	1	no
+Cassiere	Filiale Milano Centro	BRANCH	SP-1	1	no
+Cassiere	Filiale Sesto San Giovanni	BRANCH	SP-1	1	no
+Gestore Recupero Crediti	Direzione Monitoraggio e Crediti Deteriorati	DEPARTMENT	PR-1	1	no
+Sistemista	Direzione Infrastrutture	DEPARTMENT	PR-2	1	no
+Cassiere	Filiale Milano Sempione	BRANCH	SP-1	1	no
+Specialista Pagamenti	Direzione Pagamenti	DEPARTMENT	PR-2	1	no
+Responsabile Ufficio Consulenza Clienti e Fidi	Filiale Dalmine	BRANCH	PR-1	1	no
+Gestore Piccole Imprese	Filiale Varese	BRANCH	PR-2	1	no
+Specialista Back Office	Direzione Back Office	DEPARTMENT	PR-3	1	no
+Consulente di Filiale	Filiale Brescia Centro	BRANCH	PR-2	1	no
+Operatore di Sportello e Cassa	Filiale Sesto San Giovanni	BRANCH	SP-1	1	no
+Specialista Sviluppo Vendite	Direzione Rete Commerciale	DEPARTMENT	PR-1	1	no
+Responsabile dell'Ufficio Crediti Retail	Ufficio Crediti Retail	OFFICE	MG-2	1	no
+Responsabile della Funzione Antiriciclaggio	Direzione Antiriciclaggio	DEPARTMENT	EX-2	1	no
+Responsabile della Direzione Istruttoria ed Erogazione	Direzione Istruttoria ed Erogazione	DEPARTMENT	MG-1	1	no
+Direttore di Filiale	Filiale Milano Porta Romana	BRANCH	MG-2	1	no
+Direttore di Filiale	Filiale Monza	BRANCH	MG-2	1	no
+Gestore Piccole Imprese	Filiale Milano Centro	BRANCH	PR-1	1	no
+Analista Crediti	Ufficio Crediti Retail	OFFICE	PR-2	1	no
+Addetto Mantenimento Conti	Direzione Back Office	DEPARTMENT	PR-3	1	no
+Specialista Pagamenti	Direzione Pagamenti	DEPARTMENT	PR-2	1	no
+Responsabile della Divisione Operations	Divisione Operations	DIVISION	EX-2	1	no
+Operatore di Sportello e Cassa	Filiale Milano Sempione	BRANCH	SP-1	1	no
+Direttore di Filiale	Filiale Bergamo Centro	BRANCH	MG-2	1	no
+Analista Bilancio e Segnalazioni	Direzione Bilancio e Segnalazioni	DEPARTMENT	PR-2	1	no
+Specialista Back Office	Direzione Back Office	DEPARTMENT	PR-2	1	no
+Internal Auditor	Direzione Internal Audit	DEPARTMENT	PR-1	1	no
+Specialista Back Office	Direzione Back Office	DEPARTMENT	PR-2	1	no
+Internal Auditor	Direzione Internal Audit	DEPARTMENT	PR-1	1	no
+Specialista Back Office	Direzione Back Office	DEPARTMENT	PR-2	1	no
+Analista Bilancio e Segnalazioni	Direzione Bilancio e Segnalazioni	DEPARTMENT	PR-2	1	no
+Auditor	Direzione Internal Audit	DEPARTMENT	PR-1	1	no
+Analista Crediti	Ufficio Crediti PMI	OFFICE	PR-2	1	no
+Responsabile della Direzione Sviluppo Software e Canali Digitali	Direzione Sviluppo Software e Canali Digitali	DEPARTMENT	IT-2	1	no
+Specialista Back Office	Direzione Back Office	DEPARTMENT	PR-3	1	no
+Responsabile della Divisione Finanza e Amministrazione	Divisione Finanza e Amministrazione	DIVISION	EX-2	1	no
+Responsabile della Divisione Retail Banking	Divisione Retail Banking	DIVISION	EX-2	1	no

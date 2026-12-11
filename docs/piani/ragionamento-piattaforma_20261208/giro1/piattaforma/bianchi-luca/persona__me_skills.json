@@ -1,0 +1,103 @@
+{
+ "vista": "persona",
+ "profilo": "PROCESS_OWNER",
+ "chi": "Bianchi, Luca",
+ "metodo": "GET",
+ "path": "/v1/me/skills",
+ "stato": 200,
+ "ms": 14,
+ "raccolto_il": "2026-12-08T06:15:46.794Z",
+ "corpo": {
+  "items": [
+   {
+    "userSkillEvidenceId": "dffd9951-503d-431f-b8c5-82944d467bf7",
+    "skillId": "5c9a6827-c5f1-4456-bd79-d61e05eb770c",
+    "skillCode": "ESCO::86f35916-3e21-4cba-82a7-993c59aa6925",
+    "skillName": "gestione progetti",
+    "declaredProficiency": "COMPETENT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2026-03-19T16:10:00.000Z",
+    "score": 0.8,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "0e772913-a664-4a85-a6ba-d7c88a546f0f",
+    "skillId": "a6b3b9a1-7174-453b-acce-3d23b593129a",
+    "skillCode": "ESCO::b97ba676-0a19-423c-a511-304e8ee95810",
+    "skillName": "applicare le competenze tecniche di comunicazione",
+    "declaredProficiency": "COMPETENT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2026-02-18T15:56:00.000Z",
+    "score": 0.8,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "482e53e3-1569-4c9b-a887-4f24ef6ab3f6",
+    "skillId": "e7b19c3a-a0fd-4416-b950-49da6164b0b5",
+    "skillCode": "ESCO::23db7b95-0123-48da-97ed-83246abfc65f",
+    "skillName": "principi di leadership",
+    "declaredProficiency": "PROFICIENT",
+    "source": "MANAGER_ASSESSMENT",
+    "assessedAt": "2026-02-13T14:03:00.000Z",
+    "score": 0.9,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "6224b42c-48b7-4538-8b8d-4264bde84de0",
+    "skillId": "529690d9-b4c4-4205-9e5d-50d2f0e367ed",
+    "skillCode": "ESCO::4add525a-ea16-4146-b237-8f4dba8a5f31",
+    "skillName": "capacità di negoziazione",
+    "declaredProficiency": "COMPETENT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2025-09-01T09:53:00.000Z",
+    "score": 0.8,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "a70d3ba2-4faf-41c7-ab8d-6dbcf915496c",
+    "skillId": "c45b708d-ae53-420f-b770-aa430ac90ef6",
+    "skillCode": "ESCO::54113357-7c20-46ab-9503-9c8ab3e2291d",
+    "skillName": "gestire il cambiamento",
+    "declaredProficiency": "COMPETENT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2024-09-02T11:26:00.000Z",
+    "score": 0.8,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "c62d9d18-44b7-4aa8-bca4-b2673ad75095",
+    "skillId": "0b7c15b5-b628-4279-b53a-e8ccfe171038",
+    "skillCode": "ESCO::d5ec3844-f23c-4f10-a923-0af4cd60428f",
+    "skillName": "gestione dei fornitori",
+    "declaredProficiency": "COMPETENT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2024-09-02T10:43:00.000Z",
+    "score": 0.8,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "377d9d3e-0883-4f76-9cb2-edf8870876e1",
+    "skillId": "fa1322bb-3924-40ed-b517-13d37c6bed1b",
+    "skillCode": "ESCO::872e7e8f-3214-42a2-b81e-bfba53e6ab8b",
+    "skillName": "gestione del personale",
+    "declaredProficiency": "PROFICIENT",
+    "source": "MANAGER_ASSESSMENT",
+    "assessedAt": "2024-08-26T12:49:00.000Z",
+    "score": 0.9,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "a61a46c2-74e9-4498-9fe7-2833f1d04ce0",
+    "skillId": "9d9eecca-de01-43cc-8e1f-774ee70a8dc3",
+    "skillCode": "ESCO::b1493ec0-cb42-407d-9ad6-96c34f77438b",
+    "skillName": "pensare in modo analitico",
+    "declaredProficiency": "COMPETENT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2024-05-20T10:44:00.000Z",
+    "score": 0.8,
+    "comment": null
+   }
+  ],
+  "total": 8
+ }
+}

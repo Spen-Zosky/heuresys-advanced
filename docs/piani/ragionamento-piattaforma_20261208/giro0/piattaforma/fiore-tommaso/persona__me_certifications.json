@@ -1,0 +1,157 @@
+{
+ "vista": "persona",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fiore, Tommaso",
+ "metodo": "GET",
+ "path": "/v1/me/certifications",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T04:04:21.596Z",
+ "corpo": {
+  "items": [
+   {
+    "userCertificationId": "d0cbf118-f4c0-4779-8adb-055ef825063b",
+    "name": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+    "issuer": "INAIL",
+    "issuedDate": "2026-11-11",
+    "expiresDate": "2031-11-11",
+    "credentialId": null,
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "allinea": "N",
+     "validity_months": "60"
+    },
+    "createdAt": "2026-11-11T17:42:04.996Z",
+    "updatedAt": "2026-11-11T17:42:04.996Z"
+   },
+   {
+    "userCertificationId": "20e84416-914f-5b32-838e-02114c46106b",
+    "name": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+    "issuer": "INAIL",
+    "issuedDate": "2025-07-14",
+    "expiresDate": "2027-07-31",
+    "credentialId": "ATT-45295953B1",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 3
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "68c3ddf2-7e7e-413b-bae8-1c4ab4f3c028",
+    "name": "Chartered Financial Analyst (CFA)",
+    "issuer": "CFA Institute",
+    "issuedDate": "2024-12-07",
+    "expiresDate": "2029-01-02",
+    "credentialId": null,
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "verification_status": "unverified",
+     "legacy_employee_certification_id": "59c27f38-0e5f-407e-9fad-4c649e3295aa"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "07203904-7f99-5adf-842a-85eeb71c6097",
+    "name": "Sicurezza Base D.Lgs 81/08",
+    "issuer": "INAIL",
+    "issuedDate": "2023-07-23",
+    "expiresDate": "2028-07-30",
+    "credentialId": "ATT-C5173707BC",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 2
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "77c34125-a14b-5d41-862d-a6e5a344b07e",
+    "name": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+    "issuer": "INAIL",
+    "issuedDate": "2023-07-19",
+    "expiresDate": "2025-07-31",
+    "credentialId": "ATT-6C244618BC",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 2
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "522bbb53-7e51-54eb-afa9-9b2e5275c26d",
+    "name": "Certificazione EFPA European Financial Advisor (MiFID II)",
+    "issuer": "EFPA Italia",
+    "issuedDate": "2022-10-02",
+    "expiresDate": "2027-10-06",
+    "credentialId": "EFPA-EFA-A5E1D8AB",
+    "documentUri": null,
+    "metadata": {
+     "storia36": "C4",
+     "rinnovo_di": "648f18ba-7fe6-4255-9ac9-ff298413d4db",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T13:39:14.438Z",
+    "updatedAt": "2026-07-28T13:39:14.438Z"
+   },
+   {
+    "userCertificationId": "5a0a3e3f-80a7-5834-b08a-14496a1dce29",
+    "name": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+    "issuer": "INAIL",
+    "issuedDate": "2021-07-21",
+    "expiresDate": "2023-08-01",
+    "credentialId": "ATT-6B4DBC85A8",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "c9f97f3d-6f80-547a-87dd-e64e8cccae2a",
+    "name": "Sicurezza Base D.Lgs 81/08",
+    "issuer": "INAIL",
+    "issuedDate": "2018-07-15",
+    "expiresDate": "2023-08-01",
+    "credentialId": "ATT-F3DAEE78F7",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "648f18ba-7fe6-4255-9ac9-ff298413d4db",
+    "name": "Certificazione EFPA European Financial Advisor (MiFID II)",
+    "issuer": "EFPA Italia",
+    "issuedDate": "2017-10-08",
+    "expiresDate": "2022-10-07",
+    "credentialId": "EFPA-EFA-A5E1D8AB",
+    "documentUri": null,
+    "metadata": {},
+    "createdAt": "2026-07-21T21:21:41.251Z",
+    "updatedAt": "2026-07-21T21:21:41.251Z"
+   }
+  ],
+  "total": 9
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con BRANCH_MANAGER pi\u00f9 USER"
+}

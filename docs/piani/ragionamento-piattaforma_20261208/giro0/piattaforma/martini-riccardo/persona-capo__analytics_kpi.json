@@ -1,0 +1,501 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Martini, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/analytics/kpi",
+ "stato": 200,
+ "ms": 17,
+ "raccolto_il": "2026-12-08T04:05:06.223Z",
+ "corpo": {
+  "scope": {
+   "kind": "TEAM",
+   "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0"
+  },
+  "totalTargets": 356,
+  "distinctKpis": 80,
+  "byKpi": [
+   {
+    "kpiCode": "BP-002-KPI-01",
+    "kpiName": "Tempo elaborazione",
+    "targetsCount": 5,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "KPI1",
+    "kpiName": "Produttività",
+    "targetsCount": 43,
+    "avgAchievementPct": 82.89575923392613
+   },
+   {
+    "kpiCode": "KPI2",
+    "kpiName": "Qualità",
+    "targetsCount": 40,
+    "avgAchievementPct": 83.05147058823529
+   },
+   {
+    "kpiCode": "BP-008-KPI-03",
+    "kpiName": "Tasso di successo dei cambiamenti",
+    "targetsCount": 4,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "KPI3",
+    "kpiName": "Scadenze",
+    "targetsCount": 30,
+    "avgAchievementPct": 82.99568627450981
+   },
+   {
+    "kpiCode": "KPI-015",
+    "kpiName": "Automazione dei processi",
+    "targetsCount": 3,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "BP-002-KPI-02",
+    "kpiName": "Tasso errori",
+    "targetsCount": 3,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "KPI4",
+    "kpiName": "Clienti",
+    "targetsCount": 29,
+    "avgAchievementPct": 82.86490872210953
+   },
+   {
+    "kpiCode": "RISK-ACCURACY",
+    "kpiName": "Accuratezza della valutazione del rischio",
+    "targetsCount": 28,
+    "avgAchievementPct": 98.8157894736842
+   },
+   {
+    "kpiCode": "TXN-ACCURACY",
+    "kpiName": "Tasso di accuratezza delle transazioni",
+    "targetsCount": 22,
+    "avgAchievementPct": 99.14618547281864
+   },
+   {
+    "kpiCode": "REPORT-ACCURACY",
+    "kpiName": "Accuratezza della reportistica",
+    "targetsCount": 21,
+    "avgAchievementPct": 99.42539682539683
+   },
+   {
+    "kpiCode": "KPI-007",
+    "kpiName": "NPS clienti",
+    "targetsCount": 2,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "KPI-006",
+    "kpiName": "Cost-Income Ratio",
+    "targetsCount": 2,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "BP-008-KPI-01",
+    "kpiName": "Uptime",
+    "targetsCount": 2,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "KPI-009",
+    "kpiName": "IT Uptime",
+    "targetsCount": 2,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "AML-ALERTS",
+    "kpiName": "Tasso di risoluzione alert AML",
+    "targetsCount": 18,
+    "avgAchievementPct": 98.43197278911565
+   },
+   {
+    "kpiCode": "KPI-008",
+    "kpiName": "Cross-Selling Ratio",
+    "targetsCount": 15,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "AUM-GROWTH",
+    "kpiName": "Tasso di crescita AUM",
+    "targetsCount": 14,
+    "avgAchievementPct": 100.57142857142857
+   },
+   {
+    "kpiCode": "BP-010-KPI-03",
+    "kpiName": "Scostamento del conto economico della negoziazione in cambi",
+    "targetsCount": 12,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "BP-011-KPI-02",
+    "kpiName": "Tasso di completamento del piano di audit",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M076",
+    "kpiName": "Tempo di emissione del report finale di audit dopo il fieldwork",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M262",
+    "kpiName": "Percentuale di progetti IT consegnati in tempo o in anticipo",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M216",
+    "kpiName": "Tasso di riclassificazione del rating di credito",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M213",
+    "kpiName": "Tempo medio di approvazione delle pratiche di fido PMI",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M188",
+    "kpiName": "Percentuale di reclami sui servizi di pagamento gestiti entro i tempi massimi regolamentari",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M310",
+    "kpiName": "Indice di rischio rapina (numero di rapine per 100 filiali)",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M222",
+    "kpiName": "Liquidity Coverage Ratio (LCR)",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M115",
+    "kpiName": "Tempo medio di apertura di un nuovo conto deposito retail a sportello",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M172",
+    "kpiName": "FTE dedicati al servizio clienti per miliardo di euro di fatturato retail",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M197",
+    "kpiName": "Tasso di risoluzione al primo contatto (First Contact Resolution)",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M004",
+    "kpiName": "Tasso di crescita annua di raccolta e impieghi",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M239",
+    "kpiName": "Copertura del piano di succession planning per i ruoli critici",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M003",
+    "kpiName": "Redditività del capitale proprio (ROE)",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M273",
+    "kpiName": "Tasso di conformità delle patch di sicurezza",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M241",
+    "kpiName": "Net Promoter Score (NPS) per il servizio di supporto clienti HR",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M079",
+    "kpiName": "Percentuale di clienti B2B attivi a inizio anno diventati inattivi a fine anno",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "BP-010-KPI-01",
+    "kpiName": "Liquidity Coverage Ratio (LCR)",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M088",
+    "kpiName": "Rispetto delle scadenze interne di consegna dei dati grezzi agli analisti",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "KPI-001",
+    "kpiName": "Tasso di turnover",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "KPI-005",
+    "kpiName": "NPL Ratio",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M058",
+    "kpiName": "Numero di eccezioni (breaches) del backtesting VaR",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M207",
+    "kpiName": "Percentuale di reclami di primo livello gestiti in filiale entro 60 giorni",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M094",
+    "kpiName": "Cross-selling ratio (prodotti per cliente)",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M187",
+    "kpiName": "Percentuale di bonifici istantanei SEPA eseguiti entro 10 secondi 24/7",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M291",
+    "kpiName": "Tempo di ciclo in giorni lavorativi per elaborare la busta paga",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M002",
+    "kpiName": "Tasso di raggiungimento degli obiettivi economico-finanziari del piano strategico triennale",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M195",
+    "kpiName": "Costo overhead di gestione richieste e reclami clienti sul costo totale di processo",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M314",
+    "kpiName": "Indice di rischio rapina (numero di rapine per 100 filiali)",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M110",
+    "kpiName": "Percentuale della rete commerciale che raggiunge la quota di vendita assegnata",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M171",
+    "kpiName": "NPL ratio retail (tasso di decadimento crediti)",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M073",
+    "kpiName": "Tasso di esecuzione del piano annuale di audit",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M106",
+    "kpiName": "Tempo medio di delibera delle pratiche di finanziamento retail",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M206",
+    "kpiName": "Percentuale di clienti che si dichiarano soddisfatti",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M185",
+    "kpiName": "Percentuale di bonifici SEPA eseguiti entro il tempo massimo regolamentare (D+1)",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M145",
+    "kpiName": "Tempo medio di lavorazione delle pratiche di chiusura conto",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M095",
+    "kpiName": "Numero di proposte operative presentate a trimestre alla Direzione Vendite e Canali",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M214",
+    "kpiName": "Tempo medio di istruttoria dei fidi",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M292",
+    "kpiName": "Tasso di risoluzione al primo contatto per le richieste payroll",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M082",
+    "kpiName": "ROI medio delle campagne di marketing sul canale social media",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M209",
+    "kpiName": "NPS medio a 12 mesi del servizio clienti (filiale)",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M274",
+    "kpiName": "Tempo medio di applicazione delle patch critiche (MTTP)",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M212",
+    "kpiName": "Rapporto NPL (crediti deteriorati lordi su totale crediti lordi)",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M134",
+    "kpiName": "Tasso di errore nelle variazioni dati sui conti in gestione",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M013",
+    "kpiName": "Grado di conoscenza delle linee di indirizzo strategico tra i dipendenti",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M114",
+    "kpiName": "Punteggio di soddisfazione dei clienti e indice di raccomandazione (Net Promoter Score) sulla relazione commerciale",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M111",
+    "kpiName": "Percentuale di operazioni e richieste commerciali gestite tramite canali digitali",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M311",
+    "kpiName": "Percentuale di personale di filiale che ha completato la formazione antirapina annuale",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M265",
+    "kpiName": "Densità dei difetti nei rilasci core banking",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M131",
+    "kpiName": "Percentuale di tutte le transazioni retail completate tramite canali self-service",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M107",
+    "kpiName": "Tasso di deterioramento dei nuovi finanziamenti retail",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "BP-001-KPI-04",
+    "kpiName": "Volume erogato",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M081",
+    "kpiName": "ROI medio delle campagne di marketing sul canale sito web",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M283",
+    "kpiName": "Tempo di chiusura contabile mensile e produzione dei primi report di controllo di gestione",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M271",
+    "kpiName": "Tasso di difetti post-rilascio (defect escape rate)",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M246",
+    "kpiName": "Tasso di soddisfazione dei nuovi assunti per il processo di recruiting",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "KPI-013",
+    "kpiName": "Tempo di assunzione",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M318",
+    "kpiName": "Indice di rischio rapina (numero di rapine per 100 filiali)",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M315",
+    "kpiName": "Percentuale di personale di filiale che ha completato la formazione antirapina annuale",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M226",
+    "kpiName": "Liquidity Coverage Ratio (LCR)",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M221",
+    "kpiName": "Riduzione dello stock di NPL rispetto all'anno precedente",
+    "targetsCount": 1,
+    "avgAchievementPct": null
+   }
+  ],
+  "generatedAt": "2026-12-08T04:05:06.220Z"
+ }
+}

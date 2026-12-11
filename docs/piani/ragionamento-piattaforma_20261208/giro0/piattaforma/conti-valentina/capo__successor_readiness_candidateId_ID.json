@@ -1,0 +1,57 @@
+{
+ "vista": "capo",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/successor-readiness?candidateId=60719253-5379-564d-b2fb-67de8e690d7a",
+ "stato": 200,
+ "ms": 33,
+ "raccolto_il": "2026-12-08T03:58:11.133Z",
+ "corpo": {
+  "items": [
+   {
+    "successorReadinessId": "3d1b2a00-2fc6-5318-94fa-c5ad284ddccf",
+    "candidateId": "60719253-5379-564d-b2fb-67de8e690d7a",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "score": 57,
+    "horizon": "READY_2_YEARS",
+    "payload": {
+     "anno": 2025,
+     "metodo": "comitato nomine — valutazione annuale",
+     "storia36": "C5"
+    },
+    "assessedAt": "2025-11-21T23:00:00.000Z",
+    "createdAt": "2026-08-07T10:54:55.320Z"
+   },
+   {
+    "successorReadinessId": "5eaef582-0659-56ab-aed4-281a158e447e",
+    "candidateId": "60719253-5379-564d-b2fb-67de8e690d7a",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "score": 31,
+    "horizon": "NOT_READY",
+    "payload": {
+     "anno": 2024,
+     "metodo": "comitato nomine — valutazione annuale",
+     "storia36": "C5"
+    },
+    "assessedAt": "2024-11-20T23:00:00.000Z",
+    "createdAt": "2026-08-07T10:54:55.320Z"
+   },
+   {
+    "successorReadinessId": "a5268f86-2cfb-5b54-82dd-ad6d6e459208",
+    "candidateId": "60719253-5379-564d-b2fb-67de8e690d7a",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "score": 47,
+    "horizon": "NOT_READY",
+    "payload": {
+     "anno": 2023,
+     "metodo": "comitato nomine — valutazione annuale",
+     "storia36": "C5"
+    },
+    "assessedAt": "2023-11-18T23:00:00.000Z",
+    "createdAt": "2026-08-07T10:54:55.320Z"
+   }
+  ],
+  "total": 3
+ }
+}

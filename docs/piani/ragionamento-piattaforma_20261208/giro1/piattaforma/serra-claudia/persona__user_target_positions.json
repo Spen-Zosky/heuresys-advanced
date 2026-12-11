@@ -1,0 +1,300 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Serra, Claudia",
+ "metodo": "GET",
+ "path": "/v1/user-target-positions",
+ "stato": 200,
+ "ms": 10,
+ "raccolto_il": "2026-12-08T06:30:21.700Z",
+ "corpo": {
+  "items": [
+   {
+    "userTargetPositionId": "2ef1927b-7095-5f73-b0c6-2a560e73f847",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "74994558-9f53-4945-a000-d4fa53961539",
+    "positionId": "b72b9e04-6374-434d-b9be-9dd555d9c580",
+    "horizon": "MEDIUM_TERM",
+    "reviewStatus": "APPROVED",
+    "reviewerUserId": "3f849138-f3ae-41f4-ac50-1079ff760c5e",
+    "reviewNotes": "Obiettivo condiviso in sede di colloquio di sviluppo.",
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-08-07T10:54:55.320Z",
+    "updatedAt": "2026-08-07T10:54:55.320Z"
+   },
+   {
+    "userTargetPositionId": "4aee6986-1ed0-585e-b436-ec85e0c22e03",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "349c8315-037a-45c5-9a29-f6acff42883a",
+    "positionId": "77d1c0cf-4ac6-4bca-863e-0b2a227cfe0a",
+    "horizon": "SHORT_TERM",
+    "reviewStatus": "APPROVED",
+    "reviewerUserId": "eadde5b8-e8c6-411d-bdba-b2c2347fdf10",
+    "reviewNotes": "Obiettivo condiviso in sede di colloquio di sviluppo.",
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-08-07T10:54:55.320Z",
+    "updatedAt": "2026-08-07T10:54:55.320Z"
+   },
+   {
+    "userTargetPositionId": "9312acd5-6a87-548b-a965-831d72ffa627",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "f174e0d6-0436-4477-85f6-5384d27feacf",
+    "positionId": "f64aeb3f-ba94-4837-b281-bc227a39fb5e",
+    "horizon": "LONG_TERM",
+    "reviewStatus": "APPROVED",
+    "reviewerUserId": "3f849138-f3ae-41f4-ac50-1079ff760c5e",
+    "reviewNotes": "Obiettivo condiviso in sede di colloquio di sviluppo.",
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-08-07T10:54:55.320Z",
+    "updatedAt": "2026-08-07T10:54:55.320Z"
+   },
+   {
+    "userTargetPositionId": "96853007-6f7b-58bd-bd12-5ca9bba72d09",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "c3a88ffe-9ff8-42f9-96fc-03bfedcdc0a4",
+    "positionId": "be2d66bf-de31-49de-9c9b-61dd9e742995",
+    "horizon": "SHORT_TERM",
+    "reviewStatus": "APPROVED",
+    "reviewerUserId": "3f849138-f3ae-41f4-ac50-1079ff760c5e",
+    "reviewNotes": "Obiettivo condiviso in sede di colloquio di sviluppo.",
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-08-07T10:54:55.320Z",
+    "updatedAt": "2026-08-07T10:54:55.320Z"
+   },
+   {
+    "userTargetPositionId": "9f381eb4-eda3-5559-acdb-bec4b8d5f6ab",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "6e815bb9-81f3-46b5-b234-0d807fdbe518",
+    "positionId": "e57850a7-9396-47e2-83b3-22ffc299bb1b",
+    "horizon": "MEDIUM_TERM",
+    "reviewStatus": "APPROVED",
+    "reviewerUserId": "eadde5b8-e8c6-411d-bdba-b2c2347fdf10",
+    "reviewNotes": "Obiettivo condiviso in sede di colloquio di sviluppo.",
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-08-07T10:54:55.320Z",
+    "updatedAt": "2026-08-07T10:54:55.320Z"
+   },
+   {
+    "userTargetPositionId": "b0823381-6b72-5234-ad12-291563eec521",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "b0f41f94-5b8f-4105-bb00-c73e2072a4bc",
+    "positionId": "ee1cbdc5-3c02-4fdd-bf9d-4c0858704e4c",
+    "horizon": "MEDIUM_TERM",
+    "reviewStatus": "APPROVED",
+    "reviewerUserId": "7469f887-163d-4dce-ac22-e4105325e9b1",
+    "reviewNotes": "Obiettivo condiviso in sede di colloquio di sviluppo.",
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-08-07T10:54:55.320Z",
+    "updatedAt": "2026-08-07T10:54:55.320Z"
+   },
+   {
+    "userTargetPositionId": "f5e115f2-524d-52e1-9b3b-990dfa9434f6",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "3f849138-f3ae-41f4-ac50-1079ff760c5e",
+    "positionId": "c88ab166-42a5-4732-baf0-c98a1eb96d8e",
+    "horizon": "SHORT_TERM",
+    "reviewStatus": "APPROVED",
+    "reviewerUserId": "b0f41f94-5b8f-4105-bb00-c73e2072a4bc",
+    "reviewNotes": "Obiettivo condiviso in sede di colloquio di sviluppo.",
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-08-07T10:54:55.320Z",
+    "updatedAt": "2026-08-07T10:54:55.320Z"
+   },
+   {
+    "userTargetPositionId": "1a8cbf10-5422-557d-8e57-7fed1c47e7c9",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "b0f41f94-5b8f-4105-bb00-c73e2072a4bc",
+    "positionId": "9b1779f0-570c-46ce-a4fd-7ee1a213c794",
+    "horizon": "MEDIUM_TERM",
+    "reviewStatus": "APPROVED",
+    "reviewerUserId": "9f018d3b-438c-490f-85d3-dfb0723b6426",
+    "reviewNotes": "Obiettivo condiviso in sede di colloquio di sviluppo.",
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-07-28T20:01:07.036Z",
+    "updatedAt": "2026-07-28T20:01:07.036Z"
+   },
+   {
+    "userTargetPositionId": "8019d9f9-9d6c-5be7-bb2a-e22d6e97d753",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "3f849138-f3ae-41f4-ac50-1079ff760c5e",
+    "positionId": "f1ddb5eb-8cad-4737-8639-d6c8a5400c8a",
+    "horizon": "SHORT_TERM",
+    "reviewStatus": "APPROVED",
+    "reviewerUserId": "b2dac9be-e545-4419-9893-4f2b94a6c561",
+    "reviewNotes": "Obiettivo condiviso in sede di colloquio di sviluppo.",
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-07-28T20:01:07.036Z",
+    "updatedAt": "2026-08-07T02:24:22.395Z"
+   },
+   {
+    "userTargetPositionId": "f110f515-7de6-550e-85d6-e9c9c339b815",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "eadde5b8-e8c6-411d-bdba-b2c2347fdf10",
+    "positionId": "f900f027-79eb-5109-a175-44e6273c83b3",
+    "horizon": "SHORT_TERM",
+    "reviewStatus": "PENDING_REVIEW",
+    "reviewerUserId": "0281ede2-04fe-43fe-b8da-b75c5e320d85",
+    "reviewNotes": null,
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-07-28T20:01:07.036Z",
+    "updatedAt": "2026-07-28T20:01:07.036Z"
+   },
+   {
+    "userTargetPositionId": "217fcba3-2d02-5d19-91a9-e4a6d20f4125",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "3f849138-f3ae-41f4-ac50-1079ff760c5e",
+    "positionId": "4f1bd910-cfed-4c91-aed6-95742f4e0883",
+    "horizon": "SHORT_TERM",
+    "reviewStatus": "APPROVED",
+    "reviewerUserId": "b2dac9be-e545-4419-9893-4f2b94a6c561",
+    "reviewNotes": "Obiettivo condiviso in sede di colloquio di sviluppo.",
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-07-28T16:27:02.629Z",
+    "updatedAt": "2026-08-07T02:24:22.395Z"
+   },
+   {
+    "userTargetPositionId": "2418ff9c-d3a4-527d-b89e-838b42d09f75",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "74994558-9f53-4945-a000-d4fa53961539",
+    "positionId": "f1ddb5eb-8cad-4737-8639-d6c8a5400c8a",
+    "horizon": "MEDIUM_TERM",
+    "reviewStatus": "APPROVED",
+    "reviewerUserId": "4e4e3982-9466-4e3a-9891-fb7667ad62fc",
+    "reviewNotes": "Obiettivo condiviso in sede di colloquio di sviluppo.",
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-07-28T16:27:02.629Z",
+    "updatedAt": "2026-08-07T02:24:22.395Z"
+   },
+   {
+    "userTargetPositionId": "364439df-16a5-5ed3-a1b3-3f55c75a7661",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "eadde5b8-e8c6-411d-bdba-b2c2347fdf10",
+    "positionId": "4f1bd910-cfed-4c91-aed6-95742f4e0883",
+    "horizon": "SHORT_TERM",
+    "reviewStatus": "PENDING_REVIEW",
+    "reviewerUserId": "0281ede2-04fe-43fe-b8da-b75c5e320d85",
+    "reviewNotes": null,
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-07-28T16:27:02.629Z",
+    "updatedAt": "2026-08-07T02:24:22.395Z"
+   },
+   {
+    "userTargetPositionId": "537be326-cadb-50e4-9490-9a4b276c49f0",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "f174e0d6-0436-4477-85f6-5384d27feacf",
+    "positionId": "f1ddb5eb-8cad-4737-8639-d6c8a5400c8a",
+    "horizon": "LONG_TERM",
+    "reviewStatus": "APPROVED",
+    "reviewerUserId": "4e4e3982-9466-4e3a-9891-fb7667ad62fc",
+    "reviewNotes": "Obiettivo condiviso in sede di colloquio di sviluppo.",
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-07-28T16:27:02.629Z",
+    "updatedAt": "2026-08-07T02:24:22.395Z"
+   },
+   {
+    "userTargetPositionId": "5a5ad13b-6f1c-5981-a74b-cbdf1b46b471",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "cf26b6a2-262f-4078-aa3d-67877798c006",
+    "positionId": "0fd4ab05-02b6-41d8-9292-491f144f5442",
+    "horizon": "MEDIUM_TERM",
+    "reviewStatus": "APPROVED",
+    "reviewerUserId": "52c2c343-687c-4d35-9d83-9679dcc8628e",
+    "reviewNotes": "Obiettivo condiviso in sede di colloquio di sviluppo.",
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-07-28T16:27:02.629Z",
+    "updatedAt": "2026-08-07T02:24:22.395Z"
+   },
+   {
+    "userTargetPositionId": "65db75b9-465f-55c9-b7fc-5102c8dbe855",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "dde33a15-80cf-4bec-ab3c-4417f81894f6",
+    "positionId": "f1cffdcd-c4cd-4b4b-b370-c55016ef1661",
+    "horizon": "LONG_TERM",
+    "reviewStatus": "APPROVED",
+    "reviewerUserId": "52c2c343-687c-4d35-9d83-9679dcc8628e",
+    "reviewNotes": "Obiettivo condiviso in sede di colloquio di sviluppo.",
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-07-28T16:27:02.629Z",
+    "updatedAt": "2026-08-07T02:24:22.395Z"
+   },
+   {
+    "userTargetPositionId": "bad03567-dfd8-5239-8e94-f8f40af4d505",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "349c8315-037a-45c5-9a29-f6acff42883a",
+    "positionId": "77d1c0cf-4ac6-4bca-863e-0b2a227cfe0a",
+    "horizon": "SHORT_TERM",
+    "reviewStatus": "APPROVED",
+    "reviewerUserId": "8ad063af-4b84-48e9-a3e3-50ca80074d71",
+    "reviewNotes": "Obiettivo condiviso in sede di colloquio di sviluppo.",
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-07-28T16:27:02.629Z",
+    "updatedAt": "2026-08-07T02:24:22.395Z"
+   },
+   {
+    "userTargetPositionId": "ead1b556-1a8c-588f-a474-2ceee102cfe9",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "c3a88ffe-9ff8-42f9-96fc-03bfedcdc0a4",
+    "positionId": "f1ddb5eb-8cad-4737-8639-d6c8a5400c8a",
+    "horizon": "SHORT_TERM",
+    "reviewStatus": "APPROVED",
+    "reviewerUserId": "7cfe0e64-18b6-4939-a690-afea3a3ff249",
+    "reviewNotes": "Obiettivo condiviso in sede di colloquio di sviluppo.",
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-07-28T16:27:02.629Z",
+    "updatedAt": "2026-08-07T02:24:22.395Z"
+   },
+   {
+    "userTargetPositionId": "fc913469-b1c9-50af-ac6b-cdb2f109a75c",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "6e815bb9-81f3-46b5-b234-0d807fdbe518",
+    "positionId": "32778617-1ddc-595a-a2b0-e7d2c3ac16a1",
+    "horizon": "MEDIUM_TERM",
+    "reviewStatus": "APPROVED",
+    "reviewerUserId": "b0f41f94-5b8f-4105-bb00-c73e2072a4bc",
+    "reviewNotes": "Obiettivo condiviso in sede di colloquio di sviluppo.",
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-07-28T16:27:02.629Z",
+    "updatedAt": "2026-07-28T16:27:02.629Z"
+   }
+  ],
+  "total": 19
+ }
+}

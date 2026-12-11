@@ -1,0 +1,127 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/talent-review/readiness?userId=9f018d3b-438c-490f-85d3-dfb0723b6426",
+ "stato": 200,
+ "ms": 11,
+ "raccolto_il": "2026-12-08T06:20:01.535Z",
+ "corpo": {
+  "items": [],
+  "total": 0,
+  "equita": {
+   "esito": "NON_SUPERATO",
+   "raccomandabile": false,
+   "metodo": "equita-quattro-quinti@1.1.0",
+   "soglia": 0.8,
+   "minimoGruppo": 5,
+   "esitoFavorevole": "PRONTO_ENTRO_6_MESI",
+   "persone": 88,
+   "tratti": [
+    {
+     "tratto": "GENERE",
+     "esito": "SUPERATO",
+     "rapporto": 0.95,
+     "gruppoMenoFavorito": "MALE",
+     "gruppoPiuFavorito": "FEMALE",
+     "gruppi": [
+      {
+       "gruppo": "FEMALE",
+       "quota": 0.21,
+       "confrontato": true
+      },
+      {
+       "gruppo": "MALE",
+       "quota": 0.2,
+       "confrontato": true
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "ETA",
+     "esito": "NON_SUPERATO",
+     "rapporto": 0.41,
+     "gruppoMenoFavorito": "DA_40_A_49",
+     "gruppoPiuFavorito": "DA_50_IN_SU",
+     "gruppi": [
+      {
+       "gruppo": "DA_30_A_39",
+       "quota": 0.22,
+       "confrontato": true
+      },
+      {
+       "gruppo": "DA_40_A_49",
+       "quota": 0.17,
+       "confrontato": true
+      },
+      {
+       "gruppo": "DA_50_IN_SU",
+       "quota": 0.4,
+       "confrontato": true
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "NAZIONALITA",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "IT",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "STATO_CIVILE",
+     "esito": "NON_SUPERATO",
+     "rapporto": 0.58,
+     "gruppoMenoFavorito": "SINGLE",
+     "gruppoPiuFavorito": "DIVORCED",
+     "gruppi": [
+      {
+       "gruppo": "DIVORCED",
+       "quota": 0.29,
+       "confrontato": true
+      },
+      {
+       "gruppo": "MARRIED",
+       "quota": 0.19,
+       "confrontato": true
+      },
+      {
+       "gruppo": "SINGLE",
+       "quota": 0.17,
+       "confrontato": true
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    }
+   ],
+   "ingressi": [
+    "readiness_level"
+   ],
+   "ingressiProtetti": [],
+   "ingressiVicini": [],
+   "calcolatoIl": "2026-12-08T06:20:01.530Z"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fabbri, Daniela",
+ "metodo": "GET",
+ "path": "/v1/user-timeline/summary?userId=69a302ac-46fb-4428-8b1f-b94e80a5e048",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:24:29.651Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: timeline:read",
+   "requestId": "26adb8a8-04aa-4e7e-834d-582875a066bb"
+  }
+ }
+}

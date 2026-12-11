@@ -1,0 +1,65 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/matching/users/6b331339-93df-440d-aaf8-9e63ae211a64/similar",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T06:20:03.608Z",
+ "corpo": {
+  "items": [
+   {
+    "userId": "046685d4-c58d-4a22-a03b-eb5e74d6f9c3",
+    "displayName": "Noemi Bruno",
+    "score": 1
+   },
+   {
+    "userId": "124a8636-30bf-4d3b-b75a-516b8e0febc0",
+    "displayName": "Sara Gallo",
+    "score": 1
+   },
+   {
+    "userId": "31100f18-b50f-48b5-98c6-c8d1c5cc1bb9",
+    "displayName": "Noemi Marchetti",
+    "score": 1
+   },
+   {
+    "userId": "31b59767-52db-4390-a66a-23e2c6c834c9",
+    "displayName": "Zelda Martini",
+    "score": 1
+   },
+   {
+    "userId": "3a615dc2-ca7c-47d9-af22-6d581e5ad28b",
+    "displayName": "Tommaso De Santis",
+    "score": 1
+   },
+   {
+    "userId": "4195b1fd-52f0-4386-b547-1bd75a5e185c",
+    "displayName": "Antonio Bernardi",
+    "score": 1
+   },
+   {
+    "userId": "4e7d140a-d92e-4a6a-9cf7-f5aaaebbe4d0",
+    "displayName": "Daniele Mariani",
+    "score": 1
+   },
+   {
+    "userId": "6f0a144f-ccb3-4510-ac39-e0b807055a7c",
+    "displayName": "Paolo Castaldi",
+    "score": 1
+   },
+   {
+    "userId": "a04bb1c6-9cba-49fb-bfb5-b75ea52b3f16",
+    "displayName": "Lorenzo Rinaldi",
+    "score": 1
+   },
+   {
+    "userId": "a605df47-f9f6-4202-bb02-0569500d98e9",
+    "displayName": "Giovanni Marchetti",
+    "score": 1
+   }
+  ],
+  "total": 10
+ }
+}

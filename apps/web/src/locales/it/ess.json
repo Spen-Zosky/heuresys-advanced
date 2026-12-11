@@ -945,7 +945,7 @@
       "title": "Proposte",
       "use": "Usa questa proposta",
       "reason": "Assenza approvata",
-      "note": "La proposta la prepara l'agente della piattaforma; la delega nasce solo se la confermi tu."
+      "note": "La proposta la prepara una regola fissa della piattaforma; la delega nasce solo se la confermi tu."
     },
     "form": {
       "title": "Delega una tua attività",

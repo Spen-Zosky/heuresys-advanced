@@ -23,12 +23,12 @@ import * as repo from "./repository.js";
 
 export const advisorService = {
   /**
-   * Deriva le raccomandazioni, le REGISTRA e poi le restituisce — in quest'ordine.
-   * Nulla viene mostrato che non sia già tracciato: è il requisito di audit di F4.
+   * Deriva le raccomandazioni e le restituisce, SENZA scrivere niente.
    *
-   * La scrittura è una traccia, non uno stato di dominio: il risultato è funzione
-   * deterministica delle scorecard, quindi due chiamate di seguito sugli stessi dati
-   * lasciano il database nello stesso stato.
+   * Giro 1 del ragionamento (8/12/2026, piano GIRO1.md voce G1-7): prima questa lettura
+   * cancellava e riscriveva la traccia del tenant a ogni chiamata (90 righe tolte e 91 scritte
+   * l'8/12 alle 04:01 UTC), anche quando la chiamava un agente. Una lettura non scrive: la
+   * traccia si registra con il gesto esplicito `record`.
    */
   async suggestions(actor: ActorContext): Promise<AdvisorSuggestionsResponse> {
     const [essential, vrio, orgHealth] = await Promise.all([
@@ -38,14 +38,6 @@ export const advisorService = {
     ]);
     const inputs: AdvisorInputs = { essential, vrio, orgHealth };
     const { items, discarded } = computeSuggestions(inputs);
-
-    // PLATFORM_ADMIN legge cross-tenant: non esiste UN tenant a cui attribuire la traccia,
-    // quindi non se ne scrive nessuna invece di attribuirla a caso. La lettura resta piena.
-    const tenantId = isPlatform(actor) ? null : actor.tenantId;
-    if (tenantId) {
-      await repo.replaceSuggestions(tenantId, items, ADVISOR_MODEL_VERSION);
-    }
-
     return {
       items,
       total: items.length,
@@ -54,6 +46,18 @@ export const advisorService = {
       modelVersion: ADVISOR_MODEL_VERSION,
       generatedAt: new Date().toISOString(),
     };
+  },
+
+  /**
+   * Registra la traccia delle raccomandazioni di oggi: il gesto esplicito (POST con CSRF) che
+   * prima faceva da sé ogni lettura. PLATFORM_ADMIN legge cross-tenant: non esiste UN tenant a
+   * cui attribuire la traccia, quindi non se ne scrive nessuna invece di attribuirla a caso.
+   */
+  async record(actor: ActorContext): Promise<AdvisorSuggestionsResponse> {
+    const res = await advisorService.suggestions(actor);
+    const tenantId = isPlatform(actor) ? null : actor.tenantId;
+    if (tenantId) await repo.replaceSuggestions(tenantId, res.items, ADVISOR_MODEL_VERSION);
+    return res;
   },
 
   /** La traccia registrata, così com'è a database. È ciò che rende l'audit interrogabile. */

@@ -1,0 +1,282 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Serra, Claudia",
+ "metodo": "GET",
+ "path": "/v1/analytics/attendance",
+ "stato": 200,
+ "ms": 80,
+ "raccolto_il": "2026-12-08T06:30:23.206Z",
+ "corpo": {
+  "scope": {
+   "kind": "TEAM",
+   "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0"
+  },
+  "totalRegularHours": 55350,
+  "totalOvertimeHours": 672.6,
+  "totalHours": 56022.6,
+  "monthly": [
+   {
+    "month": "2023-08",
+    "regularHours": 1057.5,
+    "overtimeHours": 8.5,
+    "totalHours": 1066
+   },
+   {
+    "month": "2023-09",
+    "regularHours": 1245,
+    "overtimeHours": 17,
+    "totalHours": 1262
+   },
+   {
+    "month": "2023-10",
+    "regularHours": 1417.5,
+    "overtimeHours": 20.5,
+    "totalHours": 1438
+   },
+   {
+    "month": "2023-11",
+    "regularHours": 1372.5,
+    "overtimeHours": 14,
+    "totalHours": 1386.5
+   },
+   {
+    "month": "2023-12",
+    "regularHours": 990,
+    "overtimeHours": 12.5,
+    "totalHours": 1002.5
+   },
+   {
+    "month": "2024-01",
+    "regularHours": 1417.5,
+    "overtimeHours": 10.5,
+    "totalHours": 1428
+   },
+   {
+    "month": "2024-02",
+    "regularHours": 1335,
+    "overtimeHours": 7,
+    "totalHours": 1342
+   },
+   {
+    "month": "2024-03",
+    "regularHours": 1320,
+    "overtimeHours": 13,
+    "totalHours": 1333
+   },
+   {
+    "month": "2024-04",
+    "regularHours": 1275,
+    "overtimeHours": 9,
+    "totalHours": 1284
+   },
+   {
+    "month": "2024-05",
+    "regularHours": 1455,
+    "overtimeHours": 14,
+    "totalHours": 1469
+   },
+   {
+    "month": "2024-06",
+    "regularHours": 1312.5,
+    "overtimeHours": 13.5,
+    "totalHours": 1326
+   },
+   {
+    "month": "2024-07",
+    "regularHours": 1500,
+    "overtimeHours": 22.5,
+    "totalHours": 1522.5
+   },
+   {
+    "month": "2024-08",
+    "regularHours": 930,
+    "overtimeHours": 6.5,
+    "totalHours": 936.5
+   },
+   {
+    "month": "2024-09",
+    "regularHours": 1410,
+    "overtimeHours": 19.5,
+    "totalHours": 1429.5
+   },
+   {
+    "month": "2024-10",
+    "regularHours": 1500,
+    "overtimeHours": 12.5,
+    "totalHours": 1512.5
+   },
+   {
+    "month": "2024-11",
+    "regularHours": 1417.5,
+    "overtimeHours": 17,
+    "totalHours": 1434.5
+   },
+   {
+    "month": "2024-12",
+    "regularHours": 1245,
+    "overtimeHours": 12.5,
+    "totalHours": 1257.5
+   },
+   {
+    "month": "2025-01",
+    "regularHours": 1395,
+    "overtimeHours": 17,
+    "totalHours": 1412
+   },
+   {
+    "month": "2025-02",
+    "regularHours": 1402.5,
+    "overtimeHours": 10,
+    "totalHours": 1412.5
+   },
+   {
+    "month": "2025-03",
+    "regularHours": 1567.5,
+    "overtimeHours": 12.5,
+    "totalHours": 1580
+   },
+   {
+    "month": "2025-04",
+    "regularHours": 1440,
+    "overtimeHours": 20,
+    "totalHours": 1460
+   },
+   {
+    "month": "2025-05",
+    "regularHours": 1560,
+    "overtimeHours": 18.5,
+    "totalHours": 1578.5
+   },
+   {
+    "month": "2025-06",
+    "regularHours": 1462.5,
+    "overtimeHours": 14,
+    "totalHours": 1476.5
+   },
+   {
+    "month": "2025-07",
+    "regularHours": 1672.5,
+    "overtimeHours": 11,
+    "totalHours": 1683.5
+   },
+   {
+    "month": "2025-08",
+    "regularHours": 915,
+    "overtimeHours": 14,
+    "totalHours": 929
+   },
+   {
+    "month": "2025-09",
+    "regularHours": 1605,
+    "overtimeHours": 17,
+    "totalHours": 1622
+   },
+   {
+    "month": "2025-10",
+    "regularHours": 1515,
+    "overtimeHours": 26.5,
+    "totalHours": 1541.5
+   },
+   {
+    "month": "2025-11",
+    "regularHours": 1462.5,
+    "overtimeHours": 93.1,
+    "totalHours": 1555.6
+   },
+   {
+    "month": "2025-12",
+    "regularHours": 1177.5,
+    "overtimeHours": 39.5,
+    "totalHours": 1217
+   },
+   {
+    "month": "2026-01",
+    "regularHours": 1387.5,
+    "overtimeHours": 11,
+    "totalHours": 1398.5
+   },
+   {
+    "month": "2026-02",
+    "regularHours": 1365,
+    "overtimeHours": 16.5,
+    "totalHours": 1381.5
+   },
+   {
+    "month": "2026-03",
+    "regularHours": 1642.5,
+    "overtimeHours": 19,
+    "totalHours": 1661.5
+   },
+   {
+    "month": "2026-04",
+    "regularHours": 1537.5,
+    "overtimeHours": 9.5,
+    "totalHours": 1547
+   },
+   {
+    "month": "2026-05",
+    "regularHours": 1477.5,
+    "overtimeHours": 12,
+    "totalHours": 1489.5
+   },
+   {
+    "month": "2026-06",
+    "regularHours": 1545,
+    "overtimeHours": 18.5,
+    "totalHours": 1563.5
+   },
+   {
+    "month": "2026-07",
+    "regularHours": 1522.5,
+    "overtimeHours": 9,
+    "totalHours": 1531.5
+   },
+   {
+    "month": "2026-08",
+    "regularHours": 1035,
+    "overtimeHours": 10.5,
+    "totalHours": 1045.5
+   },
+   {
+    "month": "2026-09",
+    "regularHours": 1530,
+    "overtimeHours": 19,
+    "totalHours": 1549
+   },
+   {
+    "month": "2026-10",
+    "regularHours": 1357.5,
+    "overtimeHours": 11.5,
+    "totalHours": 1369
+   },
+   {
+    "month": "2026-11",
+    "regularHours": 1575,
+    "overtimeHours": 13,
+    "totalHours": 1588
+   }
+  ],
+  "byOrgUnit": [
+   {
+    "dimension": "Ufficio Crediti PMI",
+    "regularHours": 28867.5,
+    "overtimeHours": 416.3,
+    "totalHours": 29283.8
+   },
+   {
+    "dimension": "Ufficio Crediti Retail",
+    "regularHours": 20722.5,
+    "overtimeHours": 256.3,
+    "totalHours": 20978.8
+   },
+   {
+    "dimension": "Direzione Istruttoria ed Erogazione",
+    "regularHours": 5760,
+    "overtimeHours": 0,
+    "totalHours": 5760
+   }
+  ],
+  "generatedAt": "2026-12-08T06:30:23.204Z"
+ }
+}

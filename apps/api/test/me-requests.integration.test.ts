@@ -2,8 +2,8 @@
  * apps/api/test/me-requests.integration.test.ts — /v1/me/requests (piano pagine mancanti, gruppo 4b).
  *
  * Le richieste della persona nascono come richieste di approvazione, senza una tabella propria. Le prove,
- * su persone vere di RTL e dentro la transazione del file (D-52, rollback alla fine): la nota spese va al
- * responsabile diretto, che la vede fra le approvazioni; il certificato va ai responsabili della Direzione
+ * su persone vere di RTL e dentro la transazione del file (D-52, rollback alla fine): la nota spese va a
+ * chi può vedere la persona (G1-13), che la vede fra le approvazioni; il certificato va ai responsabili della Direzione
  * HR; l'elenco mostra le proprie richieste e solo quelle; un corpo sbagliato e la mancanza del CSRF si
  * rifiutano.
  */
@@ -12,6 +12,8 @@ import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { loginRaw } from "./helpers/login.js";
 import { closePool, pool } from "../src/db/client.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
+import { isRealPerson } from "../scripts/derive-access.mjs";
+import { findPersonApproverUserId } from "../src/modules/time-off/repository.js";
 import type { MeRequestListResponse, MeRequestSubmitted } from "@heuresys/shared";
 
 interface S { cookies: string; csrfToken: string; userId: string }
@@ -37,26 +39,33 @@ const lista = async (s: S) =>
 
 beforeAll(async () => {
   suite = await buildTestApp();
-  // Una persona con un responsabile diretto, entrambi con le credenziali di prova (fattore MFA registrato).
-  const coppia = await pool.query<{ richiedente: string; capo: string; tenant: string }>(
-    `SELECT ru.user_email AS richiedente, mu.user_email AS capo, ru.user_tenant_id AS tenant
+  // Una persona e chi ne approva le richieste, entrambi con le credenziali di prova (fattore MFA
+  // registrato). Giro 1 (G1-13, 8/12/2026): chi approva è chi può vedere la persona
+  // (`findPersonApproverUserId`), non più il solo titolare della posizione a cui riporta. La coppia
+  // si sceglie con la stessa funzione del servizio.
+  const persone = await pool.query<{ id: string; email: string; tenant: string }>(
+    `SELECT ru.user_id AS id, ru.user_email AS email, ru.user_tenant_id AS tenant
        FROM sys.sys_user_position_assignments upa
-       JOIN sys.sys_positions p ON p.position_id = upa.user_position_assignment_position_id
-       JOIN sys.sys_user_position_assignments mgr
-         ON mgr.user_position_assignment_position_id = p.position_reports_to_position_id
-        AND mgr.user_position_assignment_status = 'ACTIVE'
        JOIN sys.sys_users ru ON ru.user_id = upa.user_position_assignment_user_id
-       JOIN sys.sys_users mu ON mu.user_id = mgr.user_position_assignment_user_id
       WHERE upa.user_position_assignment_status = 'ACTIVE'
         AND upa.user_position_assignment_kind = 'PRIMARY'
-        AND mgr.user_position_assignment_user_id <> upa.user_position_assignment_user_id
         AND EXISTS (SELECT 1 FROM sys.sys_auth_mfa_factors f WHERE f.auth_mfa_factor_user_id = ru.user_id)
-        AND EXISTS (SELECT 1 FROM sys.sys_auth_mfa_factors f WHERE f.auth_mfa_factor_user_id = mu.user_id)
-      ORDER BY ru.user_email
-      LIMIT 1`,
+      ORDER BY ru.user_email`,
   );
-  const scelta = coppia.rows[0];
-  if (!scelta) throw new Error("nessuna coppia persona/responsabile con le credenziali di prova: indagare il dato, non adeguare la prova");
+  let scelta: { richiedente: string; capo: string; tenant: string } | undefined;
+  for (const p of persone.rows) {
+    if (isRealPerson(p.email)) continue;
+    const approvatore = await findPersonApproverUserId(pool, p.id);
+    if (!approvatore) continue;
+    const m = await pool.query<{ email: string }>(
+      `SELECT mu.user_email AS email FROM sys.sys_users mu
+        WHERE mu.user_id = $1
+          AND EXISTS (SELECT 1 FROM sys.sys_auth_mfa_factors f WHERE f.auth_mfa_factor_user_id = mu.user_id)`,
+      [approvatore]);
+    const em = m.rows[0]?.email;
+    if (em && !isRealPerson(em)) { scelta = { richiedente: p.email, capo: em, tenant: p.tenant }; break; }
+  }
+  if (!scelta) throw new Error("nessuna coppia persona/approvatore con le credenziali di prova: indagare il dato, non adeguare la prova");
   tenantId = scelta.tenant;
   richiedente = await login(scelta.richiedente);
   capo = await login(scelta.capo);
@@ -89,6 +98,11 @@ describe("/v1/me/requests — le richieste della persona", () => {
     expect(mia?.pendingApprovers).toEqual(b.approverNames);
     const vista = await suite.app.inject({ method: "GET", url: `/v1/approvals/${b.approvalRequestId}`, headers: { cookie: capo.cookies } });
     expect(vista.statusCode).toBe(200);
+    // G1-13: il passo è di chi può vedere la persona, cioè dell'approvatore risolto.
+    const passi = await pool.query<{ u: string }>(
+      `SELECT approval_step_approver_user_id AS u FROM sys.sys_approval_steps WHERE approval_step_request_id = $1`,
+      [b.approvalRequestId]);
+    expect(passi.rows.map((x) => x.u)).toEqual([capo.userId]);
   });
 
   it("il certificato va ai responsabili della Direzione HR, e basta uno di loro", async () => {

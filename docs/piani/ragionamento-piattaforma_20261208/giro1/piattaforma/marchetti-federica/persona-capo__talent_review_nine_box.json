@@ -1,0 +1,679 @@
+{
+ "vista": "persona-capo",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/talent-review/nine-box",
+ "stato": 200,
+ "ms": 14,
+ "raccolto_il": "2026-12-08T06:16:35.933Z",
+ "corpo": {
+  "items": [
+   {
+    "talentScoreId": "02ec1a06-4416-4a80-b8c1-12c0b4fe466f",
+    "userId": "af324579-31a6-48dc-83b3-2ee52b0257c9",
+    "subjectUserName": "Costa, Cristina",
+    "potential": 60,
+    "performance": 63.2,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "097af856-2394-441f-878c-111c7adb18dd",
+    "userId": "72c5d9ca-d2dd-4a89-bfcc-5df7b0c11413",
+    "subjectUserName": "Colombo, Gabriele",
+    "potential": 60,
+    "performance": 52.4,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "0c41dfc5-644d-4398-999a-0f75007d62bb",
+    "userId": "a6d75ea5-7733-48a8-86da-b6a7ba30f0db",
+    "subjectUserName": "Martini, Elisa",
+    "potential": 60,
+    "performance": 59,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "0fb032ff-0771-4e3b-b92b-bc3b54008a55",
+    "userId": "bffbc34f-f3f8-4cb9-9565-10b64bdb3203",
+    "subjectUserName": "Mariani, Paolo",
+    "potential": 60,
+    "performance": 61,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "12f93b9f-1cab-45ab-adb0-62887da63cea",
+    "userId": "5002ba9c-b9e6-4b2d-9bc0-61b3bbcd6ffe",
+    "subjectUserName": "Palmieri, Tommaso",
+    "potential": 60,
+    "performance": 58.4,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "13e2261b-a562-411c-a48f-25faf1b6980e",
+    "userId": "3a615dc2-ca7c-47d9-af22-6d581e5ad28b",
+    "subjectUserName": "De Santis, Tommaso",
+    "potential": 60,
+    "performance": 57,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "1a6e245e-ccf1-4553-8634-da71446034c8",
+    "userId": "992de2a7-0e45-4574-aba7-486b0c32e6bb",
+    "subjectUserName": "De Santis, Marco",
+    "potential": 60,
+    "performance": 57.2,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "1de52b6f-ec0f-48b3-ba0b-453b219a6821",
+    "userId": "0f43cad0-8081-4d8a-af53-0364a86e3b37",
+    "subjectUserName": "Fiore, Elena",
+    "potential": 60,
+    "performance": 79.6,
+    "band": "HIGH_PERFORMER",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "HIGH",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "1ea4790f-10e3-42cb-98cb-b91aa8a456c3",
+    "userId": "cbdd9a97-8a9d-4e59-8b35-0f7fdf71abe2",
+    "subjectUserName": "Caruso, Tommaso",
+    "potential": 60,
+    "performance": 79.2,
+    "band": "HIGH_PERFORMER",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "HIGH",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "1fd3ad06-9cb9-484a-b307-6a3543c9ad3f",
+    "userId": "618fbe2f-cfea-45c1-9341-786406abb298",
+    "subjectUserName": "Fontana, Diego",
+    "potential": 30,
+    "performance": 49.4,
+    "band": "CORE",
+    "potentialBand": "LOW",
+    "performanceBand": "LOW",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "21ce1c51-8e0e-4b6b-944a-99e43d2c0985",
+    "userId": "a3d7be7d-f178-4f42-82a2-662982bf7e1e",
+    "subjectUserName": "Gentile, Martina",
+    "potential": 60,
+    "performance": 76.6,
+    "band": "HIGH_PERFORMER",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "HIGH",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "22b71031-49c6-4118-adf7-f5207f125f68",
+    "userId": "6d8cde7b-6e8e-4cd4-a196-d940685ee53a",
+    "subjectUserName": "Esposito, Laura",
+    "potential": 60,
+    "performance": 78.8,
+    "band": "HIGH_PERFORMER",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "HIGH",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "24e65bab-8afb-4d9f-bdcf-a10edaec4cb9",
+    "userId": "feeef7b8-aa4e-4d20-bae9-8220d5a5d03b",
+    "subjectUserName": "Giordano, Luca",
+    "potential": 60,
+    "performance": 78.4,
+    "band": "HIGH_PERFORMER",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "HIGH",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "25354955-e405-45e9-89cb-d22fb0fea18e",
+    "userId": "f5c22b33-8665-42d2-8e64-f3b4227290b3",
+    "subjectUserName": "Costa, Filippo",
+    "potential": 60,
+    "performance": 61.4,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "27069507-16b3-4725-99f5-25f979992c72",
+    "userId": "be86d514-e048-4334-9cb7-759ad17b18fd",
+    "subjectUserName": "Conti, Marco",
+    "potential": 60,
+    "performance": 61.8,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "2843bf96-a6c8-4051-a24a-60390328e4d5",
+    "userId": "4f22996f-7a39-4a08-88d3-dc4cd5645f35",
+    "subjectUserName": "Giuliani, Walter",
+    "potential": 90,
+    "performance": 96.4,
+    "band": "STAR",
+    "potentialBand": "HIGH",
+    "performanceBand": "HIGH",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "289b1c54-abff-446e-85b2-154695081696",
+    "userId": "53a93867-1cb0-4560-bc4f-99ba544385aa",
+    "subjectUserName": "Conte, Tatiana",
+    "potential": 60,
+    "performance": 59,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "2b0d9c06-6166-4b67-a134-544dfa6f5b00",
+    "userId": "76102e7d-e47e-4e24-8323-ac8afb86541f",
+    "subjectUserName": "Conti, Tommaso",
+    "potential": 60,
+    "performance": 78.4,
+    "band": "HIGH_PERFORMER",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "HIGH",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "2b650ffb-4a30-4fe1-bf7a-751012e0c1fb",
+    "userId": "37e79435-4ed1-404c-b831-4e62c163fbec",
+    "subjectUserName": "Sala, Martina",
+    "potential": 90,
+    "performance": 81.2,
+    "band": "STAR",
+    "potentialBand": "HIGH",
+    "performanceBand": "HIGH",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "2cfc30e8-a391-4619-8490-e3cd4343b294",
+    "userId": "4e7d140a-d92e-4a6a-9cf7-f5aaaebbe4d0",
+    "subjectUserName": "Mariani, Daniele",
+    "potential": 30,
+    "performance": 46.2,
+    "band": "CORE",
+    "potentialBand": "LOW",
+    "performanceBand": "LOW",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "2ef11357-85e9-4c3d-a938-3eb1a7a0c8cd",
+    "userId": "a16edc8e-c1ba-471f-b455-61bcef838cac",
+    "subjectUserName": "Pellegrini, Alessandro",
+    "potential": 90,
+    "performance": 82.4,
+    "band": "STAR",
+    "potentialBand": "HIGH",
+    "performanceBand": "HIGH",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "312009a1-bfed-4442-81b6-8ff53f985678",
+    "userId": "eadde5b8-e8c6-411d-bdba-b2c2347fdf10",
+    "subjectUserName": "Leone, Luca",
+    "potential": 60,
+    "performance": 58.8,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "3172f6e8-3328-49aa-af49-fb0050541fc2",
+    "userId": "fc138263-2127-4864-be7b-1315d7766b7a",
+    "subjectUserName": "Leone, Simone",
+    "potential": 30,
+    "performance": 49.6,
+    "band": "CORE",
+    "potentialBand": "LOW",
+    "performanceBand": "LOW",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "3182e1b6-f80a-4012-9b9d-2acd0b167f69",
+    "userId": "02a32310-621e-4885-9f22-10e9ad84ad5b",
+    "subjectUserName": "De Santis, Claudia",
+    "potential": 60,
+    "performance": 52.8,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "31aebb61-0f52-45d9-8a2f-d2d0c86f4aeb",
+    "userId": "b2dac9be-e545-4419-9893-4f2b94a6c561",
+    "subjectUserName": "Lombardi, Noemi",
+    "potential": 60,
+    "performance": 60,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "3615960e-49bf-4aa2-9371-8a60a4598cfd",
+    "userId": "103fc1aa-525b-4282-a372-cd8a3f1cee8b",
+    "subjectUserName": "Santoro, Martina",
+    "potential": 60,
+    "performance": 63.8,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "38296892-0604-4d46-96c6-ceb331e90e20",
+    "userId": "55c7423e-25c6-47ac-bc57-ef35a3d9b82d",
+    "subjectUserName": "Greco, Filippo",
+    "potential": 60,
+    "performance": 61.4,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "39555af0-b203-4540-8f45-3a8f27eb6530",
+    "userId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "subjectUserName": "Conti, Valentina",
+    "potential": 60,
+    "performance": 76.2,
+    "band": "HIGH_PERFORMER",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "HIGH",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "3b1e1db6-e929-4ac6-9c15-a3dbdc723fba",
+    "userId": "362f7442-8f31-49c2-9191-505f4043f5e3",
+    "subjectUserName": "Ferrara, Gabriele",
+    "potential": 60,
+    "performance": 77.2,
+    "band": "HIGH_PERFORMER",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "HIGH",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "3d07efa9-d982-4a97-8446-d163b689b1f4",
+    "userId": "6e815bb9-81f3-46b5-b234-0d807fdbe518",
+    "subjectUserName": "Parisi, Antonio",
+    "potential": 60,
+    "performance": 76.4,
+    "band": "HIGH_PERFORMER",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "HIGH",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "431c5988-bb57-4807-a533-cf03daec58a8",
+    "userId": "ccaf1a08-0766-4735-80fe-9d46b050cd36",
+    "subjectUserName": "Barbieri, Riccardo",
+    "potential": 30,
+    "performance": 48.2,
+    "band": "CORE",
+    "potentialBand": "LOW",
+    "performanceBand": "LOW",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "432bdcef-7d1b-41f6-9c36-b8145f9bb879",
+    "userId": "74994558-9f53-4945-a000-d4fa53961539",
+    "subjectUserName": "Fontana, Gabriele",
+    "potential": 90,
+    "performance": 82.8,
+    "band": "STAR",
+    "potentialBand": "HIGH",
+    "performanceBand": "HIGH",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "44553dcf-7622-47c1-8d91-80ef2b4488b9",
+    "userId": "87254baa-6802-4fe1-96be-4c9b17363b39",
+    "subjectUserName": "Greco, Marta",
+    "potential": 60,
+    "performance": 56.6,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "456e2624-953b-4870-b94e-98fcb57c9ddd",
+    "userId": "3d8156ce-c028-4412-b342-5b1dc9e63d29",
+    "subjectUserName": "Rossi, Roberta",
+    "potential": 90,
+    "performance": 100,
+    "band": "STAR",
+    "potentialBand": "HIGH",
+    "performanceBand": "HIGH",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "46196d2e-56a4-4bbd-b9c6-c3daa20c8f6d",
+    "userId": "28b3232a-2201-4020-9c0c-cb01ad608da6",
+    "subjectUserName": "Greco, Andrea",
+    "potential": 60,
+    "performance": 53.4,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "485f7ad6-f276-425d-b7ba-9864fa525e7f",
+    "userId": "38357093-dfb6-4346-9114-f7139152263b",
+    "subjectUserName": "Caruso, Simone",
+    "potential": 60,
+    "performance": 57.8,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "4a90d9b7-ddec-48ce-a15e-9f79e71c8b52",
+    "userId": "0281ede2-04fe-43fe-b8da-b75c5e320d85",
+    "subjectUserName": "Rossi, Alice",
+    "potential": 90,
+    "performance": 97.6,
+    "band": "STAR",
+    "potentialBand": "HIGH",
+    "performanceBand": "HIGH",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "4b063d94-c451-4f6f-bffe-d7f01b174037",
+    "userId": "96fd3925-1add-4b43-a33f-0264babe0d9f",
+    "subjectUserName": "Monti, Elisa",
+    "potential": 60,
+    "performance": 57.2,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "4c9f4956-8c5d-48c4-9ac2-7ee14a23a698",
+    "userId": "636182b9-ea79-42de-89a7-9ccd8ee999b4",
+    "subjectUserName": "Barbieri, Paolo",
+    "potential": 60,
+    "performance": 51.6,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "4cf03b75-f7bb-4fab-a850-80c603de0947",
+    "userId": "905c995a-c9d5-43de-b900-332b15e3af62",
+    "subjectUserName": "Orlando, Ignazio",
+    "potential": 60,
+    "performance": 64,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "4e7ed914-7e5c-41c9-9cf4-db217bba00a5",
+    "userId": "7a6a4f31-214a-4930-9158-d9e38e886a81",
+    "subjectUserName": "Santoro, Gabriele",
+    "potential": 90,
+    "performance": 81.4,
+    "band": "STAR",
+    "potentialBand": "HIGH",
+    "performanceBand": "HIGH",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "5264acf3-f62c-47ba-a9ec-deaf48263cb0",
+    "userId": "434dabf1-8fd1-4625-b926-5bc5b9aa793a",
+    "subjectUserName": "Gentile, Beatrice",
+    "potential": 60,
+    "performance": 79.8,
+    "band": "HIGH_PERFORMER",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "HIGH",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "53ff5ddf-4b7e-4ff4-a01c-280c5a2ce09a",
+    "userId": "41798eb9-8ac7-4c7b-94ed-ff0e06cc4f85",
+    "subjectUserName": "Gallo, Pietro",
+    "potential": 90,
+    "performance": 82.6,
+    "band": "STAR",
+    "potentialBand": "HIGH",
+    "performanceBand": "HIGH",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "551dab0b-42ff-4cb9-8a36-5b7c1574d436",
+    "userId": "688941e4-c258-41b9-b7e3-97da2aed540d",
+    "subjectUserName": "Caputo, Roberta",
+    "potential": 90,
+    "performance": 100,
+    "band": "STAR",
+    "potentialBand": "HIGH",
+    "performanceBand": "HIGH",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "5a774fc9-2ccf-48a2-b89f-f97cb4599c57",
+    "userId": "b0f41f94-5b8f-4105-bb00-c73e2072a4bc",
+    "subjectUserName": "Serra, Claudia",
+    "potential": 60,
+    "performance": 60.2,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "5c0a5138-ad79-4c93-9edb-1bb82bcc82ed",
+    "userId": "31b59767-52db-4390-a66a-23e2c6c834c9",
+    "subjectUserName": "Martini, Zelda",
+    "potential": 60,
+    "performance": 63.6,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "5d730a30-064f-4418-b9f3-a7ccec34a3af",
+    "userId": "03d54610-714c-44bf-b2a7-117de781d0dd",
+    "subjectUserName": "Ferrara, Paolo",
+    "potential": 60,
+    "performance": 63.2,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "5d978af9-574c-4272-81dc-3fe3d3dd1a41",
+    "userId": "4f74b1fd-a02d-4f13-b243-225737a8113e",
+    "subjectUserName": "Lombardi, Federica",
+    "potential": 60,
+    "performance": 78,
+    "band": "HIGH_PERFORMER",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "HIGH",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "699458ba-c38a-4e82-9926-271d22442880",
+    "userId": "eab5e9fa-f472-47b0-823b-bd2ce663fd5d",
+    "subjectUserName": "Mancini, Giorgio",
+    "potential": 90,
+    "performance": 80.2,
+    "band": "STAR",
+    "potentialBand": "HIGH",
+    "performanceBand": "HIGH",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "69b27d03-e891-48a0-9f42-fa27a52a8ca5",
+    "userId": "6b331339-93df-440d-aaf8-9e63ae211a64",
+    "subjectUserName": "Mariani, Elisa",
+    "potential": 60,
+    "performance": 61.2,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   }
+  ],
+  "total": 153,
+  "equita": {
+   "esito": "NON_SUPERATO",
+   "raccomandabile": false,
+   "metodo": "equita-quattro-quinti@1.1.0",
+   "soglia": 0.8,
+   "minimoGruppo": 5,
+   "esitoFavorevole": "POTENZIALE_ALTO",
+   "persone": 153,
+   "tratti": [
+    {
+     "tratto": "GENERE",
+     "esito": "SUPERATO",
+     "rapporto": 0.88,
+     "gruppoMenoFavorito": "FEMALE",
+     "gruppoPiuFavorito": "MALE",
+     "gruppi": [
+      {
+       "gruppo": "FEMALE",
+       "quota": 0.24,
+       "confrontato": true
+      },
+      {
+       "gruppo": "MALE",
+       "quota": 0.27,
+       "confrontato": true
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "ETA",
+     "esito": "NON_SUPERATO",
+     "rapporto": 0.33,
+     "gruppoMenoFavorito": "DA_50_IN_SU",
+     "gruppoPiuFavorito": "MENO_DI_30",
+     "gruppi": [
+      {
+       "gruppo": "DA_30_A_39",
+       "quota": 0.25,
+       "confrontato": true
+      },
+      {
+       "gruppo": "DA_40_A_49",
+       "quota": 0.25,
+       "confrontato": true
+      },
+      {
+       "gruppo": "DA_50_IN_SU",
+       "quota": 0.22,
+       "confrontato": true
+      },
+      {
+       "gruppo": "MENO_DI_30",
+       "quota": 0.67,
+       "confrontato": true
+      }
+     ]
+    },
+    {
+     "tratto": "NAZIONALITA",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "IT",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "STATO_CIVILE",
+     "esito": "NON_SUPERATO",
+     "rapporto": 0.26,
+     "gruppoMenoFavorito": "DIVORCED",
+     "gruppoPiuFavorito": "SINGLE",
+     "gruppi": [
+      {
+       "gruppo": "DIVORCED",
+       "quota": 0.1,
+       "confrontato": true
+      },
+      {
+       "gruppo": "MARRIED",
+       "quota": 0.27,
+       "confrontato": true
+      },
+      {
+       "gruppo": "SINGLE",
+       "quota": 0.38,
+       "confrontato": true
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    }
+   ],
+   "ingressi": [
+    "latest_overall_rating",
+    "latest_potential_rating"
+   ],
+   "ingressiProtetti": [],
+   "ingressiVicini": [],
+   "calcolatoIl": "2026-12-08T06:16:35.928Z"
+  }
+ }
+}

@@ -1,0 +1,23 @@
+# Martini, Riccardo: piattaforma, vista persona (profilo MANAGER)
+
+## P1
+
+*«Fra due settimane ho il colloquio di fine anno con il mio responsabile. Dove posso arrivare in RTL nei prossimi due o tre anni, che cosa mi manca e qual è il primo passo che posso chiedere?»*
+
+- Da /v1/me/positions: posizione attuale Responsabile della Direzione Rete Commerciale (POS-CMD-DIR-COORD), attiva dal 2026-08-04; prima Direttore di Filiale (POS-00000404) dal 2014-11-04 al 2026-08-03 e Analista Rischio (POS-00000424) dal 2010-12-06 al 2014-11-03.
+- Da /v1/me/career: un obiettivo di carriera, posizione 000006b3, orizzonte MEDIUM_TERM, revisione APPROVED, nota "Obiettivo condiviso in sede di colloquio di sviluppo.", creato il 2026-07-28.
+- Da /v1/me/career-paths: dalla posizione Responsabile della Direzione Rete Commerciale un percorso, «Percorso Direttivo» (trasversale), passo 5: da Direttore Rischi a Direttore Generale, durata tipica 48 mesi. Piani: «Percorso Corporate Banking», stato COMPLETED, senza posizione obiettivo né orizzonte.
+- Da /v1/user-career-plans (stato 200): fra le 24 righe una è sua, percorso 0d0bdb44, stato COMPLETED, nota "Assigned based on role assessment", inizio 2006-08-09, completamento previsto 2009-08-09, senza posizione obiettivo né orizzonte. Le altre 23 righe sono di altre persone.
+- Da /v1/user-target-positions (stato 200): 50 righe restituite su 133, nessuna intestata a lui.
+- Da /v1/matching/me/positions (1 posizione, 7 evidenze): Responsabile della Divisione Retail Banking (POS-00000436) 0,659.
+- Da /v1/matching/me/job-roles (1 ruolo, 7 evidenze): Direttore Retail Banking (EXECUTIVE) 0,659.
+- Da /v1/matching/me/occupations: giudizio spento (stato 410), messaggio "Giudizio spento: Le occupazioni del catalogo europeo non sono più una proposta di carriera dall'8/12/2026 (scelta di Enzo): un mestiere di catalogo non è un posto in azienda. Restano le posizioni e i ruoli della propria crescita, e il catalogo europeo come descrizione di mercato di ogni posizione."
+- Da /v1/me/gaps: 3 rilevazioni, senza posizione collegata. Del 2026-03-27, gravità LOW, punteggio 93,39: Customer Insight livello 2 su obiettivo 3 (significant), Project Management 3 su 4 (significant), Project Management 1 su 5 (significant, due volte), Project Management 3 su 5 (significant). Del 2025-08-11, gravità HIGH, punteggio 59,5: Leadership divario 2, Project Management divario 1. Del 2025-02-03, gravità MEDIUM, punteggio 81,53: Risk Management 1 su 3 (minor), Leadership 1 su 3 (significant), Technical Architecture 3 su 3 (minor), Negotiation 3 su 3 (minor), Technical Architecture 1 su 5 (significant), Leadership 2 su 5 (significant).
+- Da /v1/me/skill-gap-scores: giudizio spento (stato 410), messaggio "Giudizio spento: Il punteggio del divario di competenze è spento per tutti dall'8/12/2026: misurava quante prove mancano, non quali competenze mancano. Si riaccende solo dopo una prova sui dati (giro 5 del piano)."
+- Da /v1/me/skills (7, tutte EXPERT): gestione dei fornitori (autovalutazione, 2025-12-24); capacità di negoziazione (autovalutazione, 2025-10-07); principi di leadership (valutazione del responsabile, 2025-07-15); gestione progetti (autovalutazione, 2025-01-03); gestione del personale (valutazione del responsabile, 2024-12-30); gestire il cambiamento (autovalutazione, 2024-06-06); gestire la contabilità (autovalutazione, 2024-05-13).
+- Da /v1/me/development: capacità 72,92 con copertura 58,33 (modello capability-composition-v1, calcolata il 2026-08-02); rischio di uscita null.
+- Da /v1/me/mentor-matches: nessun abbinamento (elenco vuoto).
+- Da /v1/me/performance: potenziale MEDIUM nella valutazione di metà anno 2026 e nelle annuali 2025, 2024 e 2023.
+- Da /v1/me/predictions: giudizio spento (stato 410), messaggio "Giudizio spento: Le previsioni di prestazione sono spente per tutti dall'8/12/2026: erano righe importate, in gran parte scadute, senza relazione con i voti veri e con le metriche di un modello che non esiste. Si riaccende solo dopo una prova sui dati (giro 5 del piano)."
+
+Dati di altri visibili: da /v1/user-career-plans i piani di carriera di 12 altre persone (identificativo, percorso, stato ACTIVE o COMPLETED, note e date del sistema precedente); da /v1/user-target-positions le posizioni obiettivo di 49 persone (identificativo, posizione, orizzonte, esito della revisione APPROVED, PENDING_REVIEW o REJECTED, revisore, note di revisione); da /v1/mandatory-training lo stato della formazione obbligatoria di 74 persone, lui compreso (1461 assegnazioni, 220 righe restituite) con nome, unità, corso, scadenza e stato; da /v1/me/profile il contatto di emergenza Giuseppe Martini (genitore), con numero di telefono.

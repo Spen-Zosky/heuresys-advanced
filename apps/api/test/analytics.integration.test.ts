@@ -18,6 +18,8 @@ import { loginRaw } from "./helpers/login.js";
 import { closePool, pool } from "../src/db/client.js";
 import { personaInForza } from "../src/lib/scope/persone.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
+import { unManagerConPosizioniAttive } from "./helpers/org-actors.js";
+import { posizioniNelPerimetroOrganizzativo } from "../src/modules/dashboard/repository.js";
 
 const PWD = TEST_PERSONA_PASSWORD;
 
@@ -167,6 +169,39 @@ describe("GET /v1/analytics/* integration", () => {
     // targetsCount across distinct KPIs sums to the total.
     const cntSum = body.byKpi.reduce((acc, k) => acc + k.targetsCount, 0);
     expect(cntSum).toBe(body.totalTargets);
+  });
+
+  // Giro 1 del ragionamento (G1-10, 8/12/2026): un capo vede i target della SUA squadra (le
+  // posizioni nel suo perimetro e le persone che le occupano), non i KPI di tutta la banca sotto
+  // l'etichetta TEAM. L'atteso si ricava dal perimetro e dal database, non si scrive.
+  it("G1-10 kpi: un capo vede solo i target della squadra, e i totali non superano quelli del tenant", async () => {
+    const capo = await unManagerConPosizioniAttive(pool);
+    const capoS = await login(suite, capo.email);
+    const r = await suite.app.inject({ method: "GET", url: "/v1/analytics/kpi", headers: { cookie: ch(capoS.cookies) } });
+    expect(r.statusCode, `${capo.email}: ${r.body.slice(0, 200)}`).toBe(200);
+    const team = r.json() as KpiBody;
+    expect(team.scope.kind).toBe("TEAM");
+    const tenant = await getJson<KpiBody>("/v1/analytics/kpi", tenantS);
+    expect(team.totalTargets).toBeLessThanOrEqual(tenant.totalTargets);
+    expect(team.distinctKpis).toBeLessThanOrEqual(tenant.distinctKpis);
+
+    const posizioni = await posizioniNelPerimetroOrganizzativo(pool, capo.userId);
+    expect(posizioni.length, "il capo scelto non ha posizioni nel perimetro: prova cieca").toBeGreaterThan(0);
+    const attesi = await pool.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM sys.sys_kpi_targets t
+        WHERE t.kpi_target_tenant_id = (SELECT user_tenant_id FROM sys.sys_users WHERE user_id = $1)
+          AND (t.kpi_target_position_id = ANY($2::uuid[])
+               OR t.kpi_target_user_id IN (SELECT a.user_position_assignment_user_id
+                                             FROM sys.sys_user_position_assignments a
+                                            WHERE a.user_position_assignment_kind = 'PRIMARY'
+                                              AND a.user_position_assignment_status = 'ACTIVE'
+                                              AND a.user_position_assignment_position_id = ANY($2::uuid[])))`,
+      [capo.userId, posizioni]);
+    expect(team.totalTargets).toBe(attesi.rows[0]!.n);
+    // La prova distingue il prima dal dopo solo se la banca ha target fuori dalla squadra.
+    if (team.totalTargets === tenant.totalTargets) {
+      console.warn("G1-10: i target della squadra coincidono con quelli del tenant, la prova è debole");
+    }
   });
 
   it("kpi: USER (employee) lacks analytics:view → 403", async () => {

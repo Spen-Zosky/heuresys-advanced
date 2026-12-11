@@ -1,0 +1,139 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Martini, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/me/kpis",
+ "stato": 200,
+ "ms": 13,
+ "raccolto_il": "2026-12-08T04:04:55.609Z",
+ "corpo": {
+  "items": [
+   {
+    "positionKpiRequirementId": "38ef3a3b-f2e5-4436-ac19-33dc65a41610",
+    "positionId": "20ab08da-6d2a-472d-9121-f875fb5aabcf",
+    "kpiDefinitionId": "033a9432-3069-4830-8d2d-2486ee1c9898",
+    "kpiCode": "KPI4",
+    "kpiName": "Clienti",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {
+     "legacy": {
+      "kpi_code": "KPI4",
+      "source_table": "tenant_job_kpis"
+     },
+     "target_value": 85,
+     "min_acceptable": 70,
+     "stretch_target": 100
+    },
+    "weight": "0.250",
+    "latestMeasuredValue": null,
+    "latestTargetValue": null,
+    "latestRecordedAt": null,
+    "assignedTarget": null
+   },
+   {
+    "positionKpiRequirementId": null,
+    "positionId": null,
+    "kpiDefinitionId": "f2a19342-1a9c-4a11-acc2-12704f20eb57",
+    "kpiCode": "KPI-008",
+    "kpiName": "Cross-Selling Ratio",
+    "unit": "ratio",
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {},
+    "weight": "0",
+    "latestMeasuredValue": null,
+    "latestTargetValue": null,
+    "latestRecordedAt": null,
+    "assignedTarget": {
+     "kpiTargetId": "052d84d6-de8e-5845-9417-f4c38509d8b5",
+     "periodStart": "2026-01-01",
+     "periodEnd": "2026-12-31",
+     "targetValue": "2.2000",
+     "minimumValue": "1.8000",
+     "stretchValue": "2.8000",
+     "unit": "rapporto"
+    }
+   },
+   {
+    "positionKpiRequirementId": "94493bac-8a64-4700-8555-bb01f1371262",
+    "positionId": "20ab08da-6d2a-472d-9121-f875fb5aabcf",
+    "kpiDefinitionId": "2319ee0d-8ad8-448f-875f-e6467d02837c",
+    "kpiCode": "KPI1",
+    "kpiName": "Produttivit\u00e0",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {
+     "legacy": {
+      "kpi_code": "KPI1",
+      "source_table": "tenant_job_kpis"
+     },
+     "target_value": 85,
+     "min_acceptable": 70,
+     "stretch_target": 100
+    },
+    "weight": "0.250",
+    "latestMeasuredValue": null,
+    "latestTargetValue": null,
+    "latestRecordedAt": null,
+    "assignedTarget": null
+   },
+   {
+    "positionKpiRequirementId": "934646a5-6997-4249-ba10-1e9157115f2c",
+    "positionId": "20ab08da-6d2a-472d-9121-f875fb5aabcf",
+    "kpiDefinitionId": "7df4588d-d836-42d8-bdc0-f90660290790",
+    "kpiCode": "KPI2",
+    "kpiName": "Qualit\u00e0",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {
+     "legacy": {
+      "kpi_code": "KPI2",
+      "source_table": "tenant_job_kpis"
+     },
+     "target_value": 85,
+     "min_acceptable": 70,
+     "stretch_target": 100
+    },
+    "weight": "0.250",
+    "latestMeasuredValue": "70.8200",
+    "latestTargetValue": "85.0000",
+    "latestRecordedAt": "2025-01-07T11:10:00.000Z",
+    "assignedTarget": {
+     "kpiTargetId": "cfd200ec-7b3c-440c-b50f-e41b8db65317",
+     "periodStart": "2024-01-01",
+     "periodEnd": "2024-12-31",
+     "targetValue": "85.0000",
+     "minimumValue": "70.0000",
+     "stretchValue": "100.0000",
+     "unit": null
+    }
+   },
+   {
+    "positionKpiRequirementId": "22b811e4-9682-43a8-a218-75d3f3b0298b",
+    "positionId": "20ab08da-6d2a-472d-9121-f875fb5aabcf",
+    "kpiDefinitionId": "bea71ff9-9d41-47ce-ad6f-1cd87e091384",
+    "kpiCode": "KPI3",
+    "kpiName": "Scadenze",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {
+     "legacy": {
+      "kpi_code": "KPI3",
+      "source_table": "tenant_job_kpis"
+     },
+     "target_value": 85,
+     "min_acceptable": 70,
+     "stretch_target": 100
+    },
+    "weight": "0.250",
+    "latestMeasuredValue": null,
+    "latestTargetValue": null,
+    "latestRecordedAt": null,
+    "assignedTarget": null
+   }
+  ],
+  "total": 5
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con MANAGER pi\u00f9 USER"
+}

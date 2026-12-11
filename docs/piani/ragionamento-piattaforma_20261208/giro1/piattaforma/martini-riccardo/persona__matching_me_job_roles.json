@@ -1,0 +1,23 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Martini, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/matching/me/job-roles",
+ "stato": 200,
+ "ms": 18,
+ "raccolto_il": "2026-12-08T06:23:20.848Z",
+ "corpo": {
+  "items": [
+   {
+    "jobRoleId": "1e908c54-e17b-480c-8b6e-97d55d93267a",
+    "jobRoleCode": "RTL-ROLE-RETAIL-DIRECTOR",
+    "jobRoleName": "Direttore Retail Banking",
+    "seniorityLevel": "EXECUTIVE",
+    "score": 0.6588400782548329
+   }
+  ],
+  "total": 1,
+  "evidenceCount": 7
+ }
+}

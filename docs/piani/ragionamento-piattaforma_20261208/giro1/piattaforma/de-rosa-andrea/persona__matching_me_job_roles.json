@@ -1,0 +1,86 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "De Rosa, Andrea",
+ "metodo": "GET",
+ "path": "/v1/matching/me/job-roles",
+ "stato": 200,
+ "ms": 20,
+ "raccolto_il": "2026-12-08T06:20:25.685Z",
+ "corpo": {
+  "items": [
+   {
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "jobRoleCode": "RTL-ROLE-GESTORE-PICCOLE-IMPRESE",
+    "jobRoleName": "Gestore Piccole Imprese",
+    "seniorityLevel": "MID",
+    "score": 0.684556966483428
+   },
+   {
+    "jobRoleId": "20d72ee0-6dfd-4707-829f-b22d82399db0",
+    "jobRoleCode": "RTL-ROLE-CONSULENTE-CLIENTELA",
+    "jobRoleName": "Consulente Clientela",
+    "seniorityLevel": "MID",
+    "score": 0.660043757128954
+   },
+   {
+    "jobRoleId": "2b6a94e8-4934-4093-b0a1-221a19204185",
+    "jobRoleCode": "RTL-ROLE-RISK-MANAGER",
+    "jobRoleName": "Responsabile Gestione Rischi",
+    "seniorityLevel": "LEAD",
+    "score": 0.6594528823415172
+   },
+   {
+    "jobRoleId": "6176ab0b-55cc-42ef-85d5-982cb5755758",
+    "jobRoleCode": "RTL-ROLE-SPECIALISTA-PAGAMENTI",
+    "jobRoleName": "Specialista Pagamenti",
+    "seniorityLevel": "MID",
+    "score": 0.6569625290281472
+   },
+   {
+    "jobRoleId": "208df728-9931-4e5a-a732-ab3c2bf1246a",
+    "jobRoleCode": "RTL-ROLE-ANALISTA-BILANCIO",
+    "jobRoleName": "Analista Bilancio e Segnalazioni",
+    "seniorityLevel": "MID",
+    "score": 0.656661544365025
+   },
+   {
+    "jobRoleId": "0760ee01-8875-4a77-9f02-248ffe3b499d",
+    "jobRoleCode": "RTL-ROLE-SPECIALISTA-SUPPORTO-RETE",
+    "jobRoleName": "Specialista Qualità e Supporto Rete",
+    "seniorityLevel": "MID",
+    "score": 0.652883662148795
+   },
+   {
+    "jobRoleId": "c0f944ca-0c8d-4821-9e14-6db2416614cb",
+    "jobRoleCode": "RTL-ROLE-ADDETTO-AMM-PERSONALE",
+    "jobRoleName": "Addetto Amministrazione del Personale",
+    "seniorityLevel": "MID",
+    "score": 0.6509718968873283
+   },
+   {
+    "jobRoleId": "163a63a0-e29c-4ad5-8b29-183a5817ace0",
+    "jobRoleCode": "RTL-ROLE-HR-MANAGER",
+    "jobRoleName": "Responsabile Risorse Umane",
+    "seniorityLevel": "LEAD",
+    "score": 0.6495015515058055
+   },
+   {
+    "jobRoleId": "f08f0e99-8e16-4eea-8659-1a2708158676",
+    "jobRoleCode": "RTL-ROLE-SISTEMISTA",
+    "jobRoleName": "Sistemista",
+    "seniorityLevel": "MID",
+    "score": 0.6489665373405671
+   },
+   {
+    "jobRoleId": "94ee8e85-3b3d-4f01-a916-c8ff29f2e73b",
+    "jobRoleCode": "RTL-ROLE-SPECIALISTA-BACK-OFFICE",
+    "jobRoleName": "Specialista Back Office",
+    "seniorityLevel": "MID",
+    "score": 0.6463522711712603
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 4
+ }
+}

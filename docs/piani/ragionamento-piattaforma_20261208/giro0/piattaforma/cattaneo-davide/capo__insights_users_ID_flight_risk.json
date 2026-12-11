@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Costa, Cristina",
+ "metodo": "GET",
+ "path": "/v1/insights/users/e3db4cba-44f8-4d55-b61b-467246573190/flight-risk",
+ "stato": 403,
+ "ms": 11,
+ "raccolto_il": "2026-12-08T04:00:21.049Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: insights:view",
+   "requestId": "19addc20-1d27-4dd0-a7f0-304483b43e1a"
+  }
+ }
+}

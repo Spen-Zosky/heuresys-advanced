@@ -1,0 +1,17 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Mariani, Elisa",
+ "metodo": "GET",
+ "path": "/v1/user-career-plans",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T04:08:28.829Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "1669e1a6-9ec7-4fa8-b04e-1d5d4b3c5e7c"
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Cattaneo, Davide",
+ "metodo": "GET",
+ "path": "/v1/mandatory-training",
+ "stato": 200,
+ "ms": 16,
+ "raccolto_il": "2026-12-08T03:59:49.078Z",
+ "corpo": {
+  "totals": {
+   "all": 16,
+   "people": 1,
+   "byState": {
+    "COMPLETATA": 14,
+    "ESONERATA": 0,
+    "SCADUTA": 1,
+    "IN_SCADENZA": 0,
+    "IN_CORSO": 0,
+    "DA_INIZIARE": 1
+   }
+  },
+  "items": [
+   {
+    "assignmentId": "6797af6c-869d-5b85-a73d-56cbbc18e859",
+    "userId": "e3db4cba-44f8-4d55-b61b-467246573190",
+    "userName": "Cattaneo, Davide",
+    "unitId": "05ce0c71-e27e-4ed6-83a1-88592a0fd351",
+    "unitName": "Filiale Brescia Centro",
+    "title": "Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula",
+    "kind": "MODULO",
+    "deadline": "2026-07-31",
+    "daysLeft": -130,
+    "state": "SCADUTA"
+   },
+   {
+    "assignmentId": "d25d4beb-a353-43a4-8aeb-356d6dde4c9f",
+    "userId": "e3db4cba-44f8-4d55-b61b-467246573190",
+    "userName": "Cattaneo, Davide",
+    "unitId": "05ce0c71-e27e-4ed6-83a1-88592a0fd351",
+    "unitName": "Filiale Brescia Centro",
+    "title": "GDPR per Operatori Bancari",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "DA_INIZIARE"
+   }
+  ]
+ }
+}

@@ -1,0 +1,389 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Serra, Claudia",
+ "metodo": "GET",
+ "path": "/v1/insights/skill-gap",
+ "stato": 200,
+ "ms": 22,
+ "raccolto_il": "2026-12-08T04:12:00.182Z",
+ "corpo": {
+  "scope": {
+   "kind": "TEAM",
+   "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0"
+  },
+  "items": [
+   {
+    "userId": "349c8315-037a-45c5-9a29-f6acff42883a",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Pagano, Jessica",
+    "positionId": "f6e33a07-a6e9-4e45-8737-51a74a92cc67",
+    "positionCode": "POS-UFF-CRED-RETAIL-ANCR-2",
+    "positionTitle": "Analista Crediti",
+    "value": 41.23,
+    "segment": "MINOR_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.6610629364694007,
+      "normalized": 33.89,
+      "weight": 0.7,
+      "contribution": 23.73
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 5,
+      "normalized": 58.33,
+      "weight": 0.3,
+      "contribution": 17.5
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   },
+   {
+    "userId": "6e815bb9-81f3-46b5-b234-0d807fdbe518",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Parisi, Antonio",
+    "positionId": "374c5e8c-993d-4899-b978-68a647ead3de",
+    "positionCode": "POS-UFF-CRED-RETAIL-ANCR-1",
+    "positionTitle": "Analista Crediti",
+    "value": 41.23,
+    "segment": "MINOR_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.6610629364694007,
+      "normalized": 33.89,
+      "weight": 0.7,
+      "contribution": 23.73
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 5,
+      "normalized": 58.33,
+      "weight": 0.3,
+      "contribution": 17.5
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   },
+   {
+    "userId": "cf26b6a2-262f-4078-aa3d-67877798c006",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Ricci, Giorgio",
+    "positionId": "b520c374-7359-4b38-84fa-df701a87dc86",
+    "positionCode": "POS-UFF-CRED-PMI-ANCR-4",
+    "positionTitle": "Analista Crediti",
+    "value": 41.23,
+    "segment": "MINOR_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.6610629364694007,
+      "normalized": 33.89,
+      "weight": 0.7,
+      "contribution": 23.73
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 5,
+      "normalized": 58.33,
+      "weight": 0.3,
+      "contribution": 17.5
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   },
+   {
+    "userId": "dde33a15-80cf-4bec-ab3c-4417f81894f6",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Ricci, Martina",
+    "positionId": "277f0f1a-9adf-4b37-8bb6-6400df2569a3",
+    "positionCode": "POS-UFF-CRED-RETAIL-ANCR-3",
+    "positionTitle": "Analista Crediti",
+    "value": 41.23,
+    "segment": "MINOR_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.6610629364694007,
+      "normalized": 33.89,
+      "weight": 0.7,
+      "contribution": 23.73
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 5,
+      "normalized": 58.33,
+      "weight": 0.3,
+      "contribution": 17.5
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   },
+   {
+    "userId": "f174e0d6-0436-4477-85f6-5384d27feacf",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Costa, Alessio",
+    "positionId": "2d77b9bc-1668-4b7f-855c-4873bab7942f",
+    "positionCode": "POS-UFF-CRED-PMI-ANCR-1",
+    "positionTitle": "Analista Crediti",
+    "value": 37.18,
+    "segment": "MINOR_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.7188820021746212,
+      "normalized": 28.11,
+      "weight": 0.7,
+      "contribution": 19.68
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 5,
+      "normalized": 58.33,
+      "weight": 0.3,
+      "contribution": 17.5
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   },
+   {
+    "userId": "c3a88ffe-9ff8-42f9-96fc-03bfedcdc0a4",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Fontana, Dario",
+    "positionId": "60e03a69-a711-42cb-a9e3-ec067bc51ccb",
+    "positionCode": "POS-UFF-CRED-PMI-ANCR-2",
+    "positionTitle": "Analista Crediti",
+    "value": 37.18,
+    "segment": "MINOR_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.7188820021746212,
+      "normalized": 28.11,
+      "weight": 0.7,
+      "contribution": 19.68
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 5,
+      "normalized": 58.33,
+      "weight": 0.3,
+      "contribution": 17.5
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   },
+   {
+    "userId": "74994558-9f53-4945-a000-d4fa53961539",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Fontana, Gabriele",
+    "positionId": "bdc017f7-0ab8-4368-be64-0b5ce23b3bae",
+    "positionCode": "POS-UFF-CRED-PMI-ANCR-3",
+    "positionTitle": "Analista Crediti",
+    "value": 37.18,
+    "segment": "MINOR_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.7188820021746212,
+      "normalized": 28.11,
+      "weight": 0.7,
+      "contribution": 19.68
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 5,
+      "normalized": 58.33,
+      "weight": 0.3,
+      "contribution": 17.5
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   },
+   {
+    "userId": "eadde5b8-e8c6-411d-bdba-b2c2347fdf10",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Leone, Luca",
+    "positionId": "674e3dcb-91c1-497c-9f39-655ac62c0940",
+    "positionCode": "POS-CMD-UFF-CRED-RETAIL",
+    "positionTitle": "Responsabile dell'Ufficio Crediti Retail",
+    "value": 35.74,
+    "segment": "MINOR_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.6680376786056857,
+      "normalized": 33.2,
+      "weight": 0.7,
+      "contribution": 23.24
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 7,
+      "normalized": 41.67,
+      "weight": 0.3,
+      "contribution": 12.5
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   },
+   {
+    "userId": "3f849138-f3ae-41f4-ac50-1079ff760c5e",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Lombardi, Cristina",
+    "positionId": "844dd941-652c-48b2-95a0-9e499e7a8efa",
+    "positionCode": "POS-CMD-UFF-CRED-PMI",
+    "positionTitle": "Responsabile dell'Ufficio Crediti PMI",
+    "value": 34.28,
+    "segment": "MINOR_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.6887875275252269,
+      "normalized": 31.12,
+      "weight": 0.7,
+      "contribution": 21.78
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 7,
+      "normalized": 41.67,
+      "weight": 0.3,
+      "contribution": 12.5
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   },
+   {
+    "userId": "b0f41f94-5b8f-4105-bb00-c73e2072a4bc",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Serra, Claudia",
+    "positionId": "30d7df46-0f44-4da6-83e6-96358f1bf475",
+    "positionCode": "POS-CMD-DIR-CREDITI",
+    "positionTitle": "Responsabile della Direzione Istruttoria ed Erogazione",
+    "value": 33.32,
+    "segment": "MINOR_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.7025369529554137,
+      "normalized": 29.75,
+      "weight": 0.7,
+      "contribution": 20.82
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 7,
+      "normalized": 41.67,
+      "weight": 0.3,
+      "contribution": 12.5
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   }
+  ],
+  "total": 10,
+  "generatedAt": "2026-12-08T04:12:00.177Z",
+  "equita": {
+   "esito": "DATI_INSUFFICIENTI",
+   "raccomandabile": true,
+   "metodo": "equita-quattro-quinti@1.1.0",
+   "soglia": 0.8,
+   "minimoGruppo": 5,
+   "esitoFavorevole": "DIVARIO_AL_PIU_LIEVE",
+   "persone": 10,
+   "tratti": [
+    {
+     "tratto": "GENERE",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "MALE",
+       "quota": null,
+       "confrontato": false
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "ETA",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "DA_40_A_49",
+       "quota": null,
+       "confrontato": false
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "NAZIONALITA",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "IT",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "STATO_CIVILE",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "MARRIED",
+       "quota": null,
+       "confrontato": false
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    }
+   ],
+   "ingressi": [
+    "role_fit_gap",
+    "evidence_sparsity"
+   ],
+   "ingressiProtetti": [],
+   "ingressiVicini": [],
+   "calcolatoIl": "2026-12-08T04:12:00.177Z"
+  }
+ }
+}

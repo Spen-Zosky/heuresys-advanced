@@ -1,0 +1,1041 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/evidence/subject/15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+ "stato": 200,
+ "ms": 45,
+ "raccolto_il": "2026-12-08T06:19:34.613Z",
+ "corpo": {
+  "items": [
+   {
+    "evidenceId": "62c2501c-5357-5155-85e8-ceb8479f7eb2",
+    "kind": "LEARNING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Tesoreria e mercati finanziari",
+    "score": 73,
+    "narrative": null,
+    "source": "LEARNING",
+    "assessorUserId": null,
+    "recordedAt": "2026-10-22T14:27:00.000Z",
+    "sourceTable": "sys_user_learning_evidence",
+    "sourceRecordId": "62c2501c-5357-5155-85e8-ceb8479f7eb2",
+    "provenance": null,
+    "payload": {
+     "anno": 2026,
+     "kind": "SELF_PACED",
+     "storia36": "C4",
+     "obbligatorio": null
+    }
+   },
+   {
+    "evidenceId": "11567f60-9b3a-5454-b3fc-0993387b8d31",
+    "kind": "COMPETENCY_RATING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Conoscenza del settore",
+    "score": 3.82,
+    "narrative": null,
+    "source": "KNOWLEDGE",
+    "assessorUserId": null,
+    "recordedAt": "2026-07-27T23:49:58.566Z",
+    "sourceTable": "sys_performance_review_competency_ratings",
+    "sourceRecordId": "11567f60-9b3a-5454-b3fc-0993387b8d31",
+    "provenance": null,
+    "payload": {}
+   },
+   {
+    "evidenceId": "20f18271-1135-542e-a67c-3d4215e1a915",
+    "kind": "COMPETENCY_RATING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Conoscenza del settore",
+    "score": 3.81,
+    "narrative": null,
+    "source": "KNOWLEDGE",
+    "assessorUserId": null,
+    "recordedAt": "2026-07-27T23:49:58.566Z",
+    "sourceTable": "sys_performance_review_competency_ratings",
+    "sourceRecordId": "20f18271-1135-542e-a67c-3d4215e1a915",
+    "provenance": null,
+    "payload": {}
+   },
+   {
+    "evidenceId": "27352ae8-d877-50ca-9315-3eebc8679edf",
+    "kind": "COMPETENCY_RATING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Esecuzione tecnica",
+    "score": 4.11,
+    "narrative": null,
+    "source": "SKILL",
+    "assessorUserId": null,
+    "recordedAt": "2026-07-27T23:49:58.566Z",
+    "sourceTable": "sys_performance_review_competency_ratings",
+    "sourceRecordId": "27352ae8-d877-50ca-9315-3eebc8679edf",
+    "provenance": null,
+    "payload": {}
+   },
+   {
+    "evidenceId": "2b6de6c9-94aa-5928-bfdf-10e6462dbce9",
+    "kind": "COMPETENCY_RATING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Conoscenza del settore",
+    "score": 3.79,
+    "narrative": null,
+    "source": "KNOWLEDGE",
+    "assessorUserId": null,
+    "recordedAt": "2026-07-27T23:49:58.566Z",
+    "sourceTable": "sys_performance_review_competency_ratings",
+    "sourceRecordId": "2b6de6c9-94aa-5928-bfdf-10e6462dbce9",
+    "provenance": null,
+    "payload": {}
+   },
+   {
+    "evidenceId": "5b618dfd-fc76-5208-aa27-a45e074d0818",
+    "kind": "COMPETENCY_RATING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Condotta professionale",
+    "score": 3.61,
+    "narrative": null,
+    "source": "BEHAVIOR",
+    "assessorUserId": null,
+    "recordedAt": "2026-07-27T23:49:58.566Z",
+    "sourceTable": "sys_performance_review_competency_ratings",
+    "sourceRecordId": "5b618dfd-fc76-5208-aa27-a45e074d0818",
+    "provenance": null,
+    "payload": {}
+   },
+   {
+    "evidenceId": "66508626-9b32-5688-ad4c-0a953a546c91",
+    "kind": "COMPETENCY_RATING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Esecuzione tecnica",
+    "score": 4.19,
+    "narrative": null,
+    "source": "SKILL",
+    "assessorUserId": null,
+    "recordedAt": "2026-07-27T23:49:58.566Z",
+    "sourceTable": "sys_performance_review_competency_ratings",
+    "sourceRecordId": "66508626-9b32-5688-ad4c-0a953a546c91",
+    "provenance": null,
+    "payload": {}
+   },
+   {
+    "evidenceId": "7d8f0ce7-ca27-58f5-bb6e-8ec78aea8081",
+    "kind": "COMPETENCY_RATING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Condotta professionale",
+    "score": 4.29,
+    "narrative": null,
+    "source": "BEHAVIOR",
+    "assessorUserId": null,
+    "recordedAt": "2026-07-27T23:49:58.566Z",
+    "sourceTable": "sys_performance_review_competency_ratings",
+    "sourceRecordId": "7d8f0ce7-ca27-58f5-bb6e-8ec78aea8081",
+    "provenance": null,
+    "payload": {}
+   },
+   {
+    "evidenceId": "9a4de8e4-2f8b-5425-8f1b-5ca6d3402ddd",
+    "kind": "COMPETENCY_RATING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Condotta professionale",
+    "score": 3.92,
+    "narrative": null,
+    "source": "BEHAVIOR",
+    "assessorUserId": null,
+    "recordedAt": "2026-07-27T23:49:58.566Z",
+    "sourceTable": "sys_performance_review_competency_ratings",
+    "sourceRecordId": "9a4de8e4-2f8b-5425-8f1b-5ca6d3402ddd",
+    "provenance": null,
+    "payload": {}
+   },
+   {
+    "evidenceId": "e05afa97-aece-5bbc-84fd-a0a29cfbf585",
+    "kind": "COMPETENCY_RATING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Esecuzione tecnica",
+    "score": 3.82,
+    "narrative": null,
+    "source": "SKILL",
+    "assessorUserId": null,
+    "recordedAt": "2026-07-27T23:49:58.566Z",
+    "sourceTable": "sys_performance_review_competency_ratings",
+    "sourceRecordId": "e05afa97-aece-5bbc-84fd-a0a29cfbf585",
+    "provenance": null,
+    "payload": {}
+   },
+   {
+    "evidenceId": "63f50c0f-ed73-5889-ae4e-a5ac9cb5fa1d",
+    "kind": "LEARNING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula",
+    "score": 98,
+    "narrative": null,
+    "source": "LEARNING",
+    "assessorUserId": null,
+    "recordedAt": "2026-07-09T14:47:00.000Z",
+    "sourceTable": "sys_user_learning_evidence",
+    "sourceRecordId": "63f50c0f-ed73-5889-ae4e-a5ac9cb5fa1d",
+    "provenance": null,
+    "payload": {
+     "kind": "AULA",
+     "storia36": "C4",
+     "initiative": "RTL-202607-A"
+    }
+   },
+   {
+    "evidenceId": "0369dfbe-a9a3-58c1-975c-3bdf9e324cc2",
+    "kind": "LEARNING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Antiriciclaggio e contrasto al finanziamento del terrorismo — edizione in aula",
+    "score": 70,
+    "narrative": null,
+    "source": "LEARNING",
+    "assessorUserId": null,
+    "recordedAt": "2026-06-24T14:06:00.000Z",
+    "sourceTable": "sys_user_learning_evidence",
+    "sourceRecordId": "0369dfbe-a9a3-58c1-975c-3bdf9e324cc2",
+    "provenance": null,
+    "payload": {
+     "kind": "AULA",
+     "storia36": "C4",
+     "initiative": "RTL-202606-B"
+    }
+   },
+   {
+    "evidenceId": "41bed960-4f4c-4626-8130-fd39f3a8d62d",
+    "kind": "BEHAVIORAL",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Esecuzione tecnica",
+    "score": 54,
+    "narrative": null,
+    "source": "BEHAVIORAL",
+    "assessorUserId": null,
+    "recordedAt": "2026-06-03T21:02:33.857Z",
+    "sourceTable": "sys_behavioral_assessments",
+    "sourceRecordId": "41bed960-4f4c-4626-8130-fd39f3a8d62d",
+    "provenance": null,
+    "payload": {
+     "legacy": {
+      "source_id": "494db063-c219-495c-9d2d-8304f1c1e7db",
+      "self_rating": 2.2,
+      "source_table": "competency_review_ratings",
+      "manager_rating": 2.7
+     }
+    }
+   },
+   {
+    "evidenceId": "4d89c72a-90fb-4dd2-aa2c-eedd3be603fd",
+    "kind": "BEHAVIORAL",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Condotta professionale",
+    "score": 76,
+    "narrative": null,
+    "source": "BEHAVIORAL",
+    "assessorUserId": null,
+    "recordedAt": "2026-06-03T21:02:33.857Z",
+    "sourceTable": "sys_behavioral_assessments",
+    "sourceRecordId": "4d89c72a-90fb-4dd2-aa2c-eedd3be603fd",
+    "provenance": null,
+    "payload": {
+     "legacy": {
+      "source_id": "b34ea291-fd32-42e1-bb2b-2eba5938c114",
+      "self_rating": 2.7,
+      "source_table": "competency_review_ratings",
+      "manager_rating": 3.8
+     }
+    }
+   },
+   {
+    "evidenceId": "d8d39239-ec48-478a-81c9-775e23a9482d",
+    "kind": "BEHAVIORAL",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Conoscenza del settore",
+    "score": 76,
+    "narrative": null,
+    "source": "BEHAVIORAL",
+    "assessorUserId": null,
+    "recordedAt": "2026-06-03T21:02:33.857Z",
+    "sourceTable": "sys_behavioral_assessments",
+    "sourceRecordId": "d8d39239-ec48-478a-81c9-775e23a9482d",
+    "provenance": null,
+    "payload": {
+     "legacy": {
+      "source_id": "7b0288ab-8a45-44f2-839e-669660416128",
+      "self_rating": 3.6,
+      "source_table": "competency_review_ratings",
+      "manager_rating": 3.8
+     }
+    }
+   },
+   {
+    "evidenceId": "a8a86212-62bf-45a2-b602-a77e4a28378f",
+    "kind": "SKILL",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "gestione progetti",
+    "score": 1,
+    "narrative": null,
+    "source": "SELF_ASSESSMENT",
+    "assessorUserId": null,
+    "recordedAt": "2026-04-21T15:53:00.000Z",
+    "sourceTable": "sys_user_skill_evidence",
+    "sourceRecordId": "a8a86212-62bf-45a2-b602-a77e4a28378f",
+    "provenance": null,
+    "payload": {
+     "is_primary": "f",
+     "legacy_source": "self_declaration",
+     "legacy_skill_id": "346b8415-b7ce-4a02-846a-2b290f695227",
+     "years_experience": "10.0",
+     "proficiency_label": "Expert"
+    }
+   },
+   {
+    "evidenceId": "f5e99311-ff32-449b-aed0-312dfd4efa43",
+    "kind": "LEARNING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Leadership Fondamentale",
+    "score": null,
+    "narrative": null,
+    "source": "LEARNING",
+    "assessorUserId": null,
+    "recordedAt": "2026-04-15T00:00:00.000Z",
+    "sourceTable": "sys_user_learning_evidence",
+    "sourceRecordId": "f5e99311-ff32-449b-aed0-312dfd4efa43",
+    "provenance": null,
+    "payload": {
+     "legacy": {
+      "source_id": "a6409b2a-2940-4bd9-9e1b-70f6b9d2a9aa",
+      "course_code": "CRS-rtl-bank-1",
+      "source_table": "course_enrollments"
+     }
+    }
+   },
+   {
+    "evidenceId": "aec3e77d-3a67-5c59-a83c-58834c9d6aee",
+    "kind": "LEARNING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Sicurezza informatica nei servizi finanziari",
+    "score": 71,
+    "narrative": null,
+    "source": "LEARNING",
+    "assessorUserId": null,
+    "recordedAt": "2026-04-03T13:06:00.000Z",
+    "sourceTable": "sys_user_learning_evidence",
+    "sourceRecordId": "aec3e77d-3a67-5c59-a83c-58834c9d6aee",
+    "provenance": null,
+    "payload": {
+     "anno": 2026,
+     "kind": "SELF_PACED",
+     "storia36": "C4",
+     "obbligatorio": null
+    }
+   },
+   {
+    "evidenceId": "1c4976c8-085a-5650-af98-6718c7637c1d",
+    "kind": "LEARNING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Antiriciclaggio e contrasto al finanziamento del terrorismo",
+    "score": 72,
+    "narrative": null,
+    "source": "LEARNING",
+    "assessorUserId": null,
+    "recordedAt": "2026-03-10T10:56:00.000Z",
+    "sourceTable": "sys_user_learning_evidence",
+    "sourceRecordId": "1c4976c8-085a-5650-af98-6718c7637c1d",
+    "provenance": null,
+    "payload": {
+     "anno": 2026,
+     "kind": "SELF_PACED",
+     "storia36": "C4",
+     "obbligatorio": true
+    }
+   },
+   {
+    "evidenceId": "9ca6b69c-fd75-4c40-ae24-4b8a6bad510b",
+    "kind": "LEARNING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Cybersecurity Awareness",
+    "score": null,
+    "narrative": null,
+    "source": "LEARNING",
+    "assessorUserId": null,
+    "recordedAt": "2026-03-04T00:00:00.000Z",
+    "sourceTable": "sys_user_learning_evidence",
+    "sourceRecordId": "9ca6b69c-fd75-4c40-ae24-4b8a6bad510b",
+    "provenance": null,
+    "payload": {
+     "legacy": {
+      "source_id": "9f9f108b-9718-4a62-9777-319a0381b77f",
+      "course_code": "CRS-rtl-bank-12",
+      "source_table": "course_enrollments"
+     }
+    }
+   },
+   {
+    "evidenceId": "2d2b426f-5e13-4641-91a5-d6b11ece688e",
+    "kind": "COMPETENCY_RATING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Condotta professionale",
+    "score": 3.8,
+    "narrative": "Comportamento costantemente professionale",
+    "source": "BEHAVIOR",
+    "assessorUserId": null,
+    "recordedAt": "2026-02-28T01:24:05.322Z",
+    "sourceTable": "sys_performance_review_competency_ratings",
+    "sourceRecordId": "2d2b426f-5e13-4641-91a5-d6b11ece688e",
+    "provenance": {
+     "sourceSystem": "heuresys_platform",
+     "sourceTable": "sys_performance_review_competency_ratings",
+     "sourceRecordId": "2d2b426f-5e13-4641-91a5-d6b11ece688e",
+     "mappingConfidence": 0.93,
+     "sdbiConfidence": 0.93,
+     "sdbiAiModelId": "claude-opus-4-8",
+     "sdbiHumanApprover": "enzo.spenuso@outlook.com",
+     "validationStatus": "VALID"
+    },
+    "payload": {
+     "legacy_id": "b34ea291-fd32-42e1-bb2b-2eba5938c114",
+     "legacy_table": "public.competency_review_ratings",
+     "legacy_employee_id": "282dfaaf-5489-401f-a898-c055d10c6b0b",
+     "legacy_performance_review_id": "5d4d8390-1e18-4250-8dc9-edbc01b74e0c"
+    }
+   },
+   {
+    "evidenceId": "5c51a5f5-5e4a-4dc9-b4af-c6784f21dc29",
+    "kind": "COMPETENCY_RATING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Conoscenza del settore",
+    "score": 3.8,
+    "narrative": "Solida comprensione dimostrata",
+    "source": "KNOWLEDGE",
+    "assessorUserId": null,
+    "recordedAt": "2026-02-28T01:24:05.322Z",
+    "sourceTable": "sys_performance_review_competency_ratings",
+    "sourceRecordId": "5c51a5f5-5e4a-4dc9-b4af-c6784f21dc29",
+    "provenance": {
+     "sourceSystem": "heuresys_platform",
+     "sourceTable": "sys_performance_review_competency_ratings",
+     "sourceRecordId": "5c51a5f5-5e4a-4dc9-b4af-c6784f21dc29",
+     "mappingConfidence": 0.93,
+     "sdbiConfidence": 0.93,
+     "sdbiAiModelId": "claude-opus-4-8",
+     "sdbiHumanApprover": "enzo.spenuso@outlook.com",
+     "validationStatus": "VALID"
+    },
+    "payload": {
+     "legacy_id": "7b0288ab-8a45-44f2-839e-669660416128",
+     "legacy_table": "public.competency_review_ratings",
+     "legacy_employee_id": "282dfaaf-5489-401f-a898-c055d10c6b0b",
+     "legacy_performance_review_id": "5d4d8390-1e18-4250-8dc9-edbc01b74e0c"
+    }
+   },
+   {
+    "evidenceId": "90bc10c6-d88c-4d83-99bd-98ffbecaca6f",
+    "kind": "COMPETENCY_RATING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Esecuzione tecnica",
+    "score": 2.7,
+    "narrative": "Buona qualità del lavoro tecnico",
+    "source": "SKILL",
+    "assessorUserId": null,
+    "recordedAt": "2026-02-28T01:24:05.322Z",
+    "sourceTable": "sys_performance_review_competency_ratings",
+    "sourceRecordId": "90bc10c6-d88c-4d83-99bd-98ffbecaca6f",
+    "provenance": {
+     "sourceSystem": "heuresys_platform",
+     "sourceTable": "sys_performance_review_competency_ratings",
+     "sourceRecordId": "90bc10c6-d88c-4d83-99bd-98ffbecaca6f",
+     "mappingConfidence": 0.93,
+     "sdbiConfidence": 0.93,
+     "sdbiAiModelId": "claude-opus-4-8",
+     "sdbiHumanApprover": "enzo.spenuso@outlook.com",
+     "validationStatus": "VALID"
+    },
+    "payload": {
+     "legacy_id": "494db063-c219-495c-9d2d-8304f1c1e7db",
+     "legacy_table": "public.competency_review_ratings",
+     "legacy_employee_id": "282dfaaf-5489-401f-a898-c055d10c6b0b",
+     "legacy_performance_review_id": "5d4d8390-1e18-4250-8dc9-edbc01b74e0c"
+    }
+   },
+   {
+    "evidenceId": "de0948d4-0b71-4129-b3ae-fa42d1459c21",
+    "kind": "LEARNING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "GDPR e Privacy",
+    "score": null,
+    "narrative": null,
+    "source": "LEARNING",
+    "assessorUserId": null,
+    "recordedAt": "2026-01-09T00:00:00.000Z",
+    "sourceTable": "sys_user_learning_evidence",
+    "sourceRecordId": "de0948d4-0b71-4129-b3ae-fa42d1459c21",
+    "provenance": null,
+    "payload": {
+     "legacy": {
+      "source_id": "79e1a6df-02f9-41e2-922a-0d436e8890b2",
+      "course_code": "CRS-rtl-bank-5",
+      "source_table": "course_enrollments"
+     }
+    }
+   },
+   {
+    "evidenceId": "cadabbef-0109-422a-87c1-c8ff8dcdda95",
+    "kind": "LEARNING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Antiriciclaggio AML",
+    "score": null,
+    "narrative": null,
+    "source": "LEARNING",
+    "assessorUserId": null,
+    "recordedAt": "2026-01-01T00:00:00.000Z",
+    "sourceTable": "sys_user_learning_evidence",
+    "sourceRecordId": "cadabbef-0109-422a-87c1-c8ff8dcdda95",
+    "provenance": null,
+    "payload": {
+     "legacy": {
+      "source_id": "cc1961e2-57bc-4624-a645-fd4541cc9148",
+      "course_code": "CRS-rtl-bank-9",
+      "source_table": "course_enrollments"
+     }
+    }
+   },
+   {
+    "evidenceId": "7dbc4528-4c6b-4b44-8232-4ab4b7996f9d",
+    "kind": "LEARNING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Diversity & Inclusion",
+    "score": null,
+    "narrative": null,
+    "source": "LEARNING",
+    "assessorUserId": null,
+    "recordedAt": "2025-12-08T00:00:00.000Z",
+    "sourceTable": "sys_user_learning_evidence",
+    "sourceRecordId": "7dbc4528-4c6b-4b44-8232-4ab4b7996f9d",
+    "provenance": null,
+    "payload": {
+     "legacy": {
+      "source_id": "40706cfc-feec-41d6-9d3c-cbba35a742e5",
+      "course_code": "CRS-rtl-bank-15",
+      "source_table": "course_enrollments"
+     }
+    }
+   },
+   {
+    "evidenceId": "592044a0-485c-479c-8215-5590c0b46955",
+    "kind": "SKILL",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "pensare in modo analitico",
+    "score": 1,
+    "narrative": null,
+    "source": "SELF_ASSESSMENT",
+    "assessorUserId": null,
+    "recordedAt": "2025-11-12T10:48:00.000Z",
+    "sourceTable": "sys_user_skill_evidence",
+    "sourceRecordId": "592044a0-485c-479c-8215-5590c0b46955",
+    "provenance": null,
+    "payload": {
+     "is_primary": "f",
+     "legacy_source": "self_declaration",
+     "legacy_skill_id": "6911955e-7e86-4f39-a609-6d8e3b5577cc",
+     "years_experience": "10.0",
+     "proficiency_label": "Expert"
+    }
+   },
+   {
+    "evidenceId": "385eb250-faa4-4764-8d2d-06ed4950a2a6",
+    "kind": "LEARNING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Sicurezza sul Lavoro",
+    "score": null,
+    "narrative": null,
+    "source": "LEARNING",
+    "assessorUserId": null,
+    "recordedAt": "2025-11-05T00:00:00.000Z",
+    "sourceTable": "sys_user_learning_evidence",
+    "sourceRecordId": "385eb250-faa4-4764-8d2d-06ed4950a2a6",
+    "provenance": null,
+    "payload": {
+     "legacy": {
+      "source_id": "34f5c1c7-6dd9-4ef5-b467-d8c70185b62f",
+      "course_code": "CRS-rtl-bank-3",
+      "source_table": "course_enrollments"
+     }
+    }
+   },
+   {
+    "evidenceId": "7a740cfb-ab4f-4a0f-a725-21ca548aa4c0",
+    "kind": "CONTINUOUS_FEEDBACK",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "PRAISE",
+    "score": null,
+    "narrative": "La tua attenzione ai dettagli negli audit è esemplare.",
+    "source": null,
+    "assessorUserId": "1381feaf-a63a-47e3-b4bc-ad920b1d833c",
+    "recordedAt": "2025-11-04T00:56:56.147Z",
+    "sourceTable": "sys_continuous_feedback",
+    "sourceRecordId": "7a740cfb-ab4f-4a0f-a725-21ca548aa4c0",
+    "provenance": {
+     "sourceSystem": "heuresys_platform",
+     "sourceTable": "sys_continuous_feedback",
+     "sourceRecordId": "7a740cfb-ab4f-4a0f-a725-21ca548aa4c0",
+     "mappingConfidence": 0.93,
+     "sdbiConfidence": 0.93,
+     "sdbiAiModelId": "claude-opus-4-8",
+     "sdbiHumanApprover": "enzo.spenuso@outlook.com",
+     "validationStatus": "VALID"
+    },
+    "payload": {
+     "legacy_id": "693922c3-510a-44c7-b3f8-f5565be147d7",
+     "legacy_table": "public.continuous_feedback",
+     "legacy_to_employee_id": "282dfaaf-5489-401f-a898-c055d10c6b0b",
+     "legacy_from_employee_id": "2fa1439f-c201-4e3f-b584-41c9378c9ba6"
+    }
+   },
+   {
+    "evidenceId": "805c14e2-cdd8-4dc1-b6c7-dc1e136d25da",
+    "kind": "LEARNING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Gestione del tempo",
+    "score": null,
+    "narrative": null,
+    "source": "LEARNING",
+    "assessorUserId": null,
+    "recordedAt": "2025-10-15T00:00:00.000Z",
+    "sourceTable": "sys_user_learning_evidence",
+    "sourceRecordId": "805c14e2-cdd8-4dc1-b6c7-dc1e136d25da",
+    "provenance": null,
+    "payload": {
+     "legacy": {
+      "source_id": "e583e616-239f-4389-83b0-86d930e854f4",
+      "course_code": "CRS-rtl-bank-11",
+      "source_table": "course_enrollments"
+     }
+    }
+   },
+   {
+    "evidenceId": "386c2b85-486b-4a82-b0e0-9b39aa076ddb",
+    "kind": "CONTINUOUS_FEEDBACK",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "COACHING",
+    "score": null,
+    "narrative": "Continua così con le segnalazioni regolamentari!",
+    "source": null,
+    "assessorUserId": "6b331339-93df-440d-aaf8-9e63ae211a64",
+    "recordedAt": "2025-09-08T23:30:30.584Z",
+    "sourceTable": "sys_continuous_feedback",
+    "sourceRecordId": "386c2b85-486b-4a82-b0e0-9b39aa076ddb",
+    "provenance": {
+     "sourceSystem": "heuresys_platform",
+     "sourceTable": "sys_continuous_feedback",
+     "sourceRecordId": "386c2b85-486b-4a82-b0e0-9b39aa076ddb",
+     "mappingConfidence": 0.93,
+     "sdbiConfidence": 0.93,
+     "sdbiAiModelId": "claude-opus-4-8",
+     "sdbiHumanApprover": "enzo.spenuso@outlook.com",
+     "validationStatus": "VALID"
+    },
+    "payload": {
+     "legacy_id": "0d137b40-34d4-4e7e-bcf2-ddf262694616",
+     "legacy_table": "public.continuous_feedback",
+     "legacy_to_employee_id": "282dfaaf-5489-401f-a898-c055d10c6b0b",
+     "legacy_related_goal_id": "00c4c04f-8f49-4f44-b37b-8189e8d17ce1",
+     "legacy_from_employee_id": "2d2a75ef-341b-48b4-bf27-87f64877eb63"
+    }
+   },
+   {
+    "evidenceId": "3fafb953-43b4-455c-9dbd-d1828c13024f",
+    "kind": "CONTINUOUS_FEEDBACK",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "SUGGESTION",
+    "score": null,
+    "narrative": "Ottima capacità di presentazione nella riunione di team di oggi!",
+    "source": null,
+    "assessorUserId": "9a9bbae2-98ef-4df5-aa9c-259dd45fcb14",
+    "recordedAt": "2025-08-27T12:00:43.463Z",
+    "sourceTable": "sys_continuous_feedback",
+    "sourceRecordId": "3fafb953-43b4-455c-9dbd-d1828c13024f",
+    "provenance": {
+     "sourceSystem": "heuresys_platform",
+     "sourceTable": "sys_continuous_feedback",
+     "sourceRecordId": "3fafb953-43b4-455c-9dbd-d1828c13024f",
+     "mappingConfidence": 0.93,
+     "sdbiConfidence": 0.93,
+     "sdbiAiModelId": "claude-opus-4-8",
+     "sdbiHumanApprover": "enzo.spenuso@outlook.com",
+     "validationStatus": "VALID"
+    },
+    "payload": {
+     "legacy_id": "3aeed464-eca6-4be3-b7f9-39a11d50d985",
+     "legacy_table": "public.continuous_feedback",
+     "legacy_to_employee_id": "282dfaaf-5489-401f-a898-c055d10c6b0b",
+     "legacy_from_employee_id": "8b5b5b12-2f31-4060-9d66-91aaceb1b823"
+    }
+   },
+   {
+    "evidenceId": "fd4985c5-71ba-548e-8b6f-f7189364f88c",
+    "kind": "LEARNING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "PSD2, open banking e pagamenti digitali",
+    "score": 88,
+    "narrative": null,
+    "source": "LEARNING",
+    "assessorUserId": null,
+    "recordedAt": "2025-07-24T11:45:00.000Z",
+    "sourceTable": "sys_user_learning_evidence",
+    "sourceRecordId": "fd4985c5-71ba-548e-8b6f-f7189364f88c",
+    "provenance": null,
+    "payload": {
+     "anno": 2025,
+     "kind": "SELF_PACED",
+     "storia36": "C4",
+     "obbligatorio": null
+    }
+   },
+   {
+    "evidenceId": "85e64716-c1c4-4913-b37a-61dbaa0e197c",
+    "kind": "SKILL",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "gestire il cambiamento",
+    "score": 1,
+    "narrative": null,
+    "source": "SELF_ASSESSMENT",
+    "assessorUserId": null,
+    "recordedAt": "2025-07-10T13:10:00.000Z",
+    "sourceTable": "sys_user_skill_evidence",
+    "sourceRecordId": "85e64716-c1c4-4913-b37a-61dbaa0e197c",
+    "provenance": null,
+    "payload": {
+     "is_primary": "f",
+     "legacy_source": "self_declaration",
+     "legacy_skill_id": "666a304c-b22c-4b2f-87ce-559b2b0c4098",
+     "years_experience": "10.0",
+     "proficiency_label": "Expert"
+    }
+   },
+   {
+    "evidenceId": "1fedfa9d-636b-4d66-ad00-126cff2d31bb",
+    "kind": "ASSESSMENT",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "BEHAVIOR",
+    "score": 5,
+    "narrative": null,
+    "source": "ASSESSMENT",
+    "assessorUserId": null,
+    "recordedAt": "2025-07-07T11:23:00.000Z",
+    "sourceTable": "sys_user_assessment_evidence",
+    "sourceRecordId": "1fedfa9d-636b-4d66-ad00-126cff2d31bb",
+    "provenance": null,
+    "payload": {
+     "source": "ws1-rederive",
+     "assessment_kind": "SELF",
+     "legacy_profile_id": "0c3f13a8-7ff8-4256-a874-946be0e24e5a",
+     "assessment_subtype": "SKILL_PROFILE"
+    }
+   },
+   {
+    "evidenceId": "247fec18-310f-47a7-826f-77c2c150cf70",
+    "kind": "ASSESSMENT",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "KNOWLEDGE",
+    "score": 5,
+    "narrative": null,
+    "source": "ASSESSMENT",
+    "assessorUserId": null,
+    "recordedAt": "2025-07-07T11:23:00.000Z",
+    "sourceTable": "sys_user_assessment_evidence",
+    "sourceRecordId": "247fec18-310f-47a7-826f-77c2c150cf70",
+    "provenance": null,
+    "payload": {
+     "source": "ws1-rederive",
+     "assessment_kind": "SELF",
+     "legacy_profile_id": "0c3f13a8-7ff8-4256-a874-946be0e24e5a",
+     "assessment_subtype": "SKILL_PROFILE"
+    }
+   },
+   {
+    "evidenceId": "584daeda-f57c-4d3b-841d-5ed92437fb24",
+    "kind": "ASSESSMENT",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "ABILITY",
+    "score": 4,
+    "narrative": null,
+    "source": "ASSESSMENT",
+    "assessorUserId": null,
+    "recordedAt": "2025-07-07T11:23:00.000Z",
+    "sourceTable": "sys_user_assessment_evidence",
+    "sourceRecordId": "584daeda-f57c-4d3b-841d-5ed92437fb24",
+    "provenance": null,
+    "payload": {
+     "source": "ws1-rederive",
+     "assessment_kind": "SELF",
+     "legacy_profile_id": "0c3f13a8-7ff8-4256-a874-946be0e24e5a",
+     "assessment_subtype": "SKILL_PROFILE"
+    }
+   },
+   {
+    "evidenceId": "99e4f6f8-c5d2-4a6b-bb92-b53d86ee75d2",
+    "kind": "ASSESSMENT",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "ATTITUDE",
+    "score": 5,
+    "narrative": null,
+    "source": "ASSESSMENT",
+    "assessorUserId": null,
+    "recordedAt": "2025-07-07T11:23:00.000Z",
+    "sourceTable": "sys_user_assessment_evidence",
+    "sourceRecordId": "99e4f6f8-c5d2-4a6b-bb92-b53d86ee75d2",
+    "provenance": null,
+    "payload": {
+     "source": "ws1-rederive",
+     "assessment_kind": "SELF",
+     "legacy_profile_id": "0c3f13a8-7ff8-4256-a874-946be0e24e5a",
+     "assessment_subtype": "SKILL_PROFILE"
+    }
+   },
+   {
+    "evidenceId": "fd73203e-c73e-4c7f-82a2-2c4758eeecb9",
+    "kind": "ASSESSMENT",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "SKILL",
+    "score": 5,
+    "narrative": null,
+    "source": "ASSESSMENT",
+    "assessorUserId": null,
+    "recordedAt": "2025-07-07T11:23:00.000Z",
+    "sourceTable": "sys_user_assessment_evidence",
+    "sourceRecordId": "fd73203e-c73e-4c7f-82a2-2c4758eeecb9",
+    "provenance": null,
+    "payload": {
+     "source": "ws1-rederive",
+     "assessment_kind": "SELF",
+     "legacy_profile_id": "0c3f13a8-7ff8-4256-a874-946be0e24e5a",
+     "assessment_subtype": "SKILL_PROFILE"
+    }
+   },
+   {
+    "evidenceId": "d3379a51-c6a3-540d-b5e3-39d956a6980e",
+    "kind": "LEARNING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Antiriciclaggio e contrasto al finanziamento del terrorismo",
+    "score": 89,
+    "narrative": null,
+    "source": "LEARNING",
+    "assessorUserId": null,
+    "recordedAt": "2025-05-29T09:35:00.000Z",
+    "sourceTable": "sys_user_learning_evidence",
+    "sourceRecordId": "d3379a51-c6a3-540d-b5e3-39d956a6980e",
+    "provenance": null,
+    "payload": {
+     "anno": 2025,
+     "kind": "SELF_PACED",
+     "storia36": "C4",
+     "obbligatorio": true
+    }
+   },
+   {
+    "evidenceId": "2333b357-d05e-5adc-bb7f-20e0b23d1a05",
+    "kind": "LEARNING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula",
+    "score": 82,
+    "narrative": null,
+    "source": "LEARNING",
+    "assessorUserId": null,
+    "recordedAt": "2025-05-28T14:22:00.000Z",
+    "sourceTable": "sys_user_learning_evidence",
+    "sourceRecordId": "2333b357-d05e-5adc-bb7f-20e0b23d1a05",
+    "provenance": null,
+    "payload": {
+     "kind": "AULA",
+     "storia36": "C4",
+     "initiative": "RTL-202505-A"
+    }
+   },
+   {
+    "evidenceId": "3dbd4f3b-093e-545c-b320-af590ea28d47",
+    "kind": "LEARNING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula",
+    "score": 98,
+    "narrative": null,
+    "source": "LEARNING",
+    "assessorUserId": null,
+    "recordedAt": "2025-05-20T14:04:00.000Z",
+    "sourceTable": "sys_user_learning_evidence",
+    "sourceRecordId": "3dbd4f3b-093e-545c-b320-af590ea28d47",
+    "provenance": null,
+    "payload": {
+     "kind": "AULA",
+     "storia36": "C4",
+     "initiative": "RTL-202505-A"
+    }
+   },
+   {
+    "evidenceId": "78fc2872-bd00-5012-92cb-46059c61d05f",
+    "kind": "LEARNING",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Antiriciclaggio e contrasto al finanziamento del terrorismo — edizione in aula",
+    "score": 82,
+    "narrative": null,
+    "source": "LEARNING",
+    "assessorUserId": null,
+    "recordedAt": "2025-04-28T14:54:00.000Z",
+    "sourceTable": "sys_user_learning_evidence",
+    "sourceRecordId": "78fc2872-bd00-5012-92cb-46059c61d05f",
+    "provenance": null,
+    "payload": {
+     "kind": "AULA",
+     "storia36": "C4",
+     "initiative": "RTL-202504-A"
+    }
+   },
+   {
+    "evidenceId": "1911613d-3b48-47ee-8a04-eb12d400225c",
+    "kind": "KPI_RESULT",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "Scadenze",
+    "score": 83.41,
+    "narrative": null,
+    "source": "KPI_RESULT",
+    "assessorUserId": null,
+    "recordedAt": "2025-01-07T12:53:00.000Z",
+    "sourceTable": "sys_kpi_assessment_results",
+    "sourceRecordId": "1911613d-3b48-47ee-8a04-eb12d400225c",
+    "provenance": null,
+    "payload": {
+     "legacy": {
+      "kpi_code": "KPI3",
+      "source_id": "424e7d49-2627-4c52-bc0c-87efcfe6ece4",
+      "actual_value": 70.9,
+      "source_table": "employee_kpi_targets",
+      "target_value": 85,
+      "achievement_percent": 83.41
+     }
+    }
+   },
+   {
+    "evidenceId": "97151666-1f6f-4b82-9014-0c28ab980698",
+    "kind": "SKILL",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "applicare le competenze tecniche di comunicazione",
+    "score": 1,
+    "narrative": null,
+    "source": "SELF_ASSESSMENT",
+    "assessorUserId": null,
+    "recordedAt": "2024-12-27T09:22:00.000Z",
+    "sourceTable": "sys_user_skill_evidence",
+    "sourceRecordId": "97151666-1f6f-4b82-9014-0c28ab980698",
+    "provenance": null,
+    "payload": {
+     "is_primary": "f",
+     "legacy_source": "self_declaration",
+     "legacy_skill_id": "3bb33930-6c0b-4472-ba36-9859a41c828f",
+     "years_experience": "10.0",
+     "proficiency_label": "Expert"
+    }
+   },
+   {
+    "evidenceId": "01e2ff34-9eb9-409b-ae32-0ae539f1ca41",
+    "kind": "ASSESSMENT",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "ABILITY",
+    "score": 4,
+    "narrative": null,
+    "source": "ASSESSMENT",
+    "assessorUserId": null,
+    "recordedAt": "2024-07-18T10:08:00.000Z",
+    "sourceTable": "sys_user_assessment_evidence",
+    "sourceRecordId": "01e2ff34-9eb9-409b-ae32-0ae539f1ca41",
+    "provenance": null,
+    "payload": {
+     "source": "ws1-rederive",
+     "assessment_kind": "SELF",
+     "legacy_profile_id": "2a053808-a1b0-40b8-8567-2fdd3d55b105",
+     "assessment_subtype": "SKILL_PROFILE"
+    }
+   },
+   {
+    "evidenceId": "27f28aeb-bd6d-4932-90de-57af638e0b44",
+    "kind": "ASSESSMENT",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "ATTITUDE",
+    "score": 5,
+    "narrative": null,
+    "source": "ASSESSMENT",
+    "assessorUserId": null,
+    "recordedAt": "2024-07-18T10:08:00.000Z",
+    "sourceTable": "sys_user_assessment_evidence",
+    "sourceRecordId": "27f28aeb-bd6d-4932-90de-57af638e0b44",
+    "provenance": null,
+    "payload": {
+     "source": "ws1-rederive",
+     "assessment_kind": "SELF",
+     "legacy_profile_id": "2a053808-a1b0-40b8-8567-2fdd3d55b105",
+     "assessment_subtype": "SKILL_PROFILE"
+    }
+   },
+   {
+    "evidenceId": "75d05852-d59d-4658-8e22-c46785bbfa22",
+    "kind": "ASSESSMENT",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "SKILL",
+    "score": 5,
+    "narrative": null,
+    "source": "ASSESSMENT",
+    "assessorUserId": null,
+    "recordedAt": "2024-07-18T10:08:00.000Z",
+    "sourceTable": "sys_user_assessment_evidence",
+    "sourceRecordId": "75d05852-d59d-4658-8e22-c46785bbfa22",
+    "provenance": null,
+    "payload": {
+     "source": "ws1-rederive",
+     "assessment_kind": "SELF",
+     "legacy_profile_id": "2a053808-a1b0-40b8-8567-2fdd3d55b105",
+     "assessment_subtype": "SKILL_PROFILE"
+    }
+   },
+   {
+    "evidenceId": "a094c4b9-52b0-4150-815c-c21497c34567",
+    "kind": "ASSESSMENT",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "KNOWLEDGE",
+    "score": 5,
+    "narrative": null,
+    "source": "ASSESSMENT",
+    "assessorUserId": null,
+    "recordedAt": "2024-07-18T10:08:00.000Z",
+    "sourceTable": "sys_user_assessment_evidence",
+    "sourceRecordId": "a094c4b9-52b0-4150-815c-c21497c34567",
+    "provenance": null,
+    "payload": {
+     "source": "ws1-rederive",
+     "assessment_kind": "SELF",
+     "legacy_profile_id": "2a053808-a1b0-40b8-8567-2fdd3d55b105",
+     "assessment_subtype": "SKILL_PROFILE"
+    }
+   },
+   {
+    "evidenceId": "d8e2c9ce-6081-43dc-955a-41de1b2b1d41",
+    "kind": "ASSESSMENT",
+    "subjectUserId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "title": "BEHAVIOR",
+    "score": 5,
+    "narrative": null,
+    "source": "ASSESSMENT",
+    "assessorUserId": null,
+    "recordedAt": "2024-07-18T10:08:00.000Z",
+    "sourceTable": "sys_user_assessment_evidence",
+    "sourceRecordId": "d8e2c9ce-6081-43dc-955a-41de1b2b1d41",
+    "provenance": null,
+    "payload": {
+     "source": "ws1-rederive",
+     "assessment_kind": "SELF",
+     "legacy_profile_id": "2a053808-a1b0-40b8-8567-2fdd3d55b105",
+     "assessment_subtype": "SKILL_PROFILE"
+    }
+   }
+  ],
+  "total": 61
+ }
+}

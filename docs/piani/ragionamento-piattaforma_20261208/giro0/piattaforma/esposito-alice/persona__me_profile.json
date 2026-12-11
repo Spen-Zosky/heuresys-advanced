@@ -1,0 +1,41 @@
+{
+ "vista": "persona",
+ "profilo": "TEAM_LEADER",
+ "chi": "Esposito, Alice",
+ "metodo": "GET",
+ "path": "/v1/me/profile",
+ "stato": 200,
+ "ms": 12,
+ "raccolto_il": "2026-12-08T04:03:09.760Z",
+ "corpo": {
+  "userId": "f2ef1443-7752-4a99-949a-d13e31785cf1",
+  "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+  "email": "alice.esposito@rtl-bank.org",
+  "displayName": "Alice Esposito",
+  "locale": "it-IT",
+  "timezone": "Europe/Rome",
+  "roles": [
+   "TEAM_LEADER",
+   "USER"
+  ],
+  "bio": null,
+  "pictureUri": null,
+  "phone": "+39 354 058 7954",
+  "linkedinUri": null,
+  "contactPrefs": {},
+  "metadata": {
+   "source": "ws1-rederive",
+   "phone_work": "+39 02 5758",
+   "address_city": "Monza",
+   "phone_mobile": "+39 354 058 7954",
+   "address_country": "IT",
+   "legacy_employee_id": "51e989a2-0266-4c70-abae-1af8e742fe42",
+   "emergency_contact_name": "Francesco Esposito",
+   "emergency_contact_phone": "+39 340 649 1118",
+   "emergency_contact_relationship": "sibling"
+  },
+  "createdAt": "2026-06-01T19:50:37.084Z",
+  "updatedAt": "2026-06-01T19:50:37.084Z"
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con TEAM_LEADER pi\u00f9 USER"
+}

@@ -84,9 +84,11 @@ BEGIN
   SELECT count(*) INTO n FROM sys.sys_ui_interface_data_classes dc JOIN sys.sys_ui_interfaces i ON i.ui_interface_id = dc.ui_interface_id
    WHERE i.ui_interface_code = 'tenant-processes-ispeziona';
   IF n <> 0 THEN RAISE EXCEPTION '000556: la voce dei processi non deve dichiarare classi, trovate %', n; END IF;
+  -- Il totale delle dichiarazioni di classe (61 qui) lo verifica la 000557, che ne aggiunge: emendato il
+  -- 2026-12-06 come prescrive il protocollo (ADR-0035, la catena si riapplica a ogni rilascio).
   SELECT count(*) INTO n_totale FROM sys.sys_ui_interface_data_classes;
-  IF n_totale <> 61 THEN
-    RAISE EXCEPTION '000556: le dichiarazioni di classe totali sono % invece di 61 — chi ne aggiunge sposta questo conteggio nel proprio file', n_totale;
+  IF n_totale < 61 THEN
+    RAISE EXCEPTION '000556: le dichiarazioni di classe totali sono % — meno delle 61 di questo file', n_totale;
   END IF;
 END $$;
 

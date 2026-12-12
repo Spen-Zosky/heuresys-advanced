@@ -20,3 +20,8 @@ export interface CondizioneCollaudo extends CondizioneMacchina {
 export declare function dbSiDichiaraDiCollaudo(postgresDb: string | undefined): boolean;
 export declare function suGemelloLocale(cond: CondizioneMacchina): boolean;
 export declare function eDiCollaudoDa(cond: CondizioneCollaudo): boolean;
+export declare function esigiCollaudoPerRotazioneMfa(
+  ambienteDiCollaudo: boolean,
+  email: string,
+  causa: string,
+): void;

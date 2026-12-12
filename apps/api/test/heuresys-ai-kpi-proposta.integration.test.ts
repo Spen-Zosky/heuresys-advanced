@@ -119,6 +119,12 @@ describe("O1: proposta di modifica di un indicatore, decisa dalla persona, appli
     expect(await codice(proponiModificaKpi(alfieri, { kpiDefinitionId: kpiId, modifiche: { unit: "giorni" }, motivo: "x", versioneVista: "2000-01-01T00:00:00.000000Z" }))).toBe("KPI_PROPOSAL_STALE");
   });
 
+  it("ROSSO, forma: valori fuori vincolo e chiavi ignote o ereditate non fanno nascere la proposta", async () => {
+    expect(await codice(proponiModificaKpi(alfieri, { kpiDefinitionId: kpiId, modifiche: { polarity: "SBAGLIATA" } as never, motivo: "x" }))).toBe("VALIDATION_ERROR");
+    expect(await codice(proponiModificaKpi(alfieri, { kpiDefinitionId: kpiId, modifiche: { name: null } as never, motivo: "x" }))).toBe("VALIDATION_ERROR");
+    expect(await codice(proponiModificaKpi(alfieri, { kpiDefinitionId: kpiId, modifiche: JSON.parse('{"toString":"x"}'), motivo: "x" }))).toBe("VALIDATION_ERROR");
+  });
+
   it("ROSSO, decisore: deciso da un agente, o da qualcuno che non è chi ha chiesto, o con il permesso revocato, non si applica", async () => {
     // un agente della persona decide: la firma resta sul passo e l'effetto rifiuta
     const r1 = await proponiModificaKpi(alfieri, { kpiDefinitionId: kpiId, modifiche: { unit: "ore" }, motivo: "unità" });
@@ -126,14 +132,18 @@ describe("O1: proposta di modifica di un indicatore, decisa dalla persona, appli
     await decidi(agente, r1.approvalRequestId);
     expect(await codice(approvalService.applyRequest(alfieri, r1.approvalRequestId))).toBe("KPI_PROPOSAL_DECIDER");
 
-    // una richiesta generica con metadati di proposta, decisa dall'amministratore e non da chi chiede
+    // la rotta generica non fabbrica una proposta: il tipo è riservato (revisione, rilievo 2)
     const r0 = await proponiModificaKpi(alfieri, { kpiDefinitionId: kpiId, modifiche: { unit: "minuti" }, motivo: "unità" });
     const meta = (await approvalService.getRequest(alfieri, r0.approvalRequestId)).metadata;
-    const falsa = await approvalService.createRequest(alfieri, {
+    expect(await codice(approvalService.createRequest(alfieri, {
       title: "falsa", approverUserIds: [adminAlfa.userId], resourceType: "kpi_definition", resourceId: kpiId, metadata: meta,
-    } as Parameters<typeof approvalService.createRequest>[1]);
-    await decidi(adminAlfa, falsa.approvalRequestId);
-    expect(await codice(approvalService.applyRequest(alfieri, falsa.approvalRequestId))).toBe("KPI_PROPOSAL_DECIDER");
+    } as Parameters<typeof approvalService.createRequest>[1]))).toBe("RESOURCE_TYPE_RESERVED");
+
+    // difesa in profondità: se il passo finisse a un'altra persona (qui spostato a mano), l'effetto rifiuta lo stesso
+    const r2 = await proponiModificaKpi(alfieri, { kpiDefinitionId: kpiId, modifiche: { unit: "secondi" }, motivo: "unità" });
+    await pool.query("UPDATE sys.sys_approval_steps SET approval_step_approver_user_id = $2 WHERE approval_step_request_id = $1", [r2.approvalRequestId, adminAlfa.userId]);
+    await decidi(adminAlfa, r2.approvalRequestId);
+    expect(await codice(approvalService.applyRequest(alfieri, r2.approvalRequestId))).toBe("KPI_PROPOSAL_DECIDER");
 
     // la persona decide, poi perde il ruolo prima dell'apply
     await decidi(alfieri, r0.approvalRequestId);

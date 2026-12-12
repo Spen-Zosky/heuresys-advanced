@@ -18,11 +18,10 @@ import type { ActorContext } from "../../lib/actor.js";
 import type { ApprovalRequest } from "@heuresys/shared";
 import { approvalService } from "./service.js";
 import {
-  CAMPI_KPI, KPI_DEFINITION, improntaCampi, statoKpi,
-  type CampoKpi, type ModificheKpi, type PropostaKpi,
+  KPI_DEFINITION, ModificheKpiSchema, eCampoKpi, improntaCampi, statoKpi,
+  type ModificheKpi, type PropostaKpi,
 } from "./effects/kpi-definition.js";
 
-const POLARITA = new Set(["HIGHER_IS_BETTER", "LOWER_IS_BETTER", "TARGET_RANGE"]);
 const DURATA_PREDEFINITA_MINUTI = 24 * 60;
 const DURATA_MASSIMA_MINUTI = 7 * 24 * 60;
 
@@ -46,24 +45,21 @@ export async function proponiModificaKpi(a: ActorContext, input: ProponiModifica
   }
   if (!a.tenantId) throw new ForbiddenError("Una proposta su un indicatore nasce nel tenant di chi la chiede", "KPI_PROPOSAL_NO_TENANT");
 
-  const campi = Object.keys(input.modifiche) as CampoKpi[];
+  // Forma e valori con lo stesso schema che l'effetto rilegge (revisione, rilievo 7): nessun campo ereditato o ignoto.
+  const forma = ModificheKpiSchema.safeParse(input.modifiche);
   const errori: Record<string, string> = {};
-  if (campi.length === 0) errori["modifiche"] = "nessun campo da modificare";
-  for (const c of campi) {
-    if (!(c in CAMPI_KPI)) { errori[c] = "campo non ammesso"; continue; }
-    const v = input.modifiche[c];
-    if (v !== null && typeof v !== "string") errori[c] = "testo o null";
-    if ((c === "name" || c === "polarity") && (v === null || v === "")) errori[c] = "obbligatorio";
-    if (c === "polarity" && typeof v === "string" && !POLARITA.has(v)) errori[c] = "polarità sconosciuta";
-  }
+  if (!forma.success) for (const i of forma.error.issues) errori[i.path.join(".") || "modifiche"] = i.message;
   if (input.motivo.trim().length === 0) errori["motivo"] = "obbligatorio";
   const durata = input.durataMinuti ?? DURATA_PREDEFINITA_MINUTI;
   if (!Number.isInteger(durata) || durata < 1 || durata > DURATA_MASSIMA_MINUTI) errori["durataMinuti"] = `fra 1 e ${DURATA_MASSIMA_MINUTI}`;
-  if (Object.keys(errori).length > 0) throw new ValidationError(errori, "Proposta di modifica non valida");
+  if (Object.keys(errori).length > 0 || !forma.success) throw new ValidationError(errori, "Proposta di modifica non valida");
+  const campi = Object.keys(forma.data).filter(eCampoKpi);
 
   const stato = await statoKpi(pool, a.tenantId, input.kpiDefinitionId, campi);
   if (!stato) throw new NotFoundError("KpiDefinition");
-  if (input.versioneVista !== undefined && input.versioneVista !== stato.versione) {
+  // La versione vista arriva dall'API come istante al millisecondo (`updatedAt`), quella del database al microsecondo:
+  // si confrontano come istanti, al millisecondo; l'impronta dei campi la ricontrolla comunque l'effetto.
+  if (input.versioneVista !== undefined && Date.parse(input.versioneVista) !== Date.parse(stato.versione)) {
     throw new ConflictError("L'indicatore è cambiato dopo che la proposta è stata mostrata: va rivista", "KPI_PROPOSAL_STALE");
   }
   if (campi.every((c) => (stato.valori[c] ?? null) === (input.modifiche[c] ?? null))) {
@@ -90,5 +86,5 @@ export async function proponiModificaKpi(a: ActorContext, input: ProponiModifica
       prima: stato.valori,
       origine: input.origine ?? "persona",
     },
-  } as Parameters<typeof approvalService.createRequest>[1]);
+  } as Parameters<typeof approvalService.createRequest>[1], { tipoRiservato: true });
 }

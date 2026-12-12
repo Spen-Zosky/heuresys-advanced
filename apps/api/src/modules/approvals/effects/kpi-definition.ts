@@ -25,6 +25,7 @@
  */
 import crypto from "node:crypto";
 import type { PoolClient } from "pg";
+import { z } from "zod";
 import { ConflictError } from "../../../errors/index.js";
 import { userHasPermission } from "../../../middleware/rbac.js";
 import type { RoleCode } from "../../../config/constants.js";
@@ -96,17 +97,37 @@ export async function statoKpi(
   return { versione: riga.versione, valori };
 }
 
+/** I valori ammessi per ogni campo: gli stessi vincoli della colonna (NOT NULL, CHECK della polarità, lunghezze). */
+export const ModificheKpiSchema = z
+  .object({
+    name: z.string().min(1).max(255),
+    description: z.string().max(8192).nullable(),
+    formula: z.string().max(8192).nullable(),
+    unit: z.string().max(64).nullable(),
+    polarity: z.enum(["HIGHER_IS_BETTER", "LOWER_IS_BETTER", "TARGET_RANGE"]),
+  })
+  .partial()
+  .strict()
+  .refine((m) => Object.keys(m).length > 0, { message: "nessun campo da modificare" });
+
+const PropostaKpiSchema = z.object({
+  kpiDefinitionId: z.uuid(),
+  versione: z.string().min(1),
+  improntaPrima: z.string().regex(/^[0-9a-f]{64}$/),
+  modifiche: ModificheKpiSchema,
+  motivo: z.string().min(1),
+  scadeIl: z.string().min(1),
+});
+
+/** Un campo di indicatore che una proposta può toccare (proprietà propria, non ereditata). */
+export const eCampoKpi = (c: string): c is CampoKpi => Object.hasOwn(CAMPI_KPI, c);
+
 export function leggiProposta(meta: Record<string, unknown>): PropostaKpi {
-  const p = meta["propostaKpi"] as Partial<PropostaKpi> | undefined;
-  if (!p || typeof p !== "object") return rifiuta(CODICI.forma, "metadata.propostaKpi mancante");
-  const { kpiDefinitionId, versione, improntaPrima, modifiche, motivo, scadeIl } = p;
-  if (typeof kpiDefinitionId !== "string" || typeof versione !== "string" || typeof improntaPrima !== "string"
-    || typeof motivo !== "string" || typeof scadeIl !== "string" || !modifiche || typeof modifiche !== "object") {
-    return rifiuta(CODICI.forma, "proposta incompleta");
+  const letta = PropostaKpiSchema.safeParse(meta["propostaKpi"]);
+  if (!letta.success) {
+    return rifiuta(CODICI.forma, `proposta non valida: ${letta.error.issues.map((i) => `${i.path.join(".")} ${i.message}`).join("; ")}`);
   }
-  const campi = Object.keys(modifiche);
-  if (campi.length === 0 || campi.some((c) => !(c in CAMPI_KPI))) return rifiuta(CODICI.forma, `campi non ammessi: ${campi.join(", ")}`);
-  return { kpiDefinitionId, versione, improntaPrima, modifiche, motivo, scadeIl };
+  return letta.data as PropostaKpi;
 }
 
 export async function applyKpiDefinition(client: PoolClient, request: ApprovalRequestRow): Promise<void> {

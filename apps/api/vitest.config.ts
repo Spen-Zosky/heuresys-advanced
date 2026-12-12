@@ -29,7 +29,8 @@ export default defineConfig({
     include: ["test/**/*.test.ts"],
     // D-64: gli unit test (test/unit/*.unit.test.ts) hanno la loro config
     // (vitest.unit.config.ts, no DB/setup) — esclusi qui per non girare due volte.
-    exclude: ["test/unit/**", "**/node_modules/**"],
+    // HEURESYS-AI-20261212: le prove `heuresys-ai-*` girano solo sul banco isolato, con vitest.heuresys-ai.config.ts.
+    exclude: ["test/unit/**", "**/node_modules/**", "test/heuresys-ai-*"],
     environment: "node",
     // [Z-251 F3, 2026-08-19] RIPORTATO a 20s, il valore di prima degli aggiramenti.
     //

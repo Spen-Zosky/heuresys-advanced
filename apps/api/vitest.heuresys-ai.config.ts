@@ -18,6 +18,8 @@ export default defineConfig({
   test: {
     ...base.test,
     include: ["test/heuresys-ai-*.integration.test.ts"],
+    // la suite le esclude (vitest.config.ts): qui si torna all'esclusione di base, senza quella voce
+    exclude: ["test/unit/**", "**/node_modules/**"],
     globalSetup: [],
     setupFiles: ["./test/helpers/chiavi-di-prova.ts", "./test/helpers/setup-banco-ai.ts"],
   },

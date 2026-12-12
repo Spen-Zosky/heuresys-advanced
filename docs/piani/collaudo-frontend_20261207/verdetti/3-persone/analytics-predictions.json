@@ -1,0 +1,1300 @@
+{
+  "rotta": "/analytics/predictions",
+  "gruppo": "GESTIONE DELLE PERSONE",
+  "sottogruppo": "Analisi",
+  "voce": "Previsioni",
+  "file": "apps/web/src/app/(authenticated)/analytics/predictions/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "contrasto e tastiera si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le sette pagine di Analisi hanno sette ossature diverse (due grafici; riquadri e tabella a mano; tabella comune con la scomposizione in fondo; tabella comune, grafico ed elenchi; tabella a mano con il dettaglio in riga; due schede di tabelle a mano; tabella comune con una ciambella): vedi la tavola B5 nella scheda",
+      "gravita": "media",
+      "classe": "sottogruppo-analisi-disomogeneo",
+      "proposta": "Ossatura comune di Analisi: domanda di lavoro, sintesi con confronto, andamento su 36 mesi, eccezioni con il perché e la proposta, dettaglio"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/predictions/page.tsx:40-49 previsioni sulle persone del perimetro e modelli che le producono"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«sulle persone del tuo perimetro» (locales/it/analytics.json:252) senza dire quale",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Riga di perimetro: azienda o catena, con la data"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/predictions/page.tsx:122-162 un tabulato fino a 500 righe: né sintesi (quante persone ad alto rischio), né andamento, né eccezioni",
+      "gravita": "grave",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Sintesi per esito e unità, eccezioni con il perché, poi l'elenco"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scomposizione di un totale"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "per i ruoli del tenant il perimetro della catena (modules/predictions/service.ts:62-70); il mandato di piattaforma vede le righe di tutti i tenant senza colonna né filtro Tenant (schemas/predictions.ts:6), con i giudizi trattenuti (modules/predictions/service.ts:21-35)",
+      "gravita": "lieve",
+      "classe": "mandato-piattaforma-senza-tenant",
+      "proposta": "Filtro Tenant per il mandato di piattaforma"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/predictions/page.tsx:118-120 «N previsioni su M» senza perimetro né data",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Riga di perimetro con la data dell'ultima previsione"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di contesto"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "i modelli sono del tenant, non un catalogo comune"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il rischio d'uscita qui è una probabilità 0-1 importata (analytics/predictions/page.tsx:105), in /insights un punteggio 0-100 a regola (modules/insights/service.ts:5-8): due numeri per la stessa domanda, che possono dire cose opposte della stessa persona; la lente del quadro su questa pagina conta il secondo (modules/quadro/lenti.ts:255), la tabella mostra il primo (modules/predictions/repository.ts:105)",
+      "gravita": "grave",
+      "classe": "stessa-misura-da-calcolatori-diversi",
+      "proposta": "Una sola misura del rischio d'uscita; l'altra come confronto dichiarato o ritirata"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la data c'è (analytics/predictions/page.tsx:150), la provenienza no: la descrizione parla di «previsioni dei modelli del cliente» (locales/it/analytics.json:252), ma sono valori importati e congelati (schemas/predictions.ts:4-5)",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "«Importate dal sistema precedente il …, mai ricalcolate»"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/predictions/page.tsx:101-103 «—» per i valori assenti e «non visibile con il tuo mandato» per i trattenuti (locales/it/analytics.json:264)"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "valori importati",
+      "misura": "su RTL: quante previsioni sono scadute oggi su 468",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la colonna «Valore» mescola una percentuale (uscita) e un punteggio senza scala (prestazione attesa, analytics/predictions/page.tsx:104-105)",
+      "gravita": "lieve",
+      "classe": "scala-non-dichiarata",
+      "proposta": "Una colonna per tipo, con la scala"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il rischio non dice su quale orizzonte; «Valida fino al» non è l'orizzonte della previsione",
+      "gravita": "media",
+      "classe": "misura-senza-periodo",
+      "proposta": "Orizzonte della previsione in colonna"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun contenuto d'industria"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "esito e affidabilità possono mancare",
+      "misura": "su RTL: colonne Esito e Affidabilità piene",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "nomi dei modelli dal dato importato",
+      "misura": "su RTL: nomi dei modelli senza residui di prova",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/predictions/page.tsx:42 e 88-93 si leggono 500 righe e il browser filtra per tipo e ordina per nome; l'API filtra per tipo, modello, persona ed esito (schemas/predictions.ts:96-102)",
+      "gravita": "media",
+      "classe": "misure-calcolate-nel-browser",
+      "proposta": "Filtri e ordine dall'API, con le pagine"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/predictions/page.tsx:150-151 date con `fmt.data`"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "468 righe su 156 persone (schemas/predictions.ts:58): più previsioni per persona",
+      "misura": "su RTL: persone con due previsioni dello stesso tipo",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "chi rischia di uscire e che prestazione aspettarsi (locales/it/analytics.json:252)"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "valori importati e mai ricalcolati (schemas/predictions.ts:4-5): per gestire o prevedere oggi servono dati vivi",
+      "gravita": "grave",
+      "classe": "voce-senza-flusso-che-la-alimenti",
+      "proposta": "Previsioni ricalcolate sul dato vivo, o pagina ritirata"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun confronto con un periodo prima o con la media",
+      "gravita": "lieve",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Confronto con la previsione precedente"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun andamento",
+      "gravita": "media",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Andamento delle previsioni nel tempo"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "i fattori di rischio, i suggerimenti e le azioni raccomandate di ogni previsione (`details`, schemas/predictions.ts:62-66) non arrivano a video: resta un numero",
+      "gravita": "grave",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Fattori e azione raccomandata accanto alla previsione"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il rischio d'uscita è un dato sommerso"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna scomposizione per unità, ruolo o esito",
+      "gravita": "media",
+      "classe": "analisi-senza-scomposizione",
+      "proposta": "Previsioni per unità ed esito"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/predictions/page.tsx:92 ordine per nome della persona: il rischio più alto non viene prima",
+      "gravita": "media",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ordine predefinito per valore"
+    },
+    {
+      "criteri": [
+        "VA-09",
+        "VA-14",
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "è la pagina delle previsioni; nessun piano e nessuna coda"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabelle dense"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la scheda Modelli (algoritmo, versione, variabile prevista) serve a chi costruisce i modelli, non a chi decide",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Dei modelli: solo l'affidabilità, accanto alla previsione"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/predictions/page.tsx:142 dalla previsione non si arriva alla persona né a un'azione",
+      "gravita": "media",
+      "classe": "segnale-senza-azione-proposta",
+      "proposta": "Riga che apre la persona con la previsione e l'azione"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "`details` delle previsioni (schemas/predictions.ts:62-66) e `accuracyMetrics` dei modelli (modules/predictions/repository.ts:35) arrivano e non si mostrano; i filtri dell'API non si usano (schemas/predictions.ts:96-102)",
+      "gravita": "grave",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Fattori, azioni e accuratezza a video"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "valori in tabella"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tipo ed esito in parole (locales/it/common.json:924-938)"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/predictions/page.tsx:105 `fmt.percento` e `fmt.numeroFisso`"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/predictions/page.tsx:153 valida piena, scaduta vuota"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "percentuale senza decimali, punteggio con due"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazioni comprensibili (locales/it/analytics.json:267-281)"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Valore», «Esito», «Affidabilità» senza aiuto (analytics/predictions/page.tsx:124-136): non si sa su quale base è calcolata l'affidabilità",
+      "gravita": "media",
+      "classe": "indicatore-senza-glossario",
+      "proposta": "Aiuto per valore, esito e affidabilità"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nomi dei modelli e delle persone al posto dei codici"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/predictions/page.tsx:195-196 algoritmo e variabile prevista passano per `enumLabel` con domini che la traduzione non ha (`predictiveAlgorithm`, `predictiveTarget` assenti in locales/it/common.json:924-945): resta il codice in parole, in inglese (lib/enum-labels.ts:28-40)",
+      "gravita": "lieve",
+      "classe": "termine-inglese-a-video",
+      "proposta": "Domini di traduzione per algoritmo e variabile prevista"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«rischio di uscita» qui (locales/it/analytics.json:252), «Rischio di abbandono» nella pagina sorella /insights (locales/it/admin.json:1683)",
+      "gravita": "media",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Un nome solo"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/predictions/page.tsx:89-92 e 142 persone «Cognome, Nome» dalla rubrica, in ordine di cognome"
+    },
+    {
+      "criteri": [
+        "ET-07",
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titoli in frase; schede «Previsioni» e «Modelli»"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "vuoti in parole (locales/it/analytics.json:260-263)"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Le previsioni dei modelli del cliente… Gli agenti le leggono per segnalare» (locales/it/analytics.json:252): sono valori importati e congelati (schemas/predictions.ts:4-5) e nessun agente le legge (modules/agent-signals/service.ts:9-14 i segnalatori degli agenti sono tre (posizione critica senza successore, ampiezza di controllo, posizione scoperta); nessun modulo fuori da predictions legge la tabella)",
+      "gravita": "grave",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Descrizione vera: «previsioni importate il …, non ricalcolate, non lette dagli agenti»"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aiuto si apre"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Valore» è una probabilità per l'uscita e un punteggio per la prestazione, nella stessa colonna (analytics/predictions/page.tsx:105)",
+      "gravita": "lieve",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "Vedi VD-05"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nove colonne fra cui modello, affidabilità, «Valida fino al» e stato: mancano l'unità e il perché",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Colonne: persona, unità, tipo, valore, fattori principali, stato"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazioni brevi"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px della tabella",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "analytics/predictions/page.tsx:122 nove colonne in `overflow-x-auto`",
+      "misura": "processo A: a 1440 px la tabella scorre o no",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/predictions/page.tsx:122-162 fino a 500 righe in una tabella senza pagine (468 righe su RTL, schemas/predictions.ts:58)",
+      "gravita": "grave",
+      "classe": "tabella-a-mano-senza-paginazione",
+      "proposta": "Tabella comune con le pagine del server"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/predictions/page.tsx:92 ordine per nome e tipo, colonne non ordinabili: per un rischio serve l'ordine per valore",
+      "gravita": "media",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Colonne ordinabili, predefinito per valore"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un solo filtro (tipo) nel browser; nessuna ricerca; l'API offre filtri per modello, persona ed esito (schemas/predictions.ts:96-102)",
+      "gravita": "media",
+      "classe": "filtri-dell-api-non-esposti",
+      "proposta": "Ricerca e filtri del server"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/predictions/page.tsx:152-156 lo stato chiude la riga"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«—» per le celle vuote"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la riga non apre la persona né il dettaglio della previsione",
+      "gravita": "media",
+      "classe": "segnale-senza-azione-proposta",
+      "proposta": "Vedi VA-12"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/predictions/page.tsx:122 e 177 tabelle a mano in `overflow-x-auto`: non si ripiegano",
+      "gravita": "lieve",
+      "classe": "tabella-a-mano-senza-paginazione",
+      "proposta": "Tabella comune ripiegabile"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "valori individuali"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna sezione affiancata"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo è il tabulato",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Vedi PC-04"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "due schede (analytics/predictions/page.tsx:57-72), ma la prima è un tabulato di 468 righe: decine di schermate",
+      "gravita": "media",
+      "classe": "tabella-a-mano-senza-paginazione",
+      "proposta": "Pagine nella tabella"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/predictions/page.tsx:53 PageHeader comune"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/predictions/page.tsx:52 `max-w-7xl space-y-6`"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun valore in evidenza: le previsioni ad alto rischio hanno l'aspetto delle altre",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Alto rischio in evidenza"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo di scrittura"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun clic aggiunge dettaglio alla previsione",
+      "gravita": "media",
+      "classe": "segnale-senza-azione-proposta",
+      "proposta": "Vedi VA-12"
+    },
+    {
+      "criteri": [
+        "IN-02",
+        "IN-03",
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando finto né di scrittura; niente sembra cliccabile senza esserlo"
+    },
+    {
+      "criteri": [
+        "IN-04",
+        "IN-05",
+        "IN-06",
+        "IN-08",
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura né finestra"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/predictions/page.tsx:83 il filtro di tipo sta nello stato della pagina, non nell'indirizzo",
+      "gravita": "lieve",
+      "classe": "stato-non-nell-indirizzo",
+      "proposta": "Scheda e filtro nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Previsioni» è una parola piena con l'iniziale maiuscola (locales/it/shell.json:122)"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce (locales/it/shell.json:122) e titolo (locales/it/analytics.json:251) uguali"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce registrata con predictions:read (db/migrations/000543_le_voci_di_colloqui_offerte_previsioni_e_livelli_gerarchici.sql:63), come la pagina (analytics/predictions/page.tsx:39)"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "rotta della barra (lib/menu-albero.ts:327-333)"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "previsioni sulle persone in Analisi"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/predictions/page.tsx:95 e 170 la rotella al posto dello scheletro",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/predictions/page.tsx:97-99 vuoto con il motivo"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/predictions/page.tsx:96 e 171 errore con Riprova"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/predictions/page.tsx:55 StatoNegato generico (locales/it/common.json:1107-1108)",
+      "gravita": "lieve",
+      "classe": "accesso-negato-silenzioso",
+      "proposta": "Nominare la pagina e ciò che manca"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le due schede hanno stati propri (analytics/predictions/page.tsx:95-96, 170-171)"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/agent-signals/service.ts:9-14 i segnalatori degli agenti sono tre (posizione critica senza successore, ampiezza di controllo, posizione scoperta), nessuno legge le previsioni; il quadro in testa (lib/quadro-aree.ts:72) conta il rischio dell'altra fonte (modules/quadro/lenti.ts:250-266)",
+      "gravita": "grave",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una sola fonte del rischio, letta dal segnalatore"
+    },
+    {
+      "criteri": [
+        "AG-02",
+        "AG-03",
+        "AG-04",
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale, proposta, modifica o approvazione a video"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna frase di sintesi",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "«N persone ad alto rischio, quasi tutte in …»"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "sola lettura; GET /v1/predictions con predictions:read (modules/predictions/routes.ts:33)"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "stato in parole"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "filtro con etichetta"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "corpo `text-sm`"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "PageHeader con h1"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/predictions/service.ts:21-35 al mandato di piattaforma valore, esito, affidabilità e dettagli trattenuti (schemas/predictions.ts:54-66)"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aggregato"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nomi nel perimetro della catena (modules/predictions/service.ts:62-70)"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Visier ricalcola ogni settimana le previsioni individuali con un modello addestrato sulle uscite passate e ne dichiara l'accuratezza (scheda, B6); qui valori importati una volta, con l'accuratezza dei modelli scartata",
+      "gravita": "grave",
+      "classe": "voce-senza-flusso-che-la-alimenti",
+      "proposta": "Vedi VA-02 e VA-13"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in dieci secondi: un tabulato di nomi e numeri",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Vedi PC-04"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "previsioni con una scadenza",
+      "misura": "su RTL: quante previsioni sono «Scaduta»: se lo sono tutte, la pagina è una vetrina di dati vecchi",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna storia delle previsioni",
+      "gravita": "lieve",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Vedi VA-04"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/predictions/page.tsx:122-162 e 177-204 tabelle a mano invece della tabella comune",
+      "gravita": "lieve",
+      "classe": "sottogruppo-analisi-disomogeneo",
+      "proposta": "Tabella comune"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "schemas/predictions.ts:4-5 «No in-platform ML, no recomputation»: valori importati dal sistema precedente, la cui ingestione è chiusa dal 2026-08-14 (ADR-0038); nessun flusso porterà previsioni nuove",
+      "gravita": "grave",
+      "classe": "voce-senza-flusso-che-la-alimenti",
+      "proposta": "Previsioni calcolate in piattaforma, o voce ritirata"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione interna"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il rischio non dice su quale orizzonte; «Valida fino al» non è l'orizzonte della previsione",
+      "gravita": "grave",
+      "classe": "misura-senza-periodo",
+      "proposta": "Orizzonte della previsione in colonna"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun raggiungimento di obiettivi o di indicatori sulla pagina"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun obbligo con una norma o un termine sulla pagina"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari what-if"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le due schede contengono ciascuna il suo elenco (analytics/predictions/page.tsx:57-71) e il componente rende il contenuto dentro la scheda (components/schede-pagina.tsx:62-64)"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina monta il quadro sotto il titolo (components/intestazione-pagina.tsx:43) con le aree persone e organizzazione (lib/quadro-aree.ts:72): «Vedi le persone» dei contratti in scadenza porta a /users (modules/quadro/lenti.ts:246), che mostra nome, ruolo, sede, azienda e stato (app/(authenticated)/users/page.tsx:74-125) e nessun contratto; «Diagnosi dell'organizzazione» dell'ampiezza di controllo porta a /organization (modules/quadro/lenti.ts:211), l'elenco delle unità con tipo e unità madre (app/(authenticated)/organization/page.tsx:33-44), senza i riporti per responsabile",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Ogni rimando del quadro porta alla pagina che mostra il dato nominato (contratti in scadenza per persona, riporti per responsabile, obblighi in ritardo in /learning/mandatory), oppure si toglie finché quella pagina non c'è"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro della pagina (lib/quadro-aree.ts:72) fa girare la lente delle unità senza responsabile, che si esegue solo senza filtro di persone (modules/quadro/lenti.ts:186, `$2::uuid[] IS NULL`): per chi guida una catena restituisce sempre zero, ma il servizio la conta fra le verifiche fatte (modules/quadro/service.ts:96) e il quadro scrive «Nessuna anomalia» su quelle verifiche (components/quadro-insight.tsx:94-100)",
+      "gravita": "media",
+      "classe": "verifica-esclusa-contata-come-fatta",
+      "proposta": "Contare fra le verifiche solo le lenti che il perimetro di chi guarda fa girare davvero, o far girare la lente delle unità senza responsabile sul sottoalbero di chi guarda"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "sotto la mascheratura il servizio toglie valore, etichetta, confidenza e dettagli (modules/predictions/service.ts:35); la pagina dichiara il valore mascherato (analytics/predictions/page.tsx:101) ma rende etichetta e confidenza con «—» (analytics/predictions/page.tsx:146 e :148), lo stesso segno di un dato che manca",
+      "gravita": "media",
+      "classe": "mascherato-come-mancante",
+      "proposta": "Etichetta e confidenza mascherate scritte «nascosto per il tuo profilo», come il valore"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce dichiara EVALUATION (db/migrations/000543_le_voci_di_colloqui_offerte_previsioni_e_livelli_gerarchici.sql:86-90) e la pagina mostra previsioni sulle persone"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le previsioni sulle persone si leggono con il perimetro organizzativo (modules/predictions/service.ts:62-70), e TENANT_ADMIN non è più fra i mandati HR (lib/scope/resolver.ts:28-31): vede sé stesso o la sua catena"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "i modelli si mostrano «Attivo» (analytics/predictions/page.tsx:197; locales/it/common.json:948), ma la piattaforma non li esegue: «No in-platform ML, no recomputation» (packages/shared/src/schemas/predictions.ts:4-5); lo stato è quello scritto nell'importazione, non qualcosa che il server applica",
+      "gravita": "media",
+      "classe": "configurato-mostrato-come-vigente",
+      "proposta": "Stato del modello detto per ciò che è: «importato il …, non ricalcolato»"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna grandezza che matura o si consuma nell'anno: le soglie del quadro di questa pagina sono finestre di scadenza o conteggi di struttura, contratti in scadenza entro 90 giorni da oggi (modules/quadro/lenti.ts:238) e riporti oltre 12 (modules/quadro/lenti.ts:203)"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la previsione su di sé è dichiarata visibile («la predizione su di me la vedo», modules/predictions/service.ts:95) e l'elenco segue il perimetro organizzativo, che comprende sé stessi (modules/predictions/service.ts:62-70; lib/scope/org.ts:61-62); la persona legge la propria probabilità di uscita e «Rischio critico» (analytics/predictions/page.tsx:145-146; locales/it/common.json:933-937) senza fattori né passi possibili",
+      "gravita": "media",
+      "classe": "punteggio-su-di-me-senza-forma-da-allenatore",
+      "proposta": "La previsione su di sé esce dall'elenco o si mostra con la forma da allenatore di ADR-0031 (fattori, data, modello, che cosa si può fare)"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna coda di decisioni a nome di chi guarda"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "AG-12",
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "gli avvisi del quadro sono query fisse a soglia (per questa pagina, le aree persone e organizzazione: per esempio modules/quadro/lenti.ts:234-247), ma il loro «Risolvi» (components/quadro-insight.tsx:53-68) apre un percorso che dice «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111): una regola chiamata agente, contro ADR-0063 D9 (docs/architecture/adr/0063_heuresys_ai_driven_l_organizzazione_ghost.md:90); l'agente nominato non ha una scheda che si apra, il solo collegamento del percorso è l'azione dell'avviso (components/percorso-risoluzione.tsx:112-114); la descrizione dice «Gli agenti le leggono per segnalare» (locales/it/analytics.json:252), ma i tre segnalatori non leggono previsioni (modules/agent-signals/service.ts:9-14)",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Chiamare «regola» le lenti e dirne la soglia; «agente» solo dove un Capo ghost ragiona, con la sua scheda (mandato, perimetro, versione, strumenti, prove, consumo)"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la rotta non ha una voce sua nella tavola del quadro e prende per prefisso le aree di /analytics (lib/quadro-aree.ts:72, scelta del prefisso più lungo a :75-84): contratti in scadenza, persone senza posizione, unità senza responsabile e ampiezza di controllo (modules/quadro/lenti.ts:181-247), nessuno dei quali parla delle previsioni",
+      "gravita": "media",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "Una voce per pagina nella tavola del quadro: qui i segnali sulle previsioni (scadute, rischio alto senza azione)"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le voci del quadro (lib/quadro-aree.ts:72) si leggono e si risolvono (components/quadro-insight.tsx:34-77), ma nessuna si può dire utile o inutile, né sbagliata perché…: il giudizio che ADR-0063 D7 vuole restituire agli agenti (docs/architecture/adr/0063_heuresys_ai_driven_l_organizzazione_ghost.md:86) non ha dove nascere",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "«Utile», «inutile», «sbagliata perché…» su ogni voce del quadro, registrati per la lente o l'agente che l'ha prodotta (ADR-0063 D7)"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni lettura della pagina filtra il tenant di chi guarda: modules/predictions/repository.ts:43 (modelli) e :91 (previsioni)"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le previsioni sono chiuse alla persona nel faldone (modules/faldone/classi.ts:178; modules/faldone/service.ts:155), ma il servizio delle previsioni dichiara «la predizione su di me la vedo» (modules/predictions/service.ts:95) e l'elenco comprende la propria riga (modules/predictions/service.ts:62-70; lib/scope/org.ts:61-62)",
+      "gravita": "media",
+      "classe": "regola-di-riservatezza-contraddittoria",
+      "proposta": "La stessa regola del faldone: o la previsione su di sé si comunica ovunque, o esce anche da qui"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo in cui la persona scrive qualcosa di sé"
+    }
+  ]
+}

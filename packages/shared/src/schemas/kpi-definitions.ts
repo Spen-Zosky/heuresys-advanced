@@ -146,3 +146,60 @@ export type KpiMeasurementListQuery = z.infer<typeof KpiMeasurementListQuerySche
 export const KpiMeasurementListResponseSchema = z.object({
   items: z.array(KpiMeasurementSchema), total: z.number().int().min(0),
 });
+
+// ── Import mensile delle misure dei KPI di business (scelta C di Enzo, 2026-12-08) ──
+// Una riga = il valore di un indicatore per una posizione in un mese. Il codice
+// della posizione e dell'indicatore sono quelli del tenant; il mese è AAAA-MM.
+// `applica: false` (il default) è l'anteprima: dice che cosa succederebbe a ogni
+// riga e non scrive niente; la scrittura parte solo con `applica: true`, chiesta
+// dalla persona che ha visto l'anteprima (ADR-0063: nessuna scrittura senza conferma).
+export const KPI_IMPORT_MAX_RIGHE = 2000;
+export const KpiMeasurementImportRowSchema = z.object({
+  kpiCode: z.string().trim().min(1).max(128),
+  positionCode: z.string().trim().min(1).max(128),
+  value: z.number().finite(),
+  unit: z.string().trim().max(64).optional(),
+  note: z.string().trim().max(500).optional(),
+});
+export type KpiMeasurementImportRow = z.infer<typeof KpiMeasurementImportRowSchema>;
+export const KpiMeasurementImportBodySchema = z.object({
+  /** Mese di riferimento, AAAA-MM: la misura vale dal primo all'ultimo giorno del mese. */
+  period: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
+  /** Da dove vengono i numeri (sistema, ufficio, file): resta nella misura. */
+  origin: z.string().trim().min(1).max(200),
+  /** Solo per il mandato di piattaforma, che non ha un tenant proprio. */
+  tenantId: z.uuid().optional(),
+  apply: z.boolean().default(false),
+  /**
+   * Quando le misure del lotto sono state registrate, se non adesso: serve a chi carica mesi
+   * passati (una storia, un recupero) e vuole che la data di registrazione segua il fatto.
+   * Non prima dell'ultimo giorno del mese e non nel futuro; senza, vale l'istante dell'import.
+   */
+  recordedAt: z.iso.datetime({ offset: true }).optional(),
+  rows: z.array(KpiMeasurementImportRowSchema).min(1).max(KPI_IMPORT_MAX_RIGHE),
+});
+export type KpiMeasurementImportBody = z.infer<typeof KpiMeasurementImportBodySchema>;
+export const KPI_IMPORT_ESITI = ["NUOVA", "AGGIORNATA", "UGUALE", "SCARTATA"] as const;
+export const KpiMeasurementImportOutcomeSchema = z.object({
+  row: z.number().int().min(1),
+  kpiCode: z.string(),
+  positionCode: z.string(),
+  outcome: z.enum(KPI_IMPORT_ESITI),
+  /** Codice del motivo per le righe scartate e per gli avvisi (per esempio SENZA_OBIETTIVO). */
+  reason: z.string().nullable(),
+  previousValue: z.number().nullable(),
+  value: z.number(),
+  target: z.number().nullable(),
+});
+export type KpiMeasurementImportOutcome = z.infer<typeof KpiMeasurementImportOutcomeSchema>;
+export const KpiMeasurementImportResponseSchema = z.object({
+  period: z.string(),
+  applied: z.boolean(),
+  /** Identificativo del lotto: con `applied` vero resta in ogni misura scritta e permette di annullarlo. */
+  batchId: z.uuid(),
+  counts: z.object({
+    nuove: z.number().int(), aggiornate: z.number().int(), uguali: z.number().int(), scartate: z.number().int(),
+  }),
+  rows: z.array(KpiMeasurementImportOutcomeSchema),
+});
+export type KpiMeasurementImportResponse = z.infer<typeof KpiMeasurementImportResponseSchema>;

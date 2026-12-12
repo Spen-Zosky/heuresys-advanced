@@ -1,0 +1,921 @@
+{
+  "rotta": "/agents/signals",
+  "gruppo": "AGENTI E ASSISTENTI",
+  "sottogruppo": "Controllo degli agenti",
+  "voce": "Segnalazioni degli agenti",
+  "file": "apps/web/src/app/(authenticated)/agents/signals/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «AGENTI E ASSISTENTI» (locales/it/shell.json:18)"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Segnalazioni degli agenti» (locales/it/shell.json:133) e sottogruppo «Controllo degli agenti» (locales/it/shell.json:194): `inizialeMaiuscola` (app/(authenticated)/layout.tsx:546) alza solo la prima lettera",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "«Segnalazioni degli Agenti»"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con il Responsabile Direzione HR di RTL e con un PLATFORM_ADMIN",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "i nomi accessibili dei comandi si leggono a pagina aperta",
+      "misura": "processo A: axe-core, regole button-name e link-name",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "PC-01",
+        "NV-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "sotto «Controllo degli agenti» la pagina mostra solo le segnalazioni mandate a chi guarda (modules/agent-signals/repository.ts:291, «mandato a te» in locales/it/hr.json:1998; voce con `notification:read:self`, db/migrations/000544_le_voci_di_filiali_team_scenari_percorsi_notifiche_agenti_e_abbinamento.sql:61): nessuno vede tutte le segnalazioni del cliente per governare gli agenti",
+      "gravita": "media",
+      "classe": "perimetro-del-sottogruppo-non-applicato",
+      "proposta": "Due viste: la mia casella in La mia area e, per i mandati HR e di piattaforma, tutte le segnalazioni del cliente con destinatario, stato e giudizio"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Ti arriva perché» dice la catena o il mandato (agents/signals/page.tsx:108)"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le cinque pagine di Controllo degli agenti hanno cinque ossature diverse: elenco di carte con dettaglio in riga (admin/agent-capabilities/page.tsx:163), due schede di tabelle a mano (agents/tokens/page.tsx:96-185), una tabella a mano (agents/signals/page.tsx:80-120), elenco di carte con filtro (admin/agent-requests/page.tsx:123), riquadri e tabelle a mano (admin/agent-weekly-summary/page.tsx:94-171); nessuna parla con le altre: vedi la tavola B5 nella scheda",
+      "gravita": "media",
+      "classe": "sottogruppo-controllo-agenti-disomogeneo",
+      "proposta": "Ossatura comune del controllo: sintesi con confronto, andamento, eccezioni con l'azione di governo, registro in tabella comune; ogni pagina rimanda alle sorelle sullo stesso agente"
+    },
+    {
+      "criteri": [
+        "PC-04",
+        "VA-03",
+        "VA-04",
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un conteggio (agents/signals/page.tsx:67-71) e l'elenco: nessuna sintesi per gravità e segnalatore, nessun andamento delle aperte e chiuse",
+      "gravita": "media",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "In testa le aperte per gravità e segnalatore con l'andamento; poi l'elenco"
+    },
+    {
+      "criteri": [
+        "PC-05",
+        "PC-09",
+        "VD-06",
+        "VD-13",
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scomposizione, catalogo, misura di flusso, raggiungimento o previsione"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ognuno vede le sue (modules/agent-signals/repository.ts:291), e la guardia del database ricontrolla il destinatario (modules/agent-signals/service.ts:22)"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il numero e lo stato in testa (agents/signals/page.tsx:60-71)"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una pagina per la casella delle segnalazioni"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "le stesse posizioni critiche compaiono in Prontezza alla successione",
+      "misura": "su RTL: posizioni critiche senza successore qui contro Prontezza alla successione",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Vista l'ultima volta» e la regola con la soglia nella colonna Perché (agents/signals/page.tsx:109, agents/signals/page.tsx:129-143)"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "vuoto con il motivo (locales/it/hr.json:2000-2001)"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "i numeri della segnalazione si giudicano sul dato",
+      "misura": "su RTL: riporti e giorni di scopertura plausibili",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il perché dice i numeri e la soglia (agents/signals/page.tsx:129-143)"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "posizioni e unità del cliente"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "colonne piene per costruzione"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "residui di prova si vedono solo nel dato",
+      "misura": "su RTL: segnalazioni su posizioni o unità di prova",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la lettura si ferma a 200 righe (modules/agent-signals/repository.ts:294) e il conteggio conta le righe ricevute (agents/signals/page.tsx:67-71) senza dirlo",
+      "gravita": "media",
+      "classe": "elenco-troncato-in-silenzio",
+      "proposta": "Totale dal server e pagine"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "date con `fmt.data` (agents/signals/page.tsx:109-110)"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una segnalazione per soggetto e segnalatore"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«che cosa hanno trovato nel mio perimetro e che cosa devo guardare?» (locales/it/hr.json:1998)"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "posizioni critiche, ampiezza di controllo, scopertura servono a gestire"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni segnalazione dice che cosa e perché con i numeri e la soglia (agents/signals/page.tsx:129-143) e apre il soggetto (agents/signals/page.tsx:100)"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "posizioni critiche senza successore, ampiezze di controllo oltre soglia, posizioni scoperte (locales/it/hr.json:2015-2017)"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ordine per gravità, poi per data (modules/agent-signals/repository.ts:292-293, agents/signals/page.tsx:45-51)"
+    },
+    {
+      "criteri": [
+        "VA-07",
+        "VA-09",
+        "VA-14",
+        "VA-16",
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "casella di segnalazioni: nessuna scomposizione, proiezione, piano, obbligo o scenario"
+    },
+    {
+      "criteri": [
+        "VA-10",
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una riga per segnalazione con ciò che serve"
+    },
+    {
+      "criteri": [
+        "VA-12",
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dalla segnalazione si apre il soggetto (agents/signals/page.tsx:100), ma non si può dire se è utile o inutile, né chiuderla o ritirarla con il motivo: la pagina non ha comandi (agents/signals/page.tsx:80-120). ADR-0063 D7 vuole le segnalazioni giudicate utili o inutili per migliorare gli agenti (0063_heuresys_ai_driven_l_organizzazione_ghost.md:86)",
+      "gravita": "media",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Per riga: utile, inutile, risolta, con il motivo; il giudizio torna al segnalatore"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "`domain`, `firstSeenAt` e `closedAt` (schemas/agent-signals.ts:32, schemas/agent-signals.ts:44, schemas/agent-signals.ts:47) arrivano e non si mostrano: non si sa da quanto è aperta",
+      "gravita": "lieve",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Colonna «aperta da» in giorni"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "della coda si vede la scadenza (agents/signals/page.tsx:110) ma non da quanti giorni la segnalazione aspetta, né una sintesi per gravità in testa (agents/signals/page.tsx:67-71)",
+      "gravita": "lieve",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "Giorni d'attesa per riga e aperte per gravità in testa"
+    },
+    {
+      "criteri": [
+        "RA-01",
+        "RA-05",
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il perché in parole con i numeri formattati (agents/signals/page.tsx:129-143)"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-08",
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico né decimale"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la gravità è solo testo (agents/signals/page.tsx:107): «Critica» e «Media» hanno lo stesso aspetto",
+      "gravita": "lieve",
+      "classe": "stato-senza-colore-di-significato",
+      "proposta": "Gravità con il colore di rischio e la parola"
+    },
+    {
+      "criteri": [
+        "ET-01",
+        "ET-03",
+        "ET-04",
+        "ET-08",
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "etichette parlanti: Segnalazione, Su che cosa, Perché, Ti arriva perché (locales/it/hr.json:2005-2012)"
+    },
+    {
+      "criteri": [
+        "ET-02",
+        "ET-06",
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore, persona o spiegazione del glossario"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "un nome per la segnalazione in tutta la pagina"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "intestazioni `text-xs uppercase` (agents/signals/page.tsx:82)",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "Intestazioni in maiuscolo solo iniziale"
+    },
+    {
+      "criteri": [
+        "ET-09",
+        "ST-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "accesso negato senza motivo (agents/signals/page.tsx:57)",
+      "gravita": "lieve",
+      "classe": "accesso-negato-silenzioso",
+      "proposta": "Dire a chi arrivano le segnalazioni"
+    },
+    {
+      "criteri": [
+        "ET-10",
+        "AG-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina dice «Ciò che gli agenti dell'organizzazione ghost hanno trovato» (locales/it/hr.json:1998) ma le segnalazioni le scrivono tre regole con soglie fisse: «qui non pensa nessun modello» (modules/agent-signals/service.ts:14). ADR-0063 D9: ciò che fa una regola si chiama regola (0063_heuresys_ai_driven_l_organizzazione_ghost.md:90)",
+      "gravita": "grave",
+      "classe": "regola-chiamata-agente",
+      "proposta": "«Segnalazioni delle regole» finché un Capo non le giudica; il nome di agente solo dove un modello ragiona"
+    },
+    {
+      "criteri": [
+        "TB-01",
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "colonne per decidere: che cosa, su che cosa, perché, gravità, a chi, quando, scadenza, stato (agents/signals/page.tsx:84-91)"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "larghezze delle colonne a pagina aperta",
+      "misura": "processo A: tabella delle Segnalazioni a 1440 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-04",
+        "TB-05",
+        "TB-06",
+        "TB-11",
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "otto colonne in una tabella scritta a mano con `overflow-x-auto` (agents/signals/page.tsx:80-91), tutte le righe senza pagine, senza ordinamento per colonna, senza ripiegamento",
+      "gravita": "media",
+      "classe": "tabella-a-mano-senza-paginazione",
+      "proposta": "Tabella comune con pagine, ordinamento e ripiegamento"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il filtro di stato non ha «Tutti» e parte da Aperta (agents/signals/page.tsx:36, agents/signals/page.tsx:63-66); nessuna ricerca né filtro per gravità o segnalatore",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "«Tutti» in testa, filtro per gravità e segnalatore"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lo stato chiude la riga (agents/signals/page.tsx:91)"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "celle piene per costruzione"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il soggetto apre la posizione o l'unità (agents/signals/page.tsx:99-103)"
+    },
+    {
+      "criteri": [
+        "TB-12",
+        "SP-01",
+        "SP-08",
+        "SP-09",
+        "IN-04",
+        "IN-05",
+        "IN-06",
+        "IN-08",
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna colonna da sommare, sezione affiancata, scrittura, lavoro lungo o dettaglio"
+    },
+    {
+      "criteri": [
+        "SP-02",
+        "SP-03",
+        "SP-04",
+        "SP-05",
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pagina corta con intestazione e larghezza comuni (agents/signals/page.tsx:54-55)"
+    },
+    {
+      "criteri": [
+        "IN-01",
+        "IN-02",
+        "IN-03",
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il soggetto è un collegamento e lo sembra; nessun comando finto"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lo stato filtrato resta nello stato della pagina (agents/signals/page.tsx:36)",
+      "gravita": "lieve",
+      "classe": "filtri-fuori-dall-indirizzo",
+      "proposta": "Filtro nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il rimando è `sourceUrl` del segnalatore (agents/signals/page.tsx:100)",
+      "misura": "su RTL: ogni rimando apre una pagina permessa a chi riceve la segnalazione e mostra la posizione o l'unità nominata",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo «Segnalazioni degli agenti» (locales/it/hr.json:1997) uguale alla voce (locales/it/shell.json:133)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce si apre con `notification:read:self` (db/migrations/000544_le_voci_di_filiali_team_scenari_percorsi_notifiche_agenti_e_abbinamento.sql:61), come la pagina (agents/signals/page.tsx:35)"
+    },
+    {
+      "criteri": [
+        "NV-06",
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello senza parametri"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "caricamento con la sola rotella (agents/signals/page.tsx:74)",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro della tabella"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "vuoto con il motivo (locales/it/hr.json:2001)"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "errore con riprova"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una sola lettura"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le segnalazioni trovate sul perimetro di chi guarda, con il perché (agents/signals/page.tsx:129-143)"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "regola e soglia nella colonna Perché (agents/signals/page.tsx:129-143), data (agents/signals/page.tsx:109), apertura sul soggetto (agents/signals/page.tsx:100)"
+    },
+    {
+      "criteri": [
+        "AG-03",
+        "AG-04",
+        "AG-08",
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "segnalazioni, non proposte né scritture"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "segnalatori e ragioni dal dizionario"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni segnalazione ha la sua frase con numeri e luogo (agents/signals/page.tsx:129-143)"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "«Non ci sono segnalazioni per te in questo stato» (locales/it/hr.json:2001) non dice se i segnalatori hanno girato sul perimetro",
+      "misura": "su RTL: con un capo di filiale senza segnalazioni, controllare quando i segnalatori hanno girato l'ultima volta",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-02",
+        "AC-04",
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "gravità e stato scritti, testo a 12 px, h1 comune"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-02",
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato mascherato o aggregato di pochi"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la successione non si comunica al titolare (modules/agent-signals/service.ts:18-21)"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando nella pagina"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce è di sola lettura delle proprie notifiche (db/migrations/000544_le_voci_di_filiali_team_scenari_percorsi_notifiche_agenti_e_abbinamento.sql:61) e la pagina mostra posizioni e unità"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ognuno vede solo le segnalazioni mandate a sé"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "SAP People Intelligence accompagna l'allerta con le cause e le azioni raccomandate per ruolo (scheda B6); qui la segnalazione dice che cosa e perché, senza un'azione proposta né un seguito",
+      "gravita": "media",
+      "classe": "segnale-senza-azione-proposta",
+      "proposta": "Per segnalazione l'azione proposta dal Capo, con il rimando al posto dove si fa"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "in dieci secondi: che cosa è stato trovato e perché"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "la casella può essere vuota",
+      "misura": "su RTL: segnalazioni aperte per il Responsabile Direzione HR",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "le segnalazioni le producono tre segnalatori",
+      "misura": "su RTL: segnalazioni prodotte nell'ultima settimana",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione interna a video"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra regole o impostazioni come vigenti"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "le soglie dei segnalatori (riporti diretti, giorni di posizione scoperta) non sono grandezze che maturano nell'anno (agents/signals/page.tsx:136-141)"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra a una persona un punteggio calcolato su di lei (rischio, capacità, potenziale): ADR-0031 non ha qui un oggetto"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le segnalazioni si leggono dalla loro tabella per destinatario e stato (modules/agent-signals/repository.ts:291), non dagli avvisi né dalle preferenze di notifica"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina ha solo letture (agents/signals/page.tsx:5, agents/signals/page.tsx:37-43): la segnalazione non si chiude, non si ritira con un motivo e il segnalatore non si sospende, anche se l'API sa chiuderla (modules/agent-signals/repository.ts:201)",
+      "gravita": "lieve",
+      "classe": "controllo-senza-comandi-di-governo",
+      "proposta": "Chiudere o ritirare una segnalazione con conferma e motivo, e sospendere un segnalatore per chi ne ha il mandato"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il segnalatore è un'etichetta (agents/signals/page.tsx:97) e non apre una scheda con regola, soglia, versione e storia delle segnalazioni",
+      "gravita": "lieve",
+      "classe": "agente-senza-scheda",
+      "proposta": "Il nome del segnalatore apre la sua scheda (regola, soglia, quante segnalazioni, quante chiuse utili)"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la rotta /agents non apre aree del quadro (lib/quadro-aree.ts:21-70): i segnali sono quelli della pagina, mandati a chi guarda (agents/signals/page.tsx:37-43)"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la segnalazione nasce con il tenant (modules/agent-signals/repository.ts:233-241), il destinatario si sceglie fra le persone del tenant (modules/agent-signals/repository.ts:173-174), la lettura è per destinatario (modules/agent-signals/repository.ts:291) e una vista di guardia conta quelle fuori perimetro (modules/agent-signals/repository.ts:250-252)"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la segnalazione porta solo conteggi (candidati, pronti a sei mesi, riporti, giorni) e nessun dato riservato di una persona (agents/signals/page.tsx:136-141)"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha un modulo in cui la persona scriva qualcosa di sé"
+    }
+  ]
+}

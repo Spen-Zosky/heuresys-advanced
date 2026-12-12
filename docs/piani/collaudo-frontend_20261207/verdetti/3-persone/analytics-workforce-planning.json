@@ -1,0 +1,1260 @@
+{
+  "rotta": "/analytics/workforce-planning",
+  "gruppo": "GESTIONE DELLE PERSONE",
+  "sottogruppo": "Analisi",
+  "voce": "Pianificazione dell'organico",
+  "file": "apps/web/src/app/(authenticated)/analytics/workforce-planning/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "contrasto e tastiera si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le sette pagine di Analisi hanno sette ossature diverse (due grafici; riquadri e tabella a mano; tabella comune con la scomposizione in fondo; tabella comune, grafico ed elenchi; tabella a mano con il dettaglio in riga; due schede di tabelle a mano; tabella comune con una ciambella): vedi la tavola B5 nella scheda",
+      "gravita": "media",
+      "classe": "sottogruppo-analisi-disomogeneo",
+      "proposta": "Ossatura comune di Analisi: domanda di lavoro, sintesi con confronto, andamento su 36 mesi, eccezioni con il perché e la proposta, dettaglio"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:25-34 per ogni unità posizioni, coperte, vacanti, persone in forza e movimenti: l'organico del tenant"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il perimetro si legge solo nel vuoto («Nel tuo perimetro…», locales/it/hr.json:2400); con i dati la pagina non dice se sono tutto il tenant o la catena di chi guarda (modules/lifecycle/repository.ts:193 fuori dal mandato HR compaiono le sole unità con persone del perimetro)",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Riga di perimetro sotto il titolo: azienda o catena, con la finestra"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:81-134 sintesi e dettaglio ci sono; mancano l'andamento (i movimenti sono un totale della finestra) e le eccezioni in evidenza (unità scoperte e in calo sono un filtro, non una sezione)",
+      "gravita": "media",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Andamento mensile di ingressi, uscite e saldo; eccezioni in testa con il perché"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "modules/lifecycle/repository.ts:189-192 le misure di movimento sono le stesse delle viste del ciclo di vita, contate per unità",
+      "misura": "su RTL, 12 mesi: somma delle «Persone in forza» = Organico totale di /analytics/workforce; somma delle «Uscite» = uscite dello stesso periodo nelle viste del ciclo di vita",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/lifecycle/service.ts:18-25 perimetro organizzativo (resolveOrgReadScope) con l'elenco della catena; la rotta dichiara il perimetro di servizio (modules/lifecycle/routes.ts:39)"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:58 la finestra si legge con le sue date; il perimetro e il numero di persone no",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "«RTL Bank · 158 persone · dal … al …»"
+    },
+    {
+      "criteri": [
+        "PC-08",
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di contesto né un catalogo comune"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "«Persone in forza» e «Uscite» con le definizioni del ciclo di vita (modules/lifecycle/repository.ts:189-192)",
+      "misura": "su RTL: le stesse misure uguali in /analytics/workforce, nelle viste di ingressi e uscite e nel cockpit, alla stessa data e finestra",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la finestra porta le date da/a calcolate dal database (modules/lifecycle/repository.ts:180-186; SceltaFinestra in lifecycle/_comune.tsx:36-50)"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "conteggi interi, zero è zero; l'unità senza posizioni ha la sua etichetta «Senza posizioni» (locales/it/hr.json:2426)"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "conteggi dal dato",
+      "misura": "su RTL: vacanti, ingressi e uscite plausibili in 12 mesi per una banca di 158 persone",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "colonne di conteggi con ciò che contano nell'intestazione (locales/it/hr.json:2411-2420)"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:39 e 58 una sola finestra vale per tutte le misure di flusso"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun contenuto d'industria: unità e conteggi"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "le colonne di arrivi e partenze fra unità possono restare a zero",
+      "misura": "su RTL: quante unità hanno arrivi o partenze non nulli in 12 mesi",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "unità dal dato",
+      "misura": "su RTL: nessuna unità di collaudo",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:47-48 i totali dei riquadri li somma il browser; l'API restituisce solo il numero di unità (modules/lifecycle/service.ts:43-47)",
+      "gravita": "lieve",
+      "classe": "misure-calcolate-nel-browser",
+      "proposta": "Totali del perimetro calcolati dall'API"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "date della finestra in forma italiana (lifecycle/_comune.tsx:36-50)"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una riga per unità attiva (modules/lifecycle/repository.ts:258)"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:29-33 la domanda: dove mancano persone, dove l'unità si svuota, dove la mobilità ha già spostato"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "vacanti e saldo per unità servono a gestire l'organico"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun confronto: né il periodo precedente, né l'organico previsto, né un obiettivo",
+      "gravita": "media",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Accanto al saldo: lo stesso periodo dell'anno prima e l'organico previsto dell'unità"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la finestra arriva a 36 mesi (schemas/lifecycle.ts:16) ma ne dà la somma, non l'andamento",
+      "gravita": "media",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Serie mensile di ingressi, uscite e saldo"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:125-129 un'unità senza titolari o in calo ha solo una pastiglia di copertura: né il perché né la proposta (sostituzione, mobilità, scenario)",
+      "gravita": "grave",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Per le unità scoperte o in calo: il perché e la proposta, preparati da un agente e confermati dalla persona"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le posizioni vacanti e le unità in calo emergono con i filtri «Con posizioni vacanti» e «In calo nel periodo» (locales/it/hr.json:2395-2396)"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "solo per unità, senza risalire a divisione o sede; nessuna scomposizione per ruolo o motivo d'uscita",
+      "gravita": "lieve",
+      "classe": "analisi-senza-scomposizione",
+      "proposta": "Risalita per divisione e sede; uscite per motivo"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/lifecycle/repository.ts:258 ordine per nome dell'unità: le unità più scoperte o in calo non vengono prima",
+      "gravita": "media",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ordine predefinito per vacanti e saldo negativo"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina si dice «punto di partenza degli scenari sull'organico» (locales/it/hr.json:2392), ma non ha un organico obiettivo, una proiezione né un collegamento a /scenarios",
+      "gravita": "grave",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Organico previsto per unità, proiezione a 12 mesi con le uscite attese, comando «Apri uno scenario» sull'unità"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "quattro riquadri e una tabella densa"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni colonna concorre al saldo"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:116 il nome dell'unità è un riferimento che apre la sua scheda rapida"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "finestra, numero di unità e tutte le misure dell'unità sono a video"
+    },
+    {
+      "criteri": [
+        "VA-14",
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano a video (la mancanza è in VA-09) e nessuna coda"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "conteggi in tabella, copertura in parole"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nomi delle unità al posto dei codici; copertura in parole (locales/it/hr.json:2422-2427)"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:117-124 `fmt.numero` e saldo con il segno"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:126 «Coperta» è piena, «Con vacanti» e «Senza titolari» hanno la stessa pastiglia vuota: l'unità senza nessun titolare non si distingue",
+      "gravita": "lieve",
+      "classe": "stato-senza-colore-di-significato",
+      "proposta": "Colore di rischio per «Senza titolari», di attenzione per «Con vacanti»"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "interi"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Vacanti», «Persone in forza», «Saldo», «Copertura» si capiscono (locales/it/hr.json:2411-2420)"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "i quattro riquadri dicono solo «nel periodo scelto» (locales/it/hr.json:2408): non che le «Uscite» sono persone senza assegnazione attiva la cui ultima finisce nel periodo (modules/lifecycle/repository.ts:252), né che «Passaggi fra unità» conta i soli arrivi",
+      "gravita": "lieve",
+      "classe": "indicatore-senza-glossario",
+      "proposta": "Voci di glossario per ingressi, uscite, passaggi e saldo"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun codice a video"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "testi in locales/it e en",
+      "misura": "processo A: pagina in inglese",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Vacanti» qui, «Scoperta» in /positions (glossario «scoperta», locales/it/common.json:2318); «Persone in forza» qui, «Organico totale» in /analytics/workforce (locales/it/analytics.json:11)",
+      "gravita": "media",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "«Scoperte» e «Organico» ovunque"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna persona nominata"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:97 intestazioni in maiuscoletto come la tabella comune; titoli in frase"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo e descrizione dicono che cosa si trova"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "vuoti in parole (locales/it/hr.json:2399-2401)"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il nome «Pianificazione dell'organico» promette un piano (organico obiettivo, fabbisogno, scarto): la query dà le posizioni coperte oggi e i movimenti passati (modules/lifecycle/repository.ts:189-192)",
+      "gravita": "grave",
+      "classe": "etichetta-che-inganna",
+      "proposta": "O la pagina diventa un piano (previsto contro effettivo, proiezione), o si chiama «Movimenti e copertura dell'organico»"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aiuto si apre su queste misure (la mancanza è in ET-02)"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Copertura» qui è lo stato dell'unità, coerente con la voce del glossario (locales/it/common.json:2315)"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "unità, posizioni, vacanti, persone, movimenti, saldo e copertura: le colonne del saldo dell'unità"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazioni brevi"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px della tabella",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:95 dieci colonne in un contenitore `overflow-x-auto`",
+      "misura": "processo A: a 1440 px la tabella scorre o no",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:95-134 tutte le unità del perimetro in una tabella senza pagine",
+      "gravita": "media",
+      "classe": "tabella-a-mano-senza-paginazione",
+      "proposta": "Tabella comune con pagine e totale"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ordine per nome dell'unità (modules/lifecycle/repository.ts:258) e colonne non ordinabili",
+      "gravita": "media",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Colonne ordinabili, predefinito per vacanti e saldo"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:60-71 filtro con «Tutte le unità» e conteggio che lo segue; ma i quattro riquadri non seguono il filtro (47-48) e non c'è ricerca per unità",
+      "gravita": "lieve",
+      "classe": "misure-calcolate-nel-browser",
+      "proposta": "Riquadri che seguono il filtro; ricerca per unità"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:125-129 la copertura chiude la riga"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "conteggi interi, nessuna cella vuota"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:116 il nome apre la scheda rapida dell'unità"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:95 la tabella a mano non si ripiega a 390 px: scorre in orizzontale",
+      "gravita": "lieve",
+      "classe": "tabella-a-mano-senza-paginazione",
+      "proposta": "Tabella comune ripiegabile"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:81-91 i totali stanno nei riquadri sopra la tabella"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna sezione affiancata"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "finestra, quattro riquadri di sintesi e poi la tabella"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una pagina sola, lunga quanto le unità"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:52 PageHeader comune"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:51 `max-w-7xl space-y-6`"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le unità scoperte o in calo non sono in evidenza: una pastiglia nell'ultima colonna",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Righe critiche in evidenza o in testa"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo di scrittura"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il nome apre l'unità; i filtri restringono"
+    },
+    {
+      "criteri": [
+        "IN-02",
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando finto né di scrittura"
+    },
+    {
+      "criteri": [
+        "IN-04",
+        "IN-05",
+        "IN-06",
+        "IN-08",
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura né finestra propria (la scheda dell'unità è del componente comune)"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il nome dell'unità ha l'aspetto di un riferimento"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:39-40 finestra e filtro nello stato della pagina, non nell'indirizzo",
+      "gravita": "lieve",
+      "classe": "stato-non-nell-indirizzo",
+      "proposta": "Finestra e filtro nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza solo la prima lettera; locales/it/shell.json:142 «Pianificazione dell'organico»",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "«Pianificazione dell'Organico» (regola NV-02)"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce (locales/it/shell.json:142) e titolo (locales/it/hr.json:2391) uguali"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce registrata con `user:list` (db/migrations/000545_le_voci_del_ciclo_di_vita_della_selezione_interna_e_dell_organico.sql:57), come la pagina (analytics/workforce-planning/page.tsx:38) e la rotta (modules/lifecycle/routes.ts:38)"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "rotta della barra (lib/menu-albero.ts:327-333)"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "organico del tenant in Analisi"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:74 StatoCaricamento è una riga con la rotella (components/stato-pagina.tsx:32-46)",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro con la forma della pagina"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:78 e 93 vuoto con il motivo (locales/it/hr.json:2399-2400) e vuoto del filtro (2401)"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:76 errore con Riprova"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:54 StatoNegato generico: «Non hai accesso a questi dati» (locales/it/common.json:1107-1108), senza nominare la pagina né ciò che manca",
+      "gravita": "lieve",
+      "classe": "accesso-negato-silenzioso",
+      "proposta": "«La pianificazione dell'organico richiede il permesso di leggere le persone»"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una sola chiamata"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/agent-signals/service.ts:9-14 i segnalatori degli agenti sono tre (posizione critica senza successore, ampiezza di controllo, posizione scoperta): nessuno guarda l'unità; il quadro in testa mostra lenti a regola fissa delle aree persone e organizzazione (lib/quadro-aree.ts:72)",
+      "gravita": "grave",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Segnali del Capo HR ghost sulle unità scoperte o in calo, con il perché"
+    },
+    {
+      "criteri": [
+        "AG-02",
+        "AG-03",
+        "AG-04",
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale, proposta, modifica o approvazione a video"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna frase di sintesi: quattro numeri e una tabella",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "«In 12 mesi la Filiale X ha perso 3 persone e ha 2 posizioni scoperte»"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "sola lettura; GET /v1/lifecycle/plan è una rotta con `user:list` (modules/lifecycle/routes.ts:38)"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la copertura ha la parola oltre al colore"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "finestra e filtro con etichetta"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:97 intestazioni `text-xs`, corpo `text-sm`"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "PageHeader con h1"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "conteggi di persone e posizioni"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "conteggi di movimenti per unità: nessun dato retributivo o di valutazione"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun nome di persona"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando di scrittura"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "SAP SuccessFactors pianifica con la domanda legata agli obiettivi, l'offerta con le uscite attese, lo scarto per unità e gli scenari, poi gli interventi (scheda, B6); qui un consuntivo per unità",
+      "gravita": "grave",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Vedi ET-10 e VA-09"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il nome promette un piano, la pagina mostra un consuntivo",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Vedi ET-10"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "con RTL popolata la tabella è piena",
+      "misura": "su RTL: colonne di passaggi e uscite non a zero in modo sistematico",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la finestra arriva a 36 mesi ma in somma: la storia non si vede come andamento",
+      "gravita": "media",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Vedi VA-04"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce-planning/page.tsx:95-134 tabella a mano invece della tabella comune delle sorelle",
+      "gravita": "lieve",
+      "classe": "sottogruppo-analisi-disomogeneo",
+      "proposta": "Tabella comune"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "alimentata dalle assegnazioni reali del tenant"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione interna"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun raggiungimento di obiettivi o di indicatori sulla pagina"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina è la fotografia di oggi con i movimenti del periodo (locales/it/hr.json:2392): nessuna previsione né scenario"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun obbligo con una norma o un termine sulla pagina"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari what-if; il collegamento mancante agli scenari sull'organico è giudicato in VA-09"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scheda orizzontale sulla pagina"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina monta il quadro sotto il titolo (components/intestazione-pagina.tsx:43) con le aree persone e organizzazione (lib/quadro-aree.ts:72): «Vedi le persone» dei contratti in scadenza porta a /users (modules/quadro/lenti.ts:246), che mostra nome, ruolo, sede, azienda e stato (app/(authenticated)/users/page.tsx:74-125) e nessun contratto; «Diagnosi dell'organizzazione» dell'ampiezza di controllo porta a /organization (modules/quadro/lenti.ts:211), l'elenco delle unità con tipo e unità madre (app/(authenticated)/organization/page.tsx:33-44), senza i riporti per responsabile; la descrizione nomina gli scenari sull'organico (locales/it/hr.json:2392), che si aprono solo con scenario:read, dato ai soli HRMS_MANAGER e TENANT_ADMIN (db/migrations/000524_i_permessi_degli_scenari.sql:42-45)",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Ogni rimando del quadro porta alla pagina che mostra il dato nominato (contratti in scadenza per persona, riporti per responsabile, obblighi in ritardo in /learning/mandatory), oppure si toglie finché quella pagina non c'è"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro della pagina (lib/quadro-aree.ts:72) fa girare la lente delle unità senza responsabile, che si esegue solo senza filtro di persone (modules/quadro/lenti.ts:186, `$2::uuid[] IS NULL`): per chi guida una catena restituisce sempre zero, ma il servizio la conta fra le verifiche fatte (modules/quadro/service.ts:96) e il quadro scrive «Nessuna anomalia» su quelle verifiche (components/quadro-insight.tsx:94-100)",
+      "gravita": "media",
+      "classe": "verifica-esclusa-contata-come-fatta",
+      "proposta": "Contare fra le verifiche solo le lenti che il perimetro di chi guarda fa girare davvero, o far girare la lente delle unità senza responsabile sul sottoalbero di chi guarda"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun campo mascherato per riservatezza sulla pagina"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce dichiara PERSONAL (db/migrations/000545_le_voci_del_ciclo_di_vita_della_selezione_interna_e_dell_organico.sql:91) e la pagina mostra organico e movimenti per unità"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "aggregati di competenze o di organico: nessuna retribuzione, offerta, valutazione o scenario sulle persone"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato di regola, permesso o impostazione mostrato come in vigore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna grandezza che matura o si consuma nell'anno: le soglie del quadro di questa pagina sono finestre di scadenza o conteggi di struttura, contratti in scadenza entro 90 giorni da oggi (modules/quadro/lenti.ts:238) e riporti oltre 12 (modules/quadro/lenti.ts:203)"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun punteggio calcolato su una persona e mostrato a lei"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna coda di decisioni a nome di chi guarda"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "AG-12",
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "gli avvisi del quadro sono query fisse a soglia (per questa pagina, le aree persone e organizzazione: per esempio modules/quadro/lenti.ts:234-247), ma il loro «Risolvi» (components/quadro-insight.tsx:53-68) apre un percorso che dice «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111): una regola chiamata agente, contro ADR-0063 D9 (docs/architecture/adr/0063_heuresys_ai_driven_l_organizzazione_ghost.md:90); l'agente nominato non ha una scheda che si apra, il solo collegamento del percorso è l'azione dell'avviso (components/percorso-risoluzione.tsx:112-114)",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Chiamare «regola» le lenti e dirne la soglia; «agente» solo dove un Capo ghost ragiona, con la sua scheda (mandato, perimetro, versione, strumenti, prove, consumo)"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le aree persone e organizzazione (lib/quadro-aree.ts:72) portano persone senza posizione, contratti, unità senza responsabile e riporti (modules/quadro/lenti.ts:181-247): l'argomento della pagina, l'organico per unità"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le voci del quadro (lib/quadro-aree.ts:72) si leggono e si risolvono (components/quadro-insight.tsx:34-77), ma nessuna si può dire utile o inutile, né sbagliata perché…: il giudizio che ADR-0063 D7 vuole restituire agli agenti (docs/architecture/adr/0063_heuresys_ai_driven_l_organizzazione_ghost.md:86) non ha dove nascere",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "«Utile», «inutile», «sbagliata perché…» su ogni voce del quadro, registrati per la lente o l'agente che l'ha prodotta (ADR-0063 D7)"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni lettura della pagina filtra il tenant di chi guarda: modules/lifecycle/repository.ts:203, :207 e :215"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno dei dati riservati del criterio (valutazione, rischio d'uscita, retribuzione, successione) sulla pagina"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo in cui la persona scrive qualcosa di sé"
+    }
+  ]
+}

@@ -93,6 +93,7 @@ export interface AgentNotice {
     | "approvalResolved"
     | "noSession"
     | "errorRun"
+    | "assistenteNonRaggiungibile"
     // ADR-0056 D4 (T6c): scartare chiede un motivo; una decisione arrivata tardi non si registra;
     // una conversazione con un giro aperto non si riprende due volte; una che non c'è non si apre.
     | "reasonRequired"
@@ -118,6 +119,18 @@ export interface AgentNotice {
  * arrivare al pannello come numero, e **assente non è zero**: chi non dichiara il numero fa dire
  * al pannello «non risulta misurato», non «0 persone».
  */
+/**
+ * Il motore dell'assistente non risponde: il proxy davanti al gateway restituisce 502, 503 o 504,
+ * oppure (Next.js con il gateway spento) un 500 senza corpo JSON, «Internal Server Error». Un 500
+ * del gateway vero porta un corpo JSON con il suo errore, e resta «Esecuzione fallita».
+ */
+export function motoreNonRaggiungibile(status: number, contentType: string | null, corpo: string): boolean {
+  if (status === 502 || status === 503 || status === 504) return true;
+  if (status !== 500) return false;
+  if ((contentType ?? "").includes("application/json")) return false;
+  return !corpo.trim().startsWith("{");
+}
+
 export function parseApprovalPayload(data: string): PendingApproval | null {
   let parsed: {
     approvalId?: unknown;
@@ -472,6 +485,10 @@ export function useAgentStream(opzioni: OpzioniAgentStream = {}): UseAgentStream
             setNotice({ kind: "err", code: "conversationBusy" });
           } else if (res.status === 404) {
             setNotice({ kind: "err", code: "conversationNotFound" });
+          } else if (motoreNonRaggiungibile(res.status, res.headers.get("content-type"), detail)) {
+            // Il motore dell'assistente non risponde (caso dell'anteprima del 7/12: «HTTP 500 Internal
+            // Server Error» a video). Si dice in parole che cosa succede, non il codice HTTP.
+            setNotice({ kind: "err", code: "assistenteNonRaggiungibile" });
           } else {
             setNotice({
               kind: "err",

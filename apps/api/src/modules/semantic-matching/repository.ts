@@ -3,6 +3,7 @@
  * Raw parameterized SQL for the embedding substrate (sys.sys_*_embeddings) +
  * kNN cosine queries (pgvector <=>). Person profiles are mean-pooled in SQL.
  */
+import { COMPATIBILE_AMMESSA_SQL, CRESCITA_SQL, GUIDA_CARRIERA_SQL } from "../../lib/carriera/crescita.js";
 import type { Pool, PoolClient } from "pg";
 import type { OccupationMatch, SkillMatch, PositionMatch, JobRoleMatch, SimilarUserMatch } from "@heuresys/shared";
 import type { PerimetroDiCatalogo } from "../../lib/scope/profilo.js";
@@ -230,6 +231,7 @@ export async function knnPositionsForUser(
   userId: string,
   tenantId: string | undefined,
   limit: number,
+  soloCrescita = false,
 ): Promise<{ items: PositionMatch[]; evidenceCount: number }> {
   const prof = await q.query<{ derived_from_evidence_count: number }>(
     `SELECT derived_from_evidence_count FROM sys.sys_user_profile_embeddings WHERE user_id = $1`, [userId]);
@@ -237,13 +239,20 @@ export async function knnPositionsForUser(
 
   const params: unknown[] = tenantId === undefined ? [userId, limit] : [userId, limit, tenantId];
   const tenantFilter = tenantId === undefined ? "" : ` AND p.position_tenant_id = $3`;
+  // Nel mio spazio (criterio PC-12, Enzo 7/12/2026) le posizioni compatibili sono solo quelle che
+  // per me sono una crescita; la vista di chi amministra resta la compatibilità pura.
+  const crescita = soloCrescita
+    ? { con: `${GUIDA_CARRIERA_SQL},`, da: `JOIN fasce f ON f.position_id = p.position_id CROSS JOIN guida g`,
+        dove: ` AND p.position_id <> g.pid AND ${CRESCITA_SQL} AND ${COMPATIBILE_AMMESSA_SQL}` }
+    : { con: "WITH", da: "", dove: "" };
   const r = await q.query<{ position_id: string; position_code: string; position_title: string | null; job_role_id: string | null; score: string }>(
-    `WITH me AS (SELECT embedding FROM sys.sys_user_profile_embeddings WHERE user_id = $1)
+    `${crescita.con} me AS (SELECT embedding FROM sys.sys_user_profile_embeddings WHERE user_id = $1)
      SELECT p.position_id, p.position_code, p.position_title, p.position_job_role_id AS job_role_id,
             (1 - (jre.embedding <=> (SELECT embedding FROM me)))::text AS score
      FROM sys.sys_positions p
      JOIN sys.sys_job_role_embeddings jre ON jre.job_role_id = p.position_job_role_id
-     WHERE p.position_is_active = true${tenantFilter}
+     ${crescita.da}
+     WHERE p.position_is_active = true${tenantFilter}${crescita.dove}
      ORDER BY jre.embedding <=> (SELECT embedding FROM me), p.position_code
      LIMIT $2`, params);
   return {
@@ -286,6 +295,7 @@ export async function knnJobRolesForUser(
   userId: string,
   perimetro: PerimetroDiCatalogo,
   limit: number,
+  soloCrescita = false,
 ): Promise<{ items: JobRoleMatch[]; evidenceCount: number }> {
   const prof = await q.query<{ derived_from_evidence_count: number }>(
     `SELECT derived_from_evidence_count FROM sys.sys_user_profile_embeddings WHERE user_id = $1`, [userId]);
@@ -304,13 +314,23 @@ export async function knnJobRolesForUser(
       vis = ` AND (jr.job_role_code = ANY($${codici}::text[]) OR jr.job_role_tenant_id = $${tenant})`;
     }
   }
+  // Nel mio spazio (PC-12) un ruolo è proponibile solo se nella mia azienda porta a una posizione
+  // che per me è una crescita. Un ruolo non ha fascia, e il suo livello dichiarato non regge da
+  // solo (misura del 7/12/2026: a una Responsabile di Direzione uscivano ruoli SENIOR e LEAD).
+  const cresceIlRuolo = ` AND EXISTS (
+       ${GUIDA_CARRIERA_SQL}
+       SELECT 1 FROM sys.sys_positions p
+         JOIN fasce f ON f.position_id = p.position_id CROSS JOIN guida g
+        WHERE p.position_job_role_id = jr.job_role_id AND p.position_is_active
+          AND p.position_tenant_id = (SELECT user_tenant_id FROM sys.sys_users WHERE user_id = $1)
+          AND p.position_id <> g.pid AND ${CRESCITA_SQL} AND ${COMPATIBILE_AMMESSA_SQL})`;
   const r = await q.query<{ job_role_id: string; job_role_code: string; job_role_name: string | null; job_role_seniority_level: string | null; score: string }>(
     `WITH me AS (SELECT embedding FROM sys.sys_user_profile_embeddings WHERE user_id = $1)
      SELECT jr.job_role_id, jr.job_role_code, jr.job_role_name, jr.job_role_seniority_level,
             (1 - (jre.embedding <=> (SELECT embedding FROM me)))::text AS score
      FROM sys.sys_job_role_embeddings jre
      JOIN sys.sys_job_roles jr ON jr.job_role_id = jre.job_role_id
-     WHERE true${vis}
+     WHERE true${vis}${soloCrescita ? cresceIlRuolo : ""}
      ORDER BY jre.embedding <=> (SELECT embedding FROM me), jr.job_role_code
      LIMIT $2`, params);
   return {

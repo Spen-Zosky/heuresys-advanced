@@ -1,0 +1,133 @@
+n	gruppo	sottogruppo	voce	rotta	file
+1	DASHBOARD	Azienda	Gestione del tenant	/dashboard/tenant	apps/web/src/app/(authenticated)/dashboard/[famiglia]/page.tsx
+2	DASHBOARD	Azienda	Panoramica azienda	/dashboard/company	apps/web/src/app/(authenticated)/dashboard/[famiglia]/page.tsx
+3	DASHBOARD	Azienda	Piattaforma	/dashboard/platform	apps/web/src/app/(authenticated)/dashboard/[famiglia]/page.tsx
+4	ORGANIZZAZIONE	Configurazione › Piattaforma	Tenant	/tenants	apps/web/src/app/(authenticated)/tenants/page.tsx
+5	ORGANIZZAZIONE	Configurazione › Piattaforma	Contenuti	/content	apps/web/src/app/(authenticated)/content/page.tsx
+6	ORGANIZZAZIONE	Configurazione › Piattaforma	Richieste di contatto	/leads	apps/web/src/app/(authenticated)/leads/page.tsx
+7	ORGANIZZAZIONE	Configurazione › Piattaforma	Stato del sistema	/system-health	apps/web/src/app/(authenticated)/system-health/page.tsx
+8	ORGANIZZAZIONE	Configurazione › Dati di base	Consolidamento con il prototipo	/consolidation	apps/web/src/app/(authenticated)/consolidation/page.tsx
+9	ORGANIZZAZIONE	Configurazione › Dati di base	Tassonomie	/admin/tassonomie	apps/web/src/app/(authenticated)/admin/tassonomie/page.tsx
+10	ORGANIZZAZIONE	Configurazione › Dati di base	Acquisizione dei dati di base	/seed-acquisition/runs	apps/web/src/app/(authenticated)/seed-acquisition/runs/page.tsx
+11	ORGANIZZAZIONE	Configurazione › Dati di base	?	/admin/dati-di-riferimento	apps/web/src/app/(authenticated)/admin/dati-di-riferimento/page.tsx
+12	ORGANIZZAZIONE	Configurazione › Modello organizzativo	Modelli di impianto	/blueprints	apps/web/src/app/(authenticated)/blueprints/page.tsx
+13	ORGANIZZAZIONE	Configurazione › Modello organizzativo	Fascicoli di configurazione	/tenant-blueprints	apps/web/src/app/(authenticated)/tenant-blueprints/page.tsx
+14	ORGANIZZAZIONE	Struttura	Organigramma	/organization/org-chart	apps/web/src/app/(authenticated)/organization/org-chart/page.tsx
+15	ORGANIZZAZIONE	Struttura	Livelli gerarchici	/organization/hierarchy-levels	apps/web/src/app/(authenticated)/organization/hierarchy-levels/page.tsx
+16	ORGANIZZAZIONE	Struttura	Posizioni	/positions	apps/web/src/app/(authenticated)/positions/page.tsx
+17	ORGANIZZAZIONE	Struttura	Mansioni	/job-catalog	apps/web/src/app/(authenticated)/job-catalog/page.tsx
+18	ORGANIZZAZIONE	Struttura	Filiali e sedi	/organization/branches	apps/web/src/app/(authenticated)/organization/branches/page.tsx
+19	ORGANIZZAZIONE	Struttura	Team	/organization/teams	apps/web/src/app/(authenticated)/organization/teams/page.tsx
+20	ORGANIZZAZIONE	Struttura	Modelli operativi	/organization/operating-models	apps/web/src/app/(authenticated)/organization/operating-models/page.tsx
+21	ORGANIZZAZIONE	Workflows › Processi	Processi del tenant	/tenant-processes	apps/web/src/app/(authenticated)/tenant-processes/page.tsx
+22	ORGANIZZAZIONE	Workflows › Processi	Ispeziona i processi	/tenant-processes/ispeziona	apps/web/src/app/(authenticated)/tenant-processes/ispeziona/page.tsx
+23	ORGANIZZAZIONE	Workflows › Processi	Panoramica dei processi	/dashboard/process	apps/web/src/app/(authenticated)/dashboard/[famiglia]/page.tsx
+24	ORGANIZZAZIONE	Workflows › Processi	Catalogo dei processi	/processes	apps/web/src/app/(authenticated)/processes/page.tsx
+25	ORGANIZZAZIONE	Workflows › Processi	Approvazioni	/approvals	apps/web/src/app/(authenticated)/approvals/page.tsx
+26	ORGANIZZAZIONE	Workflows › Progetti	Progetti del tenant	/tenant-projects	apps/web/src/app/(authenticated)/tenant-projects/page.tsx
+27	ORGANIZZAZIONE	Workflows › Progetti	Andamento dei progetti	/dashboard/projects	apps/web/src/app/(authenticated)/dashboard/projects/page.tsx
+28	ORGANIZZAZIONE	Workflows › Progetti	Panoramica dei Progetti	/projects	apps/web/src/app/(authenticated)/projects/page.tsx
+29	ORGANIZZAZIONE	Workflows › Progetti	Ispeziona i progetti	/projects/ispeziona	apps/web/src/app/(authenticated)/projects/ispeziona/page.tsx
+30	ORGANIZZAZIONE	Workflows › Progetti	Catalogo dei progetti	/project-catalog	apps/web/src/app/(authenticated)/project-catalog/page.tsx
+31	ORGANIZZAZIONE	Workflows › Progetti	Approvazioni dei progetti	/project-approvals	apps/web/src/app/(authenticated)/project-approvals/page.tsx
+32	ORGANIZZAZIONE	Diagnosi	Rete organizzativa	/analytics/org-network	apps/web/src/app/(authenticated)/analytics/org-network/page.tsx
+33	ORGANIZZAZIONE	Diagnosi	Analisi organizzativa	/organization	apps/web/src/app/(authenticated)/organization/page.tsx
+34	ORGANIZZAZIONE	Diagnosi	Salute organizzativa	/org-director/health	apps/web/src/app/(authenticated)/org-director/health/page.tsx
+35	ORGANIZZAZIONE	Diagnosi	Analisi VRIO	/org-director/vrio	apps/web/src/app/(authenticated)/org-director/vrio/page.tsx
+36	ORGANIZZAZIONE	Workflows › Processi	Responsabile di processo	/process-owner	apps/web/src/app/(authenticated)/process-owner/page.tsx
+37	GESTIONE DELLE PERSONE		Persone	/users	apps/web/src/app/(authenticated)/users/page.tsx
+38	GESTIONE DELLE PERSONE	Selezione	Panoramica della selezione	/recruiting	apps/web/src/app/(authenticated)/recruiting/page.tsx
+39	GESTIONE DELLE PERSONE	Selezione	Richieste di assunzione	/recruiting/requisitions	apps/web/src/app/(authenticated)/recruiting/requisitions/page.tsx
+40	GESTIONE DELLE PERSONE	Selezione › Selezione esterna	Annunci	/recruiting/postings	apps/web/src/app/(authenticated)/recruiting/postings/page.tsx
+41	GESTIONE DELLE PERSONE	Selezione › Selezione esterna	Candidati	/recruiting/candidates	apps/web/src/app/(authenticated)/recruiting/candidates/page.tsx
+42	GESTIONE DELLE PERSONE	Selezione › Selezione esterna	Colloqui	/recruiting/interviews	apps/web/src/app/(authenticated)/recruiting/interviews/page.tsx
+43	GESTIONE DELLE PERSONE	Selezione › Selezione esterna	Offerte	/recruiting/offers	apps/web/src/app/(authenticated)/recruiting/offers/page.tsx
+44	GESTIONE DELLE PERSONE	Selezione › Selezione interna	Candidature interne	/recruiting/internal-candidates	apps/web/src/app/(authenticated)/recruiting/internal-candidates/page.tsx
+45	GESTIONE DELLE PERSONE	Selezione › Selezione interna	Mobilità interna	/recruiting/internal-mobility	apps/web/src/app/(authenticated)/recruiting/internal-mobility/page.tsx
+46	GESTIONE DELLE PERSONE	Selezione › Selezione interna	Abbinamento interno	/recruiting/matching	apps/web/src/app/(authenticated)/recruiting/matching/page.tsx
+47	GESTIONE DELLE PERSONE	Ciclo di vita	Inserimento	/lifecycle/onboarding	apps/web/src/app/(authenticated)/lifecycle/onboarding/page.tsx
+48	GESTIONE DELLE PERSONE	Ciclo di vita	Cambi di ruolo	/lifecycle/changes	apps/web/src/app/(authenticated)/lifecycle/changes/page.tsx
+49	GESTIONE DELLE PERSONE	Ciclo di vita	Uscite	/lifecycle/offboarding	apps/web/src/app/(authenticated)/lifecycle/offboarding/page.tsx
+50	GESTIONE DELLE PERSONE	Tempo di lavoro	Presenze	/analytics/attendance	apps/web/src/app/(authenticated)/analytics/attendance/page.tsx
+51	GESTIONE DELLE PERSONE	Tempo di lavoro	Ferie e permessi	/time-off	apps/web/src/app/(authenticated)/time-off/page.tsx
+52	GESTIONE DELLE PERSONE	Tempo di lavoro	Richieste di straordinario	/analytics/overtime	apps/web/src/app/(authenticated)/analytics/overtime/page.tsx
+53	GESTIONE DELLE PERSONE	Tempo di lavoro	Turni e orari	/shifts	apps/web/src/app/(authenticated)/shifts/page.tsx
+54	GESTIONE DELLE PERSONE	Retribuzioni	Cicli di revisione salariale	/compensation/merit-cycles	apps/web/src/app/(authenticated)/compensation/merit-cycles/page.tsx
+55	GESTIONE DELLE PERSONE	Retribuzioni	Retribuzioni e premi	/compensation-intelligence	apps/web/src/app/(authenticated)/compensation-intelligence/page.tsx
+56	GESTIONE DELLE PERSONE	Retribuzioni	Welfare e benefit	/compensation/benefits	apps/web/src/app/(authenticated)/compensation/benefits/page.tsx
+57	GESTIONE DELLE PERSONE	Retribuzioni	Analisi retributiva	/analytics/compensation	apps/web/src/app/(authenticated)/analytics/compensation/page.tsx
+58	GESTIONE DELLE PERSONE	Prestazioni e talento › Risultati	Obiettivi	/goals	apps/web/src/app/(authenticated)/goals/page.tsx
+59	GESTIONE DELLE PERSONE	Prestazioni e talento › Risultati	Obiettivi e risultati chiave	/okrs	apps/web/src/app/(authenticated)/okrs/page.tsx
+60	GESTIONE DELLE PERSONE	Prestazioni e talento › Risultati	Catalogo degli indicatori	/admin/catalogo-kpi	apps/web/src/app/(authenticated)/admin/catalogo-kpi/page.tsx
+61	GESTIONE DELLE PERSONE	Prestazioni e talento › Risultati	Indicatori di prestazione	/analytics/kpi	apps/web/src/app/(authenticated)/analytics/kpi/page.tsx
+62	GESTIONE DELLE PERSONE	Prestazioni e talento › Risultati	Valutazioni delle persone	/assessments	apps/web/src/app/(authenticated)/assessments/page.tsx
+63	GESTIONE DELLE PERSONE	Prestazioni e talento › Risultati	Valutazioni	/performance	apps/web/src/app/(authenticated)/performance/page.tsx
+64	GESTIONE DELLE PERSONE	Prestazioni e talento › Risultati	Cicli di valutazione	/performance/cycles	apps/web/src/app/(authenticated)/performance/cycles/page.tsx
+65	GESTIONE DELLE PERSONE	Prestazioni e talento › Risultati	Calibrazione	/performance/calibration	apps/web/src/app/(authenticated)/performance/calibration/page.tsx
+66	GESTIONE DELLE PERSONE	Prestazioni e talento › Sviluppo	Carriera e successione	/career-succession	apps/web/src/app/(authenticated)/career-succession/page.tsx
+67	GESTIONE DELLE PERSONE	Prestazioni e talento › Sviluppo	Percorsi di carriera	/career-paths	apps/web/src/app/(authenticated)/career-paths/page.tsx
+68	GESTIONE DELLE PERSONE	Prestazioni e talento › Sviluppo	Tavole di rimpiazzo	/succession/pools	apps/web/src/app/(authenticated)/succession/pools/page.tsx
+69	GESTIONE DELLE PERSONE	Prestazioni e talento › Sviluppo	Prontezza alla successione	/insights/succession-readiness	apps/web/src/app/(authenticated)/insights/succession-readiness/page.tsx
+70	GESTIONE DELLE PERSONE	Prestazioni e talento › Sviluppo	Revisione dei talenti	/talent-review	apps/web/src/app/(authenticated)/talent-review/page.tsx
+71	GESTIONE DELLE PERSONE	Prestazioni e talento › Sviluppo	Mentoring	/mentorship	apps/web/src/app/(authenticated)/mentorship/page.tsx
+72	GESTIONE DELLE PERSONE	Competenze	Mappa	/skills	apps/web/src/app/(authenticated)/skills/page.tsx
+73	GESTIONE DELLE PERSONE	Competenze	Tassonomia	/skill-taxonomy	apps/web/src/app/(authenticated)/skill-taxonomy/page.tsx
+74	GESTIONE DELLE PERSONE	Competenze › Analisi delle competenze	Panoramica	/analytics/skills	apps/web/src/app/(authenticated)/analytics/skills/page.tsx
+75	GESTIONE DELLE PERSONE	Competenze › Analisi delle competenze	Competenze per categoria	/analytics/skills-by-category	apps/web/src/app/(authenticated)/analytics/skills-by-category/page.tsx
+76	GESTIONE DELLE PERSONE	Competenze › Analisi delle competenze	Grafo delle competenze	/analytics/skills-graph	apps/web/src/app/(authenticated)/analytics/skills-graph/page.tsx
+77	GESTIONE DELLE PERSONE	Competenze › Analisi delle competenze	Quote delle competenze per gruppo	/analytics/skills-group-share	apps/web/src/app/(authenticated)/analytics/skills-group-share/page.tsx
+78	GESTIONE DELLE PERSONE	Competenze › Analisi delle competenze	Divario di competenze	/insights/skill-gap	apps/web/src/app/(authenticated)/insights/skill-gap/page.tsx
+79	GESTIONE DELLE PERSONE	Formazione	Panoramica della formazione	/learning	apps/web/src/app/(authenticated)/learning/page.tsx
+80	GESTIONE DELLE PERSONE	Formazione	Formazione obbligatoria	/learning/mandatory	apps/web/src/app/(authenticated)/learning/mandatory/page.tsx
+81	GESTIONE DELLE PERSONE	Formazione	Percorsi formativi	/learning/paths	apps/web/src/app/(authenticated)/learning/paths/page.tsx
+82	GESTIONE DELLE PERSONE	Formazione	Iniziative formative	/learning/training-initiatives	apps/web/src/app/(authenticated)/learning/training-initiatives/page.tsx
+83	GESTIONE DELLE PERSONE	Analisi	Analisi della forza lavoro	/analytics/workforce	apps/web/src/app/(authenticated)/analytics/workforce/page.tsx
+84	GESTIONE DELLE PERSONE	Analisi	Pianificazione dell'organico	/analytics/workforce-planning	apps/web/src/app/(authenticated)/analytics/workforce-planning/page.tsx
+85	GESTIONE DELLE PERSONE	Analisi	Rischio di abbandono	/insights	apps/web/src/app/(authenticated)/insights/page.tsx
+86	GESTIONE DELLE PERSONE	Analisi	Clima e sondaggi	/engagement	apps/web/src/app/(authenticated)/engagement/page.tsx
+87	GESTIONE DELLE PERSONE	Analisi	Scenari what-if	/scenarios	apps/web/src/app/(authenticated)/scenarios/page.tsx
+88	GESTIONE DELLE PERSONE	Analisi	Previsioni	/analytics/predictions	apps/web/src/app/(authenticated)/analytics/predictions/page.tsx
+89	GESTIONE DELLE PERSONE	Analisi	Visualizzazioni	/visualizations	apps/web/src/app/(authenticated)/visualizations/page.tsx
+90	AGENTI E ASSISTENTI	Organizzazione ghost	Backstage	/organization/backstage	apps/web/src/app/(authenticated)/organization/backstage/page.tsx
+91	AGENTI E ASSISTENTI	Organizzazione ghost	Cockpit	/agents/cockpit	apps/web/src/app/(authenticated)/agents/cockpit/page.tsx
+92	AGENTI E ASSISTENTI	Controllo degli agenti	Capacità degli agenti	/admin/agent-capabilities	apps/web/src/app/(authenticated)/admin/agent-capabilities/page.tsx
+93	AGENTI E ASSISTENTI	Controllo degli agenti	Accessi degli agenti	/agents/tokens	apps/web/src/app/(authenticated)/agents/tokens/page.tsx
+94	AGENTI E ASSISTENTI	Controllo degli agenti	Segnalazioni degli agenti	/agents/signals	apps/web/src/app/(authenticated)/agents/signals/page.tsx
+95	AGENTI E ASSISTENTI	Controllo degli agenti	Richieste dell'agente	/admin/agent-requests	apps/web/src/app/(authenticated)/admin/agent-requests/page.tsx
+96	AGENTI E ASSISTENTI	Controllo degli agenti	Riepilogo settimanale	/admin/agent-weekly-summary	apps/web/src/app/(authenticated)/admin/agent-weekly-summary/page.tsx
+97	AGENTI E ASSISTENTI	Assistenti	Consulente organizzativo	/org-director/advisor	apps/web/src/app/(authenticated)/org-director/advisor/page.tsx
+98	AGENTI E ASSISTENTI	Assistenti	Conversazioni con gli agenti	/agents/conversations	apps/web/src/app/(authenticated)/agents/conversations/page.tsx
+99	SICUREZZA E CONFORMITÀ	Accessi	Ruoli e permessi	/admin/roles	apps/web/src/app/(authenticated)/admin/roles/page.tsx
+100	SICUREZZA E CONFORMITÀ	Accessi	Autenticazione a più fattori	/admin/mfa-policy	apps/web/src/app/(authenticated)/admin/mfa-policy/page.tsx
+101	SICUREZZA E CONFORMITÀ	Registri	Registro di provenienza	/provenance	apps/web/src/app/(authenticated)/provenance/page.tsx
+102	SICUREZZA E CONFORMITÀ	Registri	Registro delle righe generate	/generated-origins	apps/web/src/app/(authenticated)/generated-origins/page.tsx
+103	SICUREZZA E CONFORMITÀ	Privacy e segnalazioni	?	/admin/gdpr	apps/web/src/app/(authenticated)/admin/gdpr/page.tsx
+104	SICUREZZA E CONFORMITÀ	Privacy e segnalazioni	Segnalazioni di illeciti	/whistleblowing-console	apps/web/src/app/(authenticated)/whistleblowing-console/page.tsx
+105	IL MIO SPAZIO		La mia panoramica	/me	apps/web/src/app/(authenticated)/me/page.tsx
+106	IL MIO SPAZIO	Il mio lavoro	La mia posizione	/me/org-chart	apps/web/src/app/(authenticated)/me/org-chart/page.tsx
+107	IL MIO SPAZIO	Il mio lavoro	Il mio team	/me/team	apps/web/src/app/(authenticated)/me/team/page.tsx
+108	IL MIO SPAZIO	Il mio lavoro	Le mie deleghe	/me/delegations	apps/web/src/app/(authenticated)/me/delegations/page.tsx
+109	IL MIO SPAZIO	Il mio lavoro	Le mie approvazioni	/me/approvals	apps/web/src/app/(authenticated)/me/approvals/page.tsx
+110	IL MIO SPAZIO	Il mio lavoro	Le mie ferie e permessi	/me/time-off	apps/web/src/app/(authenticated)/me/time-off/page.tsx
+111	IL MIO SPAZIO	Il mio lavoro	Le mie richieste	/me/requests	apps/web/src/app/(authenticated)/me/requests/page.tsx
+112	IL MIO SPAZIO	Comunicazioni	Le mie notifiche	/me/notifications	apps/web/src/app/(authenticated)/me/notifications/page.tsx
+113	IL MIO SPAZIO	Comunicazioni	Posta in arrivo	/me/inbox	apps/web/src/app/(authenticated)/me/inbox/page.tsx
+114	IL MIO SPAZIO	Comunicazioni	I miei sondaggi	/me/surveys	apps/web/src/app/(authenticated)/me/surveys/page.tsx
+115	IL MIO SPAZIO	Il mio profilo	Dati personali	/me/profile	apps/web/src/app/(authenticated)/me/profile/page.tsx
+116	IL MIO SPAZIO	Il mio profilo › La mia documentazione	I miei documenti	/me/documents	apps/web/src/app/(authenticated)/me/documents/page.tsx
+117	IL MIO SPAZIO	Il mio profilo › La mia documentazione	Manuale del dipendente	/me/handbook	apps/web/src/app/(authenticated)/me/handbook/page.tsx
+118	IL MIO SPAZIO	Il mio profilo › La mia documentazione	?	/me/faldone	apps/web/src/app/(authenticated)/me/faldone/page.tsx
+119	IL MIO SPAZIO	Il mio profilo	Sicurezza dell'account	/me/security	apps/web/src/app/(authenticated)/me/security/page.tsx
+120	IL MIO SPAZIO	La mia crescita › Competenze	Le mie competenze	/me/skills	apps/web/src/app/(authenticated)/me/skills/page.tsx
+121	IL MIO SPAZIO	La mia crescita › Competenze	Le mie certificazioni	/me/certifications	apps/web/src/app/(authenticated)/me/certifications/page.tsx
+122	IL MIO SPAZIO	La mia crescita › Competenze	I miei divari di competenze	/me/gaps	apps/web/src/app/(authenticated)/me/gaps/page.tsx
+123	IL MIO SPAZIO	La mia crescita › Competenze	Autovalutazione delle competenze	/me/skills/self-assessment	apps/web/src/app/(authenticated)/me/skills/self-assessment/page.tsx
+124	IL MIO SPAZIO	La mia crescita › Formazione	La mia formazione	/me/learning	apps/web/src/app/(authenticated)/me/learning/page.tsx
+125	IL MIO SPAZIO	La mia crescita › Formazione	Catalogo dei percorsi	/me/learning/catalogue	apps/web/src/app/(authenticated)/me/learning/catalogue/page.tsx
+126	IL MIO SPAZIO	La mia crescita › Carriera	La mia carriera	/me/career	apps/web/src/app/(authenticated)/me/career/page.tsx
+127	IL MIO SPAZIO	La mia crescita › Carriera	Le mie posizioni	/me/positions	apps/web/src/app/(authenticated)/me/positions/page.tsx
+128	IL MIO SPAZIO	La mia crescita › Carriera	Occupazioni compatibili	/me/matching	apps/web/src/app/(authenticated)/me/matching/page.tsx
+129	IL MIO SPAZIO	La mia crescita › Carriera	Obiettivo di carriera	/me/career/target	apps/web/src/app/(authenticated)/me/career/target/page.tsx
+130	IL MIO SPAZIO	I miei risultati	Le mie valutazioni	/me/performance	apps/web/src/app/(authenticated)/me/performance/page.tsx
+131	IL MIO SPAZIO	I miei risultati	I miei indicatori	/me/kpis	apps/web/src/app/(authenticated)/me/kpis/page.tsx
+132	IL MIO SPAZIO	I miei risultati	Le mie analisi	/me/analytics	apps/web/src/app/(authenticated)/me/analytics/page.tsx

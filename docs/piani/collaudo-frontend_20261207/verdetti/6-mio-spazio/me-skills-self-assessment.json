@@ -1,0 +1,925 @@
+{
+  "rotta": "/me/skills/self-assessment",
+  "gruppo": "IL MIO SPAZIO",
+  "sottogruppo": "La mia crescita › Competenze",
+  "voce": "Autovalutazione delle competenze",
+  "file": "apps/web/src/app/(authenticated)/me/skills/self-assessment/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "scrive una dichiarazione della persona collegata (modules/me/repository.ts:888-893)"
+    },
+    {
+      "criteri": [
+        "PC-02",
+        "PC-04",
+        "PC-05",
+        "PC-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di solo modulo: nessuna sezione di dati"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tavola B5 Competenze nella scheda: un comando della pagina delle competenze ha una voce e una pagina a sé, più stretta (max-w-3xl) e con un'altra scala di livelli",
+      "gravita": "media",
+      "classe": "sottogruppo-competenze-disomogeneo",
+      "proposta": "Autovalutazione come comando di «Le mie competenze», in una finestra"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/me/routes.ts:211-216 scrive solo per sé"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "un contesto: dichiarare un livello"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "me/skills/self-assessment/page.tsx:44-49 la competenza si sceglie dall'intero catalogo (/v1/skills, comune e del tenant), senza mettere prima quelle della propria posizione o già possedute",
+      "gravita": "lieve",
+      "classe": "catalogo-senza-scelta-del-tenant",
+      "proposta": "Prima le competenze della mia posizione e quelle che ho, poi il catalogo"
+    },
+    {
+      "criteri": [
+        "VD-01",
+        "VD-02",
+        "VD-03",
+        "VD-04",
+        "VD-05",
+        "VD-06",
+        "VD-08",
+        "VD-09",
+        "VD-11",
+        "VD-12",
+        "VD-13",
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di modulo: nessun dato a video oltre alla tendina"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "competenze proposte dal catalogo comune",
+      "misura": "processo A: le prime 50 voci per «credito» con una persona di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ricerca sul server e avviso «Mostrate N di M» (me/skills/self-assessment/page.tsx:121-128)"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "domanda: dichiaro il mio livello su una competenza"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la dichiarazione non cambia il possesso (modules/me/repository.ts:888-893 scrive solo le evidenze; sys_user_skills si scrive solo da approvals/effects/tenant-import-run.ts:219) e nessun flusso la rivede: entra solo nello storico e nel profilo per l'abbinamento (semantic-matching/repository.ts:142-146)",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Dichiarazione che il responsabile conferma e che aggiorna il possesso"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il modulo non mostra il livello che ho già né quello che la mia posizione chiede",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Livello attuale e atteso accanto alla scelta"
+    },
+    {
+      "criteri": [
+        "VA-04",
+        "VA-05",
+        "VA-06",
+        "VA-07",
+        "VA-08",
+        "VA-09",
+        "VA-12",
+        "VA-13",
+        "VA-14",
+        "VA-15",
+        "VA-16",
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di modulo"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modulo compatto"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Punteggio (0-100)» accanto al livello (me/skills/self-assessment/page.tsx:148-157, locales/it/ess.json:785): due scale per la stessa dichiarazione, senza dire che cosa aggiunge la seconda",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Togliere il punteggio o spiegarlo"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "livello come scelta a parole"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-05",
+        "RA-06",
+        "RA-07",
+        "RA-08",
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato reso"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Avanzato» è PROFICIENT e «Principiante avanzato» ADVANCED_BEGINNER (locales/it/ess.json:794-796): due «avanzato» su gradini opposti",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Nomi della scala senza ambiguità, con una riga di descrizione"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "i livelli non dicono che cosa vuol dire ciascuno (me/skills/self-assessment/page.tsx:142-145)",
+      "gravita": "lieve",
+      "classe": "indicatore-senza-glossario",
+      "proposta": "Descrizione accanto a ogni livello"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nomi delle competenze, non codici (me/skills/self-assessment/page.tsx:118)"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«skill» nei testi italiani (locales/it/ess.json:774, locales/it/ess.json:776, locales/it/ess.json:778, locales/it/ess.json:782-783)",
+      "gravita": "lieve",
+      "classe": "termine-inglese-nel-testo-italiano",
+      "proposta": "«competenza»"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Novizio» qui (locales/it/ess.json:793), «Principiante» nelle tabelle (locales/it/common.json:251); «Auto-valutazione» (locales/it/ess.json:789) e «Autovalutazione» (locales/it/ess.json:775); voce storica «Auto-valutazione skill» (000306_nessuna_pagina_irraggiungibile.sql:78)",
+      "gravita": "media",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Una scala e un nome"
+    },
+    {
+      "criteri": [
+        "ET-06",
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna persona né intestazione con aiuto"
+    },
+    {
+      "criteri": [
+        "ET-07",
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Nuova dichiarazione» dice a che cosa serve (locales/it/ess.json:777)"
+    },
+    {
+      "criteri": [
+        "ET-09",
+        "ST-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Errore durante l'invio.» (locales/it/ess.json:788) non dice che cosa è andato storto, nemmeno quando il livello è rifiutato",
+      "gravita": "media",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Motivo dell'errore in parole, con codice per chi corregge"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la descrizione promette che «la valutazione sarà revisionata dal tuo manager» (locales/it/ess.json:776): nessun modulo dell'API legge le autovalutazioni per una revisione (l'unica scrittura è modules/me/repository.ts:893)",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Togliere la promessa o costruire la revisione"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun nome con due significati nel modulo"
+    },
+    {
+      "criteri": [
+        "TB-01",
+        "TB-02",
+        "TB-03",
+        "TB-04",
+        "TB-05",
+        "TB-06",
+        "TB-07",
+        "TB-08",
+        "TB-09",
+        "TB-10",
+        "TB-11",
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna tabella"
+    },
+    {
+      "criteri": [
+        "SP-01",
+        "SP-02",
+        "SP-08",
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di solo modulo, aperta da una voce dedicata"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pagina corta"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "PageHeader comune (me/skills/self-assessment/page.tsx:82-86) con il ritorno sopra"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "`max-w-3xl` (me/skills/self-assessment/page.tsx:73) contro `max-w-7xl` delle sorelle (me/skills/page.tsx:51)",
+      "gravita": "lieve",
+      "classe": "larghezze-di-pagina-diverse",
+      "proposta": "Stessa larghezza, o finestra sulla pagina madre"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "campi nell'ordine della dichiarazione"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "IN-01",
+        "IN-06",
+        "IN-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di modulo"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando finto"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Principiante avanzato» (me/skills/self-assessment/page.tsx:31) non è ammesso dal vincolo delle evidenze (000006_user_profiles_and_evidence.sql:240); il contratto accetta qualunque testo (schemas/me.ts:448), quindi quell'invio finisce sempre in errore; BASIC e MASTER, ammessi, non si offrono. Il campo punteggio accetta 150 (me/skills/self-assessment/page.tsx:26) e il server lo rifiuta (schemas/me.ts:449)",
+      "gravita": "grave",
+      "classe": "comando-che-il-server-rifiuta-sempre",
+      "proposta": "Scala presa dal vincolo; punteggio controllato da 0 a 100 nel modulo"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "me/skills/self-assessment/page.tsx:169-173 «Auto-valutazione registrata» senza dire dove si vede; il modulo non si svuota e un secondo clic registra un'altra evidenza",
+      "gravita": "lieve",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "Esito con il rimando allo storico; modulo svuotato"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Invio…» e pulsante disattivo (me/skills/self-assessment/page.tsx:178-180)"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "aspetto coerente"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun riepilogo prima dell'invio",
+      "gravita": "lieve",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "Riepilogo: competenza, livello, che cosa succede dopo"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'autovalutazione si rilegge solo nello «Storico evidenze» (me/skills/page.tsx:111-140); la tabella «Le mie competenze» non cambia (modules/me/repository.ts:888-893 contro approvals/effects/tenant-import-run.ts:219)",
+      "gravita": "media",
+      "classe": "scritto-e-mai-riletto",
+      "proposta": "La dichiarazione confermata aggiorna il possesso"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la lente «I miei obiettivi», in testa a ogni pagina personale, rimanda a /me/performance (modules/quadro/lenti.ts:641), che legge le valutazioni (me/performance/page.tsx:40); gli obiettivi stanno nella scheda Obiettivi di /me/career (career/_components/goals-tab.tsx:23)",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Il rimando porta a /me/career?tab=obiettivi"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/shell.json:105 «Autovalutazione delle competenze» e il sottogruppo «La mia crescita» (locales/it/shell.json:15): app/(authenticated)/layout.tsx:546 alza solo la prima lettera",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "«Autovalutazione delle Competenze», «La Mia Crescita»"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «Autovalutazione delle competenze» (locales/it/shell.json:105, locales/it/ess.json:775)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la voce non chiede permessi (000306_nessuna_pagina_irraggiungibile.sql:78), la scrittura chiede `skill:self_assess` (modules/me/routes.ts:212), che READ_ONLY non ha (db/migrations/000005_auth_foundation.sql:569)",
+      "gravita": "media",
+      "classe": "voce-con-permesso-diverso-dall-api",
+      "proposta": "Voce con il permesso della scrittura"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce di menu (000484_la_barra_laterale_per_funzione.sql:147)"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ritorno a /me/skills (me/skills/self-assessment/page.tsx:75-81)"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dichiarazione della persona nel suo spazio"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato da caricare oltre alla tendina"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "una ricerca senza risultati lascia la tendina vuota senza dirlo (me/skills/self-assessment/page.tsx:110-120)",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "«Nessuna competenza per …»"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "chi non ha `skill:self_assess` vede il modulo e riceve l'errore generico",
+      "misura": "processo A: invio con un'utenza READ_ONLY",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "se la ricerca delle competenze fallisce la tendina resta vuota senza errore (me/skills/self-assessment/page.tsx:44-49, nessun ramo d'errore)",
+      "gravita": "lieve",
+      "classe": "errore-mostrato-come-vuoto",
+      "proposta": "Errore della ricerca sotto il campo"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/* con una persona di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AG-01",
+        "AG-02",
+        "AG-03",
+        "AG-07",
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di modulo: nessuna sintesi né proposta"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la dichiarazione porta fonte e autore (modules/me/repository.ts:893)"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (un impiegato di filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente grezzo"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "pagina idonea al pannello dell'agente (lib/agente/pagine-idonee.generated.ts:84)",
+      "misura": "python docs/kb/tools/check_concetti_agente.py e una richiesta all'assistente di dichiarare un livello, con conferma",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AG-10",
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lib/quadro-aree.ts:51 ogni rotta /me riceve l'area «personale»: senza segnali il quadro scrive «Nessuna anomalia: N verifiche fatte su questa pagina» (locales/it/common.json:2677-2678) contando le lenti su obiettivi e formazione (modules/quadro/lenti.ts:624-662), nessuna sul tema di questa pagina",
+      "gravita": "media",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "Aree del quadro per pagina (competenze, certificazioni, divari, carriera) e il conto delle sole verifiche sul tema della pagina"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "contrasto e tastiera si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "esito in parole oltre al colore"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "etichette collegate ai campi (me/skills/self-assessment/page.tsx:98, me/skills/self-assessment/page.tsx:109, me/skills/self-assessment/page.tsx:135)"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "testo `text-sm`"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "h1 e h2 (me/skills/self-assessment/page.tsx:90)"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna classe mascherata: sono i dati di chi è collegato (I17)"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aggregato su altre persone"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la pagina mostra solo dati di chi è collegato (rotte /v1/me/* con `selfActor`, modules/me/routes.ts:193-196)"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il modulo si mostra a chi non ha `skill:self_assess` (db/migrations/000005_auth_foundation.sql:569, READ_ONLY; modules/me/routes.ts:212)",
+      "gravita": "media",
+      "classe": "comando-mostrato-senza-permesso",
+      "proposta": "Modulo solo con il permesso (useCan)"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "niente di mascherato sui propri dati"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "000315_classi_di_dato_delle_voci_di_menu.sql:24-25 le voci personali restano senza classi apposta: sono `self` (I17)"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la pagina legge solo i dati di chi è collegato: un mandato tecnico vi trova i propri, nessun contenuto HR di altri"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nel Growth Portfolio la persona valuta il proprio livello sulla scala configurata e il cambio resta nella storia della competenza (help.sap.com …/viewing-growth-portfolio, letto il 2026-12-07); qui un livello offerto è sempre rifiutato dal database e la dichiarazione finisce in uno storico che non cambia il livello mostrato (scheda, B6)",
+      "gravita": "media",
+      "classe": "percorso-di-crescita-spezzato",
+      "proposta": "scala del database, conferma del responsabile e livello aggiornato nella competenza con la sua storia"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in dieci secondi: un modulo nudo, senza il proprio profilo accanto",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Profilo attuale accanto alla dichiarazione"
+    },
+    {
+      "criteri": [
+        "MK-03",
+        "MK-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di modulo"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "componenti comuni"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la dichiarazione non porta a una revisione né al possesso: la voce produce solo righe di storico",
+      "gravita": "media",
+      "classe": "voce-senza-flusso-che-la-alimenti",
+      "proposta": "Flusso di conferma del responsabile"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione interna a video"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra stati in vigore (permessi, regole accese, impostazioni): mostra dati della persona"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "la lente degli obiettivi conta solo quelli a rischio, bloccati o scaduti e altrimenti dice «I tuoi N obiettivi aperti sono nei tempi» (quadro/lenti.ts:627, 639): non confronta l'avanzamento con la quota di tempo trascorsa fra inizio e scadenza, che lo schema conserva (db/migrations/000037_sys_goals_okrs_scaffold.sql:129-132), così un obiettivo al 10% a un mese dalla scadenza risulta nei tempi",
+      "gravita": "media",
+      "classe": "calcolo-che-ignora-il-calendario",
+      "proposta": "Confrontare goal_progress_percent con la quota attesa a oggi fra goal_start_date e goal_due_date e dire in ritardo chi sta sotto di una soglia dichiarata"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la persona dichiara il proprio livello: nessun punteggio calcolato su di lei"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non elenca decisioni che la persona deve dare (approvazioni, firme, prese visione)"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è una pagina di controllo degli agenti: è area personale (ADR-0011) e non promette comandi per sospendere, ritirare o approvare agenti"
+    },
+    {
+      "criteri": [
+        "AG-12",
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "il quadro in testa mostra avvisi prodotti da regole SQL a soglia fissa (quadro/lenti.ts:624-663); il percorso di «Risolvi» dice che «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111; components/quadro-insight.tsx:53-64), ma nessun modello ragiona e il nome dell'agente non apre nessuna scheda con mandato, versione e consumo (ADR-0063 D9, D2)",
+      "gravita": "lieve",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Nel percorso chiamare regola ciò che è una regola e dirne la soglia; il nome di un agente compare solo quando un agente vero prepara la proposta, e apre la sua scheda"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "ogni voce del quadro ha titolo, dettaglio e «Risolvi» o il collegamento all'azione (components/quadro-insight.tsx:41-75), ma nessun comando per dire se l'avviso è stato utile o sbagliato e perché: il giudizio non torna a chi lo produce (ADR-0063 D7)",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Per voce: utile, inutile, sbagliato perché; il giudizio si registra e torna alla regola o all'agente che ha prodotto l'avviso"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il selettore delle competenze legge /v1/skills (page.tsx:44-47); per PLATFORM_ADMIN il servizio non filtra il tenant (skills/service.ts:88-91) e offre le competenze di tutti i tenant, che poi la scrittura rifiuta (modules/me/repository.ts:917-921)",
+      "gravita": "lieve",
+      "classe": "mandato-piattaforma-senza-tenant",
+      "proposta": "Nell'area personale fissare il tenant della persona collegata anche per un mandato di piattaforma"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra dati riservati (valutazioni, rischio di uscita, retribuzione, successione)"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina promette che la dichiarazione «sarà revisionata dal tuo manager» (page.tsx:85; locales/it/ess.json:776), ma la scrittura salva solo un'evidenza SELF_ASSESSMENT (modules/me/repository.ts:888-893), senza un passo per il responsabile: chi la leggerà davvero e per quanto si conserva non si sa",
+      "gravita": "media",
+      "classe": "destinatari-e-conservazione-non-dichiarati",
+      "proposta": "Prima dell'invio dire chi legge l'autovalutazione e per quanto resta; se la revisione del responsabile c'è, crearne il passo, altrimenti togliere la promessa"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
-import { useCurrentUserPermissions } from "../../lib/api/auth";
+import { PAGINA_SCELTA_PROFILO, useCurrentUser, useCurrentUserPermissions } from "../../lib/api/auth";
 import { landingForPermissions } from "../../lib/landing";
 
 /**
@@ -16,12 +16,16 @@ import { landingForPermissions } from "../../lib/landing";
 export default function AppHomePage() {
   const router = useRouter();
   const { t } = useTranslation();
+  const me = useCurrentUser();
   const perms = useCurrentUserPermissions();
 
+  // ADR-0066 D2: con il profilo ancora da scegliere i permessi non si chiedono (sarebbe un 401
+  // sicuro): si va alla scelta.
   useEffect(() => {
-    if (perms.data) router.replace(landingForPermissions(perms.data.permissions));
-    else if (perms.isError) router.replace("/login");
-  }, [perms.data, perms.isError, router]);
+    if (me.data?.roleSelectionPending) router.replace(PAGINA_SCELTA_PROFILO);
+    else if (perms.data) router.replace(landingForPermissions(perms.data.permissions));
+    else if (perms.isError || me.isError) router.replace("/login");
+  }, [me.data, me.isError, perms.data, perms.isError, router]);
 
   return (
     <main className="min-h-screen flex items-center justify-center">

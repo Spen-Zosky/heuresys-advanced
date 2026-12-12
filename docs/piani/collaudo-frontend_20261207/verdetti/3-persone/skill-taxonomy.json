@@ -1,0 +1,969 @@
+{
+  "rotta": "/skill-taxonomy",
+  "gruppo": "GESTIONE DELLE PERSONE",
+  "sottogruppo": "Competenze",
+  "voce": "Tassonomia",
+  "file": "apps/web/src/app/(authenticated)/skill-taxonomy/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-05",
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco visibile si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "chiamate e console si leggono solo a pagina aperta",
+      "misura": "processo A: rete e console all'apertura e a ogni comando della pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "PC-01",
+        "PC-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/skill-families/repository.ts:3 famiglie della piattaforma senza tenant; modules/skill-categories/repository.ts:47-60 categorie senza filtro di tenant né d'uso; docs/architecture/adr/0043_separazione_dal_datastore.md:84 vuole famiglie, categorie, alias e livelli in sola lettura sul perimetro del tenant",
+      "gravita": "grave",
+      "classe": "tassonomie-globali-senza-perimetro-del-tenant",
+      "proposta": "mostrare le famiglie e le categorie che le competenze del tenant usano, con il numero di competenze e di persone; il resto della tassonomia in una scheda «Catalogo comune»"
+    },
+    {
+      "criteri": [
+        "PC-02",
+        "PC-07",
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:31-35 e locales/it/hr.json:936 la descrizione non dice che famiglie e categorie sono della piattaforma, da quale fonte vengono (ESCO o propria) né a che data",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "riga in testa: «Tassonomia comune della piattaforma (fonte, versione); RTL ne usa N famiglie e M categorie»"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tre schede di tabelle (page.tsx:39-45) accanto a una Mappa che è una DataTablePanel con moduli (skills/page.tsx:61-106) e a cinque analisi con ossature diverse",
+      "gravita": "media",
+      "classe": "sottogruppo-competenze-disomogeneo",
+      "proposta": "ossatura comune del sottogruppo (vedi la tavola B5)"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "skill-taxonomy/_components/taxonomy-panels.tsx:155-170 ogni scheda è titolo, comando di creazione e tabella: niente sintesi né eccezioni (famiglie senza categorie, categorie senza competenze)",
+      "gravita": "media",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "in testa a ogni scheda quante voci il tenant usa e le voci vuote o orfane"
+    },
+    {
+      "criteri": [
+        "PC-05",
+        "PC-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non scompone un totale e non è un contesto"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun dato di persona; le scritture le fa solo il mandato di piattaforma (modules/skill-families/service.ts:35-42)"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "la scala dei livelli si legge da una tabella (modules/skill-proficiency-levels/repository.ts:40-49); il glossario dice «un livello da 1 a 5» (locales/it/common.json:2476) e le evidenze ammettono sei livelli (db/migrations/000006_user_profiles_and_evidence.sql:240)",
+      "misura": "su RTL: righe di sys_skill_proficiency_levels confrontate con i sei valori delle evidenze e con il glossario",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "skill-taxonomy/_components/taxonomy-panels.tsx:161, :400 e :586 il conteggio vale `?? 0` finché i dati non arrivano: zero durante il caricamento",
+      "gravita": "lieve",
+      "classe": "zero-per-mancante",
+      "proposta": "conteggio assente finché il dato non c'è"
+    },
+    {
+      "criteri": [
+        "VD-04",
+        "VD-07",
+        "VD-09"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "nomi e codici di famiglie e categorie arrivano dal database",
+      "misura": "su RTL: elenco delle famiglie e delle categorie, che siano parlanti, in italiano, coerenti col credito e senza residui di prova",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "skill-taxonomy/_components/taxonomy-panels.tsx:161 il numero accanto a «Famiglie» conta famiglie: l'unità è il titolo stesso"
+    },
+    {
+      "criteri": [
+        "VD-06",
+        "VD-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura di flusso e nessuna data a video"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "la descrizione è una colonna che può restare «—» (skill-taxonomy/_components/taxonomy-panels.tsx:577)",
+      "misura": "su RTL: quante famiglie, categorie e livelli hanno la descrizione vuota",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "skill-taxonomy/_components/taxonomy-panels.tsx:161 e :400 il numero accanto al titolo è `items.length` delle righe lette, con un tetto di 200 (skill-taxonomy/_components/taxonomy-panels.tsx:31, :315, :320); modules/skill-proficiency-levels/repository.ts:48 `total: items.length`",
+      "gravita": "media",
+      "classe": "totale-calcolato-sulle-righe-lette",
+      "proposta": "usare il `total` dell'API e impaginare sul server"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni scheda legge la propria tabella senza unioni (modules/skill-categories/repository.ts:47-60)"
+    },
+    {
+      "criteri": [
+        "VA-01",
+        "VA-02",
+        "VA-03",
+        "VA-04",
+        "VA-07",
+        "VA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "skill-taxonomy/_components/taxonomy-panels.tsx:120-127 e :374-381 codice, nome, descrizione e famiglia: la pagina mostra la forma del catalogo, non risponde a una domanda di chi gestisce le persone (quali famiglie di competenze sono forti o scoperte nella banca)",
+      "gravita": "grave",
+      "classe": "tassonomia-gerarchica-mostrata-piatta",
+      "proposta": "albero famiglie → categorie → competenze con, per ogni nodo, quante persone e a che livello, e l'andamento"
+    },
+    {
+      "criteri": [
+        "VA-05",
+        "VA-06",
+        "VA-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale: famiglie senza categorie, categorie senza competenze, categorie che nessuno nel tenant possiede",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "segnali dell'agente della tassonomia, con il perché"
+    },
+    {
+      "criteri": [
+        "VA-09",
+        "VA-14",
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una tassonomia non ha proiezione, piano né coda"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tre schede compatte, una per livello della gerarchia (page.tsx:39-45)"
+    },
+    {
+      "criteri": [
+        "VA-12",
+        "TB-10",
+        "IN-01",
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le righe non aprono le competenze della categoria né le persone: senza `onRowClick` si apre la scheda di riga che ripete le colonne (components/data-table-panel.tsx:297-311)",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "la riga di una categoria apre le sue competenze e chi le possiede"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/skill-families/repository.ts:44 e modules/skill-categories/repository.ts:47 restituiscono `total`, che la pagina scarta per contare le righe",
+      "gravita": "lieve",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "mostrare il totale dell'API"
+    },
+    {
+      "criteri": [
+        "RA-01",
+        "RA-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "una gerarchia a tre livelli resa come tre tabelle piatte; la famiglia della categoria è una colonna di testo (skill-taxonomy/_components/taxonomy-panels.tsx:377-381)",
+      "gravita": "media",
+      "classe": "tassonomia-gerarchica-mostrata-piatta",
+      "proposta": "albero navigabile famiglie → categorie → competenze, con conteggi"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-09",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05",
+        "ET-03",
+        "VA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "skill-taxonomy/_components/taxonomy-panels.tsx:120, :374 e :573 il codice è la prima colonna; skill-taxonomy/_components/taxonomy-panels.tsx:572 il grado in carattere a passo fisso",
+      "gravita": "lieve",
+      "classe": "codice-tecnico-in-primo-piano",
+      "proposta": "togliere il codice dalle tabelle (resta nella scheda); il grado come «1 di 6»"
+    },
+    {
+      "criteri": [
+        "RA-06",
+        "RA-07",
+        "RA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun numero oltre i conteggi e nessun colore di significato"
+    },
+    {
+      "criteri": [
+        "ET-01",
+        "ET-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "Famiglie, Categorie, Livelli e Grado sono parole del dominio; «Grado» e «Famiglia» hanno la voce di glossario giusta (locales/it/common.json:2210-2215)"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il testo a video parla dell'API: «l'API espone solo l'elenco di questi livelli» (locales/it/hr.json:967)",
+      "gravita": "lieve",
+      "classe": "testo-tecnico-a-video",
+      "proposta": "«Scala di riferimento, uguale per tutti i clienti»"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la scala ha i livelli della tabella; il glossario di «competenza» parla di «un livello da 1 a 5» (locales/it/common.json:2476) e le evidenze ne ammettono sei (db/migrations/000006_user_profiles_and_evidence.sql:240), con sette etichette (locales/it/common.json:250-258)",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "una sola scala, la stessa nel glossario, nelle evidenze e qui"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna persona"
+    },
+    {
+      "criteri": [
+        "ET-07",
+        "TB-02",
+        "AC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:247 intestazioni in maiuscolo a 11 px nelle tre tabelle",
+      "gravita": "lieve",
+      "classe": "intestazioni-tabella-maiuscole-11px",
+      "proposta": "intestazioni in tondo a 12 px"
+    },
+    {
+      "criteri": [
+        "ET-08",
+        "SP-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il titolo della scheda si ripete come titolo della carta dentro la scheda (skill-taxonomy/_components/taxonomy-panels.tsx:160 e page.tsx:41)",
+      "gravita": "lieve",
+      "classe": "doppio-titolo-di-pagina",
+      "proposta": "togliere il titolo della carta, lasciare il conteggio"
+    },
+    {
+      "criteri": [
+        "ET-09",
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "skill-taxonomy/_components/taxonomy-panels.tsx:603 il vuoto dei livelli ha solo il titolo, senza il perché né il passo dopo",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "dire che la scala non è caricata e chi la carica"
+    },
+    {
+      "criteri": [
+        "ET-10",
+        "NV-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Tassonomia» (locales/it/shell.json:70), titolo «Tassonomia Competenze» (hr.json:935): parole quasi uguali, ma il titolo ha la maiuscola su «Competenze» e la voce no",
+      "gravita": "lieve",
+      "classe": "titolo-diverso-dalla-voce",
+      "proposta": "voce «Tassonomia delle Competenze» e titolo uguale"
+    },
+    {
+      "criteri": [
+        "ET-11",
+        "ET-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore con aiuto oltre a «Grado», che ha la spiegazione giusta; nessuna parola con due concetti"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "skill-taxonomy/_components/taxonomy-panels.tsx:374-381 la categoria non dice quante competenze contiene né quante persone le possiedono",
+      "gravita": "media",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "colonne Competenze, Persone del tenant"
+    },
+    {
+      "criteri": [
+        "TB-03",
+        "TB-11"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "larghezze e ripiegamento si vedono solo a pagina aperta",
+      "misura": "processo A: 1440 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabelle di quattro colonne"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "skill-taxonomy/_components/taxonomy-panels.tsx:315 e :320 le categorie si leggono fino a 200 righe e si impaginano nel browser: oltre il tetto spariscono senza avviso",
+      "gravita": "media",
+      "classe": "elenco-troncato-in-silenzio",
+      "proposta": "impaginazione sul server con il totale"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'ordine lo decide il server; non si legge un ordinamento per colonna",
+      "misura": "processo A: ordine delle categorie e clic sulle intestazioni",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "skill-taxonomy/_components/taxonomy-panels.tsx:61-71 e :317-324 ricerca e filtro per famiglia passano al server"
+    },
+    {
+      "criteri": [
+        "TB-08",
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato e nessuna misura da sommare"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "skill-taxonomy/_components/taxonomy-panels.tsx:328 e :577 celle «—» per famiglia o descrizione mancanti",
+      "misura": "su RTL: quante righe hanno «—»; se tutte, la colonna va tolta",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "SP-01",
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una carta per scheda, pagina corta divisa in tre schede (page.tsx:39-45)"
+    },
+    {
+      "criteri": [
+        "SP-02",
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo è la tabella delle famiglie della piattaforma: nessuna sintesi",
+      "gravita": "media",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "primo schermo con la sintesi d'uso del tenant"
+    },
+    {
+      "criteri": [
+        "SP-04",
+        "SP-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:31-35 PageHeader comune; i moduli di creazione stanno dietro un pulsante (skill-taxonomy/_components/taxonomy-panels.tsx:163-167)"
+    },
+    {
+      "criteri": [
+        "IN-02",
+        "IN-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "creazione, modifica e cancellazione chiamano l'API e aggiornano l'elenco (skill-taxonomy/_components/taxonomy-panels.tsx:136-147)"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "skill-taxonomy/_components/taxonomy-panels.tsx:143 una famiglia si cancella con un clic, senza conferma",
+      "gravita": "media",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "conferma con il riepilogo: famiglia, categorie che restano senza famiglia"
+    },
+    {
+      "criteri": [
+        "IN-03",
+        "RS-04",
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "skill-taxonomy/_components/taxonomy-panels.tsx:54-57 creazione, modifica e cancellazione compaiono solo con skill_taxonomy:*, che ha il solo mandato di piattaforma (db/migrations/000199_rbac_g2_residual_permissions.sql)"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun lavoro che blocca"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:39-45 SchedePagina; ricerca e filtro di famiglia stanno nello stato del componente (skill-taxonomy/_components/taxonomy-panels.tsx:64, :318)",
+      "misura": "processo A: la scheda aperta resta nell'indirizzo? ricerca e filtro si perdono tornando indietro?",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "una categoria creata qui deve comparire nella scelta della categoria delle competenze (skills/_components/skill-forms.tsx)",
+      "misura": "su RTL, con il mandato di piattaforma: creare una categoria e cercarla nel modulo della competenza",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voci di una parola: «Competenze» e «Tassonomia» (locales/it/shell.json:173 e :70)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "skill:read a tutti i ruoli (db/migrations/000005_auth_foundation.sql:448) e voce registrata in db/migrations/000220_ui_interface_skill_taxonomy.sql"
+    },
+    {
+      "criteri": [
+        "NV-06",
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina senza parametri"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la tassonomia comune, gestibile solo dalla piattaforma, sta fra le pagine operative di GESTIONE DELLE PERSONE",
+      "gravita": "media",
+      "classe": "catalogo-del-modello-fra-le-pagine-operative",
+      "proposta": "tassonomia comune in amministrazione; qui la sola vista d'uso del tenant"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:145-146 spinner durante il caricamento (components/stato-pagina.tsx:32-46)",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "scheletro delle righe"
+    },
+    {
+      "criteri": [
+        "ST-03",
+        "ST-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni scheda ha il suo stato d'errore (skill-taxonomy/_components/taxonomy-panels.tsx:593-597): una chiamata fallita non svuota le altre"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "lettura permessa a tutti i ruoli"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "tre chiamate, una per scheda, con un tetto di 200 righe",
+      "misura": "processo A: tempo di apertura delle tre schede",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AG-01",
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale e nessuna frase di sintesi",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "frase d'uso in testa e segnali dell'agente della tassonomia"
+    },
+    {
+      "criteri": [
+        "AG-02",
+        "AG-03",
+        "AG-06",
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale, proposta o testo d'agente"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "chi ha creato o cambiato una famiglia o una categoria non si vede",
+      "gravita": "lieve",
+      "classe": "nessun-registro-delle-modifiche",
+      "proposta": "autore e data della modifica, persona o agente"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "le scritture sono rotte /v1/skill-families e /v1/skill-categories; dalla pagina non si sa se l'agente le ha",
+      "misura": "processo A: chiedere all'assistente di creare una categoria con il mandato di piattaforma",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-02",
+        "AC-03",
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun significato affidato al solo colore; comandi con testo (skill-taxonomy/_components/taxonomy-panels.tsx:145); titoli di carta h2 (skill-taxonomy/_components/taxonomy-panels.tsx:158)"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-02",
+        "RS-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato di persona"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "SAP SuccessFactors tiene una Attributes Library dell'organizzazione con scale di padronanza per tipo e la storia delle valutazioni (https://learning.sap.com/courses/sap-successfactors-platform-administration/understanding-talent-intelligence-hub, estratto letto il 2026-12-07); qui la tassonomia è comune e senza la scelta del tenant",
+      "gravita": "media",
+      "classe": "tassonomie-globali-senza-perimetro-del-tenant",
+      "proposta": "libreria del tenant presa dalla tassonomia comune, con la sua scala"
+    },
+    {
+      "criteri": [
+        "MK-02",
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tre tabelle di configurazione con i codici in testa (skill-taxonomy/_components/taxonomy-panels.tsx:120, :374, :573)",
+      "gravita": "media",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "albero con i conteggi d'uso"
+    },
+    {
+      "criteri": [
+        "MK-03",
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabelle popolate dal caricamento della tassonomia; nessun segnaposto"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna storia: la tassonomia è una fotografia",
+      "gravita": "lieve",
+      "classe": "misura-senza-periodo",
+      "proposta": "competenze adottate per famiglia nel tempo"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/hr.json:967 una nota rivolta a chi costruisce («l'API espone solo l'elenco»)",
+      "gravita": "lieve",
+      "classe": "testo-tecnico-a-video",
+      "proposta": "nota per chi usa, o niente"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun raggiungimento di obiettivi o di indicatori sulla pagina"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna previsione né scenario sulla pagina"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun obbligo con una norma o un termine sulla pagina"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari what-if"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "famiglie, categorie e livelli stanno ciascuno nella sua scheda (skill-taxonomy/page.tsx:39-45; components/schede-pagina.tsx:62-64)"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun rimando: la rotta non ha aree del quadro (lib/quadro-aree.ts:75-84) e il quadro non si monta (components/quadro-insight.tsx:93), e la pagina non ha collegamenti verso altre voci"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la rotta non ha aree del quadro (lib/quadro-aree.ts:75-84) e il quadro non si monta (components/quadro-insight.tsx:93): nessuna verifica dichiarata"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun campo mascherato per riservatezza sulla pagina"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce dichiara SKILL (db/migrations/000315_classi_di_dato_delle_voci_di_menu.sql:67) e la pagina mostra la tassonomia delle competenze"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "catalogo di competenze o di formazione: nessuna retribuzione, offerta, valutazione o scenario sulle persone"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato di regola, permesso o impostazione mostrato come in vigore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna soglia né confronto su una grandezza che matura nell'anno"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun punteggio calcolato su una persona e mostrato a lei"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna coda di decisioni a nome di chi guarda"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "AG-12",
+        "AG-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non nomina agenti né assistenti, e la rotta non ha aree del quadro (lib/quadro-aree.ts:75-84) e il quadro non si monta (components/quadro-insight.tsx:93)"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale: la rotta non ha aree del quadro (lib/quadro-aree.ts:75-84) e il quadro non si monta (components/quadro-insight.tsx:93)"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale né proposta: la rotta non ha aree del quadro (lib/quadro-aree.ts:75-84) e il quadro non si monta (components/quadro-insight.tsx:93)"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "famiglie e categorie sono della piattaforma, senza tenant per costruzione (modules/skill-families/repository.ts:3): non ci sono righe di un tenant da filtrare; il perimetro d'industria (I21) è giudicato in PC-01"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno dei dati riservati del criterio (valutazione, rischio d'uscita, retribuzione, successione) sulla pagina"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo in cui la persona scrive qualcosa di sé"
+    }
+  ]
+}

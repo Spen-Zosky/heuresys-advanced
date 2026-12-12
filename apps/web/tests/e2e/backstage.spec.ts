@@ -114,6 +114,42 @@ test.describe("Backstage — il cockpit, in prova", () => {
         await expect(page.getByTestId("cockpit-ruolo-conferma")).toHaveCount(0);
       }
     });
+
+    test("il cockpit di un ruolo si apre dall'elenco, con i suoi strumenti, i suoi obiettivi e «come lo vede»", async ({ page, request }) => {
+      await page.goto("/organization/backstage");
+      await expect(page.getByTestId("backstage")).toBeVisible();
+      const tenantId = await page.getByTestId("backstage-cliente").inputValue();
+      await page.getByTestId("scheda-cockpit").click();
+      await expect(page.getByTestId("cockpit-ruoli")).toBeVisible();
+      const apri = page.getByTestId("cockpit-ruolo-apri");
+      if ((await apri.count()) === 0) return;
+      const ghost = await apri.first().getAttribute("data-ghost");
+      expect(ghost).toBeTruthy();
+      const api = await request.get(`/api/v1/cockpit/oggi?tenantId=${tenantId}&ghost=${encodeURIComponent(ghost ?? "")}`);
+      expect(api.ok()).toBeTruthy();
+      const body = (await api.json()) as {
+        items: unknown[]; unitKpis: { isPrimary: boolean }[];
+        ghost: { scoped: boolean; holders: { userId: string }[] } | null;
+      };
+      await apri.first().click();
+      await expect(page.getByTestId("cockpit")).toHaveAttribute("data-ghost", ghost ?? "");
+      await expect(page.getByTestId("cockpit-ruolo-aperto")).toHaveCount(1);
+      await expect(page.getByTestId("cockpit-riga")).toHaveCount(body.items.length);
+      await expect(page.getByTestId("cockpit-obiettivo")).toHaveCount(body.unitKpis.length);
+      await expect(page.getByTestId("cockpit-obiettivo-principale")).toHaveCount(body.unitKpis.filter((k) => k.isPrimary).length);
+      if (body.unitKpis.length > 0) {
+        await page.getByTestId("cockpit-obiettivo").first().click();
+        await expect(page.getByTestId("cockpit-scheda-obiettivo")).toBeVisible();
+        await page.keyboard.press("Escape");
+      }
+      if (body.ghost?.scoped && body.ghost.holders.length > 0) {
+        const scelta = page.getByTestId("cockpit-come-lo-vede");
+        await scelta.selectOption(body.ghost.holders[0]!.userId);
+        await expect(page.getByTestId("cockpit-visto-da")).toBeVisible();
+      }
+      await page.getByTestId("cockpit-torna").click();
+      await expect(page.getByTestId("cockpit")).toHaveAttribute("data-ghost", "");
+    });
   });
 
   // Enzo, 2026-12-01: il Responsabile HRMS vede il cockpit (anche in prova); approvare, rimettere

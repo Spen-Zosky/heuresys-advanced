@@ -147,6 +147,15 @@ export async function eseguiGiro(d: GiroDeps): Promise<EsitoGiro> {
     const versioneVista = richiestaKpi && d.versioneKpi
       ? await d.versioneKpi(richiestaKpi.kpiDefinitionId).catch(() => undefined)
       : undefined;
+    // Seconda revisione, nota A: con il percorso durevole acceso una modifica senza la versione letta non si propone
+    // nemmeno alla persona (fail-closed): senza versione una modifica altrui fatta prima del clic verrebbe sovrascritta.
+    if (richiestaKpi && versioneVista === undefined) {
+      registro.aggiungi([{ kind: "ERRORE", payload: { messaggio: "versione dell'indicatore non letta: modifica negata" } }]);
+      return {
+        applicataAltrove: "Non sono riuscito a leggere la versione attuale dell'indicatore, quindi la modifica non è stata proposta né scritta. Rileggilo e riprova.",
+        scritta: false,
+      };
+    }
     const { approvalId, decided } = d.approvals.create(d.owner, {
       tool: req.tool, input: req.input, ...(versioneVista !== undefined ? { versioneVista } : {}),
     });

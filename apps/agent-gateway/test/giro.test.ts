@@ -417,3 +417,46 @@ describe("2026-11-22 — dopo il consenso, l'esito di una scrittura non salvata 
     expect(scritti.join("")).not.toContain("event: nota");
   });
 });
+
+describe("HEURESYS-AI-20261212, O1 — la versione dell'indicatore all'apertura (seconda revisione, nota A)", () => {
+  const KPI_ID = "22222222-3333-4444-8555-666666666666";
+  const chiamataKpi = { tool: "mcp__heuresys__hrx_kpi_defs_upsert", input: { id: KPI_ID, payload: { unit: "giorni" } }, classe: "write" as const };
+
+  async function conInterruttore<T>(f: () => Promise<T>): Promise<T> {
+    const prima = process.env["AGENT_GATEWAY_KPI_DUREVOLE"];
+    process.env["AGENT_GATEWAY_KPI_DUREVOLE"] = "1";
+    try { return await f(); } finally {
+      if (prima === undefined) delete process.env["AGENT_GATEWAY_KPI_DUREVOLE"]; else process.env["AGENT_GATEWAY_KPI_DUREVOLE"] = prima;
+    }
+  }
+
+  it("ROSSO: versione non letta → nessuna proposta alla persona, il modello sa che niente è stato scritto", async () => {
+    const reg = new RegistroFinto({ id: CONV, sdkSessionRef: null, personsSeen: [] });
+    let decisione: Decisione | undefined;
+    const { d, scritti } = deps(reg, async function* (o) {
+      decisione = await o.approve(chiamataKpi);
+      yield risultato("niente");
+    }, { versioneKpi: async () => { throw new Error("API giù"); } });
+    await conInterruttore(() => eseguiGiro(d));
+    expect(decisione).toMatchObject({ scritta: false });
+    expect(reg.proposte).toHaveLength(0);
+    expect(scritti.join("")).not.toContain("approval_required");
+    expect(d.approvals.size).toBe(0);
+  });
+
+  it("VERDE: versione letta → la richiesta si apre e il contesto la porta", async () => {
+    const reg = new RegistroFinto({ id: CONV, sdkSessionRef: null, personsSeen: [] });
+    let vista: string | undefined;
+    const { d } = deps(reg, async function* (o) {
+      const attesa = o.approve(chiamataKpi);
+      await new Promise((r) => setTimeout(r, 5));
+      const id = reg.proposte[0]?.proposalId as string;
+      vista = d.approvals.contesto(id, PERSONA)?.versioneVista;
+      d.approvals.resolveAs(id, "deny", PERSONA);
+      await attesa;
+      yield risultato("fatto");
+    }, { versioneKpi: async () => "2026-12-12T18:22:22.367Z" });
+    await conInterruttore(() => eseguiGiro(d));
+    expect(vista).toBe("2026-12-12T18:22:22.367Z");
+  });
+});

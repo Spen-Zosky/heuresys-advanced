@@ -107,7 +107,7 @@ async function main(): Promise<void> {
   });
   await db.connect();
 
-  const stats = { visti: 0, esclusi: 0, service: 0, identita: 0, credenziali: 0, fattori: 0, fattoriRuotati: 0, invariati: 0 };
+  const stats = { visti: 0, esclusi: 0, service: 0, identita: 0, credenziali: 0, fattori: 0, fattoriRuotati: 0, fattoriTolti: 0, invariati: 0 };
 
   // Siamo in collaudo? (macchina + nome del database). Decide se il ramo MFA può RUOTARE
   // un fattore non decifrabile con la chiave di questa corsa. In produzione resta false:
@@ -305,6 +305,47 @@ async function main(): Promise<void> {
         }
       }
 
+      // Come CLASSE, non per etichetta: la rotta di login elenca e decifra TUTTI i fattori
+      // TOTP verificati dell'utente (listVerifiedMfaFactorsForUser) — non solo il fixture. Una
+      // persona può portarsi dietro un fattore di produzione VERO (altra etichetta/nessuna),
+      // cifrato con la chiave del modello: sul runner che non ha quella chiave è malformed e il
+      // login dà 500 (caso valentina.conti, suite cockpit/ghost-units/ui-structure). Qui, per
+      // OGNI fattore verificato NON-fixture che non si decifra con la chiave di questa corsa, lo
+      // si TOGLIE (il fixture resta l'unico, e il login usa quello). Solo in collaudo, guardia
+      // dura + giornale. Non si ricrea: non è un fattore di test e non deve esistere in CI.
+      const altriFattori = await db.query<{ id: string; secret: string | null }>(
+        `SELECT auth_mfa_factor_id AS id, auth_mfa_factor_secret AS secret
+           FROM sys.sys_auth_mfa_factors
+          WHERE auth_mfa_factor_user_id = $1 AND auth_mfa_factor_kind = 'TOTP'
+            AND auth_mfa_factor_verified = true
+            AND coalesce(auth_mfa_factor_metadata->>'label', '') <> $2`,
+        [u.user_id, FIXTURE_LABEL],
+      );
+      for (const f of altriFattori.rows) {
+        if (!f.secret) continue;
+        try {
+          decryptSecret(f.secret);
+          continue; // si decifra: fattore legittimo per questa corsa, non si tocca.
+        } catch (e) {
+          esigiCollaudoPerRotazioneMfa(ambienteDiCollaudo, u.user_email, e instanceof Error ? e.message : String(e));
+          stats.fattoriTolti++;
+          touched = true;
+          if (!DRY) {
+            await db.query(
+              `INSERT INTO staging.collaudo_riallineo_undo
+                 (undo_email, undo_specie, undo_valore, undo_ragione)
+               SELECT $1, 'fattore-' || lower(auth_mfa_factor_kind), auth_mfa_factor_secret, $2
+                 FROM sys.sys_auth_mfa_factors WHERE auth_mfa_factor_id = $3`,
+              [u.user_email, "fattore MFA verificato NON-fixture non decifrabile con la chiave di questa corsa (modello cifrato altrove): tolto, solo in collaudo", f.id],
+            );
+            await db.query(
+              `DELETE FROM sys.sys_auth_mfa_factors WHERE auth_mfa_factor_id = $1`,
+              [f.id],
+            );
+          }
+        }
+      }
+
       if (!touched) stats.invariati++;
     }
   } finally {
@@ -320,7 +361,8 @@ ${mode}
   identita' create .............. ${stats.identita}
   credenziali create ............ ${stats.credenziali}
   fattori TOTP creati ........... ${stats.fattori}
-  fattori TOTP ruotati (CI) ..... ${stats.fattoriRuotati}   [non decifrabili con la chiave della corsa: solo in collaudo]
+  fattori TOTP ruotati (CI) ..... ${stats.fattoriRuotati}   [fixture non decifrabili con la chiave della corsa: solo in collaudo]
+  fattori TOTP NON-fixture tolti  ${stats.fattoriTolti}   [verificati e non decifrabili: tolti, solo in collaudo]
   gia' a posto (invariati) ...... ${stats.invariati}
 `);
 }

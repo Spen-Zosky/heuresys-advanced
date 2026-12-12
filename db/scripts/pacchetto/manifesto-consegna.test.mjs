@@ -125,6 +125,14 @@ test("VERDE ma NON adottabile, /2 con lo stesso catalogo due volte fra le edizio
   assert.match(r.adozione.motivo, /ESCO_OCC/);
 });
 
+// R-4, chiusa dal datastore in D-I4 (2727672c): una conversione senza l'impronta del pacchetto di partenza non passa lo schema.
+test("ROSSO, /2: una conversione senza impronta del pacchetto di partenza non passa", () => {
+  const p = P();
+  const conv = { tipo: "conversione", riferimento: "heuresys-datastore/converti_v03" };
+  assert.match(verificaManifesto(manifesto2(p, { generatoDa: conv }), p).join(" "), /manifesto/);
+  assert.deepEqual(verificaManifesto(manifesto2(p, { generatoDa: { ...conv, impronta: "a".repeat(64) } }), p), []);
+});
+
 test("ROSSO, /2: un null senza motivo, o i campi d'origine omessi, non passano", () => {
   const p = P();
   assert.match(verificaManifesto(manifesto2(p, { generatoDa: null }), p).join(" "), /manifesto/);

@@ -1,9 +1,9 @@
 {
-  "origine": "heuresys-datastore: manifesto.schema.json e caso_impronta.json dal ramo claude/project-thread-adoo53, commit a6a1a5c (consolidamento C1, C2); manifesto.v2.schema.json (BOZZA, non emessa dal produttore) dal ramo locale claude/project-thread-muobrz, commit 73a818d8 (piano 126, D-I3, mandato HEURESYS-AI-20261212)",
+  "origine": "heuresys-datastore: manifesto.schema.json e caso_impronta.json dal ramo claude/project-thread-adoo53, commit a6a1a5c (consolidamento C1, C2); manifesto.v2.schema.json (BOZZA, non emessa dal produttore) dal ramo locale claude/project-thread-muobrz, commit 2727672c (piano 126, D-I3 e D-I4 con le riserve R-3, R-4, R-5 della corsia A, mandato HEURESYS-AI-20261212)",
   "regola": "Copia, non fonte: si ricopia dal datastore e si aggiornano le impronte. manifesto-consegna.mjs rifiuta di lavorare se una copia diverge.",
   "impronte": {
     "manifesto.schema.json": { "datastore": "src/contratto/consegna/manifesto.schema.json", "sha256": "bbdece224f601eb1070d5172cb177fcb9e88b7e3271308b5d9a218289ba2a6e3" },
-    "manifesto.v2.schema.json": { "datastore": "src/contratto/consegna/manifesto.v2.schema.json", "sha256": "478d2fc9522cfd389657d6ded18be41f6cf159a7df419fd46b67e4702f66ae7d" },
+    "manifesto.v2.schema.json": { "datastore": "src/contratto/consegna/manifesto.v2.schema.json", "sha256": "930c97312c7fac57cff5e38c25df99cd0578c2e20427a9d82f2cbfabe3720812" },
     "caso_impronta.json": { "datastore": "tests/dati/consegna/caso_impronta.json", "sha256": "17986e975f86223201297106981c7e584659b79aef6b52f9bfb143c39d8ba609" }
   }
 }

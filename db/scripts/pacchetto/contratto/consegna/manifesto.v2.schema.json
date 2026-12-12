@@ -28,7 +28,7 @@
     },
     "edizioniOrigine": {
       "type": ["array", "null"],
-      "description": "Le edizioni dei cataloghi fissate quando il pacchetto è stato scritto nel datastore. Null quando il pacchetto è stato scritto prima che il datastore le registrasse: allora motivoLacune dice perché",
+      "description": "Le edizioni dei cataloghi fissate quando il pacchetto è stato scritto nel datastore. Null quando il pacchetto è stato scritto prima che il datastore le registrasse: allora motivoLacune dice perché. Quando è un elenco, ogni catalogo di edizioni vi compare (R-3) e ogni catalogo vi compare una volta sola (R-5): un elenco vuoto o parziale non vuol dire che niente è cambiato. Lo schema non può confrontare due campi né rendere unica una chiave: le due regole le garantisce il produttore e le verifica verificaOrigineV2 (src/contratto/consegna/manifesto_v2.ts)",
       "items": { "$ref": "#/$defs/edizione" }
     },
     "generatoDa": {
@@ -43,8 +43,10 @@
             "tipo": { "enum": ["corsa", "conversione"] },
             "riferimento": { "type": "string", "minLength": 1, "description": "Il codice della corsa del banco, oppure il convertitore con la sua versione" },
             "passo": { "type": "string", "minLength": 1 },
-            "impronta": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Per una conversione: l'impronta del pacchetto di partenza" }
-          }
+            "impronta": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Per una conversione: l'impronta del pacchetto di partenza, obbligatoria (R-4)" }
+          },
+          "if": { "properties": { "tipo": { "const": "conversione" } } },
+          "then": { "required": ["impronta"] }
         }
       ]
     },

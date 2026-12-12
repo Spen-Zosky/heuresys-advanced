@@ -1,6 +1,6 @@
 # Piano HEURESYS-AI-20261212 · corsia Advanced, G1 (progetto e fixture)
 
-Mandato rev. 2 di Enzo del 12/12/2026 (`Mandato_Claude_Heuresys.md`, SHA-256 `ac3595e2…`, copia locale non versionata nella root del worktree). Scheda unica del lotto: `~/buddy-handoff/mandati-coordinatori-20261212/SCHEDA_HEURESYS-AI-20261212.md` sulla VM (dossier privato, non nel repo). Questo file è il piano tecnico della corsia A: lo scrive solo il writer della corsia A (thread «Eseguire il mandato HEURESYS-AI-20261212», ramo `claude/project-thread-yplftc`, base `ec07c8bca080d10577d0a62ad0016808ce780e78`).
+Mandato rev. 2 di Enzo del 12/12/2026 (`Mandato_Claude_Heuresys.md`, SHA-256 `ac3595e2…`, copia locale non versionata nella root del worktree). Scheda unica del lotto: `SCHEDA_HEURESYS-AI-20261212.md`, nel dossier privato dei mandati, fuori dal repo. Questo file è il piano tecnico della corsia A: lo scrive solo il writer della corsia A (thread «Eseguire il mandato HEURESYS-AI-20261212», ramo `claude/project-thread-yplftc`, base `ec07c8bca080d10577d0a62ad0016808ce780e78`).
 
 ## Che cosa non si chiude in questo ciclo
 
@@ -102,5 +102,5 @@ Limite dichiarato: la copia di `heuresys_ci` contiene anche i tenant di sempre; 
 ## 6. Perimetro di scrittura e stop
 
 - **Scrive:** `docs/piani/heuresys-ai-20261212/**`; `db/scripts/banco-ai/**` (banco, cartella nuova); `db/scripts/pacchetto/manifesto-consegna*.mjs`, `accogli-pacchetto.mjs` e `contratto/consegna/**` per il consumatore `/1`+`/2` (DA-D1 a); dopo G1, `apps/api/src/modules/approvals/effects/kpi-definition.ts` (nuovo) e la sua registrazione in `effects/index.ts`; `apps/agent-gateway/src/approval-bridge.ts` e `write-gate.ts` per l'interruttore; test nuovi.
-- **Non scrive:** `apps/api/src/modules/kpi-measurements/**`, `cockpit/**` (#785); le viste dei processi (#802); `db/migrations/**` senza numero prenotato; il checkout condiviso `~/heuresys-advanced`; il repo del datastore.
+- **Non scrive:** `apps/api/src/modules/kpi-measurements/**`, `cockpit/**` (#785); le viste dei processi (#802); `db/migrations/**` senza numero prenotato; il checkout principale condiviso del repo; il repo del datastore.
 - **Stop:** owner condiviso o incerto su un file; un'altra PR che tocca gli stessi file; isolamento non provato; qualunque passo che porterebbe a merge, rilascio, dati reali o invio.

@@ -16,7 +16,7 @@ Mandato rev. 2 di Enzo del 12/12/2026 (`Mandato_Claude_Heuresys.md`, SHA-256 `ac
 | A-G1-2 | Stati e autorità del lotto KPI (O1) | Claude A | diagramma con stati, autorità di ogni passaggio e rami laterali, con il file che oggi realizza ciascun passaggio | fatta in bozza (sezione 2) |
 | A-G1-3 | Mappa dati e registri da riusare | Claude A | per ogni oggetto del flusso la tabella o il file esistente; nessuna seconda coda | fatta in bozza (sezione 3) |
 | A-G1-4 | Decisioni architetturali brevi sulle incompatibilità | Claude A | una decisione per incompatibilità, con alternativa scartata e motivo | fatta in bozza (sezione 4) |
-| A-G1-5 | Banco isolato con due tenant sintetici e fixture versionate (X-03) | Claude A | database usa-e-getta col segno di copia, due tenant inventati, tre profili; verifica di endpoint e identità prima della prima mutazione; uscita esterna spenta | fixture e seminatore scritti (`db/scripts/banco-ai/`, tipi verdi), esecuzione in attesa della finestra (sezione 5.1) |
+| A-G1-5 | Banco isolato con due tenant sintetici e fixture versionate (X-03) | Claude A | database usa-e-getta col segno di copia, due tenant inventati, tre profili; verifica di endpoint e identità prima della prima mutazione; uscita esterna spenta | fatta: banco aperto e seminato il 12/12 (sezione 5.1), prove O1 sul banco e verbale G2 |
 | A-G1-6 | Perimetro di scrittura e condizioni di stop | Claude A | elenco di path, esclusioni, stop | fatta (sezione 6) |
 | A-G1-7 | Revisione del contratto Datastore→Advanced lato consumatore (D-01) | Claude A come revisore | test di contratto v0.2/v0.3 lato consumatore, senza cambiare il produttore | aspetta il writer D |
 

@@ -7,13 +7,13 @@
  */
 import { PAGINE_IDONEE_AGENTE } from "./pagine-idonee.generated";
 
-export type TipoFonte = "dato" | "pagina" | "regola" | "documento";
+export type TipoFonte = "dato" | "pagina" | "regola" | "documento" | "web";
 
 export interface Fonte {
   tipo: TipoFonte;
   titolo: string;
   dettaglio: string | null;
-  /** Una pagina della piattaforma, già verificata; mai null per `pagina`. */
+  /** Una pagina della piattaforma, già verificata; mai null per `pagina`. Per `web`, l'indirizzo https esterno. */
   percorso: string | null;
 }
 
@@ -31,6 +31,20 @@ const RE_PAGINE = PAGINE_IDONEE_AGENTE.map(
  * può leggerla: l'indirizzo non apre niente che la persona non veda già.
  */
 const RE_DOCUMENTO = /^\/assistente\/biblioteca\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+/**
+ * ADR-0065 R5b: un risultato della ricerca sul web. Solo `https`, senza credenziali nell'indirizzo:
+ * si apre in una scheda nuova, fuori dalla piattaforma, e la scheda dice che è una fonte esterna.
+ */
+export function indirizzoWeb(p: unknown): p is string {
+  if (typeof p !== "string" || p.length > 500) return false;
+  try {
+    const u = new URL(p);
+    return u.protocol === "https:" && !u.username && !u.password;
+  } catch {
+    return false;
+  }
+}
 
 export function percorsoDocumento(p: unknown): p is string {
   return typeof p === "string" && RE_DOCUMENTO.test(p);
@@ -57,15 +71,17 @@ export function leggiFonti(testo: string): Fonte[] | null {
     if (!x || typeof x !== "object") continue;
     const o = x as Record<string, unknown>;
     const tipo = o.tipo;
-    if (tipo !== "dato" && tipo !== "pagina" && tipo !== "regola" && tipo !== "documento") continue;
+    if (tipo !== "dato" && tipo !== "pagina" && tipo !== "regola" && tipo !== "documento" && tipo !== "web") continue;
     const titolo = typeof o.titolo === "string" ? o.titolo.trim().slice(0, MAX_TITOLO) : "";
     if (!titolo) continue;
     const dettaglio = typeof o.dettaglio === "string" && o.dettaglio.trim() ? o.dettaglio.trim().slice(0, MAX_DETTAGLIO) : null;
     const percorso =
       tipo === "documento"
         ? percorsoDocumento(o.percorso) ? o.percorso : null
-        : tipo !== "regola" && percorsoAmmesso(o.percorso) ? o.percorso : null;
-    if ((tipo === "pagina" || tipo === "documento") && !percorso) continue; // una pagina senza indirizzo verificato non porta da nessuna parte
+        : tipo === "web"
+          ? indirizzoWeb(o.percorso) ? o.percorso : null
+          : tipo !== "regola" && percorsoAmmesso(o.percorso) ? o.percorso : null;
+    if ((tipo === "pagina" || tipo === "documento" || tipo === "web") && !percorso) continue; // una pagina senza indirizzo verificato non porta da nessuna parte
     out.push({ tipo, titolo, dettaglio, percorso });
     if (out.length >= MAX_FONTI) break;
   }

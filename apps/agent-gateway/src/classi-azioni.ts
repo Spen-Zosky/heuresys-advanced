@@ -75,6 +75,7 @@ export const CLASSI_STRUMENTI: Readonly<Record<string, ClasseAzione>> = Object.f
   hrx_matching_my_occupations: "A",
   hrx_tenant_consolidations_list: "A",
   hrx_conoscenza_cerca: "A",
+  hrx_web_cerca: "A",
 
   // Scritture sulla struttura del tenant: B.
   hrx_org_units_upsert: "B",

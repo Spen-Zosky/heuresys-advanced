@@ -566,3 +566,63 @@ export async function decidiProposta(db: Db, id: string, stato: "APPROVATA" | "R
   );
   return rows[0] ?? null;
 }
+
+// ── R5b: la ricerca sul web (ADR-0065 D5) ─────────────────────────────────────────────────────────
+
+/**
+ * L'interruttore del tenant. Acceso solo se la riga dice sì E porta la firma di chi l'ha deciso:
+ * la riga che 000546 scrive per RTL non ha firma, quindi non accende niente (web.ts).
+ */
+export async function ricercaWebAccesa(db: Db, tenantId: string): Promise<boolean> {
+  const { rows } = await db.query<{ acceso: boolean }>(
+    `SELECT (assistant_setting_web_search AND assistant_setting_decided_by IS NOT NULL) AS acceso
+       FROM sys.sys_assistant_tenant_settings
+      WHERE assistant_setting_tenant_id = $1`,
+    [tenantId],
+  );
+  return rows[0]?.acceso === true;
+}
+
+/** Ciò che il filtro in uscita cerca nella domanda: persone, unità e nome del tenant. */
+export async function datiPerIlFiltro(db: Db, tenantId: string): Promise<{
+  persone: { nome: string | null; cognome: string | null }[]; unita: string[]; tenant: string[];
+}> {
+  const [persone, unita, tenant] = await Promise.all([
+    db.query<{ nome: string | null; cognome: string | null }>(
+      `SELECT user_first_name AS nome, user_last_name AS cognome FROM sys.sys_users WHERE user_tenant_id = $1`,
+      [tenantId],
+    ),
+    db.query<{ n: string }>(
+      `SELECT DISTINCT organization_unit_name AS n FROM sys.sys_organization_units WHERE organization_unit_tenant_id = $1`,
+      [tenantId],
+    ),
+    db.query<{ nome: string | null; legale: string | null; codice: string | null }>(
+      `SELECT tenant_name AS nome, tenant_legal_name AS legale, tenant_code AS codice FROM sys.sys_tenancies WHERE tenant_id = $1`,
+      [tenantId],
+    ),
+  ]);
+  const t = tenant.rows[0];
+  return {
+    persone: persone.rows,
+    unita: unita.rows.map((r) => r.n),
+    tenant: t ? [t.nome, t.legale, t.codice, t.codice?.replace(/_/gu, " ") ?? null].filter((x): x is string => !!x) : [],
+  };
+}
+
+export interface RigaDiarioWeb {
+  tenantId: string;
+  userId: string;
+  argsHash: string;
+  allow: boolean;
+  reason: string;
+}
+
+/** Una riga nel diario del cancello per ogni ricerca sul web, anche spenta o bloccata. */
+export async function scriviDiarioWeb(db: Db, r: RigaDiarioWeb): Promise<void> {
+  await db.query(
+    `INSERT INTO audit.agent_gateway_decisions
+       (ts, principal_kind, principal_subject, tenant, tool, args_hash, decision, reason, outcome, action_class)
+     VALUES (clock_timestamp(), 'user', $1, $2, 'assistant_web_search', $3, $4, $5, $6, 'A')`,
+    [r.userId, r.tenantId, r.argsHash, r.allow ? "allow" : "deny", r.reason, r.allow ? "allow-read" : "deny"],
+  );
+}

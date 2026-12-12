@@ -92,6 +92,8 @@ export const READ_TOOL_NAMES = [
   "hrx_tenant_consolidations_list",
   // ADR-0065 R2: la ricerca nella biblioteca dell'assistente.
   "hrx_conoscenza_cerca",
+  // ADR-0065 R5b: la ricerca sul web, spenta per difetto per ogni tenant (l'API decide).
+  "hrx_web_cerca",
 ] as const;
 
 /** Write tools (allowlisted, but still routed through the HITL approval round-trip). */

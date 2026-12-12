@@ -54,3 +54,15 @@ describe("fonte documento (ADR-0065 R2)", () => {
     }
   });
 });
+
+describe("fonte web (ADR-0065 R5b)", () => {
+  it("tiene un indirizzo https esterno", () => {
+    const [f] = leggiFonti(JSON.stringify([{ tipo: "web", titolo: "Legge sul lavoro agile", percorso: "https://www.normattiva.it/legge" }])) ?? [];
+    expect(f).toEqual({ tipo: "web", titolo: "Legge sul lavoro agile", dettaglio: null, percorso: "https://www.normattiva.it/legge" });
+  });
+  it("scarta http, javascript, credenziali nell'indirizzo, percorsi interni e voci senza indirizzo", () => {
+    for (const percorso of [undefined, "http://esempio.it", "javascript:alert(1)", "https://utente:pw@esempio.it", "/approvals", "//esempio.it"]) {
+      expect(leggiFonti(JSON.stringify([{ tipo: "web", titolo: "X", percorso }]))).toEqual([]);
+    }
+  });
+});

@@ -106,33 +106,49 @@ beforeAll(async () => {
   // pende da un reparto chiuso. Se domani si chiude un altro reparto il test resta
   // verde; se un processo resta senza responsabile diventa rosso — che e' il caso
   // che vale la pena sorvegliare.
+  //
+  // [2026-12-12] La matrice si misura per PROCESSO DEL TENANT e su TUTTE le righe
+  // di RTL, non per processo modello e solo sulle righe col tag del seme. Il carico
+  // del catalogo dei processi (#789, db/scripts/processi/carica-catalogo-processi.sql,
+  // scelte di Enzo dell'8/12/2026) porta i processi di RTL a 21: accorpa i modelli
+  // 07+08 nel processo 07 «Servizi di investimento» e 16+22 nel 16 «IT e
+  // cybersecurity», e riscrive la partecipazione delle unita' come la scheda (righe
+  // nuove senza il tag S1002, responsabili spostati: 06 DIR-MONIT, 12 DIR-AUDIT,
+  // 21 DIR-LEGAL). Contate per modello e per tag, 07, 12, 16, 06 e 21 risultavano
+  // senza responsabile anche se ogni processo del tenant ne ha uno e uno solo.
+  const seme = await pool.query<{ processi: string }>(
+    `SELECT count(DISTINCT p.org_unit_process_blueprint_process_id) AS processi
+       FROM sys.sys_organization_unit_processes p
+      WHERE p.org_unit_process_tenant_id = $1
+        AND p.org_unit_process_metadata->>'item' = $2`,
+    [RTL, SEED_ITEM],
+  );
+  // >12 distingue il seme di PRODUZIONE dalla vecchia demo S994 (12 righe, altro tag).
+  if (Number(seme.rows[0]!.processi) <= 12) {
+    throw new Error(
+      `RACI production seed missing (solo ${seme.rows[0]!.processi} processi coperti col tag ${SEED_ITEM}). ` +
+        "Applica db/seeds/reconciliation/54_raci_demo_rtl_s994.sql.",
+    );
+  }
   const stato = await pool.query<{
     processi: string; owner: string; processi_con_owner: string; su_unita_spente: string;
   }>(
-    `WITH seme AS (
-       SELECT p.org_unit_process_blueprint_process_id AS processo,
-              p.org_unit_process_role                 AS ruolo,
-              ou.organization_unit_is_active          AS attiva
+    `WITH matrice AS (
+       SELECT p.org_unit_process_tenant_process_id AS processo,
+              p.org_unit_process_role              AS ruolo,
+              ou.organization_unit_is_active       AS attiva
          FROM sys.sys_organization_unit_processes p
          JOIN sys.sys_organization_units ou
            ON ou.organization_unit_id = p.org_unit_process_org_unit_id
-        WHERE p.org_unit_process_tenant_id = $1
-          AND p.org_unit_process_metadata->>'item' = $2)
+        WHERE p.org_unit_process_tenant_id = $1)
      SELECT count(DISTINCT processo)                              AS processi,
             count(*) FILTER (WHERE ruolo = 'OWNER')               AS owner,
             count(DISTINCT processo) FILTER (WHERE ruolo='OWNER') AS processi_con_owner,
             count(*) FILTER (WHERE NOT attiva)                    AS su_unita_spente
-       FROM seme`,
-    [RTL, SEED_ITEM],
+       FROM matrice`,
+    [RTL],
   );
   const s = stato.rows[0]!;
-  // >12 distingue il seme di PRODUZIONE dalla vecchia demo S994 (12 righe, altro tag).
-  if (Number(s.processi) <= 12) {
-    throw new Error(
-      `RACI production seed missing (solo ${s.processi} processi coperti col tag ${SEED_ITEM}). ` +
-        "Applica db/seeds/reconciliation/54_raci_demo_rtl_s994.sql.",
-    );
-  }
   if (s.processi !== s.processi_con_owner || s.owner !== s.processi) {
     throw new Error(
       `matrice RACI incoerente: ${s.processi} processi coperti, ${s.processi_con_owner} con un ` +

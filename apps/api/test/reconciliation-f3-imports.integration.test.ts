@@ -34,11 +34,21 @@ describe('reconciliation F3 imports', () => {
       // [2026-11-26] Lo script O di rtl-allinea ha collegato 62 posti ai percorsi della corsa
       // (metadata `allinea = O`), giornalizzati come 'ins:sys_position_career_paths': restano
       // fuori dal perimetro dell'import, che resta 38.
+      //
+      // [2026-12-12] La decisione sulla Direzione HR (29/11, applicata in produzione,
+      // db/scripts/rtl-organizzazione/direzione-risorse-umane.sql passo 4b) collega i 3 posti
+      // nuovi ai percorsi dei posti da cui discendono: 4 righe in sys_position_career_paths,
+      // giornalizzate in staging.rtl_direzione_risorse_umane_undo (tabella 'sys_position_career_paths').
+      // Sono aggiunte DICHIARATE fuori dall'import, come quelle di rtl-allinea: si escludono
+      // allo stesso modo e l'import resta 38. (Verificato su heuresys_ci: 42 senza questa
+      // esclusione, 38 con, esattamente 4 righe nel giornale.)
       const nonAllineate = await fuoriDalGiornale(
         "staging.rtl_allinea_org_undo", "ins:sys_position_career_paths", "position_career_path_id");
+      const nonDirezioneHR = await fuoriDalGiornale(
+        "staging.rtl_direzione_risorse_umane_undo", "sys_position_career_paths", "position_career_path_id");
       expect(await count(
         `SELECT count(*)::int AS n FROM sys.sys_position_career_paths
-          WHERE position_career_path_metadata->>'storia36' IS NULL AND ${nonAllineate}`,
+          WHERE position_career_path_metadata->>'storia36' IS NULL AND ${nonAllineate} AND ${nonDirezioneHR}`,
       )).toBe(38);
       expect(await count(
         `SELECT count(*)::int AS n FROM sys.sys_position_career_paths pcp

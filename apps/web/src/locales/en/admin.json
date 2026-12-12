@@ -226,7 +226,8 @@
       "kind": "Show",
       "tenant": "Tenant",
       "allTenants": "All",
-      "ALL": "All accounts"
+      "ALL": "All accounts",
+      "presenza": "Employment"
     },
     "noRole": "No active position",
     "noSite": "—",
@@ -417,6 +418,17 @@
       "chiudiTutte": "Close all sessions",
       "chiuse": "Sessions closed.",
       "errore": "Operation failed. Try again."
+    },
+    "countPresenza": {
+      "IN_FORZA": "{{count}} people currently employed",
+      "IN_FORZA_one": "{{count}} person currently employed",
+      "USCITI": "{{count}} former employees",
+      "USCITI_one": "{{count}} former employee"
+    },
+    "presenza": {
+      "ALL": "All, including former employees",
+      "IN_FORZA": "Currently employed",
+      "USCITI": "Former employees"
     }
   },
   "tenants": {

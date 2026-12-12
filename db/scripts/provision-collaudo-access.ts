@@ -40,7 +40,7 @@ import {
   esenzioneAmmessa,
 } from "../../apps/api/scripts/collaudo-access.mjs";
 import { segretoTotpCasuale } from "../../apps/api/scripts/derive-access.mjs";
-import { eDiCollaudoDa } from "../../apps/api/scripts/collaudo-guard.mjs";
+import { eDiCollaudoDa, esigiCollaudoPerRotazioneMfa } from "../../apps/api/scripts/collaudo-guard.mjs";
 import { encryptSecret, decryptSecret } from "../../apps/api/src/modules/auth/secret-crypto.js";
 import { E2E_FIXTURE_LABEL } from "../../apps/api/test/helpers/mfa-fixture-secrets.js";
 
@@ -267,7 +267,7 @@ async function main(): Promise<void> {
     let autore: string | undefined;
     const stats = {
       utenti: 0, ruoli: 0, identita: 0, credenziali: 0, iscrizioni: 0, esenzioni: 0,
-      riallineate: 0, disallineate: 0, fattoriRimossi: 0, fattoriCreatiMfa: 0, esenzioniSpente: 0, identitaRiaccese: 0, invariati: 0,
+      riallineate: 0, disallineate: 0, fattoriRimossi: 0, fattoriCreatiMfa: 0, fattoriRuotatiMfa: 0, esenzioniSpente: 0, identitaRiaccese: 0, invariati: 0,
     };
     // #258 — solo per le identita' mfaExempt:false, e solo se l'ambiente e' di collaudo:
     // il segreto (nuovo o gia' esistente) va depositato dove Playwright lo legge.
@@ -634,10 +634,47 @@ async function main(): Promise<void> {
               [userId, encryptSecret(secretInChiaro), E2E_FIXTURE_LABEL]);
           }
         } else if (fac.rows[0]!.secret) {
-          // Gia' presente: il segreto non e' mai stato in chiaro nella memoria di QUESTA
-          // corsa, ma e' decifrabile con la stessa chiave del server — non serve ricordarlo,
+          // Gia' presente: di norma il segreto e' decifrabile con la stessa chiave del server e
           // basta rileggerlo (come fa test/helpers/mfa-fixture-secrets.ts lato API).
-          secretInChiaro = decryptSecret(fac.rows[0]!.secret);
+          try {
+            secretInChiaro = decryptSecret(fac.rows[0]!.secret);
+          } catch (e) {
+            // Non si decifra: il fattore e' cifrato con un'ALTRA MFA_ENCRYPTION_KEY (o nessuna),
+            // come quando la copia usa-e-getta viene da un modello cifrato altrove e il runner non
+            // ha quella chiave. I segreti TOTP di collaudo sono rigenerabili a ogni provisioning
+            // (vedi la nota del deposito), quindi qui si RUOTA: cancella e ricrea con la chiave
+            // corrente. GUARDIA DURA: esigiCollaudoPerRotazioneMfa LANCIA se NON siamo in collaudo
+            // (eDiCollaudo distingue la macchina, non solo il nome del DB) — mai rigenerare un
+            // secondo fattore in produzione.
+            esigiCollaudoPerRotazioneMfa(ambienteDiCollaudo, c.email, e instanceof Error ? e.message : String(e));
+            stats.fattoriRuotatiMfa++; touched = true;
+            if (!DRY) {
+              // Doctrine delle scritture distruttive (CLAUDE.md): prima di cancellare, il segreto
+              // rimosso va nel giornale — come il ramo fattoriRimossi qui sopra. E' cifrato con una
+              // chiave che QUI non si ha, ma e' comunque lo stato precedente, l'unica cosa che lo
+              // rende ricostruibile.
+              await db.query(
+                `INSERT INTO staging.collaudo_riallineo_undo
+                   (undo_email, undo_specie, undo_valore, undo_ragione)
+                 SELECT $1, 'fattore-' || lower(auth_mfa_factor_kind), auth_mfa_factor_secret, $2
+                   FROM sys.sys_auth_mfa_factors
+                  WHERE auth_mfa_factor_user_id = $3 AND auth_mfa_factor_kind = 'TOTP'
+                    AND auth_mfa_factor_metadata->>'label' = $4`,
+                [c.email, "fattore MFA non decifrabile con la chiave di questa corsa (modello cifrato altrove): rigenerato, solo in collaudo", userId, E2E_FIXTURE_LABEL]);
+              await db.query(
+                `DELETE FROM sys.sys_auth_mfa_factors
+                  WHERE auth_mfa_factor_user_id = $1 AND auth_mfa_factor_kind = 'TOTP'
+                    AND auth_mfa_factor_metadata->>'label' = $2`,
+                [userId, E2E_FIXTURE_LABEL]);
+              secretInChiaro = segretoTotpCasuale();
+              await db.query(
+                `INSERT INTO sys.sys_auth_mfa_factors
+                   (auth_mfa_factor_user_id, auth_mfa_factor_kind, auth_mfa_factor_secret,
+                    auth_mfa_factor_metadata, auth_mfa_factor_verified)
+                 VALUES ($1, 'TOTP', $2, jsonb_build_object('label', $3::text), true)`,
+                [userId, encryptSecret(secretInChiaro), E2E_FIXTURE_LABEL]);
+            }
+          }
         }
         if (ambienteDiCollaudo && secretInChiaro) segretiMfaDaDepositare[c.email] = secretInChiaro;
       }
@@ -693,6 +730,7 @@ ${DRY ? "DRY-RUN (nessuna scrittura)" : "ESEGUITO"}
   di cui DISALLINEATE misurate .. ${stats.disallineate}   [D11-0: l'hash non verifica contro la password derivata]
   fattori MFA rimossi ........... ${stats.fattoriRimossi}   [un segreto di troppo su un'utenza esente]
   fattori MFA creati (#258) ..... ${stats.fattoriCreatiMfa}   [identita' non esente: cammina l'MFA vera]
+  fattori MFA RUOTATI ........... ${stats.fattoriRuotatiMfa}   [cifrati con altra chiave: rigenerati, SOLO in collaudo]
   esenzioni spente (ADR-0050) ... ${stats.esenzioniSpente}   [mandato forte: niente esenzione, fattore vero]
   identita' RIACCESE ............ ${stats.identitaRiaccese}   [copia rinfrescata dalla produzione, dove stanno sospese]
   gia' a posto (invariati) ...... ${stats.invariati}

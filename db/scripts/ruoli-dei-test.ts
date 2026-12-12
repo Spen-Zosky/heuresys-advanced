@@ -24,6 +24,15 @@
  *  (d) rollback      — giornale staging.ruoli_dei_test_undo scritto PRIMA di ogni concessione;
  *                      `--undo` revoca le sole righe del giornale (elenco esplicito, mai un jolly).
  *
+ * Dal 2026-12-09 la stessa dichiarazione elenca anche le persone che le prove E2E pretendono
+ * SENZA secondo fattore (`senza_secondo_fattore`): qui i loro fattori si tolgono, con le stesse
+ * guardia e post-condizioni (i fattori di tutte le altre persone restano identici, e le persone
+ * dichiarate non ne hanno più nessuno). Rollback dei fattori: non c'è un giornale, e la ragione è
+ * scritta: il giornale dovrebbe copiare i segreti TOTP in un'altra tabella, e il database di
+ * collaudo è una copia usa-e-getta per corsa (playwright-smoke, playwright-integrale) o si
+ * rinfresca dalla produzione; le prove di integrazione tolgono gli stessi fattori da sé
+ * (auth-mfa-enforcement-switch). Si stampano gli identificativi tolti, mai i segreti.
+ *
  * Stato dichiarato, non adattivo: una seconda corsa non trova niente da fare.
  *   pnpm db:ruoli-dei-test --dry-run
  *   pnpm db:ruoli-dei-test
@@ -35,7 +44,7 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { hostname } from "node:os";
 import { eDiCollaudoDa } from "../../apps/api/scripts/collaudo-guard.mjs";
-import { leggiDichiarazione } from "../../apps/api/scripts/ruoli-dei-test.mjs";
+import { leggiDichiarazione, leggiSenzaSecondoFattore } from "../../apps/api/scripts/ruoli-dei-test.mjs";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 dotenvConfig({ path: resolve(repoRoot, ".env"), quiet: true });
@@ -69,8 +78,18 @@ const IMPRONTA_ALTRE = `
     JOIN sys.sys_auth_roles r ON r.auth_role_id = g.user_auth_role_role_id
    WHERE (u.user_email || '|' || r.auth_role_code) <> ALL($1::text[])`;
 
+/** Impronta dei fattori MFA delle persone FUORI dall'elenco «senza secondo fattore»: identica. */
+const IMPRONTA_FATTORI_ALTRI = `
+  SELECT count(*)::text AS n,
+         coalesce(md5(string_agg(f.auth_mfa_factor_id::text || ':' || f.auth_mfa_factor_verified::text,
+                                 ',' ORDER BY f.auth_mfa_factor_id)), '-') AS h
+    FROM sys.sys_auth_mfa_factors f
+    JOIN sys.sys_users u ON u.user_id = f.auth_mfa_factor_user_id
+   WHERE u.user_email <> ALL($1::text[])`;
+
 async function main(): Promise<void> {
   const dichiarate = leggiDichiarazione();
+  const senzaFattore = leggiSenzaSecondoFattore();
 
   // (b) guardia, prima ancora di collegarsi
   if (!eDiCollaudo()) {
@@ -102,6 +121,7 @@ async function main(): Promise<void> {
         annullato_il      timestamptz
       )`);
     await db.query("LOCK TABLE sys.sys_user_auth_roles IN SHARE ROW EXCLUSIVE MODE");
+    await db.query("LOCK TABLE sys.sys_auth_mfa_factors IN SHARE ROW EXCLUSIVE MODE");
 
     if (UNDO) {
       const r = await db.query(
@@ -128,6 +148,9 @@ async function main(): Promise<void> {
       `SELECT count(*)::text AS n FROM sys.sys_users WHERE user_type = 'STANDARD'`);
     const incompatibiliPrima = await db.query<{ n: string }>(
       `SELECT count(*)::text AS n FROM sys.v_mandati_incompatibili`);
+
+    const emailSenzaFattore = senzaFattore.map((p) => p.email);
+    const fattoriAltriPrima = await db.query<{ n: string; h: string }>(IMPRONTA_FATTORI_ALTRI, [emailSenzaFattore]);
 
     let concesse = 0;
     let gia = 0;
@@ -163,7 +186,47 @@ async function main(): Promise<void> {
       console.log(`  concessa  ${c.email} ${c.ruolo}`);
     }
 
+    let fattoriTolti = 0;
+    for (const p of senzaFattore) {
+      const u = await db.query<{ user_id: string; user_status: string; user_type: string }>(
+        `SELECT user_id, user_status, user_type FROM sys.sys_users WHERE user_email = $1`, [p.email]);
+      const persona = u.rows[0];
+      if (!persona) fail(`${p.email} non esiste in questo database: le spec ${p.e2e.join(", ")} non possono girare`);
+      if (persona.user_status !== "ACTIVE") fail(`${p.email} è ${persona.user_status}, non ACTIVE`);
+      if (persona.user_type !== "STANDARD") fail(`${p.email} è ${persona.user_type}, non una persona del tenant`);
+      // (a) misura: l'elenco esplicito dei fattori da togliere, senza i segreti
+      const f = await db.query<{ auth_mfa_factor_id: string; auth_mfa_factor_kind: string }>(
+        `SELECT auth_mfa_factor_id, auth_mfa_factor_kind FROM sys.sys_auth_mfa_factors
+          WHERE auth_mfa_factor_user_id = $1 ORDER BY auth_mfa_factor_id`, [persona.user_id]);
+      if (f.rows.length === 0) continue;
+      const ids = f.rows.map((x: { auth_mfa_factor_id: string }) => x.auth_mfa_factor_id);
+      const d = await db.query(
+        `DELETE FROM sys.sys_auth_mfa_factors WHERE auth_mfa_factor_id = ANY($1::uuid[])`, [ids]);
+      if (d.rowCount !== ids.length) {
+        await db.query("ROLLBACK");
+        fail(`${p.email}: attesi ${ids.length} fattori da togliere, tolti ${d.rowCount}: rollback`);
+      }
+      fattoriTolti += ids.length;
+      for (const x of f.rows) console.log(`  tolto     ${p.email} fattore ${x.auth_mfa_factor_kind} ${x.auth_mfa_factor_id}`);
+    }
+
     // (c) post-condizioni
+    const fattoriAltriDopo = await db.query<{ n: string; h: string }>(IMPRONTA_FATTORI_ALTRI, [emailSenzaFattore]);
+    if (
+      fattoriAltriDopo.rows[0]!.n !== fattoriAltriPrima.rows[0]!.n ||
+      fattoriAltriDopo.rows[0]!.h !== fattoriAltriPrima.rows[0]!.h
+    ) {
+      await db.query("ROLLBACK");
+      fail("sono cambiati fattori di persone fuori dalla dichiarazione: rollback");
+    }
+    const conFattore = await db.query<{ user_email: string }>(
+      `SELECT DISTINCT u.user_email FROM sys.sys_auth_mfa_factors f
+         JOIN sys.sys_users u ON u.user_id = f.auth_mfa_factor_user_id
+        WHERE u.user_email = ANY($1::text[])`, [emailSenzaFattore]);
+    if ((conFattore.rowCount ?? 0) > 0) {
+      await db.query("ROLLBACK");
+      fail(`hanno ancora un secondo fattore: ${conFattore.rows.map((x: { user_email: string }) => x.user_email).join(", ")}`);
+    }
     const altreDopo = await db.query<{ n: string; h: string }>(IMPRONTA_ALTRE, [chiavi]);
     if (altreDopo.rows[0]!.n !== altrePrima.rows[0]!.n || altreDopo.rows[0]!.h !== altrePrima.rows[0]!.h) {
       await db.query("ROLLBACK");
@@ -197,7 +260,8 @@ async function main(): Promise<void> {
     await db.query(DRY ? "ROLLBACK" : "COMMIT");
     console.log(
       `${DRY ? "DRY-RUN (nessuna scrittura)" : "ESEGUITO"}: dichiarate ${dichiarate.length}, ` +
-        `concesse ${concesse}, già presenti ${gia}. Rollback: pnpm db:ruoli-dei-test --undo`,
+        `concesse ${concesse}, già presenti ${gia}; senza secondo fattore ${senzaFattore.length}, ` +
+        `fattori tolti ${fattoriTolti}. Rollback delle concessioni: pnpm db:ruoli-dei-test --undo`,
     );
   } catch (e) {
     await db.query("ROLLBACK").catch(() => undefined);

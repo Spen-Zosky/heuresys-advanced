@@ -12,6 +12,7 @@
  */
 import type { Pool, PoolClient } from "pg";
 import type { CockpitMissingReason } from "@heuresys/shared";
+import { personaInForza } from "../../lib/scope/persone.js";
 
 type Queryable = Pool | PoolClient;
 
@@ -48,12 +49,23 @@ export async function tenantExists(q: Queryable, tenantId: string): Promise<bool
  * Il catalogo attivo con la soglia in vigore oggi per il tenant: quella approvata se c'è, altrimenti
  * la proposta. Una soglia ritirata o fuori validità non conta.
  */
-export async function loadCatalog(q: Queryable, tenantId: string): Promise<CatalogRow[]> {
+/**
+ * Il catalogo degli strumenti. Con un modello (000564): gli strumenti del modello, con la squadra,
+ * l'ordine e il parametro di volo del modello. Senza modello: gli strumenti dei codici dati, con la
+ * squadra della loro colonna (il ruolo ghost che non ha ancora un cockpit).
+ */
+export async function loadCatalog(
+  q: Queryable, tenantId: string, sel: { modelCode: string } | { codes: readonly string[] },
+): Promise<CatalogRow[]> {
+  const modelCode = "modelCode" in sel ? sel.modelCode : null;
+  const codes = "codes" in sel ? [...sel.codes] : null;
   const r = await q.query<CatalogRow>(
     `SELECT i.cockpit_indicator_id AS indicator_id, i.cockpit_indicator_code AS code,
-            i.cockpit_indicator_squad AS squad, i.cockpit_indicator_display_order AS display_order,
+            COALESCE(sq.cockpit_squad_code, i.cockpit_indicator_squad) AS squad,
+            COALESCE(mi.cockpit_model_indicator_order, i.cockpit_indicator_display_order) AS display_order,
             i.cockpit_indicator_unit AS unit, i.cockpit_indicator_polarity AS polarity,
-            i.cockpit_indicator_cadence AS cadence, i.cockpit_indicator_is_primary AS is_primary,
+            i.cockpit_indicator_cadence AS cadence,
+            COALESCE(mi.cockpit_model_indicator_is_primary, i.cockpit_indicator_is_primary) AS is_primary,
             i.cockpit_indicator_name AS name, i.cockpit_indicator_definition AS definition,
             tn.text AS name_en, td.text AS definition_en, i.cockpit_indicator_sources AS sources,
             s.cockpit_threshold_id AS threshold_id, s.cockpit_threshold_status AS threshold_status,
@@ -61,6 +73,10 @@ export async function loadCatalog(q: Queryable, tenantId: string): Promise<Catal
             s.cockpit_threshold_amber_above AS amber_above, s.cockpit_threshold_red_above AS red_above,
             s.cockpit_threshold_rationale AS rationale, s.cockpit_threshold_approved_at AS approved_at
        FROM sys.sys_cockpit_indicators i
+       LEFT JOIN sys.sys_cockpit_models cm ON cm.cockpit_model_code = $3
+       LEFT JOIN sys.sys_cockpit_model_indicators mi
+              ON mi.cockpit_model_id = cm.cockpit_model_id AND mi.cockpit_indicator_id = i.cockpit_indicator_id
+       LEFT JOIN sys.sys_cockpit_squads sq ON sq.cockpit_squad_id = mi.cockpit_model_indicator_squad_id
        LEFT JOIN sys.sys_reference_translations tn
               ON tn.entity_table = 'sys_cockpit_indicators' AND tn.entity_id = i.cockpit_indicator_id
              AND tn.field = 'name' AND tn.locale = 'en'
@@ -77,9 +93,28 @@ export async function loadCatalog(q: Queryable, tenantId: string): Promise<Catal
           ORDER BY (x.cockpit_threshold_status = 'APPROVATA') DESC, x.cockpit_threshold_valid_from DESC
           LIMIT 1) s ON true
       WHERE i.cockpit_indicator_is_active
-      ORDER BY i.cockpit_indicator_display_order, i.cockpit_indicator_code`,
-    [tenantId],
+        AND ($2::text[] IS NULL OR i.cockpit_indicator_code = ANY($2::text[]))
+        AND ($3::text IS NULL OR mi.cockpit_indicator_id IS NOT NULL)
+      ORDER BY sq.cockpit_squad_display_order NULLS FIRST, 4, i.cockpit_indicator_code`,
+    [tenantId, codes, modelCode],
   );
+  return r.rows;
+}
+
+export interface SquadRow { code: string; kind: string; name: string; name_en: string | null; display_order: number }
+
+/** Le squadre di un modello di cockpit (000564), nell'ordine del modello, con l'inglese. */
+export async function loadSquads(q: Queryable, modelCode: string): Promise<SquadRow[]> {
+  const r = await q.query<SquadRow>(
+    `SELECT s.cockpit_squad_code AS code, s.cockpit_squad_kind AS kind, s.cockpit_squad_name AS name,
+            tn.text AS name_en, s.cockpit_squad_display_order AS display_order
+       FROM sys.sys_cockpit_squads s
+       JOIN sys.sys_cockpit_models m ON m.cockpit_model_id = s.cockpit_squad_model_id
+       LEFT JOIN sys.sys_reference_translations tn
+              ON tn.entity_table = 'sys_cockpit_squads' AND tn.entity_id = s.cockpit_squad_id
+             AND tn.field = 'name' AND tn.locale = 'en'
+      WHERE m.cockpit_model_code = $1
+      ORDER BY s.cockpit_squad_display_order, s.cockpit_squad_code`, [modelCode]);
   return r.rows;
 }
 
@@ -118,13 +153,43 @@ const IN_FORZA = `u.user_type IS DISTINCT FROM 'SERVICE' AND u.user_status IS DI
                    WHERE ce.user_employment_user_id = u.user_id
                      AND ce.user_employment_termination_date <= current_date)`;
 
-type Calculator = (q: Queryable, tenantId: string) => Promise<Measure>;
+/**
+ * Il perimetro di un cockpit di unità (C1 della costruzione, 2026-12-08): l'elenco delle unità
+ * organizzative che guarda. `null` vuol dire tutto il tenant, ed è il cockpit HR.
+ */
+export type Scope = readonly string[] | null;
+
+type Calculator = (q: Queryable, tenantId: string, scope: Scope) => Promise<Measure>;
+
+/** Il perimetro nelle query: sempre il secondo parametro. */
+const S = "$2::uuid[]";
+/** La persona ha oggi un incarico attivo su una posizione di un'unità del perimetro. */
+const PERSONA_IN = (col: string) => `(${S} IS NULL OR EXISTS (
+  SELECT 1 FROM sys.sys_user_position_assignments pa
+    JOIN sys.sys_positions pp ON pp.position_id = pa.user_position_assignment_position_id
+   WHERE pa.user_position_assignment_user_id = ${col} AND pa.user_position_assignment_status = 'ACTIVE'
+     AND pa.user_position_assignment_start_date <= current_date
+     AND (pa.user_position_assignment_end_date IS NULL OR pa.user_position_assignment_end_date >= current_date)
+     AND pp.position_organization_unit_id = ANY(${S})))`;
+/** L'ultimo incarico della persona, anche chiuso, era nel perimetro: serve per chi è uscito. */
+const ULTIMO_INCARICO_IN = (col: string) => `(${S} IS NULL OR (
+  SELECT pp.position_organization_unit_id FROM sys.sys_user_position_assignments pa
+    JOIN sys.sys_positions pp ON pp.position_id = pa.user_position_assignment_position_id
+   WHERE pa.user_position_assignment_user_id = ${col}
+   ORDER BY pa.user_position_assignment_start_date DESC NULLS LAST LIMIT 1) = ANY(${S}))`;
+/** La posizione sta in un'unità del perimetro. */
+const POSIZIONE_IN = (col: string) => `(${S} IS NULL OR EXISTS (
+  SELECT 1 FROM sys.sys_positions sp WHERE sp.position_id = ${col} AND sp.position_organization_unit_id = ANY(${S})))`;
+/** La colonna è l'unità della posizione. */
+const UNITA_IN = (col: string) => `(${S} IS NULL OR ${col} = ANY(${S}))`;
+/** Parametri della query: il perimetro solo quando la query lo usa. */
+const par = (sql: string, t: string, s: Scope): unknown[] => (sql.includes("$2") ? [t, s] : [t]);
 
 /** Quota delle posizioni critiche (attive) il cui miglior candidato è pronto ora. */
-const criticalReadyNow: Calculator = async (q, t) => {
+const criticalReadyNow: Calculator = async (q, t, s) => {
   const r = await q.query<RawMeasure>(
     `SELECT count(*) FILTER (WHERE best_readiness = 'READY_NOW') AS num, count(*) AS den
-       FROM sys.v_critical_role_coverage_live WHERE tenant_id = $1`, [t]);
+       FROM sys.v_critical_role_coverage_live WHERE tenant_id = $1 AND ${POSIZIONE_IN("position_id")}`, [t, s]);
   return quota(r.rows[0]);
 };
 
@@ -133,20 +198,21 @@ const criticalReadyNow: Calculator = async (q, t) => {
  * di un anno fa e quello di oggi, contando i rapporti in corso a quella data (utenze di servizio
  * escluse).
  */
-const exitRate12m: Calculator = async (q, t) => {
+const exitRate12m: Calculator = async (q, t, s) => {
   const r = await q.query<RawMeasure>(
     `WITH rapporti AS (
        SELECT e.user_employment_hire_date AS dal, e.user_employment_termination_date AS al
          FROM sys.sys_user_employment e
          JOIN sys.sys_users u ON u.user_id = e.user_employment_user_id
-        WHERE e.user_employment_tenant_id = $1 AND u.user_type IS DISTINCT FROM 'SERVICE')
+        WHERE e.user_employment_tenant_id = $1 AND u.user_type IS DISTINCT FROM 'SERVICE'
+          AND ${ULTIMO_INCARICO_IN("u.user_id")})
      SELECT (SELECT count(*) FROM rapporti
               WHERE al > current_date - 365 AND al <= current_date) AS num,
             ((SELECT count(*) FROM rapporti
                WHERE (dal IS NULL OR dal <= current_date - 365) AND (al IS NULL OR al > current_date - 365))
            + (SELECT count(*) FROM rapporti
                WHERE (dal IS NULL OR dal <= current_date) AND (al IS NULL OR al > current_date))) / 2.0 AS den`,
-    [t]);
+    [t, s]);
   return quota(r.rows[0]);
 };
 
@@ -193,16 +259,17 @@ const reviewCycleCompletion: Calculator = async (q, t) => {
 };
 
 /** Quota degli obiettivi aperti con la scadenza già passata. */
-const goalsOverdue: Calculator = async (q, t) => {
+const goalsOverdue: Calculator = async (q, t, s) => {
   const r = await q.query<RawMeasure>(
     `SELECT count(*) FILTER (WHERE g.goal_due_date < current_date) AS num, count(*) AS den
        FROM sys.sys_goals g
-      WHERE g.goal_tenant_id = $1 AND g.goal_status NOT IN ('COMPLETED', 'CANCELLED')`, [t]);
+      WHERE g.goal_tenant_id = $1 AND g.goal_status NOT IN ('COMPLETED', 'CANCELLED')
+        AND ${PERSONA_IN("g.goal_owner_user_id")}`, [t, s]);
   return quota(r.rows[0]);
 };
 
 /** Quota delle posizioni attive con un titolare in corso (incarico attivo, una persona in forza). */
-const positionsFilled: Calculator = async (q, t) => {
+const positionsFilled: Calculator = async (q, t, s) => {
   const r = await q.query<RawMeasure>(
     `SELECT count(*) FILTER (WHERE EXISTS (
               SELECT 1 FROM sys.sys_user_position_assignments a
@@ -214,7 +281,8 @@ const positionsFilled: Calculator = async (q, t) => {
                  AND ${IN_FORZA})) AS num,
             count(*) AS den
        FROM sys.sys_positions p
-      WHERE p.position_tenant_id = $1 AND p.position_is_active`, [t]);
+      WHERE p.position_tenant_id = $1 AND p.position_is_active
+        AND ${UNITA_IN("p.position_organization_unit_id")}`, [t, s]);
   return quota(r.rows[0]);
 };
 
@@ -277,15 +345,15 @@ function media(r: RawMeasure | undefined, decimali = 1): Measure {
   };
 }
 
-const uno = async (q: Queryable, sql: string, t: string): Promise<RawMeasure | undefined> =>
-  (await q.query<RawMeasure>(sql, [t])).rows[0];
+const uno = async (q: Queryable, sql: string, t: string, s: Scope = null): Promise<RawMeasure | undefined> =>
+  (await q.query<RawMeasure>(sql, par(sql, t, s))).rows[0];
 
 // ── Talenti e rimpiazzo ────────────────────────────────────────────────────────────────────
 
 /** Posizioni critiche (attive) senza nessun candidato nel pool, a qualsiasi orizzonte. */
-const criticalNoSuccessor: Calculator = async (q, t) => conto(await uno(q,
+const criticalNoSuccessor: Calculator = async (q, t, s) => conto(await uno(q,
   `SELECT count(*) FILTER (WHERE candidates = 0) AS num, count(*) AS den
-     FROM sys.v_critical_role_coverage_live WHERE tenant_id = $1`, t));
+     FROM sys.v_critical_role_coverage_live WHERE tenant_id = $1 AND ${POSIZIONE_IN("position_id")}`, t, s));
 
 /** Giorni dall'ultimo calcolo salvato della copertura dei ruoli critici. */
 const coverageCalcAge: Calculator = async (q, t) => media(await uno(q,
@@ -294,15 +362,15 @@ const coverageCalcAge: Calculator = async (q, t) => media(await uno(q,
      FROM sys.sys_critical_role_coverage_status WHERE critical_role_coverage_status_tenant_id = $1`, t), 0);
 
 /** Persone in forza il cui punteggio di rischio di uscita più recente è nella fascia alta. */
-const flightRiskHigh: Calculator = async (q, t) => conto(await uno(q,
+const flightRiskHigh: Calculator = async (q, t, s) => conto(await uno(q,
   `WITH ultimo AS (
      SELECT DISTINCT ON (f.flight_risk_score_user_id) f.flight_risk_score_band AS fascia, f.flight_risk_score_computed_at AS il
        FROM sys.sys_flight_risk_scores f
        JOIN sys.sys_users u ON u.user_id = f.flight_risk_score_user_id
-      WHERE f.flight_risk_score_tenant_id = $1 AND ${IN_FORZA}
+      WHERE f.flight_risk_score_tenant_id = $1 AND ${IN_FORZA} AND ${PERSONA_IN("u.user_id")}
       ORDER BY f.flight_risk_score_user_id, f.flight_risk_score_computed_at DESC)
    SELECT count(*) FILTER (WHERE fascia = 'HIGH') AS num, count(*) AS den,
-          to_char(max(il), 'YYYY-MM-DD') AS as_of FROM ultimo`, t));
+          to_char(max(il), 'YYYY-MM-DD') AS as_of FROM ultimo`, t, s));
 
 /**
  * La matrice prestazione e potenziale dell'ultimo ciclo chiuso: le valutazioni concluse con le due
@@ -326,37 +394,39 @@ const nineBox = (prest: number, pot: number): Calculator => async (q, t) => cont
 // ── Competenze e formazione ────────────────────────────────────────────────────────────────
 
 /** Quota delle posizioni coperte con requisiti critici il cui titolare ne manca almeno uno. */
-const criticalGapPositions: Calculator = async (q, t) => quota(await uno(q,
+const criticalGapPositions: Calculator = async (q, t, s) => quota(await uno(q,
   `SELECT count(*) FILTER (WHERE NOT cieca AND requisiti_critici_mancanti > 0) AS num,
           count(*) FILTER (WHERE NOT cieca) AS den
-     FROM sys.v_positions_with_critical_skill_gap WHERE tenant_id = $1`, t));
+     FROM sys.v_positions_with_critical_skill_gap WHERE tenant_id = $1 AND ${POSIZIONE_IN("position_id")}`, t, s));
 
 /** Posizioni coperte senza requisiti critici: la lacuna lì non si può misurare. */
-const positionsWithoutRequirements: Calculator = async (q, t) => conto(await uno(q,
+const positionsWithoutRequirements: Calculator = async (q, t, s) => conto(await uno(q,
   `SELECT count(*) FILTER (WHERE cieca) AS num, count(*) AS den
-     FROM sys.v_positions_with_critical_skill_gap WHERE tenant_id = $1`, t));
+     FROM sys.v_positions_with_critical_skill_gap WHERE tenant_id = $1 AND ${POSIZIONE_IN("position_id")}`, t, s));
 
 /** Assegnazioni obbligatorie aperte, di persone in forza, oltre la scadenza. */
-const mandatoryOverdue: Calculator = async (q, t) => conto(await uno(q,
+const mandatoryOverdue: Calculator = async (q, t, s) => conto(await uno(q,
   `SELECT count(*) FILTER (WHERE a.user_learning_assignment_deadline < current_date) AS num, count(*) AS den
      FROM sys.sys_user_learning_assignments a
      JOIN sys.sys_users u ON u.user_id = a.user_learning_assignment_user_id
     WHERE a.user_learning_assignment_tenant_id = $1 AND a.user_learning_assignment_is_mandatory
-      AND a.user_learning_assignment_status NOT IN ('COMPLETED', 'CANCELLED') AND ${IN_FORZA}`, t));
+      AND a.user_learning_assignment_status NOT IN ('COMPLETED', 'CANCELLED') AND ${IN_FORZA}
+      AND ${PERSONA_IN("u.user_id")}`, t, s));
 
 /** Certificazioni valide delle persone in forza che scadono nei prossimi 90 giorni. */
-const certExpiring90d: Calculator = async (q, t) => conto(await uno(q,
+const certExpiring90d: Calculator = async (q, t, s) => conto(await uno(q,
   `SELECT count(*) FILTER (WHERE c.user_certification_expires_date <= current_date + 90) AS num, count(*) AS den
      FROM sys.sys_user_certifications c
      JOIN sys.sys_users u ON u.user_id = c.user_certification_user_id
-    WHERE c.user_certification_tenant_id = $1 AND ${IN_FORZA}
-      AND (c.user_certification_expires_date IS NULL OR c.user_certification_expires_date >= current_date)`, t));
+    WHERE c.user_certification_tenant_id = $1 AND ${IN_FORZA} AND ${PERSONA_IN("u.user_id")}
+      AND (c.user_certification_expires_date IS NULL OR c.user_certification_expires_date >= current_date)`, t, s));
 
 /** Quota delle assegnazioni formative completate sul totale (annullate escluse). */
-const trainingCompletion: Calculator = async (q, t) => quota(await uno(q,
+const trainingCompletion: Calculator = async (q, t, s) => quota(await uno(q,
   `SELECT count(*) FILTER (WHERE user_learning_assignment_status = 'COMPLETED') AS num, count(*) AS den
      FROM sys.sys_user_learning_assignments
-    WHERE user_learning_assignment_tenant_id = $1 AND user_learning_assignment_status <> 'CANCELLED'`, t));
+    WHERE user_learning_assignment_tenant_id = $1 AND user_learning_assignment_status <> 'CANCELLED'
+      AND ${PERSONA_IN("user_learning_assignment_user_id")}`, t, s));
 
 // ── Obiettivi e valutazioni ────────────────────────────────────────────────────────────────
 
@@ -367,7 +437,7 @@ const calibrationsPastDate: Calculator = async (q, t) => conto(await uno(q,
     WHERE calibration_session_tenant_id = $1 AND calibration_session_status IN ('SCHEDULED', 'IN_PROGRESS')`, t));
 
 /** Quota degli obiettivi numerici dell'anno in corso con almeno una misura nel loro periodo. */
-const kpiMeasured: Calculator = async (q, t) => quota(await uno(q,
+const kpiMeasured: Calculator = async (q, t, s) => quota(await uno(q,
   `SELECT count(*) FILTER (WHERE EXISTS (
             SELECT 1 FROM sys.sys_kpi_measurements m
              WHERE m.kpi_measurement_tenant_id = k.kpi_target_tenant_id
@@ -380,7 +450,8 @@ const kpiMeasured: Calculator = async (q, t) => quota(await uno(q,
      FROM sys.sys_kpi_targets k
     WHERE k.kpi_target_tenant_id = $1
       AND k.kpi_target_period_start <= make_date(extract(year FROM current_date)::int, 12, 31)
-      AND k.kpi_target_period_end >= make_date(extract(year FROM current_date)::int, 1, 1)`, t));
+      AND k.kpi_target_period_end >= make_date(extract(year FROM current_date)::int, 1, 1)
+      AND (${S} IS NULL OR ${POSIZIONE_IN("k.kpi_target_position_id")} OR ${PERSONA_IN("k.kpi_target_user_id")})`, t, s));
 
 /** Quota degli obiettivi chiave attivi il cui periodo comprende oggi. */
 const okrCurrent: Calculator = async (q, t) => quota(await uno(q,
@@ -396,8 +467,8 @@ const openRequisitionsAge: Calculator = async (q, t) => media(await uno(q,
     WHERE requisition_tenant_id = $1 AND requisition_status = 'OPEN' AND requisition_opened_on IS NOT NULL`, t));
 
 /** Posizioni attive senza titolare da oltre 90 giorni: lo stesso conto della striscia dell'organico. */
-const vacantOver90d: Calculator = async (q, t) => {
-  const h = await loadHeadcount(q, t);
+const vacantOver90d: Calculator = async (q, t, s) => {
+  const h = await loadHeadcount(q, t, s);
   return conto({ num: h.vacant_over_90, den: h.vacant_positions });
 };
 
@@ -484,11 +555,32 @@ const processesWithoutKpi: Calculator = async (q, t) => conto(await uno(q,
      FROM sys.sys_tenant_processes tp WHERE tp.tenant_process_tenant_id = $1 AND tp.tenant_process_is_active`, t));
 
 /** Quota dei progetti attivi con la data di fine e almeno una fase. */
-const projectsPlanned: Calculator = async (q, t) => quota(await uno(q,
+const projectsPlanned: Calculator = async (q, t, s) => quota(await uno(q,
   `SELECT count(*) FILTER (WHERE pr.project_ends_on IS NOT NULL AND EXISTS (
             SELECT 1 FROM sys.sys_project_phases f WHERE f.project_phase_project_id = pr.project_id)) AS num,
           count(*) AS den
-     FROM sys.sys_projects pr WHERE pr.project_tenant_id = $1 AND pr.project_status = 'ACTIVE'`, t));
+     FROM sys.sys_projects pr WHERE pr.project_tenant_id = $1 AND pr.project_status = 'ACTIVE'
+      AND ${UNITA_IN("pr.project_organization_unit_id")}`, t, s));
+
+// ── Strumenti dei cockpit di unità (costruzione del 2026-12-08) ─────────────────────────────
+
+/** Processi attivi del tenant il cui responsabile è una posizione del perimetro; la base è il tenant. */
+const processesOwned: Calculator = async (q, t, s) => conto(await uno(q,
+  `SELECT count(*) FILTER (WHERE ${POSIZIONE_IN("tp.tenant_process_owner_position_id")}) AS num, count(*) AS den
+     FROM sys.sys_tenant_processes tp WHERE tp.tenant_process_tenant_id = $1 AND tp.tenant_process_is_active`, t, s));
+
+/**
+ * Ore di straordinario approvate (o già esportate e pagate) degli ultimi 90 giorni, divise per le
+ * persone in forza del perimetro.
+ */
+const overtime90dPerHead: Calculator = async (q, t, s) => media(await uno(q,
+  `WITH persone AS (
+     SELECT u.user_id FROM sys.sys_users u WHERE u.user_tenant_id = $1 AND ${IN_FORZA} AND ${PERSONA_IN("u.user_id")})
+   SELECT (SELECT COALESCE(sum(o.overtime_hours), 0) FROM sys.sys_overtime o JOIN persone pe ON pe.user_id = o.overtime_subject_user_id
+            WHERE o.overtime_status IN ('APPROVED', 'EXPORTED', 'PAID')
+              AND o.overtime_date > current_date - 90 AND o.overtime_date <= current_date)
+          / NULLIF((SELECT count(*) FROM persone), 0) AS val,
+          (SELECT count(*) FROM persone) AS den`, t, s));
 
 // ── Amministrazione e retribuzioni ─────────────────────────────────────────────────────────
 
@@ -563,11 +655,12 @@ const complianceExceptions: Calculator = async (q, t) => conto(await uno(q,
           NULL::bigint AS den`, t));
 
 /** Quota dei giorni persona degli ultimi 30 giorni in malattia, ferie o permesso. */
-const absenceRate30d: Calculator = async (q, t) => quota(await uno(q,
+const absenceRate30d: Calculator = async (q, t, s) => quota(await uno(q,
   `SELECT count(*) FILTER (WHERE attendance_status IN ('SICK', 'VACATION', 'PAID_LEAVE')) AS num, count(*) AS den,
           to_char(max(attendance_date), 'YYYY-MM-DD') AS as_of
      FROM sys.sys_attendance
-    WHERE attendance_tenant_id = $1 AND attendance_date > current_date - 30 AND attendance_date <= current_date`, t));
+    WHERE attendance_tenant_id = $1 AND attendance_date > current_date - 30 AND attendance_date <= current_date
+      AND ${PERSONA_IN("attendance_subject_user_id")}`, t, s));
 
 /** I calcoli del cockpit HRMS_MANAGER: tutti i 39 strumenti del catalogo. */
 export const CALCULATORS: Readonly<Record<string, Calculator>> = {
@@ -610,7 +703,196 @@ export const CALCULATORS: Readonly<Record<string, Calculator>> = {
   "HR.AMM.MANDATES_TO_RECONFIRM": mandatesToReconfirm,
   "HR.AMM.COMPLIANCE_EXCEPTIONS": complianceExceptions,
   "HR.AMM.ABSENCE_RATE_30D": absenceRate30d,
+  "UNIT.PRO.PROCESSES_OWNED": processesOwned,
+  "UNIT.AMM.OVERTIME_90D_PER_HEAD": overtime90dPerHead,
 };
+
+/**
+ * Gli strumenti che sanno restringersi al perimetro di un'unità: quelli delle persone e delle
+ * posizioni. Gli altri (scenari, mandati, catalogo dei processi, selezione, retribuzioni) parlano
+ * del tenant e restano del solo cockpit HR; in un cockpit di unità dicono PERIMETRO_NON_SUPPORTATO.
+ */
+export const SCOPED: ReadonlySet<string> = new Set([
+  "HR.TAL.CRITICAL_READY_NOW", "HR.TAL.CRITICAL_NO_SUCCESSOR", "HR.TAL.FLIGHT_RISK_HIGH", "HR.TAL.EXIT_RATE_12M",
+  "HR.COM.CRITICAL_GAP_POSITIONS", "HR.COM.POSITIONS_WITHOUT_REQUIREMENTS", "HR.COM.MANDATORY_OVERDUE",
+  "HR.COM.CERT_EXPIRING_90D", "HR.COM.TRAINING_COMPLETION", "HR.OBV.GOALS_OVERDUE", "HR.OBV.KPI_MEASURED",
+  "HR.SEL.VACANT_OVER_90D", "HR.ORG.POSITIONS_FILLED", "HR.AMM.ABSENCE_RATE_30D", "HR.PRO.PROJECTS_PLANNED",
+  "UNIT.PRO.PROCESSES_OWNED", "UNIT.AMM.OVERTIME_90D_PER_HEAD",
+]);
+
+/**
+ * Gli strumenti di un ruolo ghost che non ha ancora un cockpit: quelli che sanno restringersi al
+ * perimetro, senza il rischio di uscita (spento per tutti da Enzo l'8/12/2026, come nei modelli
+ * delle unità di 000564).
+ */
+export const PERSONE_SENZA_MODELLO: ReadonlySet<string> = new Set(
+  [...SCOPED].filter((c) => c !== "HR.TAL.FLIGHT_RISK_HIGH"),
+);
+
+export interface GhostScopeRow {
+  ghost_unit_id: string; ghost_code: string; ghost_name: string; ghost_kind: string;
+  source_unit_id: string | null; unit_ids: string[];
+}
+
+/**
+ * Il perimetro di un ruolo ghost aperto del tenant: il sottoalbero attivo della sua unità di origine;
+ * per il Capo filiale (che non ha un'unità propria) i sottoalberi delle filiali che serve.
+ * `null` se il ruolo non c'è o è chiuso.
+ */
+export async function loadGhostScope(q: Queryable, t: string, ghostCode: string): Promise<GhostScopeRow | null> {
+  const r = await q.query<GhostScopeRow>(
+    `WITH RECURSIVE g AS (
+       SELECT g.ghost_unit_id, g.ghost_unit_code, g.ghost_unit_name, g.ghost_unit_kind,
+              g.ghost_unit_source_unit_id, g.ghost_unit_source_parent_id
+         FROM sys.sys_ghost_units g
+        WHERE g.ghost_unit_tenant_id = $1 AND g.ghost_unit_code = $2 AND g.ghost_unit_valid_to IS NULL),
+     radici AS (
+       SELECT g.ghost_unit_source_unit_id AS id FROM g WHERE g.ghost_unit_kind <> 'FILIALE' AND g.ghost_unit_source_unit_id IS NOT NULL
+       UNION
+       SELECT f.unit_id FROM g JOIN sys.v_ghost_filiali_servite f
+           ON g.ghost_unit_kind = 'FILIALE' AND f.tenant_id = $1 AND f.ghost_parent_unit_id = g.ghost_unit_source_parent_id),
+     attive AS (
+       SELECT o.organization_unit_id AS id, o.organization_unit_parent_id AS sopra
+         FROM sys.sys_organization_units o
+        WHERE o.organization_unit_tenant_id = $1 AND o.organization_unit_is_active
+          AND (o.organization_unit_effective_to IS NULL OR o.organization_unit_effective_to >= current_date)),
+     albero AS (
+       SELECT a.id, 0 AS prof FROM attive a JOIN radici r ON r.id = a.id
+       UNION
+       SELECT a.id, al.prof + 1 FROM attive a JOIN albero al ON a.sopra = al.id WHERE al.prof < 50)
+     SELECT g.ghost_unit_id, g.ghost_unit_code AS ghost_code, g.ghost_unit_name AS ghost_name,
+            g.ghost_unit_kind AS ghost_kind, g.ghost_unit_source_unit_id AS source_unit_id,
+            COALESCE((SELECT array_agg(DISTINCT id) FROM albero), '{}')::text[] AS unit_ids
+       FROM g`,
+    [t, ghostCode]);
+  return r.rows[0] ?? null;
+}
+
+export interface HolderRow { user_id: string; name: string; unit_name: string }
+
+/**
+ * Chi tiene il ruolo (C5, «come lo vede»): chi dirige un'unità in testa al perimetro, cioè
+ * un'unità del perimetro il cui padre ne è fuori. Per una divisione è il suo direttore, per il
+ * Capo filiale il responsabile di ogni filiale servita. Solo persone in forza, in ordine di cognome.
+ */
+export async function loadHolders(q: Queryable, t: string, unitIds: string[]): Promise<HolderRow[]> {
+  if (unitIds.length === 0) return [];
+  const r = await q.query<HolderRow>(
+    `SELECT DISTINCT ON (u.user_last_name, u.user_first_name, u.user_id)
+            u.user_id,
+            CASE WHEN u.user_last_name IS NOT NULL AND u.user_first_name IS NOT NULL
+                   THEN u.user_last_name || ', ' || u.user_first_name
+                 ELSE u.user_display_name END AS name,
+            o.organization_unit_name AS unit_name
+       FROM sys.sys_organization_units o
+       JOIN sys.sys_users u ON u.user_id = o.organization_unit_manager_user_id AND u.user_tenant_id = $1
+      WHERE o.organization_unit_tenant_id = $1
+        AND o.organization_unit_id = ANY($2::uuid[])
+        AND (o.organization_unit_parent_id IS NULL OR NOT (o.organization_unit_parent_id = ANY($2::uuid[])))
+        AND ${personaInForza("u")}
+      ORDER BY u.user_last_name, u.user_first_name, u.user_id, o.organization_unit_name`,
+    [t, unitIds]);
+  return r.rows;
+}
+
+/**
+ * Il perimetro del ruolo visto da una persona che lo tiene: le unità del perimetro che dirige e il
+ * loro sottoalbero dentro il perimetro (la sua catena, ADR-0036). Vuoto se non ne dirige nessuna.
+ */
+export function holderScope(rows: { id: string; parent: string | null; manager: string | null }[], userId: string): string[] {
+  const figli = new Map<string, string[]>();
+  for (const r of rows) if (r.parent) figli.set(r.parent, [...(figli.get(r.parent) ?? []), r.id]);
+  const visti = new Set<string>();
+  const coda = rows.filter((r) => r.manager === userId).map((r) => r.id);
+  while (coda.length > 0) {
+    const id = coda.pop()!;
+    if (visti.has(id)) continue;
+    visti.add(id);
+    coda.push(...(figli.get(id) ?? []));
+  }
+  return [...visti];
+}
+
+/** Le unità del perimetro con il padre e chi le dirige: servono a {@link holderScope}. */
+export async function loadScopeUnits(q: Queryable, t: string, unitIds: string[]): Promise<{ id: string; parent: string | null; manager: string | null }[]> {
+  if (unitIds.length === 0) return [];
+  const r = await q.query<{ id: string; parent: string | null; manager: string | null }>(
+    `SELECT o.organization_unit_id::text AS id, o.organization_unit_parent_id::text AS parent,
+            o.organization_unit_manager_user_id::text AS manager
+       FROM sys.sys_organization_units o
+      WHERE o.organization_unit_tenant_id = $1 AND o.organization_unit_id = ANY($2::uuid[])`,
+    [t, unitIds]);
+  return r.rows;
+}
+
+export interface UnitKpiRow {
+  target_id: string; kpi_id: string; kpi_code: string; name: string; name_en: string | null;
+  unit: string | null; polarity: string | null; position_code: string; position_title: string;
+  unit_name: string | null; target: string; minimum: string | null; stretch: string | null;
+  period_start: string; period_end: string; value: string | null; measured_period: string | null;
+  recorded_at: Date | null; history: { period: string; value: number }[];
+  squad: string; is_primary: boolean; display_order: number;
+}
+
+/**
+ * Gli obiettivi di business in vigore oggi sulle posizioni attive del perimetro, con l'ultima misura
+ * della stessa posizione e le misure degli ultimi 12 mesi. L'unità di misura è quella dell'obiettivo,
+ * altrimenti quella dell'indicatore. La squadra e il parametro di volo vengono dall'aggancio nel
+ * cockpit del tenant (000564); un obiettivo senza aggancio va negli «Obiettivi dell'unità», oppure
+ * resta fuori se il modello mostra solo gli agganciati (vertice, direzione generale).
+ */
+export async function loadUnitKpis(
+  q: Queryable, t: string, s: readonly string[], deploymentId: string | null, soloAgganciati: boolean,
+): Promise<UnitKpiRow[]> {
+  const r = await q.query<UnitKpiRow>(
+    `SELECT k.kpi_target_id AS target_id, d.kpi_definition_id AS kpi_id, d.kpi_definition_code AS kpi_code,
+            d.kpi_definition_name AS name, tn.text AS name_en,
+            COALESCE(k.kpi_target_unit, d.kpi_definition_unit) AS unit, d.kpi_definition_polarity AS polarity,
+            p.position_code, p.position_title, o.organization_unit_name AS unit_name,
+            k.kpi_target_target_value::text AS target, k.kpi_target_minimum_value::text AS minimum,
+            k.kpi_target_stretch_value::text AS stretch,
+            to_char(k.kpi_target_period_start, 'YYYY-MM-DD') AS period_start,
+            to_char(k.kpi_target_period_end, 'YYYY-MM-DD') AS period_end,
+            ul.value, ul.measured_period, ul.recorded_at,
+            COALESCE(st.history, '[]'::json) AS history,
+            COALESCE(sq.cockpit_squad_code, 'OBIETTIVI_UNITA') AS squad,
+            COALESCE(ag.cockpit_deployment_kpi_is_primary, false) AS is_primary,
+            COALESCE(ag.cockpit_deployment_kpi_order, 0) AS display_order
+       FROM sys.sys_kpi_targets k
+       JOIN sys.sys_kpi_definitions d ON d.kpi_definition_id = k.kpi_target_kpi_id
+       JOIN sys.sys_positions p ON p.position_id = k.kpi_target_position_id AND p.position_is_active
+       LEFT JOIN sys.sys_organization_units o ON o.organization_unit_id = p.position_organization_unit_id
+       LEFT JOIN sys.sys_cockpit_deployment_kpis ag
+              ON ag.cockpit_deployment_id = $3::uuid AND ag.cockpit_deployment_kpi_definition_id = d.kpi_definition_id
+       LEFT JOIN sys.sys_cockpit_squads sq ON sq.cockpit_squad_id = ag.cockpit_deployment_kpi_squad_id
+       LEFT JOIN sys.sys_reference_translations tn
+              ON tn.entity_table = 'sys_kpi_definitions' AND tn.entity_id = d.kpi_definition_id
+             AND tn.field = 'name' AND tn.locale = 'en'
+       LEFT JOIN LATERAL (
+         SELECT m.kpi_measurement_value::text AS value, to_char(m.kpi_measurement_period_start, 'YYYY-MM') AS measured_period,
+                m.kpi_measurement_recorded_at AS recorded_at
+           FROM sys.sys_kpi_measurements m
+          WHERE m.kpi_measurement_tenant_id = $1 AND m.kpi_measurement_kpi_id = k.kpi_target_kpi_id
+            AND m.kpi_measurement_position_id = k.kpi_target_position_id
+            AND m.kpi_measurement_period_start <= current_date
+          ORDER BY m.kpi_measurement_period_start DESC LIMIT 1) ul ON true
+       LEFT JOIN LATERAL (
+         SELECT json_agg(json_build_object('period', x.periodo, 'value', x.valore) ORDER BY x.periodo) AS history
+           FROM (SELECT to_char(m.kpi_measurement_period_start, 'YYYY-MM') AS periodo, m.kpi_measurement_value::float8 AS valore
+                   FROM sys.sys_kpi_measurements m
+                  WHERE m.kpi_measurement_tenant_id = $1 AND m.kpi_measurement_kpi_id = k.kpi_target_kpi_id
+                    AND m.kpi_measurement_position_id = k.kpi_target_position_id
+                    AND m.kpi_measurement_period_start <= current_date
+                  ORDER BY m.kpi_measurement_period_start DESC LIMIT 12) x) st ON true
+      WHERE k.kpi_target_tenant_id = $1 AND k.kpi_target_position_id IS NOT NULL
+        AND k.kpi_target_period_start <= current_date AND k.kpi_target_period_end >= current_date
+        AND p.position_organization_unit_id = ANY($2::uuid[])
+        AND (NOT $4::boolean OR ag.cockpit_deployment_kpi_id IS NOT NULL)
+      ORDER BY sq.cockpit_squad_display_order NULLS LAST, ag.cockpit_deployment_kpi_order NULLS LAST,
+               o.organization_unit_name NULLS LAST, p.position_code, d.kpi_definition_code`,
+    [t, s, deploymentId, soloAgganciati]);
+  return r.rows;
+}
 
 export interface HeadcountRow {
   active_people: string; former_employees: string; active_positions: string; vacant_positions: string;
@@ -625,13 +907,13 @@ export interface HeadcountRow {
  * livelli dell'albero, riporti diretti per responsabile, età e anzianità medie, genere, contratti a
  * termine (contratti attivi di tipo `fixed_term`, la stessa regola di `sys.v_quota_contratti_a_termine`). Una query sola, tutta sul tenant.
  */
-export async function loadHeadcount(q: Queryable, t: string): Promise<HeadcountRow> {
+export async function loadHeadcount(q: Queryable, t: string, s: Scope = null): Promise<HeadcountRow> {
   const r = await q.query<HeadcountRow>(
     `WITH RECURSIVE persone AS (
-       SELECT u.user_id FROM sys.sys_users u WHERE u.user_tenant_id = $1 AND ${IN_FORZA}),
+       SELECT u.user_id FROM sys.sys_users u WHERE u.user_tenant_id = $1 AND ${IN_FORZA} AND ${PERSONA_IN("u.user_id")}),
      ex AS (
        SELECT count(*) AS c FROM sys.sys_users u
-        WHERE u.user_tenant_id = $1 AND u.user_type IS DISTINCT FROM 'SERVICE'
+        WHERE u.user_tenant_id = $1 AND u.user_type IS DISTINCT FROM 'SERVICE' AND ${ULTIMO_INCARICO_IN("u.user_id")}
           AND (u.user_status = 'DEACTIVATED'
                OR EXISTS (SELECT 1 FROM sys.sys_user_employment ce
                            WHERE ce.user_employment_user_id = u.user_id
@@ -639,7 +921,8 @@ export async function loadHeadcount(q: Queryable, t: string): Promise<HeadcountR
      pos AS (
        SELECT p.position_id, p.position_reports_to_position_id AS sopra,
               COALESCE(p.position_effective_from, p.created_at::date) AS dal
-         FROM sys.sys_positions p WHERE p.position_tenant_id = $1 AND p.position_is_active),
+         FROM sys.sys_positions p WHERE p.position_tenant_id = $1 AND p.position_is_active
+          AND ${UNITA_IN("p.position_organization_unit_id")}),
      titolari AS (
        SELECT DISTINCT a.user_position_assignment_position_id AS position_id
          FROM sys.sys_user_position_assignments a
@@ -661,7 +944,8 @@ export async function loadHeadcount(q: Queryable, t: string): Promise<HeadcountR
        SELECT o.organization_unit_id AS id, o.organization_unit_parent_id AS sopra
          FROM sys.sys_organization_units o
         WHERE o.organization_unit_tenant_id = $1 AND o.organization_unit_is_active
-          AND (o.organization_unit_effective_to IS NULL OR o.organization_unit_effective_to >= current_date)),
+          AND (o.organization_unit_effective_to IS NULL OR o.organization_unit_effective_to >= current_date)
+          AND ${UNITA_IN("o.organization_unit_id")}),
      albero AS (
        SELECT x.id, 1 AS livello FROM unita x
         WHERE x.sopra IS NULL OR NOT EXISTS (SELECT 1 FROM unita y WHERE y.id = x.sopra)
@@ -696,7 +980,7 @@ export async function loadHeadcount(q: Queryable, t: string): Promise<HeadcountR
             (SELECT count(*) FROM anagrafica WHERE genere IS NOT NULL AND genere <> '' AND genere NOT IN ('MALE', 'M', 'FEMALE', 'F')) AS gender_other,
             (SELECT count(*) FROM contratti WHERE tipo = 'fixed_term') AS fixed_term,
             (SELECT count(*) FROM contratti) AS employments`,
-    [t],
+    [t, s],
   );
   const row = r.rows[0];
   if (!row) throw new Error("loadHeadcount: nessuna riga");
@@ -786,6 +1070,23 @@ export async function loadCockpitRoles(q: Queryable, t: string): Promise<Cockpit
     [t],
   );
   return r.rows;
+}
+
+export interface GhostDeploymentRow {
+  deployment_id: string; model_code: string; status: string; model_scope: string; kpi_mode: string;
+}
+
+/** Il cockpit vivo (non ritirato) di un ruolo ghost del tenant, se c'è. */
+export async function findGhostDeployment(q: Queryable, t: string, ghostCode: string): Promise<GhostDeploymentRow | null> {
+  const r = await q.query<GhostDeploymentRow>(
+    `SELECT d.cockpit_deployment_id AS deployment_id, m.cockpit_model_code AS model_code,
+            d.cockpit_deployment_status AS status, m.cockpit_model_scope AS model_scope,
+            m.cockpit_model_kpi_mode AS kpi_mode
+       FROM sys.sys_cockpit_deployments d
+       JOIN sys.sys_cockpit_models m ON m.cockpit_model_id = d.cockpit_deployment_model_id
+      WHERE d.cockpit_deployment_tenant_id = $1 AND d.cockpit_deployment_ghost_code = $2
+        AND d.cockpit_deployment_status <> 'RITIRATO'`, [t, ghostCode]);
+  return r.rows[0] ?? null;
 }
 
 export interface DeploymentRow { tenant_id: string; status: string; ghost_open: boolean }

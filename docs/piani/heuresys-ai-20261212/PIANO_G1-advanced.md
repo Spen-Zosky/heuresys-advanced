@@ -16,7 +16,7 @@ Mandato rev. 2 di Enzo del 12/12/2026 (`Mandato_Claude_Heuresys.md`, SHA-256 `ac
 | A-G1-2 | Stati e autorità del lotto KPI (O1) | Claude A | diagramma con stati, autorità di ogni passaggio e rami laterali, con il file che oggi realizza ciascun passaggio | fatta in bozza (sezione 2) |
 | A-G1-3 | Mappa dati e registri da riusare | Claude A | per ogni oggetto del flusso la tabella o il file esistente; nessuna seconda coda | fatta in bozza (sezione 3) |
 | A-G1-4 | Decisioni architetturali brevi sulle incompatibilità | Claude A | una decisione per incompatibilità, con alternativa scartata e motivo | fatta in bozza (sezione 4) |
-| A-G1-5 | Banco isolato con due tenant sintetici e fixture versionate (X-03) | Claude A | database usa-e-getta col segno di copia, due tenant inventati, tre profili; verifica di endpoint e identità prima della prima mutazione; uscita esterna spenta | progettato (sezione 5), non eseguito |
+| A-G1-5 | Banco isolato con due tenant sintetici e fixture versionate (X-03) | Claude A | database usa-e-getta col segno di copia, due tenant inventati, tre profili; verifica di endpoint e identità prima della prima mutazione; uscita esterna spenta | fixture e seminatore scritti (`db/scripts/banco-ai/`, tipi verdi), esecuzione in attesa della finestra (sezione 5.1) |
 | A-G1-6 | Perimetro di scrittura e condizioni di stop | Claude A | elenco di path, esclusioni, stop | fatta (sezione 6) |
 | A-G1-7 | Revisione del contratto Datastore→Advanced lato consumatore (D-01) | Claude A come revisore | test di contratto v0.2/v0.3 lato consumatore, senza cambiare il produttore | aspetta il writer D |
 
@@ -82,8 +82,23 @@ osservato ─▶ proposta pronta ─▶ attesa decisione ─▶ decisione regist
 - **Uscita esterna:** nessun modello chiamato nelle prove dell'esecutore (prove pure e di integrazione sull'API); nessun invio, nessun provider.
 - **Se l'isolamento non si prova:** solo prove pure e in sola lettura, come da mandato.
 
+### 5.1 Esecuzione (ripresa del 12/12, d'intesa con il governatore della CI)
+
+Simulazione scritta prima di eseguire. Deve già essere vero: nessuna corsa in volo su `heuresys_ci` (cluster `ci`, porta 5436, `pg_lsclusters`) e `runner-ci` libero in `governo.py`; il filtro dei permessi della VM ammette `createdb`/`psql` verso il 5436 (al 12/12 17:21 UTC no: si aspetta l'avviso del coordinatore, non si aggira).
+
+| Passo | Comando | Effetto | Prova che può fallire |
+|---|---|---|---|
+| B-1 | `governo.py prenota prendi runner-ci …`, poi `ENV_FILE=/etc/heuresys-runner.env REHEARSAL_PGPORT=5436 bash db/scripts/ci-rehearsal.sh --keep`, poi `prenota rilascia` | copia di `heuresys_ci` (strumento del repo: copia di file, ACL replicata, catena applicata, sentinelle) | la prova generale esce 1 se la catena o le sentinelle cadono; rifiuta se `heuresys_ci` ha connessioni |
+| B-2 | `ALTER DATABASE <heuresys_rehearsal_…> RENAME TO heuresys_banco_ai_1` | il banco ha il suo nome, fuori dallo spazio che la prova generale ripulisce | — |
+| B-3 | `semina-banco.mts` **prima** del commento | nessuna scrittura | deve uscire «rifiutato» (manca il commento COPIA): rosso visto prima |
+| B-4 | `COMMENT ON DATABASE heuresys_banco_ai_1 IS 'COPIA banco HEURESYS-AI-20261212 corsia A'` | segno di copia | — |
+| B-5 | `semina-banco.mts` due volte | prima corsa: due tenant con `provisionTenant`, tre profili; seconda: `scritture: false` | post-condizione: nessun profilo del banco fuori da BANCO_ALFA/BANCO_BETA |
+| B-6 | a fine lotto, chi l'ha aperto lo chiude (copia di prova, regola del 05/12) | spazio restituito | nessuna connessione aperta prima di chiudere |
+
+Limite dichiarato: la copia di `heuresys_ci` contiene anche i tenant di sempre; le prove del banco leggono e scrivono solo BANCO_ALFA e BANCO_BETA, e le fixture (`db/scripts/banco-ai/fixture-tenant-sintetici.json`) non copiano righe da RTL. I profili hanno il ruolo per la prova, non una posizione: il banco non ha un modello organizzativo, e una prova che dipende dalla catena delle unità lo dichiara non provabile qui.
+
 ## 6. Perimetro di scrittura e stop
 
-- **Scrive:** `docs/piani/heuresys-ai-20261212/**`; dopo G1, `apps/api/src/modules/approvals/effects/kpi-definition.ts` (nuovo) e la sua registrazione in `effects/index.ts`; `apps/agent-gateway/src/approval-bridge.ts` e `write-gate.ts` per l'interruttore; test nuovi.
+- **Scrive:** `docs/piani/heuresys-ai-20261212/**`; `db/scripts/banco-ai/**` (banco, cartella nuova); `db/scripts/pacchetto/manifesto-consegna*.mjs`, `accogli-pacchetto.mjs` e `contratto/consegna/**` per il consumatore `/1`+`/2` (DA-D1 a); dopo G1, `apps/api/src/modules/approvals/effects/kpi-definition.ts` (nuovo) e la sua registrazione in `effects/index.ts`; `apps/agent-gateway/src/approval-bridge.ts` e `write-gate.ts` per l'interruttore; test nuovi.
 - **Non scrive:** `apps/api/src/modules/kpi-measurements/**`, `cockpit/**` (#785); le viste dei processi (#802); `db/migrations/**` senza numero prenotato; il checkout condiviso `~/heuresys-advanced`; il repo del datastore.
 - **Stop:** owner condiviso o incerto su un file; un'altra PR che tocca gli stessi file; isolamento non provato; qualunque passo che porterebbe a merge, rilascio, dati reali o invio.

@@ -113,6 +113,12 @@ describe("O1: proposta di modifica di un indicatore, decisa dalla persona, appli
     expect(await codice(proponiModificaKpi(bertoli, { kpiDefinitionId: kpiId, modifiche: { unit: "giorni" }, motivo: "x" }))).toBe("NOT_FOUND");
   });
 
+  it("ROSSO, D-8: un gettone d'agente non crea la proposta, nemmeno con i ruoli pieni della persona; una versione vista vecchia è 409", async () => {
+    const agente = { ...alfieri, roles: ["USER"], agente: { codice: "assistente-hr", compito: "kpi", ruoliPieni: alfieri.roles } } as unknown as ActorContext;
+    expect(await codice(proponiModificaKpi(agente, { kpiDefinitionId: kpiId, modifiche: { unit: "giorni" }, motivo: "x" }))).toBe("KPI_PROPOSAL_PERSON_ONLY");
+    expect(await codice(proponiModificaKpi(alfieri, { kpiDefinitionId: kpiId, modifiche: { unit: "giorni" }, motivo: "x", versioneVista: "2000-01-01T00:00:00.000000Z" }))).toBe("KPI_PROPOSAL_STALE");
+  });
+
   it("ROSSO, decisore: deciso da un agente, o da qualcuno che non è chi ha chiesto, o con il permesso revocato, non si applica", async () => {
     // un agente della persona decide: la firma resta sul passo e l'effetto rifiuta
     const r1 = await proponiModificaKpi(alfieri, { kpiDefinitionId: kpiId, modifiche: { unit: "ore" }, motivo: "unità" });

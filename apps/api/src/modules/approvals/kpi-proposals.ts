@@ -6,10 +6,10 @@
  * la persona collegata), e nei metadati ciò che serve all'effetto deterministico per decidere se è ancora valida:
  * versione e impronta dell'indicatore al momento della proposta, le modifiche, il motivo, la scadenza.
  *
- * Proporre non scrive sull'indicatore. Può proporre chi, come persona, ha `kpi:update`: anche un agente per conto
- * della persona (ADR-0050 D6: per le letture e la preparazione contano i ruoli pieni della persona), perché la
- * scrittura parte solo dalla decisione della persona e la ricontrolla l'effetto. Solo indicatori del proprio
- * tenant: gli indicatori globali non si toccano da qui.
+ * Proporre non scrive sull'indicatore. Propone solo una persona con `kpi:update`, nella sua sessione: un agente no
+ * (decisione D-8 del lotto, ADR-0050 D6 alla lettera). L'assistente prepara il contenuto; la richiesta nasce al clic
+ * «Consenti» della persona, e la scrittura solo dalla sua decisione, ricontrollata dall'effetto. Solo indicatori del
+ * proprio tenant: gli indicatori globali non si toccano da qui.
  */
 import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from "../../errors/index.js";
 import { pool } from "../../db/client.js";
@@ -31,13 +31,17 @@ export interface ProponiModificaKpi {
   modifiche: ModificheKpi;
   motivo: string;
   durataMinuti?: number;
+  /** La versione che la persona aveva davanti quando ha consentito: se l'indicatore è cambiato, 409. */
+  versioneVista?: string;
   /** Chi l'ha preparata, per chi legge la richiesta (per esempio «assistente-hr»). */
   origine?: string;
 }
 
 export async function proponiModificaKpi(a: ActorContext, input: ProponiModificaKpi): Promise<ApprovalRequest> {
-  const ruoliDellaPersona = a.agente?.ruoliPieni ? [...a.agente.ruoliPieni] : a.roles;
-  if (!userHasPermission({ roles: ruoliDellaPersona }, "kpi:update")) {
+  // D-8 (scheda del lotto): ADR-0050 D6 alla lettera, un agente non crea la richiesta; la crea la persona, anche
+  // quando è il gateway a chiamare al suo clic «Consenti», con la sessione di lei.
+  if (a.agente) throw new ForbiddenError("La proposta la crea la persona, non un agente (ADR-0050 D6)", "KPI_PROPOSAL_PERSON_ONLY");
+  if (!userHasPermission({ roles: a.roles }, "kpi:update")) {
     throw new ForbiddenError("Missing permission: kpi:update", "FORBIDDEN");
   }
   if (!a.tenantId) throw new ForbiddenError("Una proposta su un indicatore nasce nel tenant di chi la chiede", "KPI_PROPOSAL_NO_TENANT");
@@ -59,6 +63,9 @@ export async function proponiModificaKpi(a: ActorContext, input: ProponiModifica
 
   const stato = await statoKpi(pool, a.tenantId, input.kpiDefinitionId, campi);
   if (!stato) throw new NotFoundError("KpiDefinition");
+  if (input.versioneVista !== undefined && input.versioneVista !== stato.versione) {
+    throw new ConflictError("L'indicatore è cambiato dopo che la proposta è stata mostrata: va rivista", "KPI_PROPOSAL_STALE");
+  }
   if (campi.every((c) => (stato.valori[c] ?? null) === (input.modifiche[c] ?? null))) {
     throw new ConflictError("La proposta non cambia niente", "KPI_PROPOSAL_NOOP");
   }
@@ -81,7 +88,7 @@ export async function proponiModificaKpi(a: ActorContext, input: ProponiModifica
     metadata: {
       propostaKpi: proposta,
       prima: stato.valori,
-      origine: input.origine ?? (a.agente ? `agente ${a.agente.codice}` : "persona"),
+      origine: input.origine ?? "persona",
     },
   } as Parameters<typeof approvalService.createRequest>[1]);
 }

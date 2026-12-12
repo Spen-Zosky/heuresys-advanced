@@ -53,6 +53,8 @@ import {
 } from "./limiti.js";
 import { DbRegistroCapacita } from "./capacita.js";
 import { runHrAgent } from "./sdk-agent.js";
+import { applicaKpiDurevole, kpiDurevoleAcceso, messaggioPerIlModello, richiestaKpiDaChiamata } from "./kpi-durevole.js";
+import { bareToolName } from "./mcp-tool-names.js";
 import { servi, type RichiestaProposta } from "./research-propose.js";
 import { giudica, LottoNonValido, traduciMotivi } from "./consolidation-propose.js";
 import type { GatePrincipal } from "./write-gate.js";
@@ -293,7 +295,23 @@ const server = createServer(async (req, res) => {
         res.end(JSON.stringify({ ok: true, resolved: false, status: registrata.status }));
         return;
       }
-      const esito = approvals.resolveAs(approvalId, decision as ApprovalDecision, chi);
+      // HEURESYS-AI-20261212, O1 (kpi-durevole.ts, interruttore spento per difetto): la modifica di un indicatore
+      // consentita dalla persona diventa un'approvazione durevole, creata, decisa e applicata con la sessione di lei;
+      // al modello torna l'esito, non il permesso di scrivere.
+      let applicataAltrove: string | undefined;
+      if (decision === "allow" && kpiDurevoleAcceso()) {
+        const contesto = approvals.contesto(approvalId, chi);
+        const richiesta = contesto ? richiestaKpiDaChiamata(bareToolName(contesto.tool), contesto.input) : null;
+        if (richiesta) {
+          const durevole = await applicaKpiDurevole(HEURESYS_API, {
+            cookieAccess: approvatore,
+            cookieCsrf: parseCookies(req.headers.cookie).get("hrx_csrf") ?? "",
+            csrfHeader: typeof req.headers["x-csrf-token"] === "string" ? req.headers["x-csrf-token"] : "",
+          }, richiesta);
+          applicataAltrove = messaggioPerIlModello(durevole);
+        }
+      }
+      const esito = approvals.resolveAs(approvalId, decision as ApprovalDecision, chi, applicataAltrove);
       if (esito === "not-owner") {
         res.writeHead(403, { "content-type": "application/json" });
         res.end(JSON.stringify({ error: "APPROVER_NOT_REQUESTER", resolved: false }));

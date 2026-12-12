@@ -6,7 +6,7 @@
  * dalle impronte; la durata si accorcia al gettone; una proposta che non si salva è negata.
  */
 import { describe, it, expect } from "vitest";
-import { ApprovalRegistry } from "../src/approval-bridge.js";
+import { ApprovalRegistry, type Decisione } from "../src/approval-bridge.js";
 import { ContatorePersone } from "../src/persone-distinte.js";
 import { eseguiGiro, MARGINE_GETTONE_MS, type ChiamataGiro, type OpzioniEsecuzione, type RegistroGiro } from "../src/giro.js";
 import type { Evento, MotivoArresto, StatoAttivita } from "../src/conversazione.js";
@@ -260,7 +260,7 @@ describe("T6b — le proposte", () => {
   it("la proposta si salva prima di mostrarla, con scadenza non oltre il gettone; l'attività va IN_ATTESA e torna IN_CORSO", async () => {
     const reg = new RegistroFinto({ id: CONV, sdkSessionRef: null, personsSeen: [] });
     const scadenza = Date.now() + 40_000;
-    let decisione: boolean | undefined;
+    let decisione: Decisione | undefined;
     const { d, scritti } = deps(reg, async function* (o) {
       const attesa = o.approve({ tool: "mcp__heuresys__hrx_update_user", input: { note: "x" }, classe: "write", personeDistinte: 3 });
       // la persona approva dalla finestra (qui: dal registro in memoria)
@@ -285,7 +285,7 @@ describe("T6b — le proposte", () => {
   it("una proposta che non si salva è negata e non si mostra", async () => {
     const reg = new RegistroFinto({ id: CONV, sdkSessionRef: null, personsSeen: [] });
     reg.rifiutaProposte = true;
-    let decisione: boolean | undefined;
+    let decisione: Decisione | undefined;
     const { d, scritti } = deps(reg, async function* (o) {
       decisione = await o.approve({ tool: "mcp__heuresys__hrx_update_user", input: {}, classe: "write" });
       yield risultato("niente");

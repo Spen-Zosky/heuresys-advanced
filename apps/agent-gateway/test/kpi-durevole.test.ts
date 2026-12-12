@@ -1,0 +1,90 @@
+/**
+ * kpi-durevole.test.ts — HEURESYS-AI-20261212, O1: il percorso durevole delle modifiche di un indicatore (gateway).
+ * Puro: il fetch è finto e registra ogni chiamata; si prova che cosa il gateway manda all'API e con quale sessione.
+ */
+import { describe, it, expect } from "vitest";
+import { ApprovalRegistry } from "../src/approval-bridge.js";
+import { makeCanUseTool } from "../src/write-gate.js";
+import { MemoryAuditSink } from "../src/audit-sink.js";
+import {
+  applicaKpiDurevole, kpiDurevoleAcceso, messaggioPerIlModello, richiestaKpiDaChiamata, STRUMENTO_KPI,
+} from "../src/kpi-durevole.js";
+
+const KPI = "11111111-2222-4333-8444-555555555555";
+const PERSONA = { cookieAccess: "acc", cookieCsrf: "csrf", csrfHeader: "csrf" };
+
+function fetchFinto(risposte: Record<string, { status: number; body: unknown }>) {
+  const chiamate: { method: string; url: string; headers: Record<string, string>; body?: string }[] = [];
+  const f = async (url: string, init: { method: string; headers: Record<string, string>; body?: string }) => {
+    chiamate.push({ url, ...init });
+    const chiave = `${init.method} ${url.replace(/^https?:\/\/[^/]+/, "")}`;
+    const r = Object.entries(risposte).find(([k]) => chiave.startsWith(k))?.[1] ?? { status: 500, body: {} };
+    return { ok: r.status < 300, status: r.status, json: async () => r.body };
+  };
+  return { f, chiamate };
+}
+
+describe("O1, gateway: percorso durevole della modifica di un indicatore", () => {
+  it("l'interruttore è spento per difetto", () => {
+    expect(kpiDurevoleAcceso({})).toBe(false);
+    expect(kpiDurevoleAcceso({ AGENT_GATEWAY_KPI_DUREVOLE: "1" })).toBe(true);
+  });
+
+  it("passa dal percorso durevole solo la modifica di un indicatore esistente con campi ammessi", () => {
+    expect(richiestaKpiDaChiamata(STRUMENTO_KPI, { id: KPI, payload: { description: "nuova" } })?.kpiDefinitionId).toBe(KPI);
+    expect(richiestaKpiDaChiamata(STRUMENTO_KPI, { payload: { name: "nuovo" } })).toBeNull(); // creazione
+    expect(richiestaKpiDaChiamata(STRUMENTO_KPI, { id: KPI, payload: { metadata: {} } })).toBeNull(); // campo non ammesso
+    expect(richiestaKpiDaChiamata("hrx_positions_upsert", { id: KPI, payload: { name: "x" } })).toBeNull();
+  });
+
+  it("VERDE: proposta, decisione e applicazione con i cookie della persona, e la ricevuta torna al modello", async () => {
+    const { f, chiamate } = fetchFinto({
+      "POST /v1/approvals/kpi-proposals": { status: 200, body: { approvalRequestId: "r1" } },
+      "GET /v1/approvals/r1": { status: 200, body: { steps: [{ approvalStepId: "s1" }], metadata: { ricevutaKpi: { decisaDa: "u1" } } } },
+      "POST /v1/approvals/r1/steps/s1/decide": { status: 200, body: {} },
+      "POST /v1/approvals/r1/apply": { status: 200, body: {} },
+    });
+    const e = await applicaKpiDurevole("http://api", PERSONA, richiestaKpiDaChiamata(STRUMENTO_KPI, { id: KPI, payload: { unit: "giorni" } })!, f);
+    expect(e).toEqual({ ok: true, approvalRequestId: "r1", ricevuta: { decisaDa: "u1" } });
+    expect(chiamate.map((c) => `${c.method} ${c.url}`)).toEqual([
+      "POST http://api/v1/approvals/kpi-proposals", "GET http://api/v1/approvals/r1",
+      "POST http://api/v1/approvals/r1/steps/s1/decide", "POST http://api/v1/approvals/r1/apply", "GET http://api/v1/approvals/r1",
+    ]);
+    expect(chiamate.every((c) => c.headers["cookie"] === "hrx_access=acc; hrx_csrf=csrf" && !("authorization" in c.headers))).toBe(true);
+    expect(messaggioPerIlModello(e)).toContain("non ripeterla");
+  });
+
+  it("ROSSO: se l'apply è obsoleto non si scrive e il modello lo sa; se la proposta è rifiutata ci si ferma lì", async () => {
+    const obsoleta = fetchFinto({
+      "POST /v1/approvals/kpi-proposals": { status: 200, body: { approvalRequestId: "r2" } },
+      "GET /v1/approvals/r2": { status: 200, body: { steps: [{ approvalStepId: "s2" }] } },
+      "POST /v1/approvals/r2/steps/s2/decide": { status: 200, body: {} },
+      "POST /v1/approvals/r2/apply": { status: 409, body: { error: { code: "KPI_PROPOSAL_STALE" } } },
+    });
+    const e = await applicaKpiDurevole("http://api", PERSONA, { kpiDefinitionId: KPI, modifiche: { unit: "x" }, motivo: "m" }, obsoleta.f);
+    expect(e).toMatchObject({ ok: false, passo: "applicazione", codice: "KPI_PROPOSAL_STALE" });
+    expect(messaggioPerIlModello(e)).toContain("niente è stato scritto");
+
+    const rifiutata = fetchFinto({ "POST /v1/approvals/kpi-proposals": { status: 403, body: { error: { code: "KPI_PROPOSAL_PERSON_ONLY" } } } });
+    const e2 = await applicaKpiDurevole("http://api", PERSONA, { kpiDefinitionId: KPI, modifiche: { unit: "x" }, motivo: "m" }, rifiutata.f);
+    expect(e2).toMatchObject({ ok: false, passo: "proposta", codice: "KPI_PROPOSAL_PERSON_ONLY" });
+    expect(rifiutata.chiamate).toHaveLength(1);
+  });
+
+  it("il cancello non lascia scrivere il modello quando la scrittura è già stata applicata per la via durevole", async () => {
+    const reg = new ApprovalRegistry({ approvalTimeoutMs: 5_000 });
+    const audit = new MemoryAuditSink();
+    let id = "";
+    const canUseTool = makeCanUseTool(async (req) => {
+      const p = reg.create("persona-1", { tool: req.tool, input: req.input });
+      id = p.approvalId;
+      expect(reg.contesto(id, "persona-1")?.tool).toBe(req.tool);
+      expect(reg.contesto(id, "altra-persona")).toBeUndefined();
+      reg.resolveAs(id, "allow", "persona-1", "applicata dall'approvazione r1");
+      return p.decided;
+    }, { audit });
+    const d = await canUseTool(`mcp__heuresys__${STRUMENTO_KPI}`, { id: KPI, payload: { unit: "giorni" } });
+    expect(d).toEqual({ behavior: "deny", message: "applicata dall'approvazione r1" });
+    expect(reg.contesto(id, "persona-1")).toBeUndefined(); // risolta: il contesto non resta in memoria
+  });
+});

@@ -133,7 +133,9 @@ export async function eseguiGiro(d: GiroDeps): Promise<EsitoGiro> {
   }, tempo);
 
   const approve: ApproveFn = async (req: ApprovalRequest) => {
-    const { approvalId, decided } = d.approvals.create(d.owner);
+    // Il contesto non redatto resta solo in memoria, legato alla richiesta in attesa: serve al percorso durevole
+    // (kpi-durevole.ts) per sapere quale modifica la persona ha consentito.
+    const { approvalId, decided } = d.approvals.create(d.owner, { tool: req.tool, input: req.input });
     const scade = Math.min(now() + d.approvalTimeoutMs, d.scadenzaGettone);
     // Redatti una volta, per la finestra e per il registro: la proposta salvata non porta ciò che
     // la finestra non deve vedere (redact.ts, M-2).

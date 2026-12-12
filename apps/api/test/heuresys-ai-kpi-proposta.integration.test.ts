@@ -17,6 +17,10 @@ import { proponiModificaKpi } from "../src/modules/approvals/kpi-proposals.js";
 import { findKpiById } from "../src/modules/kpi-definitions/repository.js";
 import type { ActorContext } from "../src/lib/actor.js";
 import type { RoleCode } from "../src/config/constants.js";
+import { senzaCacheDiSessione } from "./helpers/session-cache.js";
+
+// Il caso del decisore revoca un ruolo (sys_user_auth_roles): fuori dalla cache di sessioni (Z-251 F2).
+senzaCacheDiSessione();
 
 const ALFA = "BANCO_ALFA";
 const BETA = "BANCO_BETA";

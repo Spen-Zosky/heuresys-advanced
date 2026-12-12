@@ -24,6 +24,7 @@ import {
   MeGapClosureResponseSchema, EvidenceSubjectQuerySchema, EvidenceListResponseSchema,
   MeSkillsResponseSchema, MeSkillEvidenceSchema, CreateMeSelfAssessmentBodySchema,
   MeSkillPossessionResponseSchema,
+  MeCareerCandidatesResponseSchema, MeLearningCandidatesResponseSchema, MeSkillCandidatesResponseSchema,
   MeSurveysResponseSchema, MeSurveyDetailSchema,
   SubmitMeSurveyResponseBodySchema, SubmitMeSurveyResultSchema, MeSurveyIdParamSchema,
   MeLearningResponseSchema, MeLearningAssignmentSchema, CreateMeEnrollmentBodySchema,
@@ -208,6 +209,12 @@ export const meRoutes: FastifyPluginAsyncZod = async (app) => {
     schema: { response: { 200: MeSkillPossessionResponseSchema } },
   }, async (req) => meService.listSkillPossession(selfActor(req)));
 
+  // Il mio spazio (scelta 2B): le competenze che posso autovalutare, solo mie.
+  app.get("/skills/candidates", {
+    preHandler: [requirePermission("skill:read:self")],
+    schema: { response: { 200: MeSkillCandidatesResponseSchema } },
+  }, async (req) => meService.listSkillCandidates(selfActor(req)));
+
   app.post("/skills/self-assessments", {
     preHandler: [app.verifyCsrf, requirePermission("skill:self_assess")],
     schema: { body: CreateMeSelfAssessmentBodySchema, response: { 201: MeSkillEvidenceSchema } },
@@ -256,6 +263,12 @@ export const meRoutes: FastifyPluginAsyncZod = async (app) => {
     schema: { response: { 200: MeLearningResponseSchema } },
   }, async (req) => meService.listLearning(selfActor(req)));
 
+  // Il mio spazio (scelta 2B): i percorsi della mia posizione e delle sue competenze.
+  app.get("/learning/catalogue", {
+    preHandler: [requirePermission("learning:read:self")],
+    schema: { response: { 200: MeLearningCandidatesResponseSchema } },
+  }, async (req) => meService.listLearningCandidates(selfActor(req)));
+
   app.post("/learning/enrollments", {
     preHandler: [app.verifyCsrf, requirePermission("learning:enroll:self")],
     schema: { body: CreateMeEnrollmentBodySchema, response: { 201: MeLearningAssignmentSchema } },
@@ -290,6 +303,12 @@ export const meRoutes: FastifyPluginAsyncZod = async (app) => {
     preHandler: [requirePermission("career_succession:read:self")],
     schema: { response: { 200: MeCareerResponseSchema } },
   }, async (req) => meService.listCareerTargets(selfActor(req)));
+
+  // Il mio spazio (Enzo, 7/12/2026, scelta 2B): l'elenco da cui scelgo l'obiettivo, solo mio.
+  app.get("/career/target-candidates", {
+    preHandler: [requirePermission("career_succession:read:self")],
+    schema: { response: { 200: MeCareerCandidatesResponseSchema } },
+  }, async (req) => meService.listCareerCandidates(selfActor(req)));
 
   app.post("/career/target-positions", {
     preHandler: [app.verifyCsrf, requirePermission("career:request_target:self")],

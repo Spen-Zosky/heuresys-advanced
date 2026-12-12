@@ -380,6 +380,27 @@ def sec_db(no_db):
                        + (f" ({(tot - scoperte) * 100 // tot}% coperte)" if tot else ""))
         except (ValueError, IndexError):
             s.add(UNK, f"assistente: output psql inatteso: {cop!r}")
+    # ADR-0065 R5: la freschezza della biblioteca dell'assistente. Il giro gira ogni 15 minuti e scrive
+    # una riga per giro nel registro della 000546 (`giro:15m`, `giro:domenica`); più di 45 minuti senza
+    # un giro riuscito, o l'ultimo giro con un errore, è rosso.
+    fr = q("SELECT coalesce(floor(extract(epoch FROM now() - max(knowledge_refresh_processed_at) "
+           "FILTER (WHERE knowledge_refresh_last_error IS NULL)) / 60)::int, -1), "
+           "coalesce((array_agg(knowledge_refresh_last_error ORDER BY knowledge_refresh_processed_at DESC))[1], '') "
+           "FROM sys.sys_assistant_knowledge_refresh_queue WHERE knowledge_refresh_ref LIKE 'giro:%'")
+    if fr is None:
+        s.add(UNK, "assistente  freschezza della biblioteca non valutabile")
+    else:
+        try:
+            minuti_s, errore = (fr.replace("\n", "|").split("|", 1) + [""])[:2]
+            minuti = int(minuti_s)
+            if minuti < 0:
+                s.add(BAD, "assistente  biblioteca: nessun giro di aggiornamento riuscito (timer R5 acceso?)")
+            elif errore.strip():
+                s.add(BAD, f"assistente  biblioteca: l'ultimo giro è fallito: {errore.strip()[:80]}")
+            else:
+                s.add(OK if minuti <= 45 else BAD, f"assistente  biblioteca aggiornata {minuti} minuti fa (giro ogni 15)")
+        except (ValueError, IndexError):
+            s.add(UNK, f"assistente freschezza: output psql inatteso: {fr!r}")
     # Scarto d'orologio fra QUESTA macchina e il database.
     # Perché è qui (S1037): il PC era indietro di 10 ore e 21 minuti e nessuno se
     # n'era accorto. Il sintomo è arrivato molto dopo e travestito — 14 test rossi

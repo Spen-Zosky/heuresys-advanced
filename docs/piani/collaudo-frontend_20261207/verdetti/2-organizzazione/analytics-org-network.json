@@ -1,0 +1,1278 @@
+{
+  "rotta": "/analytics/org-network",
+  "gruppo": "ORGANIZZAZIONE",
+  "sottogruppo": "Diagnosi",
+  "voce": "Rete organizzativa",
+  "file": "apps/web/src/app/(authenticated)/analytics/org-network/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "contrasto e tastiera si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/repository.ts:796-807 posizioni attive del tenant o della catena: struttura"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:143-147 il perimetro si dice con un badge «Ambito <codice>» (locales/it/analytics.json scope «Ambito {{kind}}», kind = PLATFORM, TENANT o TEAM da analytics/service.ts:34): né il nome del tenant né la catena",
+      "gravita": "media",
+      "classe": "ambito-in-codice",
+      "proposta": "«Tutto RTL Bank» o «La tua catena: Direzione Crediti, 24 posizioni»; vale per le nove pagine di analisi che usano lo stesso testo"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Diagnosi mette insieme un'analisi della gerarchia (questa), un elenco CRUD (Analisi organizzativa), un indice composito (Salute) e una classificazione strategica (VRIO): nature e ossature diverse",
+      "gravita": "media",
+      "classe": "sottogruppo-diagnosi-disomogeneo",
+      "proposta": "Ossatura comune di Diagnosi: domanda, come si calcola, risultato, eccezioni, azione"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:151-251 sintesi e dettaglio ci sono, le eccezioni no (nessun responsabile fuori norma segnalato)",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Fascia «fuori norma»: ampiezza sotto 2 o sopra 12, catene oltre N livelli"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/analytics.json orgNetwork.depthNote dichiara che le barre sommano il totale; analytics/org-network/page.tsx:198",
+      "misura": "su RTL: somma di byDepth[].positionCount = totalPositions",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/repository.ts:802-805 il filtro di catena si aggiunge solo se `teamPositionIds.length > 0`: un ruolo di fascia TEAM senza posizioni nel perimetro vede tutto il tenant; analytics/repository.ts:799 la piattaforma somma le posizioni di tutti i tenant senza colonna né filtro Tenant",
+      "gravita": "grave",
+      "classe": "perimetro-che-si-allarga-se-vuoto",
+      "proposta": "Perimetro vuoto = risposta vuota; per la piattaforma, filtro Tenant che parte da «Tutti» e grafici per tenant (R5)"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di diagnosi"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:155 «Posizioni attive» con la sua query (analytics/repository.ts:843-853)",
+      "misura": "su RTL: totalPositions = total di /v1/positions?isActive=true; vacantPositions = somma delle scoperte dell'organigramma",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:137-251 nessuna data: `generatedAt` c'è nella risposta (analytics/service.ts:233) ma non si mostra",
+      "gravita": "lieve",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "«Calcolato il …» sotto il titolo"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:182 `d.avgSpanOfControl ?? 0`: senza responsabili la media mancante si scrive 0",
+      "gravita": "lieve",
+      "classe": "zero-per-mancante",
+      "proposta": "«—, nessun responsabile»"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "valori dal dato",
+      "misura": "su RTL: profondità massima e ampiezza media plausibili per una banca di 158 persone",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/analytics.json orgNetwork.stats.*Desc: ogni riquadro dice che cosa conta"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "fotografia di oggi"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "struttura, nessun contratto"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:72 la posizione senza titolare si scrive «scoperta»"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "titoli dal dato",
+      "misura": "su RTL: nessuna posizione di prova fra le prime 15",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/repository.ts:843-899 totali e medie calcolati dal server su tutto l'insieme; le prime 15 sono dichiarate nel titolo (orgNetwork.spanTitle «primi 15»)"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna data"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "analytics/repository.ts:885 ordine per titolo e titolare",
+      "misura": "su RTL: posizioni con lo stesso titolo e titolare ripetute fra le prime 15",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:3-10 il commento e la descrizione dicono la domanda (chi riporta a chi, quanti livelli, quante posizioni per responsabile)"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ampiezza del controllo e profondità servono a disegnare la struttura"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:174-185 l'ampiezza media non ha un termine di riferimento (soglia, intervallo consigliato, media di settore)",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Banda di riferimento dichiarata e responsabili fuori banda"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun andamento",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Ampiezza e livelli su 36 mesi"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "chi ha 1 riporto o 20 non è segnalato come anomalo",
+      "gravita": "grave",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Elenco dei responsabili fuori norma con il perché e la proposta (accorpare, dividere)"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le posizioni scoperte sono un numero; non si vede quali responsabili hanno più riporti scoperti",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Riporti scoperti per responsabile"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna scomposizione per divisione o sede",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Ampiezza e livelli per divisione"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/repository.ts:885 i responsabili sono ordinati per riporti decrescenti"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun collegamento a uno scenario di riorganizzazione",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Collegamento a /scenarios"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:151-192 sei riquadri con descrizione, poi grafici"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:168-173 «Posizioni al vertice» vale 1 in una struttura sana: occupa un riquadro per un controllo d'integrità",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Mostrarlo solo se è diverso da 1, come avviso"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:200-239 le barre e i riquadri non si aprono: dal responsabile non si arriva alla posizione",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Clic sulla barra: scheda della posizione; clic su «Posizioni scoperte»: elenco"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "numeri per i totali, barre per i confronti"
+    },
+    {
+      "criteri": [
+        "RA-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:37-65 barre per livello; analytics/org-network/page.tsx:69-105 barre orizzontali ordinate"
+    },
+    {
+      "criteri": [
+        "RA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:75-80 valore al passaggio sì, ma nessun clic sulle barre",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Clic sulla barra"
+    },
+    {
+      "criteri": [
+        "RA-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:91 etichette a capo a 300 px; colori dai token"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:72 «posizione — titolare»"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "StatsCard di components/indicatori-leggibili.tsx; valori interi sulle barre"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:29-31 colori dalla tavolozza"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/repository.ts:864 media a due decimali"
+    },
+    {
+      "criteri": [
+        "RA-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:48-52 e 82-86 assi di valore da zero (predefinito di ECharts per le barre)"
+    },
+    {
+      "criteri": [
+        "RA-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "si chiama «Rete» ma non c'è un grafo: la struttura dei riporti si vede solo come barre",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Grafo dei riporti navigabile (lo stesso dell'organigramma a nodi) o cambiare il nome"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/analytics.json orgNetwork.*: titoli come domande e note che dicono come si legge"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:153-191 ogni riquadro ha la descrizione; le note dei grafici spiegano il calcolo"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:145 «Ambito TENANT/TEAM/PLATFORM» a video",
+      "gravita": "media",
+      "classe": "ambito-in-codice",
+      "proposta": "Perimetro in parole"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/repository.ts:822 «(senza unità)» composto in italiano nel server; locales/it/analytics.json orgNetwork.spanNote mette «span of control» in inglese nel testo italiano",
+      "gravita": "lieve",
+      "classe": "testo-composto-nel-server",
+      "proposta": "Il server dà null e la pagina scrive con t()"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Livelli sotto il vertice» qui, «Livelli gerarchici» (inquadramento) nella voce sorella di Struttura, «Livello» seniority in Mansioni",
+      "gravita": "media",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "«Gradini gerarchici» qui"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/repository.ts:829-830 titolare «Cognome, Nome»"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "testi senza plurali composti"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/analytics.json orgNetwork.depthTitle, spanTitle, reachTitle: domande"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:245-246 il vuoto del grafico di portata riusa i testi del vuoto dell'ampiezza (spanEmptyTitle, spanEmptyDesc)",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Testi propri"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «Rete organizzativa» promettono l'analisi della rete (chi lavora con chi); la pagina misura la gerarchia dei riporti (analytics/repository.ts:809-899)",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "«Ampiezza e Livelli della Gerarchia», oppure un'analisi di rete vera"
+    },
+    {
+      "criteri": [
+        "TB-01",
+        "TB-02",
+        "TB-04",
+        "TB-05",
+        "TB-06",
+        "TB-07",
+        "TB-08",
+        "TB-09",
+        "TB-10",
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna tabella"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:208-250 i due grafici affiancati hanno altezza `max(280, righe × 28)` ciascuno (analytics/org-network/page.tsx:216 e 237): con un numero di righe diverso le colonne hanno altezze diverse",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Altezza comune ai due grafici"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:151-192 il primo schermo ha i sei riquadri"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pagina di circa due schermate"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:139-148 PageHeader"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:138 `max-w-7xl`"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "i sei riquadri hanno lo stesso peso; «Posizioni scoperte» non è in evidenza",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Scoperte e fuori norma in evidenza"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun clic aggiunge niente (riquadri e barre fermi)",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Vedi VA-12"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando finto"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione"
+    },
+    {
+      "criteri": [
+        "IN-04",
+        "IN-05",
+        "IN-06",
+        "IN-08",
+        "IN-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione, finestra o filtro"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nulla sembra cliccabile"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "layout.tsx:546 `inizialeMaiuscola` mette maiuscola solo la prima lettera; locales/it/shell.json nav.voci: «Rete organizzativa» invece di «Rete Organizzativa»",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "Etichetta «Rete Organizzativa» (regola NV-02), nel file shell.json o in una funzione unica"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «Rete organizzativa» (locales/it/analytics.json orgNetwork.title)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "analytics/routes.ts:91-97 `analytics:view`",
+      "misura": "voce visibile solo a chi ha analytics:view",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "rotta della barra (lib/menu-albero.ts:277)"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "diagnosi della struttura"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:117-123; components/stato-pagina.tsx:32-46 StatoCaricamento è una riga con la rotella, non lo scheletro",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro della pagina (Skeleton di @heuresys/ui) con la forma delle sezioni"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:253-258 vuoto con il motivo"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:124-130 errore con Riprova"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il 403 cade in StatoErrore",
+      "misura": "processo A: ruolo senza analytics:view",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una sola chiamata"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale degli agenti sulla struttura",
+      "gravita": "grave",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Segnali sui responsabili fuori norma"
+    },
+    {
+      "criteri": [
+        "AG-02",
+        "AG-03",
+        "AG-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale, proposta o modifica"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "numeri e barre senza frase di sintesi",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una o due frasi generate sui dati del perimetro: che cosa non torna, dove, che cosa fare"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "GET /v1/analytics/org-network è una rotta",
+      "misura": "strumento dell'agente",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun significato affidato al solo colore"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:203, 217, 238 ariaLabel sui grafici"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "testi `text-sm`"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:197, 210, 231 titoli h2 sotto l'h1"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titoli e titolari, nessuna classe sensibile"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "conteggi di posizioni"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolari dei responsabili: dato organizzativo"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Visier Org Design mostra ampiezza media del controllo, livelli, organico e costo, segnala le ampiezze oltre soglia e i livelli in eccesso e confronta uno scenario futuro con la base (https://www.visier.com/docs/descriptions/application/visier-org-design/, dal risultato di ricerca del 2026-12-07); l'analisi di rete organizzativa vera misura come comunicano le persone e come passa l'informazione (Microsoft Viva Insights, https://learn.microsoft.com/en-us/viva/insights/advanced/analyst/network-collaboration-insights, dal risultato di ricerca del 2026-12-07). Qui né soglie né scenari né rete",
+      "gravita": "grave",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Soglie dichiarate, segnalazione fuori norma, scenario; nome coerente con ciò che si misura"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "si capisce che cosa misura, non che cosa fare",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Vedi VA-05"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "con RTL i grafici sono pieni",
+      "misura": "su RTL: byDepth, topSpan e topReach non vuoti",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna storia",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Andamento su 36 mesi"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "grafici ECharts con titoli a domanda: cura pari alle pagine migliori"
+    },
+    {
+      "criteri": [
+        "TB-03",
+        "TB-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna tabella nella pagina: riquadri e grafici"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:143-147 il perimetro è un badge con il codice TENANT/TEAM/PLATFORM, senza nome, persone né data",
+      "gravita": "media",
+      "classe": "ambito-in-codice",
+      "proposta": "«Tutto RTL Bank, 162 posizioni, al …»"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:137-251 nessuna data: `generatedAt` c'è nella risposta (analytics/service.ts:233) ma non si mostra",
+      "gravita": "lieve",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "«Calcolato il …» sotto il titolo"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Livelli sotto il vertice» qui, «Livelli gerarchici» (inquadramento) nella voce sorella di Struttura, «Livello» seniority in Mansioni",
+      "gravita": "media",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "«Gradini gerarchici» qui"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non mostra un catalogo comune: indicatori e grafici sulle posizioni del tenant (analytics/repository.ts:796-807)"
+    },
+    {
+      "criteri": [
+        "VA-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano con date: niente Gantt né scadenze"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna coda di lavoro sulla pagina"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "i grafici sono barre e conteggi (analytics/org-network/page.tsx:194-251): nessun legame disegnato"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'indicatore «Riporti diretti per responsabile (media)» (analytics/org-network/page.tsx:180-185; locales/it/analytics.json:155) riceve dal glossario, per inizio di parola (lib/glossario.ts:54; components/indicatori-leggibili.tsx:30-31), la voce «riporti diretti»: «Le persone che riportano direttamente a questa posizione, un gradino sotto» (locales/it/common.json:2273-2275), mentre la misura è la media delle posizioni che riportano a ogni responsabile nel perimetro (locales/it/analytics.json:156)",
+      "gravita": "lieve",
+      "classe": "spiegazione-per-omonimia",
+      "proposta": "agganciare l'aiuto alla chiave della misura con il testo «Quante posizioni riportano, in media, direttamente a ogni responsabile del perimetro»"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo di scrittura sulla pagina"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non scrive"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna approvazione sulla pagina: le lenti del suo quadro non hanno il passo «decidi» (modules/quadro/risoluzione.ts:64-70)"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i riporti si leggono dalle posizioni vive del tenant (analytics/repository.ts:796-807), che il prodotto crea e modifica"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/org-network/page.tsx:139-251 intestazione, indicatori e grafici; nessun `localStorage`, nessuna nota di revisione né pulsante per copiare appunti nei file della pagina"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna percentuale di raggiungimento sulla pagina"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna previsione né scenario sulla pagina"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun obbligo normativo sulla pagina"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è di scenari what-if"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è divisa in schede"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro della pagina apre l'area organizzazione (lib/quadro-aree.ts:72); la lente «ampiezza di controllo» (modules/quadro/lenti.ts:198-212) rimanda con «Diagnosi dell'organizzazione» a /organization (modules/quadro/lenti.ts:211), che elenca nome, tipo, unità superiore e stato (organization/page.tsx:30-58) e non dice i riporti di nessuno",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "portare l'azione a /analytics/org-network, dove i riporti per responsabile ci sono, o aprire la scheda dell'unità con il conteggio dei riporti"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la lente «unità senza responsabile» porta nella query `AND $2::uuid[] IS NULL` (modules/quadro/lenti.ts:183-186): per chi guida una catena dà zero senza girare, ma il conto delle verifiche toglie solo le lenti fallite (modules/quadro/service.ts:96) e il quadro scrive «Nessuna anomalia: N verifiche fatte su questa pagina» contandola (components/quadro-insight.tsx:94-100)",
+      "gravita": "media",
+      "classe": "verifica-esclusa-contata-come-fatta",
+      "proposta": "togliere dal conto le lenti che il perimetro esclude, o far girare la lente sulla catena come quelle delle posizioni (modules/quadro/lenti.ts:30-40)"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun campo mascherato sulla pagina"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce dichiara PERSONAL (000557_le_voci_della_sidebar_v7_che_mancavano.sql:125), la classe dei nomi dei responsabili che i grafici mostrano"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna retribuzione, offerta, valutazione o scenario sulle persone sulla pagina"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato mostrato come in vigore (permessi, regole, impostazioni)"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun confronto con una grandezza che matura nell'anno (ferie, budget, ore, obiettivi)"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun punteggio calcolato su chi guarda e mostrato a lui"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna decisione da dare: la pagina non ha una coda di doveri"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il percorso «Risolvi» del quadro (components/quadro-insight.tsx:53-64) dice «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111), ma le lenti di questa pagina sono query a soglia fissa (modules/quadro/lenti.ts:198-212, oltre dodici riporti diretti): nessun modello ragiona",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "chiamare «regola» le lenti a soglia e scrivere la soglia nel passo; «agente» solo dove un modello ragiona (ADR-0063 D9)"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun agente nominato con la sua identità: l'«agente di area» del percorso «Risolvi» è una regola, giudicata in AG-12"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "/analytics apre le aree persone e organizzazione (lib/quadro-aree.ts:72): sulla rete dei riporti compaiono i contratti in scadenza (modules/quadro/lenti.ts:233-247) e, per i mandati HR, il rischio di uscita (modules/quadro/lenti.ts:249-266), che non parlano di riporti",
+      "gravita": "lieve",
+      "classe": "segnali-non-pertinenti-alla-pagina",
+      "proposta": "una riga per /analytics/org-network in lib/quadro-aree.ts con le sole lenti di struttura (ampiezza di controllo, unità senza responsabile)"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lo schema del segnale non ha un campo di giudizio (shared/src/schemas/quadro.ts:39-51) e la voce del quadro offre solo «Risolvi» (components/quadro-insight.tsx:34-77): chi lo legge non può dire se è utile o inutile, né perché",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "«Utile / Inutile, perché…» sotto ogni segnale, salvato e riletto dalla lente (ADR-0063 D7)"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/repository.ts:796-807 filtra il tenant (`p.position_tenant_id = $1`, :801) e poi la catena; il perimetro che si allarga se vuoto è già giudicato in PC-06"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato riservato (valutazione, rischio di uscita, retribuzione, successione) sulla pagina"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo in cui la persona scrive di sé"
+    }
+  ]
+}

@@ -307,7 +307,12 @@ describe('reconciliation registry — B-50 residual-wall terminal close (S972) +
     // posizioni disattivate. Non è import eroso in silenzio — che è ciò che questo
     // censimento sorveglia: le righe sono in `staging.storia36_160_undo` e
     // `SELECT staging.storia36_160_rollback();` le rimette.
-    expect(await countAuthored('sys_branches', false), "sys.sys_branches: attese 6 righe d'import").toBe(6);
+    // Le sedi d'import portano `anchor_rule` (solo il seed 50 la scrive): le sedi dimostrative di
+    // rtl-organizzazione/filiali-sedi.sql non sono import e non entrano in questo conto.
+    const { rows: sediImportate } = await pool.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM sys.sys_branches WHERE branch_metadata ? 'anchor_rule'`,
+    );
+    expect(sediImportate[0]?.n, "sys.sys_branches: attese 6 righe d'import").toBe(6);
     // [S1048] I bacini non hanno più un conteggio fisso, e non possono averlo: la
     // 000278 (#160) rimuove quelli agganciati a un ruolo critico che non era il
     // loro e quelli su posizioni spente, quindi il numero dipende da quando lo si

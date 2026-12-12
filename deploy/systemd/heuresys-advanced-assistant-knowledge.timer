@@ -1,0 +1,16 @@
+# Static unit (no placeholders) — installed verbatim by scripts/vm-bootstrap.sh / vm-deploy.sh.
+#
+# ADR-0065 D9 (RAG plan, item R5): the library refresh every 15 minutes. A oneshot service is never
+# started twice: a round still running when the timer fires is simply not doubled.
+[Unit]
+Description=Heuresys Advanced — aggiornamento della biblioteca dell'assistente ogni 15 minuti (R5)
+Documentation=https://github.com/Spen-Zosky/heuresys-advanced
+
+[Timer]
+OnCalendar=*:0/15
+RandomizedDelaySec=60
+Persistent=true
+Unit=heuresys-advanced-assistant-knowledge.service
+
+[Install]
+WantedBy=timers.target

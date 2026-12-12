@@ -1,0 +1,1352 @@
+{
+  "rotta": "/positions",
+  "gruppo": "ORGANIZZAZIONE",
+  "sottogruppo": "Struttura",
+  "voce": "Posizioni",
+  "file": "apps/web/src/app/(authenticated)/positions/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "contrasto e tastiera si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px della tabella",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:3-13 i posti del tenant: struttura"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:146-148 titolo e conteggio senza perimetro; positions/service.ts:136-139 per chi ha un tenant il perimetro è il tenant intero, per il mandato di piattaforma tutti i tenant",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Sotto il titolo: tenant (o «tutti i tenant») e data"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "sorelle di Struttura senza ossatura comune (vedi la tavola nella scheda)",
+      "gravita": "media",
+      "classe": "sottogruppo-struttura-disomogeneo",
+      "proposta": "Ossatura comune di Struttura"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:141-200 solo il dettaglio: nessuna sintesi, nessuna eccezione",
+      "gravita": "grave",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Striscia di sintesi: attive, scoperte, critiche scoperte, senza riporto, con clic che filtra l'elenco"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:148 conteggio delle attive dal server",
+      "misura": "su RTL: total di GET /v1/positions?isActive=true = totalPositions di GET /v1/analytics/org-network = somma delle posizioni dell'organigramma",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "positions/routes.ts:38-45 `position:read`; positions/service.ts:139 nessun filtro di catena: chi ha il permesso vede tutte le posizioni del tenant con i titolari",
+      "misura": "ruoli di RTL con position:read e se un capo filiale vede le posizioni delle catene sorelle",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di struttura"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:148 conteggio con la sua query (positions/repository.ts:123)",
+      "misura": "su RTL: posizioni attive uguali in /positions, Rete organizzativa (162 secondo analytics/org-network/page.tsx:8) e organigramma",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:141-163 nessuna data; l'origine c'è come pulsante (data-table-panel.tsx:240-244)",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Data dei dati accanto al conteggio"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:90-96 la posizione senza titolare si scrive «Scoperta», non vuota; positions/page.tsx:103 e 111 «—» per unità e sede mancanti"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "titoli e criticità dal dato",
+      "misura": "su RTL: distribuzione della criticità (nessuna categoria al 100%) e titoli del credito",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "conteggio di posizioni, detto nel testo (locales/it/admin.json positions.countKind)"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "fotografia di oggi"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "titoli delle posizioni dal dato",
+      "misura": "su RTL: titoli coerenti con una banca",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:111 sede dalla filiale più vicina risalendo l'albero (positions/repository.ts:160-173): le unità di sede centrale senza filiale restano «—»",
+      "misura": "su RTL: quante posizioni attive hanno siteName null (posizioni di sede centrale senza sede)",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "titoli dal dato",
+      "misura": "su RTL: nessuna posizione di collaudo",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:63-70 paginazione del server con il totale (lib/hooks/use-paginated-list.ts:71-85)"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna data a video"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "positions/repository.ts:140-155 titolare scelto con LIMIT 1",
+      "misura": "su RTL: posizioni con lo stesso titolo nella stessa unità senza un elemento che le distingua",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:6-7 chi la usa e che cosa ci decide"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:72-135 un elenco anagrafico: in un modello centrato sulla posizione mancano scoperte da quanto, proprietario, a chi riporta, successore pronto",
+      "gravita": "grave",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Colonne e filtri del modello per posizione: scoperta da (giorni), proprietario, riporta a, successione pronta sì/no"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:148 il conteggio non ha confronto",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Scoperte oggi contro 3 mesi fa"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun andamento delle scoperte",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Andamento di posizioni e scoperte su 36 mesi"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "una posizione critica scoperta ha lo stesso aspetto delle altre",
+      "gravita": "grave",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Segnale per critiche scoperte e per scoperte da oltre N giorni, con la proposta (avvia la ricerca, nomina il successore)"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun dato sommerso: scoperte, critiche senza successore e riporti rotti non emergono",
+      "gravita": "grave",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Vedi PC-04"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:164-198 l'elenco non si apre per unità, sede o criticità: l'API lo permette (schemas/positions.ts:61-75 `criticality`, `organizationUnitId`, `search`) ma la pagina offre solo lo stato",
+      "gravita": "media",
+      "classe": "filtri-dell-api-non-esposti",
+      "proposta": "Filtri per unità, sede, criticità, scoperta e ricerca, già offerti dall'API"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:138 ordine per titolo (positions/repository.ts:174): le critiche scoperte non vengono prima",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Ordine predefinito: critiche scoperte, poi scoperte, poi le altre"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun collegamento a successioni o scenari",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Dalla posizione critica al piano di successione"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "elenco senza riquadri"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:127-134 la colonna Stato è sempre «Attiva» con il filtro predefinito (stato ACTIVE, positions/page.tsx:47)",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "La colonna Stato compare solo con il filtro «Tutte»"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:77-83 il titolo apre /positions/<id>"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella per un elenco di posti"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-09",
+        "RA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:34-40 titolare «Cognome, Nome»; positions/page.tsx:117 criticità in parole (EnumStatusBadge)"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "conteggi con le forme di i18next; nessun numero grezzo"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:130 Attiva verde, Inattiva neutra"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun decimale"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json positions.columns: Posizione, Titolare, Unità, Sede, Criticità, Stato"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lib/glossario.ts:45-56 `spiegazioneDi` lega l'aiuto all'intestazione per uguaglianza di parola (components/spiegazione.tsx:58-69, data-table-panel.tsx:251): «Sede» riceve la voce del glossario «Il luogo di lavoro abituale della persona» (locales/it/common.json glossario.concetti.sede) sopra la sede della posizione",
+      "gravita": "lieve",
+      "classe": "spiegazione-per-omonimia",
+      "proposta": "Voce «sede della posizione» nel glossario o aiuto per chiave esplicita, non per parola"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:8 il titolo al posto del codice; nessun codice a video"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "testi in locales/it e en; titoli dal dato in italiano",
+      "misura": "processo A: pagina in inglese",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx chiama «Titolare» chi occupa la posizione; nella modifica della stessa posizione «Titolare» è il proprietario (locales/it/admin.json positions.detail.edit.owner «Titolare», contro positions.detail.fields.owner «Proprietario della posizione»): il modello I1 distingue i due",
+      "gravita": "grave",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "positions.detail.edit.owner = «Proprietario della posizione»; «Titolare» solo per chi la occupa"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:34-40 `cognomeNome`"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json positions.countKind con _one e _other"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titolo e descrizione dicono che cosa si trova (positions.description)"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json positions.emptyDescription «Non ci sono posizioni nel tenant» vale anche con il filtro «Non attive»",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Testo del vuoto che dipende dal filtro"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il conteggio dice che cosa conta e con quale filtro (positions.countKind.ACTIVE «N posizioni attive»)"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:72-135 manca «Riporta a» e il proprietario, che servono a governare la posizione; c'è lo Stato costante",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Colonne: posizione, titolare o «scoperta da N giorni», unità, riporta a, criticità, stato"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazioni brevi e parlanti"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "cinque-sette colonne corte; sotto md si ripiegano (data-table-panel.tsx:205-216)"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:63-70 paginazione del server"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:72-135 nessuna colonna ordinabile; caption «ordinato per titolo»",
+      "gravita": "lieve",
+      "classe": "filtri-dell-api-non-esposti",
+      "proposta": "Ordinamento per criticità e unità"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:164-198 nessuna ricerca, anche se l'API la offre (schemas/positions.ts:69-71); i comandi «cerca» dell'assistente agiscono solo sulla pagina caricata (data-table-panel.tsx:121-123)",
+      "gravita": "media",
+      "classe": "filtri-dell-api-non-esposti",
+      "proposta": "Ricerca e filtri del server"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:126-134 lo stato chiude la riga"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:200-201 una colonna vuota in tutte le righe esce dalla tabella"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:266-271 senza `onRowClick` il clic sulla riga apre la «scheda della riga» e data-table-panel.tsx:296-311 la riempie con le stesse colonne già visibili: niente in più; il dettaglio vero si apre solo dal titolo (positions/page.tsx:77-83)",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "onRowClick verso /positions/<id> (o la scheda rapida della posizione, scheda-rapida.tsx:148-170, che dice di più)"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna colonna da sommare"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una sola tabella"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo è un tabulato",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Sintesi con segnali sopra l'elenco"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una tabella paginata"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:381-382 PageHeader comune"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:381 `max-w-7xl`"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun dato evidenziato: le critiche scoperte hanno lo stesso peso",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Scoperte e critiche in evidenza"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:266-271 senza `onRowClick` il clic sulla riga apre la «scheda della riga» e data-table-panel.tsx:296-311 la riempie con le stesse colonne già visibili: niente in più",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "La riga apre la scheda della posizione con riporti, titolare, successione"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx: filtri e collegamenti agiscono"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione di scrittura nell'elenco"
+    },
+    {
+      "criteri": [
+        "IN-04",
+        "IN-05",
+        "IN-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:296 la scheda della riga usa MODALE.media e ripete le colonne",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Scheda ampia con la catena della posizione"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:259 la riga è cliccabile e lo sembra"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:47-48 filtri di stato e tenant nello stato della pagina, non nell'indirizzo",
+      "gravita": "lieve",
+      "classe": "stato-non-nell-indirizzo",
+      "proposta": "Filtri e pagina nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/shell.json nav.voci: «Posizioni» è una sola parola piena con l'iniziale maiuscola"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «Posizioni»"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "positions/routes.ts:41 `position:read`",
+      "misura": "voce visibile solo a chi ha position:read (registro delle interfacce)",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "rotta della barra (lib/menu-albero.ts:260)"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "posti della struttura in Struttura"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:144-146; components/stato-pagina.tsx:32-46 StatoCaricamento è una riga con la rotella, non lo scheletro",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro della pagina (Skeleton di @heuresys/ui) con la forma delle sezioni"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json positions.emptyTitle e emptyDescription (il limite col filtro è in ET-09)"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:150-153 errore con il messaggio"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'accesso negato è quello di StatoErrore (data-table-panel.tsx:147-157)",
+      "misura": "processo A: aprire la pagina con un ruolo senza position:read",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una sola chiamata di dati (la lista dei tenant è un filtro)"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale degli agenti sulle posizioni (scoperte critiche, scoperte da troppo)",
+      "gravita": "grave",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Segnali del capo HR ghost sulle posizioni scoperte e critiche"
+    },
+    {
+      "criteri": [
+        "AG-02",
+        "AG-03",
+        "AG-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale, proposta o modifica a video"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "solo l'elenco",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una o due frasi generate sui dati del perimetro: che cosa non torna, dove, che cosa fare"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:121-123 la tabella si dichiara all'assistente (cerca, filtra, ordina) e GET /v1/positions è una rotta"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:130-132 stato a parole"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "collegamenti e filtri con testo"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:247 intestazioni a 11 px in maiuscolo; corpo `text-sm`"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "PageHeader con h1"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "positions/service.ts:141-152 il peso economico è mascherato a chi non lo può vedere"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aggregato"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "titolari nominati per chiunque abbia position:read (vedi PC-06)",
+      "misura": "come PC-06",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando di scrittura"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Workday e SAP SuccessFactors trattano le posizioni scoperte come oggetto di gestione: un rapporto delle posizioni scoperte filtrabile per organizzazione con la data dell'ultima copertura (Workday, Washington State University, https://modernization.wsu.edu/?p=19910, dal risultato di ricerca del 2026-12-07) e le scoperte nell'organigramma per posizioni (SAP KBA 2085961). Qui le scoperte non si filtrano e non hanno data",
+      "gravita": "grave",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Filtro «scoperte», data dell'ultima copertura e giorni di vacanza"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un tabulato: impressione di anagrafica, non di gestione",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Vedi PC-04"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "con RTL popolata l'elenco è pieno",
+      "misura": "su RTL: colonne Sede e Unità non vuote in modo sistematico",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna storia delle posizioni",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Andamento delle scoperte"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "DataTablePanel comune, come le pagine curate"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:146-148 titolo e «N posizioni attive»: non dice di quale tenant né a che data",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Riga di perimetro sotto il titolo"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:164-198 l'elenco non si apre per unità, sede o criticità: l'API lo permette (schemas/positions.ts:61-75 `criticality`, `organizationUnitId`, `search`) ma la pagina offre solo lo stato",
+      "gravita": "media",
+      "classe": "filtri-dell-api-non-esposti",
+      "proposta": "Filtri per unità, sede, criticità, scoperta e ricerca, già offerti dall'API"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lib/glossario.ts:45-56 `spiegazioneDi` lega l'aiuto all'intestazione per uguaglianza di parola (components/spiegazione.tsx:58-69, data-table-panel.tsx:251): «Sede» riceve la voce del glossario «Il luogo di lavoro abituale della persona» (locales/it/common.json glossario.concetti.sede) sopra la sede della posizione",
+      "gravita": "lieve",
+      "classe": "spiegazione-per-omonimia",
+      "proposta": "Voce «sede della posizione» nel glossario o aiuto per chiave esplicita, non per parola"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx chiama «Titolare» chi occupa la posizione; nella modifica della stessa posizione «Titolare» è il proprietario (locales/it/admin.json positions.detail.edit.owner «Titolare», contro positions.detail.fields.owner «Proprietario della posizione»): il modello I1 distingue i due",
+      "gravita": "grave",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "positions.detail.edit.owner = «Proprietario della posizione»; «Titolare» solo per chi la occupa"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "le posizioni sono righe del tenant (positions/service.ts:139), non un catalogo comune"
+    },
+    {
+      "criteri": [
+        "VA-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano con date: niente Gantt né scadenze"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna coda di lavoro sulla pagina"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun legame disegnato: tabelle e indicatori"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo di scrittura: elenco e filtri (positions/page.tsx:141-199); la modifica sta nella pagina della posizione"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nella pagina della posizione il campo «Titolare» (locales/it/admin.json:672; _components/position-editor.tsx:245) scrive il proprietario, `ownerUserId` (_components/position-editor.tsx:135-140), mentre la colonna «Titolare» dell'elenco (locales/it/admin.json:635) mostra chi occupa la posizione (positions/page.tsx:86-97): chi assegna un «titolare» non lo ritrova dove lo cerca",
+      "gravita": "media",
+      "classe": "scrittura-e-lettura-su-chiavi-diverse",
+      "proposta": "chiamare «Proprietario» il campo dell'editor (I1: proprietario e titolare sono distinti) e mostrare le due colonne separate"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna approvazione sulla pagina: le lenti del suo quadro non hanno il passo «decidi» (modules/quadro/risoluzione.ts:64-70)"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le posizioni le scrive il prodotto, dalla pagina della posizione (_components/position-editor.tsx:140)"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "positions/page.tsx:141-199 elenco e filtri; nessun `localStorage`, nessuna nota di revisione né pulsante per copiare appunti nei file della pagina"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna percentuale di raggiungimento sulla pagina"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna previsione né scenario sulla pagina"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun obbligo normativo sulla pagina"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è di scenari what-if"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è divisa in schede"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro della pagina apre l'area posizioni (lib/quadro-aree.ts:26; il rimando porta a questa stessa pagina); la lente «posizioni critiche scoperte» rimanda con «Vedi le posizioni» a /positions (modules/quadro/lenti.ts:103), ma l'elenco non dice quali posizioni sono nel registro delle critiche, distinto dal grado di criticità (lib/posizioni-critiche.ts:1-17), e non ha un filtro per scoperte o critiche (positions/page.tsx:115-118 e 164-198)",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "aprire /positions con il filtro «critiche scoperte» e il segno del registro delle critiche in colonna"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le lenti dell'area posizioni filtrano sulla catena di chi guarda (modules/quadro/lenti.ts:30-40): le verifiche contate girano davvero sul suo perimetro"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun campo mascherato sulla pagina"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la voce non dichiara classi (000050_sys_ui_interfaces_registry.sql:69), che per il registro vuol dire «questa pagina non espone dati di persona» (000315_classi_di_dato_delle_voci_di_menu.sql:22-23), ma la colonna «Titolare» mostra il nome di chi occupa la posizione (positions/page.tsx:86-97), che il registro dice PERSONAL (lib/scope/data-classes.ts:254)",
+      "gravita": "lieve",
+      "classe": "classe-di-dato-non-dichiarata",
+      "proposta": "dichiarare PERSONAL di livello rubrica sulla voce"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna retribuzione, offerta, valutazione o scenario sulle persone sulla pagina"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato mostrato come in vigore (permessi, regole, impostazioni)"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun confronto con una grandezza che matura nell'anno (ferie, budget, ore, obiettivi)"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun punteggio calcolato su chi guarda e mostrato a lui"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna decisione da dare: la pagina non ha una coda di doveri"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il percorso «Risolvi» del quadro (components/quadro-insight.tsx:53-64) dice «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111), ma le lenti di questa pagina sono query a soglia fissa (modules/quadro/lenti.ts:91-105, posizioni critiche senza titolare): nessun modello ragiona",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "chiamare «regola» le lenti a soglia e scrivere la soglia nel passo; «agente» solo dove un modello ragiona (ADR-0063 D9)"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun agente nominato con la sua identità: l'«agente di area» del percorso «Risolvi» è una regola, giudicata in AG-12"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "/positions apre la sola area posizioni (lib/quadro-aree.ts:26): posizioni scoperte, critiche e senza successore (modules/quadro/lenti.ts:91-179) parlano delle righe dell'elenco"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lo schema del segnale non ha un campo di giudizio (shared/src/schemas/quadro.ts:39-51) e la voce del quadro offre solo «Risolvi» (components/quadro-insight.tsx:34-77): chi lo legge non può dire se è utile o inutile, né perché",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "«Utile / Inutile, perché…» sotto ogni segnale, salvato e riletto dalla lente (ADR-0063 D7)"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "positions/service.ts:139 il tenant dell'attore, e per la piattaforma la scelta del cliente (positions/page.tsx:48-68)"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato riservato (valutazione, rischio di uscita, retribuzione, successione) sulla pagina"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo in cui la persona scrive di sé"
+    }
+  ]
+}

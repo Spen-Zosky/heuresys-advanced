@@ -146,12 +146,14 @@ export async function userInTeam(pool: Pool, teamId: string, userId: string): Pr
 /** The caller's own teams (lead or member), each with its full member list — backs /v1/me/team. */
 export async function findTeamsForUser(pool: Pool, userId: string): Promise<TeamDetail[]> {
   const res = await pool.query<TeamRow>(
+    // Il mio spazio (Enzo, 7/12/2026): solo le squadre in vigore, non quelle sciolte.
     `${TEAM_SELECT}
-      WHERE t.team_lead_user_id = $1
-         OR EXISTS (SELECT 1 FROM sys.sys_team_members ms
-                     WHERE ms.team_member_team_id = t.team_id
-                       AND ms.team_member_user_id = $1
-                       AND ms.team_member_is_active)
+      WHERE t.team_is_active
+        AND (t.team_lead_user_id = $1
+             OR EXISTS (SELECT 1 FROM sys.sys_team_members ms
+                         WHERE ms.team_member_team_id = t.team_id
+                           AND ms.team_member_user_id = $1
+                           AND ms.team_member_is_active))
       ORDER BY t.team_code`,
     [userId],
   );
@@ -299,17 +301,36 @@ async function loadTeamMembersBatch(
   pool: Pool,
   teamIds: string[],
 ): Promise<Map<string, TeamMember[]>> {
-  const res = await pool.query<MemberRow & { team_member_team_id: string }>(
+  const res = await pool.query<MemberRow & { team_member_team_id: string; etichetta: string | null; posizione: string | null }>(
     // D2-06: come loadTeamMembers, il responsabile e' team_lead_user_id anche senza riga LEAD.
     `SELECT m.team_member_team_id, m.team_member_user_id,
             CASE WHEN m.team_member_role = 'LEAD' OR m.team_member_user_id = t.team_lead_user_id
                  THEN 'LEAD' ELSE 'MEMBER' END AS team_member_role,
             m.team_member_is_active,
-            u.user_email, u.user_display_name
+            u.user_email, u.user_display_name,
+            -- Il mio spazio (Enzo, 7/12/2026): la pagina scrive «Cognome, Nome» e la posizione dei
+            -- compagni di squadra da qui, senza scaricare la rubrica di tutto il cliente.
+            CASE WHEN nullif(trim(u.user_last_name), '') IS NOT NULL AND nullif(trim(u.user_first_name), '') IS NOT NULL
+                   THEN trim(u.user_last_name) || ', ' || trim(u.user_first_name)
+                 ELSE coalesce(nullif(trim(u.user_last_name), ''), nullif(trim(u.user_display_name), ''), u.user_email)
+            END AS etichetta,
+            pos.position_title AS posizione
        FROM sys.sys_team_members m
        JOIN sys.sys_teams t ON t.team_id = m.team_member_team_id
        LEFT JOIN sys.sys_users u ON u.user_id = m.team_member_user_id
+       LEFT JOIN LATERAL (
+         SELECT p.position_title
+           FROM sys.sys_user_position_assignments a
+           JOIN sys.sys_positions p ON p.position_id = a.user_position_assignment_position_id
+          WHERE a.user_position_assignment_user_id = m.team_member_user_id
+            AND a.user_position_assignment_status = 'ACTIVE'
+          ORDER BY (a.user_position_assignment_kind = 'PRIMARY') DESC,
+                   a.user_position_assignment_start_date DESC NULLS LAST
+          LIMIT 1
+       ) pos ON true
       WHERE m.team_member_team_id = ANY($1)
+        -- la squadra di oggi: l'elenco torna al conteggio dei membri attivi (member_count)
+        AND m.team_member_is_active
       ORDER BY m.team_member_team_id,
                (m.team_member_role = 'LEAD' OR m.team_member_user_id = t.team_lead_user_id) DESC,
                u.user_display_name NULLS LAST`,
@@ -328,6 +349,8 @@ async function loadTeamMembersBatch(
       email: r.user_email,
       fullName: r.user_display_name,
       isActive: r.team_member_is_active,
+      etichetta: r.etichetta,
+      posizione: r.posizione,
     });
   }
   return byTeam;

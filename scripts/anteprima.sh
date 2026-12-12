@@ -12,8 +12,9 @@
 #   database  heuresys_advanced_anteprima, ripristinato dall'ultimo backup verificato della produzione e
 #             segnato COPIA; le migrazioni del ramo si applicano SOLO li', dopo un'istantanea
 #   segreti   .env e chiavi JWT proprie (un gettone dell'anteprima non vale in produzione), niente posta,
-#             niente SMS, niente Voyage, niente gateway degli agenti della produzione
-#   servizi   heuresys-anteprima-{api,web,registro}, porte 8023/3023/3024; web e registro solo sull'indirizzo
+#             niente SMS, niente Voyage, niente gateway degli agenti della produzione: l'anteprima ha il
+#             suo (porta 8791, dal 2026-12-07), che parla solo con l'API e il database dell'anteprima
+#   servizi   heuresys-anteprima-{api,web,gateway,registro}, porte 8023/3023/8791/3024; web e registro solo sull'indirizzo
 #             Tailscale, l'API su 0.0.0.0 come in produzione (UFW la chiude al pubblico);
 #             nessun timer: i lavori pianificati girano solo in produzione
 #   CI        nessuna: un ramo spinto senza PR non fa partire nessun workflow (on: push su main e pull_request)
@@ -30,7 +31,7 @@
 #                                    database dall'istantanea presa prima delle ultime migrazioni
 #   stato                            che cosa gira, da chi, su quale database; aggiorna le voci applicate
 #   registro <comando> ...           il registro delle modifiche (scripts/anteprima/registro.py)
-#   spegni                           ferma le tre unita' (il database e le copie restano)
+#   spegni                           ferma le quattro unita' (il database e le copie restano)
 #
 # Codici: 0 bene · 1 fermato (niente cambiato in servizio, salvo dove detto) · 2 uso sbagliato.
 # Non tocca mai: heuresys_advanced, ~/heuresys-servizio/advanced-produzione, refs/heads/prod, le unita'
@@ -49,7 +50,8 @@ DUMP_DIR="${ANTEPRIMA_DUMP_DIR:-$SORGENTE/pg_dump_snapshots/scheduled}"
 API_PORT=8023; WEB_PORT=3023; REG_PORT=3024; GATEWAY_PORT=8791
 NODE_MAJOR=22
 TIENI=2                                   # copie conservate: quella in servizio e quella prima (per torna)
-UNITA=(heuresys-anteprima-api heuresys-anteprima-web heuresys-anteprima-registro)
+UNITA=(heuresys-anteprima-api heuresys-anteprima-web heuresys-anteprima-gateway heuresys-anteprima-registro)
+SERVONO=(heuresys-anteprima-api heuresys-anteprima-web heuresys-anteprima-gateway)   # girano solo con una copia in servizio
 QUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd || echo "$BASE/bin")"
 
 say()  { printf '[anteprima] %s\n' "$*"; }
@@ -184,20 +186,31 @@ installa() {
   prepara_segreti
   [ -f "$BASE/pubblico/index.html" ] || python3 "$BASE/bin/anteprima/registro.py" --base "$BASE" rigenera
   usa_node
+  # chi parla con l'assistente in anteprima: le stesse persone e gli stessi tenant della produzione,
+  # letti dalla sua unita' (drop-in compresi). Vuoto = nessuno (fail-closed, src/limiti.ts).
+  local amb pers ten
+  amb="$(systemctl show -p Environment --value heuresys-agent-gateway 2>/dev/null | tr ' ' '\n')"
+  pers="$(printf '%s\n' "$amb" | sed -n 's/^AGENT_GATEWAY_ALLOWED_USER_IDS=//p' | tail -1)"
+  ten="$(printf '%s\n' "$amb" | sed -n 's/^AGENT_GATEWAY_ALLOWED_TENANT_IDS=//p' | tail -1)"
+  [ -n "$pers$ten" ] || err "nessuna persona ammessa all'assistente letta dalla produzione: in anteprima l'assistente rifiutera' tutti"
   for t in "$BASE"/bin/modelli/*.service; do
     d="$tmp/$(basename "$t")"
     sed -e "s#@@UTENTE@@#$(id -un)#g" -e "s#@@GRUPPO@@#$(id -gn)#g" -e "s#@@LINK@@#$LINK#g" \
         -e "s#@@BASE@@#$BASE#g" -e "s#@@NODE_BIN@@#$NODE_BIN#g" -e "s#@@HOST@@#$h#g" \
         -e "s#@@API_PORT@@#$API_PORT#g" -e "s#@@WEB_PORT@@#$WEB_PORT#g" -e "s#@@REG_PORT@@#$REG_PORT#g" \
-        -e "s#@@GATEWAY_PORT@@#$GATEWAY_PORT#g" "$t" > "$d"
+        -e "s#@@GATEWAY_PORT@@#$GATEWAY_PORT#g" -e "s#@@AMMESSI_PERSONE@@#$pers#g" -e "s#@@AMMESSI_TENANT@@#$ten#g" "$t" > "$d"
     grep -qE '@@[A-Z_]+@@' "$d" && ferma "segnaposto non reso in $(basename "$t")"
     sudo -n install -m 644 "$d" "/etc/systemd/system/$(basename "$t")" || ferma "installazione di $(basename "$t") non riuscita (sudo)"
   done
   rm -rf "$tmp"
   sudo -n systemctl daemon-reload
   sudo -n systemctl enable --now heuresys-anteprima-registro >/dev/null 2>&1 || err "registro non avviato"
-  # api e web si abilitano solo quando esiste una copia da servire
-  if [ -L "$LINK" ]; then sudo -n systemctl enable heuresys-anteprima-api heuresys-anteprima-web >/dev/null 2>&1; fi
+  # api, web e gateway si abilitano solo quando esiste una copia da servire; il gateway si (ri)avvia
+  # subito, perche' un'installazione nuova del suo modello non aspetti la prossima pubblicazione
+  if [ -L "$LINK" ]; then
+    sudo -n systemctl enable "${SERVONO[@]}" >/dev/null 2>&1
+    sudo -n systemctl restart heuresys-anteprima-gateway || err "gateway dell'anteprima non avviato"
+  fi
   say "strumento ${rif:0:8} installato in $BASE/bin; registro su http://$h:$REG_PORT/"
   say "d'ora in poi: bash $BASE/bin/anteprima.sh <comando>"
 }
@@ -307,6 +320,10 @@ prova_viva() {
   curl -fs --retry 45 --retry-delay 1 --retry-connrefused --retry-all-errors -m 8 "http://localhost:$API_PORT/readyz" >/dev/null || return 1
   code="$(curl -s -o /dev/null -m 30 -w '%{http_code}' "http://$h:$WEB_PORT/login" || echo ERR)"
   [ "$code" = 200 ] || { err "il web risponde $code su /login"; return 1; }
+  # il gateway dell'assistente: senza, la finestra dell'assistente risponde HTTP 500 (caso del 7/12).
+  # Un avviso e non un fermo: l'anteprima resta utile per tutto il resto.
+  curl -fs --retry 20 --retry-delay 1 --retry-connrefused --retry-all-errors -m 5 "http://127.0.0.1:$GATEWAY_PORT/healthz" >/dev/null \
+    || err "ATTENZIONE: il gateway dell'assistente (porta $GATEWAY_PORT) non risponde: l'assistente in anteprima non funziona"
 }
 
 pubblica() {
@@ -371,12 +388,12 @@ pubblica() {
   fi
 
   bash "$SORGENTE/scripts/rilascio-copia.sh" punta "$LINK" "$albero" >/dev/null || ferma "collegamento non spostato"
-  sudo -n systemctl enable heuresys-anteprima-api heuresys-anteprima-web >/dev/null 2>&1
-  sudo -n systemctl restart heuresys-anteprima-api heuresys-anteprima-web || ferma "riavvio non riuscito"
+  sudo -n systemctl enable "${SERVONO[@]}" >/dev/null 2>&1
+  sudo -n systemctl restart "${SERVONO[@]}" || ferma "riavvio non riuscito"
   if ! prova_viva "$h"; then
     err "la prova dal vivo e' FALLITA su ${sha:0:8}"
     if [ -n "$prev" ] && [ -f "$prev/.rilascio/commit" ]; then
-      bash "$SORGENTE/scripts/rilascio-copia.sh" punta "$LINK" "$prev" >/dev/null && sudo -n systemctl restart heuresys-anteprima-api heuresys-anteprima-web
+      bash "$SORGENTE/scripts/rilascio-copia.sh" punta "$LINK" "$prev" >/dev/null && sudo -n systemctl restart "${SERVONO[@]}"
       err "torno a ${prev_sha:0:8}. Se le migrazioni del ramo hanno cambiato $DB: anteprima.sh torna --db"
     fi
     registro anteprima --rif "$rif" --sha "$sha" --chi "$chi" --esito "fallita, tornata a ${prev_sha:0:8}" --indirizzo "$(indirizzo)" >/dev/null
@@ -405,7 +422,7 @@ torna() {
     ist="$(ls -1t "$BASE"/istantanee/*.dump 2>/dev/null | head -1)"
     [ -n "$ist" ] || ferma "nessuna istantanea: usa db-rinfresca per ripartire dal backup della produzione"
     guardia_db
-    sudo -n systemctl stop heuresys-anteprima-api heuresys-anteprima-web
+    sudo -n systemctl stop "${SERVONO[@]}"
     pg -d postgres -c "DROP DATABASE \"$DB\" WITH (FORCE)" >/dev/null || ferma "non riesco a togliere $DB"
     pg -d postgres -c "CREATE DATABASE \"$DB\" OWNER \"$(pg -d postgres -c "SELECT pg_get_userbyid(datdba) FROM pg_database WHERE datname='$PROD_DB'")\"" >/dev/null
     segna "COPIA anteprima ripristinata dall'istantanea $(basename "$ist") il $(date -u +%FT%TZ): non e' la produzione"
@@ -414,7 +431,7 @@ torna() {
     say "database riportato a prima delle migrazioni di ${ist##*prima-di-}"
   fi
   bash "$SORGENTE/scripts/rilascio-copia.sh" punta "$LINK" "$prev" || ferma "collegamento non spostato"
-  sudo -n systemctl restart heuresys-anteprima-api heuresys-anteprima-web
+  sudo -n systemctl restart "${SERVONO[@]}"
   prova_viva "$(host_pub)" || err "la copia di prima non risponde: controlla con stato"
   printf 'rif=%s\nsha=%s\nchi=%s\nvoci=%s\nil=%s\n' "$(sed -n 's/^rif=//p' "$prev/.rilascio/anteprima" 2>/dev/null)" \
     "$(cat "$prev/.rilascio/commit")" "$(sed -n 's/^chi=//p' "$prev/.rilascio/anteprima" 2>/dev/null)" \

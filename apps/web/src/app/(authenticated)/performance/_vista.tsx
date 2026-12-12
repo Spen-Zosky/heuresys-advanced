@@ -116,7 +116,11 @@ export function VistaPrestazioni({
       iconTone: "success",
     },
   ];
-  const kpi: KpiCardData[] = tutti.filter((k) => mostra(k.sezione)).map(({ sezione: _s, ...k }) => k);
+  const kpi: KpiCardData[] = tutti.filter((k) => mostra(k.sezione)).map((k) => {
+    const { sezione, ...resto } = k;
+    void sezione;
+    return resto;
+  });
 
   const puoGestireCicli = usePuoGestireCicli();
   const colonneCicli = useMemo<DataColumn<ReviewCycle>[]>(

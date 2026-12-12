@@ -47,14 +47,16 @@ JOIN sys.sys_organization_units ou
  AND ou.organization_unit_tenant_id = src.vten::uuid
 ON CONFLICT (branch_tenant_id, branch_code) DO NOTHING;
 
+-- Si contano le sedi IMPORTATE (`anchor_rule`, scritta solo da questo seed): le sedi dimostrative
+-- aggiunte dopo da rtl-organizzazione/filiali-sedi.sql non sono import.
 DO $post$
 DECLARE n int; rtl int; hs int; ous int; cc int;
 BEGIN
-  SELECT count(*) INTO n FROM sys.sys_branches;
-  SELECT count(*) INTO rtl FROM sys.sys_branches WHERE branch_tenant_id='86ba7a65-217f-48ba-8ce5-5c09b40a66b0';
-  SELECT count(*) INTO hs  FROM sys.sys_branches WHERE branch_tenant_id='8bc5bc59-f2d2-4a8a-882a-ea26ac367858';
-  SELECT count(DISTINCT branch_organization_unit_id) INTO ous FROM sys.sys_branches;
-  SELECT count(*) INTO cc FROM sys.sys_branches WHERE branch_country_code='IT';
+  SELECT count(*) INTO n FROM sys.sys_branches WHERE branch_metadata ? 'anchor_rule';
+  SELECT count(*) INTO rtl FROM sys.sys_branches WHERE branch_metadata ? 'anchor_rule' AND branch_tenant_id='86ba7a65-217f-48ba-8ce5-5c09b40a66b0';
+  SELECT count(*) INTO hs  FROM sys.sys_branches WHERE branch_metadata ? 'anchor_rule' AND branch_tenant_id='8bc5bc59-f2d2-4a8a-882a-ea26ac367858';
+  SELECT count(DISTINCT branch_organization_unit_id) INTO ous FROM sys.sys_branches WHERE branch_metadata ? 'anchor_rule';
+  SELECT count(*) INTO cc FROM sys.sys_branches WHERE branch_metadata ? 'anchor_rule' AND branch_country_code='IT';
   RAISE NOTICE '50_branches: branches=% (RTL=% HS=%) distinct_OUs=% country_IT=% (expect 6/5/1/6/6)', n, rtl, hs, ous, cc;
   IF n<>6 OR rtl<>5 OR hs<>1 OR ous<>6 OR cc<>6 THEN
     RAISE EXCEPTION '50_branches: count mismatch n=% rtl=% hs=% ous=% cc=%', n, rtl, hs, ous, cc;

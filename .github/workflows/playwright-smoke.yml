@@ -280,6 +280,10 @@ jobs:
         working-directory: apps/web
         env:
           BASE_REF: ${{ github.base_ref }}
+          # Come nella suite integrale: la ricerca semantica qui è spenta (ogni ricerca è una
+          # chiamata a pagamento), e i casi di matching-freetext.spec.ts si dichiarano non
+          # eseguiti invece di fallire quando una PR tocca quel file.
+          E2E_RICERCA_SEMANTICA: "0"
         run: |
           git fetch --no-tags --depth=1 origin "$BASE_REF"
           specs=$(git diff --name-only --diff-filter=AM FETCH_HEAD HEAD -- tests/e2e | grep -E '\.spec\.ts$' | grep -v 'smoke-5-personas' | sed 's|^apps/web/||' || true)

@@ -30,6 +30,8 @@ import {
   type CreateAgentConversationBody,
   type CreateAgentProposalBody,
   type DecideAgentProposalBody,
+  type ManageAgentConversationsBody,
+  type ManageAgentConversationsResponse,
   type UpdateAgentActivityBody,
   type UpdateAgentConversationBody,
 } from "@heuresys/shared";
@@ -60,8 +62,28 @@ async function conversazione(chi: repo.Proprietario, id: string): Promise<AgentC
 }
 
 export const agentConversationsService = {
-  async list(actor: ActorContext): Promise<AgentConversationSummary[]> {
-    return repo.list(pool, proprietario(actor));
+  async list(actor: ActorContext, archiviate = false): Promise<AgentConversationSummary[]> {
+    return repo.list(pool, proprietario(actor), archiviate);
+  },
+
+  /**
+   * Archivia, ripristina o elimina conversazioni, una o tante (000561). Le decide solo la persona:
+   * un gettone d'agente riceve AGENT_CANNOT_MANAGE. Una conversazione con un giro aperto resta com'è
+   * e torna fra le saltate; un identificativo che non è della persona non esiste per lei e non compare
+   * in nessuna delle due liste.
+   */
+  async manage(actor: ActorContext, body: ManageAgentConversationsBody): Promise<ManageAgentConversationsResponse> {
+    if (actor.agente) {
+      throw new ForbiddenError("An agent token cannot archive or delete conversations", E.AGENT_CANNOT_MANAGE);
+    }
+    const chi = proprietario(actor);
+    const ids = [...new Set(body.ids)];
+    return withTransaction(async (db) => {
+      const saltate = body.azione === "RIPRISTINA" ? [] : await repo.conGiroAperto(db, chi, ids);
+      const libere = ids.filter((id) => !saltate.includes(id));
+      const fatte = await repo.gestisci(db, chi, body.azione, libere);
+      return { fatte, saltate };
+    });
   },
 
   async create(actor: ActorContext, body: CreateAgentConversationBody): Promise<AgentConversation> {

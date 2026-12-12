@@ -81,7 +81,10 @@ SELECT c.user_certification_id, 'B retrodatata'
    AND c.user_certification_metadata->>'blocco' = 'sicurezza'
    AND c.user_certification_metadata->>'designazione' IS NULL
    AND NOT (c.user_certification_metadata ? 'origine')
-   AND c.created_at >= TIMESTAMPTZ '2026-12-06 03:30:00+00';
+   AND c.created_at >= TIMESTAMPTZ '2026-12-06 03:30:00+00'
+   -- limite superiore: solo la corsa di quella notte, non le righe che il 04b
+   -- corretto scrive dopo (applicata in produzione il 2026-12-06 alle 13:34 UTC)
+   AND c.created_at <  TIMESTAMPTZ '2026-12-06 04:00:00+00';
 
 -- se una riga sta in A e in B si conta una volta sola
 CREATE TEMP TABLE _elenco ON COMMIT DROP AS

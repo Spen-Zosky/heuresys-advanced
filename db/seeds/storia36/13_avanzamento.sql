@@ -658,12 +658,20 @@ BEGIN
          (b.chain_start + (g.n * b.cad_days))::date,
          b.credenziale,
          jsonb_build_object('storia36', 'C4', 'rinnovo_di', b.cid, 'progressivo', g.n)
+           -- il rinnovo eredita l'origine della catena: una catena NUOVA di 04b_safety.sql
+           -- (designazione=avanzamento, cioe' nata dopo la costruzione) resta nuova anche
+           -- dopo il primo rinnovo. Senza, 04b la riconosceva come catena «di costruzione»
+           -- e la riscriveva retrodatata dal 2023 (revisione di #760, R3 falla 1).
+           || CASE WHEN b.designazione IS NOT NULL
+                   THEN jsonb_build_object('designazione', b.designazione)
+                   ELSE '{}'::jsonb END
     FROM (
       SELECT DISTINCT ON (c.user_certification_user_id, c.user_certification_name,
                           c.user_certification_issuer)
              c.user_certification_id AS cid, c.user_certification_user_id AS uid,
              c.user_certification_name AS nome, c.user_certification_issuer AS issuer,
              c.user_certification_credential_id AS credenziale, s.hire,
+             c.user_certification_metadata->>'designazione' AS designazione,
              GREATEST(c.user_certification_expires_date, s.hire) AS chain_start,
              round(staging.storia36_cert_validity_years(
                      c.user_certification_name, c.user_certification_issuer) * 365)::int AS cad_days

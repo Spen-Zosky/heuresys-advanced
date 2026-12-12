@@ -89,6 +89,17 @@ Si scrive qui, voce per voce, quando il thread che la prende la apre: che cosa d
 - Prova dal vivo in anteprima su RTL: un MANAGER trova le valutazioni comunicate della sua catena e non quelle di una catena sorella, un USER solo le proprie, Conti (HRMS_MANAGER) con la conferma recente tutto il tenant.
 - Serve Enzo: no, salvo l'approvazione dell'anteprima.
 
+### R5 — l'aggiornamento automatico (thread «Costruire il RAG dell'assistente», 2026-12-06)
+
+- Deve già essere vero: R4c-1 in produzione e provato (2026-12-06); i caricatori dei tre scaffali confrontano l'impronta di ogni fonte e riscrivono solo ciò che è cambiato; la 000546 ha il registro dei pezzi da rifare. R5 non ha migrazioni.
+- Che cosa produce l'effetto: `pnpm assistant-knowledge:aggiorna` (`aggiorna.ts`) rifà in un giro lo scaffale 1 dal repository della copia in servizio e gli scaffali 2 e 3 di ogni tenant, poi i vettori dei testi nuovi (senza la chiave Voyage si saltano e la ricerca resta per parole, il giro non fallisce). Lo lancia ogni 15 minuti `heuresys-advanced-assistant-knowledge.timer`; la domenica alle 05:20, dopo il reindex delle 04:30, `heuresys-advanced-assistant-knowledge-check.timer` lo lancia con `--controllo`, che in più conta le fonti senza pezzi e i testi senza vettore e fallisce se ne resta uno. Un servizio one-shot non parte due volte: un giro lento non si raddoppia.
+- Al rilascio: il primo giro dopo il passaggio della copia porta gli ADR e il wiki nuovi, entro 15 minuti, senza un passo in più nel deploy (`vm-deploy.sh` installa e accende ogni timer di `deploy/systemd/`).
+- Scelta dichiarata su D9: niente trigger per riga sulle tabelle che alimentano gli scaffali. Il confronto delle impronte su tutto il tenant costa una lettura per giro e dà lo stesso effetto entro 15 minuti; il registro per riga resta pronto per quando un giro costerà troppo. Il registro intanto è il diario dei giri: una riga già chiusa per giro, motivo CONTROLLO, riferimento `giro:15m` o `giro:domenica`, inizio, fine ed errore.
+- Il controllo di freschezza: `pnpm assistant-knowledge:aggiorna --freschezza` e, nel cruscotto (`status_dashboard.py`, sezione del database), la riga «biblioteca aggiornata N minuti fa», rossa oltre i 45 minuti senza un giro riuscito o se l'ultimo giro è fallito. Un giro fallito passa anche da `OnFailure` al registro dei fallimenti.
+- Prova su un database di prova: primo giro (scaffale 1: 9 nuove, 14 cambiate), diario scritto e freschezza 0 minuti; cambiata la descrizione di un obiettivo, il giro di controllo riscrive una sola fonte dello scaffale 3 e il testo nuovo è nell'indice; nessuna fonte senza pezzi.
+- Prova dal vivo in produzione su RTL: si cambia un contenuto (una descrizione di processo o di obiettivo), e entro 15 minuti la biblioteca lo trova nella forma nuova; `--freschezza` e il cruscotto mostrano l'ultimo giro; la durata di un giro si legge nel diario.
+- Serve Enzo: no.
+
 ## 4. Oltre R6: la visione d'arrivo (ADR-0065 D13)
 
 Non fa parte di questo ciclo: ogni blocco diventa un programma suo, aperto con Enzo dopo R6. V1 grafo della conoscenza unico di advanced e datastore; V2 memoria per persona e memoria organizzativa; V3 agenti proattivi dei Capi ghost sulla biblioteca; V4 valutazione continua notturna che ferma i rilasci in peggioramento; V5 documenti ricchi (scansioni, tabelle, immagini).

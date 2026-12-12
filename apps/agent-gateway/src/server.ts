@@ -367,8 +367,10 @@ const server = createServer(async (req, res) => {
         res.writeHead(200, { "content-type": "application/json" });
         res.end(JSON.stringify(esito));
       } catch (err) {
+        // Il motivo resta nel log del gateway: all'API basta sapere che non è riuscita.
+        console.error("[web/search]", err);
         res.writeHead(502, { "content-type": "application/json" });
-        res.end(JSON.stringify({ error: "WEB_SEARCH_FAILED", message: String(err).slice(0, 300) }));
+        res.end(JSON.stringify({ error: "WEB_SEARCH_FAILED" }));
       }
       return;
     }

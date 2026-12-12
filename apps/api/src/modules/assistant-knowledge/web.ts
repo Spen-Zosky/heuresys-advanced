@@ -56,16 +56,57 @@ function contieneSequenza(frase: string[], ago: string[]): boolean {
   return false;
 }
 
-const POSTA = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/u;
-const CODICE_FISCALE = /\b[A-Z]{6}\d{2}[A-Z]\d{2}[A-Z]\d{3}[A-Z]\b/iu;
-const IBAN = /\b[A-Z]{2}\d{2}[A-Z0-9]{10,30}\b/iu;
+const CODICE_FISCALE = /^[A-Z]{6}\d{2}[A-Z]\d{2}[A-Z]\d{3}[A-Z]$/iu;
+const IBAN = /^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/iu;
 /** Una parola con lettere e cifre insieme (POS-123, RTL001, A12B): un codice, non una parola. */
 const SIGLA_CON_CIFRE = /^(?=.*\p{L})(?=.*\p{N})[\p{L}\p{N}._-]{3,}$/u;
-const IMPORTO = /(?:€|\beur(?:o)?\b|\$|£)\s*\d|\d[\d.,]*\s*(?:€|\beur(?:o)?\b|k€|mila\b|milioni\b)/iu;
-/** Numeri con separatori delle migliaia (1.234, 12,500.00) o di cinque cifre e più. */
-const NUMERO_LUNGO = /\d{1,3}(?:[.,]\d{3})+(?:[.,]\d+)?|\d{5,}/u;
-/** Un telefono: sette cifre e più, anche con spazi o trattini. */
-const TELEFONO = /(?:\+?\d[\s-]?){7,}/u;
+const VALUTA = new Set(["euro", "eur", "k€", "mila", "milioni", "€", "$", "£"]);
+
+const APERTURE = new Set(["(", "«", '"', "'", "“"]);
+const CHIUSURE = new Set([")", "»", '"', "'", "”", ",", ";", ":", "!", "?"]);
+/** Toglie le virgolette e la punteggiatura ai bordi di un pezzo, senza espressioni (CodeQL). */
+function senzaPunteggiatura(p: string): string {
+  let i = 0;
+  let j = p.length;
+  while (i < j && APERTURE.has(p[i]!)) i++;
+  while (j > i && CHIUSURE.has(p[j - 1]!)) j--;
+  return p.slice(i, j);
+}
+
+/**
+ * Le cifre che identificano, con controlli a pezzi e non con espressioni lunghe sulla domanda
+ * intera (CodeQL: un'espressione che torna indietro su un testo dell'utente può costare troppo).
+ */
+function cifreCheIdentificano(pezzi: readonly string[]): { posta: boolean; codice: boolean; numero: boolean } {
+  let posta = false;
+  let codice = false;
+  let numero = false;
+  pezzi.forEach((grezzo, i) => {
+    const p = senzaPunteggiatura(grezzo);
+    const chiocciola = p.indexOf("@");
+    if (chiocciola > 0 && p.indexOf(".", chiocciola + 2) > chiocciola) posta = true;
+    if (CODICE_FISCALE.test(p) || IBAN.test(p) || SIGLA_CON_CIFRE.test(p.replace(/\.$/u, ""))) codice = true;
+    const soloCifre = p.replace(/[.,]/gu, "");
+    const quante = soloCifre.length;
+    if (quante > 0 && /^\d+$/u.test(soloCifre)) {
+      // 2.500, 12,500.00, 10000: un importo o un numero che identifica; 1992 e 104 restano
+      if (quante >= 5 || (quante >= 4 && soloCifre !== p)) numero = true;
+      const vicini = [pezzi[i - 1], pezzi[i + 1]].map((x) => (x ?? "").toLowerCase());
+      if (vicini.some((x) => VALUTA.has(x))) numero = true;
+    }
+    if (/[€$£]/u.test(p) && /\d/u.test(p)) numero = true;
+  });
+  // un telefono: sette cifre e più divise da spazi o trattini (333 1234567, +39 02-1234-5678)
+  let corsa = 0;
+  for (const p of pezzi) {
+    const c = p.replace(/[+\-()]/gu, "");
+    if (c.length > 0 && /^\d+$/u.test(c)) {
+      corsa += c.length;
+      if (corsa >= 7) numero = true;
+    } else corsa = 0;
+  }
+  return { posta, codice, numero };
+}
 
 /**
  * Il filtro in uscita: le categorie dei dati del tenant trovati nella domanda. Vuoto = può uscire.
@@ -76,9 +117,10 @@ export function filtroInUscita(domanda: string, dati: DatiDelTenant): MotivoBloc
   const grezze = parole(testo);
   const chiavi = grezze.map(chiave);
 
-  if (POSTA.test(testo)) motivi.add("POSTA");
-  if (CODICE_FISCALE.test(testo) || IBAN.test(testo) || grezze.some((p) => SIGLA_CON_CIFRE.test(p))) motivi.add("CODICE");
-  if (IMPORTO.test(testo) || NUMERO_LUNGO.test(testo) || TELEFONO.test(testo)) motivi.add("NUMERO");
+  const cifre = cifreCheIdentificano(testo.split(/\s+/u).filter(Boolean));
+  if (cifre.posta) motivi.add("POSTA");
+  if (cifre.codice) motivi.add("CODICE");
+  if (cifre.numero) motivi.add("NUMERO");
 
   // PERSONA — nome e cognome della stessa persona, ovunque e in qualunque forma
   const presenti = new Set(chiavi.flatMap((k) => k.split(/['’.-]+/u)).filter(Boolean));

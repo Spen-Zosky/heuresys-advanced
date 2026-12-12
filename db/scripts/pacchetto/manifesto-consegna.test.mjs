@@ -63,6 +63,81 @@ test("ROSSO: un manifesto fuori forma o di un altro prototipo è rifiutato", () 
   assert.match(verificaManifesto({ ...manifesto(p), prototipo: "paltro000001" }, p).join(" "), /prototipo/);
 });
 
+// HEURESYS-AI-20261212, DA-D1 condizione (a): il consumatore legge /1 e /2, sceglie lo schema dal campo `schema`, dice quale ha
+// validato; una /2 con edizioni d'origine o generatore sconosciuti si riceve ma non è adottabile senza una decisione.
+const manifesto2 = (p, extra = {}) => ({
+  ...manifesto(p), schema: "heuresys.fascicolo.consegna/2",
+  edizioniOrigine: [{ schema: "ESCO_OCC", edizione: "1.2.1" }],
+  generatoDa: { tipo: "corsa", riferimento: "corsa-prova-0001" },
+  ...extra,
+});
+
+test("VERDE, /1: la consegna di oggi resta valida e dice che è stata validata con la /1", () => {
+  const p = P();
+  const r = verificaConsegna(inCartella(manifesto(p), p));
+  assert.equal(r.ok, true);
+  assert.equal(r.schemaValidato, "heuresys.fascicolo.consegna/1");
+});
+
+test("VERDE, /2 completa: validata con la /2, adottabile, nessun catalogo cambiato", () => {
+  const p = P();
+  const r = verificaConsegna(inCartella(manifesto2(p), p));
+  assert.deepEqual(r.errori, []);
+  assert.equal(r.schemaValidato, "heuresys.fascicolo.consegna/2");
+  assert.equal(r.adozione.adottabile, true);
+  assert.deepEqual(r.adozione.cataloghiCambiati, []);
+});
+
+test("VERDE ma NON adottabile, /2 con origine sconosciuta: si riceve, l'adozione chiede una decisione e dice il motivo", () => {
+  const p = P();
+  const r = verificaConsegna(inCartella(manifesto2(p, { edizioniOrigine: null, motivoLacune: "pacchetto scritto prima della registrazione delle edizioni" }), p));
+  assert.equal(r.ok, true);
+  assert.equal(r.adozione.adottabile, false);
+  assert.match(r.adozione.motivo, /prima della registrazione/);
+});
+
+test("VERDE ma segnalata, /2 con catalogo cambiato dopo la generazione: il catalogo cambiato si nomina", () => {
+  const p = P();
+  const m = manifesto2(p, { edizioni: [{ schema: "ESCO_OCC", edizione: "1.2.2" }] });
+  const r = verificaConsegna(inCartella(m, p));
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.adozione.cataloghiCambiati, [{ schema: "ESCO_OCC", origine: "1.2.1", consegna: "1.2.2" }]);
+});
+
+// Revisione A di D-I3, riserva R-3: lo schema /2 accetta edizioniOrigine: [] anche quando la consegna dichiara cataloghi. Un
+// catalogo della consegna senza edizione d'origine è un'origine ignota per quel catalogo, non un «niente è cambiato».
+test("VERDE ma NON adottabile, /2 con un catalogo della consegna senza edizione d'origine: si nomina e si chiede una decisione", () => {
+  const p = P();
+  const r = verificaConsegna(inCartella(manifesto2(p, { edizioniOrigine: [], edizioni: [{ schema: "ESCO_OCC", edizione: "1.2.1" }] }), p));
+  assert.equal(r.ok, true);
+  assert.equal(r.adozione.adottabile, false);
+  assert.deepEqual(r.adozione.cataloghiSenzaOrigine, ["ESCO_OCC"]);
+  assert.match(r.adozione.motivo, /ESCO_OCC/);
+});
+
+// Riserva R-5: lo stesso catalogo due volte fra le edizioni d'origine non dice quale vale; non si sceglie l'ultima.
+test("VERDE ma NON adottabile, /2 con lo stesso catalogo due volte fra le edizioni d'origine", () => {
+  const p = P();
+  const doppie = [{ schema: "ESCO_OCC", edizione: "1.2.0" }, { schema: "ESCO_OCC", edizione: "1.2.1" }];
+  const r = verificaConsegna(inCartella(manifesto2(p, { edizioniOrigine: doppie }), p));
+  assert.equal(r.ok, true);
+  assert.equal(r.adozione.adottabile, false);
+  assert.match(r.adozione.motivo, /ESCO_OCC/);
+});
+
+test("ROSSO, /2: un null senza motivo, o i campi d'origine omessi, non passano", () => {
+  const p = P();
+  assert.match(verificaManifesto(manifesto2(p, { generatoDa: null }), p).join(" "), /manifesto/);
+  const { edizioniOrigine: _e, generatoDa: _g, ...senza } = manifesto2(p);
+  assert.match(verificaManifesto(senza, p).join(" "), /manifesto/);
+});
+
+test("ROSSO: la /1 resta congelata (G-6) e uno schema sconosciuto non si indovina", () => {
+  const p = P();
+  assert.match(verificaManifesto({ ...manifesto(p), edizioniOrigine: [] }, p).join(" "), /manifesto/);
+  assert.match(verificaManifesto({ ...manifesto(p), schema: "heuresys.fascicolo.consegna/3" }, p).join(" "), /schema del manifesto sconosciuto/);
+});
+
 test("ROSSO, R-54: un istante senza millisecondi passa lo schema del datastore ma non i limiti di advanced, e la consegna intatta è rifiutata", () => {
   const p = P();
   p.meta.origine.convertitoIl = "2026-10-17T00:00:00Z";

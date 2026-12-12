@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:heuresys:contratto:fascicolo-consegna:2",
+  "title": "Manifesto della consegna di un fascicolo dal datastore ad advanced, versione 2 (BOZZA)",
+  "description": "BOZZA, non in vigore e non emessa dal produttore (piano 126 del datastore, voce D-I3; DA-D1 approvata con condizioni dalla corsia A il 2026-12-12). È il manifesto /1 più l'identità d'origine del contenuto: le edizioni dei cataloghi fissate quando il pacchetto è stato scritto (edizioniOrigine) e chi lo ha generato (generatoDa). Un valore che il datastore non conosce si dichiara null con il motivo, mai ricostruito a posteriori. Il consumatore sceglie lo schema dal campo schema del manifesto; edizioniOrigine null vuol dire non adottabile senza una decisione.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "prototipo", "versione", "contratto", "impronta", "fascicoloVersione", "edizioni", "edizioniOrigine", "generatoDa", "correlazione", "consegnatoIl", "consegnatoDa", "file"],
+  "properties": {
+    "schema": { "const": "heuresys.fascicolo.consegna/2" },
+    "prototipo": { "type": "string", "pattern": "^p[0-9a-z_]{6,60}$", "description": "Il codice del prototipo del banco: meta.prototipoId del pacchetto" },
+    "versione": { "type": "integer", "minimum": 1, "description": "Il numero del pacchetto nel datastore (bench_package_version_no): è l'identità dell'istanza, e la sola numerazione che advanced registra" },
+    "contratto": { "enum": ["heuresys.prototipo.pacchetto/0.2", "heuresys.prototipo.pacchetto/0.3"], "description": "meta.schema del pacchetto" },
+    "impronta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algoritmo", "valore"],
+      "properties": {
+        "algoritmo": { "const": "sha256-json-canonico" },
+        "valore": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "fascicoloVersione": { "type": ["integer", "null"], "minimum": 1, "description": "perimetro.fascicoloVersione del pacchetto, copiato per chi legge: è la versione del perimetro (R49), non l'identità del pacchetto. Null per un pacchetto 0.2" },
+    "edizioni": {
+      "type": "array",
+      "description": "Come nel manifesto /1: le edizioni dei cataloghi correnti nel momento della consegna. Confrontate con edizioniOrigine dicono se il catalogo è cambiato dopo la generazione",
+      "items": { "$ref": "#/$defs/edizione" }
+    },
+    "edizioniOrigine": {
+      "type": ["array", "null"],
+      "description": "Le edizioni dei cataloghi fissate quando il pacchetto è stato scritto nel datastore. Null quando il pacchetto è stato scritto prima che il datastore le registrasse: allora motivoLacune dice perché",
+      "items": { "$ref": "#/$defs/edizione" }
+    },
+    "generatoDa": {
+      "description": "Chi ha prodotto il contenuto del pacchetto: una corsa del banco (con il passo, se uno solo) o una conversione da un contratto precedente. Null quando il datastore non lo sa: allora motivoLacune dice perché",
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tipo", "riferimento"],
+          "properties": {
+            "tipo": { "enum": ["corsa", "conversione"] },
+            "riferimento": { "type": "string", "minLength": 1, "description": "Il codice della corsa del banco, oppure il convertitore con la sua versione" },
+            "passo": { "type": "string", "minLength": 1 },
+            "impronta": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Per una conversione: l'impronta del pacchetto di partenza" }
+          }
+        }
+      ]
+    },
+    "motivoLacune": { "type": "string", "minLength": 1, "description": "Obbligatorio quando edizioniOrigine o generatoDa è null: perché il datastore non lo sa" },
+    "correlazione": { "type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", "description": "Lega la chiamata del datastore che ha consegnato al caricamento in advanced" },
+    "consegnatoIl": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$", "description": "Istante UTC in forma ISO 8601, come lo scrive toISOString()" },
+    "consegnatoDa": { "type": "string", "minLength": 1, "description": "L'identità che mette l'involucro, mai il corpo della richiesta (finché G-4 è aperta è un attore fisso: nessuna decisione si attribuisce a una persona su questa base)" },
+    "file": { "const": "pacchetto.json" }
+  },
+  "anyOf": [
+    { "properties": { "edizioniOrigine": { "type": "array" }, "generatoDa": { "type": "object" } } },
+    { "required": ["motivoLacune"] }
+  ],
+  "$defs": {
+    "edizione": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "edizione"],
+      "properties": {
+        "schema": { "type": "string", "minLength": 1 },
+        "edizione": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

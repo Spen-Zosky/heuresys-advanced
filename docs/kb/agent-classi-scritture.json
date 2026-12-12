@@ -42,7 +42,7 @@
   },
   "caricamento-file": {
    "di_business": false,
-   "cosa": "caricamento di file in multipart: l'agente non porta file, li carica la persona dalla pagina"
+   "cosa": "caricamento di file in multipart: l'agente non porta file, li carica la persona dalla pagina o dalla finestra dell'assistente, che chiede la sua conferma prima di creare la bozza (ADR-0065 D6, piano del RAG R4b-2); l'agente poi legge il testo del PDF e propone, e ogni sua scrittura passa dalla classe della rotta"
   }
  },
  "scritture": {
@@ -149,6 +149,12 @@
     "percorso": "/:id/activities",
     "ragione": "il diario delle conversazioni lo scrive il gateway, non uno strumento del modello"
    },
+   "post_manage": {
+    "fuori": "governo-agenti",
+    "metodo": "POST",
+    "percorso": "/manage",
+    "ragione": "archiviare, ripristinare ed eliminare le proprie conversazioni lo fa la persona dalla finestra; il token dell'agente è rifiutato in codice (AGENT_CANNOT_MANAGE_CONVERSATIONS)"
+   },
    "post_proposals_by_proposalid_decision": {
     "fuori": "governo-agenti",
     "metodo": "POST",
@@ -226,12 +232,32 @@
     "ragione": "valutazione di una persona (ADR-0036 §5: EVALUATION)"
    }
   },
+  "assistant-knowledge": {
+   "post_proposals_by_id_decision": {
+    "fuori": "piattaforma",
+    "metodo": "POST",
+    "percorso": "/proposals/:id/decision",
+    "ragione": "la decisione sulle proposte della mappa dei concetti è del mandato di piattaforma, dal Backstage (ADR-0065 D11)"
+   },
+   "post_question_routes": {
+    "fuori": "governo-agenti",
+    "metodo": "POST",
+    "percorso": "/question-routes",
+    "ragione": "la strada del giro la scrive il gateway col gettone d'agente a fine giro, non è uno strumento dell'agente (ADR-0065 D11, come il registro delle chiamate)"
+   }
+  },
   "auth": {
    "delete_factors_by_factorid": {
     "fuori": "accessi",
     "metodo": "DELETE",
     "percorso": "/factors/:factorId",
     "ragione": "superficie di autenticazione: login, fattori e codici li gestisce la persona, mai l'agente (L9, A-3)"
+   },
+   "post_active_role": {
+    "fuori": "accessi",
+    "metodo": "POST",
+    "percorso": "/active-role",
+    "ragione": "superficie di autenticazione: il profilo della sessione lo sceglie la persona, mai l'agente (ADR-0066 D2-D4, L9, A-3)"
    },
    "post_admin_revoke_user_by_userid": {
     "fuori": "accessi",
@@ -574,6 +600,14 @@
     "ragione": "struttura del tenant, non una singola persona"
    }
   },
+  "cockpit": {
+   "post_ruoli_by_deploymentid_decisione": {
+    "fuori": "atto-riservato",
+    "metodo": "POST",
+    "percorso": "/ruoli/:deploymentId/decisione",
+    "ragione": "approvare, rimettere in prova o ritirare il cockpit di un ruolo in un tenant è una decisione di Enzo (scelta B del 2026-11-30) che si prende dal pulsante della scheda Cockpit, con cockpit:approve: un agente non approva il proprio cockpit"
+   }
+  },
   "compensation": {
    "post_handoff_records": {
     "classe": "C",
@@ -666,6 +700,12 @@
     "metodo": "POST",
     "percorso": "/categories",
     "ragione": "struttura del tenant, non una singola persona"
+   },
+   "put_by_id_audience": {
+    "classe": "C",
+    "metodo": "PUT",
+    "percorso": "/:id/audience",
+    "ragione": "cambia chi legge un documento aziendale: un pubblico allargato rivela un documento riservato"
    }
   },
   "content-blueprint-links": {
@@ -1171,6 +1211,12 @@
     "percorso": "/surveys/:surveyId/responses",
     "ragione": "dati della persona stessa (self-service): effetto su un singolo lavoratore"
    },
+   "post_requests": {
+    "classe": "C",
+    "metodo": "POST",
+    "percorso": "/requests",
+    "ragione": "richiesta della persona stessa (certificato, nota spese, richiesta generica): apre una richiesta di approvazione per un singolo lavoratore, e la nota spese impegna un rimborso"
+   },
    "post_time_off_requests": {
     "classe": "C",
     "metodo": "POST",
@@ -1565,6 +1611,12 @@
     "metodo": "POST",
     "percorso": "/nel-tempo",
     "ragione": "calcola uno scenario what-if nel tempo (S-T3): scrive solo le tabelle degli scenari e della struttura ombra, mai la struttura del tenant né una persona (ADR-0063 D3, D5)"
+   },
+   "post_sotto_vincoli": {
+    "classe": "B",
+    "metodo": "POST",
+    "percorso": "/sotto-vincoli",
+    "ragione": "calcola uno scenario what-if sotto vincoli (S-T5): scrive solo le tabelle degli scenari e della struttura ombra, mai la struttura del tenant né una persona (ADR-0063 D3, D5)"
    },
    "post_uscite": {
     "classe": "B",
@@ -2069,6 +2121,32 @@
     "metodo": "POST",
     "percorso": "/",
     "ragione": "iniziative di formazione: impegnano spesa e persone"
+   }
+  },
+  "ui-structure": {
+   "post_draft_discard": {
+    "fuori": "piattaforma",
+    "metodo": "POST",
+    "percorso": "/draft/discard",
+    "ragione": "la struttura della barra laterale, uguale per tutti, la decide il solo ruolo PLATFORM_ADMIN dalla pagina (bozza, Pubblica, Ripristina): non è un atto dell'agente (Enzo 2026-11-29/30)"
+   },
+   "post_draft_publish": {
+    "fuori": "piattaforma",
+    "metodo": "POST",
+    "percorso": "/draft/publish",
+    "ragione": "la struttura della barra laterale, uguale per tutti, la decide il solo ruolo PLATFORM_ADMIN dalla pagina (bozza, Pubblica, Ripristina): non è un atto dell'agente (Enzo 2026-11-29/30)"
+   },
+   "post_restore_standard": {
+    "fuori": "piattaforma",
+    "metodo": "POST",
+    "percorso": "/restore-standard",
+    "ragione": "la struttura della barra laterale, uguale per tutti, la decide il solo ruolo PLATFORM_ADMIN dalla pagina (bozza, Pubblica, Ripristina): non è un atto dell'agente (Enzo 2026-11-29/30)"
+   },
+   "put_draft": {
+    "fuori": "piattaforma",
+    "metodo": "PUT",
+    "percorso": "/draft",
+    "ragione": "la struttura della barra laterale, uguale per tutti, la decide il solo ruolo PLATFORM_ADMIN dalla pagina (bozza, Pubblica, Ripristina): non è un atto dell'agente (Enzo 2026-11-29/30)"
    }
   },
   "user-career-plans": {

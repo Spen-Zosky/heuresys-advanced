@@ -92,6 +92,11 @@
       "heuresys-source": "./src/schemas/organigramma.ts",
       "default": "./dist/schemas/organigramma.js"
     },
+    "./schemas/risoluzione": {
+      "types": "./dist/schemas/risoluzione.d.ts",
+      "heuresys-source": "./src/schemas/risoluzione.ts",
+      "default": "./dist/schemas/risoluzione.js"
+    },
     "./schemas/quadro": {
       "types": "./dist/schemas/quadro.d.ts",
       "heuresys-source": "./src/schemas/quadro.ts",
@@ -312,10 +317,50 @@
       "heuresys-source": "./src/schemas/hierarchy-levels.ts",
       "default": "./dist/schemas/hierarchy-levels.js"
     },
+    "./schemas/lifecycle": {
+      "types": "./dist/schemas/lifecycle.d.ts",
+      "heuresys-source": "./src/schemas/lifecycle.ts",
+      "default": "./dist/schemas/lifecycle.js"
+    },
+    "./schemas/mandatory-training": {
+      "types": "./dist/schemas/mandatory-training.d.ts",
+      "heuresys-source": "./src/schemas/mandatory-training.ts",
+      "default": "./dist/schemas/mandatory-training.js"
+    },
+    "./schemas/me-requests": {
+      "types": "./dist/schemas/me-requests.d.ts",
+      "heuresys-source": "./src/schemas/me-requests.ts",
+      "default": "./dist/schemas/me-requests.js"
+    },
+    "./schemas/benefits": {
+      "types": "./dist/schemas/benefits.d.ts",
+      "heuresys-source": "./src/schemas/benefits.ts",
+      "default": "./dist/schemas/benefits.js"
+    },
+    "./schemas/merit-cycles": {
+      "types": "./dist/schemas/merit-cycles.d.ts",
+      "heuresys-source": "./src/schemas/merit-cycles.ts",
+      "default": "./dist/schemas/merit-cycles.js"
+    },
+    "./schemas/shifts": {
+      "types": "./dist/schemas/shifts.d.ts",
+      "heuresys-source": "./src/schemas/shifts.ts",
+      "default": "./dist/schemas/shifts.js"
+    },
     "./schemas/organization-unit-history": {
       "types": "./dist/schemas/organization-unit-history.d.ts",
       "heuresys-source": "./src/schemas/organization-unit-history.ts",
       "default": "./dist/schemas/organization-unit-history.js"
+    },
+    "./schemas/cockpit": {
+      "types": "./dist/schemas/cockpit.d.ts",
+      "heuresys-source": "./src/schemas/cockpit.ts",
+      "default": "./dist/schemas/cockpit.js"
+    },
+    "./schemas/ui-structure": {
+      "types": "./dist/schemas/ui-structure.d.ts",
+      "heuresys-source": "./src/schemas/ui-structure.ts",
+      "default": "./dist/schemas/ui-structure.js"
     },
     "./schemas/ghost-units": {
       "types": "./dist/schemas/ghost-units.d.ts",
@@ -702,6 +747,11 @@
       "heuresys-source": "./src/schemas/agent-capabilities.ts",
       "default": "./dist/schemas/agent-capabilities.js"
     },
+    "./schemas/assistant-knowledge": {
+      "types": "./dist/schemas/assistant-knowledge.d.ts",
+      "heuresys-source": "./src/schemas/assistant-knowledge.ts",
+      "default": "./dist/schemas/assistant-knowledge.js"
+    },
     "./schemas/agent-signals": {
       "types": "./dist/schemas/agent-signals.d.ts",
       "heuresys-source": "./src/schemas/agent-signals.ts",
@@ -711,6 +761,11 @@
       "types": "./dist/schemas/agent-weekly-summary.d.ts",
       "heuresys-source": "./src/schemas/agent-weekly-summary.ts",
       "default": "./dist/schemas/agent-weekly-summary.js"
+    },
+    "./schemas/agent-access": {
+      "types": "./dist/schemas/agent-access.d.ts",
+      "heuresys-source": "./src/schemas/agent-access.ts",
+      "default": "./dist/schemas/agent-access.js"
     },
     "./schemas/agent-conversations": {
       "types": "./dist/schemas/agent-conversations.d.ts",

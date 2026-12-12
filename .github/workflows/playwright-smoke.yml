@@ -81,6 +81,10 @@ jobs:
       # Le spec della PR scrivono (PATCH/POST): il controllo d'origine del CSRF le rifiuta con
       # ORIGIN_MISMATCH se l'origine del web di prova non e' dichiarata, come nella integrale.
       ADMIN_ORIGIN: "http://localhost:3187"
+      # Stessa specie per la cerimonia passkey: con il default (http://localhost:3000) la
+      # registrazione risponde 400 quando una spec della PR la esercita (login-mfa-enrollment,
+      # PR #799), come nella integrale dal suo sesto giro.
+      WEBAUTHN_ORIGINS: "http://localhost:3187"
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -107,7 +111,9 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: "22"
-          cache: pnpm
+          # NIENTE `cache: pnpm`: runner persistente, lo store di pnpm sta gia' sul disco e sopravvive
+          # fra le corse (stessa misura e stessa correzione di lint.yml, 2026-09-08). Salvarlo costa piu'
+          # del lavoro e sulla mule (disco meccanico) il salvataggio fallisce o supera i tempi (#670, #672).
 
       - name: Install (frozen lockfile)
         run: pnpm install --frozen-lockfile --prefer-offline
@@ -157,9 +163,9 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: apps/web/.next/cache
-          key: ${{ runner.os }}-nextjs-${{ hashFiles('**/pnpm-lock.yaml') }}-${{ hashFiles('apps/web/**/*.{js,jsx,ts,tsx}') }}
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('apps/web/src/**/*.{js,jsx,ts,tsx}', 'apps/web/next.config.js', 'apps/web/package.json') }}
           restore-keys: |
-            ${{ runner.os }}-nextjs-${{ hashFiles('**/pnpm-lock.yaml') }}-
+            ${{ runner.os }}-nextjs-${{ hashFiles('pnpm-lock.yaml') }}-
 
       # heuresys_ci is a PROD clone frozen at provisioning time (D-08). Bring it
       # to HEAD (idempotent, twice-run proven — same step as test-integration,
@@ -225,7 +231,7 @@ jobs:
           # step's shell exit (a bare `&` child gets SIGHUP'd between steps →
           # the next step finds nothing listening).
           setsid bash -c 'pnpm dev > /tmp/api.log 2>&1' &
-          for i in $(seq 1 90); do
+          for i in $(seq 1 240); do
             curl -sf http://localhost:3001/readyz > /dev/null && { echo "API up"; break; }
             sleep 1
           done
@@ -278,6 +284,10 @@ jobs:
         working-directory: apps/web
         env:
           BASE_REF: ${{ github.base_ref }}
+          # Come nella suite integrale: la ricerca semantica qui è spenta (ogni ricerca è una
+          # chiamata a pagamento), e i casi di matching-freetext.spec.ts si dichiarano non
+          # eseguiti invece di fallire quando una PR tocca quel file.
+          E2E_RICERCA_SEMANTICA: "0"
         run: |
           git fetch --no-tags --depth=1 origin "$BASE_REF"
           specs=$(git diff --name-only --diff-filter=AM FETCH_HEAD HEAD -- tests/e2e | grep -E '\.spec\.ts$' | grep -v 'smoke-5-personas' | sed 's|^apps/web/||' || true)

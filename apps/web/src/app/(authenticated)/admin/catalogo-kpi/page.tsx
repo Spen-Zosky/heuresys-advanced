@@ -19,6 +19,7 @@ import { PageHeader } from "@/components/intestazione-pagina";
 import { StatoCaricamento, StatoErrore, StatoNegato } from "@/components/stato-pagina";
 import { apiFetch } from "@/lib/api/fetch";
 import { useCurrentUserPermissions } from "@/lib/api/auth";
+import { useScriveInPiattaforma } from "@/lib/scrive-in-piattaforma";
 import { useFormat } from "@/lib/format";
 
 const SELECT_CLASS =
@@ -36,9 +37,12 @@ async function leggiTutto<T>(percorso: string, limite: number): Promise<T[]> {
 }
 
 function useNomi() {
-  const kpi = useQuery({ queryKey: ["kpi-definitions", "tutti"], queryFn: () => leggiTutto<KpiDefinition>("/v1/kpi-definitions", 200) });
-  const processi = useQuery({ queryKey: ["blueprint-processes", "tutti"], queryFn: () => leggiTutto<BlueprintProcess>("/v1/blueprint-processes", 500) });
-  const unita = useQuery({ queryKey: ["organization-units", "tutte"], queryFn: () => leggiTutto<OrganizationUnit>("/v1/organization-units", 200) });
+  // Ogni lettura parte solo se la persona ha il permesso che la rotta chiede: senza, la pagina
+  // si aprirebbe con una chiamata rifiutata (403) e il nome mancherebbe comunque.
+  const perms = useCurrentUserPermissions().data?.permissions ?? [];
+  const kpi = useQuery({ queryKey: ["kpi-definitions", "tutti"], enabled: perms.includes("kpi:read"), queryFn: () => leggiTutto<KpiDefinition>("/v1/kpi-definitions", 200) });
+  const processi = useQuery({ queryKey: ["blueprint-processes", "tutti"], enabled: perms.includes("blueprint:read"), queryFn: () => leggiTutto<BlueprintProcess>("/v1/blueprint-processes", 500) });
+  const unita = useQuery({ queryKey: ["organization-units", "tutte"], enabled: perms.includes("organization_unit:read"), queryFn: () => leggiTutto<OrganizationUnit>("/v1/organization-units", 200) });
   return {
     kpi: [...(kpi.data ?? [])].sort((a, b) => a.name.localeCompare(b.name, "it")),
     processi: [...(processi.data ?? [])].sort((a, b) => a.name.localeCompare(b.name, "it")),
@@ -50,9 +54,9 @@ function PerProcesso() {
   const { t } = useTranslation("admin");
   const fmt = useFormat();
   const qc = useQueryClient();
-  const perms = useCurrentUserPermissions().data?.permissions ?? [];
   // K15: la colonna «Togli» c'è solo per chi può togliere; per gli altri sarebbe vuota in ogni riga.
-  const puoTogliere = perms.includes("process_kpi_template:delete");
+  const puoScrivere = useScriveInPiattaforma();
+  const puoTogliere = puoScrivere("process_kpi_template:delete");
   const nomi = useNomi();
   const [scelta, setScelta] = useState({ processId: "", kpiId: "", peso: "1" });
   const righe = useQuery({ queryKey: ["process-kpi-templates"], queryFn: () => leggiTutto<ProcessKpiTemplate>("/v1/process-kpi-templates", 500) });
@@ -101,7 +105,7 @@ function PerProcesso() {
             ))}
           </tbody>
         </table>
-        {perms.includes("process_kpi_template:update") && (
+        {puoScrivere("process_kpi_template:update") && (
           <div className="grid grid-cols-1 items-end gap-3 md:grid-cols-4">
             <label className="text-sm font-medium text-foreground">{t("catalogoKpi.processi.processo")}
               <select className={SELECT_CLASS} value={scelta.processId} onChange={(e) => setScelta({ ...scelta, processId: e.target.value })} data-testid="kpi-template-process-process">

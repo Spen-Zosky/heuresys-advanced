@@ -17,6 +17,10 @@
     "typecheck:test": "tsc -p tsconfig.test.json --noEmit",
     "seed:reference-bank": "tsx ../../db/scripts/seed-reference-bank.ts",
     "embeddings:backfill": "tsx src/modules/semantic-matching/backfill.ts",
+    "assistant-knowledge:carica": "tsx src/modules/assistant-knowledge/carica-piattaforma.ts",
+    "assistant-knowledge:carica-tenant": "tsx src/modules/assistant-knowledge/carica-tenant.ts",
+    "assistant-knowledge:aggiorna": "tsx src/modules/assistant-knowledge/aggiorna.ts",
+    "assistant-knowledge:proposte": "tsx src/modules/assistant-knowledge/proposte-settimanali.ts",
     "reference-sync:run": "tsx src/modules/reference-sync/sync-cli.ts",
     "insights:recompute": "tsx src/modules/insights/recompute-cli.ts",
     "insights:stime": "tsx src/modules/insights/stime-cli.ts",
@@ -27,6 +31,7 @@
     "agents:signals": "tsx src/modules/agent-signals/signals-cli.ts",
     "approvals:sla": "tsx src/modules/approvals/sla-cli.ts",
     "consolidation:run": "tsx src/modules/tenant-consolidation/giri-cli.ts",
+    "consolidation:translate-reasons": "tsx src/modules/tenant-consolidation/motivi-cli.ts",
     "consolidation:distance": "tsx src/modules/tenant-consolidation/distanza-cli.ts"
   },
   "dependencies": {

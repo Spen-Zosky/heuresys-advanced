@@ -118,7 +118,7 @@ export default function ProjectDetailPage() {
                     {m.role === "LEAD" && <Crown className="mr-1 size-3" aria-hidden />}
                     {t(`projects.role.${m.role}`)}
                   </Badge>
-                  <TogliMembro projectId={p.projectId} userId={m.userId} />
+                  <TogliMembro projectId={p.projectId} userId={m.userId} puoGestire={p.canManage !== false} />
                 </span>
               </li>
             ))}

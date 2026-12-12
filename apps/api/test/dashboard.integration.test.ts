@@ -33,7 +33,7 @@ describe("GET /v1/dashboard/widgets integration", () => {
   beforeAll(async () => {
     suite = await buildTestApp();
     platformS = await login(suite, "platform-test-admin@collaudo.invalid");
-    tenantS = await login(suite, "governo@collaudo.invalid");
+    tenantS = await login(suite, "responsabile-hr@collaudo.invalid");
     // [S1045] Il manager si sceglie per CARATTERISTICA: deve possedere almeno una
     // posizione ATTIVA, perche' e' da li' che il cruscotto ricava lo scope TEAM.
     // `paolo.caputo`, nominato prima, dopo la ricostruzione ne possiede 5 tutte
@@ -110,7 +110,7 @@ describe("GET /v1/dashboard/widgets integration", () => {
     expect(usersTrend.current).toBe(body.counters.users);
   });
 
-  it("TENANT_ADMIN sees TENANT scope filtered to own tenant", async () => {
+  it("HRMS_MANAGER sees TENANT scope filtered to own tenant", async () => {
     const r = await suite.app.inject({
       method: "GET", url: "/v1/dashboard/widgets",
       headers: { cookie: ch(tenantS.cookies) },
@@ -121,7 +121,7 @@ describe("GET /v1/dashboard/widgets integration", () => {
       scope: { kind: string; tenantId: string | null };
       counters: { tenants: number | null; users: number; positions: number };
     };
-    expect(body.role).toBe("TENANT_ADMIN");
+    expect(body.role).toBe("HRMS_MANAGER");
     expect(body.scope.kind).toBe("TENANT");
     expect(body.scope.tenantId).not.toBeNull();
     // No cross-tenant tenants counter for non-platform.

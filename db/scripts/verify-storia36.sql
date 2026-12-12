@@ -490,14 +490,8 @@ BEGIN
     AND b.balance_leave_type IN ('VACATION','SICK','PERSONAL')
     AND b.balance_year BETWEEN extract(year FROM p_start)::int
                            AND extract(year FROM (SELECT max(attendance_date) FROM sys.sys_attendance))::int
-    AND b.balance_used_days IS DISTINCT FROM (
-      SELECT count(*)::numeric FROM sys.sys_attendance a
-      WHERE a.attendance_subject_user_id = b.balance_subject_user_id
-        AND extract(year FROM a.attendance_date)::int = b.balance_year
-        AND a.attendance_status = CASE b.balance_leave_type
-              WHEN 'VACATION' THEN 'VACATION'
-              WHEN 'SICK' THEN 'SICK'
-              ELSE 'PAID_LEAVE' END);
+    AND b.balance_used_days IS DISTINCT FROM
+        staging.saldo_goduto(b.balance_subject_user_id, b.balance_leave_type, b.balance_year);
   IF v_ii > 0 THEN
     BEGIN
       RAISE EXCEPTION 'C1c(ii): % balance con used_days diverso dal derivato attendance (es. %)', v_ii, v_sample;
@@ -529,6 +523,10 @@ BEGIN
   FROM sys.sys_time_off_requests r
   WHERE r.request_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
     AND r.request_status = 'APPROVED'
+    -- le richieste che finiscono oltre il calendario (ferie future chieste dall'API,
+    -- 000536) non hanno ancora giorni lavorativi da confrontare: si guardano quando il
+    -- calendario le raggiunge, invece di dare rosso a ogni richiesta di gennaio
+    AND r.request_end_date <= (SELECT max(cal_date) FROM staging.storia36_calendar)
     AND r.request_days_requested IS DISTINCT FROM (
       SELECT count(*)::numeric FROM staging.storia36_calendar c
       WHERE c.cal_date BETWEEN r.request_start_date AND r.request_end_date
@@ -752,7 +750,26 @@ BEGIN
     AND r.review_subject_user_id IS NOT NULL
     AND r.review_reviewer_user_id IS DISTINCT FROM COALESCE(
           NULLIF(m.mgr, r.review_subject_user_id),
-          (SELECT user_id FROM sys.sys_users WHERE user_email = 'enzo.spenuso@heuresys.com'));
+          (SELECT user_id FROM sys.sys_users WHERE user_email = 'enzo.spenuso@heuresys.com'))
+    -- Un riordino sposta i capi dopo la storia: il valore «alla data» di un posto (giornale dell'allineamento) puo' dire un capo
+    -- che oggi non lo e' piu'. Si accetta anche chi e' oggi il manager del soggetto sulla struttura attuale (2026-11-29, la
+    -- promozione di chi guida l'ufficio del personale: le sue review del 2023 le firmo' chi oggi guida la direzione).
+    AND NOT EXISTS (
+      SELECT 1
+        FROM sys.sys_user_position_assignments ac
+        JOIN sys.sys_positions pc ON pc.position_id = ac.user_position_assignment_position_id
+        JOIN sys.sys_user_position_assignments mc
+          ON mc.user_position_assignment_position_id = pc.position_reports_to_position_id
+         AND mc.user_position_assignment_kind = 'PRIMARY'
+         AND mc.user_position_assignment_status = 'ACTIVE'
+       WHERE ac.user_position_assignment_user_id = r.review_subject_user_id
+         AND ac.user_position_assignment_kind = 'PRIMARY'
+         AND ac.user_position_assignment_status = 'ACTIVE'
+         AND mc.user_position_assignment_user_id = r.review_reviewer_user_id
+         -- Solo per chi ha cambiato posto in un riordino autorizzato: la sua assegnazione attuale parte in una data di
+         -- storia36_riordini() e la review e' anteriore a quel passaggio. Mai in generale (revisione Fable, 2026-11-29).
+         AND ac.user_position_assignment_start_date = ANY (staging.storia36_riordini())
+         AND r.review_period_end < ac.user_position_assignment_start_date);
   IF v_cnt > 0 THEN
     RAISE EXCEPTION 'C2c: % review con reviewer diverso dal manager gerarchico (es. %)', v_cnt, v_sample;
   END IF;
@@ -1025,11 +1042,14 @@ BEGIN
     -- pieno non si applica alla prima busta parziale
     AND date_trunc('month', e.user_employment_hire_date) <> date_trunc('month', p.user_pay_slip_period_start)
     AND c.user_contract_ccnl_level IS NOT NULL
-    AND staging.storia36_livello_at(u.user_id, p.user_pay_slip_period_start, c.user_contract_ccnl_level) <> 'Dirigente'
+    -- il livello «alla data» di una busta e' quello in vigore a fine periodo: la busta si emette a mese chiuso,
+    -- col contratto di quel momento. Col periodo d'inizio, il mese a cavallo dell'allineamento (2026-11, allineamento
+    -- dell'11/11) confrontava la retribuzione nuova col livello di prima: 31 falsi rossi il 01/12/2026.
+    AND staging.storia36_livello_at(u.user_id, p.user_pay_slip_period_end, c.user_contract_ccnl_level) <> 'Dirigente'
     -- dicembre = 13a mensilita' (gross doppio): si confronta la mensilita' base
     AND (p.user_pay_slip_gross_pay
          / CASE WHEN extract(month FROM p.user_pay_slip_period_start) = 12 THEN 2 ELSE 1 END) * 13
-        < staging.storia36_floor_at(staging.storia36_livello_at(u.user_id, p.user_pay_slip_period_start, c.user_contract_ccnl_level), p.user_pay_slip_period_start) - 1;
+        < staging.storia36_floor_at(staging.storia36_livello_at(u.user_id, p.user_pay_slip_period_end, c.user_contract_ccnl_level), p.user_pay_slip_period_start) - 1;
   IF v_cnt > 0 THEN
     RAISE EXCEPTION 'C3c: % buste sotto il floor CCNL alla data (es. %)', v_cnt, v_sample;
   END IF;
@@ -1163,8 +1183,9 @@ BEGIN
         -- il VAP deve stare SOPRA la mensilita' base del mese (non basta
         -- gross >= amount: sarebbe vacuo quando base > amount)
         AND p.user_pay_slip_gross_pay >=
-            round(staging.storia36_ral_at(staging.storia36_ral_corrente_at(p.user_pay_slip_user_id, p.user_pay_slip_period_start, c2.user_contract_gross_annual_salary),
-                                          staging.storia36_livello_at(p.user_pay_slip_user_id, p.user_pay_slip_period_start, c2.user_contract_ccnl_level),
+            -- livello e RAL alla fine del periodo della busta, come in C3c
+            round(staging.storia36_ral_at(staging.storia36_ral_corrente_at(p.user_pay_slip_user_id, p.user_pay_slip_period_end, c2.user_contract_gross_annual_salary),
+                                          staging.storia36_livello_at(p.user_pay_slip_user_id, p.user_pay_slip_period_end, c2.user_contract_ccnl_level),
                                           p.user_pay_slip_period_start) / 13.0, 2)
             + v.variable_pay_calculation_amount_eur - 1);
   IF v_cnt > 0 THEN
@@ -2132,7 +2153,12 @@ BEGIN
   WHERE u.user_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
     AND u.user_status = 'ACTIVE'
     AND EXISTS (SELECT 1 FROM sys.sys_positions p
-                 WHERE p.position_reports_to_position_id = a.user_position_assignment_position_id)
+                 WHERE p.position_reports_to_position_id = a.user_position_assignment_position_id
+                   -- un preposto ha persone da sorvegliare: un posto vacante non ne dà (2026-11-29)
+                   AND EXISTS (SELECT 1 FROM sys.sys_user_position_assignments s
+                                WHERE s.user_position_assignment_position_id = p.position_id
+                                  AND s.user_position_assignment_kind = 'PRIMARY'
+                                  AND s.user_position_assignment_status = 'ACTIVE'))
     AND NOT EXISTS (
       SELECT 1 FROM sys.sys_user_certifications c
        WHERE c.user_certification_user_id = u.user_id
@@ -2524,11 +2550,39 @@ BEGIN
   WHERE t.user_target_position_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
     AND t.user_target_position_review_status <> 'REJECTED'
     AND (l_meta.livello IS NULL OR l_ora.livello IS NULL
-      OR l_meta.livello >= l_ora.livello                  -- non e' piu' in alto
+      -- non e' piu' in alto: ne' per livello, ne' passando da esecutore a capo (un posto con riporti diretti TITOLARI
+      -- che quello di partenza non ha). A pari livello il passaggio e' ammesso solo se la profondita' del posto
+      -- obiettivo e' cambiata per un riordino autorizzato (storia36_riordini): e' il caso in cui l'obiettivo era
+      -- una crescita quando e' stato scelto e ha perso un livello per una decisione dell'organizzazione (2026-11-29).
+      OR ((l_meta.livello > l_ora.livello
+           OR (l_meta.livello = l_ora.livello
+               AND NOT EXISTS (SELECT 1 FROM sys.sys_organization_unit_history h
+                                WHERE h.organization_unit_history_unit_id = p_meta.position_organization_unit_id
+                                  AND (h.organization_unit_history_effective_at AT TIME ZONE 'Europe/Rome')::date
+                                      = ANY (staging.storia36_riordini())
+                                  -- il riordino e' posteriore alla scelta dell'obiettivo (revisione Fable, 2026-11-30)
+                                  AND h.organization_unit_history_effective_at > t.created_at)))
+          AND NOT (EXISTS (SELECT 1 FROM sys.sys_positions r
+                            WHERE r.position_reports_to_position_id = p_meta.position_id AND r.position_is_active
+                              AND EXISTS (SELECT 1 FROM sys.sys_user_position_assignments rt
+                                           WHERE rt.user_position_assignment_position_id = r.position_id
+                                             AND rt.user_position_assignment_kind = 'PRIMARY'
+                                             AND rt.user_position_assignment_status = 'ACTIVE'))
+                   AND NOT EXISTS (SELECT 1 FROM sys.sys_positions r WHERE r.position_reports_to_position_id = p_ora.position_id AND r.position_is_active)
+                   -- l'eccezione vale solo se l'unita' dell'obiettivo ha avuto un riordino autorizzato dopo la scelta (revisione Fable, 2026-11-30)
+                   AND EXISTS (SELECT 1 FROM sys.sys_organization_unit_history h
+                                WHERE h.organization_unit_history_unit_id = p_meta.position_organization_unit_id
+                                  AND (h.organization_unit_history_effective_at AT TIME ZONE 'Europe/Rome')::date
+                                      = ANY (staging.storia36_riordini())
+                                  AND h.organization_unit_history_effective_at > t.created_at)))
       OR p_meta.position_title = p_ora.position_title     -- e' lo stesso mestiere
+      -- una scrivania che nessuno ha mai occupato; un posto reso vacante (titolarita' chiusa) e' un obiettivo valido
       OR NOT EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a2
                       WHERE a2.user_position_assignment_position_id = p_meta.position_id
-                        AND a2.user_position_assignment_status = 'ACTIVE'));
+                        AND (a2.user_position_assignment_status = 'ACTIVE'
+                             -- o un posto reso vacante da un riordino autorizzato (la titolarita' e' finita il giorno prima)
+                             OR (a2.user_position_assignment_status = 'ENDED' AND p_meta.position_is_active
+                                 AND a2.user_position_assignment_end_date + 1 = ANY (staging.storia36_riordini())))));
   IF v_cnt > 0 THEN
     BEGIN
       RAISE EXCEPTION 'C5c(iv): % obiettivi che non sono una crescita (stesso livello o piu'' in basso, stesso mestiere, o posizione senza titolari) (es. %)', v_cnt, v_sample;
@@ -3081,8 +3135,10 @@ RETURNS date[] LANGUAGE sql IMMUTABLE AS $fn$
   SELECT ARRAY[
     DATE '2025-03-01',   -- il riordino raccontato dalla storia 36 mesi (6 eventi)
     DATE '2026-08-04',   -- la ricostruzione dell'organigramma, migrazioni 000244-000246
-    DATE '2026-11-28'    -- la Direzione Organizzazione e Processi e Marketing a staff del DG, decisi da Enzo il 2026-11-28
+    DATE '2026-11-28',   -- la Direzione Organizzazione e Processi e Marketing a staff del DG, decisi da Enzo il 2026-11-28
                          -- (db/scripts/rtl-organizzazione/direzione-organizzazione.sql e nomenclatura-titoli.sql)
+    DATE '2026-11-29'    -- la Direzione Rete Commerciale ospita le 10 filiali (rete-commerciale.sql) e la Direzione Risorse Umane
+                         -- nasce sotto la divisione (direzione-risorse-umane.sql): decisioni di Enzo del 2026-11-29, stessa data
   ];
 $fn$;
 
@@ -4030,6 +4086,13 @@ END $fn$;
 --      succession_readiness_scores (3 = `..._horizon`) ·
 --      behavioral_assessments (3 = `..._dimension`).
 --
+--  (d) sys_scenario_results — scrive il motore degli scenari (mig 000515) solo
+--      quando una persona di RTL, o l'assistente per lei, calcola uno scenario:
+--      `scenario_result_computed_at` e' l'istante vero del calcolo, non una
+--      data da far seguire a un fatto storico. Dal momento in cui le righe
+--      superano 30 la parte (iii) la vedeva fuori perimetro e la custodia
+--      diventava rossa (29/11/2026): e' il caso (c), quindi esente.
+--
 --  (c) sys_person_evidence_records — ridatata dal C12, ma non ha un fatto
 --      proprio da seguire (nessun periodo): sta fuori dalla parte (i), che
 --      misura l'aderenza a un fatto, non la sola dispersione.
@@ -4057,7 +4120,7 @@ DECLARE
     'sys_flight_risk_scores', 'sys_gap_analysis_results', 'sys_skill_gap_scores',
     'sys_talent_scores', 'sys_employee_position_fit_scores', 'sys_readiness_scores',
     'sys_succession_scores', 'sys_model_predictions', 'sys_succession_readiness_scores',
-    'sys_behavioral_assessments'];
+    'sys_behavioral_assessments', 'sys_scenario_results'];
   v_i     int;
   v_tab   text;
   v_col   text;
@@ -4647,7 +4710,13 @@ BEGIN
      ORDER BY v.version_number DESC LIMIT 1) ult ON true
   WHERE d.document_tenant_id = c_rtl AND d.document_status = 'published'
     AND (d.document_current_version_id IS DISTINCT FROM ult.version_id
-      OR d.document_effective_date IS DISTINCT FROM (ult.created_at AT TIME ZONE 'Europe/Rome')::date);
+      -- ogni pubblicato ha una data da cui vale (il prodotto la mette alla pubblicazione, se manca)
+      OR d.document_effective_date IS NULL
+      -- la regola «vale dal giorno della sua ultima revisione» e' la convenzione dei documenti che la
+      -- storia ha scritto (09_content.sql): una persona puo' dichiarare un'altra data, e non e' un errore.
+      -- Prima del 05/12/2026 l'uguaglianza valeva anche per i documenti scritti dalle persone.
+      OR (d.document_metadata->>'storia36' = 'C9'
+          AND d.document_effective_date IS DISTINCT FROM (ult.created_at AT TIME ZONE 'Europe/Rome')::date));
   IF v_cnt > 0 THEN
     BEGIN
       RAISE EXCEPTION 'C9a(v): % documenti che non puntano alla loro ultima revisione (es. %)', v_cnt, v_sample;
@@ -5356,7 +5425,11 @@ BEGIN
     UPDATE sys.sys_time_off_balances SET balance_used_days = balance_used_days + 7
      WHERE ctid = (SELECT ctid FROM sys.sys_time_off_balances
                    WHERE balance_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
-                     AND balance_leave_type = 'VACATION' LIMIT 1);
+                     AND balance_leave_type = 'VACATION'
+                     -- l'anno dell'ultima presenza: dal 1/12 esistono i saldi dell'anno dopo (000535),
+                     -- che C1c(ii) non guarda, e un LIMIT 1 senza anno poteva pescarli.
+                     AND balance_year = extract(year FROM (SELECT max(attendance_date) FROM sys.sys_attendance))::int
+                   LIMIT 1);
     PERFORM staging.storia36_check_c1c(current_setting('storia36.window_start')::date);
     RAISE EXCEPTION 'ST_NOT_FIRED';
   EXCEPTION WHEN OTHERS THEN
@@ -6204,6 +6277,10 @@ BEGIN
   -- ST-C5f: togliere la criticità in anagrafica a una posizione del registro
   v_fired := false;
   BEGIN
+    -- 000533: il legame registro-anagrafica si spegne qui, e l'eccezione finale lo riaccende
+    -- una transazione lunga sulle posizioni non deve tenere appesa la custodia
+    SET LOCAL lock_timeout = '10s';
+    ALTER TABLE sys.sys_positions DISABLE TRIGGER sys_positions_registro_critiche;
     UPDATE sys.sys_positions SET position_criticality = 'MEDIUM'
      WHERE position_id = (SELECT cp.critical_position_position_id FROM sys.sys_critical_positions cp
                            WHERE cp.critical_position_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0' LIMIT 1);
@@ -6220,6 +6297,10 @@ BEGIN
   -- ST-C5f(ii): dichiarare critica in anagrafica una posizione fuori registro
   v_fired := false;
   BEGIN
+    -- 000533: il legame registro-anagrafica si spegne qui, e l'eccezione finale lo riaccende
+    -- una transazione lunga sulle posizioni non deve tenere appesa la custodia
+    SET LOCAL lock_timeout = '10s';
+    ALTER TABLE sys.sys_positions DISABLE TRIGGER sys_positions_registro_critiche;
     UPDATE sys.sys_positions SET position_criticality = 'CRITICAL'
      WHERE position_id = (SELECT p.position_id FROM sys.sys_positions p
                            WHERE p.position_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
@@ -6594,9 +6675,16 @@ BEGIN
              (staging.storia36_riordini())[2]::timestamp AT TIME ZONE 'Europe/Rome'
      WHERE organization_unit_history_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0';
     PERFORM staging.storia36_check_c6a();
+    -- Il blocco deve SEMPRE annullare cio' che scrive: senza questa eccezione
+    -- l'UPDATE restava nel database (29/11/2026: tutte le date dello storico unita'
+    -- di RTL portate al 2026-08-04). Il rollback del sotto-blocco avviene solo se
+    -- il blocco termina con un'eccezione, quindi si termina sempre con una.
+    RAISE EXCEPTION 'ST_ALLOWED';
   EXCEPTION WHEN OTHERS THEN
-    v_fired := true;
-    RAISE EXCEPTION 'SELFTEST C6a(ii-bis) FALLITO: un riordino REGISTRATO viene rifiutato (%)', SQLERRM;
+    IF SQLERRM <> 'ST_ALLOWED' THEN
+      v_fired := true;
+      RAISE EXCEPTION 'SELFTEST C6a(ii-bis) FALLITO: un riordino REGISTRATO viene rifiutato (%)', SQLERRM;
+    END IF;
   END;
   RAISE NOTICE '[OK] SELFTEST C6a(ii-bis) (il secondo riordino registrato e'' ammesso, rollback)';
 
@@ -7286,6 +7374,23 @@ BEGIN
     IF NOT v_fired THEN RAISE EXCEPTION 'SELFTEST C9a(v) FALLITO: violazione iniettata non rilevata'; END IF;
     RAISE NOTICE '[OK] SELFTEST C9a(v) (documento fermo a una revisione superata, rollback)';
 
+    -- ST-C9a(v)-data: un pubblicato senza data da cui vale (05/12/2026: la regola copre anche i
+    -- documenti scritti dalle persone, non solo quelli della storia)
+    v_fired := false;
+    BEGIN
+      UPDATE sys.sys_content_documents SET document_effective_date = NULL
+       WHERE ctid = (SELECT d2.ctid FROM sys.sys_content_documents d2
+                      WHERE d2.document_tenant_id = c_rtl8 AND d2.document_status = 'published' LIMIT 1);
+      PERFORM staging.storia36_check_c9a();
+      RAISE EXCEPTION 'ST_NOT_FIRED';
+    EXCEPTION WHEN OTHERS THEN
+      IF SQLERRM LIKE '%C9a(v)%' THEN v_fired := true;
+      ELSIF SQLERRM <> 'ST_NOT_FIRED' THEN RAISE;
+      END IF;
+    END;
+    IF NOT v_fired THEN RAISE EXCEPTION 'SELFTEST C9a(v)-data FALLITO: violazione iniettata non rilevata'; END IF;
+    RAISE NOTICE '[OK] SELFTEST C9a(v)-data (pubblicato senza data di validita'', rollback)';
+
     -- ST-C9b: togliere la categoria a un documento pubblicato
     v_fired := false;
     BEGIN
@@ -7349,8 +7454,13 @@ BEGIN
       -- diventato rosso il 2026-09-05, appena la 000372 ha dato le loro scelte
       -- anche a due account senza assunzione. Un autotest deve scegliere il caso
       -- che mette alla prova il predicato, non uno a caso.
-      UPDATE sys.sys_user_consents SET consent_occurred_at = consent_occurred_at - interval '4000 days'
-       WHERE ctid = (SELECT c2.ctid FROM sys.sys_user_consents c2
+      -- e la scelta si porta al giorno prima dell'assunzione di quella persona: 4000 giorni in meno
+      -- non bastano per chi e' assunto da piu' di undici anni (stessa lotteria di ST-C10d, 05/12/2026)
+      UPDATE sys.sys_user_consents c
+         SET consent_occurred_at = (SELECT min(e.user_employment_hire_date) FROM sys.sys_user_employment e
+                                     WHERE e.user_employment_user_id = c.consent_user_id)::timestamp
+                                   - interval '1 day'
+       WHERE c.ctid = (SELECT c2.ctid FROM sys.sys_user_consents c2
                       WHERE EXISTS (SELECT 1 FROM sys.sys_user_employment e
                                      WHERE e.user_employment_user_id = c2.consent_user_id
                                        AND e.user_employment_hire_date IS NOT NULL)
@@ -7434,9 +7544,20 @@ BEGIN
     -- ST-C10d: un accesso registrato prima dell'assunzione
     v_fired := false;
     BEGIN
-      UPDATE sys.sys_auth_login_events SET created_at = created_at - interval '4000 days'
-       WHERE ctid = (SELECT le2.ctid FROM sys.sys_auth_login_events le2
-                      WHERE le2.auth_login_event_details->>'storia36' = 'C10' LIMIT 1);
+      -- l'accesso si porta al giorno prima dell'assunzione di QUELLA persona. Prima si toglievano
+      -- 4000 giorni a una riga qualsiasi (LIMIT 1 senza ordine): per chi e' assunto da piu' di
+      -- undici anni l'accesso restava dopo l'assunzione e il selftest falliva a seconda della riga
+      -- che il database restituiva per prima (visto il 05/12/2026 su una copia fresca della produzione).
+      UPDATE sys.sys_auth_login_events le
+         SET created_at = (SELECT min(e.user_employment_hire_date) FROM sys.sys_user_employment e
+                            WHERE e.user_employment_user_id = le.auth_login_event_user_id)::timestamp
+                          - interval '1 day'
+       WHERE le.ctid = (SELECT le2.ctid FROM sys.sys_auth_login_events le2
+                         WHERE le2.auth_login_event_details->>'storia36' = 'C10'
+                           AND EXISTS (SELECT 1 FROM sys.sys_user_employment e2
+                                        WHERE e2.user_employment_user_id = le2.auth_login_event_user_id
+                                          AND e2.user_employment_hire_date IS NOT NULL)
+                         LIMIT 1);
       PERFORM staging.storia36_check_c10d();
       RAISE EXCEPTION 'ST_NOT_FIRED';
     EXCEPTION WHEN OTHERS THEN

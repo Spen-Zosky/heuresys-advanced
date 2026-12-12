@@ -23,8 +23,9 @@ import { useCan, useCurrentUser } from "@/lib/api/auth";
 import { useTranslation } from "react-i18next";
 import { Layers } from "lucide-react";
 import { Card, CardContent } from "@heuresys/ui";
+import { usePuoAprire } from "@/lib/pagina-aperta";
 import { PageHeader } from "@/components/intestazione-pagina";
-import { VistaOrganigramma } from "@/components/organigramma/vista";
+import { VistaOrganigramma, useOrganigramma } from "@/components/organigramma/vista";
 
 export default function OrgChartPage() {
   const { t } = useTranslation("admin");
@@ -42,9 +43,18 @@ export default function OrgChartPage() {
     [elenco.data],
   );
   const [scelto, setScelto] = useState("");
-  const predefinito = clienti.length > 1 && me.data ? (clienti.find((x) => x.tenantId !== me.data?.tenantId)?.tenantId ?? null) : null;
+  const predefinito = clienti.length > 1 && me.data ? (clienti.find((x) => x.tenantId !== (me.data?.tenantId ?? me.data?.homeTenantId))?.tenantId ?? null) : null;
   const tenantId = richiesto ?? (scelto || predefinito);
+  // La propria unità è in risalto (era la sola cosa in più di «La mia posizione», ora tolta da Il mio spazio).
+  const io = useQuery({ queryKey: ["me", "profile"], queryFn: ({ signal }) => apiFetch<{ userId: string }>("/v1/me/profile", { signal }), retry: false, staleTime: 300_000 });
+  const org = useOrganigramma(tenantId);
+  const mio = io.data?.userId ?? null;
+  const evidenzia = useMemo(
+    () => new Set((org.data?.unita ?? []).filter((u) => mio && u.persone.some((x) => x.id === mio)).map((u) => u.id)),
+    [org.data, mio],
+  );
   const puoBackstage = useCan("ghost_unit:read");
+  const puoApriOrganizzazione = usePuoAprire("/organization");
   return (
     <div data-testid="org-chart-page" className="mx-auto max-w-[96rem] space-y-6 px-6 pb-8">
       <PageHeader
@@ -62,7 +72,7 @@ export default function OrgChartPage() {
           </Link> : undefined
         }
         breadcrumbs={
-          <Link
+          !puoApriOrganizzazione ? undefined : <Link
             href="/organization"
             data-testid="org-chart-back"
             className="text-sm text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
@@ -80,8 +90,9 @@ export default function OrgChartPage() {
         </label>
       ) : null}
       <Card>
-        <CardContent className="pt-6" data-testid="org-chart-graph">
-          <VistaOrganigramma tenantId={tenantId} testId="org-chart-vista" />
+        <CardContent className="space-y-2 pt-6" data-testid="org-chart-graph">
+          {evidenzia.size ? <p className="text-xs text-muted-foreground" data-testid="org-chart-tua-unita">{t("orgChart.tuaUnita")}</p> : null}
+          <VistaOrganigramma tenantId={tenantId} evidenzia={evidenzia} testId="org-chart-vista" />
         </CardContent>
       </Card>
     </div>

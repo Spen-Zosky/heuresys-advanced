@@ -101,18 +101,25 @@ export const PERSONAS = {
   tenantAdmin: {
     email: "federica.marchetti@rtl-bank.org",
     expectedLandingPath: "/dashboard",
+    // Sul database di collaudo porta CEO e TENANT_ADMIN (db/scripts/ruoli-dei-test.json):
+    // questa persona serve come amministratore del tenant (ADR-0066).
+    profilo: "TENANT_ADMIN",
   },
   // Repertorio interfacce (10/11/2026): chi ha davvero il mandato HR del tenant (TENANT_ADMIN +
   // HRMS_MANAGER) e quindi vede tutte le pagine con tabelle. `tenantAdmin` (federica.marchetti)
   // dopo ADR-0050 è CEO senza TENANT_ADMIN nei dati di produzione: con lei 12 pagine su 27
   // rispondono «Non hai accesso» e il cricchetto non misurerebbe niente.
+  // ADR-0066: chi ha più ruoli sceglie il profilo dopo il login; `profilo` dice quale.
   hrManager: {
     email: "valentina.conti@rtl-bank.org",
     expectedLandingPath: "/dashboard",
+    profilo: "HRMS_MANAGER",
   },
   manager: {
     email: "paolo.caputo@rtl-bank.org",
     expectedLandingPath: "/dashboard",
+    // ADR-0066: sul database di collaudo porta anche TEAM_LEADER e TEAM_MEMBER; qui serve da capo.
+    profilo: "MANAGER",
   },
   // S1044 (#116): `tommaso.fiore` era tornato su /me. La riga S1043 che lo mandava
   // sul cruscotto descriveva il difetto, non una scelta: `landingForRoles` mandava
@@ -134,6 +141,8 @@ export const PERSONAS = {
   employee: {
     email: "tommaso.fiore@rtl-bank.org",
     expectedLandingPath: "/dashboard",
+    // ADR-0066: porta anche TEAM_LEADER e TEAM_MEMBER; qui serve da capo filiale.
+    profilo: "BRANCH_MANAGER",
   },
   outsider: {
     email: "antonio.parisi@rtl-bank.org",
@@ -148,8 +157,28 @@ export const PERSONAS = {
   custodian: {
     email: "andrea.martino@rtl-bank.org",
     expectedLandingPath: "/me",
+    profilo: "WHISTLEBLOWING_CUSTODIAN",
   },
-} as const satisfies Record<string, { email: string; expectedLandingPath: string }>;
+} as const satisfies Record<string, { email: string; expectedLandingPath: string; profilo?: string }>;
+
+/**
+ * ADR-0066 D2: se la persona ha più profili, dopo il login arriva alla scelta; qui si sceglie il
+ * profilo dichiarato nella persona. Senza un profilo dichiarato la scelta resta aperta e il test
+ * fallisce sull'attesa della pagina iniziale, come deve.
+ */
+export async function chooseProfileIfAsked(page: Page, persona: PersonaKey): Promise<void> {
+  const p = PERSONAS[persona] as { profilo?: string; expectedLandingPath: string };
+  if (!p.profilo) return;
+  // I database di collaudo non sono uguali fra runner: dove la persona ha un solo profilo il login
+  // porta dritto alla pagina iniziale, e lì non c'è niente da scegliere.
+  const landing = p.expectedLandingPath;
+  await page.waitForURL(
+    (u) => u.pathname.startsWith("/scegli-profilo") || u.pathname === landing || u.pathname.startsWith(`${landing}/`),
+    { timeout: 45_000 },
+  );
+  if (!new URL(page.url()).pathname.startsWith("/scegli-profilo")) return;
+  await page.getByTestId(`profilo-${p.profilo}`).click();
+}
 
 export type PersonaKey = keyof typeof PERSONAS;
 
@@ -164,7 +193,44 @@ export async function loginAs(page: Page, persona: PersonaKey) {
   await fillLoginForm(page, email, passwordFor(email));
   await page.getByTestId("login-submit").click();
   await completeMfaIfChallenged(page, email);
+  await chooseProfileIfAsked(page, persona);
   await page.waitForURL(`**${expectedLandingPath}`);
+}
+
+type LoginStepBody = {
+  status?: string;
+  csrfToken?: string;
+  user?: { userId: string };
+  profiles?: string[];
+  lastRoleCode?: string | null;
+};
+
+/**
+ * ADR-0066: chi ha più profili riceve una sessione di sola scelta e sceglie il profilo con
+ * `POST /v1/auth/active-role`. Si sceglie il profilo dichiarato dalla persona in PERSONAS; se la
+ * persona non ne dichiara uno, l'ultimo usato o il primo offerto.
+ */
+async function chooseApiProfile(
+  request: APIRequestContext,
+  email: string,
+  body: LoginStepBody,
+): Promise<{ csrfToken: string; user: { userId: string } }> {
+  const dichiarato = (Object.values(PERSONAS) as Array<{ email: string; profilo?: string }>).find(
+    (p) => p.email === email && p.profilo !== undefined,
+  )?.profilo;
+  const offerti = body.profiles ?? [];
+  const roleCode =
+    dichiarato && offerti.includes(dichiarato) ? dichiarato : (body.lastRoleCode ?? offerti[0]);
+  if (!roleCode) throw new Error(`API login ${email}: scelta del profilo senza profili offerti`);
+  const r = await request.post(`${API_BASE}/v1/auth/active-role`, {
+    headers: { "x-csrf-token": body.csrfToken ?? "" },
+    data: { roleCode },
+  });
+  const b = (await r.json()) as LoginStepBody;
+  if (r.status() !== 200 || b.status !== "success") {
+    throw new Error(`API login ${email}: scelta del profilo ${roleCode} fallita (${r.status()})`);
+  }
+  return { csrfToken: b.csrfToken ?? "", user: b.user! };
 }
 
 /**
@@ -193,11 +259,17 @@ export async function completeApiLogin(
       // il chiamante non lo passa, sparendo dal JSON — il server rifiuta il body.
       data: { email, password: pw, challengeToken: b1.challengeToken, mfaCode: totpFor(email) },
     });
-    const b2 = (await step2.json()) as { status?: string; csrfToken?: string; user?: { userId: string } };
+    const b2 = (await step2.json()) as LoginStepBody;
+    if (step2.status() === 200 && b2.status === "role_selection_required") {
+      return chooseApiProfile(request, email, b2);
+    }
     if (step2.status() !== 200 || b2.status !== "success") {
-      throw new Error(`API login ${email}: TOTP step-2 failed (${step2.status()})`);
+      throw new Error(`API login ${email}: TOTP step-2 failed (${step2.status()}, ${b2.status ?? "senza stato"})`);
     }
     return { csrfToken: b2.csrfToken ?? "", user: b2.user! };
+  }
+  if (b1.status === "role_selection_required") {
+    return chooseApiProfile(request, email, b1 as LoginStepBody);
   }
   throw new Error(
     `API login ${email}: unexpected status "${b1.status}" — fixture factor missing? run pnpm db:seed-test-admin`,

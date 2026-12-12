@@ -11,12 +11,13 @@
  *
  * Reference skeleton — SDK symbol names pinned to @anthropic-ai/claude-agent-sdk.
  */
+import { rileggiPezzi } from "./rilettura.js";
 import { createSdkMcpServer, tool } from "@anthropic-ai/claude-agent-sdk";
 import { z } from "zod";
 import type { HeuresysClient } from "./heuresys-client.js";
 import type { AtlasOperationResolver } from "./atlas-resolver.js";
 import type { PonteVista } from "./comandi-vista.js";
-import { caricaEsclusi, concettiPer } from "./concetti-esclusi.js";
+import { caricaEsclusi, concettiPer, ordinaConcetti, punteggiConcetti } from "./concetti-esclusi.js";
 import { letturaNegata } from "./omissis.js";
 import { riduciElenco } from "./elenco-grande.js";
 import { contaBooleani } from "./conteggi.js";
@@ -124,7 +125,8 @@ export function buildHeuresysMcp(
         tool(
           "hrx_concepts_search",
           "Elenca i concetti di dominio che l'agente puo' interrogare. Filtro testuale facoltativo, " +
-            "anche in italiano (retribuzione, ferie, persone, segnalazioni…). Ritorna id e operazioni; " +
+            "anche in italiano e con parole tue (retribuzione, ferie, chi rischia di dimettersi…): i concetti " +
+            "escono in ordine di pertinenza, per parole e per significato, e i primi sono i piu' adatti. Ritorna id e operazioni; " +
             "i concetti vietati alla persona compaiono con accesso NON_AUTORIZZATO. Senza corrispondenze " +
             "ritorna l'elenco completo degli id.",
           { query: z.string().optional() },
@@ -134,8 +136,23 @@ export function buildHeuresysMcp(
             // domanda in italiano concludeva che i dati «non si possono leggere».
             const testoDi = (id: string) =>
               Object.values(operations.operationsOf(id)).map((o) => `${o.path} ${o.permission ?? ""}`).join(" ");
-            const trovati = concettiPer(a.query ?? "", tutti, testoDi);
-            const vietati = (a.query ?? "").trim() === "" ? [] : concettiPer(a.query ?? "", Object.keys(esclusi));
+            // R3 del piano RAG (ADR-0065 D4, D11): ai concetti trovati per sinonimi e parole si
+            // fondono per rango quelli che la biblioteca trova per significato, così «chi rischia di
+            // dimettersi» trova le previsioni anche senza la parola giusta. Se la biblioteca non
+            // risponde resta la ricerca di prima, nello stesso ordine per punteggio.
+            const q = (a.query ?? "").trim();
+            let daBiblioteca: string[] = [];
+            if (q.length >= 2) {
+              try {
+                const r = await client.call<{ concepts?: { conceptId: string }[] }>(
+                  "GET", conQuery("/assistant-knowledge/concepts", { q: q.slice(0, 500), limit: 10 }), undefined, { catalogo: true });
+                daBiblioteca = (r?.concepts ?? []).map((c) => c.conceptId).filter((id) => !Object.prototype.hasOwnProperty.call(esclusi, id));
+              } catch {
+                daBiblioteca = [];
+              }
+            }
+            const trovati = q ? ordinaConcetti(punteggiConcetti(q, tutti, testoDi), daBiblioteca, tutti) : concettiPer("", tutti, testoDi);
+            const vietati = q === "" ? [] : concettiPer(q, Object.keys(esclusi));
             // Una ricerca che porta SOLO a concetti vietati è una lettura negata: il rifiuto fisso
             // lo decide il gateway (omissis.ts), non il modello.
             if (vietati.length > 0 && trovati.length === 0) client.segnaLetturaNegata();
@@ -299,6 +316,20 @@ export function buildHeuresysMcp(
       rdQ("hrx_matching_my_job_roles", "I ruoli più vicini al profilo della persona", "/matching/me/job-roles"),
       rdQ("hrx_matching_my_occupations", "Le professioni (ESCO) più vicine al profilo della persona", "/matching/me/occupations"),
       rdQ("hrx_tenant_consolidations_list", "Le consolidazioni del tenant e il loro stato", "/tenant-consolidations"),
+      // ADR-0065 R2, R4 e R4b: la biblioteca dell'assistente. Cerca per parole e per significato nei
+      // documenti della piattaforma, nell'organizzazione e nei documenti aziendali del tenant che la persona può leggere
+      // (l'API filtra per scaffale, pubblico, tenant, permesso e perimetro). I pezzi del tenant si
+      // rileggono dal vivo con la sessione della persona (D3b, rilettura.ts): il modello riceve la
+      // risposta viva, e un pezzo che la persona non può più leggere esce.
+      tool(
+        "hrx_conoscenza_cerca",
+        "Cerca nella biblioteca (guide, wiki, decisioni di architettura della piattaforma; processi, posizioni, unità, ruoli e KPI del tenant; documenti aziendali pubblicati, con i PDF allegati) i pezzi di testo che rispondono alla domanda, per parole e per significato. Usalo per le domande su come si fa, che cosa significa, quale regola vale, che cosa dice un regolamento, e per trovare un processo, una posizione o un KPI quando non sai come si chiama. Ritorna al più 8 pezzi con titolo, testo e `path` da citare come fonte `documento`; per un documento aziendale `locator` dice pagina e paragrafo, da citare. I pezzi del tenant sono verificati ora con la pagina (`riletto: true`): processi, posizioni e simili con il testo della pagina, i documenti con il loro testo dopo il controllo del pubblico.",
+        { q: z.string().min(2).max(500), limit: z.number().int().min(1).max(8).optional() },
+        async (a: { q: string; limit?: number }) => {
+          const trovati = await client.call("GET", conQuery("/assistant-knowledge/search", { q: a.q, ...(a.limit ? { limit: a.limit } : {}) }));
+          return ok(await rileggiPezzi(trovati, (percorso) => client.call("GET", percorso, undefined, { rilettura: true })));
+        },
+      ),
       // --- writes (gated by canUseTool) ---
       // user OR service principal:
       up("hrx_org_units_upsert", "/organization-units"), // organization_unit:{create,update}

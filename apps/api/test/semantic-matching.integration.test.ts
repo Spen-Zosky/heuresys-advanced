@@ -51,10 +51,17 @@ let posRtl: string, posHeu: string, posXtenant: string; // RTL (visible) + Heure
 const POS_CODES = ["IT_MATCH_POS_RTL", "IT_MATCH_POS_HEU", "IT_MATCH_POS_XT"];
 const JR_CODES = ["IT_MATCH_JR_NEAR", "IT_MATCH_JR_XT"];
 
+// La preparazione inserisce vettori in tabelle con indice HNSW su un database appena copiato dal modello.
+// Misurato sulla mule il 2026-11-29 (corsa 46283798298): i due INSERT hanno richiesto 29,2 s e 8,0 s
+// con le pagine da rileggere dal disco e un checkpoint in corso, oltre il limite di 30 s dell'hook
+// («Hook timed out in 30000ms»); sul linux-pc la stessa preparazione dura 8-10 s. Limite dichiarato
+// solo qui, 120 s. Lettura non dimostrata: va cronometrata su una copia fresca della mule.
+const TIMEOUT_PREPARAZIONE_VETTORI = 120_000;
+
 beforeAll(async () => {
   suite = await buildTestApp();
   admin = await login(suite, "platform-test-admin@collaudo.invalid");
-  tenantAdmin = await login(suite, "governo@collaudo.invalid");
+  tenantAdmin = await login(suite, "responsabile-hr@collaudo.invalid");
   manager = await login(suite, "paolo.caputo@rtl-bank.org");
   plainUser = await login(suite, "antonio.parisi@rtl-bank.org");
 
@@ -153,7 +160,7 @@ beforeAll(async () => {
   posRtl = await mkPos(POS_CODES[0]!, rtlTenant, jrNear);
   posHeu = await mkPos(POS_CODES[1]!, heuTenant, jrNear);
   posXtenant = await mkPos(POS_CODES[2]!, heuTenant, jrXtenant); // jrXtenant referenced ONLY cross-tenant → I5-hidden from RTL
-});
+}, TIMEOUT_PREPARAZIONE_VETTORI);
 
 afterAll(async () => {
   await pool.query(`DELETE FROM sys.sys_esco_occupation_embeddings WHERE esco_uri IN ($1,$2)`, [URI_FIN, URI_COOK]);
@@ -163,6 +170,14 @@ afterAll(async () => {
   await pool.query(`DELETE FROM sys.sys_users WHERE user_id IN ($1,$2,$3,$4,$5)`, [uHas, uNone, uOther, uPeerRtl, uPeerHeu]); // cascades profile embeddings
   await suite.app.close();
 });
+
+// Timeout di 60 s (invece dei 20 s di default) solo sui due casi «skills/:id/similar».
+// Misura del 2026-11-29 (linux-pc, copie usa-e-getta, 14.032 vettori): la query costa 0,4-0,7 s a caldo
+// e 1,5-2,2 s a freddo, stesso piano anche dopo ANALYZE; i due casi in vitest durano 0,5-0,9 s.
+// La scansione esatta legge ~73 MB di vettori dal TOAST: sulla mule (7 GB di RAM) sotto contesa di
+// disco e CPU ha superato i 20 s (#614, #638). Ipotesi, non dimostrata: alla prossima caduta si
+// legge il registro delle istruzioni lente di quel runner. Nessun altro test ha questo timeout.
+const TIMEOUT_SCANSIONE_ESATTA = 60_000;
 
 describe("semantic-matching API", () => {
   // ── kNN content (throwaway entities; robust to a populated table) ──
@@ -219,7 +234,7 @@ describe("semantic-matching API", () => {
     expect(ids).toContain(skillB);      // RTL-owned → visible (cosine 1.0 → present even among real skills)
     expect(ids).not.toContain(skillC);  // NULL-tenant non-global → hidden cross-tenant
     expect(ids).not.toContain(skillA);  // self excluded
-  });
+  }, TIMEOUT_SCANSIONE_ESATTA);
 
   it("GET /skills/:id/similar — PLATFORM_ADMIN sees across tenants (incl. the NULL-tenant skill)", async () => {
     const r = await suite.app.inject({ method: "GET", url: `/v1/matching/skills/${skillA}/similar?limit=20`, headers: { cookie: ch(admin.cookies) } });
@@ -227,7 +242,7 @@ describe("semantic-matching API", () => {
     const ids = (r.json() as { items: { skillId: string }[] }).items.map((x) => x.skillId);
     expect(ids).toContain(skillB);
     expect(ids).toContain(skillC);
-  });
+  }, TIMEOUT_SCANSIONE_ESATTA);
 
   // ── person → positions (AI ②·Fase 3, "option C"): role-match score via position_job_role_id ──
   it("ranks the near-role position first for a user's profile + carries the role score", async () => {

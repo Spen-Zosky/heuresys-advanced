@@ -162,10 +162,10 @@ qa_artifacts/report.md
 README.md
 .github/workflows/lint.yml"
   while IFS= read -r p; do
-    if printf '%s\n' "$p" | grep -qE "$DEPLOY_PATHS_RE"; then ok "deploy-relevant: $p"; else fail "expected deploy-relevant: $p"; fi
+    if printf '%s\n' "$p" | grep -E "$DEPLOY_PATHS_RE" >/dev/null; then ok "deploy-relevant: $p"; else fail "expected deploy-relevant: $p"; fi
   done <<< "$should_deploy"
   while IFS= read -r p; do
-    if printf '%s\n' "$p" | grep -qE "$DEPLOY_PATHS_RE"; then fail "expected NOT deploy-relevant: $p"; else ok "not deploy-relevant: $p"; fi
+    if printf '%s\n' "$p" | grep -E "$DEPLOY_PATHS_RE" >/dev/null; then fail "expected NOT deploy-relevant: $p"; else ok "not deploy-relevant: $p"; fi
   done <<< "$should_skip"
 else
   fail "DEPLOY_PATHS_RE non caricabile da scripts/lib/deploy-paths.sh"
@@ -223,7 +223,7 @@ else fail "resilience/fail-loud wiring missing"; fi
 #     riga vecchia per spiegare cosa e' cambiato, ed e' giusto che la citi. Un test che
 #     non distingue il codice dal commento costringerebbe a cancellare la spiegazione
 #     per far tacere un grep — cioe' a pagare la prova con la memoria del perche'.
-if grep -vE '^[[:space:]]*#' "$CP" | grep -qE 'ssh[^|]*clone-vm-db\.sh'; then
+if grep -vE '^[[:space:]]*#' "$CP" | grep -E 'ssh[^|]*clone-vm-db\.sh' >/dev/null; then
   fail "close-propagate lancia ancora clone-vm-db.sh via ssh in primo piano (#236 F2)"
 else ok "close-propagate arma il clone invece di appenderlo alla sessione (#236 F2)"; fi
 if grep -q 'arma-clone.sh' "$CP"; then
@@ -331,7 +331,7 @@ if [ -f "$VC" ]; then
   # H9: `DISALLINEATO` NON deve tornare nel vocabolario dell'ecosistema. Stamp diversi
   #     non sono un guasto: `--delta` salta un host col payload invariato, quindi due host
   #     allineati in momenti diversi hanno contenuto uguale e stamp diversi.
-  if sed -n '/verifica_ecosistema()/,/^}/p' "$VC" | grep -q 'V_ECO="DISALLINEATO"'; then
+  if sed -n '/verifica_ecosistema()/,/^}/p' "$VC" | grep 'V_ECO="DISALLINEATO"' >/dev/null; then
     fail "verifica-cloni: stamp diversi tornano a produrre DISALLINEATO (falso allarme strutturale)"
   else ok "verifica-cloni: stamp diversi non sono un guasto (si giudica sulla corsa piu' vecchia)"; fi
 else
@@ -389,7 +389,7 @@ AE="scripts/align-claude-ecosystem.sh"
 if [ -f "$AE" ]; then
   # I1: il marcatore si scrive PRIMA del wipe. Dopo lascerebbe scoperta la morte durante
   #     il backup stesso, che e' dentro la finestra pericolosa.
-  if awk '/segna_incorso "\$kind"/{s=NR} /backup_remote$/{if(s && NR>s){print "ok"; exit}}' "$AE" | grep -q ok; then
+  if awk '/segna_incorso "\$kind"/{s=NR} /backup_remote$/{if(s && NR>s){print "ok"; exit}}' "$AE" | grep ok >/dev/null; then
     ok "align-ecosystem: il marcatore si scrive PRIMA del wipe"
   else fail "align-ecosystem: segna_incorso non precede backup_remote"; fi
   # I2: e si toglie a corsa conclusa
@@ -398,14 +398,14 @@ if [ -f "$AE" ]; then
   else fail "align-ecosystem: manca togli_incorso — l'host resterebbe INTERROTTO per sempre"; fi
   # I3: anche dopo un rollback riuscito. Un host ripristinato ha uno stato coerente:
   #     lasciarlo marcato sarebbe un allarme su un guasto gia' riparato (come R2, S1084).
-  if sed -n '/^rollback_host()/,/^}/p' "$AE" | grep -q 'togli_incorso'; then
+  if sed -n '/^rollback_host()/,/^}/p' "$AE" | grep 'togli_incorso' >/dev/null; then
     ok "align-ecosystem: il rollback toglie il marcatore (niente allarme su un host riparato)"
   else fail "align-ecosystem: dopo un rollback l'host resterebbe dichiarato INTERROTTO"; fi
   # I4: IL DIFETTO TROVATO DALLA PROVA — `--delta` non deve saltare un host a meta'.
   #     La sentinella c'e' anche su un host incompleto (la scrive push_payload, prima
   #     della fine), quindi il criterio «payload invariato + sentinella» da solo avrebbe
   #     lasciato rotta la macchina dicendo «skip».
-  if sed -n '/DELTA" = 1 \] && \[ -f "\$MARKER"/,/^  fi/p' "$AE" | grep -q 'ecosystem-align.INCORSO'; then
+  if sed -n '/DELTA" = 1 \] && \[ -f "\$MARKER"/,/^  fi/p' "$AE" | grep 'ecosystem-align.INCORSO' >/dev/null; then
     ok "align-ecosystem: --delta NON salta un host lasciato a meta' (#236 F4)"
   else fail "align-ecosystem: --delta salterebbe un host a meta' — il rimedio non riparerebbe"; fi
 else
@@ -1056,12 +1056,12 @@ if [ -f "$AD" ] && [ -f "$AC" ]; then
   else
     fail "align-clones: il deploy sincrono non e' preceduto dalla G5"
   fi
-  if grep -vE '^[[:space:]]*#' "$AC" | grep -q 'ssh .*bash scripts/arma-deploy\.sh'; then
+  if grep -vE '^[[:space:]]*#' "$AC" | grep 'ssh .*bash scripts/arma-deploy\.sh' >/dev/null; then
     ok "align-clones: arma sulla VM (fuori dalla VM la G5 rifiuterebbe a deploy gia' fatto)"
   else
     fail "align-clones: l'armamento non gira sulla VM"
   fi
-  if grep -vE '^[[:space:]]*#' scripts/close-propagate.sh | grep -q 'arm_rc" = 3'; then
+  if grep -vE '^[[:space:]]*#' scripts/close-propagate.sh | grep 'arm_rc" = 3' >/dev/null; then
     ok "close-propagate: «non armato da qui» (3) e' un esito distinto, non un FAILED arma"
   else
     fail "close-propagate: l'uscita 3 di arma-deploy non e' distinta"
@@ -1427,7 +1427,7 @@ rm -rf "$_MKD"
 # I COMMENTI NON CONTANO, e ignorarlo e' costato un rosso: la spiegazione di cio' che e' stato
 # tolto CITA la riga tolta, quindi il primo pattern trovava se' stesso — lo stesso difetto di
 # #194 e del grep di #198 T4, incontrato per la terza volta. Si guardano solo le righe di codice.
-if grep -vE '^[[:space:]]*#' scripts/align-clones.sh | grep -qE 'rm\b[^|;]*\$MARKER'; then
+if grep -vE '^[[:space:]]*#' scripts/align-clones.sh | grep -E 'rm\b[^|;]*\$MARKER' >/dev/null; then
   fail "align-clones cancella ancora il marcatore (una riga rm lo colpisce)"
 else
   ok "nessun rm nel sorgente colpisce il marcatore"
@@ -1466,10 +1466,10 @@ if [ -f "$CP" ]; then
 
   if [ -n "$ARM_LINE" ]; then
     for p in scripts/deploy-watch.sh db/migrations/000300_x.sql apps/api/src/server.ts deploy/systemd/x.timer; do
-      if printf '%s\n' "$p" | grep -qE "$ARM_PATHS_RE"; then ok "arma su: $p"; else fail "doveva armare su $p"; fi
+      if printf '%s\n' "$p" | grep -E "$ARM_PATHS_RE" >/dev/null; then ok "arma su: $p"; else fail "doveva armare su $p"; fi
     done
     for p in docs/kb/SOT_STATE.md .handoff/STATE.md README.md qa_artifacts/r.md; do
-      if printf '%s\n' "$p" | grep -qE "$ARM_PATHS_RE"; then fail "NON doveva armare su $p"; else ok "non arma su: $p"; fi
+      if printf '%s\n' "$p" | grep -E "$ARM_PATHS_RE" >/dev/null; then fail "NON doveva armare su $p"; else ok "non arma su: $p"; fi
     done
   fi
 
@@ -2347,10 +2347,17 @@ BR="$(mktemp -d)"
 cat > "$BR/gh" <<'GHFINTO'
 #!/usr/bin/env bash
 echo "$*" >> "$BR_LOG"
-case "$*" in "pr list"*) printf '%s\n' aaa111 bbb222 ;; esac
+case "$*" in
+  "pr list"*statusCheckRollup*)
+    [ -z "${BR_LISTA_ROTTA:-}" ] || exit 1
+    # con BR_JSON il gh finto applica con jq vero il filtro passato dallo script (ultimo argomento)
+    if [ -n "${BR_JSON:-}" ]; then jq -r "${!#}" "$BR_JSON"; else cat "$BR_ROLLUP" 2>/dev/null || true; fi ;;
+  "pr list"*) printf '%s\n' aaa111 bbb222 ;;
+  *"statuses/${BR_ROTTA:-nessuna}"*) exit 1 ;;
+esac
 GHFINTO
 chmod +x "$BR/gh"
-br() { BR_LOG="$BR/log" BLOCCO_GH="$BR/gh" BLOCCO_FILE="$BR/stato/rilascio-armato" BLOCCO_REPO=o/r BLOCCO_TAG_REMOTE= \
+br() { BR_LOG="$BR/log" BR_ROLLUP="$BR/rollup" BLOCCO_GH="$BR/gh" BLOCCO_FILE="$BR/stato/rilascio-armato" BLOCCO_REPO=o/r BLOCCO_TAG_REMOTE= \
        bash "$ROOT/scripts/blocco-rilascio.sh" "$@" >/dev/null 2>&1; }
 stati() { grep -c "statuses/.* state=$1 " "$BR/log" 2>/dev/null || true; }
 br attivo; [ $? = 1 ] && ok "senza blocco: attivo -> 1" || fail "senza blocco attivo non esce 1"
@@ -2358,7 +2365,7 @@ br attivo; [ $? = 1 ] && ok "senza blocco: attivo -> 1" || fail "senza blocco at
 br attivo; [ $? = 0 ] && ok "dopo arma: attivo -> 0" || fail "dopo arma attivo non esce 0"
 [ "$(stati failure)" = 2 ] && ok "arma: failure su tutte le PR aperte (2)" || fail "arma: failure pubblicati $(stati failure)"
 : > "$BR/log"; br riconcilia ffff000000000000
-[ ! -s "$BR/log" ] && ok "riconcilia senza cambi di stato: nessuna chiamata" || fail "riconcilia ripubblica senza cambi"
+! grep -q "statuses/" "$BR/log" && ok "riconcilia senza cambi di stato: nessuna pubblicazione" || fail "riconcilia ripubblica senza cambi"
 br attivo; [ $? = 0 ] && ok "sha diverso in produzione: il blocco resta" || fail "blocco tolto con sha diverso"
 : > "$BR/log"; br riconcilia 1234567890abcdef
 br attivo; [ $? = 1 ] && ok "DEPLOYATO (sha armato in produzione): blocco tolto" || fail "DEPLOYATO non toglie il blocco"
@@ -2378,6 +2385,45 @@ grep -q "statuses/ccc333 .*state=failure" "$BR/log" && ok "stato-pr con blocco -
 br togli prova
 br attivo; [ $? = 1 ] && ok "togli: blocco tolto a mano" || fail "togli non toglie"
 br boh; [ $? = 2 ] && ok "comando sconosciuto -> 2" || fail "comando sconosciuto non esce 2"
+# 07/12: senza il workflow, riconcilia copre le PR nuove (senza stato) e quelle con lo stato sbagliato
+printf '%s\n' 'aaa111 SUCCESS' 'bbb222 MANCA' 'ccc333 FAILURE' > "$BR/rollup"
+: > "$BR/log"; br riconcilia
+[ "$(stati success)" = 2 ] && grep -q "statuses/bbb222 " "$BR/log" && grep -q "statuses/ccc333 " "$BR/log" && ! grep -q "statuses/aaa111 " "$BR/log" \
+  && ok "riconcilia: pubblica dove manca o e' diverso, non dove e' gia' giusto" || fail "riconcilia sulle teste aperte ($(stati success))"
+printf '%s\n' 'aaa111 SUCCESS' 'bbb222 SUCCESS' 'ccc333 SUCCESS' > "$BR/rollup"
+: > "$BR/log"; br riconcilia; br riconcilia
+[ "$(stati success)" = 0 ] && ok "riconcilia due volte su teste gia' giuste: nessuna pubblicazione" || fail "riconcilia non idempotente ($(stati success))"
+printf '%s\n' 'aaa111 MANCA' 'bbb222 MANCA' > "$BR/rollup"
+: > "$BR/log"; BR_ROTTA=aaa111 br riconcilia; e=$?
+[ $e = 0 ] && grep -q "statuses/bbb222 " "$BR/log" && ok "una PR che non si pubblica non ferma le altre" || fail "errore su una PR fatale (exit $e)"
+br arma 99; printf '%s\n' 'ddd444 MANCA' 'eee555 FAILURE' > "$BR/rollup"
+: > "$BR/log"; br riconcilia
+[ "$(stati failure)" = 1 ] && grep -q "statuses/ddd444 .*state=failure" "$BR/log" && ok "con rilascio armato la PR nuova riceve failure" || fail "PR nuova con blocco ($(stati failure))"
+# l'unica transizione che sbaglierebbe verso l'aperto: blocco armato, testa rimasta «success»
+printf '%s\n' 'fff666 SUCCESS' > "$BR/rollup"
+: > "$BR/log"; br riconcilia
+[ "$(stati failure)" = 1 ] && grep -q "statuses/fff666 .*state=failure" "$BR/log" && ok "armato + testa gia' success: parte una failure" || fail "success lasciata aperta con blocco ($(stati failure))"
+printf '%s\n' 'ggg777 PENDING' 'hhh888 ERROR' > "$BR/rollup"
+: > "$BR/log"; br riconcilia
+[ "$(stati failure)" = 2 ] && ok "stato pending o error: si ripubblica" || fail "pending/error non ripubblicati ($(stati failure))"
+br togli prova
+: > "$BR/log"
+out="$(BR_LOG="$BR/log" BR_LISTA_ROTTA=1 BLOCCO_GH="$BR/gh" BLOCCO_FILE="$BR/stato/rilascio-armato" BLOCCO_REPO=o/r BLOCCO_TAG_REMOTE= \
+       bash "$ROOT/scripts/blocco-rilascio.sh" riconcilia 2>&1)"; e=$?
+[ $e = 0 ] && ! grep -q "statuses/" "$BR/log" && printf '%s' "$out" | grep -q "non controllato" \
+  && ok "elenco delle PR che fallisce: esce 0, nessuna pubblicazione, lo dice" || fail "elenco fallito (exit $e: $out)"
+# il filtro jq VERO dello script: un check-run omonimo non vale come stato, lo StatusContext si'
+cat > "$BR/rollup.json" <<'ROLLUP'
+[{"headRefOid":"iii999","statusCheckRollup":[
+   {"__typename":"CheckRun","name":"rilascio-libero","conclusion":"FAILURE"},
+   {"__typename":"StatusContext","context":"rilascio-libero","state":"SUCCESS"}]},
+ {"headRefOid":"jjj000","statusCheckRollup":[
+   {"__typename":"CheckRun","name":"rilascio-libero","conclusion":"SUCCESS"}]},
+ {"headRefOid":"kkk111","statusCheckRollup":[]}]
+ROLLUP
+: > "$BR/log"; BR_JSON="$BR/rollup.json" br riconcilia
+[ "$(stati success)" = 2 ] && ! grep -q "statuses/iii999 " "$BR/log" && grep -q "statuses/jjj000 " "$BR/log" && grep -q "statuses/kkk111 " "$BR/log" \
+  && ok "filtro jq reale: legge lo StatusContext e ignora il check-run omonimo" || fail "filtro jq ($(stati success): $(grep statuses/ "$BR/log" | tr '\n' ' '))"
 rm -rf "$BR"
 # ------------------------------------------------- guardia dei valori J3* (20/11/2026)
 section "guardia valori: un testo che il codice o le migrazioni leggono non si traduce"
@@ -2446,7 +2492,7 @@ printf '#!/bin/sh\necho MINGW64_NT-10.0\n' > "$HK/bin/uname"
 printf '#!/bin/sh\necho "PS:$*"\n' > "$HK/bin/powershell.exe"
 chmod +x "$HK/bin/uname" "$HK/bin/powershell.exe"
 o="$(PATH="$HK/bin:$PATH" CLAUDE_PROJECT_DIR="$ROOT" sh "$SB" 2>&1)"
-if printf '%s' "$o" | grep -q 'PS:.*session-boot.ps1 -ProjectRoot'; then ok "Windows simulato: usa powershell.exe -File session-boot.ps1"; else fail "Windows simulato: ramo PowerShell non scelto ($o)"; fi
+if printf '%s' "$o" | grep 'PS:.*session-boot.ps1 -ProjectRoot' >/dev/null; then ok "Windows simulato: usa powershell.exe -File session-boot.ps1"; else fail "Windows simulato: ramo PowerShell non scelto ($o)"; fi
 # H5: gli altri hook (.sh) escono 0 senza input su ogni sistema. Dalla fixture: precompact
 # scrive nel diario del repo in cui gira, e non deve essere quello vero.
 for h in precompact-journal.sh qualita-lint.sh; do

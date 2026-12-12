@@ -95,8 +95,8 @@ describe("/v1/process-kpi-templates/* integration", () => {
   });
 
   it("TENANT_ADMIN PUT (has bpm_process:update, not PLATFORM_ADMIN) → 403 FORBIDDEN", async () => {
-    // RBAC passes (TENANT_ADMIN holds bpm_process:update) but the service platform-only
-    // gate throws ForbiddenError("PLATFORM_ADMIN required") -> default code FORBIDDEN.
+    // Dal 2026-11-29 (000539) TENANT_ADMIN non ha più process_kpi_template:update: il 403 FORBIDDEN
+    // arriva già dal cancello RBAC (prima arrivava dal gate platform-only del servizio).
     const r = await suite.app.inject({
       method: "PUT", url: "/v1/process-kpi-templates",
       headers: { cookie: ch(tenantS.cookies), "x-csrf-token": tenantS.csrfToken, "content-type": "application/json" },

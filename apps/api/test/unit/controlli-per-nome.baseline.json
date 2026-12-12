@@ -419,12 +419,6 @@
   "roles_includes": 0,
   "totale": 3
  },
- "modules/talent-review/service.ts": {
-  "predicati": 1,
-  "stringhe_ruolo": 0,
-  "roles_includes": 0,
-  "totale": 1
- },
  "modules/teams/service.ts": {
   "predicati": 5,
   "stringhe_ruolo": 0,

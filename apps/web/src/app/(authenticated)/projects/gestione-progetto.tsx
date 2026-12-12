@@ -118,7 +118,7 @@ export function GestioneProgetto({ progetto }: { progetto: ProjectDetail }) {
     onSuccess: () => { setPersone([]); ricarica(); },
   });
   const avanzamentoValido = avanzamento.trim() !== "" && Number(avanzamento) >= 0 && Number(avanzamento) <= 100;
-  if (!usePuoGestireProgetti()) return null;
+  if (!usePuoGestireProgetti() || progetto.canManage === false) return null;
   return (
     <Card data-testid="project-manage">
       <CardHeader><CardTitle as="h2">{t("projects.gestione.titolo")}</CardTitle></CardHeader>
@@ -171,7 +171,7 @@ export function GestioneProgetto({ progetto }: { progetto: ProjectDetail }) {
 }
 
 /** Toglie una persona dal progetto, con conferma. */
-export function TogliMembro({ projectId, userId }: { projectId: string; userId: string }) {
+export function TogliMembro({ projectId, userId, puoGestire = true }: { projectId: string; userId: string; puoGestire?: boolean }) {
   const { t } = useTranslation("hr");
   const qc = useQueryClient();
   const puo = usePuoGestireProgetti();
@@ -179,7 +179,7 @@ export function TogliMembro({ projectId, userId }: { projectId: string; userId: 
     mutationFn: () => apiFetch(`/v1/projects/${projectId}/members/${userId}`, { method: "DELETE" }),
     onSuccess: () => void qc.invalidateQueries({ queryKey: ["projects"] }),
   });
-  if (!puo) return null;
+  if (!puo || !puoGestire) return null;
   return (
     <Button type="button" size="sm" variant="outline" data-testid="project-member-remove" disabled={togli.isPending}
       onClick={() => { if (window.confirm(t("projects.gestione.confermaTogli"))) togli.mutate(); }}>

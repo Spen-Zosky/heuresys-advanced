@@ -10,10 +10,12 @@
  * handled transparently.
  */
 
+import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { UserPreference, UpdateUserPreferenceBody } from "@heuresys/shared";
 import { apiFetch } from "./fetch";
 import { csrfStore } from "./csrf-store";
+import { haUnaSessioneNota, registraEsitoAccesso, segnaSessioneDiIscrizione } from "./sessione-nota";
 import { FRESCHEZZA_MS, leggiCopia, scriviCopia, svuotaCopiaDiSessione } from "./session-cache";
 
 export interface AuthMeUser {
@@ -24,7 +26,18 @@ export interface AuthMeUser {
   lastName?: string | null;
   displayName?: string | null;
   tenantId: string | null;
+  /** Il tenant della persona anche con un mandato di piattaforma (`tenantId` vuoto); assente nel login. */
+  homeTenantId?: string | null;
+  /** ADR-0066: i ruoli della SESSIONE (il profilo scelto e USER). */
   roles: string[];
+  /** ADR-0066 D3: il profilo con cui lavora la sessione; assente nel login. */
+  activeRole?: string | null;
+  /** ADR-0066 D1: i profili fra cui la persona può scegliere; assente nel login. */
+  profiles?: string[];
+  /** ADR-0066 D2: la sessione aspetta la scelta del profilo. */
+  roleSelectionPending?: boolean;
+  /** ADR-0066 D2: il profilo usato l'ultima volta, solo mentre si sceglie. */
+  lastRoleCode?: string | null;
 }
 
 export interface LoginSuccessResponse {
@@ -51,11 +64,24 @@ export interface LoginEnrollmentRequiredResponse {
   allowedKinds: string[];
 }
 
-/** /login 200 body — success, MFA challenge, or mandatory-MFA enrollment gate. */
+/** ADR-0066 D2: la persona ha più profili; la sessione aspetta la scelta. */
+export interface LoginRoleSelectionRequiredResponse {
+  status: "role_selection_required";
+  user: { userId: string; email: string };
+  profiles: string[];
+  lastRoleCode: string | null;
+  csrfToken: string;
+}
+
+/** /login 200 body — success, MFA challenge, mandatory-MFA enrollment gate, or profile choice. */
 export type LoginResult =
   | LoginSuccessResponse
   | LoginMfaRequiredResponse
-  | LoginEnrollmentRequiredResponse;
+  | LoginEnrollmentRequiredResponse
+  | LoginRoleSelectionRequiredResponse;
+
+/** ADR-0066 D2: dove va chi deve scegliere il profilo (il `next` resta per dopo la scelta). */
+export const PAGINA_SCELTA_PROFILO = "/scegli-profilo";
 
 export interface LoginBody {
   email: string;
@@ -80,9 +106,10 @@ function daCopia<T>(chiave: string) {
   };
 }
 
-export function useCurrentUser() {
+export function useCurrentUser(opzioni?: { abilitata?: boolean }) {
   return useQuery({
     queryKey: AUTH_ME_QUERY_KEY,
+    enabled: opzioni?.abilitata ?? true,
     queryFn: async ({ signal }) => scriviCopia("auth-me", await apiFetch<AuthMeUser>("/v1/auth/me", { signal })),
     // V-12: una lettura per sessione, non una per pagina (vedi session-cache.ts).
     ...daCopia<AuthMeUser>("auth-me"),
@@ -90,6 +117,18 @@ export function useCurrentUser() {
     // the user is genuinely unauthenticated — render the login redirect.
     retry: 0,
   });
+}
+
+/**
+ * ADR-0066 D2: la sessione è pronta quando `GET /v1/auth/me` dice che il profilo è scelto. Prima
+ * della scelta la sessione raggiunge solo l'identità, la scelta e l'uscita: ogni altra lettura di
+ * sessione (permessi, menu, preferenze, struttura) sarebbe un 401 ROLE_SELECTION_REQUIRED sicuro,
+ * quindi aspetta questo segnale invece di partire in parallelo all'identità. `attiva` falso non
+ * chiede l'identità all'API (la pagina di accesso senza traccia di sessione).
+ */
+export function useSessionePronta(attiva = true): boolean {
+  const me = useCurrentUser({ abilitata: attiva });
+  return attiva && !!me.data && me.data.roleSelectionPending !== true;
 }
 
 export interface MePermissions {
@@ -103,13 +142,34 @@ export const ME_PERMISSIONS_QUERY_KEY = ["me", "permissions"] as const;
  * The caller's own flattened RBAC permission codes (GET /v1/me/permissions).
  * Drives per-item sidebar gating so the UI mirrors the API's requirePermission gate.
  */
-export function useCurrentUserPermissions() {
+export function useCurrentUserPermissions(opzioni?: { abilitata?: boolean }) {
+  const attiva = opzioni?.abilitata ?? true;
+  const pronta = useSessionePronta(attiva);
   return useQuery({
     queryKey: ME_PERMISSIONS_QUERY_KEY,
     queryFn: async ({ signal }) => scriviCopia("me-permissions", await apiFetch<MePermissions>("/v1/me/permissions", { signal })),
     ...daCopia<MePermissions>("me-permissions"),
+    // Parte solo a profilo scelto (ADR-0066 D2). La pagina di accesso la usa come sonda («ho già
+    // una sessione?») e la spegne del tutto quando non c'è traccia di sessione (useSondaDiSessione).
+    enabled: pronta,
     retry: 0,
   });
+}
+
+/**
+ * La sonda della pagina di accesso: «c'è già una sessione, e a che punto è?». Si decide una volta,
+ * all'apertura della pagina: senza traccia di sessione non parte niente (un 401 sicuro), e un
+ * accesso fatto da questa stessa pagina non la riaccende (il token CSRF che arriva col login non
+ * deve far partire letture mentre la persona sta ancora scegliendo il profilo o iscrivendo l'MFA).
+ */
+export function useSondaDiSessione() {
+  const [traccia] = useState(haUnaSessioneNota);
+  const me = useCurrentUser({ abilitata: traccia });
+  const permessi = useCurrentUserPermissions({ abilitata: traccia });
+  return {
+    inScelta: traccia && me.data?.roleSelectionPending === true,
+    permessi: traccia ? permessi.data?.permissions : undefined,
+  };
 }
 
 /**
@@ -150,8 +210,10 @@ export const ME_INTERFACES_QUERY_KEY = ["me", "interfaces"] as const;
  * UI renders exactly what this returns — no client-side role/permission filtering needed.
  */
 export function useMyInterfaces() {
+  const pronta = useSessionePronta();
   return useQuery({
     queryKey: ME_INTERFACES_QUERY_KEY,
+    enabled: pronta,
     queryFn: async ({ signal }) => scriviCopia("me-interfaces", await apiFetch<MyInterfaces>("/v1/me/interfaces", { signal })),
     ...daCopia<MyInterfaces>("me-interfaces"),
     retry: 0,
@@ -170,8 +232,10 @@ export const ME_PREFERENCES_QUERY_KEY = ["me", "preferences"] as const;
  * PreferencesApplier. The API returns the brand defaults (dark / balanced) when no row exists yet.
  */
 export function useMyPreferences() {
+  const pronta = useSessionePronta();
   return useQuery({
     queryKey: ME_PREFERENCES_QUERY_KEY,
+    enabled: pronta,
     queryFn: ({ signal }) => apiFetch<UserPreference>("/v1/me/preferences", { signal }),
     staleTime: 60_000,
     retry: 0,
@@ -204,11 +268,12 @@ export function useLogin() {
         body,
       });
       // MFA-required: no tokens issued yet — caller drives the second step.
-      if (res.status === "success" || res.status === "mfa_enrollment_required") {
+      if (res.status === "success" || res.status === "mfa_enrollment_required" || res.status === "role_selection_required") {
         // The enrollment gate also returns a csrfToken: the restricted session
         // must be able to POST the (CSRF-protected) enrollment endpoints.
         csrfStore.set(res.csrfToken);
       }
+      registraEsitoAccesso(res.status);
       return res;
     },
     onSuccess: async (res) => {
@@ -226,6 +291,35 @@ export function useLogin() {
   });
 }
 
+/**
+ * ADR-0066 D2: sceglie il profilo della sessione (POST /v1/auth/active-role). La risposta è
+ * quella di un login riuscito: nuovi cookie, nuovo CSRF; le copie della sessione di prima si
+ * buttano, perché sidebar, permessi e cockpit dipendono dal profilo.
+ */
+export function useSelectProfile() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationKey: ["auth", "active-role"],
+    mutationFn: async (roleCode: string) => {
+      const res = await apiFetch<LoginSuccessResponse>("/v1/auth/active-role", {
+        method: "POST",
+        body: { roleCode },
+      });
+      csrfStore.set(res.csrfToken);
+      registraEsitoAccesso(res.status);
+      return res;
+    },
+    onSuccess: (res) => {
+      svuotaCopiaDiSessione();
+      qc.clear();
+      // Come dopo il login: l'identità del profilo scelto è già nella risposta, così le letture
+      // di sessione (che aspettano il profilo scelto) partono subito; il nome arriva rileggendo.
+      qc.setQueryData(AUTH_ME_QUERY_KEY, { ...res.user, roles: res.roles });
+      void qc.invalidateQueries({ queryKey: AUTH_ME_QUERY_KEY });
+    },
+  });
+}
+
 export function useLogout() {
   const qc = useQueryClient();
   return useMutation({
@@ -233,6 +327,7 @@ export function useLogout() {
     mutationFn: async () => {
       await apiFetch("/v1/auth/logout", { method: "POST" });
       csrfStore.clear();
+      segnaSessioneDiIscrizione(false);
     },
     onSettled: () => {
       svuotaCopiaDiSessione();

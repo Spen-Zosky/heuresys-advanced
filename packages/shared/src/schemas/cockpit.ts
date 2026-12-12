@@ -1,0 +1,193 @@
+/**
+ * packages/shared/src/schemas/cockpit.ts
+ *
+ * Il cockpit dei ruoli ghost (ADR-0063 D2 e D3), fase 1: la vista «Oggi» in sola lettura.
+ * Il catalogo degli strumenti e le soglie stanno nel database (000528); il valore di ogni strumento
+ * lo calcola l'API dal vivo sui dati del tenant, la spia nasce dal confronto con la soglia in
+ * vigore. Una soglia ancora PROPOSTA accende la spia, ma la pagina la mostra come proposta: la
+ * approva una persona (fase 3).
+ *
+ * Fase 1 calcola i sei strumenti principali; gli altri escono con `calcolato: false` e il valore
+ * vuoto, così la pagina dice che cosa manca invece di inventarlo.
+ */
+
+import { z } from "zod";
+
+export const COCKPIT_SQUAD_VALUES = [
+  "TALENTI", "COMPETENZE", "OBIETTIVI", "SELEZIONE", "ORGANIZZAZIONE", "PROCESSI", "AMMINISTRAZIONE",
+] as const;
+export const COCKPIT_UNIT_VALUES = ["PERCENTUALE", "CONTEGGIO", "GIORNI", "RAPPORTO", "PUNTEGGIO"] as const;
+export const COCKPIT_POLARITY_VALUES = ["HIGHER_IS_BETTER", "LOWER_IS_BETTER", "TARGET_RANGE"] as const;
+export const COCKPIT_CADENCE_VALUES = ["GIORNALIERA", "MENSILE", "TRIMESTRALE"] as const;
+export const COCKPIT_THRESHOLD_STATUS_VALUES = ["PROPOSTA", "APPROVATA", "RITIRATA"] as const;
+/** NORMALE, ATTENZIONE (oltre l'ambra), AVVISO (oltre il rosso), NON_MISURATO (niente valore o niente soglia). */
+export const COCKPIT_LIGHT_VALUES = ["NORMALE", "ATTENZIONE", "AVVISO", "NON_MISURATO"] as const;
+
+/**
+ * Perché un valore manca: lo strumento non ha ancora il suo calcolo, la base è vuota, il ciclo
+ * annuale c'è ma è in bozza o non c'è, nessuna rilevazione di clima è chiusa. Un dato assente non
+ * si mostra mai come zero.
+ */
+export const COCKPIT_MISSING_REASON_VALUES = [
+  "CALCOLO_NON_DISPONIBILE", "NESSUNA_BASE", "CICLO_IN_BOZZA", "NESSUN_CICLO_ANNUALE", "NESSUNA_RILEVAZIONE_CHIUSA",
+] as const;
+export const CockpitMissingReasonSchema = z.enum(COCKPIT_MISSING_REASON_VALUES);
+export type CockpitMissingReason = z.infer<typeof CockpitMissingReasonSchema>;
+
+export const CockpitLightSchema = z.enum(COCKPIT_LIGHT_VALUES);
+export type CockpitLight = z.infer<typeof CockpitLightSchema>;
+
+export const CockpitQuerySchema = z.object({
+  /** Il tenant: chi ha il mandato di piattaforma lo nomina, gli altri leggono il proprio. */
+  tenantId: z.uuid().optional(),
+});
+export type CockpitQuery = z.infer<typeof CockpitQuerySchema>;
+
+export const CockpitThresholdSchema = z.object({
+  thresholdId: z.uuid(),
+  status: z.enum(COCKPIT_THRESHOLD_STATUS_VALUES),
+  amberBelow: z.number().nullable(),
+  redBelow: z.number().nullable(),
+  amberAbove: z.number().nullable(),
+  redAbove: z.number().nullable(),
+  rationale: z.string().nullable(),
+  approvedAt: z.string().nullable(),
+});
+export type CockpitThreshold = z.infer<typeof CockpitThresholdSchema>;
+
+export const CockpitIndicatorSchema = z.object({
+  indicatorId: z.uuid(),
+  code: z.string(),
+  squad: z.enum(COCKPIT_SQUAD_VALUES),
+  order: z.number().int(),
+  unit: z.enum(COCKPIT_UNIT_VALUES),
+  polarity: z.enum(COCKPIT_POLARITY_VALUES),
+  cadence: z.enum(COCKPIT_CADENCE_VALUES),
+  isPrimary: z.boolean(),
+  /** Nome e definizione in italiano (il catalogo) e in inglese (sys_reference_translations). */
+  name: z.string(),
+  definition: z.string(),
+  nameEn: z.string().nullable(),
+  definitionEn: z.string().nullable(),
+  sources: z.string(),
+  /** Vero se l'API sa già calcolarlo; falso: lo strumento è nel catalogo ma il calcolo arriva dopo. */
+  computed: z.boolean(),
+  value: z.number().nullable(),
+  /** Le due cifre da cui nasce una quota o una media, per non mostrare un numero senza la sua base. */
+  numerator: z.number().nullable(),
+  denominator: z.number().nullable(),
+  /** A che cosa si riferisce il valore (il ciclo di valutazione, la rilevazione di clima), se serve. */
+  reference: z.string().nullable(),
+  /** La data del dato, se non è oggi (la chiusura della rilevazione, la fine del ciclo). */
+  dataAsOf: z.string().nullable(),
+  /** Vuoto se c'è il valore; altrimenti il perché manca. */
+  missingReason: CockpitMissingReasonSchema.nullable(),
+  threshold: CockpitThresholdSchema.nullable(),
+  light: CockpitLightSchema,
+});
+export type CockpitIndicator = z.infer<typeof CockpitIndicatorSchema>;
+
+/**
+ * La striscia dell'organico in testa al cockpit: le grandezze che danno il contesto agli strumenti.
+ * Le persone contano come personaInForza; un dato che il tenant non ha resta vuoto, non zero.
+ */
+export const CockpitHeadcountSchema = z.object({
+  activePeople: z.number().int(),
+  formerEmployees: z.number().int(),
+  activePositions: z.number().int(),
+  vacantPositions: z.number().int(),
+  /** Posizioni attive senza titolare da oltre 90 giorni (o mai coperte e aperte da oltre 90 giorni). */
+  vacantOver90Days: z.number().int(),
+  activeUnits: z.number().int(),
+  unitLevels: z.number().int(),
+  /** Responsabili con almeno un riporto diretto, e i loro riporti: media, mediana, massimo. */
+  managers: z.number().int(),
+  reportsAvg: z.number().nullable(),
+  reportsMedian: z.number().nullable(),
+  reportsMax: z.number().int().nullable(),
+  ageAvg: z.number().nullable(),
+  tenureAvg: z.number().nullable(),
+  genderMale: z.number().int(),
+  genderFemale: z.number().int(),
+  genderOther: z.number().int(),
+  fixedTerm: z.number().int(),
+  /** I rapporti di lavoro delle persone in forza, base dei contratti a termine. */
+  employments: z.number().int(),
+});
+export type CockpitHeadcount = z.infer<typeof CockpitHeadcountSchema>;
+
+export const COCKPIT_INTERVENTION_STATUS_VALUES = ["PREPARATO", "IN_CODA", "CONFERMATO", "SCARTATO", "ESEGUITO", "FALLITO"] as const;
+
+/** Un intervento preparato dall'agente e non ancora deciso: lo conferma o lo scarta una persona. */
+export const CockpitInterventionSchema = z.object({
+  interventionId: z.uuid(),
+  indicatorId: z.uuid(),
+  title: z.string(),
+  plan: z.string(),
+  expectedEffect: z.string(),
+  sources: z.string(),
+  affectsPeople: z.boolean(),
+  equityCheck: z.string().nullable(),
+  alertLevel: z.string().nullable(),
+  status: z.enum(COCKPIT_INTERVENTION_STATUS_VALUES),
+  createdAt: z.string(),
+  queuedAt: z.string().nullable(),
+});
+export type CockpitIntervention = z.infer<typeof CockpitInterventionSchema>;
+
+export const CockpitTodayResponseSchema = z.object({
+  tenantId: z.uuid(),
+  computedAt: z.string(),
+  items: z.array(CockpitIndicatorSchema),
+  total: z.number().int(),
+  /** Quanti strumenti l'API calcola oggi, su quanti il catalogo ne dichiara. */
+  computedCount: z.number().int(),
+  headcount: CockpitHeadcountSchema,
+  /** Gli interventi aperti (preparati o in coda per la conferma), i più recenti prima. */
+  interventions: z.array(CockpitInterventionSchema),
+});
+export type CockpitTodayResponse = z.infer<typeof CockpitTodayResponseSchema>;
+
+// ── I cockpit dei ruoli ghost in un tenant: modello, stato, approvazione (mig 000548) ─────────
+
+export const COCKPIT_DEPLOYMENT_STATUS_VALUES = ["PROTOTIPO", "IN_PROVA", "APPROVATO", "RITIRATO"] as const;
+export type CockpitDeploymentStatus = (typeof COCKPIT_DEPLOYMENT_STATUS_VALUES)[number];
+
+/** Un ruolo ghost del tenant con il suo cockpit; senza cockpit agganciato lo stato è DA_PREPARARE. */
+export const CockpitRoleSchema = z.object({
+  ghostCode: z.string(),
+  ghostName: z.string(),
+  ghostKind: z.enum(["VERTICE", "DIVISIONE", "DIREZIONE", "FILIALE"]),
+  ghostLevel: z.number().int(),
+  /** Falso se l'unità ghost non è più aperta (uscita o con un altro codice): il cockpit si può solo ritirare. */
+  ghostOpen: z.boolean(),
+  deploymentId: z.uuid().nullable(),
+  modelCode: z.string().nullable(),
+  modelName: z.string().nullable(),
+  modelNameEn: z.string().nullable(),
+  status: z.enum([...COCKPIT_DEPLOYMENT_STATUS_VALUES, "DA_PREPARARE"]),
+  changedAt: z.string().nullable(),
+  /** Chi ha fatto l'ultimo passaggio, «Cognome, Nome»; vuoto se il cockpit è nato dalla catena. */
+  changedBy: z.string().nullable(),
+});
+export type CockpitRole = z.infer<typeof CockpitRoleSchema>;
+
+export const CockpitRolesResponseSchema = z.object({
+  tenantId: z.uuid(),
+  items: z.array(CockpitRoleSchema),
+  total: z.number().int(),
+  /** Se chi guarda può approvare, rimettere in prova o ritirare (permesso cockpit:approve). */
+  canDecide: z.boolean(),
+});
+export type CockpitRolesResponse = z.infer<typeof CockpitRolesResponseSchema>;
+
+export const COCKPIT_DECISION_VALUES = ["APPROVA", "RIPROVA", "RITIRA"] as const;
+
+export const CockpitDecisionParamsSchema = z.object({ deploymentId: z.uuid() });
+export const CockpitDecisionBodySchema = z.object({
+  decision: z.enum(COCKPIT_DECISION_VALUES),
+  /** Lo stato che la persona ha visto quando ha deciso: se nel frattempo è cambiato, la decisione non passa. */
+  expectedStatus: z.enum(COCKPIT_DEPLOYMENT_STATUS_VALUES),
+  note: z.string().trim().max(1000).transform((v) => (v === "" ? undefined : v)).optional(),
+});
+export type CockpitDecisionBody = z.infer<typeof CockpitDecisionBodySchema>;

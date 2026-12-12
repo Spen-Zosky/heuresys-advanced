@@ -52,6 +52,23 @@ export const PLATFORM_ASSIGNED_MANDATE_ROLES: ReadonlySet<RoleCode> = new Set<Ro
 ]);
 
 /**
+ * I ruoli del piano di piattaforma: il mandato tecnico e i ruoli assegnati ai clienti (modelli,
+ * avviamento, vendita, operazioni). Li concede e li revoca solo chi ha il mandato di piattaforma.
+ * Revisione indipendente della #604 (B1, 2026-11-29): `grantRole` fermava solo i ruoli con
+ * `auth_role_is_platform = true` (il solo PLATFORM_ADMIN), così un concessore di tenant
+ * (TENANT_ADMIN, SECURITY_ADMIN, HRMS_MANAGER) poteva darsi BLUEPRINT_MANAGER o SALES.
+ * TAXONOMY_STEWARD e SECURITY_ADMIN restano fuori: sono ruoli di cliente.
+ */
+export const PLATFORM_PLANE_ROLES: ReadonlySet<RoleCode> = new Set<RoleCode>([
+  ...PLATFORM_MANDATE_ROLES,
+  ...PLATFORM_ASSIGNED_MANDATE_ROLES,
+]);
+
+export function ruoloDelPianoDiPiattaforma(role: RoleCode): boolean {
+  return PLATFORM_PLANE_ROLES.has(role);
+}
+
+/**
  * Chi può concedere o revocare un ruolo a un'altra persona (`users/service.ts` `grantRole` /
  * `revokeRole`, e `listRoles` che ne condivide il predicato). `SECURITY_ADMIN` (R-7, migration
  * 000425) vi entra col vincolo di tenant che `TENANT_ADMIN` già ha e `PLATFORM_ADMIN` no:
@@ -121,6 +138,46 @@ export function haMandatoUtenze(actor: ActorContext): boolean {
   return actor.roles.some((r) => USER_ACCOUNT_MANDATE_ROLES.has(r));
 }
 
+/**
+ * Il grado di chi porta certi ruoli, per l'amministrazione delle utenze (segnalazione di sicurezza
+ * sulla #604, 2026-11-29): 3 il piano di piattaforma, 2 un mandato forte (MANDATE_ROLES: TENANT_ADMIN,
+ * HRMS_MANAGER, PEOPLE_MANAGER, DPO, SECURITY_ADMIN, custode delle segnalazioni), 1 ogni altro ruolo.
+ * La regola sta sui ruoli, mai sulle persone.
+ */
+export function gradoDeiRuoli(roles: readonly RoleCode[]): number {
+  if (roles.some((r) => ruoloDelPianoDiPiattaforma(r))) return 3;
+  if (roles.some((r) => MANDATE_ROLES.has(r))) return 2;
+  return 1;
+}
+
+/**
+ * Nessuno modifica, disattiva o cancella l'utenza di chi ha un grado pari o superiore al proprio:
+ * altrimenti chi ha il mandato sulle utenze neutralizzerebbe un mandato forte con un gesto solo,
+ * aggirando l'atto a due mani (ADR-0050 D4). Fra ruoli ordinari (grado 1) la regola non si applica:
+ * un responsabile modifica i campi ordinari dei suoi collaboratori.
+ *
+ * PLATFORM_ADMIN sta sopra ogni altro grado, ma non su un altro PLATFORM_ADMIN: l'incarico di
+ * piattaforma si toglie con l'atto deciso da un secondo titolare (revisione Fable della #641,
+ * 2026-11-29), e solo dopo l'utenza si disattiva. Lo stesso vale per la chiusura delle sessioni
+ * (`azione: "sessioni"`) con una sola eccezione: PLATFORM_ADMIN la può fare anche su un altro
+ * PLATFORM_ADMIN, perché è la misura d'emergenza su un'utenza compromessa e non toglie nessun incarico.
+ */
+export function puoAmministrareRuoliDi(
+  ruoliAttore: readonly RoleCode[],
+  ruoliBersaglio: readonly RoleCode[],
+  azione: "utenza" | "sessioni" = "utenza",
+): boolean {
+  if (ruoliHannoMandatoPiattaforma(ruoliAttore)) {
+    return azione === "sessioni" || !ruoliHannoMandatoPiattaforma(ruoliBersaglio);
+  }
+  const bersaglio = gradoDeiRuoli(ruoliBersaglio);
+  return bersaglio === 1 || bersaglio < gradoDeiRuoli(ruoliAttore);
+}
+
+export function puoAmministrareUtenzaDi(actor: ActorContext, ruoliBersaglio: readonly RoleCode[]): boolean {
+  return puoAmministrareRuoliDi(actor.roles, ruoliBersaglio, "utenza");
+}
+
 /** Chi gestisce i modelli (F14, Enzo 2026-11-26): apre ogni fascicolo di configurazione, in elenco e
  *  in scheda, senza il perimetro dei clienti assegnati. */
 export const MODEL_MANAGEMENT_ROLES: ReadonlySet<RoleCode> = new Set<RoleCode>(["BLUEPRINT_MANAGER"]);
@@ -147,6 +204,13 @@ export function haMandatoDisegnoProcessi(actor: ActorContext): boolean {
 export const RUOLO_DI_OGNI_UTENTE: RoleCode = "USER";
 
 /**
+ * Chi decide le richieste della persona all'azienda (certificati e richieste generiche, pagina
+ * Le mie richieste, piano pagine mancanti gruppo 4b): i responsabili della Direzione HR del
+ * tenant. Sta qui perché il nome di un ruolo che decide una capacità vive in `lib/scope/` (S-5).
+ */
+export const RUOLO_CHE_DECIDE_LE_RICHIESTE_HR: RoleCode = "HRMS_MANAGER";
+
+/**
  * I mandati funzionali che aprono le PROPRIE superfici amministrative nel menu (analisi
  * interfacce del 2026-10-31, D-17; ADR-0050, «il ruolo segue il lavoro»): DPO e
  * SECURITY_ADMIN non hanno un dominio organizzativo, per costruzione, e la voce compare
@@ -168,6 +232,8 @@ export const MANDATE_ROLES: ReadonlySet<RoleCode> = new Set<RoleCode>([
   ...HR_MANDATED_ROLES,
   ...TENANT_WIDE_MASKED_ROLES,
   ...PLATFORM_MANDATE_ROLES,
+  // ADR-0067 D4: fuori dai mandati HR, TENANT_ADMIN resta un mandato forte (atto a due persone).
+  "TENANT_ADMIN",
   "SECURITY_ADMIN",
   "WHISTLEBLOWING_CUSTODIAN",
 ]);
@@ -207,4 +273,15 @@ export function mandatoIncompatibileCon(ruolo: RoleCode, portati: readonly RoleC
     if (INCOMPATIBILI.some(([a, b]) => (a === ruolo && b === altro) || (a === altro && b === ruolo))) return altro;
   }
   return null;
+}
+
+/**
+ * Chi legge la conoscenza tecnica della piattaforma nella biblioteca dell'assistente: wiki, ADR,
+ * guide tecniche (ADR-0065 D8, decisione di Enzo del 2026-11-30). Il pubblico TECNICO delle fonti
+ * della piattaforma si apre solo a questi ruoli; gli altri vedono le fonti per TUTTI.
+ */
+export const KNOWLEDGE_TECH_MANDATE_ROLES: ReadonlySet<RoleCode> = new Set<RoleCode>(["PLATFORM_ADMIN", "HRMS_MANAGER"]);
+
+export function haMandatoConoscenzaTecnica(actor: ActorContext): boolean {
+  return actor.roles.some((r) => KNOWLEDGE_TECH_MANDATE_ROLES.has(r));
 }

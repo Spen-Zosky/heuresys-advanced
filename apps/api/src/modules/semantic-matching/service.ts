@@ -101,8 +101,10 @@ export const semanticMatchingService = {
    * non-platform actor matches no real tenant (ZERO_UUID). PLATFORM_ADMIN sees all positions.
    */
   async myPositions(a: ActorContext, q: MatchQuery) {
-    const tenantId = isPlatform(a) ? undefined : (a.tenantId ?? ZERO_UUID);
-    return repo.knnPositionsForUser(pool, a.userId, tenantId, q.limit);
+    // Il mio spazio (Enzo, 7/12/2026): le posizioni compatibili con me sono quelle della mia
+    // azienda, anche per un mandato di piattaforma (che qui guarda sé stesso, non i clienti).
+    const tenantId = a.tenantId ?? (await repo.findUserTenant(pool, a.userId)) ?? ZERO_UUID;
+    return repo.knnPositionsForUser(pool, a.userId, tenantId, q.limit, true);
   },
 
   /**
@@ -128,8 +130,14 @@ export const semanticMatchingService = {
    * predicato «ruolo non usato da nessuno» che lasciava passare i 34 ruoli fuori profilo.
    */
   async myJobRoles(a: ActorContext, q: MatchQuery) {
+    // Il mio spazio (Enzo, 7/12/2026): i ruoli del profilo della MIA azienda, anche per un
+    // mandato di piattaforma, che qui guarda sé stesso e non l'intero catalogo.
+    const casa = a.tenantId ?? (await repo.findUserTenant(pool, a.userId));
     return repo.knnJobRolesForUser(
-      pool, a.userId, await perimetroDiCatalogo(pool, a, "job_roles"), q.limit,
+      pool, a.userId,
+      await perimetroDiCatalogo(pool, { ...a, roles: a.roles.filter((r) => r !== "PLATFORM_ADMIN"), tenantId: casa }, "job_roles"),
+      q.limit,
+      true,
     );
   },
 

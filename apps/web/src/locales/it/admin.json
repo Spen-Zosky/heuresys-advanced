@@ -625,6 +625,7 @@
     }
   },
   "orgChart": {
+    "tuaUnita": "La tua unità è evidenziata.",
     "title": "Organigramma",
     "cliente": "Cliente",
     "back": "← Organizzazione",
@@ -682,6 +683,8 @@
         "reportsTo": "Riporta a",
         "owner": "Titolare",
         "criticality": "Criticità",
+        "criticalityRationale": "Perché è critica",
+        "criticalityRationaleHint": "Si scrive nel registro delle posizioni critiche.",
         "economicWeight": "Peso economico (0-1)",
         "effectiveFrom": "In vigore dal",
         "effectiveTo": "In vigore fino al",
@@ -937,6 +940,7 @@
       "tenant_materialization": "Costruzione del tenant",
       "timeline": "Cronologia",
       "training_initiative": "Iniziative di formazione",
+      "ui_structure": "Struttura della barra laterale",
       "user": "Utenti",
       "user_position_assignment": "Assegnazioni alle posizioni",
       "user_profile": "Profili delle persone",
@@ -953,7 +957,9 @@
       "me": "Area personale",
       "performance_review": "Valutazioni delle prestazioni",
       "review_cycle": "Cicli di valutazione",
-      "ghost_unit": "Backstage"
+      "ghost_unit": "Backstage",
+      "cockpit": "Cockpit dei ruoli",
+      "ui_structure": "Struttura della barra laterale"
     },
     "actions": {
       "activate": "attivare",
@@ -1454,6 +1460,7 @@
       "workflowSuccess": "Stato aggiornato.",
       "submitReview": "Invia in revisione",
       "publish": "Pubblica",
+      "publishNeedsCategory": "Per pubblicarlo scegli prima una categoria qui sotto.",
       "returnToDraft": "Rimanda in bozza",
       "unpublish": "Rimuovi pubblicazione",
       "restore": "Ripristina",
@@ -1484,18 +1491,49 @@
     "tabs": {
       "documents": "Documenti",
       "categories": "Categorie"
+    },
+    "audience": {
+      "title": "Chi legge il documento",
+      "description": "Il pubblico decide chi legge il documento nell'area personale e chi lo trova con l'assistente. Chi gestisce i contenuti lo vede sempre.",
+      "whoReads": "Pubblico",
+      "mode": {
+        "TUTTI_I_LETTORI": "Come oggi",
+        "TENANT": "Tutta l'azienda",
+        "SCELTO": "Ruoli o unità scelti",
+        "RISERVATO": "Riservato"
+      },
+      "modeHelp": {
+        "TUTTI_I_LETTORI": "Nessun pubblico dichiarato: lo legge chi legge i documenti pubblicati.",
+        "TENANT": "Tutte le persone dell'azienda.",
+        "SCELTO": "Solo chi tiene uno dei ruoli o lavora in una delle unità scelte.",
+        "RISERVATO": "Solo chi gestisce i contenuti."
+      },
+      "roles": "Ruoli",
+      "units": "Unità organizzative",
+      "withDescendants": "anche le unità sottostanti",
+      "removeUnit": "Togli",
+      "addUnit": "Aggiungi unità",
+      "chooseUnit": "Scegli un'unità",
+      "unitUnknown": "Unità non visibile",
+      "noUnitsPermission": "Il tuo profilo non legge le unità organizzative.",
+      "emptyChoice": "Scegli almeno un ruolo o un'unità.",
+      "save": "Salva il pubblico",
+      "saving": "Salvataggio in corso…",
+      "saved": "Pubblico salvato.",
+      "saveError": "Il pubblico non è stato salvato.",
+      "loadError": "Il pubblico del documento non si è potuto leggere."
     }
   },
   "insights": {
-    "title": "Rischio di uscita",
+    "title": "Rischio di abbandono",
     "description": "Un punteggio da 0 a 100 per ogni persona: più è alto, più è probabile che lasci l'azienda. È calcolato con una regola trasparente, leggibile voce per voce.",
-    "descriptionScoped": "Ambito {{kind}} · punteggio di rischio di uscita per persona, spiegato voce per voce.",
+    "descriptionScoped": "Ambito {{kind}} · punteggio di rischio di abbandono per persona, spiegato voce per voce.",
     "count": "{{count}} persone valutate",
     "count_one": "{{count}} persona valutata",
-    "errorMessage": "Impossibile caricare il rischio di uscita.",
+    "errorMessage": "Impossibile caricare il rischio di abbandono.",
     "emptyTitle": "Nessun punteggio",
     "emptyDescription": "Nessun punteggio calcolato. Esegui un ricalcolo.",
-    "caption": "Rischio di uscita (il più alto in cima)",
+    "caption": "Rischio di abbandono (il più alto in cima)",
     "colSubject": "Persona",
     "colScore": "Punteggio",
     "colBand": "Fascia",
@@ -1533,6 +1571,7 @@
     "caption": "Prontezza alla successione (più pronti in cima)",
     "colSubject": "Persona",
     "colPosition": "Posizione-obiettivo",
+    "seat": "Posizione n. {{numero}} di {{totale}}",
     "colUnit": "Unità organizzativa",
     "colValue": "Prontezza",
     "colHorizon": "Orizzonte",
@@ -1590,7 +1629,7 @@
     "evidenceOpen": "Vedi evidenze"
   },
   "mfaPolicy": {
-    "title": "Policy MFA obbligatoria",
+    "title": "Autenticazione a più fattori",
     "description": "Verifica in due passaggi obbligatoria per tenant: gli utenti dei ruoli in ambito senza un fattore attivo dovranno configurarne uno al prossimo accesso.",
     "count": "{{enabled}} attive su {{total}} tenant",
     "cardTitle": "Policy per tenant",
@@ -1794,7 +1833,7 @@
     }
   },
   "timeOff": {
-    "title": "Ferie & permessi",
+    "title": "Ferie e permessi",
     "description": "Richieste di assenza, policy di maturazione del tenant e registro delle transazioni per saldo. Consultazione in sola lettura.",
     "requests": "Richieste di assenza",
     "accrualRules": "Regole di maturazione",
@@ -2392,7 +2431,7 @@
   },
   "backstage": {
     "title": "Backstage",
-    "description": "L'organizzazione ghost del cliente: il vertice, le divisioni e le direzioni, ricavati dal vivo dall'albero delle unità. Per ognuna un Capo agente affianca il responsabile reale.",
+    "description": "L'organizzazione ghost del cliente: il vertice, le divisioni e le direzioni, ricavati dal vivo dall'albero delle unità, e un solo Capo filiale per tutte le filiali. Per ognuna un Capo agente affianca il responsabile reale.",
     "negato": "Per ora il Backstage è riservato ai ruoli di amministrazione della piattaforma e di responsabile della direzione HR. Se ti serve, puoi inviare una richiesta all'Amministratore del Sistema.",
     "back": "← Organigramma",
     "guida": {
@@ -2425,7 +2464,69 @@
       "albero": "Albero",
       "elenco": "Elenco",
       "storia": "Storia",
-      "deriva": "Deriva"
+      "deriva": "Deriva",
+      "cockpit": "Cockpit",
+      "conoscenza": "Conoscenza dell'assistente"
+    },
+    "conoscenza": {
+      "copertura": {
+        "titolo": "Copertura delle domande",
+        "legendaPiattaforma": "Per ogni settimana, da dove è arrivata la risposta dell'assistente, in tutti i clienti insieme. Una domanda non coperta non ha trovato né dati né documenti.",
+        "legendaTenant": "Per ogni settimana, da dove è arrivata la risposta dell'assistente nel tuo cliente. Una domanda non coperta non ha trovato né dati né documenti.",
+        "caption_one": "{{count}} settimana",
+        "caption_other": "{{count}} settimane",
+        "vuoto": "Nessuna domanda all'assistente nelle ultime otto settimane."
+      },
+      "proposte": {
+        "titolo": "Proposte della settimana",
+        "legenda": "Ogni lunedì le domande non coperte della settimana prima si raggruppano in proposte: un sinonimo per un concetto che esiste, un documento da scrivere, un concetto nuovo. Niente entra nella mappa senza la tua approvazione; il lavoro approvato passa da una modifica con le sue prove.",
+        "caption_one": "{{count}} proposta",
+        "caption_other": "{{count}} proposte",
+        "vuoto": "Nessuna proposta: le domande non coperte non si sono ripetute."
+      },
+      "colonne": {
+        "settimana": "Settimana dal",
+        "concetto": "Dai dati",
+        "biblioteca": "Dalla biblioteca",
+        "web": "Dal web",
+        "nonCoperta": "Non coperte",
+        "totale": "Domande",
+        "coperta": "Coperte",
+        "tipo": "Tipo",
+        "proposta": "Proposta e domande",
+        "domande": "Domande",
+        "clienti": "Clienti",
+        "decisioni": "Decisione",
+        "stato": "Stato"
+      },
+      "tipi": {
+        "SINONIMO": "Sinonimo",
+        "DOCUMENTO": "Documento",
+        "CONCETTO": "Concetto nuovo"
+      },
+      "sinonimoDi": "«{{termini}}» per il concetto {{concetto}}",
+      "decisioni": {
+        "APPROVATA": "Approva",
+        "RIFIUTATA": "Rifiuta"
+      },
+      "stati": {
+        "PROPOSTA": "Da decidere",
+        "APPROVATA": "Approvata",
+        "RIFIUTATA": "Rifiutata"
+      },
+      "conferma": {
+        "titolo": {
+          "APPROVATA": "Approvare la proposta?",
+          "RIFIUTATA": "Rifiutare la proposta?"
+        },
+        "testo": {
+          "APPROVATA": "La proposta «{{termini}}» diventa lavoro da fare: una descrizione, un documento o un concetto, con le sue prove.",
+          "RIFIUTATA": "La proposta «{{termini}}» si chiude senza lavoro; se le domande tornano, il giro di lunedì ne farà una nuova."
+        },
+        "errore": "La decisione non è stata registrata",
+        "annulla": "Annulla",
+        "inCorso": "Registrazione in corso…"
+      }
     },
     "legendaAlbero": "Il Backstage dal vertice in giù, con le persone di ogni unità reale (il responsabile in grassetto). Doppio clic su un riquadro per aprirne la scheda.",
     "legendaDeriva": "I riquadri bordati di colore sono in deriva rispetto all'albero vivo.",
@@ -2557,7 +2658,216 @@
       "nonUnita": "Nessuna: è un ruolo comune alle filiali qui sotto",
       "personeValore_one": "{{totali}} nella filiale servita",
       "personeValore_other": "{{totali}} nelle {{filiali}} filiali servite",
-      "filialiServite": "Filiali servite"
+      "filialiServite": "Filiali servite",
+      "responsabiliValore_one": "{{count}} responsabile, uno per filiale su {{filiali}}",
+      "responsabiliValore_other": "{{count}} responsabili, uno per filiale su {{filiali}}",
+      "posizioniValore_one": "{{posizioni}} posizione nelle filiali servite, scoperte: {{scoperte}}",
+      "posizioniValore_other": "{{posizioni}} posizioni nelle filiali servite, scoperte: {{scoperte}}"
+    },
+    "cockpit": {
+      "titolo": "Cockpit della divisione Risorse Umane e Organizzazione",
+      "sottotitolo": "Capo agente del Backstage, ruolo gemello del Responsabile Direzione HR · {{cliente}}",
+      "prova": "Prova · lo usa solo l'agente · nessuna scrittura parte da qui",
+      "maestre": {
+        "AVVISO": "Avviso",
+        "ATTENZIONE": "Attenzione",
+        "AVVISO_one": "{{count}} avviso",
+        "AVVISO_other": "{{count}} avvisi",
+        "ATTENZIONE_one": "{{count}} attenzione",
+        "ATTENZIONE_other": "{{count}} attenzioni",
+        "vai": "Vai agli allarmi"
+      },
+      "viste": {
+        "oggi": "Oggi",
+        "mese": "Mese",
+        "trimestre": "Trimestre",
+        "prossimamente": "Arriva con la fotografia notturna degli strumenti"
+      },
+      "misurato": "Dato misurato il {{quando}}",
+      "striscia": {
+        "aria": "Organico",
+        "persone": "Persone attive",
+        "exDipendenti_one": "{{count}} ex dipendente",
+        "exDipendenti_other": "{{count}} ex dipendenti",
+        "posizioni": "Posizioni attive",
+        "vacanti_one": "{{count}} vacante",
+        "vacanti_other": "{{count}} vacanti",
+        "unita": "Unità e livelli",
+        "livelli_one": "su {{count}} livello",
+        "livelli_other": "su {{count}} livelli",
+        "riporti": "Riporti per responsabile",
+        "riportiDettaglio": "mediana {{mediana}}, massimo {{massimo}}",
+        "eta": "Età media",
+        "anzianita_one": "anzianità {{count}} anno",
+        "anzianita_other": "anzianità {{count}} anni",
+        "genere": "Genere",
+        "genereDettaglio": "uomini · donne · altro",
+        "termine": "Contratti a termine",
+        "termineDettaglio_one": "su {{count}} rapporto",
+        "termineDettaglio_other": "su {{count}} rapporti"
+      },
+      "volo": {
+        "titolo": "Parametri di volo",
+        "proposte": "misure principali, soglie proposte",
+        "approvate": "misure principali, soglie approvate",
+        "obiettivo": "obiettivo {{v}}"
+      },
+      "allarmi": {
+        "titolo": "Allarmi e spie",
+        "avvisi": "Avvisi: azione immediata",
+        "attenzioni": "Attenzioni: azione nel breve",
+        "nessuno": "Nessuna spia accesa: tutti gli strumenti misurati sono nella norma."
+      },
+      "squadraDi": {
+        "TALENTI": "Squadra: specialista di talenti e rimpiazzo",
+        "COMPETENZE": "Squadra: specialista di competenze e formazione",
+        "OBIETTIVI": "Squadra: specialista di obiettivi e valutazioni",
+        "SELEZIONE": "Squadra: specialista di selezione",
+        "ORGANIZZAZIONE": "Squadra: specialista di organizzazione, cambiamento e clima",
+        "PROCESSI": "Squadra: specialista di processi e progetti",
+        "AMMINISTRAZIONE": "Squadra: specialista di amministrazione e retribuzioni"
+      },
+      "forme": {
+        "POSITIVO": "Positivo",
+        "NEUTRO": "Neutro",
+        "NEGATIVO": "Negativo",
+        "MANCA": "Manca"
+      },
+      "interventi": {
+        "titolo": "Interventi preparati",
+        "sottotitolo": "in attesa di conferma",
+        "vuoto": "Nessun intervento in coda. Gli interventi li prepara l'agente sugli allarmi, e partono solo con la conferma della persona del ruolo.",
+        "stati": {
+          "PREPARATO": "Preparato",
+          "IN_CODA": "In attesa di conferma",
+          "CONFERMATO": "Confermato",
+          "SCARTATO": "Scartato",
+          "ESEGUITO": "Eseguito",
+          "FALLITO": "Fallito"
+        },
+        "toccaPersone": "Tocca persone: porta il controllo di equità"
+      },
+      "mancanti": {
+        "titolo": "Strumenti mancanti e dati fermi",
+        "sottotitolo": "che cosa manca e perché",
+        "colonne": {
+          "strumento": "Strumento",
+          "squadra": "Squadra",
+          "perche": "Perché manca",
+          "stato": "Stato"
+        },
+        "caption_one": "{{count}} strumento senza valore",
+        "caption_other": "{{count}} strumenti senza valore",
+        "nessuno": "Tutti gli strumenti hanno un valore."
+      },
+      "nota": "Dati letti dal vivo dal database di {{cliente}}. Le soglie verde, ambra e rosso sono proposte dell'agente finché il titolare del ruolo non le approva. Le forme dicono lo stato anche senza colore: cerchio pieno positivo, anello neutro, triangolo negativo, tratteggio strumento mancante.",
+      "spie": {
+        "NORMALE": "Nella norma",
+        "ATTENZIONE": "Attenzione",
+        "AVVISO": "Avviso",
+        "NON_MISURATO": "Non misurato"
+      },
+      "cadenze": {
+        "GIORNALIERA": "Giornaliera",
+        "MENSILE": "Mensile",
+        "TRIMESTRALE": "Trimestrale"
+      },
+      "mancanze": {
+        "CALCOLO_NON_DISPONIBILE": "Calcolo in arrivo",
+        "NESSUNA_BASE": "Nessuna base da misurare",
+        "CICLO_IN_BOZZA": "Il ciclo annuale è ancora in bozza",
+        "NESSUN_CICLO_ANNUALE": "Nessun ciclo annuale avviato",
+        "NESSUNA_RILEVAZIONE_CHIUSA": "Nessuna rilevazione di clima chiusa"
+      },
+      "base": "{{num}} su {{den}}",
+      "baseMedia": "media su {{den}}",
+      "giorni_one": "{{count}} giorno",
+      "giorni_other": "{{count}} giorni",
+      "soglia": {
+        "ambraSotto": "ambra sotto {{v}}",
+        "rossoSotto": "rosso sotto {{v}}",
+        "ambraSopra": "ambra sopra {{v}}",
+        "rossoSopra": "rosso sopra {{v}}",
+        "nessuna": "Nessuna soglia",
+        "stati": {
+          "PROPOSTA": "Proposta",
+          "APPROVATA": "Approvata",
+          "RITIRATA": "Ritirata"
+        }
+      },
+      "scheda": {
+        "definizione": "Definizione",
+        "fonti": "Da dove viene il dato",
+        "valore": "Valore",
+        "base": "Base",
+        "riferimento": "Riferimento",
+        "dataDato": "Dato al",
+        "soglia": "Soglia",
+        "motivazione": "Motivazione della soglia",
+        "spia": "Spia",
+        "perche": "Perché manca il valore",
+        "cadenza": "Cadenza",
+        "chiudi": "Chiudi"
+      },
+      "aggiorna": "Aggiorna",
+      "aggiornando": "Aggiornamento in corso",
+      "caricamento": "Calcolo degli strumenti sui dati del tenant",
+      "errore": "Non è stato possibile calcolare il cockpit",
+      "squadre": {
+        "TALENTI": "Talenti e rimpiazzo",
+        "COMPETENZE": "Competenze e formazione",
+        "OBIETTIVI": "Obiettivi e valutazioni",
+        "SELEZIONE": "Selezione",
+        "ORGANIZZAZIONE": "Organizzazione, cambiamento e clima",
+        "PROCESSI": "Processi e progetti",
+        "AMMINISTRAZIONE": "Amministrazione e retribuzioni"
+      }
+    },
+    "cockpitRuoli": {
+      "titolo": "Cockpit dei ruoli",
+      "legendaDecide": "Ogni ruolo dell'organizzazione ghost con il suo cockpit e lo stato. Un cockpit approvato lo usa chi tiene il ruolo; finché è in prova lo usa solo l'agente. Le decisioni le prendi tu, con una conferma, e restano nella storia.",
+      "legendaLegge": "Ogni ruolo dell'organizzazione ghost con il suo cockpit e lo stato. Approvare, rimettere in prova e ritirare un cockpit spetta al mandato di piattaforma.",
+      "colonne": {
+        "ruolo": "Ruolo",
+        "tipo": "Tipo",
+        "modello": "Modello di cockpit",
+        "ultimoPassaggio": "Ultimo passaggio",
+        "decisioni": "Decisioni",
+        "stato": "Stato"
+      },
+      "nessunModello": "Nessun modello ancora",
+      "dallaCatena": "impostato dalla piattaforma",
+      "caption_one": "{{count}} ruolo",
+      "caption_other": "{{count}} ruoli",
+      "vuoto": "Nessun ruolo nell'organizzazione ghost di questo tenant",
+      "stati": {
+        "DA_PREPARARE": "Da preparare",
+        "PROTOTIPO": "Prototipo",
+        "IN_PROVA": "In prova",
+        "APPROVATO": "Approvato",
+        "RITIRATO": "Ritirato"
+      },
+      "decisioni": {
+        "APPROVA": "Approva",
+        "RIPROVA": "Rimetti in prova",
+        "RITIRA": "Ritira"
+      },
+      "conferma": {
+        "titolo": {
+          "APPROVA": "Approvare il cockpit?",
+          "RIPROVA": "Rimettere in prova il cockpit?",
+          "RITIRA": "Ritirare il cockpit?"
+        },
+        "testo": {
+          "APPROVA": "Il cockpit del ruolo «{{ruolo}}» diventa approvato per questo tenant: da adesso lo usa chi tiene il ruolo. Puoi sempre rimetterlo in prova.",
+          "RIPROVA": "Il cockpit del ruolo «{{ruolo}}» torna in prova: lo usa solo l'agente finché non lo approvi di nuovo.",
+          "RITIRA": "Il cockpit del ruolo «{{ruolo}}» viene ritirato per questo tenant e non lo usa più nessuno. Per riaverlo servirà prepararlo di nuovo."
+        },
+        "annulla": "Annulla",
+        "inCorso": "Registrazione in corso…",
+        "errore": "La decisione non è passata"
+      },
+      "unitaChiusa": "unità non più aperta"
     }
   }
 }

@@ -15,6 +15,7 @@ import type { ReactNode } from "react";
 import { StatoCaricamento, StatoErrore, StatoVuoto } from "@/components/stato-pagina";
 import { apiFetch } from "@/lib/api/fetch";
 import { useCurrentUserPermissions } from "@/lib/api/auth";
+import { useScriveInPiattaforma } from "@/lib/scrive-in-piattaforma";
 import { useEnumLabel } from "@/lib/enum-labels";
 
 const PAGINA = 100;
@@ -140,6 +141,7 @@ export function CatalogoClassi({ c, dettaglio }: { c: Catalogo; dettaglio?: (v: 
   const { t } = useTranslation("admin");
   const enumLabel = useEnumLabel();
   const perms = useCurrentUserPermissions().data?.permissions ?? [];
+  const puoScrivere = useScriveInPiattaforma();
   const [schema, setSchema] = useState<string>(c.schemi[0]!);
   const [cerca, setCerca] = useState("");
   const [pagina, setPagina] = useState(0);
@@ -182,7 +184,7 @@ export function CatalogoClassi({ c, dettaglio }: { c: Catalogo; dettaglio?: (v: 
                   </tr></thead>
                   <tbody>
                     {elenco.data.items.map(c.voce).map((v) => (
-                      <Riga key={`${v.id}:${v.updatedAt}`} c={c} voce={v} puoModificare={perms.includes(c.permessi.correggi)} extra={dettaglio?.(v)} />
+                      <Riga key={`${v.id}:${v.updatedAt}`} c={c} voce={v} puoModificare={puoScrivere(c.permessi.correggi)} extra={dettaglio?.(v)} />
                     ))}
                   </tbody>
                 </table>
@@ -193,7 +195,7 @@ export function CatalogoClassi({ c, dettaglio }: { c: Catalogo; dettaglio?: (v: 
               </div>
             </>
           )}
-          {perms.includes(c.permessi.crea) && <NuovaVoce key={schema} c={c} schema={schema} />}
+          {puoScrivere(c.permessi.crea) && <NuovaVoce key={schema} c={c} schema={schema} />}
         </CardContent>
       </Card>
   );

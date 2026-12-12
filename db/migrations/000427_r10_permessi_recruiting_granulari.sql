@@ -67,11 +67,13 @@ ON CONFLICT (auth_permission_code) DO NOTHING;
 -- 2. job-requisition:read/:manage restano vivi e concessi, solo "superati" nel testo.
 UPDATE sys.sys_auth_permissions
    SET auth_permission_description = 'SUPERATO da requisition:read, candidate:read, interview:feedback (mandato K, R-10, 2026-09-19): il permesso resta concesso ai plenipotenziari per compatibilita'', nessuna rotta lo controlla piu''.'
- WHERE auth_permission_code = 'job-requisition:read';
+ WHERE auth_permission_code = 'job-requisition:read'
+   AND auth_permission_description IS DISTINCT FROM 'SUPERATO da requisition:read, candidate:read, interview:feedback (mandato K, R-10, 2026-09-19): il permesso resta concesso ai plenipotenziari per compatibilita'', nessuna rotta lo controlla piu''.';
 
 UPDATE sys.sys_auth_permissions
    SET auth_permission_description = 'SUPERATO da requisition:manage, candidate:write, interview:feedback, offer:manage (mandato K, R-10, 2026-09-19): il permesso resta concesso ai plenipotenziari per compatibilita'', nessuna rotta lo controlla piu''.'
- WHERE auth_permission_code = 'job-requisition:manage';
+ WHERE auth_permission_code = 'job-requisition:manage'
+   AND auth_permission_description IS DISTINCT FROM 'SUPERATO da requisition:manage, candidate:write, interview:feedback, offer:manage (mandato K, R-10, 2026-09-19): il permesso resta concesso ai plenipotenziari per compatibilita'', nessuna rotta lo controlla piu''.';
 
 -- 3. Estensione allowlist TENANT_ADMIN (D-57, guardia rbac-tenant-admin-allowlist).
 -- TENANT_ADMIN-ALLOWLIST-EXTEND
@@ -108,7 +110,11 @@ DELETE FROM sys.sys_auth_role_permissions rp
        )
    AND rp.auth_permission_id = p.auth_permission_id
    AND rp.auth_role_id = r.auth_role_id
-   AND r.auth_role_code NOT IN ('PLATFORM_ADMIN', 'TENANT_ADMIN', 'HRMS_MANAGER');
+   AND r.auth_role_code NOT IN ('PLATFORM_ADMIN', 'TENANT_ADMIN', 'HRMS_MANAGER',
+                                -- i due ruoli che la 000428 crea e a cui concede (parte di) questi permessi:
+                                -- senza di loro la catena li toglieva qui e li rimetteva subito dopo,
+                                -- con un granted_at nuovo a ogni rilascio
+                                'RECRUITER', 'HIRING_MANAGER');
 
 DROP TABLE _ta_extend_000427;
 
@@ -186,6 +192,7 @@ BEGIN
            'candidate:read', 'candidate:write',
            'interview:feedback', 'offer:manage'
          )
+     AND r.auth_role_code IN ('PLATFORM_ADMIN', 'TENANT_ADMIN', 'HRMS_MANAGER')
      AND rp.revoked_at IS NULL;
   IF n_grant <> 18 THEN
     RAISE EXCEPTION '000427: attese 18 concessioni (6 permessi x 3 plenipotenziari), trovate %', n_grant;

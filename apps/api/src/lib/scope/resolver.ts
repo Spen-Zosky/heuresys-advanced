@@ -26,10 +26,11 @@ import { serveConferma, confermaRichiesta } from "./conferma.js";
  * role is axis-scoped (organizational sub-tree). Change this set, not scattered role checks.
  */
 export const HR_MANDATED_ROLES: ReadonlySet<RoleCode> = new Set<RoleCode>([
-  "TENANT_ADMIN",
+  // ADR-0067 (Enzo, 2026-12-01): TENANT_ADMIN è un mandato tecnico della Divisione IT e non ha
+  // alcun ruolo sui contenuti HR, quindi non sta fra i mandati HR.
   "HRMS_MANAGER",
   // Mandato K, R-6 (2026-09-19, mig. 000432): stesso perimetro organizzativo di
-  // TENANT_ADMIN/HRMS_MANAGER (I18, tutto il tenant) — i permessi RBAC restano
+  // HRMS_MANAGER (I18, tutto il tenant) — i permessi RBAC restano
   // piu' stretti (scrittura solo su nativo/ibrido, mai GDPR/avviamento/recruiting/
   // tassonomia/whistleblowing), ma l'asse organizzativo non li distingue: dice
   // SU CHI, non COSA (ADR-0036).
@@ -124,7 +125,7 @@ async function isManagerial(q: DbConnector, actor: ActorContext): Promise<boolea
 /** Resolve the actor's organizational read scope (ADR-0027 F1). Records the authorizing axis (F6). */
 export async function resolveOrgReadScope(q: DbConnector, actor: ActorContext): Promise<OrgReadScope> {
   const audit = (axis: ScopeAxis, tenantId: string | null) =>
-    recordScopeAccess({ op: "resolve", actorUserId: actor.userId, tenantId, granted: true, axis });
+    recordScopeAccess({ op: "resolve", actorUserId: actor.userId, ...(actor.activeRole ? { activeRole: actor.activeRole } : {}), tenantId, granted: true, axis });
   if (actor.roles.includes("PLATFORM_ADMIN")) {
     audit("platform", actor.tenantId);
     return { kind: "all" };
@@ -135,7 +136,7 @@ export async function resolveOrgReadScope(q: DbConnector, actor: ActorContext): 
     // ADR-0050 D5: un elenco del tenant per mandato su retribuzione o valutazioni chiede una
     // conferma recente del secondo fattore (sulle sole rotte marcate: `actor.classeD5`).
     if (await serveConferma(q, actor, actor.classeD5, null)) {
-      recordScopeAccess({ op: "resolve", actorUserId: actor.userId, tenantId, granted: false, axis: "hr_mandate" });
+      recordScopeAccess({ op: "resolve", actorUserId: actor.userId, ...(actor.activeRole ? { activeRole: actor.activeRole } : {}), tenantId, granted: false, axis: "hr_mandate" });
       throw confermaRichiesta(actor.classeD5!);
     }
     audit("hr_mandate", tenantId);
@@ -189,7 +190,7 @@ export async function resolveActivityScope(
   actor: ActorContext,
 ): Promise<ActivityScope> {
   const audit = (axis: ScopeAxis, tenantId: string | null) =>
-    recordScopeAccess({ op: "resolve", actorUserId: actor.userId, tenantId, granted: true, axis });
+    recordScopeAccess({ op: "resolve", actorUserId: actor.userId, ...(actor.activeRole ? { activeRole: actor.activeRole } : {}), tenantId, granted: true, axis });
 
   if (actor.roles.includes("PLATFORM_ADMIN")) {
     audit("platform", actor.tenantId);
@@ -248,7 +249,7 @@ export async function canReadOrgTarget(
   targetTenantId: string | null,
 ): Promise<boolean> {
   const audit = (granted: boolean, axis: ScopeAxis): boolean => {
-    recordScopeAccess({ op: "target", actorUserId: actor.userId, tenantId: actor.tenantId, targetUserId, granted, axis });
+    recordScopeAccess({ op: "target", actorUserId: actor.userId, ...(actor.activeRole ? { activeRole: actor.activeRole } : {}), tenantId: actor.tenantId, targetUserId, granted, axis });
     return granted;
   };
   if (actor.roles.includes("PLATFORM_ADMIN")) return audit(true, "platform");

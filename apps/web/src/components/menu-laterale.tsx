@@ -31,6 +31,17 @@ const CHIAVE_SCORRIMENTO = "hrx-menu-scorrimento";
    (errore #418). */
 const memoriaRami = () => istantanea(CHIAVE_RAMI);
 
+/* Colore dell'icona per livello (Enzo, 2026-11-28; prototipo `sidebar_prova_20261128.html`): il primo
+   livello (l'intestazione del gruppo) ha il colore secondario, il secondo un altro colore, dal terzo in poi
+   un solo colore neutro. Le icone sono tutte outline, con il tratto sottile del prototipo (1,6).
+   `livello` qui parte da 0 sotto il gruppo (= secondo livello). */
+export const coloreIcona = (livello: number) =>
+  livello === 0 ? "text-palette-3 [&_svg]:stroke-[1.6]" : "text-muted-foreground [&_svg]:stroke-[1.6]";
+
+/* Rientro per livello, come nel prototipo: 14 px al primo livello e 14 px in più a ogni ramo; la barra ha già
+   8 px di margine, quindi sotto il gruppo (livello 0 = secondo livello) si parte da 20 px. */
+const rientro = (livello: number) => 20 + livello * 14;
+
 function Voce({ v, attiva, icona, livello }: { v: VoceMenu; attiva: boolean; icona: ReactNode; livello: number }) {
   return (
     <li>
@@ -46,9 +57,9 @@ function Voce({ v, attiva, icona, livello }: { v: VoceMenu; attiva: boolean; ico
         className={`nav-link flex items-center gap-2 rounded-control py-1.5 pr-2 text-sm transition ${
           attiva ? "bg-accent font-medium text-foreground" : "text-muted-foreground hover:bg-accent hover:text-foreground"
         }`}
-        style={{ paddingLeft: `${0.5 + livello * 0.75}rem`, ...(attiva ? { boxShadow: "inset 2px 0 0 var(--primary)" } : {}) }}
+        style={{ paddingLeft: `${rientro(livello)}px`, ...(attiva ? { boxShadow: "inset 2px 0 0 var(--primary)" } : {}) }}
       >
-        <span className="shrink-0">{icona}</span>
+        <span className={`shrink-0 ${coloreIcona(livello)}`}>{icona}</span>
         {/* Forense 15/11 (Enzo): nessuna voce si tronca: «Consolidamento con il pro…» non si
             riconosceva. L'etichetta va a capo; il suggerimento resta per la barra a sole icone. */}
         <span className="nav-label min-w-0 whitespace-normal break-words leading-snug">{v.testId ? <span data-testid={v.testId}>{v.label}</span> : v.label}</span>
@@ -58,8 +69,8 @@ function Voce({ v, attiva, icona, livello }: { v: VoceMenu; attiva: boolean; ico
 }
 
 function RamoMenu({
-  ramo, idPadre, attiva, icone, livello,
-}: { ramo: Ramo; idPadre: string; attiva: string | null; icone: (v: VoceMenu) => ReactNode; livello: number }) {
+  ramo, idPadre, attiva, icone, iconaRamo, livello,
+}: { ramo: Ramo; idPadre: string; attiva: string | null; icone: (v: VoceMenu) => ReactNode; iconaRamo?: (chiave: string, icona?: string | null) => ReactNode; livello: number }) {
   const { t } = useTranslation();
   const id = `${idPadre}/${ramo.chiave}`;
   const memoria = useSyncExternalStore(iscrivi, memoriaRami, () => "{}");
@@ -69,7 +80,7 @@ function RamoMenu({
   const cambia = useCallback(() => {
     scrivi(CHIAVE_RAMI, (m) => ({ ...m, [id]: !eAperto(m, id) }));
   }, [id]);
-  const titolo = t(`shell:nav.rami.${ramo.chiave}`, { defaultValue: ramo.chiave });
+  const titolo = ramo.etichetta ?? t(`shell:nav.rami.${ramo.chiave}`, { defaultValue: ramo.chiave });
   return (
     <li>
       <button
@@ -79,34 +90,36 @@ function RamoMenu({
         // `nav-link`: con la barra ridotta alle sole icone il pulsante si centra e l'etichetta
         // (`nav-label`) sparisce, invece di andare a capo lettera per lettera («Str utt ura»).
         title={titolo}
-        className="nav-link flex w-full items-center gap-1.5 rounded-control py-1.5 pr-2 text-left text-xs font-medium text-muted-foreground transition hover:text-foreground"
-        style={{ paddingLeft: `${0.5 + livello * 0.75}rem` }}
+        className="nav-link flex w-full items-center gap-2 rounded-control py-1.5 pr-2 text-left text-sm text-foreground transition hover:bg-accent"
+        style={{ paddingLeft: `${rientro(livello)}px` }}
       >
-        <ChevronRight className={`h-3 w-3 shrink-0 transition-transform ${visibile ? "rotate-90" : ""}`} aria-hidden />
-        <span className="nav-label min-w-0 whitespace-normal break-words leading-snug">{titolo}</span>
+        {iconaRamo?.(ramo.chiave, ramo.icona) ? <span className={`shrink-0 ${coloreIcona(livello)}`} aria-hidden>{iconaRamo(ramo.chiave, ramo.icona)}</span> : null}
+        <span className="nav-label min-w-0 flex-1 whitespace-normal break-words leading-snug">{titolo}</span>
+        <ChevronRight className={`nav-label h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform ${visibile ? "rotate-90" : ""}`} aria-hidden />
       </button>
-      {visibile ? <ContenutoRamo ramo={ramo} idPadre={id} attiva={attiva} icone={icone} livello={livello + 1} /> : null}
+      {visibile ? <ContenutoRamo ramo={ramo} idPadre={id} attiva={attiva} icone={icone} iconaRamo={iconaRamo} livello={livello + 1} /> : null}
     </li>
   );
 }
 
 function ContenutoRamo({
-  ramo, idPadre, attiva, icone, livello,
-}: { ramo: Ramo; idPadre: string; attiva: string | null; icone: (v: VoceMenu) => ReactNode; livello: number }) {
+  ramo, idPadre, attiva, icone, iconaRamo, livello,
+}: { ramo: Ramo; idPadre: string; attiva: string | null; icone: (v: VoceMenu) => ReactNode; iconaRamo?: (chiave: string, icona?: string | null) => ReactNode; livello: number }) {
   return (
-    <ul className="space-y-0.5">
+    // La linea verticale del prototipo: una sottile guida che ricalca la gerarchia dei rami.
+    <ul className="menu-figli space-y-0.5" style={{ ["--g" as string]: `${rientro(livello - 1) + 8}px` }}>
       {ramo.voci.map((v) => (
         <Voce key={v.id} v={v} attiva={v.href === attiva} icona={icone(v)} livello={livello} />
       ))}
       {ramo.rami.map((r) => (
-        <RamoMenu key={r.chiave} ramo={r} idPadre={idPadre} attiva={attiva} icone={icone} livello={livello} />
+        <RamoMenu key={r.chiave} ramo={r} idPadre={idPadre} attiva={attiva} icone={icone} iconaRamo={iconaRamo} livello={livello} />
       ))}
     </ul>
   );
 }
 
 /** Il corpo di un gruppo della barra laterale, da passare a `NavGroup.customContent`. */
-export function CorpoGruppo(props: { id: string; albero: Ramo; attiva: string | null; icone: (v: VoceMenu) => ReactNode }) {
+export function CorpoGruppo(props: { id: string; albero: Ramo; attiva: string | null; icone: (v: VoceMenu) => ReactNode; iconaRamo?: (chiave: string, icona?: string | null) => ReactNode }) {
   const { id, albero, attiva } = props;
   useEffect(() => {
     const catena = catenaVersoPagina(albero, id, attiva);
@@ -114,7 +127,7 @@ export function CorpoGruppo(props: { id: string; albero: Ramo; attiva: string | 
   }, [albero, id, attiva]);
   return (
     <li className="list-none">
-      <ContenutoRamo ramo={albero} idPadre={id} attiva={attiva} icone={props.icone} livello={0} />
+      <ContenutoRamo ramo={albero} idPadre={id} attiva={attiva} icone={props.icone} iconaRamo={props.iconaRamo} livello={0} />
     </li>
   );
 }

@@ -5,7 +5,7 @@
     "title": "No data"
   },
   "workforce": {
-    "title": "Workforce Analytics",
+    "title": "Workforce analysis",
     "description": "How many people are in each organizational unit and under each position title, in your scope.",
     "stats": {
       "totalLabel": "Total workforce",
@@ -22,7 +22,7 @@
     "emptyDesc": "There is no workforce data within your scope at the moment."
   },
   "kpi": {
-    "title": "Indicator analysis",
+    "title": "KPIs",
     "description": "How close the results achieved are to the targets, for the indicators (KPIs) that have a measured result, in your scope.",
     "stats": {
       "targetsLabel": "Targets set",
@@ -37,7 +37,7 @@
     "measuredNote": "The average covers {{measured}} indicators out of {{total}}: the only ones with a measured result."
   },
   "attendance": {
-    "title": "Attendance Analytics",
+    "title": "Attendance & overtime",
     "description": "Worked hours (regular and overtime) by month and organizational unit within your scope.",
     "stats": {
       "totalLabel": "Total hours",
@@ -58,7 +58,7 @@
     "emptyDesc": "There is no attendance recorded within your scope at the moment."
   },
   "compensation": {
-    "title": "Compensation Analytics",
+    "title": "Compensation analysis",
     "description": "Distribution of pay bands (€) by organizational unit and position equity within your scope.",
     "stats": {
       "profilesLabel": "Compensation profiles",
@@ -246,5 +246,38 @@
     "tableTitle": "Show the data as a table",
     "colStatus": "Status",
     "colType": "Type"
+  },
+  "predictions": {
+    "title": "Forecasts",
+    "description": "The client's model forecasts on the people in your scope (attrition risk, expected performance) and the models that produce them. Agents read them to flag; the person decides.",
+    "tabs": {
+      "predictions": "Forecasts",
+      "models": "Models"
+    },
+    "all": "All",
+    "count_one": "{{n}} forecast of {{totale}}",
+    "count_other": "{{n}} forecasts of {{totale}}",
+    "emptyTitle": "No forecasts",
+    "emptyDesc": "The models have not yet computed forecasts for the people in your scope.",
+    "modelsEmptyTitle": "No models",
+    "modelsEmptyDesc": "The client has no forecasting models registered.",
+    "masked": "not visible with your mandate",
+    "valid": "Valid",
+    "expired": "Expired",
+    "fields": {
+      "person": "Person",
+      "type": "Forecast type",
+      "model": "Model",
+      "value": "Value",
+      "label": "Outcome",
+      "confidence": "Confidence",
+      "computedAt": "Computed on",
+      "validUntil": "Valid until",
+      "status": "Status",
+      "modelType": "Model type",
+      "version": "Version",
+      "algorithm": "Algorithm",
+      "target": "What it forecasts"
+    }
   }
 }

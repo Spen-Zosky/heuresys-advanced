@@ -137,7 +137,7 @@ function SchedaFonte({ fonte, onApriPagina }: { fonte: Fonte; onApriPagina: (per
   return (
     <div className="flex flex-col gap-4 p-4 text-sm" data-testid="agente-ispettore-fonte">
       <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-        {t(fonte.tipo === "dato" ? "agente.fonteDato" : fonte.tipo === "regola" ? "agente.fonteRegola" : "agente.fontePagina")}
+        {t(fonte.tipo === "dato" ? "agente.fonteDato" : fonte.tipo === "regola" ? "agente.fonteRegola" : fonte.tipo === "documento" ? "agente.fonteDocumento" : "agente.fontePagina")}
       </p>
       {fonte.dettaglio ? <p className="whitespace-pre-wrap break-words leading-relaxed">{fonte.dettaglio}</p> : <p className="text-muted-foreground">{t("agente.fonteSenzaDettaglio")}</p>}
       {fonte.percorso && (

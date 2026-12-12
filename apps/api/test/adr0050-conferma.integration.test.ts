@@ -2,7 +2,7 @@
  * ADR-0050 D5 — prima di leggere per mandato la retribuzione o le valutazioni di un'altra
  * persona, la sessione deve avere una verifica del secondo fattore recente (15 minuti).
  *
- * Attore: governo@ (TENANT_ADMIN, mandato HR) di RTL Bank. Il token «vecchio» è lo stesso
+ * Attore: responsabile-hr@ (HRMS_MANAGER, mandato HR, ADR-0067) di RTL Bank. Il token «vecchio» è lo stesso
  * token del login con l'ora della verifica spostata indietro di 20 minuti e firmato con la
  * chiave dell'app: è l'unico modo di provare la finestra senza aspettarla.
  *
@@ -31,7 +31,7 @@ import { unCapoConSottoposti, unSottopostoOrganizzativo, unEstraneoOrganizzativo
 // Usa il rinnovo del token: le sessioni non si prendono dalla copia condivisa.
 senzaCacheDiSessione();
 
-const GOVERNO = "governo@collaudo.invalid";
+const GOVERNO = "responsabile-hr@collaudo.invalid";
 const SECURITY = "security-admin@collaudo.invalid";
 const TARGET = "alberto.colombo@rtl-bank.org";
 

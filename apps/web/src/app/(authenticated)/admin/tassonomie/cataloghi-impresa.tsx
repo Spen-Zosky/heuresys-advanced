@@ -12,7 +12,7 @@ import { Button, Card, CardContent, CardHeader, CardTitle, Input } from "@heures
 import type { EnterpriseSizeBand, EnterpriseSizeBandCode, OperatingModel } from "@heuresys/shared";
 import { StatoCaricamento, StatoErrore } from "@/components/stato-pagina";
 import { apiFetch } from "@/lib/api/fetch";
-import { useCurrentUserPermissions } from "@/lib/api/auth";
+import { useScriveInPiattaforma } from "@/lib/scrive-in-piattaforma";
 import { useEnumLabel } from "@/lib/enum-labels";
 import { useFormat } from "@/lib/format";
 
@@ -66,7 +66,7 @@ function Fascia({ b, puo }: { b: EnterpriseSizeBand; puo: boolean }) {
 
 export function FasceDimensionali() {
   const { t } = useTranslation("admin");
-  const perms = useCurrentUserPermissions().data?.permissions ?? [];
+  const puoScrivere = useScriveInPiattaforma();
   const ORDINE: EnterpriseSizeBandCode[] = ["XS", "S", "M", "L", "XL"];
   const fasce = useQuery({ queryKey: ["enterprise-size-bands"], queryFn: () => apiFetch<{ items: EnterpriseSizeBand[]; total: number }>("/v1/enterprise-size-bands?limit=200") });
   const elenco = [...(fasce.data?.items ?? [])].sort((a, b) => ORDINE.indexOf(a.code) - ORDINE.indexOf(b.code));
@@ -81,7 +81,7 @@ export function FasceDimensionali() {
             <thead><tr className="text-left text-muted-foreground">
               <th className="py-1">{t("tassonomie.nome")}</th><th>{t("tassonomie.imprese.taglia")}</th><th>{t("tassonomie.imprese.addetti")}</th><th>{t("tassonomie.imprese.fatturato")}</th><th><span className="sr-only">{t("common:table.actions")}</span></th>
             </tr></thead>
-            <tbody>{elenco.map((b) => <Fascia key={`${b.enterpriseSizeBandId}:${b.updatedAt}`} b={b} puo={perms.includes("enterprise_typing:update")} />)}</tbody>
+            <tbody>{elenco.map((b) => <Fascia key={`${b.enterpriseSizeBandId}:${b.updatedAt}`} b={b} puo={puoScrivere("enterprise_typing:update")} />)}</tbody>
           </table>
         )}
       </CardContent>
@@ -92,7 +92,6 @@ export function FasceDimensionali() {
 export function ModelliOperativi() {
   const { t } = useTranslation("admin");
   const qc = useQueryClient();
-  const perms = useCurrentUserPermissions().data?.permissions ?? [];
   const modelli = useQuery({ queryKey: ["operating-models", "all"], queryFn: () => apiFetch<{ items: OperatingModel[]; total: number }>("/v1/operating-models?limit=200") });
   const vuoto = { code: "", name: "", description: "" };
   const [bz, setBz] = useState(vuoto);
@@ -101,7 +100,7 @@ export function ModelliOperativi() {
     onSuccess: () => { setBz(vuoto); void qc.invalidateQueries({ queryKey: ["operating-models"] }); },
   });
   const elenco = [...(modelli.data?.items ?? [])].sort((a, b) => a.name.localeCompare(b.name, "it"));
-  const puo = perms.includes("operating_model:update");
+  const puo = useScriveInPiattaforma()("operating_model:update");
   const esistente = elenco.find((m) => m.code === bz.code.trim());
   return (
     <Card data-testid="modelli-operativi">

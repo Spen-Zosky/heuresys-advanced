@@ -47,6 +47,12 @@ export interface AuthUser {
   enrollmentOnly?: boolean;
   /** ADR-0050 D5: ultima verifica del secondo fattore della sessione (claim `sua`, secondi epoch). */
   stepUpAt?: number;
+  /** ADR-0066 D3: il profilo con cui lavora la sessione (claim `ar`); assente = un solo profilo. */
+  activeRole?: RoleCode;
+  /** ADR-0066 D2: sessione di sola scelta del profilo (claim `psel`), roles []. */
+  roleSelectionPending?: boolean;
+  /** Emissione del gettone di accesso (claim `iat`, secondi epoch). */
+  issuedAt?: number;
   /** A-1: presente solo se chi chiama è un agente per conto di `userId` (claim `agt`). */
   agente?: AgenteDelGettone;
 }
@@ -71,6 +77,10 @@ declare module "@fastify/jwt" {
       fam?: string;
       enr?: boolean;
       sua?: number;
+      /** ADR-0066 D3: il profilo della sessione. */
+      ar?: RoleCode;
+      /** ADR-0066 D2: sessione di sola scelta del profilo. */
+      psel?: boolean;
       /** A-1: gettone d'agente — codice e compito. */
       agt?: { cod: string; cmp: string };
       /** A-2: permessi del compito. */
@@ -105,6 +115,19 @@ const ENR_ALLOW_PREFIXES = [
   "/healthz",
   "/readyz",
 ];
+
+/**
+ * ADR-0066 D2: una sessione di sola scelta del profilo (`psel`) raggiunge solo chi è e quali
+ * profili ha (`GET /v1/auth/me`), la scelta (`POST /v1/auth/active-role`), l'uscita, un nuovo
+ * login e le sonde di salute. Ogni altra richiesta riceve 401 ROLE_SELECTION_REQUIRED: il
+ * contenimento non poggia sui soli roles [].
+ */
+const PSEL_ALLOW = ["/v1/auth/me", "/v1/auth/active-role", "/v1/auth/logout", "/v1/auth/login", "/healthz", "/readyz"];
+
+function permessoInScelta(url: string): boolean {
+  const percorso = url.split("?", 1)[0] ?? "";
+  return PSEL_ALLOW.includes(percorso);
+}
 
 /**
  * A-3: un gettone d'agente non tocca l'autenticazione. Non rinnova (non c'è niente da rinnovare:
@@ -175,6 +198,9 @@ const plugin: FastifyPluginAsync = async (app) => {
         fam?: string;
         enr?: boolean;
         sua?: number;
+        ar?: RoleCode;
+        psel?: boolean;
+        iat?: number;
         agt?: { cod: string; cmp: string };
         scp?: string[];
         rl?: RoleCode[];
@@ -198,6 +224,9 @@ const plugin: FastifyPluginAsync = async (app) => {
         familyId: payload.fam,
         enrollmentOnly: payload.enr === true,
         ...(stepUpAt !== undefined ? { stepUpAt } : {}),
+        ...(typeof payload.ar === "string" ? { activeRole: payload.ar } : {}),
+        ...(payload.psel === true ? { roleSelectionPending: true } : {}),
+        ...(typeof payload.iat === "number" ? { issuedAt: payload.iat } : {}),
         ...(agt
           ? {
               agente: {
@@ -219,6 +248,13 @@ const plugin: FastifyPluginAsync = async (app) => {
       throw new ForbiddenError(
         "An agent token cannot use the authentication surface: the person acts there",
         "AGENT_FORBIDDEN_AUTH",
+      );
+    }
+    // ADR-0066 D2: la sessione di sola scelta raggiunge solo la scelta.
+    if (req.user?.roleSelectionPending && !permessoInScelta(req.url)) {
+      throw new UnauthorizedError(
+        "Choose a profile before this session can be used",
+        "ROLE_SELECTION_REQUIRED",
       );
     }
     // Same: enforce the enrollment-only allowlist.

@@ -30,6 +30,7 @@ import { codiceInParole } from "@/lib/enum-labels";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@heuresys/ui";
 import type { RubricaResponse } from "@heuresys/shared";
 import { useRubrica } from "@/lib/leggibile";
+import { usePuoAprire } from "@/lib/pagina-aperta";
 import { useEnumLabel } from "@/lib/enum-labels";
 
 export type TipoScheda = "persona" | "posizione" | "unita";
@@ -118,6 +119,7 @@ function Elenco({ titolo, voci }: { titolo: string; voci: Array<{ tipo: TipoSche
 function Corpo({ passo, ix, blocchi }: { passo: Passo; ix: Indici; blocchi: UnitaBlocco[] }) {
   const enumLabel = useEnumLabel();
   const { t } = useTranslation("common");
+  const puoApriScheda = usePuoAprire("/users");
   const rif = (tipo: TipoScheda, id: string | null | undefined) =>
     id ? <Riferimento tipo={tipo} id={id}>{nomeDi(ix, { tipo, id }, t)}</Riferimento> : null;
 
@@ -136,9 +138,11 @@ function Corpo({ passo, ix, blocchi }: { passo: Passo; ix: Indici; blocchi: Unit
           <Riga etichetta={t("schedaRapida.stato")}>{p.attiva ? t("schedaRapida.attiva") : t("schedaRapida.nonAttiva")}</Riga>
         </dl>
         <Elenco titolo={t("schedaRapida.stessaUnita")} voci={colleghi.slice(0, 50).map((c) => ({ tipo: "persona", id: c.id, nome: c.etichetta, nota: c.posizione }))} />
-        <div className="mt-4 text-right">
-          <Link href={`/users/${p.id}`} className="text-sm font-medium text-primary hover:underline">{t("schedaRapida.apriScheda")}</Link>
-        </div>
+        {puoApriScheda && (
+          <div className="mt-4 text-right">
+            <Link href={`/users/${p.id}`} className="text-sm font-medium text-primary hover:underline">{t("schedaRapida.apriScheda")}</Link>
+          </div>
+        )}
       </>
     );
   }

@@ -61,9 +61,9 @@ describe("K15 — i punti del codice usano il segno", () => {
     const s = leggi("app/(authenticated)/admin/catalogo-kpi/page.tsx");
     expect(s).not.toMatch(/<th \/>/);
     // ognuna delle due tabelle lega il permesso, l'intestazione e la cella allo stesso interruttore
-    for (const permesso of ["process_kpi_template:delete", "organization_unit_kpi_template:delete"]) {
-      expect(s, permesso).toContain(`const puoTogliere = perms.includes("${permesso}");`);
-    }
+    // quella dei processi è del solo PLATFORM_ADMIN (il servizio rifiuta gli altri): passa dall'hook
+    expect(s).toContain('const puoTogliere = puoScrivere("process_kpi_template:delete");');
+    expect(s).toContain('const puoTogliere = perms.includes("organization_unit_kpi_template:delete");');
     const intestazioni = s.match(/\{puoTogliere && <th>/g) ?? [];
     const celle = s.match(/\{puoTogliere && \(\s*<td/g) ?? [];
     expect(intestazioni).toHaveLength(2);

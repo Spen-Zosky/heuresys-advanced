@@ -50,6 +50,7 @@
 
 import type { PoolClient } from "pg";
 import { pool } from "../../src/db/client.js";
+import { registroInVolo } from "../../src/lib/valore/registro.js";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -93,9 +94,11 @@ function makeClientFacade(): PoolClient {
         const name = `d52_sp_${++savepointSeq}`;
         const readOnly = /READ ONLY$/i.test(stmt);
         savepointStack.push(readOnly ? `${name}:ro` : name);
-        return (fileClient as any).query(
-          readOnly ? `SAVEPOINT ${name}; SET TRANSACTION READ ONLY` : `SAVEPOINT ${name}`,
-        );
+        const sql = readOnly ? `SAVEPOINT ${name}; SET TRANSACTION READ ONLY` : `SAVEPOINT ${name}`;
+        // Il registro delle scritture (onResponse, dopo che la risposta è partita) scrive con
+        // `pool.query` in un savepoint suo: se arrivasse qui in mezzo, il suo RELEASE
+        // distruggerebbe questo savepoint («d52_sp_N non esiste» al COMMIT). Lo si aspetta prima.
+        return registroInVolo().then(() => (fileClient as any).query(sql));
       }
       if (stmt === "COMMIT") {
         const entry = savepointStack.pop();

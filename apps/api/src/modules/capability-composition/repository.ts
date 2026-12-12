@@ -372,13 +372,14 @@ export async function loadEssentialRankInputs(
     `WITH demand AS (
        SELECT r.skill_id,
               count(DISTINCT p.position_id) AS positions_requiring,
-              count(DISTINCT p.position_id) FILTER (WHERE p.position_criticality = 'CRITICAL') AS critical_positions,
+              count(DISTINCT p.position_id) FILTER (WHERE crit.critical_position_position_id IS NOT NULL) AS critical_positions,
               avg(cb.compensation_band_mid_eur) AS avg_econ,
               avg(CASE p.position_criticality
                     WHEN 'CRITICAL' THEN 1.0 WHEN 'HIGH' THEN 0.75
                     WHEN 'MEDIUM' THEN 0.5 WHEN 'LOW' THEN 0.25 ELSE 0.5 END) AS crit_share
          FROM sys.sys_position_skill_requirements r
          JOIN sys.sys_positions p ON p.position_id = r.position_id AND p.position_is_active
+         LEFT JOIN sys.sys_critical_positions crit ON crit.critical_position_position_id = p.position_id
          LEFT JOIN sys.sys_position_compensation_profiles pcp ON pcp.position_id = p.position_id
          LEFT JOIN sys.sys_compensation_bands cb ON cb.compensation_band_id = pcp.compensation_band_id
         WHERE true ${tenantClause}
@@ -504,13 +505,14 @@ export async function loadVrioInputs(tenantId: string | null, q: Queryable = poo
        SELECT s.skill_group_id,
               count(DISTINCT r.position_id)                                          AS positions_requiring,
               count(*)                                                               AS total_requirements,
-              count(DISTINCT r.position_id) FILTER (WHERE p.position_criticality = 'CRITICAL') AS critical_positions,
+              count(DISTINCT r.position_id) FILTER (WHERE crit.critical_position_position_id IS NOT NULL) AS critical_positions,
               avg(cb.compensation_band_mid_eur)                                      AS avg_econ,
               avg(CASE p.position_criticality
                     WHEN 'CRITICAL' THEN 1.0 WHEN 'HIGH' THEN 0.75
                     WHEN 'MEDIUM' THEN 0.5  WHEN 'LOW'  THEN 0.25 ELSE 0.5 END)      AS crit_share
          FROM sys.sys_position_skill_requirements r
          JOIN sys.sys_positions p ON p.position_id = r.position_id AND p.position_is_active
+         LEFT JOIN sys.sys_critical_positions crit ON crit.critical_position_position_id = p.position_id
          JOIN sys.sys_skills s    ON s.skill_id = r.skill_id AND s.skill_group_id IS NOT NULL
          LEFT JOIN sys.sys_position_compensation_profiles pcp ON pcp.position_id = p.position_id
          LEFT JOIN sys.sys_compensation_bands cb ON cb.compensation_band_id = pcp.compensation_band_id

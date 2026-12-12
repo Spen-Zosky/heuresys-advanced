@@ -39,6 +39,9 @@ import { useOrganigramma } from "@/components/organigramma/dati";
 import { addettiDelRuolo, CHIAVE_GHOST, chiaveDeriva, chiaveGhost, ghostABlocchi, useDerivaGhost, useGhost, useStoriaGhost, type UnitaViva } from "./_components/dati";
 import { NomeGhost, SchedeGhostProvider, useSchedaGhost, valoreTratto, type DatiBackstage } from "./_components/scheda-ghost";
 import { GuidaBackstage } from "./_components/guida";
+import { CockpitOggi } from "./_components/cockpit";
+import { CockpitRuoli } from "./_components/cockpit-ruoli";
+import { ConoscenzaAssistente } from "./_components/conoscenza";
 
 export default function BackstagePage() {
   const { t } = useTranslation("admin");
@@ -56,7 +59,7 @@ export default function BackstagePage() {
   );
   const [scelto, setScelto] = useState("");
   // Come l'organigramma: un mandato di piattaforma parte dal primo cliente, non dalla piattaforma.
-  const predefinito = clienti.length > 1 && me.data ? (clienti.find((x) => x.tenantId !== me.data?.tenantId)?.tenantId ?? null) : null;
+  const predefinito = clienti.length > 1 && me.data ? (clienti.find((x) => x.tenantId !== (me.data?.tenantId ?? me.data?.homeTenantId))?.tenantId ?? null) : null;
   const tenantId = richiesto ?? (scelto || predefinito);
   const [guida, setGuida] = useState(false);
   const permessi = useCurrentUserPermissions();
@@ -121,6 +124,15 @@ function Backstage({ tenantId }: { tenantId: string | null }) {
   const letture = [g, st, dr, org];
   const fatte = letture.filter((q) => !q.isLoading).length;
   const inCorso = letture.some((q) => q.isFetching);
+  // Il cockpit lo vedono i due ruoli del Backstage, come l'API (ghost_unit:read, 000526): Enzo il
+  // 2026-12-01 lo vuole vedere entrando come Responsabile HRMS. Approvare, rimettere in prova e
+  // ritirare restano a chi ha cockpit:approve (`canDecide` di /v1/cockpit/ruoli).
+  const ruoli = useCurrentUserPermissions();
+  const mandatoPiattaforma = ruoli.data?.roles.includes("PLATFORM_ADMIN") ?? false;
+  const vedeCockpit = mandatoPiattaforma || (ruoli.data?.roles.includes("HRMS_MANAGER") ?? false);
+  // R3b del piano RAG: la conoscenza dell'assistente, come l'API: la copertura al mandato di
+  // conoscenza (PLATFORM_ADMIN, HRMS_MANAGER), le proposte al solo mandato di piattaforma.
+  const vedeConoscenza = vedeCockpit;
 
   const vive = useMemo(() => new Map<string, UnitaViva>((org.data?.unita ?? []).map((u) => [u.id, u])), [org.data]);
   const dati: DatiBackstage = useMemo(() => ({
@@ -184,10 +196,13 @@ function Backstage({ tenantId }: { tenantId: string | null }) {
         ) : (
           <SchedePagina
             schede={[
+              // Chi vede il cockpit (il mandato di piattaforma, che lo approva, e il Responsabile HRMS) lo trova per primo.
+              ...(vedeCockpit ? [{ id: "cockpit", titolo: t("backstage.schede.cockpit"), contenuto: <div className="space-y-3"><CockpitRuoli tenantId={tenantId} /><CockpitOggi tenantId={tenantId} cliente={org.data?.cliente ?? ""} /></div> }] : []),
               { id: "albero", titolo: t("backstage.schede.albero"), contenuto: <Albero dati={dati} /> },
               { id: "elenco", titolo: t("backstage.schede.elenco"), conteggio: attive.length, contenuto: <Elenco dati={dati} /> },
               { id: "storia", titolo: t("backstage.schede.storia"), conteggio: dati.storia.length, contenuto: <Storia dati={dati} isError={st.isError} error={st.error} /> },
               { id: "deriva", titolo: t("backstage.schede.deriva"), conteggio: dati.deriva.length, contenuto: <Deriva dati={dati} tenantId={tenantId} isError={dr.isError} error={dr.error} /> },
+              ...(vedeConoscenza ? [{ id: "conoscenza", titolo: t("backstage.schede.conoscenza"), contenuto: <ConoscenzaAssistente decide={mandatoPiattaforma} /> }] : []),
             ]}
           />
         )}

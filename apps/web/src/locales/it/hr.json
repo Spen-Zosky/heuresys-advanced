@@ -588,6 +588,8 @@
       "update_other": "Aggiorna cascata ({{count}} voci)"
     },
     "bulk": {
+      "working_one": "Applico la decisione a {{count}} proposta e alle sue conseguenze…",
+      "working": "Applico la decisione a {{count}} proposte e alle loro conseguenze…",
       "select": "Scegli",
       "selectRow": "Scegli questa proposta",
       "outcome": "Esito",
@@ -666,7 +668,7 @@
     }
   },
   "career": {
-    "title": "Carriere e successione",
+    "title": "Carriera e successione",
     "description": "Percorsi di carriera, bacini di successione e candidati. I candidati sono le persone indicate a mano per ciascun bacino; il calcolo automatico della prontezza è in Approfondimenti.",
     "tabs": {
       "paths": "Percorsi di carriera",
@@ -732,11 +734,11 @@
       "creaBacino": "Crea il bacino",
       "scegliBacino": "Bacino da gestire",
       "rilevanza": "Rilevanza della posizione per la successione",
-      "rilevanzaOra": "Oggi: critica {{critica}}, orizzonte {{orizzonte}}.",
+      "rilevanzaOra": "Oggi: critica per la successione {{critica}}, orizzonte {{orizzonte}}.",
       "rilevanzaAssente": "Rilevanza non ancora dichiarata.",
       "si": "sì",
       "no": "no",
-      "critica": "Posizione critica",
+      "critica": "Critica per la successione",
       "orizzonte": "Orizzonte di prontezza",
       "orizzonteNessuno": "Non dichiarato",
       "togli": "Togli",
@@ -859,6 +861,10 @@
     "tabs": {
       "modules": "Moduli",
       "paths": "Percorsi"
+    },
+    "pathsPage": {
+      "title": "Percorsi formativi",
+      "description": "Le sequenze ordinate di corsi che portano a un risultato, dell'azienda e della piattaforma."
     }
   },
   "training": {
@@ -1038,7 +1044,7 @@
     "sample_one": "campione di {{count}}"
   },
   "advisor": {
-    "title": "Consigli operativi",
+    "title": "Consulente organizzativo",
     "description": "Raccomandazioni derivate dalle scorecard di capability, VRIO e salute organizzativa. Ogni consiglio nasce da un dato reale e ne porta la fonte: niente è generato da un modello linguistico.",
     "count": "{{count}} raccomandazioni",
     "count_one": "{{count}} raccomandazione",
@@ -1283,7 +1289,17 @@
         "duplicato": "Questa dipendenza c'è già.",
         "dati": "Controlla i dati: la fine non può venire prima dell'inizio, e una tappa ha una data sola.",
         "generico": "Non è stato possibile salvare. Riprova."
-      }
+      },
+      "blocchi": "Blocchi",
+      "corsie": "Corsie per unità",
+      "pianoVuoto": "Il piano del progetto è vuoto, quindi non c’è niente da disegnare. Aggiungi le fasi e le attività dalla scheda Piano; collega ogni attività a un’attività del processo per vederla nella corsia della sua unità."
+    },
+    "viste": {
+      "staff": "Unità di supporto",
+      "staffCorsia": "supporto",
+      "senzaUnita": "Senza unità",
+      "tappe": "Tappe del progetto",
+      "passo": "Passo {{n}}"
     }
   },
   "recruiting": {
@@ -1411,14 +1427,18 @@
       "stage": "Stadio",
       "appliedOn": "Candidato il",
       "rejectReason": "Motivo del rifiuto",
-      "grossAnnualSalary": "RAL lorda",
+      "grossAnnualSalary": "Retribuzione annua lorda",
       "contractType": "Tipo di contratto",
       "chooseInterviewer": "Intervistatore…",
       "interviewKind": "Tipo di colloquio",
       "scheduledAt": "Data e ora del colloquio",
       "durationMin": "Durata in minuti",
       "interviewer": "Intervistatore",
-      "startDate": "Data di inizio"
+      "startDate": "Data di inizio",
+      "candidate": "Candidato",
+      "kind": "Tipo",
+      "sentOn": "Inviata il",
+      "respondedOn": "Risposta il"
     },
     "requisitions": {
       "title": "Richieste di personale",
@@ -1495,6 +1515,28 @@
       "raccomandazione": "Raccomandazione",
       "voto": "Voto (0-10)",
       "annulla": "Annulla"
+    },
+    "filters": {
+      "all": "Tutti",
+      "noneTitle": "Nessun risultato con questi filtri",
+      "noneDesc": "Cambia o togli un filtro per vedere le altre righe."
+    },
+    "interviews": {
+      "title": "Colloqui",
+      "description": "Tutti i colloqui della selezione, dal più recente. Si programmano e si valutano nella candidatura, che si apre dal nome.",
+      "emptyTitle": "Nessun colloquio",
+      "emptyDesc": "I colloqui nascono dentro una candidatura: quando se ne programma uno, compare qui.",
+      "count_one": "{{n}} colloquio su {{totale}}",
+      "count_other": "{{n}} colloqui su {{totale}}",
+      "openApplication": "Apri la candidatura"
+    },
+    "offers": {
+      "title": "Offerte",
+      "description": "Le offerte di lavoro fatte ai candidati, con importo, contratto e risposta. Si preparano e si aggiornano nella candidatura, che si apre dal nome.",
+      "emptyTitle": "Nessuna offerta",
+      "emptyDesc": "Un'offerta si prepara dentro una candidatura: quando ne esiste una, compare qui.",
+      "count_one": "{{n}} offerta su {{totale}}",
+      "count_other": "{{n}} offerte su {{totale}}"
     }
   },
   "mentorship": {
@@ -1777,5 +1819,723 @@
       "PREREQUISITE_OF": "Prerequisito di"
     },
     "apriEsco": "Apri la voce nel catalogo ESCO"
+  },
+  "hierarchyLevels": {
+    "title": "Livelli gerarchici",
+    "description": "Chi sta sopra non ha mai un livello contrattuale inferiore a chi sta sotto. Qui la scala dei livelli del contratto collettivo e gli avvisi dell'organigramma di oggi: sono segnalazioni da verificare, non blocchi.",
+    "error": "Non è stato possibile calcolare il controllo dei livelli.",
+    "noTenantTitle": "Il controllo riguarda un cliente",
+    "noTenantDesc": "Il controllo si calcola sull'organigramma di un cliente, e il tuo accesso non è legato a nessun cliente.",
+    "noScaleTitle": "Nessuna scala dei livelli",
+    "noScaleDesc": "Il cliente non ha un contratto collettivo attivo da cui ricavare l'ordine dei livelli, quindi non c'è niente da confrontare.",
+    "scaleFromRun": "La scala viene dall'ultimo modello caricato per il cliente, perché il modello attivo non porta il contratto collettivo.",
+    "noWarningsTitle": "Nessun avviso",
+    "noWarningsDesc": "Ogni responsabile ha un livello pari o superiore a quello delle persone della sua unità.",
+    "allAssessableTitle": "Tutte le persone sono valutabili",
+    "allAssessableDesc": "Ogni persona ha un livello contrattuale che sta nella scala.",
+    "toCheck": "Da verificare",
+    "tiles": {
+      "levels": "Livelli nella scala",
+      "units": "Unità controllate",
+      "warnings": "Avvisi",
+      "unassessable": "Persone non valutabili"
+    },
+    "tabs": {
+      "warnings": "Avvisi",
+      "scale": "Scala dei livelli",
+      "unassessable": "Non valutabili"
+    },
+    "fields": {
+      "unit": "Unità",
+      "head": "Responsabile",
+      "headLevel": "Livello del responsabile",
+      "subordinate": "Persona dell'unità",
+      "subordinateLevel": "Livello della persona",
+      "reason": "Motivazione",
+      "status": "Stato",
+      "rank": "Posizione nella scala",
+      "level": "Livello",
+      "annualMinimum": "Minimo annuo",
+      "person": "Persona",
+      "post": "Posto",
+      "why": "Perché"
+    },
+    "why": {
+      "LIVELLO_ASSENTE": "Il contratto non indica il livello",
+      "LIVELLO_FUORI_SCALA": "Il livello non sta nella scala del contratto collettivo"
+    }
+  },
+  "branches": {
+    "title": "Filiali e sedi",
+    "description": "Le sedi dell'azienda: l'unità che ciascuna ospita, chi la dirige, l'indirizzo e lo stato.",
+    "error": "Le filiali non si sono potute leggere",
+    "emptyTitle": "Nessuna filiale",
+    "emptyDesc": "L'azienda non ha ancora sedi registrate.",
+    "allCities": "Tutte le città",
+    "count_one": "{{n}} filiale su {{totale}}",
+    "count_other": "{{n}} filiali su {{totale}}",
+    "unitNotVisible": "Unità non visibile",
+    "open": "Attiva",
+    "closed": "Chiusa",
+    "fields": {
+      "branch": "Filiale",
+      "head": "Responsabile",
+      "address": "Indirizzo",
+      "postalCode": "CAP",
+      "city": "Città",
+      "status": "Stato"
+    }
+  },
+  "teams": {
+    "title": "Team",
+    "description": "I team del tuo perimetro: l'unità da cui nascono, chi li guida, quante persone e lo stato. Apri un team per vedere chi ne fa parte.",
+    "error": "I team non si sono potuti leggere",
+    "emptyTitle": "Nessun team",
+    "emptyDesc": "Nel tuo perimetro non ci sono team.",
+    "noneTitle": "Nessun team con questo filtro",
+    "noneDesc": "Cambia lo stato scelto per vedere gli altri team.",
+    "count_one": "{{n}} team su {{totale}}",
+    "count_other": "{{n}} team su {{totale}}",
+    "filter": {
+      "all": "Tutti",
+      "active": "Attivi",
+      "inactive": "Chiusi"
+    },
+    "active": "Attivo",
+    "inactive": "Chiuso",
+    "noMembers": "Il team non ha componenti.",
+    "roleLead": "Guida",
+    "roleMember": "Componente",
+    "fields": {
+      "team": "Team",
+      "unit": "Unità",
+      "lead": "Guida",
+      "members": "Persone",
+      "status": "Stato"
+    }
+  },
+  "scenarios": {
+    "title": "Scenari what-if",
+    "description": "Le domande «che cosa succede se…» aperte nell'azienda, dalle persone o dagli agenti. Apri uno scenario per confrontare le opzioni calcolate: si decide qui, non si applica niente da qui.",
+    "error": "Gli scenari non si sono potuti leggere",
+    "emptyTitle": "Nessuno scenario",
+    "emptyDesc": "Nessuno ha ancora aperto uno scenario in quest'azienda.",
+    "noneTitle": "Nessuno scenario in quest'ambito",
+    "noneDesc": "Scegli un altro ambito per vedere gli altri scenari.",
+    "allDomains": "Tutti gli ambiti",
+    "count_one": "{{n}} scenario su {{totale}}",
+    "count_other": "{{n}} scenari su {{totale}}",
+    "noOptions": "Lo scenario non ha ancora opzioni calcolate.",
+    "noResults": "Nessun risultato calcolato per questa opzione.",
+    "versionLine": "Versione {{n}}, {{stato}}",
+    "computedAt": "calcolata il {{data}}",
+    "baseline": "Nessuna azione",
+    "recommended": "Raccomandata",
+    "band": "da {{low}} a {{high}}",
+    "fields": {
+      "scenario": "Scenario",
+      "domain": "Ambito",
+      "family": "Tipo di analisi",
+      "openedBy": "Aperto da",
+      "updatedAt": "Aggiornato il",
+      "status": "Stato"
+    },
+    "domain": {
+      "TALENTI": "Talenti",
+      "COMPETENZE": "Competenze",
+      "KPI": "Indicatori",
+      "SELEZIONE": "Selezione",
+      "ORGANIZZAZIONE": "Organizzazione",
+      "CAMBIAMENTO": "Cambiamento",
+      "PROCESSI": "Processi",
+      "PERSONE": "Persone",
+      "COMBINATO": "Più ambiti"
+    },
+    "family": {
+      "EFFETTO_DIRETTO": "Effetto diretto",
+      "CASCATA": "A cascata",
+      "NEL_TEMPO": "Nel tempo",
+      "SOTTO_VINCOLI": "Sotto vincoli",
+      "COMBINATO": "Combinato"
+    },
+    "origin": {
+      "PERSONA": "Una persona",
+      "ASSISTENTE": "L'assistente",
+      "SEGNALATORE": "Un agente segnalatore"
+    },
+    "status": {
+      "APERTO": "Aperto",
+      "CHIUSO": "Chiuso"
+    },
+    "versionStatus": {
+      "BOZZA": "in bozza",
+      "CALCOLATA": "calcolata",
+      "ARCHIVIATA": "archiviata"
+    }
+  },
+  "agentSignals": {
+    "title": "Segnalazioni degli agenti",
+    "description": "Ciò che gli agenti dell'organizzazione ghost hanno trovato e mandato a te, per la tua catena o per il tuo mandato. Gli agenti segnalano: apri la posizione o l'unità per decidere.",
+    "error": "Le segnalazioni non si sono potute leggere",
+    "emptyTitle": "Nessuna segnalazione",
+    "emptyDesc": "Non ci sono segnalazioni per te in questo stato.",
+    "count_one": "{{n}} segnalazione",
+    "count_other": "{{n}} segnalazioni",
+    "fields": {
+      "what": "Segnalazione",
+      "subject": "Su che cosa",
+      "why": "Perché",
+      "severity": "Gravità",
+      "basis": "Ti arriva perché",
+      "lastSeen": "Vista l'ultima volta",
+      "expires": "Scade il",
+      "status": "Stato"
+    },
+    "signaler": {
+      "POSIZIONE_CRITICA_SENZA_SUCCESSORE": "Posizione critica senza successore",
+      "AMPIEZZA_DI_CONTROLLO": "Ampiezza di controllo oltre la soglia",
+      "POSIZIONE_SCOPERTA": "Posizione senza titolare"
+    },
+    "basis": {
+      "CATENA": "Dirigi l'unità o una sopra",
+      "MANDATO_HR": "Hai il mandato HR"
+    },
+    "status": {
+      "APERTA": "Aperta",
+      "RISOLTA": "Risolta",
+      "SCADUTA": "Scaduta",
+      "RITIRATA": "Ritirata"
+    }
+  },
+  "agentConversations": {
+    "title": "Conversazioni con gli agenti",
+    "description": "Le tue conversazioni con l'assistente: che cosa hai chiesto, che cosa ha risposto e quali proposte aspettano ancora la tua conferma. Le proposte si confermano nella finestra dell'assistente.",
+    "error": "Le conversazioni non si sono potute leggere",
+    "emptyTitle": "Nessuna conversazione",
+    "emptyDesc": "Non hai ancora parlato con l'assistente.",
+    "count_one": "{{n}} conversazione",
+    "count_other": "{{n}} conversazioni",
+    "noActivity": "Nessuna richiesta",
+    "pending_one": "{{n}} proposta aspetta la tua conferma",
+    "pending_other": "{{n}} proposte aspettano la tua conferma",
+    "agent": {
+      "assistente-hr": "Assistente HR",
+      "other": "Agente"
+    },
+    "fields": {
+      "title": "Conversazione",
+      "agent": "Agente",
+      "startedAt": "Iniziata il",
+      "updatedAt": "Ultima attività",
+      "status": "Stato"
+    },
+    "activityStatus": {
+      "IN_CORSO": "In corso",
+      "IN_ATTESA": "Aspetta la tua conferma",
+      "FATTA": "Conclusa",
+      "FALLITA": "Non riuscita",
+      "INTERROTTA": "Interrotta"
+    }
+  },
+  "recruitingMatching": {
+    "title": "Abbinamento interno",
+    "description": "Per una persona dell'azienda, le posizioni e i ruoli a cui il suo profilo di competenze somiglia di più. L'agente propone, la scelta resta tua.",
+    "searchLabel": "Persona",
+    "searchPlaceholder": "Scrivi almeno {{n}} lettere del cognome o del nome",
+    "chooseTitle": "Scegli una persona",
+    "chooseDesc": "Cerca una persona per vedere le posizioni e i ruoli più vicini al suo profilo.",
+    "forPerson": "Abbinamenti per",
+    "untitled": "Senza titolo",
+    "error": "Gli abbinamenti non si sono potuti leggere",
+    "emptyTitle": "Nessun abbinamento",
+    "emptyDesc": "Non ci sono posizioni o ruoli abbastanza vicini al profilo di questa persona.",
+    "noEvidenceTitle": "Profilo di competenze vuoto",
+    "noEvidenceDesc": "La persona non ha competenze registrate: senza profilo non c'è niente da confrontare.",
+    "tabs": {
+      "positions": "Posizioni",
+      "jobRoles": "Ruoli"
+    },
+    "fields": {
+      "position": "Posizione",
+      "jobRole": "Ruolo",
+      "score": "Somiglianza"
+    }
+  },
+  "lifecycle": {
+    "window": "Periodo",
+    "windowOption_one": "Ultimo mese",
+    "windowOption_other": "Ultimi {{count}} mesi",
+    "period": "dal {{da}} al {{a}}",
+    "error": "I movimenti delle persone non si sono potuti leggere",
+    "emptyDesc": "Nel periodo scelto non ci sono movimenti nel tuo perimetro: prova un periodo più lungo.",
+    "inForce": "In forza",
+    "left": "Uscito",
+    "current": "Incarico attuale",
+    "superseded": "Incarico concluso",
+    "sameUnit": "Stessa unità",
+    "years_one": "{{n}} anno",
+    "years_other": "{{n}} anni",
+    "fields": {
+      "person": "Persona",
+      "position": "Posizione",
+      "lastPosition": "Ultima posizione",
+      "unit": "Unità",
+      "startDate": "Ingresso",
+      "endDate": "Ultimo giorno",
+      "tenure": "Anzianità",
+      "accountStatus": "Stato dell'utenza",
+      "status": "Stato",
+      "fromPosition": "Posizione di prima",
+      "fromUnit": "Unità di prima",
+      "toPosition": "Posizione nuova",
+      "toUnit": "Unità nuova",
+      "changeDate": "Decorrenza"
+    },
+    "onboarding": {
+      "title": "Inserimento",
+      "description": "Chi è entrato in azienda nel periodo: il primo incarico, la posizione e l'unità d'ingresso, e se è ancora in forza.",
+      "count_one": "{{n}} ingresso",
+      "count_other": "{{n}} ingressi",
+      "emptyTitle": "Nessun ingresso"
+    },
+    "changes": {
+      "title": "Cambi di ruolo",
+      "description": "Chi è passato da una posizione a un'altra nel periodo, sull'incarico principale: da dove, verso dove e da quando.",
+      "kind": "Tipo di cambio",
+      "kindAll": "Tutti",
+      "kindSame": "Nella stessa unità",
+      "kindOther": "Verso un'altra unità",
+      "count_one": "{{n}} cambio su {{totale}}",
+      "count_other": "{{n}} cambi su {{totale}}",
+      "emptyTitle": "Nessun cambio di ruolo"
+    },
+    "offboarding": {
+      "title": "Uscite",
+      "description": "Chi ha lasciato l'azienda nel periodo: l'ultima posizione, l'ultimo giorno, gli anni in azienda e lo stato dell'utenza.",
+      "count_one": "{{n}} uscita",
+      "count_other": "{{n}} uscite",
+      "emptyTitle": "Nessuna uscita"
+    }
+  },
+  "internalMobility": {
+    "title": "Mobilità interna",
+    "description": "I passaggi delle persone da un'unità a un'altra nel periodo: dove la selezione interna ha coperto posti con persone dell'azienda.",
+    "toUnit": "Unità di arrivo",
+    "allUnits": "Tutte le unità",
+    "count_one": "{{n}} passaggio",
+    "count_other": "{{n}} passaggi",
+    "emptyTitle": "Nessun passaggio fra unità"
+  },
+  "internalCandidates": {
+    "title": "Candidature interne",
+    "description": "La selezione interna dai due lati: le candidature dei dipendenti agli annunci aperti e le posizioni a cui le persone puntano, con chi le occupa oggi e lo stato della revisione.",
+    "error": "I candidati interni non si sono potuti leggere",
+    "emptyTitle": "Nessun candidato interno",
+    "emptyDesc": "Nel tuo perimetro nessuna persona ha una posizione obiettivo con questi filtri.",
+    "all": "Tutti",
+    "count_one": "{{n}} candidatura su {{totale}}",
+    "count_other": "{{n}} candidature su {{totale}}",
+    "positionNotVisible": "Posizione non visibile",
+    "vacant": "Vacante",
+    "fields": {
+      "person": "Persona",
+      "target": "Posizione obiettivo",
+      "unit": "Unità",
+      "holder": "Titolare attuale",
+      "horizon": "Orizzonte",
+      "reviewer": "Revisore",
+      "status": "Stato"
+    },
+    "horizon": {
+      "SHORT_TERM": "Breve periodo",
+      "MEDIUM_TERM": "Medio periodo",
+      "LONG_TERM": "Lungo periodo"
+    },
+    "status": {
+      "PENDING_REVIEW": "In attesa di revisione",
+      "APPROVED": "Approvata",
+      "REJECTED": "Respinta",
+      "WITHDRAWN": "Ritirata"
+    },
+    "tabs": {
+      "applications": "Candidature agli annunci",
+      "targets": "Posizioni obiettivo"
+    },
+    "applications": {
+      "count_one": "{{n}} candidatura interna",
+      "count_other": "{{n}} candidature interne",
+      "emptyTitle": "Nessuna candidatura interna",
+      "emptyDesc": "Nessun dipendente si è candidato agli annunci che puoi vedere.",
+      "postingNotVisible": "Annuncio non visibile"
+    }
+  },
+  "mandatoryTraining": {
+    "title": "Formazione obbligatoria",
+    "description": "I corsi e i percorsi obbligatori assegnati alle persone, con la scadenza e lo stato a oggi: prima ciò che scade prima.",
+    "error": "Non è stato possibile leggere la formazione obbligatoria.",
+    "view": "Voci",
+    "views": {
+      "open": "Da completare",
+      "all": "Tutte, anche completate ed esonerate"
+    },
+    "allStates": "Tutti",
+    "count_one": "{{n}} voce",
+    "count_other": "{{n}} voci",
+    "emptyTitle": "Nessuna voce",
+    "emptyDesc": "Con queste scelte non c'è formazione obbligatoria da mostrare.",
+    "noDeadline": "Senza scadenza",
+    "days_one": "{{n}} giorno",
+    "days_other": "{{n}} giorni",
+    "stats": {
+      "overdue": "Scadute",
+      "overdueDesc": "Scadenza passata e non completate",
+      "dueSoon": "In scadenza",
+      "dueSoonDesc": "Entro 30 giorni",
+      "completed": "Completate",
+      "completedDesc": "Su {{totale}} assegnazioni obbligatorie",
+      "people": "Persone",
+      "peopleDesc": "Con almeno una formazione obbligatoria"
+    },
+    "fields": {
+      "person": "Persona",
+      "unit": "Unità",
+      "training": "Formazione",
+      "kind": "Tipo",
+      "deadline": "Scadenza",
+      "daysLeft": "Giorni alla scadenza",
+      "status": "Stato"
+    },
+    "kinds": {
+      "MODULO": "Corso",
+      "PERCORSO": "Percorso"
+    },
+    "states": {
+      "COMPLETATA": "Completata",
+      "ESONERATA": "Esonerata",
+      "SCADUTA": "Scaduta",
+      "IN_SCADENZA": "In scadenza",
+      "IN_CORSO": "In corso",
+      "DA_INIZIARE": "Da iniziare"
+    }
+  },
+  "meritCycles": {
+    "title": "Cicli di revisione salariale",
+    "description": "Le proposte di aumento per ciclo, con il loro esito e gli importi. Una proposta nuova si registra dalla pagina delle retribuzioni.",
+    "error": "Non è stato possibile leggere i cicli di revisione salariale.",
+    "emptyTitle": "Nessuna proposta",
+    "emptyDesc": "Nel tuo perimetro non ci sono proposte di revisione salariale.",
+    "cycle": "Ciclo",
+    "hidden": "Nascosto per il tuo profilo",
+    "closed": "Chiuso",
+    "open_one": "{{n}} da decidere",
+    "open_other": "{{n}} da decidere",
+    "maskedRows_one": "{{n}} importo nascosto, escluso dalla somma",
+    "maskedRows_other": "{{n}} importi nascosti, esclusi dalla somma",
+    "tabs": {
+      "cycles": "Cicli",
+      "proposals": "Proposte"
+    },
+    "signals": {
+      "PROPOSED": "Da decidere",
+      "APPROVED": "Approvata",
+      "REJECTED": "Respinta",
+      "ADJUSTED": "Rettificata, da decidere",
+      "SUPPRESSED_BY_GATE": "Fermata da un cancello"
+    },
+    "fields": {
+      "period": "Ciclo",
+      "people": "Persone",
+      "proposals": "Proposte",
+      "approved": "Approvate",
+      "rejected": "Respinte",
+      "approvedAmount": "Importo approvato",
+      "proposedAmount": "Importo proposto",
+      "person": "Persona",
+      "position": "Posizione",
+      "unit": "Unità",
+      "amount": "Importo",
+      "status": "Stato"
+    }
+  },
+  "benefits": {
+    "title": "Welfare e benefit",
+    "description": "I piani di welfare del tenant con le adesioni e il costo per l'azienda, le adesioni persona per persona e ciò che l'agente segnala confrontandole con i contratti.",
+    "error": "Non è stato possibile leggere welfare e benefit",
+    "emptyTitle": "Nessun piano di welfare",
+    "emptyDesc": "Il tenant non ha ancora un catalogo di piani di welfare e benefit.",
+    "all": "Tutti",
+    "hidden": "Riservato",
+    "until": "fino al {{date}}",
+    "salaryPct": "{{pct}}% della retribuzione",
+    "maskedRows_one": "{{n}} adesione con importo riservato, fuori dalle somme",
+    "maskedRows_other": "{{n}} adesioni con importo riservato, fuori dalle somme",
+    "noEnrollments": "Nessuna adesione",
+    "noEnrollmentsDesc": "Nessuna adesione corrisponde ai filtri scelti.",
+    "noSignals": "Nessuna segnalazione",
+    "noSignalsDesc": "Ogni persona sotto contratto ha i piani che le spettano, e nessuna adesione sopravvive a un contratto cessato.",
+    "signalsIntro": "L'agente confronta le adesioni con i contratti: chi ha un contratto attivo e non ha un piano che spetta a tutti, chi ha un'adesione ancora attiva dopo la cessazione. Le segnalazioni si chiudono registrando o chiudendo l'adesione nell'amministrazione del personale.",
+    "tabs": {
+      "plans": "Piani",
+      "enrollments": "Adesioni",
+      "signals": "Segnalazioni"
+    },
+    "totals": {
+      "underContract": "Persone sotto contratto",
+      "enrolled": "Persone con almeno un'adesione",
+      "activeEnrollments": "Adesioni attive",
+      "cost": "Costo annuo per l'azienda"
+    },
+    "fields": {
+      "plan": "Piano",
+      "category": "Natura",
+      "provider": "Ente erogatore",
+      "rule": "Adesione",
+      "employerShare": "Quota dell'azienda",
+      "employeeShare": "Quota della persona",
+      "enrolled": "Aderenti",
+      "cost": "Costo annuo",
+      "status": "Stato",
+      "person": "Persona",
+      "unit": "Unità",
+      "from": "Dal",
+      "to": "Al",
+      "since": "Dal",
+      "signal": "Segnalazione"
+    },
+    "categories": {
+      "SANITA": "Sanità integrativa",
+      "PREVIDENZA": "Previdenza complementare",
+      "PASTI": "Pasti",
+      "ASSICURAZIONE": "Assicurazione",
+      "MOBILITA": "Mobilità",
+      "BENESSERE": "Benessere",
+      "FAMIGLIA": "Famiglia"
+    },
+    "rules": {
+      "AUTOMATICA": "Spetta a tutti",
+      "SU_ADESIONE": "Su adesione"
+    },
+    "planStates": {
+      "ATTIVO": "In vigore",
+      "RITIRATO": "Ritirato"
+    },
+    "enrollmentStates": {
+      "ATTIVA": "Attiva",
+      "CESSATA": "Cessata",
+      "RINUNCIATA": "Rinunciata"
+    },
+    "signalKinds": {
+      "SENZA_PIANO_SPETTANTE": "Contratto attivo senza il piano che spetta",
+      "ADESIONE_DOPO_CESSAZIONE": "Adesione attiva dopo la cessazione"
+    }
+  },
+  "shifts": {
+    "title": "Turni e orari",
+    "description": "I turni ricorrenti e l'orario di ogni persona, ricavati dalle presenze registrate con entrata e uscita arrotondate alla mezz'ora. La pianificazione dei turni non c'è ancora: qui si vede come si lavora davvero.",
+    "error": "Non è stato possibile leggere turni e orari.",
+    "window": "Periodo",
+    "windowOption_one": "Ultimo mese",
+    "windowOption_other": "Ultimi {{count}} mesi",
+    "period": "Dal {{da}} al {{a}}",
+    "emptyTitle": "Nessuna presenza",
+    "emptyDesc": "Nel periodo scelto non ci sono presenze registrate nel tuo perimetro.",
+    "hours_one": "{{n}} ora",
+    "hours_other": "{{n}} ore",
+    "remote_one": "di cui {{n}} da remoto",
+    "remote_other": "di cui {{n}} da remoto",
+    "regular": "Sempre lo stesso turno",
+    "variable_one": "{{n}} giorno con un altro turno",
+    "variable_other": "{{n}} giorni con un altro turno",
+    "tabs": {
+      "people": "Orari delle persone",
+      "patterns": "Turni ricorrenti"
+    },
+    "fields": {
+      "person": "Persona",
+      "unit": "Unità",
+      "usualShift": "Turno abituale",
+      "daysWorked": "Giorni lavorati",
+      "averageHours": "Ore medie al giorno",
+      "overtime": "Straordinari",
+      "night": "Ore notturne",
+      "holiday": "Ore festive",
+      "status": "Stato",
+      "start": "Entrata",
+      "end": "Uscita",
+      "people": "Persone",
+      "days": "Giorni",
+      "share": "Quota dei giorni"
+    }
+  },
+  "workforcePlanning": {
+    "title": "Pianificazione dell'organico",
+    "description": "Per ogni unità: le posizioni coperte e vacanti oggi, le persone in forza e i movimenti del periodo, punto di partenza degli scenari sull'organico.",
+    "show": "Mostra",
+    "showAll": "Tutte le unità",
+    "showVacant": "Con posizioni vacanti",
+    "showShrinking": "In calo nel periodo",
+    "count_one": "{{n}} unità su {{totale}}",
+    "count_other": "{{n}} unità su {{totale}}",
+    "emptyTitle": "Nessuna unità",
+    "emptyDesc": "Nel tuo perimetro non ci sono unità organizzative attive.",
+    "emptyFilter": "Nessuna unità con questo filtro",
+    "stats": {
+      "vacant": "Posizioni vacanti",
+      "vacantDesc": "su {{totale}} posizioni attive",
+      "entries": "Ingressi",
+      "exits": "Uscite",
+      "transfers": "Passaggi fra unità",
+      "inWindow": "nel periodo scelto"
+    },
+    "fields": {
+      "unit": "Unità",
+      "positions": "Posizioni",
+      "vacant": "Vacanti",
+      "headcount": "Persone in forza",
+      "entries": "Ingressi",
+      "exits": "Uscite",
+      "transfersIn": "Arrivi da altre unità",
+      "transfersOut": "Partenze verso altre unità",
+      "net": "Saldo",
+      "coverage": "Copertura"
+    },
+    "coverage": {
+      "full": "Coperta",
+      "partial": "Con vacanti",
+      "none": "Senza titolari",
+      "noPositions": "Senza posizioni"
+    }
+  },
+  "agentAccess": {
+    "title": "Accessi degli agenti",
+    "description": "Che cosa gli agenti hanno fatto per conto delle persone: ogni strumento chiamato passa dal cancello, che lo lascia passare o lo ferma. Per persona le letture e le scritture passate e quelle fermate; per decisione l'operazione, la ragione e l'esito.",
+    "windowOption_one": "Ultimo giorno",
+    "windowOption_other": "Ultimi {{count}} giorni",
+    "totals_one": "{{n}} decisione: {{passate}} passate, {{fermate}} fermate, {{persone}} persone",
+    "totals_other": "{{n}} decisioni: {{passate}} passate, {{fermate}} fermate, {{persone}} persone",
+    "error": "Gli accessi degli agenti non si sono potuti leggere",
+    "emptyTitle": "Nessun accesso degli agenti",
+    "emptyDesc": "Nel periodo scelto nessun agente ha lavorato per conto delle persone del tuo perimetro.",
+    "emptyFilter": "Nessuna decisione con questo filtro",
+    "all": "Tutti",
+    "unknownPerson": "Persona non riconosciuta",
+    "operationWithoutName": "Operazione senza nome nel catalogo",
+    "allowed": "Passata",
+    "refused": "Fermata",
+    "truncated": "Si vedono le {{n}} decisioni più recenti su {{totale}}",
+    "tabs": {
+      "people": "Per persona",
+      "decisions": "Decisioni"
+    },
+    "fields": {
+      "person": "Persona",
+      "tenant": "Azienda",
+      "reads": "Letture",
+      "writes": "Scritture",
+      "conversations": "Conversazioni",
+      "lastAt": "Ultimo accesso",
+      "refused": "Fermate",
+      "at": "Quando",
+      "kind": "Tipo",
+      "operation": "Operazione",
+      "reason": "Ragione",
+      "outcome": "Esito"
+    },
+    "kind": {
+      "READ": "Lettura",
+      "WRITE": "Scrittura",
+      "VIEW": "Comando di vista",
+      "REFUSED": "Strumento non ammesso"
+    },
+    "reason": {
+      "READ_AUTO_ALLOW": "Lettura nel perimetro della persona",
+      "READ_OVER_THRESHOLD_APPROVED": "Lettura oltre la soglia, approvata",
+      "READ_OVER_THRESHOLD_CONSENTED": "Lettura oltre la soglia, con il consenso della persona",
+      "READ_OVER_THRESHOLD_DENIED": "Lettura oltre la soglia, negata",
+      "READ_OVER_THRESHOLD_EXPIRED": "Lettura oltre la soglia, senza risposta in tempo",
+      "WRITE_HUMAN_APPROVED": "Scrittura confermata dalla persona",
+      "WRITE_DENIED_OR_TIMEOUT": "Scrittura negata o senza risposta",
+      "WRITE_CAPABILITY_LIBERA": "Scrittura eseguita da sola",
+      "VIEW_COMMAND": "Comando sulla pagina aperta",
+      "TOOL_NOT_ALLOWLISTED": "Strumento fuori dall'elenco ammesso",
+      "OPERATION_UNRESOLVED": "Operazione non riconosciuta",
+      "ACTION_CLASS_UNKNOWN": "Tipo di azione non riconosciuto",
+      "OTHER": "Altra ragione"
+    }
+  },
+  "ispeziona": {
+    "titolo": {
+      "processo": "Ispeziona processo",
+      "progetto": "Ispeziona progetto"
+    },
+    "descrizione": {
+      "processo": "Scegli un processo e guardalo in quattro viste: blocchi, grafo a nodi, corsie per unità e tempi.",
+      "progetto": "Scegli un progetto e guardalo in quattro viste: blocchi, grafo a nodi, corsie per unità e tempi."
+    },
+    "scegli": {
+      "processo": "Processo",
+      "progetto": "Progetto"
+    },
+    "nessuna": "Scegli dall'elenco…",
+    "scegliPrima": "Scegli un elemento dall'elenco per aprire le sue viste.",
+    "errore": "Non è stato possibile leggere i dati. Riprova.",
+    "senzaUnita": "Senza unità",
+    "linea": "Unità di linea",
+    "supporto": "Unità di supporto",
+    "staffCorsia": "supporto",
+    "tappe": "Tappe del progetto",
+    "passo": "Passo {{n}}",
+    "ore": "{{ore}} ore",
+    "oreNonDichiarate": "ore non dichiarate",
+    "senzaTempo_one": "{{count}} voce senza date non è nel disegno.",
+    "senzaTempo_other": "{{count}} voci senza date non sono nel disegno.",
+    "asse": {
+      "ore": "Ore tipiche per ciclo, in sequenza",
+      "giorni": "Calendario",
+      "passi": "Passi della sequenza"
+    },
+    "viste": {
+      "blocchi": "Diagramma a blocchi",
+      "grafo": "Grafo a nodi",
+      "corsie": "Workflow a corsie",
+      "tempi": "Distribuzione nel tempo"
+    },
+    "nota": {
+      "blocchi": "I blocchi scendono per passo. Le unità di supporto stanno nel gruppo laterale tratteggiato; la freccia spessa è un passaggio fra unità diverse.",
+      "grafo": "Ogni nodo è un'attività e le unità sono distinte dalla trama. Le unità di supporto hanno il gruppo tratteggiato.",
+      "corsie": "Una corsia per unità: la linea sopra, il supporto sotto con il contorno tratteggiato. Le frecce spesse sono i passaggi fra unità.",
+      "tempi": "Le voci nella sequenza corretta delle precedenze, ognuna lunga quanto il suo tempo."
+    },
+    "vuoto": {
+      "processo": "Il processo non ha attività da disegnare.",
+      "progetto": "Il piano del progetto è vuoto, quindi non c'è niente da disegnare. Aggiungi le fasi e le attività dalla scheda Piano del progetto, e collega ogni attività a un'attività di processo per vederla nella corsia della sua unità."
+    },
+    "interazioni": "Interazioni fra le unità",
+    "da": "Da",
+    "a": "A",
+    "passaggi": "Passaggi",
+    "quali": "Quali (numero dell'attività)",
+    "noteVista": "Note su questa vista",
+    "notaSegnaposto": "Scrivi che cosa cambiare in questa vista",
+    "copiaNote": "Copia tutte le note",
+    "copiate": "Copiate.",
+    "nessunaNota": "(nessuna nota)",
+    "voce": "voce",
+    "tappa": "Tappa",
+    "tipo": {
+      "processo": "Attività del processo",
+      "progetto": "Attività del progetto"
+    },
+    "unita": "Unità",
+    "supportoMin": "supporto",
+    "lineaMin": "linea",
+    "esecutore": "Chi la esegue",
+    "fase": "Fase",
+    "tempi": "Tempi",
+    "dopo": "Viene dopo",
+    "prima": "È la prima",
+    "poi": "Poi",
+    "ultima": "È l'ultima",
+    "notaVoce": "Nota su questa voce"
   }
 }

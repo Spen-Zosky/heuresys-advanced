@@ -158,7 +158,7 @@ WITH ins AS (
          jsonb_build_object('name', 'Divisione Marketing e Comunicazione'),
          jsonb_build_object('name', 'Direzione Marketing e Comunicazione'), (TIMESTAMP '2026-11-28 00:00' AT TIME ZONE 'Europe/Rome'),
          'Non ha unità sotto di sé: diventa una Direzione a staff del Direttore Generale (nomenclatura del 2026-11-28).',
-         (SELECT organization_unit_manager_user_id FROM sys.sys_organization_units WHERE organization_unit_id = (SELECT id FROM un WHERE c = 'DIV-HR'))
+         (SELECT organization_unit_manager_user_id FROM sys.sys_organization_units WHERE organization_unit_id = (SELECT id FROM un WHERE c IN ('DIV-HR', 'DIV-HRO')))
   RETURNING organization_unit_history_id
 )
 INSERT INTO staging.rtl_nomenclatura_titoli_undo (run_id, azione, tabella, chiave)
@@ -193,6 +193,8 @@ SELECT p.position_id, p.position_code, u.organization_unit_code AS unita, p.posi
     ON a.user_position_assignment_user_id = u.organization_unit_manager_user_id
    AND a.user_position_assignment_status = 'ACTIVE' AND a.user_position_assignment_kind = 'PRIMARY'
   JOIN sys.sys_positions p ON p.position_id = a.user_position_assignment_position_id
+                           -- la posizione principale del responsabile sta nell'unità che guida (revisione #606, C2)
+                          AND p.position_organization_unit_id = u.organization_unit_id
  WHERE u.organization_unit_tenant_id = (SELECT tenant FROM ctx)
    AND u.organization_unit_is_active
    AND sys.fn_titolo_responsabile(u.organization_unit_id, 'it') IS NOT NULL
@@ -203,6 +205,13 @@ DECLARE n int;
 BEGIN
   SELECT count(*) - count(DISTINCT position_id) INTO n FROM cambi;
   IF n > 0 THEN RAISE EXCEPTION 'guardia: una posizione guiderebbe due unità con due titoli diversi'; END IF;
+  -- Il titolo è della posizione: con più titolari attivi cambierebbe anche per chi non guida l'unità.
+  IF EXISTS (SELECT 1 FROM cambi c
+              WHERE (SELECT count(*) FROM sys.sys_user_position_assignments x
+                      WHERE x.user_position_assignment_position_id = c.position_id
+                        AND x.user_position_assignment_status = 'ACTIVE') > 1) THEN
+    RAISE EXCEPTION 'guardia: una posizione da rinominare ha più di un titolare attivo';
+  END IF;
 END $$;
 
 INSERT INTO staging.rtl_nomenclatura_titoli_undo (run_id, azione, tabella, chiave, riga_prima)

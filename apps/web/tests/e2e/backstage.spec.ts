@@ -25,6 +25,8 @@ test.describe("Backstage — dati vivi", () => {
       return;
     }
     await expect(page.getByTestId("backstage")).toBeVisible();
+    // Il Responsabile HRMS vede per prima la scheda Cockpit: l'albero si apre dalla sua scheda.
+    await page.getByTestId("scheda-albero").click();
     // La società è l'etichetta del disegno, non un riquadro (regola degli organigrammi): il primo
     // riquadro unisce il vertice e la Direzione Generale, e il doppio clic apre il vertice ghost.
     const riquadri = page.getByTestId("backstage-albero-area").locator("g[data-unita][role=button]");
@@ -68,5 +70,68 @@ test.describe("Backstage — dati vivi", () => {
       // contenitore) deve essere bianco, altrimenti nel tema scuro le frecce spariscono.
       expect(await immagini.nth(i).evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(255, 255, 255)");
     }
+  });
+});
+
+test.describe("Backstage — il cockpit, in prova", () => {
+  test.describe("il mandato di piattaforma, che lo approva", () => {
+    test.use({ storageState: storageStateFor("platformAdmin") });
+    test("la vista Oggi ha gli strumenti del catalogo e i valori dell'API", async ({ page, request }) => {
+      await page.goto("/organization/backstage");
+      await expect(page.getByTestId("backstage")).toBeVisible();
+      const tenantId = await page.getByTestId("backstage-cliente").inputValue();
+      const api = await request.get(`/api/v1/cockpit/oggi?tenantId=${tenantId}`);
+      expect(api.ok()).toBeTruthy();
+      const body = (await api.json()) as { total: number; computedCount: number; items: { code: string; isPrimary: boolean; value: number | null }[] };
+      await page.getByTestId("scheda-cockpit").click();
+      await expect(page.getByTestId("cockpit")).toBeVisible();
+      await expect(page.getByTestId("cockpit-prova")).toBeVisible();
+      await expect(page.getByTestId("cockpit-riga")).toHaveCount(body.total);
+      const principali = body.items.filter((i) => i.isPrimary);
+      await expect(page.getByTestId("cockpit-strumento")).toHaveCount(principali.length);
+      // Ogni strumento principale apre la sua scheda con la definizione.
+      await page.getByTestId("cockpit-strumento").first().click();
+      await expect(page.getByTestId("cockpit-scheda")).toBeVisible();
+    });
+
+    test("i cockpit dei ruoli: una riga per ruolo ghost, lo stato dell'API e le decisioni con la conferma", async ({ page, request }) => {
+      await page.goto("/organization/backstage");
+      await expect(page.getByTestId("backstage")).toBeVisible();
+      const tenantId = await page.getByTestId("backstage-cliente").inputValue();
+      const api = await request.get(`/api/v1/cockpit/ruoli?tenantId=${tenantId}`);
+      expect(api.ok()).toBeTruthy();
+      const body = (await api.json()) as { total: number; canDecide: boolean; items: { status: string }[] };
+      expect(body.canDecide).toBe(true);
+      await page.getByTestId("scheda-cockpit").click();
+      await expect(page.getByTestId("cockpit-ruoli")).toBeVisible();
+      await expect(page.getByTestId("cockpit-ruolo")).toHaveCount(body.total);
+      // Le decisioni si aprono con una conferma; qui si annulla, così la prova non cambia lo stato.
+      const decidibili = body.items.filter((i) => ["PROTOTIPO", "IN_PROVA", "APPROVATO"].includes(i.status)).length;
+      if (decidibili > 0) {
+        await page.getByTestId("cockpit-ruolo-RITIRA").first().click();
+        await expect(page.getByTestId("cockpit-ruolo-conferma")).toBeVisible();
+        await page.getByRole("button", { name: /Annulla|Cancel/ }).click();
+        await expect(page.getByTestId("cockpit-ruolo-conferma")).toHaveCount(0);
+      }
+    });
+  });
+
+  // Enzo, 2026-12-01: il Responsabile HRMS vede il cockpit (anche in prova); approvare, rimettere
+  // in prova e ritirare restano a chi ha cockpit:approve.
+  test.describe("HRMS_MANAGER, che lo legge e non lo decide", () => {
+    test.use({ storageState: storageStateFor("hrManager") });
+    test("vede la scheda del cockpit, senza le decisioni", async ({ page, request }) => {
+      await page.goto("/organization/backstage");
+      await expect(page.getByTestId("backstage")).toBeVisible();
+      // Un solo tenant: niente scelta del cliente, l'API legge il tenant della persona.
+      const api = await request.get("/api/v1/cockpit/ruoli");
+      expect(api.ok()).toBeTruthy();
+      const body = (await api.json()) as { total: number; canDecide: boolean };
+      expect(body.canDecide).toBe(false);
+      await page.getByTestId("scheda-cockpit").click();
+      await expect(page.getByTestId("cockpit")).toBeVisible();
+      await expect(page.getByTestId("cockpit-ruolo")).toHaveCount(body.total);
+      await expect(page.getByTestId("cockpit-ruolo-RITIRA")).toHaveCount(0);
+    });
   });
 });

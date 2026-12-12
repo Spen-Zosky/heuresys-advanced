@@ -25,7 +25,7 @@ const createdGoalIds: string[] = [];
 beforeAll(async () => {
   suite = await buildTestApp();
   admin = await login(suite, "platform-test-admin@collaudo.invalid");
-  tenantAdmin = await login(suite, "governo@collaudo.invalid");
+  tenantAdmin = await login(suite, "responsabile-hr@collaudo.invalid");
   plainUser = await login(suite, "tommaso.fiore@rtl-bank.org");
   const t = await pool.query<{ id: string }>("SELECT tenant_id AS id FROM sys.sys_tenancies WHERE tenant_code = 'RTL_BANK'");
   rtlTenantId = t.rows[0]!.id;
@@ -41,7 +41,7 @@ afterAll(async () => {
 });
 
 describe("goals API", () => {
-  it("GET / — TENANT_ADMIN lists the RTL goals (live total)", async () => {
+  it("GET / — HRMS_MANAGER lists the RTL goals (live total)", async () => {
     const r = await suite.app.inject({ method: "GET", url: "/v1/goals?limit=1", headers: { cookie: ch(tenantAdmin.cookies) } });
     expect(r.statusCode).toBe(200);
     expect((r.json() as { total: number }).total).toBe(rtlGoalTotal);

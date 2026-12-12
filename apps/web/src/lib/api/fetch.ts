@@ -20,6 +20,7 @@ import { ApiError, NetworkError, SessionExpiredError, type ApiErrorBody } from "
 import { SUPERFICIE_HEADER, superficiePagina } from "@heuresys/shared/schemas/valore";
 import { segnalaPermessoNegato, svuotaCopiaDiSessione } from "./session-cache";
 import { chiediConferma, STEP_UP_REQUIRED_CODE } from "./step-up";
+import { segnaSessioneDiIscrizione } from "./sessione-nota";
 
 export type HttpMethod = "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
 
@@ -65,7 +66,27 @@ async function attemptRefresh(baseUrl: string): Promise<boolean> {
     if (!res.ok) return false;
     const body = (await res.json()) as { csrfToken?: string };
     if (body.csrfToken) csrfStore.set(body.csrfToken);
+    // Un rinnovo riuscito è una sessione piena: la sessione di sola iscrizione non ha il token.
+    segnaSessioneDiIscrizione(false);
     return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * I 401 delle sessioni ristrette (middleware/auth.ts dell'API): la sessione esiste, ma finché il
+ * profilo non è scelto (o il secondo fattore non è iscritto) raggiunge solo le rotte di quel passo.
+ */
+export const CODICI_SESSIONE_RISTRETTA = new Set(["ROLE_SELECTION_REQUIRED", "MFA_ENROLLMENT_ONLY"]);
+
+async function eSessioneRistretta(response: Response): Promise<boolean> {
+  try {
+    const corpo = (await response.clone().json()) as ApiErrorBody | null;
+    const codice = corpo?.error?.code ?? "";
+    // Il browser impara che la sessione è di sola iscrizione: la sonda del login non la interroga più.
+    if (codice === "MFA_ENROLLMENT_ONLY") segnaSessioneDiIscrizione(true);
+    return CODICI_SESSIONE_RISTRETTA.has(codice);
   } catch {
     return false;
   }
@@ -163,8 +184,16 @@ export async function apiFetch<T = unknown>(
     );
   }
 
-  // Silent refresh on 401 (once, single-flight).
-  if (response.status === 401 && !isRetry && path !== "/v1/auth/login" && path !== "/v1/auth/refresh") {
+  // Silent refresh on 401 (once, single-flight). Non per una sessione ristretta (scelta del
+  // profilo, ADR-0066 D2, o sola iscrizione all'MFA): non ha un token di rinnovo, quindi il
+  // rinnovo risponde sempre 401 e non serve a niente. Il 401 resta un ApiError col suo codice.
+  if (
+    response.status === 401 &&
+    !isRetry &&
+    path !== "/v1/auth/login" &&
+    path !== "/v1/auth/refresh" &&
+    !(await eSessioneRistretta(response))
+  ) {
     const ok = await refreshOnce(baseUrl);
     if (ok) {
       return apiFetch<T>(path, { ...options, isRetry: true });

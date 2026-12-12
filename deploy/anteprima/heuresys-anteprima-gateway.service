@@ -1,0 +1,42 @@
+# Template dell'ANTEPRIMA (ADR-0068). Lo rende e lo installa `scripts/anteprima.sh installa`.
+# Il gateway degli agenti dell'anteprima (2026-12-07). Fino ad allora l'anteprima non ne aveva uno:
+# il web girava /agent-gateway su una porta dove non ascoltava nessuno e l'assistente rispondeva
+# «Esecuzione fallita: HTTP 500». Questo gateway parla SOLO con l'API dell'anteprima, prende il
+# database dal .env dell'anteprima (HEURESYS_REPO_ROOT, src/db-pool.ts) e pensa con l'abbonamento
+# come quello della produzione (ADR-0056 D3). Le persone e i tenant ammessi sono quelli della
+# produzione, letti dalla sua unità al momento dell'installazione.
+[Unit]
+Description=Heuresys Advanced — ANTEPRIMA, agent-gateway (assistente, abbonamento Claude, :@@GATEWAY_PORT@@)
+After=network-online.target heuresys-anteprima-api.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=@@UTENTE@@
+Group=@@GRUPPO@@
+WorkingDirectory=@@LINK@@/apps/agent-gateway
+Environment=PATH=@@NODE_BIN@@:/usr/local/bin:/usr/bin:/bin
+Environment=NODE_ENV=production
+Environment=AGENT_GATEWAY_PORT=@@GATEWAY_PORT@@
+Environment=AGENT_GATEWAY_SUBSCRIPTION_AUTH=1
+Environment=HEURESYS_API=http://127.0.0.1:@@API_PORT@@
+Environment=HEURESYS_REPO_ROOT=@@LINK@@
+Environment=AGENT_GATEWAY_WEB_ORIGIN=http://@@HOST@@:@@WEB_PORT@@
+Environment=AGENT_GATEWAY_AUDIT_PATH=@@BASE@@/dati/agent-audit.jsonl
+Environment=AGENT_GATEWAY_ALLOWED_USER_IDS=@@AMMESSI_PERSONE@@
+Environment=AGENT_GATEWAY_ALLOWED_TENANT_IDS=@@AMMESSI_TENANT@@
+UnsetEnvironment=ANTHROPIC_API_KEY
+EnvironmentFile=-/etc/heuresys/agent-gateway-consolidation.conf
+EnvironmentFile=-%h/.config/claude-agenti/token.env
+ExecStart=@@LINK@@/apps/agent-gateway/node_modules/.bin/tsx src/server.ts
+# la produzione ha la precedenza su CPU e disco
+Nice=10
+IOSchedulingClass=idle
+MemoryHigh=800M
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=15
+KillMode=mixed
+
+[Install]
+WantedBy=multi-user.target

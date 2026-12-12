@@ -100,7 +100,7 @@ describe("segnalatori F4a: il giro", () => {
            JOIN sys.sys_user_auth_roles ur ON ur.user_auth_role_user_id = u.user_id AND ur.user_auth_role_revoked_at IS NULL
            JOIN sys.sys_auth_roles ro ON ro.auth_role_id = ur.user_auth_role_role_id
           WHERE u.user_tenant_id = $1 AND u.user_status = 'ACTIVE'
-            AND ro.auth_role_code IN ('TENANT_ADMIN','HRMS_MANAGER','PEOPLE_MANAGER')
+            AND ro.auth_role_code IN ('HRMS_MANAGER','PEOPLE_MANAGER')
        ), chiavi AS (
          SELECT DISTINCT agent_signal_dedupe_key, agent_signal_subject_id, agent_signal_signaler_code
            FROM sys.sys_agent_signals WHERE agent_signal_tenant_id = $1 AND agent_signal_status = 'APERTA'
@@ -176,7 +176,7 @@ describe("segnalatori F4a: la guardia del perimetro nel database (000522)", () =
           AND NOT EXISTS (SELECT 1 FROM sys.sys_organization_units o WHERE o.organization_unit_manager_user_id = u.user_id)
           AND NOT EXISTS (SELECT 1 FROM sys.sys_user_auth_roles ur JOIN sys.sys_auth_roles r ON r.auth_role_id = ur.user_auth_role_role_id
                            WHERE ur.user_auth_role_user_id = u.user_id AND ur.user_auth_role_revoked_at IS NULL
-                             AND r.auth_role_code IN ('TENANT_ADMIN','HRMS_MANAGER','PEOPLE_MANAGER'))
+                             AND r.auth_role_code IN ('HRMS_MANAGER','PEOPLE_MANAGER'))
         ORDER BY u.user_id LIMIT 1`,
       [tenantId],
     );
@@ -185,7 +185,8 @@ describe("segnalatori F4a: la guardia del perimetro nel database (000522)", () =
       `SELECT p.position_id, a.user_position_assignment_user_id AS user_id
          FROM sys.sys_positions p JOIN sys.sys_user_position_assignments a
            ON a.user_position_assignment_position_id = p.position_id AND a.user_position_assignment_status = 'ACTIVE'
-        WHERE p.position_tenant_id = $1 AND p.position_is_active AND p.position_criticality = 'CRITICAL'
+        WHERE p.position_tenant_id = $1 AND p.position_is_active
+          AND EXISTS (SELECT 1 FROM sys.sys_critical_positions r WHERE r.critical_position_position_id = p.position_id)
           AND EXISTS (SELECT 1 FROM sys.sys_organization_units o WHERE o.organization_unit_manager_user_id = a.user_position_assignment_user_id)
         ORDER BY 1 LIMIT 1`,
       [tenantId],

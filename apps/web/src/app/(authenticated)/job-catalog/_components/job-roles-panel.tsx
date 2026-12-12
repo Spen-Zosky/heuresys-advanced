@@ -23,6 +23,7 @@ import type { JobFamily, JobRole, JobRoleSeniority } from "@heuresys/shared";
 import { apiFetch } from "@/lib/api/fetch";
 import { isApiError } from "@/lib/api/errors";
 import { useCurrentUserPermissions } from "@/lib/api/auth";
+import { useHaMandatoPiattaforma } from "@/lib/scrive-in-piattaforma";
 import { EntityTable, type DataColumn } from "@/components/data-table-panel";
 import { useEnumLabel } from "@/lib/enum-labels";
 import { conteggio } from "./conteggio";
@@ -60,6 +61,7 @@ export function JobRolesPanel() {
   const perms = new Set(useCurrentUserPermissions().data?.permissions ?? []);
   const canCreate = perms.has("job_role:create");
   const canUpdate = perms.has("job_role:update");
+  const puoGlobali = useHaMandatoPiattaforma();
 
   const [editing, setEditing] = useState<JobRole | null>(null);
   // 137 ruoli: senza ricerca la tabella li impagina e trovarne uno per
@@ -154,11 +156,12 @@ export function JobRolesPanel() {
       ? [
           {
             header: t("common:table.actions"),
-            cell: (r: JobRole) => (
+            // Le voci del catalogo comune le modifica solo il mandato di piattaforma: altrimenti 403.
+            cell: (r: JobRole) => (r.isGlobal && !puoGlobali ? null : (
               <Button type="button" variant="outline" data-testid={`role-edit-${r.code}`} onClick={() => setEditing(r)}>
                 {t("jobCatalog.edit")}
               </Button>
-            ),
+            )),
           },
         ]
       : []),

@@ -12,7 +12,7 @@ import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 
 const PWD = TEST_PERSONA_PASSWORD;
 const PLATFORM_EMAIL = "platform-test-admin@collaudo.invalid";
-const TENANT_ADMIN_EMAIL = "governo@collaudo.invalid";
+const TENANT_ADMIN_EMAIL = "responsabile-hr@collaudo.invalid";
 const MANAGER_EMAIL = "paolo.caputo@rtl-bank.org";
 const EMPLOYEE_EMAIL = "tommaso.fiore@rtl-bank.org";
 
@@ -317,7 +317,7 @@ describe("/v1/positions/* integration", () => {
         "x-csrf-token": managerS.csrfToken,
         "content-type": "application/json",
       },
-      payload: { criticality: "CRITICAL" },
+      payload: { aiHints: { prova: "aggiornata dal responsabile" } },
     });
     expect(ok.statusCode).toBe(200);
 

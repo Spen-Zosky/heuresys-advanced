@@ -26,6 +26,7 @@
  */
 // DEVE restare il primo import: neutralizza le credenziali API prima che
 // qualunque altro modulo del grafo (incl. l'SDK) possa leggerle.
+import { StradaDelGiro } from "./strada-del-giro.js";
 import { rigaLingua } from "./istruzioni.js";
 import "./subscription-auth.js";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
@@ -53,7 +54,7 @@ import {
 import { DbRegistroCapacita } from "./capacita.js";
 import { runHrAgent } from "./sdk-agent.js";
 import { servi, type RichiestaProposta } from "./research-propose.js";
-import { giudica, LottoNonValido } from "./consolidation-propose.js";
+import { giudica, LottoNonValido, traduciMotivi } from "./consolidation-propose.js";
 import type { GatePrincipal } from "./write-gate.js";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -375,6 +376,40 @@ const server = createServer(async (req, res) => {
       return;
     }
 
+    // I motivi delle proposte in inglese: per le proposte salvate senza (comando
+    // `consolidation:translate-reasons`). Stessa chiave del giudice, stesso modello, nessuno strumento.
+    if (req.method === "POST" && req.url === "/consolidation/translate") {
+      if (!CONSOLIDATION_TOKEN) {
+        res.writeHead(503, { "content-type": "application/json" });
+        res.end(JSON.stringify({ error: "CONSOLIDATION_DISABLED", message: "AGENT_GATEWAY_CONSOLIDATION_TOKEN non configurato" }));
+        return;
+      }
+      if (req.headers["x-consolidation-token"] !== CONSOLIDATION_TOKEN) {
+        res.writeHead(401, { "content-type": "application/json" });
+        res.end(JSON.stringify({ error: "BAD_TOKEN" }));
+        return;
+      }
+      let corpo: { motivi?: unknown };
+      try {
+        corpo = JSON.parse((await readBody(req)) || "{}") as { motivi?: unknown };
+      } catch {
+        res.writeHead(400, { "content-type": "application/json" });
+        res.end(JSON.stringify({ error: "BAD_JSON" }));
+        return;
+      }
+      try {
+        const tr = await traduciMotivi(corpo.motivi);
+        res.writeHead(200, { "content-type": "application/json" });
+        res.end(JSON.stringify({ translations: [...tr].map(([id, reasonEn]) => ({ id, reasonEn })) }));
+      } catch (err) {
+        const rifiuto = err instanceof LottoNonValido;
+        if (!rifiuto) console.error("[consolidation/translate]", err);
+        res.writeHead(rifiuto ? 422 : 502, { "content-type": "application/json" });
+        res.end(JSON.stringify(rifiuto ? { error: "BAD_BATCH", message: err.message } : { error: "TRANSLATE_FAILED" }));
+      }
+      return;
+    }
+
     if (req.method === "POST" && req.url === "/agent") {
       const cookies = parseCookies(req.headers.cookie);
       const cookieAccess = cookies.get("hrx_access");
@@ -485,6 +520,9 @@ const server = createServer(async (req, res) => {
         // Le letture del giro (omissis.ts): se sono tutte negate, la risposta è il messaggio fisso.
         const esitiLetture = new EsitiLetture();
         client.collegaEsiti(esitiLetture);
+        // R3b del piano RAG: da quale strada è arrivata la risposta (strada-del-giro.ts).
+        const stradaGiro = new StradaDelGiro();
+        client.collegaStrada(stradaGiro);
 
         // ADR-0056 D4 (T6b): la conversazione e il giro stanno nel database, attraverso l'API.
         // Se non si riesce a salvarli il giro non parte: una conversazione che la persona non
@@ -586,6 +624,17 @@ const server = createServer(async (req, res) => {
             }),
         });
         if (!res.writableEnded && !res.destroyed) res.end();
+        // La strada del giro va nel registro delle domande. Col gettone d'agente (l'API non la
+        // accetta da altri); la domanda la rende generica l'API. Un guasto qui non tocca la risposta.
+        try {
+          await clientRegistro.call("POST", "/assistant-knowledge/question-routes", {
+            route: stradaGiro.strada(),
+            ...(pagina?.percorso ? { page: pagina.percorso.slice(0, 500) } : {}),
+            question: prompt.slice(0, 500),
+          });
+        } catch (e) {
+          console.error(JSON.stringify({ level: "warn", phase: "agent-gateway", msg: "strada del giro non registrata", error: String(e).slice(0, 300) }));
+        }
       } finally {
         fermaBattitoGiro();
         posto.esci();

@@ -139,6 +139,11 @@ avanzamento() {
   local appr="$REPO_ROOT/db/seeds/storia36/07_approvals.sql"
   [[ -f "$adv" ]] || { err "$ADV_SEED non trovato"; exit 1; }
 
+  # I SALDI FERIE dell'anno (e dal 1 dicembre del successivo) devono esistere
+  # PRIMA che le presenze nuove li consumino: passaggio d'anno automatico (000535).
+  log "avanzamento: garantisco i saldi ferie dell'anno"
+  "${PSQL[@]}" -c "SELECT * FROM staging.saldi_ferie_rinnova();"
+
   log "avanzamento: estendo la storia (finestra: ${WINDOW_END:-ieri})"
   "${PSQL[@]}" "${WFLAG[@]}" -f "$adv"
 
@@ -212,8 +217,32 @@ avanzamento() {
     "${PSQL[@]}" -f "$sel"
   fi
 
+  # La SICUREZZA (04b) segue le SEDI: due addetti antincendio e due di primo
+  # soccorso per sede, ricavati da `staging.storia36_sede_personale`, piu' la
+  # formazione di chi e' entrato o ha cambiato figura (preposto, dirigente).
+  # Aggiunto il 2026-12-06: alle 03:34 uno script fuori catena
+  # (rtl-organizzazione/filiali-sedi.sql) ha ri-ancorato 9 sedi, 11 sono rimaste
+  # senza squadra e C4h(v) e' diventato rosso. Chiunque cambi organigramma o sedi
+  # lo cambia per tutti, quindi il seed che possiede la regola la riapplica ogni
+  # notte. Sta IN FONDO e non ferma la corsa: il seed verifica C4b e C4h alla
+  # fine e, se un controllo cade, la sua transazione torna indietro; i passi
+  # prima (ascolto, contratti, selezioni, approvazioni) sono gia' fatti, e la
+  # custodia dice che cosa manca. L'uscita resta non zero.
+  local sic="$REPO_ROOT/db/seeds/storia36/04b_safety.sql" sic_rc=0
+  if [[ -f "$sic" ]]; then
+    log "avanzamento: riallineo squadre di emergenza e formazione sicurezza (04b)"
+    "${PSQL[@]}" -f "$sic" || {
+      sic_rc=$?
+      log "ATTENZIONE: 04b_safety.sql e' uscito $sic_rc (niente scritto); proseguo con la custodia"
+    }
+  fi
+
   log "avanzamento: verifico con la custodia"
   custodia
+  if (( sic_rc != 0 )); then
+    err "04b_safety.sql non e' andato a buon fine (uscita $sic_rc): vedi il log qui sopra"
+    exit "$sic_rc"
+  fi
 }
 
 # Esegue una batteria di verifica SENZA abortire lo script; ritorna l'exit psql.
@@ -262,6 +291,25 @@ prune_reports() {
   vecchi=("${buoni[@]:0:$n}")
   rm -f -- "${vecchi[@]}"
   log "retention: rimossi ${#vecchi[@]} report oltre gli ultimi $keep"
+}
+
+# Copia durevole del report: la cartella del repo sta dentro la copia rilasciata
+# e sparisce con la potatura dei rilasci. Fuori dal repo, ultimi 90 report.
+# Non blocca mai la custodia: se la copia fallisce lo dice e prosegue.
+conserva_report() {
+  local dir="${STORIA36_REPORT_DURABLE_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/heuresys-advanced/storia36}" keep=90 f n
+  local -a buoni=() vecchi=()
+  mkdir -p "$dir" && cp -f -- "$1" "$dir/" || { log "attenzione: copia durevole del report non riuscita ($dir)"; return 0; }
+  for f in "$dir"/custodia-*.md; do
+    [[ "$(basename "$f")" =~ ^custodia-[0-9]{4}-[0-9]{2}-[0-9]{2}\.md$ ]] || continue
+    buoni+=("$f")
+  done
+  n=$(( ${#buoni[@]} - keep ))
+  if (( n > 0 )); then
+    vecchi=("${buoni[@]:0:$n}")
+    rm -f -- "${vecchi[@]}"
+  fi
+  log "report conservato: $dir/$(basename "$1")"
 }
 
 custodia() {
@@ -346,9 +394,16 @@ custodia() {
     echo "</details>"
   } >"$report"
 
+  # Un rosso si legge dal journal senza il report: i nomi dei check rossi vanno
+  # anche su stderr (il 28/11/2026 il journal diceva solo «check ROSSI» e il
+  # report era stato potato col rilascio, quindi il check non si e' piu' trovato).
+  if [[ "$overall" -ne 0 ]]; then
+    grep -E '\[ROSSO\]' "$rawlog" | sed 's/^/[storia36] ROSSO: /' >&2 || true
+  fi
   rm -f "$rawlog"
   log "report: ${report#"$REPO_ROOT"/}"
   prune_reports
+  conserva_report "$report"
   if [[ "$overall" -eq 0 ]]; then
     log "custodia VERDE"
   else

@@ -12,7 +12,7 @@
  */
 
 import { test, expect } from "@playwright/test";
-import { PERSONAS, passwordFor, completeMfaIfChallenged, fillLoginForm } from "./fixtures";
+import { PERSONAS, passwordFor, chooseProfileIfAsked, completeMfaIfChallenged, fillLoginForm } from "./fixtures";
 
 test.describe("MVP-2a /login pilot — live data", () => {
   test("PLATFORM_ADMIN login lands on /dashboard, sets HttpOnly access cookie", async ({ page, context }) => {
@@ -67,6 +67,7 @@ test.describe("MVP-2a /login pilot — live data", () => {
     await fillLoginForm(page, PERSONAS.employee.email, passwordFor(PERSONAS.employee.email));
     await page.getByTestId("login-submit").click();
     await completeMfaIfChallenged(page, PERSONAS.employee.email);
+    await chooseProfileIfAsked(page, "employee");
     await page.waitForURL(`**${PERSONAS.employee.expectedLandingPath}`);
   });
 

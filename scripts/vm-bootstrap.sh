@@ -162,7 +162,7 @@ NEXT_PUBLIC_API_BASE_URL="http://$PUBLIC_HOST:$API_PORT/v1" \
 #    (the timers fire them).
 log "systemd: render templates + install + restart"
 tmp="$(mktemp -d)"
-for svc in api web scraping insights backup reindex notifications-digest auth-housekeeping dr-drill approvals-sla agent-weekly-summary agent-signals; do
+for svc in api web scraping insights backup reindex notifications-digest auth-housekeeping dr-drill approvals-sla agent-weekly-summary agent-signals assistant-proposals assistant-knowledge assistant-knowledge-check; do
   sed -e "s#@@REPO_DIR@@#$REPO_DIR#g" \
       -e "s#@@NODE_BIN@@#$NODE_BIN#g" \
       -e "s#@@PUBLIC_HOST@@#$PUBLIC_HOST#g" \
@@ -194,6 +194,12 @@ sudo install -m 644 -o root -g root "$REPO_DIR/deploy/systemd/heuresys-advanced-
     "/etc/systemd/system/heuresys-advanced-agent-weekly-summary.timer"
 sudo install -m 644 -o root -g root "$REPO_DIR/deploy/systemd/heuresys-advanced-agent-signals.timer" \
     "/etc/systemd/system/heuresys-advanced-agent-signals.timer"
+sudo install -m 644 -o root -g root "$REPO_DIR/deploy/systemd/heuresys-advanced-assistant-proposals.timer" \
+    "/etc/systemd/system/heuresys-advanced-assistant-proposals.timer"
+for t in assistant-knowledge assistant-knowledge-check; do
+  sudo install -m 644 -o root -g root "$REPO_DIR/deploy/systemd/heuresys-advanced-$t.timer" \
+      "/etc/systemd/system/heuresys-advanced-$t.timer"
+done
 rm -rf "$tmp"
 sudo systemctl daemon-reload
 sudo systemctl enable heuresys-advanced-api.service heuresys-advanced-web.service >/dev/null
@@ -216,6 +222,10 @@ sudo systemctl enable --now heuresys-advanced-approvals-sla.timer >/dev/null
 sudo systemctl enable --now heuresys-advanced-agent-weekly-summary.timer >/dev/null
 # daily agent signalers (ADR-0063 E6, F4a) — enable + start the TIMER (in-app one-shot, no email).
 sudo systemctl enable --now heuresys-advanced-agent-signals.timer >/dev/null
+# weekly assistant proposals (ADR-0065 D11, R3b) — enable + start the TIMER (deterministic one-shot).
+sudo systemctl enable --now heuresys-advanced-assistant-proposals.timer >/dev/null
+# library refresh every 15 minutes + Sunday control round (ADR-0065 D9, R5).
+sudo systemctl enable --now heuresys-advanced-assistant-knowledge.timer heuresys-advanced-assistant-knowledge-check.timer >/dev/null
 sudo systemctl restart heuresys-advanced-api.service
 sleep 5
 sudo systemctl restart heuresys-advanced-web.service

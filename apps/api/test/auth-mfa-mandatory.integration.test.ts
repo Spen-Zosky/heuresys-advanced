@@ -63,6 +63,25 @@ describe("/v1/auth/login mandatory-MFA gate (#4)", () => {
     return app.app.inject({ method: "POST", url: "/v1/auth/login", payload });
   }
 
+  /**
+   * ADR-0066: se la persona ha più profili, dopo la password (e il secondo fattore) riceve la
+   * sessione di sola scelta; la prova la completa con READ_ONLY, il ruolo su cui la policy è
+   * scoped. Il cancello del secondo fattore viene prima della scelta: ciò che si misura non cambia.
+   */
+  async function completaScelta<R extends { statusCode: number; cookies: Array<{ name: string; value: string }>; json(): unknown }>(r: R): Promise<R> {
+    const b = r.json() as { status?: string; csrfToken?: string };
+    if (b.status !== "role_selection_required") return r;
+    const cookies: Record<string, string> = {};
+    for (const c of r.cookies) cookies[c.name] = c.value;
+    return (await app.app.inject({
+      method: "POST",
+      url: "/v1/auth/active-role",
+      payload: { roleCode: "READ_ONLY" },
+      cookies,
+      headers: { "x-csrf-token": b.csrfToken ?? "" },
+    })) as unknown as R;
+  }
+
   function cookieHeader(resp: { cookies: Array<{ name: string; value: string }> }): string {
     return resp.cookies.map((c) => `${c.name}=${c.value}`).join("; ");
   }
@@ -134,7 +153,7 @@ describe("/v1/auth/login mandatory-MFA gate (#4)", () => {
     // (S982) the ambient policy is ON — this test must not depend on it.
     // The pre-suite state is snapshot-restored in afterAll regardless.
     await setPolicy(false);
-    const resp = await login({ email: gated.email, password: passwordFor(gated.email) });
+    const resp = await completaScelta(await login({ email: gated.email, password: passwordFor(gated.email) }));
     expect(resp.statusCode).toBe(200);
     expect((resp.json() as { status: string }).status).toBe("success");
   });
@@ -239,12 +258,14 @@ describe("/v1/auth/login mandatory-MFA gate (#4)", () => {
     expect((step1.json() as { status: string }).status).toBe("mfa_required");
     const challengeToken = (step1.json() as { challengeToken: string }).challengeToken;
 
-    const step2 = await login({
-      email: gated.email,
-      password: passwordFor(gated.email),
-      challengeToken,
-      mfaCode: genTotp(secret),
-    });
+    const step2 = await completaScelta(
+      await login({
+        email: gated.email,
+        password: passwordFor(gated.email),
+        challengeToken,
+        mfaCode: genTotp(secret),
+      }),
+    );
     expect(step2.statusCode).toBe(200);
     const done = step2.json() as { status: string; user: { userId: string } };
     expect(done.status).toBe("success");

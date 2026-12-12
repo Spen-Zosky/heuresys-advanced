@@ -1,0 +1,363 @@
+/**
+ * apps/api/test/cockpit.integration.test.ts
+ *
+ * Il cockpit dei ruoli ghost, fase 1 (ADR-0063 D2-D3): la vista «Oggi» in sola lettura.
+ * Le prove confrontano la risposta con il catalogo e con un conteggio indipendente fatto qui, mai
+ * con numeri scritti: il database della CI è un clone congelato, e un numero fisso sarebbe verde
+ * lì e rosso in produzione (o il contrario).
+ *
+ * Il cockpit sta nel Backstage e ne segue l'accesso (ghost_unit:read, 000526): legge come
+ * HRMS_MANAGER (valentina.conti@), un TENANT_ADMIN senza Backstage (governo@) riceve un diniego.
+ *
+ * I cockpit dei ruoli (000548): l'elenco dei ruoli ghost con lo stato del loro cockpit, e la
+ * decisione (approva, rimetti in prova, ritira) che spetta al solo cockpit:approve, cioè a
+ * PLATFORM_ADMIN (platform-test-admin@). La prova che decide riporta lo stato a com'era.
+ */
+
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
+import { loginRaw } from "./helpers/login.js";
+import { pool, closePool } from "../src/db/client.js";
+import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
+import { cockpitService, spia } from "../src/modules/cockpit/service.js";
+import type { CockpitIndicator, CockpitRolesResponse, CockpitTodayResponse } from "@heuresys/shared";
+
+interface S { cookies: Map<string, string>; tenantId: string }
+function ch(c: Map<string, string>) { return [...c.entries()].map(([n, v]) => `${n}=${v}`).join("; "); }
+async function login(t: TestApp, email: string): Promise<S> {
+  const r = await loginRaw(t.app, email, TEST_PERSONA_PASSWORD);
+  const cookies = new Map<string, string>();
+  for (const c of r.cookies) cookies.set(c.name, c.value);
+  const u = await pool.query<{ t: string }>(`SELECT user_tenant_id AS t FROM sys.sys_users WHERE user_email = $1`, [email]);
+  const tenantId = u.rows[0]?.t;
+  if (!tenantId) throw new Error(`persona di prova senza tenant: ${email}`);
+  return { cookies, tenantId };
+}
+
+const MANDATO_HR = "valentina.conti@rtl-bank.org";
+const SENZA_BACKSTAGE = "governo@collaudo.invalid";
+const PRINCIPALI = [
+  "HR.TAL.CRITICAL_READY_NOW", "HR.TAL.EXIT_RATE_12M", "HR.OBV.REVIEW_CYCLE_COMPLETION",
+  "HR.OBV.GOALS_OVERDUE", "HR.ORG.POSITIONS_FILLED", "HR.ORG.CLIMATE_SCORE",
+];
+
+let suite: TestApp;
+let s: S;
+let oggi: CockpitTodayResponse;
+const per = (code: string): CockpitIndicator => {
+  const i = oggi.items.find((x) => x.code === code);
+  if (!i) throw new Error(`strumento assente: ${code}`);
+  return i;
+};
+
+describe("/v1/cockpit integration", () => {
+  beforeAll(async () => {
+    suite = await buildTestApp();
+    s = await login(suite, MANDATO_HR);
+    const r = await suite.app.inject({ method: "GET", url: "/v1/cockpit/oggi", headers: { cookie: ch(s.cookies) } });
+    expect(r.statusCode).toBe(200);
+    oggi = r.json() as CockpitTodayResponse;
+  });
+
+  afterAll(async () => {
+    await suite.app.close();
+    await closePool();
+  });
+
+  it("OGGI: gli strumenti sono quelli attivi del catalogo, nell'ordine del catalogo, del proprio tenant", async () => {
+    const cat = await pool.query<{ code: string }>(
+      `SELECT cockpit_indicator_code AS code FROM sys.sys_cockpit_indicators
+        WHERE cockpit_indicator_is_active ORDER BY cockpit_indicator_display_order, cockpit_indicator_code`);
+    expect(oggi.tenantId).toBe(s.tenantId);
+    expect(oggi.items.map((i) => i.code)).toEqual(cat.rows.map((x) => x.code));
+    expect(oggi.total).toBe(cat.rows.length);
+  });
+
+  it("OGGI: tutti gli strumenti del catalogo hanno un calcolo, e un valore che manca dice perché", async () => {
+    expect(oggi.items.every((i) => i.computed)).toBe(true);
+    expect(oggi.computedCount).toBe(oggi.total);
+    for (const i of oggi.items) {
+      expect(i.missingReason, i.code).not.toBe("CALCOLO_NON_DISPONIBILE");
+      // un valore c'è o manca con il suo perché, mai tutti e due e mai nessuno dei due
+      expect(i.value === null, i.code).toBe(i.missingReason !== null);
+      if (i.value !== null && i.unit === "PERCENTUALE" && i.code !== "HR.AMM.GENDER_PAY_GAP") {
+        expect(i.value, i.code).toBeGreaterThanOrEqual(0);
+        expect(i.value, i.code).toBeLessThanOrEqual(100);
+      }
+      if (i.value !== null && i.unit === "CONTEGGIO") expect(Number.isInteger(i.value), i.code).toBe(true);
+    }
+    for (const c of PRINCIPALI) expect(per(c).isPrimary, c).toBe(true);
+  });
+
+  it("CALCOLO: le richieste approvate e mai applicate, le assenze in attesa già cominciate e gli scenari aperti tornano con un conteggio fatto qui", async () => {
+    const ap = await pool.query<{ n: string }>(
+      `SELECT count(*) AS n FROM sys.sys_approval_requests
+        WHERE approval_request_tenant_id = $1 AND approval_request_status = 'APPROVED' AND approval_request_applied_at IS NULL`, [s.tenantId]);
+    expect(per("HR.AMM.APPROVED_NOT_APPLIED").value).toBe(Number(ap.rows[0]?.n));
+    const fe = await pool.query<{ n: string }>(
+      `SELECT count(*) AS n FROM sys.sys_time_off_requests
+        WHERE request_tenant_id = $1 AND request_status = 'PENDING' AND request_start_date < current_date`, [s.tenantId]);
+    expect(per("HR.AMM.LEAVE_PENDING_STARTED").value).toBe(Number(fe.rows[0]?.n));
+    const sc = await pool.query<{ n: string }>(
+      `SELECT count(*) AS n FROM sys.sys_scenarios WHERE scenario_tenant_id = $1 AND scenario_status = 'APERTO'`, [s.tenantId]);
+    expect(per("HR.ORG.OPEN_SCENARIOS").value).toBe(Number(sc.rows[0]?.n));
+  });
+
+  it("CALCOLO: i due strumenti che vengono dalla striscia dicono lo stesso numero della striscia", () => {
+    expect(per("HR.SEL.VACANT_OVER_90D").value).toBe(oggi.headcount.vacantOver90Days);
+    expect(per("HR.ORG.SPAN_OF_CONTROL").value).toBe(oggi.headcount.reportsAvg);
+  });
+
+  it("SPIA: nasce dal valore e dalla soglia in vigore, e la soglia è quella del tenant", async () => {
+    for (const i of oggi.items) {
+      expect(i.light, i.code).toBe(spia(i.value, i.threshold));
+      if (i.threshold) {
+        const t = await pool.query<{ tenant: string; status: string }>(
+          `SELECT cockpit_threshold_tenant_id AS tenant, cockpit_threshold_status AS status
+             FROM sys.sys_cockpit_thresholds WHERE cockpit_threshold_id = $1`, [i.threshold.thresholdId]);
+        expect(t.rows[0]?.tenant, i.code).toBe(s.tenantId);
+        expect(t.rows[0]?.status, i.code).toBe(i.threshold.status);
+      }
+    }
+  });
+
+  it("SPIA: oltre il rosso è avviso, oltre l'ambra attenzione, sul limite resta dentro", () => {
+    const sale = { thresholdId: "00000000-0000-0000-0000-000000000000", status: "PROPOSTA" as const,
+      amberBelow: 75, redBelow: 50, amberAbove: null, redAbove: null, rationale: null, approvedAt: null };
+    expect(spia(80, sale)).toBe("NORMALE");
+    expect(spia(75, sale)).toBe("NORMALE");
+    expect(spia(60, sale)).toBe("ATTENZIONE");
+    expect(spia(49.9, sale)).toBe("AVVISO");
+    const scende = { ...sale, amberBelow: null, redBelow: null, amberAbove: 15, redAbove: 30 };
+    expect(spia(15, scende)).toBe("NORMALE");
+    expect(spia(20, scende)).toBe("ATTENZIONE");
+    expect(spia(31, scende)).toBe("AVVISO");
+    expect(spia(null, sale)).toBe("NON_MISURATO");
+    expect(spia(10, null)).toBe("NON_MISURATO");
+  });
+
+  it("CALCOLO: le posizioni coperte e gli obiettivi in ritardo tornano con un conteggio fatto qui", async () => {
+    const pos = await pool.query<{ num: string; den: string }>(
+      `SELECT count(DISTINCT p.position_id) FILTER (WHERE a.user_position_assignment_id IS NOT NULL) AS num,
+              count(DISTINCT p.position_id) AS den
+         FROM sys.sys_positions p
+         LEFT JOIN sys.sys_user_position_assignments a
+                ON a.user_position_assignment_position_id = p.position_id
+               AND a.user_position_assignment_status = 'ACTIVE'
+               AND a.user_position_assignment_start_date <= current_date
+               AND (a.user_position_assignment_end_date IS NULL OR a.user_position_assignment_end_date >= current_date)
+               AND EXISTS (SELECT 1 FROM sys.sys_users u WHERE u.user_id = a.user_position_assignment_user_id
+                             AND u.user_type IS DISTINCT FROM 'SERVICE' AND u.user_status IS DISTINCT FROM 'DEACTIVATED'
+                             AND NOT EXISTS (SELECT 1 FROM sys.sys_user_employment e
+                                              WHERE e.user_employment_user_id = u.user_id
+                                                AND e.user_employment_termination_date <= current_date))
+        WHERE p.position_tenant_id = $1 AND p.position_is_active`, [s.tenantId]);
+    const filled = per("HR.ORG.POSITIONS_FILLED");
+    expect(filled.numerator).toBe(Number(pos.rows[0]?.num));
+    expect(filled.denominator).toBe(Number(pos.rows[0]?.den));
+
+    const goals = await pool.query<{ num: string; den: string }>(
+      `SELECT count(*) FILTER (WHERE goal_due_date < current_date) AS num, count(*) AS den
+         FROM sys.sys_goals WHERE goal_tenant_id = $1 AND goal_status NOT IN ('COMPLETED', 'CANCELLED')`, [s.tenantId]);
+    const overdue = per("HR.OBV.GOALS_OVERDUE");
+    expect(overdue.numerator).toBe(Number(goals.rows[0]?.num));
+    expect(overdue.denominator).toBe(Number(goals.rows[0]?.den));
+  });
+
+  it("ORGANICO: la striscia conta le persone in forza e le posizioni attive del tenant, e le parti tornano al tutto", async () => {
+    const h = oggi.headcount;
+    const pos = await pool.query<{ n: string }>(
+      `SELECT count(*) AS n FROM sys.sys_positions WHERE position_tenant_id = $1 AND position_is_active`, [s.tenantId]);
+    expect(h.activePositions).toBe(Number(pos.rows[0]?.n));
+    expect(h.activePositions).toBe(per("HR.ORG.POSITIONS_FILLED").denominator);
+    expect(h.vacantPositions).toBe(h.activePositions - (per("HR.ORG.POSITIONS_FILLED").numerator ?? 0));
+    expect(h.vacantOver90Days).toBeLessThanOrEqual(h.vacantPositions);
+    expect(h.activePeople).toBeGreaterThan(0);
+    expect(h.genderMale + h.genderFemale + h.genderOther).toBeLessThanOrEqual(h.activePeople);
+    expect(h.fixedTerm).toBeLessThanOrEqual(h.employments);
+    if (h.reportsMax !== null && h.reportsAvg !== null) expect(h.reportsAvg).toBeLessThanOrEqual(h.reportsMax);
+    expect(h.unitLevels).toBeLessThanOrEqual(h.activeUnits);
+  });
+
+  it("INTERVENTI: in testa vanno solo quelli preparati o in coda del proprio tenant", async () => {
+    const r = await pool.query<{ id: string }>(
+      `SELECT cockpit_intervention_id AS id FROM sys.sys_cockpit_interventions
+        WHERE cockpit_intervention_tenant_id = $1 AND cockpit_intervention_status IN ('PREPARATO', 'IN_CODA')`, [s.tenantId]);
+    expect(oggi.interventions.map((x) => x.interventionId).sort()).toEqual(r.rows.map((x) => x.id).sort());
+    for (const x of oggi.interventions) expect(["PREPARATO", "IN_CODA"]).toContain(x.status);
+  });
+
+  it("CALCOLO: una quota sta fra 0 e 100 e torna con la sua base; il clima sta fra 0 e 10", () => {
+    for (const c of PRINCIPALI.filter((x) => x !== "HR.ORG.CLIMATE_SCORE")) {
+      const i = per(c);
+      if (i.value === null) continue;
+      expect(i.unit, c).toBe("PERCENTUALE");
+      expect(i.value, c).toBeGreaterThanOrEqual(0);
+      expect(i.value, c).toBeLessThanOrEqual(100);
+      expect(i.denominator, c).toBeGreaterThan(0);
+    }
+    const clima = per("HR.ORG.CLIMATE_SCORE");
+    if (clima.value !== null) {
+      expect(clima.value).toBeGreaterThanOrEqual(0);
+      expect(clima.value).toBeLessThanOrEqual(10);
+      expect(clima.reference).not.toBeNull();
+    }
+  });
+
+  it("CALCOLO: senza un ciclo annuale avviato le valutazioni dell'anno non valgono zero, dicono perché", async () => {
+    const i = per("HR.OBV.REVIEW_CYCLE_COMPLETION");
+    const avviato = await pool.query(
+      `SELECT 1 FROM sys.sys_review_cycles WHERE review_cycle_tenant_id = $1 AND review_cycle_type = 'ANNUAL'
+          AND review_cycle_status NOT IN ('DRAFT', 'CANCELLED') AND review_cycle_period_start <= current_date`, [s.tenantId]);
+    if ((avviato.rowCount ?? 0) > 0) {
+      expect(i.reference).not.toBeNull();
+      return;
+    }
+    expect(i.value).toBeNull();
+    expect(["CICLO_IN_BOZZA", "NESSUN_CICLO_ANNUALE"]).toContain(i.missingReason);
+  });
+
+  it("PERIMETRO: un tenant diverso dal proprio non si legge", async () => {
+    const altro = await pool.query<{ id: string }>(
+      `SELECT tenant_id AS id FROM sys.sys_tenancies WHERE tenant_id <> $1 LIMIT 1`, [s.tenantId]);
+    if (!altro.rows[0]) return;
+    const r = await suite.app.inject({
+      method: "GET", url: `/v1/cockpit/oggi?tenantId=${altro.rows[0].id}`, headers: { cookie: ch(s.cookies) },
+    });
+    expect(r.statusCode).toBe(403);
+    expect((r.json() as { error: { code: string } }).error.code).toBe("PERMISSION_DENIED");
+  });
+
+  it("PERMESSI: un TENANT_ADMIN senza Backstage riceve un diniego, e senza sessione non si legge", async () => {
+    const altro = await login(suite, SENZA_BACKSTAGE);
+    const r = await suite.app.inject({ method: "GET", url: "/v1/cockpit/oggi", headers: { cookie: ch(altro.cookies) } });
+    expect(r.statusCode).toBe(403);
+    expect((r.json() as { error: { code: string } }).error.code).toBe("FORBIDDEN");
+    const anonimo = await suite.app.inject({ method: "GET", url: "/v1/cockpit/oggi" });
+    expect(anonimo.statusCode).toBe(401);
+  });
+  // ── I cockpit dei ruoli (000548) ──────────────────────────────────────────────────────────
+
+  const PIATTAFORMA = "platform-test-admin@collaudo.invalid";
+  async function csrfLogin(email: string): Promise<{ cookie: string; csrf: string }> {
+    const r = await loginRaw(suite.app, email, TEST_PERSONA_PASSWORD);
+    return { cookie: r.cookies.map((c) => `${c.name}=${c.value}`).join("; "), csrf: (r.json() as { csrfToken: string }).csrfToken };
+  }
+
+  it("RUOLI: tutte e sole le unità ghost aperte del tenant, con il cockpit agganciato e chi può decidere", async () => {
+    const r = await suite.app.inject({ method: "GET", url: "/v1/cockpit/ruoli", headers: { cookie: ch(s.cookies) } });
+    expect(r.statusCode).toBe(200);
+    const b = r.json() as CockpitRolesResponse;
+    const aperte = await pool.query<{ code: string }>(
+      `SELECT ghost_unit_code AS code FROM sys.sys_ghost_units
+        WHERE ghost_unit_tenant_id = $1 AND ghost_unit_valid_to IS NULL ORDER BY ghost_unit_code`, [s.tenantId]);
+    expect(b.tenantId).toBe(s.tenantId);
+    expect(b.items.filter((i) => i.ghostOpen).map((i) => i.ghostCode).sort()).toEqual(aperte.rows.map((x) => x.code));
+    // Un cockpit vivo su un'unità non più aperta resta in elenco, per poterlo ritirare.
+    for (const i of b.items.filter((x) => !x.ghostOpen)) expect(i.status).not.toBe("RITIRATO");
+    expect(b.total).toBe(b.items.length);
+    // HRMS_MANAGER legge ma non decide (scelta B di Enzo, 30/11/2026).
+    expect(b.canDecide).toBe(false);
+    const vivi = await pool.query<{ code: string; status: string }>(
+      `SELECT cockpit_deployment_ghost_code AS code, cockpit_deployment_status AS status
+         FROM sys.sys_cockpit_deployments
+        WHERE cockpit_deployment_tenant_id = $1 AND cockpit_deployment_status <> 'RITIRATO'`, [s.tenantId]);
+    for (const v of vivi.rows) {
+      const i = b.items.find((x) => x.ghostCode === v.code);
+      if (i) expect(i.status).toBe(v.status);
+    }
+    for (const i of b.items) {
+      expect(i.status === "DA_PREPARARE").toBe(i.deploymentId === null);
+      if (i.deploymentId) expect(i.modelName).toBeTruthy();
+    }
+  });
+
+  it("DECISIONE: solo cockpit:approve decide; lo stato visto deve essere quello vero; il passaggio resta nella storia", async () => {
+    const vivo = await pool.query<{ id: string; status: string }>(
+      `SELECT cockpit_deployment_id AS id, cockpit_deployment_status AS status FROM sys.sys_cockpit_deployments
+        WHERE cockpit_deployment_tenant_id = $1 AND cockpit_deployment_status IN ('IN_PROVA', 'APPROVATO')
+        ORDER BY cockpit_deployment_changed_at LIMIT 1`, [s.tenantId]);
+    let d = vivo.rows[0];
+    if (!d) {
+      // Il cockpit HR di RTL nasce da 000548 solo dove c'è l'unità ghost DIV-HRO: altrimenti la
+      // prova ne aggancia uno in prova alla prima unità aperta senza cockpit (la transazione del
+      // file lo porta via alla fine).
+      const nuovo = await pool.query<{ id: string; status: string }>(
+        `INSERT INTO sys.sys_cockpit_deployments
+           (cockpit_deployment_tenant_id, cockpit_deployment_ghost_code, cockpit_deployment_model_id, cockpit_deployment_status)
+         SELECT g.ghost_unit_tenant_id, g.ghost_unit_code, m.cockpit_model_id, 'IN_PROVA'
+           FROM sys.sys_ghost_units g CROSS JOIN sys.sys_cockpit_models m
+          WHERE g.ghost_unit_tenant_id = $1 AND g.ghost_unit_valid_to IS NULL
+            AND m.cockpit_model_code = 'RISORSE_UMANE_ORGANIZZAZIONE'
+            AND NOT EXISTS (SELECT 1 FROM sys.sys_cockpit_deployments x
+                             WHERE x.cockpit_deployment_tenant_id = g.ghost_unit_tenant_id
+                               AND x.cockpit_deployment_ghost_code = g.ghost_unit_code
+                               AND x.cockpit_deployment_status <> 'RITIRATO')
+          ORDER BY g.ghost_unit_level, g.ghost_unit_code LIMIT 1
+         RETURNING cockpit_deployment_id AS id, cockpit_deployment_status AS status`, [s.tenantId]);
+      d = nuovo.rows[0];
+    }
+    if (!d) throw new Error("il tenant HR di prova non ha unità ghost aperte: la prova della decisione non ha su cosa decidere");
+    const url = `/v1/cockpit/ruoli/${d.id}/decisione`;
+
+    // HRMS_MANAGER non ha cockpit:approve: il middleware nega.
+    const hr = await csrfLogin(MANDATO_HR);
+    const no = await suite.app.inject({ method: "POST", url,
+      headers: { cookie: hr.cookie, "x-csrf-token": hr.csrf, "content-type": "application/json" },
+      payload: { decision: "RITIRA", expectedStatus: d.status } });
+    expect(no.statusCode).toBe(403);
+    expect((no.json() as { error: { code: string } }).error.code).toBe("FORBIDDEN");
+
+    const pa = await csrfLogin(PIATTAFORMA);
+    const h = { cookie: pa.cookie, "x-csrf-token": pa.csrf, "content-type": "application/json" };
+    // Senza CSRF non passa.
+    const senza = await suite.app.inject({ method: "POST", url, headers: { cookie: pa.cookie, "content-type": "application/json" },
+      payload: { decision: "RIPROVA", expectedStatus: d.status } });
+    expect(senza.statusCode).toBe(403);
+    // Uno stato visto diverso da quello vero: niente cambia.
+    const altro = d.status === "IN_PROVA" ? "APPROVATO" : "IN_PROVA";
+    const vecchio = await suite.app.inject({ method: "POST", url, headers: h,
+      payload: { decision: altro === "APPROVATO" ? "RIPROVA" : "APPROVA", expectedStatus: altro } });
+    expect(vecchio.statusCode).toBe(409);
+    expect((vecchio.json() as { error: { code: string } }).error.code).toBe("COCKPIT_STATO_CAMBIATO");
+    // Un passaggio che non esiste.
+    const vietato = await suite.app.inject({ method: "POST", url, headers: h,
+      payload: { decision: "APPROVA", expectedStatus: "APPROVATO" } });
+    expect(vietato.statusCode).toBe(409);
+    expect((vietato.json() as { error: { code: string } }).error.code).toBe("COCKPIT_PASSAGGIO_NON_AMMESSO");
+
+    // Le utenze di collaudo sono SERVICE: hanno il permesso ma non sono persone, e la guardia di
+    // 000548 non le lascia decidere. Il servizio lo dice con un 403, non con un 500, e niente cambia.
+    const servizio = await suite.app.inject({ method: "POST", url, headers: h,
+      payload: { decision: d.status === "IN_PROVA" ? "APPROVA" : "RIPROVA", expectedStatus: d.status } });
+    expect(servizio.statusCode).toBe(403);
+    expect((servizio.json() as { error: { code: string } }).error.code).toBe("PERMISSION_DENIED");
+
+    // Andata e ritorno con una persona in forza del tenant, attraverso il servizio (la rotta la
+    // ammette solo con cockpit:approve, provato sopra): lo stato torna com'era e la storia ha due
+    // righe in più con chi ha deciso. Le persone vere non si impersonano, quindi niente login.
+    const persona = await pool.query<{ id: string }>(
+      `SELECT user_id AS id FROM sys.sys_users
+        WHERE user_tenant_id = $1 AND sys.sys_cockpit_persona_in_forza(user_id)
+        ORDER BY user_email LIMIT 1`, [s.tenantId]);
+    const chi = persona.rows[0]?.id;
+    if (!chi) throw new Error("nel tenant HR di prova non c'è una persona in forza");
+    const attore = { userId: chi, tenantId: s.tenantId, roles: ["HRMS_MANAGER" as const] };
+    const prima = await pool.query<{ n: string }>(
+      `SELECT count(*) AS n FROM sys.sys_cockpit_deployment_events WHERE cockpit_deployment_id = $1`, [d.id]);
+    const andata = d.status === "IN_PROVA"
+      ? { decision: "APPROVA" as const, to: "APPROVATO" as const } : { decision: "RIPROVA" as const, to: "IN_PROVA" as const };
+    const ritorno = d.status === "IN_PROVA" ? "RIPROVA" as const : "APPROVA" as const;
+    const a = await cockpitService.decide(attore, d.id, { decision: andata.decision, expectedStatus: d.status as "IN_PROVA" | "APPROVATO" });
+    expect(a.items.find((i) => i.deploymentId === d.id)?.status).toBe(andata.to);
+    await cockpitService.decide(attore, d.id, { decision: ritorno, expectedStatus: andata.to });
+    const ora = await pool.query<{ status: string }>(
+      `SELECT cockpit_deployment_status AS status FROM sys.sys_cockpit_deployments WHERE cockpit_deployment_id = $1`, [d.id]);
+    expect(ora.rows[0]?.status).toBe(d.status);
+    const dopo = await pool.query<{ n: string; by: string }>(
+      `SELECT count(*) AS n, count(*) FILTER (WHERE cockpit_deployment_event_by = $2) AS by
+         FROM sys.sys_cockpit_deployment_events WHERE cockpit_deployment_id = $1`, [d.id, chi]);
+    expect(Number(dopo.rows[0]?.n)).toBe(Number(prima.rows[0]?.n) + 2);
+    expect(Number(dopo.rows[0]?.by)).toBeGreaterThanOrEqual(2);
+  });
+});

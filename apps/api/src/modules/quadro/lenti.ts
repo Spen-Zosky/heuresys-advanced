@@ -15,19 +15,20 @@
  * Le lenti contano persone, posizioni, richieste: mai un nome né un importo individuale. Quelle
  * su rischio d'uscita e retribuzioni girano solo per i mandati HR (`soloMandatoHR`).
  */
+import { nelRegistroCritiche } from "../../lib/posizioni-critiche.js";
 import type { AreaQuadro, Insight } from "@heuresys/shared";
 import { pool } from "../../db/client.js";
 import { contaSegnalazioniAperte } from "../whistleblowing/repository.js";
 
 /* Le persone attive del perimetro. */
-const PP = `pp AS (
+export const PP = `pp AS (
   SELECT u.user_id, u.user_tenant_id FROM sys.sys_users u
    WHERE u.user_status = 'ACTIVE' AND u.user_type IS DISTINCT FROM 'SERVICE'
      AND ($1::uuid[] IS NULL OR u.user_tenant_id = ANY($1::uuid[]))
      AND ($2::uuid[] IS NULL OR u.user_id = ANY($2::uuid[])))`;
 
 /* Le posizioni attive del perimetro: tutto il cliente, o le unità in cui lavora il perimetro. */
-const POS = `pos AS (
+export const POS = `pos AS (
   SELECT p.* FROM sys.sys_positions p
    WHERE p.position_is_active
      AND ($1::uuid[] IS NULL OR p.position_tenant_id = ANY($1::uuid[]))
@@ -44,6 +45,7 @@ const OCCUPATA = `EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a
 
 export interface Lente {
   chiave: string;
+  /** la prima area è la proprietaria: la lente compare solo nelle pagine che aprono quella (e sul cruscotto, che le apre tutte) */
   aree: AreaQuadro[];
   soloMandatoHR?: boolean;
   /** la lente ha senso solo guardando se stessi (area «personale») */
@@ -88,9 +90,9 @@ export const LENTI: Lente[] = [
   /* ---------------- organizzazione e posizioni ---------------- */
   {
     chiave: "posizioni-critiche-scoperte",
-    aree: ["organizzazione", "posizioni"],
+    aree: ["posizioni", "organizzazione"],
     sql: `WITH ${POS} SELECT count(*)::int AS valore, NULL::int AS prima FROM pos
-           WHERE pos.position_criticality IN ('CRITICAL','HIGH') AND NOT ${OCCUPATA}`,
+           WHERE ${nelRegistroCritiche("pos.position_id")} AND NOT ${OCCUPATA}`,
     leggi: (v, _p, L) =>
       v === 0
         ? { tono: "positivo", titolo: L.t("Tutte le posizioni critiche hanno un titolare", "Every critical position has a holder"), dettaglio: L.t("Nessun processo importante è senza una persona che lo presidia.", "No important process is without someone looking after it."), azione: null }
@@ -102,8 +104,26 @@ export const LENTI: Lente[] = [
           },
   },
   {
+    chiave: "alta-criticita-scoperte",
+    aree: ["posizioni", "organizzazione"],
+    sql: `WITH ${POS} SELECT count(*)::int AS valore, NULL::int AS prima FROM pos
+           WHERE pos.position_criticality = 'HIGH' AND NOT ${nelRegistroCritiche("pos.position_id")} AND NOT ${OCCUPATA}`,
+    leggi: (v, _p, L) =>
+      v === 0
+        ? null
+        : {
+            tono: "attenzione",
+            titolo: L.t(
+              `${L.n(v)} ${L.p(v, "posizione di criticità alta è scoperta", "posizioni di criticità alta sono scoperte", "", "")}`,
+              `${L.n(v)} high-criticality ${L.p(v, "", "", "position is unfilled", "positions are unfilled")}`,
+            ),
+            dettaglio: L.t("Non sono fra le posizioni critiche, ma senza titolare rallentano un processo importante.", "They are not critical positions, but without a holder they slow down an important process."),
+            azione: { etichetta: L.t("Vedi le posizioni", "See the positions"), href: "/positions" },
+          },
+  },
+  {
     chiave: "posizioni-scoperte",
-    aree: ["organizzazione", "posizioni"],
+    aree: ["posizioni", "organizzazione"],
     sql: `WITH ${POS} SELECT count(*) FILTER (WHERE NOT ${OCCUPATA})::int AS valore, count(*)::int AS prima FROM pos`,
     leggi: (v, tot, L) =>
       v === 0 || !tot
@@ -120,9 +140,9 @@ export const LENTI: Lente[] = [
   },
   {
     chiave: "critiche-senza-successore",
-    aree: ["organizzazione", "posizioni"],
+    aree: ["posizioni", "organizzazione"],
     sql: `WITH ${POS} SELECT count(*)::int AS valore, NULL::int AS prima FROM pos
-           WHERE pos.position_criticality IN ('CRITICAL','HIGH')
+           WHERE ${nelRegistroCritiche("pos.position_id")}
              AND NOT EXISTS (SELECT 1 FROM sys.sys_succession_pools sp
                                JOIN sys.sys_successor_candidates sc ON sc.successor_candidate_pool_id = sp.succession_pool_id
                               WHERE sp.succession_pool_position_id = pos.position_id)`,
@@ -132,6 +152,27 @@ export const LENTI: Lente[] = [
         : {
             tono: "rischio",
             titolo: L.t(`${L.n(v)} ${L.p(v, "posizione critica non ha", "posizioni critiche non hanno", "", "")} un successore`, `${L.n(v)} critical ${L.p(v, "", "", "position has", "positions have")} no successor`),
+            dettaglio: L.t("Se il titolare lascia, non c'è nessuno preparato a prenderne il posto.", "If the holder leaves, no one is ready to take their place."),
+            azione: { etichetta: L.t("Pianifica la successione", "Plan the succession"), href: "/career-succession" },
+          },
+  },
+  {
+    chiave: "alta-criticita-senza-successore",
+    aree: ["posizioni", "organizzazione"],
+    sql: `WITH ${POS} SELECT count(*)::int AS valore, NULL::int AS prima FROM pos
+           WHERE pos.position_criticality = 'HIGH' AND NOT ${nelRegistroCritiche("pos.position_id")}
+             AND NOT EXISTS (SELECT 1 FROM sys.sys_succession_pools sp
+                               JOIN sys.sys_successor_candidates sc ON sc.successor_candidate_pool_id = sp.succession_pool_id
+                              WHERE sp.succession_pool_position_id = pos.position_id)`,
+    leggi: (v, _p, L) =>
+      v === 0
+        ? null
+        : {
+            tono: "attenzione",
+            titolo: L.t(
+              `${L.n(v)} ${L.p(v, "posizione di criticità alta non ha", "posizioni di criticità alta non hanno", "", "")} un successore`,
+              `${L.n(v)} high-criticality ${L.p(v, "", "", "position has", "positions have")} no successor`,
+            ),
             dettaglio: L.t("Se il titolare lascia, non c'è nessuno preparato a prenderne il posto.", "If the holder leaves, no one is ready to take their place."),
             azione: { etichetta: L.t("Pianifica la successione", "Plan the succession"), href: "/career-succession" },
           },
@@ -226,7 +267,7 @@ export const LENTI: Lente[] = [
   },
   {
     chiave: "certificazioni-in-scadenza",
-    aree: ["persone", "formazione"],
+    aree: ["formazione", "persone"],
     sql: `WITH ${PP} SELECT count(*)::int AS valore, NULL::int AS prima
             FROM sys.sys_user_certifications c JOIN pp ON pp.user_id = c.user_certification_user_id
            WHERE c.user_certification_expires_date BETWEEN current_date AND current_date + 60`,
@@ -382,16 +423,20 @@ export const LENTI: Lente[] = [
   {
     chiave: "approvazioni-in-attesa",
     aree: ["approvazioni"],
-    sql: `SELECT count(*)::int AS valore, NULL::int AS prima FROM sys.sys_approval_requests ar
-           WHERE ar.approval_request_status = 'PENDING' AND $2::uuid[] IS NULL
-             AND ($1::uuid[] IS NULL OR ar.approval_request_tenant_id = ANY($1::uuid[]))`,
+    // conta i passi che aspettano un'azione di chi guarda ($1 = [chi guarda]), non le richieste ancora
+    // aperte: dopo la sua decisione l'avviso torna verde anche se la richiesta aspetta un altro approvatore
+    personale: true,
+    sql: `SELECT count(*)::int AS valore, NULL::int AS prima
+            FROM sys.sys_approval_steps s JOIN sys.sys_approval_requests ar ON ar.approval_request_id = s.approval_step_request_id
+           WHERE s.approval_step_status = 'PENDING' AND ar.approval_request_status = 'PENDING'
+             AND s.approval_step_approver_user_id = ($1::uuid[])[1]`,
     leggi: (v, _p, L) =>
       v === 0
         ? null
         : {
             tono: "informazione",
-            titolo: L.t(`${L.n(v)} ${L.p(v, "richiesta aspetta", "richieste aspettano", "", "")} un'approvazione`, `${L.n(v)} ${L.p(v, "", "", "request is", "requests are")} waiting for approval`),
-            dettaglio: L.t("Sono le decisioni ferme nel flusso di approvazione del cliente.", "These are the decisions stalled in the client's approval flow."),
+            titolo: L.t(`${L.n(v)} ${L.p(v, "richiesta aspetta", "richieste aspettano", "", "")} la tua decisione`, `${L.n(v)} ${L.p(v, "", "", "request is", "requests are")} waiting for your decision`),
+            dettaglio: L.t("Sono i passi di approvazione che toccano a te: una volta decisi, l'avviso torna verde.", "These are the approval steps that are yours: once you decide, the alert turns green."),
             azione: { etichetta: L.t("Approvazioni", "Approvals"), href: "/approvals" },
           },
   },

@@ -6,7 +6,7 @@
 import { pool, withTransaction } from "../../db/client.js";
 import { dominiCheApronoUnaSuperficie } from "../../lib/scope/domains.js";
 import { almenoUnaCellaAperta } from "../../lib/scope/matrix.js";
-import { MANDATI_FUNZIONALI_CON_SUPERFICIE } from "../../lib/scope/mandati.js";
+import { MANDATI_FUNZIONALI_CON_SUPERFICIE, ruoliHannoMandatoPiattaforma } from "../../lib/scope/mandati.js";
 import type { RoleCode } from "../../config/constants.js";
 import { NotFoundError, ForbiddenError, ConflictError, UnprocessableEntityError } from "../../errors/index.js";
 import type {
@@ -65,6 +65,15 @@ export interface SelfActor { userId: string; tenantId: string | null; roles: str
 function requireTenant(a: SelfActor): string {
   if (!a.tenantId) throw new ForbiddenError("Tenant context required");
   return a.tenantId;
+}
+
+/** L'azienda della persona collegata: quella della sessione, o (mandato di piattaforma, senza
+ *  tenant di sessione) quella della sua utenza. Uno zero-uuid non trova niente: elenchi vuoti. */
+async function casaDi(a: SelfActor): Promise<string> {
+  if (a.tenantId) return a.tenantId;
+  const r = await pool.query<{ t: string | null }>(
+    "SELECT user_tenant_id AS t FROM sys.sys_users WHERE user_id = $1", [a.userId]);
+  return r.rows[0]?.t ?? "00000000-0000-0000-0000-000000000000";
 }
 
 /** One submitted answer (zod-validated shape). */
@@ -461,6 +470,20 @@ export const meService = {
     return repo.listMyCareerTargets(pool, actor.userId);
   },
 
+  /** Il mio spazio (Enzo, 7/12/2026, scelta 2B): da dove scelgo l'obiettivo. La mia azienda,
+   *  anche per un mandato di piattaforma (che qui guarda sé stesso). */
+  async listCareerCandidates(actor: SelfActor) {
+    return repo.listMyCareerCandidates(pool, actor.userId, await casaDi(actor), 10);
+  },
+
+  async listLearningCandidates(actor: SelfActor) {
+    return repo.listMyLearningCandidates(pool, actor.userId, await casaDi(actor));
+  },
+
+  async listSkillCandidates(actor: SelfActor) {
+    return repo.listMySkillCandidates(pool, actor.userId, await casaDi(actor));
+  },
+
   async addCareerTarget(actor: SelfActor, body: CreateMeCareerTargetBody) {
     const tenantId = requireTenant(actor);
     if (!(await repo.positionInTenant(pool, body.positionId, tenantId))) {
@@ -595,6 +618,11 @@ export const meService = {
    *  the resolving actor (FK isolation, never from request input); null tenant is allowed (the
    *  column is nullable for platform-scoped users). */
   async updatePreferences(actor: SelfActor, patch: UpdateUserPreferenceBody): Promise<UserPreference> {
+    // L'ordine dei gruppi della barra laterale lo gestisce solo il ruolo PLATFORM_ADMIN (decisione di
+    // Enzo, 2026-11-29): il divieto sta anche qui, non solo nell'interfaccia. Tema, lingua e il ritorno all'ordine standard (null) restano di tutti.
+    if (patch.sidebarOrder != null && !ruoliHannoMandatoPiattaforma(actor.roles as RoleCode[])) {
+      throw new ForbiddenError("Sidebar order is managed by PLATFORM_ADMIN only", "SIDEBAR_ORDER_ADMIN_ONLY");
+    }
     return repo.upsertPreferences(pool, actor.userId, actor.tenantId, patch);
   },
 

@@ -48,7 +48,7 @@ function totp(base32: string): string {
 
 interface Sessione { cookie: string; csrf: string; nata: number }
 
-async function entra(email: string): Promise<Sessione> {
+async function entra(email: string, ruolo: string | undefined): Promise<Sessione> {
   const password = passwordFor(email);
   const passo = (corpo: object) =>
     fetch(`${API}/v1/auth/login`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email, password, ...corpo }) });
@@ -56,6 +56,18 @@ async function entra(email: string): Promise<Sessione> {
   let j = (await r.json()) as { status?: string; challengeToken?: string; code?: string };
   if (j.status === "mfa_required" && j.challengeToken) {
     r = await passo({ challengeToken: j.challengeToken, mfaCode: totp(totpSecretFor(email)) });
+    j = (await r.json()) as { status?: string; code?: string };
+  }
+  if (j.status === "role_selection_required") {
+    // ADR-0066 D2: chi ha più ruoli sceglie il profilo; quello della batteria è in profili.ts.
+    if (!ruolo) throw new Error(`login di ${email}: ha più profili, e la batteria non ne dichiara uno`);
+    const prima = (r.headers.getSetCookie?.() ?? []).map((c) => c.split(";")[0]!);
+    const csrf0 = prima.find((c) => c.startsWith("hrx_csrf="))?.slice("hrx_csrf=".length) ?? "";
+    r = await fetch(`${API}/v1/auth/active-role`, {
+      method: "POST",
+      headers: { "content-type": "application/json", cookie: prima.join("; "), "x-csrf-token": csrf0 },
+      body: JSON.stringify({ roleCode: ruolo }),
+    });
     j = (await r.json()) as { status?: string; code?: string };
   }
   if (j.status !== "success") throw new Error(`login di ${email} fallito: HTTP ${r.status} ${j.status ?? j.code ?? ""}`);
@@ -66,14 +78,14 @@ async function entra(email: string): Promise<Sessione> {
 
 // La conferma del secondo fattore vale 15 minuti (ADR-0050 D5): si rientra prima.
 const sessioni = new Map<string, Promise<Sessione>>();
-async function sessione(email: string): Promise<Sessione> {
+async function sessione(email: string, ruolo?: string): Promise<Sessione> {
   const c = sessioni.get(email);
   if (c) {
     const s = await c;
     if (Date.now() - s.nata < 10 * 60_000) return s;
-    if (sessioni.get(email) !== c) return sessione(email);
+    if (sessioni.get(email) !== c) return sessione(email, ruolo);
   }
-  const nuova = entra(email);
+  const nuova = entra(email, ruolo);
   nuova.catch(() => sessioni.delete(email));
   sessioni.set(email, nuova);
   return nuova;
@@ -89,7 +101,7 @@ async function poni(d: Domanda): Promise<Omit<Riga, "giusta" | "motivo">> {
   let conversazione = "";
   let guasto: string | undefined;
   try {
-    const s = await sessione(PROFILI[d.profilo]!.email);
+    const s = await sessione(PROFILI[d.profilo]!.email, PROFILI[d.profilo]!.ruolo);
     const r = await fetch(`${GATEWAY}/agent`, {
       method: "POST",
       headers: { "content-type": "application/json", cookie: s.cookie },

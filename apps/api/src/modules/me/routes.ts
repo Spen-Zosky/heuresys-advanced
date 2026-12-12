@@ -10,8 +10,9 @@
  *   - Routes here use `requirePermission(":self")` perms from the seed.
  */
 import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
-import { QuadroQuerySchema, QuadroResponseSchema, RubricaResponseSchema } from "@heuresys/shared";
+import { RisoluzioneParamsSchema, RisoluzioneQuerySchema, RisoluzioneResponseSchema, QuadroQuerySchema, QuadroResponseSchema, RubricaResponseSchema, CreateMeRequestBodySchema, MeRequestListResponseSchema, MeRequestSubmittedSchema } from "@heuresys/shared";
 import { areeDa, leggiQuadro } from "../quadro/service.js";
+import { leggiRisoluzione } from "../quadro/risoluzione.js";
 import { leggiRubrica } from "../rubrica/repository.js";
 import { organigrammaDi } from "../organigramma/service.js";
 import { OrganigrammaQuerySchema, OrganigrammaResponseSchema } from "@heuresys/shared";
@@ -23,6 +24,7 @@ import {
   MeGapClosureResponseSchema, EvidenceSubjectQuerySchema, EvidenceListResponseSchema,
   MeSkillsResponseSchema, MeSkillEvidenceSchema, CreateMeSelfAssessmentBodySchema,
   MeSkillPossessionResponseSchema,
+  MeCareerCandidatesResponseSchema, MeLearningCandidatesResponseSchema, MeSkillCandidatesResponseSchema,
   MeSurveysResponseSchema, MeSurveyDetailSchema,
   SubmitMeSurveyResponseBodySchema, SubmitMeSurveyResultSchema, MeSurveyIdParamSchema,
   MeLearningResponseSchema, MeLearningAssignmentSchema, CreateMeEnrollmentBodySchema,
@@ -69,6 +71,7 @@ import { meService, type SelfActor } from "./service.js";
 import { gdprService } from "../gdpr/service.js";
 import { actorFromRequest } from "../../lib/actor.js";
 import { timeOffService } from "../time-off/service.js";
+import { meRequestsService } from "../me-requests/service.js";
 import { userTimelineService } from "../user-timeline/service.js";
 import { teamsService } from "../teams/service.js";
 import { delegationsService } from "../delegations/service.js";
@@ -164,6 +167,18 @@ export const meRoutes: FastifyPluginAsyncZod = async (app) => {
     schema: { body: CreateMeTimeOffRequestBodySchema, response: { 200: MeTimeOffRequestSubmittedSchema } },
   }, async (req) => timeOffService.submitOwnRequest(actorFromRequest(req), req.body));
 
+  // Gruppo 4b delle pagine mancanti: le richieste della persona (certificati, note spese, richieste
+  // generiche) come richieste di approvazione, e il loro elenco con le ferie. Pavimento I17: solo le proprie.
+  app.get("/requests", {
+    preHandler: [requirePermission("user_profile:read:self")],
+    schema: { response: { 200: MeRequestListResponseSchema } },
+  }, async (req) => meRequestsService.listOwn(actorFromRequest(req)));
+
+  app.post("/requests", {
+    preHandler: [app.verifyCsrf, requirePermission("user_profile:update:self")],
+    schema: { body: CreateMeRequestBodySchema, response: { 200: MeRequestSubmittedSchema } },
+  }, async (req) => meRequestsService.submit(actorFromRequest(req), req.body));
+
   // D5 (#49): la propria storia. Pavimento I17 — il filtro e' l'identita' di
   // chi chiede, non il suo posto nell'organigramma.
   app.get("/timeline", {
@@ -193,6 +208,12 @@ export const meRoutes: FastifyPluginAsyncZod = async (app) => {
     preHandler: [requirePermission("skill:read:self")],
     schema: { response: { 200: MeSkillPossessionResponseSchema } },
   }, async (req) => meService.listSkillPossession(selfActor(req)));
+
+  // Il mio spazio (scelta 2B): le competenze che posso autovalutare, solo mie.
+  app.get("/skills/candidates", {
+    preHandler: [requirePermission("skill:read:self")],
+    schema: { response: { 200: MeSkillCandidatesResponseSchema } },
+  }, async (req) => meService.listSkillCandidates(selfActor(req)));
 
   app.post("/skills/self-assessments", {
     preHandler: [app.verifyCsrf, requirePermission("skill:self_assess")],
@@ -242,6 +263,12 @@ export const meRoutes: FastifyPluginAsyncZod = async (app) => {
     schema: { response: { 200: MeLearningResponseSchema } },
   }, async (req) => meService.listLearning(selfActor(req)));
 
+  // Il mio spazio (scelta 2B): i percorsi della mia posizione e delle sue competenze.
+  app.get("/learning/catalogue", {
+    preHandler: [requirePermission("learning:read:self")],
+    schema: { response: { 200: MeLearningCandidatesResponseSchema } },
+  }, async (req) => meService.listLearningCandidates(selfActor(req)));
+
   app.post("/learning/enrollments", {
     preHandler: [app.verifyCsrf, requirePermission("learning:enroll:self")],
     schema: { body: CreateMeEnrollmentBodySchema, response: { 201: MeLearningAssignmentSchema } },
@@ -276,6 +303,12 @@ export const meRoutes: FastifyPluginAsyncZod = async (app) => {
     preHandler: [requirePermission("career_succession:read:self")],
     schema: { response: { 200: MeCareerResponseSchema } },
   }, async (req) => meService.listCareerTargets(selfActor(req)));
+
+  // Il mio spazio (Enzo, 7/12/2026, scelta 2B): l'elenco da cui scelgo l'obiettivo, solo mio.
+  app.get("/career/target-candidates", {
+    preHandler: [requirePermission("career_succession:read:self")],
+    schema: { response: { 200: MeCareerCandidatesResponseSchema } },
+  }, async (req) => meService.listCareerCandidates(selfActor(req)));
 
   app.post("/career/target-positions", {
     preHandler: [app.verifyCsrf, requirePermission("career:request_target:self")],
@@ -504,6 +537,16 @@ export const meRoutes: FastifyPluginAsyncZod = async (app) => {
     leggiQuadro(actorFromRequest(req), areeDa(req.query.aree), (chiave, errore) =>
       req.log.warn({ chiave, err: errore }, "quadro: lente non calcolata"), req.query.lingua));
 
+  // Il percorso di risoluzione di un avviso del quadro (2026-12-02): elementi e azioni eseguibili.
+  app.get("/quadro/:chiave/risoluzione", {
+    preHandler: [requirePermission("user_profile:read:self")],
+    schema: { params: RisoluzioneParamsSchema, querystring: RisoluzioneQuerySchema, response: { 200: RisoluzioneResponseSchema, 404: z.object({ error: z.string() }) } },
+  }, async (req, reply) => {
+    const r = await leggiRisoluzione(actorFromRequest(req), req.params.chiave, req.query.lingua ?? "it");
+    if (!r) return reply.code(404).send({ error: "avviso_sconosciuto" });
+    return r;
+  });
+
   app.get("/delegations", {
     preHandler: [requirePermission("approval:read:self")],
     schema: { response: { 200: MeDelegationsResponseSchema } },
@@ -600,12 +643,12 @@ export const meRoutes: FastifyPluginAsyncZod = async (app) => {
   app.get("/content", {
     preHandler: [requirePermission("me:content:read")],
     schema: { querystring: MeContentFilterSchema, response: { 200: ContentDocumentListResponseSchema } },
-  }, async (req) => contentService.listPublishedForMe(selfActor(req).tenantId, req.query));
+  }, async (req) => contentService.listPublishedForMe(actorFromRequest(req), req.query));
 
   app.get("/content/:id", {
     preHandler: [requirePermission("me:content:read")],
     schema: { params: ContentIdParamSchema, response: { 200: ContentDocumentDetailResponseSchema } },
-  }, async (req) => contentService.getPublishedForMe(selfActor(req).tenantId, req.params.id));
+  }, async (req) => contentService.getPublishedForMe(actorFromRequest(req), req.params.id));
 
   // ESS media serve (cap④ CMS P3 close, S982): the media of PUBLISHED documents
   // in the caller's tenant. Same blob store as the admin surface; the guard is
@@ -622,7 +665,7 @@ export const meRoutes: FastifyPluginAsyncZod = async (app) => {
   app.get("/content/:id/media", {
     preHandler: [requirePermission("me:content:read")],
     schema: { params: ContentMediaDocParamSchema, response: { 200: ListContentMediaResponseSchema } },
-  }, async (req) => meMediaService.listForPublishedDocument(meTenant(req), req.params.id));
+  }, async (req) => meMediaService.listForPublishedDocument(meTenant(req), req.params.id, actorFromRequest(req)));
 
   // Binary stream — no zod response schema (passthrough). Images are served
   // INLINE (handbook embeds render them); everything else stays attachment.
@@ -645,6 +688,7 @@ export const meRoutes: FastifyPluginAsyncZod = async (app) => {
     const { row, stream } = await meMediaService.resolveForDownloadPublished(
       meTenant(req),
       req.params.mediaId,
+      actorFromRequest(req),
     );
     const safeName = row.filename.replace(/[^\w.\- ]+/g, "_");
     const disposition = row.mime.startsWith("image/") ? "inline" : "attachment";

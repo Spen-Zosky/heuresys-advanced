@@ -24,7 +24,7 @@
     "attachments": "Attachments"
   },
   "landing": {
-    "title": "My area",
+    "title": "My HR",
     "description": "Your personal overview: position, learning and development gaps.",
     "greeting": "Hi, {{name}}",
     "rolesLabel": "Roles: {{roles}}",
@@ -102,7 +102,7 @@
     "risk": {
       "none": "No data",
       "error": "Could not load risk data.",
-      "flightTitle": "Flight risk",
+      "flightTitle": "Attrition risk",
       "value": "Value",
       "band": "Band",
       "model": "Model",
@@ -131,14 +131,8 @@
   },
   "careerTarget": {
     "back": "← My career",
-    "title": "Declare career goal",
-    "description": "Select the position you want to reach; the request will be reviewed by your manager.",
-    "cardTitle": "New target position",
-    "filterLabel": "Search position",
-    "filterPlaceholder": "Type to filter…",
-    "positionLabel": "Position",
-    "selectPlaceholder": "— Select —",
-    "moreResults": "Showing {{shown}} of {{total}} positions — refine your search.",
+    "title": "Career goal",
+    "description": "The positions that mean growth for you, in role and pay: choose the one you aim for and when, and the proposal goes to your manager.",
     "positionRequired": "Position required.",
     "errorSubmit": "Error during submission.",
     "success": "Goal recorded. It will be reviewed by your manager.",
@@ -150,7 +144,35 @@
       "SHORT_TERM": "Short term",
       "MEDIUM_TERM": "Medium term",
       "LONG_TERM": "Long term"
-    }
+    },
+    "perTe": "For you",
+    "perTeDesc": "The positions that mean growth for you: the role you report to, the succession plans you are a candidate in, the next steps of your paths and compatible positions in a higher band.",
+    "perTeDaPosizione": "From your position: {{posizione}}",
+    "colChoose": "Choice",
+    "colPosition": "Position",
+    "colWhy": "Why",
+    "whyStep": "step {{step}} of your path",
+    "whyCompatible": "compatible with your profile",
+    "errorLoad": "Unable to load the positions for you.",
+    "emptyTitle": "No growth for you yet",
+    "emptyDesc": "Your company has no position in a higher band or role linked to yours yet: no role above, no succession plan, no path.",
+    "caption": "Positions that mean growth for you",
+    "leadership": "You lead a unit: we only propose the role above, the succession plans and the steps that lead higher.",
+    "colJump": "Band step",
+    "colDistance": "Distance",
+    "colFirstStep": "First step",
+    "whySuperior": "your direct manager",
+    "whySuperiorSuccession": "your direct manager, and you are in its succession plan, {{prontezza}}",
+    "whySuccession": "succession plan",
+    "whySuccessionReady": "succession plan, {{prontezza}}",
+    "whyStepPath": "step {{step}} of the path “{{percorso}}”",
+    "jumpPct": "+{{pct}} on the band midpoint",
+    "jumpRole": "same band, higher role level",
+    "distance": "{{coperte}} of {{richieste}}",
+    "distanceDesc": "skills at the required level",
+    "distanceNone": "skills not declared",
+    "firstStep": "{{competenza}} ({{livello}})",
+    "firstStepNone": "you already have all the skills"
   },
   "certifications": {
     "title": "My certifications",
@@ -206,7 +228,7 @@
     "caption": "Documents list"
   },
   "gaps": {
-    "title": "My gaps",
+    "title": "My skill gaps",
     "description": "Open development gaps on your skills.",
     "count": "{{count}} open",
     "count_one": "{{count}} open",
@@ -223,7 +245,7 @@
     "gapSize": "gap {{value}}"
   },
   "timeOff": {
-    "title": "Time off",
+    "title": "Time off & leave",
     "description": "Your balances, new absence requests and the approved history.",
     "balancesTitle": "Your balances",
     "balancesEmpty": "No leave balance available.",
@@ -319,7 +341,7 @@
     }
   },
   "surveys": {
-    "title": "Surveys",
+    "title": "My surveys",
     "description": "Surveys assigned to you.",
     "count": "{{count}} surveys",
     "count_one": "{{count}} survey",
@@ -383,28 +405,30 @@
   "catalogue": {
     "back": "← My paths",
     "title": "Path catalog",
-    "description": "Browse the available learning paths and enroll.",
-    "count": "{{count}} available paths",
-    "count_one": "{{count}} available path",
-    "filterPlaceholder": "Search by name or code…",
+    "description": "The learning paths that concern you: enroll in the ones you need.",
+    "count": "{{count}} paths for you",
+    "count_one": "{{count}} path for you",
     "colPath": "Path",
     "colCode": "Code",
-    "colScope": "Scope",
-    "global": "Global",
-    "tenant": "Tenant",
     "colAction": "Action",
     "enroll": "Enroll",
     "enrolling": "…",
     "errorMessage": "Unable to load the catalog.",
     "emptyTitle": "No path",
-    "emptyDesc": "No path matches the filter.",
+    "emptyDesc": "Your position requires no paths and no path develops its skills.",
     "caption": "Learning paths catalog",
     "errorEnroll": "Error during enrollment.",
     "enrolledConfirm": "Enrollment confirmed for {{path}}.",
-    "alreadyAssigned": "Already assigned"
+    "alreadyAssigned": "Already assigned",
+    "colWhy": "Why",
+    "whyMandatory": "mandatory for your position",
+    "whyRecommended": "recommended for your position",
+    "whySkills": "Develops: {{skills}}",
+    "perTeDesc": "The paths your position requires and the ones that develop the skills it needs.",
+    "perTeDaPosizione": "The paths {{posizione}} requires and the ones that develop the skills it needs."
   },
   "matching": {
-    "title": "Compatible occupations",
+    "title": "Matching occupations",
     "description": "The ESCO occupations most aligned with your skill profile.",
     "count": "{{count}} occupations",
     "count_one": "{{count}} occupation",
@@ -417,18 +441,35 @@
     "emptyEvidenceTitle": "Profile not analyzable yet",
     "emptyEvidenceDesc": "Add skill evidence to see compatible ESCO occupations.",
     "caption": "Compatible ESCO occupations",
+    "ricerca": {
+      "titolo": "Search your matches",
+      "sottotitolo": "Searches only the occupations, positions and roles that match you, never the whole catalog.",
+      "segnaposto": "e.g. payroll, compensation, branch…",
+      "cerca": "Search",
+      "colTrovato": "Found among yours",
+      "colTipo": "Type",
+      "colAffinita": "Affinity",
+      "tipoOccupazione": "Occupation",
+      "tipoPosizione": "Position",
+      "tipoRuolo": "Role",
+      "vuotoTitolo": "No match",
+      "vuotoDesc": "Nothing among your matches contains «{{testo}}».",
+      "didascalia": "Search results among your matches"
+    },
     "positions": {
       "title": "Compatible positions",
+      "sottotitolo": "Among your company's positions, only those that mean a higher band or role for you.",
       "colPosition": "Position",
       "colScore": "Role affinity",
-      "emptyDesc": "No position matches your profile at the moment."
+      "emptyDesc": "No growth position matches your profile at the moment."
     },
     "jobRoles": {
       "title": "Compatible roles",
+      "sottotitolo": "Among your company's roles, only those that lead to a growth position for you.",
       "colRole": "Role",
       "colSeniority": "Seniority",
       "colScore": "Affinity",
-      "emptyDesc": "No role matches your profile at the moment."
+      "emptyDesc": "No growth role matches your profile at the moment."
     }
   },
   "positions": {
@@ -772,14 +813,8 @@
   },
   "selfAssessment": {
     "back": "← My skills",
-    "title": "Skill self-assessment",
+    "title": "Skills self-assessment",
     "description": "Declare your proficiency level on a skill; the assessment will be reviewed by your manager.",
-    "cardTitle": "New declaration",
-    "filterLabel": "Search skill",
-    "filterPlaceholder": "Type to filter…",
-    "skillLabel": "Skill",
-    "selectPlaceholder": "— Select —",
-    "moreResults": "Showing {{shown}} of {{total}} skills — refine your search.",
     "skillRequired": "Skill required.",
     "levelLabel": "Level",
     "scoreLabel": "Score (0-100, optional)",
@@ -795,7 +830,19 @@
       "COMPETENT": "Competent",
       "PROFICIENT": "Proficient",
       "EXPERT": "Expert"
-    }
+    },
+    "perTe": "For you",
+    "perTeDesc": "The skills your position requires, most critical first, and the ones you already have.",
+    "perTeDaPosizione": "The skills your position, {{posizione}}, requires, most critical first, and the ones you already have.",
+    "colChoose": "Choice",
+    "colSkill": "Skill",
+    "colRequired": "Required level",
+    "colCurrent": "Your level",
+    "none": "Not stated",
+    "errorLoad": "Unable to load your skills.",
+    "emptyTitle": "No skills to assess",
+    "emptyDesc": "Your position declares no skills and you have none recorded yet.",
+    "caption": "Skills you can self-assess"
   },
   "team": {
     "title": "My team",
@@ -874,7 +921,7 @@
     "noProcess": "No process"
   },
   "performance": {
-    "title": "My performance reviews",
+    "title": "My reviews",
     "description": "The reviews that have been shared with you.",
     "count": "{{count}} reviews",
     "count_one": "{{count}} review",
@@ -891,7 +938,7 @@
     "colPotential": "Potential"
   },
   "delegations": {
-    "title": "Delegations",
+    "title": "My delegations",
     "description": "The activities you entrust to someone in your chain, and those entrusted to you. Every action taken on someone else's behalf stays signed.",
     "error": "Unable to load delegations.",
     "proposals": {
@@ -1010,5 +1057,74 @@
       "soloConDati": "Only sections with data",
       "aggiorna": "Refresh"
     }
+  },
+  "meRequests": {
+    "title": "My requests",
+    "description": "Certificates, expense claims and requests to the company, together with leave: where they stand and who decides.",
+    "error": "Your requests could not be loaded.",
+    "tabs": {
+      "list": "Requests",
+      "new": "New request"
+    },
+    "emptyTitle": "No requests",
+    "emptyDesc": "You have not made any requests yet. You can make one from the New request tab.",
+    "count_one": "{{n}} request, {{aperte}} pending",
+    "count_other": "{{n}} requests, {{aperte}} pending",
+    "fields": {
+      "request": "Request",
+      "kind": "Type",
+      "sent": "Sent on",
+      "amount": "Amount",
+      "decides": "Who decides",
+      "status": "Status",
+      "certificate": "Certificate",
+      "expenseDate": "Expense date",
+      "category": "Category",
+      "amountEur": "Amount in euros",
+      "subject": "Subject",
+      "note": "Notes (optional)",
+      "description": "Description"
+    },
+    "kinds": {
+      "CERTIFICATO": "Certificate",
+      "NOTA_SPESE": "Expense claim",
+      "RICHIESTA_GENERICA": "General request",
+      "FERIE_PERMESSI": "Leave"
+    },
+    "routing": {
+      "CERTIFICATO": "The request goes to the HR Department: one approval from the people in charge is enough, and it is rejected only if all of them reject it.",
+      "NOTA_SPESE": "The expense claim goes to your direct manager.",
+      "RICHIESTA_GENERICA": "The request goes to the HR Department: one approval from the people in charge is enough, and it is rejected only if all of them reject it."
+    },
+    "certificates": {
+      "SERVIZIO": "Certificate of employment",
+      "RETRIBUZIONE": "Salary certificate",
+      "CERTIFICAZIONE_UNICA": "Annual tax statement (Certificazione Unica)"
+    },
+    "categories": {
+      "TRASFERTA": "Business trip",
+      "VITTO": "Meals",
+      "ALLOGGIO": "Accommodation",
+      "TRASPORTO": "Transport",
+      "ALTRO": "Other"
+    },
+    "manyApprovers_one": "{{first}} and one other person",
+    "manyApprovers_other": "{{first}} and {{n}} other people",
+    "submit": "Send the request",
+    "submitting": "Sending…",
+    "submitted": "Request sent. Decides: {{approvers}}.",
+    "trackLink": "Follow it in approvals",
+    "submitError": "The request could not be sent. Please try again.",
+    "noApprover": "There is nobody to send this request to: your direct manager or the HR Department could not be found. Please tell the HR office.",
+    "expenseOf": "{{category}} on {{date}}",
+    "leaveOf": "{{type}} from {{from}} to {{to}}",
+    "timeOffHint": "Leave is requested from its own page:",
+    "timeOffLink": "Leave"
+  },
+  "notificationsPage": {
+    "title": "Notifications",
+    "description": "How notifications reach you, type by type: in the Inbox, by email or both.",
+    "inboxHint": "The notifications you received are in the",
+    "inboxLink": "Inbox"
   }
 }

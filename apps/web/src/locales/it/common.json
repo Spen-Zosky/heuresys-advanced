@@ -98,6 +98,17 @@
     },
     "logout": {
       "title": "Esci"
+    },
+    "profilo": {
+      "titolo": "Scegli il profilo",
+      "sottotitolo": "Hai più ruoli: scegli con quale vuoi lavorare in questa sessione.",
+      "caricamento": "Caricamento dei profili…",
+      "ultimo": "Usato l'ultima volta",
+      "attivo": "Profilo attuale",
+      "inCorso": "Accesso con il profilo scelto in corso…",
+      "errore": "Non è stato possibile aprire la sessione con questo profilo. Riprova.",
+      "nota": "Vedrai pagine, dati e strumenti del solo profilo scelto. Per cambiarlo, esci e rientra.",
+      "esci": "Esci"
     }
   },
   "semanticSearch": {
@@ -909,6 +920,34 @@
       "ON_HOLD": "Sospeso",
       "COMPLETED": "Concluso",
       "CANCELLED": "Annullato"
+    },
+    "predictionType": {
+      "TURNOVER": "Rischio di uscita",
+      "PERFORMANCE": "Prestazione attesa",
+      "GENERIC": "Altra previsione"
+    },
+    "predictionLabel": {
+      "low": "Basso",
+      "medium": "Medio",
+      "high": "Alto",
+      "critical": "Critico",
+      "low_risk": "Rischio basso",
+      "medium_risk": "Rischio medio",
+      "high_risk": "Rischio alto",
+      "critical_risk": "Rischio critico"
+    },
+    "predictiveModelType": {
+      "classification": "Classificazione",
+      "regression": "Regressione",
+      "clustering": "Raggruppamento",
+      "timeseries": "Serie storica",
+      "other": "Altro"
+    },
+    "predictiveModelStatus": {
+      "draft": "Bozza",
+      "active": "Attivo",
+      "archived": "Archiviato",
+      "deprecated": "Superato"
     }
   },
   "masked": "nascosto per il tuo profilo",
@@ -1113,7 +1152,31 @@
       "MATERIALIZZAZIONE": "Materializzata"
     }
   },
+  "biblioteca": {
+    "nonTrovato": "Documento non trovato o non visibile per te",
+    "descrizione": "Documento della biblioteca dell'assistente, nelle parti che l'assistente legge e cita.",
+    "contesto": "Documento della biblioteca «{{titolo}}»",
+    "scaffale": {
+      "PIATTAFORMA": "Piattaforma",
+      "TENANT": "Organizzazione",
+      "PERSONE": "Persone"
+    },
+    "tipo": {
+      "wiki": "Wiki",
+      "adr": "Decisione di architettura",
+      "guida": "Guida",
+      "concetto": "Concetto",
+      "altro": "Documento"
+    }
+  },
   "agente": {
+    "pulsante": {
+      "chiedi": "Chiedi a Heuresys AI",
+      "lavoro": "Sta lavorando…",
+      "decisione": "Una decisione per te",
+      "etichetta": "AI",
+      "etichettaLavoro": "AI…"
+    },
     "nome": "Assistente",
     "cronologia": "Conversazioni",
     "mostraCronologia": "Mostra le conversazioni",
@@ -1135,6 +1198,18 @@
     "domanda": "La tua domanda",
     "domandaSegnaposto": "Scrivi una domanda…",
     "aiutoInvio": "Invio per inviare, Maiusc+Invio per andare a capo",
+    "allega": "Porta un documento PDF all'assistente",
+    "allegaTitolo": "Preparare una bozza di documento con «{{file}}»?",
+    "allegaTesto": "Il file si allega a una bozza nuova, che vedi solo tu e chi gestisce i documenti. L'assistente lo legge e ti propone titolo, sintesi e pubblico: la bozza resta bozza finché non confermi la pubblicazione.",
+    "allegaConferma": "Prepara la bozza",
+    "allegaInCorso": "Caricamento in corso…",
+    "allegaAnnulla": "Annulla",
+    "allegaErrore": "Il documento non si è potuto caricare. Riprova o caricalo dalla pagina dei documenti.",
+    "allegaSoloPdf": "Si possono portare solo documenti PDF.",
+    "allegaTroppoGrande": "Il file supera i 10 MB.",
+    "allegaNotaVersione": "Bozza creata dall'assistente con il file allegato",
+    "allegaContesto": "Bozza del documento «{{file}}»",
+    "allegaRichiesta": "Ho allegato «{{file}}» a una bozza di documento. Leggine il testo e proponimi titolo, tipo, una sintesi di poche righe e il pubblico adatto. Non pubblicare niente senza che io lo confermi.",
     "avvisoErrore": "La risposta si è interrotta per un errore. Riprova.",
     "avvisoLimite": "La risposta si è fermata perché ha raggiunto il tempo massimo. Puoi continuare la conversazione.",
     "apriContenuto": "Apri",
@@ -1149,6 +1224,7 @@
     "fonti": "Fonti",
     "fonteDato": "Dato letto",
     "fonteRegola": "Regola applicata",
+    "fonteDocumento": "Documento della biblioteca",
     "fontePagina": "Pagina",
     "fonteSenzaDettaglio": "Nessun dettaglio ulteriore per questa fonte.",
     "fonteApriPagina": "Apri la pagina",
@@ -1428,7 +1504,7 @@
       "interviewerUserId": "Chi conduce il colloquio",
       "isActive": "Attivo",
       "isAnonymous": "Anonimo",
-      "isCritical": "Critico",
+      "isCritical": "Critica per la successione",
       "isDefault": "Predefinito",
       "isGlobal": "Comune a tutte le aziende",
       "isOptional": "Facoltativo",
@@ -1620,7 +1696,18 @@
       "requestId": "Richiesta",
       "stepId": "Passo",
       "surveyId": "Questionario",
-      "versionId": "Versione"
+      "versionId": "Versione",
+      "horizonsMonths": "Orizzonti in mesi",
+      "draws": "Estrazioni della simulazione",
+      "annualExitRate": "Tasso di uscita annuo imposto",
+      "positionIds": "Posizioni",
+      "constraints": "Vincoli",
+      "maxMoves": "Numero massimo di spostamenti",
+      "maxReadinessMonths": "Prontezza massima in mesi",
+      "protectCritical": "Proteggi le posizioni critiche",
+      "certificate": "Certificato",
+      "expenseDate": "Data della spesa",
+      "criticalityRationale": "Motivazione della criticità"
     },
     "valori": {
       "ACCEPTED": "Accettata",
@@ -1908,13 +1995,99 @@
       "XL": "Molto grande",
       "XS": "Micro",
       "YEARLY": "Annuale",
-      "YES": "Sì"
-    }
+      "YES": "Sì",
+      "SERVIZIO": "Certificato di servizio",
+      "RETRIBUZIONE": "Certificato di retribuzione",
+      "CERTIFICAZIONE_UNICA": "Certificazione Unica",
+      "TRASFERTA": "Trasferta",
+      "VITTO": "Vitto",
+      "ALLOGGIO": "Alloggio",
+      "TRASPORTO": "Trasporto",
+      "ALTRO": "Altro"
+    },
+    "assistenteNonRaggiungibile": "L'assistente non è raggiungibile in questo momento: il suo motore non risponde. Riprova fra qualche minuto; se continua, segnalalo all'amministratore.",
+    "comprimiElenco": "Comprimi l'elenco delle conversazioni",
+    "espandiElenco": "Espandi l'elenco delle conversazioni",
+    "vistaAttive": "Attive",
+    "vistaArchiviate": "Archiviate",
+    "archivioVuoto": "Non hai conversazioni archiviate.",
+    "selezionaTutto": "Seleziona tutto",
+    "annullaSelezione": "Annulla selezione",
+    "selezionaConversazione": "Seleziona «{{titolo}}»",
+    "selezionate_one": "{{count}} selezionata",
+    "selezionate_other": "{{count}} selezionate",
+    "archivia": "Archivia",
+    "ripristina": "Ripristina",
+    "elimina": "Elimina",
+    "annulla": "Annulla",
+    "archiviando": "Archiviazione in corso…",
+    "ripristinando": "Ripristino in corso…",
+    "eliminando": "Eliminazione in corso…",
+    "archiviate_one": "{{count}} conversazione archiviata.",
+    "archiviate_other": "{{count}} conversazioni archiviate.",
+    "ripristinate_one": "{{count}} conversazione ripristinata.",
+    "ripristinate_other": "{{count}} conversazioni ripristinate.",
+    "eliminate_one": "{{count}} conversazione eliminata.",
+    "eliminate_other": "{{count}} conversazioni eliminate.",
+    "saltate_one": "{{count}} è rimasta com'era perché l'assistente ci sta ancora lavorando.",
+    "saltate_other": "{{count}} sono rimaste com'erano perché l'assistente ci sta ancora lavorando.",
+    "gestioneErrore": "Operazione non riuscita: {{messaggio}}",
+    "eliminaTitolo_one": "Eliminare la conversazione?",
+    "eliminaTitolo_other": "Eliminare {{count}} conversazioni?",
+    "eliminaTesto_one": "La conversazione e tutto ciò che contiene spariscono per sempre e non si possono recuperare. Se vuoi solo toglierla dall'elenco, archiviala.",
+    "eliminaTesto_other": "Le {{count}} conversazioni e tutto ciò che contengono spariscono per sempre e non si possono recuperare. Se vuoi solo toglierle dall'elenco, archiviale.",
+    "eliminaConferma_one": "Elimina",
+    "eliminaConferma_other": "Elimina {{count}} conversazioni"
   },
   "dettaglio": {
     "riga": "Dettaglio della riga"
   },
+  "miaPosizione": {
+    "title": "La mia posizione",
+    "description": "Dove stai nell'organizzazione: la catena delle unità dalla Direzione Generale alla tua, e la linea di riporto fino alla tua posizione. Calcolata dai dati di oggi.",
+    "posizione": "Posizione",
+    "unita": "Unità",
+    "riportiA": "Riporti a",
+    "tiRiportano": "Ti riportano",
+    "nessuno": "nessuno",
+    "posizioni_one": "{{count}} posizione",
+    "posizioni_other": "{{count}} posizioni",
+    "altrePosizioni_one": "Hai anche un'altra posizione: qui è disegnata quella in cui guidi un'unità, o la prima.",
+    "altrePosizioni_other": "Hai anche altre {{count}} posizioni: qui è disegnata quella in cui guidi un'unità, o la prima.",
+    "legenda": "A sinistra le unità, dalla Direzione Generale alla tua; a destra chi riporta a chi, fino a te. In risalto la tua unità e la tua posizione. Doppio clic su un riquadro per aprirne la scheda.",
+    "societa": "La società è {{societa}}.",
+    "catenaUnita": "La catena delle unità",
+    "lineaRiporto": "La linea di riporto delle posizioni",
+    "senzaResponsabile": "senza responsabile",
+    "vacante": "Posizione vacante",
+    "senzaPosizione": "Nessuna posizione attiva",
+    "senzaPosizioneMotivo": "Non hai una posizione assegnata nell'organizzazione del tuo cliente: la catena si disegna quando ne hai una.",
+    "aria": "La tua catena nell'organizzazione e la tua linea di riporto",
+    "livello": {
+      "GENERAL_MANAGEMENT": "Direzione Generale",
+      "DIVISION": "Divisione",
+      "DEPARTMENT": "Direzione",
+      "OFFICE": "Ufficio",
+      "BRANCH": "Filiale",
+      "altro": "Unità"
+    }
+  },
   "organigramma": {
+    "riepilogoStaff": "{{staff}} unità di staff, {{persone}} persone (con il vertice)",
+    "riepilogoDivisioni_one": "{{count}} divisione, {{persone}} persone",
+    "riepilogoDivisioni_other": "{{count}} divisioni, {{persone}} persone",
+    "riepilogoDirezioni_one": "{{count}} direzione di linea, {{persone}} persone; le {{staff}} di staff sono nel diagramma della Direzione Generale",
+    "riepilogoDirezioni_other": "{{count}} direzioni di linea, {{persone}} persone; le {{staff}} di staff sono nel diagramma della Direzione Generale",
+    "riepilogoUffici_one": "{{count}} ufficio, {{persone}} persone",
+    "riepilogoUffici_other": "{{count}} uffici, {{persone}} persone",
+    "staffDg": "Staff della Direzione Generale",
+    "dgStaff": "Direzione Generale e staff",
+    "divisioni": "Divisioni",
+    "direzioni": "Direzioni",
+    "uffici": "Uffici",
+    "dgStaffNota": "Lo staff sta a lato della Direzione Generale, collegato con il tratteggio: non fa parte della catena di linea.",
+    "divisioniNota": "La catena di linea: Direzione Generale e Divisioni.",
+    "direzioniNota": "Le direzioni di linea sotto la loro divisione; lo staff della Direzione Generale è nel suo disegno.",
     "senzaCliente": "Nessun cliente nel tuo perimetro",
     "senzaClienteMotivo": "Il tuo mandato non ha ancora clienti assegnati: l'organigramma mostra solo i clienti che ti sono assegnati.",
     "aggiorna": "Aggiorna",
@@ -1925,7 +2098,7 @@
       "nodi": "Nodi"
     },
     "legenda": "Doppio clic su un riquadro per aprire l'unità con le sue figlie, le persone e le posizioni. Riquadro pieno = vertice; tratteggiato = filiale. In grassetto il responsabile.",
-    "legendaSocieta": "{{societa}} è la società: è scritta come titolo sopra il disegno; al vertice c'è la Direzione Generale con il Direttore Generale, e sotto di lei prima le divisioni e poi le direzioni di staff.",
+    "legendaSocieta": "{{societa}} è la società: è scritta come titolo sopra il disegno; al vertice c'è la Direzione Generale con il Direttore Generale, sotto di lei le divisioni; lo staff sta a lato in un cluster tratteggiato, mai sulla linea.",
     "legendaNodi": "Un nodo per unità, con la stessa struttura dei blocchi. La grandezza del pallino e il numero fra parentesi dicono quante persone lavorano nell'unità, comprese quelle delle unità sotto. Doppio clic su un nodo per aprire la scheda; clic sul pallino per chiudere o riaprire il ramo.",
     "navigazione": {
       "aiuto": "Rotella o tasti + e − per ingrandire e ridurre · trascina per spostare · doppio clic sul vuoto per riadattare",
@@ -2408,7 +2581,7 @@
         "testo": "Il valore numerico della valutazione, sulla scala indicata accanto."
       },
       "rischioDiUscita": {
-        "termine": "rischio di uscita",
+        "termine": "rischio di abbandono|rischio di uscita",
         "testo": "La probabilità stimata che la persona lasci l'azienda nei prossimi mesi, da segnali come anzianità, valutazioni e mercato."
       },
       "indice": {
@@ -2714,13 +2887,15 @@
     },
     "nonMisurati": "Non misurato per dati insufficienti: {{tratti}}.",
     "nonRaccomandabile": "Questa proposta non è una raccomandazione: penalizza un gruppo protetto oltre la soglia, o usa un tratto protetto nel calcolo. Va rivista prima di decidere.",
-    "metodo": "Metodo dei quattro quinti: per ogni tratto si confronta, gruppo per gruppo, la quota di persone con esito favorevole ({{favorevole}}) su {{persone}} persone; il rapporto fra la quota più bassa e la più alta deve essere almeno {{soglia}}. I gruppi con meno di {{minimo}} persone sono riuniti e non confrontati, e per loro non si mostra quante persone hanno l'esito favorevole.",
+    "metodo": "Metodo dei quattro quinti: per ogni tratto si confronta, gruppo per gruppo, la quota di persone con esito favorevole ({{favorevole}}) su {{persone}} persone; il rapporto fra la quota più bassa e la più alta deve essere almeno {{soglia}}. I gruppi con meno di {{minimo}} persone sono riuniti e non confrontati. Di nessun gruppo si mostra quante persone conta né quante hanno l'esito favorevole, e le quote sono a percentuale intera: così il numero di un gruppo piccolo non si ricava per differenza.",
     "favorevole": {
       "PRONTO_ENTRO_6_MESI": "pronta ora o entro sei mesi",
-      "NON_A_RISCHIO_ALTO": "non segnalata a rischio di uscita alto o critico",
+      "NON_A_RISCHIO_ALTO": "non segnalata a rischio di abbandono alto o critico",
       "DIVARIO_AL_PIU_LIEVE": "allineata al ruolo o con un divario lieve",
       "POTENZIALE_ALTO": "valutata ad alto potenziale",
-      "RIMPIAZZO_SCELTO": "scelta come rimpiazzo"
+      "RIMPIAZZO_SCELTO": "scelta come rimpiazzo",
+      "RICEVE_UNO_SPOSTAMENTO": "scelta per uno spostamento",
+      "SPOSTATA_IN_PIU_DELLA_META_DELLE_ESTRAZIONI": "spostata internamente in più della metà delle estrazioni"
     },
     "colTratto": "Tratto protetto",
     "colGruppi": "Gruppi",
@@ -2764,8 +2939,8 @@
       "NON_DICHIARATO": "Non dichiarato",
       "GRUPPI_PICCOLI": "Gruppi piccoli riuniti"
     },
-    "gruppoConQuota": "{{gruppo}}: {{favorevoli}} su {{persone}} ({{quota}})",
-    "gruppoSenzaQuota": "{{gruppo}}: {{persone}}, non confrontati",
+    "gruppoConQuota": "{{gruppo}}: {{quota}}",
+    "gruppoSenzaQuota": "{{gruppo}}: non confrontati",
     "nessunGruppo": "Nessuna persona",
     "nonMisurato": "Non misurato",
     "ingressiPuliti": "Nessun tratto protetto entra nel calcolo.",
@@ -2788,5 +2963,31 @@
       "rank_order": "posizione nella lista dei successori",
       "confirmed": "candidatura confermata"
     }
+  },
+  "risoluzione": {
+    "risolvi": "Risolvi",
+    "avanzamento": "Avanzamento della risoluzione",
+    "carico": "Carico il percorso…",
+    "nonDisponibile": "Il percorso di risoluzione non è disponibile.",
+    "chiDecide": "Decide",
+    "errore": "L'azione non è riuscita: nessuna modifica è stata fatta.",
+    "approvata": "Approvata",
+    "rifiutata": "Rifiutata",
+    "apri": "Apri",
+    "altri": "Altri {{count}} elementi nel punto dove si agisce.",
+    "chiuso": "Fatto: l'avviso si ricalcola e, se il problema è risolto, torna verde.",
+    "interventoPronto": "Un intervento è già preparato: aspetta la conferma.",
+    "nessunIntervento": "Nessun intervento ancora preparato per questo strumento.",
+    "passi": {
+      "proponi": "Proposta",
+      "conferma": "Conferma",
+      "esegui": "Esecuzione",
+      "verifica": "Verifica",
+      "proponiCockpit": "L'agente del ruolo prepara un intervento sullo strumento.",
+      "confermaCockpit": "La persona col ruolo giusto decide: nulla parte senza di lei.",
+      "eseguiCockpit": "L'intervento diventa lavoro assegnato, con scadenza.",
+      "verificaCockpit": "Lo strumento si ricalcola: se rientra, la spia torna verde."
+    },
+    "mancanteCockpit": "Manca ancora la funzione che crea e conferma l'intervento da qui: oggi gli interventi preparati si leggono soltanto."
   }
 }

@@ -20,7 +20,10 @@ import {
   Award,
   BadgeCheck,
   Blocks,
+  Ghost,
   BookMarked,
+  CalendarRange,
+  Cpu,
   BookOpen,
   Briefcase,
   BriefcaseBusiness,
@@ -72,6 +75,8 @@ import {
   ScrollText,
   ServerCog,
   Shapes,
+  Tags,
+  ListChecks,
   Shield,
   ShieldCheck,
   Sprout,
@@ -88,9 +93,77 @@ import {
   UsersRound,
   Workflow,
   LogOut,
+  AppWindow,
+  Armchair,
+  BookCopy,
+  BookOpenCheck,
+  BotMessageSquare,
+  Brain,
+  CalendarCheck,
+  ChartArea,
+  ChartLine,
+  ChartScatter,
+  ChartSpline,
+  CircleCheckBig,
+  CircleDot,
+  CircleUser,
+  Clapperboard,
+  ContactRound,
+  DoorOpen,
+  Download,
+  DraftingCompass,
+  Factory,
+  FileSearch,
+  FlagTriangleRight,
+  FolderOpen,
+  GitCompare,
+  Globe,
+  Goal,
+  IdCard,
+  LayoutGrid,
+  LayoutPanelTop,
+  ListTree,
+  Map as MapIcon,
+  Medal,
+  MessageCircleMore,
+  Milestone,
+  Presentation,
+  School,
+  Settings,
+  Share2,
+  Signpost,
+  Sparkles,
+  Stethoscope,
+  ThumbsUp,
+  Timer,
+  Trophy,
+  UserCheck,
+  UserRoundCog,
+  Wallet,
+  Waypoints,
+  MessagesSquare,
+  Split,
+  BellRing,
+  Ticket,
+  MessageSquareText,
+  Siren,
+  Combine,
+  FileSignature,
+  TrendingUpDown,
+  ChartGantt,
+  DoorClosed,
+  BadgeAlert,
+  CalendarSync,
+  HeartHandshake,
+  CalendarClock,
+  Shuffle,
+  UserSearch,
+  ArrowLeftRight,
+  RefreshCw,
+  KeySquare,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useCurrentUser, useCurrentUserPermissions, useLogout, useMyInterfaces, useMyPreferences, useUpdateMyPreferences } from "../../lib/api/auth";
+import { PAGINA_SCELTA_PROFILO, useCurrentUser, useCurrentUserPermissions, useLogout, useMyInterfaces, useMyPreferences, useUpdateMyPreferences } from "../../lib/api/auth";
 import { isApiError, SessionExpiredError } from "../../lib/api/errors";
 import { setLocale } from "../../lib/i18n";
 import { primaryRoleOf } from "../../lib/role-precedence";
@@ -106,7 +179,10 @@ import { CorpoGruppo, useScorrimentoMenu } from "../../components/menu-laterale"
 import { BarraLaterale } from "../../components/barra-laterale";
 import { applicaOrdine, inizialeMaiuscola } from "@/lib/menu-testi";
 import { ReteDiPagina } from "../../lib/leggibile";
-import { alberoDelGruppo, ramoDi, type VoceMenu } from "../../lib/menu-albero";
+import { alberoDelGruppo, costruisciDaStruttura, ICONA_GRUPPO, ICONA_RAMO, ICONA_VOCE, ramoDi, type VoceMenu } from "../../lib/menu-albero";
+import { ModificaBarra } from "@/components/modifica-barra";
+import { useHaMandatoPiattaforma } from "@/lib/scrive-in-piattaforma";
+import { useStrutturaPubblicata } from "../../lib/api/ui-structure";
 
 const ICON = "h-4 w-4 shrink-0";
 
@@ -120,7 +196,10 @@ const ICON_MAP: Record<string, ReactNode> = {
   Award: <Award className={ICON} />,
   BadgeCheck: <BadgeCheck className={ICON} />,
   Blocks: <Blocks className={ICON} />,
+  Ghost: <Ghost className={ICON} />,
   BookMarked: <BookMarked className={ICON} />,
+  CalendarRange: <CalendarRange className={ICON} />,
+  Cpu: <Cpu className={ICON} />,
   BookOpen: <BookOpen className={ICON} />,
   Briefcase: <Briefcase className={ICON} />,
   BriefcaseBusiness: <BriefcaseBusiness className={ICON} />,
@@ -171,6 +250,8 @@ const ICON_MAP: Record<string, ReactNode> = {
   ScrollText: <ScrollText className={ICON} />,
   ServerCog: <ServerCog className={ICON} />,
   Shapes: <Shapes className={ICON} />,
+  Tags: <Tags className={ICON} />,
+  ListChecks: <ListChecks className={ICON} />,
   Shield: <Shield className={ICON} />,
   ShieldCheck: <ShieldCheck className={ICON} />,
   Sprout: <Sprout className={ICON} />,
@@ -186,6 +267,75 @@ const ICON_MAP: Record<string, ReactNode> = {
   Users: <Users className={ICON} />,
   UsersRound: <UsersRound className={ICON} />,
   Workflow: <Workflow className={ICON} />,
+  AppWindow: <AppWindow className={ICON} />,
+  Armchair: <Armchair className={ICON} />,
+  BookCopy: <BookCopy className={ICON} />,
+  BookOpenCheck: <BookOpenCheck className={ICON} />,
+  BotMessageSquare: <BotMessageSquare className={ICON} />,
+  Brain: <Brain className={ICON} />,
+  CalendarCheck: <CalendarCheck className={ICON} />,
+  ChartArea: <ChartArea className={ICON} />,
+  ChartLine: <ChartLine className={ICON} />,
+  ChartScatter: <ChartScatter className={ICON} />,
+  ChartSpline: <ChartSpline className={ICON} />,
+  Circle: <Circle className={ICON} />,
+  CircleCheckBig: <CircleCheckBig className={ICON} />,
+  CircleDot: <CircleDot className={ICON} />,
+  CircleUser: <CircleUser className={ICON} />,
+  Clapperboard: <Clapperboard className={ICON} />,
+  MessagesSquare: <MessagesSquare className={ICON} />,
+  Split: <Split className={ICON} />,
+  BellRing: <BellRing className={ICON} />,
+  Ticket: <Ticket className={ICON} />,
+  MessageSquareText: <MessageSquareText className={ICON} />,
+  Siren: <Siren className={ICON} />,
+  Combine: <Combine className={ICON} />,
+  DoorClosed: <DoorClosed className={ICON} />,
+  BadgeAlert: <BadgeAlert className={ICON} />,
+  CalendarSync: <CalendarSync className={ICON} />,
+  HeartHandshake: <HeartHandshake className={ICON} />,
+  CalendarClock: <CalendarClock className={ICON} />,
+  Shuffle: <Shuffle className={ICON} />,
+  UserSearch: <UserSearch className={ICON} />,
+  ArrowLeftRight: <ArrowLeftRight className={ICON} />,
+  RefreshCw: <RefreshCw className={ICON} />,
+  KeySquare: <KeySquare className={ICON} />,
+  FileSignature: <FileSignature className={ICON} />,
+  TrendingUpDown: <TrendingUpDown className={ICON} />,
+  ChartGantt: <ChartGantt className={ICON} />,
+  ContactRound: <ContactRound className={ICON} />,
+  DoorOpen: <DoorOpen className={ICON} />,
+  Download: <Download className={ICON} />,
+  DraftingCompass: <DraftingCompass className={ICON} />,
+  Factory: <Factory className={ICON} />,
+  FileSearch: <FileSearch className={ICON} />,
+  FlagTriangleRight: <FlagTriangleRight className={ICON} />,
+  FolderOpen: <FolderOpen className={ICON} />,
+  GitCompare: <GitCompare className={ICON} />,
+  Globe: <Globe className={ICON} />,
+  Goal: <Goal className={ICON} />,
+  IdCard: <IdCard className={ICON} />,
+  LayoutGrid: <LayoutGrid className={ICON} />,
+  LayoutPanelTop: <LayoutPanelTop className={ICON} />,
+  ListTree: <ListTree className={ICON} />,
+  Map: <MapIcon className={ICON} />,
+  Medal: <Medal className={ICON} />,
+  MessageCircleMore: <MessageCircleMore className={ICON} />,
+  Milestone: <Milestone className={ICON} />,
+  Presentation: <Presentation className={ICON} />,
+  School: <School className={ICON} />,
+  Settings: <Settings className={ICON} />,
+  Share2: <Share2 className={ICON} />,
+  Signpost: <Signpost className={ICON} />,
+  Sparkles: <Sparkles className={ICON} />,
+  Stethoscope: <Stethoscope className={ICON} />,
+  ThumbsUp: <ThumbsUp className={ICON} />,
+  Timer: <Timer className={ICON} />,
+  Trophy: <Trophy className={ICON} />,
+  UserCheck: <UserCheck className={ICON} />,
+  UserRoundCog: <UserRoundCog className={ICON} />,
+  Wallet: <Wallet className={ICON} />,
+  Waypoints: <Waypoints className={ICON} />,
 };
 
 /** Shown when an entry declares no icon, or one this map does not know yet. */
@@ -247,6 +397,8 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
   const pathname = usePathname() ?? "";
   const me = useCurrentUser();
   const ifaces = useMyInterfaces();
+  const struttura = useStrutturaPubblicata();
+  const puoModificare = useHaMandatoPiattaforma();
   const permessiPersona = useCurrentUserPermissions();
   const logout = useLogout();
   const updatePrefs = useUpdateMyPreferences();
@@ -258,7 +410,17 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
   const idratato = useSyncExternalStore(nienteDaAscoltare, () => true, () => false);
   useScorrimentoMenu(pathname, idratato && !!me.data && !!ifaces.data);
 
-  if (!idratato || me.isLoading || ifaces.isLoading) {
+  // ADR-0066 D2: menu e struttura partono solo a profilo scelto (useSessionePronta); nel passaggio
+  // in cui l'identità è appena arrivata e le due letture non sono ancora partite si resta in attesa,
+  // invece di disegnare la pagina con un registro vuoto.
+  const profiloScelto = !!me.data && me.data.roleSelectionPending !== true;
+  if (
+    !idratato ||
+    me.isLoading ||
+    ifaces.isLoading ||
+    struttura.isLoading ||
+    (profiloScelto && (ifaces.isPending || struttura.isPending))
+  ) {
     return (
       <main className="min-h-screen flex items-center justify-center">
         <span data-testid="app-loading" className="text-sm text-muted-foreground">{t("loading")}</span>
@@ -284,6 +446,12 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
   const user = me.data;
   if (!user) {
     router.replace("/login");
+    return null;
+  }
+  // ADR-0066 D2: una sessione che aspetta la scelta del profilo non entra nelle pagine: va alla
+  // scelta, e il `next` riporta qui dopo.
+  if (user.roleSelectionPending) {
+    router.replace(`${PAGINA_SCELTA_PROFILO}?next=${encodeURIComponent(pathname)}`);
     return null;
   }
 
@@ -318,7 +486,9 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
   // di un'altra pagina che ne e' solo il prefisso (/insights/skill-gap non e' «Rischio di abbandono»).
   const gruppoScheda = SECTION_TAB_GROUPS.find((g) => g.includes(pathname));
   const principale = gruppoScheda?.[0];
-  const activeRoute = principale && principale !== pathname && allRoutes.includes(principale) ? principale : perPrefisso;
+  // Una pagina che ha la sua voce nel registro accende la sua voce, anche se è anche una scheda del gruppo
+  // (Colloqui, Offerte: voci dalla 000543): la voce principale si accende solo per le schede senza voce propria.
+  const activeRoute = principale && principale !== pathname && !allRoutes.includes(pathname) && allRoutes.includes(principale) ? principale : perPrefisso;
 
   // C6 (piano interfaccia sistematica): voci con Link di Next e rami più profondi, vedi
   // components/menu-laterale.tsx e lib/menu-albero.ts. I gruppi di primo livello restano quelli
@@ -326,13 +496,11 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
   const byGroup = new Map<string, Array<VoceMenu & { ramo: string[] }>>();
   for (const section of sections) {
     for (const i of section.interfaces) {
-      const { gruppo, ramo } = ramoDi(i.route, i.sidebarGroup);
-      // Il registro delle interfacce porta le etichette in italiano: in inglese si traducono per
-      // rotta (`shell:nav.voci.<rotta>`); una rotta senza traduzione tiene l'etichetta del registro.
-      const etichetta = i18n.language === "en"
-        ? t(`shell:nav.voci.${i.route.replace(/^\//, "").replace(/\//g, "_")}`, { defaultValue: i.label })
-        : i.label;
-      const voce = { id: i.code, label: inizialeMaiuscola(etichetta), href: i.route, icona: i.icon ?? null, ordine: i.order, ramo, ...(NAV_TESTID[i.code] ? { testId: NAV_TESTID[i.code] } : {}) };
+      const { gruppo, ramo, ordine } = ramoDi(i.route, i.sidebarGroup);
+      // Il registro delle interfacce porta le etichette in italiano; i nomi della struttura scelta da Enzo (2/12)
+      // stanno per rotta in `shell:nav.voci.<rotta>`, in italiano e in inglese; senza traduzione vale il registro.
+      const etichetta = t(`shell:nav.voci.${i.route.replace(/^\//, "").replace(/\//g, "_")}`, { defaultValue: i.label });
+      const voce = { id: i.code, label: inizialeMaiuscola(etichetta), href: i.route, icona: ICONA_VOCE[i.route] ?? i.icon ?? null, ordine: ordine ?? i.order, ramo, ...(NAV_TESTID[i.code] ? { testId: NAV_TESTID[i.code] } : {}) };
       const arr = byGroup.get(gruppo);
       if (arr) arr.push(voce);
       else byGroup.set(gruppo, [voce]);
@@ -340,17 +508,48 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
   }
   const minOrder = (items: Array<{ ordine: number }>) => Math.min(...items.map((i) => i.ordine));
   const iconaDi = (v: VoceMenu) => ICON_MAP[v.icona ?? ""] ?? FALLBACK_ICON;
-  const groups: NavGroup[] = [...byGroup.entries()]
+  const iconaRamoDi = (chiave: string, icona?: string | null): ReactNode => ICON_MAP[icona ?? ICONA_RAMO[chiave] ?? ""] ?? null;
+  const iconeGruppi: Record<string, ReactNode> = Object.fromEntries(
+    [...byGroup.keys()].map((sub) => [`nav-${sub}`, ICON_MAP[ICONA_GRUPPO[sub] ?? ""] ?? FALLBACK_ICON]),
+  );
+  const groupsDelCodice: NavGroup[] = [...byGroup.entries()]
     .sort(([, a], [, b]) => minOrder(a) - minOrder(b))
     .map(([sub, items]) => ({
       id: `nav-${sub}`,
       label: t(`shell:nav.groups.${sub === "me" ? "me_area" : sub}`, { defaultValue: sub }),
-      customContent: <CorpoGruppo id={`nav-${sub}`} albero={alberoDelGruppo(items)} attiva={activeRoute} icone={iconaDi} />,
+      customContent: <CorpoGruppo id={`nav-${sub}`} albero={alberoDelGruppo(items)} attiva={activeRoute} icone={iconaDi} iconaRamo={iconaRamoDi} />,
     }));
+
+  // Passo 2 del pennino: se esiste una struttura pubblicata nel database vale per tutti; senza,
+  // resta quella del codice. La struttura non dà accesso: le voci sono quelle che il ruolo può aprire.
+  const pubblicata = struttura.data?.published ?? null;
+  let groups: NavGroup[] = groupsDelCodice;
+  if (pubblicata) {
+    const visibili = new Map<string, VoceMenu & { gruppoCodice: string }>();
+    for (const section of sections) {
+      for (const i of section.interfaces) {
+        const etichetta = t(`shell:nav.voci.${i.route.replace(/^\//, "").replace(/\//g, "_")}`, { defaultValue: i.label });
+        visibili.set(i.code, {
+          id: i.code, label: inizialeMaiuscola(etichetta), href: i.route, icona: ICONA_VOCE[i.route] ?? i.icon ?? null,
+          ordine: i.order, gruppoCodice: ramoDi(i.route, i.sidebarGroup).gruppo,
+          ...(NAV_TESTID[i.code] ? { testId: NAV_TESTID[i.code] } : {}),
+        });
+      }
+    }
+    const daStruttura = costruisciDaStruttura(pubblicata.nodes, visibili, i18n.language);
+    groups = daStruttura.map((g) => ({
+      id: `nav-${g.id}`,
+      label: g.etichetta,
+      customContent: <CorpoGruppo id={`nav-${g.id}`} albero={g.albero} attiva={activeRoute} icone={iconaDi} iconaRamo={iconaRamoDi} />,
+    }));
+    for (const g of daStruttura) iconeGruppi[`nav-${g.id}`] = ICON_MAP[g.icona ?? ""] ?? FALLBACK_ICON;
+  }
 
   // L'ordine dei gruppi scelto dalla persona (preferenze sul server) vale anche per il menu mobile e
   // per la ricerca Ctrl+K, non solo per la barra a sinistra (che lo applica da sé, in `BarraLaterale`).
-  const ordinePersonale = applicaOrdine(groups.map((g) => g.id), prefs.data?.sidebarOrder ?? null);
+  // Con una struttura pubblicata l'ordine dei gruppi è quello della struttura, per tutti.
+  const puoRiordinare = (user.roles ?? []).includes("PLATFORM_ADMIN") && !pubblicata;
+  const ordinePersonale = applicaOrdine(groups.map((g) => g.id), puoRiordinare ? (prefs.data?.sidebarOrder ?? null) : null);
   const gruppiPersonali = ordinePersonale.map((id) => groups.find((g) => g.id === id)).filter((g): g is NavGroup => !!g);
 
   // D1 (giro qa-web 18/11): la ricerca in alto (Ctrl+K) si apriva su «Nessun comando configurato». Ora offre le
@@ -471,7 +670,10 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
       sidebar={
         <BarraLaterale
           groups={groups}
+          iconeGruppi={iconeGruppi}
           ordineSalvato={prefs.data?.sidebarOrder ?? null}
+          riordinabile={puoRiordinare}
+          {...(puoModificare ? { modifica: { contenuto: <ModificaBarra />, aprire: t("shell:nav.modifica.apri"), chiudere: t("shell:nav.modifica.chiudi") } } : {})}
           onCambiaOrdine={(sidebarOrder) => updatePrefs.mutate({ sidebarOrder })}
           etichettaManiglia={(gruppo) => t("shell:ui.moveGroup", { gruppo })}
           suggerimentoManiglia={t("shell:ui.moveGroupHint")}

@@ -2,6 +2,7 @@
  * apps/api/src/modules/quadro/service.ts — GET /v1/me/quadro (classe C15 del piano
  * docs/piani/PIANO_interfaccia-sistematica_20261111.md).
  *
+ * Sceglie le lenti le cui aree PROPRIETARIE (la prima di `aree`) sono tra quelle chieste: un avviso compare solo nella pagina del suo modulo e sul cruscotto, mai in pagine di altri moduli.
  * Sceglie le lenti delle aree chieste, le fa girare sul perimetro di chi guarda (ADR-0027:
  * cliente intero per i mandati HR e di piattaforma, sotto-albero per chi guida una catena, sé
  * stesso per gli altri) e restituisce gli insight in ordine di gravità. Chi vede solo sé stesso
@@ -24,6 +25,16 @@ export function areeDa(testo: string | undefined): AreaQuadro[] {
   return AREE_QUADRO.filter((a) => chieste.includes(a));
 }
 
+/** Il perimetro di chi guarda (ADR-0027), lo stesso per il quadro e per la risoluzione. */
+export async function perimetroQuadro(actor: ActorContext) {
+  const scope = await resolveOrgReadScope(pool, actor);
+  const perimetro = perimetroClienti(actor);
+  const clienti = scope.kind === "all" ? (perimetro === undefined ? null : [...perimetro]) : [scope.tenantId];
+  const persone = scope.kind === "subtree" || scope.kind === "self" ? scope.userIdAllowList : null;
+  const mandatoHR = scope.kind === "all" || actor.roles.some((r) => HR_MANDATED_ROLES.has(r));
+  return { clienti, persone, mandatoHR, soloSe: scope.kind === "self" };
+}
+
 export async function leggiQuadro(
   actor: ActorContext,
   aree: AreaQuadro[],
@@ -43,7 +54,7 @@ export async function leggiQuadro(
   const haPermesso = (codice: string) => userHasPermission(actor, codice);
   const perArea = LENTI.filter(
     (l) =>
-      l.aree.some((a) => aree.includes(a)) &&
+      aree.includes(l.aree[0]!) && // pertinenza: solo la proprietaria
       (!l.soloMandatoHR || mandatoHR) &&
       (l.permesso ? haPermesso(l.permesso) : soloSe ? l.personale === true : true),
   );
@@ -70,7 +81,7 @@ export async function leggiQuadro(
         const letto = l.leggi(valore, prima, testo);
         if (!letto) return null;
         const andamento = l.chiave === "giorni-di-assenza-30" && prima ? Math.round(((valore - prima) / prima) * 100) : null;
-        const area = l.aree.find((a) => aree.includes(a)) ?? l.aree[0]!;
+        const area = l.aree[0]!;
         const voce: Insight = { ...letto, chiave: l.chiave, area, valore, andamento };
         return voce;
       } catch (e) {

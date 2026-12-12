@@ -10,12 +10,13 @@ import type { LearningModule } from "@heuresys/shared";
 import { apiFetch } from "@/lib/api/fetch";
 import { usePaginatedList } from "@/lib/hooks/use-paginated-list";
 import { DataTablePanel, type DataColumn } from "@/components/data-table-panel";
+import { useHaMandatoPiattaforma } from "@/lib/scrive-in-piattaforma";
 import { StatusPill } from "@/components/status-pill";
 import { LearningModuleCreator, LearningModuleEditor } from "./_components/learning-forms";
 import { LearningPathsPanel } from "./_components/learning-paths";
 import { SchedePagina } from "@/components/schede-pagina";
 
-function buildColumns(t: TFunction, onEdit: (id: string) => void): DataColumn<LearningModule>[] {
+function buildColumns(t: TFunction, onEdit: (id: string) => void, puoGlobali: boolean): DataColumn<LearningModule>[] {
   return [
     { header: t("shared.name"), cell: (m) => <span className="font-medium text-foreground">{m.title}</span> },
     // R2/C1: il codice resta nel dettaglio della riga, non in testa alla tabella.
@@ -34,11 +35,12 @@ function buildColumns(t: TFunction, onEdit: (id: string) => void): DataColumn<Le
     },
     {
       header: t("common:table.actions"),
-      cell: (m) => (
+      // Le voci globali le modifica solo il mandato di piattaforma: altrimenti il comando darebbe 403.
+      cell: (m) => (m.isGlobal && !puoGlobali ? null : (
         <Button type="button" variant="outline" data-testid={`learning-edit-${m.code}`} onClick={() => onEdit(m.learningModuleId)}>
           {t("learning.form.edit")}
         </Button>
-      ),
+      )),
     },
   ];
 }
@@ -49,7 +51,8 @@ export default function LearningCataloguePage() {
   // appena inserito finisce oltre la prima pagina e non si puo' correggere (#43).
   const [editingId, setEditingId] = useState<string | null>(null);
   const [cerca, setCerca] = useState("");
-  const columns = useMemo(() => buildColumns(t, setEditingId), [t]);
+  const puoGlobali = useHaMandatoPiattaforma();
+  const columns = useMemo(() => buildColumns(t, setEditingId, puoGlobali), [t, puoGlobali]);
   // C4 (#42): server-side pagination (was `?limit=200`).
   const modules = usePaginatedList<LearningModule>({
     queryKey: ["learning-modules", "list"],

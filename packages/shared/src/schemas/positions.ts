@@ -106,6 +106,9 @@ export const CreatePositionBodySchema = z.object({
   ownerUserId: z.uuid().nullable().optional(),
   escoOccupationUri: z.string().max(1024).nullable().optional(),
   criticality: PositionCriticalitySchema.nullable().optional(),
+  /** Perché la posizione è critica: richiesta quando diventa `CRITICAL` (si scrive nel registro). */
+  criticalityRationale: z.string().trim().min(3).max(2000).optional()
+    .describe("Perché la posizione è critica: obbligatoria quando criticality diventa CRITICAL."),
   economicWeight: z.number().min(0).max(1).nullable().optional(),
   isActive: z.boolean().optional().default(true),
   effectiveFrom: z.string().optional(),
@@ -123,6 +126,9 @@ export const UpdatePositionBodySchema = z.object({
   ownerUserId: z.uuid().nullable().optional(),
   escoOccupationUri: z.string().max(1024).nullable().optional(),
   criticality: PositionCriticalitySchema.nullable().optional(),
+  /** Perché la posizione è critica: richiesta quando diventa `CRITICAL` (si scrive nel registro). */
+  criticalityRationale: z.string().trim().min(3).max(2000).optional()
+    .describe("Perché la posizione è critica: obbligatoria quando criticality diventa CRITICAL."),
   economicWeight: z.number().min(0).max(1).nullable().optional(),
   isActive: z.boolean().optional(),
   effectiveFrom: z.string().optional(),

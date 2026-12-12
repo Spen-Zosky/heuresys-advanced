@@ -56,8 +56,12 @@ import type {
   PayrollHandoffRecordListQuery,
   VariablePayEvaluation,
   CompensationBandListQuery,
+  MeritCycle,
+  MeritCyclesResponse,
+  BenefitsResponse,
 } from "@heuresys/shared";
 import * as repo from "./repository.js";
+import * as benefitsRepo from "./benefits-repository.js";
 import {
   aggregateGates, payoutFactor, finalFactor,
   type GateOutcome, type PayoutCurveKind,
@@ -255,6 +259,48 @@ export const compensationService = {
    * handed the object to Zod. This is the last point where the true value is
    * still in hand and the response has not been serialized.
    */
+  /**
+   * Cicli di revisione salariale (piano pagine mancanti, gruppo 4): le proposte per periodo, con le stesse due
+   * porte di `listRecommendations`. L'asse organizzativo decide quali righe; la maschera della paga decide
+   * quali importi: una riga mascherata resta nei conteggi, esce dalle somme ed è contata in `maskedRows`.
+   */
+  async meritCycles(actor: ActorContext): Promise<MeritCyclesResponse> {
+    const righe = await repo.listMeritProposals(pool, await orgFilter(actor));
+    const maschera = await mascheraPaga(actor, righe.map((r) => r.userId));
+    const proposals = righe.map((r) => {
+      const masked = maschera(r.userId);
+      return {
+        recommendationId: r.recommendationId, periodStart: r.periodStart, periodEnd: r.periodEnd, userId: r.userId, userName: r.userName,
+        positionId: r.positionId, positionTitle: r.positionTitle, unitId: r.unitId, unitName: r.unitName,
+        amountEur: masked ? null : r.amountEur, masked, signal: r.signal,
+      };
+    });
+    const perCiclo = new Map<string, MeritCycle & { persone: Set<string> }>();
+    for (const r of righe) {
+      const k = `${r.periodStart}|${r.periodEnd}`;
+      let c = perCiclo.get(k);
+      if (!c) {
+        c = { periodStart: r.periodStart, periodEnd: r.periodEnd, people: 0, proposals: 0, approved: 0, rejected: 0, pending: 0,
+          approvedAmountEur: null, proposedAmountEur: null, maskedRows: 0, persone: new Set() };
+        perCiclo.set(k, c);
+      }
+      c.persone.add(r.userId);
+      c.proposals += 1;
+      if (r.signal === "APPROVED") c.approved += 1;
+      else if (r.signal === "REJECTED" || r.signal === "SUPPRESSED_BY_GATE") c.rejected += 1;
+      else c.pending += 1; // PROPOSED e ADJUSTED: ancora da decidere
+      if (maschera(r.userId)) { c.maskedRows += 1; continue; }
+      if (r.amountEur !== null) {
+        c.proposedAmountEur = (c.proposedAmountEur ?? 0) + r.amountEur;
+        if (r.signal === "APPROVED") c.approvedAmountEur = (c.approvedAmountEur ?? 0) + r.amountEur;
+      }
+    }
+    const cycles = [...perCiclo.values()]
+      .map(({ persone, ...c }) => ({ ...c, people: persone.size }))
+      .sort((a, b) => b.periodStart.localeCompare(a.periodStart));
+    return { cycles, proposals };
+  },
+
   async listRecommendations(actor: ActorContext, query: CompensationRecommendationListQuery) {
     const page = await repo.listRecommendations(pool, { ...(await orgFilter(actor)), query });
     const maschera = await mascheraPaga(actor, page.items.map((r) => r.userId));
@@ -418,5 +464,63 @@ export const compensationService = {
     const page = await repo.listPayrollHandoffRecords(pool, catalogTenant(actor), query);
     if (!masksUnderPlatformMandate(actor, "COMPENSATION", null)) return page;
     return { ...page, items: page.items.map((h) => maskFields(h, HANDOFF_MONEY_FIELDS)) };
+  },
+
+  /**
+   * Welfare e benefit (piano pagine mancanti, gruppo 4c, migrazione 000554): il catalogo del tenant, le adesioni
+   * del perimetro e le segnalazioni dell'agente. L'asse organizzativo decide quali persone; la maschera della paga
+   * decide quali importi: un'adesione mascherata resta nei conteggi, esce dalle somme ed è contata in `maskedRows`.
+   * Il costo di un'adesione conta solo se è ATTIVA; un piano in percentuale su un contratto senza retribuzione
+   * annua non ha costo calcolabile: l'adesione resta fra le attive e fuori dalle somme.
+   */
+  async benefits(actor: ActorContext): Promise<BenefitsResponse> {
+    const filtro = await orgFilter(actor);
+    const tenantId = filtro.tenantId ?? actor.tenantId;
+    if (!tenantId) throw new ForbiddenError("Tenant context required", "TENANT_ID_REQUIRED");
+    const perimetro = { tenantId, userIds: filtro.userIdAllowList ?? null };
+    const [piani, righe, sottoContratto, segnali] = await Promise.all([
+      benefitsRepo.piani(pool, tenantId),
+      benefitsRepo.adesioni(pool, perimetro),
+      benefitsRepo.personeSottoContratto(pool, perimetro),
+      benefitsRepo.segnalazioni(pool, perimetro),
+    ]);
+    const maschera = await mascheraPaga(actor, righe.map((r) => r.userId));
+    const perPiano = new Map<string, { attive: number; costo: number | null; mascherate: number }>();
+    const aderenti = new Set<string>();
+    let costoTotale: number | null = null;
+    let mascherateTotali = 0;
+    const enrollments = righe.map((r) => {
+      const masked = maschera(r.userId);
+      const attiva = r.status === "ATTIVA";
+      if (attiva) {
+        aderenti.add(r.userId);
+        const p = perPiano.get(r.planId) ?? { attive: 0, costo: null, mascherate: 0 };
+        p.attive += 1;
+        if (masked) { p.mascherate += 1; mascherateTotali += 1; }
+        else if (r.cost !== null) { p.costo = (p.costo ?? 0) + r.cost; costoTotale = (costoTotale ?? 0) + r.cost; }
+        perPiano.set(r.planId, p);
+      }
+      const { cost, ...resto } = r;
+      return { ...resto, employerCostEur: masked || !attiva ? null : cost, masked };
+    });
+    const tondo = (x: number | null) => (x === null ? null : Math.round(x * 100) / 100);
+    const plans = piani.map((p) => {
+      const m = perPiano.get(p.planId);
+      return { ...p, activeEnrollments: m?.attive ?? 0, employerCostEur: tondo(m?.costo ?? null), maskedRows: m?.mascherate ?? 0 };
+    });
+    return {
+      totals: {
+        plans: plans.length,
+        peopleUnderContract: sottoContratto,
+        enrolledPeople: aderenti.size,
+        activeEnrollments: plans.reduce((s, p) => s + p.activeEnrollments, 0),
+        employerCostEur: tondo(costoTotale),
+        maskedRows: mascherateTotali,
+        signals: segnali.length,
+      },
+      plans,
+      enrollments,
+      signals: segnali,
+    };
   },
 };

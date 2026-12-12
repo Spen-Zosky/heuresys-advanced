@@ -15,15 +15,17 @@ export type { ActorContext };
 
 function esito(
   oggetto: "MODELLO" | "TENANT",
-  fonte: "MODELLO" | "ATTIVAZIONI" | "ASSENTE",
+  fonte: "MODELLO" | "ATTIVAZIONI" | "CORSA" | "ASSENTE",
   scala: Scala,
   unita: Unita[],
+  nomi: Map<string, { nome: string | null; minimoAnnuo: number | null }> = new Map(),
 ): HierarchyLevelsCheckResponse {
   if (scala.ordine.length === 0) {
-    return { oggetto, scala: { fonte: "ASSENTE", livelli: [] }, unitaControllate: unita.length, avvisi: [], nonValutabili: [] };
+    return { oggetto, scala: { fonte: "ASSENTE", livelli: [], dettagli: [] }, unitaControllate: unita.length, avvisi: [], nonValutabili: [] };
   }
   const r = verifica(unita, scala);
-  return { oggetto, scala: { fonte, livelli: [...scala.ordine] }, unitaControllate: unita.length, avvisi: r.avvisi, nonValutabili: r.nonValutabili };
+  const dettagli = scala.ordine.map((codice) => ({ codice, nome: nomi.get(codice)?.nome ?? null, minimoAnnuo: nomi.get(codice)?.minimoAnnuo ?? null }));
+  return { oggetto, scala: { fonte, livelli: [...scala.ordine], dettagli }, unitaControllate: unita.length, avvisi: r.avvisi, nonValutabili: r.nonValutabili };
 }
 
 /** Gli avvisi di un modello che si sta per attivare: l'ordine viene dal contratto caricato nel modello stesso. */
@@ -42,17 +44,20 @@ export const hierarchyLevelsService = {
       );
       if (esiste.rowCount === 0) throw new NotFoundError("Versione di modello non trovata");
       const scala = await repo.scalaDaVersioni(pool, [query.modelVersionId]);
-      return esito("MODELLO", "MODELLO", scala, await repo.unitaDelModello(pool, query.modelVersionId));
+      return esito("MODELLO", "MODELLO", scala, await repo.unitaDelModello(pool, query.modelVersionId),
+        scala.ordine.length > 0 ? await repo.dettagliDeiLivelli(pool, [query.modelVersionId]) : new Map());
     }
     if (!actor.tenantId) throw new ForbiddenError("Tenant context required", "TENANT_ID_REQUIRED");
-    const versioni = await repo.versioniAttiveDelTenant(pool, actor.tenantId);
-    const scala = await repo.scalaDaVersioni(pool, versioni);
-    return esito("TENANT", "ATTIVAZIONI", scala, await repo.unitaDelTenant(pool, actor.tenantId));
+    const { fonte, versioni, scala } = await repo.scalaDelTenant(pool, actor.tenantId);
+    return esito("TENANT", fonte, scala, await repo.unitaDelTenant(pool, actor.tenantId),
+      scala.ordine.length > 0 ? await repo.dettagliDeiLivelli(pool, versioni) : new Map());
   },
 };
 
 /** Gli avvisi dell'organigramma del tenant adesso. Vuoto se il tenant non ha un contratto collettivo da cui ricavare l'ordine. */
 async function avvisiDelTenant(tenantId: string): Promise<{ avvisi: Avviso[]; scala: Scala; unita: Unita[] }> {
+  // Solo i modelli attivi: il ripiego sull'ultima corsa (scalaDelTenant) vale per la pagina Livelli gerarchici, che dichiara la
+  // fonte; gli avvisi sulle modifiche all'organigramma e sulle assegnazioni restano legati al contratto del modello attivo.
   const scala = await repo.scalaDaVersioni(pool, await repo.versioniAttiveDelTenant(pool, tenantId));
   if (scala.ordine.length === 0) return { avvisi: [], scala, unita: [] };
   const unita = await repo.unitaDelTenant(pool, tenantId);

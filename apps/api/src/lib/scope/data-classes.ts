@@ -180,6 +180,13 @@ export const RESOURCE_SENZA_DATI_DI_PERSONA: Readonly<Record<string, string>> = 
   // `modules/tenant-consolidation/sorgenti.ts`). Chi decide è un attore, non un soggetto.
   consolidation: "consolidamento col prototipo: voci di struttura, mai persone",
   tenant_blueprint: "il fascicolo di configurazione di un tenant",
+  // 000538 — Backstage e configurazione degli agenti: unità ghost (ruoli, non persone), capacità e
+  // riepiloghi degli agenti. Struttura e configurazione, nessun identificativo.
+  // 000542 — la struttura della barra laterale: nomi di voci e gruppi, nessun dato di persona.
+  ui_structure: "struttura della barra laterale: voci e gruppi di menu, non persone",
+  ghost_unit: "organizzazione ghost: ruoli e unità di agenti, non persone",
+  agent_capability: "capacità degli agenti: configurazione, non persone",
+  process_kpi_template: "catalogo dei KPI di processo: definizioni, non persone",
   bpm_process: "definizioni di processo",
   job_role: "catalogo delle mansioni — la mansione è un posto, non chi lo occupa",
   // #54 F4 (S1095) — la voce di menu `recruiting` porta questa resource, e il cancello di #99 F7
@@ -197,6 +204,15 @@ export const RESOURCE_SENZA_DATI_DI_PERSONA: Readonly<Record<string, string>> = 
   // `requisition` e `role_matrix` (2026-10-31, analisi interfacce D-07 e INC-10): le voci
   // Recruiting e Ruoli dichiarano ora il permesso che le loro rotte usano davvero.
   requisition: "richiesta di assunzione: una posizione da coprire, non chi la coprira' (permesso nuovo di 000427)",
+  // Sidebar versione 7 (000555, 2026-12-02): tre resource di pagine già esistenti che il registro non
+  // conosceva. `candidate`: i candidati sono persone ESTERNE all'organico, come `leads` e `interview`
+  // (la tassonomia delle classi descrive i dati dei dipendenti). `reference_sync`: tassonomie e dati di
+  // riferimento, nessuna persona. `agent_request`: lavoro e spesa dell'agente; il richiedente è un attore
+  // (paternità, come `created_by`), non il soggetto del dato.
+  gdpr: "registro di accountability del trattamento: mappa dei dati per tabella e richieste degli interessati con tipo, stato, date e identificativo opaco dell'interessato, nessun contenuto di persona (misurato su listGdprRequests); i dati personali escono solo dall'esportazione (gdpr:export, POST)",
+  candidate: "candidati ESTERNI all'organico (come `leads`, `interview`, `offer`): la tassonomia delle classi descrive i dati dei dipendenti",
+  reference_sync: "dati di riferimento e tassonomie: nessuna persona",
+  agent_request: "richieste dell'agente: testo, perimetro e previsione di spesa; il richiedente è un attore, non il soggetto del dato",
   role: "ruoli RBAC: il permesso, non il titolare",
   role_matrix: "matrice ruoli x permessi: configurazione dell'accesso, non chi lo detiene",
   mfa_policy: "una politica di tenant è configurazione (misurato in 000315: dichiararla CREDENTIAL toglieva la pagina ai due TENANT_ADMIN reali)",
@@ -210,6 +226,20 @@ export const RESOURCE_SENZA_DATI_DI_PERSONA: Readonly<Record<string, string>> = 
   provenance: "tracciabilità dei dati: da dove vengono, non di chi sono",
   content: "contenuti editoriali",
   visualization: "grafici salvati",
+  // 000543 (piano pagine mancanti della barra, 2026-11-30): le voci Colloqui e Offerte portano le
+  // resource dei loro permessi (`interview:feedback`, `offer:manage`). Il soggetto è il CANDIDATO
+  // ESTERNO, come per `leads`: non sta nell'organico, non ha una posizione né una catena, e la
+  // tassonomia delle classi descrive i dati dei dipendenti. L'importo di un'offerta resta comunque
+  // mascherato al mandato tecnico dal service (job-offers, ADR-0036 quarta modalità).
+  interview: "colloqui con candidati ESTERNI all'organico (come `leads`): la tassonomia delle classi descrive i dati dei dipendenti",
+  offer: "offerte a candidati ESTERNI all'organico (come `leads`); l'importo è mascherato al mandato tecnico dal service",
+  notification:
+    "le notifiche e le segnalazioni degli agenti della persona che guarda (`:self`, 000544): nominano " +
+    "posizioni e unità con i numeri che reggono l'avviso, non persone; ognuno legge solo le proprie",
+  agent_conversation:
+    "le conversazioni della persona con l'assistente (`:self`, 000544): l'assistente vi riporta solo " +
+    "ciò che la persona già legge con i propri permessi, con {omissis} sul resto (ADR-0040); la pagina " +
+    "non apre dati di altri oltre a quelli",
   leads: "contatti commerciali esterni: non sono la forza lavoro del tenant, e la tassonomia delle classi descrive i dati DEI DIPENDENTI",
   // ✅ `surveys` NON È PIÙ QUI (#235, S1085): la riga che stava in questo elenco diceva che la
   // resource non porta dati di persona, ed era falsa — 862 risposte su 862 portano

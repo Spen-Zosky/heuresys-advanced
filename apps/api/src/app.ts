@@ -33,6 +33,7 @@ import { COOKIES } from "./config/constants.js";
 import { metricsStore } from "./modules/observability/metrics-store.js";
 import { observeHttp, enablePrometheus, registry } from "./modules/observability/prometheus.js";
 import { authRoutes } from "./modules/auth/routes.js";
+import { impostaInterruttoreTenant } from "./lib/secondo-fattore-tenant.js";
 import { mfaRoutes } from "./modules/auth/mfa-routes.js";
 import { mfaPolicyRoutes } from "./modules/mfa-policy/routes.js";
 import { makeMailer } from "./modules/auth/smtp-mailer.js";
@@ -73,8 +74,11 @@ import { learningGapsRoutes } from "./modules/learning-gaps/routes.js";
 import { delegationsRoutes } from "./modules/delegations/routes.js";
 import { consolidationRunRoutes, consolidationVocabularyRoutes, tenantConsolidationRoutes } from "./modules/tenant-consolidation/routes.js";
 import { agentCapabilitiesRoutes } from "./modules/agent-capabilities/routes.js";
+import { uiStructureRoutes } from "./modules/ui-structure/routes.js";
 import { agentWeeklySummaryRoutes } from "./modules/agent-weekly-summary/routes.js";
+import { agentAccessRoutes } from "./modules/agent-access/routes.js";
 import { agentSignalsRoutes } from "./modules/agent-signals/routes.js";
+import { assistantKnowledgeRoutes } from "./modules/assistant-knowledge/routes.js";
 import { scenariRoutes } from "./modules/scenari/routes.js";
 import { agentConversationsRoutes } from "./modules/agent-conversations/routes.js";
 import { agentRequestsRoutes } from "./modules/agent-requests/routes.js";
@@ -85,6 +89,7 @@ import { userCareerPlansRoutes } from "./modules/user-career-plans/routes.js";
 import { userTargetPositionsRoutes } from "./modules/user-target-positions/routes.js";
 import { organizationUnitHistoryRoutes } from "./modules/organization-unit-history/routes.js";
 import { ghostUnitsRoutes } from "./modules/ghost-units/routes.js";
+import { cockpitRoutes } from "./modules/cockpit/routes.js";
 import { hierarchyLevelsRoutes } from "./modules/hierarchy-levels/routes.js";
 import { successionPoolsRoutes } from "./modules/succession-pools/routes.js";
 import { successorCandidatesRoutes } from "./modules/successor-candidates/routes.js";
@@ -142,6 +147,9 @@ import { dataClassificationRoutes } from "./modules/data-classification/routes.j
 import { evidenceRoutes } from "./modules/evidence/routes.js";
 import { timeOffRoutes } from "./modules/time-off/routes.js";
 import { userPositionAssignmentsRoutes } from "./modules/user-position-assignments/routes.js";
+import { lifecycleRoutes } from "./modules/lifecycle/routes.js";
+import { mandatoryTrainingRoutes } from "./modules/mandatory-training/routes.js";
+import { shiftsRoutes } from "./modules/shifts/routes.js";
 import { userTimelineRoutes } from "./modules/user-timeline/routes.js";
 import { talentReviewRoutes } from "./modules/talent-review/routes.js";
 import { reviewCyclesRoutes } from "./modules/review-cycles/routes.js";
@@ -205,6 +213,11 @@ export interface BuildAppOptions {
    */
   mfaEnforcement?: boolean;
   /**
+   * ADR-0050 D9: legge l'interruttore del secondo fattore per tenant (default true). buildTestApp
+   * lo spegne: le prove non dipendono dal valore che RTL ha nel database su cui girano.
+   */
+  interruttoreTenant?: boolean;
+  /**
    * F0-3: il registro del valore scrive dopo la risposta. Con `true` ogni richiesta aspetta
    * che le scritture del registro ancora in volo siano finite. buildTestApp lo accende: le
    * prove girano su UNA connessione in una transazione (D-52), e una scrittura tardiva che
@@ -267,6 +280,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
   //     read route on a SENSITIVE data-class resource lacks a config.orgGate declaration.
   registerOrgGateAssertion(app);
   // ADR-0050 D5: acceso con il secondo fattore al login (stessa leva, stesso valore).
+  impostaInterruttoreTenant(options.interruttoreTenant ?? true);
   registerConfermaD5(app, options.mfaEnforcement ?? env.MFA_ENFORCEMENT_ENABLED);
   // 1a-bis. S-10: raccoglie le rotte senza permesso (la prova le confronta con il loro elenco).
   registraGuardiaRotte(app);
@@ -530,8 +544,12 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
   await app.register(tenantConsolidationRoutes, { prefix: "/v1/tenant-consolidations" });
   // ADR-0053 A1/A3/D4, piano dei principi agentici T3c: il registro delle capacità degli agenti.
   await app.register(agentCapabilitiesRoutes, { prefix: "/v1/agent-capabilities" });
+  await app.register(uiStructureRoutes, { prefix: "/v1/ui-structure" });
   await app.register(agentWeeklySummaryRoutes, { prefix: "/v1/agent-weekly-summary" });
+  await app.register(agentAccessRoutes, { prefix: "/v1/agent-access" });
   await app.register(agentSignalsRoutes, { prefix: "/v1/agent-signals" });
+  // ADR-0065, piano del RAG R2: la biblioteca dell'assistente (ricerca per parole e significato, con i permessi di chi chiede).
+  await app.register(assistantKnowledgeRoutes, { prefix: "/v1/assistant-knowledge" });
   await app.register(scenariRoutes, { prefix: "/v1/scenari" });
   // ADR-0056 D4, piano dei principi agentici T6a: le conversazioni dell'assistente della persona.
   await app.register(agentConversationsRoutes, { prefix: "/v1/agent-conversations" });
@@ -545,6 +563,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
   await app.register(userTargetPositionsRoutes, { prefix: "/v1/user-target-positions" });
   await app.register(organizationUnitHistoryRoutes, { prefix: "/v1/organization-unit-history" });
   await app.register(ghostUnitsRoutes, { prefix: "/v1/ghost-units" });
+  await app.register(cockpitRoutes, { prefix: "/v1/cockpit" });
   await app.register(hierarchyLevelsRoutes, { prefix: "/v1/hierarchy-levels" });
   await app.register(successionPoolsRoutes, { prefix: "/v1/succession-pools" });
   await app.register(successorCandidatesRoutes, { prefix: "/v1/successor-candidates" });
@@ -617,6 +636,9 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
   await app.register(timeOffRoutes, { prefix: "/v1/time-off" }); // A/L8 (#33) time-off/leave read
   // Mandato K, G-1 (D4=B) — assegna/termina/trasferisci persona<->posizione via approvazioni.
   await app.register(userPositionAssignmentsRoutes, { prefix: "/v1/user-position-assignments" });
+  await app.register(lifecycleRoutes, { prefix: "/v1/lifecycle" });
+  await app.register(mandatoryTrainingRoutes, { prefix: "/v1/mandatory-training" });
+  await app.register(shiftsRoutes, { prefix: "/v1/shifts" });
   await app.register(userTimelineRoutes, { prefix: "/v1/user-timeline" }); // D5 (#49) storia della persona
   await app.register(talentReviewRoutes, { prefix: "/v1/talent-review" }); // A/L3 (#29) talent-review 9-box
   await app.register(reviewCyclesRoutes, { prefix: "/v1/review-cycles" }); // #92 passo 3/7

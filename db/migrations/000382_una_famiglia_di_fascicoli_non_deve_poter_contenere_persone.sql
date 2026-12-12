@@ -143,42 +143,50 @@ BEGIN
     SELECT blueprint_family_id INTO f_id
       FROM sys.sys_blueprint_families ORDER BY blueprint_family_id LIMIT 1;
 
-    -- ② prima il testo libero
-    UPDATE sys.sys_blueprint_families
-       SET blueprint_family_description =
-             coalesce(blueprint_family_description, '') || ' __PROVA_000382__ mario.rossi@example.org'
-     WHERE blueprint_family_id = f_id;
-    SELECT count(*) INTO n_persone
-      FROM sys.v_famiglia_di_fascicoli_con_dato_di_persona WHERE porta = 'descrizione';
-    IF n_persone = 0 THEN
-      RAISE EXCEPTION
-        '000382: la sentinella NON vede un indirizzo di posta iniettato in '
-        '`blueprint_family_description` — e'' cieca sul testo libero, e una guardia cieca '
-        'e'' peggio di nessuna guardia';
-    END IF;
-    UPDATE sys.sys_blueprint_families
-       SET blueprint_family_description =
-             nullif(replace(blueprint_family_description,
-                            ' __PROVA_000382__ mario.rossi@example.org', ''), '')
-     WHERE blueprint_family_description LIKE '%__PROVA_000382__%';
+    BEGIN
+      -- ② prima il testo libero
+      UPDATE sys.sys_blueprint_families
+         SET blueprint_family_description =
+               coalesce(blueprint_family_description, '') || ' __PROVA_000382__ mario.rossi@example.org'
+       WHERE blueprint_family_id = f_id;
+      SELECT count(*) INTO n_persone
+        FROM sys.v_famiglia_di_fascicoli_con_dato_di_persona WHERE porta = 'descrizione';
+      IF n_persone = 0 THEN
+        RAISE EXCEPTION
+          '000382: la sentinella NON vede un indirizzo di posta iniettato in '
+          '`blueprint_family_description` — e'' cieca sul testo libero, e una guardia cieca '
+          'e'' peggio di nessuna guardia';
+      END IF;
+      UPDATE sys.sys_blueprint_families
+         SET blueprint_family_description =
+               nullif(replace(blueprint_family_description,
+                              ' __PROVA_000382__ mario.rossi@example.org', ''), '')
+       WHERE blueprint_family_description LIKE '%__PROVA_000382__%';
 
-    -- ① poi il JSONB
-    UPDATE sys.sys_blueprint_families
-       SET blueprint_family_metadata =
-             coalesce(blueprint_family_metadata, '{}'::jsonb)
-             || '{"__prova_000382_referente": "mario.rossi@example.org"}'::jsonb
-     WHERE blueprint_family_id = f_id;
-    SELECT count(*) INTO n_persone
-      FROM sys.v_famiglia_di_fascicoli_con_dato_di_persona WHERE porta = 'metadata';
-    IF n_persone = 0 THEN
-      RAISE EXCEPTION
-        '000382: la sentinella NON vede un referente iniettato in '
-        '`blueprint_family_metadata` — e'' cieca sul JSONB, e una guardia cieca e'' peggio '
-        'di nessuna guardia';
-    END IF;
-    UPDATE sys.sys_blueprint_families
-       SET blueprint_family_metadata = blueprint_family_metadata - '__prova_000382_referente'
-     WHERE blueprint_family_metadata ? '__prova_000382_referente';
+      -- ① poi il JSONB
+      UPDATE sys.sys_blueprint_families
+         SET blueprint_family_metadata =
+               coalesce(blueprint_family_metadata, '{}'::jsonb)
+               || '{"__prova_000382_referente": "mario.rossi@example.org"}'::jsonb
+       WHERE blueprint_family_id = f_id;
+      SELECT count(*) INTO n_persone
+        FROM sys.v_famiglia_di_fascicoli_con_dato_di_persona WHERE porta = 'metadata';
+      IF n_persone = 0 THEN
+        RAISE EXCEPTION
+          '000382: la sentinella NON vede un referente iniettato in '
+          '`blueprint_family_metadata` — e'' cieca sul JSONB, e una guardia cieca e'' peggio '
+          'di nessuna guardia';
+      END IF;
+      UPDATE sys.sys_blueprint_families
+         SET blueprint_family_metadata = blueprint_family_metadata - '__prova_000382_referente'
+       WHERE blueprint_family_metadata ? '__prova_000382_referente';
+
+      -- le iniezioni si disfano con il rollback del blocco: le UPDATE di ripristino qui sopra
+      -- riscrivevano la riga vera e muovevano updated_at a ogni rilascio (la catena si riapplica).
+      RAISE EXCEPTION 'rollback-selftest-000382';
+    EXCEPTION WHEN OTHERS THEN
+      IF SQLERRM <> 'rollback-selftest-000382' THEN RAISE; END IF;
+    END;
 
     -- 3. …e dopo le due prove la sentinella e' tornata a zero: le iniezioni sono disfatte.
     SELECT count(*) INTO n_persone FROM sys.v_famiglia_di_fascicoli_con_dato_di_persona;

@@ -2,7 +2,7 @@
  * apps/api/test/talent-review.integration.test.ts — A/L3 (#29).
  *
  * READ-only API over six dormant talent-intelligence tables. Talent = EVALUATION,
- * org-gated (ADR-0027 F3): PLATFORM_ADMIN → all; TENANT_ADMIN (HR mandate) → whole
+ * org-gated (ADR-0027 F3): PLATFORM_ADMIN → all; HRMS_MANAGER (HR mandate) → whole
  * tenant; MANAGER → transitive org sub-tree; USER → 403 (no self-view by product
  * decision). Critical positions/coverage are position-level (catalog, no org gate).
  * All expectations derive from the LIVE DB.
@@ -45,12 +45,12 @@ describe("#29 A/L3 talent-review 9-box read", () => {
   beforeAll(async () => {
     suite = await buildTestApp();
     admin = await login(suite, "platform-test-admin@collaudo.invalid");
-    federica = await login(suite, "governo@collaudo.invalid"); // TENANT_ADMIN (HR mandate)
+    federica = await login(suite, "responsabile-hr@collaudo.invalid"); // HRMS_MANAGER (HR mandate)
     paolo = await login(suite, "paolo.caputo@rtl-bank.org"); // MANAGER
     tommaso = await login(suite, "tommaso.fiore@rtl-bank.org"); // USER (paolo's report, no talent:read)
     const t = await pool.query<{ user_tenant_id: string }>(
       `SELECT user_tenant_id FROM sys.sys_users WHERE user_email = $1`,
-      ["governo@collaudo.invalid"]);
+      ["responsabile-hr@collaudo.invalid"]);
     rtlTenantId = t.rows[0]!.user_tenant_id;
     paoloSubtree = await orgSubtreeUserIds(pool, await userId("paolo.caputo@rtl-bank.org"));
   });
@@ -74,7 +74,7 @@ describe("#29 A/L3 talent-review 9-box read", () => {
     expect(body.items.length).toBe(1);
   });
 
-  it("TENANT_ADMIN (HR mandate) nine-box total == own-tenant count (live-derived)", async () => {
+  it("HRMS_MANAGER (HR mandate) nine-box total == own-tenant count (live-derived)", async () => {
     const live = await liveCount(
       `SELECT count(*)::text AS n FROM sys.sys_talent_scores WHERE talent_score_tenant_id = $1`,
       [rtlTenantId]);
@@ -168,7 +168,7 @@ describe("#29 A/L3 talent-review 9-box read", () => {
   // ── critical positions / coverage: catalog (tenant-only, no org gate) ───────
 
   it("critical-positions catalog: PLATFORM_ADMIN total == whole live table", async () => {
-    const live = await liveCount(`SELECT count(*)::text AS n FROM sys.sys_critical_positions`);
+    const live = await liveCount(`SELECT count(*)::text AS n FROM sys.sys_critical_positions JOIN sys.sys_positions ON position_id = critical_position_position_id AND position_is_active`);
     const r = await suite.app.inject({
       method: "GET", url: "/v1/talent-review/critical-positions?limit=200", headers: { cookie: ch(admin.cookies) },
     });
@@ -195,9 +195,9 @@ describe("#29 A/L3 talent-review 9-box read", () => {
   });
 
   it("critical-coverage catalog: PLATFORM_ADMIN all; TENANT_ADMIN own-tenant (live-derived)", async () => {
-    const liveAll = await liveCount(`SELECT count(*)::text AS n FROM sys.sys_critical_positions`);
+    const liveAll = await liveCount(`SELECT count(*)::text AS n FROM sys.sys_critical_positions JOIN sys.sys_positions ON position_id = critical_position_position_id AND position_is_active`);
     const liveRtl = await liveCount(
-      `SELECT count(*)::text AS n FROM sys.sys_critical_positions WHERE critical_position_tenant_id = $1`,
+      `SELECT count(*)::text AS n FROM sys.sys_critical_positions JOIN sys.sys_positions ON position_id = critical_position_position_id AND position_is_active WHERE critical_position_tenant_id = $1`,
       [rtlTenantId]);
     const rA = await suite.app.inject({
       method: "GET", url: "/v1/talent-review/critical-coverage?limit=200", headers: { cookie: ch(admin.cookies) },

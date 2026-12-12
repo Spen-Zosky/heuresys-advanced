@@ -105,7 +105,7 @@
     "delegated_other": "{{count}} steps decided by delegation"
   },
   "engagement": {
-    "title": "Climate and surveys",
+    "title": "Engagement & surveys",
     "description": "Survey results and quick check-in trend.",
     "count": "{{count}} surveys",
     "count_one": "{{count}} survey",
@@ -625,6 +625,7 @@
     }
   },
   "orgChart": {
+    "tuaUnita": "Your unit is highlighted.",
     "title": "Org chart",
     "cliente": "Client",
     "back": "← Organization",
@@ -682,6 +683,8 @@
         "reportsTo": "Reports to",
         "owner": "Owner",
         "criticality": "Criticality",
+        "criticalityRationale": "Why it is critical",
+        "criticalityRationaleHint": "It is written in the critical positions register.",
         "economicWeight": "Economic weight (0-1)",
         "effectiveFrom": "Effective from",
         "effectiveTo": "Effective to",
@@ -832,7 +835,7 @@
     }
   },
   "roles": {
-    "title": "Roles and permissions",
+    "title": "Roles & permissions",
     "description": "What each access role can do, permission by permission. Read only.",
     "count": "{{roles}} roles · {{perms}} permissions · {{total}} grants",
     "accessDeniedTitle": "Access denied",
@@ -937,6 +940,7 @@
       "tenant_materialization": "Tenant materialization",
       "timeline": "Timeline",
       "training_initiative": "Training initiatives",
+      "ui_structure": "Sidebar structure",
       "user": "Users",
       "user_position_assignment": "Position assignments",
       "user_profile": "User profiles",
@@ -953,7 +957,9 @@
       "me": "Personal area",
       "performance_review": "Performance reviews",
       "review_cycle": "Review cycles",
-      "ghost_unit": "Backstage"
+      "ghost_unit": "Backstage",
+      "cockpit": "Role cockpits",
+      "ui_structure": "Sidebar structure"
     },
     "actions": {
       "activate": "activate",
@@ -1454,6 +1460,7 @@
       "workflowSuccess": "Status updated.",
       "submitReview": "Submit for review",
       "publish": "Publish",
+      "publishNeedsCategory": "To publish it, first choose a category below.",
       "returnToDraft": "Return to draft",
       "unpublish": "Unpublish",
       "restore": "Restore",
@@ -1484,18 +1491,49 @@
     "tabs": {
       "documents": "Documents",
       "categories": "Categories"
+    },
+    "audience": {
+      "title": "Who reads the document",
+      "description": "The audience decides who reads the document in the personal area and who finds it with the assistant. Content managers always see it.",
+      "whoReads": "Audience",
+      "mode": {
+        "TUTTI_I_LETTORI": "As today",
+        "TENANT": "The whole company",
+        "SCELTO": "Chosen roles or units",
+        "RISERVATO": "Reserved"
+      },
+      "modeHelp": {
+        "TUTTI_I_LETTORI": "No declared audience: whoever reads published documents reads it.",
+        "TENANT": "Everyone in the company.",
+        "SCELTO": "Only those holding one of the roles or working in one of the chosen units.",
+        "RISERVATO": "Only content managers."
+      },
+      "roles": "Roles",
+      "units": "Organisational units",
+      "withDescendants": "including the units below",
+      "removeUnit": "Remove",
+      "addUnit": "Add unit",
+      "chooseUnit": "Choose a unit",
+      "unitUnknown": "Unit not visible",
+      "noUnitsPermission": "Your profile does not read organisational units.",
+      "emptyChoice": "Choose at least one role or unit.",
+      "save": "Save the audience",
+      "saving": "Saving…",
+      "saved": "Audience saved.",
+      "saveError": "The audience was not saved.",
+      "loadError": "The document audience could not be read."
     }
   },
   "insights": {
-    "title": "Flight risk",
+    "title": "Attrition risk",
     "description": "A score from 0 to 100 for each person: the higher it is, the more likely they are to leave. It is computed with a transparent rule that can be read item by item.",
-    "descriptionScoped": "Scope {{kind}} · flight-risk score per person, explained item by item.",
+    "descriptionScoped": "Scope {{kind}} · attrition-risk score per person, explained item by item.",
     "count": "{{count}} people scored",
     "count_one": "{{count}} person scored",
-    "errorMessage": "Unable to load the flight risk.",
+    "errorMessage": "Unable to load the attrition risk.",
     "emptyTitle": "No scores",
     "emptyDescription": "No score computed yet. Run a recompute.",
-    "caption": "Flight risk (highest first)",
+    "caption": "Attrition risk (highest first)",
     "colSubject": "Person",
     "colScore": "Score",
     "colBand": "Band",
@@ -1533,6 +1571,7 @@
     "caption": "Succession readiness (most ready first)",
     "colSubject": "Person",
     "colPosition": "Target position",
+    "seat": "Position no. {{numero}} of {{totale}}",
     "colUnit": "Organizational unit",
     "colValue": "Readiness",
     "colHorizon": "Horizon",
@@ -1590,7 +1629,7 @@
     "evidenceOpen": "View evidence"
   },
   "mfaPolicy": {
-    "title": "Mandatory MFA policy",
+    "title": "Multi-factor authentication",
     "description": "Mandatory two-step verification per tenant: in-scope users without an active factor must set one up at their next sign-in.",
     "count": "{{enabled}} active of {{total}} tenants",
     "cardTitle": "Per-tenant policies",
@@ -1663,7 +1702,7 @@
     "panelTitle": "Agent conversation"
   },
   "provenance": {
-    "title": "Provenance ledger",
+    "title": "Provenance register",
     "description": "Ingestion lineage of every imported record — source, mapping confidence, AI-assist and human-approval marks (AI-Act / GDPR art.22 audit).",
     "byTable": "By target table",
     "records": "Records",
@@ -1794,7 +1833,7 @@
     }
   },
   "timeOff": {
-    "title": "Time-off & leave",
+    "title": "Time off & leave",
     "description": "Leave requests, tenant accrual policy and the per-balance transaction ledger. Read-only consultation.",
     "requests": "Leave requests",
     "accrualRules": "Accrual rules",
@@ -2057,7 +2096,7 @@
     "consentNote": "Consent recorded on {{date}} (version {{version}})."
   },
   "generatedOrigins": {
-    "title": "Generated records registry",
+    "title": "Generated rows register",
     "description": "Which rows of this company were created by a build, and from which version of which dossier. Not \"how many\": which ones.",
     "byTable": "By table",
     "records": "The rows",
@@ -2392,7 +2431,7 @@
   },
   "backstage": {
     "title": "Backstage",
-    "description": "The client's ghost organization: the apex, the divisions and the departments, derived live from the unit tree. For each one an agent Head works alongside the real head.",
+    "description": "The client's ghost organization: the apex, the divisions and the departments, derived live from the unit tree, and a single branch manager for all the branches. For each one an agent Head works alongside the real head.",
     "negato": "For now the Backstage is reserved for the platform administration and HR department head roles. If you need it, you can send a request to the System Administrator.",
     "back": "← Org chart",
     "guida": {
@@ -2425,7 +2464,69 @@
       "albero": "Tree",
       "elenco": "List",
       "storia": "History",
-      "deriva": "Drift"
+      "deriva": "Drift",
+      "cockpit": "Cockpit",
+      "conoscenza": "Assistant knowledge"
+    },
+    "conoscenza": {
+      "copertura": {
+        "titolo": "Question coverage",
+        "legendaPiattaforma": "For each week, where the assistant's answer came from, across all clients. An uncovered question found neither data nor documents.",
+        "legendaTenant": "For each week, where the assistant's answer came from in your client. An uncovered question found neither data nor documents.",
+        "caption_one": "{{count}} week",
+        "caption_other": "{{count}} weeks",
+        "vuoto": "No questions to the assistant in the last eight weeks."
+      },
+      "proposte": {
+        "titolo": "Weekly proposals",
+        "legenda": "Every Monday the previous week's uncovered questions are grouped into proposals: a synonym for an existing concept, a document to write, a new concept. Nothing enters the map without your approval; approved work goes through a change with its tests.",
+        "caption_one": "{{count}} proposal",
+        "caption_other": "{{count}} proposals",
+        "vuoto": "No proposals: uncovered questions did not repeat."
+      },
+      "colonne": {
+        "settimana": "Week from",
+        "concetto": "From data",
+        "biblioteca": "From the library",
+        "web": "From the web",
+        "nonCoperta": "Uncovered",
+        "totale": "Questions",
+        "coperta": "Covered",
+        "tipo": "Type",
+        "proposta": "Proposal and questions",
+        "domande": "Questions",
+        "clienti": "Clients",
+        "decisioni": "Decision",
+        "stato": "Status"
+      },
+      "tipi": {
+        "SINONIMO": "Synonym",
+        "DOCUMENTO": "Document",
+        "CONCETTO": "New concept"
+      },
+      "sinonimoDi": "“{{termini}}” for the concept {{concetto}}",
+      "decisioni": {
+        "APPROVATA": "Approve",
+        "RIFIUTATA": "Reject"
+      },
+      "stati": {
+        "PROPOSTA": "To decide",
+        "APPROVATA": "Approved",
+        "RIFIUTATA": "Rejected"
+      },
+      "conferma": {
+        "titolo": {
+          "APPROVATA": "Approve the proposal?",
+          "RIFIUTATA": "Reject the proposal?"
+        },
+        "testo": {
+          "APPROVATA": "The proposal “{{termini}}” becomes work to do: a description, a document or a concept, with its tests.",
+          "RIFIUTATA": "The proposal “{{termini}}” closes with no work; if the questions come back, Monday's run will make a new one."
+        },
+        "errore": "The decision was not recorded",
+        "annulla": "Cancel",
+        "inCorso": "Recording…"
+      }
     },
     "legendaAlbero": "Backstage from the apex down, with the people of each real unit (the head in bold). Double-click a box to open its card.",
     "legendaDeriva": "Boxes with a colored border are drifting from the live tree.",
@@ -2557,7 +2658,216 @@
       "nonUnita": "None: it is a role shared by the branches below",
       "personeValore_one": "{{totali}} in the branch served",
       "personeValore_other": "{{totali}} in the {{filiali}} branches served",
-      "filialiServite": "Branches served"
+      "filialiServite": "Branches served",
+      "responsabiliValore_one": "{{count}} head, one per branch out of {{filiali}}",
+      "responsabiliValore_other": "{{count}} heads, one per branch out of {{filiali}}",
+      "posizioniValore_one": "{{posizioni}} position in the branches served, vacant: {{scoperte}}",
+      "posizioniValore_other": "{{posizioni}} positions in the branches served, vacant: {{scoperte}}"
+    },
+    "cockpit": {
+      "titolo": "Human Resources and Organization division cockpit",
+      "sottotitolo": "Backstage agent Head, twin role of the HR Director · {{cliente}}",
+      "prova": "Trial · agent only · nothing is written from here",
+      "maestre": {
+        "AVVISO": "Warning",
+        "ATTENZIONE": "Caution",
+        "AVVISO_one": "{{count}} warning",
+        "AVVISO_other": "{{count}} warnings",
+        "ATTENZIONE_one": "{{count}} caution",
+        "ATTENZIONE_other": "{{count}} cautions",
+        "vai": "Go to the alerts"
+      },
+      "viste": {
+        "oggi": "Today",
+        "mese": "Month",
+        "trimestre": "Quarter",
+        "prossimamente": "Comes with the nightly snapshot of the indicators"
+      },
+      "misurato": "Data measured on {{quando}}",
+      "striscia": {
+        "aria": "Headcount",
+        "persone": "Active people",
+        "exDipendenti_one": "{{count}} former employee",
+        "exDipendenti_other": "{{count}} former employees",
+        "posizioni": "Active positions",
+        "vacanti_one": "{{count}} vacant",
+        "vacanti_other": "{{count}} vacant",
+        "unita": "Units and layers",
+        "livelli_one": "on {{count}} layer",
+        "livelli_other": "on {{count}} layers",
+        "riporti": "Reports per manager",
+        "riportiDettaglio": "median {{mediana}}, max {{massimo}}",
+        "eta": "Average age",
+        "anzianita_one": "tenure {{count}} year",
+        "anzianita_other": "tenure {{count}} years",
+        "genere": "Gender",
+        "genereDettaglio": "men · women · other",
+        "termine": "Fixed-term contracts",
+        "termineDettaglio_one": "of {{count}} contract",
+        "termineDettaglio_other": "of {{count}} contracts"
+      },
+      "volo": {
+        "titolo": "Flight parameters",
+        "proposte": "primary measures, proposed thresholds",
+        "approvate": "primary measures, approved thresholds",
+        "obiettivo": "target {{v}}"
+      },
+      "allarmi": {
+        "titolo": "Alerts and lights",
+        "avvisi": "Warnings: act now",
+        "attenzioni": "Cautions: act soon",
+        "nessuno": "No light on: every measured indicator is normal."
+      },
+      "squadraDi": {
+        "TALENTI": "Team: talent and succession specialist",
+        "COMPETENZE": "Team: skills and learning specialist",
+        "OBIETTIVI": "Team: goals and reviews specialist",
+        "SELEZIONE": "Team: recruiting specialist",
+        "ORGANIZZAZIONE": "Team: organization, change and climate specialist",
+        "PROCESSI": "Team: processes and projects specialist",
+        "AMMINISTRAZIONE": "Team: administration and pay specialist"
+      },
+      "forme": {
+        "POSITIVO": "Positive",
+        "NEUTRO": "Neutral",
+        "NEGATIVO": "Negative",
+        "MANCA": "Missing"
+      },
+      "interventi": {
+        "titolo": "Prepared actions",
+        "sottotitolo": "awaiting confirmation",
+        "vuoto": "No action queued. The agent prepares actions on the alerts, and they start only when the person holding the role confirms.",
+        "stati": {
+          "PREPARATO": "Prepared",
+          "IN_CODA": "Awaiting confirmation",
+          "CONFERMATO": "Confirmed",
+          "SCARTATO": "Discarded",
+          "ESEGUITO": "Done",
+          "FALLITO": "Failed"
+        },
+        "toccaPersone": "Affects people: carries the fairness check"
+      },
+      "mancanti": {
+        "titolo": "Missing instruments and stale data",
+        "sottotitolo": "what is missing and why",
+        "colonne": {
+          "strumento": "Indicator",
+          "squadra": "Team",
+          "perche": "Why it is missing",
+          "stato": "State"
+        },
+        "caption_one": "{{count}} indicator without a value",
+        "caption_other": "{{count}} indicators without a value",
+        "nessuno": "Every indicator has a value."
+      },
+      "nota": "Data read live from the {{cliente}} database. The green, amber and red thresholds are agent proposals until the role holder approves them. Shapes tell the state without color: filled circle positive, ring neutral, triangle negative, hatching missing instrument.",
+      "spie": {
+        "NORMALE": "Normal",
+        "ATTENZIONE": "Attention",
+        "AVVISO": "Alert",
+        "NON_MISURATO": "Not measured"
+      },
+      "cadenze": {
+        "GIORNALIERA": "Daily",
+        "MENSILE": "Monthly",
+        "TRIMESTRALE": "Quarterly"
+      },
+      "mancanze": {
+        "CALCOLO_NON_DISPONIBILE": "Calculation coming",
+        "NESSUNA_BASE": "Nothing to measure",
+        "CICLO_IN_BOZZA": "The annual cycle is still a draft",
+        "NESSUN_CICLO_ANNUALE": "No annual cycle started",
+        "NESSUNA_RILEVAZIONE_CHIUSA": "No closed climate survey"
+      },
+      "base": "{{num}} of {{den}}",
+      "baseMedia": "average over {{den}}",
+      "giorni_one": "{{count}} day",
+      "giorni_other": "{{count}} days",
+      "soglia": {
+        "ambraSotto": "amber below {{v}}",
+        "rossoSotto": "red below {{v}}",
+        "ambraSopra": "amber above {{v}}",
+        "rossoSopra": "red above {{v}}",
+        "nessuna": "No threshold",
+        "stati": {
+          "PROPOSTA": "Proposed",
+          "APPROVATA": "Approved",
+          "RITIRATA": "Withdrawn"
+        }
+      },
+      "scheda": {
+        "definizione": "Definition",
+        "fonti": "Where the data comes from",
+        "valore": "Value",
+        "base": "Base",
+        "riferimento": "Reference",
+        "dataDato": "Data as of",
+        "soglia": "Threshold",
+        "motivazione": "Threshold rationale",
+        "spia": "Light",
+        "perche": "Why the value is missing",
+        "cadenza": "Cadence",
+        "chiudi": "Close"
+      },
+      "aggiorna": "Refresh",
+      "aggiornando": "Refreshing",
+      "caricamento": "Computing the indicators on the tenant's data",
+      "errore": "The cockpit could not be computed",
+      "squadre": {
+        "TALENTI": "Talent and succession",
+        "COMPETENZE": "Skills and learning",
+        "OBIETTIVI": "Goals and reviews",
+        "SELEZIONE": "Recruiting",
+        "ORGANIZZAZIONE": "Organization, change and climate",
+        "PROCESSI": "Processes and projects",
+        "AMMINISTRAZIONE": "Administration and pay"
+      }
+    },
+    "cockpitRuoli": {
+      "titolo": "Role cockpits",
+      "legendaDecide": "Every role of the ghost organization with its cockpit and status. An approved cockpit is used by the role holder; while in trial only the agent uses it. You make the decisions, with a confirmation, and they stay in the history.",
+      "legendaLegge": "Every role of the ghost organization with its cockpit and status. Approving, putting back in trial and withdrawing a cockpit belong to the platform mandate.",
+      "colonne": {
+        "ruolo": "Role",
+        "tipo": "Type",
+        "modello": "Cockpit model",
+        "ultimoPassaggio": "Last change",
+        "decisioni": "Decisions",
+        "stato": "Status"
+      },
+      "nessunModello": "No model yet",
+      "dallaCatena": "set by the platform",
+      "caption_one": "{{count}} role",
+      "caption_other": "{{count}} roles",
+      "vuoto": "No roles in this tenant's ghost organization",
+      "stati": {
+        "DA_PREPARARE": "To prepare",
+        "PROTOTIPO": "Prototype",
+        "IN_PROVA": "In trial",
+        "APPROVATO": "Approved",
+        "RITIRATO": "Withdrawn"
+      },
+      "decisioni": {
+        "APPROVA": "Approve",
+        "RIPROVA": "Put back in trial",
+        "RITIRA": "Withdraw"
+      },
+      "conferma": {
+        "titolo": {
+          "APPROVA": "Approve the cockpit?",
+          "RIPROVA": "Put the cockpit back in trial?",
+          "RITIRA": "Withdraw the cockpit?"
+        },
+        "testo": {
+          "APPROVA": "The cockpit of the role “{{ruolo}}” becomes approved for this tenant: from now on the role holder uses it. You can always put it back in trial.",
+          "RIPROVA": "The cockpit of the role “{{ruolo}}” goes back to trial: only the agent uses it until you approve it again.",
+          "RITIRA": "The cockpit of the role “{{ruolo}}” is withdrawn for this tenant and nobody uses it anymore. To have it back it will need to be prepared again."
+        },
+        "annulla": "Cancel",
+        "inCorso": "Saving…",
+        "errore": "The decision did not go through"
+      },
+      "unitaChiusa": "unit no longer open"
     }
   }
 }

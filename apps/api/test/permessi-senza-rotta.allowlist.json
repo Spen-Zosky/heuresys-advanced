@@ -29,9 +29,9 @@
   "skill:delete": "senza rotta dal 2026-09-19 (mandato K, R-3, mig. 000426): gatava skill-ALIAS delete, non skill delete (skills module non ha una rotta DELETE) - mislabeling da prima di 000177. R-3 sposta la delete degli alias su skill_alias:manage (D1=B); skills module non ha ancora una rotta di cancellazione vera",
   "tenant:list": "senza rotta al 2026-09-15 (stato di partenza congelato da S-2; da ritirare o da dotare di rotta in F4/F5)",
   "tenant_blueprint:approve": "senza rotta al 2026-09-15 (stato di partenza congelato da S-2; da ritirare o da dotare di rotta in F4/F5)",
-  "user:list": "senza rotta al 2026-09-15 (stato di partenza congelato da S-2; da ritirare o da dotare di rotta in F4/F5)",
   "user_position_assignment:delete": "mai (mandato K, G-1, mig. 000448): I1 vieta la cancellazione - terminare/trasferire un incarico chiude un intervallo (end_date), non cancella la riga. Le tre operazioni del modulo (assegna/termina/trasferisci) usano create/update; nessuna rotta DELETE e' prevista",
   "user_profile:read": "senza rotta al 2026-09-15 (stato di partenza congelato da S-2; da ritirare o da dotare di rotta in F4/F5)",
-  "user_profile:update": "senza rotta al 2026-09-15 (stato di partenza congelato da S-2; da ritirare o da dotare di rotta in F4/F5)"
+  "user_profile:update": "senza rotta al 2026-09-15 (stato di partenza congelato da S-2; da ritirare o da dotare di rotta in F4/F5)",
+  "assistant_web_search:use": "senza rotta dal 2026-11-30 (ADR-0065 D5, mig. 000546, piano del RAG voce R1): il permesso nasce con la biblioteca dell'assistente; lo strumento di ricerca web che lo chiede arriva con la voce R5b dello stesso piano, e la riga si toglie in quel commit"
  }
 }

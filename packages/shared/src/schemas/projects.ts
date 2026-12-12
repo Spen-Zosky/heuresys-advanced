@@ -79,6 +79,9 @@ export type ProjectMember = z.infer<typeof ProjectMemberSchema>;
 
 export const ProjectDetailSchema = ProjectSchema.extend({
   members: z.array(ProjectMemberSchema),
+  // Se chi guarda può toccare QUESTO progetto (mandato, vista piena o capo progetto): i comandi di
+  // gestione si mostrano solo a chi la scrittura la accetta. Lo dice il servizio, non il browser.
+  canManage: z.boolean().optional(),
 });
 export type ProjectDetail = z.infer<typeof ProjectDetailSchema>;
 

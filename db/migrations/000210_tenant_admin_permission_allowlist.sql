@@ -164,9 +164,11 @@ INSERT INTO _ta_allowlist(code) VALUES
     ('okr:delete'),
     ('okr:read'),
     ('okr:update'),
-    ('operating_model:delete'),
     ('operating_model:read'),
-    ('operating_model:update'),
+    -- [2026-11-29, decisione di Enzo] TENANT_ADMIN e' il responsabile tecnologico della Divisione IT e non
+    -- ha un ruolo sui contenuti: `operating_model:update|delete` (editor delle Tassonomie) e tutto
+    -- `process_kpi_template:*` (Catalogo dei KPI) sono TOLTI (000539). `operating_model:read` RESTA:
+    -- l'onboarding tecnologico (tipizzazione dell'impresa, fascicolo del tenant) carica da li' l'elenco dei modelli.
     ('org_director:read'),
     ('organization_unit:create'),
     ('organization_unit:delete'),
@@ -185,9 +187,6 @@ INSERT INTO _ta_allowlist(code) VALUES
     ('position:read'),
     ('position:update'),
     ('predictions:read'),
-    ('process_kpi_template:delete'),
-    ('process_kpi_template:read'),
-    ('process_kpi_template:update'),
     ('process_owner:read'),
     ('provenance:read'),
     ('role:assign'),
@@ -260,12 +259,67 @@ ON CONFLICT (auth_role_id, auth_permission_id) DO NOTHING;
 
 -- 2. Deny-by-default: revoca ogni grant TENANT_ADMIN fuori allowlist
 --    (annulla il CROSS JOIN blanket di 000005 a ogni re-run)
+--
+--    ESTENSIONI GIA' DICHIARATE (marcatore TENANT_ADMIN-ALLOWLIST-EXTEND nei file successivi).
+--    La catena si riapplica a ogni rilascio: senza questo elenco la revoca qui sotto toglieva a
+--    TENANT_ADMIN, a ogni rilascio, i permessi che le estensioni gli concedono subito dopo (la
+--    concessione tornava con un granted_at nuovo e, per qualche secondo, il ruolo li perdeva).
+--    Si SALVANO dalla revoca; l'audience finale e' la stessa. Una estensione nuova che non e'
+--    qui sotto si comporta come prima (revocata e rimessa), e la guardia
+--    rbac-tenant-admin-allowlist continua a confrontare il vivo con base U estensioni.
+DROP TABLE IF EXISTS _ta_conserva;
+--    PER TOGLIERE UN PERMESSO a TENANT_ADMIN che compare qui sotto: va tolto ANCHE da questo elenco,
+--    altrimenti questa revoca non lo toglie piu' (e la guardia rbac-tenant-admin-allowlist, che legge
+--    anche queste righe, resta verde).
+CREATE TEMP TABLE _ta_conserva(code text PRIMARY KEY);
+INSERT INTO _ta_conserva(code) VALUES
+    ('agent_capability:read'),
+    ('agent_conversation:use:self'),
+    ('assistant_web_search:use'),
+    ('branch:list'),
+    ('branch:read'),
+    ('calibration:manage'),
+    ('candidate:read'),
+    ('candidate:write'),
+    ('consolidation:read'),
+    ('dashboard_company:view'),
+    ('dashboard_hr:view'),
+    ('dashboard_org:view'),
+    ('dashboard_process:view'),
+    ('dashboard_tenant:view'),
+    ('delegation:manage'),
+    ('delegation:read'),
+    ('insight:read:self'),
+    ('interview:feedback'),
+    ('job-requisition:manage'),
+    ('job-requisition:read'),
+    ('notification:read'),
+    ('offer:manage'),
+    ('performance-review:read'),
+    ('performance-review:read:self'),
+    ('performance-review:write'),
+    ('project:list'),
+    ('project:manage'),
+    ('project:read'),
+    ('requisition:manage'),
+    ('requisition:read'),
+    ('review-cycle:manage'),
+    ('scenario:create'),
+    ('scenario:read'),
+    ('skill_alias:manage'),
+    ('team:manage'),
+    ('tenant_blueprint:approve'),
+    ('tenant_blueprint:read'),
+    ('timeline:read'),
+    ('timeline:read:self');
+
 DELETE FROM sys.sys_auth_role_permissions rp
  USING sys.sys_auth_roles r, sys.sys_auth_permissions p
  WHERE r.auth_role_id = rp.auth_role_id
    AND p.auth_permission_id = rp.auth_permission_id
    AND r.auth_role_code = 'TENANT_ADMIN'
-   AND NOT EXISTS (SELECT 1 FROM _ta_allowlist a WHERE a.code = p.auth_permission_code);
+   AND NOT EXISTS (SELECT 1 FROM _ta_allowlist a WHERE a.code = p.auth_permission_code)
+   AND NOT EXISTS (SELECT 1 FROM _ta_conserva c WHERE c.code = p.auth_permission_code);
 
 -- 3. Post-condition: audience TENANT_ADMIN == allowlist ESATTAMENTE
 DO $$
@@ -275,7 +329,9 @@ BEGIN
   SELECT count(*) INTO n_grants
     FROM sys.sys_auth_role_permissions rp
     JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
-   WHERE r.auth_role_code = 'TENANT_ADMIN';
+    JOIN sys.sys_auth_permissions pc ON pc.auth_permission_id = rp.auth_permission_id
+   WHERE r.auth_role_code = 'TENANT_ADMIN'
+     AND NOT EXISTS (SELECT 1 FROM _ta_conserva c WHERE c.code = pc.auth_permission_code);
   SELECT count(*) INTO n_diff FROM (
     SELECT a.code FROM _ta_allowlist a
     EXCEPT
@@ -292,3 +348,4 @@ BEGIN
 END $$;
 
 DROP TABLE _ta_allowlist;
+DROP TABLE _ta_conserva;

@@ -2068,6 +2068,69 @@
       "name"
      ]
     }
+   },
+   "put_by_id_audience": {
+    "schema": "ContentAudienceSetSchema",
+    "body": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "type": "object",
+     "properties": {
+      "items": {
+       "maxItems": 50,
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "enum": [
+           "TENANT",
+           "RUOLO",
+           "UNITA",
+           "RISERVATO"
+          ]
+         },
+         "roleCode": {
+          "anyOf": [
+           {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "unitId": {
+          "anyOf": [
+           {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "withDescendants": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "kind",
+         "roleCode",
+         "unitId",
+         "withDescendants"
+        ]
+       }
+      }
+     },
+     "required": [
+      "items"
+     ]
+    }
    }
   },
   "content-blueprint-links": {
@@ -5004,6 +5067,104 @@
      }
     }
    },
+   "post_requests": {
+    "schema": "CreateMeRequestBodySchema",
+    "body": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "oneOf": [
+      {
+       "type": "object",
+       "properties": {
+        "kind": {
+         "type": "string",
+         "const": "CERTIFICATO"
+        },
+        "certificate": {
+         "type": "string",
+         "enum": [
+          "SERVIZIO",
+          "RETRIBUZIONE",
+          "CERTIFICAZIONE_UNICA"
+         ]
+        },
+        "note": {
+         "type": "string",
+         "maxLength": 1000
+        }
+       },
+       "required": [
+        "kind",
+        "certificate"
+       ]
+      },
+      {
+       "type": "object",
+       "properties": {
+        "kind": {
+         "type": "string",
+         "const": "NOTA_SPESE"
+        },
+        "expenseDate": {
+         "type": "string",
+         "format": "date",
+         "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        },
+        "category": {
+         "type": "string",
+         "enum": [
+          "TRASFERTA",
+          "VITTO",
+          "ALLOGGIO",
+          "TRASPORTO",
+          "ALTRO"
+         ]
+        },
+        "amountEur": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "maximum": 10000
+        },
+        "description": {
+         "type": "string",
+         "minLength": 3,
+         "maxLength": 1000
+        }
+       },
+       "required": [
+        "kind",
+        "expenseDate",
+        "category",
+        "amountEur",
+        "description"
+       ]
+      },
+      {
+       "type": "object",
+       "properties": {
+        "kind": {
+         "type": "string",
+         "const": "RICHIESTA_GENERICA"
+        },
+        "subject": {
+         "type": "string",
+         "minLength": 3,
+         "maxLength": 200
+        },
+        "description": {
+         "type": "string",
+         "minLength": 3,
+         "maxLength": 2000
+        }
+       },
+       "required": [
+        "kind",
+        "subject",
+        "description"
+       ]
+      }
+     ]
+    }
+   },
    "post_skills_self_assessments": {
     "schema": "CreateMeSelfAssessmentBodySchema",
     "body": {
@@ -6822,6 +6983,12 @@
         }
        ]
       },
+      "criticalityRationale": {
+       "description": "Perché la posizione è critica: obbligatoria quando criticality diventa CRITICAL.",
+       "type": "string",
+       "minLength": 3,
+       "maxLength": 2000
+      },
       "economicWeight": {
        "anyOf": [
         {
@@ -6998,6 +7165,12 @@
          "type": "null"
         }
        ]
+      },
+      "criticalityRationale": {
+       "description": "Perché la posizione è critica: obbligatoria quando criticality diventa CRITICAL.",
+       "type": "string",
+       "minLength": 3,
+       "maxLength": 2000
       },
       "economicWeight": {
        "anyOf": [
@@ -7904,6 +8077,49 @@
        "type": "number",
        "exclusiveMinimum": 0,
        "exclusiveMaximum": 1
+      }
+     },
+     "additionalProperties": false
+    }
+   },
+   "post_sotto_vincoli": {
+    "schema": "ScenarioConstrainedCreateSchema",
+    "body": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "type": "object",
+     "properties": {
+      "positionIds": {
+       "minItems": 1,
+       "maxItems": 50,
+       "type": "array",
+       "items": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+       }
+      },
+      "constraints": {
+       "type": "object",
+       "properties": {
+        "maxMoves": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 50
+        },
+        "maxReadinessMonths": {
+         "type": "number",
+         "enum": [
+          0,
+          6,
+          12,
+          24
+         ]
+        },
+        "protectCritical": {
+         "type": "boolean"
+        }
+       },
+       "additionalProperties": false
       }
      },
      "additionalProperties": false

@@ -27,6 +27,26 @@ export async function scalaDaVersioni(q: DbConnector, versionIds: readonly strin
   return { ordine: r.rows.map((x) => x.code) };
 }
 
+/** Nome e minimo annuo di ciascun livello delle versioni date (stesso perimetro di `scalaDaVersioni`). */
+export async function dettagliDeiLivelli(
+  q: DbConnector,
+  versionIds: readonly string[],
+): Promise<Map<string, { nome: string | null; minimoAnnuo: number | null }>> {
+  const m = new Map<string, { nome: string | null; minimoAnnuo: number | null }>();
+  if (versionIds.length === 0) return m;
+  const r = await q.query<{ code: string; name: string | null; minimo: string | null }>(
+    `SELECT blueprint_content_ccnl_level_code AS code,
+            min(blueprint_content_ccnl_level_name) AS name,
+            max(blueprint_content_ccnl_level_annual_minimum_eur)::text AS minimo
+       FROM sys.sys_blueprint_content_ccnl_levels
+      WHERE blueprint_content_ccnl_level_version_id = ANY($1::uuid[])
+      GROUP BY blueprint_content_ccnl_level_code`,
+    [versionIds],
+  );
+  for (const x of r.rows) m.set(x.code, { nome: x.name, minimoAnnuo: x.minimo === null ? null : Number(x.minimo) });
+  return m;
+}
+
 /** Le versioni in vigore dei modelli che il tenant ha attivi oggi (stessa regola di `codiciDelProfilo`, C4). */
 export async function versioniAttiveDelTenant(q: DbConnector, tenantId: string): Promise<string[]> {
   const r = await q.query<{ id: string }>(
@@ -41,6 +61,47 @@ export async function versioniAttiveDelTenant(q: DbConnector, tenantId: string):
     [tenantId],
   );
   return r.rows.map((x) => x.id);
+}
+
+/**
+ * La versione di modello della corsa del tenant (registro `sys_blueprint_runs`, corse non superate; prima la definitiva, poi quella
+ * in consolidamento, poi l'ultima solo caricata, e a parità la più recente) che porta i
+ * livelli di un contratto collettivo. Serve quando i modelli attivi non hanno il contratto: la scala è un fatto del contratto
+ * (minimi annui), non una scelta del tenant, e la corsa è il modello che il tenant sta consolidando. Vuoto se non ce n'è.
+ */
+export async function versioneDellUltimaCorsa(q: DbConnector, tenantId: string): Promise<string[]> {
+  const presente = await q.query<{ ok: boolean }>(
+    `SELECT to_regclass('sys.sys_blueprint_runs') IS NOT NULL AND to_regclass('sys.sys_blueprint_content_ccnl_levels') IS NOT NULL AS ok`,
+  );
+  if (!presente.rows[0]?.ok) return [];
+  const r = await q.query<{ id: string }>(
+    `SELECT r.blueprint_run_variant_version_id AS id
+       FROM sys.sys_blueprint_runs r
+      WHERE r.blueprint_run_tenant_id = $1
+        AND r.blueprint_run_status <> 'SUPERATA'
+        AND r.blueprint_run_variant_version_id IS NOT NULL
+        AND EXISTS (SELECT 1 FROM sys.sys_blueprint_content_ccnl_levels l
+                     WHERE l.blueprint_content_ccnl_level_version_id = r.blueprint_run_variant_version_id
+                       AND l.blueprint_content_ccnl_level_annual_minimum_eur IS NOT NULL)
+      ORDER BY CASE r.blueprint_run_status WHEN 'DEFINITIVA' THEN 0 WHEN 'IN_CONSOLIDAMENTO' THEN 1 ELSE 2 END,
+               r.blueprint_run_model_loaded_at DESC, r.blueprint_run_id
+      LIMIT 1`,
+    [tenantId],
+  );
+  return r.rows.map((x) => x.id);
+}
+
+/** La scala del tenant: dai modelli attivi; se non portano il contratto, dall'ultima corsa caricata (fonte dichiarata). */
+export async function scalaDelTenant(
+  q: DbConnector,
+  tenantId: string,
+): Promise<{ fonte: "ATTIVAZIONI" | "CORSA"; versioni: string[]; scala: Scala }> {
+  const attive = await versioniAttiveDelTenant(q, tenantId);
+  const scala = await scalaDaVersioni(q, attive);
+  if (scala.ordine.length > 0) return { fonte: "ATTIVAZIONI", versioni: attive, scala };
+  const corsa = await versioneDellUltimaCorsa(q, tenantId);
+  if (corsa.length === 0) return { fonte: "ATTIVAZIONI", versioni: attive, scala };
+  return { fonte: "CORSA", versioni: corsa, scala: await scalaDaVersioni(q, corsa) };
 }
 
 /**

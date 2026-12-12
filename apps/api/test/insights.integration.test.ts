@@ -30,14 +30,14 @@ const FEATURE_KEYS = ["attendance", "comp", "engagement", "kpi", "promotion", "t
 
 let suite: TestApp;
 let admin: S;        // PLATFORM_ADMIN
-let tenantAdmin: S;  // TENANT_ADMIN (RTL)
+let tenantAdmin: S;  // HRMS_MANAGER (RTL), il mandato HR (ADR-0067)
 let manager: S;      // MANAGER (RTL) — view yes, admin no
 let plainUser: S;    // USER — no insights perms
 
 beforeAll(async () => {
   suite = await buildTestApp();
   admin = await login(suite, "platform-test-admin@collaudo.invalid");
-  tenantAdmin = await login(suite, "governo@collaudo.invalid");
+  tenantAdmin = await login(suite, "responsabile-hr@collaudo.invalid");
   manager = await login(suite, "paolo.caputo@rtl-bank.org");
   plainUser = await login(suite, "tommaso.fiore@rtl-bank.org");
 });
@@ -239,7 +239,7 @@ describe("insights API (cap③ flight-risk)", () => {
     expect(r.statusCode).toBe(404);
   });
 
-  it("I5: TENANT_ADMIN sees only its own tenant's scores (platform is a superset)", async () => {
+  it("I5: HRMS_MANAGER sees only its own tenant's scores (platform is a superset)", async () => {
     const adminList = (await list(admin)).json() as ListBody;
     const taResp = await list(tenantAdmin);
     expect(taResp.statusCode).toBe(200);

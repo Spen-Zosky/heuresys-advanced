@@ -14,6 +14,7 @@ import { pool } from "../src/db/client.js";
 import { loadRolePermissionCache } from "../src/modules/auth/cache-loader.js";
 import { approvalService } from "../src/modules/approvals/service.js";
 import { proponiModificaKpi } from "../src/modules/approvals/kpi-proposals.js";
+import { findKpiById } from "../src/modules/kpi-definitions/repository.js";
 import type { ActorContext } from "../src/lib/actor.js";
 import type { RoleCode } from "../src/config/constants.js";
 
@@ -117,6 +118,15 @@ describe("O1: proposta di modifica di un indicatore, decisa dalla persona, appli
     const agente = { ...alfieri, roles: ["USER"], agente: { codice: "assistente-hr", compito: "kpi", ruoliPieni: alfieri.roles } } as unknown as ActorContext;
     expect(await codice(proponiModificaKpi(agente, { kpiDefinitionId: kpiId, modifiche: { unit: "giorni" }, motivo: "x" }))).toBe("KPI_PROPOSAL_PERSON_ONLY");
     expect(await codice(proponiModificaKpi(alfieri, { kpiDefinitionId: kpiId, modifiche: { unit: "giorni" }, motivo: "x", versioneVista: "2000-01-01T00:00:00.000000Z" }))).toBe("KPI_PROPOSAL_STALE");
+  });
+
+  it("VERDE, nota C: la versione presa da updatedAt dell'API (al millisecondo) passa senza 409 e si applica", async () => {
+    const k = await findKpiById(pool, kpiId);
+    expect(k?.updatedAt).toMatch(/\.\d{3}Z$/); // come la vede il gateway: ISO al millisecondo
+    const r = await proponiModificaKpi(alfieri, { kpiDefinitionId: kpiId, modifiche: { formula: "risposte / richieste" }, motivo: "formula", versioneVista: k!.updatedAt });
+    expect(r.status).toBe("PENDING");
+    await decidi(alfieri, r.approvalRequestId);
+    expect((await approvalService.applyRequest(alfieri, r.approvalRequestId)).status).toBe("APPLIED");
   });
 
   it("ROSSO, forma: valori fuori vincolo e chiavi ignote o ereditate non fanno nascere la proposta", async () => {

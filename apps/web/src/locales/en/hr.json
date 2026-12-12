@@ -2485,7 +2485,7 @@
     "staffCorsia": "support",
     "tappe": "Project milestones",
     "passo": "Step {{n}}",
-    "ore": "{{ore}} hours",
+    "ore": "Hours: {{ore}}",
     "oreNonDichiarate": "hours not declared",
     "senzaTempo_one": "{{count}} item without dates is not in the drawing.",
     "senzaTempo_other": "{{count}} items without dates are not in the drawing.",

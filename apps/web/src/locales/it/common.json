@@ -1707,7 +1707,10 @@
       "protectCritical": "Proteggi le posizioni critiche",
       "certificate": "Certificato",
       "expenseDate": "Data della spesa",
-      "criticalityRationale": "Motivazione della criticità"
+      "criticalityRationale": "Motivazione della criticità",
+      "items": "Elementi",
+      "roleCode": "Ruolo",
+      "withDescendants": "Comprese le unità sotto"
     },
     "valori": {
       "ACCEPTED": "Accettata",
@@ -2003,7 +2006,11 @@
       "VITTO": "Vitto",
       "ALLOGGIO": "Alloggio",
       "TRASPORTO": "Trasporto",
-      "ALTRO": "Altro"
+      "ALTRO": "Altro",
+      "TENANT": "Tutta l'azienda",
+      "RUOLO": "Un ruolo",
+      "UNITA": "Un'unità",
+      "RISERVATO": "Riservato"
     },
     "assistenteNonRaggiungibile": "L'assistente non è raggiungibile in questo momento: il suo motore non risponde. Riprova fra qualche minuto; se continua, segnalalo all'amministratore.",
     "comprimiElenco": "Comprimi l'elenco delle conversazioni",
@@ -2974,7 +2981,8 @@
     "approvata": "Approvata",
     "rifiutata": "Rifiutata",
     "apri": "Apri",
-    "altri": "Altri {{count}} elementi nel punto dove si agisce.",
+    "altri_one": "Ancora un elemento nel punto dove si agisce.",
+    "altri_other": "Altri {{count}} elementi nel punto dove si agisce.",
     "chiuso": "Fatto: l'avviso si ricalcola e, se il problema è risolto, torna verde.",
     "interventoPronto": "Un intervento è già preparato: aspetta la conferma.",
     "nessunIntervento": "Nessun intervento ancora preparato per questo strumento.",

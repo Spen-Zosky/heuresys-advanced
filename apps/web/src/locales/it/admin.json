@@ -2766,7 +2766,8 @@
         "NESSUN_CICLO_ANNUALE": "Nessun ciclo annuale avviato",
         "NESSUNA_RILEVAZIONE_CHIUSA": "Nessuna rilevazione di clima chiusa",
         "PERIMETRO_NON_SUPPORTATO": "Non si misura sul perimetro dell’unità",
-        "MISURA_MANCANTE": "Misura mensile mancante"
+        "MISURA_MANCANTE": "Misura mensile mancante",
+        "GRUPPO_TROPPO_PICCOLO": "Gruppo troppo piccolo per mostrarlo"
       },
       "base": "{{num}} su {{den}}",
       "baseMedia": "media su {{den}}",

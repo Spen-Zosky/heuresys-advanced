@@ -524,6 +524,28 @@ describe("/v1/cockpit integration", () => {
     expect(ignoto.statusCode).toBe(404);
   });
 
+  it("GRUPPO PICCOLO: con le valutazioni mascherate, in un'unità di poche persone la loro quota non si mostra", async () => {
+    const pa = await csrfLogin(PIATTAFORMA);
+    const aperte = await pool.query<{ code: string }>(
+      `SELECT ghost_unit_code AS code FROM sys.sys_ghost_units
+        WHERE ghost_unit_tenant_id = $1 AND ghost_unit_valid_to IS NULL ORDER BY ghost_unit_code`, [s.tenantId]);
+    for (const { code } of aperte.rows) {
+      const url = `/v1/cockpit/oggi?tenantId=${s.tenantId}&ghost=${encodeURIComponent(code)}`;
+      const r = await suite.app.inject({ method: "GET", url, headers: { cookie: pa.cookie } });
+      expect(r.statusCode, code).toBe(200);
+      const b = r.json() as CockpitTodayResponse;
+      if (!b.ghost?.scoped) continue;
+      const piccolo = b.headcount.activePeople < 5;
+      for (const i of b.items.filter((x) => x.code === "HR.OBV.GOALS_OVERDUE" || x.code === "HR.OBV.KPI_MEASURED")) {
+        expect(i.missingReason === "GRUPPO_TROPPO_PICCOLO", `${code} ${i.code}`).toBe(piccolo);
+        if (piccolo) expect(i.value, `${code} ${i.code}`).toBeNull();
+      }
+      // chi ha il mandato HR le vede sempre (I20)
+      const hr = await oggiDi(code);
+      for (const i of hr.body.items) expect(i.missingReason, `${code} ${i.code}`).not.toBe("GRUPPO_TROPPO_PICCOLO");
+    }
+  });
+
   it("COME LO VEDE: chi tiene il ruolo è chi dirige un'unità in testa al perimetro, e vede la sola sua catena", async () => {
     const capo = await oggiDi("CAPO-FILIALE-DIV-RETAIL");
     if (capo.statusCode !== 200 || !capo.body.ghost) return;

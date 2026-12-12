@@ -2766,7 +2766,8 @@
         "NESSUN_CICLO_ANNUALE": "No annual cycle started",
         "NESSUNA_RILEVAZIONE_CHIUSA": "No closed climate survey",
         "PERIMETRO_NON_SUPPORTATO": "Not measured on the unit’s scope",
-        "MISURA_MANCANTE": "Monthly measure missing"
+        "MISURA_MANCANTE": "Monthly measure missing",
+        "GRUPPO_TROPPO_PICCOLO": "Group too small to show"
       },
       "base": "{{num}} of {{den}}",
       "baseMedia": "average over {{den}}",

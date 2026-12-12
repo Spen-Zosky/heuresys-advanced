@@ -721,6 +721,14 @@ export const SCOPED: ReadonlySet<string> = new Set([
 ]);
 
 /**
+ * Gli strumenti che misurano valutazioni e obiettivi delle persone (classe EVALUATION) e il
+ * numero di persone sotto il quale, in un cockpit di unità, la loro quota diventa quasi
+ * individuale per chi le vede mascherate (revisione di #785, nota N8).
+ */
+export const VALUTAZIONI: ReadonlySet<string> = new Set(["HR.OBV.GOALS_OVERDUE", "HR.OBV.KPI_MEASURED"]);
+export const GRUPPO_MINIMO = 5;
+
+/**
  * Gli strumenti di un ruolo ghost che non ha ancora un cockpit: quelli che sanno restringersi al
  * perimetro, senza il rischio di uscita (spento per tutti da Enzo l'8/12/2026, come nei modelli
  * delle unità di 000564).

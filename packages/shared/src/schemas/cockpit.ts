@@ -33,6 +33,8 @@ export const COCKPIT_MISSING_REASON_VALUES = [
   // cockpit di unità (costruzione del 2026-12-08): lo strumento parla del tenant e non si restringe
   // a un'unità; l'obiettivo di business c'è ma la sua misura no
   "PERIMETRO_NON_SUPPORTATO", "MISURA_MANCANTE",
+  // un perimetro di poche persone, per chi vede le valutazioni mascherate (revisione di #785, N8)
+  "GRUPPO_TROPPO_PICCOLO",
 ] as const;
 export const CockpitMissingReasonSchema = z.enum(COCKPIT_MISSING_REASON_VALUES);
 export type CockpitMissingReason = z.infer<typeof CockpitMissingReasonSchema>;

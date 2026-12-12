@@ -491,12 +491,15 @@ export function makeCanUseTool(approve: ApproveFn, opts: GateOptions = {}) {
     }
     // O1 (kpi-durevole.ts): la persona ha consentito e l'API ha già applicato (o rifiutato) per la via durevole; il
     // modello non scrive, riceve l'esito come messaggio.
-    const altrove = typeof esitoApprovazione === "object" ? esitoApprovazione.applicataAltrove : undefined;
+    const altrove = typeof esitoApprovazione === "object" ? esitoApprovazione : undefined;
     const approved = esitoApprovazione === true;
     const d: ToolDecision = approved
       ? { behavior: "allow", updatedInput: input as Record<string, unknown> }
-      : { behavior: "deny", message: altrove ?? DENY_NOT_APPROVED };
-    const ragione = altrove !== undefined ? "WRITE_APPLIED_DURABLY" : approved ? "WRITE_HUMAN_APPROVED" : "WRITE_DENIED_OR_TIMEOUT";
+      : { behavior: "deny", message: altrove?.applicataAltrove ?? DENY_NOT_APPROVED };
+    // revisione, rilievo 5: «applicata» solo se l'API ha scritto davvero; altrimenti consentita ma non applicata
+    const ragione = altrove !== undefined
+      ? (altrove.scritta ? "WRITE_APPLIED_DURABLY" : "WRITE_DURABLE_NOT_APPLIED")
+      : approved ? "WRITE_HUMAN_APPROVED" : "WRITE_DENIED_OR_TIMEOUT";
     const conCapacita = oltreIlTetto ?? spenta;
     auditDecision(
       name, input, d,

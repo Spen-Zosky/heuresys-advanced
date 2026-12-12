@@ -60,6 +60,10 @@ import { giudica, LottoNonValido, traduciMotivi } from "./consolidation-propose.
 import type { GatePrincipal } from "./write-gate.js";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+/** O1: tetto della catena durevole (proposta, decisione, applicazione) e margine prima che il cancello scada. */
+const CATENA_KPI_MAX_MS = 30_000;
+const CATENA_KPI_MIN_MS = 5_000;
+const MARGINE_CANCELLO_MS = 2_000;
 
 const PORT = Number(process.env.AGENT_GATEWAY_PORT ?? 8790);
 /** Il codice con cui l'assistente si presenta all'API (gettone e superficie). */
@@ -298,20 +302,29 @@ const server = createServer(async (req, res) => {
       // HEURESYS-AI-20261212, O1 (kpi-durevole.ts, interruttore spento per difetto): la modifica di un indicatore
       // consentita dalla persona diventa un'approvazione durevole, creata, decisa e applicata con la sessione di lei;
       // al modello torna l'esito, non il permesso di scrivere.
-      let applicataAltrove: string | undefined;
+      // Revisione, rilievo 1: la scadenza della voce si ferma PRIMA della catena (trattieni), la catena ha un tetto
+      // dentro il tempo che restava, e l'esito si consegna sempre: il cancello non vede scadere una richiesta mentre
+      // l'API sta scrivendo.
+      let altrove: { messaggio: string; scritta: boolean } | undefined;
       if (decision === "allow" && kpiDurevoleAcceso()) {
         const contesto = approvals.contesto(approvalId, chi);
         const richiesta = contesto ? richiestaKpiDaChiamata(bareToolName(contesto.tool), contesto.input) : null;
-        if (richiesta) {
-          const durevole = await applicaKpiDurevole(HEURESYS_API, {
-            cookieAccess: approvatore,
-            cookieCsrf: parseCookies(req.headers.cookie).get("hrx_csrf") ?? "",
-            csrfHeader: typeof req.headers["x-csrf-token"] === "string" ? req.headers["x-csrf-token"] : "",
-          }, richiesta);
-          applicataAltrove = messaggioPerIlModello(durevole);
+        const resto = richiesta ? approvals.trattieni(approvalId, chi) : undefined;
+        if (richiesta && resto !== undefined) {
+          const tetto = Math.min(CATENA_KPI_MAX_MS, resto - MARGINE_CANCELLO_MS);
+          if (tetto < CATENA_KPI_MIN_MS) {
+            altrove = { messaggio: "Il tempo della richiesta era quasi scaduto: niente è stato scritto e nessuna richiesta è nata. Chiedi di nuovo.", scritta: false };
+          } else {
+            const durevole = await applicaKpiDurevole(HEURESYS_API, {
+              cookieAccess: approvatore,
+              cookieCsrf: parseCookies(req.headers.cookie).get("hrx_csrf") ?? "",
+              csrfHeader: typeof req.headers["x-csrf-token"] === "string" ? req.headers["x-csrf-token"] : "",
+            }, { ...richiesta, ...(contesto?.versioneVista !== undefined ? { versioneVista: contesto.versioneVista } : {}) }, undefined, tetto);
+            altrove = { messaggio: messaggioPerIlModello(durevole), scritta: durevole.ok };
+          }
         }
       }
-      const esito = approvals.resolveAs(approvalId, decision as ApprovalDecision, chi, applicataAltrove);
+      const esito = approvals.resolveAs(approvalId, decision as ApprovalDecision, chi, altrove);
       if (esito === "not-owner") {
         res.writeHead(403, { "content-type": "application/json" });
         res.end(JSON.stringify({ error: "APPROVER_NOT_REQUESTER", resolved: false }));
@@ -612,6 +625,11 @@ const server = createServer(async (req, res) => {
           scrittureNonSalvate: () => client.consumaScrittureFallite(),
           rifiuto: () => esitiLetture.rifiuto(lingua),
           attesa: { sospendi: posto.sospendi, riprendi: posto.riprendi },
+          // O1, revisione rilievo 3: la versione dell'indicatore quando la richiesta si apre (lettura con il gettone)
+          versioneKpi: async (id) => {
+            const k = await client.call<{ updatedAt?: unknown }>("GET", `/kpi-definitions/${encodeURIComponent(id)}`);
+            return typeof k?.updatedAt === "string" ? k.updatedAt : undefined;
+          },
           // Il costo e la durata del giro vanno nel registro delle chiamate dell'agente. Col gettone
           // d'agente: l'API non accetta questa scrittura da nessun altro (403).
           chiamata: async (c) => {

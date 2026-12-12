@@ -24,10 +24,13 @@ export type ApprovalDecision = "allow" | "deny";
  * l'API per un'altra strada (l'approvazione durevole): il cancello allora non lascia scrivere il modello e gli passa
  * il messaggio.
  */
-export type Decisione = boolean | { applicataAltrove: string };
+export type Decisione = boolean | { applicataAltrove: string; scritta: boolean };
 
-/** Che cosa il giro aveva chiesto, tenuto solo in memoria e solo finché la richiesta è in attesa. */
-export interface ContestoRichiesta { tool: string; input: unknown }
+/**
+ * Che cosa il giro aveva chiesto, tenuto solo in memoria e solo finché la richiesta è in attesa. `versioneVista` è la
+ * versione dell'oggetto letta quando la richiesta si è aperta (O1: la persona consente su quella).
+ */
+export interface ContestoRichiesta { tool: string; input: unknown; versioneVista?: string }
 
 interface Pending {
   resolve: (allowed: Decisione) => void;
@@ -143,13 +146,28 @@ export class ApprovalRegistry {
     approvalId: string,
     decision: ApprovalDecision,
     caller: string | undefined,
-    applicataAltrove?: string,
+    altrove?: { messaggio: string; scritta: boolean },
   ): ResolveOutcome {
     const entry = this.pending.get(approvalId);
     if (!entry) return "unknown";
     if (!caller || !entry.owner || entry.owner !== caller) return "not-owner";
-    entry.resolve(decision === "allow" && applicataAltrove !== undefined ? { applicataAltrove } : decision === "allow");
+    entry.resolve(decision === "allow" && altrove !== undefined
+      ? { applicataAltrove: altrove.messaggio, scritta: altrove.scritta }
+      : decision === "allow");
     return "resolved";
+  }
+
+  /**
+   * O1 (revisione, rilievo 1): ferma la scadenza di una richiesta in attesa mentre il server fa la catena durevole, così
+   * la voce non scade a metà e l'esito si consegna sempre con `resolveAs`. Restituisce i millisecondi che restavano
+   * prima della scadenza (il tetto della catena), o `undefined` se la richiesta non è in attesa o non è di chi chiama.
+   * Chi trattiene DEVE poi risolvere.
+   */
+  trattieni(approvalId: string, caller: string | undefined): number | undefined {
+    const entry = this.pending.get(approvalId);
+    if (!entry || !caller || !entry.owner || entry.owner !== caller) return undefined;
+    clearTimeout(entry.timer);
+    return Math.max(0, entry.expiresAt - this.now());
   }
 
   /** Che cosa aveva chiesto il giro (O1): solo per chi ha aperto la richiesta, solo finché è in attesa. */

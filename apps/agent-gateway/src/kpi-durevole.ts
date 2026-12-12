@@ -5,11 +5,13 @@
  * del modello riprende e la scrittura parte dal turno del modello, con il gettone dell'agente. Con l'interruttore
  * acceso (`AGENT_GATEWAY_KPI_DUREVOLE=1`, spento per difetto, D-6) la modifica di un indicatore esistente non passa
  * più dal modello: al clic il gateway, con la sessione della persona che ha premuto (i suoi cookie, mai il gettone
- * dell'agente: ADR-0050 D6), crea la proposta durevole nel motore delle approvazioni, la decide a nome di lei (è il
- * suo clic, ADR-0063 D3) e la fa applicare all'effetto deterministico dell'API, che ricontrolla versione, impronta,
- * scadenza e permesso. Al modello torna la ricevuta, non il permesso di scrivere.
+ * dell'agente: ADR-0050 D6), crea la proposta durevole nel motore delle approvazioni legandola alla versione
+ * dell'indicatore letta quando la richiesta si è aperta, la decide a nome di lei (è il suo clic, ADR-0063 D3) e la fa
+ * applicare all'effetto deterministico dell'API, che ricontrolla versione, impronta, scadenza e permesso. Al modello
+ * torna l'esito, non il permesso di scrivere. La catena ha un tetto di tempo: oltre, l'esito si dichiara da
+ * riconciliare con il numero della richiesta, mai «niente scritto» quando non lo si sa.
  *
- * Puro: nessun server, il fetch si inietta.
+ * Puro: nessun server, il fetch e l'orologio si iniettano.
  */
 export const STRUMENTO_KPI = "hrx_kpi_defs_upsert";
 const CAMPI = ["name", "description", "formula", "unit", "polarity"] as const;
@@ -22,6 +24,8 @@ export interface RichiestaKpi {
   kpiDefinitionId: string;
   modifiche: Record<string, string | null>;
   motivo: string;
+  /** La versione (`updatedAt`) letta quando la richiesta si è aperta: l'API rifiuta con 409 se nel frattempo è cambiata. */
+  versioneVista?: string;
 }
 
 /**
@@ -43,37 +47,48 @@ export function richiestaKpiDaChiamata(tool: string, input: unknown): RichiestaK
   return { kpiDefinitionId: id, modifiche, motivo: "Modifica proposta dall'assistente e consentita dalla persona" };
 }
 
-type FetchLike = (url: string, init: { method: string; headers: Record<string, string>; body?: string }) =>
+type FetchLike = (url: string, init: { method: string; headers: Record<string, string>; body?: string; signal?: AbortSignal }) =>
   Promise<{ ok: boolean; status: number; json(): Promise<unknown> }>;
 
 export interface SessionePersona { cookieAccess: string; cookieCsrf: string; csrfHeader: string }
 
+export type PassoKpi = "proposta" | "passo" | "decisione" | "applicazione";
 export type EsitoKpiDurevole =
   | { ok: true; approvalRequestId: string; ricevuta: unknown }
-  | { ok: false; passo: "proposta" | "passo" | "decisione" | "applicazione"; status: number; codice?: string; approvalRequestId?: string };
+  | { ok: false; passo: PassoKpi; status: number; codice?: string; approvalRequestId?: string; tempoScaduto?: true };
 
-/** Proposta → decisione della persona → applicazione, tutto con la sessione di lei. Un passo che fallisce ferma tutto. */
+/**
+ * Proposta → decisione della persona → applicazione, tutto con la sessione di lei, entro `tettoMs`. Un passo che
+ * fallisce ferma tutto; scaduto il tetto, le chiamate in volo si interrompono e l'esito dice a quale passo.
+ */
 export async function applicaKpiDurevole(
   baseUrl: string,
   persona: SessionePersona,
   r: RichiestaKpi,
   fetchImpl: FetchLike = globalThis.fetch as unknown as FetchLike,
+  tettoMs = 30_000,
 ): Promise<EsitoKpiDurevole> {
   const base = `${baseUrl.replace(/\/$/, "")}/v1/approvals`;
   const sessione = {
     cookie: `hrx_access=${persona.cookieAccess}; hrx_csrf=${persona.cookieCsrf}`,
     "x-csrf-token": persona.csrfHeader,
   };
+  const interrompi = new AbortController();
+  const timer = setTimeout(() => interrompi.abort(), tettoMs);
   const chiama = async (method: string, url: string, body?: unknown) => {
+    if (interrompi.signal.aborted) return { ok: false, status: 0, dati: null, scaduto: true };
     try {
       // Il tipo JSON solo con un corpo: l'API rifiuta un POST dichiarato JSON e vuoto (FST_ERR_CTP_EMPTY_JSON_BODY,
       // trovato dal vivo sul banco con l'apply).
       const headers: Record<string, string> = body !== undefined ? { ...sessione, "content-type": "application/json" } : { ...sessione };
-      const res = await fetchImpl(url, { method, headers, ...(body !== undefined ? { body: JSON.stringify(body) } : {}) });
+      const res = await fetchImpl(url, {
+        method, headers, signal: interrompi.signal, ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
+      });
       const dati = await res.json().catch(() => null);
-      return { ok: res.ok, status: res.status, dati: dati as Record<string, unknown> | null };
+      return { ok: res.ok, status: res.status, dati: dati as Record<string, unknown> | null, scaduto: false };
     } catch {
-      return { ok: false, status: 0, dati: null }; // un'API che non risponde non scrive niente
+      // un'API che non risponde, o il tetto scaduto: non si sa se il passo in volo sia arrivato
+      return { ok: false, status: 0, dati: null, scaduto: interrompi.signal.aborted };
     }
   };
   // l'API risponde agli errori con `{ error: { code, message } }`
@@ -81,30 +96,56 @@ export async function applicaKpiDurevole(
     const e = d?.["error"] as { code?: unknown } | undefined;
     return typeof e?.code === "string" ? e.code : undefined;
   };
+  const fallito = (passo: PassoKpi, x: { status: number; dati: Record<string, unknown> | null; scaduto: boolean }, approvalRequestId?: string): EsitoKpiDurevole => ({
+    ok: false, passo, status: x.status,
+    ...(codice(x.dati) ? { codice: codice(x.dati)! } : {}),
+    ...(approvalRequestId ? { approvalRequestId } : {}),
+    ...(x.scaduto ? { tempoScaduto: true as const } : {}),
+  });
 
-  const proposta = await chiama("POST", `${base}/kpi-proposals`, { ...r, origine: "assistente-hr" });
-  const id = typeof proposta.dati?.["approvalRequestId"] === "string" ? (proposta.dati["approvalRequestId"] as string) : undefined;
-  if (!proposta.ok || !id) return { ok: false, passo: "proposta", status: proposta.status, ...(codice(proposta.dati) ? { codice: codice(proposta.dati)! } : {}) };
+  try {
+    const proposta = await chiama("POST", `${base}/kpi-proposals`, {
+      kpiDefinitionId: r.kpiDefinitionId, modifiche: r.modifiche, motivo: r.motivo, origine: "assistente-hr",
+      ...(r.versioneVista !== undefined ? { versioneVista: r.versioneVista } : {}),
+    });
+    const id = typeof proposta.dati?.["approvalRequestId"] === "string" ? (proposta.dati["approvalRequestId"] as string) : undefined;
+    if (!proposta.ok || !id) return fallito("proposta", proposta);
 
-  const dettaglio = await chiama("GET", `${base}/${id}`);
-  const passi = (dettaglio.dati?.["steps"] as { approvalStepId?: string }[] | undefined) ?? [];
-  const stepId = passi[0]?.approvalStepId;
-  if (!dettaglio.ok || !stepId) return { ok: false, passo: "passo", status: dettaglio.status, approvalRequestId: id };
+    const dettaglio = await chiama("GET", `${base}/${id}`);
+    const passi = (dettaglio.dati?.["steps"] as { approvalStepId?: string }[] | undefined) ?? [];
+    const stepId = passi[0]?.approvalStepId;
+    if (!dettaglio.ok || !stepId) return fallito("passo", dettaglio, id);
 
-  const decisione = await chiama("POST", `${base}/${id}/steps/${stepId}/decide`, { decision: "APPROVE", comment: "consentita dalla persona nella finestra dell'assistente" });
-  if (!decisione.ok) return { ok: false, passo: "decisione", status: decisione.status, approvalRequestId: id, ...(codice(decisione.dati) ? { codice: codice(decisione.dati)! } : {}) };
+    const decisione = await chiama("POST", `${base}/${id}/steps/${stepId}/decide`, { decision: "APPROVE", comment: "consentita dalla persona nella finestra dell'assistente" });
+    if (!decisione.ok) return fallito("decisione", decisione, id);
 
-  const applicata = await chiama("POST", `${base}/${id}/apply`);
-  if (!applicata.ok) return { ok: false, passo: "applicazione", status: applicata.status, approvalRequestId: id, ...(codice(applicata.dati) ? { codice: codice(applicata.dati)! } : {}) };
+    const applicata = await chiama("POST", `${base}/${id}/apply`);
+    if (!applicata.ok) return fallito("applicazione", applicata, id);
 
-  const finale = await chiama("GET", `${base}/${id}`);
-  const ricevuta = (finale.dati?.["metadata"] as Record<string, unknown> | undefined)?.["ricevutaKpi"] ?? null;
-  return { ok: true, approvalRequestId: id, ricevuta };
+    const finale = await chiama("GET", `${base}/${id}`);
+    const ricevuta = (finale.dati?.["metadata"] as Record<string, unknown> | undefined)?.["ricevutaKpi"] ?? null;
+    return { ok: true, approvalRequestId: id, ricevuta };
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
-/** Il testo che torna al modello al posto del permesso di scrivere: la scrittura l'ha già fatta l'API, o non si fa. */
+/**
+ * Il testo che torna al modello al posto del permesso di scrivere (revisione, rilievo 6): dice che cosa è successo
+ * all'indicatore e in che stato resta la richiesta, senza promettere ciò che non si sa.
+ */
 export function messaggioPerIlModello(e: EsitoKpiDurevole): string {
   if (e.ok) return `La modifica è stata applicata dall'approvazione ${e.approvalRequestId} dopo il consenso della persona; non ripeterla. Ricevuta: ${JSON.stringify(e.ricevuta)}`;
-  if (e.codice === "KPI_PROPOSAL_STALE") return "L'indicatore è cambiato dopo la proposta: niente è stato scritto. Rileggilo e proponi di nuovo.";
-  return `La modifica non è stata applicata (${e.passo}, ${e.codice ?? e.status}): niente è stato scritto.`;
+  const motivo = e.codice ?? (e.tempoScaduto ? "tempo scaduto" : e.status === 0 ? "API irraggiungibile" : String(e.status));
+  if (e.passo === "applicazione" && (e.tempoScaduto || e.status === 0)) {
+    return `Esito da riconciliare: l'applicazione della richiesta ${e.approvalRequestId} non ha risposto (${motivo}). Non dire che è stata scritta né che non lo è: la persona la ritrova fra le sue approvazioni.`;
+  }
+  if (e.passo === "proposta") {
+    return e.codice === "KPI_PROPOSAL_STALE"
+      ? "L'indicatore è cambiato dopo che la persona ha visto la proposta: niente è stato scritto e nessuna richiesta è nata. Rileggilo e proponi di nuovo."
+      : `La proposta non è nata (${motivo}): niente è stato scritto.`;
+  }
+  const stato = e.passo === "applicazione" ? "approvata ma non applicata" : "in attesa, non decisa";
+  const extra = e.codice === "KPI_PROPOSAL_STALE" ? " L'indicatore è cambiato nel frattempo: serve una proposta nuova." : "";
+  return `L'indicatore non è stato modificato (${e.passo}: ${motivo}). La richiesta ${e.approvalRequestId} resta ${stato}.${extra}`;
 }

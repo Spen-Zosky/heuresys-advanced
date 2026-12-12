@@ -1664,13 +1664,13 @@
         "RISERVATO": "Only content managers."
       },
       "roles": "Roles",
-      "units": "Organisational units",
+      "units": "Organizational units",
       "withDescendants": "including the units below",
       "removeUnit": "Remove",
       "addUnit": "Add unit",
       "chooseUnit": "Choose a unit",
       "unitUnknown": "Unit not visible",
-      "noUnitsPermission": "Your profile does not read organisational units.",
+      "noUnitsPermission": "Your profile does not read organizational units.",
       "emptyChoice": "Choose at least one role or unit.",
       "save": "Save the audience",
       "saving": "Saving…",
@@ -3127,7 +3127,7 @@
   },
   "cockpitPagina": {
     "titolo": "Cockpit",
-    "descrizione": "The ghost organisation's cockpit full page: today's indicators, headcount, parameters, alarms and interventions, and the role cockpit models with their status. Live data of the selected client.",
+    "descrizione": "The ghost organization's cockpit full page: today's indicators, headcount, parameters, alarms and interventions, and the role cockpit models with their status. Live data of the selected client.",
     "backstage": "Back to Backstage"
   },
   "modelliOperativiPagina": {

@@ -2506,7 +2506,7 @@
     "staffCorsia": "supporto",
     "tappe": "Tappe del progetto",
     "passo": "Passo {{n}}",
-    "ore": "{{ore}} ore",
+    "ore": "Ore: {{ore}}",
     "oreNonDichiarate": "ore non dichiarate",
     "senzaTempo_one": "{{count}} voce senza date non è nel disegno.",
     "senzaTempo_other": "{{count}} voci senza date non sono nel disegno.",

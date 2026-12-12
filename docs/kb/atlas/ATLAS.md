@@ -1,12 +1,12 @@
 # ATLAS — mappa cross-layer heuresys-advanced (GENERATO)
 
-> Generato da `docs/kb/tools/build_atlas.py` @ commit `e3eabfaa0` (2026-12-09T21:42:32+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
+> Generato da `docs/kb/tools/build_atlas.py` @ commit `a27fe5f7c` (2026-12-12T19:57:41+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
 
 ## Conteggi
 
 | Layer | Valore |
 |---|---|
-| Moduli API | 137 |
+| Moduli API | 138 |
 | Route API | 806 |
 | Pagine web | 175 |
 | Schemi shared | 154 |
@@ -48,7 +48,7 @@
 | capability-maturity | /v1/capability | 3 | 2 | 8 | 2 |
 | career-path-steps | /v1/career-path-steps | 5 | 4 | 3 | 1 |
 | career-paths | /v1/career-paths | 5 | 4 | 2 | 2 |
-| cockpit | /v1/cockpit | 3 | 2 | 53 | 1 |
+| cockpit | /v1/cockpit | 3 | 2 | 59 | 1 |
 | compensation | /v1/compensation | 16 | 2 | 20 | 5 |
 | content | /v1/content | 23 | 5 | 7 | 5 |
 | content-blueprint-links | /v1/content-blueprint-links | 5 | 4 | 4 | 1 |
@@ -75,6 +75,7 @@
 | job-requisitions | /v1/job-requisitions | 4 | 2 | 2 | 1 |
 | job-roles | /v1/job-roles | 4 | 3 | 2 | 1 |
 | kpi-definitions | /v1/kpi-definitions | 9 | 4 | 5 | 1 |
+| kpi-measurements | — | 0 | 0 | 9 | 1 |
 | leads | /v1/leads | 3 | 2 | 1 | 1 |
 | learning-gaps | /v1/learning-gaps | 9 | 4 | 7 | 4 |
 | learning-modules | /v1/learning-modules | 5 | 4 | 1 | 1 |
@@ -83,7 +84,7 @@
 | lifecycle | /v1/lifecycle | 4 | 1 | 4 | 1 |
 | mandate-acts | /v1/mandate-acts | 6 | 1 | 5 | 0 |
 | mandatory-training | /v1/mandatory-training | 1 | 1 | 8 | 1 |
-| me | /v1/me | 82 | 32 | 72 | 59 |
+| me | /v1/me | 82 | 32 | 72 | 60 |
 | me-requests | — | 0 | 0 | 5 | 1 |
 | mentorship | /v1/mentorship | 17 | 4 | 5 | 3 |
 | mfa-policy | /v1/mfa-policy | 4 | 2 | 4 | 1 |

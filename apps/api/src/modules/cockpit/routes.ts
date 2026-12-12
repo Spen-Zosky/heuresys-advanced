@@ -22,7 +22,7 @@ export const cockpitRoutes: FastifyPluginAsyncZod = async (app) => {
       querystring: CockpitQuerySchema,
       response: { 200: CockpitTodayResponseSchema },
     },
-  }, async (req) => cockpitService.today(actor(req), req.query.tenantId));
+  }, async (req) => cockpitService.today(actor(req), req.query.tenantId, req.query.ghost, req.query.persona));
   app.get("/ruoli", {
     preHandler: [requirePermission("ghost_unit:read")],
     schema: {

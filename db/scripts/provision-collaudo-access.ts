@@ -649,6 +649,18 @@ async function main(): Promise<void> {
             esigiCollaudoPerRotazioneMfa(ambienteDiCollaudo, c.email, e instanceof Error ? e.message : String(e));
             stats.fattoriRuotatiMfa++; touched = true;
             if (!DRY) {
+              // Doctrine delle scritture distruttive (CLAUDE.md): prima di cancellare, il segreto
+              // rimosso va nel giornale — come il ramo fattoriRimossi qui sopra. E' cifrato con una
+              // chiave che QUI non si ha, ma e' comunque lo stato precedente, l'unica cosa che lo
+              // rende ricostruibile.
+              await db.query(
+                `INSERT INTO staging.collaudo_riallineo_undo
+                   (undo_email, undo_specie, undo_valore, undo_ragione)
+                 SELECT $1, 'fattore-' || lower(auth_mfa_factor_kind), auth_mfa_factor_secret, $2
+                   FROM sys.sys_auth_mfa_factors
+                  WHERE auth_mfa_factor_user_id = $3 AND auth_mfa_factor_kind = 'TOTP'
+                    AND auth_mfa_factor_metadata->>'label' = $4`,
+                [c.email, "fattore MFA non decifrabile con la chiave di questa corsa (modello cifrato altrove): rigenerato, solo in collaudo", userId, E2E_FIXTURE_LABEL]);
               await db.query(
                 `DELETE FROM sys.sys_auth_mfa_factors
                   WHERE auth_mfa_factor_user_id = $1 AND auth_mfa_factor_kind = 'TOTP'

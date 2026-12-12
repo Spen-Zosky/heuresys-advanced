@@ -25,7 +25,7 @@ Metro ADR-0063: asse 2, 5, 10, 11; criterio 1, 7.
 | R4c | Scaffale 3 (testi sulle persone) con le regole di I16-I22 sulla persona a cui il testo si riferisce; batteria avversaria rafforzata (ogni ruolo, ogni classe sensibile, secondo fattore) | Claude | un responsabile trova le note della sua catena e non quelle della catena sorella; un USER solo le proprie; retribuzione e valutazioni chiedono il secondo fattore come nelle pagine | FATTO per R4c-1 (valutazioni comunicate, obiettivi, avanzamenti): in produzione con la PR #753, prova dei ruoli del 2026-12-06 con #759 senza fughe. R4c-2 (commenti agli obiettivi, feedback, 360, mentoring) quando esistono le pagine che li mostrano |
 | R5 | Aggiornamento automatico (al rilascio, timer ogni 15 minuti, controllo domenicale) e controllo di freschezza nel cruscotto | Claude | un contenuto di RTL modificato si trova nella forma nuova entro 15 minuti | FATTO: approvato da Enzo in anteprima A-015 il 2026-12-06, unito con la PR #772; correzioni della revisione nella PR #805 |
 | R5b | Instradamento dati, biblioteca, web; strumento web con filtro in uscita in codice, permesso per ruolo, interruttore per tenant, diario | Claude | tre domande prendono ciascuna la strada giusta e lo mostrano; una domanda con il nome di una persona di RTL è bloccata prima di uscire; un ruolo senza permesso non vede lo strumento | ACTIVE: nel codice, spento per difetto per ogni tenant (vedi la sezione R5b); l'accensione per un tenant è una scelta di Enzo |
-| R6 | Misura finale e rilascio | Claude | batteria completa in produzione, consumi prima e dopo, rapporto breve in questo piano | GATED su R5b |
+| R6 | Misura finale e rilascio | Claude | batteria completa in produzione, consumi prima e dopo, rapporto breve in questo piano | FATTO la misura il 2026-12-12 (sezione R6); il rilascio delle ultime due PR (#805, #811) va con l'onda senza migrazioni del 12/12 |
 
 ## 3. Simulazione delle voci prima dell'esecuzione
 
@@ -111,6 +111,17 @@ Si scrive qui, voce per voce, quando il thread che la prende la apre: che cosa d
 - Prove: `apps/api/test/assistant-knowledge-web.integration.test.ts` (spenta senza riga e con la riga senza firma; FORBIDDEN per chi non ha il permesso; con la firma la domanda pulita esce e i risultati sono ripuliti; sette o otto domande bloccate e chi cerca mai chiamato; NON_CONFIGURATA e NON_RIUSCITA; il diario), `apps/agent-gateway/test/web-search.test.ts`, `strada-del-giro.test.ts`, `apps/web/src/lib/agente/fonti.test.ts`. Chi cerca è sempre finto: nessuna chiamata vera verso il web.
 - Prova dal vivo in produzione: con la ricerca spenta, l'assistente di una persona di RTL con il permesso risponde che la ricerca sul web non è disponibile, e il diario ha la riga SPENTA; una persona senza il permesso riceve FORBIDDEN. Il percorso ESEGUITA dal vivo si prova solo quando Enzo accende un tenant.
 - Serve Enzo: per accendere la ricerca su RTL o su un altro tenant, con una scheda, quando lo decide. Non per chiudere R5b.
+
+### R6 — la misura finale (thread «Costruire il RAG dell'assistente», 2026-12-12)
+
+Misure in produzione del 2026-12-12 fra le 20:53 e le 20:56 UTC, sole letture dalla copia rilasciata, eseguite dal thread con la sessione della VM.
+
+- Qualità della ricerca: `misura_concetti.ts` (batteria di R3) dà 49 su 50 con la ricerca ibrida (soglia 45), 48 con le sole parole, 27 con la ricerca di prima di R3; nel controllo 8, 7 e 7 su 10.
+- Nessuna fuga: `prova_biblioteca_persone.ts`, uscita 0. Un MANAGER di RTL vede sé e le 9 persone della sua catena (3 unità, 10 persone); un USER solo i suoi 20 testi, riaperti dalle pagine `/me`; la catena sorella passata con `--fuori=` non è visibile né al MANAGER né all'USER; il mandato HR, provato a parte, vede tutto il tenant come vuole I22. Una prima corsa con il mandato HR dentro la prova `--fuori=` usciva 1: è la prova impostata male (il mandato HR vede la catena sorella per regola), non il filtro.
+- Aggiornamento automatico (R5): ultimo giro riuscito alle 20:45:24, timer attivo; 386 giri dall'8 dicembre, nessuno fallito; gli ultimi 20 giri di 15 minuti durano fra 0,32 e 0,83 secondi (uno 2,07 s).
+- Consumi, dopo: le quattro tabelle della biblioteca occupano circa 45 MB (testi 40 MB, fonti 3,3 MB, pezzi 1,3 MB, registro 0,1 MB); 3.992 fonti (PERSONE RTL 3.071, TENANT RTL 702, PIATTAFORMA 213, TENANT Heuresys System 6) e 2.411 testi distinti, tutti con il vettore; un giro usa circa 2,5 secondi di CPU. Prima (R0, 2026-11-30): nessuna tabella e nessun vettore della biblioteca; la stima di R0 era 300-600 MB al tetto, la misura è un decimo. Il disco della VM ha oggi 91 GB liberi su 193 (57 a R0, per pulizie che non riguardano la biblioteca). Il consumo di Voyage sull'account non si legge dalla VM: i vettori sono 2.411 testi una volta più le domande dell'assistente, dentro la quota gratuita stimata in R0.
+- Ricerca sul web (R5b): nel codice e spenta per ogni tenant; la prova dal vivo dopo il rilascio è la risposta SPENTA con la sua riga nel diario.
+- Resta fuori da questo piano, come dichiarato: R4c-2 (commenti, feedback, 360, mentoring) quando esistono le pagine; l'accensione della ricerca sul web su un tenant, che decide Enzo; la visione d'arrivo della sezione 4.
 
 ## 4. Oltre R6: la visione d'arrivo (ADR-0065 D13)
 

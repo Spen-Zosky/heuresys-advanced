@@ -212,6 +212,18 @@ jobs:
       - name: Seed test personas (idempotent, login-only)
         run: pnpm db:seed-test-admin
 
+      # La vitest di integrazione legge i fattori TOTP di TUTTA la popolazione derived-access
+      # (test/helpers/mfa-fixture-secrets.ts, caricaSegretiTotp) dal database e li DECIFRA. Il
+      # modello heuresys_ci è congelato da una copia della produzione: quei ~152 fattori sono
+      # cifrati con la MFA_ENCRYPTION_KEY di quella copia, che QUESTO runner non ha → la lettura
+      # falliva su tutti (191/191 file). seed-test-admin qui sopra sistema solo le 7 personas
+      # dello smoke, non la popolazione. `--realign` riallinea le password all'DEV master di
+      # questa corsa (effimero, generato sopra) e — guardato dalla guardia dura del collaudo —
+      # RUOTA a un segreto fresco per corsa i fattori non decifrabili: così la CI è indipendente
+      # dal runner. Fuori dal collaudo il ramo di rotazione LANCIA e non tocca nulla.
+      - name: Realign derived-access personas (password + TOTP freschi per corsa)
+        run: pnpm db:provision-access --realign
+
       # Mandato K, R-3 (S1107, 2026-09-19): le identita' di collaudo
       # (platform-operator@/sales@/dpo@/security-admin@collaudo.invalid, usate dai
       # test di R-9/R-7/R-2) non erano mai state provisionate su heuresys_ci — solo

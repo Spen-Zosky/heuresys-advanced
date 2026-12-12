@@ -81,6 +81,7 @@ export const PAGINE_IDONEE_AGENTE: readonly string[] = [
   "/me/learning/catalogue",
   "/me/matching",
   "/me/notifications",
+  "/me/org-chart",
   "/me/performance",
   "/me/positions",
   "/me/profile",

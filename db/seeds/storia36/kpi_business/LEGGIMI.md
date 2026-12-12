@@ -18,7 +18,7 @@ Non genera gli indicatori che si ricavano da dati che il tenant ha già o avrà 
 
 ## Come si carica
 
-Prima l'anteprima, che non scrive niente, poi la scrittura con la conferma della persona che importa (`--chi`, con il permesso `kpi:update`; il mandato di piattaforma dichiara il tenant):
+Prima l'anteprima, che non scrive niente, poi la scrittura con la conferma della persona che importa (`--chi`, con il permesso `kpi:update`; il mandato di piattaforma dichiara il tenant). `--chi` è l'utenza della persona che ha dato il via al carico, non quella di chi esegue il comando: lo strumento le attribuisce ogni misura scritta e non può chiederle conferma da sé (revisione di #785, nota N6). Per la storia di RTL il via è di Enzo, quindi si usa la sua utenza di piattaforma con `--tenant RTL_BANK`.
 
 ```
 python3 db/seeds/storia36/kpi_business/genera_misure.py > lotti.json

@@ -51,6 +51,9 @@ describe("O1, gateway: percorso durevole della modifica di un indicatore", () =>
       "POST http://api/v1/approvals/r1/steps/s1/decide", "POST http://api/v1/approvals/r1/apply", "GET http://api/v1/approvals/r1",
     ]);
     expect(chiamate.every((c) => c.headers["cookie"] === "hrx_access=acc; hrx_csrf=csrf" && !("authorization" in c.headers))).toBe(true);
+    // l'apply e le letture non hanno corpo: niente tipo JSON (l'API rifiuta un POST JSON vuoto, visto dal vivo)
+    expect(chiamate.filter((c) => c.body === undefined).every((c) => !("content-type" in c.headers))).toBe(true);
+    expect(chiamate.filter((c) => c.body !== undefined).every((c) => c.headers["content-type"] === "application/json")).toBe(true);
     expect(messaggioPerIlModello(e)).toContain("non ripeterla");
   });
 

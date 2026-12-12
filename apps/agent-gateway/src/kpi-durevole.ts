@@ -60,13 +60,15 @@ export async function applicaKpiDurevole(
   fetchImpl: FetchLike = globalThis.fetch as unknown as FetchLike,
 ): Promise<EsitoKpiDurevole> {
   const base = `${baseUrl.replace(/\/$/, "")}/v1/approvals`;
-  const headers = {
-    "content-type": "application/json",
+  const sessione = {
     cookie: `hrx_access=${persona.cookieAccess}; hrx_csrf=${persona.cookieCsrf}`,
     "x-csrf-token": persona.csrfHeader,
   };
   const chiama = async (method: string, url: string, body?: unknown) => {
     try {
+      // Il tipo JSON solo con un corpo: l'API rifiuta un POST dichiarato JSON e vuoto (FST_ERR_CTP_EMPTY_JSON_BODY,
+      // trovato dal vivo sul banco con l'apply).
+      const headers: Record<string, string> = body !== undefined ? { ...sessione, "content-type": "application/json" } : { ...sessione };
       const res = await fetchImpl(url, { method, headers, ...(body !== undefined ? { body: JSON.stringify(body) } : {}) });
       const dati = await res.json().catch(() => null);
       return { ok: res.ok, status: res.status, dati: dati as Record<string, unknown> | null };

@@ -184,7 +184,10 @@ export const cockpitService = {
     }));
     const [h, tutti] = await Promise.all([repo.loadHeadcount(pool, t, scope), repo.loadOpenInterventions(pool, t)]);
     const strumenti = new Set(catalog.map((c) => c.indicator_id));
-    const aperti = tutti.filter((x) => strumenti.has(x.indicator_id));
+    // Gli interventi nascono nel cockpit di tutto il tenant e non portano un'unità: in un cockpit
+    // di unità non si mostrano, altrimenti un intervento HR comparirebbe in ogni divisione che usa
+    // lo stesso strumento (revisione di #785, nota N7).
+    const aperti = scope === null ? tutti.filter((x) => strumenti.has(x.indicator_id)) : [];
     const i = (v: string) => Number(v);
     const headcount: CockpitHeadcount = {
       activePeople: i(h.active_people), formerEmployees: i(h.former_employees),

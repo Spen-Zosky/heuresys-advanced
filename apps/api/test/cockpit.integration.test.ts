@@ -517,6 +517,8 @@ describe("/v1/cockpit integration", () => {
       expect(hr.body.headcount.activePeople).toBe(oggi.headcount.activePeople);
       expect(hr.body.unitKpis).toEqual([]);
     }
+    // gli interventi stanno nel cockpit di tutto il tenant, non in quello di un'unità (N7)
+    if (capo.statusCode === 200) expect(capo.body.interventions).toEqual([]);
     expect(oggi.ghost).toBeNull();
     const ignoto = await oggiDi("NON-ESISTE");
     expect(ignoto.statusCode).toBe(404);

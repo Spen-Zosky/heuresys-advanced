@@ -44,7 +44,7 @@ QUI = Path(__file__).resolve().parent
 # non rideriva RTL dove esiste staging.rtl_giro2_requisiti). Finché #821 non è su main questo ramo ha la
 # 000096 vecchia: si passa il file emendato con G2_000096=<percorso>; dopo, vale il file del repo.
 _F096 = os.environ.get("G2_000096") or str(QUI.parent.parent / "migrations" / "000096_derive_position_skill_requirements.sql")
-SHA_000096 = hashlib.sha256(open(_F096, "rb").read()).hexdigest()
+SHA_000096 = hashlib.sha256(Path(_F096).read_bytes()).hexdigest()
 DATI = QUI / "dati"
 OGGI = date(2026, 12, 13)
 VERIFICA_IL = "2026-07-31"
@@ -223,7 +223,6 @@ def main() -> int:
             requisiti[(k, x["skill"])] = {"livello": x["livello"], "peso": "0.500", "criticita": "MEDIUM", "ruolo": "utile"}
 
     # C3 competenze di chi ricopre
-    rev = {v[0]: v for v in V}
     mid26 = {v[1]: v for v in V if v[3] == "MID_YEAR" and v[4].startswith("2026")}
     ann25 = {v[1]: v[0] for v in V if v[3] == "ANNUAL" and v[4].startswith("2025")}
     m2a = json.loads((QUI / "modello" / "banca_2a.json").read_text(encoding="utf-8"))

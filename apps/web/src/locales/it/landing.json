@@ -1,39 +1,26 @@
 {
   "nav": {
     "login": "Accedi",
-    "cta": "Prenota una demo"
+    "cta": "Prenota una demo",
+    "language": "{{lang}} — cambia lingua tra italiano e inglese"
   },
   "hero": {
-    "title": "La piattaforma Skills & Org Intelligence EU-native, ESCO-based e spiegabile per il mid-market regolato",
-    "subtitle": "Governa competenze, posizioni e capacità organizzativa con uno standard pubblico europeo (ESCO) e raccomandazioni deterministiche, ricostruibili passo per passo davanti a un revisore.",
-    "cta": "Prenota una demo"
-  },
-  "wedges": {
-    "title": "Perché Heuresys",
-    "esco": {
-      "title": "ESCO-native, aperta",
-      "body": "Standard pubblico EU: nessun lock-in proprietario, benchmarking cross-country, interoperabilità."
-    },
-    "explain": {
-      "title": "Spiegabile per costruzione",
-      "body": "Ogni raccomandazione dichiara i fatti su cui poggia, la data del dato e ciò che non si sa: un giudizio che non ha superato una prova sui dati resta spento. Niente black-box."
-    },
-    "position": {
-      "title": "Modello position-centric",
-      "body": "La posizione è entità prima: org-design e legame struttura↔processo↔competenza che gli ERP servono a costi proibitivi."
+    "title": "La piattaforma agentica per governare il cambiamento organizzativo",
+    "subtitle": "Heuresys conosce com'è fatta la vostra organizzazione: unità, posizioni, processi, competenze e persone. Una squadra di agenti IA lavora con chi la guida: legge, segnala, costruisce scenari e prepara le decisioni. Ogni modifica la conferma una persona, e ogni risposta porta le sue fonti.",
+    "cta": "Prenota una demo",
+    "login": "Accedi",
+    "trust": {
+      "sourcesStrong": "Fonti citate",
+      "sources": "in ogni risposta",
+      "humanStrong": "Conferma umana",
+      "human": "per ogni modifica",
+      "italyStrong": "Dati in Italia",
+      "italy": ", regione cloud di Milano"
     }
-  },
-  "icp": {
-    "title": "Per chi",
-    "body": "Mid-market europeo, 250–2000 dipendenti, in settori strutturati e regolati: banking, assicurazioni, sanità, utility."
-  },
-  "credibility": {
-    "title": "Costruita su standard, non su promesse",
-    "body": "ESCO (Commissione Europea) come ontologia delle competenze, euristiche deterministiche al posto di ML opaco, modello dati position-centric: ogni numero è tracciabile alla sua fonte."
   },
   "form": {
     "title": "Prenota una demo",
-    "subtitle": "Raccontaci della tua organizzazione: ti ricontattiamo per una demo guidata.",
+    "subtitle": "Raccontateci la vostra organizzazione: vi ricontattiamo per una demo guidata.",
     "name": "Nome e cognome",
     "company": "Azienda",
     "email": "Email di lavoro",
@@ -46,11 +33,18 @@
       "GT_2000": "Oltre 2000"
     },
     "message": "Messaggio (facoltativo)",
-    "consent": "Acconsento al trattamento dei miei dati per essere ricontattato (vedi <privacy>informativa privacy</privacy>).",
+    "consent": "Acconsento al trattamento dei miei dati per ricevere una risposta (vedi <privacy>informativa privacy</privacy>).",
     "submit": "Invia richiesta",
     "submitting": "Invio…",
-    "success": "Grazie! Ti ricontattiamo a breve.",
-    "error": "Invio non riuscito. Riprova."
+    "success": "Grazie! Vi ricontattiamo a breve.",
+    "error": "Invio non riuscito. Riprova.",
+    "invalid": {
+      "name": "Scrivete nome e cognome.",
+      "company": "Scrivete il nome dell'azienda.",
+      "email": "Serve un indirizzo email valido.",
+      "consent": "Per inviare la richiesta serve il consenso al trattamento dei dati."
+    },
+    "sizePlaceholder": "Scegliete"
   },
   "privacy": {
     "title": "Informativa sulla privacy",
@@ -122,7 +116,7 @@
     }
   },
   "footer": {
-    "tagline": "Heuresys — Skills & Org Intelligence EU-native.",
+    "tagline": "Heuresys — la piattaforma agentica del cambiamento organizzativo.",
     "whistleblowing": "Segnalazioni whistleblowing",
     "accessibility": "Dichiarazione di accessibilità"
   },
@@ -155,5 +149,149 @@
     "feedback": "Se incontri una barriera o non riesci a usare una parte del portale, scrivi a accessibilita@heuresys.com indicando la pagina e che cosa stavi facendo: ti rispondiamo entro 30 giorni e, se serve, ti diamo l'informazione in un altro modo.",
     "enforcementTitle": "Se la risposta non ti soddisfa",
     "enforcement": "Puoi rivolgerti all'Agenzia per l'Italia Digitale (AgID), che vigila sull'accessibilità dei servizi digitali, attraverso il modulo sul suo sito (www.agid.gov.it)."
+  },
+  "schema": {
+    "caption": "L'organizzazione degli agenti ricalca quella reale dell'impresa",
+    "aria": "Schema animato: una persona chiede; il Capo agente di CEO & Staff coinvolge le unità; le squadre di specialisti IA preparano; il Capo agente propone con le fonti; la persona conferma e applica.",
+    "persona": "Persona",
+    "personaReal": "Persona reale",
+    "top": "CEO & Staff",
+    "unitDiv": "Divisione",
+    "unitDir": "Direzione",
+    "unitBranch": "Filiale",
+    "ia": "IA",
+    "specialists": "Squadre di specialisti IA vigilano, misurano, progettano, propongono scenari…",
+    "decides": "LA PERSONA DECIDE E APPLICA",
+    "step1": "Chiede",
+    "step2": "Coinvolge",
+    "step3": "Prepara",
+    "step4": "Propone",
+    "step5": "Decide",
+    "chipAsk": "E se uniamo due direzioni?",
+    "chipInvolve": "Coinvolgo le unità toccate",
+    "chipDiv": "Posizioni e competenze",
+    "chipDir": "Persone e ruoli",
+    "chipBranch": "Processi e scenari",
+    "chipConfirm": "Confermo",
+    "badgeReady": "Scenario pronto · fonti citate",
+    "badgeConfirmed": "Confermata dalla persona",
+    "pause": "Metti in pausa l'animazione",
+    "play": "Riprendi l'animazione",
+    "prepareAll": "Posizioni e competenze · Persone e ruoli · Processi e scenari"
+  },
+  "claim": {
+    "line1": "Dal com'è al come sarà.",
+    "line2": "Ogni impresa deve essere pronta a cambiare se stessa.",
+    "line3": "ne esplora i futuri possibili e l'accompagna."
+  },
+  "steps": {
+    "know": {
+      "title": "Conoscere com'è oggi",
+      "body": "Un modello vivo dell'organizzazione, centrato sulla posizione e non sulla persona: unità, posizioni, processi e attività, competenze, persone e chi risponde di che cosa."
+    },
+    "decide": {
+      "title": "Decidere come sarà domani",
+      "body": "Scenari what-if calcolati su una copia della struttura, mai sui dati veri: uscite e loro effetti a cascata, proiezioni nel tempo, mobilità interna sotto vincoli di budget, tempi e perimetro. Almeno due opzioni a confronto, ognuna con le sue conseguenze."
+    },
+    "align": {
+      "title": "Allineare la realtà al modello",
+      "body": "Un agente confronta, voce per voce, il modello di riferimento con lo stato reale dell'organizzazione e propone corrispondenze, lacune e personalizzazioni. Decide una persona, e ogni decisione resta registrata."
+    }
+  },
+  "agents": {
+    "title": "Agenti al lavoro, persone al comando",
+    "intro": "In Heuresys l'IA non è un modulo in più: è il modo in cui si usa ogni funzione.",
+    "mirror": {
+      "title": "Un'organizzazione di agenti che rispecchia la vostra",
+      "body": "Per ogni divisione e direzione c'è un Capo agente, con una squadra di specialisti della sua area. Quando la vostra struttura cambia, cambia anche la loro."
+    },
+    "assistant": {
+      "title": "Un assistente in ogni pagina",
+      "body": "Risponde in linguaggio naturale e vede solo ciò che può vedere la persona che chiede."
+    },
+    "signals": {
+      "title": "Agenti che osservano e segnalano",
+      "body": "Le segnalazioni arrivano a ciascuno nel suo perimetro, in una casella dentro la piattaforma."
+    },
+    "library": {
+      "title": "Una biblioteca che cerca per significato",
+      "body": "Domande sui documenti dell'azienda e sul modello organizzativo, con le fonti a portata di clic."
+    },
+    "confirm": {
+      "title": "Nessuna scrittura senza conferma",
+      "body": "Gli agenti preparano; ogni modifica parte solo quando la conferma la persona che l'ha chiesta."
+    }
+  },
+  "trust": {
+    "title": "Ogni risposta si può controllare",
+    "numbers": {
+      "title": "I numeri li calcola il codice",
+      "body": "Il modello sceglie le leve, confronta le opzioni e spiega; i conti sono ricostruibili passo per passo."
+    },
+    "fairness": {
+      "title": "Equità dichiarata",
+      "body": "Ogni proposta che riguarda persone dichiara il controllo di equità che ha superato."
+    },
+    "journal": {
+      "title": "Tutto nel diario",
+      "body": "Ogni azione degli agenti è registrata: chi ha chiesto, che cosa, con quale esito."
+    },
+    "permissions": {
+      "title": "Permessi per catena organizzativa",
+      "body": "Ognuno vede i propri dati e quelli della catena che guida; i dati riservati altrui restano mascherati."
+    },
+    "italy": {
+      "title": "Dati in Italia",
+      "body": "Infrastruttura cloud nella regione di Milano, trattamento nell'Unione Europea. Le decisioni che toccano un singolo lavoratore restano alle persone."
+    }
+  },
+  "model": {
+    "title": "Non si parte da un foglio bianco",
+    "catalogs": {
+      "title": "Cataloghi pubblici, gestiti come conoscenza",
+      "body": "Competenze e professioni (ESCO, ISCO), attività economiche (NACE, ATECO) e contratti collettivi, collegati fra loro e interrogabili per significato."
+    },
+    "references": {
+      "title": "Modelli di riferimento per settore e dimensione",
+      "body": "Struttura, processi con le loro attività e decisioni, posizioni e indicatori: un punto di partenza per fare prima, non una gabbia. Ciò che personalizzate non si sovrascrive."
+    }
+  },
+  "audience": {
+    "title": "Per chi guida le persone, in qualunque impresa",
+    "hr": {
+      "title": "Direzione HR",
+      "body": "Governa il capitale umano e il suo cambiamento: talenti e rimpiazzi, carriere, competenze e formazione, obiettivi, indicatori e valutazioni."
+    },
+    "unit": {
+      "title": "Chi guida un'unità",
+      "body": "Ha il cruscotto del suo presidio: persone, posizioni, processi e cambiamenti in arrivo."
+    },
+    "everyone": {
+      "title": "Ogni persona",
+      "body": "Conosce l'azienda e il proprio ruolo senza dover chiedere a nessuno."
+    },
+    "note": "Heuresys è specialista della modellazione organizzativa, non di un settore: i modelli di settore servono a partire prima."
+  },
+  "alongside": {
+    "title": "Lavora accanto ai sistemi che avete già",
+    "body": "Heuresys non rifà ciò che i gestionali fanno già bene: paghe, presenze, firma elettronica. Si affianca a loro, e i dati contrattuali che ne arrivano restano come sono.",
+    "vendorTitle": "Siete un fornitore di software gestionale o HR?",
+    "vendorBody": "Heuresys può affiancare i vostri prodotti e portare ai vostri clienti la modellazione organizzativa e gli agenti. Scriveteci dal modulo qui sotto."
+  },
+  "demo": {
+    "title": "Vediamola al lavoro",
+    "subtitle": "Raccontateci la vostra organizzazione: vi ricontattiamo per una demo guidata."
+  },
+  "footerHome": {
+    "tagline": "la piattaforma agentica del cambiamento organizzativo.",
+    "privacy": "Informativa privacy"
+  },
+  "meta": {
+    "title": "Heuresys — la piattaforma agentica per governare il cambiamento organizzativo",
+    "description": "Agenti IA che conoscono la vostra organizzazione, costruiscono scenari e preparano le decisioni; la persona conferma. Fonti citate, dati in Italia."
+  },
+  "cta": {
+    "title": "Volete vederla sulla vostra organizzazione?",
+    "button": "Prenota una demo"
   }
 }

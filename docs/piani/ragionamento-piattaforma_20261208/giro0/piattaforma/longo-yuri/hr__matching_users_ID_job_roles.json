@@ -1,0 +1,86 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/matching/users/ff58929e-7740-4529-b82d-8f3a36ad95cb/job-roles",
+ "stato": 200,
+ "ms": 15,
+ "raccolto_il": "2026-12-08T04:01:33.441Z",
+ "corpo": {
+  "items": [
+   {
+    "jobRoleId": "f9f6c090-3cec-4ed1-a95c-0445be3079fe",
+    "jobRoleCode": "PROTO-2-7",
+    "jobRoleName": "gestore delle relazioni bancarie",
+    "seniorityLevel": "MID",
+    "score": 0.7229115146438194
+   },
+   {
+    "jobRoleId": "f4cd0592-67e0-51b5-b8e8-3e412eb2e526",
+    "jobRoleCode": "RTL-LEGAL",
+    "jobRoleName": "Legal Counsel",
+    "seniorityLevel": "SENIOR",
+    "score": 0.720544967044351
+   },
+   {
+    "jobRoleId": "e1de93a0-c7d9-4dd3-b895-0d85989f99b1",
+    "jobRoleCode": "RTL-HR-MGR",
+    "jobRoleName": "responsabile risorse umane",
+    "seniorityLevel": "LEAD",
+    "score": 0.7158921661846203
+   },
+   {
+    "jobRoleId": "81780ad2-74e0-429e-bf9c-aa44e4f53f58",
+    "jobRoleCode": "DEPT-AFC-1-MGR",
+    "jobRoleName": "Manager",
+    "seniorityLevel": "MID",
+    "score": 0.7111318728912565
+   },
+   {
+    "jobRoleId": "770316c8-efaf-4146-97ad-546e848a6759",
+    "jobRoleCode": "DEPT-AFC-2-MGR",
+    "jobRoleName": "Manager",
+    "seniorityLevel": "MID",
+    "score": 0.7111318728912565
+   },
+   {
+    "jobRoleId": "785341f2-8c6d-42db-824b-94bb132fe95d",
+    "jobRoleCode": "DEPT-COMM-1-MGR",
+    "jobRoleName": "Manager",
+    "seniorityLevel": "MID",
+    "score": 0.7111318728912565
+   },
+   {
+    "jobRoleId": "d80e2697-91d9-4bce-ab3e-0ed8c52734d7",
+    "jobRoleCode": "DEPT-COMM-2-MGR",
+    "jobRoleName": "Manager",
+    "seniorityLevel": "MID",
+    "score": 0.7111318728912565
+   },
+   {
+    "jobRoleId": "3732e9cf-7237-4760-a83d-9cfc7cad103e",
+    "jobRoleCode": "DEPT-CORP-1-MGR",
+    "jobRoleName": "Manager",
+    "seniorityLevel": "MID",
+    "score": 0.7111318728912565
+   },
+   {
+    "jobRoleId": "e977c1af-0753-4bd0-a58a-fd29bfc7876f",
+    "jobRoleCode": "DEPT-CORP-2-MGR",
+    "jobRoleName": "Manager",
+    "seniorityLevel": "MID",
+    "score": 0.7111318728912565
+   },
+   {
+    "jobRoleId": "85b0dbb2-a181-417e-b0ea-a02f695c1171",
+    "jobRoleCode": "DEPT-HR-1-MGR",
+    "jobRoleName": "Manager",
+    "seniorityLevel": "MID",
+    "score": 0.7111318728912565
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 5
+ }
+}

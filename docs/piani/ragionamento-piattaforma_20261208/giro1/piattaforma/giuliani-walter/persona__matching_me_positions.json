@@ -1,0 +1,86 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Giuliani, Walter",
+ "metodo": "GET",
+ "path": "/v1/matching/me/positions",
+ "stato": 200,
+ "ms": 24,
+ "raccolto_il": "2026-12-08T06:25:40.666Z",
+ "corpo": {
+  "items": [
+   {
+    "positionId": "f1ddb5eb-8cad-4737-8639-d6c8a5400c8a",
+    "positionCode": "POS-DIR-RISKM-RSKM-1",
+    "positionTitle": "Responsabile Gestione Rischi",
+    "jobRoleId": "2b6a94e8-4934-4093-b0a1-221a19204185",
+    "score": 0.7072404953929238
+   },
+   {
+    "positionId": "cd9f1ca2-786f-4523-a90a-99306eb59a62",
+    "positionCode": "POS-FIL-MI-CEN-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.6925519863085842
+   },
+   {
+    "positionId": "b7ebd780-8812-49cb-a44a-0af3831c4c7d",
+    "positionCode": "POS-FIL-MI-PRO-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.6925519863085842
+   },
+   {
+    "positionId": "618acf1a-91fb-4b31-9047-d5a7ededb14e",
+    "positionCode": "POS-FIL-MI-SEM-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.6925519863085842
+   },
+   {
+    "positionId": "04334068-a999-4808-bf13-4279b66424be",
+    "positionCode": "POS-DIR-AUDIT-AUDI-1",
+    "positionTitle": "Auditor",
+    "jobRoleId": "067e3232-ea51-427a-981c-adc9b278ee07",
+    "score": 0.6872784101397678
+   },
+   {
+    "positionId": "8c8a6953-cf93-42f9-89fc-0abf8ce495a3",
+    "positionCode": "POS-DIR-AUDIT-AUDI-2",
+    "positionTitle": "Internal Auditor",
+    "jobRoleId": "067e3232-ea51-427a-981c-adc9b278ee07",
+    "score": 0.6872784101397678
+   },
+   {
+    "positionId": "e55463af-592c-4130-af5e-91582f0f8941",
+    "positionCode": "POS-DIR-AUDIT-AUDI-3",
+    "positionTitle": "Internal Auditor",
+    "jobRoleId": "067e3232-ea51-427a-981c-adc9b278ee07",
+    "score": 0.6872784101397678
+   },
+   {
+    "positionId": "e63c9a87-459d-4782-ab80-2f8348fc437f",
+    "positionCode": "POS-CMD-DIR-MONIT",
+    "positionTitle": "Responsabile della Direzione Monitoraggio e Crediti Deteriorati",
+    "jobRoleId": "7cd7f026-e95a-4f14-806d-094c8cd231dd",
+    "score": 0.6857752819586811
+   },
+   {
+    "positionId": "f26b09e1-82e7-4bec-965c-b6e3feb29d8a",
+    "positionCode": "POS-UFF-ORG-SPFO-1",
+    "positionTitle": "Responsabile dell'Ufficio Sviluppo e Formazione",
+    "jobRoleId": "2861a2ec-0b0c-4d96-8100-49b2da40c3f9",
+    "score": 0.6852720514858249
+   },
+   {
+    "positionId": "cc53d151-3387-4fa9-ae0d-09708c8d6c55",
+    "positionCode": "POS-DIR-COMPL-SPCM-1",
+    "positionTitle": "Specialista Compliance",
+    "jobRoleId": "dcaf40f2-2a57-4ef0-a501-dc89c83b90ab",
+    "score": 0.6824979552359974
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 5
+ }
+}

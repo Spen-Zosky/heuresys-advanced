@@ -1,0 +1,51 @@
+{
+ "vista": "persona",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fiore, Tommaso",
+ "metodo": "GET",
+ "path": "/v1/matching/me/job-roles",
+ "stato": 200,
+ "ms": 19,
+ "raccolto_il": "2026-12-08T06:22:45.822Z",
+ "corpo": {
+  "items": [
+   {
+    "jobRoleId": "bf63b944-9911-4967-ac1a-4f1d9ca25dd1",
+    "jobRoleCode": "RTL-ROLE-LEGALE",
+    "jobRoleName": "Legale",
+    "seniorityLevel": "MID",
+    "score": 0.6259979682404603
+   },
+   {
+    "jobRoleId": "2bb81b9a-abbe-43a3-b717-f789fcf283fa",
+    "jobRoleCode": "RTL-ROLE-RESP-ISTRUTTORIA",
+    "jobRoleName": "Responsabile Direzione Istruttoria ed Erogazione",
+    "seniorityLevel": "LEAD",
+    "score": 0.6255667830262635
+   },
+   {
+    "jobRoleId": "4c671585-ccb8-4b67-9f65-358c00a2e585",
+    "jobRoleCode": "RTL-MKT",
+    "jobRoleName": "Specialista Marketing Bancario",
+    "seniorityLevel": "MID",
+    "score": 0.6244426141887048
+   },
+   {
+    "jobRoleId": "067e3232-ea51-427a-981c-adc9b278ee07",
+    "jobRoleCode": "RTL-AUDIT",
+    "jobRoleName": "Revisore Interno",
+    "seniorityLevel": "MID",
+    "score": 0.6142714216808358
+   },
+   {
+    "jobRoleId": "ab0c4391-033d-4eee-bccb-5e4e4f17cec0",
+    "jobRoleCode": "PROTO-7-3",
+    "jobRoleName": "Tesoriere Bancario",
+    "seniorityLevel": "MID",
+    "score": 0.5842997946693342
+   }
+  ],
+  "total": 5,
+  "evidenceCount": 2
+ }
+}

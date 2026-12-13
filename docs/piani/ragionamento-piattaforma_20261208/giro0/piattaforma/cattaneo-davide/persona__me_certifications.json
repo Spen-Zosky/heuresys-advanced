@@ -1,0 +1,83 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Cattaneo, Davide",
+ "metodo": "GET",
+ "path": "/v1/me/certifications",
+ "stato": 200,
+ "ms": 10,
+ "raccolto_il": "2026-12-08T03:59:47.115Z",
+ "corpo": {
+  "items": [
+   {
+    "userCertificationId": "c16dcba4-7805-4244-a0ee-e5881cf1c2d2",
+    "name": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+    "issuer": "INAIL",
+    "issuedDate": "2026-11-11",
+    "expiresDate": "2031-11-11",
+    "credentialId": null,
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "allinea": "N",
+     "validity_months": "60"
+    },
+    "createdAt": "2026-11-11T17:42:04.996Z",
+    "updatedAt": "2026-11-11T17:42:04.996Z"
+   },
+   {
+    "userCertificationId": "9e89dbd4-3f14-42cd-86d7-0e2b53e5757c",
+    "name": "Certified Anti-Money Laundering Specialist (CAMS)",
+    "issuer": "ACAMS",
+    "issuedDate": "2026-02-16",
+    "expiresDate": "2029-03-09",
+    "credentialId": null,
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "validity_months": "36",
+     "verification_status": "unverified",
+     "legacy_employee_certification_id": "880fa47a-8205-4371-9248-43e911f3a568"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "93d2b5d5-8362-4ded-a771-533d987af98a",
+    "name": "Certified Anti-Money Laundering Specialist (CAMS)",
+    "issuer": "ACAMS",
+    "issuedDate": "2025-01-26",
+    "expiresDate": "2027-09-13",
+    "credentialId": null,
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "validity_months": "36",
+     "verification_status": "unverified",
+     "legacy_employee_certification_id": "248c0649-327e-40ee-94f6-a8b117211f0d"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "dbd8d40e-c5f1-5631-9417-9188892da17e",
+    "name": "Sicurezza Base D.Lgs 81/08",
+    "issuer": "INAIL",
+    "issuedDate": "2024-12-15",
+    "expiresDate": "2029-12-14",
+    "credentialId": "ATT-0DDB436DD3",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   }
+  ],
+  "total": 4
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Rossi, Roberta",
+ "metodo": "GET",
+ "path": "/v1/me/mentor-matches",
+ "stato": 200,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T06:29:45.029Z",
+ "corpo": {
+  "items": [
+   {
+    "matchId": "cd2fd4d0-a0aa-4284-b262-57d30722ca3c",
+    "skillName": "Leadership",
+    "myLevel": 2,
+    "score": 0.6,
+    "isRecommended": false,
+    "mentorName": "Paolo Ferrara",
+    "expiresAt": "2026-03-30T03:49:23.990Z"
+   }
+  ],
+  "total": 1
+ }
+}

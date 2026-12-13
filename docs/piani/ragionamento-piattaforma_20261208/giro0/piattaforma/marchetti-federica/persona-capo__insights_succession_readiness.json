@@ -1,0 +1,17 @@
+{
+ "vista": "persona-capo",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/insights/succession-readiness",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T03:58:15.096Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: insights:view",
+   "requestId": "ef89fb39-b668-43e2-9cc6-75725c84b393"
+  }
+ }
+}

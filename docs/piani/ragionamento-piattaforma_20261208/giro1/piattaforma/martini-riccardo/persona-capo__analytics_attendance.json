@@ -1,0 +1,330 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Martini, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/analytics/attendance",
+ "stato": 200,
+ "ms": 130,
+ "raccolto_il": "2026-12-08T06:23:28.925Z",
+ "corpo": {
+  "scope": {
+   "kind": "TEAM",
+   "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0"
+  },
+  "totalRegularHours": 421522.5,
+  "totalOvertimeHours": 6506.7,
+  "totalHours": 428029.2,
+  "monthly": [
+   {
+    "month": "2023-08",
+    "regularHours": 7777.5,
+    "overtimeHours": 78,
+    "totalHours": 7855.5
+   },
+   {
+    "month": "2023-09",
+    "regularHours": 10507.5,
+    "overtimeHours": 134,
+    "totalHours": 10641.5
+   },
+   {
+    "month": "2023-10",
+    "regularHours": 10672.5,
+    "overtimeHours": 117.5,
+    "totalHours": 10790
+   },
+   {
+    "month": "2023-11",
+    "regularHours": 10792.5,
+    "overtimeHours": 131,
+    "totalHours": 10923.5
+   },
+   {
+    "month": "2023-12",
+    "regularHours": 7755,
+    "overtimeHours": 101.5,
+    "totalHours": 7856.5
+   },
+   {
+    "month": "2024-01",
+    "regularHours": 11362.5,
+    "overtimeHours": 148.5,
+    "totalHours": 11511
+   },
+   {
+    "month": "2024-02",
+    "regularHours": 10755,
+    "overtimeHours": 123.5,
+    "totalHours": 10878.5
+   },
+   {
+    "month": "2024-03",
+    "regularHours": 10815,
+    "overtimeHours": 130,
+    "totalHours": 10945
+   },
+   {
+    "month": "2024-04",
+    "regularHours": 10507.5,
+    "overtimeHours": 141,
+    "totalHours": 10648.5
+   },
+   {
+    "month": "2024-05",
+    "regularHours": 12000,
+    "overtimeHours": 179,
+    "totalHours": 12179
+   },
+   {
+    "month": "2024-06",
+    "regularHours": 10710,
+    "overtimeHours": 155.5,
+    "totalHours": 10865.5
+   },
+   {
+    "month": "2024-07",
+    "regularHours": 12165,
+    "overtimeHours": 145,
+    "totalHours": 12310
+   },
+   {
+    "month": "2024-08",
+    "regularHours": 7642.5,
+    "overtimeHours": 120,
+    "totalHours": 7762.5
+   },
+   {
+    "month": "2024-09",
+    "regularHours": 10492.5,
+    "overtimeHours": 113,
+    "totalHours": 10605.5
+   },
+   {
+    "month": "2024-10",
+    "regularHours": 11332.5,
+    "overtimeHours": 155.5,
+    "totalHours": 11488
+   },
+   {
+    "month": "2024-11",
+    "regularHours": 10597.5,
+    "overtimeHours": 154.5,
+    "totalHours": 10752
+   },
+   {
+    "month": "2024-12",
+    "regularHours": 9292.5,
+    "overtimeHours": 122.5,
+    "totalHours": 9415
+   },
+   {
+    "month": "2025-01",
+    "regularHours": 10987.5,
+    "overtimeHours": 138,
+    "totalHours": 11125.5
+   },
+   {
+    "month": "2025-02",
+    "regularHours": 10320,
+    "overtimeHours": 121.5,
+    "totalHours": 10441.5
+   },
+   {
+    "month": "2025-03",
+    "regularHours": 11137.5,
+    "overtimeHours": 149,
+    "totalHours": 11286.5
+   },
+   {
+    "month": "2025-04",
+    "regularHours": 10672.5,
+    "overtimeHours": 149.5,
+    "totalHours": 10822
+   },
+   {
+    "month": "2025-05",
+    "regularHours": 11535,
+    "overtimeHours": 149.5,
+    "totalHours": 11684.5
+   },
+   {
+    "month": "2025-06",
+    "regularHours": 10890,
+    "overtimeHours": 131,
+    "totalHours": 11021
+   },
+   {
+    "month": "2025-07",
+    "regularHours": 12502.5,
+    "overtimeHours": 146,
+    "totalHours": 12648.5
+   },
+   {
+    "month": "2025-08",
+    "regularHours": 7252.5,
+    "overtimeHours": 95.5,
+    "totalHours": 7348
+   },
+   {
+    "month": "2025-09",
+    "regularHours": 11092.5,
+    "overtimeHours": 184,
+    "totalHours": 11276.5
+   },
+   {
+    "month": "2025-10",
+    "regularHours": 11655,
+    "overtimeHours": 190.7,
+    "totalHours": 11845.7
+   },
+   {
+    "month": "2025-11",
+    "regularHours": 10650,
+    "overtimeHours": 869.6,
+    "totalHours": 11519.6
+   },
+   {
+    "month": "2025-12",
+    "regularHours": 8767.5,
+    "overtimeHours": 396.9,
+    "totalHours": 9164.4
+   },
+   {
+    "month": "2026-01",
+    "regularHours": 10432.5,
+    "overtimeHours": 147.5,
+    "totalHours": 10580
+   },
+   {
+    "month": "2026-02",
+    "regularHours": 10290,
+    "overtimeHours": 119,
+    "totalHours": 10409
+   },
+   {
+    "month": "2026-03",
+    "regularHours": 12022.5,
+    "overtimeHours": 168,
+    "totalHours": 12190.5
+   },
+   {
+    "month": "2026-04",
+    "regularHours": 11197.5,
+    "overtimeHours": 156.5,
+    "totalHours": 11354
+   },
+   {
+    "month": "2026-05",
+    "regularHours": 11002.5,
+    "overtimeHours": 155.5,
+    "totalHours": 11158
+   },
+   {
+    "month": "2026-06",
+    "regularHours": 11475,
+    "overtimeHours": 160,
+    "totalHours": 11635
+   },
+   {
+    "month": "2026-07",
+    "regularHours": 11745,
+    "overtimeHours": 143.5,
+    "totalHours": 11888.5
+   },
+   {
+    "month": "2026-08",
+    "regularHours": 7477.5,
+    "overtimeHours": 88,
+    "totalHours": 7565.5
+   },
+   {
+    "month": "2026-09",
+    "regularHours": 10980,
+    "overtimeHours": 123.5,
+    "totalHours": 11103.5
+   },
+   {
+    "month": "2026-10",
+    "regularHours": 11062.5,
+    "overtimeHours": 155.5,
+    "totalHours": 11218
+   },
+   {
+    "month": "2026-11",
+    "regularHours": 11197.5,
+    "overtimeHours": 118.5,
+    "totalHours": 11316
+   }
+  ],
+  "byOrgUnit": [
+   {
+    "dimension": "Filiale Bergamo Centro",
+    "regularHours": 46087.5,
+    "overtimeHours": 699,
+    "totalHours": 46786.5
+   },
+   {
+    "dimension": "Filiale Milano Porta Romana",
+    "regularHours": 46087.5,
+    "overtimeHours": 622.8,
+    "totalHours": 46710.3
+   },
+   {
+    "dimension": "Filiale Milano Sempione",
+    "regularHours": 44497.5,
+    "overtimeHours": 704.8,
+    "totalHours": 45202.3
+   },
+   {
+    "dimension": "Filiale Brescia Centro",
+    "regularHours": 43552.5,
+    "overtimeHours": 721.4,
+    "totalHours": 44273.9
+   },
+   {
+    "dimension": "Direzione Rete Commerciale",
+    "regularHours": 40470,
+    "overtimeHours": 410.1,
+    "totalHours": 40880.1
+   },
+   {
+    "dimension": "Filiale Milano Centro",
+    "regularHours": 40215,
+    "overtimeHours": 607.6,
+    "totalHours": 40822.6
+   },
+   {
+    "dimension": "Filiale Sesto San Giovanni",
+    "regularHours": 40192.5,
+    "overtimeHours": 615.1,
+    "totalHours": 40807.6
+   },
+   {
+    "dimension": "Filiale Monza",
+    "regularHours": 34342.5,
+    "overtimeHours": 541.8,
+    "totalHours": 34884.3
+   },
+   {
+    "dimension": "Filiale Varese",
+    "regularHours": 28897.5,
+    "overtimeHours": 548.6,
+    "totalHours": 29446.1
+   },
+   {
+    "dimension": "Filiale Dalmine",
+    "regularHours": 28650,
+    "overtimeHours": 523.8,
+    "totalHours": 29173.8
+   },
+   {
+    "dimension": "Filiale Como",
+    "regularHours": 28530,
+    "overtimeHours": 511.7,
+    "totalHours": 29041.7
+   }
+  ],
+  "generatedAt": "2026-12-08T06:23:28.923Z"
+ }
+}

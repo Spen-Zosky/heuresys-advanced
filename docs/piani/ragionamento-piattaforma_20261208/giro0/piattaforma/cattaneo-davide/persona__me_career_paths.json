@@ -1,0 +1,54 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Cattaneo, Davide",
+ "metodo": "GET",
+ "path": "/v1/me/career-paths",
+ "stato": 200,
+ "ms": 12,
+ "raccolto_il": "2026-12-08T03:59:45.674Z",
+ "corpo": {
+  "fromPositionTitle": "Responsabile Ufficio Consulenza Clienti e Fidi",
+  "paths": [
+   {
+    "careerPathId": "0d8d4333-9a0f-43e3-bc41-4c0849eb0a2d",
+    "code": "LEGACY_CP::d795b3ef-0ab5-4175-b3a2-00f750da357c",
+    "name": "Percorso Compliance e Legale",
+    "kind": "VERTICAL",
+    "steps": [
+     {
+      "ordinal": 1,
+      "originPositionTitle": null,
+      "targetPositionTitle": "Cassiere",
+      "typicalDurationMonths": 24
+     },
+     {
+      "ordinal": 2,
+      "originPositionTitle": "Cassiere",
+      "targetPositionTitle": "Specialista Compliance",
+      "typicalDurationMonths": 30
+     },
+     {
+      "ordinal": 3,
+      "originPositionTitle": "Specialista Compliance",
+      "targetPositionTitle": "Specialista Compliance",
+      "typicalDurationMonths": 36
+     },
+     {
+      "ordinal": 4,
+      "originPositionTitle": "Specialista Compliance",
+      "targetPositionTitle": "Specialista Compliance",
+      "typicalDurationMonths": 42
+     },
+     {
+      "ordinal": 5,
+      "originPositionTitle": "Specialista Compliance",
+      "targetPositionTitle": "Specialista Compliance",
+      "typicalDurationMonths": 48
+     }
+    ]
+   }
+  ],
+  "plans": []
+ }
+}

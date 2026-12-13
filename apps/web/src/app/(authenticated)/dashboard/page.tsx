@@ -122,7 +122,7 @@ function AmbitoInCifre() {
                 value={valore}
                 icon={def.icon}
                 {...(tr
-                  ? { trend: tr.deltaPct, trendDirection: tr.direction, sparkline: tr.series, description: t("dashboard.trendDesc") }
+                  ? { ...(tr.deltaPct !== null ? { trend: tr.deltaPct, trendDirection: tr.direction, description: t("dashboard.trendDesc") } : {}), sparkline: tr.series }
                   : {})}
               />
             </div>

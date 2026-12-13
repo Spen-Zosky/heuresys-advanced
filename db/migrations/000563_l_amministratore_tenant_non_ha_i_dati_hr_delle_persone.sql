@@ -27,14 +27,21 @@
 -- `ON CONFLICT DO NOTHING` e una riga ritirata resta ritirata alla riapplicazione della catena.
 --
 -- I FILE EMENDATI (ADR-0035, la catena si riapplica): 000420 (le 51 righe di eccezione G-D2 in
--- sys_ritiri_ammessi e il loro conto), 000427 (job-requisition:read/:manage contano anche le 2
+-- sys_ritiri_ammessi e il loro conto), 000427 (le 18 concessioni del recruiting contano anche
+-- candidate:read e requisition:read ritirati qui; job-requisition:read/:manage contano le 2
 -- concessioni ritirate qui), 000426 (skill_alias:manage di TENANT_ADMIN accetta il ritiro di qui),
 -- 000210 (commento).
 --
--- ROLLBACK. Riaprire le sole righe di questo file:
---   UPDATE sys.sys_auth_role_permissions SET revoked_at = NULL, revoked_by_migration = NULL
---    WHERE revoked_by_migration = '000563';
--- e togliere le 51 righe da sys_ritiri_ammessi (e dalla 000420), poi riavviare l'API (la cache).
+-- ROLLBACK (vale per 000560 e 000563 insieme, in quest'ordine; revisione Opus del 13/12):
+--   1. riaprire i legami ritirati dai due file:
+--        UPDATE sys.sys_auth_role_permissions SET revoked_at = NULL, revoked_by_migration = NULL
+--         WHERE revoked_by_migration IN ('000560', '000563');
+--   2. togliere le 92 eccezioni G-D2 (elencate una per una nella 000420, voci P1.3 e P1.3b),
+--      misurando prima che siano 92:
+--        DELETE FROM sys.sys_ritiri_ammessi
+--         WHERE role_code = 'TENANT_ADMIN' AND voce IN ('P1.3', 'P1.3b');
+--   3. revert della PR (toglie i due file e riporta 000210, 000420, 000423, 000426, 000427);
+--   4. G5, deploy e riavvio dell'API (la cache dei permessi si ricarica al riavvio).
 -- IDEMPOTENTE. NESSUNA CANCELLAZIONE.
 -- ============================================================================================
 

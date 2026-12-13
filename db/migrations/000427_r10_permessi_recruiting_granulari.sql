@@ -193,9 +193,12 @@ BEGIN
            'interview:feedback', 'offer:manage'
          )
      AND r.auth_role_code IN ('PLATFORM_ADMIN', 'TENANT_ADMIN', 'HRMS_MANAGER')
-     -- [Emendata il 2026-12-07, P1.3] quattro concessioni di TENANT_ADMIN le ritira poi la 000560
-     -- (ADR-0067): restano concessioni di QUESTO file, ritirate da quello.
-     AND (rp.revoked_at IS NULL OR rp.revoked_by_migration = '000560');
+     -- [Emendata il 2026-12-07, P1.3, e il 2026-12-13] sei concessioni di TENANT_ADMIN le ritirano
+     -- poi la 000560 (quattro) e la 000563 (candidate:read e requisition:read), ADR-0067: restano
+     -- concessioni di QUESTO file, ritirate da quelle. Senza la 000563 qui la seconda passata della
+     -- catena contava 16 e fermava il deploy (revisione Opus del 13/12).
+     AND (rp.revoked_at IS NULL
+          OR (r.auth_role_code = 'TENANT_ADMIN' AND rp.revoked_by_migration IN ('000560', '000563')));
   IF n_grant <> 18 THEN
     RAISE EXCEPTION '000427: attese 18 concessioni (6 permessi x 3 plenipotenziari), trovate %', n_grant;
   END IF;
@@ -204,9 +207,11 @@ BEGIN
   SELECT count(*) INTO n_vecchi_grant
     FROM sys.sys_auth_role_permissions rp
     JOIN sys.sys_auth_permissions p ON p.auth_permission_id = rp.auth_permission_id
+    JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
    WHERE p.auth_permission_code IN ('job-requisition:read', 'job-requisition:manage')
      -- [Emendata il 2026-12-07, P1.3b] le due concessioni di TENANT_ADMIN le ritira poi la 000563
-     AND (rp.revoked_at IS NULL OR rp.revoked_by_migration = '000563');
+     AND (rp.revoked_at IS NULL
+          OR (r.auth_role_code = 'TENANT_ADMIN' AND rp.revoked_by_migration = '000563'));
   IF n_vecchi_grant <> 6 THEN
     RAISE EXCEPTION '000427: job-requisition:read/:manage devono restare a 6 concessioni (nessun ritiro), trovate %', n_vecchi_grant;
   END IF;

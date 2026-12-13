@@ -25,12 +25,18 @@
 --
 -- I FILE EMENDATI (ADR-0035, la catena si riapplica): 000420 (le 41 righe di eccezione G-D2 in
 -- sys_ritiri_ammessi, voce P1.3, e il loro conto), 000423 (TENANT_ADMIN conserva gdpr:erase solo
--- fino a questo ritiro), 000427 (le 18 concessioni del recruiting contano anche le 4 ritirate qui).
+-- fino a questo ritiro), 000427 (le 18 concessioni del recruiting contano anche le 4 ritirate qui e le 2 della 000563).
 --
--- ROLLBACK. Riaprire le sole righe di questo file:
---   UPDATE sys.sys_auth_role_permissions SET revoked_at = NULL, revoked_by_migration = NULL
---    WHERE revoked_by_migration = '000560';
--- e togliere le righe P1.3 da sys_ritiri_ammessi (e dalla 000420), poi riavviare l'API (la cache).
+-- ROLLBACK (vale per 000560 e 000563 insieme, in quest'ordine; revisione Opus del 13/12):
+--   1. riaprire i legami ritirati dai due file:
+--        UPDATE sys.sys_auth_role_permissions SET revoked_at = NULL, revoked_by_migration = NULL
+--         WHERE revoked_by_migration IN ('000560', '000563');
+--   2. togliere le 92 eccezioni G-D2 (elencate una per una nella 000420, voci P1.3 e P1.3b),
+--      misurando prima che siano 92:
+--        DELETE FROM sys.sys_ritiri_ammessi
+--         WHERE role_code = 'TENANT_ADMIN' AND voce IN ('P1.3', 'P1.3b');
+--   3. revert della PR (toglie i due file e riporta 000210, 000420, 000423, 000426, 000427);
+--   4. G5, deploy e riavvio dell'API (la cache dei permessi si ricarica al riavvio).
 -- IDEMPOTENTE. NESSUNA CANCELLAZIONE.
 -- ============================================================================================
 

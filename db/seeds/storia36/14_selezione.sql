@@ -710,7 +710,18 @@ BEGIN
          CASE WHEN c.status = 'ARCHIVED' THEN pg_temp.slot(pg_temp.wd(c.retention), c.cand_key || 'CU')
               ELSE pg_temp.slot(c.primo, c.cand_key || 'CC') END, v_rec
     FROM _cand c
-  ON CONFLICT DO NOTHING;
+  -- Una persona che c'è già come candidato (per esempio da una selezione interna) e che
+  -- compare in una selezione più vecchia (un'assunzione che il dato ha reso coerente solo
+  -- dopo, giro 2 del 13/12/2026): il consenso va alla candidatura più vecchia e, se ora
+  -- risulta assunta, lo stato diventa HIRED. Così C13a e C13c tengono; il resto della riga
+  -- resta com'è. Alla seconda corsa non cambia niente.
+  ON CONFLICT (candidate_id) DO UPDATE
+     SET candidate_consent_given_on = LEAST(sys.sys_candidates.candidate_consent_given_on, EXCLUDED.candidate_consent_given_on),
+         candidate_status = CASE WHEN EXCLUDED.candidate_status = 'HIRED' THEN 'HIRED' ELSE sys.sys_candidates.candidate_status END,
+         candidate_hired_user_id = coalesce(sys.sys_candidates.candidate_hired_user_id, EXCLUDED.candidate_hired_user_id)
+   WHERE sys.sys_candidates.candidate_consent_given_on > EXCLUDED.candidate_consent_given_on
+      OR (EXCLUDED.candidate_status = 'HIRED' AND sys.sys_candidates.candidate_status <> 'HIRED')
+      OR (sys.sys_candidates.candidate_hired_user_id IS NULL AND EXCLUDED.candidate_hired_user_id IS NOT NULL);
   GET DIAGNOSTICS v_n = ROW_COUNT; v_tot := v_tot + v_n;
   RAISE NOTICE 'storia36 C13: candidati %', v_n;
 

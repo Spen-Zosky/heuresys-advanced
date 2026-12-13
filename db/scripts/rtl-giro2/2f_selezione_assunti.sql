@@ -9,8 +9,10 @@
 -- (C13a..C13d), che è anche ciò che farebbe `storia36.sh custodia --repair-missing` (ma solo lui,
 -- non tutti i seed). È idempotente (uuid v5 su chiavi naturali, ON CONFLICT DO NOTHING).
 --
--- Giornale: staging.rtl_giro2_undo (onda '2f', campo 'ins'), una riga per ogni riga nuova delle
--- sette tabelle della selezione; il ritorno (2f_ritorno.sql) le toglie. Resta la riga di
+-- Giornale: staging.rtl_giro2_undo (onda '2f'): campo 'ins' per ogni riga nuova delle sette tabelle
+-- della selezione, campo 'consenso_stato' per un candidato che c'era già e che il seed aggiorna (una
+-- persona già candidata in una selezione interna: il consenso va alla candidatura più vecchia, lo stato
+-- a HIRED); il ritorno (2f_ritorno.sql) toglie le prime e rimette le seconde. Resta la riga di
 -- staging.storia36_runs che il seed scrive per ogni corsa: è il registro delle corse della storia.
 -- Il seed apre e chiude la propria transazione; il giornale si scrive subito dopo.
 \set ON_ERROR_STOP on
@@ -34,6 +36,11 @@ UNION ALL SELECT 'sys_interviews', interview_id FROM sys.sys_interviews WHERE in
 UNION ALL SELECT 'sys_interview_feedback', feedback_id FROM sys.sys_interview_feedback WHERE feedback_tenant_id = :'rtl'
 UNION ALL SELECT 'sys_job_offers', offer_id FROM sys.sys_job_offers WHERE offer_tenant_id = :'rtl';
 
+CREATE TEMP TABLE g2f_cand AS
+SELECT candidate_id AS id,
+       jsonb_build_object('consenso', candidate_consent_given_on, 'stato', candidate_status, 'assunto', candidate_hired_user_id) AS prima
+  FROM sys.sys_candidates WHERE candidate_tenant_id = :'rtl';
+
 \ir ../../seeds/storia36/14_selezione.sql
 
 BEGIN;
@@ -48,7 +55,14 @@ SELECT '2f', n.t, n.id, 'ins', NULL, NULL
         UNION ALL SELECT 'sys_job_offers', offer_id FROM sys.sys_job_offers WHERE offer_tenant_id = :'rtl') n
  WHERE NOT EXISTS (SELECT 1 FROM g2f_prima p WHERE p.t = n.t AND p.id = n.id)
 ON CONFLICT DO NOTHING;
+-- Candidati che c'erano già e che il seed ha aggiornato (consenso alla candidatura più vecchia, stato HIRED).
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2f', 'sys_candidates', c.candidate_id, 'consenso_stato', p.prima,
+       jsonb_build_object('consenso', c.candidate_consent_given_on, 'stato', c.candidate_status, 'assunto', c.candidate_hired_user_id)
+  FROM sys.sys_candidates c JOIN g2f_cand p ON p.id = c.candidate_id
+ WHERE p.prima IS DISTINCT FROM jsonb_build_object('consenso', c.candidate_consent_given_on, 'stato', c.candidate_status, 'assunto', c.candidate_hired_user_id)
+ON CONFLICT DO NOTHING;
 SELECT ' ok 2f: giornale ' || count(*) || ' righe nuove della selezione' AS esito
   FROM staging.rtl_giro2_undo WHERE onda = '2f';
 COMMIT;
-DROP TABLE g2f_prima;
+DROP TABLE g2f_prima, g2f_cand;

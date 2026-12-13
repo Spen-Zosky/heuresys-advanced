@@ -187,7 +187,7 @@
   "steps": {
     "know": {
       "title": "Know how it is today",
-      "body": "A living model of the organization, centred on the position rather than the person: units, positions, processes and activities, skills, people and who is accountable for what."
+      "body": "A living model of the organization, centered on the position rather than the person: units, positions, processes and activities, skills, people and who is accountable for what."
     },
     "decide": {
       "title": "Decide how it will be tomorrow",
@@ -248,7 +248,7 @@
   "model": {
     "title": "You never start from a blank page",
     "catalogs": {
-      "title": "Public catalogues, managed as knowledge",
+      "title": "Public catalogs, managed as knowledge",
       "body": "Skills and occupations (ESCO, ISCO), economic activities (NACE, ATECO) and collective agreements, linked together and searchable by meaning."
     },
     "references": {
@@ -270,13 +270,13 @@
       "title": "Every person",
       "body": "Knows the company and their own role without having to ask anyone."
     },
-    "note": "Heuresys specializes in organizational modelling, not in one sector: sector models are there to get you started faster."
+    "note": "Heuresys specializes in organizational modeling, not in one sector: sector models are there to get you started faster."
   },
   "alongside": {
     "title": "It works alongside the systems you already have",
     "body": "Heuresys does not redo what your management systems already do well: payroll, time and attendance, e-signature. It sits alongside them, and the contractual data they provide stays as it is.",
     "vendorTitle": "Are you a vendor of management or HR software?",
-    "vendorBody": "Heuresys can work alongside your products and bring organizational modelling and agents to your customers. Write to us using the form below."
+    "vendorBody": "Heuresys can work alongside your products and bring organizational modeling and agents to your customers. Write to us using the form below."
   },
   "demo": {
     "title": "See it at work",

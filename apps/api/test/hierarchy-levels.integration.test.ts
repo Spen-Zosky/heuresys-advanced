@@ -117,4 +117,25 @@ describe.skipIf(!schemaPresente)("/v1/hierarchy-levels integration", () => {
     expect(["ATTIVAZIONI", "CORSA", "ASSENTE"]).toContain(b.scala.fonte);
     expect(b.unitaControllate).toBeGreaterThan(0);
   });
+
+  // [collaudo B, P1.7] Gli avvisi e i non valutabili nominano persone con il livello del loro
+  // contratto: chi non ha il perimetro del tenant legge solo le righe della propria catena, e il
+  // resto si conta in `fuoriPerimetro` invece di sparire. Prima ogni dipendente leggeva tutto.
+  it("chi non ha il perimetro del tenant legge solo la propria catena, e il resto si conta", async () => {
+    type Esito = { avvisi: unknown[]; nonValutabili: unknown[]; fuoriPerimetro?: number };
+    const entra = async (email: string): Promise<Esito> => {
+      const l = await loginRaw(suite.app, email, TEST_PERSONA_PASSWORD);
+      const c = l.cookies.map((x) => `${x.name}=${x.value}`).join("; ");
+      const r = await suite.app.inject({ method: "GET", url: "/v1/hierarchy-levels/check", headers: { cookie: c } });
+      expect(r.statusCode, r.body).toBe(200);
+      return r.json() as Esito;
+    };
+    const hr = await entra("responsabile-hr@collaudo.invalid");
+    const dipendente = await entra("tommaso.fiore@rtl-bank.org");
+    const righeHr = hr.avvisi.length + hr.nonValutabili.length;
+    expect(hr.fuoriPerimetro).toBe(0);
+    expect(dipendente.fuoriPerimetro).toBeTypeOf("number");
+    expect(dipendente.avvisi.length + dipendente.nonValutabili.length + dipendente.fuoriPerimetro!).toBe(righeHr);
+    if (righeHr > 1) expect(dipendente.fuoriPerimetro!).toBeGreaterThan(0);
+  });
 });

@@ -20,7 +20,7 @@ async function leggi<T>(request: APIRequestContext, path: string): Promise<T> {
 }
 
 test.describe("Direttore HR", () => {
-  test.use({ storageState: storageStateFor("tenantAdmin") });
+  test.use({ storageState: storageStateFor("hrManager") });
 
   test("mentoring: la scheda di Carriera apre programmi e coppie", async ({ page, request }) => {
     const programmi = await leggi<{ total: number }>(request, "/v1/mentorship/programs?limit=1");

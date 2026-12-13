@@ -1863,7 +1863,9 @@
     "why": {
       "LIVELLO_ASSENTE": "Il contratto non indica il livello",
       "LIVELLO_FUORI_SCALA": "Il livello non sta nella scala del contratto collettivo"
-    }
+    },
+    "outsideScope_one": "{{n}} riga fuori dalla tua catena non si mostra: nomina una persona con il suo livello contrattuale.",
+    "outsideScope_other": "{{n}} righe fuori dalla tua catena non si mostrano: nominano persone con il loro livello contrattuale."
   },
   "branches": {
     "title": "Filiali e sedi",

@@ -33,7 +33,8 @@ const PERCHE_SALTATO =
 
 test.describe("free-text semantic search (#40)", () => {
   test.describe("tenant admin on /skills", () => {
-    test.use({ storageState: storageStateFor("tenantAdmin") });
+    // 000563: i cataloghi HR sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
+    test.use({ storageState: storageStateFor("hrManager") });
 
     test("semantic catalog search returns results on the skills page", async ({ page }) => {
       test.skip(RICERCA_SPENTA, PERCHE_SALTATO);

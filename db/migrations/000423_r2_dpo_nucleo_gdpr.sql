@@ -115,12 +115,14 @@ BEGIN
 
   -- TENANT_ADMIN NON e'' toccato da questa voce (D3=A parla solo di HRMS_MANAGER): resta
   -- titolare di gdpr:erase, nessuna regressione sul suo perimetro.
+  -- [Emendata il 2026-12-07, P1.3] La riga di TENANT_ADMIN la ritira poi la 000560 (ADR-0067):
+  -- qui si controlla che QUESTO file non l'abbia toccata, quindi vale anche ritirata da quella.
   IF NOT EXISTS (
     SELECT 1 FROM sys.sys_auth_role_permissions rp
       JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
       JOIN sys.sys_auth_permissions p ON p.auth_permission_id = rp.auth_permission_id
      WHERE r.auth_role_code = 'TENANT_ADMIN' AND p.auth_permission_code = 'gdpr:erase'
-       AND rp.revoked_at IS NULL
+       AND (rp.revoked_at IS NULL OR rp.revoked_by_migration = '000560')
   ) THEN
     RAISE EXCEPTION '000423: TENANT_ADMIN ha perso gdpr:erase — D3=A parla solo di HRMS_MANAGER';
   END IF;

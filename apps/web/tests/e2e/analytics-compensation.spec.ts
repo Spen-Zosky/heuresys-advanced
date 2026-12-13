@@ -7,7 +7,7 @@
  * The headline profile count + the scope badge are asserted against the SAME
  * live GET /v1/analytics/compensation payload the page fetches at runtime.
  *
- * Persona: **tenantAdmin**, non platformAdmin. Da #124 (S1055) il mandato di
+ * Persona: **hrManager** (dal 2026-12-07, 000560: TENANT_ADMIN non ha i contenuti HR), non platformAdmin. Da #124 (S1055) il mandato di
  * piattaforma e' TECNICO e non apre COMPENSATION (ADR-0032): su questa pagina
  * l'API non serve piu' scatter, boxplot e mediane, perche' 280 posizioni su 299
  * hanno un solo titolare e ogni punto sarebbe la retribuzione di una persona.
@@ -18,10 +18,14 @@
 
 import { test, expect, type APIRequestContext } from "@playwright/test";
 import { storageStateFor } from "./fixtures";
+import itCommon from "../../src/locales/it/common.json";
+
+/** «Ambito {{kind}}»: la pagina scrive il genere di perimetro in parole (src/lib/i18n.ts). */
+const AMBITI = (itCommon as { enums: { scopeKind: Record<string, string> } }).enums.scopeKind;
 
 import type { CompensationAnalyticsResponse } from "@heuresys/shared";
 
-test.use({ storageState: storageStateFor("tenantAdmin") });
+test.use({ storageState: storageStateFor("hrManager") });
 
 async function fetchCompensation(request: APIRequestContext): Promise<CompensationAnalyticsResponse> {
   const res = await request.get("/api/v1/analytics/compensation");
@@ -45,7 +49,7 @@ test.describe("BI P2 /analytics/compensation — live data (PLATFORM scope)", ()
     await expect(page.getByTestId("analytics-compensation-page")).toBeVisible({ timeout: 30_000 });
 
     // 3. Scope badge reflects the scope the API returned.
-    await expect(page.getByTestId("analytics-compensation-scope")).toContainText(api.scope.kind);
+    await expect(page.getByTestId("analytics-compensation-scope")).toContainText(AMBITI[api.scope.kind] ?? api.scope.kind);
 
     // 4. LIVE-DATA assertion: the banded-profile count the page renders MUST match
     //    the live API number (count-up animation + separators tolerated).

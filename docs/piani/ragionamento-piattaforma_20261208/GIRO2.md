@@ -40,18 +40,18 @@ Via di Enzo il 13/12/2026 alle 15:35 UTC: completare tutti i lavori e portarli i
 
 | Id | Cosa | Chi | Fatta quando | Stato |
 |---|---|---|---|---|
-| G2-0 | Difetti fuori perimetro del giro 1 che entrano subito: demo, DPO sui sondaggi, squadra vuota, persone simili | Claude | PR #820 unita e rilasciata | in corso |
+| G2-0 | Difetti fuori perimetro del giro 1 che entrano subito: demo, DPO sui sondaggi, squadra vuota, persone simili | Claude | PR #820 unita e rilasciata | fatta: #820 unita (fc5befb6) e rilasciata nell'onda 4 (main 38ef5bf3) |
 | G2-1 | Indagine dell'onda 2a: carriera, livelli, fasce, cedolini | Claude | sezione «Indagine 2a» compilata qui | fatta |
 | G2-2 | Modello della banca, prima parte (posizioni, fasce, eccezioni, movimenti) | Claude | `db/scripts/rtl-giro2/genera_2a.py`, `modello/banca_2a.json` | fatta |
 | G2-3 | Script dell'onda 2a e guardie di merito | Claude | `2a0_nessuno_scende.sql`, `2a_carriera_fasce.sql`, `verifica_2a.sql`, `2a_ritorno.sql` | fatta |
-| G2-4 | Prova dell'onda 2a su copia fresca: due corse (la seconda a zero), custodia verde | Claude, governatore | esito in `giro2/` | da fare |
-| G2-5 | PR, CI, unione e rilascio dell'onda 2a; seed in produzione dopo backup verificato | governatore | passi nel registro | da fare |
-| G2-6 | Onda 2b (come G2-2..G2-5) | Claude, governatore | idem | script e prova locale fatti il 13/12 (W1-W12 a 0, seconda corsa identica, ritorno esatto); prova su copia e rilascio da fare |
-| G2-7 | Onda 2c | Claude, governatore | idem | script e prova locale fatti il 13/12 (Y1-Y9 a 0, seconda corsa identica, ritorno esatto); richiede prima l'emendamento della 000096 in produzione (PR a parte); prova su copia e rilascio da fare |
-| G2-8 | Onda 2d | Claude, governatore | idem | script e prova locale fatti il 13/12 (Z1-Z6 a 0, seconda corsa identica, ritorno esatto); prova su copia e rilascio da fare |
-| G2-8b | Onda 2e | Claude, governatore | idem | script e prova locale fatti il 13/12 (X1-X7 a 0, seconda corsa identica, ritorno esatto); prova su copia e rilascio da fare |
-| G2-8c | Prima prova su copia sulla VM (13/12 18:35 UTC): tre rossi corretti. Ritorno verificato onda per onda (X1 di 2e leggeva lo stato senza 2b); obiettivi chiusi col raggiungimento anche nell'ultimo check-in (custodia C2e emendata); onda 2f per C13a; rapporto della custodia della copia fuori da quelli della produzione | Claude, governatore | seconda prova su copia verde | correzioni fatte il 13/12; seconda prova da fare |
-| G2-9 | Rifare le schede del giro 0 sui dati nuovi | Claude | `giro2/ESITO.md` | da fare |
+| G2-4 | Prova dell'onda 2a su copia fresca: due corse (la seconda a zero), custodia verde | Claude, governatore | esito in `giro2/` | fatta: #820 unita (fc5befb6) e in produzione dal 13/12 22:11 UTC (main 38ef5bf3), guardie a zero |
+| G2-5 | PR, CI, unione e rilascio dell'onda 2a; seed in produzione dopo backup verificato | governatore | passi nel registro | fatta: #820 unita (fc5befb6) e in produzione dal 13/12 22:11 UTC (main 38ef5bf3), guardie a zero |
+| G2-6 | Onda 2b (come G2-2..G2-5) | Claude, governatore | idem | fatta: #820 unita (fc5befb6) e in produzione dal 13/12 22:11 UTC (main 38ef5bf3), guardie a zero |
+| G2-7 | Onda 2c | Claude, governatore | idem | fatta: #820 unita (fc5befb6) e in produzione dal 13/12 22:11 UTC (main 38ef5bf3), guardie a zero |
+| G2-8 | Onda 2d | Claude, governatore | idem | fatta: #820 unita (fc5befb6) e in produzione dal 13/12 22:11 UTC (main 38ef5bf3), guardie a zero |
+| G2-8b | Onda 2e | Claude, governatore | idem | fatta: #820 unita (fc5befb6) e in produzione dal 13/12 22:11 UTC (main 38ef5bf3), guardie a zero |
+| G2-8c | Prima prova su copia sulla VM (13/12 18:35 UTC): tre rossi corretti. Ritorno verificato onda per onda (X1 di 2e leggeva lo stato senza 2b); obiettivi chiusi col raggiungimento anche nell'ultimo check-in (custodia C2e emendata); onda 2f per C13a; rapporto della custodia della copia fuori da quelli della produzione | Claude, governatore | seconda prova su copia verde | fatta: quarta prova su copia verde su c43d179 (13/12 20:21 UTC) |
+| G2-9 | Rifare le schede del giro 0 sui dati nuovi | Claude | `giro2/ESITO.md` | fatta il 13/12: `giro2/ESITO.md`, schede in `giro2/schede/` |
 
 ## Indagine 2a (13/12/2026, sola lettura sulla produzione)
 

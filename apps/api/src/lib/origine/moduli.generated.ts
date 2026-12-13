@@ -185,6 +185,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_assistant_knowledge_sources",
       "sys_assistant_knowledge_texts",
       "sys_assistant_question_routes",
+      "sys_assistant_tenant_settings",
       "sys_content_documents",
       "sys_content_media",
       "sys_goal_check_ins",
@@ -357,8 +358,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_capability_scores",
       "sys_organization_units",
       "sys_positions",
-      "sys_skill_gap_scores",
-      "sys_succession_readiness_scores",
+      "sys_successor_candidates",
       "sys_user_kpi_evidence",
       "sys_user_position_assignments"
     ]
@@ -405,7 +405,6 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_cockpit_thresholds",
       "sys_compensation_bands",
       "sys_critical_role_coverage_status",
-      "sys_flight_risk_scores",
       "sys_gdpr_requests",
       "sys_ghost_units",
       "sys_goals",
@@ -527,6 +526,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_tenant_process_steps",
       "sys_tenant_processes",
       "sys_time_off_requests",
+      "sys_user_employment",
       "sys_user_learning_assignments",
       "sys_user_pay_slips",
       "sys_user_position_assignments",
@@ -611,6 +611,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_kpi_definitions",
       "sys_learning_modules",
       "sys_performance_review_competency_ratings",
+      "sys_performance_reviews",
       "sys_person_evidence_records",
       "sys_skills",
       "sys_user_assessment_evidence",
@@ -1053,7 +1054,6 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
     "tabelle": [
       "sys_attendance",
       "sys_capability_maturity_scores",
-      "sys_flight_risk_scores",
       "sys_goals",
       "sys_organization_units",
       "sys_performance_reviews",
@@ -1658,6 +1658,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
     "tabelle": [
       "sys_leave_accrual_rules",
       "sys_leave_balance_transactions",
+      "sys_organization_units",
       "sys_positions",
       "sys_time_off_balances",
       "sys_time_off_requests",

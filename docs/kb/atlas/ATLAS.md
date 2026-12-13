@@ -1,18 +1,18 @@
 # ATLAS — mappa cross-layer heuresys-advanced (GENERATO)
 
-> Generato da `docs/kb/tools/build_atlas.py` @ commit `a27fe5f7c` (2026-12-12T19:57:41+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
+> Generato da `docs/kb/tools/build_atlas.py` @ commit `65011d9ab` (2026-12-13T14:04:22+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
 
 ## Conteggi
 
 | Layer | Valore |
 |---|---|
 | Moduli API | 138 |
-| Route API | 806 |
+| Route API | 810 |
 | Pagine web | 175 |
-| Schemi shared | 154 |
-| Tabelle DB | 485 (vuote: 44) |
+| Schemi shared | 155 |
+| Tabelle DB | 488 (vuote: 44) |
 | Viste / matview | 102 / 0 |
-| Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 366 |
+| Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 372 |
 
 ## Moduli API
 
@@ -20,7 +20,7 @@
 |---|---|---|---|---|---|
 | activity-classification-mappings | /v1/activity-classification-mappings | 4 | 3 | 2 | 1 |
 | activity-classifications | /v1/activity-classifications | 5 | 4 | 1 | 1 |
-| advisor | /v1/advisor | 2 | 1 | 1 | 1 |
+| advisor | /v1/advisor | 3 | 1 | 1 | 1 |
 | agent-access | /v1/agent-access | 1 | 1 | 3 | 1 |
 | agent-capabilities | /v1/agent-capabilities | 7 | 0 | 5 | 1 |
 | agent-conversations | /v1/agent-conversations | 11 | 0 | 4 | 1 |
@@ -29,11 +29,11 @@
 | agent-tokens | /v1/auth/agent-tokens | 1 | 0 | 2 | 0 |
 | agent-weekly-summary | /v1/agent-weekly-summary | 1 | 1 | 8 | 1 |
 | analytics | /v1/analytics | 10 | 1 | 15 | 6 |
-| approvals | /v1/approvals | 5 | 3 | 6 | 5 |
+| approvals | /v1/approvals | 6 | 4 | 6 | 5 |
 | assessment-methods | /v1/assessment-methods | 1 | 1 | 1 | 1 |
 | assessment-results | /v1/assessment-results | 3 | 2 | 2 | 2 |
 | assessments | /v1/assessments | 4 | 3 | 2 | 2 |
-| assistant-knowledge | /v1/assistant-knowledge | 7 | 1 | 20 | 5 |
+| assistant-knowledge | /v1/assistant-knowledge | 8 | 2 | 22 | 7 |
 | auth | /v1/auth, /v1/auth/mfa | 35 | 3 | 16 | 9 |
 | blueprint-activations | /v1/blueprint-activations | 5 | 3 | 4 | 1 |
 | blueprint-families | /v1/blueprint-families | 5 | 4 | 4 | 1 |
@@ -45,28 +45,28 @@
 | candidate-applications | /v1/candidate-applications | 4 | 2 | 5 | 1 |
 | candidates | /v1/candidates | 4 | 2 | 6 | 3 |
 | capability-composition | /v1/capability | 5 | 2 | 16 | 2 |
-| capability-maturity | /v1/capability | 3 | 2 | 8 | 2 |
+| capability-maturity | /v1/capability | 3 | 2 | 7 | 2 |
 | career-path-steps | /v1/career-path-steps | 5 | 4 | 3 | 1 |
 | career-paths | /v1/career-paths | 5 | 4 | 2 | 2 |
-| cockpit | /v1/cockpit | 3 | 2 | 59 | 1 |
+| cockpit | /v1/cockpit | 3 | 2 | 58 | 1 |
 | compensation | /v1/compensation | 16 | 2 | 20 | 5 |
 | content | /v1/content | 23 | 5 | 7 | 5 |
 | content-blueprint-links | /v1/content-blueprint-links | 5 | 4 | 4 | 1 |
-| dashboard | /v1/dashboard | 4 | 1 | 28 | 5 |
+| dashboard | /v1/dashboard | 4 | 1 | 29 | 5 |
 | data-classification | /v1/data-classification | 1 | 1 | 1 | 1 |
 | delegations | /v1/delegations | 4 | 2 | 12 | 2 |
 | engagement | /v1/engagement | 4 | 1 | 5 | 2 |
 | engagement-feedback | /v1/engagement-feedback | 10 | 4 | 2 | 1 |
 | enterprise-size-bands | /v1/enterprise-size-bands | 4 | 3 | 1 | 1 |
 | enterprise-typing-profiles | /v1/enterprise-typing-profiles | 4 | 3 | 1 | 1 |
-| evidence | /v1/evidence | 2 | 1 | 14 | 2 |
+| evidence | /v1/evidence | 2 | 1 | 15 | 2 |
 | faldone | /v1/faldone, /v1/me/faldone | 6 | 2 | 1 | 1 |
 | gdpr | /v1/gdpr | 5 | 4 | 4 | 1 |
 | generated-origins | /v1/generated-origins | 2 | 1 | 1 | 1 |
 | ghost-units | /v1/ghost-units | 4 | 2 | 7 | 1 |
 | goals | /v1/goals | 12 | 4 | 8 | 4 |
 | hierarchy-levels | /v1/hierarchy-levels | 1 | 1 | 11 | 2 |
-| insights | /v1/insights | 7 | 2 | 26 | 6 |
+| insights | /v1/insights | 7 | 2 | 26 | 1 |
 | interview-feedback | /v1/interview-feedback | 4 | 1 | 7 | 1 |
 | interviews | /v1/interviews | 4 | 1 | 5 | 1 |
 | job-families | /v1/job-families | 5 | 3 | 1 | 2 |
@@ -93,7 +93,7 @@
 | occupation-classifications | /v1/occupation-classifications | 5 | 4 | 1 | 1 |
 | okrs | /v1/okrs | 7 | 4 | 3 | 3 |
 | operating-models | /v1/operating-models | 4 | 3 | 1 | 1 |
-| org-health | /v1/org-health | 1 | 1 | 11 | 1 |
+| org-health | /v1/org-health | 1 | 1 | 10 | 1 |
 | organigramma | — | 0 | 0 | 5 | 1 |
 | organization-unit-history | /v1/organization-unit-history | 3 | 3 | 2 | 1 |
 | organization-unit-kpi-templates | /v1/organization-unit-kpi-templates | 4 | 3 | 3 | 1 |
@@ -104,14 +104,14 @@
 | position-career-paths | /v1/position-career-paths | 4 | 3 | 3 | 1 |
 | position-succession-relevance | /v1/position-succession-relevance | 4 | 3 | 2 | 1 |
 | positions | /v1/positions | 16 | 4 | 17 | 4 |
-| predictions | /v1/predictions | 4 | 1 | 2 | 3 |
+| predictions | /v1/predictions | 4 | 1 | 2 | 0 |
 | process-kpi-templates | /v1/process-kpi-templates | 4 | 3 | 3 | 1 |
-| processes | /v1/processes | 3 | 1 | 18 | 5 |
+| processes | /v1/processes | 4 | 1 | 18 | 5 |
 | projects | /v1/projects | 13 | 3 | 7 | 1 |
 | provenance | /v1/provenance | 2 | 1 | 1 | 1 |
 | public-job-postings | /v1/public | 2 | 0 | 2 | 1 |
 | public-stats | /v1/public | 1 | 0 | 11 | 1 |
-| quadro | — | 0 | 0 | 24 | 3 |
+| quadro | — | 0 | 0 | 23 | 3 |
 | reference-sync | /v1/reference-sync | 4 | 2 | 3 | 2 |
 | research | — | 0 | 0 | 20 | 1 |
 | review-cycles | /v1/review-cycles | 4 | 2 | 1 | 2 |
@@ -140,7 +140,7 @@
 | tenant-materialization | /v1/tenant-materialization | 2 | 1 | 18 | 1 |
 | tenant-processes | /v1/tenant-processes | 6 | 2 | 7 | 1 |
 | tenants | /v1/tenants | 8 | 4 | 10 | 1 |
-| time-off | /v1/time-off | 3 | 1 | 7 | 2 |
+| time-off | /v1/time-off | 3 | 1 | 8 | 2 |
 | training-initiatives | /v1/training-initiatives | 4 | 4 | 3 | 1 |
 | ui-structure | /v1/ui-structure | 8 | 0 | 3 | 1 |
 | user-career-plans | /v1/user-career-plans | 5 | 4 | 4 | 2 |
@@ -155,7 +155,7 @@
 | visualization-node-layouts | /v1/visualization-node-layouts | 4 | 3 | 4 | 1 |
 | visualization-nodes | /v1/visualization-nodes | 5 | 4 | 2 | 1 |
 | visualization-styles | /v1/visualization-styles | 4 | 3 | 2 | 1 |
-| whistleblowing | /v1/whistleblowing | 5 | 2 | 1 | 2 |
+| whistleblowing | /v1/whistleblowing | 5 | 2 | 2 | 3 |
 
 ## Pagine web per zona
 

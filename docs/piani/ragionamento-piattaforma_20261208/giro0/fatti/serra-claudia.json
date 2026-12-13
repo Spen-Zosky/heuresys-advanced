@@ -1,0 +1,1105 @@
+{
+ "user_id": "b0f41f94-5b8f-4105-bb00-c73e2072a4bc",
+ "nome": "Serra, Claudia",
+ "stato": "ACTIVE",
+ "letto_il": "2026-12-08T03:42:35.986019+00:00",
+ "impiego": {
+  "assunzione": "2014-09-04",
+  "anzianita_dal": "2014-09-04",
+  "livello_impiego": "QD3",
+  "gruppo": "CCNL_CRED_2024",
+  "retribuzione_impiego": 74013.0,
+  "part_time_pct": 1.0,
+  "stato": "ACTIVE"
+ },
+ "contratti": [
+  {
+   "tipo": "permanent",
+   "dal": "2014-09-04",
+   "al": null,
+   "ccnl": "CCNL Credito 2024",
+   "livello": "QD3",
+   "ral": 74013.0,
+   "ore": 40.0,
+   "mansione": "Direttore Commerciale",
+   "stato": "ACTIVE"
+  }
+ ],
+ "posizione": {
+  "position_id": "30d7df46-0f44-4da6-83e6-96358f1bf475",
+  "codice": "POS-CMD-DIR-CREDITI",
+  "titolo": "Responsabile della Direzione Istruttoria ed Erogazione",
+  "ruolo": "Responsabile Direzione Istruttoria ed Erogazione",
+  "seniority_ruolo": "LEAD",
+  "criticita": "MEDIUM",
+  "peso_economico": null,
+  "esco": null,
+  "dal": "2026-08-04",
+  "anni_in_posizione": 0.3,
+  "unita": "Direzione Istruttoria ed Erogazione",
+  "tipo_unita": "DEPARTMENT",
+  "funzione_controllo": null,
+  "riporta_a_posizione": "Responsabile della Divisione Crediti",
+  "titolare_riporto": "Caputo, Paolo",
+  "fascia": {
+   "codice": "MG-1",
+   "nome": "Fascia Direttiva 1",
+   "min": 85000.0,
+   "punto_medio": 105000.0,
+   "max": 130000.0,
+   "peso_profilo": null
+  },
+  "rilevanza_successione": null
+ },
+ "catena_unita": [
+  {
+   "livello": 0,
+   "unita": "Direzione Istruttoria ed Erogazione",
+   "tipo": "DEPARTMENT",
+   "responsabile": "Serra, Claudia"
+  },
+  {
+   "livello": 1,
+   "unita": "Divisione Crediti",
+   "tipo": "DIVISION",
+   "responsabile": "Caputo, Paolo"
+  },
+  {
+   "livello": 2,
+   "unita": "Direzione Generale",
+   "tipo": "GENERAL_MANAGEMENT",
+   "responsabile": "Marchetti, Federica"
+  },
+  {
+   "livello": 3,
+   "unita": "RTL Bank S.p.A.",
+   "tipo": "HEADQUARTERS",
+   "responsabile": "Marchetti, Federica"
+  }
+ ],
+ "incarichi": [
+  {
+   "posizione": "Direttore di Filiale",
+   "unita": "Divisione Crediti",
+   "tipo": "PRIMARY",
+   "dal": "2014-09-04",
+   "al": "2025-01-16",
+   "stato": "ENDED",
+   "origine": "MATERIALIZZAZIONE"
+  },
+  {
+   "posizione": "Direttore Commerciale",
+   "unita": "Divisione Crediti",
+   "tipo": "PRIMARY",
+   "dal": "2025-01-17",
+   "al": "2026-08-03",
+   "stato": "ENDED",
+   "origine": "MATERIALIZZAZIONE"
+  },
+  {
+   "posizione": "Responsabile della Direzione Istruttoria ed Erogazione",
+   "unita": "Direzione Istruttoria ed Erogazione",
+   "tipo": "PRIMARY",
+   "dal": "2026-08-04",
+   "al": null,
+   "stato": "ACTIVE",
+   "origine": "MATERIALIZZAZIONE"
+  }
+ ],
+ "valutazioni": [
+  {
+   "ciclo": null,
+   "dal": "2023-01-01",
+   "al": "2023-12-31",
+   "tipo": "ANNUAL",
+   "stato": "COMPLETED",
+   "complessivo": 2.82,
+   "potenziale": "HIGH",
+   "obiettivi": 2.82,
+   "competenze": 3.02,
+   "autovalutazione": null,
+   "calibrato": null,
+   "box_performance": 2,
+   "box_potenziale": 3,
+   "valutatore": "Caputo, Paolo",
+   "punti_di_forza": "Rigore normativo e attenzione al dettaglio",
+   "da_migliorare": "Consolidare la comunicazione proattiva verso gli stakeholder",
+   "commento_capo": "Risultati oltre le attese su più obiettivi assegnati.",
+   "commento_persona": null,
+   "piano_sviluppo": null,
+   "aspirazioni": null,
+   "azioni": []
+  },
+  {
+   "ciclo": null,
+   "dal": "2024-01-01",
+   "al": "2024-12-31",
+   "tipo": "ANNUAL",
+   "stato": "COMPLETED",
+   "complessivo": 3.01,
+   "potenziale": "MEDIUM",
+   "obiettivi": 2.9,
+   "competenze": 2.81,
+   "autovalutazione": null,
+   "calibrato": null,
+   "box_performance": 2,
+   "box_potenziale": 3,
+   "valutatore": "Caputo, Paolo",
+   "punti_di_forza": "Buone competenze tecniche nel ruolo. Affidabilità e costanza nelle performance. Collaborazione efficace con il team.",
+   "da_migliorare": "Sviluppare competenze di leadership. Migliorare gestione del tempo. Approfondire conoscenze tecniche specifiche del settore.",
+   "commento_capo": "Performance positiva nell'anno. Continuare percorso di sviluppo con focus su competenze identificate.",
+   "commento_persona": null,
+   "piano_sviluppo": null,
+   "aspirazioni": null,
+   "azioni": []
+  },
+  {
+   "ciclo": null,
+   "dal": "2025-01-01",
+   "al": "2025-12-31",
+   "tipo": "ANNUAL",
+   "stato": "COMPLETED",
+   "complessivo": 2.96,
+   "potenziale": "HIGH",
+   "obiettivi": 2.96,
+   "competenze": 2.86,
+   "autovalutazione": null,
+   "calibrato": null,
+   "box_performance": 2,
+   "box_potenziale": 3,
+   "valutatore": "Caputo, Paolo",
+   "punti_di_forza": "Ottima relazione con la clientela e spirito di squadra",
+   "da_migliorare": "Gestire con piu' anticipo i picchi di carico stagionali",
+   "commento_capo": "Percorso in linea con le attese; consolidare i risultati commerciali.",
+   "commento_persona": null,
+   "piano_sviluppo": null,
+   "aspirazioni": null,
+   "azioni": []
+  },
+  {
+   "ciclo": null,
+   "dal": "2026-01-01",
+   "al": "2026-06-30",
+   "tipo": "MID_YEAR",
+   "stato": "COMPLETED",
+   "complessivo": 2.86,
+   "potenziale": "MEDIUM",
+   "obiettivi": 2.96,
+   "competenze": 2.86,
+   "autovalutazione": null,
+   "calibrato": null,
+   "box_performance": 2,
+   "box_potenziale": 2,
+   "valutatore": "Caputo, Paolo",
+   "punti_di_forza": "Buona autonomia operativa e gestione delle priorità",
+   "da_migliorare": "Ampliare la delega e la responsabilizzazione dei collaboratori",
+   "commento_capo": "Obiettivi sostanzialmente raggiunti nel periodo di riferimento.",
+   "commento_persona": null,
+   "piano_sviluppo": null,
+   "aspirazioni": null,
+   "azioni": []
+  }
+ ],
+ "obiettivi": [
+  {
+   "titolo": "Sviluppo competenze di credito specialistico — MBO 2023",
+   "tipo": "DEVELOPMENT",
+   "categoria": null,
+   "priorita": "LOW",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.6,
+   "inizio": "2023-08-11",
+   "scadenza": "2023-12-31",
+   "completato_il": "2023-12-29T14:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Incremento cross-selling prodotti assicurativi — MBO 2023",
+   "tipo": "CUSTOMER",
+   "categoria": null,
+   "priorita": "HIGH",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.4,
+   "inizio": "2023-08-15",
+   "scadenza": "2023-12-31",
+   "completato_il": "2023-12-20T16:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Riduzione incidenza NPL del portafoglio — MBO 2024",
+   "tipo": "PERFORMANCE",
+   "categoria": null,
+   "priorita": "MEDIUM",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.3,
+   "inizio": "2024-01-13",
+   "scadenza": "2024-12-31",
+   "completato_il": "2024-12-23T10:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Miglioramento NPS di filiale — MBO 2024",
+   "tipo": "CUSTOMER",
+   "categoria": null,
+   "priorita": "HIGH",
+   "stato": "CANCELLED",
+   "avanzamento": 16,
+   "peso": 0.2,
+   "inizio": "2024-01-26",
+   "scadenza": "2024-12-31",
+   "completato_il": null,
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Contenimento del cost/income di area — MBO 2024",
+   "tipo": "PERFORMANCE",
+   "categoria": null,
+   "priorita": "MEDIUM",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.1,
+   "inizio": "2024-01-22",
+   "scadenza": "2024-12-31",
+   "completato_il": "2024-12-31T14:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Retention della clientela affluent — MBO 2024",
+   "tipo": "CUSTOMER",
+   "categoria": null,
+   "priorita": "MEDIUM",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.4,
+   "inizio": "2024-01-23",
+   "scadenza": "2024-12-31",
+   "completato_il": "2024-12-24T11:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Ridurre del 20% i tempi di elaborazione delle transazioni - 4T 2025",
+   "tipo": "EFFICIENCY",
+   "categoria": "operations",
+   "priorita": "HIGH",
+   "stato": "IN_PROGRESS",
+   "avanzamento": 16,
+   "peso": 0.44,
+   "inizio": "2025-10-01",
+   "scadenza": "2025-12-31",
+   "completato_il": null,
+   "scaduto_aperto": true
+  },
+  {
+   "titolo": "Ridurre del 15% l'incidenza dei crediti deteriorati - 4T 2025",
+   "tipo": "PERFORMANCE",
+   "categoria": "gestione del rischio",
+   "priorita": "HIGH",
+   "stato": "IN_PROGRESS",
+   "avanzamento": 89,
+   "peso": 0.49,
+   "inizio": "2025-10-01",
+   "scadenza": "2025-12-31",
+   "completato_il": null,
+   "scaduto_aperto": true
+  },
+  {
+   "titolo": "Completare il programma di formazione sul digital banking - 4T 2025",
+   "tipo": "DEVELOPMENT",
+   "categoria": "sviluppo professionale",
+   "priorita": "LOW",
+   "stato": "IN_PROGRESS",
+   "avanzamento": 66,
+   "peso": 0.3,
+   "inizio": "2025-10-01",
+   "scadenza": "2025-12-31",
+   "completato_il": null,
+   "scaduto_aperto": true
+  },
+  {
+   "titolo": "Migliorare NPS filiale di 10 punti",
+   "tipo": "INDIVIDUAL",
+   "categoria": "sviluppo",
+   "priorita": "MEDIUM",
+   "stato": "IN_PROGRESS",
+   "avanzamento": 13,
+   "peso": 1.0,
+   "inizio": "2025-01-01",
+   "scadenza": "2025-12-31",
+   "completato_il": null,
+   "scaduto_aperto": true
+  },
+  {
+   "titolo": "Digitalizzazione delle pratiche di fido — MBO 2026",
+   "tipo": "EFFICIENCY",
+   "categoria": null,
+   "priorita": "LOW",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.2,
+   "inizio": "2026-01-20",
+   "scadenza": "2026-06-30",
+   "completato_il": "2026-06-26T09:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Incremento cross-selling prodotti assicurativi — MBO 2026",
+   "tipo": "CUSTOMER",
+   "categoria": null,
+   "priorita": "LOW",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.25,
+   "inizio": "2026-01-17",
+   "scadenza": "2026-06-30",
+   "completato_il": "2026-06-26T09:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Sviluppo competenze di credito specialistico — MBO 2026",
+   "tipo": "DEVELOPMENT",
+   "categoria": null,
+   "priorita": "HIGH",
+   "stato": "ON_TRACK",
+   "avanzamento": 21,
+   "peso": 0.3,
+   "inizio": "2026-01-22",
+   "scadenza": "2026-12-31",
+   "completato_il": null,
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Adozione strumenti di consulenza digitale — MBO 2026",
+   "tipo": "DEVELOPMENT",
+   "categoria": null,
+   "priorita": "LOW",
+   "stato": "AT_RISK",
+   "avanzamento": 65,
+   "peso": 0.15,
+   "inizio": "2026-01-12",
+   "scadenza": "2026-12-31",
+   "completato_il": null,
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Retention della clientela affluent — MBO 2026",
+   "tipo": "CUSTOMER",
+   "categoria": null,
+   "priorita": "HIGH",
+   "stato": "ON_TRACK",
+   "avanzamento": 26,
+   "peso": 0.1,
+   "inizio": "2026-01-27",
+   "scadenza": "2026-12-31",
+   "completato_il": null,
+   "scaduto_aperto": false
+  }
+ ],
+ "kpi_misure": null,
+ "kpi_evidenze": null,
+ "kpi_valutati": null,
+ "competenze": [
+  {
+   "competenza": "Erogazione prestiti",
+   "tipo": "SKILL",
+   "livello": "COMPETENT",
+   "anni": 2.0,
+   "primaria": false,
+   "verificata": true,
+   "fonte": "MANAGER_OVERRIDE",
+   "confidenza": 0.95,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "PROFICIENT",
+    "peso": 1.0,
+    "criticita": "HIGH"
+   }
+  },
+  {
+   "competenza": "Leadership",
+   "tipo": null,
+   "livello": "COMPETENT",
+   "anni": 9.0,
+   "primaria": false,
+   "verificata": true,
+   "fonte": "MANAGER_OVERRIDE",
+   "confidenza": 0.75,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "PROFICIENT",
+    "peso": 0.6,
+    "criticita": "HIGH"
+   }
+  },
+  {
+   "competenza": "Orientamento ai risultati",
+   "tipo": null,
+   "livello": "COMPETENT",
+   "anni": 1.0,
+   "primaria": false,
+   "verificata": true,
+   "fonte": "MANAGER_OVERRIDE",
+   "confidenza": 0.87,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "PROFICIENT",
+    "peso": 0.6,
+    "criticita": "HIGH"
+   }
+  },
+  {
+   "competenza": "Relationship banking",
+   "tipo": "BEHAVIOR",
+   "livello": "EXPERT",
+   "anni": 1.0,
+   "primaria": true,
+   "verificata": true,
+   "fonte": "MANAGER_OVERRIDE",
+   "confidenza": 0.92,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "EXPERT",
+    "peso": 1.0,
+    "criticita": "CRITICAL"
+   }
+  },
+  {
+   "competenza": "Trade finance",
+   "tipo": "SKILL",
+   "livello": "COMPETENT",
+   "anni": 13.0,
+   "primaria": true,
+   "verificata": true,
+   "fonte": "MANAGER_OVERRIDE",
+   "confidenza": 0.75,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "PROFICIENT",
+    "peso": 1.0,
+    "criticita": "HIGH"
+   }
+  },
+  {
+   "competenza": "capacità di negoziazione",
+   "tipo": "SKILL",
+   "livello": "EXPERT",
+   "anni": 10.0,
+   "primaria": false,
+   "verificata": false,
+   "fonte": "SELF_DECLARATION",
+   "confidenza": 1.0,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": null
+  },
+  {
+   "competenza": "gestione dei fornitori",
+   "tipo": "KNOWLEDGE",
+   "livello": "EXPERT",
+   "anni": 10.0,
+   "primaria": false,
+   "verificata": false,
+   "fonte": "SELF_DECLARATION",
+   "confidenza": 1.0,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": null
+  },
+  {
+   "competenza": "gestione del personale",
+   "tipo": "KNOWLEDGE",
+   "livello": "EXPERT",
+   "anni": 10.0,
+   "primaria": true,
+   "verificata": true,
+   "fonte": "MANAGER_OVERRIDE",
+   "confidenza": 1.0,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": null
+  },
+  {
+   "competenza": "gestione progetti",
+   "tipo": "COMPETENCE",
+   "livello": "EXPERT",
+   "anni": 10.0,
+   "primaria": false,
+   "verificata": true,
+   "fonte": "SELF_DECLARATION",
+   "confidenza": 1.0,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": null
+  },
+  {
+   "competenza": "gestire il cambiamento",
+   "tipo": "SKILL",
+   "livello": "EXPERT",
+   "anni": 10.0,
+   "primaria": false,
+   "verificata": false,
+   "fonte": "SELF_DECLARATION",
+   "confidenza": 1.0,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": null
+  },
+  {
+   "competenza": "gestire la contabilità",
+   "tipo": "SKILL",
+   "livello": "EXPERT",
+   "anni": 10.0,
+   "primaria": false,
+   "verificata": false,
+   "fonte": "SELF_DECLARATION",
+   "confidenza": 1.0,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": null
+  },
+  {
+   "competenza": "principi di leadership",
+   "tipo": "KNOWLEDGE",
+   "livello": "EXPERT",
+   "anni": 10.0,
+   "primaria": true,
+   "verificata": true,
+   "fonte": "MANAGER_OVERRIDE",
+   "confidenza": 1.0,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": null
+  }
+ ],
+ "requisiti_posizione": [
+  {
+   "competenza": "Erogazione prestiti",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": "COMPETENT"
+  },
+  {
+   "competenza": "Relationship banking",
+   "livello_richiesto": "EXPERT",
+   "peso": 1.0,
+   "criticita": "CRITICAL",
+   "livello_persona": "EXPERT"
+  },
+  {
+   "competenza": "Trade finance",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": "COMPETENT"
+  },
+  {
+   "competenza": "analizzare il rischio finanziario",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "analizzare le informazioni relative alla storia creditizia e alla capacità di rimborso di potenziali clienti",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "applicare la politica di rischio del credito",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "determinare le condizioni di un prestito",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "ottenere le informazioni finanziarie",
+   "livello_richiesto": "COMPETENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "processi di controllo del credito",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "sistemi di credito",
+   "livello_richiesto": "COMPETENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "tenere un archivio delle transazioni finanziarie",
+   "livello_richiesto": "BASIC",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "Leadership",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 0.6,
+   "criticita": "HIGH",
+   "livello_persona": "COMPETENT"
+  },
+  {
+   "competenza": "Orientamento ai risultati",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 0.6,
+   "criticita": "HIGH",
+   "livello_persona": "COMPETENT"
+  },
+  {
+   "competenza": "consultare il punteggio sull’affidabilità creditizia",
+   "livello_richiesto": "COMPETENT",
+   "peso": 0.5,
+   "criticita": "MEDIUM",
+   "livello_persona": null
+  },
+  {
+   "competenza": "esaminare i rating di credito",
+   "livello_richiesto": "COMPETENT",
+   "peso": 0.5,
+   "criticita": "MEDIUM",
+   "livello_persona": null
+  }
+ ],
+ "lacune_registrate": [
+  {
+   "competenza": null,
+   "richiesto": null,
+   "attuale": null,
+   "gravita": "HIGH",
+   "rilevata_il": "2025-10-23T13:49:00+00:00"
+  }
+ ],
+ "formazione_assegnata": [
+  {
+   "modulo": "Antiriciclaggio e contrasto al finanziamento del terrorismo — edizione in aula",
+   "percorso": null,
+   "obbligatoria": true,
+   "scadenza": "2024-12-24",
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": "Antiriciclaggio e contrasto al finanziamento del terrorismo — edizione in aula",
+   "percorso": null,
+   "obbligatoria": true,
+   "scadenza": "2025-09-29",
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": "Private banking e gestione patrimoniale — edizione in aula",
+   "percorso": null,
+   "obbligatoria": true,
+   "scadenza": "2025-12-31",
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": "Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula",
+   "percorso": null,
+   "obbligatoria": true,
+   "scadenza": "2026-02-26",
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": "Sistemi di core banking e operatività di sportello — edizione in aula",
+   "percorso": null,
+   "obbligatoria": true,
+   "scadenza": "2026-03-31",
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Gestione agile dei progetti",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "GDPR e Privacy",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Vendita etica in banca",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "ASSIGNED",
+   "scaduta_aperta": null
+  },
+  {
+   "modulo": null,
+   "percorso": "Diversity & Inclusion",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Leadership Fondamentale",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "IN_PROGRESS",
+   "scaduta_aperta": null
+  },
+  {
+   "modulo": null,
+   "percorso": "Cybersecurity Awareness",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Antiriciclaggio AML",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Fondamenti di analisi del rischio di credito",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Da principiante ad esperto di analisi dati",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "ASSIGNED",
+   "scaduta_aperta": null
+  },
+  {
+   "modulo": null,
+   "percorso": "Sicurezza sul Lavoro",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  }
+ ],
+ "formazione_fatta": [
+  {
+   "modulo": "Antiriciclaggio e contrasto al finanziamento del terrorismo",
+   "completata_il": "2023-09-07T12:37:00+00:00",
+   "punteggio": 73.0
+  },
+  {
+   "modulo": "Il processo del credito: istruttoria, erogazione e monitoraggio",
+   "completata_il": "2023-12-11T15:29:00+00:00",
+   "punteggio": 96.0
+  },
+  {
+   "modulo": "Antiriciclaggio e contrasto al finanziamento del terrorismo",
+   "completata_il": "2024-01-24T14:48:00+00:00",
+   "punteggio": 75.0
+  },
+  {
+   "modulo": "Il processo del credito: istruttoria, erogazione e monitoraggio",
+   "completata_il": "2024-05-28T09:54:00+00:00",
+   "punteggio": 99.0
+  },
+  {
+   "modulo": "Private banking e gestione patrimoniale",
+   "completata_il": "2024-07-22T13:47:00+00:00",
+   "punteggio": 91.0
+  },
+  {
+   "modulo": "Trade finance e operazioni con l'estero",
+   "completata_il": "2024-10-07T13:19:00+00:00",
+   "punteggio": 85.0
+  },
+  {
+   "modulo": "Antiriciclaggio e contrasto al finanziamento del terrorismo — edizione in aula",
+   "completata_il": "2024-12-10T15:32:00+00:00",
+   "punteggio": 98.0
+  },
+  {
+   "modulo": "Antiriciclaggio e contrasto al finanziamento del terrorismo",
+   "completata_il": "2025-01-17T13:45:00+00:00",
+   "punteggio": 84.0
+  },
+  {
+   "modulo": "Trade finance e operazioni con l'estero",
+   "completata_il": "2025-05-08T14:02:00+00:00",
+   "punteggio": 76.0
+  },
+  {
+   "modulo": "Antiriciclaggio e contrasto al finanziamento del terrorismo — edizione in aula",
+   "completata_il": "2025-09-02T14:08:00+00:00",
+   "punteggio": 81.0
+  },
+  {
+   "modulo": "Gestione agile dei progetti",
+   "completata_il": "2025-10-06T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "GDPR e Privacy",
+   "completata_il": "2025-10-22T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Private banking e gestione patrimoniale",
+   "completata_il": "2025-11-17T10:01:00+00:00",
+   "punteggio": 82.0
+  },
+  {
+   "modulo": "Diversity & Inclusion",
+   "completata_il": "2025-11-20T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Private banking e gestione patrimoniale — edizione in aula",
+   "completata_il": "2025-12-10T15:27:00+00:00",
+   "punteggio": 86.0
+  },
+  {
+   "modulo": "Cybersecurity Awareness",
+   "completata_il": "2025-12-12T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Antiriciclaggio AML",
+   "completata_il": "2026-02-01T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula",
+   "completata_il": "2026-02-18T15:56:00+00:00",
+   "punteggio": 77.0
+  },
+  {
+   "modulo": "Sicurezza sul Lavoro",
+   "completata_il": "2026-03-23T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Sistemi di core banking e operatività di sportello — edizione in aula",
+   "completata_il": "2026-03-25T15:30:00+00:00",
+   "punteggio": 89.0
+  },
+  {
+   "modulo": "Fondamenti di analisi del rischio di credito",
+   "completata_il": "2026-04-08T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Antiriciclaggio e contrasto al finanziamento del terrorismo",
+   "completata_il": "2026-06-08T10:33:00+00:00",
+   "punteggio": 71.0
+  }
+ ],
+ "formazione_richiesta_dalla_posizione": [
+  {
+   "percorso": "Leadership Fondamentale",
+   "obbligatoria": false,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Diversity & Inclusion",
+   "obbligatoria": true,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Cybersecurity Awareness",
+   "obbligatoria": true,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "GDPR e Privacy",
+   "obbligatoria": true,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Gestione agile dei progetti",
+   "obbligatoria": false,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Sicurezza sul Lavoro",
+   "obbligatoria": true,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Fondamenti di analisi del rischio di credito",
+   "obbligatoria": false,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Antiriciclaggio AML",
+   "obbligatoria": true,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Vendita etica in banca",
+   "obbligatoria": false,
+   "regola_scadenza": {}
+  }
+ ],
+ "certificazioni": [
+  {
+   "nome": "Sicurezza Base D.Lgs 81/08",
+   "ente": "INAIL",
+   "rilasciata": "2018-07-18",
+   "scade": "2023-08-01",
+   "scaduta": true
+  },
+  {
+   "nome": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+   "ente": "INAIL",
+   "rilasciata": "2021-07-19",
+   "scade": "2023-08-01",
+   "scaduta": true
+  },
+  {
+   "nome": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+   "ente": "INAIL",
+   "rilasciata": "2023-07-23",
+   "scade": "2025-07-31",
+   "scaduta": true
+  },
+  {
+   "nome": "GDPR Data Protection Officer",
+   "ente": "TUV",
+   "rilasciata": "2024-09-14",
+   "scade": "2026-11-27",
+   "scaduta": true
+  },
+  {
+   "nome": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+   "ente": "INAIL",
+   "rilasciata": "2025-07-17",
+   "scade": "2027-07-31",
+   "scaduta": false
+  },
+  {
+   "nome": "Sicurezza Base D.Lgs 81/08",
+   "ente": "INAIL",
+   "rilasciata": "2023-07-31",
+   "scade": "2028-07-30",
+   "scaduta": false
+  },
+  {
+   "nome": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+   "ente": "INAIL",
+   "rilasciata": "2026-11-11",
+   "scade": "2031-11-11",
+   "scaduta": false
+  }
+ ],
+ "candidature_successione": null,
+ "successori_della_sua_posizione": null,
+ "obiettivo_di_carriera": [
+  {
+   "posizione": "Responsabile della Divisione IT & Digital",
+   "orizzonte": "MEDIUM_TERM",
+   "stato_revisione": "APPROVED",
+   "note": "Obiettivo condiviso in sede di colloquio di sviluppo."
+  },
+  {
+   "posizione": "Direttore Generale",
+   "orizzonte": "MEDIUM_TERM",
+   "stato_revisione": "APPROVED",
+   "note": "Obiettivo condiviso in sede di colloquio di sviluppo."
+  }
+ ],
+ "piani_di_carriera": null,
+ "presenze_12_mesi": {
+  "giorni": 252,
+  "ore_ordinarie": 1747.5,
+  "ore_straordinario": 0.0,
+  "ore_totali": 1747.5,
+  "per_stato": {
+   "VACATION": 8,
+   "SICK": 9,
+   "PAID_LEAVE": 2,
+   "REMOTE": 30,
+   "TRAINING": 3,
+   "PRESENT": 200
+  },
+  "primo": "2025-12-09",
+  "ultimo": "2026-12-04"
+ },
+ "straordinari_12_mesi": {
+  "richieste": 0,
+  "ore": null,
+  "approvate": 0,
+  "importo": null
+ },
+ "buste_paga_12_mesi": {
+  "n": 12,
+  "lordo": 99201.72,
+  "ultima": "2026-11-30"
+ },
+ "guida": {
+  "unita_guidate": [
+   "Direzione Istruttoria ed Erogazione"
+  ],
+  "persone_dirette": 0,
+  "persone_in_catena": 9
+ },
+ "derivati_salvati": {
+  "talento": {
+   "performance": 60.2,
+   "potenziale": 60.0,
+   "fascia": "CORE",
+   "calcolato_il": "2026-06-03T21:02:33.192078+00:00"
+  },
+  "rischio_uscita": {
+   "valore": 17.1,
+   "fascia": "LOW",
+   "modello": "flight-risk-v1",
+   "calcolato_il": "2026-12-08T02:17:05.758571+00:00"
+  },
+  "prontezze_calcolate": [
+   {
+    "position_id": "000006b3-996d-4b88-9fe4-a83733b0684f",
+    "posizione": "Responsabile della Divisione Operations",
+    "valore": 81.49,
+    "orizzonte": "READY_6_MONTHS",
+    "calcolato_il": "2026-12-08T02:17:06.040079+00:00"
+   },
+   {
+    "position_id": "3cbdf10f-c4fd-4063-b20e-88ede2d2a3af",
+    "posizione": "Gestore Piccole Imprese",
+    "valore": 81.07,
+    "orizzonte": "READY_6_MONTHS",
+    "calcolato_il": "2026-12-08T02:17:06.040079+00:00"
+   },
+   {
+    "position_id": "6d97a85b-20ec-476a-a050-0e9351a464f5",
+    "posizione": "Gestore Piccole Imprese",
+    "valore": 81.07,
+    "orizzonte": "READY_6_MONTHS",
+    "calcolato_il": "2026-12-08T02:17:06.040079+00:00"
+   }
+  ]
+ }
+}

@@ -159,3 +159,4 @@ export * from "./schemas/rubrica.js";
 export * from "./schemas/organigramma.js";
 export * from "./schemas/quadro.js";
 export * from "./schemas/risoluzione.js";
+export * from "./schemas/giudizi-spenti.js";

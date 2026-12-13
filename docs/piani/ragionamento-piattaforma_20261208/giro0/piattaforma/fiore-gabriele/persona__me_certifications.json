@@ -1,0 +1,161 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Fiore, Gabriele",
+ "metodo": "GET",
+ "path": "/v1/me/certifications",
+ "stato": 200,
+ "ms": 12,
+ "raccolto_il": "2026-12-08T04:03:46.649Z",
+ "corpo": {
+  "items": [
+   {
+    "userCertificationId": "4287c221-eb46-5b99-9bb0-abc32149560a",
+    "name": "Addetto primo soccorso - gruppo B (DM 388/2003)",
+    "issuer": "INAIL",
+    "issuedDate": "2026-07-06",
+    "expiresDate": "2029-07-30",
+    "credentialId": "ATT-5D44A4F75E",
+    "documentUri": null,
+    "metadata": {
+     "storia36": "C4",
+     "rinnovo_di": "cc0d1636-bbb2-5814-9e1a-e4b99a0cfd9a",
+     "progressivo": 1
+    },
+    "createdAt": "2026-08-08T15:08:23.224Z",
+    "updatedAt": "2026-08-08T15:08:23.224Z"
+   },
+   {
+    "userCertificationId": "20c72753-d8bd-42b8-8d1f-d2fd2c19a06f",
+    "name": "Certificazione Interna Leadership",
+    "issuer": "Internal",
+    "issuedDate": "2025-05-28",
+    "expiresDate": "2028-04-10",
+    "credentialId": "CRED-507637ff-7603",
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "t",
+     "verification_status": "verified",
+     "legacy_employee_certification_id": "13951bb8-b8b6-4a5c-aab4-58af66a5368f"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "ea7c751e-b8f3-462a-a79b-08f82a1df856",
+    "name": "Chartered Financial Analyst (CFA)",
+    "issuer": "CFA Institute",
+    "issuedDate": "2025-05-23",
+    "expiresDate": "2028-11-13",
+    "credentialId": null,
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "verification_status": "unverified",
+     "legacy_employee_certification_id": "1b2b4b5b-cac0-4a20-b1b6-cd5acce0bad2"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "cc0d1636-bbb2-5814-9e1a-e4b99a0cfd9a",
+    "name": "Addetto primo soccorso - gruppo B (DM 388/2003)",
+    "issuer": "INAIL",
+    "issuedDate": "2023-07-21",
+    "expiresDate": "2026-07-31",
+    "credentialId": "ATT-5D44A4F75E",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 2
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "be3ac4bb-1af9-552a-8828-e6f968fcafe9",
+    "name": "Sicurezza Base D.Lgs 81/08",
+    "issuer": "INAIL",
+    "issuedDate": "2023-07-17",
+    "expiresDate": "2028-07-30",
+    "credentialId": "ATT-E6F19843FF",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 2
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "0f17e2b4-48aa-50f4-be62-16276b22d224",
+    "name": "Addetto antincendio - rischio basso (DM 02/09/2021)",
+    "issuer": "INAIL",
+    "issuedDate": "2023-07-13",
+    "expiresDate": "2028-07-30",
+    "credentialId": "ATT-E108E141D7",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 2
+    },
+    "createdAt": "2026-08-15T14:35:46.675Z",
+    "updatedAt": "2026-08-15T14:35:46.675Z"
+   },
+   {
+    "userCertificationId": "9bce9ee8-c561-55fc-b24a-810b4b5e5c0e",
+    "name": "Addetto primo soccorso - gruppo B (DM 388/2003)",
+    "issuer": "INAIL",
+    "issuedDate": "2020-07-25",
+    "expiresDate": "2023-08-01",
+    "credentialId": "ATT-8BECC3F5BD",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "d808f965-98ec-569c-8571-ae07869c828a",
+    "name": "Sicurezza Base D.Lgs 81/08",
+    "issuer": "INAIL",
+    "issuedDate": "2018-07-28",
+    "expiresDate": "2023-08-01",
+    "credentialId": "ATT-D4445875F0",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "b6ef011b-b4e6-5196-93fc-49bdaa34a859",
+    "name": "Addetto antincendio - rischio basso (DM 02/09/2021)",
+    "issuer": "INAIL",
+    "issuedDate": "2018-07-22",
+    "expiresDate": "2023-08-01",
+    "credentialId": "ATT-C2522A2A43",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 1
+    },
+    "createdAt": "2026-08-15T14:35:46.675Z",
+    "updatedAt": "2026-08-15T14:35:46.675Z"
+   }
+  ],
+  "total": 9
+ }
+}

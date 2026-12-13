@@ -34,7 +34,10 @@
     "nullNote": "{{count}} indicatori non hanno ancora un risultato misurato: non sono nel grafico e non entrano nella media.",
     "nullNote_one": "{{count}} indicatore non ha ancora un risultato misurato: non è nel grafico e non entra nella media.",
     "emptyDesc": "Non ci sono target KPI nel tuo ambito al momento.",
-    "measuredNote": "La media riguarda {{measured}} indicatori su {{total}}: sono i soli con un risultato misurato."
+    "measuredNote": "La media riguarda {{measured}} indicatori su {{total}}: sono i soli con un risultato misurato.",
+    "datoAl": "Risultati misurati fino al {{data}}.",
+    "datoAssente": "Nessun risultato misurato: non c'è una data del dato.",
+    "nonSiSa": "Raggiungimento medio: non si sa, perché nessun indicatore ha un risultato misurato."
   },
   "attendance": {
     "title": "Presenze e straordinari",

@@ -1,0 +1,231 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/learning-gaps?userId=ee67d9da-ef77-4405-918e-5ba3bc0864c6",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T04:01:15.257Z",
+ "corpo": {
+  "items": [
+   {
+    "learningGapId": "c1bb85dd-7564-4d3f-9973-ea70cc9344a9",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "ee67d9da-ef77-4405-918e-5ba3bc0864c6",
+    "userName": "De Rosa, Andrea",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Leadership",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 2,
+      "gapSeverity": null
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 1,
+      "gapSeverity": null
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 99.2,
+    "severity": "LOW",
+    "detectedAt": "2025-08-13T17:50:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "200f9ee6-0b7a-432c-8d58-37d4dd9a308b",
+      "skill_gaps": [
+       {
+        "gap": 2,
+        "skill": "Leadership"
+       },
+       {
+        "gap": 1,
+        "skill": "Project Management"
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "individual",
+      "coverage_score": 49.3,
+      "proficiency_score": 77.1
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   },
+   {
+    "learningGapId": "a6225b95-e6dc-4df4-b7fd-ed8b7a4c4e6f",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "ee67d9da-ef77-4405-918e-5ba3bc0864c6",
+    "userName": "De Rosa, Andrea",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Customer Insight",
+      "currentLevel": 3,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Regulatory Knowledge",
+      "currentLevel": 2,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "significant"
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 55.77,
+    "severity": "HIGH",
+    "detectedAt": "2025-07-28T12:23:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "26c52dde-0584-419d-83aa-a6a14a78ed6a",
+      "skill_gaps": [
+       {
+        "skill_name": "Customer Insight",
+        "gap_severity": "significant",
+        "target_level": 4,
+        "current_level": 3
+       },
+       {
+        "skill_name": "Regulatory Knowledge",
+        "gap_severity": "significant",
+        "target_level": 5,
+        "current_level": 2
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "succession_readiness",
+      "coverage_score": 66.94,
+      "proficiency_score": 51.13
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   },
+   {
+    "learningGapId": "4309f345-4608-42c1-8e07-a7ea6f088612",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "ee67d9da-ef77-4405-918e-5ba3bc0864c6",
+    "userName": "De Rosa, Andrea",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Negotiation",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Customer Insight",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Negotiation",
+      "currentLevel": 2,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": 2,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Regulatory Knowledge",
+      "currentLevel": 2,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Strategic Planning",
+      "currentLevel": 1,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "minor"
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 74.52,
+    "severity": "MEDIUM",
+    "detectedAt": "2025-04-08T12:26:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "cd2f773d-f91c-43e9-8572-87218374019c",
+      "skill_gaps": [
+       {
+        "skill_name": "Negotiation",
+        "gap_severity": "significant",
+        "target_level": 3,
+        "current_level": 3
+       },
+       {
+        "skill_name": "Customer Insight",
+        "gap_severity": "significant",
+        "target_level": 3,
+        "current_level": 3
+       },
+       {
+        "skill_name": "Negotiation",
+        "gap_severity": "significant",
+        "target_level": 3,
+        "current_level": 2
+       },
+       {
+        "skill_name": "Project Management",
+        "gap_severity": "minor",
+        "target_level": 4,
+        "current_level": 2
+       },
+       {
+        "skill_name": "Regulatory Knowledge",
+        "gap_severity": "minor",
+        "target_level": 4,
+        "current_level": 2
+       },
+       {
+        "skill_name": "Strategic Planning",
+        "gap_severity": "minor",
+        "target_level": 4,
+        "current_level": 1
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "succession_readiness",
+      "coverage_score": 68.26,
+      "proficiency_score": 65.87
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   }
+  ],
+  "total": 3
+ }
+}

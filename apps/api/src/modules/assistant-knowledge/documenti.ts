@@ -189,6 +189,7 @@ export async function fontiDeiDocumenti(db: Db, tenantId: string, opts: OpzioniD
     const titolo = `Documento: ${d.title}`;
     const pezzi: Pezzo[] = [];
     const impronte: string[] = [d.title];
+    let incompleta = false;
     if (d.body && d.body.trim()) {
       const testo = testoPiano(d.body, d.format);
       impronte.push(testo);
@@ -201,9 +202,10 @@ export async function fontiDeiDocumenti(db: Db, tenantId: string, opts: OpzioniD
         pagine = await estrai(await leggiTutto(store, m.key));
       } catch {
         conto.pdfIlleggibili += 1;
+        incompleta = true;
         continue;
       }
-      if (pagine === null) { conto.pdfSenzaEstrattore += 1; continue; }
+      if (pagine === null) { conto.pdfSenzaEstrattore += 1; incompleta = true; continue; }
       if (!pagine.some((p) => p.trim())) { conto.pdfSenzaTesto += 1; continue; }
       impronte.push(`${m.nome}:${m.sha}`);
       const titoloFile = `${titolo} — ${m.nome}`;
@@ -214,6 +216,7 @@ export async function fontiDeiDocumenti(db: Db, tenantId: string, opts: OpzioniD
       kind: "documento", ref: `sys_content_documents:${d.id}`, title: titolo.slice(0, 300), link: `/me/handbook/${d.id}`, date: d.data,
       hash: sha256(impronte.join("\u0000")), audience: "DOCUMENTO", pezzi,
       tenant: { tenantId, table: "sys_content_documents", rowId: d.id, permission: "me:content:read", unitId: null },
+      ...(incompleta ? { incompleta: true as const } : {}),
     });
   }
   return { fonti, conto };

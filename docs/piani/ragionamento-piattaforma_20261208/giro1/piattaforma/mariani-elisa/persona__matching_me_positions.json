@@ -1,0 +1,86 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Mariani, Elisa",
+ "metodo": "GET",
+ "path": "/v1/matching/me/positions",
+ "stato": 200,
+ "ms": 19,
+ "raccolto_il": "2026-12-08T06:26:50.699Z",
+ "corpo": {
+  "items": [
+   {
+    "positionId": "f1ddb5eb-8cad-4737-8639-d6c8a5400c8a",
+    "positionCode": "POS-DIR-RISKM-RSKM-1",
+    "positionTitle": "Responsabile Gestione Rischi",
+    "jobRoleId": "2b6a94e8-4934-4093-b0a1-221a19204185",
+    "score": 0.7067379343423162
+   },
+   {
+    "positionId": "20ab08da-6d2a-472d-9121-f875fb5aabcf",
+    "positionCode": "POS-CMD-DIR-COORD",
+    "positionTitle": "Responsabile della Direzione Rete Commerciale",
+    "jobRoleId": "a341b529-3911-41e8-9905-94fa8fa469a8",
+    "score": 0.6993530743956078
+   },
+   {
+    "positionId": "5388a32f-f008-4f25-a639-49296596852c",
+    "positionCode": "POS-CMD-DIR-BILAN",
+    "positionTitle": "Responsabile della Direzione Bilancio e Segnalazioni",
+    "jobRoleId": "ac80c5fd-8bc9-44f7-8d3b-a44e7026d976",
+    "score": 0.6967046854007758
+   },
+   {
+    "positionId": "844dd941-652c-48b2-95a0-9e499e7a8efa",
+    "positionCode": "POS-CMD-UFF-CRED-PMI",
+    "positionTitle": "Responsabile dell'Ufficio Crediti PMI",
+    "jobRoleId": "68232354-a5e0-405b-a53d-da5ce695f146",
+    "score": 0.6957847964504464
+   },
+   {
+    "positionId": "674e3dcb-91c1-497c-9f39-655ac62c0940",
+    "positionCode": "POS-CMD-UFF-CRED-RETAIL",
+    "positionTitle": "Responsabile dell'Ufficio Crediti Retail",
+    "jobRoleId": "eb674639-6349-44b0-bd33-516586ae1efe",
+    "score": 0.6921177981975963
+   },
+   {
+    "positionId": "4f1bd910-cfed-4c91-aed6-95742f4e0883",
+    "positionCode": "POS-CMD-DIR-PAY",
+    "positionTitle": "Responsabile della Direzione Pagamenti",
+    "jobRoleId": "776a9b90-ecc4-4332-8f59-9c113fe5041b",
+    "score": 0.689516274030401
+   },
+   {
+    "positionId": "30d7df46-0f44-4da6-83e6-96358f1bf475",
+    "positionCode": "POS-CMD-DIR-CREDITI",
+    "positionTitle": "Responsabile della Direzione Istruttoria ed Erogazione",
+    "jobRoleId": "2bb81b9a-abbe-43a3-b717-f789fcf283fa",
+    "score": 0.6860900371563589
+   },
+   {
+    "positionId": "4398cbca-c783-4e66-9786-c2d3b4e15803",
+    "positionCode": "POS-CMD-DIR-BACKOFF",
+    "positionTitle": "Responsabile della Direzione Back Office",
+    "jobRoleId": "dbaf1e6d-8e20-4022-aa5b-ef26dec6e42a",
+    "score": 0.6850713727593178
+   },
+   {
+    "positionId": "f7e80ae2-7e66-4d04-9dfd-42de7fd61c8a",
+    "positionCode": "POS-CMD-DIR-LEGAL",
+    "positionTitle": "Responsabile della Direzione Affari Legali e Societari",
+    "jobRoleId": "1938ea45-2127-46a0-bff0-38800b7a7d9e",
+    "score": 0.6838779886859137
+   },
+   {
+    "positionId": "0088c2f9-2c13-5a7a-af68-9a2d062c2c9d",
+    "positionCode": "POS-AUDIT-HEAD",
+    "positionTitle": "Responsabile della Funzione Internal Audit",
+    "jobRoleId": "067e3232-ea51-427a-981c-adc9b278ee07",
+    "score": 0.6835055608705958
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 6
+ }
+}

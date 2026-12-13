@@ -1,0 +1,51 @@
+{
+ "vista": "persona",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Gatti, Alessandro",
+ "metodo": "GET",
+ "path": "/v1/matching/me/job-roles",
+ "stato": 200,
+ "ms": 19,
+ "raccolto_il": "2026-12-08T06:25:05.947Z",
+ "corpo": {
+  "items": [
+   {
+    "jobRoleId": "2bb81b9a-abbe-43a3-b717-f789fcf283fa",
+    "jobRoleCode": "RTL-ROLE-RESP-ISTRUTTORIA",
+    "jobRoleName": "Responsabile Direzione Istruttoria ed Erogazione",
+    "seniorityLevel": "LEAD",
+    "score": 0.7025369529554137
+   },
+   {
+    "jobRoleId": "067e3232-ea51-427a-981c-adc9b278ee07",
+    "jobRoleCode": "RTL-AUDIT",
+    "jobRoleName": "Revisore Interno",
+    "seniorityLevel": "MID",
+    "score": 0.6749543218698969
+   },
+   {
+    "jobRoleId": "bf63b944-9911-4967-ac1a-4f1d9ca25dd1",
+    "jobRoleCode": "RTL-ROLE-LEGALE",
+    "jobRoleName": "Legale",
+    "seniorityLevel": "MID",
+    "score": 0.6732679776947675
+   },
+   {
+    "jobRoleId": "ab0c4391-033d-4eee-bccb-5e4e4f17cec0",
+    "jobRoleCode": "PROTO-7-3",
+    "jobRoleName": "Tesoriere Bancario",
+    "seniorityLevel": "MID",
+    "score": 0.596487219563897
+   },
+   {
+    "jobRoleId": "4c671585-ccb8-4b67-9f65-358c00a2e585",
+    "jobRoleCode": "RTL-MKT",
+    "jobRoleName": "Specialista Marketing Bancario",
+    "seniorityLevel": "MID",
+    "score": 0.554333884206209
+   }
+  ],
+  "total": 5,
+  "evidenceCount": 7
+ }
+}

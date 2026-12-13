@@ -42,7 +42,9 @@ test.describe("ESS surveys (live)", () => {
     // Il difetto non era nel dato ma nell'atteso: l'invariante da verificare e'
     // «una persona con una rilevazione aperta la compila e il risultato si
     // rilegge dall'endpoint», non «esiste una survey che si chiama Q4».
-    const row = page.getByTestId("me-survey-row").first();
+    // Una rilevazione ancora da compilare: dopo un primo tentativo (o una corsa precedente sullo
+    // stesso database) la prima riga può essere già completata, e il modulo non c'è più.
+    const row = page.getByTestId("me-survey-row").filter({ hasNot: page.getByTestId("me-survey-completed") }).first();
     await expect(row).toBeVisible({ timeout: 15_000 });
     const titolo = ((await row.textContent()) ?? "").trim();
     await row.getByTestId("me-survey-open").click();
@@ -61,7 +63,7 @@ test.describe("ESS surveys (live)", () => {
       page.getByTestId("me-survey-submit").click(),
     ]);
     expect([200, 201]).toContain(res.status());
-    await expect(page.getByTestId("me-survey-success")).toBeVisible();
+    await expect(page.getByTestId("me-survey-success")).toBeVisible({ timeout: 15_000 });
 
     // Rileggi l'elenco → la riga appena compilata porta il segno di completata
     // (stato che arriva dall'endpoint reale, non dallo stato locale della pagina).

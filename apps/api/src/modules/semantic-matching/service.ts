@@ -171,16 +171,17 @@ export const semanticMatchingService = {
     if (!canBrowsePeers(a)) throw new ForbiddenError("Browsing similar people requires an elevated role", "PERMISSION_DENIED");
     const tenant = await repo.findUserTenant(pool, userId);
     if (tenant === null) throw new NotFoundError("User");
-    if (!isPlatform(a) && (a.tenantId === null || tenant !== a.tenantId)) throw new NotFoundError("User");
+    const daPiattaforma = isPlatform(a);
+    if (!daPiattaforma && (a.tenantId === null || tenant !== a.tenantId)) throw new NotFoundError("User");
     if (!(await canReadOrgTarget(pool, a, userId, tenant))) throw new NotFoundError("User");
     // Giro 2 (13/12/2026): «chi somiglia a questa persona» misura solo la somiglianza delle
     // competenze, come le compatibilità di un'altra persona spente al giro 1 (COMPATIBILI_DI_ALTRI).
     // Un capo non la legge più sui suoi collaboratori; resta ai mandati HR e alla piattaforma, che
     // la usano come ricerca nel bacino del tenant e non come proposta.
-    if (!isPlatform(a) && !haMandatoHr(a)) {
+    if (!daPiattaforma && !haMandatoHr(a)) {
       throw new ForbiddenError("Le persone simili le legge solo chi ha un mandato HR", "PERMISSION_DENIED");
     }
-    const tenantId = isPlatform(a) ? undefined : tenant;
+    const tenantId = daPiattaforma ? undefined : tenant;
     const items = await repo.knnSimilarUsers(pool, userId, tenantId, q.limit);
     return { items, total: items.length };
   },

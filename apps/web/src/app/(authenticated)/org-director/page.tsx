@@ -19,6 +19,8 @@ import { StatusPill } from "@/components/status-pill";
 import { NomeOppure } from "@/components/senza-nome";
 import { useFormat, type Formati } from "@/lib/format";
 import { maiuscolaIniziale } from "@/lib/testi";
+import { SezioneRisorseUmane } from "@/components/sezione-risorse-umane";
+import { SceltaCliente, useClienteDellaPagina } from "@/components/cruscotto-unita";
 
 // Gap#1 Porta 2 — Org-Director console. Live capability/maturity per org-unit,
 // driven by the MLCE composite (/v1/capability/composition) + the Maturity engine
@@ -82,6 +84,9 @@ export default function OrgDirectorPage() {
   const { t } = useTranslation("hr");
   const fmt = useFormat();
   const [selected, setSelected] = useState<SelectedOu | null>(null);
+  // Contesto Generale (Enzo, 2026-12-07): la sezione Risorse Umane dell'intero tenant. Un mandato che vede
+  // più clienti sceglie il cliente; le schede di capacità leggono il tenant di chi guarda, come prima.
+  const cliente = useClienteDellaPagina();
 
   const composition = useQuery({
     queryKey: ["capability", "composition", "ORG_UNIT"],
@@ -149,11 +154,13 @@ export default function OrgDirectorPage() {
         title={t("orgDirector.title")}
         description={t("orgDirector.description")}
         badges={composition.data ? <Badge variant="secondary" data-testid="org-director-count">{t("orgDirector.count", { count: rows.length })}</Badge> : undefined}
+        actions={<SceltaCliente {...cliente} />}
       />
       <RicalcolaCapacita />
       {/* C5: unità (con il loro profilo) e capacità essenziali in due schede. */}
       <SchedePagina
         schede={[
+          { id: "risorse-umane", titolo: t("orgDirector.tabs.risorseUmane"), contenuto: <SezioneRisorseUmane contesto="generale" tenantId={cliente.tenantId} /> },
           { id: "unita", titolo: t("orgDirector.tabs.units"), contenuto: (
       <div className="space-y-6">
       <EntityTable<OrgRow> originPath={"/v1/capability/composition"}

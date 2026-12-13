@@ -26,7 +26,7 @@ let tenantS: S;
 describe("/v1/assessment-methods integration", () => {
   beforeAll(async () => {
     suite = await buildTestApp();
-    tenantS = await login(suite, "governo@collaudo.invalid");
+    tenantS = await login(suite, "responsabile-hr@collaudo.invalid") /* HRMS_MANAGER: 000560 toglie i contenuti HR a TENANT_ADMIN */;
   });
 
   afterAll(async () => {

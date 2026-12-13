@@ -11,6 +11,7 @@ import { pool } from "../../db/client.js";
 import { puoVedereCliente, type ActorContext } from "../../lib/actor.js";
 import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from "../../errors/index.js";
 import { userHasPermission } from "../../middleware/rbac.js";
+import { masksUnderPlatformMandate } from "../../lib/scope/mask.js";
 import type { CockpitDecisionBody, CockpitDeploymentStatus, CockpitGhostScope, CockpitHolder, CockpitRole, CockpitRolesResponse, CockpitHeadcount, CockpitSquad, CockpitIndicator, CockpitIntervention, CockpitLight, CockpitThreshold, CockpitTodayResponse, CockpitUnitKpi } from "@heuresys/shared";
 import * as repo from "./repository.js";
 
@@ -154,13 +155,30 @@ export const cockpitService = {
           code: q.code, kind: q.kind as CockpitSquad["kind"], name: q.name, nameEn: q.name_en, order: q.display_order,
         }))
       : [];
+    const [h, tutti] = await Promise.all([repo.loadHeadcount(pool, t, scope), repo.loadOpenInterventions(pool, t)]);
+    // In un perimetro di poche persone una quota sulle valutazioni è quasi individuale: chi le
+    // vede mascherate (mandato di piattaforma senza mandato HR, I20) non ne vede la misura
+    // (revisione di #785, nota N8).
+    const gruppoPiccolo = scope !== null && Number(h.active_people) < repo.GRUPPO_MINIMO
+      && masksUnderPlatformMandate(actor, "EVALUATION", null);
     const items: CockpitIndicator[] = await Promise.all(catalog.map(async (r) => {
       const calc = repo.CALCULATORS[r.code];
       const fuori = scope !== null && !repo.SCOPED.has(r.code);
-      const m: repo.Measure = calc && !fuori
-        ? await calc(pool, t, scope)
+      const piccolo = gruppoPiccolo && repo.VALUTAZIONI.has(r.code);
+      const calcolata: repo.Measure | null = calc && !fuori && !piccolo ? await calc(pool, t, scope) : null;
+      // anche in un'unità grande una quota sulle valutazioni con pochi casi (1 posizione critica su 1)
+      // parla di una sola posizione: per chi le vede mascherate vale la stessa soglia (revisione Opus di #810, B1)
+      const pochiCasi = calcolata !== null && scope !== null && repo.VALUTAZIONI.has(r.code)
+        && calcolata.denominator !== null && Number(calcolata.denominator) < repo.GRUPPO_MINIMO
+        && masksUnderPlatformMandate(actor, "EVALUATION", null);
+      const m: repo.Measure = calcolata !== null && !pochiCasi
+        ? calcolata
+        : pochiCasi
+        ? { value: null, numerator: null, denominator: null, reference: null, dataAsOf: null,
+            missingReason: "GRUPPO_TROPPO_PICCOLO" as const }
         : { value: null, numerator: null, denominator: null, reference: null, dataAsOf: null,
-            missingReason: fuori ? "PERIMETRO_NON_SUPPORTATO" as const : "CALCOLO_NON_DISPONIBILE" as const };
+            missingReason: piccolo ? "GRUPPO_TROPPO_PICCOLO" as const
+              : fuori ? "PERIMETRO_NON_SUPPORTATO" as const : "CALCOLO_NON_DISPONIBILE" as const };
       const s = soglia(r);
       return {
         indicatorId: r.indicator_id,
@@ -182,9 +200,11 @@ export const cockpitService = {
         light: spia(m.value, s),
       };
     }));
-    const [h, tutti] = await Promise.all([repo.loadHeadcount(pool, t, scope), repo.loadOpenInterventions(pool, t)]);
     const strumenti = new Set(catalog.map((c) => c.indicator_id));
-    const aperti = tutti.filter((x) => strumenti.has(x.indicator_id));
+    // Gli interventi nascono nel cockpit di tutto il tenant e non portano un'unità: in un cockpit
+    // di unità non si mostrano, altrimenti un intervento HR comparirebbe in ogni divisione che usa
+    // lo stesso strumento (revisione di #785, nota N7).
+    const aperti = scope === null ? tutti.filter((x) => strumenti.has(x.indicator_id)) : [];
     const i = (v: string) => Number(v);
     const headcount: CockpitHeadcount = {
       activePeople: i(h.active_people), formerEmployees: i(h.former_employees),

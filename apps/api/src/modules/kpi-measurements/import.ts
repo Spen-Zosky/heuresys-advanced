@@ -105,20 +105,27 @@ export function counts(outcomes: KpiMeasurementImportOutcome[]) {
 export interface LottoGrezzo { period: string; origin?: string; recordedAt?: string; rows: unknown[] }
 
 export function leggiCsv(testo: string, origine: string): LottoGrezzo[] {
-  const righe = testo.replace(/^\uFEFF/, "").split(/\r?\n/).filter((r) => r.trim() !== "");
-  const sep = (righe[0] ?? "").includes(";") ? ";" : ",";
-  const testa = (righe.shift() ?? "").split(sep).map((c) => c.trim().toLowerCase());
+  // il numero di riga si prende prima di togliere le righe vuote, così l'errore indica la riga vera
+  // del file (revisione di #810, R14)
+  const righe = testo.replace(/^\uFEFF/, "").split(/\r?\n/)
+    .map((r, i) => ({ r, n: i + 1 })).filter((x) => x.r.trim() !== "");
+  const sep = (righe[0]?.r ?? "").includes(";") ? ";" : ",";
+  const testa = (righe.shift()?.r ?? "").split(sep).map((c) => c.trim().toLowerCase());
   const col = (n: string) => testa.indexOf(n);
   for (const n of ["mese", "indicatore", "posizione", "valore"]) if (col(n) < 0) throw new Error(`manca la colonna «${n}» nell'intestazione`);
   const perMese = new Map<string, unknown[]>();
-  righe.forEach((r) => {
+  righe.forEach(({ r, n }) => {
     const c = r.split(sep).map((x) => x.trim());
+    // Una cella vuota non è uno zero: Number("") vale 0 e passerebbe il contratto (revisione #785, N2).
+    const grezzo = (c[col("valore")] ?? "").replace(",", ".");
+    const value = Number(grezzo);
+    if (grezzo === "" || !Number.isFinite(value)) throw new Error(`riga ${n}: valore mancante o non numerico («${c[col("valore")] ?? ""}»)`);
     const mese = c[col("mese")]!;
     const unit = col("unita") >= 0 ? c[col("unita")] : undefined;
     const note = col("nota") >= 0 ? c[col("nota")] : undefined;
     const riga = {
       kpiCode: c[col("indicatore")], positionCode: c[col("posizione")],
-      value: Number((c[col("valore")] ?? "").replace(",", ".")),
+      value,
       ...(unit ? { unit } : {}), ...(note ? { note } : {}),
     };
     perMese.set(mese, [...(perMese.get(mese) ?? []), riga]);

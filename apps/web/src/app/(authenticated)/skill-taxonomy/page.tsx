@@ -12,18 +12,24 @@
  * perché sono due mestieri diversi: là si cura il CATALOGO, qui la sua FORMA.
  *
  * La voce nel menù è una riga del registro sul database (migrazione `000220`).
+ *
+ * Due sezioni (navigazione A + C, Enzo 2026-12-07): la tassonomia delle competenze e il navigatore
+ * dei cataloghi di classificazione, che era la pagina /tassonomie (scheda senza voce nella barra).
  */
 
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "@/components/intestazione-pagina";
 import { SchedePagina } from "@/components/schede-pagina";
+import { SezioniPagina } from "@/components/sezioni-pagina";
+import { useCurrentUserPermissions } from "@/lib/api/auth";
+import { NavigatoreCataloghi, PERMESSI_NAVIGATORE } from "./_components/navigatore-cataloghi";
 import {
   ProficiencyLevelsPanel,
   SkillCategoriesPanel,
   SkillFamiliesPanel,
 } from "./_components/taxonomy-panels";
 
-export default function SkillTaxonomyPage() {
+function TassonomiaCompetenze() {
   const { t } = useTranslation("hr");
 
   return (
@@ -44,5 +50,23 @@ export default function SkillTaxonomyPage() {
         ]}
       />
     </div>
+  );
+}
+
+export default function SkillTaxonomyPage() {
+  const { t } = useTranslation("hr");
+  const perms = useCurrentUserPermissions().data?.permissions ?? [];
+  return (
+    <SezioniPagina
+      sezioni={[
+        { id: "tassonomia", titolo: t("taxonomy.title"), contenuto: <TassonomiaCompetenze /> },
+        {
+          id: "navigatore",
+          titolo: t("tassonomie.titolo"),
+          contenuto: <NavigatoreCataloghi />,
+          nascosta: !PERMESSI_NAVIGATORE.some((p) => perms.includes(p)),
+        },
+      ]}
+    />
   );
 }

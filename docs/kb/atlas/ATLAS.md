@@ -1,18 +1,18 @@
 # ATLAS — mappa cross-layer heuresys-advanced (GENERATO)
 
-> Generato da `docs/kb/tools/build_atlas.py` @ commit `65011d9ab` (2026-12-13T14:04:22+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
+> Generato da `docs/kb/tools/build_atlas.py` @ commit `fa0bd25e9` (2026-12-13T19:34:19+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
 
 ## Conteggi
 
 | Layer | Valore |
 |---|---|
-| Moduli API | 138 |
-| Route API | 810 |
-| Pagine web | 175 |
-| Schemi shared | 155 |
+| Moduli API | 139 |
+| Route API | 813 |
+| Pagine web | 190 |
+| Schemi shared | 156 |
 | Tabelle DB | 488 (vuote: 44) |
 | Viste / matview | 102 / 0 |
-| Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 372 |
+| Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 375 |
 
 ## Moduli API
 
@@ -52,7 +52,8 @@
 | compensation | /v1/compensation | 16 | 2 | 20 | 5 |
 | content | /v1/content | 23 | 5 | 7 | 5 |
 | content-blueprint-links | /v1/content-blueprint-links | 5 | 4 | 4 | 1 |
-| dashboard | /v1/dashboard | 4 | 1 | 29 | 5 |
+| contesti | /v1/contesti | 1 | 0 | 20 | 1 |
+| dashboard | /v1/dashboard | 6 | 2 | 32 | 6 |
 | data-classification | /v1/data-classification | 1 | 1 | 1 | 1 |
 | delegations | /v1/delegations | 4 | 2 | 12 | 2 |
 | engagement | /v1/engagement | 4 | 1 | 5 | 2 |
@@ -159,7 +160,7 @@
 
 ## Pagine web per zona
 
-- **admin** (116): /admin/agent-capabilities · /admin/agent-requests · /admin/agent-weekly-summary · /admin/catalogo-kpi · /admin/dati-di-riferimento · /admin/gdpr · /admin/mfa-policy · /admin/roles · /admin/tassonomie · /agents/conversations · /agents/signals · /agents/tokens · /analytics/attendance · /analytics/compensation · /analytics/kpi · /analytics/org-network · /analytics/overtime · /analytics/predictions · /analytics/skills · /analytics/skills-by-category · /analytics/skills-graph · /analytics/skills-group-share · /analytics/workforce · /analytics/workforce-planning · /approvals · /approvals/[id] · /assessments · /assistente/biblioteca/[id] · /blueprints · /blueprints/[variantId] · /career-succession · /compensation-intelligence · /compensation/benefits · /compensation/merit-cycles · /consolidation · /content · /content/[id] · /dashboard · /dashboard/[famiglia] · /dev/agent · /engagement · /engagement/[surveyId] · /gaps · /generated-origins · /goals · /insights · /insights/skill-gap · /insights/succession-readiness · /job-catalog · /kpis · /leads · /learning · /learning/mandatory · /learning/paths · /learning/training-initiatives · /lifecycle/changes · /lifecycle/offboarding · /lifecycle/onboarding · /okrs · /org-director · /org-director/advisor · /org-director/health · /org-director/vrio · /organization · /organization/backstage · /organization/branches · /organization/hierarchy-levels · /organization/org-chart · /organization/teams · /performance · /positions · /positions/[positionId] · /positions/[positionId]/kpis · /positions/[positionId]/learning · /positions/[positionId]/skills · /process-owner · /processes · /projects · /projects/[id] · /projects/ispeziona · /provenance · /recruiting · /recruiting/applications/[id] · /recruiting/candidates · /recruiting/internal-candidates · /recruiting/internal-mobility · /recruiting/interviews · /recruiting/matching · /recruiting/offers · /recruiting/postings · /recruiting/requisitions · /scenarios · /seed-acquisition/runs · /shifts · /skill-taxonomy · /skills · /system-health · /talent-review · /tassonomie · /tenant-blueprints · /tenant-blueprints/[id] · /tenant-blueprints/[id]/versions/[n]/build · /tenant-blueprints/[id]/versions/[n]/diff · /tenant-processes · /tenant-processes/[id] · /tenant-processes/ispeziona · /tenants · /tenants/[tenantId] · /tenants/[tenantId]/enterprise-typing · /time-off · /users · /users/[userId] · /users/[userId]/faldone · /visualizations · /visualizations/[graphId] · /whistleblowing-console
+- **admin** (131): /admin/agent-capabilities · /admin/agent-requests · /admin/agent-weekly-summary · /admin/catalogo-kpi · /admin/dati-di-riferimento · /admin/gdpr · /admin/mfa-policy · /admin/roles · /admin/tassonomie · /agents/cockpit · /agents/conversations · /agents/signals · /agents/tokens · /analytics/attendance · /analytics/compensation · /analytics/kpi · /analytics/org-network · /analytics/overtime · /analytics/predictions · /analytics/skills · /analytics/skills-by-category · /analytics/skills-graph · /analytics/skills-group-share · /analytics/workforce · /analytics/workforce-planning · /approvals · /approvals/[id] · /assessments · /assistente/biblioteca/[id] · /blueprints · /blueprints/[variantId] · /career-paths · /career-succession · /compensation-intelligence · /compensation/benefits · /compensation/merit-cycles · /consolidation · /content · /content/[id] · /dashboard · /dashboard/[famiglia] · /dashboard/branch · /dashboard/directions · /dashboard/divisions · /dashboard/headquarters · /dashboard/projects · /dashboard/staff · /dev/agent · /engagement · /engagement/[surveyId] · /gaps · /generated-origins · /goals · /insights · /insights/skill-gap · /insights/succession-readiness · /job-catalog · /kpis · /leads · /learning · /learning/mandatory · /learning/paths · /learning/training-initiatives · /lifecycle/changes · /lifecycle/offboarding · /lifecycle/onboarding · /okrs · /org-director · /org-director/advisor · /org-director/health · /org-director/vrio · /organization · /organization/backstage · /organization/branches · /organization/hierarchy-levels · /organization/operating-models · /organization/org-chart · /organization/teams · /performance · /performance/calibration · /performance/cycles · /positions · /positions/[positionId] · /positions/[positionId]/kpis · /positions/[positionId]/learning · /positions/[positionId]/skills · /process-owner · /processes · /project-approvals · /project-catalog · /projects · /projects/[id] · /projects/ispeziona · /provenance · /recruiting · /recruiting/applications/[id] · /recruiting/candidates · /recruiting/internal-candidates · /recruiting/internal-mobility · /recruiting/interviews · /recruiting/matching · /recruiting/offers · /recruiting/postings · /recruiting/requisitions · /scenarios · /seed-acquisition/runs · /shifts · /skill-taxonomy · /skills · /succession/pools · /system-health · /talent-review · /tassonomie · /tenant-blueprints · /tenant-blueprints/[id] · /tenant-blueprints/[id]/versions/[n]/build · /tenant-blueprints/[id]/versions/[n]/diff · /tenant-processes · /tenant-processes/[id] · /tenant-processes/ispeziona · /tenant-projects · /tenants · /tenants/[tenantId] · /tenants/[tenantId]/enterprise-typing · /time-off · /users · /users/[userId] · /users/[userId]/faldone · /visualizations · /visualizations/[graphId] · /whistleblowing-console
 - **me** (31): /me · /me/analytics · /me/approvals · /me/career · /me/career/target · /me/certifications · /me/delegations · /me/documents · /me/faldone · /me/gaps · /me/handbook · /me/handbook/[id] · /me/inbox · /me/kpis · /me/learning · /me/learning/catalogue · /me/matching · /me/notifications · /me/org-chart · /me/performance · /me/positions · /me/profile · /me/requests · /me/security · /me/skills · /me/skills/self-assessment · /me/surveys · /me/surveys/[surveyId] · /me/team · /me/time-off · /mentorship
 - **public** (10): / · /accessibilita · /app · /demo · /investors · /jobs · /login · /privacy · /scegli-profilo · /whistleblowing
 - **showcase** (18): /showcase · /showcase/charts · /showcase/dashboard-cards · /showcase/footer · /showcase/forms · /showcase/header · /showcase/icons · /showcase/landing-page · /showcase/login-page · /showcase/logo · /showcase/page-types · /showcase/palettes · /showcase/primary-initial-page · /showcase/shell · /showcase/sidebar · /showcase/system-health · /showcase/tables · /showcase/typography

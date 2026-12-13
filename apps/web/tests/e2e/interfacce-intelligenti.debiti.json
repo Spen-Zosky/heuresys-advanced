@@ -54,6 +54,17 @@
     "/compensation/merit-cycles": [],
     "/compensation/benefits": [],
     "/learning/mandatory": [],
-    "/me/requests": []
+    "/me/requests": [],
+    "/dashboard/divisions": [],
+    "/dashboard/directions": [],
+    "/dashboard/staff": [],
+    "/performance/cycles": [],
+    "/performance/calibration": [],
+    "/career-paths": [],
+    "/succession/pools": [],
+    "/organization/operating-models": [],
+    "/tenant-projects": [],
+    "/dashboard/projects": [],
+    "/project-approvals": []
   }
 }

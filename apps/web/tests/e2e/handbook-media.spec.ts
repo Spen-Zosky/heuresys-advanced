@@ -7,7 +7,7 @@
  * Setup/teardown via API (two personas), UI assertions as the employee.
  */
 import { test, expect, request as pwRequest } from "@playwright/test";
-import { storageStateFor, completeApiLogin, API_BASE } from "./fixtures";
+import { storageStateFor, completeApiLogin, API_BASE, PERSONAS } from "./fixtures";
 
 
 
@@ -19,10 +19,10 @@ const PNG = Buffer.concat([
 test.use({ storageState: storageStateFor("employee") });
 
 test("employee sees the embedded image inline + the attachment list on the handbook detail", async ({ page }) => {
-  // --- API setup as the author (TENANT_ADMIN) -------------------------
+  // --- API setup as the author (HRMS_MANAGER: 000560 toglie content:* a TENANT_ADMIN) ---
   const ctx = await pwRequest.newContext({ baseURL: API_BASE });
   // Dual-mode (S983 WS-E): completes the TOTP step-2 under the live policy.
-  const { csrfToken } = await completeApiLogin(ctx, "federica.marchetti@rtl-bank.org");
+  const { csrfToken } = await completeApiLogin(ctx, PERSONAS.hrManager.email);
   const csrf = { "x-csrf-token": csrfToken };
 
   let documentId = "";

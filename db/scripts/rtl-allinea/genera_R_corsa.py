@@ -85,12 +85,15 @@ def main(path):
     w("INSERT INTO staging.rtl_allinea_org_undo (tabella, chiave, riga) SELECT 'ins:sys_kpi_definitions', kpi_definition_id, '{}'::jsonb FROM sys.sys_kpi_definitions WHERE kpi_definition_metadata->>'allinea'='R' ON CONFLICT DO NOTHING;")
     w("INSERT INTO staging.rtl_allinea_org_undo (tabella, chiave, riga) SELECT 'ins:sys_kpi_metric_definitions', kpi_metric_definition_id, '{}'::jsonb FROM sys.sys_kpi_metric_definitions WHERE kpi_metric_definition_metadata->>'allinea'='R' ON CONFLICT DO NOTHING;")
     # --- traguardi per posto (solo bersagli con un valore numerico, sui posti RTL dei ruoli che pesano quell'obiettivo)
+    # La corsa dà un intervallo (minimo e massimo); la tabella vuole il limite accettabile e il traguardo
+    # d'eccellenza. Per chi deve scendere (RIDURRE) il limite è il massimo e l'eccellenza il minimo
+    # (collaudo dal vivo del 13/12/2026; le righe già scritte le gira 000564, sezione 7c).
     w("CREATE TEMP TABLE bs(metrica text, minimo numeric, massimo numeric, obiettivo numeric) ON COMMIT DROP;")
     righe = [f"({q(b['metrica'])},{b['minimo'] if b['minimo'] is not None else 'NULL'},{b['massimo'] if b['massimo'] is not None else 'NULL'},{b['obiettivo'] if b['obiettivo'] is not None else 'NULL'})"
              for b in ber if b["obiettivo"] is not None or b["minimo"] is not None]
     w("INSERT INTO bs VALUES\n" + ",\n".join(righe) + ";")
     w("INSERT INTO sys.sys_kpi_targets (kpi_target_id, kpi_target_tenant_id, kpi_target_kpi_id, kpi_target_position_id, kpi_target_period_start, kpi_target_period_end, kpi_target_target_value, kpi_target_minimum_value, kpi_target_stretch_value, kpi_target_unit, kpi_target_metadata)")
-    w(f"SELECT gen_random_uuid(), '{TEN}', k.kpi_definition_id, r.pos, DATE '2026-01-01', DATE '2026-12-31', COALESCE(b.obiettivo, (b.minimo+b.massimo)/2, b.minimo, b.massimo), b.minimo, b.massimo, k.kpi_definition_unit, '{{\"allinea\":\"R\"}}'::jsonb")
+    w(f"SELECT gen_random_uuid(), '{TEN}', k.kpi_definition_id, r.pos, DATE '2026-01-01', DATE '2026-12-31', COALESCE(b.obiettivo, (b.minimo+b.massimo)/2, b.minimo, b.massimo), CASE WHEN m.direzione='RIDURRE' THEN b.massimo ELSE b.minimo END, CASE WHEN m.direzione='RIDURRE' THEN b.minimo ELSE b.massimo END, k.kpi_definition_unit, '{{\"allinea\":\"R\"}}'::jsonb")
     w(f"FROM bs b JOIN mt m ON m.id=b.metrica JOIN sys.sys_kpi_definitions k ON k.kpi_definition_code='TJB-'||m.id AND k.kpi_definition_tenant_id='{TEN}'")
     w("JOIN ob o ON o.id=m.obiettivo JOIN rap r ON r.codice=o.ruolo_corsa")
     w("WHERE NOT EXISTS (SELECT 1 FROM sys.sys_kpi_targets t WHERE t.kpi_target_kpi_id=k.kpi_definition_id AND t.kpi_target_position_id=r.pos AND t.kpi_target_period_start=DATE '2026-01-01');")

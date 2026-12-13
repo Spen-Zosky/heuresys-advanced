@@ -2,6 +2,7 @@
 
 import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { LISTA_SCHEDE_INTERNE, schedaInterna } from "@/lib/stile-schede-interne";
 
 /**
  * ProfileTabs — heuresys-advanced navtab for the /me profile (S1010).
@@ -49,7 +50,7 @@ export function ProfileTabs({ tabs, ariaLabel }: { tabs: ProfileTabDef[]; ariaLa
         role="tablist"
         aria-label={ariaLabel}
         data-testid="profile-tabs"
-        className="flex flex-wrap gap-1 border-b border-border"
+        className={LISTA_SCHEDE_INTERNE}
       >
         {tabs.map((t) => {
           const selected = active === t.id;
@@ -62,12 +63,7 @@ export function ProfileTabs({ tabs, ariaLabel }: { tabs: ProfileTabDef[]; ariaLa
               aria-current={selected ? "page" : undefined}
               data-testid={t.testId ?? `profile-tab-${t.id}`}
               onClick={() => change(t.id)}
-              className={[
-                "-mb-px border-b-2 px-4 py-2 text-sm font-medium transition-colors",
-                selected
-                  ? "border-primary text-foreground"
-                  : "border-transparent text-muted-foreground hover:text-foreground",
-              ].join(" ")}
+              className={schedaInterna(selected)}
             >
               {t.label}
             </button>

@@ -180,8 +180,8 @@
     "periodEnded": "periodo concluso"
   },
   "orgDirector": {
-    "title": "Direzione organizzativa",
-    "description": "Capability e maturità per unità organizzativa, dai motori MLCE e Maturity.",
+    "title": "Contesto Generale",
+    "description": "L'intero tenant: le Risorse Umane di tutta l'azienda, con le scoperte degli agenti, e la capacità e la maturità per unità organizzativa.",
     "count": "{{count}} unità",
     "count_one": "{{count}} unità",
     "errorMessage": "Impossibile caricare la capability/maturità",
@@ -234,7 +234,8 @@
     },
     "tabs": {
       "units": "Unità organizzative",
-      "essential": "Capacità essenziali"
+      "essential": "Capacità essenziali",
+      "risorseUmane": "Risorse Umane"
     },
     "maturityLevels": {
       "L0": "Improvvisato",
@@ -752,6 +753,16 @@
       "punteggio": "Punteggio (da -100 a 100)",
       "registra": "Registra",
       "registrata": "Valutazione registrata."
+    },
+    "pagine": {
+      "percorsi": {
+        "titolo": "Percorsi di carriera",
+        "descrizione": "I percorsi fra mansioni, con le loro tappe."
+      },
+      "tavole": {
+        "titolo": "Tavole di rimpiazzo",
+        "descrizione": "I bacini di successione per posizione, con i successori e la loro prontezza."
+      }
     }
   },
   "compensation": {
@@ -1162,6 +1173,16 @@
         "department": "Area",
         "scheduled": "Programmata",
         "status": "Stato"
+      }
+    },
+    "pagine": {
+      "cicli": {
+        "titolo": "Cicli di valutazione",
+        "descrizione": "I cicli di valutazione del tenant: periodo, tipo e stato."
+      },
+      "calibrazione": {
+        "titolo": "Calibrazione",
+        "descrizione": "Le sessioni in cui i giudizi si confrontano fra pari, per unità e data."
       }
     }
   },
@@ -1863,7 +1884,9 @@
     "why": {
       "LIVELLO_ASSENTE": "Il contratto non indica il livello",
       "LIVELLO_FUORI_SCALA": "Il livello non sta nella scala del contratto collettivo"
-    }
+    },
+    "outsideScope_one": "{{n}} riga fuori dalla tua catena non si mostra: nomina una persona con il suo livello contrattuale.",
+    "outsideScope_other": "{{n}} righe fuori dalla tua catena non si mostrano: nominano persone con il loro livello contrattuale."
   },
   "branches": {
     "title": "Filiali e sedi",
@@ -2485,7 +2508,7 @@
     "staffCorsia": "supporto",
     "tappe": "Tappe del progetto",
     "passo": "Passo {{n}}",
-    "ore": "{{ore}} ore",
+    "ore": "Ore: {{ore}}",
     "oreNonDichiarate": "ore non dichiarate",
     "senzaTempo_one": "{{count}} voce senza date non è nel disegno.",
     "senzaTempo_other": "{{count}} voci senza date non sono nel disegno.",
@@ -2537,5 +2560,40 @@
     "poi": "Poi",
     "ultima": "È l'ultima",
     "notaVoce": "Nota su questa voce"
+  },
+  "progettiTenant": {
+    "titolo": "Progetti del tenant",
+    "descrizione": "I progetti del tenant con chi li guida, le date, l'avanzamento e lo stato.",
+    "senzaResponsabile": "nessun responsabile in corso",
+    "inRitardo": "in ritardo",
+    "col": {
+      "progetto": "Progetto",
+      "responsabile": "Responsabile",
+      "inizio": "Inizio",
+      "fine": "Fine",
+      "avanzamento": "Avanzamento",
+      "persone": "Persone",
+      "stato": "Stato"
+    }
+  },
+  "panoramicaProgetti": {
+    "titolo": "Andamento dei progetti",
+    "descrizione": "Stato, avanzamento e scadenze dei progetti del tenant.",
+    "perStato": "Progetti per stato",
+    "scadenze": "Scadenze dei prossimi 60 giorni e ritardi",
+    "nessunaScadenza": "Nessun progetto aperto scade nei prossimi 60 giorni",
+    "kpi": {
+      "totale": "Progetti",
+      "aperti": "Aperti",
+      "ritardo": "In ritardo",
+      "medio": "Avanzamento medio",
+      "persone": "Persone nei progetti aperti"
+    }
+  },
+  "catalogoProgetti": {
+    "titolo": "Catalogo dei progetti",
+    "descrizione": "Le schede dei progetti del tenant: scopo e obiettivo di ciascuno.",
+    "obiettivo": "Obiettivo",
+    "senzaDescrizione": "Scopo e obiettivo non sono ancora descritti: si scrivono dalla scheda del progetto."
   }
 }

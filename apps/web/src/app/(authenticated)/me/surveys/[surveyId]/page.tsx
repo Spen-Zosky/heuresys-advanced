@@ -149,16 +149,18 @@ export default function MeSurveyAnswerPage() {
                     {answeredCount === 0 && !submit.isPending && (
                       <p className="text-xs text-muted-foreground" data-testid="me-survey-submit-hint">{t("surveys.submitHint")}</p>
                     )}
-                    {feedback && (
-                      <p
-                        data-testid={feedback.kind === "ok" ? "me-survey-success" : "me-survey-submit-error"}
-                        className={feedback.kind === "ok" ? "text-sm font-medium text-success" : "text-sm font-medium text-danger"}
-                        role={feedback.kind === "err" ? "alert" : undefined}
-                      >
-                        {feedback.msg}
-                      </p>
-                    )}
                   </div>
+                )}
+                {/* L'esito resta a video anche dopo l'invio: la rilettura rende la rilevazione
+                    «completata» e il blocco del pulsante sparisce, ma il messaggio no. */}
+                {feedback && (
+                  <p
+                    data-testid={feedback.kind === "ok" ? "me-survey-success" : "me-survey-submit-error"}
+                    className={feedback.kind === "ok" ? "text-sm font-medium text-success" : "text-sm font-medium text-danger"}
+                    role={feedback.kind === "err" ? "alert" : undefined}
+                  >
+                    {feedback.msg}
+                  </p>
                 )}
               </form>
             </CardContent>

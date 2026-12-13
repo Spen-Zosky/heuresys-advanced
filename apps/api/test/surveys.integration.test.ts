@@ -21,7 +21,7 @@ async function login(t: TestApp, email: string): Promise<S> {
 
 let suite: TestApp;
 let admin: S;        // PLATFORM_ADMIN — sees all
-let tenantAdmin: S;  // TENANT_ADMIN RTL — read + write in tenant
+let tenantAdmin: S;  // HRMS_MANAGER RTL (il nome resta; 000563) — read + write in tenant
 let plainUser: S;    // USER — no surveys perms
 // Giro 2 (13/12/2026): chi ha detto che cosa lo legge solo il mandato HR; la piattaforma vede i
 // sondaggi del tenant ma delle risposte solo le proprie (surveys-scope.integration.test.ts).
@@ -31,7 +31,7 @@ const createdTemplateIds: string[] = [];
 beforeAll(async () => {
   suite = await buildTestApp();
   admin = await login(suite, "platform-test-admin@collaudo.invalid");
-  tenantAdmin = await login(suite, "governo@collaudo.invalid");
+  tenantAdmin = await login(suite, "responsabile-hr@collaudo.invalid") /* HRMS_MANAGER: 000563 toglie i dati HR delle persone a TENANT_ADMIN */;
   plainUser = await login(suite, "tommaso.fiore@rtl-bank.org");
   hr = await login(suite, (await mandatoHr()).email);
 });

@@ -41,15 +41,16 @@ async function measuresOfKpi(): Promise<{ v: string; src: string; lotto: string 
 describe("import mensile delle misure dei KPI (kpi:importa)", () => {
   beforeAll(async () => {
     suite = await buildTestApp();
-    tenantA = await attoreDaEmail("governo@collaudo.invalid");
+    // 000563: kpi:update è del mandato HR, non dell'amministratore del tenant (ADR-0067).
+    tenantA = await attoreDaEmail("responsabile-hr@collaudo.invalid");
     platformA = await attoreDaEmail("platform-test-admin@collaudo.invalid");
     const u = await pool.query<{ t: string }>(
-      `SELECT user_tenant_id AS t FROM sys.sys_users WHERE lower(user_email) = 'governo@collaudo.invalid' AND user_tenant_id IS NOT NULL LIMIT 1`);
+      `SELECT user_tenant_id AS t FROM sys.sys_users WHERE lower(user_email) = 'responsabile-hr@collaudo.invalid' AND user_tenant_id IS NOT NULL LIMIT 1`);
     tenantId = u.rows[0]!.t;
     const p = await pool.query<{ id: string; code: string }>(
       `SELECT position_id AS id, position_code AS code FROM sys.sys_positions
         WHERE position_tenant_id = $1 AND position_is_active ORDER BY position_code LIMIT 1`, [tenantId]);
-    if (!p.rows[0]) throw new Error("il tenant di governo@collaudo.invalid non ha posizioni attive: la prova non ha dati veri");
+    if (!p.rows[0]) throw new Error("il tenant di responsabile-hr@collaudo.invalid non ha posizioni attive: la prova non ha dati veri");
     positionId = p.rows[0].id; positionCode = p.rows[0].code;
     const k = await pool.query<{ id: string }>(
       `INSERT INTO sys.sys_kpi_definitions (kpi_definition_tenant_id, kpi_definition_code, kpi_definition_name, kpi_definition_unit, kpi_definition_polarity)
@@ -65,6 +66,10 @@ describe("import mensile delle misure dei KPI (kpi:importa)", () => {
     if (kpiId) await pool.query(`DELETE FROM sys.sys_kpi_definitions WHERE kpi_definition_id = $1`, [kpiId]);
     await suite.app.close();
     await closePool();
+  });
+
+  it("000563: l'amministratore del tenant non importa più (il permesso ritirato non vale)", async () => {
+    await expect(attoreDaEmail("governo@collaudo.invalid")).rejects.toThrow(/non ha il permesso kpi:update/);
   });
 
   it("l'anteprima classifica le righe e non scrive niente", async () => {

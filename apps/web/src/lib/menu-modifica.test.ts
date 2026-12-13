@@ -73,3 +73,44 @@ describe("operazioni del pennino", () => {
     for (const x of b) expect(UiStructureNodeSchema.safeParse(x).success, x.nodeKey).toBe(true);
   });
 });
+
+describe("importa ed esporta una struttura intera (pennino, 2026-12-06)", () => {
+  const pagine = [
+    { code: "dash", route: "/dashboard", label: "Panoramica", icon: null, sidebarGroup: "dashboards", order: 100 },
+    { code: "org", route: "/organization/org-chart", label: "Organigramma", icon: null, sidebarGroup: "organization", order: 200 },
+    { code: "pers", route: "/users", label: "Persone", icon: null, sidebarGroup: "people", order: 400 },
+  ];
+  const tr = (_k: string, d: string) => d;
+  const valida = (nodi: Nodo[]) => nodi.every((x) => UiStructureNodeSchema.safeParse(x).success);
+
+  it("legge il formato della pagina di prova: nomi propri, voci senza pagina fuori, pagine non citate nascoste", async () => {
+    const { importaStruttura } = await import("./menu-modifica");
+    const proto = {
+      ver: "7-proposta",
+      tree: [
+        { id: "g:dashboards", kids: [{ id: "l:/dashboard" }, { id: "b:dash_aree", kids: [{ id: "l:/organization/org-chart" }, { id: "l:/non-esiste" }] }] },
+      ],
+      names: { "l:/dashboard": { it: "La panoramica", en: "The overview" } },
+    };
+    const e = importaStruttura(proto, pagine, tr, tr);
+    expect(e.senzaPagina).toEqual(["/non-esiste"]);
+    expect(e.aggiunteNascoste).toEqual(["/users"]);
+    expect(e.nodi.find((x) => x.interfaceCode === "dash")).toMatchObject({ labelIt: "La panoramica", labelEn: "The overview", hidden: false });
+    expect(e.nodi.find((x) => x.interfaceCode === "pers")).toMatchObject({ hidden: true });
+    expect(e.nodi.filter((x) => x.kind === "ITEM").map((x) => x.interfaceCode).sort()).toEqual(["dash", "org", "pers"]);
+    expect(valida(e.nodi)).toBe(true);
+  });
+
+  it("rilegge ciò che esporta", async () => {
+    const { importaStruttura, esportaStruttura } = await import("./menu-modifica");
+    const base = bozzaDaCodice(pagine, tr, tr);
+    const e = importaStruttura(JSON.parse(esportaStruttura(base)), pagine, tr, tr);
+    expect(e.nodi).toEqual(base);
+    expect(e.senzaPagina).toEqual([]);
+  });
+
+  it("rifiuta un file che non è una struttura", async () => {
+    const { importaStruttura } = await import("./menu-modifica");
+    expect(() => importaStruttura({ a: 1 }, pagine, tr, tr)).toThrow();
+  });
+});

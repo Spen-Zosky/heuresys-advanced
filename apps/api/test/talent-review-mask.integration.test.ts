@@ -25,7 +25,7 @@ import { pool, closePool } from "../src/db/client.js";
 import { orgSubtreeUserIds } from "../src/lib/scope/org.js";
 
 const PLATFORM_EMAIL = "platform-test-admin@collaudo.invalid";
-const HR_MANDATE_EMAIL = "federica.marchetti@rtl-bank.org";
+const HR_MANDATE_EMAIL = "responsabile-hr@collaudo.invalid";
 
 interface Session { cookies: Map<string, string> }
 

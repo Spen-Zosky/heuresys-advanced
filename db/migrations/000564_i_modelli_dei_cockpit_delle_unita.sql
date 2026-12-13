@@ -53,10 +53,14 @@
 -- IDEMPOTENTE: IF NOT EXISTS, vincoli DROP/ADD, funzioni CREATE OR REPLACE, trigger DROP IF EXISTS
 --   e CREATE, semi con ON CONFLICT o NOT EXISTS; la seconda passata non scrive niente.
 -- ROLLBACK DICHIARATO (tabelle nuove; gli agganci decisi dal tenant si perdono e lo si dichiara):
---   DROP TABLE sys.sys_cockpit_deployment_kpis, sys.sys_cockpit_model_indicators, sys.sys_cockpit_squads;
---   DROP FUNCTION sys.sys_cockpit_deployment_kpis_guardia();
---   i 14 cockpit di RTL si ritirano dalla pagina (non si cancellano: 000548);
---   UPDATE sys_cockpit_indicators SET cockpit_indicator_is_active = false per i due UNIT.*;
+--   (EMENDATO 2026-12-12, revisione di #785 nota N3: l'ordine conta)
+--   1. i 14 cockpit di RTL e i 3 di Heuresys (HS-CORP, HS-MGMT, HS-PROD) si ritirano dalla
+--      pagina (non si cancellano: 000548);
+--   2. DELETE FROM sys.sys_cockpit_indicators per i due UNIT.* (UNIT.PRO.PROCESSES_OWNED,
+--      UNIT.AMM.OVERTIME_90D_PER_HEAD): hanno la colonna del modello vuota e senza la tabella dei
+--      legami la post-condizione di 000548 li conterebbe come strumenti senza modello e sarebbe rossa;
+--   3. DROP TABLE sys.sys_cockpit_deployment_kpis, sys.sys_cockpit_model_indicators, sys.sys_cockpit_squads;
+--      DROP FUNCTION sys.sys_cockpit_deployment_kpis_guardia();
 --   UPDATE sys_cockpit_models SET cockpit_model_is_active = false per i 14 modelli;
 --   ALTER TABLE sys.sys_cockpit_models DROP COLUMN cockpit_model_scope, cockpit_model_kpi_mode,
 --     cockpit_model_display_order;
@@ -672,6 +676,17 @@ BEGIN
    WHERE d.created_at = now();
   GET DIAGNOSTICS n_agganci = ROW_COUNT;
   RAISE NOTICE '000564: % cockpit di RTL nati in prototipo, % obiettivi agganciati', n_nuovi, n_agganci;
+  -- un codice che non si trova non si salta in silenzio (revisione di #785, nota N4): l'avviso
+  -- resta nel registro del rilascio. Non è rosso: i database di prova hanno solo una parte degli
+  -- obiettivi di RTL (misurato sul banco locale: 7 su 50), e la produzione li ha tutti (65 agganci).
+  SELECT string_agg(DISTINCT a.kpi, ', ') INTO v_mancano
+    FROM _agganci_rtl_000564 a
+   WHERE NOT EXISTS (SELECT 1 FROM sys.sys_kpi_definitions kd
+                      WHERE kd.kpi_definition_code = a.kpi
+                        AND (kd.kpi_definition_tenant_id = v_tenant OR kd.kpi_definition_tenant_id IS NULL));
+  IF v_mancano IS NOT NULL THEN
+    RAISE WARNING '000564: obiettivi del file che RTL non ha, il loro aggancio non nasce: %', v_mancano;
+  END IF;
 END $$;
 
 -- ── 7b. I tre cockpit di Heuresys in prototipo (voce C6) ──────────────────────────────────

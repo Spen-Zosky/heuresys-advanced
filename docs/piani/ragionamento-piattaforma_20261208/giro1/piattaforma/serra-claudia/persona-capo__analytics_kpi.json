@@ -1,0 +1,120 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Serra, Claudia",
+ "metodo": "GET",
+ "path": "/v1/analytics/kpi",
+ "stato": 200,
+ "ms": 16,
+ "raccolto_il": "2026-12-08T06:30:22.813Z",
+ "corpo": {
+  "scope": {
+   "kind": "TEAM",
+   "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0"
+  },
+  "totalTargets": 25,
+  "distinctKpis": 14,
+  "datoAl": "2025-12-31",
+  "byKpi": [
+   {
+    "kpiCode": "KPI1",
+    "kpiName": "Produttività",
+    "targetsCount": 5,
+    "measuredCount": 5,
+    "avgAchievementPct": 82.90588235294118
+   },
+   {
+    "kpiCode": "REPORT-ACCURACY",
+    "kpiName": "Accuratezza della reportistica",
+    "targetsCount": 4,
+    "measuredCount": 4,
+    "avgAchievementPct": 97.44722222222222
+   },
+   {
+    "kpiCode": "RISK-ACCURACY",
+    "kpiName": "Accuratezza della valutazione del rischio",
+    "targetsCount": 3,
+    "measuredCount": 3,
+    "avgAchievementPct": 97.59298245614035
+   },
+   {
+    "kpiCode": "KPI3",
+    "kpiName": "Scadenze",
+    "targetsCount": 2,
+    "measuredCount": 2,
+    "avgAchievementPct": 82.94117647058823
+   },
+   {
+    "kpiCode": "KPI-008",
+    "kpiName": "Cross-Selling Ratio",
+    "targetsCount": 2,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "KPI2",
+    "kpiName": "Qualità",
+    "targetsCount": 1,
+    "measuredCount": 1,
+    "avgAchievementPct": 83.09411764705882
+   },
+   {
+    "kpiCode": "TJB-M106",
+    "kpiName": "Tempo medio di delibera delle pratiche di finanziamento retail",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M214",
+    "kpiName": "Tempo medio di istruttoria dei fidi",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M172",
+    "kpiName": "FTE dedicati al servizio clienti per miliardo di euro di fatturato retail",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M216",
+    "kpiName": "Tasso di riclassificazione del rating di credito",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M107",
+    "kpiName": "Tasso di deterioramento dei nuovi finanziamenti retail",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "BP-001-KPI-04",
+    "kpiName": "Volume erogato",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "KPI4",
+    "kpiName": "Clienti",
+    "targetsCount": 1,
+    "measuredCount": 1,
+    "avgAchievementPct": 82.47058823529412
+   },
+   {
+    "kpiCode": "TJB-M171",
+    "kpiName": "NPL ratio retail (tasso di decadimento crediti)",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   }
+  ],
+  "generatedAt": "2026-12-08T06:30:22.810Z"
+ }
+}

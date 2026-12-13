@@ -1,0 +1,498 @@
+{
+ "vista": "persona-capo",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/analytics/attendance",
+ "stato": 200,
+ "ms": 177,
+ "raccolto_il": "2026-12-08T06:16:35.392Z",
+ "corpo": {
+  "scope": {
+   "kind": "TEAM",
+   "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0"
+  },
+  "totalRegularHours": 887459.24,
+  "totalOvertimeHours": 12862.98,
+  "totalHours": 900322.22,
+  "monthly": [
+   {
+    "month": "2023-08",
+    "regularHours": 16432.5,
+    "overtimeHours": 171.5,
+    "totalHours": 16604
+   },
+   {
+    "month": "2023-09",
+    "regularHours": 21952.5,
+    "overtimeHours": 259,
+    "totalHours": 22211.5
+   },
+   {
+    "month": "2023-10",
+    "regularHours": 22837.5,
+    "overtimeHours": 282,
+    "totalHours": 23119.5
+   },
+   {
+    "month": "2023-11",
+    "regularHours": 22612.5,
+    "overtimeHours": 277.5,
+    "totalHours": 22890
+   },
+   {
+    "month": "2023-12",
+    "regularHours": 16177.5,
+    "overtimeHours": 186,
+    "totalHours": 16363.5
+   },
+   {
+    "month": "2024-01",
+    "regularHours": 23955,
+    "overtimeHours": 263.5,
+    "totalHours": 24218.5
+   },
+   {
+    "month": "2024-02",
+    "regularHours": 22507.5,
+    "overtimeHours": 231.5,
+    "totalHours": 22739
+   },
+   {
+    "month": "2024-03",
+    "regularHours": 22890,
+    "overtimeHours": 273.5,
+    "totalHours": 23163.5
+   },
+   {
+    "month": "2024-04",
+    "regularHours": 22012.5,
+    "overtimeHours": 275.5,
+    "totalHours": 22288
+   },
+   {
+    "month": "2024-05",
+    "regularHours": 25110,
+    "overtimeHours": 332,
+    "totalHours": 25442
+   },
+   {
+    "month": "2024-06",
+    "regularHours": 22477.5,
+    "overtimeHours": 275.5,
+    "totalHours": 22753
+   },
+   {
+    "month": "2024-07",
+    "regularHours": 25822.5,
+    "overtimeHours": 303.5,
+    "totalHours": 26126
+   },
+   {
+    "month": "2024-08",
+    "regularHours": 16132.5,
+    "overtimeHours": 209.5,
+    "totalHours": 16342
+   },
+   {
+    "month": "2024-09",
+    "regularHours": 22335,
+    "overtimeHours": 238,
+    "totalHours": 22573
+   },
+   {
+    "month": "2024-10",
+    "regularHours": 24196.12,
+    "overtimeHours": 293.52,
+    "totalHours": 24489.64
+   },
+   {
+    "month": "2024-11",
+    "regularHours": 22176.83,
+    "overtimeHours": 289.3,
+    "totalHours": 22466.13
+   },
+   {
+    "month": "2024-12",
+    "regularHours": 19458.85,
+    "overtimeHours": 234.8,
+    "totalHours": 19693.65
+   },
+   {
+    "month": "2025-01",
+    "regularHours": 23021.13,
+    "overtimeHours": 258.86,
+    "totalHours": 23279.99
+   },
+   {
+    "month": "2025-02",
+    "regularHours": 21822.51,
+    "overtimeHours": 239.46,
+    "totalHours": 22061.97
+   },
+   {
+    "month": "2025-03",
+    "regularHours": 23753.78,
+    "overtimeHours": 297.09,
+    "totalHours": 24050.87
+   },
+   {
+    "month": "2025-04",
+    "regularHours": 22395.61,
+    "overtimeHours": 286.31,
+    "totalHours": 22681.92
+   },
+   {
+    "month": "2025-05",
+    "regularHours": 24357.37,
+    "overtimeHours": 314.1,
+    "totalHours": 24671.47
+   },
+   {
+    "month": "2025-06",
+    "regularHours": 22837.18,
+    "overtimeHours": 271.41,
+    "totalHours": 23108.59
+   },
+   {
+    "month": "2025-07",
+    "regularHours": 26426.9,
+    "overtimeHours": 300.47,
+    "totalHours": 26727.37
+   },
+   {
+    "month": "2025-08",
+    "regularHours": 15138.07,
+    "overtimeHours": 203.95,
+    "totalHours": 15342.02
+   },
+   {
+    "month": "2025-09",
+    "regularHours": 23504.97,
+    "overtimeHours": 362.39,
+    "totalHours": 23867.36
+   },
+   {
+    "month": "2025-10",
+    "regularHours": 24230.42,
+    "overtimeHours": 394.02,
+    "totalHours": 24624.44
+   },
+   {
+    "month": "2025-11",
+    "regularHours": 22278,
+    "overtimeHours": 1718.4,
+    "totalHours": 23996.4
+   },
+   {
+    "month": "2025-12",
+    "regularHours": 18129,
+    "overtimeHours": 785.4,
+    "totalHours": 18914.4
+   },
+   {
+    "month": "2026-01",
+    "regularHours": 21885,
+    "overtimeHours": 271,
+    "totalHours": 22156
+   },
+   {
+    "month": "2026-02",
+    "regularHours": 21630,
+    "overtimeHours": 254.5,
+    "totalHours": 21884.5
+   },
+   {
+    "month": "2026-03",
+    "regularHours": 25380,
+    "overtimeHours": 334,
+    "totalHours": 25714
+   },
+   {
+    "month": "2026-04",
+    "regularHours": 23520,
+    "overtimeHours": 310.5,
+    "totalHours": 23830.5
+   },
+   {
+    "month": "2026-05",
+    "regularHours": 23137.5,
+    "overtimeHours": 303.5,
+    "totalHours": 23441
+   },
+   {
+    "month": "2026-06",
+    "regularHours": 24202.5,
+    "overtimeHours": 321.5,
+    "totalHours": 24524
+   },
+   {
+    "month": "2026-07",
+    "regularHours": 24885,
+    "overtimeHours": 275,
+    "totalHours": 25160
+   },
+   {
+    "month": "2026-08",
+    "regularHours": 15667.5,
+    "overtimeHours": 177,
+    "totalHours": 15844.5
+   },
+   {
+    "month": "2026-09",
+    "regularHours": 23520,
+    "overtimeHours": 258,
+    "totalHours": 23778
+   },
+   {
+    "month": "2026-10",
+    "regularHours": 23092.5,
+    "overtimeHours": 285.5,
+    "totalHours": 23378
+   },
+   {
+    "month": "2026-11",
+    "regularHours": 23557.5,
+    "overtimeHours": 244.5,
+    "totalHours": 23802
+   }
+  ],
+  "byOrgUnit": [
+   {
+    "dimension": "Direzione Back Office",
+    "regularHours": 50835,
+    "overtimeHours": 837.1,
+    "totalHours": 51672.1
+   },
+   {
+    "dimension": "Filiale Bergamo Centro",
+    "regularHours": 46087.5,
+    "overtimeHours": 699,
+    "totalHours": 46786.5
+   },
+   {
+    "dimension": "Direzione Monitoraggio e Crediti Deteriorati",
+    "regularHours": 45945,
+    "overtimeHours": 817.3,
+    "totalHours": 46762.3
+   },
+   {
+    "dimension": "Filiale Milano Porta Romana",
+    "regularHours": 46087.5,
+    "overtimeHours": 622.8,
+    "totalHours": 46710.3
+   },
+   {
+    "dimension": "Filiale Milano Sempione",
+    "regularHours": 44497.5,
+    "overtimeHours": 704.8,
+    "totalHours": 45202.3
+   },
+   {
+    "dimension": "Filiale Brescia Centro",
+    "regularHours": 43552.5,
+    "overtimeHours": 721.4,
+    "totalHours": 44273.9
+   },
+   {
+    "dimension": "Direzione Rete Commerciale",
+    "regularHours": 40470,
+    "overtimeHours": 410.1,
+    "totalHours": 40880.1
+   },
+   {
+    "dimension": "Filiale Milano Centro",
+    "regularHours": 40215,
+    "overtimeHours": 607.6,
+    "totalHours": 40822.6
+   },
+   {
+    "dimension": "Filiale Sesto San Giovanni",
+    "regularHours": 40192.5,
+    "overtimeHours": 615.1,
+    "totalHours": 40807.6
+   },
+   {
+    "dimension": "Filiale Monza",
+    "regularHours": 34342.5,
+    "overtimeHours": 541.8,
+    "totalHours": 34884.3
+   },
+   {
+    "dimension": "Direzione Pagamenti",
+    "regularHours": 28905,
+    "overtimeHours": 543.6,
+    "totalHours": 29448.6
+   },
+   {
+    "dimension": "Filiale Varese",
+    "regularHours": 28897.5,
+    "overtimeHours": 548.6,
+    "totalHours": 29446.1
+   },
+   {
+    "dimension": "Ufficio Crediti PMI",
+    "regularHours": 28867.5,
+    "overtimeHours": 416.3,
+    "totalHours": 29283.8
+   },
+   {
+    "dimension": "Filiale Dalmine",
+    "regularHours": 28650,
+    "overtimeHours": 523.8,
+    "totalHours": 29173.8
+   },
+   {
+    "dimension": "Direzione Tesoreria e Mercati",
+    "regularHours": 28665,
+    "overtimeHours": 387.5,
+    "totalHours": 29052.5
+   },
+   {
+    "dimension": "Filiale Como",
+    "regularHours": 28530,
+    "overtimeHours": 511.7,
+    "totalHours": 29041.7
+   },
+   {
+    "dimension": "Direzione Governo e Supporto Rete",
+    "regularHours": 28657.5,
+    "overtimeHours": 313,
+    "totalHours": 28970.5
+   },
+   {
+    "dimension": "Direzione Bilancio e Segnalazioni",
+    "regularHours": 27306.74,
+    "overtimeHours": 580.58,
+    "totalHours": 27887.32
+   },
+   {
+    "dimension": "Direzione Sviluppo Software e Canali Digitali",
+    "regularHours": 22882.5,
+    "overtimeHours": 390.5,
+    "totalHours": 23273
+   },
+   {
+    "dimension": "Direzione Gestione dei Rischi",
+    "regularHours": 23070,
+    "overtimeHours": 180,
+    "totalHours": 23250
+   },
+   {
+    "dimension": "Direzione Internal Audit",
+    "regularHours": 22635,
+    "overtimeHours": 328.1,
+    "totalHours": 22963.1
+   },
+   {
+    "dimension": "Ufficio Crediti Retail",
+    "regularHours": 20722.5,
+    "overtimeHours": 256.3,
+    "totalHours": 20978.8
+   },
+   {
+    "dimension": "Direzione Affari Legali e Societari",
+    "regularHours": 17332.5,
+    "overtimeHours": 301.1,
+    "totalHours": 17633.6
+   },
+   {
+    "dimension": "Direzione Infrastrutture",
+    "regularHours": 17317.5,
+    "overtimeHours": 291.7,
+    "totalHours": 17609.2
+   },
+   {
+    "dimension": "Direzione Marketing e Comunicazione",
+    "regularHours": 17302.5,
+    "overtimeHours": 220.5,
+    "totalHours": 17523
+   },
+   {
+    "dimension": "Direzione Compliance e Protezione Dati",
+    "regularHours": 11445,
+    "overtimeHours": 97,
+    "totalHours": 11542
+   },
+   {
+    "dimension": "Direzione Antiriciclaggio",
+    "regularHours": 11362.5,
+    "overtimeHours": 100,
+    "totalHours": 11462.5
+   },
+   {
+    "dimension": "Ufficio Amministrazione del Personale",
+    "regularHours": 5760,
+    "overtimeHours": 108,
+    "totalHours": 5868
+   },
+   {
+    "dimension": "Divisione Retail Banking",
+    "regularHours": 5790,
+    "overtimeHours": 0,
+    "totalHours": 5790
+   },
+   {
+    "dimension": "Ufficio Sviluppo e Formazione",
+    "regularHours": 5677.5,
+    "overtimeHours": 106.2,
+    "totalHours": 5783.7
+   },
+   {
+    "dimension": "Divisione Finanza e Amministrazione",
+    "regularHours": 5775,
+    "overtimeHours": 0,
+    "totalHours": 5775
+   },
+   {
+    "dimension": "Direzione Istruttoria ed Erogazione",
+    "regularHours": 5760,
+    "overtimeHours": 0,
+    "totalHours": 5760
+   },
+   {
+    "dimension": "RTL Bank S.p.A.",
+    "regularHours": 5745,
+    "overtimeHours": 0,
+    "totalHours": 5745
+   },
+   {
+    "dimension": "Direzione Organizzazione e Processi",
+    "regularHours": 5625,
+    "overtimeHours": 81.5,
+    "totalHours": 5706.5
+   },
+   {
+    "dimension": "Divisione IT & Digital",
+    "regularHours": 5685,
+    "overtimeHours": 0,
+    "totalHours": 5685
+   },
+   {
+    "dimension": "Divisione Operations",
+    "regularHours": 5685,
+    "overtimeHours": 0,
+    "totalHours": 5685
+   },
+   {
+    "dimension": "Divisione Crediti",
+    "regularHours": 5640,
+    "overtimeHours": 0,
+    "totalHours": 5640
+   },
+   {
+    "dimension": "Divisione Risorse Umane e Organizzazione",
+    "regularHours": 5542.5,
+    "overtimeHours": 0,
+    "totalHours": 5542.5
+   },
+   {
+    "dimension": "Direzione Risorse Umane",
+    "regularHours": 0,
+    "overtimeHours": 0,
+    "totalHours": 0
+   }
+  ],
+  "generatedAt": "2026-12-08T06:16:35.388Z"
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "vista": "capo",
+ "profilo": "MANAGER",
+ "chi": "Martini, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/talent-review/fit?userId=6dfdd588-013c-488f-822b-31ade7a0b8b7",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T14:46:54.753Z",
+ "corpo": {
+  "items": [
+   {
+    "fitScoreId": "fc198c42-a115-409e-9446-276e91304892",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "6dfdd588-013c-488f-822b-31ade7a0b8b7",
+    "subjectUserName": "Gatti, Alessandro",
+    "positionId": "21a6006c-5e1a-43b1-a0fb-05ac0d47c08c",
+    "positionTitle": "Direttore di Filiale",
+    "dimension": "OVERALL",
+    "score": 67.95,
+    "payload": {
+     "source_id": "881a4cb6-5947-4afe-869d-93678d523a2b",
+     "source_table": "skill_gap_analyses",
+     "analysis_type": "succession_readiness",
+     "coverage_score": 78.65,
+     "proficiency_score": 64.71
+    },
+    "computedAt": "2026-05-13T00:00:00.000Z",
+    "createdAt": "2026-06-03T20:50:57.274Z"
+   }
+  ],
+  "total": 1
+ }
+}

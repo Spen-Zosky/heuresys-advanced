@@ -1,0 +1,136 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/me/gaps",
+ "stato": 200,
+ "ms": 11,
+ "raccolto_il": "2026-12-08T04:13:53.772Z",
+ "corpo": {
+  "items": [
+   {
+    "learningGapId": "531e10d3-6057-41dc-8cb5-5d59b2ded8a7",
+    "skillId": null,
+    "positionId": null,
+    "skillGaps": [
+     {
+      "skillName": "Technical Architecture",
+      "currentLevel": 1,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "moderate"
+     },
+     {
+      "skillName": "Leadership",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "moderate"
+     },
+     {
+      "skillName": "Risk Management",
+      "currentLevel": 2,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "moderate"
+     },
+     {
+      "skillName": "Regulatory Knowledge",
+      "currentLevel": 3,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Leadership",
+      "currentLevel": 2,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Strategic Planning",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "moderate"
+     }
+    ],
+    "severity": "CRITICAL",
+    "score": 46.31,
+    "detectedAt": "2025-10-27T13:48:00.000Z"
+   },
+   {
+    "learningGapId": "58ccb648-2dd7-4942-af7a-a97bf57d913b",
+    "skillId": null,
+    "positionId": null,
+    "skillGaps": [
+     {
+      "skillName": "Leadership",
+      "currentLevel": 1,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "moderate"
+     },
+     {
+      "skillName": "Negotiation",
+      "currentLevel": 1,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "moderate"
+     },
+     {
+      "skillName": "Risk Management",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Technical Architecture",
+      "currentLevel": 2,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "moderate"
+     },
+     {
+      "skillName": "Negotiation",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "moderate"
+     }
+    ],
+    "severity": "HIGH",
+    "score": 54.64,
+    "detectedAt": "2025-09-25T17:48:00.000Z"
+   },
+   {
+    "learningGapId": "5a6cc402-1050-4a6f-8a59-0e1f2221b36f",
+    "skillId": null,
+    "positionId": null,
+    "skillGaps": [
+     {
+      "skillName": "Leadership",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 2,
+      "gapSeverity": null
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 1,
+      "gapSeverity": null
+     }
+    ],
+    "severity": "MEDIUM",
+    "score": 70,
+    "detectedAt": "2025-07-21T14:27:00.000Z"
+   }
+  ],
+  "total": 3
+ }
+}

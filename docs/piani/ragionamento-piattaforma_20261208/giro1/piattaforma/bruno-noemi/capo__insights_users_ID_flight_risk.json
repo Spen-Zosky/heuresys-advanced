@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Gatti, Cristina",
+ "metodo": "GET",
+ "path": "/v1/insights/users/046685d4-c58d-4a22-a03b-eb5e74d6f9c3/flight-risk",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T06:17:31.359Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: insights:view",
+   "requestId": "ebb51a4e-bc85-4934-a573-bb4d368a0f07"
+  }
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/me/certifications",
+ "stato": 200,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T06:19:17.540Z",
+ "corpo": {
+  "items": [
+   {
+    "userCertificationId": "49620f76-3b5d-4754-8a28-be01dd37a2e0",
+    "name": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+    "issuer": "INAIL",
+    "issuedDate": "2026-11-11",
+    "expiresDate": "2031-11-11",
+    "credentialId": null,
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "allinea": "N",
+     "validity_months": "60"
+    },
+    "createdAt": "2026-11-11T17:42:04.996Z",
+    "updatedAt": "2026-11-11T17:42:04.996Z"
+   },
+   {
+    "userCertificationId": "b3b39012-c20d-5098-a972-3ea939aba442",
+    "name": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+    "issuer": "INAIL",
+    "issuedDate": "2025-07-21",
+    "expiresDate": "2027-07-31",
+    "credentialId": "ATT-D59C97841B",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 3
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "3faebd9a-bd07-58cf-84aa-f8fcb3881578",
+    "name": "Formazione dirigenti per la sicurezza (D.Lgs 81/08)",
+    "issuer": "INAIL",
+    "issuedDate": "2023-07-27",
+    "expiresDate": "2028-07-30",
+    "credentialId": "ATT-1CFA4C061C",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 2
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "18350749-8e50-5854-99a6-ad4d588ff833",
+    "name": "Sicurezza Base D.Lgs 81/08",
+    "issuer": "INAIL",
+    "issuedDate": "2023-07-23",
+    "expiresDate": "2028-07-30",
+    "credentialId": "ATT-7DE298E78E",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 2
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "fa36848e-2a52-518c-a767-58be594bde78",
+    "name": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+    "issuer": "INAIL",
+    "issuedDate": "2023-07-13",
+    "expiresDate": "2025-07-31",
+    "credentialId": "ATT-266E38ADBE",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 2
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "c3d765f9-7f57-5926-8e9e-86a929740685",
+    "name": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+    "issuer": "INAIL",
+    "issuedDate": "2021-07-21",
+    "expiresDate": "2023-08-01",
+    "credentialId": "ATT-6330A936A4",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "835efd74-48b8-5979-869a-db2730d57949",
+    "name": "Sicurezza Base D.Lgs 81/08",
+    "issuer": "INAIL",
+    "issuedDate": "2018-07-26",
+    "expiresDate": "2023-08-01",
+    "credentialId": "ATT-2999157433",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "aff3a7fc-784b-554e-8190-87cf15f0affc",
+    "name": "Formazione dirigenti per la sicurezza (D.Lgs 81/08)",
+    "issuer": "INAIL",
+    "issuedDate": "2018-07-17",
+    "expiresDate": "2023-08-01",
+    "credentialId": "ATT-10FA8DA41A",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   }
+  ],
+  "total": 8
+ }
+}

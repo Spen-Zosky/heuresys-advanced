@@ -1,0 +1,34 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/talent-review/fit?userId=4f22996f-7a39-4a08-88d3-dc4cd5645f35",
+ "stato": 200,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T06:19:55.405Z",
+ "corpo": {
+  "items": [
+   {
+    "fitScoreId": "c7c1fc2a-b4d9-47a8-98a0-0a752947438a",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "4f22996f-7a39-4a08-88d3-dc4cd5645f35",
+    "subjectUserName": "Giuliani, Walter",
+    "positionId": "abe82f1d-db90-4c22-a1c3-70b15297fd3c",
+    "positionTitle": "Analista Rischio",
+    "dimension": "OVERALL",
+    "score": 78.54,
+    "payload": {
+     "source_id": "bfb868d2-2833-4d80-adb9-795c18594090",
+     "source_table": "skill_gap_analyses",
+     "analysis_type": "individual_role",
+     "coverage_score": 65.84,
+     "proficiency_score": 75.37
+    },
+    "computedAt": "2026-05-13T00:00:00.000Z",
+    "createdAt": "2026-06-03T20:50:57.274Z"
+   }
+  ],
+  "total": 1
+ }
+}

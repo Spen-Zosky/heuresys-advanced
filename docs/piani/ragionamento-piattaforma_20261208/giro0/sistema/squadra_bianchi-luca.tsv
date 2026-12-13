@@ -1,0 +1,16 @@
+persona	anno_nascita	assunzione	livello	posizione	in_posizione_dal	unita	tipo_unita	unita_madre	divisione	funzione_controllo	guida_unita	ultima_valutazione	voto	potenziale	fascia	ral
+Rossi, Cristina	1987	2011-07-09	3A3L	Specialista Pagamenti	2026-08-04	Direzione Pagamenti	DEPARTMENT	Divisione Operations	Divisione Operations			2025-12-31	4.90	HIGH	PR-2	50942.00
+Conte, Tatiana	1984	2011-10-19	3A3L	Specialista Pagamenti	2026-08-04	Direzione Pagamenti	DEPARTMENT	Divisione Operations	Divisione Operations			2025-12-31	2.98	MEDIUM	PR-2	50782.00
+Marchetti, Ilaria	1981	2022-05-09	3A3L	Specialista Pagamenti	2026-08-04	Direzione Pagamenti	DEPARTMENT	Divisione Operations	Divisione Operations			2025-12-31	2.80	LOW	PR-2	45822.00
+De Rosa, Andrea	1989	2020-04-30	3A2L	Specialista Pagamenti	2020-04-30	Direzione Pagamenti	DEPARTMENT	Divisione Operations	Divisione Operations			2025-12-31	3.29	MEDIUM	PR-3	38909.00
+Ferri, Cristina	1993	2017-02-04	3A2L	Specialista Pagamenti	2006-02-23	Direzione Pagamenti	DEPARTMENT	Divisione Operations	Divisione Operations			2025-12-31	2.68	MEDIUM	PR-3	38420.00
+Ferri, Giuseppe	1990	2017-09-01	QD3	Responsabile della Direzione Pagamenti	2026-08-04	Direzione Pagamenti	DEPARTMENT	Divisione Operations	Divisione Operations		Direzione Pagamenti	2026-06-30	4.06	MEDIUM	MG-2	71476.00
+Caputo, Tommaso	1976	2003-07-17	3A2L	Specialista Back Office	2006-06-30	Direzione Back Office	DEPARTMENT	Divisione Operations	Divisione Operations			2025-12-31	3.13	MEDIUM	PR-3	41421.00
+Martini, Elisa	1988	2020-08-04	3A3L	Specialista Back Office	2026-08-04	Direzione Back Office	DEPARTMENT	Divisione Operations	Divisione Operations			2025-12-31	3.22	LOW	PR-2	46763.00
+Lombardi, Federica	1979	2009-11-03	3A3L	Specialista Back Office	2026-08-04	Direzione Back Office	DEPARTMENT	Divisione Operations	Divisione Operations			2025-12-31	3.66	HIGH	PR-2	51154.00
+Caruso, Tommaso	1980	2003-08-06	3A3L	Specialista Back Office	2026-08-04	Direzione Back Office	DEPARTMENT	Divisione Operations	Divisione Operations			2025-12-31	3.79	LOW	PR-2	54663.00
+Villa, Paolo	1978	2015-10-06	3A2L	Addetto Mantenimento Conti	2015-10-06	Direzione Back Office	DEPARTMENT	Divisione Operations	Divisione Operations			2025-12-31	4.27	MEDIUM	PR-3	37770.00
+Bruno, Ilaria	1995	2024-01-07	3A2L	Specialista Back Office	2006-02-25	Direzione Back Office	DEPARTMENT	Divisione Operations	Divisione Operations			2025-12-31	3.24	MEDIUM	PR-3	38749.00
+Mancini, Giorgio	1980	2010-07-15	3A2L	Addetto Chiusura Conti	2013-05-11	Direzione Back Office	DEPARTMENT	Divisione Operations	Divisione Operations			2025-12-31	3.76	HIGH	PR-3	40245.00
+Ferri, Luca	1997	2022-11-20	3A2L	Specialista Back Office	2006-01-28	Direzione Back Office	DEPARTMENT	Divisione Operations	Divisione Operations			2025-12-31	3.02	MEDIUM	PR-3	38523.00
+Caputo, Roberta	1986	2018-04-01	QD3	Responsabile della Direzione Back Office	2026-08-04	Direzione Back Office	DEPARTMENT	Divisione Operations	Divisione Operations		Direzione Back Office	2026-06-30	4.90	MEDIUM	MG-2	73200.00

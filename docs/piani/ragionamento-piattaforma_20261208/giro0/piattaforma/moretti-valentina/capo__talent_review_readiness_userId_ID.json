@@ -1,0 +1,127 @@
+{
+ "vista": "capo",
+ "profilo": "MANAGER",
+ "chi": "Martini, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/talent-review/readiness?userId=d9afa171-4c89-4c73-9f37-24acd5a7d828",
+ "stato": 200,
+ "ms": 14,
+ "raccolto_il": "2026-12-08T04:05:08.745Z",
+ "corpo": {
+  "items": [
+   {
+    "readinessScoreId": "235ef357-7f3b-426f-ba2d-5721032d2b68",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "d9afa171-4c89-4c73-9f37-24acd5a7d828",
+    "subjectUserName": "Moretti, Valentina",
+    "positionId": "7fe6f928-7ce2-4edb-b442-51d2ef59e088",
+    "positionTitle": "Operatore Titoli",
+    "horizon": "NOT_READY",
+    "value": 15,
+    "payload": {
+     "legacy": {
+      "source_id": "78a6b8c2-0a19-40d8-b8d4-3f190803022c",
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_3_plus_years"
+     }
+    },
+    "computedAt": "2026-06-03T20:53:49.563Z",
+    "createdAt": "2026-06-03T20:53:49.563Z"
+   }
+  ],
+  "total": 1,
+  "equita": {
+   "esito": "NON_SUPERATO",
+   "raccomandabile": false,
+   "metodo": "equita-quattro-quinti@1.1.0",
+   "soglia": 0.8,
+   "minimoGruppo": 5,
+   "esitoFavorevole": "PRONTO_ENTRO_6_MESI",
+   "persone": 42,
+   "tratti": [
+    {
+     "tratto": "GENERE",
+     "esito": "NON_SUPERATO",
+     "rapporto": 0.6,
+     "gruppoMenoFavorito": "MALE",
+     "gruppoPiuFavorito": "FEMALE",
+     "gruppi": [
+      {
+       "gruppo": "FEMALE",
+       "quota": 0.15,
+       "confrontato": true
+      },
+      {
+       "gruppo": "MALE",
+       "quota": 0.09,
+       "confrontato": true
+      }
+     ]
+    },
+    {
+     "tratto": "ETA",
+     "esito": "NON_SUPERATO",
+     "rapporto": 0.48,
+     "gruppoMenoFavorito": "DA_30_A_39",
+     "gruppoPiuFavorito": "DA_40_A_49",
+     "gruppi": [
+      {
+       "gruppo": "DA_30_A_39",
+       "quota": 0.07,
+       "confrontato": true
+      },
+      {
+       "gruppo": "DA_40_A_49",
+       "quota": 0.14,
+       "confrontato": true
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "NAZIONALITA",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "IT",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "STATO_CIVILE",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "MARRIED",
+       "quota": null,
+       "confrontato": false
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    }
+   ],
+   "ingressi": [
+    "readiness_level"
+   ],
+   "ingressiProtetti": [],
+   "ingressiVicini": [],
+   "calcolatoIl": "2026-12-08T04:05:08.741Z"
+  }
+ }
+}

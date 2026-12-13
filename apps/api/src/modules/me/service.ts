@@ -19,6 +19,7 @@ import type {
   NotificationPreferencesResponse, UpdateNotificationPreferenceBody,
   MeSurveysResponse, MeSurveyDetail, SubmitMeSurveyResponseBody, SubmitMeSurveyResult,
 } from "@heuresys/shared";
+import { PAGINE_SPENTE } from "@heuresys/shared";
 import { NotificationTypeSchema } from "@heuresys/shared";
 import * as repo from "./repository.js";
 import * as goalsRepo from "../goals/repository.js";
@@ -208,7 +209,8 @@ export const meService = {
       return almenoUnaCellaAperta(dominiCheAprono, daFiltrare);
     };
     const verdicts = rows.map((i) => ({ row: i, allowed: canOpen(i) }));
-    const visible = verdicts.filter((v) => v.row.isActive && v.allowed).map((v) => v.row);
+    // Giro 1 del ragionamento (8/12/2026): le pagine dei giudizi spenti non si offrono (PAGINE_SPENTE).
+    const visible = verdicts.filter((v) => v.row.isActive && v.allowed && !PAGINE_SPENTE.has(v.row.route ?? "")).map((v) => v.row);
     return {
       perspectives: UI_PERSPECTIVES.map((p) => ({
         code: p.code,
@@ -459,7 +461,7 @@ export const meService = {
 
   /** #27 (S1018): own evidence (I17). Private continuous feedback excluded (safe default). */
   async getEvidence(actor: SelfActor, types: string | undefined, limit: number, offset: number) {
-    return evidenceRepo.listEvidenceForSubject(pool, actor.userId, types ? types.split(",").map((s) => s.trim()).filter(Boolean) as Parameters<typeof evidenceRepo.listEvidenceForSubject>[2] : [], false, limit, offset);
+    return evidenceRepo.listEvidenceForSubject(pool, actor.userId, types ? types.split(",").map((s) => s.trim()).filter(Boolean) as Parameters<typeof evidenceRepo.listEvidenceForSubject>[2] : [], false, limit, offset, true);
   },
 
   async listAssessments(actor: SelfActor) {

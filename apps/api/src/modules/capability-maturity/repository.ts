@@ -4,8 +4,8 @@
  *
  * READS: loadMaturityInputs gathers the per-org-unit MLCE composite (from
  * sys_capability_scores, ORG_UNIT) + the per-user gate metrics from live data —
- * KPI achievement (sys_user_kpi_evidence measured/target), succession readiness
- * (sys_succession_readiness_scores), skill-gap segment (sys_skill_gap_scores) —
+ * KPI achievement (sys_user_kpi_evidence measured/target), declared succession readiness
+ * (sys_successor_candidates; il calcolo e il divario sono spenti dal giro 1) —
  * plus the OU tree + PRIMARY-ACTIVE assignments so the service can aggregate the
  * gate metrics over each OU's SUBTREE incumbents (consistent with the composite).
  * WRITES: replaceMaturity is a bounded per-tenant delete-then-insert (D-18).
@@ -23,12 +23,12 @@ export interface MaturityInputs {
   assignments: Array<{ userId: string; positionId: string }>;
   composites: Array<{ ouId: string; value: number; coverage: number }>;
   kpiByUser: Map<string, number>;     // achievement 0..1
-  readyUsers: Set<string>;            // latest readiness in {READY_NOW, READY_6_MONTHS}
-  majorGapUsers: Set<string>;         // latest skill-gap segment = MAJOR_GAP
+  readyUsers: Set<string>;            // declared succession candidates READY_NOW / READY_6_MONTHS
+  majorGapUsers: Set<string> | null;  // null = divario di competenze spento (giro 1): cancello non valutabile
 }
 
 export async function loadMaturityInputs(tenantId: string, q: Queryable = pool): Promise<MaturityInputs> {
-  const [orgUnits, positions, assignments, composites, kpi, ready, majorGap] = await Promise.all([
+  const [orgUnits, positions, assignments, composites, kpi, ready] = await Promise.all([
     q.query<{ id: string; parent_id: string | null; name: string | null }>(
       `SELECT organization_unit_id AS id, organization_unit_parent_id AS parent_id, organization_unit_name AS name
          FROM sys.sys_organization_units WHERE organization_unit_tenant_id = $1 AND organization_unit_is_active`, [tenantId]),
@@ -59,15 +59,13 @@ export async function loadMaturityInputs(tenantId: string, q: Queryable = pool):
        )
        SELECT uid, avg(ach) AS achievement FROM latest WHERE ach IS NOT NULL GROUP BY uid`, [tenantId]),
     q.query<{ uid: string }>(
-      `SELECT DISTINCT succession_readiness_score_user_id AS uid
-         FROM sys.sys_succession_readiness_scores
-        WHERE succession_readiness_score_tenant_id = $1
-          AND succession_readiness_score_horizon IN ('READY_NOW','READY_6_MONTHS')`, [tenantId]),
-    q.query<{ uid: string }>(
-      `SELECT DISTINCT ON (skill_gap_score_user_id) skill_gap_score_user_id AS uid, skill_gap_score_segment AS segment
-         FROM sys.sys_skill_gap_scores
-        WHERE skill_gap_score_tenant_id = $1
-        ORDER BY skill_gap_score_user_id, skill_gap_score_computed_at DESC`, [tenantId]),
+      // Giro 1 del ragionamento (8/12/2026): la prontezza CALCOLATA è spenta per tutti; vale la
+      // prontezza DICHIARATA nelle tavole di successione (candidature non ritirate).
+      `SELECT DISTINCT successor_candidate_user_id AS uid
+         FROM sys.sys_successor_candidates
+        WHERE successor_candidate_tenant_id = $1
+          AND successor_candidate_status IN ('CANDIDATE','CONFIRMED')
+          AND successor_candidate_readiness_level IN ('READY_NOW','READY_6_MONTHS')`, [tenantId]),
   ]);
 
   return {
@@ -77,9 +75,9 @@ export async function loadMaturityInputs(tenantId: string, q: Queryable = pool):
     composites: composites.rows.map((c) => ({ ouId: c.ou_id, value: Number(c.value), coverage: Number(c.coverage) })),
     kpiByUser: new Map(kpi.rows.map((r) => [r.uid, Number(r.achievement)])),
     readyUsers: new Set(ready.rows.map((r) => r.uid)),
-    majorGapUsers: new Set(
-      (majorGap.rows as Array<{ uid: string; segment: string }>).filter((r) => r.segment === "MAJOR_GAP").map((r) => r.uid),
-    ),
+    // Il divario di competenze è spento (giro 1): nessuno è contato, e il cancello che lo usa
+    // non si valuta (vedi `deriveLevel`), invece di passare da solo con zero.
+    majorGapUsers: null,
   };
 }
 

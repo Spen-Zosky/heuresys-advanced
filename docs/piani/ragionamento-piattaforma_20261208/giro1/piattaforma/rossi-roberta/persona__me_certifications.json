@@ -1,0 +1,126 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Rossi, Roberta",
+ "metodo": "GET",
+ "path": "/v1/me/certifications",
+ "stato": 200,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T06:29:44.401Z",
+ "corpo": {
+  "items": [
+   {
+    "userCertificationId": "87b5755e-5572-5c96-bb77-258d2b435e94",
+    "name": "Certificazione EFPA European Financial Advisor (MiFID II)",
+    "issuer": "EFPA Italia",
+    "issuedDate": "2026-01-25",
+    "expiresDate": "2031-02-10",
+    "credentialId": "EFPA-EFA-3D8156CE",
+    "documentUri": null,
+    "metadata": {
+     "storia36": "C4",
+     "rinnovo_di": "db4dd9c6-2bff-4139-88a5-7c8f695af764",
+     "progressivo": 2
+    },
+    "createdAt": "2026-07-28T13:39:14.438Z",
+    "updatedAt": "2026-07-28T13:39:14.438Z"
+   },
+   {
+    "userCertificationId": "23d2affb-b85b-43cc-8aa0-e3e5bfdeb170",
+    "name": "GDPR Data Protection Officer",
+    "issuer": "TUV",
+    "issuedDate": "2025-04-24",
+    "expiresDate": "2028-08-14",
+    "credentialId": "CRED-00ab77d2-b3e2",
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "validity_months": "24",
+     "verification_status": "unverified",
+     "legacy_employee_certification_id": "4e9ed277-448f-4a74-b286-18a095daa40a"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "fef47b07-8de9-4eda-b048-979abcc38101",
+    "name": "Chartered Financial Analyst (CFA)",
+    "issuer": "CFA Institute",
+    "issuedDate": "2024-12-16",
+    "expiresDate": "2028-06-05",
+    "credentialId": null,
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "verification_status": "unverified",
+     "legacy_employee_certification_id": "0e238553-a93b-4649-b1e6-eb8208401214"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "49473bdc-91ad-5933-88e3-039e5ee6f93f",
+    "name": "Sicurezza Base D.Lgs 81/08",
+    "issuer": "INAIL",
+    "issuedDate": "2023-07-19",
+    "expiresDate": "2028-07-30",
+    "credentialId": "ATT-07ABBA87DF",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 2
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "8583ab5d-5769-54b9-9595-d60651d7db5d",
+    "name": "Certificazione EFPA European Financial Advisor (MiFID II)",
+    "issuer": "EFPA Italia",
+    "issuedDate": "2021-02-02",
+    "expiresDate": "2026-02-11",
+    "credentialId": "EFPA-EFA-3D8156CE",
+    "documentUri": null,
+    "metadata": {
+     "storia36": "C4",
+     "rinnovo_di": "db4dd9c6-2bff-4139-88a5-7c8f695af764",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T13:39:14.438Z",
+    "updatedAt": "2026-07-28T13:39:14.438Z"
+   },
+   {
+    "userCertificationId": "fcf1bf8d-3933-59b9-a5de-995cef9127d0",
+    "name": "Sicurezza Base D.Lgs 81/08",
+    "issuer": "INAIL",
+    "issuedDate": "2018-07-16",
+    "expiresDate": "2023-08-01",
+    "credentialId": "ATT-FC2DB2BDDF",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "db4dd9c6-2bff-4139-88a5-7c8f695af764",
+    "name": "Certificazione EFPA European Financial Advisor (MiFID II)",
+    "issuer": "EFPA Italia",
+    "issuedDate": "2016-02-14",
+    "expiresDate": "2021-02-12",
+    "credentialId": "EFPA-EFA-3D8156CE",
+    "documentUri": null,
+    "metadata": {},
+    "createdAt": "2026-07-21T21:21:41.251Z",
+    "updatedAt": "2026-07-21T21:21:41.251Z"
+   }
+  ],
+  "total": 7
+ }
+}

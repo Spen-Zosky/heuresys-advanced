@@ -1,66 +1,45 @@
 /**
  * apps/web/tests/e2e/insights-succession-readiness.spec.ts
  *
- * cap③ data-mining · P2 slice B — LIVE DATA E2E for /insights/succession-readiness.
- * A PLATFORM_ADMIN loads the page; the table is fed by GET /v1/insights/succession-readiness
- * (live sys_succession_readiness_scores, already populated). Asserts the page count matches
- * the live API total, rows render, and the per-feature explainability panel opens.
- * The recompute button (insights:admin) is asserted present but NOT clicked — it would
- * re-score the whole tenant (covered by the API integration test instead).
+ * cap③ data-mining · P2 slice B — la pagina /insights/succession-readiness della prontezza calcolata.
+ *
+ * Giro 1 del ragionamento (decisione di Enzo dell'8/12/2026, piano
+ * docs/piani/ragionamento-piattaforma_20261208/GIRO1.md): la prontezza calcolata è SPENTA per
+ * tutti. Era una somiglianza, diceva «pronto» a quasi tutti e indicava posti inferiori a chi guida
+ * una struttura. Restano le tavole di successione dichiarate dalle persone (/career-succession). I
+ * due casi di prima diventano due prove dello stesso fatto, una per attore: la rotta risponde 410
+ * `JUDGMENT_SWITCHED_OFF`, la pagina dice perché senza righe né spiegazione, e la scheda non si
+ * offre più dalla pagina della carriera.
+ * La versione di prima si recupera con
+ * `git show 0b33faf~1:apps/web/tests/e2e/insights-succession-readiness.spec.ts`.
  */
 
-import { cifra } from "./cifra";
 import { test, expect } from "@playwright/test";
 import { storageStateFor } from "./fixtures";
+import { attendiPaginaSpenta, attendiRottaSpenta, attendiSchedaAssente } from "./spenti";
 
 test.describe.configure({ retries: 1 });
 
-test.describe("cap③ insights /insights/succession-readiness — live data", () => {
+test.describe("cap③ insights /insights/succession-readiness — spenta, col mandato di piattaforma", () => {
   test.use({ storageState: storageStateFor("platformAdmin") });
 
-  test("renders live succession-readiness scores + per-feature explainability", async ({ page }) => {
-    const resp = await page.request.get("/api/v1/insights/succession-readiness");
-    expect(resp.ok()).toBeTruthy();
-    const body = (await resp.json()) as { items: unknown[]; total: number };
-    expect(body.items.length).toBeGreaterThan(0);
-
-    await page.goto("/insights/succession-readiness", { waitUntil: "domcontentloaded", timeout: 60_000 });
-    await expect(page.getByTestId("readiness-page")).toBeVisible({ timeout: 45_000 });
-
-    // the page count reflects the live API total
-    await expect(page.getByTestId("readiness-count")).toContainText(cifra(body.total));
-
-    // rows render; admin recompute control present (not clicked — it re-scores everyone)
-    await expect(page.getByTestId("readiness-row").first()).toBeVisible();
-    await expect(page.getByTestId("readiness-recompute")).toBeVisible();
-
-    // ⚠ #219 F2/B — il caso si rovescia, ed è il gemello di quello su `/insights/skill-gap`:
-    // una firma sola, due sintomi. ADR-0032 / #124 D4 mascherano `features` sotto il solo
-    // mandato di piattaforma (il modello è deterministico, e `features[].raw` porta
-    // `compBandPct`: la spiegazione di un punteggio EVALUATION farebbe passare dati
-    // COMPENSATION dalla porta di servizio). Misurato il 2026-08-23 sugli stessi 468
-    // punteggi: piattaforma → 0 con features, 468 dichiarate `masked`; mandato HR → 468
-    // con features, 3 fattori sul primo. Rovesciato, è il PRESIDIO del mask.
-    await page.getByTestId("readiness-row-select").first().click();
-    await expect(page.getByTestId("readiness-explain")).toBeVisible();
-    expect(await page.getByTestId("readiness-feature").count()).toBe(0);
+  test("la pagina mostra lo stato spento PRONTEZZA_CALCOLATA, senza tabella né ricalcolo", async ({ page }) => {
+    await attendiRottaSpenta(page.request, "/v1/insights/succession-readiness", "PRONTEZZA_CALCOLATA");
+    await attendiPaginaSpenta(page, "/insights/succession-readiness", "PRONTEZZA_CALCOLATA");
+    await expect(page.getByTestId("readiness-row")).toHaveCount(0);
+    await expect(page.getByTestId("readiness-recompute")).toHaveCount(0);
+    await expect(page.getByTestId("readiness-explain")).toHaveCount(0);
   });
 });
 
-/** #219 F2/B — la spiegazione provata da chi ha il diritto di vederla (I20: TENANT_ADMIN
- *  è un mandato HR). Senza, rovesciare il caso sopra lascerebbe un buco: «non rende» e
- *  «rende solo a chi deve» resterebbero indistinguibili. */
-test.describe("cap③ insights /insights/succession-readiness — la spiegazione, a chi la può vedere", () => {
+/** Prima: «la spiegazione, a chi la può vedere». Oggi il mandato HR (I20) prova che lo
+ *  spegnimento vale per tutti, e che la scheda non compare più accanto a /career-succession. */
+test.describe("cap③ insights /insights/succession-readiness — spenta anche col mandato HR", () => {
   test.use({ storageState: storageStateFor("tenantAdmin") });
 
-  test("il mandato HR vede i contributi per-feature", async ({ page }) => {
-    await page.goto("/insights/succession-readiness", { waitUntil: "domcontentloaded", timeout: 60_000 });
-    await expect(page.getByTestId("readiness-page")).toBeVisible({ timeout: 45_000 });
-    await expect(page.getByTestId("readiness-row").first()).toBeVisible();
-
-    await page.getByTestId("readiness-row-select").first().click();
-    await expect(page.getByTestId("readiness-explain")).toBeVisible();
-    await expect(page.getByTestId("readiness-feature").first()).toBeVisible();
-    expect(await page.getByTestId("readiness-feature").count()).toBeGreaterThan(1);
+  test("il mandato HR vede lo stato spento, e la scheda non si offre da /career-succession", async ({ page }) => {
+    await attendiPaginaSpenta(page, "/insights/succession-readiness", "PRONTEZZA_CALCOLATA");
+    await expect(page.getByTestId("readiness-feature")).toHaveCount(0);
+    await attendiSchedaAssente(page, "/career-succession", "career-page", "/insights/succession-readiness");
   });
 });

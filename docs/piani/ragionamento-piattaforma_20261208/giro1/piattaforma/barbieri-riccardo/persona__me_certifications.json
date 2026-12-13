@@ -1,0 +1,184 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Barbieri, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/me/certifications",
+ "stato": 200,
+ "ms": 24,
+ "raccolto_il": "2026-12-08T06:14:37.730Z",
+ "corpo": {
+  "items": [
+   {
+    "userCertificationId": "bbfbc778-dda7-5b93-9fcf-ee8396d1f007",
+    "name": "Addetto primo soccorso - gruppo B (DM 388/2003)",
+    "issuer": "INAIL",
+    "issuedDate": "2026-07-27",
+    "expiresDate": "2029-07-30",
+    "credentialId": "ATT-E4456FC6E0",
+    "documentUri": null,
+    "metadata": {
+     "storia36": "C4",
+     "rinnovo_di": "fa058128-2a45-5b54-971e-c60c9b765699",
+     "progressivo": 1
+    },
+    "createdAt": "2026-08-08T15:08:23.224Z",
+    "updatedAt": "2026-08-08T15:08:23.224Z"
+   },
+   {
+    "userCertificationId": "0d26b211-3752-5d61-b78f-eef131374be0",
+    "name": "Addetto primo soccorso - gruppo B (DM 388/2003)",
+    "issuer": "INAIL",
+    "issuedDate": "2026-07-15",
+    "expiresDate": "2029-07-30",
+    "credentialId": "ATT-5088AE4938",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 3
+    },
+    "createdAt": "2026-08-15T14:35:46.675Z",
+    "updatedAt": "2026-08-15T14:35:46.675Z"
+   },
+   {
+    "userCertificationId": "c3a7486a-837d-490f-b28b-460875a10cfd",
+    "name": "GDPR Data Protection Officer",
+    "issuer": "TUV",
+    "issuedDate": "2025-12-18",
+    "expiresDate": "2028-05-22",
+    "credentialId": "CRED-ac8e29fd-b3e2",
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "validity_months": "24",
+     "verification_status": "verified",
+     "legacy_employee_certification_id": "5fd997ca-fe10-4ada-b7de-c39a3b57443c"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "89419e0f-8ece-5d99-8903-453893ff67c0",
+    "name": "Sicurezza Base D.Lgs 81/08",
+    "issuer": "INAIL",
+    "issuedDate": "2025-03-10",
+    "expiresDate": "2030-03-23",
+    "credentialId": "ATT-7D8F2109C0",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 2
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "2664307b-5af3-4934-b2ff-5448d15fd24d",
+    "name": "Certified Anti-Money Laundering Specialist (CAMS)",
+    "issuer": "ACAMS",
+    "issuedDate": "2025-02-02",
+    "expiresDate": "2027-03-09",
+    "credentialId": null,
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "storia36_repair": "C4-monotonia",
+     "validity_months": "36",
+     "verification_status": "unverified",
+     "legacy_employee_certification_id": "33c0568c-3087-4348-b8e7-7f58f6ae6a9d"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-07-28T12:37:20.787Z"
+   },
+   {
+    "userCertificationId": "a9dc0ed9-6dba-4eda-9a8a-9ddd07548d4b",
+    "name": "Certified Anti-Money Laundering Specialist (CAMS)",
+    "issuer": "ACAMS",
+    "issuedDate": "2025-01-20",
+    "expiresDate": "2027-02-24",
+    "credentialId": null,
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "validity_months": "36",
+     "verification_status": "unverified",
+     "legacy_employee_certification_id": "f049c956-dcf3-4c9e-b96a-4c4eac69f80d"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "54327e32-b45e-4c59-aa9d-a3e2fc00955a",
+    "name": "Antiriciclaggio AML Specialist",
+    "issuer": "AICOM",
+    "issuedDate": "2024-12-29",
+    "expiresDate": "2027-08-20",
+    "credentialId": "CRED-ac8e29fd-8a56",
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "validity_months": "24",
+     "verification_status": "unverified",
+     "legacy_employee_certification_id": "eca6e391-a116-45b7-9eba-ff240542082d"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "fa058128-2a45-5b54-971e-c60c9b765699",
+    "name": "Addetto primo soccorso - gruppo B (DM 388/2003)",
+    "issuer": "INAIL",
+    "issuedDate": "2023-07-22",
+    "expiresDate": "2026-07-31",
+    "credentialId": "ATT-E4456FC6E0",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 2
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "b4e976e1-dca4-56e0-aaf7-a40d6c4ee9dc",
+    "name": "Addetto primo soccorso - gruppo B (DM 388/2003)",
+    "issuer": "INAIL",
+    "issuedDate": "2020-08-01",
+    "expiresDate": "2023-08-01",
+    "credentialId": "ATT-7ECCA84863",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "49f4576d-d6fc-5816-a106-112d0c270249",
+    "name": "Sicurezza Base D.Lgs 81/08",
+    "issuer": "INAIL",
+    "issuedDate": "2020-03-25",
+    "expiresDate": "2025-03-24",
+    "credentialId": "ATT-B176831CBB",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   }
+  ],
+  "total": 10
+ }
+}

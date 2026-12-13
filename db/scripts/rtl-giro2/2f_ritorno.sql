@@ -24,6 +24,14 @@ DELETE FROM sys.sys_job_postings x USING staging.rtl_giro2_undo u
  WHERE u.onda = '2f' AND u.tabella = 'sys_job_postings' AND x.posting_id = u.chiave;
 DELETE FROM sys.sys_job_requisitions x USING staging.rtl_giro2_undo u
  WHERE u.onda = '2f' AND u.tabella = 'sys_job_requisitions' AND x.requisition_id = u.chiave;
+DELETE FROM sys.sys_position_skill_requirements x USING staging.rtl_giro2_undo u
+ WHERE u.onda = '2f' AND u.tabella = 'sys_position_skill_requirements' AND x.position_skill_requirement_id = u.chiave;
+DELETE FROM sys.sys_position_kpi_requirements x USING staging.rtl_giro2_undo u
+ WHERE u.onda = '2f' AND u.tabella = 'sys_position_kpi_requirements' AND x.position_kpi_requirement_id = u.chiave;
+DELETE FROM sys.sys_position_learning_requirements x USING staging.rtl_giro2_undo u
+ WHERE u.onda = '2f' AND u.tabella = 'sys_position_learning_requirements' AND x.position_learning_requirement_id = u.chiave;
+DELETE FROM sys.sys_positions x USING staging.rtl_giro2_undo u
+ WHERE u.onda = '2f' AND u.tabella = 'sys_positions' AND x.position_id = u.chiave;
 DELETE FROM staging.rtl_giro2_undo WHERE onda = '2f';
 SELECT ' ok ritorno 2f' AS esito;
 COMMIT;

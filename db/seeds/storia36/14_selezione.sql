@@ -260,6 +260,10 @@ BEGIN
   -- formazione richiesti (senza, la vista v_pip_completeness li segnalava vuoti
   -- e le pagine del posto non avevano niente da mostrare). Copia generica per
   -- colonne, così una colonna aggiunta domani a queste tabelle viene copiata.
+  -- Si copia solo in un posto nuovo che in quella tabella non ha ancora niente:
+  -- il profilo nasce dal modello, poi vive per conto suo (il giro 2 del 13/12/2026
+  -- rifà i requisiti di tutte le posizioni, e ricopiare dal modello a ogni corsa
+  -- avrebbe sommato i requisiti nuovi del modello a quelli del posto).
   DECLARE
     t     text;
     pk    text;
@@ -280,6 +284,7 @@ BEGIN
            FROM sys.sys_positions p
            JOIN sys.%1$I r ON r.position_id = (p.position_metadata->>''modello_position_id'')::uuid
           WHERE p.position_tenant_id = $2 AND p.position_metadata->>''storia36'' = ''C13''
+            AND NOT EXISTS (SELECT 1 FROM sys.%1$I x WHERE x.position_id = p.position_id)
          ON CONFLICT DO NOTHING',
         t, pk, cols, (SELECT string_agg('r.' || x, ', ') FROM unnest(string_to_array(cols, ', ')) x))
       USING c_ns, c_rtl;

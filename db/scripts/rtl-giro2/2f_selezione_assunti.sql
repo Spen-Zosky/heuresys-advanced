@@ -10,7 +10,7 @@
 -- non tutti i seed). È idempotente (uuid v5 su chiavi naturali, ON CONFLICT DO NOTHING).
 --
 -- Giornale: staging.rtl_giro2_undo (onda '2f'): campo 'ins' per ogni riga nuova delle sette tabelle
--- della selezione, campo 'consenso_stato' per un candidato che c'era già e che il seed aggiorna (una
+-- della selezione (e, per difesa, dei posti nuovi e dei loro requisiti, che in produzione esistono già), campo 'consenso_stato' per un candidato che c'era già e che il seed aggiorna (una
 -- persona già candidata in una selezione interna: il consenso va alla candidatura più vecchia, lo stato
 -- a HIRED); il ritorno (2f_ritorno.sql) toglie le prime e rimette le seconde. Resta la riga di
 -- staging.storia36_runs che il seed scrive per ogni corsa: è il registro delle corse della storia.
@@ -34,7 +34,14 @@ UNION ALL SELECT 'sys_candidates', candidate_id FROM sys.sys_candidates WHERE ca
 UNION ALL SELECT 'sys_candidate_applications', application_id FROM sys.sys_candidate_applications WHERE application_tenant_id = :'rtl'
 UNION ALL SELECT 'sys_interviews', interview_id FROM sys.sys_interviews WHERE interview_tenant_id = :'rtl'
 UNION ALL SELECT 'sys_interview_feedback', feedback_id FROM sys.sys_interview_feedback WHERE feedback_tenant_id = :'rtl'
-UNION ALL SELECT 'sys_job_offers', offer_id FROM sys.sys_job_offers WHERE offer_tenant_id = :'rtl';
+UNION ALL SELECT 'sys_job_offers', offer_id FROM sys.sys_job_offers WHERE offer_tenant_id = :'rtl'
+UNION ALL SELECT 'sys_positions', position_id FROM sys.sys_positions WHERE position_tenant_id = :'rtl'
+UNION ALL SELECT 'sys_position_skill_requirements', r.position_skill_requirement_id FROM sys.sys_position_skill_requirements r
+            JOIN sys.sys_positions x ON x.position_id = r.position_id WHERE x.position_tenant_id = :'rtl'
+UNION ALL SELECT 'sys_position_kpi_requirements', r.position_kpi_requirement_id FROM sys.sys_position_kpi_requirements r
+            JOIN sys.sys_positions x ON x.position_id = r.position_id WHERE x.position_tenant_id = :'rtl'
+UNION ALL SELECT 'sys_position_learning_requirements', r.position_learning_requirement_id FROM sys.sys_position_learning_requirements r
+            JOIN sys.sys_positions x ON x.position_id = r.position_id WHERE x.position_tenant_id = :'rtl';
 
 CREATE TEMP TABLE g2f_cand AS
 SELECT candidate_id AS id,
@@ -52,7 +59,14 @@ SELECT '2f', n.t, n.id, 'ins', NULL, NULL
         UNION ALL SELECT 'sys_candidate_applications', application_id FROM sys.sys_candidate_applications WHERE application_tenant_id = :'rtl'
         UNION ALL SELECT 'sys_interviews', interview_id FROM sys.sys_interviews WHERE interview_tenant_id = :'rtl'
         UNION ALL SELECT 'sys_interview_feedback', feedback_id FROM sys.sys_interview_feedback WHERE feedback_tenant_id = :'rtl'
-        UNION ALL SELECT 'sys_job_offers', offer_id FROM sys.sys_job_offers WHERE offer_tenant_id = :'rtl') n
+        UNION ALL SELECT 'sys_job_offers', offer_id FROM sys.sys_job_offers WHERE offer_tenant_id = :'rtl'
+        UNION ALL SELECT 'sys_positions', position_id FROM sys.sys_positions WHERE position_tenant_id = :'rtl'
+        UNION ALL SELECT 'sys_position_skill_requirements', r.position_skill_requirement_id FROM sys.sys_position_skill_requirements r
+                    JOIN sys.sys_positions x ON x.position_id = r.position_id WHERE x.position_tenant_id = :'rtl'
+        UNION ALL SELECT 'sys_position_kpi_requirements', r.position_kpi_requirement_id FROM sys.sys_position_kpi_requirements r
+                    JOIN sys.sys_positions x ON x.position_id = r.position_id WHERE x.position_tenant_id = :'rtl'
+        UNION ALL SELECT 'sys_position_learning_requirements', r.position_learning_requirement_id FROM sys.sys_position_learning_requirements r
+                    JOIN sys.sys_positions x ON x.position_id = r.position_id WHERE x.position_tenant_id = :'rtl') n
  WHERE NOT EXISTS (SELECT 1 FROM g2f_prima p WHERE p.t = n.t AND p.id = n.id)
 ON CONFLICT DO NOTHING;
 -- Candidati che c'erano già e che il seed ha aggiornato (consenso alla candidatura più vecchia, stato HIRED).

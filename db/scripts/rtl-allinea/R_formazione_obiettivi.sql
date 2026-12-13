@@ -732,7 +732,7 @@ INSERT INTO bs VALUES
 ('M322',85.5,99.6,NULL),
 ('M327',95,NULL,NULL);
 INSERT INTO sys.sys_kpi_targets (kpi_target_id, kpi_target_tenant_id, kpi_target_kpi_id, kpi_target_position_id, kpi_target_period_start, kpi_target_period_end, kpi_target_target_value, kpi_target_minimum_value, kpi_target_stretch_value, kpi_target_unit, kpi_target_metadata)
-SELECT gen_random_uuid(), '86ba7a65-217f-48ba-8ce5-5c09b40a66b0', k.kpi_definition_id, r.pos, DATE '2026-01-01', DATE '2026-12-31', COALESCE(b.obiettivo, (b.minimo+b.massimo)/2, b.minimo, b.massimo), b.minimo, b.massimo, k.kpi_definition_unit, '{"allinea":"R"}'::jsonb
+SELECT gen_random_uuid(), '86ba7a65-217f-48ba-8ce5-5c09b40a66b0', k.kpi_definition_id, r.pos, DATE '2026-01-01', DATE '2026-12-31', COALESCE(b.obiettivo, (b.minimo+b.massimo)/2, b.minimo, b.massimo), CASE WHEN m.direzione='RIDURRE' THEN b.massimo ELSE b.minimo END, CASE WHEN m.direzione='RIDURRE' THEN b.minimo ELSE b.massimo END, k.kpi_definition_unit, '{"allinea":"R"}'::jsonb
 FROM bs b JOIN mt m ON m.id=b.metrica JOIN sys.sys_kpi_definitions k ON k.kpi_definition_code='TJB-'||m.id AND k.kpi_definition_tenant_id='86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
 JOIN ob o ON o.id=m.obiettivo JOIN rap r ON r.codice=o.ruolo_corsa
 WHERE NOT EXISTS (SELECT 1 FROM sys.sys_kpi_targets t WHERE t.kpi_target_kpi_id=k.kpi_definition_id AND t.kpi_target_position_id=r.pos AND t.kpi_target_period_start=DATE '2026-01-01');

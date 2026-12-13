@@ -16,7 +16,7 @@ test.describe("MVP-2a pipelines — live data", () => {
   test("/seed-acquisition/runs renders run list (empty state OK)", async ({ page }) => {
     await page.goto("/seed-acquisition/runs");
     await expect(page.getByTestId("seed-runs-page")).toBeVisible();
-    await expect(page.getByTestId("seed-runs-count")).toContainText(/\d+\s+run/);
+    await expect(page.getByTestId("seed-runs-count")).toContainText(/\d+\s+esecuzioni/);
   });
 
   // ⚠ RIMOSSO IL 2026-08-19 (#211 F3, famiglia ③ del triage): qui c'era un caso su
@@ -31,10 +31,17 @@ test.describe("MVP-2a pipelines — live data", () => {
   // Se un giorno la pagina tornasse, tornera' col proprio caso: non si tiene in vita questo
   // per tenere il posto.
 
+});
+
+test.describe("MVP-2a pipelines — /gaps, il mandato HR", () => {
+  // 000563 (Enzo, 2026-12-07): i divari di competenze delle persone sono del mandato HR,
+  // non dell'amministratore del tenant (ADR-0067).
+  test.use({ storageState: storageStateFor("hrManager") });
+
   test("/gaps shows severity summary and full list", async ({ page }) => {
     await page.goto("/gaps");
     await expect(page.getByTestId("gaps-page")).toBeVisible();
-    await expect(page.getByTestId("gaps-count")).toContainText(/\d+\s+gap/);
+    await expect(page.getByTestId("gaps-count")).toContainText(/\d+\s+divari/);
     // 4 severity counter cards always render.
     await expect(page.getByTestId("gaps-severity-CRITICAL")).toBeVisible();
     await expect(page.getByTestId("gaps-severity-HIGH")).toBeVisible();
@@ -52,7 +59,7 @@ test.describe("MVP-2a pipelines — live data", () => {
   test("/gaps severity counters sum to the real total, not to the fetched page", async ({ page }) => {
     await page.goto("/gaps");
     await expect(page.getByTestId("gaps-page")).toBeVisible();
-    await expect(page.getByTestId("gaps-count")).toContainText(/\d+\s+gap/);
+    await expect(page.getByTestId("gaps-count")).toContainText(/\d+\s+divari/);
 
     const badge = await page.getByTestId("gaps-count").innerText();
     const total = Number((/(\d[\d.,\s]*)/.exec(badge)?.[1] ?? "0").replace(/[.,\s]/g, ""));

@@ -90,6 +90,7 @@ import { userTargetPositionsRoutes } from "./modules/user-target-positions/route
 import { organizationUnitHistoryRoutes } from "./modules/organization-unit-history/routes.js";
 import { ghostUnitsRoutes } from "./modules/ghost-units/routes.js";
 import { cockpitRoutes } from "./modules/cockpit/routes.js";
+import { contestiRoutes } from "./modules/contesti/routes.js";
 import { hierarchyLevelsRoutes } from "./modules/hierarchy-levels/routes.js";
 import { successionPoolsRoutes } from "./modules/succession-pools/routes.js";
 import { successorCandidatesRoutes } from "./modules/successor-candidates/routes.js";
@@ -564,6 +565,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
   await app.register(organizationUnitHistoryRoutes, { prefix: "/v1/organization-unit-history" });
   await app.register(ghostUnitsRoutes, { prefix: "/v1/ghost-units" });
   await app.register(cockpitRoutes, { prefix: "/v1/cockpit" });
+  await app.register(contestiRoutes, { prefix: "/v1/contesti" });
   await app.register(hierarchyLevelsRoutes, { prefix: "/v1/hierarchy-levels" });
   await app.register(successionPoolsRoutes, { prefix: "/v1/succession-pools" });
   await app.register(successorCandidatesRoutes, { prefix: "/v1/successor-candidates" });

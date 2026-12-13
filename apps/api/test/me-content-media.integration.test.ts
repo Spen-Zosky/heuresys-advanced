@@ -12,7 +12,7 @@ import { loginRaw } from "./helpers/login.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 
 const PWD = TEST_PERSONA_PASSWORD;
-const AUTHOR = "federica.marchetti@rtl-bank.org"; // TENANT_ADMIN (RTL) — content:update/publish
+const AUTHOR = "responsabile-hr@collaudo.invalid"; // HRMS_MANAGER di RTL: content:update/publish (000560 li toglie a TENANT_ADMIN)
 const EMPLOYEE = "tommaso.fiore@rtl-bank.org"; // USER (RTL) — me:content:read only
 const CROSS_TENANT = "platform-test-admin@collaudo.invalid"; // PLATFORM_ADMIN, tenant HEURESYS (≠ RTL)
 const PFX = "[me-media-it]";

@@ -19,7 +19,7 @@ async function leggi<T>(request: APIRequestContext, path: string): Promise<T> {
 }
 
 test.describe("Direttore HR", () => {
-  test.use({ storageState: storageStateFor("tenantAdmin") });
+  test.use({ storageState: storageStateFor("hrManager") });
 
   test("carriere: le schede mostrano la gestione di percorsi, bacini e candidati", async ({ page }) => {
     await page.goto("/career-succession", { waitUntil: "domcontentloaded", timeout: 60_000 });
@@ -36,7 +36,13 @@ test.describe("Direttore HR", () => {
     await expect(riga).toBeVisible({ timeout: 45_000 });
     await riga.getByRole("button").first().click();
     await expect(page.getByTestId("raci-assign")).toBeVisible({ timeout: 30_000 });
-    const prima = await page.getByTestId("raci-drill-row").count();
+    // Si conta dal totale che dà l'API (il distintivo), non dalle righe a video: la tabella pagina a
+    // 25 righe, e su un processo con 25 unità o più la riga nuova finisce in un'altra pagina.
+    const sezione = page.getByTestId("raci-drill");
+    const totale = async () =>
+      Number(((await page.getByTestId("raci-drill-count").innerText()).match(/\d[\d.]*/)?.[0] ?? "0").replace(/\./g, ""));
+    await expect(page.getByTestId("raci-drill-count")).toBeVisible({ timeout: 30_000 });
+    const prima = await totale();
     const unita = page.getByTestId("raci-assign-unit");
     await expect(unita.locator("option").nth(1)).toBeAttached({ timeout: 30_000 });
     const nomeUnita = ((await unita.locator("option").nth(1).textContent()) ?? "").trim();
@@ -46,7 +52,10 @@ test.describe("Direttore HR", () => {
       page.waitForResponse((r) => r.url().includes("/v1/organization-unit-processes") && r.request().method() === "POST" && r.ok()),
       page.getByTestId("raci-assign-submit").click(),
     ]);
-    await expect(page.getByTestId("raci-drill-row")).toHaveCount(prima + 1, { timeout: 30_000 });
+    await expect.poll(totale, { timeout: 30_000 }).toBe(prima + 1);
+    // Tutte le righe in una pagina, così la riga nuova si trova qualunque sia la sua posizione.
+    const pagine = sezione.getByTestId("table-pagination");
+    if (await pagine.count()) await pagine.locator("select").selectOption("100");
     page.once("dialog", (d) => void d.accept());
     // Si toglie SOLO la riga appena creata: l'unità scelta non aveva un ruolo nel processo (il menu
     // esclude le già assegnate), quindi la riga con il suo nome è una sola ed è nostra.
@@ -56,7 +65,7 @@ test.describe("Direttore HR", () => {
       page.waitForResponse((r) => r.url().includes("/v1/organization-unit-processes/") && r.request().method() === "DELETE" && r.ok()),
       nuova.getByTestId("raci-remove").click(),
     ]);
-    await expect(page.getByTestId("raci-drill-row")).toHaveCount(prima, { timeout: 30_000 });
+    await expect.poll(totale, { timeout: 30_000 }).toBe(prima);
   });
 
   test("valutazioni: i cicli che possono avanzare mostrano il comando di fase", async ({ page, request }) => {

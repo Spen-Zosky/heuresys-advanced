@@ -19,10 +19,10 @@ test.describe("compensation intelligence — comp & reward read panels (#32 A/L7
   // difetto che era invece il rispetto di una regola.
   //
   // Chi prova il CONTENUTO di un calcolo economico deve avere il mandato per vederlo:
-  // `tenantAdmin` (TENANT_ADMIN) e' HR-mandato per I20. Che al mandato tecnico i valori
+  // `hrManager` (HRMS_MANAGER) e' il mandato HR per I20 (ADR-0067, 000560). Che al mandato tecnico i valori
   // restino trattenuti e' una prova a se', qui sotto — perche' quella e' la regola, non un
   // caso da evitare.
-  test.use({ storageState: storageStateFor("tenantAdmin") });
+  test.use({ storageState: storageStateFor("hrManager") });
 
   test("renders the six dormant-data read panels over the live compensation tables", async ({ page }) => {
     await page.goto("/compensation-intelligence");

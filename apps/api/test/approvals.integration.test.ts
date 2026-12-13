@@ -87,16 +87,16 @@ async function inboxCount(stepId: string): Promise<number> {
 beforeAll(async () => {
   suite = await buildTestApp();
   admin = await login(suite, "platform-test-admin@collaudo.invalid");
-  federica = await login(suite, "federica.marchetti@rtl-bank.org");
+  federica = await login(suite, "responsabile-hr@collaudo.invalid");
   paolo = await login(suite, "paolo.caputo@rtl-bank.org");
   tommaso = await login(suite, "tommaso.fiore@rtl-bank.org");
 
   const ids = await pool.query<{ user_id: string; user_email: string }>(
     `SELECT user_id, user_email FROM sys.sys_users WHERE user_email = ANY($1)`,
-    [["federica.marchetti@rtl-bank.org", "paolo.caputo@rtl-bank.org", "tommaso.fiore@rtl-bank.org", "platform-test-admin@collaudo.invalid"]],
+    [["responsabile-hr@collaudo.invalid", "paolo.caputo@rtl-bank.org", "tommaso.fiore@rtl-bank.org", "platform-test-admin@collaudo.invalid"]],
   );
   const byEmail = new Map(ids.rows.map((r) => [r.user_email, r.user_id]));
-  federicaId = byEmail.get("federica.marchetti@rtl-bank.org")!;
+  federicaId = byEmail.get("responsabile-hr@collaudo.invalid")!;
   paoloId = byEmail.get("paolo.caputo@rtl-bank.org")!;
   adminId = byEmail.get("platform-test-admin@collaudo.invalid")!;
 
@@ -134,7 +134,7 @@ describe("generic approval runtime API (3.3 slice-D)", () => {
     const detail = await getDetail(paolo, req.approvalRequestId);
     expect(detail.steps).toHaveLength(2);
     expect(detail.createdByEmail).toBe("paolo.caputo@rtl-bank.org");
-    expect(stepOf(detail, federicaId).approverEmail).toBe("federica.marchetti@rtl-bank.org");
+    expect(stepOf(detail, federicaId).approverEmail).toBe("responsabile-hr@collaudo.invalid");
 
     // Both approvers got an actionable inbox task for THEIR step (the reuse seam).
     const inbox = await pool.query<{ c: string }>(

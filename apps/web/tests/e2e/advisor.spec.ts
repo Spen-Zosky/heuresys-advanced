@@ -1,7 +1,7 @@
 /**
  * apps/web/tests/e2e/advisor.spec.ts — #58 F/F4.
  *
- * LIVE-DATA-E2E-ONLY: un TENANT_ADMIN (federica.marchetti@rtl-bank.org, ha
+ * LIVE-DATA-E2E-ONLY: il mandato HR (valentina.conti, profilo HRMS_MANAGER dopo l.onda 1; ha
  * org_director:read) apre /org-director/advisor, alimentata da GET /v1/advisor/suggestions
  * sui dati vivi di RTL Bank.
  *
@@ -20,14 +20,14 @@ import { comeAVideo } from "./cifra";
 import { test, expect } from "@playwright/test";
 import { storageStateFor, PERSONAS, API_BASE, completeApiLogin } from "./fixtures";
 
-test.use({ storageState: storageStateFor("tenantAdmin") });
+test.use({ storageState: storageStateFor("hrManager") });
 test.describe.configure({ retries: 1 });
 
 /** Le raccomandazioni come le calcola l'API: la pagina si confronta con queste, non con letterali. */
 async function fetchAdvisor(request: import("@playwright/test").APIRequestContext, percorso = "/v1/advisor/suggestions") {
   // ADR-0066: chi ha più profili sceglie il profilo dopo il login; `completeApiLogin` fa MFA e
-  // scelta del profilo dichiarato in PERSONAS (TENANT_ADMIN), come la configurazione delle sessioni.
-  await completeApiLogin(request, PERSONAS.tenantAdmin.email);
+  // scelta del profilo dichiarato in PERSONAS (HRMS_MANAGER, onda 1), come la configurazione delle sessioni.
+  await completeApiLogin(request, PERSONAS.hrManager.email);
   return leggiApi(request, percorso);
 }
 

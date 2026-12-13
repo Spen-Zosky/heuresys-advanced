@@ -35,7 +35,7 @@ test.describe("cap③ insights /insights/succession-readiness — spenta, col ma
 /** Prima: «la spiegazione, a chi la può vedere». Oggi il mandato HR (I20) prova che lo
  *  spegnimento vale per tutti, e che la scheda non compare più accanto a /career-succession. */
 test.describe("cap③ insights /insights/succession-readiness — spenta anche col mandato HR", () => {
-  test.use({ storageState: storageStateFor("tenantAdmin") });
+  test.use({ storageState: storageStateFor("hrManager") });
 
   test("il mandato HR vede lo stato spento, e la scheda non si offre da /career-succession", async ({ page }) => {
     await attendiPaginaSpenta(page, "/insights/succession-readiness", "PRONTEZZA_CALCOLATA");

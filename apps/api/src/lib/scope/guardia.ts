@@ -36,6 +36,8 @@ export const ROTTE_SENZA_PERMESSO: Readonly<Record<string, string>> = {
     "secondo fattore della propria sessione: agisce solo sull'utente autenticato (o sul login in corso), con limite di frequenza",
   "GET /v1/auth/sessions/current":
     "dati della propria sessione: richiede l'autenticazione e risponde solo sull'utente che chiama",
+  "GET /v1/contesti/risorse-umane":
+    "il permesso dipende dalla pagina di contesto che la mostra: basta uno dei permessi dei contesti, lo applica il servizio con FORBIDDEN",
   "GET /v1/dashboard/catalog":
     "il permesso dipende dalla famiglia del cruscotto: il servizio filtra riga per riga e nega con FORBIDDEN",
   "GET /v1/dashboard/catalog/:code":

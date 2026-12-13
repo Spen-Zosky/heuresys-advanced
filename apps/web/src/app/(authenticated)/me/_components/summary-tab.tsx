@@ -36,7 +36,7 @@ export function MeSummaryTab() {
         <h1 className="text-2xl font-semibold tracking-tight text-foreground" data-testid="me-greeting">
           {t("landing.greeting", { name: corrente.data?.firstName?.trim() || profile.data?.displayName || profile.data?.email || "…" })}
         </h1>
-        <p className="text-sm text-muted-foreground" data-testid="me-email">{profile.data?.email ?? ""}</p>
+        <p className="text-sm text-muted-foreground" data-testid="me-email" data-grezzo>{profile.data?.email ?? ""}</p>
         <p className="text-sm text-muted-foreground" data-testid="me-roles">
           {t("landing.rolesLabel", { roles: profile.data?.roles.map((r) => t(`shell:roles.${r}`, { defaultValue: r })).join(", ") ?? "—" })}
         </p>

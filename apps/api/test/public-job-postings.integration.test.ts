@@ -9,7 +9,7 @@
  * a un estraneo l'esistenza di un annuncio interno. Senza il caso negativo questo file
  * proverebbe solo che «qualcosa si vede», non che si vede SOLO cio' che e' pubblico.
  *
- * I dati nascono VIA API con un login reale (federica.marchetti, mandato HR su RTL Bank):
+ * I dati nascono VIA API con un login reale (responsabile-hr di collaudo, HRMS_MANAGER di RTL Bank: 000560 toglie requisition:manage a TENANT_ADMIN):
  * requisizione → annuncio → pubblicazione. Si ripuliscono in afterAll per cascata.
  */
 
@@ -49,7 +49,7 @@ async function post(url: string, payload: Record<string, unknown>, method: "POST
 describe("/v1/public/job-postings (pubblico)", () => {
   beforeAll(async () => {
     suite = await buildTestApp();
-    const r = await loginRaw(suite.app, "federica.marchetti@rtl-bank.org", TEST_PERSONA_PASSWORD);
+    const r = await loginRaw(suite.app, "responsabile-hr@collaudo.invalid", TEST_PERSONA_PASSWORD);
     const cookies = new Map<string, string>();
     for (const c of r.cookies) cookies.set(c.name, c.value);
     hr = { cookies, csrfToken: (r.json() as { csrfToken: string }).csrfToken };

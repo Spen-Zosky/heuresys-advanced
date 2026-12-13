@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -16,6 +15,7 @@ import {
   useActivePositions, useRequisitions,
 } from "@/lib/recruiting";
 import { NomeOppure } from "@/components/senza-nome";
+import { Riferimento } from "@/components/scheda-rapida";
 import { Leggibile } from "@/lib/leggibile";
 
 const SELECT_CLASS =
@@ -174,8 +174,9 @@ export default function RequisitionsPage() {
                   {/* C3: la posizione è ciò che si legge; il codice della richiesta resta accanto */}
                   <td className="px-4 py-2">
                     <div className="font-medium">
-                      {/* C12: la posizione apre la sua pagina */}
-                      {r.positionId ? <Link href={`/positions/${r.positionId}`} className="hover:underline"><NomeOppure nome={r.positionTitle} id={r.positionId} /></Link> : <NomeOppure nome={r.positionTitle} id={r.positionId} />}
+                      {/* Navigazione A + C (7/12): la posizione sta in un altro gruppo (Organizzazione › Struttura), quindi si
+                          ispeziona qui, nella scheda rapida; «Apri la posizione» porta alla pagina con «Torna a». */}
+                      {r.positionId ? <Riferimento tipo="posizione" id={r.positionId}><NomeOppure nome={r.positionTitle} id={r.positionId} /></Riferimento> : <NomeOppure nome={r.positionTitle} id={r.positionId} />}
                     </div>
                     <div className="text-xs text-muted-foreground" data-testid="requisition-row-code" data-grezzo>{r.code}</div>
                   </td>

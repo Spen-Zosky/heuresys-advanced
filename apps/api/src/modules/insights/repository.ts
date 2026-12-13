@@ -26,6 +26,9 @@ export type DbConnector = Pool | PoolClient;
 export interface ScopeFilter {
   tenantId: string | null;
   teamPositionIds: string[];
+  /** [collaudo B, P1.5] TEAM: il filtro per posizioni vale anche con l'elenco vuoto (perimetro
+   *  vuoto = niente, non l'intero tenant). Assente = comportamento di prima (TENANT o piattaforma). */
+  teamOnly?: boolean;
   isPlatformScope: boolean;
   /** ADR-0027 F3 organizational allow-list (subject user ids). undefined = no id restriction
    *  (PLATFORM → all; HR-mandated → whole tenant); an empty array yields no rows. */
@@ -82,7 +85,7 @@ function userScopeClause(scope: ScopeFilter): { sql: string; params: unknown[] }
   if (scope.isPlatformScope) return { sql: personaInForza("u"), params: [] };
   const params: unknown[] = [scope.tenantId];
   const clauses = ["u.user_tenant_id = $1", personaInForza("u")];
-  if (scope.teamPositionIds.length > 0) {
+  if (scope.teamOnly || scope.teamPositionIds.length > 0) {
     params.push(scope.teamPositionIds);
     clauses.push(`a.user_position_assignment_position_id = ANY($${params.length}::uuid[])`);
   }
@@ -340,7 +343,7 @@ function readScopeClause(scope: ScopeFilter): { sql: string; params: unknown[] }
   if (scope.isPlatformScope) return { sql: personaInForza("u"), params: [] };
   const params: unknown[] = [scope.tenantId];
   const clauses = ["fr.flight_risk_score_tenant_id = $1", personaInForza("u")];
-  if (scope.teamPositionIds.length > 0) {
+  if (scope.teamOnly || scope.teamPositionIds.length > 0) {
     params.push(scope.teamPositionIds);
     clauses.push(`a.user_position_assignment_position_id = ANY($${params.length}::uuid[])`);
   }
@@ -643,7 +646,7 @@ export async function readReadinessScores(q: DbConnector, scope: ScopeFilter): P
   if (!scope.isPlatformScope) {
     params.push(scope.tenantId);
     const clauses = ["sr.succession_readiness_score_tenant_id = $1", personaInForza("u")];
-    if (scope.teamPositionIds.length > 0) {
+    if (scope.teamOnly || scope.teamPositionIds.length > 0) {
       params.push(scope.teamPositionIds);
       clauses.push(`a.user_position_assignment_position_id = ANY($${params.length}::uuid[])`);
     }
@@ -698,7 +701,7 @@ export async function readSkillGapScores(q: DbConnector, scope: ScopeFilter): Pr
   if (!scope.isPlatformScope) {
     params.push(scope.tenantId);
     const clauses = ["sg.skill_gap_score_tenant_id = $1", personaInForza("u")];
-    if (scope.teamPositionIds.length > 0) {
+    if (scope.teamOnly || scope.teamPositionIds.length > 0) {
       params.push(scope.teamPositionIds);
       clauses.push(`a.user_position_assignment_position_id = ANY($${params.length}::uuid[])`);
     }

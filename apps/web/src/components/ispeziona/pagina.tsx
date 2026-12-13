@@ -117,7 +117,7 @@ function VisteIspeziona({ soggetto }: { soggetto: Soggetto }) {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="min-w-0"><h2 className="truncate text-lg font-semibold">{soggetto.titolo}</h2></div>
+        <div className="min-w-0"><h2 className="break-words text-lg font-semibold">{soggetto.titolo}</h2></div>
         <div className="flex items-center gap-2">
           <button type="button" onClick={() => void copia()} data-testid="ispeziona-copia" className="rounded-control border border-border bg-card px-3 py-1.5 text-sm font-medium hover:bg-muted">{t("ispeziona.copiaNote")}</button>
           {copiate === "si" ? <span className="text-xs text-muted-foreground" role="status">{t("ispeziona.copiate")}</span> : null}

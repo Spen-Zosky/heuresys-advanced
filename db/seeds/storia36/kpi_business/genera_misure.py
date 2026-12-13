@@ -28,7 +28,9 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-VERSIONE = "v1"
+# v2 dal 2026-12-11: traiettoria ancorata al calendario (revisione di #785, N5); i valori cambiano
+# rispetto a v1, quindi una storia caricata con v1 si distingue dall'origine delle misure.
+VERSIONE = "v2"
 ORIGINE = f"storia RTL 36 mesi, misure di business ({VERSIONE})"
 
 # codice: (posizioni, cadenza, partenza, arrivo, stagionalità, rumore, decimali, minimo, massimo, nota)
@@ -158,30 +160,57 @@ def seme(codice):
     return int(hashlib.sha256(f"STORIA36::KPIM::{codice}".encode()).hexdigest()[:16], 16)
 
 
-def serie(codice, prof, elenco):
+# La traiettoria sta sul calendario, non sulla finestra chiesta: allungare la storia o
+# chiederne un pezzo non cambia nessun valore già generato (revisione #785, nota N5).
+TRAIETTORIA_DA, TRAIETTORIA_MESI = "2023-12", 35
+
+
+def _indice(mese):
+    y, m = map(int, mese.split("-"))
+    y0, m0 = map(int, TRAIETTORIA_DA.split("-"))
+    return (y - y0) * 12 + (m - m0)
+
+
+def _base(p0, p1, mese):
+    t = min(1.0, max(0.0, _indice(mese) / TRAIETTORIA_MESI))
+    return p0 + (p1 - p0) * (1 - (1 - t) ** 1.6)  # si muove di più all'inizio, poi si assesta
+
+
+def _rnd(codice, mese):
+    """Il rumore di un mese dipende solo da indicatore e mese."""
+    return random.Random(seme(f"{codice}::{mese}"))
+
+
+def _ancora_semestrale(mese):
+    """L'ultimo maggio o novembre fino al mese: lì una misura semestrale si rinnova."""
+    y, m = map(int, mese.split("-"))
+    if m >= 11:
+        return f"{y:04d}-11"
+    if m >= 5:
+        return f"{y:04d}-05"
+    return f"{y - 1:04d}-11"
+
+
+def valore(codice, prof, mese):
     _pos, cad, p0, p1, stag, rum, dec, lo, hi, _nota = prof
-    rnd = random.Random(seme(codice))
-    n = len(elenco)
-    out = {}
-    ultimo = None
-    for i, mese in enumerate(elenco):
-        t = i / max(1, n - 1)
-        base = p0 + (p1 - p0) * (1 - (1 - t) ** 1.6)  # si muove di più all'inizio, poi si assesta
-        mm = int(mese[5:])
-        if cad == "Z":
-            v = 0.0
-        elif cad == "Q":
-            v = float(round(base + rnd.uniform(-0.6, 0.6))) if mm in (3, 6, 9, 12) else float(min(1, round(base)) if mm in (2, 5, 8, 11) else 0)
-        elif cad == "S":
-            if ultimo is None or mm in (5, 11):
-                ultimo = base + rnd.gauss(0, rum)
-            v = ultimo
-        else:
-            picco = stag if mm in (8, 12) else (stag / 2 if mm in (7, 1) else 0.0)
-            v = base * (1 + picco) + rnd.gauss(0, rum)
-        v = max(lo, min(hi, v))
-        out[mese] = round(v, dec) if dec else float(round(v))
-    return out
+    base = _base(p0, p1, mese)
+    mm = int(mese[5:])
+    if cad == "Z":
+        v = 0.0
+    elif cad == "Q":
+        v = float(round(base + _rnd(codice, mese).uniform(-0.6, 0.6))) if mm in (3, 6, 9, 12) else float(min(1, round(base)) if mm in (2, 5, 8, 11) else 0)
+    elif cad == "S":
+        a = _ancora_semestrale(mese)
+        v = _base(p0, p1, a) + _rnd(codice, a).gauss(0, rum)
+    else:
+        picco = stag if mm in (8, 12) else (stag / 2 if mm in (7, 1) else 0.0)
+        v = base * (1 + picco) + _rnd(codice, mese).gauss(0, rum)
+    v = max(lo, min(hi, v))
+    return round(v, dec) if dec else float(round(v))
+
+
+def serie(codice, prof, elenco):
+    return {mese: valore(codice, prof, mese) for mese in elenco}
 
 
 def main(argv):

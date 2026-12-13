@@ -38,11 +38,14 @@ export async function attoreDaEmail(chi: string): Promise<{ userId: string; tena
   const persona = u.rows[0]!;
   const grants = await getUserRoleGrants(pool, persona.id);
   const roles = [...new Set(grants.map((g) => g.roleCode))] as RoleCode[];
+  // Un permesso ritirato con data (ADR-0035, colonna revoked_at) non vale più: la riga resta per la
+  // storia ma non concede niente, come nella cache dei permessi del server.
   const perm = await pool.query(
     `SELECT 1 FROM sys.sys_auth_role_permissions rp
        JOIN sys.sys_auth_roles r ON r.auth_role_id = rp.auth_role_id
        JOIN sys.sys_auth_permissions p ON p.auth_permission_id = rp.auth_permission_id
-      WHERE p.auth_permission_code = 'kpi:update' AND r.auth_role_code = ANY($1::text[]) LIMIT 1`, [roles]);
+      WHERE p.auth_permission_code = 'kpi:update' AND r.auth_role_code = ANY($1::text[])
+        AND rp.revoked_at IS NULL LIMIT 1`, [roles]);
   if (perm.rowCount === 0) throw new Error(`${chi} non ha il permesso kpi:update: l'import non parte`);
   return { userId: persona.id, tenantId: persona.t, roles };
 }

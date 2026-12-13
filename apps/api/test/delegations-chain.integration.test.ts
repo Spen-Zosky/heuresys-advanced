@@ -23,7 +23,7 @@ import {
 import { delegationChainUserIds, orgSubtreeUserIds, ownUnitIds } from "../src/lib/scope/org.js";
 import { cognomeNomeSql } from "../src/lib/nome-persona-sql.js";
 
-const AMMINISTRA = "federica.marchetti@rtl-bank.org";
+const AMMINISTRA = "responsabile-hr@collaudo.invalid";
 
 let t: TestApp;
 let capo: Attore;

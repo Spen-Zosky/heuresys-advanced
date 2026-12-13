@@ -22,6 +22,7 @@ senzaCacheDiSessione();
 
 const PLATFORM_ADMIN = "platform-test-admin@collaudo.invalid";
 const TENANT_ADMIN = "governo@collaudo.invalid";
+const DPO = "dpo@collaudo.invalid"; // nucleo GDPR del tenant (000423): esporta e cancella
 const MANAGER = "paolo.caputo@rtl-bank.org";
 const EMPLOYEE = "tommaso.fiore@rtl-bank.org";
 const SUITE = `GDPR_${randomUUID().slice(0, 8).toUpperCase()}`;
@@ -287,21 +288,39 @@ describe("D-14 F3/F4 GDPR tooling", () => {
     expect(declared, "nessuna colonna dichiarata come omessa: la proiezione non sta girando").toBe(true);
   });
 
-  it("admin export: TENANT_ADMIN exports an in-tenant subject; MANAGER (no gdpr perm) gets 403", { timeout: 60_000 }, async () => {
+  it("admin export: the DPO exports an in-tenant subject; TENANT_ADMIN and MANAGER get 403 (000560)", { timeout: 60_000 }, async () => {
     const subj = await pool.query<{ user_id: string }>(
       `SELECT user_id FROM sys.sys_users WHERE lower(user_email) = lower($1)`,
       [EMPLOYEE],
     );
     const subjectId = subj.rows[0]!.user_id;
 
-    const ta = await login(suite, TENANT_ADMIN);
+    const dpo = await login(suite, DPO);
     const ok = await suite.app.inject({
+      method: "POST",
+      url: `/v1/gdpr/users/${subjectId}/export`,
+      headers: headers(dpo),
+      payload: {},
+    });
+    expect(ok.statusCode).toBe(200);
+
+    // ADR-0067 e 000560: l'amministratore del tenant è un mandato tecnico, non esporta né
+    // cancella i dati di una persona. Prima di 000560 qui rispondeva 200.
+    const ta = await login(suite, TENANT_ADMIN);
+    const vietato = await suite.app.inject({
       method: "POST",
       url: `/v1/gdpr/users/${subjectId}/export`,
       headers: headers(ta),
       payload: {},
     });
-    expect(ok.statusCode).toBe(200);
+    expect(vietato.statusCode).toBe(403);
+    const cancella = await suite.app.inject({
+      method: "POST",
+      url: `/v1/gdpr/users/${subjectId}/erasure`,
+      headers: headers(ta),
+      payload: { dryRun: true },
+    });
+    expect(cancella.statusCode).toBe(403);
 
     const mgr = await login(suite, MANAGER);
     const ko = await suite.app.inject({

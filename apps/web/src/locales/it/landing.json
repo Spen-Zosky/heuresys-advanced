@@ -16,7 +16,7 @@
     },
     "explain": {
       "title": "Spiegabile per costruzione",
-      "body": "Ogni raccomandazione (successione, flight-risk, gap) è deterministica e auditabile davanti a un regolatore. Niente black-box."
+      "body": "Ogni raccomandazione dichiara i fatti su cui poggia, la data del dato e ciò che non si sa: un giudizio che non ha superato una prova sui dati resta spento. Niente black-box."
     },
     "position": {
       "title": "Modello position-centric",

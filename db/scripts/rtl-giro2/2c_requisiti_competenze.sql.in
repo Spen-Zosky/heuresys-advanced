@@ -1,0 +1,206 @@
+-- Giro 2, onda 2c (Enzo 13/12/2026): mansioni, requisiti essenziali e competenze di RTL Bank coerenti fra loro.
+-- GENERATO da genera_2c.py a partire da questo modello (2c_requisiti_competenze.sql.in) e dalla fotografia dati/*.psv: non si modifica a mano.
+-- Regole C1-C4 in testa a genera_2c.py. Giornale: staging.rtl_giro2_undo (onda '2c'); ritorno: 2c_ritorno.sql.
+-- Prima di questo script deve essere in produzione la 000096 che non rideriva i requisiti di RTL quando esiste
+-- staging.rtl_giro2_requisiti: altrimenti il deploy successivo rimetterebbe i requisiti tolti. La guardia lo controlla.
+-- Non cambia: persone, posizioni (salvo la mansione), competenze che nessuna posizione chiede, evidenze.
+\set ON_ERROR_STOP on
+\set rtl '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+BEGIN;
+SET LOCAL TimeZone = 'Europe/Rome';
+
+CREATE TABLE IF NOT EXISTS staging.rtl_giro2_undo (
+  salvato_il timestamptz NOT NULL DEFAULT now(),
+  onda       text NOT NULL,
+  tabella    text NOT NULL,
+  chiave     uuid NOT NULL,
+  campo      text NOT NULL,
+  prima      jsonb,
+  dopo       jsonb,
+  PRIMARY KEY (onda, tabella, chiave, campo)
+);
+
+CREATE TEMP TABLE g2c_mans(codice text PRIMARY KEY, nome text, seniorita text, famiglia text) ON COMMIT DROP;
+INSERT INTO g2c_mans VALUES
+@@MANSIONI@@;
+CREATE TEMP TABLE g2c_rileg(posizione uuid PRIMARY KEY, prima text, dopo text) ON COMMIT DROP;
+INSERT INTO g2c_rileg VALUES
+@@RILEGA@@;
+CREATE TEMP TABLE g2c_req(posizione uuid, skill uuid, livello text, peso numeric, criticita text, ruolo text, PRIMARY KEY (posizione, skill)) ON COMMIT DROP;
+INSERT INTO g2c_req VALUES
+@@REQUISITI@@;
+CREATE TEMP TABLE g2c_comp(utente uuid, skill uuid, livello text, verificatore uuid, anni numeric, PRIMARY KEY (utente, skill)) ON COMMIT DROP;
+INSERT INTO g2c_comp VALUES
+@@COMPETENZE@@;
+CREATE TEMP TABLE g2c_ver(id uuid, verificata boolean, verificatore uuid) ON COMMIT DROP;
+INSERT INTO g2c_ver VALUES
+@@VERIFICHE@@;
+DELETE FROM g2c_ver WHERE id IS NULL;
+
+CREATE TEMP TABLE g2c_intatto ON COMMIT DROP AS
+SELECT (SELECT count(*) FROM sys.sys_users WHERE user_tenant_id = :'rtl') AS persone,
+       (SELECT count(*) FROM sys.sys_positions WHERE position_tenant_id = :'rtl') AS posizioni,
+       (SELECT count(*) FROM sys.sys_user_skill_evidence WHERE user_skill_evidence_tenant_id = :'rtl') AS evidenze,
+       (SELECT count(*) FROM sys.sys_user_skills s WHERE s.user_skill_tenant_id = :'rtl'
+           AND NOT EXISTS (SELECT 1 FROM g2c_comp c WHERE c.utente = s.user_skill_user_id AND c.skill = s.user_skill_skill_id)
+           AND NOT EXISTS (SELECT 1 FROM g2c_ver v WHERE v.id = s.user_skill_id)) AS competenze_fuori;
+
+DO $g$ DECLARE n int; BEGIN
+  SELECT count(*) INTO n FROM sys.sys_positions WHERE position_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0' AND position_is_active;
+  IF n <> @@N_ATTIVE@@ THEN RAISE EXCEPTION '2c: RTL ha % posizioni attive, il modello @@N_ATTIVE@@: rifare la fotografia', n; END IF;
+  SELECT count(*) INTO n FROM g2c_rileg g JOIN sys.sys_positions p ON p.position_id = g.posizione
+    LEFT JOIN sys.sys_job_roles j ON j.job_role_id = p.position_job_role_id
+   WHERE j.job_role_code IN (g.prima, g.dopo);
+  IF n <> @@N_RILEGATE@@ THEN RAISE EXCEPTION '2c: posizioni da rilegare trovate % su @@N_RILEGATE@@', n; END IF;
+  SELECT count(DISTINCT c.utente) INTO n FROM g2c_comp c JOIN sys.sys_user_position_assignments a
+      ON a.user_position_assignment_user_id = c.utente AND a.user_position_assignment_status = 'ACTIVE';
+  IF n <> @@N_PERSONE@@ THEN RAISE EXCEPTION '2c: persone con un incarico attivo % su @@N_PERSONE@@: rifare la fotografia', n; END IF;
+  SELECT count(*) INTO n FROM g2c_req g WHERE NOT EXISTS (SELECT 1 FROM sys.sys_skills s WHERE s.skill_id = g.skill);
+  IF n > 0 THEN RAISE EXCEPTION '2c: % requisiti su competenze che non esistono', n; END IF;
+  SELECT count(*) INTO n FROM g2c_mans m WHERE NOT EXISTS (SELECT 1 FROM sys.sys_job_families f WHERE f.job_family_code = m.famiglia);
+  IF n > 0 THEN RAISE EXCEPTION '2c: % famiglie di mansioni mancanti', n; END IF;
+  SELECT count(*) INTO n FROM sys.sys_schema_migrations
+   WHERE file_name = '000096_derive_position_skill_requirements.sql' AND sha256 = '@@SHA096@@';
+  IF n <> 1 THEN
+    RAISE EXCEPTION '2c: in questo database la 000096 non è quella che lascia stare i requisiti di RTL (impronta @@SHA096@@): rilasciarla prima';
+  END IF;
+END $g$;
+
+-- Il segno che la 000096 legge: i requisiti di RTL non si derivano più dai pari.
+CREATE TABLE IF NOT EXISTS staging.rtl_giro2_requisiti (
+  posizione uuid NOT NULL, skill uuid NOT NULL, ruolo text NOT NULL, PRIMARY KEY (posizione, skill));
+INSERT INTO staging.rtl_giro2_requisiti SELECT posizione, skill, ruolo FROM g2c_req
+ON CONFLICT (posizione, skill) DO UPDATE SET ruolo = EXCLUDED.ruolo;
+DELETE FROM staging.rtl_giro2_requisiti s WHERE NOT EXISTS (SELECT 1 FROM g2c_req g WHERE g.posizione = s.posizione AND g.skill = s.skill);
+
+-- 1. Mansioni nuove (C1), proprie di RTL.
+WITH nuove AS (
+  INSERT INTO sys.sys_job_roles(job_role_id, job_role_family_id, job_role_code, job_role_name, job_role_description, job_role_seniority_level,
+         job_role_metadata, job_role_tenant_id)
+  SELECT uuid_generate_v5('6f1d2c3a-9b0e-4c55-8a51-2a7e3f0c1d20'::uuid, 'giro2:2c:mansione:' || m.codice), f.job_family_id, m.codice, m.nome,
+         'Mansione di responsabilità di RTL Bank: guida l''unità, non ne svolge il lavoro operativo.', m.seniorita,
+         jsonb_build_object('giro2', 'onda 2c'), :'rtl'
+    FROM g2c_mans m JOIN sys.sys_job_families f ON f.job_family_code = m.famiglia
+   WHERE NOT EXISTS (SELECT 1 FROM sys.sys_job_roles j WHERE j.job_role_code = m.codice AND j.job_role_tenant_id = :'rtl')
+  RETURNING job_role_id)
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo) SELECT '2c', 'sys_job_roles', job_role_id, 'ins' FROM nuove
+ON CONFLICT DO NOTHING;
+
+-- 2. Posizioni sulla mansione giusta (C1).
+CREATE TEMP TABLE g2c_rileg_t ON COMMIT DROP AS
+SELECT p.position_id, p.position_job_role_id AS prima,
+       (SELECT j.job_role_id FROM sys.sys_job_roles j WHERE j.job_role_code = g.dopo
+         ORDER BY (j.job_role_tenant_id IS NULL), j.job_role_id LIMIT 1) AS dopo
+  FROM g2c_rileg g JOIN sys.sys_positions p ON p.position_id = g.posizione;
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2c', 'sys_positions', position_id, 'position_job_role_id', to_jsonb(prima), to_jsonb(dopo) FROM g2c_rileg_t WHERE prima IS DISTINCT FROM dopo
+ON CONFLICT DO NOTHING;
+UPDATE sys.sys_positions p SET position_job_role_id = t.dopo FROM g2c_rileg_t t WHERE p.position_id = t.position_id AND p.position_job_role_id IS DISTINCT FROM t.dopo;
+
+-- 3. Requisiti (C2): escono quelli fuori dal modello (con la loro storia), si correggono quelli che restano, entrano quelli mancanti.
+CREATE TEMP TABLE g2c_via ON COMMIT DROP AS
+SELECT r.position_skill_requirement_id AS id, to_jsonb(r) AS riga,
+       coalesce((SELECT jsonb_agg(to_jsonb(h)) FROM sys.sys_position_skill_requirement_history h
+                  WHERE h.position_skill_requirement_history_psr_id = r.position_skill_requirement_id), '[]'::jsonb) AS storia
+  FROM sys.sys_position_skill_requirements r JOIN sys.sys_positions p ON p.position_id = r.position_id
+ WHERE p.position_tenant_id = :'rtl' AND p.position_is_active
+   AND NOT EXISTS (SELECT 1 FROM g2c_req g WHERE g.posizione = r.position_id AND g.skill = r.skill_id);
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima)
+SELECT '2c', 'sys_position_skill_requirements', id, 'del', jsonb_build_object('riga', riga, 'storia', storia) FROM g2c_via
+ON CONFLICT DO NOTHING;
+DELETE FROM sys.sys_position_skill_requirements r USING g2c_via v WHERE r.position_skill_requirement_id = v.id;
+
+CREATE TEMP TABLE g2c_req_t ON COMMIT DROP AS
+SELECT r.position_skill_requirement_id AS id,
+       jsonb_build_object('livello', r.required_proficiency, 'peso', r.weight, 'criticita', r.criticality, 'metadati', r.position_skill_requirement_metadata) AS prima,
+       jsonb_build_object('livello', g.livello, 'peso', g.peso, 'criticita', g.criticita,
+                          'metadati', (r.position_skill_requirement_metadata - 'derived_by' - 'giro2')
+                                      || jsonb_build_object('giro2', jsonb_build_object('onda', '2c', 'ruolo', g.ruolo,
+                                           'fonte_prima', coalesce(r.position_skill_requirement_metadata ->> 'derived_by',
+                                                                   r.position_skill_requirement_metadata #>> '{giro2,fonte_prima}', 'corsa del datastore'))))
+         AS dopo
+  FROM g2c_req g JOIN sys.sys_position_skill_requirements r ON r.position_id = g.posizione AND r.skill_id = g.skill;
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2c', 'sys_position_skill_requirements', id, 'livello_peso_criticita', prima, dopo FROM g2c_req_t WHERE prima IS DISTINCT FROM dopo
+ON CONFLICT DO NOTHING;
+UPDATE sys.sys_position_skill_requirements r
+   SET required_proficiency = t.dopo ->> 'livello', weight = (t.dopo ->> 'peso')::numeric, criticality = t.dopo ->> 'criticita',
+       position_skill_requirement_metadata = t.dopo -> 'metadati'
+  FROM g2c_req_t t WHERE r.position_skill_requirement_id = t.id AND t.prima IS DISTINCT FROM t.dopo;
+
+WITH nuovi AS (
+  INSERT INTO sys.sys_position_skill_requirements(position_skill_requirement_id, position_id, position_skill_requirement_tenant_id, skill_id,
+         required_proficiency, weight, criticality, position_skill_requirement_metadata)
+  SELECT uuid_generate_v5('6f1d2c3a-9b0e-4c55-8a51-2a7e3f0c1d20'::uuid, 'giro2:2c:requisito:' || g.posizione || ':' || g.skill), g.posizione, :'rtl', g.skill,
+         g.livello, g.peso, g.criticita, jsonb_build_object('giro2', jsonb_build_object('onda', '2c', 'ruolo', g.ruolo, 'fonte_prima', 'requisito del titolo'))
+    FROM g2c_req g
+   WHERE NOT EXISTS (SELECT 1 FROM sys.sys_position_skill_requirements r WHERE r.position_id = g.posizione AND r.skill_id = g.skill)
+  RETURNING position_skill_requirement_id)
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo) SELECT '2c', 'sys_position_skill_requirements', position_skill_requirement_id, 'ins' FROM nuovi
+ON CONFLICT DO NOTHING;
+
+-- 4. Competenze di chi ricopre (C3, C4).
+CREATE TEMP TABLE g2c_comp_t ON COMMIT DROP AS
+SELECT s.user_skill_id AS id,
+       jsonb_build_object('livello', s.user_skill_proficiency, 'fonte', s.user_skill_source, 'verificata', s.user_skill_is_verified,
+                          'verificatore', s.user_skill_verified_by_user_id, 'verificata_il', s.user_skill_verified_at, 'anni', s.user_skill_years_experience) AS prima,
+       jsonb_build_object('livello', c.livello, 'fonte', 'MANAGER_OVERRIDE', 'verificata', c.verificatore IS NOT NULL,
+                          'verificatore', c.verificatore,
+                          'verificata_il', CASE WHEN c.verificatore IS NULL THEN NULL ELSE (DATE '@@VERIFICA_IL@@' + time '18:00') AT TIME ZONE 'Europe/Rome' END,
+                          'anni', greatest(coalesce(s.user_skill_years_experience, 0), c.anni)) AS dopo
+  FROM g2c_comp c JOIN sys.sys_user_skills s ON s.user_skill_user_id = c.utente AND s.user_skill_skill_id = c.skill;
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2c', 'sys_user_skills', id, 'livello_verifica', prima, dopo FROM g2c_comp_t WHERE prima IS DISTINCT FROM dopo
+ON CONFLICT DO NOTHING;
+UPDATE sys.sys_user_skills s
+   SET user_skill_proficiency = t.dopo ->> 'livello', user_skill_source = t.dopo ->> 'fonte', user_skill_is_verified = (t.dopo ->> 'verificata')::boolean,
+       user_skill_verified_by_user_id = (t.dopo ->> 'verificatore')::uuid, user_skill_verified_at = (t.dopo ->> 'verificata_il')::timestamptz,
+       user_skill_years_experience = (t.dopo ->> 'anni')::numeric
+  FROM g2c_comp_t t WHERE s.user_skill_id = t.id AND t.prima IS DISTINCT FROM t.dopo;
+
+WITH nuove AS (
+  INSERT INTO sys.sys_user_skills(user_skill_id, user_skill_tenant_id, user_skill_user_id, user_skill_skill_id, user_skill_proficiency,
+         user_skill_years_experience, user_skill_is_verified, user_skill_verified_by_user_id, user_skill_verified_at, user_skill_source, user_skill_metadata)
+  SELECT uuid_generate_v5('6f1d2c3a-9b0e-4c55-8a51-2a7e3f0c1d20'::uuid, 'giro2:2c:competenza:' || c.utente || ':' || c.skill), :'rtl', c.utente, c.skill, c.livello,
+         c.anni, c.verificatore IS NOT NULL, c.verificatore,
+         CASE WHEN c.verificatore IS NULL THEN NULL ELSE (DATE '@@VERIFICA_IL@@' + time '18:00') AT TIME ZONE 'Europe/Rome' END,
+         'MANAGER_OVERRIDE', jsonb_build_object('giro2', jsonb_build_object('onda', '2c', 'regola', 'C3'))
+    FROM g2c_comp c
+   WHERE NOT EXISTS (SELECT 1 FROM sys.sys_user_skills s WHERE s.user_skill_user_id = c.utente AND s.user_skill_skill_id = c.skill)
+  RETURNING user_skill_id)
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo) SELECT '2c', 'sys_user_skills', user_skill_id, 'ins' FROM nuove
+ON CONFLICT DO NOTHING;
+
+CREATE TEMP TABLE g2c_ver_t ON COMMIT DROP AS
+SELECT s.user_skill_id AS id,
+       jsonb_build_object('verificata', s.user_skill_is_verified, 'verificatore', s.user_skill_verified_by_user_id, 'verificata_il', s.user_skill_verified_at) AS prima,
+       jsonb_build_object('verificata', v.verificata, 'verificatore', CASE WHEN v.verificata THEN v.verificatore END,
+                          'verificata_il', CASE WHEN v.verificata THEN (DATE '@@VERIFICA_IL@@' + time '18:00') AT TIME ZONE 'Europe/Rome' END) AS dopo
+  FROM g2c_ver v JOIN sys.sys_user_skills s ON s.user_skill_id = v.id;
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2c', 'sys_user_skills', id, 'verifica', prima, dopo FROM g2c_ver_t WHERE prima IS DISTINCT FROM dopo
+ON CONFLICT DO NOTHING;
+UPDATE sys.sys_user_skills s
+   SET user_skill_is_verified = (t.dopo ->> 'verificata')::boolean, user_skill_verified_by_user_id = (t.dopo ->> 'verificatore')::uuid,
+       user_skill_verified_at = (t.dopo ->> 'verificata_il')::timestamptz
+  FROM g2c_ver_t t WHERE s.user_skill_id = t.id AND t.prima IS DISTINCT FROM t.dopo;
+
+DO $g$ DECLARE d record; n int; BEGIN
+  SELECT i.persone = (SELECT count(*) FROM sys.sys_users WHERE user_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0') AS p,
+         i.posizioni = (SELECT count(*) FROM sys.sys_positions WHERE position_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0') AS q,
+         i.evidenze = (SELECT count(*) FROM sys.sys_user_skill_evidence WHERE user_skill_evidence_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0') AS e,
+         i.competenze_fuori = (SELECT count(*) FROM sys.sys_user_skills s WHERE s.user_skill_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+              AND NOT EXISTS (SELECT 1 FROM g2c_comp c WHERE c.utente = s.user_skill_user_id AND c.skill = s.user_skill_skill_id)
+              AND NOT EXISTS (SELECT 1 FROM g2c_ver v WHERE v.id = s.user_skill_id)) AS c
+    INTO d FROM g2c_intatto i;
+  IF NOT (d.p AND d.q AND d.e AND d.c) THEN
+    RAISE EXCEPTION '2c: è cambiato ciò che non doveva (persone %, posizioni %, evidenze %, altre competenze %)', d.p, d.q, d.e, d.c;
+  END IF;
+  SELECT count(*) INTO n FROM sys.sys_position_skill_requirements r JOIN sys.sys_positions p ON p.position_id = r.position_id
+   WHERE p.position_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0' AND p.position_is_active
+     AND NOT EXISTS (SELECT 1 FROM g2c_req g WHERE g.posizione = r.position_id AND g.skill = r.skill_id);
+  IF n > 0 THEN RAISE EXCEPTION '2c: % requisiti fuori dal modello sono rimasti', n; END IF;
+END $g$;
+
+SELECT ' ok 2c: giornale ' || count(*) || ' righe (' || string_agg(DISTINCT tabella, ', ') || ')' AS esito FROM staging.rtl_giro2_undo WHERE onda = '2c';
+COMMIT;

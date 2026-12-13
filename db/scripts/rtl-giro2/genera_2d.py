@@ -19,7 +19,8 @@ Regole:
       validità); altrimenti, per una persona su undici circa (scelta deterministica), resta aperta con una
       scadenza, passata per poco meno della metà di queste; per gli altri c'è un completamento nuovo, entro la
       validità e non prima dell'ingresso nel ruolo. Chi è entrato nel ruolo da meno di sei mesi e non ha un
-      completamento valido di un obbligo del ruolo ha l'obbligo aperto, con scadenza a sei mesi dall'ingresso.
+      completamento valido di un obbligo del ruolo ha sei mesi dall'ingresso; chi è nel ruolo da più tempo l'ha già
+      completato più spesso (in proporzione ai giorni passati).
   D4  I requisiti formativi delle posizioni seguono la stessa matrice: obbligatori solo i percorsi degli
       obblighi del ruolo; gli altri restano come consigliati.
 """

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================================
-# db/scripts/rtl-giro2/prova-su-copia.sh — giro 2 del ragionamento, onde 2a0, 2a, 2b, 2c, 2d
+# db/scripts/rtl-giro2/prova-su-copia.sh — giro 2 del ragionamento, onde 2a0, 2a, 2b, 2c, 2d, 2e
 #
 # Uno strumento solo per le due cose che il giro 2 deve fare sulla VM, con gli stessi meccanismi
 # di db/scripts/ci-rehearsal.sh (postgres via `sudo -n -u postgres`, copia con pg_dump/pg_restore,
@@ -18,7 +18,7 @@
 #   3. per ogni onda: guardie prima, corsa, guardie dopo (ogni riga a 0; la V10 non sopra il prima);
 #   4. seconda corsa di tutte le onde: il giornale staging.rtl_giro2_undo non cambia (idempotenza);
 #   5. custodia della storia RTL a 36 mesi (db/scripts/storia36.sh custodia) sulla copia;
-#   6. ritorno (2d, 2c, 2b, 2a in quest'ordine): le guardie tornano ai numeri di prima e il giornale si svuota;
+#   6. ritorno (2e, 2d, 2c, 2b, 2a in quest'ordine): le guardie tornano ai numeri di prima e il giornale si svuota;
 #   7. la copia si elimina (anche se qualcosa fallisce), salvo --keep.
 #   L'albero di lavoro deve contenere sia gli script di #820 sia la 000096 di #821 (per esempio il merge
 #   dei due rami in un worktree): lo script lo controlla prima di copiare.
@@ -40,7 +40,7 @@ QUI="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$QUI/../../.." && pwd)"
 ENV_FILE="${ENV_FILE:-$ROOT/.env}"
 PGPORT_LOCAL="${REHEARSAL_PGPORT:-5432}"
-MODO="prova"; KEEP=0; ONDE="2a0,2a,2b,2c,2d"
+MODO="prova"; KEEP=0; ONDE="2a0,2a,2b,2c,2d,2e"
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -64,13 +64,14 @@ file_onda() {
     2b)  echo 2b_valutazioni_obiettivi.sql ;;
     2c)  echo 2c_requisiti_competenze.sql ;;
     2d)  echo 2d_vigilanza_formazione.sql ;;
+    2e)  echo 2e_voce_successione_uscite.sql ;;
     *)   return 1 ;;
   esac
 }
-verifica_onda() { case "$1" in 2a0|2a) echo verifica_2a.sql ;; 2b) echo verifica_2b.sql ;; 2c) echo verifica_2c.sql ;; 2d) echo verifica_2d.sql ;; esac; }
+verifica_onda() { case "$1" in 2a0|2a) echo verifica_2a.sql ;; 2b) echo verifica_2b.sql ;; 2c) echo verifica_2c.sql ;; 2d) echo verifica_2d.sql ;; 2e) echo verifica_2e.sql ;; esac; }
 
 IFS=',' read -r -a ELENCO <<< "$ONDE"
-for o in "${ELENCO[@]}"; do file_onda "$o" >/dev/null || die "onda sconosciuta: $o (ammesse 2a0, 2a, 2b, 2c, 2d)"; done
+for o in "${ELENCO[@]}"; do file_onda "$o" >/dev/null || die "onda sconosciuta: $o (ammesse 2a0, 2a, 2b, 2c, 2d, 2e)"; done
 
 command -v sudo >/dev/null || die "serve sudo (per parlare come postgres)"
 sudo -n -u postgres psql -p "$PGPORT_LOCAL" -tAc 'SELECT 1' >/dev/null 2>&1 \
@@ -254,7 +255,7 @@ fi
 rm -f "$ENV_TMP"; ENV_TMP=""
 
 log "6. ritorno"
-for r in 2d 2c 2b 2a; do
+for r in 2e 2d 2c 2b 2a; do
   case ",$ONDE," in *",$r,"*|*",${r}0,"*) ;; *) continue ;; esac
   PSQL -f - < "$QUI/${r}_ritorno.sql" > "$REG/ritorno-$r.out" 2>&1 || { say "ROSSO: ${r}_ritorno.sql (vedi $REG/ritorno-$r.out)"; ROSSO=1; }
 done

@@ -33,7 +33,7 @@ Via di Enzo il 13/12/2026 alle 15:35 UTC: completare tutti i lavori e portarli i
 | 2b | Cicli di valutazione, voto calibrato, nine box con una regola, obiettivi a cascata con pesi a 100, obiettivi scaduti chiusi | DB-06, DB-09, DB-10, DB-01 (nine box) |
 | 2c | Requisiti essenziali delle posizioni (5-8), competenze possedute coerenti con il valore vero, verifiche con chi e quando | DB-05 |
 | 2d | Vigilanza nel dato (funzioni di controllo, personale più rilevante, idoneità) e formazione obbligatoria per ruolo separata da quella di sviluppo | DB-08 (in parte), fuori ciclo 6 del giro 1 |
-| 2e | Aspirazioni e piano di sviluppo, successione dichiarata coerente, obiettivi di carriera solo di crescita, motivi delle uscite | DB-07, DB-11 |
+| 2e | Aspirazioni e piano di sviluppo, commenti in italiano, successione dichiarata coerente, obiettivi di carriera solo di crescita, motivi delle uscite | DB-07, DB-09 (successione) |
 
 ## Voci
 
@@ -48,7 +48,7 @@ Via di Enzo il 13/12/2026 alle 15:35 UTC: completare tutti i lavori e portarli i
 | G2-6 | Onda 2b (come G2-2..G2-5) | Claude, governatore | idem | script e prova locale fatti il 13/12 (W1-W12 a 0, seconda corsa identica, ritorno esatto); prova su copia e rilascio da fare |
 | G2-7 | Onda 2c | Claude, governatore | idem | script e prova locale fatti il 13/12 (Y1-Y9 a 0, seconda corsa identica, ritorno esatto); richiede prima l'emendamento della 000096 in produzione (PR a parte); prova su copia e rilascio da fare |
 | G2-8 | Onda 2d | Claude, governatore | idem | script e prova locale fatti il 13/12 (Z1-Z6 a 0, seconda corsa identica, ritorno esatto); prova su copia e rilascio da fare |
-| G2-8b | Onda 2e | Claude, governatore | idem | da fare |
+| G2-8b | Onda 2e | Claude, governatore | idem | script e prova locale fatti il 13/12 (X1-X7 a 0, seconda corsa identica, ritorno esatto); prova su copia e rilascio da fare |
 | G2-9 | Rifare le schede del giro 0 sui dati nuovi | Claude | `giro2/ESITO.md` | da fare |
 
 ## Indagine 2a (13/12/2026, sola lettura sulla produzione)

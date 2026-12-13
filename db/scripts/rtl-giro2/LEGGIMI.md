@@ -47,9 +47,20 @@ Ritorno: `2d_ritorno.sql`, dal giornale (onda '2d').
 
 Provata il 13/12/2026 in locale sullo schema ridotto (fotografia `dati/unita.psv`, `moduli.psv`, `formazione.psv`, `evidenze.psv`, `percorsi.psv`): prima Z1 0, Z2 2.295, Z3 0, Z4 167, Z5 12, Z6 791 (sullo schema ridotto); dopo la prima corsa tutte a 0 con 6.677 righe di giornale; seconda corsa identica; ritorno allo stato iniziale esatto.
 
+## Onda 2e: la voce della persona, la successione, la carriera e le uscite
+
+Dopo l'onda 2b (legge le caselle della nine box e lo stato delle valutazioni di 2b) e dopo 2a (fasce).
+
+1. `2e_voce_successione_uscite.sql` - generato da `genera_2e.py` (regole E1-E5 in testa). Le 569 valutazioni chiuse hanno punti di forza, aree di miglioramento, commento del capo, piano di sviluppo e aspirazioni che vengono dai fatti della persona (competenze del ruolo di allora sopra o sotto il livello, voti, potenziale, obblighi formativi aperti, obiettivo di carriera, piano di successione), in italiano: prima piano e aspirazioni erano vuoti in 570 su 570 e i commenti venivano da 12 testi. Le 116 raccomandazioni di compenso dicono il perché (aumento, importo, esito, valutazione su cui poggiano). 20 obiettivi di carriera approvati o in attesa che non sono una crescita diventano respinti, con la ragione. 18 candidati alla successione cambiano prontezza secondo i gradini di fascia e il talento dell'annuale 2025, con una valutazione di prontezza nuova del 10/12/2026. Le 16 uscite hanno un giudizio PROPOSTO (categoria, rimpianta solo se c'è una valutazione da cui dirlo, ragione): lo conferma una persona dalla piattaforma, come vuole ADR-0063 D3. Non cambia voti, caselle, date e stati delle valutazioni, esiti e importi dei compensi, persone, pool e candidati.
+2. `verifica_2e.sql` - sette guardie in sola lettura (X1-X7), ognuna deve contare 0.
+
+Ritorno: `2e_ritorno.sql`, dal giornale (onda '2e'); si ferma se un giudizio sulle uscite è già stato confermato da una persona.
+
+Provata il 13/12/2026 in locale sullo schema ridotto (fotografia `dati/testi_valutazioni.psv`, `raccomandazioni_compenso.psv`, `obiettivi_carriera.psv`, `successione.psv`, `uscite.psv`) dopo 2a0 e 2a: prima X1 569, X2 533, X3 116, X4 20, X5 4, X6 0, X7 16; dopo la prima corsa tutte a 0 con 757 righe di giornale; seconda corsa identica; ritorno allo stato iniziale esatto.
+
 ## Rifare la fotografia
 
-`dati/*.psv` è la produzione letta in sola lettura il 13/12/2026 con le query di `fotografia/` (separatore `|`, senza intestazione). Se la produzione cambia (posizioni nuove, incarichi nuovi) lo script si ferma con il messaggio «rifare la fotografia»: si rilanciano le query, si sostituiscono i file e si rigenera con `python3 genera_2a.py`, `python3 genera_2b.py`, `python3 genera_2c.py` e `python3 genera_2d.py`. Finché la PR #821 non è su main, il ramo ha la 000096 vecchia e `genera_2c.py` va lanciato con il file emendato: `G2_000096=<000096 di #821> python3 genera_2c.py` (altrimenti la guardia dell'impronta si rovescia); dopo l'unione di #821 vale il file del repo.
+`dati/*.psv` è la produzione letta in sola lettura il 13/12/2026 con le query di `fotografia/` (separatore `|`, senza intestazione). Se la produzione cambia (posizioni nuove, incarichi nuovi) lo script si ferma con il messaggio «rifare la fotografia»: si rilanciano le query, si sostituiscono i file e si rigenera con `python3 genera_2a.py`, `python3 genera_2b.py`, `python3 genera_2c.py`, `python3 genera_2d.py` e `python3 genera_2e.py`. Finché la PR #821 non è su main, il ramo ha la 000096 vecchia e `genera_2c.py` va lanciato con il file emendato: `G2_000096=<000096 di #821> python3 genera_2c.py` (altrimenti la guardia dell'impronta si rovescia); dopo l'unione di #821 vale il file del repo.
 
 ## Prova su copia e scrittura in produzione: `prova-su-copia.sh`
 

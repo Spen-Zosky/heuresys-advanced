@@ -123,14 +123,16 @@ BEGIN
      AND (i.ui_interface_route, t.text) IN (('/dashboard/headquarters', 'Head office'), ('/org-director', 'General context'));
   IF n <> 2 THEN RAISE EXCEPTION '000559: attese 2 traduzioni EN, trovate %', n; END IF;
 
-  -- 6. La dichiarazione di classe della voce nuova, e il totale non scende sotto 61 + 1.
+  -- 6. La dichiarazione di classe della voce nuova, e il totale ESATTO: 83 = 82 della 000558 + 1 di qui
+  --    (protocollo di 000315/000317/000545/000554/000555: lo verifica l'ultima migrazione che ne aggiunge;
+  --    chi ne aggiunge dopo porta qui la soglia minima «< 83» e il controllo esatto nel proprio file).
   SELECT count(*) INTO n
     FROM sys.sys_ui_interface_data_classes dc
     JOIN sys.sys_ui_interfaces i ON i.ui_interface_id = dc.ui_interface_id
    WHERE i.ui_interface_route = '/dashboard/headquarters' AND dc.data_class = 'PERSONAL';
   IF n <> 1 THEN RAISE EXCEPTION '000559: attesa 1 dichiarazione di classe per la Sede Centrale, trovate %', n; END IF;
   SELECT count(*) INTO n FROM sys.sys_ui_interface_data_classes;
-  IF n < 62 THEN RAISE EXCEPTION '000559: le dichiarazioni di classe totali sono % (meno di 62)', n; END IF;
+  IF n <> 83 THEN RAISE EXCEPTION '000559: le dichiarazioni di classe totali sono % invece di 83', n; END IF;
 
   RAISE NOTICE '000559: Sede Centrale aggiunta, Contesto Generale rinominato, Contesto HRMS spento, 0 altre voci cambiate';
 END $$;

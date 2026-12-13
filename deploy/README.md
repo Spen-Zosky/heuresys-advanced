@@ -182,11 +182,11 @@ estraneo su :3100 ha silenziato lo smoke CI per un giorno (il vecchio healthchec
 |---|---|---|
 | 22 / 80 / 443 | sshd · nginx (TLS Certbot: `www.heuresys.com`→3013, `evo.heuresys.com`→3200, `lalibraiascalza.com`→3100) | sistema |
 | 3000 | Grafana (docker) | observability |
-| **3001** | **RISERVATA CI** — API effimera del job `playwright-smoke` (runner self-hosted) | heuresys-advanced CI |
+| **3001** | **RISERVATA CI** — API effimera dei job off-prod sui runner senza numero in coda al nome; con `oracle-vm-runner-N` la porta è 3300+N (`scripts/ci/porte-runner.sh`) | heuresys-advanced CI |
 | 3012 / 3200 / 8012 | evo legacy (web ×2 + api-gateway docker) | heuresys-evo |
 | **3013 / 8013** | **PROD heuresys-advanced** (web `next start` + API tsup), systemd `heuresys-advanced-{web,api}` | heuresys-advanced |
 | 3100 | La Libraia Scalza (Next.js, systemd `lalibraiascalza.service`) | lalibraiascalza.com |
-| **3187** | **RISERVATA CI** — web effimero del job `playwright-smoke` (`PLAYWRIGHT_WEB_PORT`) | heuresys-advanced CI |
+| **3187** | **RISERVATA CI** — web effimero dei job off-prod sui runner senza numero; con `oracle-vm-runner-N` la porta è 3400+N (`PLAYWRIGHT_WEB_PORT`) | heuresys-advanced CI |
 | 3847 / 4000 / 37035 / 8200 / 37777 | tooling vario (vibe-kanban, claude-mem worker, ecc.) | tooling |
 | 5432 | PostgreSQL 16 nativo (`heuresys_advanced` + `heuresys_platform`) — localhost only | DB |
 | 5433 / 6379 / 8020 | docker evo (legacy DB · redis · misc) — localhost only | heuresys-evo |

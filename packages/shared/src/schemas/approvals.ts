@@ -154,6 +154,30 @@ export const CreateApprovalRequestBodySchema = z
   });
 export type CreateApprovalRequestBody = z.infer<typeof CreateApprovalRequestBodySchema>;
 
+/**
+ * HEURESYS-AI-20261212, O1 — la proposta di modifica di un indicatore (`POST /v1/approvals/kpi-proposals`).
+ * La crea la persona nella sua sessione, mai un gettone d'agente (decisione D-8, ADR-0050 D6); diventa una richiesta
+ * con un solo passo assegnato a lei, applicata da un effetto deterministico. `versioneVista` è la versione
+ * dell'indicatore che la persona aveva davanti quando ha consentito: se nel frattempo è cambiato, 409.
+ */
+export const CreateKpiProposalBodySchema = z.object({
+  kpiDefinitionId: z.uuid(),
+  modifiche: z
+    .object({
+      name: z.string().min(1).max(255).optional(),
+      description: z.string().max(8192).nullable().optional(),
+      formula: z.string().max(8192).nullable().optional(),
+      unit: z.string().max(64).nullable().optional(),
+      polarity: z.enum(["HIGHER_IS_BETTER", "LOWER_IS_BETTER", "TARGET_RANGE"]).optional(),
+    })
+    .strict(),
+  motivo: z.string().min(1).max(2000),
+  durataMinuti: z.number().int().min(1).max(7 * 24 * 60).optional(),
+  versioneVista: z.string().min(1).max(64).optional(),
+  origine: z.string().min(1).max(128).optional(),
+});
+export type CreateKpiProposalBody = z.infer<typeof CreateKpiProposalBodySchema>;
+
 export const DecideApprovalStepBodySchema = z.object({
   decision: z.enum(["APPROVE", "REJECT"]),
   comment: z.string().max(2000).nullable().optional(),

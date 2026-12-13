@@ -29,6 +29,7 @@ import { ContatoreVolume, type RegistroCapacita } from "./capacita.js";
 import { operazioneDiChiamata } from "./operazione.js";
 import type { LettoreContatore } from "./persone-distinte.js";
 import type { LivelloPersone } from "./soglie-persone.js";
+import type { Decisione } from "./approval-bridge.js";
 
 /** Verbs that mutate platform state — the MCP tool naming is `hrx.<domain>.<verb>`
  *  (or snake-case `hrx_<domain>_<verb>`). A tool is a WRITE if its name carries any. */
@@ -110,7 +111,8 @@ export type ApprovalRequest = {
   /** Il livello in cui cade quel numero, o `non-misurato` se il conto non è affidabile. */
   livello?: LivelloPersone;
 };
-export type ApproveFn = (req: ApprovalRequest) => Promise<boolean>;
+/** `{ applicataAltrove }`: la scrittura l'ha già fatta l'API per la via durevole (O1, kpi-durevole.ts); il modello non scrive. */
+export type ApproveFn = (req: ApprovalRequest) => Promise<Decisione>;
 
 /** Mirrors the SDK PermissionResult: updatedInput must be a Record (not unknown). */
 export type ToolDecision =
@@ -286,7 +288,7 @@ export function makeCanUseTool(approve: ApproveFn, opts: GateOptions = {}) {
     if (richiestaInVolo) return richiestaInVolo;
     const nuova = async (): Promise<boolean> => {
       try {
-        return await withTimeout(
+        return (await withTimeout<Decisione>(
           approve({
             tool,
             input,
@@ -296,7 +298,7 @@ export function makeCanUseTool(approve: ApproveFn, opts: GateOptions = {}) {
           }),
           timeoutMs,
           false,
-        );
+        )) === true; // una lettura passa solo con un sì semplice
       } catch {
         return false; // l'approvatore alza → si nega (fail-closed, come per le scritture)
       }
@@ -470,10 +472,10 @@ export function makeCanUseTool(approve: ApproveFn, opts: GateOptions = {}) {
     }
 
     // 3. Allowlisted write → HITL with deny-by-default on timeout/throw.
-    let approved = false;
+    let esitoApprovazione: Decisione = false;
     try {
       const { quante, livello } = leggiPersone();
-      approved = await withTimeout(
+      esitoApprovazione = await withTimeout<Decisione>(
         approve({
           tool: name,
           input,
@@ -485,12 +487,19 @@ export function makeCanUseTool(approve: ApproveFn, opts: GateOptions = {}) {
         false,
       );
     } catch {
-      approved = false; // approver threw → fail closed
+      esitoApprovazione = false; // approver threw → fail closed
     }
+    // O1 (kpi-durevole.ts): la persona ha consentito e l'API ha già applicato (o rifiutato) per la via durevole; il
+    // modello non scrive, riceve l'esito come messaggio.
+    const altrove = typeof esitoApprovazione === "object" ? esitoApprovazione : undefined;
+    const approved = esitoApprovazione === true;
     const d: ToolDecision = approved
       ? { behavior: "allow", updatedInput: input as Record<string, unknown> }
-      : { behavior: "deny", message: DENY_NOT_APPROVED };
-    const ragione = approved ? "WRITE_HUMAN_APPROVED" : "WRITE_DENIED_OR_TIMEOUT";
+      : { behavior: "deny", message: altrove?.applicataAltrove ?? DENY_NOT_APPROVED };
+    // revisione, rilievo 5: «applicata» solo se l'API ha scritto davvero; altrimenti consentita ma non applicata
+    const ragione = altrove !== undefined
+      ? (altrove.scritta ? "WRITE_APPLIED_DURABLY" : "WRITE_DURABLE_NOT_APPLIED")
+      : approved ? "WRITE_HUMAN_APPROVED" : "WRITE_DENIED_OR_TIMEOUT";
     const conCapacita = oltreIlTetto ?? spenta;
     auditDecision(
       name, input, d,

@@ -64,7 +64,7 @@ jobs:
       POSTGRES_DATABASE: heuresys_ci
       NODE_ENV: test
       LOG_LEVEL: warn
-      PLAYWRIGHT_WEB_PORT: "3187"
+      # Porte (API, web, origini): le deriva dal runner il passo «Scegli le porte del runner».
       # ⚠ DOVE STA L'API, DICHIARATO — e il preflight ha preteso proprio questo.
       # In locale la porta si deriva dal `.env` del repo; in CI quel file NON
       # ESISTE (il checkout è pulito) e nessuna delle due variabili era nel job:
@@ -77,8 +77,6 @@ jobs:
       # rewrites al momento del build — va quindi dichiarata a livello di job,
       # prima che la config Playwright costruisca il web (S1088: un manifest
       # compilato verso la porta sbagliata è costato tre sessioni di diagnosi).
-      PORT: "3001"
-      NEXT_PUBLIC_API_PROXY_BASE_URL: "http://localhost:3001"
       # ⚠ L'ORIGINE AMMESSA SI DICHIARA QUI, NON SUL RUNNER — misurato 2026-09-06.
       # Il terzo giro (34040733480) è morto sul preflight con «l'API non ammette
       # l'origine http://localhost:3187». Il drop-in systemd installato in S1089
@@ -96,7 +94,6 @@ jobs:
       # Dichiararla nel job la mette dove il valore è VERSIONATO, visibile nel
       # log del passo, e non richiede `sudo` sul gemello: l'ambiente del job
       # sovrascrive quello ereditato dal servizio, qualunque cosa esso dica.
-      ADMIN_ORIGIN: "http://localhost:3187"
       # ⚠ IL LIMITATORE DEI LOGIN — quinto giro (34043971361), e la pagina lo ha
       # detto da sé nello scatto del fallimento: «Troppi tentativi. Riprova tra
       # qualche minuto.» `/v1/auth/login` accetta `AUTH_LOGIN_RATELIMIT_MAX`
@@ -119,7 +116,6 @@ jobs:
       # aveva aggiornato per la porta della CI — e come quella si dichiara qui.
       # `WEBAUTHN_RP_ID` resta il default `localhost`: l'RP ID è il dominio senza
       # schema né porta, e il dominio è proprio quello.
-      WEBAUTHN_ORIGINS: "http://localhost:3187"
       # ⚠ LA RICERCA SEMANTICA È DICHIARATA SPENTA QUI, e non è un ripiego tecnico:
       # `MATCHING_FREETEXT_ENABLED` è spenta per default e ogni ricerca è **una
       # chiamata a pagamento** al fornitore di embedding (due per corsa integrale).
@@ -136,6 +132,11 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 1
+
+      # Porte derivate dal runner (oracle-vm-runner-N -> API 3300+N, web 3400+N); fallisce se
+      # occupate, senza uccidere nessuno. Scrive PORT, PLAYWRIGHT_WEB_PORT, ADMIN_ORIGIN, ecc.
+      - name: Scegli le porte del runner
+        run: bash scripts/ci/porte-runner.sh
 
       # Ogni corsa ha il suo database: una copia usa-e-getta del modello heuresys_ci, creata qui e
       # tolta alla fine (db/scripts/ci-db-usa-e-getta.sh, «Ricostruisci e isola», Enzo 2026-11-18).
@@ -246,16 +247,17 @@ jobs:
         # S1080 fu letto come «le utenze non esistono più».
         # `setsid` perché un figlio con `&` prende SIGHUP fra un passo e l'altro.
         run: |
-          if curl -sf http://localhost:3001/readyz > /dev/null 2>&1; then
-            echo "porta 3001 gia' occupata da un processo estraneo:"; ss -ltnp | grep ":3001" || true; exit 1
+          if curl -sf http://localhost:${PORT}/readyz > /dev/null 2>&1; then
+            echo "porta ${PORT} gia' occupata da un processo estraneo:"; ss -ltnp | grep ":${PORT}" || true; exit 1
           fi
-          setsid bash -c 'pnpm dev > /tmp/api-integrale.log 2>&1' &
+          setsid bash -c 'pnpm dev > "$RUNNER_TEMP/api-integrale.log" 2>&1' &
+          echo $! > "$RUNNER_TEMP/api.pid"
           for i in $(seq 1 240); do
-            curl -sf http://localhost:3001/readyz > /dev/null && { echo "API su"; break; }
+            curl -sf http://localhost:${PORT}/readyz > /dev/null && { echo "API su"; break; }
             sleep 1
           done
-          curl -s http://localhost:3001/readyz | grep -q '"database"' || {
-            echo "cio' che risponde su :3001 NON e' l'API heuresys-advanced"; tail -50 /tmp/api-integrale.log; exit 1; }
+          curl -s http://localhost:${PORT}/readyz | grep -q '"database"' || {
+            echo "cio' che risponde su :${PORT} NON e' l'API heuresys-advanced"; tail -50 "$RUNNER_TEMP/api-integrale.log"; exit 1; }
 
       - name: Preflight — l'ambiente è quello che la suite presume?
         working-directory: apps/web
@@ -308,6 +310,19 @@ jobs:
             apps/web/.e2e-fase-*.json
             apps/web/playwright-report/
           retention-days: 7
+
+      - name: Ferma l'API di questa corsa
+        if: always()
+        run: |
+          # Solo il processo avviato da questo job (pid scritto dal passo di avvio), mai pkill per nome.
+          pid=$(cat "$RUNNER_TEMP/api.pid" 2>/dev/null || true)
+          if [ -n "$pid" ]; then
+            if [ "$(ps -o pgid= -p "$pid" 2>/dev/null | tr -d ' ')" = "$pid" ]; then
+              kill -TERM -- "-$pid" 2>/dev/null || true
+            else
+              kill -TERM "$pid" 2>/dev/null || true
+            fi
+          fi
 
       - name: Togli il database della corsa
         if: always()

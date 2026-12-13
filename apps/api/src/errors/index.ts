@@ -63,7 +63,7 @@ export class ConflictError extends ApiError {
  * (ADR-0035): le righe restano, e `details.alternativa` dice dove si fa ora la stessa cosa.
  */
 export class GoneError extends ApiError {
-  constructor(message: string, public details: { alternativa: string | null; motivo: string }, code = "ROUTE_RETIRED") {
+  constructor(message: string, public details: { alternativa: string | null; motivo: string; spento?: string }, code = "ROUTE_RETIRED") {
     super(code, message);
   }
 }

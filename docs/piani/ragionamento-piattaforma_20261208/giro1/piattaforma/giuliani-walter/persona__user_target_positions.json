@@ -1,0 +1,17 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Giuliani, Walter",
+ "metodo": "GET",
+ "path": "/v1/user-target-positions",
+ "stato": 403,
+ "ms": 4,
+ "raccolto_il": "2026-12-08T06:25:41.467Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "cbc46945-e116-4a74-a974-59277ad90c1d"
+  }
+ }
+}

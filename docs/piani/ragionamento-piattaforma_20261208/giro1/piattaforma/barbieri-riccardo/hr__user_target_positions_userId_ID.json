@@ -1,0 +1,30 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/user-target-positions?userId=ccaf1a08-0766-4735-80fe-9d46b050cd36",
+ "stato": 200,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T06:19:24.723Z",
+ "corpo": {
+  "items": [
+   {
+    "userTargetPositionId": "c91f946b-51d6-51a6-9ee9-8c015b6edf48",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "ccaf1a08-0766-4735-80fe-9d46b050cd36",
+    "positionId": "f6400576-b355-5801-8953-5da0cbb6dadc",
+    "horizon": "MEDIUM_TERM",
+    "reviewStatus": "PENDING_REVIEW",
+    "reviewerUserId": "5bba6e68-9fe8-4005-85ce-72669ad17029",
+    "reviewNotes": null,
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-07-28T16:27:02.629Z",
+    "updatedAt": "2026-07-28T16:27:02.629Z"
+   }
+  ],
+  "total": 1
+ }
+}

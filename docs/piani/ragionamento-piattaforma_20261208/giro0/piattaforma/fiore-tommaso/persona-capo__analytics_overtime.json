@@ -1,0 +1,17 @@
+{
+ "vista": "persona-capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fiore, Tommaso",
+ "metodo": "GET",
+ "path": "/v1/analytics/overtime",
+ "stato": 403,
+ "ms": 18,
+ "raccolto_il": "2026-12-08T04:04:25.683Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: analytics:view",
+   "requestId": "56ba4ac6-b9ba-4316-90c8-b769a14cbb70"
+  }
+ }
+}

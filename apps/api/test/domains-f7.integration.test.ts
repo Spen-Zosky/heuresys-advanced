@@ -37,6 +37,7 @@ import {
   type DataClass,
 } from "../src/lib/scope/data-classes.js";
 import type { RoleCode } from "../src/config/constants.js";
+import { PAGINE_SPENTE } from "@heuresys/shared";
 
 interface Persona {
   user_id: string;
@@ -50,6 +51,7 @@ interface VoceClassificata {
   classe: DataClass;
   resource: string | null;
   action: string | null;
+  route: string | null;
 }
 
 /** Chi guida una squadra e NON dirige un'unità, non ha mandato HR né è di piattaforma. */
@@ -111,12 +113,16 @@ beforeAll(async () => {
 
   const { rows: vociRows } = await pool.query<VoceClassificata>(
     `SELECT i.ui_interface_code AS code, dc.data_class AS classe,
-            i.ui_interface_required_resource AS resource, i.ui_interface_required_action AS action
+            i.ui_interface_required_resource AS resource, i.ui_interface_required_action AS action,
+            i.ui_interface_route AS route
        FROM sys.sys_ui_interface_data_classes dc
        JOIN sys.sys_ui_interfaces i ON i.ui_interface_id = dc.ui_interface_id
       WHERE i.ui_interface_is_active`,
   );
-  voci = vociRows;
+  // Giro 1 del ragionamento (8/12/2026): la voce di una pagina spenta non si offre a nessuno,
+  // qualunque cosa dica la matrice (PAGINE_SPENTE, in `me/service.ts`). Fuori dal confronto,
+  // o il caso SKILL pretenderebbe di vedere /recruiting/matching, spenta dal G1-18.
+  voci = vociRows.filter((v) => !PAGINE_SPENTE.has(v.route ?? ""));
 
   // ⚠ Solo ruoli NEUTRI: che portino il permesso senza portare un mandato. I mandati sono
   // role-shaped (ADR-0036 §2.5) e aprono le classi da soli — un attore composto con

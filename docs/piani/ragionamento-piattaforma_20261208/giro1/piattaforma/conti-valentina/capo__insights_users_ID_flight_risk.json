@@ -1,0 +1,22 @@
+{
+ "vista": "capo",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/insights/users/15c601d0-c78e-4b86-8eb6-5f664c7046d1/flight-risk",
+ "stato": 410,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:16:28.579Z",
+ "corpo": {
+  "error": {
+   "code": "JUDGMENT_SWITCHED_OFF",
+   "message": "Giudizio spento: Il rischio di uscita calcolato è spento per tutti dall'8/12/2026: non arrivava mai ad «alto» mentre sette persone sono uscite in dodici mesi, e penalizzava i livelli bassi. Si riaccende solo dopo una prova sui dati (giro 5 del piano).",
+   "details": {
+    "alternativa": null,
+    "motivo": "Il rischio di uscita calcolato è spento per tutti dall'8/12/2026: non arrivava mai ad «alto» mentre sette persone sono uscite in dodici mesi, e penalizzava i livelli bassi. Si riaccende solo dopo una prova sui dati (giro 5 del piano).",
+    "spento": "RISCHIO_USCITA"
+   },
+   "requestId": "918f4101-3ed2-4fbf-a49d-94fec5a67154"
+  }
+ }
+}

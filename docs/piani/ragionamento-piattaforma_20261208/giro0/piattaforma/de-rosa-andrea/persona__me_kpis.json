@@ -1,0 +1,61 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "De Rosa, Andrea",
+ "metodo": "GET",
+ "path": "/v1/me/kpis",
+ "stato": 200,
+ "ms": 10,
+ "raccolto_il": "2026-12-08T04:02:00.515Z",
+ "corpo": {
+  "items": [
+   {
+    "positionKpiRequirementId": null,
+    "positionId": null,
+    "kpiDefinitionId": "2319ee0d-8ad8-448f-875f-e6467d02837c",
+    "kpiCode": "KPI1",
+    "kpiName": "Produttività",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {},
+    "weight": "0",
+    "latestMeasuredValue": "70.7100",
+    "latestTargetValue": "85.0000",
+    "latestRecordedAt": "2025-01-07T17:45:00.000Z",
+    "assignedTarget": {
+     "kpiTargetId": "f801c8c7-e76e-400e-8902-6fbdaa2d096b",
+     "periodStart": "2024-01-01",
+     "periodEnd": "2024-12-31",
+     "targetValue": "85.0000",
+     "minimumValue": "70.0000",
+     "stretchValue": "100.0000",
+     "unit": null
+    }
+   },
+   {
+    "positionKpiRequirementId": null,
+    "positionId": null,
+    "kpiDefinitionId": "afbe8314-ce3c-49cd-814f-e12c8804b459",
+    "kpiCode": "BP-002-KPI-02",
+    "kpiName": "Tasso errori",
+    "unit": "percentuale",
+    "polarity": "LOWER_IS_BETTER",
+    "targetTemplate": {},
+    "weight": "0",
+    "latestMeasuredValue": null,
+    "latestTargetValue": null,
+    "latestRecordedAt": null,
+    "assignedTarget": {
+     "kpiTargetId": "bc93a785-180b-5cd4-8de3-3184b23efb2f",
+     "periodStart": "2026-01-01",
+     "periodEnd": "2026-12-31",
+     "targetValue": "0.5000",
+     "minimumValue": "1.0000",
+     "stretchValue": "0.2000",
+     "unit": "%"
+    }
+   }
+  ],
+  "total": 2
+ }
+}

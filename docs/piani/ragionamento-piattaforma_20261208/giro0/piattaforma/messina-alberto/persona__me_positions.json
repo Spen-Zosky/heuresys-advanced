@@ -1,0 +1,25 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Messina, Alberto",
+ "metodo": "GET",
+ "path": "/v1/me/positions",
+ "stato": 200,
+ "ms": 14,
+ "raccolto_il": "2026-12-08T04:09:35.528Z",
+ "corpo": {
+  "items": [
+   {
+    "userPositionAssignmentId": "8ce4b8ba-f6bf-4efd-99c3-7cbdd16bf2b9",
+    "positionId": "9a855d49-8618-419f-9f59-8d89b79d400a",
+    "positionCode": "POS-00000442",
+    "positionTitle": "Operatore Titoli",
+    "isPrimary": true,
+    "status": "ACTIVE",
+    "startDate": "2013-12-02",
+    "endDate": null
+   }
+  ],
+  "total": 1
+ }
+}

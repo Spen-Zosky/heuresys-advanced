@@ -72,8 +72,9 @@ export const DashboardTrendSchema = z.object({
   key: DashboardTrendKeySchema,
   current: z.number().int().min(0),
   previousWeek: z.number().int().min(0),
-  /** Signed week-over-week percent; 0 when not computable (no prior-week data). */
-  deltaPct: z.number(),
+  /** Signed week-over-week percent; null when not computable (nothing the week before: from zero
+   *  there is no percentage, giro 1 G1-14). */
+  deltaPct: z.number().nullable(),
   direction: z.enum(["up", "down", "flat"]),
   /** Weekly cumulative counts, oldest→newest. Empty for TEAM scope. */
   series: z.array(z.number().int().min(0)),

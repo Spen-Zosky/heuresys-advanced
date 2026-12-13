@@ -1,0 +1,16 @@
+-- RT_21: domini dei valori e stipendi per livello (RTL)
+\set rtl '(select tenant_id from sys.sys_tenancies where tenant_code=$$RTL_BANK$$)'
+select 'stipendi distinti per livello', user_employment_pay_scale_level, count(*), count(distinct user_employment_salary), min(user_employment_salary), max(user_employment_salary) from sys.sys_user_employment where user_employment_tenant_id=:rtl and user_employment_status='ACTIVE' group by 2 order by 2;
+select 'buste paga: lordo distinto per livello', e.user_employment_pay_scale_level, count(distinct (to_jsonb(ps)->>'user_pay_slip_gross_amount')) from sys.sys_user_pay_slips ps join sys.sys_user_employment e on e.user_employment_user_id=(to_jsonb(ps)->>'user_pay_slip_user_id')::uuid where e.user_employment_tenant_id=:rtl group by 2 order by 2;
+select 'prof richiesta', required_proficiency, count(*) from sys.sys_position_skill_requirements where position_skill_requirement_tenant_id=:rtl group by 2;
+select 'prof posseduta', user_skill_proficiency, user_skill_source, count(*), count(*) filter (where user_skill_is_verified) verif from sys.sys_user_skills where user_skill_tenant_id=:rtl group by 2,3 order by 2,3;
+select 'talent band', talent_score_band, count(*), round(avg(talent_score_performance),2), round(avg(talent_score_potential),2) from sys.sys_talent_scores where talent_score_tenant_id=:rtl group by 2;
+select 'review', review_type, review_status, review_potential_rating, count(*), round(avg(review_overall_rating),2), min(review_period_end), max(review_period_end) from sys.sys_performance_reviews where review_tenant_id=:rtl group by 2,3,4 order by 2,3,4;
+select 'readiness successione', successor_candidate_readiness_level, successor_candidate_status, count(*) from sys.sys_successor_candidates where successor_candidate_tenant_id=:rtl group by 2,3;
+select 'flight band', flight_risk_score_band, flight_risk_score_model_version, count(*), round(avg(flight_risk_score_value),2) from sys.sys_flight_risk_scores where flight_risk_score_tenant_id=:rtl group by 2,3;
+select 'predizioni', prediction_type, prediction_label, count(*) from sys.sys_model_predictions where prediction_tenant_id=:rtl group by 2,3 order by 2,3;
+select 'flight payload chiavi', string_agg(distinct k, ',') from sys.sys_flight_risk_scores, jsonb_object_keys(flight_risk_score_payload::jsonb) k where flight_risk_score_tenant_id=:rtl;
+select 'talent payload chiavi', string_agg(distinct k, ',') from sys.sys_talent_scores, jsonb_object_keys(talent_score_payload::jsonb) k where talent_score_tenant_id=:rtl;
+select 'goals', goal_status, count(*), count(*) filter (where goal_progress_percent>=100) p100, count(distinct goal_subject_user_id) from sys.sys_goals where goal_tenant_id=:rtl group by 2;
+select 'certificazioni scadute', count(*) filter (where user_certification_expires_date < current_date) scadute, count(*), count(distinct user_certification_name) nomi from sys.sys_user_certifications where user_certification_tenant_id=:rtl;
+select 'learning assign', user_learning_assignment_status, user_learning_assignment_is_mandatory, count(*), count(*) filter (where user_learning_assignment_deadline < current_date) scadenza_passata from sys.sys_user_learning_assignments where user_learning_assignment_tenant_id=:rtl group by 2,3 order by 2,3;

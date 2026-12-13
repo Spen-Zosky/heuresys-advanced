@@ -42,9 +42,9 @@ const ELENCHI: Array<[string, string, string]> = [
   // C20: gli obiettivi con lo stesso titolo si distinguono per la persona a cui appartengono.
   ["/v1/goals?limit=100", "subjectUserId", "subjectName"],
   // C21 (giro 18/11, G-RENDER): le tre viste di insights nominavano la persona con user_display_name.
-  ["/v1/insights/flight-risk", "userId", "displayName"],
-  ["/v1/insights/succession-readiness", "userId", "displayName"],
-  ["/v1/insights/skill-gap", "userId", "displayName"],
+  // Giro 1 (8/12/2026): quelle tre viste sono giudizi SPENTI e rispondono 410 a tutti
+  // (giudizi-spenti.integration.test.ts); la loro prova del nome torna con il giudizio, in
+  // test/_spenti/. Le righe erano: flight-risk, succession-readiness, skill-gap (userId, displayName).
 ];
 
 describe("C12: le persone degli elenchi si scrivono «Cognome, Nome» dall'API", () => {

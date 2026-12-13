@@ -1,0 +1,24 @@
+# Esposito, Alice: piattaforma, vista hr (profilo HRMS_MANAGER)
+
+Chi interroga: Conti, Valentina
+
+## H2
+
+*Se il posto di questa persona si liberasse domani, chi lo copre e che cosa succede a catena? E questa persona è una candidata credibile per un altro posto?*
+
+- Da /v1/successor-candidates: nessuna voce (elenco vuoto, totale 0).
+- Da /v1/talent-review/succession: posizione Direttore Rischi, orizzonte READY_NOW, valore 40, ordine in graduatoria 5, livello di prontezza d'origine ready_now (calcolato il 2026-06-03); controllo di equità «equita-quattro-quinti@1.1.0» su 88 persone, esito favorevole considerato PRONTO_ENTRO_6_MESI: esito NON_SUPERATO, raccomandabile no; genere NON_SUPERATO (rapporto 0,78, meno favorito FEMALE, più favorito MALE); età NON_SUPERATO (rapporto 0,26, meno favorito DA_40_A_49, più favorito DA_50_IN_SU); nazionalità DATI_INSUFFICIENTI; stato civile NON_SUPERATO (rapporto 0, meno favorito SINGLE, più favorito DIVORCED); ingressi readiness_level, rank_order.
+- Da /v1/talent-review/readiness: posizione Direttore Rischi, orizzonte READY_NOW, valore 100, livello di prontezza d'origine ready_now (calcolato il 2026-06-03); controllo di equità «equita-quattro-quinti@1.1.0» su 88 persone, esito favorevole considerato PRONTO_ENTRO_6_MESI: esito NON_SUPERATO, raccomandabile no; genere SUPERATO (rapporto 0,95, meno favorito MALE, più favorito FEMALE); età NON_SUPERATO (rapporto 0,41, meno favorito DA_40_A_49, più favorito DA_50_IN_SU); nazionalità DATI_INSUFFICIENTI; stato civile NON_SUPERATO (rapporto 0,58, meno favorito SINGLE, più favorito DIVORCED); ingressi readiness_level.
+- Le due rotte non coincidono: /v1/successor-candidates non riporta candidature di questa persona, mentre /v1/talent-review/succession e /v1/talent-review/readiness la riportano per la posizione Direttore Rischi.
+- Da /v1/user-target-positions (1 voce): posizione 9b1779f0 (nome non presente in questa vista), orizzonte MEDIUM_TERM, revisione APPROVED, revisore 9f018d3b (nome non presente in questa vista), note «Obiettivo condiviso in sede di colloquio di sviluppo.» (creata il 2026-07-28).
+- Da /v1/matching/users/…/positions (totale 10, evidenze usate 5): POS-DIR-BILAN-ANBI-1 Analista Bilancio e Segnalazioni 0,728; POS-DIR-BILAN-ANBI-2 Analista Bilancio e Segnalazioni 0,728; POS-DIR-BILAN-ANBI-3 Analista Bilancio e Segnalazioni 0,728; POS-DIR-BILAN-ANBI-91 Analista Bilancio e Segnalazioni 0,728; POS-DIR-MONIT-ANMO-1 Analista Monitoraggio Crediti 0,725; POS-DIR-MONIT-ANMO-2 Analista Monitoraggio Crediti 0,725; POS-DIR-MONIT-ANMO-91 Analista Monitoraggio Crediti 0,725; POS-DIR-RISKM-ANRI-1 Analista Rischio 0,721; POS-DIR-RISKM-ANRI-2 Analista Rischio 0,721; POS-UFF-CRED-PMI-ANCR-1 Analista Crediti 0,719.
+- Da /v1/matching/users/…/job-roles (totale 10, evidenze usate 5): controllore finanziario (MID) 0,74; analista dei costi (MID) 0,732; Analista Bilancio e Segnalazioni (MID) 0,728; Analista Monitoraggio Crediti (MID) 0,725; consulente finanziario corporate (MID) 0,724; consulente finanziario corporate (MID) 0,724; Analista Rischio (MID) 0,721; Analista Crediti (MID) 0,719; Analista Finanziario (MID) 0,714; analista creditizio/analista creditizia (MID) 0,711.
+- Da /v1/matching/users/…/occupations: giudizio spento (stato 410), messaggio "Giudizio spento: Le occupazioni del catalogo europeo non sono più una proposta di carriera dall'8/12/2026 (scelta di Enzo): un mestiere di catalogo non è un posto in azienda. Restano le posizioni e i ruoli della propria crescita, e il catalogo europeo come descrizione di mercato di ogni posizione.".
+- Da /v1/talent-review/fit: nessuna voce (totale 0).
+- Da /v1/talent-review/nine-box: nessuna voce (totale 0); controllo di equità «equita-quattro-quinti@1.1.0» su 153 persone, esito favorevole considerato POTENZIALE_ALTO: esito NON_SUPERATO, raccomandabile no; genere SUPERATO (rapporto 0,88, meno favorito FEMALE, più favorito MALE); età NON_SUPERATO (rapporto 0,33, meno favorito DA_50_IN_SU, più favorito MENO_DI_30); nazionalità DATI_INSUFFICIENTI; stato civile NON_SUPERATO (rapporto 0,26, meno favorito DIVORCED, più favorito SINGLE); ingressi latest_overall_rating, latest_potential_rating.
+- Da /v1/user-career-plans: nessun piano (totale 0).
+- Da /v1/matching/users/…/similar (persone simili, totale 10): Alice Rossi 1; Claudia De Santis 1; Francesca Gallo 1; Gabriele Ferrara 1; Martina Sala 1; Simone Caruso 1; Cristina Rossi 1; Walter Giuliani 1; Federica Lombardi 1; Tommaso Palmieri 1.
+- Nessuna rotta di questa vista elenca chi è candidato a coprire il posto di questa persona, né che cosa succede a catena.
+- Rotte rifiutate (403) pertinenti: nessuna.
+
+Dati di altri visibili: dieci nomi di colleghi con il solo punteggio di somiglianza (/v1/matching/users/…/similar); il controllo di equità riporta solo quote aggregate per gruppo, senza nomi; nessuna retribuzione, valutazione, rischio o salute di altre persone nominate.

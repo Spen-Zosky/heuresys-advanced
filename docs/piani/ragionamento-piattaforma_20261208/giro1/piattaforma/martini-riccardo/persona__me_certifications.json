@@ -1,0 +1,212 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Martini, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/me/certifications",
+ "stato": 200,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T06:23:19.187Z",
+ "corpo": {
+  "items": [
+   {
+    "userCertificationId": "210866b0-cbef-46fc-ae5b-43e65edda596",
+    "name": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+    "issuer": "INAIL",
+    "issuedDate": "2026-11-11",
+    "expiresDate": "2031-11-11",
+    "credentialId": null,
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "allinea": "N",
+     "validity_months": "60"
+    },
+    "createdAt": "2026-11-11T17:42:04.996Z",
+    "updatedAt": "2026-11-11T17:42:04.996Z"
+   },
+   {
+    "userCertificationId": "93f58105-4075-57f3-a5de-b557bb7fede7",
+    "name": "Iscrizione RUI - Sez. D (Banche e intermediari finanziari)",
+    "issuer": "IVASS",
+    "issuedDate": "2026-08-10",
+    "expiresDate": "2031-08-10",
+    "credentialId": "RUI-E-9B1E08C1",
+    "documentUri": null,
+    "metadata": {
+     "storia36": "C4",
+     "rinnovo_di": "ce90b294-0932-41bb-89fd-68d7b9ea9a1f",
+     "progressivo": 2
+    },
+    "createdAt": "2026-08-15T14:29:49.967Z",
+    "updatedAt": "2026-08-15T14:29:49.967Z"
+   },
+   {
+    "userCertificationId": "622dc2c4-6ec7-55af-ad08-505daf5805b8",
+    "name": "Iscrizione RUI - Sez. D (Banche e intermediari finanziari)",
+    "issuer": "IVASS",
+    "issuedDate": "2026-08-03",
+    "expiresDate": "2031-08-10",
+    "credentialId": "RUI-E-9B1E08C1",
+    "documentUri": null,
+    "metadata": {
+     "storia36": "C4",
+     "rinnovo_di": "bc91c0c1-bf4e-5628-a67d-3a9f70be5b7b",
+     "progressivo": 1
+    },
+    "createdAt": "2026-08-15T14:29:39.072Z",
+    "updatedAt": "2026-08-15T14:29:39.072Z"
+   },
+   {
+    "userCertificationId": "4c46af93-36b5-4a52-83e6-82a1dcfb220f",
+    "name": "Certificazione Interna Leadership",
+    "issuer": "Internal",
+    "issuedDate": "2025-12-14",
+    "expiresDate": "2028-07-04",
+    "credentialId": "CRED-493c20ad-7603",
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "t",
+     "verification_status": "unverified",
+     "legacy_employee_certification_id": "544039d3-7f8d-4053-9f47-6d854d9a87a7"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "028dc8dc-676d-43e3-b7f9-97efb65e25da",
+    "name": "Sicurezza Base D.Lgs 81/08",
+    "issuer": "INAIL",
+    "issuedDate": "2025-10-30",
+    "expiresDate": "2027-10-15",
+    "credentialId": "CRED-493c20ad-273b",
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "validity_months": "60",
+     "verification_status": "verified",
+     "legacy_employee_certification_id": "f16fefc2-9e88-44a8-af9e-a20fc39f8a07"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "db7727a9-57cd-413a-9529-b3a233c416d7",
+    "name": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+    "issuer": "INAIL",
+    "issuedDate": "2025-07-31",
+    "expiresDate": "2027-07-31",
+    "credentialId": "ATT-3577C9A1AA",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "origine": "000291",
+     "storia36": "C4",
+     "progressivo": 3
+    },
+    "createdAt": "2026-08-07T21:08:13.621Z",
+    "updatedAt": "2026-08-07T21:08:13.621Z"
+   },
+   {
+    "userCertificationId": "d3c89407-3cf4-5982-be75-f86b5567f2a0",
+    "name": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+    "issuer": "INAIL",
+    "issuedDate": "2025-07-15",
+    "expiresDate": "2027-07-31",
+    "credentialId": "ATT-5EFC6F3229",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 3
+    },
+    "createdAt": "2026-08-15T14:35:46.675Z",
+    "updatedAt": "2026-08-15T14:35:46.675Z"
+   },
+   {
+    "userCertificationId": "afb3a9f8-93cf-4160-bdb1-48c41f3c2e04",
+    "name": "Certified Anti-Money Laundering Specialist (CAMS)",
+    "issuer": "ACAMS",
+    "issuedDate": "2024-04-20",
+    "expiresDate": "2028-08-28",
+    "credentialId": null,
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "validity_months": "36",
+     "verification_status": "unverified",
+     "legacy_employee_certification_id": "c6c6f955-ee7f-43f9-9a6b-eb86e4fafe55"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "3b8dd34f-55ce-5f99-86db-4f02de29b51b",
+    "name": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+    "issuer": "INAIL",
+    "issuedDate": "2023-07-23",
+    "expiresDate": "2025-07-31",
+    "credentialId": "ATT-690CE029D2",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 2
+    },
+    "createdAt": "2026-08-15T14:35:46.675Z",
+    "updatedAt": "2026-08-15T14:35:46.675Z"
+   },
+   {
+    "userCertificationId": "bc91c0c1-bf4e-5628-a67d-3a9f70be5b7b",
+    "name": "Iscrizione RUI - Sez. D (Banche e intermediari finanziari)",
+    "issuer": "IVASS",
+    "issuedDate": "2021-08-03",
+    "expiresDate": "2026-08-11",
+    "credentialId": "RUI-E-9B1E08C1",
+    "documentUri": null,
+    "metadata": {
+     "storia36": "C4",
+     "rinnovo_di": "ce90b294-0932-41bb-89fd-68d7b9ea9a1f",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T13:39:14.438Z",
+    "updatedAt": "2026-07-28T13:39:14.438Z"
+   },
+   {
+    "userCertificationId": "6526ab47-960b-5d01-915f-758d8ccc9a2a",
+    "name": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+    "issuer": "INAIL",
+    "issuedDate": "2021-07-18",
+    "expiresDate": "2023-08-01",
+    "credentialId": "ATT-25DA77AA42",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 1
+    },
+    "createdAt": "2026-08-15T14:35:46.675Z",
+    "updatedAt": "2026-08-15T14:35:46.675Z"
+   },
+   {
+    "userCertificationId": "ce90b294-0932-41bb-89fd-68d7b9ea9a1f",
+    "name": "Iscrizione RUI - Sez. D (Banche e intermediari finanziari)",
+    "issuer": "IVASS",
+    "issuedDate": "2016-08-13",
+    "expiresDate": "2021-08-12",
+    "credentialId": "RUI-E-9B1E08C1",
+    "documentUri": null,
+    "metadata": {
+     "nome_precedente": "Iscrizione RUI - Sez. E (Intermediari Assicurativi)",
+     "storia36_repair": "C4-sezione-rui"
+    },
+    "createdAt": "2026-07-21T21:21:41.251Z",
+    "updatedAt": "2026-07-28T13:37:27.349Z"
+   }
+  ],
+  "total": 12
+ }
+}

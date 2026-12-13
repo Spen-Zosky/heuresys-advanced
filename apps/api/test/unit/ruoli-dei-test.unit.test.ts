@@ -37,8 +37,12 @@ describe("ruoli-dei-test.json", () => {
   it("ogni test nominato esiste", () => {
     for (const c of dichiarate) {
       for (const t of c.test) {
+        // Giro 1 del ragionamento (8/12/2026): le prove dei giudizi spenti stanno in test/_spenti/,
+        // ferme ma nel deposito, e tornano quando il giudizio si riaccende (test/_spenti/LEGGIMI.md).
+        // Il ruolo che usano resta dichiarato: esistono ancora, solo non girano.
         const f = join(testDir, `${t}.integration.test.ts`);
-        expect(existsSync(f), `${c.email} ${c.ruolo}: il test ${t} non esiste più`).toBe(true);
+        const spento = join(testDir, "_spenti", `${t}.integration.test.ts`);
+        expect(existsSync(f) || existsSync(spento), `${c.email} ${c.ruolo}: il test ${t} non esiste più`).toBe(true);
       }
     }
   });

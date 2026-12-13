@@ -1,0 +1,86 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "De Rosa, Andrea",
+ "metodo": "GET",
+ "path": "/v1/matching/me/positions",
+ "stato": 200,
+ "ms": 21,
+ "raccolto_il": "2026-12-08T06:20:25.515Z",
+ "corpo": {
+  "items": [
+   {
+    "positionId": "3cbdf10f-c4fd-4063-b20e-88ede2d2a3af",
+    "positionCode": "POS-FIL-BG-CEN-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.684556966483428
+   },
+   {
+    "positionId": "6d97a85b-20ec-476a-a050-0e9351a464f5",
+    "positionCode": "POS-FIL-BG-DAL-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.684556966483428
+   },
+   {
+    "positionId": "e0baab63-5b98-4e22-ac7c-67c332447c20",
+    "positionCode": "POS-FIL-CO-CEN-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.684556966483428
+   },
+   {
+    "positionId": "e5c20767-b409-4c73-a43a-415c0d441273",
+    "positionCode": "POS-FIL-MI-SSG-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.684556966483428
+   },
+   {
+    "positionId": "76ca24f8-cd51-49b3-a771-8e0af64b065e",
+    "positionCode": "POS-FIL-VA-CEN-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.684556966483428
+   },
+   {
+    "positionId": "8c81b598-8da5-43e1-87c0-0e5abc7265f5",
+    "positionCode": "POS-FIL-BG-CEN-CONS-1",
+    "positionTitle": "Consulente Clientela",
+    "jobRoleId": "20d72ee0-6dfd-4707-829f-b22d82399db0",
+    "score": 0.660043757128954
+   },
+   {
+    "positionId": "1a5ae4bb-6a7d-4cf3-ab3e-015443cf26a2",
+    "positionCode": "POS-FIL-BS-CEN-CONS-1",
+    "positionTitle": "Consulente di Filiale",
+    "jobRoleId": "20d72ee0-6dfd-4707-829f-b22d82399db0",
+    "score": 0.660043757128954
+   },
+   {
+    "positionId": "4f17a824-cc69-4878-834a-da8e5becc0a7",
+    "positionCode": "POS-FIL-BS-CEN-CONS-2",
+    "positionTitle": "Consulente Clientela",
+    "jobRoleId": "20d72ee0-6dfd-4707-829f-b22d82399db0",
+    "score": 0.660043757128954
+   },
+   {
+    "positionId": "2dee4a04-c338-43e9-9d12-c3b465030ab5",
+    "positionCode": "POS-FIL-BS-CEN-GEST-1",
+    "positionTitle": "Consulente di Filiale",
+    "jobRoleId": "20d72ee0-6dfd-4707-829f-b22d82399db0",
+    "score": 0.660043757128954
+   },
+   {
+    "positionId": "32eea070-624d-4fd1-8282-9a8db3b09059",
+    "positionCode": "POS-FIL-VA-CEN-CONS-1",
+    "positionTitle": "Responsabile Ufficio Consulenza Clienti e Fidi",
+    "jobRoleId": "20d72ee0-6dfd-4707-829f-b22d82399db0",
+    "score": 0.660043757128954
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 4
+ }
+}

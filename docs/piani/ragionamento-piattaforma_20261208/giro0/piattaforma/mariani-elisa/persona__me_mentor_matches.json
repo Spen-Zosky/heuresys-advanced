@@ -1,0 +1,25 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Mariani, Elisa",
+ "metodo": "GET",
+ "path": "/v1/me/mentor-matches",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T04:08:27.358Z",
+ "corpo": {
+  "items": [
+   {
+    "matchId": "6667d02c-713c-4a5a-b147-1d796d9c49aa",
+    "skillName": "Analisi del rischio",
+    "myLevel": 1,
+    "mentorLevel": 3,
+    "score": 0.9,
+    "isRecommended": true,
+    "mentorName": "Gabriele Giordano",
+    "expiresAt": "2026-03-30T03:49:23.990Z"
+   }
+  ],
+  "total": 1
+ }
+}

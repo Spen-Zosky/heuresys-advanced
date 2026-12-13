@@ -1,0 +1,228 @@
+-- Giro 2, onda 2b (Enzo 13/12/2026): valutazioni, calibrazione, nine box, talento, obiettivi, OKR e mentoring di RTL Bank coerenti fra loro.
+-- GENERATO da genera_2b.py a partire da questo modello (2b_valutazioni_obiettivi.sql.in) e dalla fotografia dati/*.psv: non si modifica a mano.
+-- Regole B1-B5 in testa a genera_2b.py (B2 comprende le sessioni di calibrazione); qui in più: B6 un mentoring ACTIVE con la fine passata è COMPLETED; B7 gli OKR hanno un titolare
+-- (aziendali: Direttore Generale; di direzione: il responsabile della struttura nominata) e quelli del 2024 si chiudono ACHIEVED o MISSED
+-- secondo l'avanzamento (70%).
+-- Non cambia: voti complessivi, voti «obiettivi» e «competenze», testi, persone. Idempotente. Giornale: staging.rtl_giro2_undo (onda '2b').
+\set ON_ERROR_STOP on
+\set rtl '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+BEGIN;
+SET LOCAL TimeZone = 'Europe/Rome';
+
+CREATE TABLE IF NOT EXISTS staging.rtl_giro2_undo (
+  salvato_il timestamptz NOT NULL DEFAULT now(),
+  onda       text NOT NULL,
+  tabella    text NOT NULL,
+  chiave     uuid NOT NULL,
+  campo      text NOT NULL,
+  prima      jsonb,
+  dopo       jsonb,
+  PRIMARY KEY (onda, tabella, chiave, campo)
+);
+
+CREATE TEMP TABLE g2b_cicli(codice text PRIMARY KEY, tipo text, inizio date, fine date, stato text, chiuso date) ON COMMIT DROP;
+INSERT INTO g2b_cicli VALUES
+@@CICLI@@;
+CREATE TEMP TABLE g2b_rev(id uuid PRIMARY KEY, ciclo text, stato text, box_p int, box_q int, calibrato numeric, pre numeric, potenziale text, calibrato_il date) ON COMMIT DROP;
+INSERT INTO g2b_rev VALUES
+@@VALUTAZIONI@@;
+CREATE TEMP TABLE g2b_cal(id uuid PRIMARY KEY, review uuid, orig numeric, cal numeric, pot_o text, pot_c text, adj boolean, giorno date, minuti int) ON COMMIT DROP;
+INSERT INTO g2b_cal VALUES
+@@CALIBRAZIONI@@;
+CREATE TEMP TABLE g2b_ses(id uuid PRIMARY KEY, ciclo text, stato text, correzioni int) ON COMMIT DROP;
+INSERT INTO g2b_ses VALUES
+@@SESSIONI@@;
+CREATE TEMP TABLE g2b_tal(utente uuid PRIMARY KEY, id uuid, prestazione numeric, potenziale numeric, fascia text, review uuid) ON COMMIT DROP;
+INSERT INTO g2b_tal VALUES
+@@TALENTO@@;
+CREATE TEMP TABLE g2b_ob(id uuid PRIMARY KEY, stato text, avanzamento int, peso numeric, completato date, genitore uuid) ON COMMIT DROP;
+INSERT INTO g2b_ob VALUES
+@@OBIETTIVI@@;
+CREATE TEMP TABLE g2b_okr_resp(reparto text PRIMARY KEY, titolo text) ON COMMIT DROP;
+INSERT INTO g2b_okr_resp VALUES
+  ('Company-wide', 'Direttore Generale'), ('Operations', 'Responsabile della Divisione Operations'),
+  ('DIV-CFO', 'Responsabile della Divisione Finanza e Amministrazione'), ('Gestione dei Rischi', 'Responsabile della Funzione Risk Management'),
+  ('Compliance', 'Responsabile della Funzione Compliance'), ('Digital', 'Responsabile della Divisione IT & Digital'),
+  ('DIV-CRED', 'Responsabile della Divisione Crediti'), ('DIR-DEV', 'Responsabile della Direzione Sviluppo Software e Canali Digitali');
+
+CREATE TEMP TABLE g2b_intatto ON COMMIT DROP AS
+SELECT (SELECT count(*) FROM sys.sys_performance_reviews WHERE review_tenant_id = :'rtl') AS valutazioni,
+       (SELECT coalesce(sum(review_overall_rating), 0) + coalesce(sum(review_goal_achievement_rating), 0) + coalesce(sum(review_competency_rating), 0)
+          FROM sys.sys_performance_reviews WHERE review_tenant_id = :'rtl') AS voti,
+       (SELECT count(*) FROM sys.sys_goals WHERE goal_tenant_id = :'rtl') AS obiettivi,
+       (SELECT count(*) FROM sys.sys_calibration_discussions WHERE calibration_discussion_tenant_id = :'rtl') AS calibrazioni;
+
+DO $g$ DECLARE n int; BEGIN
+  SELECT count(*) INTO n FROM g2b_rev g JOIN sys.sys_performance_reviews r ON r.review_id = g.id AND r.review_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0';
+  IF n <> @@N_VALUTAZIONI@@ THEN RAISE EXCEPTION '2b: valutazioni del modello trovate % su @@N_VALUTAZIONI@@', n; END IF;
+  SELECT count(*) INTO n FROM sys.sys_performance_reviews WHERE review_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0';
+  IF n <> @@N_VALUTAZIONI@@ THEN RAISE EXCEPTION '2b: RTL ha % valutazioni, il modello @@N_VALUTAZIONI@@: rifare la fotografia', n; END IF;
+  SELECT count(*) INTO n FROM g2b_cal g JOIN sys.sys_calibration_discussions c ON c.calibration_discussion_id = g.id;
+  IF n <> @@N_CALIBRAZIONI@@ THEN RAISE EXCEPTION '2b: calibrazioni trovate % su @@N_CALIBRAZIONI@@', n; END IF;
+  SELECT count(*) INTO n FROM g2b_ses g JOIN sys.sys_calibration_sessions s ON s.calibration_session_id = g.id
+   WHERE s.calibration_session_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0';
+  IF n <> @@N_SESSIONI@@ THEN RAISE EXCEPTION '2b: sessioni di calibrazione trovate % su @@N_SESSIONI@@', n; END IF;
+  SELECT count(*) INTO n FROM sys.sys_calibration_sessions WHERE calibration_session_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0';
+  IF n <> @@N_SESSIONI@@ THEN RAISE EXCEPTION '2b: RTL ha % sessioni di calibrazione, il modello @@N_SESSIONI@@: rifare la fotografia', n; END IF;
+  SELECT count(*) INTO n FROM g2b_ob g JOIN sys.sys_goals o ON o.goal_id = g.id AND o.goal_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0';
+  IF n <> @@N_OBIETTIVI@@ THEN RAISE EXCEPTION '2b: obiettivi trovati % su @@N_OBIETTIVI@@: rifare la fotografia', n; END IF;
+  SELECT count(*) INTO n FROM g2b_okr_resp o WHERE NOT EXISTS (
+    SELECT 1 FROM sys.sys_positions p JOIN sys.sys_user_position_assignments a ON a.user_position_assignment_position_id = p.position_id AND a.user_position_assignment_status = 'ACTIVE'
+     WHERE p.position_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0' AND p.position_is_active AND p.position_title = o.titolo);
+  IF n > 0 THEN RAISE EXCEPTION '2b: % responsabili di OKR senza titolare attivo', n; END IF;
+END $g$;
+
+-- 1. Cicli (B1).
+WITH nuovi AS (
+  INSERT INTO sys.sys_review_cycles(review_cycle_id, review_cycle_tenant_id, review_cycle_code, review_cycle_name, review_cycle_type,
+         review_cycle_period_start, review_cycle_period_end, review_cycle_status, review_cycle_opened_at, review_cycle_closed_at, review_cycle_metadata)
+  SELECT uuid_generate_v5('6f1d2c3a-9b0e-4c55-8a51-2a7e3f0c1d20'::uuid, 'giro2:2b:ciclo:' || c.codice), :'rtl', c.codice,
+         CASE c.tipo WHEN 'ANNUAL' THEN 'Valutazione annuale ' || extract(year FROM c.inizio) ELSE 'Valutazione di metà anno ' || extract(year FROM c.inizio) END,
+         c.tipo, c.inizio, c.fine, c.stato, (c.fine - 45 + time '09:00') AT TIME ZONE 'Europe/Rome', (c.chiuso + time '18:00') AT TIME ZONE 'Europe/Rome',
+         jsonb_build_object('giro2', 'onda 2b')
+    FROM g2b_cicli c
+  ON CONFLICT (review_cycle_tenant_id, review_cycle_code) DO NOTHING
+  RETURNING review_cycle_id)
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo) SELECT '2b', 'sys_review_cycles', review_cycle_id, 'ins' FROM nuovi
+ON CONFLICT DO NOTHING;
+
+-- 2. Valutazioni: ciclo, stato della sola annuale 2026, caselle (B3), calibrazione (B2).
+CREATE TEMP TABLE g2b_rev_t ON COMMIT DROP AS
+SELECT r.review_id,
+       jsonb_build_object('ciclo', r.review_cycle_id, 'stato', r.review_status, 'box_p', r.review_performance_box, 'box_q', r.review_potential_box,
+                          'calibrato', r.review_calibrated_rating, 'pre', r.review_pre_calibration_rating, 'potenziale', r.review_potential_rating,
+                          'calibrato_il', r.review_calibrated_at) AS prima,
+       jsonb_build_object('ciclo', y.review_cycle_id, 'stato', g.stato, 'box_p', g.box_p, 'box_q', g.box_q,
+                          'calibrato', g.calibrato, 'pre', g.pre, 'potenziale', g.potenziale,
+                          'calibrato_il', CASE WHEN g.calibrato_il IS NULL THEN r.review_calibrated_at ELSE (g.calibrato_il + time '18:00') AT TIME ZONE 'Europe/Rome' END) AS dopo
+  FROM g2b_rev g
+  JOIN sys.sys_performance_reviews r ON r.review_id = g.id
+  LEFT JOIN sys.sys_review_cycles y ON y.review_cycle_tenant_id = :'rtl' AND y.review_cycle_code = g.ciclo;
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2b', 'sys_performance_reviews', review_id, 'ciclo_stato_caselle_calibrazione', prima, dopo FROM g2b_rev_t WHERE prima IS DISTINCT FROM dopo
+ON CONFLICT DO NOTHING;
+UPDATE sys.sys_performance_reviews r
+   SET review_cycle_id = (t.dopo ->> 'ciclo')::uuid, review_status = t.dopo ->> 'stato',
+       review_performance_box = (t.dopo ->> 'box_p')::int, review_potential_box = (t.dopo ->> 'box_q')::int,
+       review_calibrated_rating = (t.dopo ->> 'calibrato')::numeric, review_pre_calibration_rating = (t.dopo ->> 'pre')::numeric,
+       review_potential_rating = t.dopo ->> 'potenziale', review_calibrated_at = (t.dopo ->> 'calibrato_il')::timestamptz
+  FROM g2b_rev_t t WHERE r.review_id = t.review_id AND t.prima IS DISTINCT FROM t.dopo;
+
+-- 3. Discussioni di calibrazione (B2).
+CREATE TEMP TABLE g2b_cal_t ON COMMIT DROP AS
+SELECT c.calibration_discussion_id AS id,
+       jsonb_build_object('review', c.calibration_discussion_review_id, 'orig', c.calibration_discussion_original_rating, 'cal', c.calibration_discussion_calibrated_rating,
+                          'pot_o', c.calibration_discussion_original_potential, 'pot_c', c.calibration_discussion_calibrated_potential, 'adj', c.calibration_discussion_was_adjusted,
+                          'quando', c.calibration_discussion_discussed_at) AS prima,
+       jsonb_build_object('review', g.review, 'orig', g.orig, 'cal', g.cal, 'pot_o', g.pot_o, 'pot_c', g.pot_c, 'adj', g.adj,
+                          'quando', (g.giorno + time '09:00' + g.minuti * interval '1 minute') AT TIME ZONE 'Europe/Rome') AS dopo
+  FROM g2b_cal g JOIN sys.sys_calibration_discussions c ON c.calibration_discussion_id = g.id;
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2b', 'sys_calibration_discussions', id, 'review_voti_potenziale_data', prima, dopo FROM g2b_cal_t WHERE prima IS DISTINCT FROM dopo
+ON CONFLICT DO NOTHING;
+UPDATE sys.sys_calibration_discussions c
+   SET calibration_discussion_review_id = (t.dopo ->> 'review')::uuid, calibration_discussion_original_rating = (t.dopo ->> 'orig')::numeric,
+       calibration_discussion_calibrated_rating = (t.dopo ->> 'cal')::numeric, calibration_discussion_original_potential = t.dopo ->> 'pot_o',
+       calibration_discussion_calibrated_potential = t.dopo ->> 'pot_c', calibration_discussion_was_adjusted = (t.dopo ->> 'adj')::boolean,
+       calibration_discussion_discussed_at = (t.dopo ->> 'quando')::timestamptz
+  FROM g2b_cal_t t WHERE c.calibration_discussion_id = t.id AND t.prima IS DISTINCT FROM t.dopo;
+
+-- 3b. Sessioni di calibrazione (B2): il ciclo del loro anno, lo stato, il numero di correzioni.
+CREATE TEMP TABLE g2b_ses_t ON COMMIT DROP AS
+SELECT s.calibration_session_id AS id,
+       jsonb_build_object('ciclo', s.calibration_session_cycle_id, 'stato', s.calibration_session_status, 'correzioni', s.calibration_session_adjustments_count) AS prima,
+       jsonb_build_object('ciclo', y.review_cycle_id, 'stato', g.stato, 'correzioni', g.correzioni) AS dopo
+  FROM g2b_ses g JOIN sys.sys_calibration_sessions s ON s.calibration_session_id = g.id
+  LEFT JOIN sys.sys_review_cycles y ON y.review_cycle_tenant_id = :'rtl' AND y.review_cycle_code = g.ciclo;
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2b', 'sys_calibration_sessions', id, 'ciclo_stato_correzioni', prima, dopo FROM g2b_ses_t WHERE prima IS DISTINCT FROM dopo
+ON CONFLICT DO NOTHING;
+UPDATE sys.sys_calibration_sessions s
+   SET calibration_session_cycle_id = (t.dopo ->> 'ciclo')::uuid, calibration_session_status = t.dopo ->> 'stato',
+       calibration_session_adjustments_count = (t.dopo ->> 'correzioni')::int
+  FROM g2b_ses_t t WHERE s.calibration_session_id = t.id AND t.prima IS DISTINCT FROM t.dopo;
+
+-- 4. Talento (B4): l'annuale 2025 calibrata, con la sua data.
+CREATE TEMP TABLE g2b_tal_t ON COMMIT DROP AS
+SELECT g.utente, coalesce(g.id, uuid_generate_v5('6f1d2c3a-9b0e-4c55-8a51-2a7e3f0c1d20'::uuid, 'giro2:2b:talento:' || g.utente)) AS id, s.talent_score_id IS NULL AS nuovo,
+       jsonb_build_object('prestazione', s.talent_score_performance, 'potenziale', s.talent_score_potential, 'fascia', s.talent_score_band,
+                          'calcolato_il', s.talent_score_computed_at, 'giro2', s.talent_score_payload -> 'giro2') AS prima,
+       jsonb_build_object('prestazione', g.prestazione, 'potenziale', g.potenziale, 'fascia', g.fascia,
+                          'calcolato_il', (DATE '2026-01-31' + time '18:00') AT TIME ZONE 'Europe/Rome',
+                          'giro2', jsonb_build_object('fonte', 'valutazione annuale 2025 calibrata', 'review', g.review, 'regola', 'B4')) AS dopo
+  FROM g2b_tal g LEFT JOIN sys.sys_talent_scores s ON s.talent_score_id = g.id;
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2b', 'sys_talent_scores', id, CASE WHEN nuovo THEN 'ins' ELSE 'punteggi_fascia_data' END, CASE WHEN nuovo THEN NULL ELSE prima END, dopo
+  FROM g2b_tal_t WHERE prima IS DISTINCT FROM dopo
+ON CONFLICT DO NOTHING;
+INSERT INTO sys.sys_talent_scores(talent_score_id, talent_score_tenant_id, talent_score_user_id, talent_score_performance, talent_score_potential,
+       talent_score_band, talent_score_payload, talent_score_computed_at)
+SELECT id, :'rtl', utente, (dopo ->> 'prestazione')::numeric, (dopo ->> 'potenziale')::numeric, dopo ->> 'fascia',
+       jsonb_build_object('giro2', dopo -> 'giro2'), (dopo ->> 'calcolato_il')::timestamptz
+  FROM g2b_tal_t WHERE nuovo
+ON CONFLICT (talent_score_id) DO NOTHING;
+UPDATE sys.sys_talent_scores s
+   SET talent_score_performance = (t.dopo ->> 'prestazione')::numeric, talent_score_potential = (t.dopo ->> 'potenziale')::numeric,
+       talent_score_band = t.dopo ->> 'fascia', talent_score_computed_at = (t.dopo ->> 'calcolato_il')::timestamptz,
+       talent_score_payload = coalesce(s.talent_score_payload, '{}'::jsonb) || jsonb_build_object('giro2', t.dopo -> 'giro2')
+  FROM g2b_tal_t t WHERE s.talent_score_id = t.id AND NOT t.nuovo AND t.prima IS DISTINCT FROM t.dopo;
+
+-- 5. Obiettivi (B5).
+CREATE TEMP TABLE g2b_ob_t ON COMMIT DROP AS
+SELECT o.goal_id AS id,
+       jsonb_build_object('stato', o.goal_status, 'avanzamento', o.goal_progress_percent, 'peso', o.goal_weight, 'completato', o.goal_completed_at, 'genitore', o.goal_parent_goal_id) AS prima,
+       jsonb_build_object('stato', g.stato, 'avanzamento', g.avanzamento, 'peso', g.peso,
+                          'completato', CASE WHEN g.completato IS NULL THEN o.goal_completed_at
+                                             WHEN o.goal_completed_at IS NOT NULL AND (o.goal_completed_at AT TIME ZONE 'Europe/Rome')::date <= g.completato THEN o.goal_completed_at
+                                             ELSE (g.completato + time '18:00') AT TIME ZONE 'Europe/Rome' END,
+                          'genitore', g.genitore) AS dopo
+  FROM g2b_ob g JOIN sys.sys_goals o ON o.goal_id = g.id;
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2b', 'sys_goals', id, 'stato_avanzamento_peso_genitore', prima, dopo FROM g2b_ob_t WHERE prima IS DISTINCT FROM dopo
+ON CONFLICT DO NOTHING;
+UPDATE sys.sys_goals o
+   SET goal_status = t.dopo ->> 'stato', goal_progress_percent = (t.dopo ->> 'avanzamento')::int, goal_weight = (t.dopo ->> 'peso')::numeric,
+       goal_completed_at = (t.dopo ->> 'completato')::timestamptz, goal_parent_goal_id = (t.dopo ->> 'genitore')::uuid
+  FROM g2b_ob_t t WHERE o.goal_id = t.id AND t.prima IS DISTINCT FROM t.dopo;
+
+-- 6. Mentoring (B6).
+CREATE TEMP TABLE g2b_ment ON COMMIT DROP AS
+SELECT mentorship_id AS id FROM sys.sys_mentorships
+ WHERE mentorship_tenant_id = :'rtl' AND mentorship_status = 'ACTIVE' AND mentorship_end_date < DATE '2026-12-13';
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2b', 'sys_mentorships', id, 'mentorship_status', to_jsonb('ACTIVE'::text), to_jsonb('COMPLETED'::text) FROM g2b_ment
+ON CONFLICT DO NOTHING;
+UPDATE sys.sys_mentorships m SET mentorship_status = 'COMPLETED' FROM g2b_ment x WHERE m.mentorship_id = x.id;
+
+-- 7. OKR (B7).
+CREATE TEMP TABLE g2b_okr ON COMMIT DROP AS
+SELECT k.okr_id AS id, jsonb_build_object('titolare', k.okr_owner_user_id, 'stato', k.okr_status) AS prima,
+       jsonb_build_object('titolare', (SELECT a.user_position_assignment_user_id FROM sys.sys_positions p
+                                         JOIN sys.sys_user_position_assignments a ON a.user_position_assignment_position_id = p.position_id AND a.user_position_assignment_status = 'ACTIVE'
+                                        WHERE p.position_tenant_id = :'rtl' AND p.position_is_active AND p.position_title = r.titolo
+                                        ORDER BY a.user_position_assignment_start_date LIMIT 1),
+                          'stato', CASE WHEN k.okr_status = 'ACTIVE' AND k.okr_period_end < DATE '2026-12-13'
+                                        THEN CASE WHEN coalesce(k.okr_overall_progress, 0) >= 70 THEN 'ACHIEVED' ELSE 'MISSED' END
+                                        ELSE k.okr_status END) AS dopo
+  FROM sys.sys_okrs k JOIN g2b_okr_resp r ON r.reparto = coalesce(k.okr_department, 'Company-wide')
+ WHERE k.okr_tenant_id = :'rtl';
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2b', 'sys_okrs', id, 'titolare_stato', prima, dopo FROM g2b_okr WHERE prima IS DISTINCT FROM dopo
+ON CONFLICT DO NOTHING;
+UPDATE sys.sys_okrs k SET okr_owner_user_id = (t.dopo ->> 'titolare')::uuid, okr_status = t.dopo ->> 'stato'
+  FROM g2b_okr t WHERE k.okr_id = t.id AND t.prima IS DISTINCT FROM t.dopo;
+
+DO $g$ DECLARE d record; BEGIN
+  SELECT i.valutazioni = (SELECT count(*) FROM sys.sys_performance_reviews WHERE review_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0') AS v,
+         i.voti = (SELECT coalesce(sum(review_overall_rating), 0) + coalesce(sum(review_goal_achievement_rating), 0) + coalesce(sum(review_competency_rating), 0)
+                     FROM sys.sys_performance_reviews WHERE review_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0') AS voti,
+         i.obiettivi = (SELECT count(*) FROM sys.sys_goals WHERE goal_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0') AS o,
+         i.calibrazioni = (SELECT count(*) FROM sys.sys_calibration_discussions WHERE calibration_discussion_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0') AS c
+    INTO d FROM g2b_intatto i;
+  IF NOT (d.v AND d.voti AND d.o AND d.c) THEN
+    RAISE EXCEPTION '2b: è cambiato ciò che non doveva (valutazioni %, voti %, obiettivi %, calibrazioni %)', d.v, d.voti, d.o, d.c;
+  END IF;
+END $g$;
+
+SELECT ' ok 2b: giornale ' || count(*) || ' righe (' || string_agg(DISTINCT tabella, ', ') || ')' AS esito FROM staging.rtl_giro2_undo WHERE onda = '2b';
+COMMIT;

@@ -16,9 +16,29 @@ Ritorno: `2a_ritorno.sql`, dal giornale.
 
 Le regole R1-R5 sono scritte in testa a `genera_2a.py`. Il modello che ne esce, `modello/banca_2a.json`, è la risposta giusta dell'onda: il giro 3 la usa per giudicare i motori di crescita e successione.
 
+## Onda 2b: valutazioni, calibrazione, talento, obiettivi
+
+Ordine, dopo l'onda 2a (le due onde toccano tabelle diverse e si possono provare e ritornare separatamente):
+
+1. `2b_valutazioni_obiettivi.sql` - generato da `genera_2b.py` (regole B1-B5 in testa): cicli annuali 2023-2025 e semestrale 2026 chiusi e ogni valutazione nel suo ciclo; le 40 discussioni di calibrazione restano nelle quattro sessioni del 2024 e sull'annuale 2024 della stessa persona, con la data della sessione, il voto di partenza della valutazione e lo stesso scarto; ogni sessione nel ciclo del suo anno, quelle passate non più «programmate», correzioni contate dalle discussioni; nine box con una regola sola; talento dall'annuale 2025; obiettivi con pesi a 1,00 per persona e anno, gli scaduti chiusi alla scadenza con il raggiungimento coerente col voto «obiettivi», quelli del 2026 appesi al capo; mentoring scaduti chiusi; OKR con un titolare e quelli del 2024 chiusi. Non cambia voti complessivi, voti «obiettivi» e «competenze», testi e persone.
+2. `verifica_2b.sql` - dodici guardie in sola lettura (W1-W12), ognuna deve contare 0.
+
+Ritorno: `2b_ritorno.sql`, dal giornale (onda '2b'); non tocca 2a e 2a0.
+
+Provata il 13/12/2026 in locale sullo stesso schema ridotto (fotografia `dati/valutazioni.psv`, `obiettivi.psv`, `talento.psv`, `sessioni.psv`; mentoring e avanzamento degli OKR simulati, perché non sono nella fotografia): prima della corsa W1 570, W2 146, W3 40, W4 20, W5 40, W6 153, W7 620, W8 254, W9 420, W10 44, W11 15, W12 35; dopo la prima corsa tutte a 0 con 2.915 righe di giornale; seconda corsa identica (impronta md5 delle otto tabelle e del giornale uguali); ritorno allo stato iniziale esatto. Provata anche la catena intera 2a0, 2a, 2b: V1-V10 e W1-W12 a 0, poi i due ritorni e l'impronta di partenza.
+
+Sulla copia fresca, dopo i passi dell'onda 2a:
+
+```
+$P -At -f verifica_2b.sql > ~/giro2b-prima.txt
+$P -f 2b_valutazioni_obiettivi.sql > ~/giro2b-corsa1.txt 2>&1
+$P -At -f verifica_2b.sql > ~/giro2b-dopo.txt            # atteso: ogni riga a 0
+$P -f 2b_valutazioni_obiettivi.sql > ~/giro2b-corsa2.txt 2>&1   # atteso: stesso numero di righe del giornale della corsa 1
+```
+
 ## Rifare la fotografia
 
-`dati/*.psv` è la produzione letta in sola lettura il 13/12/2026 con le query di `fotografia/` (separatore `|`, senza intestazione). Se la produzione cambia (posizioni nuove, incarichi nuovi) lo script si ferma con il messaggio «rifare la fotografia»: si rilanciano le query, si sostituiscono i file e si rigenera con `python3 genera_2a.py`.
+`dati/*.psv` è la produzione letta in sola lettura il 13/12/2026 con le query di `fotografia/` (separatore `|`, senza intestazione). Se la produzione cambia (posizioni nuove, incarichi nuovi) lo script si ferma con il messaggio «rifare la fotografia»: si rilanciano le query, si sostituiscono i file e si rigenera con `python3 genera_2a.py` e `python3 genera_2b.py`.
 
 ## Prova su copia
 

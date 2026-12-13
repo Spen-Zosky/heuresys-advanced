@@ -44,7 +44,7 @@ Via di Enzo il 13/12/2026 alle 15:35 UTC: completare tutti i lavori e portarli i
 | G2-3 | Script dell'onda 2a e guardie di merito | Claude | `2a0_nessuno_scende.sql`, `2a_carriera_fasce.sql`, `verifica_2a.sql`, `2a_ritorno.sql` | fatta |
 | G2-4 | Prova dell'onda 2a su copia fresca: due corse (la seconda a zero), custodia verde | Claude, governatore | esito in `giro2/` | da fare |
 | G2-5 | PR, CI, unione e rilascio dell'onda 2a; seed in produzione dopo backup verificato | governatore | passi nel registro | da fare |
-| G2-6 | Onda 2b (come G2-2..G2-5) | Claude, governatore | idem | da fare |
+| G2-6 | Onda 2b (come G2-2..G2-5) | Claude, governatore | idem | script e prova locale fatti il 13/12 (W1-W12 a 0, seconda corsa identica, ritorno esatto); prova su copia e rilascio da fare |
 | G2-7 | Onda 2c | Claude, governatore | idem | da fare |
 | G2-8 | Onda 2d | Claude, governatore | idem | da fare |
 | G2-9 | Rifare le schede del giro 0 sui dati nuovi | Claude | `giro2/ESITO.md` | da fare |

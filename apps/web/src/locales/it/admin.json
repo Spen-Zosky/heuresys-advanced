@@ -3013,7 +3013,8 @@
         "storiaVuota": "Nessuna misura registrata",
         "scheda": "Obiettivo di business",
         "senzaObiettivo": "senza obiettivo",
-        "massimo": "massimo {{valore}}"
+        "massimo": "massimo {{valore}}",
+        "forchetta": "forchetta {{da}} – {{a}}"
       },
       "comeLoVede": {
         "etichetta": "Come lo vede",

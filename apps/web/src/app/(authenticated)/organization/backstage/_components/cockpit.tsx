@@ -152,6 +152,9 @@ const UNITA_MISURA: Record<string, string> = {
   "ordini/fte": "ordiniFte",
 };
 
+/** Un obiettivo da mantenere dentro una forchetta dichiarata, con i due estremi. */
+const forchetta = (k: CockpitUnitKpi) => k.polarity === "TARGET_RANGE" && k.minimum !== null && k.stretch !== null;
+
 /** Le funzioni di messa in forma di un obiettivo di business: il numero con la sua unità, il mese della misura. */
 function useFormaObiettivo() {
   const { t, i18n } = useTranslation("admin");
@@ -173,8 +176,13 @@ function useFormaObiettivo() {
     valore: (k: CockpitUnitKpi) => (k.value === null ? null : numero(k, k.value)),
     obiettivo: (k: CockpitUnitKpi) => [
       t("backstage.cockpit.unita.obiettivo", { valore: numero(k, k.target) }),
-      // per chi deve scendere la soglia accettabile è un tetto, non un minimo
-      k.minimum !== null
+      // un obiettivo da mantenere ha una forchetta, minimo e massimo insieme (collaudo del 13/12/2026)
+      forchetta(k)
+        ? t("backstage.cockpit.unita.forchetta", {
+            da: numero(k, Math.min(k.minimum ?? 0, k.stretch ?? 0)), a: numero(k, Math.max(k.minimum ?? 0, k.stretch ?? 0)),
+          })
+        // per chi deve scendere la soglia accettabile è un tetto, non un minimo
+        : k.minimum !== null
         ? t(k.polarity === "LOWER_IS_BETTER" ? "backstage.cockpit.unita.massimo" : "backstage.cockpit.unita.minimo", { valore: numero(k, k.minimum) })
         : null,
     ].filter(Boolean).join(" · "),
@@ -840,7 +848,7 @@ function SchedaObiettivo({ k, onChiudi }: { k: CockpitUnitKpi; onChiudi: () => v
   const fo = useFormaObiettivo();
   const s = (x: string) => t(`backstage.cockpit.scheda.${x}`);
   const u = (x: string, o?: Record<string, unknown>) => t(`backstage.cockpit.unita.${x}`, o);
-  const traguardo = [fo.obiettivo(k), k.stretch !== null ? u("stretch", { valore: fo.numero(k, k.stretch) }) : null].filter(Boolean).join(" · ");
+  const traguardo = [fo.obiettivo(k), k.stretch !== null && !forchetta(k) ? u("stretch", { valore: fo.numero(k, k.stretch) }) : null].filter(Boolean).join(" · ");
   const righe: [string, ReactNode][] = [
     [s("valore"), k.value === null ? "—" : fo.valore(k)],
     [t("backstage.cockpit.unita.scheda"), traguardo],

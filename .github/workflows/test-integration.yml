@@ -59,15 +59,17 @@ jobs:
     uses: ./.github/workflows/tree-gia-verificato.yml
     with:
       workflow-file: test-integration.yml
-  # 2026-11-22: la suite si divide in due metà (vitest --shard) che girano insieme se ci sono due runner
-  # pesanti liberi; ognuna ha il suo database usa-e-getta. Il job `test-integration` in fondo
+  # 2026-11-22: la suite si divide in parti (vitest --shard) che girano insieme se ci sono runner
+  # pesanti liberi; ognuna ha il suo database usa-e-getta. 2026-12-13: da due a tre parti, quanti sono
+  # i runner pesanti (misura sulle corse del 13/12: vitest ~15-17 min a metà, stima ~10-11 min a terzi; sopra i tre
+  # le parti in più farebbero solo coda). Il job `test-integration` in fondo
   # mantiene il nome che i controlli richiesti e il cancello del rilascio conoscono.
   test-integration-meta:
-    name: test-integration-meta (${{ matrix.shard }}/2)
+    name: test-integration-meta (${{ matrix.shard }}/3)
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2]
+        shard: [1, 2, 3]
     needs: tree
     # Security (D-08): self-hosted runner (off-prod twin on the LAN) — a fork PR
     # must NEVER execute on it. Run only for push/workflow_dispatch or same-repo
@@ -258,7 +260,7 @@ jobs:
 
       - name: Run vitest integration suite
         working-directory: apps/api
-        run: pnpm exec vitest run --reporter=verbose --no-coverage --shard=${{ matrix.shard }}/2
+        run: pnpm exec vitest run --reporter=verbose --no-coverage --shard=${{ matrix.shard }}/3
 
       # Il diario del cancello dell'agente nel database (#253, 000452, 000482). Gira qui, e non
       # nel job di lint, perche' qui il database e' heuresys_ci e la catena e' gia' applicata:
@@ -279,7 +281,7 @@ jobs:
         if: always()
         run: bash db/scripts/ci-db-usa-e-getta.sh rimuovi
 
-  # Riassunto con il nome di sempre: verde solo se tutte e due le metà sono verdi (o saltate perche'
+  # Riassunto con il nome di sempre: verde solo se tutte e tre le parti sono verdi (o saltate perche'
   # l'albero era gia' verificato). Gira sulla VM, e' un controllo di una riga.
   test-integration:
     needs: [tree, test-integration-meta]
@@ -287,10 +289,10 @@ jobs:
     runs-on: [self-hosted, oci-vm]
     timeout-minutes: 2
     steps:
-      - name: Esito delle due metà
+      - name: Esito delle tre parti
         env:
           ESITO: ${{ needs.test-integration-meta.result }}
           SALTA: ${{ needs.tree.outputs.skip }}
         run: |
-          echo "metà: $ESITO (albero già verificato: $SALTA)"
+          echo "parti: $ESITO (albero già verificato: $SALTA)"
           case "$ESITO" in success|skipped) ;; *) exit 1 ;; esac

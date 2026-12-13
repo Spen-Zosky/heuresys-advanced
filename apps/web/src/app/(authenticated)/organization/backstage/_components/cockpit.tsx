@@ -141,6 +141,15 @@ const UNITA_MISURA: Record<string, string> = {
   "valute estere": "valuteEstere",
   "% del valore del portafoglio": "percentualePortafoglio",
   "equivalenti a tempo pieno": "equivalentiTempoPieno",
+  "ore": "ore",
+  "rapine per 100 filiali": "rapinePer100Filiali",
+  "test case": "testCase",
+  "richieste": "richieste",
+  "difetti per kloc": "difettiPerKloc",
+  "richieste di break/fix": "richiesteBreakFix",
+  "settimane": "settimane",
+  "richieste payroll": "richiestePayroll",
+  "ordini/fte": "ordiniFte",
 };
 
 /** Le funzioni di messa in forma di un obiettivo di business: il numero con la sua unità, il mese della misura. */

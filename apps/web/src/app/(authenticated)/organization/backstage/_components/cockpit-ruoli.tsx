@@ -57,7 +57,7 @@ export function SchedaCockpit({ tenantId, cliente }: { tenantId: string | null; 
   };
   return (
     <div className="space-y-3">
-      <CockpitRuoli tenantId={tenantId} aperto={ruolo?.ghostCode ?? null} onApri={apri} />
+      <CockpitRuoli tenantId={tenantId} aperto={ruolo?.ghostCode ?? null} onApri={apri} onChiudi={() => setRuolo(null)} />
       <div ref={cockpitRef} className="scroll-mt-4">
         <CockpitOggi key={ruolo?.ghostCode ?? ""} tenantId={tenantId} cliente={cliente} ruolo={ruolo} onTorna={ruolo ? () => apri(null) : undefined} />
       </div>
@@ -65,7 +65,9 @@ export function SchedaCockpit({ tenantId, cliente }: { tenantId: string | null; 
   );
 }
 
-export function CockpitRuoli({ tenantId, aperto = null, onApri }: { tenantId: string | null; aperto?: string | null; onApri?: (r: CockpitRole) => void }) {
+export function CockpitRuoli({ tenantId, aperto = null, onApri, onChiudi }: {
+  tenantId: string | null; aperto?: string | null; onApri?: (r: CockpitRole) => void; onChiudi?: () => void;
+}) {
   const { t, i18n } = useTranslation("admin");
   const fmt = useFormat();
   const qc = useQueryClient();
@@ -82,9 +84,11 @@ export function CockpitRuoli({ tenantId, aperto = null, onApri }: { tenantId: st
         method: "POST",
         body: { decision: s.decisione, expectedStatus: s.ruolo.status },
       }),
-    onSuccess: async (risposta) => {
+    onSuccess: async (risposta, s) => {
       qc.setQueryData([...CHIAVE_COCKPIT_RUOLI, tenantId], risposta);
       setScelta(null);
+      // ritirato il cockpit aperto, il pannello si chiude: non si apre più (revisione di #810, R13)
+      if (s.decisione === "RITIRA" && s.ruolo.ghostCode === aperto) onChiudi?.();
       await qc.invalidateQueries({ queryKey: CHIAVE_COCKPIT });
     },
     // Se lo stato era cambiato nel frattempo, si rilegge: la persona decide su ciò che è vero ora.

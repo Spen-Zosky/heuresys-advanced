@@ -95,6 +95,8 @@ describe("leggiCsv", () => {
     const { leggiCsv } = await import("../../src/modules/kpi-measurements/import.js");
     expect(() => leggiCsv("mese;indicatore;posizione;valore\n2026-10;NPL;POS-CRED;3,4\n2026-11;NPL;POS-CRED;\n", "x")).toThrow(/riga 3/);
     expect(() => leggiCsv("mese;indicatore;posizione;valore\n2026-11;NPL;POS-CRED;n.d.\n", "x")).toThrow(/riga 2/);
+    // le righe vuote non spostano il numero della riga nominata (revisione di #810, R14)
+    expect(() => leggiCsv("mese;indicatore;posizione;valore\n\n2026-10;NPL;POS-CRED;3,4\n\n2026-11;NPL;POS-CRED;\n", "x")).toThrow(/riga 5/);
   });
   it("senza una colonna obbligatoria si ferma e la nomina", async () => {
     const { leggiCsv } = await import("../../src/modules/kpi-measurements/import.js");

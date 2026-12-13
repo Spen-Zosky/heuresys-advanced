@@ -2877,7 +2877,16 @@
         "dollariUsd": "dollari USD",
         "valuteEstere": "valute estere",
         "percentualePortafoglio": "% del valore del portafoglio",
-        "equivalentiTempoPieno": "equivalenti a tempo pieno"
+        "equivalentiTempoPieno": "equivalenti a tempo pieno",
+        "ore": "ore",
+        "rapinePer100Filiali": "rapine per 100 filiali",
+        "testCase": "test case",
+        "richieste": "richieste",
+        "difettiPerKloc": "difetti per KLOC",
+        "richiesteBreakFix": "richieste di break/fix",
+        "settimane": "settimane",
+        "richiestePayroll": "richieste payroll",
+        "ordiniFte": "ordini/FTE"
       }
     },
     "cockpitRuoli": {

@@ -2877,7 +2877,16 @@
         "dollariUsd": "US dollars",
         "valuteEstere": "foreign currencies",
         "percentualePortafoglio": "% of portfolio value",
-        "equivalentiTempoPieno": "full-time equivalents"
+        "equivalentiTempoPieno": "full-time equivalents",
+        "ore": "hours",
+        "rapinePer100Filiali": "robberies per 100 branches",
+        "testCase": "test cases",
+        "richieste": "requests",
+        "difettiPerKloc": "defects per KLOC",
+        "richiesteBreakFix": "break/fix requests",
+        "settimane": "weeks",
+        "richiestePayroll": "payroll requests",
+        "ordiniFte": "orders/FTE"
       }
     },
     "cockpitRuoli": {

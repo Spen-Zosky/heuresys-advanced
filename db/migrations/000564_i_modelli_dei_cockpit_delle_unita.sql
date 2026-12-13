@@ -65,8 +65,6 @@
 --   ALTER TABLE sys.sys_cockpit_models DROP COLUMN cockpit_model_scope, cockpit_model_kpi_mode,
 --     cockpit_model_display_order;
 --   e le righe in 000429, 000062, ruolo-agenti.sql, verify-storia36-dossier.sql.
---   Le soglie girate in 7c (EMENDATO 2026-12-13): rigirare minimo e traguardo delle righe di
---   sys_kpi_targets con kpi_target_metadata ? 'soglie_girate' e togliere il segno.
 -- ============================================================================================
 
 \set ON_ERROR_STOP on
@@ -723,44 +721,6 @@ BEGIN
                       WHERE d.cockpit_deployment_tenant_id = v_tenant AND d.cockpit_deployment_ghost_code = c.ghost);
   GET DIAGNOSTICS n_nuovi = ROW_COUNT;
   RAISE NOTICE '000564: % cockpit di Heuresys nati in prototipo', n_nuovi;
-END $$;
-
--- ── 7c. Le soglie degli obiettivi «più basso è meglio» (EMENDATO 2026-12-13) ──────────────
--- Collaudo dal vivo del 13/12/2026: in 11 obiettivi di RTL su 10 indicatori «più basso è meglio»
--- il cockpit diceva «minimo 3, eccellente 7» con obiettivo 5 giorni. La corsa del datastore dà
--- un intervallo (il valore più basso e il più alto, «minimo» e «massimo»); genera_R_corsa.py lo
--- ha scritto così com'era in minimo accettabile e traguardo d'eccellenza, che per chi deve
--- scendere sono al contrario: il limite accettabile è il valore alto, l'eccellenza quello basso.
--- Si girano le due soglie dei soli obiettivi nati da quella corsa (metadata allinea = R), e solo
--- dove stanno ancora dalla parte sbagliata: la seconda passata non trova niente da girare.
--- Ogni riga girata porta il segno `soglie_girate` nei metadati. ROLLBACK: rigirare minimo e
--- traguardo delle righe con quel segno e togliere il segno. Il conteggio degli obiettivi non
--- cambia (post-condizione qui sotto).
-DO $$
-DECLARE n_girati int;
-BEGIN
-  UPDATE sys.sys_kpi_targets t
-     SET kpi_target_minimum_value = t.kpi_target_stretch_value,
-         kpi_target_stretch_value = t.kpi_target_minimum_value,
-         kpi_target_metadata = coalesce(t.kpi_target_metadata, '{}'::jsonb)
-                               || jsonb_build_object('soglie_girate', '000564')
-    FROM sys.sys_kpi_definitions k
-   WHERE k.kpi_definition_id = t.kpi_target_kpi_id
-     AND k.kpi_definition_polarity = 'LOWER_IS_BETTER'
-     AND t.kpi_target_metadata->>'allinea' = 'R'
-     AND (t.kpi_target_minimum_value IS NOT NULL OR t.kpi_target_stretch_value IS NOT NULL)
-     AND coalesce(t.kpi_target_minimum_value, t.kpi_target_target_value) <= t.kpi_target_target_value
-     AND coalesce(t.kpi_target_stretch_value, t.kpi_target_target_value) >= t.kpi_target_target_value
-     AND (t.kpi_target_minimum_value < t.kpi_target_target_value
-          OR t.kpi_target_stretch_value > t.kpi_target_target_value);
-  GET DIAGNOSTICS n_girati = ROW_COUNT;
-  RAISE NOTICE '000564: % obiettivi «più basso è meglio» con le soglie girate', n_girati;
-  IF EXISTS (SELECT 1 FROM sys.sys_kpi_targets t JOIN sys.sys_kpi_definitions k ON k.kpi_definition_id = t.kpi_target_kpi_id
-              WHERE k.kpi_definition_polarity = 'LOWER_IS_BETTER' AND t.kpi_target_metadata->>'allinea' = 'R'
-                AND (t.kpi_target_minimum_value < t.kpi_target_target_value
-                     OR t.kpi_target_stretch_value > t.kpi_target_target_value)) THEN
-    RAISE WARNING '000564: restano obiettivi «più basso è meglio» con soglie non ordinate, da guardare a mano';
-  END IF;
 END $$;
 
 -- ── 8. Gli agenti non decidono ─────────────────────────────────────────────────────────────

@@ -163,8 +163,17 @@ type Calculator = (q: Queryable, tenantId: string, scope: Scope) => Promise<Meas
 
 /** Il perimetro nelle query: sempre il secondo parametro. */
 const S = "$2::uuid[]";
+/**
+ * I filtri del perimetro con una sottoquery vogliono la colonna esterna qualificata con il suo
+ * alias: un nome nudo che esiste anche nella sottoquery verrebbe letto come la colonna di quella
+ * (revisione di #810, R11).
+ */
+function qualificata(filtro: string, col: string): true {
+  if (!col.includes(".")) throw new Error(`${filtro}: colonna non qualificata (${col})`);
+  return true;
+}
 /** La persona ha oggi un incarico attivo su una posizione di un'unità del perimetro. */
-const PERSONA_IN = (col: string) => `(${S} IS NULL OR EXISTS (
+const PERSONA_IN = (col: string) => qualificata("PERSONA_IN", col) && `(${S} IS NULL OR EXISTS (
   SELECT 1 FROM sys.sys_user_position_assignments pa
     JOIN sys.sys_positions pp ON pp.position_id = pa.user_position_assignment_position_id
    WHERE pa.user_position_assignment_user_id = ${col} AND pa.user_position_assignment_status = 'ACTIVE'
@@ -172,7 +181,7 @@ const PERSONA_IN = (col: string) => `(${S} IS NULL OR EXISTS (
      AND (pa.user_position_assignment_end_date IS NULL OR pa.user_position_assignment_end_date >= current_date)
      AND pp.position_organization_unit_id = ANY(${S})))`;
 /** L'ultimo incarico della persona, anche chiuso, era nel perimetro: serve per chi è uscito. */
-const ULTIMO_INCARICO_IN = (col: string) => `(${S} IS NULL OR (
+const ULTIMO_INCARICO_IN = (col: string) => qualificata("ULTIMO_INCARICO_IN", col) && `(${S} IS NULL OR (
   SELECT pp.position_organization_unit_id FROM sys.sys_user_position_assignments pa
     JOIN sys.sys_positions pp ON pp.position_id = pa.user_position_assignment_position_id
    WHERE pa.user_position_assignment_user_id = ${col}
@@ -184,7 +193,7 @@ const ULTIMO_INCARICO_IN = (col: string) => `(${S} IS NULL OR (
  * numeri di tutta la banca in ogni cockpit di unità).
  */
 const POSIZIONE_IN = (col: string) => {
-  if (!col.includes(".")) throw new Error(`POSIZIONE_IN: colonna non qualificata (${col})`);
+  qualificata("POSIZIONE_IN", col);
   return `(${S} IS NULL OR EXISTS (
   SELECT 1 FROM sys.sys_positions sp WHERE sp.position_id = ${col} AND sp.position_organization_unit_id = ANY(${S})))`;
 };
@@ -429,10 +438,10 @@ const certExpiring90d: Calculator = async (q, t, s) => conto(await uno(q,
 
 /** Quota delle assegnazioni formative completate sul totale (annullate escluse). */
 const trainingCompletion: Calculator = async (q, t, s) => quota(await uno(q,
-  `SELECT count(*) FILTER (WHERE user_learning_assignment_status = 'COMPLETED') AS num, count(*) AS den
-     FROM sys.sys_user_learning_assignments
-    WHERE user_learning_assignment_tenant_id = $1 AND user_learning_assignment_status <> 'CANCELLED'
-      AND ${PERSONA_IN("user_learning_assignment_user_id")}`, t, s));
+  `SELECT count(*) FILTER (WHERE la.user_learning_assignment_status = 'COMPLETED') AS num, count(*) AS den
+     FROM sys.sys_user_learning_assignments la
+    WHERE la.user_learning_assignment_tenant_id = $1 AND la.user_learning_assignment_status <> 'CANCELLED'
+      AND ${PERSONA_IN("la.user_learning_assignment_user_id")}`, t, s));
 
 // ── Obiettivi e valutazioni ────────────────────────────────────────────────────────────────
 
@@ -662,11 +671,11 @@ const complianceExceptions: Calculator = async (q, t) => conto(await uno(q,
 
 /** Quota dei giorni persona degli ultimi 30 giorni in malattia, ferie o permesso. */
 const absenceRate30d: Calculator = async (q, t, s) => quota(await uno(q,
-  `SELECT count(*) FILTER (WHERE attendance_status IN ('SICK', 'VACATION', 'PAID_LEAVE')) AS num, count(*) AS den,
-          to_char(max(attendance_date), 'YYYY-MM-DD') AS as_of
-     FROM sys.sys_attendance
-    WHERE attendance_tenant_id = $1 AND attendance_date > current_date - 30 AND attendance_date <= current_date
-      AND ${PERSONA_IN("attendance_subject_user_id")}`, t, s));
+  `SELECT count(*) FILTER (WHERE sa.attendance_status IN ('SICK', 'VACATION', 'PAID_LEAVE')) AS num, count(*) AS den,
+          to_char(max(sa.attendance_date), 'YYYY-MM-DD') AS as_of
+     FROM sys.sys_attendance sa
+    WHERE sa.attendance_tenant_id = $1 AND sa.attendance_date > current_date - 30 AND sa.attendance_date <= current_date
+      AND ${PERSONA_IN("sa.attendance_subject_user_id")}`, t, s));
 
 /** I calcoli del cockpit HRMS_MANAGER: tutti i 39 strumenti del catalogo. */
 export const CALCULATORS: Readonly<Record<string, Calculator>> = {
@@ -731,7 +740,12 @@ export const SCOPED: ReadonlySet<string> = new Set([
  * numero di persone sotto il quale, in un cockpit di unità, la loro quota diventa quasi
  * individuale per chi le vede mascherate (revisione di #785, nota N8).
  */
-export const VALUTAZIONI: ReadonlySet<string> = new Set(["HR.OBV.GOALS_OVERDUE", "HR.OBV.KPI_MEASURED"]);
+export const VALUTAZIONI: ReadonlySet<string> = new Set([
+  "HR.OBV.GOALS_OVERDUE", "HR.OBV.KPI_MEASURED",
+  // la prontezza dei successori è una valutazione (classe EVALUATION): ristretta a un'unità di poche
+  // persone parla di una sola posizione critica (revisione di #810, R4)
+  "HR.TAL.CRITICAL_READY_NOW", "HR.TAL.CRITICAL_NO_SUCCESSOR",
+]);
 export const GRUPPO_MINIMO = 5;
 
 /**

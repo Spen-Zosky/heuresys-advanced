@@ -28,7 +28,9 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-VERSIONE = "v1"
+# v2 dal 2026-12-11: traiettoria ancorata al calendario (revisione di #785, N5); i valori cambiano
+# rispetto a v1, quindi una storia caricata con v1 si distingue dall'origine delle misure.
+VERSIONE = "v2"
 ORIGINE = f"storia RTL 36 mesi, misure di business ({VERSIONE})"
 
 # codice: (posizioni, cadenza, partenza, arrivo, stagionalità, rumore, decimali, minimo, massimo, nota)

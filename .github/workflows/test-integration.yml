@@ -31,6 +31,8 @@ on:
       - "apps/api/**"
       - "packages/shared/**"
       - "db/**"
+      # Un tocco al workflow stesso si prova con la corsa vera (2026-12-13, divisione in tre parti).
+      - ".github/workflows/test-integration.yml"
       - "!apps/api/src/lib/origine/moduli.generated.ts"
   workflow_dispatch: {}
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================================
-# db/scripts/rtl-giro2/prova-su-copia.sh — giro 2 del ragionamento, onde 2a0, 2a, 2b, 2c, 2d, 2e
+# db/scripts/rtl-giro2/prova-su-copia.sh — giro 2 del ragionamento, onde 2a0, 2a, 2b, 2c, 2d, 2e, 2f
 #
 # Uno strumento solo per le due cose che il giro 2 deve fare sulla VM, con gli stessi meccanismi
 # di db/scripts/ci-rehearsal.sh (postgres via `sudo -n -u postgres`, copia con pg_dump/pg_restore,
@@ -17,8 +17,10 @@
 #      la copia ha la 000096 emendata (PR #821) registrata, che l'onda 2c pretende;
 #   3. per ogni onda: guardie prima, corsa, guardie dopo (ogni riga a 0; la V10 non sopra il prima);
 #   4. seconda corsa di tutte le onde: il giornale staging.rtl_giro2_undo non cambia (idempotenza);
-#   5. custodia della storia RTL a 36 mesi (db/scripts/storia36.sh custodia) sulla copia;
-#   6. ritorno (2e, 2d, 2c, 2b, 2a in quest'ordine): le guardie tornano ai numeri di prima e il giornale si svuota;
+#   5. custodia della storia RTL a 36 mesi (db/scripts/storia36.sh custodia) sulla copia, con il rapporto nel
+#      registro della corsa e non fra quelli della produzione;
+#   6. ritorno (2f, 2e, 2d, 2c, 2b, 2a in quest'ordine): subito dopo il ritorno di ogni onda le sue guardie
+#      tornano ai numeri di prima di quell'onda; alla fine il giornale è vuoto;
 #   7. la copia si elimina (anche se qualcosa fallisce), salvo --keep.
 #   L'albero di lavoro deve contenere sia gli script di #820 sia la 000096 di #821 (per esempio il merge
 #   dei due rami in un worktree): lo script lo controlla prima di copiare.
@@ -28,6 +30,7 @@
 #   - la 000096 registrata in produzione è quella che l'onda 2c pretende (se 2c è fra le onde);
 #   - il turno l'ha preso chi lancia: `governo.py prenota prendi migrazione-advanced <chi> "giro 2"`.
 #   Per ogni onda: guardie prima, corsa, guardie dopo; al primo rosso si ferma e stampa il ritorno.
+#   Alla fine la custodia della storia RTL (sola verifica): se è rossa lo dice, senza tornare indietro.
 #   Niente ritorno automatico: in produzione il ritorno è una decisione.
 #
 # GIRO2_MIGRATE_SH sostituisce migrate.sh solo per provare lo strumento su uno schema ridotto, fuori dalla VM.
@@ -45,7 +48,7 @@ if [ ! -f "$ENV_FILE" ] && COMUNE="$(git -C "$ROOT" rev-parse --path-format=abso
   [ -f "$(dirname "$COMUNE")/.env" ] && ENV_FILE="$(dirname "$COMUNE")/.env"
 fi
 PGPORT_LOCAL="${REHEARSAL_PGPORT:-5432}"
-MODO="prova"; KEEP=0; ONDE="2a0,2a,2b,2c,2d,2e"
+MODO="prova"; KEEP=0; ONDE="2a0,2a,2b,2c,2d,2e,2f"
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -70,13 +73,14 @@ file_onda() {
     2c)  echo 2c_requisiti_competenze.sql ;;
     2d)  echo 2d_vigilanza_formazione.sql ;;
     2e)  echo 2e_voce_successione_uscite.sql ;;
+    2f)  echo 2f_selezione_assunti.sql ;;
     *)   return 1 ;;
   esac
 }
-verifica_onda() { case "$1" in 2a0|2a) echo verifica_2a.sql ;; 2b) echo verifica_2b.sql ;; 2c) echo verifica_2c.sql ;; 2d) echo verifica_2d.sql ;; 2e) echo verifica_2e.sql ;; esac; }
+verifica_onda() { case "$1" in 2a0|2a) echo verifica_2a.sql ;; 2b) echo verifica_2b.sql ;; 2c) echo verifica_2c.sql ;; 2d) echo verifica_2d.sql ;; 2e) echo verifica_2e.sql ;; 2f) echo verifica_2f.sql ;; esac; }
 
 IFS=',' read -r -a ELENCO <<< "$ONDE"
-for o in "${ELENCO[@]}"; do file_onda "$o" >/dev/null || die "onda sconosciuta: $o (ammesse 2a0, 2a, 2b, 2c, 2d, 2e)"; done
+for o in "${ELENCO[@]}"; do file_onda "$o" >/dev/null || die "onda sconosciuta: $o (ammesse 2a0, 2a, 2b, 2c, 2d, 2e, 2f)"; done
 
 command -v sudo >/dev/null || die "serve sudo (per parlare come postgres)"
 sudo -n -u postgres psql -p "$PGPORT_LOCAL" -tAc 'SELECT 1' >/dev/null 2>&1 \
@@ -144,9 +148,16 @@ giornale() {
        FROM staging.rtl_giro2_undo) END" 2>/dev/null || echo "?"
 }
 
+# Lo script arriva a psql dallo standard input (postgres non legge l'albero di lavoro): una riga
+# «\ir <percorso>» si sostituisce qui con il file che nomina, relativo a questa cartella.
+espandi() {
+  awk -v qui="$QUI" '/^\\ir / { f = qui "/" $2; n = 0; while ((getline l < f) > 0) { print l; n++ }; close(f)
+                                 if (n == 0) { print "\\echo FILE MANCANTE " f; print "SELECT 1/0;" }; next } { print }' "$1"
+}
+
 corri_onda() {
   local o="$1" tag="$2" f; f="$(file_onda "$o")"
-  PSQL -f - < "$QUI/$f" > "$REG/$o-$tag.out" 2>&1 || { say "ROSSO: $f è caduto (vedi $REG/$o-$tag.out)"; tail -5 "$REG/$o-$tag.out" >&2; return 1; }
+  espandi "$QUI/$f" | PSQL -f - > "$REG/$o-$tag.out" 2>&1 || { say "ROSSO: $f è caduto (vedi $REG/$o-$tag.out)"; tail -5 "$REG/$o-$tag.out" >&2; return 1; }
   say "$f: fatto ($(grep -c . "$REG/$o-$tag.out") righe di uscita)"
 }
 
@@ -176,7 +187,16 @@ if [ "$MODO" = "produzione" ]; then
     fi
   done
   say "giornale: $(giornale)"
-  log "ESITO: VERDE — onde ${ONDE} scritte in $PROD_DB, guardie a 0"
+  log "custodia della storia RTL a 36 mesi (sola verifica)"
+  if ENV_FILE="$ENV_FILE" bash "$ROOT/db/scripts/storia36.sh" custodia > "$REG/custodia.out" 2>&1; then
+    say "custodia verde"
+  else
+    say "custodia ROSSA (vedi $REG/custodia.out): le onde restano scritte, il ritorno è una decisione"
+    tail -10 "$REG/custodia.out" >&2
+    log "ESITO: ROSSO — onde ${ONDE} scritte in $PROD_DB con le guardie a 0, ma la custodia è rossa"
+    exit 1
+  fi
+  log "ESITO: VERDE — onde ${ONDE} scritte in $PROD_DB, guardie a 0, custodia verde"
   exit 0
 fi
 
@@ -251,7 +271,8 @@ fi
 
 if [ "$ROSSO" = 0 ]; then
   log "5. custodia della storia RTL a 36 mesi sulla copia"
-  if ENV_FILE="$ENV_TMP" bash "$ROOT/db/scripts/storia36.sh" custodia > "$REG/custodia.out" 2>&1; then
+  # Il rapporto della copia va nel registro della corsa: senza questa riga sovrascrive quello della produzione.
+  if ENV_FILE="$ENV_TMP" STORIA36_REPORT_DURABLE_DIR="$REG/storia36" bash "$ROOT/db/scripts/storia36.sh" custodia > "$REG/custodia.out" 2>&1; then
     say "custodia verde"
   else
     say "ROSSO: custodia (vedi $REG/custodia.out)"; tail -10 "$REG/custodia.out" >&2; ROSSO=1
@@ -259,17 +280,20 @@ if [ "$ROSSO" = 0 ]; then
 fi
 rm -f "$ENV_TMP"; ENV_TMP=""
 
-log "6. ritorno"
-for r in 2e 2d 2c 2b 2a; do
+log "6. ritorno, onda per onda dall'ultima"
+# Le guardie di un'onda si leggono subito dopo il suo ritorno, quando le onde successive sono già
+# tornate indietro e quelle precedenti sono ancora applicate: è lo stato in cui si era letto il «prima».
+# (Leggerle tutte alla fine confronta il prima di 2e, letto dopo 2a-2d, con la copia senza 2a-2d.)
+for r in 2f 2e 2d 2c 2b 2a; do
   case ",$ONDE," in *",$r,"*|*",${r}0,"*) ;; *) continue ;; esac
-  PSQL -f - < "$QUI/${r}_ritorno.sql" > "$REG/ritorno-$r.out" 2>&1 || { say "ROSSO: ${r}_ritorno.sql (vedi $REG/ritorno-$r.out)"; ROSSO=1; }
-done
-for v in $(for o in "${ELENCO[@]}"; do verifica_onda "$o"; done | sort -u); do
+  PSQL -f - < "$QUI/${r}_ritorno.sql" > "$REG/ritorno-$r.out" 2>&1 || { say "ROSSO: ${r}_ritorno.sql (vedi $REG/ritorno-$r.out)"; ROSSO=1; continue; }
+  v="$(verifica_onda "$r")"
   PSQL -At -f - < "$QUI/$v" > "$REG/${v%.sql}-ritorno.txt" 2>&1 || true
-  if cmp -s "$REG/${v%.sql}-prima.txt" "$REG/${v%.sql}-ritorno.txt"; then say "$v: dopo il ritorno uguale al prima"
-  else say "ROSSO: $v dopo il ritorno diversa dal prima"; diff "$REG/${v%.sql}-prima.txt" "$REG/${v%.sql}-ritorno.txt" >&2 || true; ROSSO=1; fi
+  if cmp -s "$REG/${v%.sql}-prima.txt" "$REG/${v%.sql}-ritorno.txt"; then say "ritorno $r: $v uguale al prima"
+  else say "ROSSO: ritorno $r, $v diversa dal prima"; diff "$REG/${v%.sql}-prima.txt" "$REG/${v%.sql}-ritorno.txt" >&2 || true; ROSSO=1; fi
 done
-say "giornale dopo il ritorno: $(giornale)"
+G3="$(giornale)"; say "giornale dopo il ritorno: $G3"
+case "$G3" in 0\|*) ;; *) say "ROSSO: dopo il ritorno il giornale non è vuoto"; ROSSO=1 ;; esac
 
 if [ "$ROSSO" = 0 ]; then
   log "ESITO: VERDE — onde ${ONDE} sulla copia fresca della produzione: guardie a 0, seconda corsa identica, custodia verde, ritorno esatto"

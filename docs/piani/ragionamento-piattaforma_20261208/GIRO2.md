@@ -34,6 +34,7 @@ Via di Enzo il 13/12/2026 alle 15:35 UTC: completare tutti i lavori e portarli i
 | 2c | Requisiti essenziali delle posizioni (5-8), competenze possedute coerenti con il valore vero, verifiche con chi e quando | DB-05 |
 | 2d | Vigilanza nel dato (funzioni di controllo, personale più rilevante, idoneità) e formazione obbligatoria per ruolo separata da quella di sviluppo | DB-08 (in parte), fuori ciclo 6 del giro 1 |
 | 2e | Aspirazioni e piano di sviluppo, commenti in italiano, successione dichiarata coerente, obiettivi di carriera solo di crescita, motivi delle uscite | DB-07, DB-09 (successione) |
+| 2f | Selezione degli assunti che l'onda 2a rende coerenti (seed della storia, custodia C13a) | custodia storia36 C13a |
 
 ## Voci
 
@@ -49,6 +50,7 @@ Via di Enzo il 13/12/2026 alle 15:35 UTC: completare tutti i lavori e portarli i
 | G2-7 | Onda 2c | Claude, governatore | idem | script e prova locale fatti il 13/12 (Y1-Y9 a 0, seconda corsa identica, ritorno esatto); richiede prima l'emendamento della 000096 in produzione (PR a parte); prova su copia e rilascio da fare |
 | G2-8 | Onda 2d | Claude, governatore | idem | script e prova locale fatti il 13/12 (Z1-Z6 a 0, seconda corsa identica, ritorno esatto); prova su copia e rilascio da fare |
 | G2-8b | Onda 2e | Claude, governatore | idem | script e prova locale fatti il 13/12 (X1-X7 a 0, seconda corsa identica, ritorno esatto); prova su copia e rilascio da fare |
+| G2-8c | Prima prova su copia sulla VM (13/12 18:35 UTC): tre rossi corretti. Ritorno verificato onda per onda (X1 di 2e leggeva lo stato senza 2b); obiettivi chiusi col raggiungimento anche nell'ultimo check-in (custodia C2e emendata); onda 2f per C13a; rapporto della custodia della copia fuori da quelli della produzione | Claude, governatore | seconda prova su copia verde | correzioni fatte il 13/12; seconda prova da fare |
 | G2-9 | Rifare le schede del giro 0 sui dati nuovi | Claude | `giro2/ESITO.md` | da fare |
 
 ## Indagine 2a (13/12/2026, sola lettura sulla produzione)

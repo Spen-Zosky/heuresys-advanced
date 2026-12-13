@@ -21,7 +21,7 @@ Le regole R1-R5 sono scritte in testa a `genera_2a.py`. Il modello che ne esce, 
 Ordine, dopo l'onda 2a (le due onde toccano tabelle diverse e si possono provare e ritornare separatamente):
 
 1. `2b_valutazioni_obiettivi.sql` - generato da `genera_2b.py` (regole B1-B5 in testa): cicli annuali 2023-2025 e semestrale 2026 chiusi e ogni valutazione nel suo ciclo; le 40 discussioni di calibrazione restano nelle quattro sessioni del 2024 e sull'annuale 2024 della stessa persona, con la data della sessione, il voto di partenza della valutazione e lo stesso scarto; ogni sessione nel ciclo del suo anno, quelle passate non più «programmate», correzioni contate dalle discussioni; nine box con una regola sola; talento dall'annuale 2025; obiettivi con pesi a 1,00 per persona e anno, gli scaduti chiusi alla scadenza con il raggiungimento coerente col voto «obiettivi», quelli del 2026 appesi al capo; mentoring scaduti chiusi; OKR con un titolare e quelli del 2024 chiusi. Non cambia voti complessivi, voti «obiettivi» e «competenze», testi e persone.
-2. `verifica_2b.sql` - dodici guardie in sola lettura (W1-W12), ognuna deve contare 0.
+2. `verifica_2b.sql` - tredici guardie in sola lettura (W1-W13), ognuna deve contare 0. La W13 è la custodia storia36 C2e: un obiettivo chiuso ha la data di chiusura e l'ultimo check-in con il suo raggiungimento. Dal 13/12/2026 C2e non pretende più 100 per un obiettivo COMPLETED (invariante legacy): il raggiungimento è quello misurato dal voto «obiettivi», e l'onda porta l'ultimo check-in degli obiettivi chiusi (1.494 su 7.567, provato in locale sui check-in veri) a quel raggiungimento e allo stato COMPLETED.
 
 Ritorno: `2b_ritorno.sql`, dal giornale (onda '2b'); non tocca 2a e 2a0.
 
@@ -58,6 +58,13 @@ Ritorno: `2e_ritorno.sql`, dal giornale (onda '2e'); si ferma se un giudizio sul
 
 Provata il 13/12/2026 in locale sullo schema ridotto (fotografia `dati/testi_valutazioni.psv`, `raccomandazioni_compenso.psv`, `obiettivi_carriera.psv`, `successione.psv`, `uscite.psv`) dopo 2a0 e 2a: prima X1 569, X2 533, X3 116, X4 20, X5 4, X6 0, X7 16; dopo la prima corsa tutte a 0 con 757 righe di giornale; seconda corsa identica; ritorno allo stato iniziale esatto.
 
+## Onda 2f: la selezione degli assunti che l'onda 2a rende coerenti
+
+1. `2f_selezione_assunti.sql` - l'onda 2a riporta all'assunzione il primo incarico di chi ne aveva uno di anni prima. Quelle persone (3 nella prova su copia del 13/12) diventano assunzioni della finestra, e la custodia C13a pretende la selezione da cui sono entrate. La scrive il seed della storia `db/seeds/storia36/14_selezione.sql`, incluso con `\ir` (lo strumento lo espande, perché psql legge dallo standard input), con le sue post-condizioni C13a-C13d; nel giornale (onda '2f') finisce ogni riga nuova delle sette tabelle della selezione.
+2. `verifica_2f.sql` - una guardia (F1, la C13a contata), che deve contare 0.
+
+Ritorno: `2f_ritorno.sql`, dal giornale (onda '2f'): toglie le righe nuove dalle foglie alla requisizione. Resta la riga del registro `staging.storia36_runs`. Non provata in locale: lo schema ridotto non ha le tabelle della storia, la prova è quella su copia.
+
 ## Rifare la fotografia
 
 `dati/*.psv` è la produzione letta in sola lettura il 13/12/2026 con le query di `fotografia/` (separatore `|`, senza intestazione). Se la produzione cambia (posizioni nuove, incarichi nuovi) lo script si ferma con il messaggio «rifare la fotografia»: si rilanciano le query, si sostituiscono i file e si rigenera con `python3 genera_2a.py`, `python3 genera_2b.py`, `python3 genera_2c.py`, `python3 genera_2d.py` e `python3 genera_2e.py`. Finché la PR #821 non è su main, il ramo ha la 000096 vecchia e `genera_2c.py` va lanciato con il file emendato: `G2_000096=<000096 di #821> python3 genera_2c.py` (altrimenti la guardia dell'impronta si rovescia); dopo l'unione di #821 vale il file del repo.
@@ -72,7 +79,7 @@ bash db/scripts/rtl-giro2/prova-su-copia.sh                # prova completa su u
 bash db/scripts/rtl-giro2/prova-su-copia.sh --keep         # idem, la copia resta per guardarla
 ```
 
-La prova fa da sola: copia fresca della produzione (`heuresys_rehearsal_giro2_<ora>_<pid>`), catena delle migrazioni dell'albero di lavoro sulla copia (porta la 000096 emendata, come farà il deploy), guardie prima, onde 2a0, 2a, 2b, 2c, guardie dopo (ogni riga a 0, la V10 non sopra il prima), seconda corsa con il giornale che non deve cambiare, custodia storia36 sulla copia, ritorno (2c, 2b, 2a) con le guardie che tornano ai numeri di prima e il giornale vuoto. Esce 0 se tutto è verde. Le uscite stanno in `~/.local/state/heuresys-giro2/<ora>-prova/`.
+La prova fa da sola: copia fresca della produzione (`heuresys_rehearsal_giro2_<ora>_<pid>`), catena delle migrazioni dell'albero di lavoro sulla copia (porta la 000096 emendata, come farà il deploy), guardie prima, onde 2a0, 2a, 2b, 2c, 2d, 2e, 2f, guardie dopo (ogni riga a 0, la V10 non sopra il prima), seconda corsa con il giornale che non deve cambiare, custodia storia36 sulla copia (rapporto nel registro della corsa, non fra quelli della produzione), ritorno onda per onda (2f, 2e, 2d, 2c, 2b, 2a) con le guardie di ogni onda lette subito dopo il suo ritorno, che tornano ai numeri di prima di quell'onda, e il giornale vuoto alla fine. Dal worktree il `.env` si legge dal checkout principale. Esce 0 se tutto è verde. Le uscite stanno in `~/.local/state/heuresys-giro2/<ora>-prova/`.
 
 Provata il 13/12/2026 in locale sullo schema ridotto (con una catena finta che registra la 000096): guardie prima 767 + 2.354 + 3.859 rilievi, dopo tutte a 0, giornale 8.681 righe identico alla seconda corsa, ritorno uguale al prima e giornale vuoto; la custodia lì non gira (schema ridotto), sulla VM sì.
 

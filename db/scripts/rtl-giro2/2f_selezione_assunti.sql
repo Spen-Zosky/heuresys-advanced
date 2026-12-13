@@ -1,0 +1,54 @@
+-- Giro 2, onda 2f: la selezione da cui sono entrati gli assunti che l'onda 2a rende coerenti.
+--
+-- Perché. L'onda 2a riporta all'assunzione il primo incarico di chi ne aveva uno di anni prima
+-- (per esempio un incarico del 2006 per una persona assunta nel 2024). Quelle persone stavano nella
+-- vista staging.storia36_c13_assunti_incoerenti e la custodia C13a non le copriva; dopo 2a sono
+-- assunzioni della finestra come le altre, e C13a pretende la selezione da cui sono entrate
+-- (prova su copia della VM del 13/12: 3 persone). La selezione non si inventa qui: la scrive il
+-- seed della storia, db/seeds/storia36/14_selezione.sql, con le sue regole e le sue post-condizioni
+-- (C13a..C13d), che è anche ciò che farebbe `storia36.sh custodia --repair-missing` (ma solo lui,
+-- non tutti i seed). È idempotente (uuid v5 su chiavi naturali, ON CONFLICT DO NOTHING).
+--
+-- Giornale: staging.rtl_giro2_undo (onda '2f', campo 'ins'), una riga per ogni riga nuova delle
+-- sette tabelle della selezione; il ritorno (2f_ritorno.sql) le toglie. Resta la riga di
+-- staging.storia36_runs che il seed scrive per ogni corsa: è il registro delle corse della storia.
+-- Il seed apre e chiude la propria transazione; il giornale si scrive subito dopo.
+\set ON_ERROR_STOP on
+\set rtl '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+
+DO $g$ BEGIN
+  IF to_regclass('staging.rtl_giro2_undo') IS NULL THEN
+    RAISE EXCEPTION 'giro 2, onda 2f: manca il giornale staging.rtl_giro2_undo (prima le onde 2a0 e 2a)';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM staging.rtl_giro2_undo WHERE onda = '2a') THEN
+    RAISE EXCEPTION 'giro 2, onda 2f: l''onda 2a non risulta applicata (giornale vuoto): la selezione dipende dai suoi incarichi';
+  END IF;
+END $g$;
+
+CREATE TEMP TABLE g2f_prima AS
+SELECT 'sys_job_requisitions'::text AS t, requisition_id AS id FROM sys.sys_job_requisitions WHERE requisition_tenant_id = :'rtl'
+UNION ALL SELECT 'sys_job_postings', posting_id FROM sys.sys_job_postings WHERE posting_tenant_id = :'rtl'
+UNION ALL SELECT 'sys_candidates', candidate_id FROM sys.sys_candidates WHERE candidate_tenant_id = :'rtl'
+UNION ALL SELECT 'sys_candidate_applications', application_id FROM sys.sys_candidate_applications WHERE application_tenant_id = :'rtl'
+UNION ALL SELECT 'sys_interviews', interview_id FROM sys.sys_interviews WHERE interview_tenant_id = :'rtl'
+UNION ALL SELECT 'sys_interview_feedback', feedback_id FROM sys.sys_interview_feedback WHERE feedback_tenant_id = :'rtl'
+UNION ALL SELECT 'sys_job_offers', offer_id FROM sys.sys_job_offers WHERE offer_tenant_id = :'rtl';
+
+\ir ../../seeds/storia36/14_selezione.sql
+
+BEGIN;
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2f', n.t, n.id, 'ins', NULL, NULL
+  FROM (SELECT 'sys_job_requisitions'::text AS t, requisition_id AS id FROM sys.sys_job_requisitions WHERE requisition_tenant_id = :'rtl'
+        UNION ALL SELECT 'sys_job_postings', posting_id FROM sys.sys_job_postings WHERE posting_tenant_id = :'rtl'
+        UNION ALL SELECT 'sys_candidates', candidate_id FROM sys.sys_candidates WHERE candidate_tenant_id = :'rtl'
+        UNION ALL SELECT 'sys_candidate_applications', application_id FROM sys.sys_candidate_applications WHERE application_tenant_id = :'rtl'
+        UNION ALL SELECT 'sys_interviews', interview_id FROM sys.sys_interviews WHERE interview_tenant_id = :'rtl'
+        UNION ALL SELECT 'sys_interview_feedback', feedback_id FROM sys.sys_interview_feedback WHERE feedback_tenant_id = :'rtl'
+        UNION ALL SELECT 'sys_job_offers', offer_id FROM sys.sys_job_offers WHERE offer_tenant_id = :'rtl') n
+ WHERE NOT EXISTS (SELECT 1 FROM g2f_prima p WHERE p.t = n.t AND p.id = n.id)
+ON CONFLICT DO NOTHING;
+SELECT ' ok 2f: giornale ' || count(*) || ' righe nuove della selezione' AS esito
+  FROM staging.rtl_giro2_undo WHERE onda = '2f';
+COMMIT;
+DROP TABLE g2f_prima;

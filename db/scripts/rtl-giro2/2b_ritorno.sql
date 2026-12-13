@@ -9,6 +9,9 @@ UPDATE sys.sys_goals o
        goal_completed_at = (u.prima ->> 'completato')::timestamptz, goal_parent_goal_id = (u.prima ->> 'genitore')::uuid
   FROM staging.rtl_giro2_undo u WHERE u.onda = '2b' AND u.tabella = 'sys_goals' AND o.goal_id = u.chiave;
 
+UPDATE sys.sys_goal_check_ins c SET check_in_new_progress = (u.prima ->> 'nuovo')::int, check_in_status_update = u.prima ->> 'stato'
+  FROM staging.rtl_giro2_undo u WHERE u.onda = '2b' AND u.tabella = 'sys_goal_check_ins' AND c.check_in_id = u.chiave;
+
 UPDATE sys.sys_okrs k SET okr_owner_user_id = (u.prima ->> 'titolare')::uuid, okr_status = u.prima ->> 'stato'
   FROM staging.rtl_giro2_undo u WHERE u.onda = '2b' AND u.tabella = 'sys_okrs' AND k.okr_id = u.chiave;
 

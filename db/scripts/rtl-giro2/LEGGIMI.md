@@ -36,9 +36,29 @@ $P -At -f verifica_2b.sql > ~/giro2b-dopo.txt            # atteso: ogni riga a 0
 $P -f 2b_valutazioni_obiettivi.sql > ~/giro2b-corsa2.txt 2>&1   # atteso: stesso numero di righe del giornale della corsa 1
 ```
 
+## Onda 2c: mansioni, requisiti delle posizioni, competenze delle persone
+
+Prima di questa onda deve essere in produzione l'emendamento della migrazione `000096_derive_position_skill_requirements.sql` (PR a parte, perché tocca una migrazione): dove esiste `staging.rtl_giro2_requisiti` la 000096 non cancella e non rideriva più i requisiti di RTL a ogni deploy. Lo script controlla l'impronta della 000096 registrata in `sys.sys_schema_migrations` e si ferma se non è quella emendata.
+
+1. `2c_requisiti_competenze.sql` - generato da `genera_2c.py` (regole C1-C4 in testa): dieci mansioni di responsabilità nuove del tenant (per i titoli «Responsabile ...» legati a mansioni da operatore, come il Resp. Ufficio Sportello sul cassiere) e 29 posizioni rilegate alla mansione giusta; per ogni titolo di posizione da 5 a 8 competenze essenziali e fino a 4 utili, scelte tra quelle già dichiarate dal catalogo bancario, derivate dai titolari o presenti nel profilo dei titolari, con livello atteso entro il tetto della seniority (1.964 requisiti al posto di 2.880); le competenze delle persone allineate ai requisiti della loro posizione, con scarti dichiarati per chi è nel ruolo da meno di 12 mesi, per chi è nel riquadro 1 della nine box e per i titolari di lunga data nel riquadro 3 (1.252 righe, 467 nuove, verificate dal valutatore del semestrale 2026 o dal capo); 157 verifiche senza autore o data corrette. Non cambia persone, posizioni, evidenze, competenze del catalogo.
+2. `verifica_2c.sql` - nove guardie in sola lettura (Y1-Y9), ognuna deve contare 0.
+
+Ritorno: `2c_ritorno.sql`, dal giornale (onda '2c'), storia dei requisiti compresa; poi toglie `staging.rtl_giro2_requisiti`, e al deploy successivo la 000096 torna a derivare.
+
+Provata il 13/12/2026 in locale sullo schema ridotto (fotografia `dati/ruoli.psv`, `requisiti.psv`, `competenze.psv`): prima Y1 167, Y2 146, Y3 25, Y4 0, Y5 2.880, Y6 154, Y7 146, Y8 341, Y9 0; dopo la prima corsa tutte a 0 con 4.623 righe di giornale; seconda corsa identica; ritorno allo stato iniziale esatto, storia compresa. La 000096 emendata è provata su uno schema minimo con due tenant: col segno dell'onda non tocca i requisiti di RTL e continua a derivare quelli dell'altro tenant; tolto il segno torna a derivare anche per RTL.
+
+Sulla copia fresca, dopo le onde 2a e 2b e con la 000096 emendata applicata alla copia:
+
+```
+$P -At -f verifica_2c.sql > ~/giro2c-prima.txt
+$P -f 2c_requisiti_competenze.sql > ~/giro2c-corsa1.txt 2>&1
+$P -At -f verifica_2c.sql > ~/giro2c-dopo.txt            # atteso: ogni riga a 0
+$P -f 2c_requisiti_competenze.sql > ~/giro2c-corsa2.txt 2>&1   # atteso: stesso numero di righe del giornale della corsa 1
+```
+
 ## Rifare la fotografia
 
-`dati/*.psv` è la produzione letta in sola lettura il 13/12/2026 con le query di `fotografia/` (separatore `|`, senza intestazione). Se la produzione cambia (posizioni nuove, incarichi nuovi) lo script si ferma con il messaggio «rifare la fotografia»: si rilanciano le query, si sostituiscono i file e si rigenera con `python3 genera_2a.py` e `python3 genera_2b.py`.
+`dati/*.psv` è la produzione letta in sola lettura il 13/12/2026 con le query di `fotografia/` (separatore `|`, senza intestazione). Se la produzione cambia (posizioni nuove, incarichi nuovi) lo script si ferma con il messaggio «rifare la fotografia»: si rilanciano le query, si sostituiscono i file e si rigenera con `python3 genera_2a.py`, `python3 genera_2b.py` e `python3 genera_2c.py`.
 
 ## Prova su copia
 

@@ -25,7 +25,8 @@ test.describe("Direttore HR", () => {
   test("mentoring: la scheda di Carriera apre programmi e coppie", async ({ page, request }) => {
     const programmi = await leggi<{ total: number }>(request, "/v1/mentorship/programs?limit=1");
     await page.goto("/career-succession", { waitUntil: "domcontentloaded", timeout: 60_000 });
-    await page.getByRole("link", { name: /Mentoring/ }).click();
+    // con la sidebar v7 «Mentoring» è anche una voce della barra: si usa la scheda della sezione
+    await page.getByTestId("section-tab-mentorship").click();
     await expect(page.getByTestId("mentorship-page")).toBeVisible({ timeout: 45_000 });
     await expect(page.getByTestId("mentorship-program-row")).toHaveCount(Math.min(programmi.total, 100), { timeout: 30_000 });
   });

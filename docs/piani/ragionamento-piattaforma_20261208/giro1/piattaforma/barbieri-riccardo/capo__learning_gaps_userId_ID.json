@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Lombardi, Matteo",
+ "metodo": "GET",
+ "path": "/v1/learning-gaps?userId=ccaf1a08-0766-4735-80fe-9d46b050cd36",
+ "stato": 403,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T06:15:13.432Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: gap_analysis:read",
+   "requestId": "34f07831-08ab-48a1-b2f5-0b2a25b5990b"
+  }
+ }
+}

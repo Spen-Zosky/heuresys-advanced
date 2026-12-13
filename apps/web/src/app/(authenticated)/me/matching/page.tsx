@@ -5,21 +5,17 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Badge, Button, Input } from "@heuresys/ui";
 import { PageHeader } from "@/components/intestazione-pagina";
-import type { OccupationMatch, PositionMatch, JobRoleMatch } from "@heuresys/shared";
+import type { PositionMatch, JobRoleMatch } from "@heuresys/shared";
 import { apiFetch } from "@/lib/api/fetch";
 import { EntityTable, type DataColumn } from "@/components/data-table-panel";
 import { useFormat } from "@/lib/format";
+import { StatoSpento } from "@/components/stato-pagina";
 
 /**
  * Mirrors the *ListResponseSchema envelopes in @heuresys/shared. Those schemas'
  * inferred response types are not re-exported (only the row types are), so we
  * declare the envelopes locally — same convention as other /me pages.
  */
-interface OccupationMatchListResponse {
-  items: OccupationMatch[];
-  total: number;
-  evidenceCount: number;
-}
 interface PositionMatchListResponse {
   items: PositionMatch[];
   total: number;
@@ -31,18 +27,11 @@ interface JobRoleMatchListResponse {
   evidenceCount: number;
 }
 
-/** Last path segment of an ESCO URI, used as a human-ish fallback when label is null. */
-function escoUriTail(uri: string): string {
-  const trimmed = uri.replace(/\/+$/, "");
-  const idx = trimmed.lastIndexOf("/");
-  return idx >= 0 ? trimmed.slice(idx + 1) : trimmed;
-}
-
 /** Una riga trovata dalla ricerca: sempre una delle compatibilità della persona. */
 interface Trovato {
   chiave: string;
   nome: string;
-  tipo: "occupazione" | "posizione" | "ruolo";
+  tipo: "posizione" | "ruolo";
   score: number;
 }
 
@@ -52,14 +41,9 @@ function piano(testo: string): string {
 }
 
 export default function MeMatchingPage() {
-  const { t, i18n } = useTranslation("ess");
-  const lingua = i18n.language === "en" ? "en" : "it";
+  const { t } = useTranslation("ess");
   const fmt = useFormat();
 
-  const occupations = useQuery({
-    queryKey: ["me", "matching", "occupations", lingua],
-    queryFn: () => apiFetch<OccupationMatchListResponse>(`/v1/matching/me/occupations?lingua=${lingua}`),
-  });
   const positions = useQuery({
     queryKey: ["me", "matching", "positions"],
     queryFn: () => apiFetch<PositionMatchListResponse>("/v1/matching/me/positions"),
@@ -68,32 +52,6 @@ export default function MeMatchingPage() {
     queryKey: ["me", "matching", "job-roles"],
     queryFn: () => apiFetch<JobRoleMatchListResponse>("/v1/matching/me/job-roles"),
   });
-
-  const occColumns = useMemo<DataColumn<OccupationMatch>[]>(
-    () => [
-      {
-        header: t("matching.colOccupation"),
-        cell: (m) => (
-          <span className="font-medium text-foreground">{m.label ?? escoUriTail(m.escoUri)}</span>
-        ),
-      },
-      {
-        header: t("matching.colIsco"),
-        // K19: il codice ISCO è un identificativo: resta testo («2411», non «2.411») e sta nella
-        // scheda della riga in tutte e due le lingue, non solo dove l'intestazione dice «Codice».
-        secondaria: true,
-        cell: (m) => <span className="text-xs text-muted-foreground" data-grezzo>{m.iscoCode ?? "—"}</span>,
-      },
-      {
-        header: t("matching.colScore"),
-        align: "right",
-        cell: (m) => (
-          <span className="font-medium tabular-nums text-foreground">{`${fmt.percento(m.score, "0-1", 0)}`}</span>
-        ),
-      },
-    ],
-    [t, fmt],
-  );
 
   const posColumns = useMemo<DataColumn<PositionMatch>[]>(
     () => [
@@ -139,11 +97,11 @@ export default function MeMatchingPage() {
 
   // Il mio spazio (Enzo, 7/12/2026, scelta 1B): la ricerca guarda solo fra le compatibilità della
   // persona già caricate qui sotto, mai nel catalogo di tutti (prima: /v1/matching/search su ESCO).
+  // Le occupazioni non ci sono più: giro 1 del ragionamento, scelta B di Enzo dell'8/12/2026.
   const [testo, setTesto] = useState("");
   const [cercato, setCercato] = useState("");
   const tipi = useMemo<Record<Trovato["tipo"], string>>(
     () => ({
-      occupazione: t("matching.ricerca.tipoOccupazione"),
       posizione: t("matching.ricerca.tipoPosizione"),
       ruolo: t("matching.ricerca.tipoRuolo"),
     }),
@@ -153,12 +111,11 @@ export default function MeMatchingPage() {
     const ago = piano(cercato.trim());
     if (ago.length < 2) return [];
     const tutti: Trovato[] = [
-      ...(occupations.data?.items ?? []).map((m) => ({ chiave: `o:${m.escoUri}`, nome: m.label ?? escoUriTail(m.escoUri), tipo: "occupazione" as const, score: m.score })),
       ...(positions.data?.items ?? []).map((p) => ({ chiave: `p:${p.positionId}`, nome: p.positionTitle ?? p.positionCode, tipo: "posizione" as const, score: p.score })),
       ...(jobRoles.data?.items ?? []).map((jr) => ({ chiave: `r:${jr.jobRoleId}`, nome: jr.jobRoleName ?? jr.jobRoleCode, tipo: "ruolo" as const, score: jr.score })),
     ];
     return tutti.filter((x) => piano(x.nome).includes(ago)).sort((a, b) => b.score - a.score);
-  }, [cercato, occupations.data, positions.data, jobRoles.data]);
+  }, [cercato, positions.data, jobRoles.data]);
   const trovatiColumns = useMemo<DataColumn<Trovato>[]>(
     () => [
       { header: t("matching.ricerca.colTrovato"), cell: (x) => <span className="font-medium text-foreground">{x.nome}</span> },
@@ -176,7 +133,6 @@ export default function MeMatchingPage() {
     setCercato(testo.trim());
   };
 
-  const noOccEvidence = occupations.data?.evidenceCount === 0;
   const noPosEvidence = positions.data?.evidenceCount === 0;
   const noRoleEvidence = jobRoles.data?.evidenceCount === 0;
 
@@ -202,7 +158,7 @@ export default function MeMatchingPage() {
         </form>
         {cercato.length >= 2 ? (
           <EntityTable<Trovato>
-            originPath="/v1/matching/me/occupations"
+            originPath="/v1/matching/me/positions"
             isLoading={false}
             isError={false}
             rows={trovati}
@@ -221,28 +177,10 @@ export default function MeMatchingPage() {
           data-testid="me-matching-title"
           title={t("matching.title")}
           description={t("matching.description")}
-          badges={
-            occupations.data != null ? (
-              <Badge variant="secondary" data-testid="me-matching-count">
-                {t("matching.count", { count: occupations.data.total })}
-              </Badge>
-            ) : undefined
-          }
         />
-        <EntityTable<OccupationMatch> originPath={"/v1/matching/me/occupations"}
-          isLoading={occupations.isLoading}
-          isError={occupations.isError}
-          error={occupations.error}
-          errorMessage={t("matching.errorMessage")}
-          rows={occupations.data?.items ?? []}
-          rowKey={(m) => m.escoUri}
-          rowTestId="me-match-row"
-          columns={occColumns}
-          emptyTestId="me-matching-empty"
-          emptyTitle={noOccEvidence ? t("matching.emptyEvidenceTitle") : t("matching.emptyTitle")}
-          emptyDescription={noOccEvidence ? t("matching.emptyEvidenceDesc") : t("matching.emptyDesc")}
-          caption={t("matching.caption")}
-        />
+        {/* Giro 1 del ragionamento (8/12/2026, scelta B di Enzo): le occupazioni del catalogo
+            europeo non sono più una proposta di carriera. Restano posizioni e ruoli qui sotto. */}
+        <StatoSpento giudizio="OCCUPAZIONI_COMPATIBILI" livelloTitolo="h2" />
       </section>
 
       <section data-testid="me-matching-positions" className="space-y-6">

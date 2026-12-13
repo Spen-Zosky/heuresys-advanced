@@ -1,0 +1,22 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Ferri, Giuseppe",
+ "metodo": "GET",
+ "path": "/v1/matching/users/ee67d9da-ef77-4405-918e-5ba3bc0864c6/occupations",
+ "stato": 410,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:20:57.749Z",
+ "corpo": {
+  "error": {
+   "code": "JUDGMENT_SWITCHED_OFF",
+   "message": "Giudizio spento: Le occupazioni del catalogo europeo non sono più una proposta di carriera dall'8/12/2026 (scelta di Enzo): un mestiere di catalogo non è un posto in azienda. Restano le posizioni e i ruoli della propria crescita, e il catalogo europeo come descrizione di mercato di ogni posizione.",
+   "details": {
+    "alternativa": null,
+    "motivo": "Le occupazioni del catalogo europeo non sono più una proposta di carriera dall'8/12/2026 (scelta di Enzo): un mestiere di catalogo non è un posto in azienda. Restano le posizioni e i ruoli della propria crescita, e il catalogo europeo come descrizione di mercato di ogni posizione.",
+    "spento": "OCCUPAZIONI_COMPATIBILI"
+   },
+   "requestId": "dfbda7b3-efa4-4387-a34d-4351b7419f8d"
+  }
+ }
+}

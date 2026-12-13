@@ -1,0 +1,17 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Rossi, Roberta",
+ "metodo": "GET",
+ "path": "/v1/user-target-positions",
+ "stato": 403,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T06:29:46.665Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "28310cf0-85ed-4471-a45f-1172d75941a6"
+  }
+ }
+}

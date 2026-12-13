@@ -1,0 +1,40 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Serra, Claudia",
+ "metodo": "GET",
+ "path": "/v1/me/profile",
+ "stato": 200,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T06:30:17.638Z",
+ "corpo": {
+  "userId": "b0f41f94-5b8f-4105-bb00-c73e2072a4bc",
+  "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+  "email": "claudia.serra@rtl-bank.org",
+  "displayName": "Claudia Serra",
+  "locale": "it-IT",
+  "timezone": "Europe/Rome",
+  "roles": [
+   "MANAGER",
+   "USER"
+  ],
+  "bio": null,
+  "pictureUri": null,
+  "phone": "+39 339 377 5072",
+  "linkedinUri": null,
+  "contactPrefs": {},
+  "metadata": {
+   "source": "ws1-rederive",
+   "phone_work": "+39 02 5877",
+   "address_city": "Milano",
+   "phone_mobile": "+39 339 377 5072",
+   "address_country": "IT",
+   "legacy_employee_id": "ffa50514-b899-44ce-b5f6-43f5fe9f3a01",
+   "emergency_contact_name": "Antonio Serra",
+   "emergency_contact_phone": "+39 338 499 1298",
+   "emergency_contact_relationship": "child"
+  },
+  "createdAt": "2026-06-01T19:50:37.084Z",
+  "updatedAt": "2026-06-01T19:50:37.084Z"
+ }
+}

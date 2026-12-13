@@ -1,0 +1,351 @@
+{
+ "fine": "2026-12-08T06:30:55.562Z",
+ "accessi": 28,
+ "esiti": [
+  {
+   "chi": "Barbieri, Riccardo",
+   "compito": "persona Barbieri, Riccardo",
+   "esito": "ok (USER)"
+  },
+  {
+   "chi": "Lombardi, Matteo",
+   "compito": "capo di Barbieri, Riccardo",
+   "esito": "ok (TEAM_LEADER)"
+  },
+  {
+   "chi": "Bianchi, Luca",
+   "compito": "persona Bianchi, Luca",
+   "esito": "ok (PROCESS_OWNER)"
+  },
+  {
+   "chi": "Bianchi, Luca",
+   "compito": "persona-capo Bianchi, Luca",
+   "esito": "ok (MANAGER)"
+  },
+  {
+   "chi": "Marchetti, Federica",
+   "compito": "persona Marchetti, Federica",
+   "esito": "ok (CEO)"
+  },
+  {
+   "chi": "Marchetti, Federica",
+   "compito": "capo di Bianchi, Luca",
+   "esito": "ok (CEO)"
+  },
+  {
+   "chi": "Marchetti, Federica",
+   "compito": "capo di Conti, Valentina",
+   "esito": "ok (CEO)"
+  },
+  {
+   "chi": "Marchetti, Federica",
+   "compito": "capo di Esposito, Alice",
+   "esito": "ok (CEO)"
+  },
+  {
+   "chi": "Marchetti, Federica",
+   "compito": "persona-capo Marchetti, Federica",
+   "esito": "ok (CEO)"
+  },
+  {
+   "chi": "Marchetti, Federica",
+   "compito": "vertice",
+   "esito": "ok (CEO)"
+  },
+  {
+   "chi": "Bruno, Noemi",
+   "compito": "persona Bruno, Noemi",
+   "esito": "ok (USER)"
+  },
+  {
+   "chi": "Gatti, Cristina",
+   "compito": "capo di Bruno, Noemi",
+   "esito": "ok (BRANCH_MANAGER)"
+  },
+  {
+   "chi": "Cattaneo, Davide",
+   "compito": "persona Cattaneo, Davide",
+   "esito": "ok (USER)"
+  },
+  {
+   "chi": "Costa, Cristina",
+   "compito": "capo di Cattaneo, Davide",
+   "esito": "ok (BRANCH_MANAGER)"
+  },
+  {
+   "chi": "Costa, Cristina",
+   "compito": "capo di Fiore, Gabriele",
+   "esito": "ok (BRANCH_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "persona Conti, Valentina",
+   "esito": "ok (MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "persona-capo Conti, Valentina",
+   "esito": "ok (MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Barbieri, Riccardo",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Bianchi, Luca",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Bruno, Noemi",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Cattaneo, Davide",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Conti, Valentina",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su De Rosa, Andrea",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Esposito, Alice",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Fiore, Gabriele",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Fiore, Tommaso",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Gallo, Roberta",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Gatti, Alessandro",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Giuliani, Walter",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Longo, Yuri",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Marchetti, Federica",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Mariani, Elisa",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Martini, Riccardo",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Messina, Alberto",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Moretti, Valentina",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Rossi, Roberta",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr su Serra, Claudia",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "hr una volta",
+   "esito": "ok (HRMS_MANAGER)"
+  },
+  {
+   "chi": "De Rosa, Andrea",
+   "compito": "persona De Rosa, Andrea",
+   "esito": "ok (USER)"
+  },
+  {
+   "chi": "Ferri, Giuseppe",
+   "compito": "capo di De Rosa, Andrea",
+   "esito": "ok (TEAM_LEADER)"
+  },
+  {
+   "chi": "Esposito, Alice",
+   "compito": "persona Esposito, Alice",
+   "esito": "ok (TEAM_LEADER)"
+  },
+  {
+   "chi": "Esposito, Alice",
+   "compito": "persona-capo Esposito, Alice",
+   "esito": "ok (TEAM_LEADER)"
+  },
+  {
+   "chi": "Esposito, Alice",
+   "compito": "capo di Giuliani, Walter",
+   "esito": "ok (TEAM_LEADER)"
+  },
+  {
+   "chi": "Fiore, Gabriele",
+   "compito": "persona Fiore, Gabriele",
+   "esito": "ok (USER)"
+  },
+  {
+   "chi": "Fiore, Tommaso",
+   "compito": "persona Fiore, Tommaso",
+   "esito": "ok (BRANCH_MANAGER)"
+  },
+  {
+   "chi": "Fiore, Tommaso",
+   "compito": "persona-capo Fiore, Tommaso",
+   "esito": "ok (BRANCH_MANAGER)"
+  },
+  {
+   "chi": "Martini, Riccardo",
+   "compito": "persona Martini, Riccardo",
+   "esito": "ok (MANAGER)"
+  },
+  {
+   "chi": "Martini, Riccardo",
+   "compito": "capo di Fiore, Tommaso",
+   "esito": "ok (MANAGER)"
+  },
+  {
+   "chi": "Martini, Riccardo",
+   "compito": "capo di Gatti, Alessandro",
+   "esito": "ok (MANAGER)"
+  },
+  {
+   "chi": "Martini, Riccardo",
+   "compito": "persona-capo Martini, Riccardo",
+   "esito": "ok (MANAGER)"
+  },
+  {
+   "chi": "Martini, Riccardo",
+   "compito": "capo di Moretti, Valentina",
+   "esito": "ok (MANAGER)"
+  },
+  {
+   "chi": "Gallo, Roberta",
+   "compito": "persona Gallo, Roberta",
+   "esito": "ok (USER)"
+  },
+  {
+   "chi": "Fabbri, Daniela",
+   "compito": "capo di Gallo, Roberta",
+   "esito": "ok (BRANCH_MANAGER)"
+  },
+  {
+   "chi": "Fabbri, Daniela",
+   "compito": "capo di Longo, Yuri",
+   "esito": "ok (BRANCH_MANAGER)"
+  },
+  {
+   "chi": "Gatti, Alessandro",
+   "compito": "persona Gatti, Alessandro",
+   "esito": "ok (BRANCH_MANAGER)"
+  },
+  {
+   "chi": "Gatti, Alessandro",
+   "compito": "persona-capo Gatti, Alessandro",
+   "esito": "ok (BRANCH_MANAGER)"
+  },
+  {
+   "chi": "Gatti, Alessandro",
+   "compito": "capo di Mariani, Elisa",
+   "esito": "ok (BRANCH_MANAGER)"
+  },
+  {
+   "chi": "Giuliani, Walter",
+   "compito": "persona Giuliani, Walter",
+   "esito": "ok (USER)"
+  },
+  {
+   "chi": "Longo, Yuri",
+   "compito": "persona Longo, Yuri",
+   "esito": "ok (USER)"
+  },
+  {
+   "chi": "Mariani, Elisa",
+   "compito": "persona Mariani, Elisa",
+   "esito": "ok (USER)"
+  },
+  {
+   "chi": "Caputo, Sergio",
+   "compito": "capo di Martini, Riccardo",
+   "esito": "ok (MANAGER)"
+  },
+  {
+   "chi": "Messina, Alberto",
+   "compito": "persona Messina, Alberto",
+   "esito": "ok (USER)"
+  },
+  {
+   "chi": "Cattaneo, Benedetta",
+   "compito": "capo di Messina, Alberto",
+   "esito": "ok (TEAM_LEADER)"
+  },
+  {
+   "chi": "Cattaneo, Benedetta",
+   "compito": "capo di Rossi, Roberta",
+   "esito": "ok (TEAM_LEADER)"
+  },
+  {
+   "chi": "Moretti, Valentina",
+   "compito": "persona Moretti, Valentina",
+   "esito": "ok (USER)"
+  },
+  {
+   "chi": "Rossi, Roberta",
+   "compito": "persona Rossi, Roberta",
+   "esito": "ok (USER)"
+  },
+  {
+   "chi": "Serra, Claudia",
+   "compito": "persona Serra, Claudia",
+   "esito": "ok (MANAGER)"
+  },
+  {
+   "chi": "Serra, Claudia",
+   "compito": "persona-capo Serra, Claudia",
+   "esito": "ok (MANAGER)"
+  },
+  {
+   "chi": "Caputo, Paolo",
+   "compito": "capo di Serra, Claudia",
+   "esito": "ok (MANAGER)"
+  }
+ ]
+}

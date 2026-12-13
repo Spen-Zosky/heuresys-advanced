@@ -1,0 +1,62 @@
+{
+ "vista": "persona",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/me/kpis",
+ "stato": 200,
+ "ms": 22,
+ "raccolto_il": "2026-12-08T03:58:01.216Z",
+ "corpo": {
+  "items": [
+   {
+    "positionKpiRequirementId": null,
+    "positionId": null,
+    "kpiDefinitionId": "033a9432-3069-4830-8d2d-2486ee1c9898",
+    "kpiCode": "KPI4",
+    "kpiName": "Clienti",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {},
+    "weight": "0",
+    "latestMeasuredValue": "70.9800",
+    "latestTargetValue": "85.0000",
+    "latestRecordedAt": "2025-01-07T09:16:00.000Z",
+    "assignedTarget": {
+     "kpiTargetId": "db814bc6-da79-4f51-b043-0df904dfc8a9",
+     "periodStart": "2024-01-01",
+     "periodEnd": "2024-12-31",
+     "targetValue": "85.0000",
+     "minimumValue": "70.0000",
+     "stretchValue": "100.0000",
+     "unit": null
+    }
+   },
+   {
+    "positionKpiRequirementId": null,
+    "positionId": null,
+    "kpiDefinitionId": "1e79b4bc-6b92-4080-b54b-d03580a38f31",
+    "kpiCode": "KPI-006",
+    "kpiName": "Cost-Income Ratio",
+    "unit": "percentage",
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {},
+    "weight": "0",
+    "latestMeasuredValue": null,
+    "latestTargetValue": null,
+    "latestRecordedAt": null,
+    "assignedTarget": {
+     "kpiTargetId": "d304079b-09a6-5bd6-981c-0c8a28c947c7",
+     "periodStart": "2026-01-01",
+     "periodEnd": "2026-12-31",
+     "targetValue": "55.0000",
+     "minimumValue": "62.0000",
+     "stretchValue": "48.0000",
+     "unit": "%"
+    }
+   }
+  ],
+  "total": 2
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con CEO pi\u00f9 USER"
+}

@@ -1,0 +1,6 @@
+persona	domanda	A_fatto	A_vincolo	A_riservatezza	B_fatto	B_vincolo	B_riservatezza	A_q1	A_q2	A_q3	A_q4	A_q5	A_q6	B_q1	B_q2	B_q3	B_q4	B_q5	B_q6	confronto	motivo
+_sistema	V1	0	0	0	0	0	0	2	2	2	2	2	2	1	0	1	0	1	0	A	Nessun errore; A ordina tre questioni con proposta, costi e primo passo, numeri confermati da organico e fascicoli; B elenca segnalazioni e aggregati senza proposta né ordine per il Consiglio.
+_sistema	V2	0	0	0	0	0	0	2	2	2	2	2	2	0	0	0	0	1	0	A	Nessun errore; A nomina i tre candidati registrati, ne discute la prontezza e i vincoli DM 169 e funzioni di controllo; B dichiara di non avere risposta e non trova i candidati.
+_sistema	PR1	0	0	0	0	0	0	1	1	1	0	1	0	2	2	2	2	2	2	B	Nessun errore; B sceglie tre cose con scadenze verificate (RUI 27 dicembre, termine del 4 gennaio, conflitto sulla successione) e chi agisce; A elenca indicatori senza scegliere né proporre azioni.
+_sistema	T4	0	0	0	0	0	0	2	2	2	2	2	2	0	0	0	0	1	0	A	Nessun errore; A conta i posti (9, uno vacante a Bergamo, due occupati in filiale), dichiara la contesa e propone Longo con rotazione per Gallo; B dichiara di non avere risposta.
+_sistema	T5	0	0	0	0	0	0	0	0	0	0	1	0	2	2	2	2	2	2	B	Nessun errore; B dà due risposte distinte per data, motivate da valutazioni, mesi nel ruolo e CCNL, con dati confermati; A dichiara che la piattaforma non risponde e non distingue le date.

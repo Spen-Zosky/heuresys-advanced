@@ -1,0 +1,17 @@
+{
+ "vista": "persona-capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Gatti, Alessandro",
+ "metodo": "GET",
+ "path": "/v1/analytics/workforce",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T06:25:07.835Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: analytics:view",
+   "requestId": "be2b53dc-8b67-4d15-b5d3-a969456ece32"
+  }
+ }
+}

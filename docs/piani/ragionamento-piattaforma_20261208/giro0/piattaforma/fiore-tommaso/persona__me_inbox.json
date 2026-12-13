@@ -1,0 +1,51 @@
+{
+ "vista": "persona",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fiore, Tommaso",
+ "metodo": "GET",
+ "path": "/v1/me/inbox",
+ "stato": 200,
+ "ms": 10,
+ "raccolto_il": "2026-12-08T04:04:23.015Z",
+ "corpo": {
+  "items": [
+   {
+    "notificationId": "071a9e00-0153-4dda-b89b-3e9b003893cf",
+    "type": "TRAINING_DEADLINE",
+    "subject": "Percorso formativo in agenda",
+    "body": "Ti sei iscritto a un percorso formativo: controlla le scadenze previste.",
+    "message": null,
+    "actionUrl": "/me/learning",
+    "resourceType": "LEARNING_MODULE",
+    "resourceId": null,
+    "priority": "INFO",
+    "status": "UNREAD",
+    "readAt": null,
+    "dismissedAt": null,
+    "createdAt": "2026-07-05T02:16:21.249Z"
+   },
+   {
+    "notificationId": "df30d5d6-d609-4596-bc3f-36fb7c14a01a",
+    "type": "GAP_CLOSURE_DUE",
+    "subject": "Gap di competenze da colmare",
+    "body": "\u00c8 stato rilevato un gap di competenze per la tua posizione (priorit\u00e0 MODERATE_GAP).",
+    "message": {
+     "code": "GAP_CLOSURE_DUE",
+     "params": {
+      "segment": "MODERATE_GAP"
+     }
+    },
+    "actionUrl": "/me/gaps",
+    "resourceType": "SKILL",
+    "resourceId": null,
+    "priority": "MEDIUM",
+    "status": "UNREAD",
+    "readAt": null,
+    "dismissedAt": null,
+    "createdAt": "2026-07-05T02:09:20.215Z"
+   }
+  ],
+  "total": 2
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con BRANCH_MANAGER pi\u00f9 USER"
+}

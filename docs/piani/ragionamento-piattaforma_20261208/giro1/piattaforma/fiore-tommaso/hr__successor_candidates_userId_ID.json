@@ -1,0 +1,14 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/successor-candidates?userId=a5e1d8ab-192a-414d-9294-ccb69aeca7d3",
+ "stato": 200,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T06:19:46.553Z",
+ "corpo": {
+  "items": [],
+  "total": 0
+ }
+}

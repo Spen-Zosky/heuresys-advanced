@@ -864,6 +864,7 @@
       "agent_capability": "Agent capabilities",
       "agent_request": "Agent requests",
       "agent_conversation": "Assistant conversations",
+      "assistant_web_search": "Assistant web search",
       "analytics": "Analytics",
       "approval": "Approvals",
       "assessment": "Assessments",

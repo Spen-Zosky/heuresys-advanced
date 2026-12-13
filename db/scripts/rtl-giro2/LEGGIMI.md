@@ -38,9 +38,18 @@ Ritorno: `2c_ritorno.sql`, dal giornale (onda '2c'), storia dei requisiti compre
 
 Provata il 13/12/2026 in locale sullo schema ridotto (fotografia `dati/ruoli.psv`, `requisiti.psv`, `competenze.psv`): prima Y1 167, Y2 146, Y3 25, Y4 0, Y5 2.880, Y6 154, Y7 146, Y8 341, Y9 0; dopo la prima corsa tutte a 0 con 4.623 righe di giornale; seconda corsa identica; ritorno allo stato iniziale esatto, storia compresa. La 000096 emendata è provata su uno schema minimo con due tenant: col segno dell'onda non tocca i requisiti di RTL e continua a derivare quelli dell'altro tenant; tolto il segno torna a derivare anche per RTL.
 
+## Onda 2d: la vigilanza nel dato e la formazione obbligatoria per ruolo
+
+1. `2d_vigilanza_formazione.sql` - generato da `genera_2d.py` (regole D1-D4 in testa, con la matrice dei 14 obblighi: norma, validità, modulo, moduli equivalenti, a chi si applica). Ogni posizione attiva dice in `position_metadata.giro2_regolamentare` la funzione di controllo dell'unità (12 posizioni), se è personale più rilevante (11), se ha requisiti di idoneità (6), l'indipendenza e gli obblighi formativi. Le 3.061 assegnazioni di oggi, tutte «obbligatorie», diventano formazione di sviluppo; obbligatorio resta solo ciò che la norma chiede al ruolo: un percorso per obbligo (OBB-*), un requisito formativo per posizione e obbligo (i 819 requisiti obbligatori di prima non lo sono più), un'assegnazione per persona e obbligo (1.090). Lo stato viene dai completamenti veri entro la validità; chi è nel ruolo da meno di sei mesi ha sei mesi dall'ingresso (risalendo gli incarichi contigui che portavano lo stesso obbligo, così il riordino del 4/8/2026 non conta come ruolo nuovo); il resto ha un completamento nuovo sul modulo dell'obbligo (362). Esito: 97 obblighi aperti, 14 scaduti. Non cambia persone, posizioni (salvo il segno), moduli, completamenti esistenti.
+2. `verifica_2d.sql` - sei guardie in sola lettura (Z1-Z6), ognuna deve contare 0.
+
+Ritorno: `2d_ritorno.sql`, dal giornale (onda '2d').
+
+Provata il 13/12/2026 in locale sullo schema ridotto (fotografia `dati/unita.psv`, `moduli.psv`, `formazione.psv`, `evidenze.psv`, `percorsi.psv`): prima Z1 0, Z2 2.295, Z3 0, Z4 167, Z5 12, Z6 791 (sullo schema ridotto); dopo la prima corsa tutte a 0 con 6.677 righe di giornale; seconda corsa identica; ritorno allo stato iniziale esatto.
+
 ## Rifare la fotografia
 
-`dati/*.psv` è la produzione letta in sola lettura il 13/12/2026 con le query di `fotografia/` (separatore `|`, senza intestazione). Se la produzione cambia (posizioni nuove, incarichi nuovi) lo script si ferma con il messaggio «rifare la fotografia»: si rilanciano le query, si sostituiscono i file e si rigenera con `python3 genera_2a.py`, `python3 genera_2b.py` e `python3 genera_2c.py`. Finché la PR #821 non è su main, il ramo ha la 000096 vecchia e `genera_2c.py` va lanciato con il file emendato: `G2_000096=<000096 di #821> python3 genera_2c.py` (altrimenti la guardia dell'impronta si rovescia); dopo l'unione di #821 vale il file del repo.
+`dati/*.psv` è la produzione letta in sola lettura il 13/12/2026 con le query di `fotografia/` (separatore `|`, senza intestazione). Se la produzione cambia (posizioni nuove, incarichi nuovi) lo script si ferma con il messaggio «rifare la fotografia»: si rilanciano le query, si sostituiscono i file e si rigenera con `python3 genera_2a.py`, `python3 genera_2b.py`, `python3 genera_2c.py` e `python3 genera_2d.py`. Finché la PR #821 non è su main, il ramo ha la 000096 vecchia e `genera_2c.py` va lanciato con il file emendato: `G2_000096=<000096 di #821> python3 genera_2c.py` (altrimenti la guardia dell'impronta si rovescia); dopo l'unione di #821 vale il file del repo.
 
 ## Prova su copia e scrittura in produzione: `prova-su-copia.sh`
 

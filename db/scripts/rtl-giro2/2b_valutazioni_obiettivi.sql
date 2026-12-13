@@ -3183,7 +3183,7 @@ SELECT lc.check_in_id AS id,
        jsonb_build_object('nuovo', o.goal_progress_percent, 'stato', 'COMPLETED') AS dopo
   FROM g2b_ob_t t JOIN sys.sys_goals o ON o.goal_id = t.id
   JOIN LATERAL (SELECT c.check_in_id, c.check_in_new_progress, c.check_in_status_update FROM sys.sys_goal_check_ins c
-                 WHERE c.check_in_goal_id = o.goal_id ORDER BY c.check_in_date DESC, c.created_at DESC LIMIT 1) lc ON true
+                 WHERE c.check_in_goal_id = o.goal_id ORDER BY c.check_in_date DESC, c.created_at DESC, c.check_in_id DESC LIMIT 1) lc ON true
  WHERE o.goal_status = 'COMPLETED'
    AND (lc.check_in_new_progress IS DISTINCT FROM o.goal_progress_percent
         OR (t.prima ->> 'stato' IS DISTINCT FROM 'COMPLETED' AND lc.check_in_status_update IS DISTINCT FROM 'COMPLETED'));

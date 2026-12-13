@@ -14,9 +14,14 @@
 -- persona già candidata in una selezione interna: il consenso va alla candidatura più vecchia, lo stato
 -- a HIRED); il ritorno (2f_ritorno.sql) toglie le prime e rimette le seconde. Resta la riga di
 -- staging.storia36_runs che il seed scrive per ogni corsa: è il registro delle corse della storia.
--- Il seed apre e chiude la propria transazione; il giornale si scrive subito dopo.
+-- Tutto in una transazione sola: il seed si include con «\ir_senza_transazione», che solo
+-- prova-su-copia.sh sa espandere (toglie il BEGIN e il COMMIT del seed); lanciato con psql -f a mano
+-- il file si ferma su quella riga invece di scrivere il seed senza giornale. Il giornale prende solo
+-- righe della storia (metadato storia36 = C13), mai righe scritte da altri nel frattempo.
 \set ON_ERROR_STOP on
 \set rtl '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+
+BEGIN;
 
 DO $g$ BEGIN
   IF to_regclass('staging.rtl_giro2_undo') IS NULL THEN
@@ -27,7 +32,7 @@ DO $g$ BEGIN
   END IF;
 END $g$;
 
-CREATE TEMP TABLE g2f_prima AS
+CREATE TEMP TABLE g2f_prima ON COMMIT DROP AS
 SELECT 'sys_job_requisitions'::text AS t, requisition_id AS id FROM sys.sys_job_requisitions WHERE requisition_tenant_id = :'rtl'
 UNION ALL SELECT 'sys_job_postings', posting_id FROM sys.sys_job_postings WHERE posting_tenant_id = :'rtl'
 UNION ALL SELECT 'sys_candidates', candidate_id FROM sys.sys_candidates WHERE candidate_tenant_id = :'rtl'
@@ -43,30 +48,37 @@ UNION ALL SELECT 'sys_position_kpi_requirements', r.position_kpi_requirement_id 
 UNION ALL SELECT 'sys_position_learning_requirements', r.position_learning_requirement_id FROM sys.sys_position_learning_requirements r
             JOIN sys.sys_positions x ON x.position_id = r.position_id WHERE x.position_tenant_id = :'rtl';
 
-CREATE TEMP TABLE g2f_cand AS
+CREATE TEMP TABLE g2f_cand ON COMMIT DROP AS
 SELECT candidate_id AS id,
        jsonb_build_object('consenso', candidate_consent_given_on, 'stato', candidate_status, 'assunto', candidate_hired_user_id) AS prima
   FROM sys.sys_candidates WHERE candidate_tenant_id = :'rtl';
 
-\ir ../../seeds/storia36/14_selezione.sql
+\ir_senza_transazione ../../seeds/storia36/14_selezione.sql
 
-BEGIN;
 INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
 SELECT '2f', n.t, n.id, 'ins', NULL, NULL
-  FROM (SELECT 'sys_job_requisitions'::text AS t, requisition_id AS id FROM sys.sys_job_requisitions WHERE requisition_tenant_id = :'rtl'
-        UNION ALL SELECT 'sys_job_postings', posting_id FROM sys.sys_job_postings WHERE posting_tenant_id = :'rtl'
-        UNION ALL SELECT 'sys_candidates', candidate_id FROM sys.sys_candidates WHERE candidate_tenant_id = :'rtl'
-        UNION ALL SELECT 'sys_candidate_applications', application_id FROM sys.sys_candidate_applications WHERE application_tenant_id = :'rtl'
-        UNION ALL SELECT 'sys_interviews', interview_id FROM sys.sys_interviews WHERE interview_tenant_id = :'rtl'
-        UNION ALL SELECT 'sys_interview_feedback', feedback_id FROM sys.sys_interview_feedback WHERE feedback_tenant_id = :'rtl'
-        UNION ALL SELECT 'sys_job_offers', offer_id FROM sys.sys_job_offers WHERE offer_tenant_id = :'rtl'
-        UNION ALL SELECT 'sys_positions', position_id FROM sys.sys_positions WHERE position_tenant_id = :'rtl'
+  FROM (SELECT 'sys_job_requisitions'::text AS t, requisition_id AS id FROM sys.sys_job_requisitions
+         WHERE requisition_tenant_id = :'rtl' AND requisition_metadata ->> 'storia36' = 'C13'
+        UNION ALL SELECT 'sys_job_postings', posting_id FROM sys.sys_job_postings
+         WHERE posting_tenant_id = :'rtl' AND posting_metadata ->> 'storia36' = 'C13'
+        UNION ALL SELECT 'sys_candidates', candidate_id FROM sys.sys_candidates
+         WHERE candidate_tenant_id = :'rtl' AND candidate_metadata ->> 'storia36' = 'C13'
+        UNION ALL SELECT 'sys_candidate_applications', application_id FROM sys.sys_candidate_applications
+         WHERE application_tenant_id = :'rtl' AND application_metadata ->> 'storia36' = 'C13'
+        UNION ALL SELECT 'sys_interviews', interview_id FROM sys.sys_interviews
+         WHERE interview_tenant_id = :'rtl' AND interview_metadata ->> 'storia36' = 'C13'
+        UNION ALL SELECT 'sys_interview_feedback', feedback_id FROM sys.sys_interview_feedback
+         WHERE feedback_tenant_id = :'rtl' AND feedback_metadata ->> 'storia36' = 'C13'
+        UNION ALL SELECT 'sys_job_offers', offer_id FROM sys.sys_job_offers
+         WHERE offer_tenant_id = :'rtl' AND offer_metadata ->> 'storia36' = 'C13'
+        UNION ALL SELECT 'sys_positions', position_id FROM sys.sys_positions
+         WHERE position_tenant_id = :'rtl' AND position_metadata ->> 'storia36' = 'C13'
         UNION ALL SELECT 'sys_position_skill_requirements', r.position_skill_requirement_id FROM sys.sys_position_skill_requirements r
-                    JOIN sys.sys_positions x ON x.position_id = r.position_id WHERE x.position_tenant_id = :'rtl'
+                    JOIN sys.sys_positions x ON x.position_id = r.position_id WHERE x.position_tenant_id = :'rtl' AND x.position_metadata ->> 'storia36' = 'C13'
         UNION ALL SELECT 'sys_position_kpi_requirements', r.position_kpi_requirement_id FROM sys.sys_position_kpi_requirements r
-                    JOIN sys.sys_positions x ON x.position_id = r.position_id WHERE x.position_tenant_id = :'rtl'
+                    JOIN sys.sys_positions x ON x.position_id = r.position_id WHERE x.position_tenant_id = :'rtl' AND x.position_metadata ->> 'storia36' = 'C13'
         UNION ALL SELECT 'sys_position_learning_requirements', r.position_learning_requirement_id FROM sys.sys_position_learning_requirements r
-                    JOIN sys.sys_positions x ON x.position_id = r.position_id WHERE x.position_tenant_id = :'rtl') n
+                    JOIN sys.sys_positions x ON x.position_id = r.position_id WHERE x.position_tenant_id = :'rtl' AND x.position_metadata ->> 'storia36' = 'C13') n
  WHERE NOT EXISTS (SELECT 1 FROM g2f_prima p WHERE p.t = n.t AND p.id = n.id)
 ON CONFLICT DO NOTHING;
 -- Candidati che c'erano già e che il seed ha aggiornato (consenso alla candidatura più vecchia, stato HIRED).
@@ -74,9 +86,8 @@ INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
 SELECT '2f', 'sys_candidates', c.candidate_id, 'consenso_stato', p.prima,
        jsonb_build_object('consenso', c.candidate_consent_given_on, 'stato', c.candidate_status, 'assunto', c.candidate_hired_user_id)
   FROM sys.sys_candidates c JOIN g2f_cand p ON p.id = c.candidate_id
- WHERE p.prima IS DISTINCT FROM jsonb_build_object('consenso', c.candidate_consent_given_on, 'stato', c.candidate_status, 'assunto', c.candidate_hired_user_id)
+ WHERE c.candidate_metadata ->> 'storia36' = 'C13' AND p.prima IS DISTINCT FROM jsonb_build_object('consenso', c.candidate_consent_given_on, 'stato', c.candidate_status, 'assunto', c.candidate_hired_user_id)
 ON CONFLICT DO NOTHING;
 SELECT ' ok 2f: giornale ' || count(*) || ' righe nuove della selezione' AS esito
   FROM staging.rtl_giro2_undo WHERE onda = '2f';
 COMMIT;
-DROP TABLE g2f_prima, g2f_cand;

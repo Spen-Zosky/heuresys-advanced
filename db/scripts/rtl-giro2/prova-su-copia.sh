@@ -79,8 +79,16 @@ file_onda() {
 }
 verifica_onda() { case "$1" in 2a0|2a) echo verifica_2a.sql ;; 2b) echo verifica_2b.sql ;; 2c) echo verifica_2c.sql ;; 2d) echo verifica_2d.sql ;; 2e) echo verifica_2e.sql ;; 2f) echo verifica_2f.sql ;; esac; }
 
-IFS=',' read -r -a ELENCO <<< "$ONDE"
-for o in "${ELENCO[@]}"; do file_onda "$o" >/dev/null || die "onda sconosciuta: $o (ammesse 2a0, 2a, 2b, 2c, 2d, 2e, 2f)"; done
+IFS=',' read -r -a RICHIESTE <<< "$ONDE"
+for o in "${RICHIESTE[@]}"; do file_onda "$o" >/dev/null || die "onda sconosciuta: $o (ammesse 2a0, 2a, 2b, 2c, 2d, 2e, 2f)"; done
+# Le onde girano sempre nell'ordine canonico, qualunque sia l'ordine di --onde.
+ELENCO=()
+for o in 2a0 2a 2b 2c 2d 2e 2f; do case ",$ONDE," in *",$o,"*) ELENCO+=("$o") ;; esac; done
+ONDE="$(IFS=,; echo "${ELENCO[*]}")"
+# Si esegue solo ciò che è committato: niente modifiche locali agli script del giro 2 e ai seed della storia.
+if [ -n "$(git -C "$ROOT" status --porcelain -- db/scripts/rtl-giro2 db/seeds/storia36 db/scripts/verify-storia36.sql 2>/dev/null)" ]; then
+  die "ci sono modifiche non committate in db/scripts/rtl-giro2, db/seeds/storia36 o verify-storia36.sql: si lancia solo codice committato"
+fi
 
 command -v sudo >/dev/null || die "serve sudo (per parlare come postgres)"
 sudo -n -u postgres psql -p "$PGPORT_LOCAL" -tAc 'SELECT 1' >/dev/null 2>&1 \
@@ -149,10 +157,24 @@ giornale() {
 }
 
 # Lo script arriva a psql dallo standard input (postgres non legge l'albero di lavoro): una riga
-# «\ir <percorso>» si sostituisce qui con il file che nomina, relativo a questa cartella.
+# «\ir <percorso>» si sostituisce qui con il file che nomina, relativo a questa cartella; una riga
+# «\ir_senza_transazione <percorso>» lo stesso, ma senza le righe «BEGIN;» e «COMMIT;» del file, così
+# il file incluso gira dentro la transazione di chi lo include (onda 2f: seed e giornale insieme).
+# psql non conosce \ir_senza_transazione: lanciato a mano, il file si ferma lì.
 espandi() {
-  awk -v qui="$QUI" '/^\\ir / { f = qui "/" $2; n = 0; while ((getline l < f) > 0) { print l; n++ }; close(f)
-                                 if (n == 0) { print "\\echo FILE MANCANTE " f; print "SELECT 1/0;" }; next } { print }' "$1"
+  awk -v qui="$QUI" '
+    /^\\ir(_senza_transazione)? / {
+      senza = ($1 != "\\ir"); f = qui "/" $2; n = 0
+      while ((getline l < f) > 0) {
+        n++; sub(/\r$/, "", l)
+        if (senza && (l == "BEGIN;" || l == "COMMIT;")) continue
+        print l
+      }
+      close(f)
+      if (n == 0) { print "\\echo FILE MANCANTE " f; print "SELECT 1/0;" }
+      next
+    }
+    { print }' "$1"
 }
 
 corri_onda() {

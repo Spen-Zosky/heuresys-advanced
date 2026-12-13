@@ -723,10 +723,15 @@ BEGIN
   ON CONFLICT (candidate_id) DO UPDATE
      SET candidate_consent_given_on = LEAST(sys.sys_candidates.candidate_consent_given_on, EXCLUDED.candidate_consent_given_on),
          candidate_status = CASE WHEN EXCLUDED.candidate_status = 'HIRED' THEN 'HIRED' ELSE sys.sys_candidates.candidate_status END,
-         candidate_hired_user_id = coalesce(sys.sys_candidates.candidate_hired_user_id, EXCLUDED.candidate_hired_user_id)
-   WHERE sys.sys_candidates.candidate_consent_given_on > EXCLUDED.candidate_consent_given_on
-      OR (EXCLUDED.candidate_status = 'HIRED' AND sys.sys_candidates.candidate_status <> 'HIRED')
-      OR (sys.sys_candidates.candidate_hired_user_id IS NULL AND EXCLUDED.candidate_hired_user_id IS NOT NULL);
+         candidate_hired_user_id = coalesce(sys.sys_candidates.candidate_hired_user_id, EXCLUDED.candidate_hired_user_id),
+         updated_at = now(), updated_by = EXCLUDED.updated_by
+   -- solo righe della storia che nessuno ha toccato dalla piattaforma (stato ancora ACTIVE o HIRED):
+   -- un candidato ritirato o archiviato da una persona resta com'è
+   WHERE sys.sys_candidates.candidate_metadata ->> 'storia36' = 'C13'
+     AND sys.sys_candidates.candidate_status IN ('ACTIVE', 'HIRED')
+     AND (sys.sys_candidates.candidate_consent_given_on > EXCLUDED.candidate_consent_given_on
+          OR (EXCLUDED.candidate_status = 'HIRED' AND sys.sys_candidates.candidate_status <> 'HIRED')
+          OR (sys.sys_candidates.candidate_hired_user_id IS NULL AND EXCLUDED.candidate_hired_user_id IS NOT NULL));
   GET DIAGNOSTICS v_n = ROW_COUNT; v_tot := v_tot + v_n;
   RAISE NOTICE 'storia36 C13: candidati %', v_n;
 

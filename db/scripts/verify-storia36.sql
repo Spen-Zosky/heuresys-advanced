@@ -818,7 +818,7 @@ BEGIN
     SELECT c.check_in_new_progress AS np
     FROM sys.sys_goal_check_ins c
     WHERE c.check_in_goal_id = g.goal_id
-    ORDER BY c.check_in_date DESC, c.created_at DESC LIMIT 1
+    ORDER BY c.check_in_date DESC, c.created_at DESC, c.check_in_id DESC LIMIT 1
   ) lc ON true
   WHERE g.goal_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
     AND g.goal_status NOT IN ('COMPLETED','CANCELLED')
@@ -838,7 +838,7 @@ BEGIN
     SELECT c.check_in_new_progress AS np
     FROM sys.sys_goal_check_ins c
     WHERE c.check_in_goal_id = g.goal_id
-    ORDER BY c.check_in_date DESC, c.created_at DESC LIMIT 1
+    ORDER BY c.check_in_date DESC, c.created_at DESC, c.check_in_id DESC LIMIT 1
   ) lc ON true
   WHERE g.goal_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
     AND g.goal_status = 'COMPLETED'
@@ -5562,7 +5562,7 @@ BEGIN
     PERFORM staging.storia36_check_c2e();
     RAISE EXCEPTION 'ST_NOT_FIRED';
   EXCEPTION WHEN OTHERS THEN
-    IF SQLERRM LIKE '%C2e:%' THEN v_fired := true;
+    IF SQLERRM LIKE '%C2e:%goal non terminali%' THEN v_fired := true;
     ELSIF SQLERRM <> 'ST_NOT_FIRED' THEN RAISE;
     END IF;
   END;
@@ -5570,6 +5570,47 @@ BEGIN
     RAISE EXCEPTION 'SELFTEST C2e FALLITO: violazione iniettata non rilevata';
   END IF;
   RAISE NOTICE '[OK] SELFTEST C2e (violazione iniettata rilevata, rollback)';
+
+  -- ST-C2e(ii)a: un goal COMPLETED senza data di chiusura (ramo ii, giro 2 del 13/12/2026)
+  v_fired := false;
+  BEGIN
+    UPDATE sys.sys_goals SET goal_completed_at = NULL
+     WHERE ctid = (SELECT g.ctid FROM sys.sys_goals g
+                   WHERE g.goal_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+                     AND g.goal_status = 'COMPLETED' LIMIT 1);
+    PERFORM staging.storia36_check_c2e();
+    RAISE EXCEPTION 'ST_NOT_FIRED';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLERRM LIKE '%C2e:%goal COMPLETED senza data di chiusura%' THEN v_fired := true;
+    ELSIF SQLERRM <> 'ST_NOT_FIRED' THEN RAISE;
+    END IF;
+  END;
+  IF NOT v_fired THEN
+    RAISE EXCEPTION 'SELFTEST C2e(ii)a FALLITO: violazione iniettata non rilevata';
+  END IF;
+  RAISE NOTICE '[OK] SELFTEST C2e(ii)a (violazione iniettata rilevata, rollback)';
+
+  -- ST-C2e(ii)b: un goal COMPLETED col progress staccato dal suo ultimo check-in
+  v_fired := false;
+  BEGIN
+    UPDATE sys.sys_goals
+       SET goal_progress_percent = CASE WHEN goal_progress_percent >= 50 THEN goal_progress_percent - 17 ELSE goal_progress_percent + 17 END
+     WHERE ctid = (SELECT g.ctid FROM sys.sys_goals g
+                   WHERE g.goal_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+                     AND g.goal_status = 'COMPLETED' AND g.goal_completed_at IS NOT NULL
+                     AND EXISTS (SELECT 1 FROM sys.sys_goal_check_ins c WHERE c.check_in_goal_id = g.goal_id)
+                   LIMIT 1);
+    PERFORM staging.storia36_check_c2e();
+    RAISE EXCEPTION 'ST_NOT_FIRED';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLERRM LIKE '%C2e:%goal COMPLETED senza data di chiusura o con progress diverso%' THEN v_fired := true;
+    ELSIF SQLERRM <> 'ST_NOT_FIRED' THEN RAISE;
+    END IF;
+  END;
+  IF NOT v_fired THEN
+    RAISE EXCEPTION 'SELFTEST C2e(ii)b FALLITO: violazione iniettata non rilevata';
+  END IF;
+  RAISE NOTICE '[OK] SELFTEST C2e(ii)b (violazione iniettata rilevata, rollback)';
 
   -- ST-C2f: una review spostata su un soggetto dell'altro tenant
   v_fired := false;

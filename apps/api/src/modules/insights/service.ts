@@ -40,6 +40,7 @@ import { emitNotificationsBulk } from "../../lib/notifications/emit.js";
 import { OGGETTO_GAP, testoGapCompetenze } from "../../lib/notifications/messaggi.js";
 import { resolveOrgReadScope, canReadOrgTarget, type OrgReadScope } from "../../lib/scope/resolver.js";
 import { masksUnderPlatformMandate, maskFields } from "../../lib/scope/mask.js";
+import { perimetroDiSquadra } from "../../lib/scope/squadra-vuota.js";
 
 /**
  * #124 D4 / ADR-0032 — cosa se ne va quando un punteggio di insight e' letto
@@ -164,7 +165,12 @@ async function buildScope(
   const isPlatform = kind === "PLATFORM";
   const teamPositionIds = kind === "TEAM" ? await posizioniNelPerimetroOrganizzativo(pool, a.userId) : [];
   const tenantId = isPlatform ? null : a.tenantId;
-  return { kind, tenantId, filter: { tenantId, teamPositionIds, isPlatformScope: isPlatform } };
+  // Un capo che non dirige nessuna unità ha il perimetro vuoto: perimetroDiSquadra fa contare zero, non la banca (I16-I19).
+  return {
+    kind,
+    tenantId,
+    filter: { tenantId, teamPositionIds: perimetroDiSquadra(kind === "TEAM", teamPositionIds), isPlatformScope: isPlatform },
+  };
 }
 
 /**

@@ -53,7 +53,7 @@ SELECT 'W9 voto «obiettivi» lontano dal raggiungimento pesato (2023-2025, oltr
 UNION ALL
 SELECT 'W13 obiettivi chiusi senza data o con l''ultimo check-in diverso dal raggiungimento (custodia C2e)', count(*) FROM g
   JOIN LATERAL (SELECT c.check_in_new_progress AS np FROM sys.sys_goal_check_ins c WHERE c.check_in_goal_id = g.goal_id
-                 ORDER BY c.check_in_date DESC, c.created_at DESC LIMIT 1) lc ON true
+                 ORDER BY c.check_in_date DESC, c.created_at DESC, c.check_in_id DESC LIMIT 1) lc ON true
  WHERE g.goal_status = 'COMPLETED' AND (g.goal_completed_at IS NULL OR lc.np IS DISTINCT FROM g.goal_progress_percent)
 UNION ALL
 SELECT 'W10 mentoring attivi con la fine passata', count(*) FROM sys.sys_mentorships

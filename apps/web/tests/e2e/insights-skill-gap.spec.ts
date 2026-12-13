@@ -37,7 +37,7 @@ test.describe("cap③ insights /insights/skill-gap — spento, col mandato di pi
  * compare più accanto alle altre della sezione competenze.
  */
 test.describe("cap③ insights /insights/skill-gap — spento anche col mandato HR", () => {
-  test.use({ storageState: storageStateFor("tenantAdmin") });
+  test.use({ storageState: storageStateFor("hrManager") });
 
   test("il mandato HR vede lo stato spento, e la scheda non si offre da /gaps", async ({ page }) => {
     await attendiPaginaSpenta(page, "/insights/skill-gap", "DIVARIO_COMPETENZE");

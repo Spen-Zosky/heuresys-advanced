@@ -215,7 +215,7 @@ describe('reconciliation Wave-2 close — branches + succession (S982)', () => {
       // S984: dual-mode login (raw single-step broke at fixture-seed time —
       // step-1 returns 200 mfa_required with NO cookies once the persona has
       // a verified factor, policy-independent).
-      const r = await loginRaw(suite.app, 'federica.marchetti@rtl-bank.org', TEST_PERSONA_PASSWORD);
+      const r = await loginRaw(suite.app, 'responsabile-hr@collaudo.invalid', TEST_PERSONA_PASSWORD) // HRMS_MANAGER: career_succession:read (000560);
       cookieHeader = r.cookies.map((c) => `${c.name}=${c.value}`).join('; ');
     });
 

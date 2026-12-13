@@ -1,7 +1,7 @@
 /**
  * apps/web/tests/e2e/surveys-m2.spec.ts — Surveys-M2 (admin read + ESS self-response).
  *
- * LIVE-DATA-E2E-ONLY. Admin (tenantAdmin) reads the live engagement read-model;
+ * LIVE-DATA-E2E-ONLY. Admin (hrManager) reads the live engagement read-model;
  * ESS (employee tommaso) answers an ASSIGNED active survey ("Q4 2025 Pulse Survey",
  * seeded assignment) and the completion is verified via re-fetch. The completed
  * assignment + ESS responses are reset by global-teardown so the spec is re-runnable.
@@ -12,14 +12,15 @@ import { storageStateFor, gotoAuthenticated } from "./fixtures";
 test.describe.configure({ retries: 1 });
 
 test.describe("engagement admin (live)", () => {
-  test.use({ storageState: storageStateFor("tenantAdmin") });
+  test.use({ storageState: storageStateFor("hrManager") });
 
   test("surveys overview → per-survey results", async ({ page }) => {
     await gotoAuthenticated(page, "/engagement");
     await expect(page.getByTestId("engagement-page")).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId("engagement-row").first()).toBeVisible();
-    // Open the Q4 Pulse survey (has questions + live responses).
-    await page.getByTestId("engagement-row-link").filter({ hasText: "Q4" }).first().click();
+    // Open the Q4 Pulse survey (has questions + live responses). Il titolo è tradotto sul dato di
+    // RTL («Indagine rapida 4T 2025», db/scripts/rtl-allinea): si accettano le due forme.
+    await page.getByTestId("engagement-row-link").filter({ hasText: /Q4 2025|4T 2025/ }).first().click();
     await expect(page.getByTestId("engagement-results-page")).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId("engagement-question-row").first()).toBeVisible();
   });
@@ -41,7 +42,9 @@ test.describe("ESS surveys (live)", () => {
     // Il difetto non era nel dato ma nell'atteso: l'invariante da verificare e'
     // «una persona con una rilevazione aperta la compila e il risultato si
     // rilegge dall'endpoint», non «esiste una survey che si chiama Q4».
-    const row = page.getByTestId("me-survey-row").first();
+    // Una rilevazione ancora da compilare: dopo un primo tentativo (o una corsa precedente sullo
+    // stesso database) la prima riga può essere già completata, e il modulo non c'è più.
+    const row = page.getByTestId("me-survey-row").filter({ hasNot: page.getByTestId("me-survey-completed") }).first();
     await expect(row).toBeVisible({ timeout: 15_000 });
     const titolo = ((await row.textContent()) ?? "").trim();
     await row.getByTestId("me-survey-open").click();
@@ -60,7 +63,7 @@ test.describe("ESS surveys (live)", () => {
       page.getByTestId("me-survey-submit").click(),
     ]);
     expect([200, 201]).toContain(res.status());
-    await expect(page.getByTestId("me-survey-success")).toBeVisible();
+    await expect(page.getByTestId("me-survey-success")).toBeVisible({ timeout: 15_000 });
 
     // Rileggi l'elenco → la riga appena compilata porta il segno di completata
     // (stato che arriva dall'endpoint reale, non dallo stato locale della pagina).

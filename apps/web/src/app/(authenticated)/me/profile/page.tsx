@@ -20,7 +20,6 @@ import { OverviewTab } from "./_components/overview-tab";
 import { OrganizationTab } from "./_components/organization-tab";
 import { ContractsTab } from "./_components/contracts-tab";
 import { PaySlipsTab } from "./_components/pay-slips-tab";
-import { DocumentsTab } from "./_components/documents-tab";
 import { ExperiencesTab } from "./_components/experiences-tab";
 
 interface MeProfile {
@@ -218,12 +217,18 @@ function ProfileTabsSection() {
       id: "esperienze", label: t("profile.full.tabs.experiences"),
       testId: "profile-tab-esperienze", render: () => <ExperiencesTab />,
     },
-    {
-      id: "documenti", label: t("profile.full.tabs.documents"),
-      testId: "profile-tab-documenti", render: () => <DocumentsTab />,
-    },
   ];
-  return <ProfileTabs tabs={tabs} ariaLabel={t("profile.full.tabs.aria")} />;
+  // Navigazione A + C (7/12, esempio 2C): la scheda «Documenti» ripeteva la voce «I miei documenti»
+  // (stesso dato, GET /v1/me/documents) di un altro sottogruppo; resta un rimando, che apre la finestra.
+  return (
+    <>
+      <ProfileTabs tabs={tabs} ariaLabel={t("profile.full.tabs.aria")} />
+      <p className="text-sm text-muted-foreground" data-testid="profile-rimando-documenti">
+        {t("profile.full.rimandoDocumenti")}{" "}
+        <Link href="/me/documents" className="font-medium text-primary underline-offset-2 hover:underline">{t("shell:nav.voci.me_documents")}</Link>
+      </p>
+    </>
+  );
 }
 
 export default function MeProfilePage() {

@@ -536,7 +536,7 @@
       "tempiSenzaOre_one": "{{count}} attività senza ore dichiarate (segno vuoto)",
       "tempiSenzaOre_other": "{{count}} attività senza ore dichiarate (segno vuoto)",
       "tempiNonDichiarate": "ore non dichiarate",
-      "tempiOre": "{{ore}} ore",
+      "tempiOre": "Ore: {{ore}}",
       "ariaTempi": "Distribuzione nel tempo del processo «{{nome}}»"
     },
     "tutti": "Tutti",

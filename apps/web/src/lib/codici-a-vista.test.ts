@@ -57,8 +57,10 @@ describe("K19 — codici tecnici in campi e titoli", () => {
   });
 
   it("il codice ISCO resta testo, non diventa un numero con il separatore delle migliaia", () => {
-    const s = leggi("app/(authenticated)/me/matching/page.tsx");
-    expect(s).toMatch(/data-grezzo[^>]*>\{m\.iscoCode/);
+    // Dal 13/12 (#782) la pagina /me/matching non mostra più i mestieri ESCO: il codice ISCO resta
+    // solo nel pannello della ricerca semantica, che passa dalla rete di leggibilità.
+    expect(leggi("app/(authenticated)/me/matching/page.tsx")).not.toContain("iscoCode");
+    expect(leggi("components/semantic-search-panel.tsx")).toMatch(/data-grezzo[^>]*>\{m\.iscoCode/);
   });
 
   it("la versione del modello si legge come versione, non come codice", () => {

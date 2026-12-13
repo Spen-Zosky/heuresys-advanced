@@ -184,7 +184,7 @@ async function candidaturaSu(
 describe("/v1/job-offers/* integration", () => {
   beforeAll(async () => {
     suite = await buildTestApp();
-    tenant = await login(suite, "governo@collaudo.invalid", TEST_PERSONA_PASSWORD);
+    tenant = await login(suite, "responsabile-hr@collaudo.invalid", TEST_PERSONA_PASSWORD) /* HRMS_MANAGER: 000560 toglie i contenuti HR a TENANT_ADMIN */;
     semplice = await login(suite, "tommaso.fiore@rtl-bank.org", TEST_PERSONA_PASSWORD);
     platform = await login(suite, PLATFORM_EMAIL, passwordFor(PLATFORM_EMAIL));
 

@@ -60,5 +60,11 @@ export const HierarchyLevelsCheckResponseSchema = z.object({
   unitaControllate: z.number().int(),
   avvisi: z.array(AvvisoGerarchiaSchema),
   nonValutabili: z.array(LivelloNonValutabileSchema),
+  /**
+   * [collaudo B, P1.7] Sull'organigramma del tenant: quante righe (avvisi più non valutabili) esistono
+   * fuori dalla catena di chi guarda e non gli si mostrano, perché nominano persone con il loro livello.
+   * 0 per il mandato HR, il DPO e la piattaforma; assente sul controllo di un modello.
+   */
+  fuoriPerimetro: z.number().int().optional(),
 });
 export type HierarchyLevelsCheckResponse = z.infer<typeof HierarchyLevelsCheckResponseSchema>;

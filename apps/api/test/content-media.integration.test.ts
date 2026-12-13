@@ -4,7 +4,7 @@
  * cap④ CMS P3 — media attachments (object store, mig 000105). Live DB through
  * the tunnel; blobs land in the local-disk store (default MEDIA_STORAGE_DIR =
  * .data/media relative to apps/api — gitignored). A throwaway draft document
- * is created by federica (TENANT_ADMIN) and hard-deleted in afterAll.
+ * is created by the HR mandate (HRMS_MANAGER) and hard-deleted in afterAll.
  */
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { existsSync } from "node:fs";
@@ -19,7 +19,7 @@ import { pdfDiDuePagine } from "./helpers/pdf.js";
 const CON_PDFTOTEXT = (() => { try { execFileSync("pdftotext", ["-v"], { stdio: "ignore" }); return true; } catch { return false; } })();
 
 const PWD = TEST_PERSONA_PASSWORD;
-const AUTHOR = "federica.marchetti@rtl-bank.org"; // TENANT_ADMIN — content:update
+const AUTHOR = "responsabile-hr@collaudo.invalid"; // HRMS_MANAGER di RTL: content:update/publish (000560 li toglie a TENANT_ADMIN)
 const READER = "paolo.caputo@rtl-bank.org"; // MANAGER — content:read only
 const PFX = "[media-it]";
 

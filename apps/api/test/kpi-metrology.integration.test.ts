@@ -40,7 +40,7 @@ let fixtureKpiId: string;
 describe("#31 KPI metrology", () => {
   beforeAll(async () => {
     suite = await buildTestApp();
-    federica = await login(suite, "federica.marchetti@rtl-bank.org");
+    federica = await login(suite, "responsabile-hr@collaudo.invalid");
     paolo = await login(suite, "paolo.caputo@rtl-bank.org");
     // [S1045] I due soggetti delle misure sono «uno dentro il sotto-albero di paolo»
     // e «uno fuori»: caratteristiche, non nomi. La ricostruzione dell'organigramma

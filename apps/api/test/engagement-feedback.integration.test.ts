@@ -21,7 +21,7 @@ async function login(t: TestApp, email: string): Promise<S> {
 
 let suite: TestApp;
 let admin: S;        // PLATFORM_ADMIN — sees all
-let tenantAdmin: S;  // TENANT_ADMIN RTL — read + write in tenant
+let tenantAdmin: S;  // HRMS_MANAGER RTL — read + write in tenant (il nome resta; 000560 toglie engagement_feedback:* a TENANT_ADMIN)
 let plainUser: S;    // USER — no engagement_feedback perms
 const createdFeedbackIds: string[] = [];
 const createdActionPlanIds: string[] = [];
@@ -29,7 +29,7 @@ const createdActionPlanIds: string[] = [];
 beforeAll(async () => {
   suite = await buildTestApp();
   admin = await login(suite, "platform-test-admin@collaudo.invalid");
-  tenantAdmin = await login(suite, "governo@collaudo.invalid");
+  tenantAdmin = await login(suite, "responsabile-hr@collaudo.invalid") /* HRMS_MANAGER: 000560 toglie i contenuti HR a TENANT_ADMIN */;
   plainUser = await login(suite, "tommaso.fiore@rtl-bank.org");
 });
 
@@ -50,7 +50,7 @@ describe("engagement-feedback API", () => {
     expect((r.json() as { total: number }).total).toBe(400);
   });
 
-  it("GET / — TENANT_ADMIN sees only its own tenant (also 400, single-tenant RTL)", async () => {
+  it("GET / — the tenant HR mandate sees only its own tenant (also 400, single-tenant RTL)", async () => {
     const r = await suite.app.inject({ method: "GET", url: "/v1/engagement-feedback?limit=1", headers: { cookie: ch(tenantAdmin.cookies) } });
     expect(r.statusCode).toBe(200);
     expect((r.json() as { total: number }).total).toBe(400);

@@ -1,6 +1,5 @@
 import { useMyInterfaces } from "@/lib/api/auth";
 import { pageVerdict } from "@/lib/page-guard";
-import { SECTION_TAB_GROUPS } from "@/components/section-tabs";
 
 /**
  * Se la persona può aprire la pagina `href`, con la stessa regola della guardia di pagina e del
@@ -10,5 +9,5 @@ import { SECTION_TAB_GROUPS } from "@/components/section-tabs";
  */
 export function usePuoAprire(href: string): boolean {
   const routes = useMyInterfaces().data?.routes ?? [];
-  return pageVerdict(href, routes, SECTION_TAB_GROUPS).kind !== "denied";
+  return pageVerdict(href, routes).kind !== "denied";
 }

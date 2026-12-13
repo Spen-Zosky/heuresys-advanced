@@ -13,6 +13,9 @@ import { useHaMandatoPiattaforma } from "@/lib/scrive-in-piattaforma";
 import { StatusPill } from "@/components/status-pill";
 import { SkillCreator, SkillEditor } from "./_components/skill-forms";
 import { SkillAliasesPanel, SkillEdgesPanel } from "./_components/skill-relations";
+import { LacuneFormative } from "./_components/lacune-formative";
+import { SezioniPagina } from "@/components/sezioni-pagina";
+import { useCurrentUserPermissions } from "@/lib/api/auth";
 
 function buildColumns(t: TFunction, onEdit: (id: string) => void, puoGlobali: boolean): DataColumn<Skill>[] {
   return [
@@ -38,7 +41,7 @@ function buildColumns(t: TFunction, onEdit: (id: string) => void, puoGlobali: bo
   ];
 }
 
-export default function SkillsCataloguePage() {
+function CatalogoCompetenze() {
   const { t } = useTranslation("hr");
   // La competenza in lavorazione: il catalogo (~14k voci) resta l'indice, il
   // pannello di modifica si apre sopra di esso (#43).
@@ -105,5 +108,23 @@ export default function SkillsCataloguePage() {
         </>
       )}
     </DataTablePanel>
+  );
+}
+
+/**
+ * Due sezioni (navigazione A + C, Enzo 2026-12-07): il catalogo delle competenze e le lacune
+ * formative delle persone con i piani per chiuderle, che erano la pagina /gaps. La seconda c'è solo
+ * per chi legge le lacune (`gap_analysis:read`, come ogni rotta di /v1/learning-gaps).
+ */
+export default function SkillsCataloguePage() {
+  const { t } = useTranslation("hr");
+  const perms = useCurrentUserPermissions().data?.permissions ?? [];
+  return (
+    <SezioniPagina
+      sezioni={[
+        { id: "catalogo", titolo: t("skills.title"), contenuto: <CatalogoCompetenze /> },
+        { id: "lacune", titolo: t("gaps.title"), contenuto: <LacuneFormative />, nascosta: !perms.includes("gap_analysis:read") },
+      ]}
+    />
   );
 }

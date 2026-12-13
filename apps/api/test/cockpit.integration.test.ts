@@ -613,13 +613,17 @@ describe("/v1/cockpit integration", () => {
       if (!b.ghost?.scoped) continue;
       const piccolo = b.headcount.activePeople < 5;
       if (piccolo) piccoli++;
-      for (const i of b.items.filter((x) => VALUTAZIONI.has(x.code))) {
-        expect(i.missingReason === "GRUPPO_TROPPO_PICCOLO", `${code} ${i.code}`).toBe(piccolo);
-        if (piccolo) expect(i.value, `${code} ${i.code}`).toBeNull();
-      }
-      // chi ha il mandato HR le vede sempre (I20)
+      // chi ha il mandato HR le vede sempre (I20), e da lì si legge quanti casi conta ogni quota
       const hr = await oggiDi(code);
       for (const i of hr.body.items) expect(i.missingReason, `${code} ${i.code}`).not.toBe("GRUPPO_TROPPO_PICCOLO");
+      const casi = new Map(hr.body.items.map((x) => [x.code, x.denominator]));
+      for (const i of b.items.filter((x) => VALUTAZIONI.has(x.code))) {
+        // anche in un'unità grande, una quota con meno di 5 casi parla di poche posizioni (revisione Opus di #810, B1)
+        const d = casi.get(i.code);
+        const pochiCasi = d !== null && d !== undefined && Number(d) < 5;
+        expect(i.missingReason === "GRUPPO_TROPPO_PICCOLO", `${code} ${i.code}`).toBe(piccolo || pochiCasi);
+        if (piccolo || pochiCasi) expect(i.value, `${code} ${i.code}`).toBeNull();
+      }
     }
     // senza un'unità di poche persone la prova non avrebbe guardato niente (revisione di #810, R9)
     if (piccoli === 0) console.warn("GRUPPO PICCOLO: nessuna unità sotto le 5 persone in questo database, prova debole");

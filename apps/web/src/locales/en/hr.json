@@ -180,8 +180,8 @@
     "periodEnded": "period ended"
   },
   "orgDirector": {
-    "title": "Organization design",
-    "description": "Capability and maturity per org unit, from the MLCE and Maturity engines.",
+    "title": "General context",
+    "description": "The whole tenant: Human Resources across the company, with the agents' findings, and capability and maturity per organizational unit.",
     "count": "{{count}} units",
     "count_one": "{{count}} unit",
     "errorMessage": "Failed to load capability/maturity",
@@ -234,7 +234,8 @@
     },
     "tabs": {
       "units": "Organizational units",
-      "essential": "Essential capabilities"
+      "essential": "Essential capabilities",
+      "risorseUmane": "Human Resources"
     },
     "maturityLevels": {
       "L0": "Ad hoc",
@@ -752,6 +753,16 @@
       "punteggio": "Score (-100 to 100)",
       "registra": "Record",
       "registrata": "Assessment recorded."
+    },
+    "pagine": {
+      "percorsi": {
+        "titolo": "Career paths",
+        "descrizione": "The paths between jobs, with their steps."
+      },
+      "tavole": {
+        "titolo": "Succession pools",
+        "descrizione": "Succession pools by position, with successors and their readiness."
+      }
     }
   },
   "compensation": {
@@ -1162,6 +1173,16 @@
         "department": "Area",
         "scheduled": "Scheduled",
         "status": "Status"
+      }
+    },
+    "pagine": {
+      "cicli": {
+        "titolo": "Review cycles",
+        "descrizione": "The tenant review cycles: period, type and status."
+      },
+      "calibrazione": {
+        "titolo": "Calibration",
+        "descrizione": "The sessions where ratings are compared among peers, by unit and date."
       }
     }
   },
@@ -1863,7 +1884,9 @@
     "why": {
       "LIVELLO_ASSENTE": "The contract does not state the level",
       "LIVELLO_FUORI_SCALA": "The level is not in the collective agreement's scale"
-    }
+    },
+    "outsideScope_one": "{{n}} row outside your chain is not shown: it names a person with their contract level.",
+    "outsideScope_other": "{{n}} rows outside your chain are not shown: they name people with their contract level."
   },
   "branches": {
     "title": "Branches and sites",
@@ -2485,7 +2508,7 @@
     "staffCorsia": "support",
     "tappe": "Project milestones",
     "passo": "Step {{n}}",
-    "ore": "{{ore}} hours",
+    "ore": "Hours: {{ore}}",
     "oreNonDichiarate": "hours not declared",
     "senzaTempo_one": "{{count}} item without dates is not in the drawing.",
     "senzaTempo_other": "{{count}} items without dates are not in the drawing.",
@@ -2537,5 +2560,40 @@
     "poi": "Then",
     "ultima": "It is the last",
     "notaVoce": "Note on this item"
+  },
+  "progettiTenant": {
+    "titolo": "Tenant projects",
+    "descrizione": "The tenant projects with who leads them, dates, progress and status.",
+    "senzaResponsabile": "no current lead",
+    "inRitardo": "late",
+    "col": {
+      "progetto": "Project",
+      "responsabile": "Lead",
+      "inizio": "Start",
+      "fine": "End",
+      "avanzamento": "Progress",
+      "persone": "People",
+      "stato": "Status"
+    }
+  },
+  "panoramicaProgetti": {
+    "titolo": "Project progress",
+    "descrizione": "Status, progress and deadlines of the tenant projects.",
+    "perStato": "Projects by status",
+    "scadenze": "Deadlines in the next 60 days and delays",
+    "nessunaScadenza": "No open project is due in the next 60 days",
+    "kpi": {
+      "totale": "Projects",
+      "aperti": "Open",
+      "ritardo": "Late",
+      "medio": "Average progress",
+      "persone": "People in open projects"
+    }
+  },
+  "catalogoProgetti": {
+    "titolo": "Project catalog",
+    "descrizione": "The tenant project sheets: purpose and objective of each.",
+    "obiettivo": "Objective",
+    "senzaDescrizione": "Purpose and objective are not described yet: they are written from the project page."
   }
 }

@@ -165,8 +165,17 @@ export const cockpitService = {
       const calc = repo.CALCULATORS[r.code];
       const fuori = scope !== null && !repo.SCOPED.has(r.code);
       const piccolo = gruppoPiccolo && repo.VALUTAZIONI.has(r.code);
-      const m: repo.Measure = calc && !fuori && !piccolo
-        ? await calc(pool, t, scope)
+      const calcolata: repo.Measure | null = calc && !fuori && !piccolo ? await calc(pool, t, scope) : null;
+      // anche in un'unità grande una quota sulle valutazioni con pochi casi (1 posizione critica su 1)
+      // parla di una sola posizione: per chi le vede mascherate vale la stessa soglia (revisione Opus di #810, B1)
+      const pochiCasi = calcolata !== null && scope !== null && repo.VALUTAZIONI.has(r.code)
+        && calcolata.denominator !== null && Number(calcolata.denominator) < repo.GRUPPO_MINIMO
+        && masksUnderPlatformMandate(actor, "EVALUATION", null);
+      const m: repo.Measure = calcolata !== null && !pochiCasi
+        ? calcolata
+        : pochiCasi
+        ? { value: null, numerator: null, denominator: null, reference: null, dataAsOf: null,
+            missingReason: "GRUPPO_TROPPO_PICCOLO" as const }
         : { value: null, numerator: null, denominator: null, reference: null, dataAsOf: null,
             missingReason: piccolo ? "GRUPPO_TROPPO_PICCOLO" as const
               : fuori ? "PERIMETRO_NON_SUPPORTATO" as const : "CALCOLO_NON_DISPONIBILE" as const };

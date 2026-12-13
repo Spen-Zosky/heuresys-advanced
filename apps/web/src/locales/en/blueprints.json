@@ -536,7 +536,7 @@
       "tempiSenzaOre_one": "{{count}} activity without declared hours (empty mark)",
       "tempiSenzaOre_other": "{{count}} activities without declared hours (empty mark)",
       "tempiNonDichiarate": "hours not declared",
-      "tempiOre": "{{ore}} hours",
+      "tempiOre": "Hours: {{ore}}",
       "ariaTempi": "Timing of the process «{{nome}}»"
     },
     "tutti": "All",

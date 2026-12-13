@@ -14,6 +14,7 @@ import { useTranslation } from "react-i18next";
 import { Maximize2, Minimize2, Copy, Download, Check } from "lucide-react";
 import { Button, Dialog, DialogContent, DialogDescription, DialogTitle } from "@heuresys/ui";
 import { csvDa, tsvDa } from "@/lib/agente/messaggi";
+import { useHrefContesto } from "@/components/navigazione-pagina";
 import type { Fonte } from "@/lib/agente/fonti";
 
 export type ContenutoIspezionabile =
@@ -33,6 +34,8 @@ export function IspettoreAssistente({
   const [grande, setGrande] = useState(false);
   const [copiato, setCopiato] = useState(false);
   const router = useRouter();
+  // Navigazione A + C: la pagina aperta dall'assistente in un altro contesto mostra «Torna a» la pagina di adesso.
+  const conContesto = useHrefContesto();
 
   const titolo =
     contenuto?.tipo === "fonte"
@@ -121,7 +124,7 @@ export function IspettoreAssistente({
               fonte={contenuto.fonte}
               onApriPagina={(percorso) => {
                 onChiudi();
-                router.push(percorso);
+                router.push(conContesto(percorso));
               }}
             />
           )}

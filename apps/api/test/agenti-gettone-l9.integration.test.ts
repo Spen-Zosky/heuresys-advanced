@@ -33,7 +33,7 @@ import { unCapoConSottoposti, unSottopostoOrganizzativo, type Attore } from "./h
 
 senzaCacheDiSessione();
 
-const AMMINISTRA = "governo@collaudo.invalid";
+const AMMINISTRA = "responsabile-hr@collaudo.invalid";
 
 interface Sessione { cookies: Map<string, string>; csrf: string }
 interface Riga {

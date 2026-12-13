@@ -22,7 +22,7 @@ test.describe.configure({ retries: 1 });
 test.describe("cap③ insights /insights — il rischio di uscita calcolato è spento", () => {
   // Attore con il mandato HR (I20): è chi prima vedeva tutto, quindi è la prova più forte che
   // il giudizio è spento per tutti e non soltanto nascosto a chi ha un mandato tecnico.
-  test.use({ storageState: storageStateFor("tenantAdmin") });
+  test.use({ storageState: storageStateFor("hrManager") });
 
   test("la pagina mostra lo stato spento RISCHIO_USCITA, senza tabella né ricalcolo", async ({ page }) => {
     await attendiRottaSpenta(page.request, "/v1/insights/flight-risk", "RISCHIO_USCITA");

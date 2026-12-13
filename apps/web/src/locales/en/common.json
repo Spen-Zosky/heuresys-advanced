@@ -1760,7 +1760,10 @@
       "protectCritical": "Protect critical positions",
       "certificate": "Certificate",
       "expenseDate": "Expense date",
-      "criticalityRationale": "Criticality rationale"
+      "criticalityRationale": "Criticality rationale",
+      "items": "Items",
+      "roleCode": "Role",
+      "withDescendants": "Including the units below"
     },
     "valori": {
       "ACCEPTED": "Accepted",
@@ -2056,7 +2059,11 @@
       "VITTO": "Meals",
       "ALLOGGIO": "Accommodation",
       "TRASPORTO": "Transport",
-      "ALTRO": "Other"
+      "ALTRO": "Other",
+      "TENANT": "The whole company",
+      "RUOLO": "A role",
+      "UNITA": "A unit",
+      "RISERVATO": "Restricted"
     },
     "assistenteNonRaggiungibile": "The assistant can't be reached right now: its engine is not responding. Try again in a few minutes; if it persists, tell your administrator.",
     "comprimiElenco": "Collapse the conversation list",
@@ -2790,7 +2797,8 @@
     "posizioniScoperte_one": ", of which {{count}} vacant",
     "unitaSotto": "Units below",
     "scopertaMin": "vacant",
-    "caricamento": "Loading…"
+    "caricamento": "Loading…",
+    "risorseUmane": "Human Resources of the unit"
   },
   "quadroInsight": {
     "daGuardare": "To look at",
@@ -3027,7 +3035,8 @@
     "approvata": "Approved",
     "rifiutata": "Rejected",
     "apri": "Open",
-    "altri": "{{count}} more items where the action is taken.",
+    "altri_one": "One more item where the action is taken.",
+    "altri_other": "{{count}} more items where the action is taken.",
     "chiuso": "Done: the alert recalculates and, if the problem is solved, turns green.",
     "interventoPronto": "An action is already prepared: it is waiting for confirmation.",
     "nessunIntervento": "No action has been prepared yet for this indicator.",

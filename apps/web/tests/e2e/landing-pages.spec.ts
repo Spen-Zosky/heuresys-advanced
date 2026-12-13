@@ -24,12 +24,13 @@ test.describe("MVP-2a landing pages — live data", () => {
 
       await expect(page.getByTestId("me-page")).toBeVisible();
       await expect(page.getByTestId("me-email")).toContainText("tommaso.fiore@rtl-bank.org");
-      await expect(page.getByTestId("me-roles")).toContainText("USER");
+      // I ruoli si leggono nella lingua della pagina (#714): il pavimento USER è «Dipendente».
+      await expect(page.getByTestId("me-roles")).toContainText("Dipendente");
       await expect(page.getByTestId("me-card-primary-position")).toBeVisible();
       await expect(page.getByTestId("me-card-learning")).toBeVisible();
       await expect(page.getByTestId("me-card-gaps")).toBeVisible();
-      await expect(page.getByTestId("me-learning-count")).toContainText(/\d+\s+assegnati/);
-      await expect(page.getByTestId("me-gaps-count")).toContainText(/\d+\s+aperti/);
+      await expect(page.getByTestId("me-learning-count")).toContainText(/\d+\s+assegnat[oi]/);
+      await expect(page.getByTestId("me-gaps-count")).toContainText(/\d+\s+apert[oi]/);
 
       // ⚠ RIFORMULATO IL 2026-08-19 (#211 F3, famiglia ④ del triage), e la ragione e' piu'
       // interessante di una riga da aggiornare: **la premessa del caso era superata**.

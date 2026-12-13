@@ -11,7 +11,7 @@ import { useTranslation } from "react-i18next";
 import { Button, Card, CardContent, HeaderLanguageSwitcher } from "@heuresys/ui";
 import LeadForm from "@/components/lead-form";
 import SchemaAgenti from "@/components/landing/schema-agenti";
-import { BLU_LOGO, Marchio, MarchioInTesto } from "@/components/landing/marchio";
+import { BLU_LOGO, Marchio, MarchioInTesto, interTesto } from "@/components/landing/marchio";
 import { setLocale } from "@/lib/i18n";
 
 const PASSI = ["know", "decide", "align"] as const;
@@ -51,7 +51,8 @@ export default function PaginaLanding() {
   const cambiaLingua = () => setLocale(i18n.language === "en" ? "it" : "en");
 
   return (
-    <>
+    <main data-testid="landing-page" className="min-h-screen bg-background text-foreground" style={{ fontFamily: interTesto.style.fontFamily }}>
+      {/* La pila del design system comincia con «Exo 2», caricato qui solo per il logo: il testo resta in Inter. */}
       <header className="sticky top-0 z-20 border-b border-transparent bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
         <div className="mx-auto flex max-w-6xl items-center justify-end gap-3 px-6 py-3 sm:gap-4">
         <HeaderLanguageSwitcher language={lingua} onToggleLanguage={cambiaLingua} label={(l) => t("nav.language", { lang: l })} />
@@ -171,6 +172,6 @@ export default function PaginaLanding() {
           </Link>
         </p>
       </footer>
-    </>
+    </main>
   );
 }

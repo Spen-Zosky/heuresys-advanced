@@ -6,7 +6,6 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import PaginaLanding from "@/components/landing/pagina-landing";
-import { interTesto } from "@/components/landing/marchio";
 import { COOKIE_LINGUA, linguaDa } from "@/lib/lingua";
 import it from "@/locales/it/landing.json";
 import en from "@/locales/en/landing.json";
@@ -35,11 +34,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function HomePage() {
-  // Il main lo apre la pagina, non il componente (K03). La pila del design system comincia con «Exo 2»,
-  // caricato qui solo per il logo: il testo della landing resta in Inter.
-  return (
-    <main data-testid="landing-page" className="min-h-screen bg-background text-foreground" style={{ fontFamily: interTesto.style.fontFamily }}>
-      <PaginaLanding />
-    </main>
-  );
+  return <PaginaLanding />;
 }

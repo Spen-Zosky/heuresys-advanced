@@ -177,9 +177,17 @@ const ULTIMO_INCARICO_IN = (col: string) => `(${S} IS NULL OR (
     JOIN sys.sys_positions pp ON pp.position_id = pa.user_position_assignment_position_id
    WHERE pa.user_position_assignment_user_id = ${col}
    ORDER BY pa.user_position_assignment_start_date DESC NULLS LAST LIMIT 1) = ANY(${S}))`;
-/** La posizione sta in un'unità del perimetro. */
-const POSIZIONE_IN = (col: string) => `(${S} IS NULL OR EXISTS (
+/**
+ * La posizione sta in un'unità del perimetro. La colonna va sempre qualificata con l'alias della
+ * tabella esterna: un `position_id` nudo, dentro la sottoquery, si legge come `sp.position_id` e il
+ * filtro diventa vero per ogni riga (difetto visto dal vivo il 13/12/2026: quattro strumenti con i
+ * numeri di tutta la banca in ogni cockpit di unità).
+ */
+const POSIZIONE_IN = (col: string) => {
+  if (!col.includes(".")) throw new Error(`POSIZIONE_IN: colonna non qualificata (${col})`);
+  return `(${S} IS NULL OR EXISTS (
   SELECT 1 FROM sys.sys_positions sp WHERE sp.position_id = ${col} AND sp.position_organization_unit_id = ANY(${S})))`;
+};
 /** La colonna è l'unità della posizione. */
 const UNITA_IN = (col: string) => `(${S} IS NULL OR ${col} = ANY(${S}))`;
 /** Parametri della query: il perimetro solo quando la query lo usa. */
@@ -189,7 +197,7 @@ const par = (sql: string, t: string, s: Scope): unknown[] => (sql.includes("$2")
 const criticalReadyNow: Calculator = async (q, t, s) => {
   const r = await q.query<RawMeasure>(
     `SELECT count(*) FILTER (WHERE best_readiness = 'READY_NOW') AS num, count(*) AS den
-       FROM sys.v_critical_role_coverage_live WHERE tenant_id = $1 AND ${POSIZIONE_IN("position_id")}`, [t, s]);
+       FROM sys.v_critical_role_coverage_live v WHERE v.tenant_id = $1 AND ${POSIZIONE_IN("v.position_id")}`, [t, s]);
   return quota(r.rows[0]);
 };
 
@@ -353,7 +361,7 @@ const uno = async (q: Queryable, sql: string, t: string, s: Scope = null): Promi
 /** Posizioni critiche (attive) senza nessun candidato nel pool, a qualsiasi orizzonte. */
 const criticalNoSuccessor: Calculator = async (q, t, s) => conto(await uno(q,
   `SELECT count(*) FILTER (WHERE candidates = 0) AS num, count(*) AS den
-     FROM sys.v_critical_role_coverage_live WHERE tenant_id = $1 AND ${POSIZIONE_IN("position_id")}`, t, s));
+     FROM sys.v_critical_role_coverage_live v WHERE v.tenant_id = $1 AND ${POSIZIONE_IN("v.position_id")}`, t, s));
 
 /** Giorni dall'ultimo calcolo salvato della copertura dei ruoli critici. */
 const coverageCalcAge: Calculator = async (q, t) => media(await uno(q,
@@ -397,12 +405,12 @@ const nineBox = (prest: number, pot: number): Calculator => async (q, t) => cont
 const criticalGapPositions: Calculator = async (q, t, s) => quota(await uno(q,
   `SELECT count(*) FILTER (WHERE NOT cieca AND requisiti_critici_mancanti > 0) AS num,
           count(*) FILTER (WHERE NOT cieca) AS den
-     FROM sys.v_positions_with_critical_skill_gap WHERE tenant_id = $1 AND ${POSIZIONE_IN("position_id")}`, t, s));
+     FROM sys.v_positions_with_critical_skill_gap v WHERE v.tenant_id = $1 AND ${POSIZIONE_IN("v.position_id")}`, t, s));
 
 /** Posizioni coperte senza requisiti critici: la lacuna lì non si può misurare. */
 const positionsWithoutRequirements: Calculator = async (q, t, s) => conto(await uno(q,
   `SELECT count(*) FILTER (WHERE cieca) AS num, count(*) AS den
-     FROM sys.v_positions_with_critical_skill_gap WHERE tenant_id = $1 AND ${POSIZIONE_IN("position_id")}`, t, s));
+     FROM sys.v_positions_with_critical_skill_gap v WHERE v.tenant_id = $1 AND ${POSIZIONE_IN("v.position_id")}`, t, s));
 
 /** Assegnazioni obbligatorie aperte, di persone in forza, oltre la scadenza. */
 const mandatoryOverdue: Calculator = async (q, t, s) => conto(await uno(q,

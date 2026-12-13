@@ -109,12 +109,50 @@ function formaObiettivo(k: CockpitUnitKpi): Forma {
   return "NEUTRO";
 }
 
+/**
+ * Le unità di misura degli obiettivi arrivano dai dati del tenant, scritte in italiano: quelle note
+ * hanno la loro traduzione, le altre (%, NPS, FTE) si mostrano come sono (collaudo del 13/12/2026).
+ */
+const UNITA_MISURA: Record<string, string> = {
+  "percent": "percentuale",
+  "numero": "numero",
+  "giorni": "giorni",
+  "giorni lavorativi": "giorniLavorativi",
+  "giorni di ritardo": "giorniRitardo",
+  "euro": "euro",
+  "minuti": "minuti",
+  "seconds": "secondi",
+  "secondi": "secondi",
+  "conti deposito per addetto": "contiDepositoAddetto",
+  "conti deposito": "contiDeposito",
+  "contatti": "contatti",
+  "chiamate": "chiamate",
+  "punti indice (-100/+100)": "puntiIndice",
+  "punti (scala -100/+100)": "puntiScala",
+  "punti nps": "puntiNps",
+  "rapporto (prodotti/cliente)": "rapportoProdottiCliente",
+  "prodotti/cliente": "prodottiCliente",
+  "rapporto": "rapporto",
+  "pratiche/addetto": "praticheAddetto",
+  "pratiche/fte": "praticheFte",
+  "euro per 1.000 euro di ricavo": "euroPerMilleRicavi",
+  "euro per 1.000 euro di ricavi": "euroPerMilleRicavi",
+  "dollari usd": "dollariUsd",
+  "valute estere": "valuteEstere",
+  "% del valore del portafoglio": "percentualePortafoglio",
+  "equivalenti a tempo pieno": "equivalentiTempoPieno",
+};
+
 /** Le funzioni di messa in forma di un obiettivo di business: il numero con la sua unità, il mese della misura. */
 function useFormaObiettivo() {
   const { t, i18n } = useTranslation("admin");
   const fmt = useFormat();
   const inglese = i18n.language.startsWith("en");
-  const numero = (k: CockpitUnitKpi, v: number) => (k.unit?.trim() ? `${fmt.numero(v, 2)} ${k.unit.trim()}` : fmt.numero(v, 2));
+  const unitaDi = (u: string) => {
+    const chiave = UNITA_MISURA[u.toLowerCase()];
+    return chiave ? t(`backstage.cockpit.unitaMisura.${chiave}`) : u;
+  };
+  const numero = (k: CockpitUnitKpi, v: number) => (k.unit?.trim() ? `${fmt.numero(v, 2)} ${unitaDi(k.unit.trim())}` : fmt.numero(v, 2));
   const mese = (p: string) => {
     const d = new Date(`${p}-01T00:00:00Z`);
     return Number.isNaN(d.getTime()) ? p : new Intl.DateTimeFormat(inglese ? "en-GB" : "it-IT", { month: "short", year: "numeric", timeZone: "UTC" }).format(d);
@@ -126,7 +164,10 @@ function useFormaObiettivo() {
     valore: (k: CockpitUnitKpi) => (k.value === null ? null : numero(k, k.value)),
     obiettivo: (k: CockpitUnitKpi) => [
       t("backstage.cockpit.unita.obiettivo", { valore: numero(k, k.target) }),
-      k.minimum !== null ? t("backstage.cockpit.unita.minimo", { valore: numero(k, k.minimum) }) : null,
+      // per chi deve scendere la soglia accettabile è un tetto, non un minimo
+      k.minimum !== null
+        ? t(k.polarity === "LOWER_IS_BETTER" ? "backstage.cockpit.unita.massimo" : "backstage.cockpit.unita.minimo", { valore: numero(k, k.minimum) })
+        : null,
     ].filter(Boolean).join(" · "),
     misura: (k: CockpitUnitKpi) => (k.measuredPeriod ? t("backstage.cockpit.unita.misuraDi", { mese: mese(k.measuredPeriod) }) : ""),
     mancanza: (k: CockpitUnitKpi) => (k.missingReason ? t(`backstage.cockpit.mancanze.${k.missingReason}`) : "—"),

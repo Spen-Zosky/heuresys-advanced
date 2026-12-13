@@ -410,6 +410,41 @@ describe("/v1/cockpit integration", () => {
     expect(coperte?.denominator).toBe(body.headcount.activePositions);
   });
 
+  it("UNITÀ: posizioni critiche e lacune di competenza contano le sole posizioni del perimetro", async () => {
+    // Collaudo dal vivo del 13/12/2026: un position_id non qualificato dentro il filtro del
+    // perimetro si leggeva come la colonna della sottoquery, e i quattro strumenti davano i
+    // numeri di tutta la banca in ogni cockpit di unità.
+    const unita = await sottoalbero("DIV-CRED");
+    const { body } = await oggiDi("DIV-CRED");
+    const cop = await pool.query<{ pronte: string; senza: string; tutte: string }>(
+      `SELECT count(*) FILTER (WHERE v.best_readiness = 'READY_NOW') AS pronte,
+              count(*) FILTER (WHERE v.candidates = 0) AS senza, count(*) AS tutte
+         FROM sys.v_critical_role_coverage_live v JOIN sys.sys_positions p ON p.position_id = v.position_id
+        WHERE v.tenant_id = $1 AND p.position_organization_unit_id = ANY($2::uuid[])`, [s.tenantId, unita]);
+    const gap = await pool.query<{ manca: string; misurabili: string; cieche: string; tutte: string }>(
+      `SELECT count(*) FILTER (WHERE NOT cieca AND requisiti_critici_mancanti > 0) AS manca,
+              count(*) FILTER (WHERE NOT cieca) AS misurabili, count(*) FILTER (WHERE cieca) AS cieche,
+              count(*) AS tutte
+         FROM sys.v_positions_with_critical_skill_gap
+        WHERE tenant_id = $1 AND organization_unit_id = ANY($2::uuid[])`, [s.tenantId, unita]);
+    const c = cop.rows[0]!; const g = gap.rows[0]!;
+    const atteso: Record<string, [number, number]> = {
+      "HR.TAL.CRITICAL_READY_NOW": [Number(c.pronte), Number(c.tutte)],
+      "HR.TAL.CRITICAL_NO_SUCCESSOR": [Number(c.senza), Number(c.tutte)],
+      "HR.COM.CRITICAL_GAP_POSITIONS": [Number(g.manca), Number(g.misurabili)],
+      "HR.COM.POSITIONS_WITHOUT_REQUIREMENTS": [Number(g.cieche), Number(g.tutte)],
+    };
+    let visti = 0;
+    for (const [code, [num, den]] of Object.entries(atteso)) {
+      const i = body.items.find((x) => x.code === code);
+      if (!i) continue; // non tutti i modelli di unità portano tutti e quattro gli strumenti
+      visti++;
+      expect(i.numerator ?? 0, code).toBe(num);
+      expect(i.denominator, code).toBe(den);
+    }
+    expect(visti).toBeGreaterThan(0);
+  });
+
   it("UNITÀ: senza un modello agganciato il ruolo mostra gli strumenti delle persone che si restringono al perimetro", async () => {
     const { body } = await oggiDi("DIV-CRED");
     if (body.ghost?.modelCode !== null) return; // con il modello agganciato (C3) vale la prova del modello

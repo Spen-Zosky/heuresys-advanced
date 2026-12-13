@@ -2830,13 +2830,41 @@
         "storia": "Le misure degli ultimi 12 mesi",
         "storiaVuota": "Nessuna misura registrata",
         "scheda": "Obiettivo di business",
-        "senzaObiettivo": "senza obiettivo"
+        "senzaObiettivo": "senza obiettivo",
+        "massimo": "massimo {{valore}}"
       },
       "comeLoVede": {
         "etichetta": "Come lo vede",
         "tutto_one": "Tutto il ruolo ({{count}} persona lo tiene)",
         "tutto_other": "Tutto il ruolo ({{count}} persone lo tengono)",
         "nota": "Il cockpit come lo vede {{persona}}: il perimetro è la sua catena, a partire da {{unita}}."
+      },
+      "unitaMisura": {
+        "percentuale": "%",
+        "numero": "numero",
+        "giorni": "giorni",
+        "giorniLavorativi": "giorni lavorativi",
+        "giorniRitardo": "giorni di ritardo",
+        "euro": "euro",
+        "minuti": "minuti",
+        "secondi": "secondi",
+        "contiDepositoAddetto": "conti deposito per addetto",
+        "contiDeposito": "conti deposito",
+        "contatti": "contatti",
+        "chiamate": "chiamate",
+        "puntiIndice": "punti indice (-100/+100)",
+        "puntiScala": "punti (scala -100/+100)",
+        "puntiNps": "punti NPS",
+        "rapportoProdottiCliente": "rapporto (prodotti/cliente)",
+        "prodottiCliente": "prodotti/cliente",
+        "rapporto": "rapporto",
+        "praticheAddetto": "pratiche/addetto",
+        "praticheFte": "pratiche/FTE",
+        "euroPerMilleRicavi": "euro per 1.000 euro di ricavi",
+        "dollariUsd": "dollari USD",
+        "valuteEstere": "valute estere",
+        "percentualePortafoglio": "% del valore del portafoglio",
+        "equivalentiTempoPieno": "equivalenti a tempo pieno"
       }
     },
     "cockpitRuoli": {

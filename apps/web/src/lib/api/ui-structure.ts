@@ -12,12 +12,16 @@ import type {
   UiStructureVersion,
 } from "@heuresys/shared/schemas/ui-structure";
 import { apiFetch } from "./fetch";
+import { useSessionePronta } from "./auth";
 
 export const UI_STRUCTURE_QUERY_KEY = ["ui-structure", "published"] as const;
 
 export function useStrutturaPubblicata() {
+  // ADR-0066 D2: prima della scelta del profilo la lettura sarebbe un 401 sicuro.
+  const pronta = useSessionePronta();
   return useQuery({
     queryKey: UI_STRUCTURE_QUERY_KEY,
+    enabled: pronta,
     queryFn: ({ signal }) => apiFetch<UiStructurePublishedResponse>("/v1/ui-structure", { signal }),
     retry: 0,
     staleTime: 60_000,

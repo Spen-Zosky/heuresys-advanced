@@ -81,11 +81,50 @@ jobs:
       # Le spec della PR scrivono (PATCH/POST): il controllo d'origine del CSRF le rifiuta con
       # ORIGIN_MISMATCH se l'origine del web di prova non e' dichiarata, come nella integrale.
       ADMIN_ORIGIN: "http://localhost:3187"
+      # Stessa specie per la cerimonia passkey: con il default (http://localhost:3000) la
+      # registrazione risponde 400 quando una spec della PR la esercita (login-mfa-enrollment,
+      # PR #799), come nella integrale dal suo sesto giro.
+      WEBAUTHN_ORIGINS: "http://localhost:3187"
+      # Il seed riscrive SEMPRE la credenziale con la password derivata dalla chiave della corsa
+      # (vedi il passo «Genera i segreti effimeri di CI»).
+      TEST_ADMIN_RESET_PASSWORD: "1"
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 1
+
+      # CI auth bootstrap (indipendente dal runner): le chiavi di collaudo si generano QUI, una per
+      # corsa, invece di arrivare dall'EnvironmentFile del runner — cosi' la CI gira su QUALSIASI
+      # runner off-prod senza spostare segreti (runner-2 non aveva il set che runner-1 ha). Sono
+      # tutte usa-e-getta e self-consistent: DEV/COLLAUDO derivano solo password (HMAC) riscritte
+      # come hash nello stesso run; la coppia JWT (RS256, come app.ts) e COOKIE_SECRET servono al
+      # solo server sotto test in questo run. MFA_ENCRYPTION_KEY NON si genera qui (non serve in
+      # NODE_ENV=test; MFA di smoke/E2E: da trattare a parte). I valori non si stampano mai.
+      - name: Genera i segreti effimeri di CI (per corsa)
+        run: |
+          set -euo pipefail
+          dev_key="$(openssl rand -base64 48)"
+          collaudo_key="$(openssl rand -base64 48)"
+          while [ "$collaudo_key" = "$dev_key" ]; do collaudo_key="$(openssl rand -base64 48)"; done
+          {
+            echo "DEV_ACCESS_MASTER_KEY_B64=$dev_key"
+            echo "COLLAUDO_ACCESS_KEY_B64=$collaudo_key"
+            echo "COOKIE_SECRET=$(openssl rand -base64 48)"
+          } >> "$GITHUB_ENV"
+          jwt_dir="$(mktemp -d "${RUNNER_TEMP:?}/jwt.XXXXXX")"
+          trap 'rm -rf "$jwt_dir"' EXIT
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out "$jwt_dir/private.pem" 2>/dev/null
+          openssl rsa -in "$jwt_dir/private.pem" -pubout -out "$jwt_dir/public.pem" 2>/dev/null
+          {
+            echo "JWT_PRIVATE_KEY<<__HRS_JWT_PRIV__"
+            cat "$jwt_dir/private.pem"
+            echo "__HRS_JWT_PRIV__"
+            echo "JWT_PUBLIC_KEY<<__HRS_JWT_PUB__"
+            cat "$jwt_dir/public.pem"
+            echo "__HRS_JWT_PUB__"
+          } >> "$GITHUB_ENV"
+          echo "Segreti di CI generati per questa corsa (DEV/COLLAUDO/COOKIE/JWT RS256); valori non stampati."
 
       # Ogni corsa ha il suo database: una copia usa-e-getta del modello heuresys_ci, creata qui e
       # tolta alla fine (db/scripts/ci-db-usa-e-getta.sh, «Ricostruisci e isola», Enzo 2026-11-18).
@@ -205,7 +244,7 @@ jobs:
 
       - name: Verify test admin + personas seeded
         run: |
-          psql -h localhost -p 5432 -U $POSTGRES_USER -d $POSTGRES_DATABASE \
+          psql -h localhost -p "$POSTGRES_PORT" -U $POSTGRES_USER -d $POSTGRES_DATABASE \
             -c "SELECT user_email FROM sys.sys_users WHERE user_email IN ('platform-test-admin@collaudo.invalid','federica.marchetti@rtl-bank.org','paolo.caputo@rtl-bank.org','tommaso.fiore@rtl-bank.org','antonio.parisi@rtl-bank.org','marco.rinaldi@rtl-bank.org','andrea.martino@rtl-bank.org')" \
             -tA | sort > /tmp/seeded.txt
           test $(wc -l < /tmp/seeded.txt) -eq 7 || \

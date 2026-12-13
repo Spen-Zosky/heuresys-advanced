@@ -21,19 +21,32 @@
 --     /analytics/org-network, /analytics/overtime, /analytics/skills-by-category,
 --     /analytics/skills-group-share, /compensation-intelligence, /insights/skill-gap,
 --     /insights/succession-readiness. Le schede restano dove sono.
---   La 000163 le rispegne a ogni riapplicazione della catena e questo file, che viene dopo, le riaccende:
---   lo stato finale è quello di qui (ADR-0035), e il file della 000163 non si tocca.
+--   La 000163 NON le rispegne alla riapplicazione della catena: il suo UPDATE (emendato dalla 000484) tocca
+--   solo le voci dei vecchi gruppi, e qui le sette passano ai gruppi per funzione. Lo stato finale è quello
+--   di questo file (ADR-0035); il file della 000163 non si tocca.
 --
 -- CLASSI DI DATO (cancello domains-f7): ogni voce dichiara la classe della sua resource
 -- (apps/api/src/lib/scope/data-classes.ts): dashboard_org PERSONAL; assessment EVALUATION; mentorship PERSONAL;
--- analytics multiclasse (rete PERSONAL, straordinari ACTIVITY, competenze SKILL); compensation_intelligence
--- COMPENSATION; insights EVALUATION; ghost_unit senza dati di persona (nessuna classe).
--- Il totale delle dichiarazioni non è più nella 000556 (emendata): qui si verifica che non scenda sotto
--- le 61 di quel file più le dichiarazioni di questo.
+-- analytics multiclasse (rete PERSONAL, straordinari PERSONAL + COMPENSATION perché restituiscono importi in
+-- euro, come la voce sorella delle presenze; competenze SKILL); compensation_intelligence COMPENSATION;
+-- insights EVALUATION; ghost_unit senza dati di persona (nessuna classe). Tredici dichiarazioni in tutto.
+-- Il totale ESATTO delle dichiarazioni lo verifica l'ultima migrazione che ne aggiunge (protocollo di
+-- 000315/000317/000545/000554/000555): oggi la 000558. Qui solo la soglia minima, 61 + 13 = 74.
 --
 -- IDEMPOTENTE: INSERT ... WHERE NOT EXISTS / ON CONFLICT, UPDATE per rotta. NESSUNA CANCELLAZIONE.
--- Rollback: emendare questo file (togliere le sei righe per codice con traduzioni e classi; le sette
--- tornano spente da sé, perché la 000163 le spegne a ogni riapplicazione).
+-- ROLLBACK DICHIARATO (come la 000467): ritirare questo file dalla catena e, sulle righe esistenti,
+--   1) togliere le sei voci nuove per codice, con le loro traduzioni e classi;
+--   2) togliere le tredici dichiarazioni di classe di questo file;
+--   3) rispegnere le sette con un UPDATE per rotta ai valori d'origine (000163:68-76; icone 000050:80,
+--      000070:20, 000071:23, 000074:24, 000093:19-21, 000125:25), tutte nel gruppo 'workforce':
+--        /analytics/org-network          ord 21  'Rete organizzativa'           icona Network
+--        /analytics/overtime             ord 22  'Richieste di straordinario'   icona Clock
+--        /analytics/skills-by-category   ord 23  'Competenze per categoria'     icona Layers
+--        /analytics/skills-group-share   ord 23  'Quote competenze per gruppo'  icona PieChart
+--        /insights/skill-gap             ord 23  'Skill gap'                    icona Gauge
+--        /compensation-intelligence      ord 24  'Compensation'                 icona Coins
+--        /insights/succession-readiness  ord 28  'Succession readiness'         icona TrendingUp
+--      con ui_interface_is_active = false. La 000163 da sola non lo fa (vedi sopra).
 -- ============================================================================
 
 BEGIN;
@@ -123,7 +136,8 @@ SELECT i.ui_interface_id, v.classe
     ('/assessments',                   'EVALUATION'),
     ('/mentorship',                    'PERSONAL'),
     ('/analytics/org-network',         'PERSONAL'),
-    ('/analytics/overtime',            'ACTIVITY'),
+    ('/analytics/overtime',            'PERSONAL'),
+    ('/analytics/overtime',            'COMPENSATION'),
     ('/compensation-intelligence',     'COMPENSATION'),
     ('/insights/succession-readiness', 'EVALUATION'),
     ('/analytics/skills-by-category',  'SKILL'),
@@ -179,27 +193,28 @@ BEGIN
        '/insights/succession-readiness');
   IF n <> 13 THEN RAISE EXCEPTION '000557: attese 13 traduzioni EN, trovate %', n; END IF;
 
-  -- 5. Le dodici dichiarazioni di classe di questo file (il cockpit non ne ha: ghost_unit non mostra persone).
+  -- 5. Le tredici dichiarazioni di classe di questo file (il cockpit non ne ha: ghost_unit non mostra persone).
   SELECT count(*) INTO n
     FROM sys.sys_ui_interface_data_classes dc
     JOIN sys.sys_ui_interfaces i ON i.ui_interface_id = dc.ui_interface_id
    WHERE (i.ui_interface_route, dc.data_class) IN (
      ('/dashboard/divisions', 'PERSONAL'), ('/dashboard/directions', 'PERSONAL'), ('/dashboard/staff', 'PERSONAL'),
      ('/assessments', 'EVALUATION'), ('/mentorship', 'PERSONAL'), ('/analytics/org-network', 'PERSONAL'),
-     ('/analytics/overtime', 'ACTIVITY'), ('/compensation-intelligence', 'COMPENSATION'),
+     ('/analytics/overtime', 'PERSONAL'), ('/analytics/overtime', 'COMPENSATION'),
+     ('/compensation-intelligence', 'COMPENSATION'),
      ('/insights/succession-readiness', 'EVALUATION'), ('/analytics/skills-by-category', 'SKILL'),
      ('/analytics/skills-group-share', 'SKILL'), ('/insights/skill-gap', 'EVALUATION'));
-  IF n <> 12 THEN RAISE EXCEPTION '000557: attese 12 dichiarazioni di classe, trovate %', n; END IF;
+  IF n <> 13 THEN RAISE EXCEPTION '000557: attese 13 dichiarazioni di classe, trovate %', n; END IF;
   SELECT count(*) INTO n FROM sys.sys_ui_interface_data_classes dc
     JOIN sys.sys_ui_interfaces i ON i.ui_interface_id = dc.ui_interface_id
    WHERE i.ui_interface_route = '/agents/cockpit';
   IF n <> 0 THEN RAISE EXCEPTION '000557: il cockpit non deve dichiarare classi di persona, trovate %', n; END IF;
 
-  -- 6. Il totale non scende sotto quello della 000556 (61): chi ne aggiunge dopo sposta qui il controllo.
+  -- 6. Soglia minima: le 61 della 000556 più le 13 di qui. Il totale esatto lo verifica la 000558.
   SELECT count(*) INTO n FROM sys.sys_ui_interface_data_classes;
-  IF n < 61 THEN RAISE EXCEPTION '000557: le dichiarazioni di classe totali sono % (meno di 61)', n; END IF;
+  IF n < 74 THEN RAISE EXCEPTION '000557: le dichiarazioni di classe totali sono % (meno di 74)', n; END IF;
 
-  RAISE NOTICE '000557: 6 voci nuove, 7 riaccese, 12 dichiarazioni di classe, 0 altre voci cambiate';
+  RAISE NOTICE '000557: 6 voci nuove, 7 riaccese, 13 dichiarazioni di classe, 0 altre voci cambiate';
 END $$;
 
 COMMIT;

@@ -1,9 +1,12 @@
 "use client";
 
 /**
- * Le lacune formative delle persone e i piani per chiuderle: sezione «Lacune formative» di
- * /insights/skill-gap dal 2026-12-07 (prima la pagina /gaps, scheda senza voce nella barra;
- * decisione di Enzo: sezione interna della pagina madre, l'indirizzo vecchio porta qui).
+ * Le lacune formative delle persone e i piani per chiuderle: sezione «Lacune formative» del
+ * Catalogo competenze (/skills). Prima era la pagina /gaps, scheda senza voce nella barra accanto
+ * al Catalogo; decisione di Enzo del 2026-12-07: sezione interna della pagina madre, e l'indirizzo
+ * vecchio porta qui. La madre scelta il 7/12 era /insights/skill-gap, che l'8/12 è stata spenta
+ * con il divario di competenze (giro 1 del ragionamento): le lacune non sono spente, quindi
+ * stanno nella madre che le affiancava già nelle schede, il Catalogo competenze.
  */
 
 import { SchedePagina } from "@/components/schede-pagina";

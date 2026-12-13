@@ -93,6 +93,7 @@ if (await rif.count()) {
 await foto("4a_sezione_navigatore", "/tassonomie");
 nota(page.url().includes("/skill-taxonomy?sezione=navigatore"), "4a: /tassonomie porta alla sezione Navigatore");
 await foto("4b_sezione_lacune", "/gaps");
+nota(page.url().includes("/skills?sezione=lacune") && (await page.getByTestId("gaps-page").count()) === 1, "4b: /gaps porta alle Lacune formative del Catalogo competenze");
 await foto("4c_sezione_catalogo_kpi", "/kpis");
 // 5. Il mio spazio: un collegamento verso un altro sottogruppo si apre nella finestra ampia, la barra resta.
 await foto("5a_panoramica", "/me");

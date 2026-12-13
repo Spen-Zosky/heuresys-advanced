@@ -19,8 +19,6 @@ import { useFormat } from "@/lib/format";
 import { NomeOppure } from "@/components/senza-nome";
 import { LavoroInCorso } from "@/components/lavoro-in-corso";
 import { DichiarazioneEquita } from "@/components/dichiarazione-equita";
-import { SezioniPagina } from "@/components/sezioni-pagina";
-import { LacuneFormative } from "./_components/lacune-formative";
 
 // Higher value = larger gap = worse: ALIGNED → success, MAJOR_GAP → destructive.
 // Only confirmed @heuresys/ui Badge variants + registered text tokens.
@@ -195,20 +193,11 @@ function DivarioCompetenze() {
 }
 
 /**
- * Due sezioni (navigazione A + C, Enzo 2026-12-07): il divario di competenze per posizione e le
- * lacune formative delle persone con i piani per chiuderle, che erano la pagina /gaps. La seconda
- * c'è solo per chi legge le lacune (`gap_analysis:read`, come ogni rotta di /v1/learning-gaps).
+ * Il divario di competenze per posizione. Spento per tutti dall'8/12/2026 (giro 1 del ragionamento,
+ * `GIUDIZI_SPENTI`): il layout della cartella mostra lo stato spento al posto di questa vista. Le
+ * lacune formative delle persone (la vecchia /gaps), che non sono spente, stanno nella sezione
+ * «Lacune formative» del Catalogo competenze (/skills).
  */
 export default function SkillGapPage() {
-  const { t } = useTranslation("admin");
-  const { t: tHr } = useTranslation("hr");
-  const perms = useCurrentUserPermissions().data?.permissions ?? [];
-  return (
-    <SezioniPagina
-      sezioni={[
-        { id: "divario", titolo: t("insightsSkillGap.title"), contenuto: <DivarioCompetenze /> },
-        { id: "lacune", titolo: tHr("gaps.title"), contenuto: <LacuneFormative />, nascosta: !perms.includes("gap_analysis:read") },
-      ]}
-    />
-  );
+  return <DivarioCompetenze />;
 }

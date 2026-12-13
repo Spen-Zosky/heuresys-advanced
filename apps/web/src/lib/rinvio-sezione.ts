@@ -7,7 +7,7 @@
  */
 export const RINVII_SEZIONE: Readonly<Record<string, { madre: string; sezione: string }>> = {
   "/tassonomie": { madre: "/skill-taxonomy", sezione: "navigatore" },
-  "/gaps": { madre: "/insights/skill-gap", sezione: "lacune" },
+  "/gaps": { madre: "/skills", sezione: "lacune" },
   "/kpis": { madre: "/admin/catalogo-kpi", sezione: "indicatori" },
 };
 

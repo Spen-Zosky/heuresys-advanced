@@ -141,11 +141,11 @@ BEGIN
   IF n <> 0 THEN RAISE EXCEPTION '000558: i modelli operativi non devono dichiarare classi di persona, trovate %', n; END IF;
 
   -- Il totale ESATTO delle dichiarazioni di classe (protocollo di 000315/000317/000545/000554/000555: lo
-  -- verifica l'ultima migrazione che ne aggiunge). 82 = 61 della 000556 (che la produzione verifica esatto a
-  -- ogni rilascio fino a questa PR) + 13 della 000557 + 8 di qui. Chi ne aggiunge dopo sposta qui una soglia
-  -- minima («< 82») e porta il controllo esatto nel proprio file.
+  -- verifica l'ultima migrazione che ne aggiunge). 81 = 61 della 000556 (che la produzione verifica esatto a
+  -- ogni rilascio fino a questa PR) + 12 della 000557 + 8 di qui. Chi ne aggiunge dopo sposta qui una soglia
+  -- minima («< 81») e porta il controllo esatto nel proprio file.
   SELECT count(*) INTO n FROM sys.sys_ui_interface_data_classes;
-  IF n <> 82 THEN RAISE EXCEPTION '000558: le dichiarazioni di classe totali sono % invece di 82', n; END IF;
+  IF n <> 81 THEN RAISE EXCEPTION '000558: le dichiarazioni di classe totali sono % invece di 81', n; END IF;
 
   RAISE NOTICE '000558: 9 voci nuove, 8 dichiarazioni di classe, 0 altre voci cambiate';
 END $$;

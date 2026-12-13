@@ -13,6 +13,7 @@ import type { RoleCode } from "../../config/constants.js";
 import type { MatchQuery, FreeTextQuery } from "@heuresys/shared";
 import * as repo from "./repository.js";
 import { canReadOrgTarget } from "../../lib/scope/resolver.js";
+import { haMandatoHr } from "../../lib/scope/mandati.js";
 import { perimetroDiCatalogo } from "../../lib/scope/profilo.js";
 import { runBackfill, type BackfillSummary } from "./backfill.js";
 import { makeEmbedder, type Embedder } from "./voyage-client.js";
@@ -170,9 +171,17 @@ export const semanticMatchingService = {
     if (!canBrowsePeers(a)) throw new ForbiddenError("Browsing similar people requires an elevated role", "PERMISSION_DENIED");
     const tenant = await repo.findUserTenant(pool, userId);
     if (tenant === null) throw new NotFoundError("User");
-    if (!isPlatform(a) && (a.tenantId === null || tenant !== a.tenantId)) throw new NotFoundError("User");
+    const daPiattaforma = isPlatform(a);
+    if (!daPiattaforma && (a.tenantId === null || tenant !== a.tenantId)) throw new NotFoundError("User");
     if (!(await canReadOrgTarget(pool, a, userId, tenant))) throw new NotFoundError("User");
-    const tenantId = isPlatform(a) ? undefined : tenant;
+    // Giro 2 (13/12/2026): «chi somiglia a questa persona» misura solo la somiglianza delle
+    // competenze, come le compatibilità di un'altra persona spente al giro 1 (COMPATIBILI_DI_ALTRI).
+    // Un capo non la legge più sui suoi collaboratori; resta ai mandati HR e alla piattaforma, che
+    // la usano come ricerca nel bacino del tenant e non come proposta.
+    if (!daPiattaforma && !haMandatoHr(a)) {
+      throw new ForbiddenError("Le persone simili le legge solo chi ha un mandato HR", "PERMISSION_DENIED");
+    }
+    const tenantId = daPiattaforma ? undefined : tenant;
     const items = await repo.knnSimilarUsers(pool, userId, tenantId, q.limit);
     return { items, total: items.length };
   },

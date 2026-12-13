@@ -5,6 +5,7 @@
  */
 
 import type { Pool, PoolClient } from "pg";
+import { NESSUNA_POSIZIONE } from "../../lib/scope/squadra-vuota.js";
 import { cognomeNomeSql } from "../../lib/nome-persona-sql.js";
 import { personaInForza, soloPersone } from "../../lib/scope/persone.js";
 import type {
@@ -56,7 +57,7 @@ export async function getDashboardCounters(
     );
     userCount = Number(r1.rows[0]?.c ?? 0);
 
-    positionCount = scope.teamPositionIds.length;
+    positionCount = scope.teamPositionIds.filter((id) => id !== NESSUNA_POSIZIONE).length;
 
     const r3 = await q.query<{ c: string }>(
       `SELECT count(DISTINCT position_organization_unit_id)::text AS c

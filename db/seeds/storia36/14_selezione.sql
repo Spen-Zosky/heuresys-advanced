@@ -260,6 +260,10 @@ BEGIN
   -- formazione richiesti (senza, la vista v_pip_completeness li segnalava vuoti
   -- e le pagine del posto non avevano niente da mostrare). Copia generica per
   -- colonne, così una colonna aggiunta domani a queste tabelle viene copiata.
+  -- Si copia solo in un posto nuovo che in quella tabella non ha ancora niente:
+  -- il profilo nasce dal modello, poi vive per conto suo (il giro 2 del 13/12/2026
+  -- rifà i requisiti di tutte le posizioni, e ricopiare dal modello a ogni corsa
+  -- avrebbe sommato i requisiti nuovi del modello a quelli del posto).
   DECLARE
     t     text;
     pk    text;
@@ -280,6 +284,7 @@ BEGIN
            FROM sys.sys_positions p
            JOIN sys.%1$I r ON r.position_id = (p.position_metadata->>''modello_position_id'')::uuid
           WHERE p.position_tenant_id = $2 AND p.position_metadata->>''storia36'' = ''C13''
+            AND NOT EXISTS (SELECT 1 FROM sys.%1$I x WHERE x.position_id = p.position_id)
          ON CONFLICT DO NOTHING',
         t, pk, cols, (SELECT string_agg('r.' || x, ', ') FROM unnest(string_to_array(cols, ', ')) x))
       USING c_ns, c_rtl;
@@ -710,7 +715,23 @@ BEGIN
          CASE WHEN c.status = 'ARCHIVED' THEN pg_temp.slot(pg_temp.wd(c.retention), c.cand_key || 'CU')
               ELSE pg_temp.slot(c.primo, c.cand_key || 'CC') END, v_rec
     FROM _cand c
-  ON CONFLICT DO NOTHING;
+  -- Una persona che c'è già come candidato (per esempio da una selezione interna) e che
+  -- compare in una selezione più vecchia (un'assunzione che il dato ha reso coerente solo
+  -- dopo, giro 2 del 13/12/2026): il consenso va alla candidatura più vecchia e, se ora
+  -- risulta assunta, lo stato diventa HIRED. Così C13a e C13c tengono; il resto della riga
+  -- resta com'è. Alla seconda corsa non cambia niente.
+  ON CONFLICT (candidate_id) DO UPDATE
+     SET candidate_consent_given_on = LEAST(sys.sys_candidates.candidate_consent_given_on, EXCLUDED.candidate_consent_given_on),
+         candidate_status = CASE WHEN EXCLUDED.candidate_status = 'HIRED' THEN 'HIRED' ELSE sys.sys_candidates.candidate_status END,
+         candidate_hired_user_id = coalesce(sys.sys_candidates.candidate_hired_user_id, EXCLUDED.candidate_hired_user_id),
+         updated_at = now(), updated_by = EXCLUDED.updated_by
+   -- solo righe della storia che nessuno ha toccato dalla piattaforma (stato ancora ACTIVE o HIRED):
+   -- un candidato ritirato o archiviato da una persona resta com'è
+   WHERE sys.sys_candidates.candidate_metadata ->> 'storia36' = 'C13'
+     AND sys.sys_candidates.candidate_status IN ('ACTIVE', 'HIRED')
+     AND (sys.sys_candidates.candidate_consent_given_on > EXCLUDED.candidate_consent_given_on
+          OR (EXCLUDED.candidate_status = 'HIRED' AND sys.sys_candidates.candidate_status <> 'HIRED')
+          OR (sys.sys_candidates.candidate_hired_user_id IS NULL AND EXCLUDED.candidate_hired_user_id IS NOT NULL));
   GET DIAGNOSTICS v_n = ROW_COUNT; v_tot := v_tot + v_n;
   RAISE NOTICE 'storia36 C13: candidati %', v_n;
 

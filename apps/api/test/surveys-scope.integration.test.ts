@@ -18,7 +18,7 @@
  * che oggi funziona, il test impedisce che smetta di funzionare senza che nessuno se ne accorga.
  *
  * Giro 1 del ragionamento (G1-9, decisione dell'8/12/2026): una risposta NOMINATIVA la legge solo
- * la persona che l'ha data e chi ha un mandato sul tenant intero (mandati HR, piattaforma). Il capo
+ * la persona che l'ha data e chi ha un mandato HR sul tenant intero. Il capo
  * non legge più nemmeno le risposte della sua catena: per la squadra ci sono i risultati aggregati
  * di `/v1/engagement`, con la soglia di anonimato. I casi qui sotto sono stati riscritti per questo.
  *
@@ -91,7 +91,8 @@ interface Elenco {
 
 let suite: TestApp;
 let capo: S;        // MANAGER — perimetro = la sua catena
-let hr: S;          // TENANT_ADMIN — mandato HR, tutto il tenant (I20)
+let hr: S;          // HRMS_MANAGER — mandato HR, tutto il tenant (I20)
+let piattaforma: S; // PLATFORM_ADMIN — tutto il tenant ma senza mandato HR (giro 2)
 let surveyId: string;
 let rispostaDelSottoposto: string; // G1-9: il capo NON la legge più
 let rispostaDellEstraneo: string;  // il capo NON la deve leggere
@@ -102,6 +103,7 @@ describe("/v1/surveys/:id/responses — #235 l'asse organizzativo sulle risposte
     suite = await buildTestApp();
     capo = await login(suite, ATTORI.capo.email);
     hr = await login(suite, ATTORI.hr.email);
+    piattaforma = await login(suite, ATTORI.piattaforma.email);
     surveyId = await unSondaggioDelTenant(capo.userId);
     rispostaDelSottoposto = await seminaRisposta(surveyId, ATTORI.sottoposto.userId);
     rispostaDellEstraneo = await seminaRisposta(surveyId, ATTORI.estraneo.userId);
@@ -188,5 +190,28 @@ describe("/v1/surveys/:id/responses — #235 l'asse organizzativo sulle risposte
     // Non un numero scritto a mano: la relazione fra le due letture, che vale su qualunque dataset.
     expect(nCapo).toBeLessThan(nHr);
     expect(nCapo).toBeGreaterThan(0); // e non zero: la propria risposta il capo la legge (I17)
+  });
+
+  it("giro 2: la piattaforma vede il tenant ma non chi ha detto che cosa (come il DPO)", async () => {
+    const r = await suite.app.inject({
+      method: "GET",
+      url: `/v1/surveys/${surveyId}/responses?limit=500`,
+      headers: { cookie: ch(piattaforma.cookies) },
+    });
+    // 200 con le sole proprie risposte, oppure nessun accesso: mai le risposte altrui.
+    if (r.statusCode === 200) {
+      const ids = (r.json() as Elenco).items.map((i) => i.responseId);
+      expect(ids).not.toContain(rispostaDelSottoposto);
+      expect(ids).not.toContain(rispostaDellEstraneo);
+      for (const i of (r.json() as Elenco).items) expect(i.subjectUserId).toBe(piattaforma.userId);
+    } else {
+      expect([403, 404]).toContain(r.statusCode);
+    }
+    const singola = await suite.app.inject({
+      method: "GET",
+      url: `/v1/surveys/responses/${rispostaDelSottoposto}`,
+      headers: { cookie: ch(piattaforma.cookies) },
+    });
+    expect([403, 404]).toContain(singola.statusCode);
   });
 });

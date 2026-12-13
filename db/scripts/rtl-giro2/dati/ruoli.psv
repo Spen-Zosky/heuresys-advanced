@@ -1,0 +1,81 @@
+ab0c4391-033d-4eee-bccb-5e4e4f17cec0|PROTO-7-3|Tesoriere Bancario|MID|TREAS|Tesoreria||1|1
+71cb5dcb-e3a2-43c9-ab57-843382d087c2|RTL-AML|specialista antiriciclaggio|MID|LEGAL|Affari legali e conformità||0|0
+067e3232-ea51-427a-981c-adc9b278ee07|RTL-AUDIT|Revisore Interno|MID|AUDIT|Revisione interna||4|6
+51b1a5cc-9aaa-4c7e-9838-f9bd2d576e12|RTL-BO-OPS|operatore back-office bancario|MID|OPS|Operazioni||0|0
+147ecb9d-dd6c-442d-9689-f5c66473f0a9|RTL-CC|Addetto assistenza clienti contact center|ENTRY|RETAIL|Banca retail||0|0
+a643edab-e11a-4283-b31c-f6d52ffc2bf7|RTL-CEO|amministratore delegato|EXECUTIVE|ADMIN|Amministrazione generale||0|0
+8ded799b-81ca-4a64-b196-9549b23e77bb|RTL-COMPL|compliance officer|MID|LEGAL|Affari legali e conformità||0|0
+66681337-649e-47d2-977c-379459593e20|RTL-CRO|chief risk officer|EXECUTIVE|RISK|Gestione del rischio||0|0
+8930a77f-503d-4566-a46c-e75c19631322|RTL-CYBER|analista cybersecurity|MID|IT|Tecnologia dell'informazione||0|0
+a1efe9c2-8d2d-4cf7-afad-df0d9e7265a6|RTL-FIN-RPT|analista financial reporting|MID|FIN|Finanza e contabilità||0|0
+d9b03772-a905-46ac-ab49-fe7875005457|RTL-FX|Trader Cambi e Mercati Monetari|MID|TREAS|Tesoreria||0|2
+e1de93a0-c7d9-4dd3-b895-0d85989f99b1|RTL-HR-MGR|responsabile risorse umane|LEAD|HR|Risorse umane||0|0
+260bed62-ea7d-420f-8651-57ff7aa46587|RTL-HRBP|business partner risorse umane|MID|HR|Risorse umane||0|0
+38cb08db-3638-414b-8801-194af09c9909|RTL-IT-DEV|sviluppatore applicazioni IT|MID|IT|Tecnologia dell'informazione||0|0
+f4cd0592-67e0-51b5-b8e8-3e412eb2e526|RTL-LEGAL|Legal Counsel|SENIOR|LEGAL|Affari legali e conformità||0|0
+4c671585-ccb8-4b67-9f65-358c00a2e585|RTL-MKT|Specialista Marketing Bancario|MID|MKT|Marketing e comunicazione||1|3
+b3de39a7-b9e7-4ebd-8ecc-8a4d77edc0ee|RTL-OPS-MGR|responsabile operations bancarie|LEAD|OPS|Operazioni||0|0
+c0f944ca-0c8d-4821-9e14-6db2416614cb|RTL-ROLE-ADDETTO-AMM-PERSONALE|Addetto Amministrazione del Personale|MID|HR|Risorse umane||2|2
+208df728-9931-4e5a-a732-ab3c2bf1246a|RTL-ROLE-ANALISTA-BILANCIO|Analista Bilancio e Segnalazioni|MID|FIN|Finanza e contabilità||4|4
+ae1f2a2e-e02b-44cf-998f-1f5a8f52acec|RTL-ROLE-ANALISTA-CREDITI|Analista Crediti|MID|COMM|Banca commerciale||8|8
+eeedf705-2cb4-4897-b80e-e16fb1e9ee7b|RTL-ROLE-ANALISTA-FINANZIARIO|Analista Finanziario|MID|FIN|Finanza e contabilità||1|22
+5b04c121-1211-451d-a9f5-4e6ac0ec3eed|RTL-ROLE-ANALISTA-MONITORAGGIO|Analista Monitoraggio Crediti|MID|COMM|Banca commerciale||3|3
+b8ca37f4-6e7e-43a4-8da7-1a1eb7269d29|RTL-ROLE-ANALISTA-RISCHIO|Analista Rischio|MID|RISK|Gestione del rischio||2|30
+2191b448-d160-40c4-a3dd-50426dba4ed2|RTL-ROLE-BACK-OFFICE-SPECIALIST|Back Office Specialist|MID|OPS|Operazioni||0|0
+ad55ad24-0a83-4f33-8287-e671d3119401|RTL-ROLE-BANK-MANAGER|Direttore di banca|LEAD|RETAIL|Banca retail||0|0
+180c1851-808d-4211-8cc7-8f03c5458eb9|RTL-ROLE-BANK-TELLER|Bank Teller|MID|RETAIL|Banca retail||0|0
+53c25681-0248-4ab6-b3d1-f19d6424152c|RTL-ROLE-CASSIERE|Cassiere|ENTRY|RETAIL|Banca retail||31|59
+ca1ac555-2382-43b9-bb4a-eb31fad244d9|RTL-ROLE-CEO|Direttore Generale|EXECUTIVE|ADMIN|Amministrazione generale||1|1
+0c2cd98a-9119-4818-adc0-ee9a147d4e16|RTL-ROLE-CEO-FOUNDER|CEO & Founder|EXECUTIVE|ADMIN|Amministrazione generale||0|0
+6d04f724-bbe6-456d-b4a3-c3b9f26146fb|RTL-ROLE-CHIEF-RISK-OFFICER|Direttore Rischi|EXECUTIVE|RISK|Gestione del rischio||0|1
+02ac068d-e821-45ff-a6b6-cddde7790a5b|RTL-ROLE-COMPLIANCE-OFFICER|Compliance Officer|MID|LEGAL|Affari legali e conformità||0|0
+20d72ee0-6dfd-4707-829f-b22d82399db0|RTL-ROLE-CONSULENTE-CLIENTELA|Consulente Clientela|MID|RETAIL|Banca retail||18|18
+6f457bad-5328-48d0-bb9b-ffa5384b23b1|RTL-ROLE-COO|COO|EXECUTIVE|OPS|Operazioni||0|0
+153f269a-d158-415a-b2d3-78cc0304e0a7|RTL-ROLE-DIRETTORE-CREDITI|Direttore Divisione Crediti|EXECUTIVE|COMM|Banca commerciale||1|1
+d82ebde0-a5d3-4775-986b-7406ea4bda51|RTL-ROLE-DIRETTORE-FILIALE|Direttore di Filiale|LEAD|RETAIL|Banca retail||10|25
+b5536f71-a21f-469c-bd4e-0a4db896c88e|RTL-ROLE-FINANCE-DIRECTOR|Direttore Finanza e Amministrazione|EXECUTIVE|FIN|Finanza e contabilità||1|1
+0e7d2f30-de98-441e-b2d4-ca05d3fb70ee|RTL-ROLE-FINANCIAL-ANALYST|Financial Analyst|MID|FIN|Finanza e contabilità||0|0
+fee5948c-387c-4c06-869a-50d44607843b|RTL-ROLE-GESTORE-PICCOLE-IMPRESE|Gestore Piccole Imprese|MID|RETAIL|Banca retail||9|9
+130f56c5-dfed-4ae3-884d-d2b45c7d85ff|RTL-ROLE-GESTORE-RECUPERO-CREDITI|Gestore Recupero Crediti|MID|COMM|Banca commerciale||4|4
+2cb05936-f04c-46fa-8e51-b66dea01989f|RTL-ROLE-HEAD-OF-COMMERCIAL-BANKING|Direttore Commerciale|EXECUTIVE|COMM|Banca commerciale||0|1
+88299e6d-d50b-43ac-ae2d-522728e98cc5|RTL-ROLE-HEAD-OF-PRODUCT|Responsabile Prodotto|EXECUTIVE|COMM|Banca commerciale||0|0
+a0c8ee81-f473-451c-92df-256d9db1a446|RTL-ROLE-HR-DIRECTOR|Direttore Risorse Umane|EXECUTIVE|HR|Risorse umane||1|1
+163a63a0-e29c-4ad5-8b29-183a5817ace0|RTL-ROLE-HR-MANAGER|Responsabile Risorse Umane|LEAD|HR|Risorse umane||1|2
+89125dac-9fa7-49ed-af7d-6072d662606b|RTL-ROLE-INVESTMENT-ADVISOR|Consulente Investimenti|MID|WM|Gestione patrimoniale||0|15
+0ee3aa9a-4db1-494b-8103-8ef11a71ec3a|RTL-ROLE-IT-DIRECTOR|Direttore IT e Digital|EXECUTIVE|IT|Tecnologia dell'informazione||1|2
+bf63b944-9911-4967-ac1a-4f1d9ca25dd1|RTL-ROLE-LEGALE|Legale|MID|LEGAL|Affari legali e conformità||3|4
+be1c2341-0c84-4552-a327-bc7a5a201717|RTL-ROLE-LINE-MANAGER-OPERATIONS|Responsabile Operations|LEAD|OPS|Operazioni||0|1
+81818377-eb33-4b0e-a67d-73797a109cd1|RTL-ROLE-OPERATIONS-DIRECTOR|Direttore Operations|EXECUTIVE|OPS|Operazioni||1|2
+a3491251-60c0-4b23-bc8a-73125f7b24a0|RTL-ROLE-OPERATORE-CAMBI|Operatore Cambi|MID|TREAS|Tesoreria||1|1
+1032df49-89c1-4af2-94c9-473be4d9a17b|RTL-ROLE-PAYMENT-SPECIALIST|Payment Specialist|MID|OPS|Operazioni||0|0
+1938ea45-2127-46a0-bff0-38800b7a7d9e|RTL-ROLE-RESP-AFFARI-LEGALI|Responsabile Direzione Affari Legali e Societari|LEAD|LEGAL|Affari legali e conformità||1|1
+064a525b-a89a-421d-87f1-b26f4f21cfc3|RTL-ROLE-RESP-AMM-PERSONALE|Responsabile Ufficio Amministrazione del Personale|LEAD|HR|Risorse umane||1|1
+d6944123-cc62-4162-aa05-4b4ed806bd4c|RTL-ROLE-RESP-ANTIRICICLAGGIO|Responsabile Direzione Antiriciclaggio|LEAD|LEGAL|Affari legali e conformità||1|1
+dbaf1e6d-8e20-4022-aa5b-ef26dec6e42a|RTL-ROLE-RESP-BACK-OFFICE|Responsabile Direzione Back Office|LEAD|OPS|Operazioni||1|1
+ac80c5fd-8bc9-44f7-8d3b-a44e7026d976|RTL-ROLE-RESP-BILANCIO|Responsabile Direzione Bilancio e Segnalazioni|LEAD|FIN|Finanza e contabilità||1|1
+a341b529-3911-41e8-9905-94fa8fa469a8|RTL-ROLE-RESP-COORD-COMMERCIALE|Responsabile Direzione Coordinamento Commerciale|LEAD|COMM|Banca commerciale||1|1
+68232354-a5e0-405b-a53d-da5ce695f146|RTL-ROLE-RESP-CREDITI-PMI|Responsabile Ufficio Crediti PMI|LEAD|COMM|Banca commerciale||1|1
+eb674639-6349-44b0-bd33-516586ae1efe|RTL-ROLE-RESP-CREDITI-RETAIL|Responsabile Ufficio Crediti Retail|LEAD|COMM|Banca commerciale||1|1
+142d2714-d137-4a57-bedc-68b6a322cab5|RTL-ROLE-RESP-GOVERNO-RETE|Responsabile Direzione Governo e Supporto Rete|LEAD|RETAIL|Banca retail||1|1
+2bb81b9a-abbe-43a3-b717-f789fcf283fa|RTL-ROLE-RESP-ISTRUTTORIA|Responsabile Direzione Istruttoria ed Erogazione|LEAD|COMM|Banca commerciale||1|1
+7cd7f026-e95a-4f14-806d-094c8cd231dd|RTL-ROLE-RESP-MONITORAGGIO|Responsabile Direzione Monitoraggio e Crediti Deteriorati|LEAD|COMM|Banca commerciale||1|1
+776a9b90-ecc4-4332-8f59-9c113fe5041b|RTL-ROLE-RESP-PAGAMENTI|Responsabile Direzione Pagamenti|LEAD|OPS|Operazioni||1|1
+83a49129-822d-47df-8a4c-fac774cfc957|RTL-ROLE-RESP-RISK-MANAGEMENT|Responsabile Direzione Gestione dei Rischi|LEAD|RISK|Gestione del rischio||1|1
+b37c1b8b-2457-47f1-b3de-71e4b39333af|RTL-ROLE-RESP-SVILUPPO-ORG|Responsabile Ufficio Sviluppo, Formazione e Organizzazione|LEAD|HR|Risorse umane||1|1
+ec2a580f-872f-4011-8807-6f5295aa7179|RTL-ROLE-RESPONSABILE-AREA|Responsabile di Area|LEAD|RETAIL|Banca retail||2|2
+1e908c54-e17b-480c-8b6e-97d55d93267a|RTL-ROLE-RETAIL-DIRECTOR|Direttore Retail Banking|EXECUTIVE|RETAIL|Banca retail||1|1
+28885781-3696-45e7-a93d-d5934a776021|RTL-ROLE-RISK-ANALYST|Risk Analyst|MID|RISK|Gestione del rischio||0|0
+2b6a94e8-4934-4093-b0a1-221a19204185|RTL-ROLE-RISK-MANAGER|Responsabile Gestione Rischi|LEAD|RISK|Gestione del rischio||1|1
+41f6cd67-03ef-4989-b4ef-11864a87a30b|RTL-ROLE-SECURITIES-DEALER|Operatore Titoli|MID|TREAS|Tesoreria||2|13
+f08f0e99-8e16-4eea-8659-1a2708158676|RTL-ROLE-SISTEMISTA|Sistemista|MID|IT|Tecnologia dell'informazione||4|4
+309aef33-0471-455b-8460-fdbdf741e796|RTL-ROLE-SOFTWARE-DEVELOPER|Sviluppatore Software|MID|IT|Tecnologia dell'informazione||4|4
+94ee8e85-3b3d-4f01-a916-c8ff29f2e73b|RTL-ROLE-SPECIALISTA-BACK-OFFICE|Specialista Back Office|MID|OPS|Operazioni||8|8
+dcaf40f2-2a57-4ef0-a501-dc89c83b90ab|RTL-ROLE-SPECIALISTA-COMPLIANCE|Specialista Compliance|MID|LEGAL|Affari legali e conformità||2|24
+2861a2ec-0b0c-4d96-8100-49b2da40c3f9|RTL-ROLE-SPECIALISTA-FORMAZIONE|Specialista Formazione e Sviluppo|MID|HR|Risorse umane||2|2
+15393143-f863-4728-8bd1-c10bdcf78e69|RTL-ROLE-SPECIALISTA-MARKETING|Specialista Marketing e Comunicazione|MID|MKT|Marketing e comunicazione||2|2
+6176ab0b-55cc-42ef-85d5-982cb5755758|RTL-ROLE-SPECIALISTA-PAGAMENTI|Specialista Pagamenti|MID|OPS|Operazioni||5|6
+0760ee01-8875-4a77-9f02-248ffe3b499d|RTL-ROLE-SPECIALISTA-SUPPORTO-RETE|Specialista Qualità e Supporto Rete|MID|RETAIL|Banca retail||3|3
+07226993-053c-4d31-902a-8c504e69bd77|RTL-ROLE-SPECIALISTA-SVILUPPO-COMM|Specialista Sviluppo Commerciale|MID|COMM|Banca commerciale||4|4
+94994d60-e279-4bbd-9add-9dcccee172cd|RTL-ROLE-SYSTEM-ADMINISTRATOR|Amministratore di sistema|MID|IT|Tecnologia dell'informazione||0|0
+f736bbef-1dd8-4d50-b3c4-d52c4f70ea6e|RTL-ROLE-TENANT-OWNER|Tenant Owner|EXECUTIVE|ADMIN|Amministrazione generale||0|0
+b9ae0dcd-83a2-481b-80b9-935543e46968|RTL-ROLE-VICE-DIRETTORE-FILIALE|Vice Direttore di Filiale|SENIOR|RETAIL|Banca retail||4|4

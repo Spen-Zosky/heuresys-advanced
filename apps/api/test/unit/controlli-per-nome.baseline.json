@@ -372,10 +372,10 @@
   "totale": 2
  },
  "modules/semantic-matching/service.ts": {
-  "predicati": 10,
+  "predicati": 9,
   "stringhe_ruolo": 4,
   "roles_includes": 1,
-  "totale": 15
+  "totale": 14
  },
  "modules/skill-aliases/service.ts": {
   "predicati": 2,

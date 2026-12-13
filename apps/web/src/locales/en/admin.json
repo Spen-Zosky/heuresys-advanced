@@ -3013,7 +3013,8 @@
         "storiaVuota": "No measure recorded",
         "scheda": "Business target",
         "senzaObiettivo": "no target",
-        "massimo": "maximum {{valore}}"
+        "massimo": "maximum {{valore}}",
+        "forchetta": "range {{da}} – {{a}}"
       },
       "comeLoVede": {
         "etichetta": "As seen by",

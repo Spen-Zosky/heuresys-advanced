@@ -6,7 +6,7 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import PaginaLanding from "@/components/landing/pagina-landing";
-import { interTesto } from "@/components/landing/marchio";
+import { interTesto } from "@/components/landing/caratteri";
 import { COOKIE_LINGUA, linguaDa } from "@/lib/lingua";
 import it from "@/locales/it/landing.json";
 import en from "@/locales/en/landing.json";

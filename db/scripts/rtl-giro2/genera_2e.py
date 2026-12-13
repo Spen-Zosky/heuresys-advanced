@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Giro 2, onda 2e: la voce della persona, la successione, la carriera e le uscite di RTL Bank coerenti coi fatti.
 
-Legge la fotografia (dati/valutazioni.psv, testi_valutazioni.psv, raccomandazioni_compenso.psv,
-obiettivi_carriera.psv, successione.psv, uscite.psv, assegnazioni.psv, persone.psv, posizioni.psv, unita.psv,
-requisiti.psv) e i modelli delle onde 2a, 2b, 2c e 2d, e scrive modello/banca_2e.json e
-2e_voce_successione_uscite.sql (da 2e_voce_successione_uscite.sql.in).
+Legge la fotografia (dati/valutazioni.psv, raccomandazioni_compenso.psv, obiettivi_carriera.psv,
+successione.psv, uscite.psv, assegnazioni.psv, posizioni.psv) e i modelli delle onde 2a, 2b, 2c e 2d, e scrive
+modello/banca_2e.json e 2e_voce_successione_uscite.sql (da 2e_voce_successione_uscite.sql.in).
+dati/testi_valutazioni.psv è la fotografia dei testi di prima: non serve al generatore, documenta lo stampo.
 
 Regole:
   E1  Ogni valutazione chiusa ha testi che vengono dai fatti della persona in quel periodo: punti di forza e
@@ -35,7 +35,7 @@ import hashlib
 import json
 import sys
 from collections import Counter, defaultdict
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 QUI = Path(__file__).resolve().parent
@@ -113,8 +113,6 @@ def main() -> int:
     P2 = b2a["posizioni"]
     F = b2a["fasce_keur"]
     POS = {p[0]: p for p in leggi("posizioni.psv")}
-    persone = {p[0]: p for p in leggi("persone.psv")}
-    nome_skill = {r[2]: r[7] for r in leggi("requisiti.psv")}
     titoli = b2c["titoli"]
 
     incarichi = defaultdict(list)
@@ -129,7 +127,6 @@ def main() -> int:
         return max(ok, key=lambda a: a[6])[2] if ok else None
 
     VAL = [r for r in leggi("valutazioni.psv")]
-    TESTI = {t[0]: t for t in leggi("testi_valutazioni.psv")}
     caselle = b2b["caselle"]
     stato_dopo = b2b["stato_valutazione"]
     per_persona = defaultdict(dict)
@@ -138,7 +135,6 @@ def main() -> int:
 
     # E3: obiettivi di carriera
     tgt_rows = [o for o in leggi("obiettivi_carriera.psv") if o[0] == "target"]
-    unita = {u[1]: u for u in leggi("unita.psv")}
     tgt_nuovi, crescita = {}, defaultdict(list)
     for o in tgt_rows:
         uid, tp = o[2], POS[o[3]][1]

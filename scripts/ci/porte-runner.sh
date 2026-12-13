@@ -14,7 +14,10 @@
 # Uso:  bash scripts/ci/porte-runner.sh            -> scrive su $GITHUB_ENV (o stampa se non c'e')
 #       bash scripts/ci/porte-runner.sh --stampa   -> stampa soltanto
 # Variabili scritte: PORT (API), PLAYWRIGHT_WEB_PORT, NEXT_PUBLIC_API_PROXY_BASE_URL,
-#       ADMIN_ORIGIN, WEBAUTHN_ORIGINS, CI_API_PORT, CI_WEB_PORT.
+#       NEXT_PUBLIC_API_BASE_URL, ADMIN_ORIGIN, WEBAUTHN_ORIGINS, CI_API_PORT, CI_WEB_PORT.
+# NEXT_PUBLIC_API_BASE_URL va scritta anche lei: tests/e2e/fixtures.ts (API_BASE) la legge PRIMA
+# del proxy, e l'ambiente del runner della VM la porta a :3001/v1. Senza, su oracle-vm-runner-N
+# le spec che chiamano l'API direttamente cadevano con ECONNREFUSED :3001 (#780, 13/12/2026).
 # Esce 1 se una delle due porte e' gia' in ascolto: non uccide nulla, non cerca un'altra porta.
 # Per le prove: RUNNER_NAME e CI_PORTE_SENZA_CONTROLLO=1 (salta il controllo di porta libera).
 set -euo pipefail
@@ -50,6 +53,7 @@ righe=(
   "PORT=$api"
   "PLAYWRIGHT_WEB_PORT=$web"
   "NEXT_PUBLIC_API_PROXY_BASE_URL=http://localhost:$api"
+  "NEXT_PUBLIC_API_BASE_URL=http://localhost:$api/v1"
   "ADMIN_ORIGIN=http://localhost:$web"
   "WEBAUTHN_ORIGINS=http://localhost:$web"
   "CI_API_PORT=$api"

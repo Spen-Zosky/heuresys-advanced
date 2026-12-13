@@ -1,35 +1,22 @@
 {
   "nav": {
     "login": "Sign in",
-    "cta": "Book a demo"
+    "cta": "Book a demo",
+    "language": "{{lang}} — switch language between Italian and English"
   },
   "hero": {
-    "title": "The EU-native, ESCO-based, explainable Skills & Org Intelligence platform for the regulated mid-market",
-    "subtitle": "Govern skills, positions and organizational capability on a European public standard (ESCO) with deterministic recommendations, reconstructable step by step before an auditor.",
-    "cta": "Book a demo"
-  },
-  "wedges": {
-    "title": "Why Heuresys",
-    "esco": {
-      "title": "ESCO-native, open",
-      "body": "An EU public standard: no proprietary lock-in, cross-country benchmarking, interoperability."
-    },
-    "explain": {
-      "title": "Explainable by design",
-      "body": "Every recommendation (succession, flight-risk, gap) is deterministic and auditable before a regulator. No black-box."
-    },
-    "position": {
-      "title": "Position-centric model",
-      "body": "The position is a first-class entity: org-design and the structure↔process↔skill link that ERPs charge a fortune for."
+    "title": "The agentic platform for governing organizational change",
+    "subtitle": "Heuresys knows how your organization is built: units, positions, processes, skills and people. A team of AI agents works with the people who lead it: it reads, flags, builds scenarios and prepares decisions. Every change is confirmed by a person, and every answer cites its sources.",
+    "cta": "Book a demo",
+    "login": "Sign in",
+    "trust": {
+      "sourcesStrong": "Sources cited",
+      "sources": "in every answer",
+      "humanStrong": "Human confirmation",
+      "human": "for every change",
+      "italyStrong": "Data in Italy",
+      "italy": ", Milan cloud region"
     }
-  },
-  "icp": {
-    "title": "Who it's for",
-    "body": "European mid-market, 250–2000 employees, in structured and regulated sectors: banking, insurance, healthcare, utilities."
-  },
-  "credibility": {
-    "title": "Built on standards, not promises",
-    "body": "ESCO (European Commission) as the skills ontology, deterministic heuristics instead of opaque ML, a position-centric data model: every number traces back to its source."
   },
   "form": {
     "title": "Book a demo",
@@ -122,7 +109,7 @@
     }
   },
   "footer": {
-    "tagline": "Heuresys — EU-native Skills & Org Intelligence.",
+    "tagline": "Heuresys — the agentic platform for organizational change.",
     "whistleblowing": "Whistleblowing channel",
     "accessibility": "Accessibility statement"
   },
@@ -155,5 +142,138 @@
     "feedback": "If you hit a barrier or cannot use part of the portal, write to accessibilita@heuresys.com with the page and what you were doing: we reply within 30 days and, if needed, give you the information another way.",
     "enforcementTitle": "If the answer does not satisfy you",
     "enforcement": "You can contact the Agenzia per l'Italia Digitale (AgID), which oversees the accessibility of digital services, through the form on its website (www.agid.gov.it)."
+  },
+  "schema": {
+    "caption": "The agent organization mirrors the company's real one",
+    "aria": "Animated diagram: a person asks; the lead agent of CEO & Staff involves the units; the AI specialist teams prepare; the lead agent proposes with sources; the person confirms and applies.",
+    "persona": "Person",
+    "personaReal": "Real person",
+    "top": "CEO & Staff",
+    "unitDiv": "Division",
+    "unitDir": "Department",
+    "unitBranch": "Branch",
+    "ia": "AI",
+    "specialists": "AI specialist teams monitor, measure, design, propose scenarios…",
+    "decides": "THE PERSON DECIDES AND APPLIES",
+    "step1": "Asks",
+    "step2": "Involves",
+    "step3": "Prepares",
+    "step4": "Proposes",
+    "step5": "Decides",
+    "chipAsk": "What if we merge two departments?",
+    "chipInvolve": "Involving the affected units",
+    "chipDiv": "Positions and skills",
+    "chipDir": "People and roles",
+    "chipBranch": "Processes and scenarios",
+    "chipConfirm": "I confirm",
+    "badgeReady": "Scenario ready · sources cited",
+    "badgeConfirmed": "Confirmed by the person"
+  },
+  "claim": {
+    "line1": "From how it is to how it will be.",
+    "line2": "Every company must be ready to change itself.",
+    "line3": "explores its possible futures and guides it there."
+  },
+  "steps": {
+    "know": {
+      "title": "Know how it is today",
+      "body": "A living model of the organization, centred on the position rather than the person: units, positions, processes and activities, skills, people and who is accountable for what."
+    },
+    "decide": {
+      "title": "Decide how it will be tomorrow",
+      "body": "What-if scenarios computed on a copy of the structure, never on live data: departures and their cascading effects, projections over time, internal mobility under budget, time and scope constraints. At least two options side by side, each with its consequences."
+    },
+    "align": {
+      "title": "Align reality with the model",
+      "body": "An agent compares, item by item, the reference model with the real state of the organization and proposes matches, gaps and customizations. A person decides, and every decision is recorded."
+    }
+  },
+  "agents": {
+    "title": "Agents at work, people in charge",
+    "intro": "In Heuresys AI is not an extra module: it is how every function is used.",
+    "mirror": {
+      "title": "An organization of agents that mirrors yours",
+      "body": "Every division and department has a lead agent, with a team of specialists for its area. When your structure changes, theirs changes too."
+    },
+    "assistant": {
+      "title": "An assistant on every page",
+      "body": "It answers in natural language and sees only what the person asking is allowed to see."
+    },
+    "signals": {
+      "title": "Agents that watch and flag",
+      "body": "Flags reach each person within their own scope, in an inbox inside the platform."
+    },
+    "library": {
+      "title": "A library that searches by meaning",
+      "body": "Questions about company documents and the organizational model, with the sources one click away."
+    },
+    "confirm": {
+      "title": "No write without confirmation",
+      "body": "Agents prepare; every change starts only when the person who asked for it confirms."
+    }
+  },
+  "trust": {
+    "title": "Every answer can be checked",
+    "numbers": {
+      "title": "Code does the numbers",
+      "body": "The model chooses the levers, compares the options and explains; the calculations can be rebuilt step by step."
+    },
+    "fairness": {
+      "title": "Declared fairness",
+      "body": "Every proposal about people declares the fairness check it has passed."
+    },
+    "journal": {
+      "title": "Everything in the log",
+      "body": "Every agent action is recorded: who asked, what, with what outcome."
+    },
+    "permissions": {
+      "title": "Permissions along the reporting line",
+      "body": "Everyone sees their own data and that of the line they lead; other people's confidential data stays masked."
+    },
+    "italy": {
+      "title": "Data in Italy",
+      "body": "Cloud infrastructure in the Milan region, processing within the European Union. Decisions that affect an individual worker stay with people."
+    }
+  },
+  "model": {
+    "title": "You never start from a blank page",
+    "catalogs": {
+      "title": "Public catalogues, managed as knowledge",
+      "body": "Skills and occupations (ESCO, ISCO), economic activities (NACE, ATECO) and collective agreements, linked together and searchable by meaning."
+    },
+    "references": {
+      "title": "Reference models by sector and size",
+      "body": "Structure, processes with their activities and decisions, positions and indicators: a starting point to move faster, not a cage. What you customize is never overwritten."
+    }
+  },
+  "audience": {
+    "title": "For those who lead people, in any company",
+    "hr": {
+      "title": "HR leadership",
+      "body": "Governs human capital and its change: talent and succession, careers, skills and training, objectives, indicators and reviews."
+    },
+    "unit": {
+      "title": "Unit leaders",
+      "body": "Get the dashboard of their area: people, positions, processes and upcoming changes."
+    },
+    "everyone": {
+      "title": "Every person",
+      "body": "Knows the company and their own role without having to ask anyone."
+    },
+    "note": "Heuresys specializes in organizational modelling, not in one sector: sector models are there to get you started faster."
+  },
+  "alongside": {
+    "title": "It works alongside the systems you already have",
+    "body": "Heuresys does not redo what your management systems already do well: payroll, time and attendance, e-signature. It sits alongside them, and the contractual data they provide stays as it is.",
+    "vendorTitle": "Are you a vendor of management or HR software?",
+    "vendorBody": "Heuresys can work alongside your products and bring organizational modelling and agents to your customers. Write to us using the form below."
+  },
+  "demo": {
+    "title": "See it at work",
+    "subtitle": "Tell us about your organization: we will get back to you for a guided demo."
+  },
+  "footerHome": {
+    "tagline": "the agentic platform for organizational change.",
+    "privacy": "Privacy notice"
   }
 }

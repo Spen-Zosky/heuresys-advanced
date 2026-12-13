@@ -1,0 +1,93 @@
+{
+ "vista": "persona",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/me/career-paths",
+ "stato": 200,
+ "ms": 17,
+ "raccolto_il": "2026-12-08T03:58:00.704Z",
+ "corpo": {
+  "fromPositionTitle": "Direttore Generale",
+  "paths": [
+   {
+    "careerPathId": "85d2d43b-d347-47cc-a522-8e8ea432b4cb",
+    "code": "LEGACY_CP::3c0456f4-cc7f-4adb-9bf8-e1026ef08f42",
+    "name": "Percorso Direttivo",
+    "kind": "CROSS_FUNCTIONAL",
+    "steps": [
+     {
+      "ordinal": 1,
+      "originPositionTitle": null,
+      "targetPositionTitle": "Direttore di Filiale",
+      "typicalDurationMonths": 24
+     },
+     {
+      "ordinal": 2,
+      "originPositionTitle": "Direttore di Filiale",
+      "targetPositionTitle": "Direttore di Filiale",
+      "typicalDurationMonths": 30
+     },
+     {
+      "ordinal": 3,
+      "originPositionTitle": "Direttore di Filiale",
+      "targetPositionTitle": "Direttore di Filiale",
+      "typicalDurationMonths": 36
+     },
+     {
+      "ordinal": 4,
+      "originPositionTitle": "Direttore di Filiale",
+      "targetPositionTitle": "Direttore Rischi",
+      "typicalDurationMonths": 42
+     },
+     {
+      "ordinal": 5,
+      "originPositionTitle": "Direttore Rischi",
+      "targetPositionTitle": "Direttore Generale",
+      "typicalDurationMonths": 48
+     }
+    ]
+   },
+   {
+    "careerPathId": "6eff1ff1-a428-479d-ad12-9333e4cf186c",
+    "code": "LEGACY_CP::32d41abe-6da7-4934-9ae0-a6aec5fca1e2",
+    "name": "Percorso Operations Bancarie",
+    "kind": "VERTICAL",
+    "steps": [
+     {
+      "ordinal": 1,
+      "originPositionTitle": null,
+      "targetPositionTitle": "Addetto Mantenimento Conti",
+      "typicalDurationMonths": 24
+     },
+     {
+      "ordinal": 2,
+      "originPositionTitle": "Addetto Mantenimento Conti",
+      "targetPositionTitle": "Direttore di Filiale",
+      "typicalDurationMonths": 30
+     },
+     {
+      "ordinal": 3,
+      "originPositionTitle": "Direttore di Filiale",
+      "targetPositionTitle": "Cassiere",
+      "typicalDurationMonths": 36
+     },
+     {
+      "ordinal": 4,
+      "originPositionTitle": "Cassiere",
+      "targetPositionTitle": "Direttore di Filiale",
+      "typicalDurationMonths": 42
+     },
+     {
+      "ordinal": 5,
+      "originPositionTitle": "Direttore di Filiale",
+      "targetPositionTitle": "Direttore di Filiale",
+      "typicalDurationMonths": 48
+     }
+    ]
+   }
+  ],
+  "plans": []
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con CEO pi\u00f9 USER"
+}

@@ -1,0 +1,22 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Serra, Claudia",
+ "metodo": "GET",
+ "path": "/v1/insights/succession-readiness",
+ "stato": 410,
+ "ms": 4,
+ "raccolto_il": "2026-12-08T06:30:22.645Z",
+ "corpo": {
+  "error": {
+   "code": "JUDGMENT_SWITCHED_OFF",
+   "message": "Giudizio spento: La prontezza calcolata è spenta per tutti dall'8/12/2026: era una somiglianza, diceva «pronto» al 98,7% delle coppie e indicava posti inferiori a chi guida una struttura. Restano le tavole di successione dichiarate. Si riaccende solo dopo una prova sui dati (giro 5 del piano).",
+   "details": {
+    "alternativa": null,
+    "motivo": "La prontezza calcolata è spenta per tutti dall'8/12/2026: era una somiglianza, diceva «pronto» al 98,7% delle coppie e indicava posti inferiori a chi guida una struttura. Restano le tavole di successione dichiarate. Si riaccende solo dopo una prova sui dati (giro 5 del piano).",
+    "spento": "PRONTEZZA_CALCOLATA"
+   },
+   "requestId": "cd419eb4-dcc3-4e20-922f-787da5d0ef53"
+  }
+ }
+}

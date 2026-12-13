@@ -1,0 +1,67 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/learning-gaps?userId=a5e1d8ab-192a-414d-9294-ccb69aeca7d3",
+ "stato": 200,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T04:01:24.100Z",
+ "corpo": {
+  "items": [
+   {
+    "learningGapId": "e604a352-1bb6-403a-8c8b-a2e5c842186b",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "a5e1d8ab-192a-414d-9294-ccb69aeca7d3",
+    "userName": "Fiore, Tommaso",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Leadership",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 2,
+      "gapSeverity": null
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 1,
+      "gapSeverity": null
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 72.2,
+    "severity": "MEDIUM",
+    "detectedAt": "2026-05-08T12:21:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "687e0f84-05fe-4e6b-9c23-ebcc16615ae5",
+      "skill_gaps": [
+       {
+        "gap": 2,
+        "skill": "Leadership"
+       },
+       {
+        "gap": 1,
+        "skill": "Project Management"
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "individual",
+      "coverage_score": 89.2,
+      "proficiency_score": 71.7
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   }
+  ],
+  "total": 1
+ }
+}

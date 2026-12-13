@@ -1,0 +1,416 @@
+{
+ "vista": "persona-capo",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/analytics/overtime",
+ "stato": 200,
+ "ms": 67,
+ "raccolto_il": "2026-12-08T06:16:35.609Z",
+ "corpo": {
+  "scope": {
+   "kind": "TEAM",
+   "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0"
+  },
+  "totalRequests": 12738,
+  "totalHours": 13112.08,
+  "totalCompensationEur": 25228.7,
+  "byStatus": [
+   {
+    "status": "APPROVED",
+    "count": 12560,
+    "hours": 12573.78,
+    "compensationEur": null
+   },
+   {
+    "status": "PAID",
+    "count": 162,
+    "hours": 493.2,
+    "compensationEur": 25228.7
+   },
+   {
+    "status": "REJECTED",
+    "count": 16,
+    "hours": 45.1,
+    "compensationEur": 3098.9
+   }
+  ],
+  "byType": [
+   {
+    "type": "WEEKDAY",
+    "count": 12691,
+    "hours": 12965.48
+   },
+   {
+    "type": "WEEKEND",
+    "count": 42,
+    "hours": 136
+   },
+   {
+    "type": "NIGHT",
+    "count": 3,
+    "hours": 5.3
+   },
+   {
+    "type": "HOLIDAY",
+    "count": 2,
+    "hours": 5.3
+   }
+  ],
+  "monthly": [
+   {
+    "month": "2023-08",
+    "count": 168,
+    "hours": 171.5
+   },
+   {
+    "month": "2023-09",
+    "count": 258,
+    "hours": 259
+   },
+   {
+    "month": "2023-10",
+    "count": 283,
+    "hours": 282
+   },
+   {
+    "month": "2023-11",
+    "count": 283,
+    "hours": 277.5
+   },
+   {
+    "month": "2023-12",
+    "count": 180,
+    "hours": 186
+   },
+   {
+    "month": "2024-01",
+    "count": 266,
+    "hours": 263.5
+   },
+   {
+    "month": "2024-02",
+    "count": 243,
+    "hours": 231.5
+   },
+   {
+    "month": "2024-03",
+    "count": 265,
+    "hours": 273.5
+   },
+   {
+    "month": "2024-04",
+    "count": 274,
+    "hours": 275.5
+   },
+   {
+    "month": "2024-05",
+    "count": 330,
+    "hours": 332
+   },
+   {
+    "month": "2024-06",
+    "count": 276,
+    "hours": 275.5
+   },
+   {
+    "month": "2024-07",
+    "count": 299,
+    "hours": 303.5
+   },
+   {
+    "month": "2024-08",
+    "count": 205,
+    "hours": 209.5
+   },
+   {
+    "month": "2024-09",
+    "count": 241,
+    "hours": 238
+   },
+   {
+    "month": "2024-10",
+    "count": 299,
+    "hours": 293.52
+   },
+   {
+    "month": "2024-11",
+    "count": 278,
+    "hours": 289.3
+   },
+   {
+    "month": "2024-12",
+    "count": 244,
+    "hours": 234.8
+   },
+   {
+    "month": "2025-01",
+    "count": 270,
+    "hours": 258.86
+   },
+   {
+    "month": "2025-02",
+    "count": 244,
+    "hours": 239.46
+   },
+   {
+    "month": "2025-03",
+    "count": 292,
+    "hours": 297.09
+   },
+   {
+    "month": "2025-04",
+    "count": 278,
+    "hours": 286.31
+   },
+   {
+    "month": "2025-05",
+    "count": 305,
+    "hours": 314.1
+   },
+   {
+    "month": "2025-06",
+    "count": 279,
+    "hours": 271.41
+   },
+   {
+    "month": "2025-07",
+    "count": 303,
+    "hours": 300.47
+   },
+   {
+    "month": "2025-08",
+    "count": 199,
+    "hours": 203.95
+   },
+   {
+    "month": "2025-09",
+    "count": 329,
+    "hours": 398.29
+   },
+   {
+    "month": "2025-10",
+    "count": 313,
+    "hours": 447.82
+   },
+   {
+    "month": "2025-11",
+    "count": 1729,
+    "hours": 1844.8
+   },
+   {
+    "month": "2025-12",
+    "count": 763,
+    "hours": 818.4
+   },
+   {
+    "month": "2026-01",
+    "count": 263,
+    "hours": 271
+   },
+   {
+    "month": "2026-02",
+    "count": 253,
+    "hours": 254.5
+   },
+   {
+    "month": "2026-03",
+    "count": 334,
+    "hours": 334
+   },
+   {
+    "month": "2026-04",
+    "count": 318,
+    "hours": 310.5
+   },
+   {
+    "month": "2026-05",
+    "count": 306,
+    "hours": 303.5
+   },
+   {
+    "month": "2026-06",
+    "count": 318,
+    "hours": 321.5
+   },
+   {
+    "month": "2026-07",
+    "count": 286,
+    "hours": 275
+   },
+   {
+    "month": "2026-08",
+    "count": 179,
+    "hours": 177
+   },
+   {
+    "month": "2026-09",
+    "count": 259,
+    "hours": 258
+   },
+   {
+    "month": "2026-10",
+    "count": 282,
+    "hours": 285.5
+   },
+   {
+    "month": "2026-11",
+    "count": 244,
+    "hours": 244.5
+   }
+  ],
+  "byOrgUnit": [
+   {
+    "dimension": "Direzione Back Office",
+    "count": 862,
+    "hours": 865.7
+   },
+   {
+    "dimension": "Direzione Monitoraggio e Crediti Deteriorati",
+    "count": 812,
+    "hours": 828.8
+   },
+   {
+    "dimension": "Filiale Brescia Centro",
+    "count": 710,
+    "hours": 733.7
+   },
+   {
+    "dimension": "Filiale Bergamo Centro",
+    "count": 700,
+    "hours": 724.3
+   },
+   {
+    "dimension": "Filiale Milano Sempione",
+    "count": 706,
+    "hours": 715.7
+   },
+   {
+    "dimension": "Filiale Milano Porta Romana",
+    "count": 610,
+    "hours": 630.7
+   },
+   {
+    "dimension": "Filiale Sesto San Giovanni",
+    "count": 596,
+    "hours": 627.2
+   },
+   {
+    "dimension": "Filiale Milano Centro",
+    "count": 599,
+    "hours": 622.6
+   },
+   {
+    "dimension": "Direzione Bilancio e Segnalazioni",
+    "count": 561,
+    "hours": 588.48
+   },
+   {
+    "dimension": "Filiale Varese",
+    "count": 544,
+    "hours": 559.8
+   },
+   {
+    "dimension": "Filiale Monza",
+    "count": 533,
+    "hours": 556.6
+   },
+   {
+    "dimension": "Direzione Pagamenti",
+    "count": 531,
+    "hours": 546
+   },
+   {
+    "dimension": "Filiale Dalmine",
+    "count": 502,
+    "hours": 528.6
+   },
+   {
+    "dimension": "Filiale Como",
+    "count": 505,
+    "hours": 528.3
+   },
+   {
+    "dimension": "Ufficio Crediti PMI",
+    "count": 420,
+    "hours": 422.5
+   },
+   {
+    "dimension": "Direzione Rete Commerciale",
+    "count": 411,
+    "hours": 412.3
+   },
+   {
+    "dimension": "Direzione Sviluppo Software e Canali Digitali",
+    "count": 381,
+    "hours": 401.2
+   },
+   {
+    "dimension": "Direzione Tesoreria e Mercati",
+    "count": 373,
+    "hours": 394.9
+   },
+   {
+    "dimension": "Direzione Internal Audit",
+    "count": 309,
+    "hours": 335.6
+   },
+   {
+    "dimension": "Direzione Governo e Supporto Rete",
+    "count": 313,
+    "hours": 313.5
+   },
+   {
+    "dimension": "Direzione Affari Legali e Societari",
+    "count": 304,
+    "hours": 307.3
+   },
+   {
+    "dimension": "Direzione Infrastrutture",
+    "count": 291,
+    "hours": 302.7
+   },
+   {
+    "dimension": "Ufficio Crediti Retail",
+    "count": 256,
+    "hours": 258.1
+   },
+   {
+    "dimension": "Direzione Marketing e Comunicazione",
+    "count": 221,
+    "hours": 225.9
+   },
+   {
+    "dimension": "Direzione Gestione dei Rischi",
+    "count": 191,
+    "hours": 180
+   },
+   {
+    "dimension": "Ufficio Amministrazione del Personale",
+    "count": 106,
+    "hours": 114.8
+   },
+   {
+    "dimension": "Ufficio Sviluppo e Formazione",
+    "count": 106,
+    "hours": 106.2
+   },
+   {
+    "dimension": "Direzione Antiriciclaggio",
+    "count": 102,
+    "hours": 100
+   },
+   {
+    "dimension": "Direzione Compliance e Protezione Dati",
+    "count": 98,
+    "hours": 97
+   },
+   {
+    "dimension": "Direzione Organizzazione e Processi",
+    "count": 85,
+    "hours": 83.6
+   }
+  ],
+  "generatedAt": "2026-12-08T06:16:35.605Z"
+ }
+}

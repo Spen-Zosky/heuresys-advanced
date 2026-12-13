@@ -1,0 +1,17 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "De Rosa, Andrea",
+ "metodo": "GET",
+ "path": "/v1/user-career-plans",
+ "stato": 403,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T04:02:03.620Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "ac25c3c3-9277-4e3a-bb38-151a4dd41a4b"
+  }
+ }
+}

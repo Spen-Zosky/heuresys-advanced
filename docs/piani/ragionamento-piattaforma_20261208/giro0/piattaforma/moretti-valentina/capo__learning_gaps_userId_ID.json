@@ -1,0 +1,123 @@
+{
+ "vista": "capo",
+ "profilo": "MANAGER",
+ "chi": "Martini, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/learning-gaps?userId=d9afa171-4c89-4c73-9f37-24acd5a7d828",
+ "stato": 200,
+ "ms": 11,
+ "raccolto_il": "2026-12-08T04:05:10.220Z",
+ "corpo": {
+  "items": [
+   {
+    "learningGapId": "d2101cbe-d55a-4ae2-8b03-1716575314b5",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "d9afa171-4c89-4c73-9f37-24acd5a7d828",
+    "userName": "Moretti, Valentina",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Leadership",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 2,
+      "gapSeverity": null
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 1,
+      "gapSeverity": null
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 81.4,
+    "severity": "MEDIUM",
+    "detectedAt": "2026-04-13T11:10:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "18fa3489-3204-40cd-bfdd-3b46b8044b3e",
+      "skill_gaps": [
+       {
+        "gap": 2,
+        "skill": "Leadership"
+       },
+       {
+        "gap": 1,
+        "skill": "Project Management"
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "individual",
+      "coverage_score": 93.9,
+      "proficiency_score": 60
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   },
+   {
+    "learningGapId": "83878ef1-0ebd-4361-b24e-361be412b5b7",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "d9afa171-4c89-4c73-9f37-24acd5a7d828",
+    "userName": "Moretti, Valentina",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Negotiation",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Customer Insight",
+      "currentLevel": 2,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "significant"
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 72.58,
+    "severity": "MEDIUM",
+    "detectedAt": "2026-03-19T17:51:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "2a866aaf-721f-4304-9c3c-11119a9f9b16",
+      "skill_gaps": [
+       {
+        "skill_name": "Negotiation",
+        "gap_severity": "significant",
+        "target_level": 3,
+        "current_level": 3
+       },
+       {
+        "skill_name": "Customer Insight",
+        "gap_severity": "significant",
+        "target_level": 4,
+        "current_level": 2
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "team_benchmark",
+      "coverage_score": 68.52,
+      "proficiency_score": 69.88
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   }
+  ],
+  "total": 2
+ }
+}

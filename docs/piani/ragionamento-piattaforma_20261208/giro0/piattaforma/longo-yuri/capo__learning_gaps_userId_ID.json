@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fabbri, Daniela",
+ "metodo": "GET",
+ "path": "/v1/learning-gaps?userId=ff58929e-7740-4529-b82d-8f3a36ad95cb",
+ "stato": 403,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T04:06:10.482Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: gap_analysis:read",
+   "requestId": "5bb99bfd-a2e2-48fc-aa9f-b52238d357a3"
+  }
+ }
+}

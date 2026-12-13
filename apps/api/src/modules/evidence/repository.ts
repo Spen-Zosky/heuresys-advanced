@@ -18,7 +18,16 @@ export type DbConnector = Pool | PoolClient;
  *    assessor_user_id, recorded_at, source_table, source_record_id, payload)
  * `$1` = subject user id. `includePrivate` gates CONTINUOUS_FEEDBACK is_private rows.
  */
-function branch(kind: EvidenceKind, includePrivate: boolean): string {
+/**
+ * Giro 1 del ragionamento (G1-8, ADR-0036 §5): quando chi legge è il soggetto stesso, i voti del
+ * capo valgono solo per le valutazioni COMUNICATE (`review_shared_at` o `review_acknowledged_at`,
+ * lo stesso criterio di `/v1/me/performance`), e le singole risposte 360 non si mostrano.
+ */
+const SOLO_COMUNICATE = ` AND EXISTS (SELECT 1 FROM sys.sys_performance_reviews pr
+   WHERE pr.review_id = rating_review_id
+     AND (pr.review_shared_at IS NOT NULL OR pr.review_acknowledged_at IS NOT NULL))`;
+
+function branch(kind: EvidenceKind, includePrivate: boolean, vistaDelSoggetto = false): string {
   switch (kind) {
     case "ASSESSMENT":
       return `SELECT user_assessment_evidence_id AS evidence_id, 'ASSESSMENT' AS kind,
@@ -102,7 +111,7 @@ function branch(kind: EvidenceKind, includePrivate: boolean): string {
                      'sys_performance_review_competency_ratings'::text AS source_table,
                      rating_id AS source_record_id,
                      rating_metadata AS payload
-              FROM sys.sys_performance_review_competency_ratings WHERE rating_subject_user_id = $1`;
+              FROM sys.sys_performance_review_competency_ratings WHERE rating_subject_user_id = $1${vistaDelSoggetto ? SOLO_COMUNICATE : ""}`;
     case "FEEDBACK_360":
       return `SELECT response_id AS evidence_id, 'FEEDBACK_360' AS kind,
                      response_target_user_id AS subject_user_id,
@@ -115,7 +124,7 @@ function branch(kind: EvidenceKind, includePrivate: boolean): string {
                      'sys_feedback_360_responses'::text AS source_table,
                      response_id AS source_record_id,
                      response_metadata AS payload
-              FROM sys.sys_feedback_360_responses WHERE response_target_user_id = $1`;
+              FROM sys.sys_feedback_360_responses WHERE response_target_user_id = $1${vistaDelSoggetto ? " AND false" : ""}`;
     case "KPI_RESULT":
       return `SELECT r.kpi_assessment_result_id AS evidence_id, 'KPI_RESULT' AS kind,
                      r.kpi_assessment_result_user_id AS subject_user_id,
@@ -198,10 +207,12 @@ const PROV_COLS = `l.source_lineage_source_system AS lin_system,
 export async function listEvidenceForSubject(
   q: DbConnector, subjectUserId: string, kinds: EvidenceKind[],
   includePrivate: boolean, limit: number, offset: number,
+  /** true quando chi legge è il soggetto (G1-8): vedi `SOLO_COMUNICATE`. */
+  vistaDelSoggetto = false,
 ): Promise<{ items: EvidenceItem[]; total: number }> {
   const effective = kinds.length ? kinds.filter((k) => ALL_KINDS.includes(k)) : ALL_KINDS;
   if (effective.length === 0) return { items: [], total: 0 };
-  const union = effective.map((k) => branch(k, includePrivate)).join("\nUNION ALL\n");
+  const union = effective.map((k) => branch(k, includePrivate, vistaDelSoggetto)).join("\nUNION ALL\n");
   const totalRow = await q.query<{ total: string }>(
     `SELECT count(*)::text AS total FROM (${union}) ev`, [subjectUserId]);
   const res = await q.query<EvidenceRow>(

@@ -3,6 +3,7 @@ import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { loginRaw } from "./helpers/login.js";
 import { pool } from "../src/db/client.js";
 import { deriveLevel, type MaturityMetrics } from "../src/modules/capability-maturity/service.js";
+import { loadMaturityInputs } from "../src/modules/capability-maturity/repository.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 
 // Gap#1 Maturity engine Phase-2 (/v1/capability/maturity/*). Real login + live DB.
@@ -133,5 +134,48 @@ describe("capability-maturity API (Gap#1 Maturity engine)", () => {
     expect(ta.scope.kind).toBe("TENANT");
     expect(ta.items.length).toBeGreaterThan(0);
     expect(new Set(ta.items.map((i) => i.tenantId)).size).toBe(1);
+  });
+
+  // Giro 1 del ragionamento (decisione di Enzo dell'8/12/2026): la prontezza CALCOLATA e il
+  // divario di competenze sono spenti per tutti. La maturità usa la prontezza DICHIARATA nelle
+  // tavole di successione, e il cancello del divario non si valuta (null, non passa).
+  it("giro 1: il cancello majorGapRatio è null e non passa su ogni unità, quindi nessuna è L5", async () => {
+    const b = (await list(admin)).json() as MList;
+    expect(b.items.length).toBeGreaterThan(0);
+    for (const m of b.items) {
+      const gate = m.criteria.find((c) => c.metric === "majorGapRatio");
+      expect(gate, `${m.orgUnitId}: il cancello del divario manca dai criteri`).toBeDefined();
+      expect(gate!.value).toBeNull();
+      expect(gate!.met).toBe(false);
+      expect(m.level).not.toBe("L5");
+    }
+  });
+
+  it("giro 1: la prontezza viene dalle candidature dichiarate, non dai punteggi calcolati", async () => {
+    const t = await pool.query<{ tenant_id: string }>(`SELECT tenant_id FROM sys.sys_tenancies WHERE tenant_code = 'RTL_BANK'`);
+    expect(t.rows.length, "il tenant RTL_BANK non c'è").toBe(1);
+    const tenantId = t.rows[0]!.tenant_id;
+    const inputs = await loadMaturityInputs(tenantId);
+    expect(inputs.majorGapUsers).toBeNull();
+    const dichiarati = await pool.query<{ uid: string }>(
+      `SELECT DISTINCT successor_candidate_user_id AS uid
+         FROM sys.sys_successor_candidates
+        WHERE successor_candidate_tenant_id = $1
+          AND successor_candidate_status IN ('CANDIDATE','CONFIRMED')
+          AND successor_candidate_readiness_level IN ('READY_NOW','READY_6_MONTHS')`, [tenantId]);
+    expect([...inputs.readyUsers].sort()).toEqual(dichiarati.rows.map((r) => r.uid).sort());
+    // Prova che distingue le due fonti: se i punteggi calcolati dicessero «pronto» per qualcuno che
+    // nessuna tavola dichiara, quella persona non deve comparire.
+    const soloCalcolati = await pool.query<{ uid: string }>(
+      `SELECT DISTINCT succession_readiness_score_user_id AS uid
+         FROM sys.sys_succession_readiness_scores
+        WHERE succession_readiness_score_tenant_id = $1
+          AND succession_readiness_score_horizon IN ('READY_NOW','READY_6_MONTHS')
+       EXCEPT
+       SELECT successor_candidate_user_id FROM sys.sys_successor_candidates
+        WHERE successor_candidate_tenant_id = $1
+          AND successor_candidate_status IN ('CANDIDATE','CONFIRMED')
+          AND successor_candidate_readiness_level IN ('READY_NOW','READY_6_MONTHS')`, [tenantId]);
+    for (const r of soloCalcolati.rows) expect(inputs.readyUsers.has(r.uid)).toBe(false);
   });
 });

@@ -1,0 +1,133 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/talent-review/nine-box",
+ "stato": 200,
+ "ms": 11,
+ "raccolto_il": "2026-12-08T06:19:21.833Z",
+ "corpo": {
+  "items": [
+   {
+    "talentScoreId": "39555af0-b203-4540-8f45-3a8f27eb6530",
+    "userId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "subjectUserName": "Conti, Valentina",
+    "potential": 60,
+    "performance": 76.2,
+    "band": "HIGH_PERFORMER",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "HIGH",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "4c9f4956-8c5d-48c4-9ac2-7ee14a23a698",
+    "userId": "636182b9-ea79-42de-89a7-9ccd8ee999b4",
+    "subjectUserName": "Barbieri, Paolo",
+    "potential": 60,
+    "performance": 51.6,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "8312bb7e-dfdf-4047-936e-658d69c553d4",
+    "userId": "7202f53e-d7bb-41c4-ba80-094cb65559e3",
+    "subjectUserName": "Bruno, Marco",
+    "potential": 30,
+    "performance": 48,
+    "band": "CORE",
+    "potentialBand": "LOW",
+    "performanceBand": "LOW",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   },
+   {
+    "talentScoreId": "d220f44d-d4e3-4dff-9ddb-f77fcd8968cb",
+    "userId": "370f670e-776d-4b5f-ab78-73e6fb343e85",
+    "subjectUserName": "Russo, Beatrice",
+    "potential": 30,
+    "performance": 47.8,
+    "band": "CORE",
+    "potentialBand": "LOW",
+    "performanceBand": "LOW",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   }
+  ],
+  "total": 4,
+  "equita": {
+   "esito": "DATI_INSUFFICIENTI",
+   "raccomandabile": true,
+   "metodo": "equita-quattro-quinti@1.1.0",
+   "soglia": 0.8,
+   "minimoGruppo": 5,
+   "esitoFavorevole": "POTENZIALE_ALTO",
+   "persone": 4,
+   "tratti": [
+    {
+     "tratto": "GENERE",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "ETA",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "NAZIONALITA",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "STATO_CIVILE",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    }
+   ],
+   "ingressi": [
+    "latest_overall_rating",
+    "latest_potential_rating"
+   ],
+   "ingressiProtetti": [],
+   "ingressiVicini": [],
+   "calcolatoIl": "2026-12-08T06:19:21.830Z"
+  }
+ }
+}

@@ -1,0 +1,4060 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Martini, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/insights/flight-risk",
+ "stato": 200,
+ "ms": 26,
+ "raccolto_il": "2026-12-08T04:05:05.683Z",
+ "corpo": {
+  "scope": {
+   "kind": "TEAM",
+   "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0"
+  },
+  "items": [
+   {
+    "userId": "6f0a144f-ccb3-4510-ac39-e0b807055a7c",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Castaldi, Paolo",
+    "score": 43.86,
+    "band": "MEDIUM",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 20.889801505817932,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.01639344262295082,
+      "normalized": 3.83,
+      "weight": 0.2,
+      "contribution": 0.77
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.7525,
+      "normalized": 49.5,
+      "weight": 0.25,
+      "contribution": 12.38
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.0592151222519,
+      "normalized": 73.52,
+      "weight": 0.25,
+      "contribution": 18.38
+     },
+     {
+      "feature": "comp",
+      "raw": 0.5161290322580645,
+      "normalized": 48.39,
+      "weight": 0.1,
+      "contribution": 4.84
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "fd3a690c-0278-4bbc-9749-7c4bb9497d9b",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Gatti, Marta",
+    "score": 43.36,
+    "band": "MEDIUM",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 20.826830937713893,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.018954918032786885,
+      "normalized": 4.42,
+      "weight": 0.2,
+      "contribution": 0.88
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8955417956656346,
+      "normalized": 20.89,
+      "weight": 0.25,
+      "contribution": 5.22
+     },
+     {
+      "feature": "engagement",
+      "raw": 1.5297171426614615,
+      "normalized": 86.76,
+      "weight": 0.25,
+      "contribution": 21.69
+     },
+     {
+      "feature": "comp",
+      "raw": 0.1935483870967742,
+      "normalized": 80.65,
+      "weight": 0.1,
+      "contribution": 8.06
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "b2aca6bb-7749-4dd3-bb55-09726b6ebf94",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Giordano, Gabriele",
+    "score": 41.76,
+    "band": "MEDIUM",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 20.88432580424367,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.01777479667980213,
+      "normalized": 4.15,
+      "weight": 0.2,
+      "contribution": 0.83
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9100904522613066,
+      "normalized": 17.98,
+      "weight": 0.25,
+      "contribution": 4.5
+     },
+     {
+      "feature": "engagement",
+      "raw": 1.970563660023286,
+      "normalized": 75.74,
+      "weight": 0.25,
+      "contribution": 18.93
+     },
+     {
+      "feature": "comp",
+      "raw": 0,
+      "normalized": 100,
+      "weight": 0.1,
+      "contribution": 10
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "ff58929e-7740-4529-b82d-8f3a36ad95cb",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Longo, Yuri",
+    "score": 41.69,
+    "band": "MEDIUM",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 14.015058179329227,
+      "normalized": 37.19,
+      "weight": 0.15,
+      "contribution": 5.58
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.015505356553747851,
+      "normalized": 3.62,
+      "weight": 0.2,
+      "contribution": 0.72
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8695781850428613,
+      "normalized": 26.08,
+      "weight": 0.25,
+      "contribution": 6.52
+     },
+     {
+      "feature": "engagement",
+      "raw": 1.9814670228066569,
+      "normalized": 75.46,
+      "weight": 0.25,
+      "contribution": 18.87
+     },
+     {
+      "feature": "comp",
+      "raw": 0,
+      "normalized": 100,
+      "weight": 0.1,
+      "contribution": 10
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "b751040f-db7f-4a9c-8e58-eadb356b86a9",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Martini, Silvia",
+    "score": 39,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 17.796030116358658,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.01513840830449827,
+      "normalized": 3.53,
+      "weight": 0.2,
+      "contribution": 0.71
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8703241206030151,
+      "normalized": 25.94,
+      "weight": 0.25,
+      "contribution": 6.48
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.709691117046778,
+      "normalized": 57.26,
+      "weight": 0.25,
+      "contribution": 14.31
+     },
+     {
+      "feature": "comp",
+      "raw": 0,
+      "normalized": 100,
+      "weight": 0.1,
+      "contribution": 10
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "7b7370ad-659a-4f26-bec1-48947fba3fab",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Colombo, Silvia",
+    "score": 38.57,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 7.4579055441478435,
+      "normalized": 20,
+      "weight": 0.15,
+      "contribution": 3
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.01700318809776833,
+      "normalized": 3.97,
+      "weight": 0.2,
+      "contribution": 0.79
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9097812592373633,
+      "normalized": 18.04,
+      "weight": 0.25,
+      "contribution": 4.51
+     },
+     {
+      "feature": "engagement",
+      "raw": 1.7573727826861174,
+      "normalized": 81.07,
+      "weight": 0.25,
+      "contribution": 20.27
+     },
+     {
+      "feature": "comp",
+      "raw": 0,
+      "normalized": 100,
+      "weight": 0.1,
+      "contribution": 10
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "bb6cde2a-20ef-4b91-90c7-81744820f7ef",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Rinaldi, Davide",
+    "score": 38.06,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 20.66255989048597,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.01647612642905178,
+      "normalized": 3.84,
+      "weight": 0.2,
+      "contribution": 0.77
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9088462902749039,
+      "normalized": 18.23,
+      "weight": 0.25,
+      "contribution": 4.56
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.563180604068214,
+      "normalized": 60.92,
+      "weight": 0.25,
+      "contribution": 15.23
+     },
+     {
+      "feature": "comp",
+      "raw": 0,
+      "normalized": 100,
+      "weight": 0.1,
+      "contribution": 10
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "a6494c95-206d-45d8-b19f-12eb20a0a230",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Leone, Xenia",
+    "score": 37.79,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 16.016427104722794,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0,
+      "normalized": 0.24,
+      "weight": 0.2,
+      "contribution": 0.05
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8348235294117647,
+      "normalized": 33.04,
+      "weight": 0.25,
+      "contribution": 8.26
+     },
+     {
+      "feature": "engagement",
+      "raw": 1.8747346072186835,
+      "normalized": 78.13,
+      "weight": 0.25,
+      "contribution": 19.53
+     },
+     {
+      "feature": "comp",
+      "raw": 0.7548387096774194,
+      "normalized": 24.52,
+      "weight": 0.1,
+      "contribution": 2.45
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "4e7d140a-d92e-4a6a-9cf7-f5aaaebbe4d0",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Mariani, Daniele",
+    "score": 37.62,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 12.216290212183436,
+      "normalized": 32.05,
+      "weight": 0.15,
+      "contribution": 4.81
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.01870367178072746,
+      "normalized": 4.36,
+      "weight": 0.2,
+      "contribution": 0.87
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.72375,
+      "normalized": 55.25,
+      "weight": 0.25,
+      "contribution": 13.81
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.8739538387781662,
+      "normalized": 53.15,
+      "weight": 0.25,
+      "contribution": 13.29
+     },
+     {
+      "feature": "comp",
+      "raw": 0.5161290322580645,
+      "normalized": 48.39,
+      "weight": 0.1,
+      "contribution": 4.84
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "23158267-d9fb-4dee-9dc3-10e34e6b1ece",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Romano, Claudia",
+    "score": 37.57,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 19.638603696098563,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.020387446070552408,
+      "normalized": 4.76,
+      "weight": 0.2,
+      "contribution": 0.95
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9895555555555555,
+      "normalized": 2.09,
+      "weight": 0.25,
+      "contribution": 0.52
+     },
+     {
+      "feature": "engagement",
+      "raw": 1.7156770084240804,
+      "normalized": 82.11,
+      "weight": 0.25,
+      "contribution": 20.53
+     },
+     {
+      "feature": "comp",
+      "raw": 0.1935483870967742,
+      "normalized": 80.65,
+      "weight": 0.1,
+      "contribution": 8.06
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "5ede757f-40cc-4d5c-aa47-0abc29a586e7",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Ferrari, Laura",
+    "score": 36.99,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 20.917180013689254,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.01572460688482788,
+      "normalized": 3.67,
+      "weight": 0.2,
+      "contribution": 0.73
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9949748743718593,
+      "normalized": 1.01,
+      "weight": 0.25,
+      "contribution": 0.25
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.038942538182316,
+      "normalized": 74.03,
+      "weight": 0.25,
+      "contribution": 18.51
+     },
+     {
+      "feature": "comp",
+      "raw": 0,
+      "normalized": 100,
+      "weight": 0.1,
+      "contribution": 10
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "69a302ac-46fb-4428-8b1f-b94e80a5e048",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Gallo, Roberta",
+    "score": 36.28,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 9.256673511293634,
+      "normalized": 23.59,
+      "weight": 0.15,
+      "contribution": 3.54
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.017328825021132713,
+      "normalized": 4.04,
+      "weight": 0.2,
+      "contribution": 0.81
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9866331658291457,
+      "normalized": 2.67,
+      "weight": 0.25,
+      "contribution": 0.67
+     },
+     {
+      "feature": "engagement",
+      "raw": 1.5972193685364018,
+      "normalized": 85.07,
+      "weight": 0.25,
+      "contribution": 21.27
+     },
+     {
+      "feature": "comp",
+      "raw": 0,
+      "normalized": 100,
+      "weight": 0.1,
+      "contribution": 10
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "f26ae65e-5050-416c-89ed-d5602a73ecb9",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Moretti, Alice",
+    "score": 36.1,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 11.121149897330595,
+      "normalized": 28.92,
+      "weight": 0.15,
+      "contribution": 4.34
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.017802865827181935,
+      "normalized": 4.15,
+      "weight": 0.2,
+      "contribution": 0.83
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9054011232633757,
+      "normalized": 18.92,
+      "weight": 0.25,
+      "contribution": 4.73
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.4073008698034384,
+      "normalized": 64.82,
+      "weight": 0.25,
+      "contribution": 16.2
+     },
+     {
+      "feature": "comp",
+      "raw": 0,
+      "normalized": 100,
+      "weight": 0.1,
+      "contribution": 10
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "362f7442-8f31-49c2-9191-505f4043f5e3",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Ferrara, Gabriele",
+    "score": 36.07,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 14.99794661190965,
+      "normalized": 39.99,
+      "weight": 0.15,
+      "contribution": 6
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.016225448334756618,
+      "normalized": 3.79,
+      "weight": 0.2,
+      "contribution": 0.76
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8643266253869969,
+      "normalized": 27.13,
+      "weight": 0.25,
+      "contribution": 6.78
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.684870899253476,
+      "normalized": 57.88,
+      "weight": 0.25,
+      "contribution": 14.47
+     },
+     {
+      "feature": "comp",
+      "raw": 0.1935483870967742,
+      "normalized": 80.65,
+      "weight": 0.1,
+      "contribution": 8.06
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "a16edc8e-c1ba-471f-b455-61bcef838cac",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Pellegrini, Alessandro",
+    "score": 35.88,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 20.295687885010267,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.01920148874978853,
+      "normalized": 4.48,
+      "weight": 0.2,
+      "contribution": 0.9
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9958793969849247,
+      "normalized": 0.82,
+      "weight": 0.25,
+      "contribution": 0.21
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.234929114444216,
+      "normalized": 69.13,
+      "weight": 0.25,
+      "contribution": 17.28
+     },
+     {
+      "feature": "comp",
+      "raw": 0,
+      "normalized": 100,
+      "weight": 0.1,
+      "contribution": 10
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "107a40dd-c2da-4835-a138-670a982c2e95",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Monti, Michele",
+    "score": 35.7,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 18.836413415468858,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.015561043850710696,
+      "normalized": 3.63,
+      "weight": 0.2,
+      "contribution": 0.73
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9101217853975762,
+      "normalized": 17.98,
+      "weight": 0.25,
+      "contribution": 4.49
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.9232107389904796,
+      "normalized": 51.92,
+      "weight": 0.25,
+      "contribution": 12.98
+     },
+     {
+      "feature": "comp",
+      "raw": 0,
+      "normalized": 100,
+      "weight": 0.1,
+      "contribution": 10
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "55c7423e-25c6-47ac-bc57-ef35a3d9b82d",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Greco, Filippo",
+    "score": 35.04,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 20.301163586584533,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.019825860859747857,
+      "normalized": 4.63,
+      "weight": 0.2,
+      "contribution": 0.93
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9187554179566564,
+      "normalized": 16.25,
+      "weight": 0.25,
+      "contribution": 4.06
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.6826244777754953,
+      "normalized": 57.93,
+      "weight": 0.25,
+      "contribution": 14.48
+     },
+     {
+      "feature": "comp",
+      "raw": 0.1935483870967742,
+      "normalized": 80.65,
+      "weight": 0.1,
+      "contribution": 8.06
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "fb054fde-8abe-4a53-aaf3-18288be82725",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Mancini, Silvia",
+    "score": 34.81,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 20.254620123203285,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.016018306636155607,
+      "normalized": 3.74,
+      "weight": 0.2,
+      "contribution": 0.75
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.892077399380805,
+      "normalized": 21.58,
+      "weight": 0.25,
+      "contribution": 5.4
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.903047736456407,
+      "normalized": 52.42,
+      "weight": 0.25,
+      "contribution": 13.11
+     },
+     {
+      "feature": "comp",
+      "raw": 0.1935483870967742,
+      "normalized": 80.65,
+      "weight": 0.1,
+      "contribution": 8.06
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "64771fa6-8b71-4760-bcb5-f9f93c298bae",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Pellegrini, Marta",
+    "score": 34.36,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 20.396988364134156,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0,
+      "normalized": 0,
+      "weight": 0.2,
+      "contribution": 0
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8282352941176471,
+      "normalized": 34.35,
+      "weight": 0.25,
+      "contribution": 8.59
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.46800904047668,
+      "normalized": 63.3,
+      "weight": 0.25,
+      "contribution": 15.82
+     },
+     {
+      "feature": "comp",
+      "raw": 0.7548387096774194,
+      "normalized": 24.52,
+      "weight": 0.1,
+      "contribution": 2.45
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "38357093-dfb6-4346-9114-f7139152263b",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Caruso, Simone",
+    "score": 34.31,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 9.741273100616016,
+      "normalized": 24.98,
+      "weight": 0.15,
+      "contribution": 3.75
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.018660700666090404,
+      "normalized": 4.35,
+      "weight": 0.2,
+      "contribution": 0.87
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8838286893704851,
+      "normalized": 23.23,
+      "weight": 0.25,
+      "contribution": 5.81
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.4695431819738376,
+      "normalized": 63.26,
+      "weight": 0.25,
+      "contribution": 15.82
+     },
+     {
+      "feature": "comp",
+      "raw": 0.1935483870967742,
+      "normalized": 80.65,
+      "weight": 0.1,
+      "contribution": 8.06
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "5bba6e68-9fe8-4005-85ce-72669ad17029",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Romano, Cristina",
+    "score": 33.84,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 5.494866529774128,
+      "normalized": 20,
+      "weight": 0.15,
+      "contribution": 3
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.015065230896665976,
+      "normalized": 3.75,
+      "weight": 0.2,
+      "contribution": 0.75
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8916594427244582,
+      "normalized": 21.67,
+      "weight": 0.25,
+      "contribution": 5.42
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.3423738100130125,
+      "normalized": 66.44,
+      "weight": 0.25,
+      "contribution": 16.61
+     },
+     {
+      "feature": "comp",
+      "raw": 0.1935483870967742,
+      "normalized": 80.65,
+      "weight": 0.1,
+      "contribution": 8.06
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "ab2988af-96bd-4968-a352-0f2f21ad3ea1",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Esposito, Matteo",
+    "score": 33.8,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 14.507871321013004,
+      "normalized": 38.59,
+      "weight": 0.15,
+      "contribution": 5.79
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.014447884416924664,
+      "normalized": 3.37,
+      "weight": 0.2,
+      "contribution": 0.67
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.7814632352941177,
+      "normalized": 43.71,
+      "weight": 0.25,
+      "contribution": 10.93
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.1491678652147113,
+      "normalized": 46.27,
+      "weight": 0.25,
+      "contribution": 11.57
+     },
+     {
+      "feature": "comp",
+      "raw": 0.5161290322580645,
+      "normalized": 48.39,
+      "weight": 0.1,
+      "contribution": 4.84
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "e10f69a2-90b6-4d41-b361-95073204e9b9",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Caruso, Martina",
+    "score": 32.78,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 18.71047227926078,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.017587939698492462,
+      "normalized": 4.1,
+      "weight": 0.2,
+      "contribution": 0.82
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9103697901271062,
+      "normalized": 17.93,
+      "weight": 0.25,
+      "contribution": 4.48
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.4042188891171836,
+      "normalized": 39.89,
+      "weight": 0.25,
+      "contribution": 9.97
+     },
+     {
+      "feature": "comp",
+      "raw": 0,
+      "normalized": 100,
+      "weight": 0.1,
+      "contribution": 10
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "31b59767-52db-4390-a66a-23e2c6c834c9",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Martini, Zelda",
+    "score": 32.76,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 2.7433264887063653,
+      "normalized": 20,
+      "weight": 0.15,
+      "contribution": 3
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.02285182504394582,
+      "normalized": 5.33,
+      "weight": 0.2,
+      "contribution": 1.07
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.80125,
+      "normalized": 39.75,
+      "weight": 0.25,
+      "contribution": 9.94
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.772536127662489,
+      "normalized": 55.69,
+      "weight": 0.25,
+      "contribution": 13.92
+     },
+     {
+      "feature": "comp",
+      "raw": 0.5161290322580645,
+      "normalized": 48.39,
+      "weight": 0.1,
+      "contribution": 4.84
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "9b1e08c1-225a-4d4a-945e-90568c15b753",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Martini, Riccardo",
+    "score": 32.53,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 16.005475701574266,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0,
+      "normalized": 0,
+      "weight": 0.2,
+      "contribution": 0
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8331764705882353,
+      "normalized": 33.36,
+      "weight": 0.25,
+      "contribution": 8.34
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.721251969043216,
+      "normalized": 56.97,
+      "weight": 0.25,
+      "contribution": 14.24
+     },
+     {
+      "feature": "comp",
+      "raw": 0.7548387096774194,
+      "normalized": 24.52,
+      "weight": 0.1,
+      "contribution": 2.45
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "1738330b-8cc8-4141-8b7d-286c1fd287d3",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Palmieri, Cristina",
+    "score": 32.49,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 12.186173853524982,
+      "normalized": 31.96,
+      "weight": 0.15,
+      "contribution": 4.79
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.01954056511520184,
+      "normalized": 4.56,
+      "weight": 0.2,
+      "contribution": 0.91
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8969019607843137,
+      "normalized": 20.62,
+      "weight": 0.25,
+      "contribution": 5.15
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.8295185261283473,
+      "normalized": 54.26,
+      "weight": 0.25,
+      "contribution": 13.57
+     },
+     {
+      "feature": "comp",
+      "raw": 0.1935483870967742,
+      "normalized": 80.65,
+      "weight": 0.1,
+      "contribution": 8.06
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "d9afa171-4c89-4c73-9f37-24acd5a7d828",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Moretti, Valentina",
+    "score": 32.41,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 17.609856262833677,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.017584554246047313,
+      "normalized": 4.1,
+      "weight": 0.2,
+      "contribution": 0.82
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8269411764705883,
+      "normalized": 34.61,
+      "weight": 0.25,
+      "contribution": 8.65
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.304061365659886,
+      "normalized": 42.4,
+      "weight": 0.25,
+      "contribution": 10.6
+     },
+     {
+      "feature": "comp",
+      "raw": 0.5161290322580645,
+      "normalized": 48.39,
+      "weight": 0.1,
+      "contribution": 4.84
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "0f43cad0-8081-4d8a-af53-0364a86e3b37",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Fiore, Elena",
+    "score": 32.32,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 20.59958932238193,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.018490374873353598,
+      "normalized": 4.31,
+      "weight": 0.2,
+      "contribution": 0.86
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9870351758793969,
+      "normalized": 2.59,
+      "weight": 0.25,
+      "contribution": 0.65
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.870337648106294,
+      "normalized": 53.24,
+      "weight": 0.25,
+      "contribution": 13.31
+     },
+     {
+      "feature": "comp",
+      "raw": 0,
+      "normalized": 100,
+      "weight": 0.1,
+      "contribution": 10
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "bd2b1fe6-bccc-4432-b576-6bfc51081788",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Ferri, Veronica",
+    "score": 32.08,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 11.017111567419576,
+      "normalized": 28.62,
+      "weight": 0.15,
+      "contribution": 4.29
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.01810226492793411,
+      "normalized": 4.22,
+      "weight": 0.2,
+      "contribution": 0.84
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.73125,
+      "normalized": 53.75,
+      "weight": 0.25,
+      "contribution": 13.44
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.612971714266146,
+      "normalized": 34.68,
+      "weight": 0.25,
+      "contribution": 8.67
+     },
+     {
+      "feature": "comp",
+      "raw": 0.5161290322580645,
+      "normalized": 48.39,
+      "weight": 0.1,
+      "contribution": 4.84
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "a5e1d8ab-192a-414d-9294-ccb69aeca7d3",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Fiore, Tommaso",
+    "score": 31.11,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 9.86447638603696,
+      "normalized": 25.33,
+      "weight": 0.2,
+      "contribution": 5.07
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.02014432778138787,
+      "normalized": 4.7,
+      "weight": 0.2667,
+      "contribution": 1.25
+     },
+     {
+      "feature": "kpi",
+      "raw": null,
+      "normalized": null,
+      "weight": 0,
+      "contribution": 0
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.41694404492843,
+      "normalized": 64.58,
+      "weight": 0.3333,
+      "contribution": 21.53
+     },
+     {
+      "feature": "comp",
+      "raw": 0.7548387096774194,
+      "normalized": 24.52,
+      "weight": 0.1333,
+      "contribution": 3.27
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.0667,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "fc138263-2127-4864-be7b-1315d7766b7a",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Leone, Simone",
+    "score": 31,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 14.729637234770705,
+      "normalized": 39.23,
+      "weight": 0.15,
+      "contribution": 5.88
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.019167161394283774,
+      "normalized": 4.47,
+      "weight": 0.2,
+      "contribution": 0.89
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9851256281407035,
+      "normalized": 2.97,
+      "weight": 0.25,
+      "contribution": 0.74
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.844202451886857,
+      "normalized": 53.89,
+      "weight": 0.25,
+      "contribution": 13.47
+     },
+     {
+      "feature": "comp",
+      "raw": 0,
+      "normalized": 100,
+      "weight": 0.1,
+      "contribution": 10
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "39b1ef5b-8b05-4caf-aa57-cf893cf98733",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Pagano, Matteo",
+    "score": 30.9,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 8.39151266255989,
+      "normalized": 21.12,
+      "weight": 0.2,
+      "contribution": 4.22
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.019533615990308905,
+      "normalized": 4.56,
+      "weight": 0.2667,
+      "contribution": 1.22
+     },
+     {
+      "feature": "kpi",
+      "raw": null,
+      "normalized": null,
+      "weight": 0,
+      "contribution": 0
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.7191151291007465,
+      "normalized": 57.02,
+      "weight": 0.3333,
+      "contribution": 19.01
+     },
+     {
+      "feature": "comp",
+      "raw": 0.5161290322580645,
+      "normalized": 48.39,
+      "weight": 0.1333,
+      "contribution": 6.45
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.0667,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "8ad063af-4b84-48e9-a3e3-50ca80074d71",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Bianco, Valentina",
+    "score": 30.83,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 14.00684462696783,
+      "normalized": 37.16,
+      "weight": 0.15,
+      "contribution": 5.57
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.018769886940626906,
+      "normalized": 4.38,
+      "weight": 0.2,
+      "contribution": 0.88
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8707015250544662,
+      "normalized": 25.86,
+      "weight": 0.25,
+      "contribution": 6.46
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.423724402438189,
+      "normalized": 39.41,
+      "weight": 0.25,
+      "contribution": 9.85
+     },
+     {
+      "feature": "comp",
+      "raw": 0.1935483870967742,
+      "normalized": 80.65,
+      "weight": 0.1,
+      "contribution": 8.06
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "1dc4b053-3e89-4542-b05e-06a5f4e956f2",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Ferri, Marco",
+    "score": 30.78,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 7.19233401779603,
+      "normalized": 20,
+      "weight": 0.15,
+      "contribution": 3
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.016968227859059822,
+      "normalized": 3.96,
+      "weight": 0.2,
+      "contribution": 0.79
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.987537688442211,
+      "normalized": 2.49,
+      "weight": 0.25,
+      "contribution": 0.62
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.3821519074036024,
+      "normalized": 65.45,
+      "weight": 0.25,
+      "contribution": 16.36
+     },
+     {
+      "feature": "comp",
+      "raw": 0,
+      "normalized": 100,
+      "weight": 0.1,
+      "contribution": 10
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "e3db4cba-44f8-4d55-b61b-467246573190",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Cattaneo, Davide",
+    "score": 30.75,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 20.49281314168378,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.022473832815218323,
+      "normalized": 5.65,
+      "weight": 0.2,
+      "contribution": 1.13
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9172430972388955,
+      "normalized": 16.55,
+      "weight": 0.25,
+      "contribution": 4.14
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.896692007396754,
+      "normalized": 52.58,
+      "weight": 0.25,
+      "contribution": 13.15
+     },
+     {
+      "feature": "comp",
+      "raw": 0.5161290322580645,
+      "normalized": 48.39,
+      "weight": 0.1,
+      "contribution": 4.84
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "2fa7d505-baa7-422b-b1f2-3018c3b21c6b",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Sanna, Pietro",
+    "score": 30.16,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 20.262833675564682,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.017439387494683115,
+      "normalized": 4.07,
+      "weight": 0.2,
+      "contribution": 0.81
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8283529411764706,
+      "normalized": 34.33,
+      "weight": 0.25,
+      "contribution": 8.58
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.651927950140401,
+      "normalized": 33.7,
+      "weight": 0.25,
+      "contribution": 8.43
+     },
+     {
+      "feature": "comp",
+      "raw": 0.5161290322580645,
+      "normalized": 48.39,
+      "weight": 0.1,
+      "contribution": 4.84
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "35afda4d-e169-48ab-934b-1cebc1990f7c",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Russo, Simone",
+    "score": 29.98,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 7.835728952772074,
+      "normalized": 20,
+      "weight": 0.15,
+      "contribution": 3
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.016323598208915324,
+      "normalized": 3.81,
+      "weight": 0.2,
+      "contribution": 0.76
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9087582027785989,
+      "normalized": 18.25,
+      "weight": 0.25,
+      "contribution": 4.56
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.1355249640435585,
+      "normalized": 46.61,
+      "weight": 0.25,
+      "contribution": 11.65
+     },
+     {
+      "feature": "comp",
+      "raw": 0,
+      "normalized": 100,
+      "weight": 0.1,
+      "contribution": 10
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "d826e680-f8cc-45ea-a759-a375477858fe",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Marino, Antonio",
+    "score": 29.88,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 14.609171800136892,
+      "normalized": 38.88,
+      "weight": 0.15,
+      "contribution": 5.83
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.01751136554975585,
+      "normalized": 4.09,
+      "weight": 0.2,
+      "contribution": 0.82
+     },
+     {
+      "feature": "kpi",
+      "raw": 1.0061111111111112,
+      "normalized": 0,
+      "weight": 0.25,
+      "contribution": 0
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.5732073145674956,
+      "normalized": 60.67,
+      "weight": 0.25,
+      "contribution": 15.17
+     },
+     {
+      "feature": "comp",
+      "raw": 0.1935483870967742,
+      "normalized": 80.65,
+      "weight": 0.1,
+      "contribution": 8.06
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "103fc1aa-525b-4282-a372-cd8a3f1cee8b",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Santoro, Martina",
+    "score": 29.66,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 14.677618069815194,
+      "normalized": 39.08,
+      "weight": 0.2,
+      "contribution": 7.82
+     },
+     {
+      "feature": "attendance",
+      "raw": 0,
+      "normalized": 0,
+      "weight": 0.2667,
+      "contribution": 0
+     },
+     {
+      "feature": "kpi",
+      "raw": null,
+      "normalized": null,
+      "weight": 0,
+      "contribution": 0
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.7706184507910416,
+      "normalized": 55.73,
+      "weight": 0.3333,
+      "contribution": 18.58
+     },
+     {
+      "feature": "comp",
+      "raw": 0.7548387096774194,
+      "normalized": 24.52,
+      "weight": 0.1333,
+      "contribution": 3.27
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.0667,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "a8ac4f8c-b328-4c5d-a207-38722273dfbc",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Fabbri, Giorgio",
+    "score": 29.08,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 20.862422997946613,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.019100608980339603,
+      "normalized": 4.46,
+      "weight": 0.2,
+      "contribution": 0.89
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9988944723618091,
+      "normalized": 0.22,
+      "weight": 0.25,
+      "contribution": 0.06
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.299349359632902,
+      "normalized": 42.52,
+      "weight": 0.25,
+      "contribution": 10.63
+     },
+     {
+      "feature": "comp",
+      "raw": 0,
+      "normalized": 100,
+      "weight": 0.1,
+      "contribution": 10
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "e9ce79d7-f76b-4efe-bd02-634b9665b852",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Deluca, Umberto",
+    "score": 28.97,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 16.016427104722794,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.017722505548872437,
+      "normalized": 4.14,
+      "weight": 0.2,
+      "contribution": 0.83
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9936683417085427,
+      "normalized": 1.27,
+      "weight": 0.25,
+      "contribution": 0.32
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.3481131429354156,
+      "normalized": 41.3,
+      "weight": 0.25,
+      "contribution": 10.32
+     },
+     {
+      "feature": "comp",
+      "raw": 0,
+      "normalized": 100,
+      "weight": 0.1,
+      "contribution": 10
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "9c400df3-f91e-449b-b685-219e746126b2",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Barbieri, Pietro",
+    "score": 28.72,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 8.572210814510608,
+      "normalized": 21.63,
+      "weight": 0.15,
+      "contribution": 3.25
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.018629701571605158,
+      "normalized": 4.35,
+      "weight": 0.2,
+      "contribution": 0.87
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8806335599566459,
+      "normalized": 23.87,
+      "weight": 0.25,
+      "contribution": 5.97
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.6174097664543523,
+      "normalized": 34.56,
+      "weight": 0.25,
+      "contribution": 8.64
+     },
+     {
+      "feature": "comp",
+      "raw": 0,
+      "normalized": 100,
+      "weight": 0.1,
+      "contribution": 10
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "87254baa-6802-4fe1-96be-4c9b17363b39",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Greco, Marta",
+    "score": 28.5,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 8.985626283367557,
+      "normalized": 22.82,
+      "weight": 0.2,
+      "contribution": 4.56
+     },
+     {
+      "feature": "attendance",
+      "raw": 0,
+      "normalized": 0,
+      "weight": 0.2667,
+      "contribution": 0
+     },
+     {
+      "feature": "kpi",
+      "raw": null,
+      "normalized": null,
+      "weight": 0,
+      "contribution": 0
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.5196767344702415,
+      "normalized": 62.01,
+      "weight": 0.3333,
+      "contribution": 20.67
+     },
+     {
+      "feature": "comp",
+      "raw": 0.7548387096774194,
+      "normalized": 24.52,
+      "weight": 0.1333,
+      "contribution": 3.27
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.0667,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "c9531981-18d7-4690-b888-b8d329df2207",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Testa, Nicola",
+    "score": 28.5,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 7.017111567419575,
+      "normalized": 20,
+      "weight": 0.15,
+      "contribution": 3
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.016672486033519552,
+      "normalized": 4.13,
+      "weight": 0.2,
+      "contribution": 0.83
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9077174105823234,
+      "normalized": 18.46,
+      "weight": 0.25,
+      "contribution": 4.61
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.3903020341072527,
+      "normalized": 40.24,
+      "weight": 0.25,
+      "contribution": 10.06
+     },
+     {
+      "feature": "comp",
+      "raw": 0,
+      "normalized": 100,
+      "weight": 0.1,
+      "contribution": 10
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "7a6a4f31-214a-4930-9158-d9e38e886a81",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Santoro, Gabriele",
+    "score": 28.32,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 16.465434633812457,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0,
+      "normalized": 0,
+      "weight": 0.2,
+      "contribution": 0
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8318823529411765,
+      "normalized": 33.62,
+      "weight": 0.25,
+      "contribution": 8.41
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.4064653105951646,
+      "normalized": 39.84,
+      "weight": 0.25,
+      "contribution": 9.96
+     },
+     {
+      "feature": "comp",
+      "raw": 0.7548387096774194,
+      "normalized": 24.52,
+      "weight": 0.1,
+      "contribution": 2.45
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "31100f18-b50f-48b5-98c6-c8d1c5cc1bb9",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Marchetti, Noemi",
+    "score": 28.18,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 8.19712525667351,
+      "normalized": 20.56,
+      "weight": 0.15,
+      "contribution": 3.08
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.016481273599346872,
+      "normalized": 3.85,
+      "weight": 0.2,
+      "contribution": 0.77
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8471176470588235,
+      "normalized": 30.58,
+      "weight": 0.25,
+      "contribution": 7.64
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.105335251010205,
+      "normalized": 47.37,
+      "weight": 0.25,
+      "contribution": 11.84
+     },
+     {
+      "feature": "comp",
+      "raw": 0.5161290322580645,
+      "normalized": 48.39,
+      "weight": 0.1,
+      "contribution": 4.84
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "5e9b0769-b901-41ec-b2a6-2837bfecf5cf",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Gatti, Cristina",
+    "score": 28.12,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 11.02258726899384,
+      "normalized": 28.64,
+      "weight": 0.2,
+      "contribution": 5.73
+     },
+     {
+      "feature": "attendance",
+      "raw": 0,
+      "normalized": 0,
+      "weight": 0.2667,
+      "contribution": 0
+     },
+     {
+      "feature": "kpi",
+      "raw": null,
+      "normalized": null,
+      "weight": 0,
+      "contribution": 0
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.705636600232861,
+      "normalized": 57.36,
+      "weight": 0.3333,
+      "contribution": 19.12
+     },
+     {
+      "feature": "comp",
+      "raw": 0.7548387096774194,
+      "normalized": 24.52,
+      "weight": 0.1333,
+      "contribution": 3.27
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.0667,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "a7810aa0-040b-4870-a7ca-f37fef3287be",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Fabbri, Daniela",
+    "score": 27.53,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 9.117043121149898,
+      "normalized": 23.19,
+      "weight": 0.2,
+      "contribution": 4.64
+     },
+     {
+      "feature": "attendance",
+      "raw": 0,
+      "normalized": 0,
+      "weight": 0.2667,
+      "contribution": 0
+     },
+     {
+      "feature": "kpi",
+      "raw": null,
+      "normalized": null,
+      "weight": 0,
+      "contribution": 0
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.645750291075953,
+      "normalized": 58.86,
+      "weight": 0.3333,
+      "contribution": 19.62
+     },
+     {
+      "feature": "comp",
+      "raw": 0.7548387096774194,
+      "normalized": 24.52,
+      "weight": 0.1333,
+      "contribution": 3.27
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.0667,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "bcee817e-9fce-496e-9cbe-c196950bc2ba",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Donati, Filippo",
+    "score": 27.29,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 10.417522245037645,
+      "normalized": 26.91,
+      "weight": 0.15,
+      "contribution": 4.04
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.01765740535186735,
+      "normalized": 4.12,
+      "weight": 0.2,
+      "contribution": 0.82
+     },
+     {
+      "feature": "kpi",
+      "raw": 1.0092222222222222,
+      "normalized": 0,
+      "weight": 0.25,
+      "contribution": 0
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.7019108280254773,
+      "normalized": 57.45,
+      "weight": 0.25,
+      "contribution": 14.36
+     },
+     {
+      "feature": "comp",
+      "raw": 0.1935483870967742,
+      "normalized": 80.65,
+      "weight": 0.1,
+      "contribution": 8.06
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "02a32310-621e-4885-9f22-10e9ad84ad5b",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "De Santis, Claudia",
+    "score": 27.28,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 20.635181382614647,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.018030162608475862,
+      "normalized": 4.21,
+      "weight": 0.2,
+      "contribution": 0.84
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.970421052631579,
+      "normalized": 5.92,
+      "weight": 0.25,
+      "contribution": 1.48
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.496376960482159,
+      "normalized": 37.59,
+      "weight": 0.25,
+      "contribution": 9.4
+     },
+     {
+      "feature": "comp",
+      "raw": 0.1935483870967742,
+      "normalized": 80.65,
+      "weight": 0.1,
+      "contribution": 8.06
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "af324579-31a6-48dc-83b3-2ee52b0257c9",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Costa, Cristina",
+    "score": 26.72,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 20.580424366872005,
+      "normalized": 50,
+      "weight": 0.2,
+      "contribution": 10
+     },
+     {
+      "feature": "attendance",
+      "raw": 0,
+      "normalized": 0,
+      "weight": 0.2667,
+      "contribution": 0
+     },
+     {
+      "feature": "kpi",
+      "raw": null,
+      "normalized": null,
+      "weight": 0,
+      "contribution": 0
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.3853160742414903,
+      "normalized": 40.37,
+      "weight": 0.3333,
+      "contribution": 13.46
+     },
+     {
+      "feature": "comp",
+      "raw": 0.7548387096774194,
+      "normalized": 24.52,
+      "weight": 0.1333,
+      "contribution": 3.27
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.0667,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "09eb4579-7ea4-42e4-ac47-62eaadbb3045",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Martelli, Silvia",
+    "score": 26.55,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 11.370294318959617,
+      "normalized": 29.63,
+      "weight": 0.15,
+      "contribution": 4.44
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.017556048872244157,
+      "normalized": 4.1,
+      "weight": 0.2,
+      "contribution": 0.82
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.988140703517588,
+      "normalized": 2.37,
+      "weight": 0.25,
+      "contribution": 0.59
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.288391206081775,
+      "normalized": 42.79,
+      "weight": 0.25,
+      "contribution": 10.7
+     },
+     {
+      "feature": "comp",
+      "raw": 0,
+      "normalized": 100,
+      "weight": 0.1,
+      "contribution": 10
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "76102e7d-e47e-4e24-8323-ac8afb86541f",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Conti, Tommaso",
+    "score": 26.36,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 5.798767967145791,
+      "normalized": 20,
+      "weight": 0.15,
+      "contribution": 3
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.01877205125175144,
+      "normalized": 4.62,
+      "weight": 0.2,
+      "contribution": 0.92
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9516666666666667,
+      "normalized": 9.67,
+      "weight": 0.25,
+      "contribution": 2.42
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.086925553044312,
+      "normalized": 47.83,
+      "weight": 0.25,
+      "contribution": 11.96
+     },
+     {
+      "feature": "comp",
+      "raw": 0.1935483870967742,
+      "normalized": 80.65,
+      "weight": 0.1,
+      "contribution": 8.06
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "03d54610-714c-44bf-b2a7-117de781d0dd",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Ferrara, Paolo",
+    "score": 25.71,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 20.79397672826831,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0,
+      "normalized": 0,
+      "weight": 0.2,
+      "contribution": 0
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8238823529411765,
+      "normalized": 35.22,
+      "weight": 0.25,
+      "contribution": 8.81
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.887309088418602,
+      "normalized": 27.82,
+      "weight": 0.25,
+      "contribution": 6.95
+     },
+     {
+      "feature": "comp",
+      "raw": 0.7548387096774194,
+      "normalized": 24.52,
+      "weight": 0.1,
+      "contribution": 2.45
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "046685d4-c58d-4a22-a03b-eb5e74d6f9c3",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Bruno, Noemi",
+    "score": 24.95,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 20.380561259411362,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.017511881845902254,
+      "normalized": 4.09,
+      "weight": 0.2,
+      "contribution": 0.82
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8686176470588235,
+      "normalized": 26.28,
+      "weight": 0.25,
+      "contribution": 6.57
+     },
+     {
+      "feature": "engagement",
+      "raw": 4.1642216286555715,
+      "normalized": 20.89,
+      "weight": 0.25,
+      "contribution": 5.22
+     },
+     {
+      "feature": "comp",
+      "raw": 0.5161290322580645,
+      "normalized": 48.39,
+      "weight": 0.1,
+      "contribution": 4.84
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "72f6458d-f1f7-43a6-915b-b2eefac29433",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Amato, Gabriele",
+    "score": 24.78,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 20.698151950718685,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.019021967847824256,
+      "normalized": 4.44,
+      "weight": 0.2,
+      "contribution": 0.89
+     },
+     {
+      "feature": "kpi",
+      "raw": 1.0213684210526317,
+      "normalized": 0,
+      "weight": 0.25,
+      "contribution": 0
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.6680364358605573,
+      "normalized": 33.3,
+      "weight": 0.25,
+      "contribution": 8.32
+     },
+     {
+      "feature": "comp",
+      "raw": 0.1935483870967742,
+      "normalized": 80.65,
+      "weight": 0.1,
+      "contribution": 8.06
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "6dfdd588-013c-488f-822b-31ade7a0b8b7",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Gatti, Alessandro",
+    "score": 24.62,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 18.028747433264886,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0,
+      "normalized": 0,
+      "weight": 0.2,
+      "contribution": 0
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.8276470588235294,
+      "normalized": 34.47,
+      "weight": 0.25,
+      "contribution": 8.62
+     },
+     {
+      "feature": "engagement",
+      "raw": 4.031737552222451,
+      "normalized": 24.21,
+      "weight": 0.25,
+      "contribution": 6.05
+     },
+     {
+      "feature": "comp",
+      "raw": 0.7548387096774194,
+      "normalized": 24.52,
+      "weight": 0.1,
+      "contribution": 2.45
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "9a9bbae2-98ef-4df5-aa9c-259dd45fcb14",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Colombo, Alberto",
+    "score": 24.58,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 6.261464750171116,
+      "normalized": 20,
+      "weight": 0.2,
+      "contribution": 4
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.01709045435598166,
+      "normalized": 3.99,
+      "weight": 0.2667,
+      "contribution": 1.06
+     },
+     {
+      "feature": "kpi",
+      "raw": null,
+      "normalized": null,
+      "weight": 0,
+      "contribution": 0
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.4321621806725564,
+      "normalized": 39.2,
+      "weight": 0.3333,
+      "contribution": 13.07
+     },
+     {
+      "feature": "comp",
+      "raw": 0.5161290322580645,
+      "normalized": 48.39,
+      "weight": 0.1333,
+      "contribution": 6.45
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.0667,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "434dabf1-8fd1-4625-b926-5bc5b9aa793a",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Gentile, Beatrice",
+    "score": 24.13,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 10.570841889117043,
+      "normalized": 27.35,
+      "weight": 0.15,
+      "contribution": 4.1
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.01837434347187273,
+      "normalized": 4.29,
+      "weight": 0.2,
+      "contribution": 0.86
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9998994974874372,
+      "normalized": 0.02,
+      "weight": 0.25,
+      "contribution": 0.01
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.5328128210396548,
+      "normalized": 36.68,
+      "weight": 0.25,
+      "contribution": 9.17
+     },
+     {
+      "feature": "comp",
+      "raw": 0,
+      "normalized": 100,
+      "weight": 0.1,
+      "contribution": 10
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "a605df47-f9f6-4202-bb02-0569500d98e9",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Marchetti, Giovanni",
+    "score": 23.5,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 2.015058179329227,
+      "normalized": 20,
+      "weight": 0.15,
+      "contribution": 3
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.016317654914987243,
+      "normalized": 3.81,
+      "weight": 0.2,
+      "contribution": 0.76
+     },
+     {
+      "feature": "kpi",
+      "raw": 1.1475,
+      "normalized": 0,
+      "weight": 0.25,
+      "contribution": 0
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.615341414971577,
+      "normalized": 59.62,
+      "weight": 0.25,
+      "contribution": 14.9
+     },
+     {
+      "feature": "comp",
+      "raw": 0.5161290322580645,
+      "normalized": 48.39,
+      "weight": 0.1,
+      "contribution": 4.84
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "5de58008-05dd-4f1b-b46b-48f58a3d4f71",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Moretti, Laura",
+    "score": 23.38,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 7.854893908281999,
+      "normalized": 20,
+      "weight": 0.15,
+      "contribution": 3
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.016290200688554874,
+      "normalized": 4.04,
+      "weight": 0.2,
+      "contribution": 0.81
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9068740762636713,
+      "normalized": 18.63,
+      "weight": 0.25,
+      "contribution": 4.66
+     },
+     {
+      "feature": "engagement",
+      "raw": 4.213971645777686,
+      "normalized": 19.65,
+      "weight": 0.25,
+      "contribution": 4.91
+     },
+     {
+      "feature": "comp",
+      "raw": 0,
+      "normalized": 100,
+      "weight": 0.1,
+      "contribution": 10
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "f1fed6c2-5ca4-48f4-a7cd-56502e49e369",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Santoro, Noemi",
+    "score": 23.28,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 11.460643394934976,
+      "normalized": 29.89,
+      "weight": 0.2,
+      "contribution": 5.98
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.017379679144385027,
+      "normalized": 4.06,
+      "weight": 0.2667,
+      "contribution": 1.08
+     },
+     {
+      "feature": "kpi",
+      "raw": null,
+      "normalized": null,
+      "weight": 0,
+      "contribution": 0
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.8280254777070066,
+      "normalized": 29.3,
+      "weight": 0.3333,
+      "contribution": 9.77
+     },
+     {
+      "feature": "comp",
+      "raw": 0.5161290322580645,
+      "normalized": 48.39,
+      "weight": 0.1333,
+      "contribution": 6.45
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.0667,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "6d8cde7b-6e8e-4cd4-a196-d940685ee53a",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Esposito, Laura",
+    "score": 23.01,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 12.851471594798083,
+      "normalized": 33.86,
+      "weight": 0.15,
+      "contribution": 5.08
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.01771078025450797,
+      "normalized": 4.13,
+      "weight": 0.2,
+      "contribution": 0.83
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9956666666666667,
+      "normalized": 0.87,
+      "weight": 0.25,
+      "contribution": 0.22
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.588480241079378,
+      "normalized": 35.29,
+      "weight": 0.25,
+      "contribution": 8.82
+     },
+     {
+      "feature": "comp",
+      "raw": 0.1935483870967742,
+      "normalized": 80.65,
+      "weight": 0.1,
+      "contribution": 8.06
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "0d52178e-edd9-4ac7-aecf-86fca868d4c5",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Serra, Alberto",
+    "score": 22.63,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 7.652292950034223,
+      "normalized": 20,
+      "weight": 0.15,
+      "contribution": 3
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.015143763429857772,
+      "normalized": 3.53,
+      "weight": 0.2,
+      "contribution": 0.71
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9909183673469387,
+      "normalized": 1.82,
+      "weight": 0.25,
+      "contribution": 0.45
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.436613930552702,
+      "normalized": 64.08,
+      "weight": 0.25,
+      "contribution": 16.02
+     },
+     {
+      "feature": "comp",
+      "raw": 0.7548387096774194,
+      "normalized": 24.52,
+      "weight": 0.1,
+      "contribution": 2.45
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "a04bb1c6-9cba-49fb-bfb5-b75ea52b3f16",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Rinaldi, Lorenzo",
+    "score": 22.48,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 12.016427104722792,
+      "normalized": 31.48,
+      "weight": 0.15,
+      "contribution": 4.72
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.02194293822530786,
+      "normalized": 5.36,
+      "weight": 0.2,
+      "contribution": 1.07
+     },
+     {
+      "feature": "kpi",
+      "raw": 1.31625,
+      "normalized": 0,
+      "weight": 0.25,
+      "contribution": 0
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.104403807958359,
+      "normalized": 47.39,
+      "weight": 0.25,
+      "contribution": 11.85
+     },
+     {
+      "feature": "comp",
+      "raw": 0.5161290322580645,
+      "normalized": 48.39,
+      "weight": 0.1,
+      "contribution": 4.84
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "96fd3925-1add-4b43-a33f-0264babe0d9f",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Monti, Elisa",
+    "score": 22.43,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 6.521560574948666,
+      "normalized": 20,
+      "weight": 0.15,
+      "contribution": 3
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.01618289237092217,
+      "normalized": 3.78,
+      "weight": 0.2,
+      "contribution": 0.76
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9168979591836734,
+      "normalized": 16.62,
+      "weight": 0.25,
+      "contribution": 4.16
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.0686254366139303,
+      "normalized": 48.28,
+      "weight": 0.25,
+      "contribution": 12.07
+     },
+     {
+      "feature": "comp",
+      "raw": 0.7548387096774194,
+      "normalized": 24.52,
+      "weight": 0.1,
+      "contribution": 2.45
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "e2e3aaca-3966-4317-ab62-db89eb7b184d",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Russo, Martina",
+    "score": 21.73,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 7.488021902806297,
+      "normalized": 20,
+      "weight": 0.15,
+      "contribution": 3
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.018420388594499116,
+      "normalized": 4.3,
+      "weight": 0.2,
+      "contribution": 0.86
+     },
+     {
+      "feature": "kpi",
+      "raw": 1.27625,
+      "normalized": 0,
+      "weight": 0.25,
+      "contribution": 0
+     },
+     {
+      "feature": "engagement",
+      "raw": 2.9147181699883564,
+      "normalized": 52.13,
+      "weight": 0.25,
+      "contribution": 13.03
+     },
+     {
+      "feature": "comp",
+      "raw": 0.5161290322580645,
+      "normalized": 48.39,
+      "weight": 0.1,
+      "contribution": 4.84
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "3a615dc2-ca7c-47d9-af22-6d581e5ad28b",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "De Santis, Tommaso",
+    "score": 21.56,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 20.689938398357288,
+      "normalized": 50,
+      "weight": 0.15,
+      "contribution": 7.5
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.017068359207479202,
+      "normalized": 3.98,
+      "weight": 0.2,
+      "contribution": 0.8
+     },
+     {
+      "feature": "kpi",
+      "raw": 1.0307132352941177,
+      "normalized": 0,
+      "weight": 0.25,
+      "contribution": 0
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.6514896239983563,
+      "normalized": 33.71,
+      "weight": 0.25,
+      "contribution": 8.43
+     },
+     {
+      "feature": "comp",
+      "raw": 0.5161290322580645,
+      "normalized": 48.39,
+      "weight": 0.1,
+      "contribution": 4.84
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "af972093-79a0-4fff-bc19-2e3e72b679dc",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Esposito, Tommaso",
+    "score": 20.46,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 9.883641341546886,
+      "normalized": 25.38,
+      "weight": 0.15,
+      "contribution": 3.81
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.019091223220456116,
+      "normalized": 4.45,
+      "weight": 0.2,
+      "contribution": 0.89
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9716842105263158,
+      "normalized": 5.66,
+      "weight": 0.25,
+      "contribution": 1.42
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.9954660639682213,
+      "normalized": 25.11,
+      "weight": 0.25,
+      "contribution": 6.28
+     },
+     {
+      "feature": "comp",
+      "raw": 0.1935483870967742,
+      "normalized": 80.65,
+      "weight": 0.1,
+      "contribution": 8.06
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "b4499c61-10d5-4a91-b81f-cc4205376d2e",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Fiore, Gabriele",
+    "score": 19.41,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 13.659137577002053,
+      "normalized": 36.17,
+      "weight": 0.15,
+      "contribution": 5.43
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.01969327291739282,
+      "normalized": 4.83,
+      "weight": 0.2,
+      "contribution": 0.97
+     },
+     {
+      "feature": "kpi",
+      "raw": 1.0072222222222222,
+      "normalized": 0,
+      "weight": 0.25,
+      "contribution": 0
+     },
+     {
+      "feature": "engagement",
+      "raw": 4.207013218272721,
+      "normalized": 19.82,
+      "weight": 0.25,
+      "contribution": 4.96
+     },
+     {
+      "feature": "comp",
+      "raw": 0.1935483870967742,
+      "normalized": 80.65,
+      "weight": 0.1,
+      "contribution": 8.06
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "fdeec02a-e279-4e5f-902d-d7fea637d120",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Colombo, Filippo",
+    "score": 18.74,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 13.347022587268993,
+      "normalized": 35.28,
+      "weight": 0.15,
+      "contribution": 5.29
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.01913793693724537,
+      "normalized": 4.47,
+      "weight": 0.2,
+      "contribution": 0.89
+     },
+     {
+      "feature": "kpi",
+      "raw": 0.9601052631578947,
+      "normalized": 7.98,
+      "weight": 0.25,
+      "contribution": 1.99
+     },
+     {
+      "feature": "engagement",
+      "raw": 4.600082186151633,
+      "normalized": 10,
+      "weight": 0.25,
+      "contribution": 2.5
+     },
+     {
+      "feature": "comp",
+      "raw": 0.1935483870967742,
+      "normalized": 80.65,
+      "weight": 0.1,
+      "contribution": 8.06
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "6b331339-93df-440d-aaf8-9e63ae211a64",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Mariani, Elisa",
+    "score": 18.74,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 10.25325119780972,
+      "normalized": 26.44,
+      "weight": 0.15,
+      "contribution": 3.97
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.01957446808510638,
+      "normalized": 4.57,
+      "weight": 0.2,
+      "contribution": 0.91
+     },
+     {
+      "feature": "kpi",
+      "raw": 1.10875,
+      "normalized": 0,
+      "weight": 0.25,
+      "contribution": 0
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.5556605711937537,
+      "normalized": 36.11,
+      "weight": 0.25,
+      "contribution": 9.03
+     },
+     {
+      "feature": "comp",
+      "raw": 0.5161290322580645,
+      "normalized": 48.39,
+      "weight": 0.1,
+      "contribution": 4.84
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "f5c22b33-8665-42d2-8e64-f3b4227290b3",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Costa, Filippo",
+    "score": 18.61,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 7.29637234770705,
+      "normalized": 20,
+      "weight": 0.15,
+      "contribution": 3
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.017557805965506514,
+      "normalized": 4.1,
+      "weight": 0.2,
+      "contribution": 0.82
+     },
+     {
+      "feature": "kpi",
+      "raw": 1.16875,
+      "normalized": 0,
+      "weight": 0.25,
+      "contribution": 0
+     },
+     {
+      "feature": "engagement",
+      "raw": 3.407287172111499,
+      "normalized": 39.82,
+      "weight": 0.25,
+      "contribution": 9.95
+     },
+     {
+      "feature": "comp",
+      "raw": 0.5161290322580645,
+      "normalized": 48.39,
+      "weight": 0.1,
+      "contribution": 4.84
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   },
+   {
+    "userId": "4195b1fd-52f0-4386-b547-1bd75a5e185c",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Bernardi, Antonio",
+    "score": 15.73,
+    "band": "LOW",
+    "features": [
+     {
+      "feature": "tenure",
+      "raw": 11.200547570157426,
+      "normalized": 29.14,
+      "weight": 0.15,
+      "contribution": 4.37
+     },
+     {
+      "feature": "attendance",
+      "raw": 0.015788658995923844,
+      "normalized": 3.68,
+      "weight": 0.2,
+      "contribution": 0.74
+     },
+     {
+      "feature": "kpi",
+      "raw": 1.0880441176470588,
+      "normalized": 0,
+      "weight": 0.25,
+      "contribution": 0
+     },
+     {
+      "feature": "engagement",
+      "raw": 4.074090815697556,
+      "normalized": 23.15,
+      "weight": 0.25,
+      "contribution": 5.79
+     },
+     {
+      "feature": "comp",
+      "raw": 0.5161290322580645,
+      "normalized": 48.39,
+      "weight": 0.1,
+      "contribution": 4.84
+     },
+     {
+      "feature": "promotion",
+      "raw": 126,
+      "normalized": 0,
+      "weight": 0.05,
+      "contribution": 0
+     }
+    ],
+    "modelVersion": "flight-risk-v1",
+    "computedAt": "2026-12-08T02:17:05.758Z"
+   }
+  ],
+  "total": 74,
+  "generatedAt": "2026-12-08T04:05:05.673Z",
+  "equita": {
+   "esito": "SUPERATO",
+   "raccomandabile": true,
+   "metodo": "equita-quattro-quinti@1.1.0",
+   "soglia": 0.8,
+   "minimoGruppo": 5,
+   "esitoFavorevole": "NON_A_RISCHIO_ALTO",
+   "persone": 74,
+   "tratti": [
+    {
+     "tratto": "GENERE",
+     "esito": "SUPERATO",
+     "rapporto": 1,
+     "gruppoMenoFavorito": "FEMALE",
+     "gruppoPiuFavorito": "MALE",
+     "gruppi": [
+      {
+       "gruppo": "FEMALE",
+       "quota": 1,
+       "confrontato": true
+      },
+      {
+       "gruppo": "MALE",
+       "quota": 1,
+       "confrontato": true
+      }
+     ]
+    },
+    {
+     "tratto": "ETA",
+     "esito": "SUPERATO",
+     "rapporto": 1,
+     "gruppoMenoFavorito": "DA_30_A_39",
+     "gruppoPiuFavorito": "DA_50_IN_SU",
+     "gruppi": [
+      {
+       "gruppo": "DA_30_A_39",
+       "quota": 1,
+       "confrontato": true
+      },
+      {
+       "gruppo": "DA_40_A_49",
+       "quota": 1,
+       "confrontato": true
+      },
+      {
+       "gruppo": "DA_50_IN_SU",
+       "quota": 1,
+       "confrontato": true
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "NAZIONALITA",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "IT",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "STATO_CIVILE",
+     "esito": "SUPERATO",
+     "rapporto": 1,
+     "gruppoMenoFavorito": "DIVORCED",
+     "gruppoPiuFavorito": "SINGLE",
+     "gruppi": [
+      {
+       "gruppo": "DIVORCED",
+       "quota": 1,
+       "confrontato": true
+      },
+      {
+       "gruppo": "MARRIED",
+       "quota": 1,
+       "confrontato": true
+      },
+      {
+       "gruppo": "SINGLE",
+       "quota": 1,
+       "confrontato": true
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    }
+   ],
+   "ingressi": [
+    "tenure",
+    "attendance",
+    "kpi",
+    "engagement",
+    "comp",
+    "promotion"
+   ],
+   "ingressiProtetti": [],
+   "ingressiVicini": [
+    {
+     "ingresso": "tenure",
+     "tratto": "ETA"
+    }
+   ],
+   "calcolatoIl": "2026-12-08T04:05:05.673Z"
+  }
+ }
+}

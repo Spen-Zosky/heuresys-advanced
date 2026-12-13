@@ -1,0 +1,17 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Bruno, Noemi",
+ "metodo": "GET",
+ "path": "/v1/user-target-positions",
+ "stato": 403,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T03:58:39.523Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "9e40b8d6-a517-4ace-8d35-e0e45876f4e5"
+  }
+ }
+}

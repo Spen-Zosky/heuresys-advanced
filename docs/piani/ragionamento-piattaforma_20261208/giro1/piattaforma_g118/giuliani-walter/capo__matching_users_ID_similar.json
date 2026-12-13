@@ -1,0 +1,65 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Esposito, Alice",
+ "metodo": "GET",
+ "path": "/v1/matching/users/4f22996f-7a39-4a08-88d3-dc4cd5645f35/similar",
+ "stato": 200,
+ "ms": 13,
+ "raccolto_il": "2026-12-08T14:47:26.151Z",
+ "corpo": {
+  "items": [
+   {
+    "userId": "0281ede2-04fe-43fe-b8da-b75c5e320d85",
+    "displayName": "Alice Rossi",
+    "score": 1
+   },
+   {
+    "userId": "02a32310-621e-4885-9f22-10e9ad84ad5b",
+    "displayName": "Claudia De Santis",
+    "score": 1
+   },
+   {
+    "userId": "216db6d9-30d8-403b-b151-8928c0e2ac81",
+    "displayName": "Francesca Gallo",
+    "score": 1
+   },
+   {
+    "userId": "362f7442-8f31-49c2-9191-505f4043f5e3",
+    "displayName": "Gabriele Ferrara",
+    "score": 1
+   },
+   {
+    "userId": "37e79435-4ed1-404c-b831-4e62c163fbec",
+    "displayName": "Martina Sala",
+    "score": 1
+   },
+   {
+    "userId": "38357093-dfb6-4346-9114-f7139152263b",
+    "displayName": "Simone Caruso",
+    "score": 1
+   },
+   {
+    "userId": "4e4e3982-9466-4e3a-9891-fb7667ad62fc",
+    "displayName": "Cristina Rossi",
+    "score": 1
+   },
+   {
+    "userId": "4f74b1fd-a02d-4f13-b243-225737a8113e",
+    "displayName": "Federica Lombardi",
+    "score": 1
+   },
+   {
+    "userId": "5002ba9c-b9e6-4b2d-9bc0-61b3bbcd6ffe",
+    "displayName": "Tommaso Palmieri",
+    "score": 1
+   },
+   {
+    "userId": "53a93867-1cb0-4560-bc4f-99ba544385aa",
+    "displayName": "Tatiana Conte",
+    "score": 1
+   }
+  ],
+  "total": 10
+ }
+}

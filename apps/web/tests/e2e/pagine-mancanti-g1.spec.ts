@@ -7,15 +7,22 @@
  * stato vuoto, mai con un errore, e la sua voce è nel menu. Il controllo negativo: chi non ha il
  * permesso (antonio.parisi, solo area personale) non ha la voce e la guardia gli nega la pagina,
  * invece di aprirla a metà con le letture in 403.
+ *
+ * Giro 1 del ragionamento (decisione di Enzo dell'8/12/2026, piano
+ * docs/piani/ragionamento-piattaforma_20261208/GIRO1.md): le Previsioni sono SPENTE per tutti
+ * (righe importate, in gran parte scadute, senza relazione con le valutazioni vere). La pagina non
+ * mostra più tabella né stato vuoto ma lo stato spento PREVISIONI, e la voce non è più nel menu
+ * nemmeno per il mandato HR: il suo caso esce dal ciclo comune e prova questo. Il controllo
+ * negativo resta uguale per tutte e quattro.
  */
 import { test, expect } from "@playwright/test";
 
 import { storageStateFor } from "./fixtures";
+import { attendiPaginaSpenta, attendiRottaSpenta } from "./spenti";
 
 const PAGINE = [
   { rotta: "/recruiting/interviews", pagina: "interviews-page", contenuto: ["interviews-table", "interviews-empty"], errore: "interviews-error" },
   { rotta: "/recruiting/offers", pagina: "offers-page", contenuto: ["offers-table", "offers-empty"], errore: "offers-error" },
-  { rotta: "/analytics/predictions", pagina: "predictions-page", contenuto: ["predictions-table", "predictions-empty"], errore: "predictions-error" },
   {
     rotta: "/organization/hierarchy-levels",
     pagina: "hierarchy-levels-page",
@@ -23,6 +30,8 @@ const PAGINE = [
     errore: "hierarchy-levels-error",
   },
 ] as const;
+
+const PREVISIONI = "/analytics/predictions";
 
 test.describe("pagine mancanti della barra, gruppo 1 — con il mandato HR", () => {
   test.use({ storageState: storageStateFor("hrManager") });
@@ -39,6 +48,14 @@ test.describe("pagine mancanti della barra, gruppo 1 — con il mandato HR", () 
     });
   }
 
+  test(`${PREVISIONI} mostra lo stato spento PREVISIONI e non ha più la voce`, async ({ page }) => {
+    await attendiRottaSpenta(page.request, "/v1/predictions", "PREVISIONI");
+    await attendiPaginaSpenta(page, PREVISIONI, "PREVISIONI");
+    await expect(page.getByTestId("predictions-page")).toHaveCount(0);
+    await expect(page.getByTestId("predictions-table")).toHaveCount(0);
+    await expect(page.getByTestId("page-no-access")).toHaveCount(0);
+  });
+
   test("colloqui e offerte sono schede della selezione", async ({ page }) => {
     await page.goto("/recruiting/interviews");
     await expect(page.getByTestId("section-tabs")).toBeVisible();
@@ -49,11 +66,11 @@ test.describe("pagine mancanti della barra, gruppo 1 — con il mandato HR", () 
 test.describe("pagine mancanti della barra, gruppo 1 — senza permesso", () => {
   test.use({ storageState: storageStateFor("outsider") });
 
-  for (const p of PAGINE) {
-    test(`${p.rotta} non ha la voce e la guardia nega la pagina`, async ({ page }) => {
-      await page.goto(p.rotta);
+  for (const rotta of [...PAGINE.map((p) => p.rotta), PREVISIONI]) {
+    test(`${rotta} non ha la voce e la guardia nega la pagina`, async ({ page }) => {
+      await page.goto(rotta);
       await expect(page.getByTestId("page-no-access")).toBeVisible({ timeout: 30_000 });
-      await expect(page.locator(`nav a[href="${p.rotta}"]`)).toHaveCount(0);
+      await expect(page.locator(`nav a[href="${rotta}"]`)).toHaveCount(0);
     });
   }
 });

@@ -1,0 +1,120 @@
+{
+ "vista": "capo",
+ "profilo": "MANAGER",
+ "chi": "Caputo, Paolo",
+ "metodo": "GET",
+ "path": "/v1/talent-review/nine-box?userId=b0f41f94-5b8f-4105-bb00-c73e2072a4bc",
+ "stato": 200,
+ "ms": 10,
+ "raccolto_il": "2026-12-08T06:30:54.290Z",
+ "corpo": {
+  "items": [
+   {
+    "talentScoreId": "5a774fc9-2ccf-48a2-b89f-f97cb4599c57",
+    "userId": "b0f41f94-5b8f-4105-bb00-c73e2072a4bc",
+    "subjectUserName": "Serra, Claudia",
+    "potential": 60,
+    "performance": 60.2,
+    "band": "CORE",
+    "potentialBand": "MEDIUM",
+    "performanceBand": "MEDIUM",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   }
+  ],
+  "total": 1,
+  "equita": {
+   "esito": "NON_SUPERATO",
+   "raccomandabile": false,
+   "metodo": "equita-quattro-quinti@1.1.0",
+   "soglia": 0.8,
+   "minimoGruppo": 5,
+   "esitoFavorevole": "POTENZIALE_ALTO",
+   "persone": 19,
+   "tratti": [
+    {
+     "tratto": "GENERE",
+     "esito": "NON_SUPERATO",
+     "rapporto": 0.43,
+     "gruppoMenoFavorito": "FEMALE",
+     "gruppoPiuFavorito": "MALE",
+     "gruppi": [
+      {
+       "gruppo": "FEMALE",
+       "quota": 0.17,
+       "confrontato": true
+      },
+      {
+       "gruppo": "MALE",
+       "quota": 0.38,
+       "confrontato": true
+      }
+     ]
+    },
+    {
+     "tratto": "ETA",
+     "esito": "NON_SUPERATO",
+     "rapporto": 0.36,
+     "gruppoMenoFavorito": "DA_40_A_49",
+     "gruppoPiuFavorito": "DA_30_A_39",
+     "gruppi": [
+      {
+       "gruppo": "DA_30_A_39",
+       "quota": 0.5,
+       "confrontato": true
+      },
+      {
+       "gruppo": "DA_40_A_49",
+       "quota": 0.18,
+       "confrontato": true
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "NAZIONALITA",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "IT",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "STATO_CIVILE",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "MARRIED",
+       "quota": null,
+       "confrontato": false
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    }
+   ],
+   "ingressi": [
+    "latest_overall_rating",
+    "latest_potential_rating"
+   ],
+   "ingressiProtetti": [],
+   "ingressiVicini": [],
+   "calcolatoIl": "2026-12-08T06:30:54.287Z"
+  }
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Messina, Alberto",
+ "metodo": "GET",
+ "path": "/v1/mandatory-training",
+ "stato": 200,
+ "ms": 15,
+ "raccolto_il": "2026-12-08T06:28:01.594Z",
+ "corpo": {
+  "totals": {
+   "all": 18,
+   "people": 1,
+   "byState": {
+    "COMPLETATA": 12,
+    "ESONERATA": 0,
+    "SCADUTA": 0,
+    "IN_SCADENZA": 0,
+    "IN_CORSO": 4,
+    "DA_INIZIARE": 2
+   }
+  },
+  "items": [
+   {
+    "assignmentId": "dccc14c2-5ec1-4aef-85e1-e4f152566e82",
+    "userId": "20b9f687-8b9a-41b9-a677-ec6d55fe2de2",
+    "userName": "Messina, Alberto",
+    "unitId": "3e55922c-db35-5a56-ab9b-f86b4474c390",
+    "unitName": "Direzione Tesoreria e Mercati",
+    "title": "Analisi dei dati per il settore bancario",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "DA_INIZIARE"
+   },
+   {
+    "assignmentId": "0df30449-bb8b-42ee-95de-015f19d4d1be",
+    "userId": "20b9f687-8b9a-41b9-a677-ec6d55fe2de2",
+    "userName": "Messina, Alberto",
+    "unitId": "3e55922c-db35-5a56-ab9b-f86b4474c390",
+    "unitName": "Direzione Tesoreria e Mercati",
+    "title": "Conformità MiFID II per i servizi di investimento",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "b6fd0772-b957-4b65-b46e-dce581e55fdc",
+    "userId": "20b9f687-8b9a-41b9-a677-ec6d55fe2de2",
+    "userName": "Messina, Alberto",
+    "unitId": "3e55922c-db35-5a56-ab9b-f86b4474c390",
+    "unitName": "Direzione Tesoreria e Mercati",
+    "title": "Da principiante ad esperto di analisi dati",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "f66f4273-4400-4c99-9802-0fbfd1ab181b",
+    "userId": "20b9f687-8b9a-41b9-a677-ec6d55fe2de2",
+    "userName": "Messina, Alberto",
+    "unitId": "3e55922c-db35-5a56-ab9b-f86b4474c390",
+    "unitName": "Direzione Tesoreria e Mercati",
+    "title": "Fondamenti di gestione del portafoglio",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "DA_INIZIARE"
+   },
+   {
+    "assignmentId": "c6e95d64-599f-4f6a-9872-bb2e063bf6d2",
+    "userId": "20b9f687-8b9a-41b9-a677-ec6d55fe2de2",
+    "userName": "Messina, Alberto",
+    "unitId": "3e55922c-db35-5a56-ab9b-f86b4474c390",
+    "unitName": "Direzione Tesoreria e Mercati",
+    "title": "Gestione del rischio di mercato",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "8d57790e-902c-438e-83f1-4a8d68ae106f",
+    "userId": "20b9f687-8b9a-41b9-a677-ec6d55fe2de2",
+    "userName": "Messina, Alberto",
+    "unitId": "3e55922c-db35-5a56-ab9b-f86b4474c390",
+    "unitName": "Direzione Tesoreria e Mercati",
+    "title": "Sviluppo competenze di leadership per team leader",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   }
+  ]
+ }
+}

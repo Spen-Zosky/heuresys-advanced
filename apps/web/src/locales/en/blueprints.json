@@ -462,7 +462,7 @@
       "sottoprocessoDi": "Subprocess of “{{nome}}”",
       "modello": "Model process: {{nome}}",
       "tabs": {
-        "descrizione": "Description",
+        "descrizione": "Process card",
         "attivita": "Activities",
         "unita": "Units and roles",
         "fasi": "Phases",
@@ -471,7 +471,8 @@
         "indicatori": "Indicators and skills",
         "collegati": "Approvals and projects",
         "classificazione": "Classification",
-        "tempi": "Timing"
+        "tempi": "Timing",
+        "blocchi": "Blocks"
       },
       "scopo": "Purpose",
       "senzaScopo": "The purpose of the process is not described.",
@@ -543,7 +544,7 @@
       "titolo": "Process × unit matrix",
       "scheda": "Process × unit matrix",
       "elenco": "List",
-      "spiega": "R = responsible (filled), E = executing (gray), C = consulted (dashed), I = informed (light). The E/C column counts executing and consulted units. Hover a column header for the unit's full name; click a process code to open its sheet.",
+      "spiega": "R = responsible (filled), the number = how many activities the unit performs (gray), C = consulted (dashed), I = informed (light). The E/C column counts executing and consulted units. Hover a column header for the unit's full name; click a process code to open its sheet.",
       "numeri": "{{processi}} processes and {{sottoprocessi}} subprocesses · {{unita}} units involved · {{celle}} participations",
       "processo": "Process",
       "eC": "E/C",
@@ -657,6 +658,94 @@
           "descrizione": "The activity and the item overlap only in part: each does something the other does not."
         }
       }
+    },
+    "viste": {
+      "mappa": "Overview map",
+      "grafo": "Relationship graph",
+      "mappaNota": "The processes by area. Each box shows who is accountable and how much work it holds; the bar at the bottom shows the subprocesses, as wide as their activities. Double-click a box to open the process.",
+      "grafoNota": "How processes hand work to each other: a solid arrow means one process feeds another, a dashed one that it controls it. Click a process to highlight its links; double-click to open it.",
+      "ariaMappa": "Overview map of the processes",
+      "ariaGrafo": "Graph of the relationships between processes",
+      "errore": "Could not load the process map.",
+      "vuota": "The tenant has no processes to draw yet.",
+      "conteggi": "{{sotto}} subprocesses · {{attivita}} activities · {{indicatori}} indicators",
+      "legendaAlimenta": "feeds",
+      "legendaControlla": "controls",
+      "legendaScelto": "links of the selected process",
+      "senzaArea": "No area",
+      "relazione": "{{da}} {{tipo}} {{a}}",
+      "sottoprocessoBarra_one": "{{nome}}: 1 activity",
+      "sottoprocessoBarra_other": "{{nome}}: {{count}} activities"
+    },
+    "corsie": {
+      "legendaAgente": "an agent prepares the work",
+      "esito": "outcome",
+      "fine": "end of the process",
+      "versoProcesso": "to {{nome}}",
+      "ritorno": "a step back is dashed",
+      "siglaAgente": "AI"
+    },
+    "blocchi": {
+      "nota": "The process by subprocess: one column each, with its activities from top to bottom. The border color shows the nature of the activity. Double-click a block to open it.",
+      "aria": "Blocks of the process {{nome}}",
+      "responsabile": "Accountable: {{chi}}",
+      "uscita": "produces: {{cosa}}"
+    },
+    "card": {
+      "finalita": "Purpose",
+      "areaTipo": "Area and type",
+      "inizio": "Start",
+      "fine": "End",
+      "nonComprende": "Out of scope",
+      "attivatori": "Triggered by",
+      "beneficiari": "Beneficiaries",
+      "ingressi": "Inputs",
+      "uscite": "Outputs",
+      "decisioni": "Decisions",
+      "chiDecide": "Who decides",
+      "inBaseA": "Based on",
+      "rischi": "Risks and controls",
+      "rischio": "Risk",
+      "controllo": "Control",
+      "livello": "Line",
+      "chi": "Who",
+      "indicatori": "Process indicators",
+      "indicatore": "Indicator",
+      "formula": "Formula",
+      "misura": "Measure",
+      "frequenza": "Frequency",
+      "direzione": "Direction",
+      "norme": "Regulations",
+      "riferimento": "Reference",
+      "cheCosaImpone": "What it requires",
+      "relazioni": "Relationships with other processes",
+      "eccezioni": "Exceptions",
+      "competenze": "Skills needed",
+      "fonti": "Sources",
+      "numeri": {
+        "sottoprocessi": "subprocesses",
+        "attivita": "activities",
+        "decisioni": "decisions",
+        "controlli": "controls",
+        "indicatori": "indicators",
+        "agente": "activities with an agent"
+      },
+      "nessuna": "None",
+      "filiali": "Branches (all)"
+    },
+    "attivitaDettaglio": {
+      "descrizione": "What is done",
+      "natura": "Nature",
+      "ingressi": "Inputs",
+      "uscite": "Outputs",
+      "sistemi": "Systems",
+      "consultate": "Consulted units",
+      "informate": "Informed units",
+      "decisione": "Decision",
+      "esiti": "Outcomes",
+      "prosegueCon": "continues with {{dove}}",
+      "agente": "What the agent prepares",
+      "agenteNota": "The agent prepares and flags; the person decides and writes."
     }
   }
 }

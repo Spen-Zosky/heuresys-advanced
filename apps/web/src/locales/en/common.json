@@ -948,6 +948,56 @@
       "active": "Active",
       "archived": "Archived",
       "deprecated": "Superseded"
+    },
+    "processArea": {
+      "GOVERNO": "Governance",
+      "OPERATIONS": "Operations",
+      "MARKETING_COMMERCIALE_SERVIZIO": "Marketing, sales and service",
+      "SUPPORTO": "Support"
+    },
+    "processKind": {
+      "PRIMARIO": "Core",
+      "DI_SUPPORTO": "Support",
+      "DIREZIONALE": "Management"
+    },
+    "processStepNature": {
+      "OPERATIVA": "Operational",
+      "DECISIONE": "Decision",
+      "CONTROLLO": "Control",
+      "COMUNICAZIONE": "Communication"
+    },
+    "processRelationKind": {
+      "ALIMENTA": "Feeds",
+      "DIPENDE_DA": "Depends on",
+      "CONTROLLA": "Controls",
+      "E_CONTROLLATO_DA": "Is controlled by"
+    },
+    "processControlLevel": {
+      "PRIMO": "First line",
+      "SECONDO": "Second line",
+      "TERZO": "Third line"
+    },
+    "processFrequency": {
+      "GIORNALIERA": "Daily",
+      "SETTIMANALE": "Weekly",
+      "MENSILE": "Monthly",
+      "TRIMESTRALE": "Quarterly",
+      "SEMESTRALE": "Half-yearly",
+      "ANNUALE": "Yearly"
+    },
+    "processIndicatorDirection": {
+      "PIU_ALTO_MEGLIO": "Higher is better",
+      "PIU_BASSO_MEGLIO": "Lower is better",
+      "NELLA_SOGLIA": "Within the threshold"
+    },
+    "processSourceKind": {
+      "APQC_GENERALE": "APQC cross-industry",
+      "APQC_BANKING": "APQC Banking",
+      "ABI_LAB": "ABI Lab",
+      "NORMA": "Regulation",
+      "VIGILANZA": "Supervision",
+      "LINEE_GUIDA": "Guidelines",
+      "ALTRO": "Other"
     }
   },
   "masked": "withheld for your profile",

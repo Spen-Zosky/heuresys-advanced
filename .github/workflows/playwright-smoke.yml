@@ -319,7 +319,7 @@ jobs:
       # Le spec che la PR aggiunge o cambia girano QUI, sulla PR (2026-11-17): la suite
       # integrale e' solo a mano e cade spesso al preflight per carico della macchina, quindi
       # una spec nuova poteva entrare in main senza aver girato mai. Si confrontano gli alberi
-      # della base e della PR (checkout shallow: niente merge-base, basta il diff fra alberi).
+      # della base e della PR (HEAD^1 del merge ref, non main di adesso).
       - name: Run the E2E specs this PR adds or changes
         if: github.event_name == 'pull_request'
         working-directory: apps/web
@@ -330,8 +330,12 @@ jobs:
           # eseguiti invece di fallire quando una PR tocca quel file.
           E2E_RICERCA_SEMANTICA: "0"
         run: |
-          git fetch --no-tags --depth=1 origin "$BASE_REF"
-          specs=$(git diff --name-only --diff-filter=AM FETCH_HEAD HEAD -- tests/e2e | grep -E '\.spec\.ts$' | grep -v 'smoke-5-personas' | sed 's|^apps/web/||' || true)
+          # HEAD e' il merge ref, congelato all'evento: il suo primo genitore e' la base di
+          # ALLORA. Si confronta con quello e non con main di adesso (FETCH_HEAD, a due punti),
+          # che con ore di coda include le spec cambiate da altri nel frattempo.
+          git fetch --no-tags --depth=2 origin "$GITHUB_SHA" || git fetch --no-tags --depth=2 origin "$BASE_REF"
+          if git rev-parse -q --verify 'HEAD^2' >/dev/null; then base='HEAD^1'; else git fetch --no-tags --depth=1 origin "$BASE_REF"; base=$(git merge-base FETCH_HEAD HEAD 2>/dev/null || echo FETCH_HEAD); fi
+          specs=$(git diff --name-only --diff-filter=AM "$base" HEAD -- tests/e2e | grep -E '\.spec\.ts$' | grep -v 'smoke-5-personas' | sed 's|^apps/web/||' || true)
           if [ -z "$specs" ]; then echo "nessuna spec E2E nuova o cambiata"; exit 0; fi
           echo "spec della PR:"; echo "$specs"
           pnpm exec playwright test $specs --reporter=list,html

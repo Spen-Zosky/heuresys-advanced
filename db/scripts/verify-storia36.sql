@@ -7973,7 +7973,28 @@ BEGIN
     BEGIN
       UPDATE sys.sys_interviews SET interview_status = 'CANCELLED'
        WHERE interview_metadata->>'storia36' = 'C13' AND interview_status = 'SCHEDULED';
-      IF NOT FOUND THEN RAISE EXCEPTION 'ST_NO_BAIT'; END IF;
+      IF NOT FOUND THEN
+        -- (2026-12-13) Nessun colloquio in agenda è uno stato legittimo del
+        -- ciclo notturno: quando tutti i candidati in gara hanno svolto il
+        -- finale e aspettano l'offerta (selezioni_in_corso.sql, passi 5 e 7)
+        -- non c'è niente da annullare. La violazione allora si costruisce
+        -- portando in colloquio una candidatura di una selezione aperta che
+        -- non ha né un colloquio in agenda né un finale svolto.
+        UPDATE sys.sys_candidate_applications SET application_stage = 'INTERVIEWING'
+         WHERE application_id = (
+           SELECT ap.application_id
+             FROM sys.sys_job_requisitions rq
+             JOIN sys.sys_job_postings jp ON jp.posting_requisition_id = rq.requisition_id
+             JOIN sys.sys_candidate_applications ap ON ap.application_posting_id = jp.posting_id
+            WHERE rq.requisition_metadata->>'storia36' = 'C13' AND rq.requisition_status = 'OPEN'
+              AND ap.application_stage <> 'INTERVIEWING'
+              AND NOT EXISTS (SELECT 1 FROM sys.sys_interviews i
+                               WHERE i.interview_application_id = ap.application_id
+                                 AND (i.interview_status = 'SCHEDULED'
+                                      OR (i.interview_kind = 'FINAL' AND i.interview_status = 'COMPLETED')))
+            ORDER BY ap.application_id LIMIT 1);
+        IF NOT FOUND THEN RAISE EXCEPTION 'ST_NO_BAIT'; END IF;
+      END IF;
       PERFORM staging.storia36_check_c13d();
       RAISE EXCEPTION 'ST_NOT_FIRED';
     EXCEPTION WHEN OTHERS THEN

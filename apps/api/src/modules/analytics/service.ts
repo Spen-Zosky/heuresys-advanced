@@ -9,6 +9,7 @@ import { pool } from "../../db/client.js";
 import { scopeTierOf } from "../../lib/scope/domains.js";
 import { masksUnderPlatformMandate, LIVELLO_VERTICE } from "../../lib/scope/mask.js";
 import { chainLevelOf, unitaEntroLivello } from "../../lib/scope/org.js";
+import { perimetroDiSquadra } from "../../lib/scope/squadra-vuota.js";
 import type { ActorContext } from "../../lib/actor.js";
 
 export type { ActorContext };
@@ -55,7 +56,7 @@ async function buildScope(
   return {
     kind,
     tenantId,
-    filter: { tenantId, teamPositionIds, isPlatformScope: isPlatform },
+    filter: { tenantId, teamPositionIds: perimetroDiSquadra(kind === "TEAM", teamPositionIds), isPlatformScope: isPlatform },
   };
 }
 

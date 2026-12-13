@@ -16,7 +16,7 @@
     },
     "explain": {
       "title": "Explainable by design",
-      "body": "Every recommendation (succession, flight-risk, gap) is deterministic and auditable before a regulator. No black-box."
+      "body": "Every recommendation states the facts it rests on, the date of the data and what is not known: a judgment that has not passed a test on the data stays switched off. No black-box."
     },
     "position": {
       "title": "Position-centric model",

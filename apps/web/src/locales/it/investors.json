@@ -29,7 +29,7 @@
   "wedges": {
     "title": "Perché Heuresys",
     "esco": { "title": "ESCO-native, aperta", "body": "Standard pubblico EU: nessun lock-in proprietario, benchmarking cross-country, interoperabilità con il mercato del lavoro europeo." },
-    "explain": { "title": "Spiegabile per costruzione", "body": "Ogni raccomandazione (successione, flight-risk, gap) è deterministica e auditabile davanti a un regolatore. Niente black-box: il vantaggio più sottovalutato." },
+    "explain": { "title": "Spiegabile per costruzione", "body": "Ogni raccomandazione dichiara i fatti su cui poggia, la data del dato e ciò che non si sa: un giudizio che non ha superato una prova sui dati resta spento. Niente black-box: il vantaggio più sottovalutato." },
     "position": { "title": "Modello position-centric", "body": "La posizione è entità prima: org-design e legame struttura↔processo↔competenza che gli ERP servono a costi proibitivi." },
     "govern": { "title": "Governo del dato personale, con un meccanismo e non una promessa", "body": "Ogni tabella che contiene dati di una persona è dichiarata in un registro interno alla piattaforma, con la propria classe di dato e la propria strategia di cancellazione; dove è dichiarata una finestra di conservazione, un processo notturno la applica leggendo quel registro. Le richieste degli interessati hanno un percorso applicativo, non una casella di posta." }
   },

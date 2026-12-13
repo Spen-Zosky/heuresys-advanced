@@ -131,10 +131,12 @@ describe("/v1/matching — F3 org-axis isolation (ADR-0027, D-50)", () => {
 
   /* ============================ POSITIVE (in sub-tree) ============================ */
 
-  it("paolo (MANAGER) CAN read his report tommaso's matches on every per-target endpoint → 200", async () => {
+  it("giro 2: paolo (MANAGER) NON legge più le persone simili del suo collaboratore tommaso → 403", async () => {
+    // Prima del giro 2 il capo le leggeva (200): è una somiglianza di competenze, spenta per le
+    // compatibilità di un'altra persona al giro 1 e ora ristretta ai mandati HR e alla piattaforma.
     for (const suffix of PER_TARGET_ENDPOINTS) {
       const r = await readMatch(suite.app, paolo, tommaso.userId, suffix);
-      expect(r.statusCode, `paolo → tommaso/${suffix}`).toBe(200);
+      expect(r.statusCode, `paolo → tommaso/${suffix}`).toBe(403);
     }
   });
 

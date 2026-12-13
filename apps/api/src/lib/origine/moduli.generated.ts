@@ -499,11 +499,39 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_content_documents"
     ]
   },
+  "contesti": {
+    "prefissi": [
+      "/v1/contesti"
+    ],
+    "tabelle": [
+      "sys_agent_signals",
+      "sys_attendance",
+      "sys_flight_risk_scores",
+      "sys_job_requisitions",
+      "sys_organization_units",
+      "sys_overtime",
+      "sys_performance_reviews",
+      "sys_positions",
+      "sys_pulse_checks",
+      "sys_skill_gap_scores",
+      "sys_talent_scores",
+      "sys_tenancies",
+      "sys_user_certifications",
+      "sys_user_contracts",
+      "sys_user_demographics",
+      "sys_user_employment",
+      "sys_user_learning_assignments",
+      "sys_user_position_assignments",
+      "sys_users",
+      "v_critical_role_coverage_live"
+    ]
+  },
   "dashboard": {
     "prefissi": [
       "/v1/dashboard"
     ],
     "tabelle": [
+      "sys_agent_signals",
       "sys_approval_requests",
       "sys_assessments",
       "sys_auth_credentials",
@@ -519,6 +547,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_learning_paths",
       "sys_organization_unit_processes",
       "sys_organization_units",
+      "sys_position_skill_requirements",
       "sys_positions",
       "sys_skills",
       "sys_tenancies",
@@ -532,7 +561,8 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_user_position_assignments",
       "sys_user_skills",
       "sys_user_timeline_events",
-      "sys_users"
+      "sys_users",
+      "v_positions_with_critical_skill_gap"
     ]
   },
   "data-classification": {

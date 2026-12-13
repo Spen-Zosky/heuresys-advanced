@@ -20,7 +20,7 @@ import { loginRaw } from "./helpers/login.js";
 import { pool, closePool } from "../src/db/client.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 import { cockpitService, spia, spiaObiettivo } from "../src/modules/cockpit/service.js";
-import { PERSONE_SENZA_MODELLO, holderScope } from "../src/modules/cockpit/repository.js";
+import { PERSONE_SENZA_MODELLO, VALUTAZIONI, holderScope } from "../src/modules/cockpit/repository.js";
 import type { CockpitIndicator, CockpitRolesResponse, CockpitTodayResponse } from "@heuresys/shared";
 
 interface S { cookies: Map<string, string>; tenantId: string }
@@ -426,6 +426,65 @@ describe("/v1/cockpit integration", () => {
     expect(coperte?.denominator).toBe(body.headcount.activePositions);
   });
 
+  it("UNITÀ: posizioni critiche e lacune di competenza contano le sole posizioni del perimetro", async () => {
+    // Collaudo dal vivo del 13/12/2026: un position_id non qualificato dentro il filtro del
+    // perimetro si leggeva come la colonna della sottoquery, e i quattro strumenti davano i
+    // numeri di tutta la banca in ogni cockpit di unità.
+    const unita = await sottoalbero("DIV-CRED");
+    const { body } = await oggiDi("DIV-CRED");
+    const cop = await pool.query<{ pronte: string; senza: string; tutte: string }>(
+      `SELECT count(*) FILTER (WHERE v.best_readiness = 'READY_NOW') AS pronte,
+              count(*) FILTER (WHERE v.candidates = 0) AS senza, count(*) AS tutte
+         FROM sys.v_critical_role_coverage_live v JOIN sys.sys_positions p ON p.position_id = v.position_id
+        WHERE v.tenant_id = $1 AND p.position_organization_unit_id = ANY($2::uuid[])`, [s.tenantId, unita]);
+    const gap = await pool.query<{ manca: string; misurabili: string; cieche: string; tutte: string }>(
+      `SELECT count(*) FILTER (WHERE NOT cieca AND requisiti_critici_mancanti > 0) AS manca,
+              count(*) FILTER (WHERE NOT cieca) AS misurabili, count(*) FILTER (WHERE cieca) AS cieche,
+              count(*) AS tutte
+         FROM sys.v_positions_with_critical_skill_gap
+        WHERE tenant_id = $1 AND organization_unit_id = ANY($2::uuid[])`, [s.tenantId, unita]);
+    const c = cop.rows[0]!; const g = gap.rows[0]!;
+    const atteso: Record<string, [number, number]> = {
+      "HR.TAL.CRITICAL_READY_NOW": [Number(c.pronte), Number(c.tutte)],
+      "HR.TAL.CRITICAL_NO_SUCCESSOR": [Number(c.senza), Number(c.tutte)],
+      "HR.COM.CRITICAL_GAP_POSITIONS": [Number(g.manca), Number(g.misurabili)],
+      "HR.COM.POSITIONS_WITHOUT_REQUIREMENTS": [Number(g.cieche), Number(g.tutte)],
+    };
+    let visti = 0;
+    let uguali = 0;
+    for (const [code, [num, den]] of Object.entries(atteso)) {
+      const i = body.items.find((x) => x.code === code);
+      if (!i) continue; // non tutti i modelli di unità portano tutti e quattro gli strumenti
+      visti++;
+      expect(i.numerator ?? 0, code).toBe(num);
+      expect(i.denominator, code).toBe(den);
+      // il cockpit dell'unità non deve ridire il tenant (revisione di #810, R8)
+      const tutto = oggi.items.find((x) => x.code === code);
+      if (tutto && tutto.numerator === i.numerator && tutto.denominator === i.denominator) uguali++;
+    }
+    expect(visti).toBeGreaterThan(0);
+    if (uguali === visti) console.warn("UNITÀ: i numeri dei Crediti coincidono con quelli del tenant in questo database, prova debole");
+  });
+
+  it("SOGLIE: negli obiettivi «più basso è meglio» il limite accettabile sta sopra l'obiettivo e l'eccellenza sotto", async () => {
+    // collaudo dal vivo del 13/12/2026 e migrazione delle soglie girate (revisione di #810, R7)
+    const r = await pool.query<{ n: string }>(
+      `SELECT count(*) AS n FROM sys.sys_kpi_targets t
+         JOIN sys.sys_kpi_definitions k ON k.kpi_definition_id = t.kpi_target_kpi_id
+        WHERE t.kpi_target_tenant_id = $1 AND k.kpi_definition_polarity = 'LOWER_IS_BETTER'
+          AND t.kpi_target_metadata->>'allinea' = 'R'
+          AND coalesce(t.kpi_target_minimum_value, t.kpi_target_target_value) <= t.kpi_target_target_value
+          AND coalesce(t.kpi_target_stretch_value, t.kpi_target_target_value) >= t.kpi_target_target_value
+          AND (t.kpi_target_minimum_value < t.kpi_target_target_value
+               OR t.kpi_target_stretch_value > t.kpi_target_target_value)`, [s.tenantId]);
+    expect(Number(r.rows[0]?.n)).toBe(0);
+    // e il cockpit legge il limite come tale: oltre il limite è avviso
+    const { body } = await oggiDi("DIV-CRED");
+    for (const k of body.unitKpis.filter((x) => x.polarity === "LOWER_IS_BETTER" && x.minimum !== null && x.minimum > x.target)) {
+      expect(spiaObiettivo((k.minimum ?? k.target) + 1, k.polarity, k.target, k.minimum, k.stretch), k.kpiCode).toBe("AVVISO");
+    }
+  });
+
   it("UNITÀ: senza un modello agganciato il ruolo mostra gli strumenti delle persone che si restringono al perimetro", async () => {
     const { body } = await oggiDi("DIV-CRED");
     if (body.ghost?.modelCode !== null) return; // con il modello agganciato (C3) vale la prova del modello
@@ -533,10 +592,38 @@ describe("/v1/cockpit integration", () => {
       expect(hr.body.headcount.activePeople).toBe(oggi.headcount.activePeople);
       expect(hr.body.unitKpis).toEqual([]);
     }
+    // gli interventi stanno nel cockpit di tutto il tenant, non in quello di un'unità (N7)
+    if (capo.statusCode === 200) expect(capo.body.interventions).toEqual([]);
     expect(oggi.ghost).toBeNull();
     const ignoto = await oggiDi("NON-ESISTE");
     expect(ignoto.statusCode).toBe(404);
   });
+
+  it("GRUPPO PICCOLO: con le valutazioni mascherate, in un'unità di poche persone la loro quota non si mostra", async () => {
+    const pa = await csrfLogin(PIATTAFORMA);
+    const aperte = await pool.query<{ code: string }>(
+      `SELECT ghost_unit_code AS code FROM sys.sys_ghost_units
+        WHERE ghost_unit_tenant_id = $1 AND ghost_unit_valid_to IS NULL ORDER BY ghost_unit_code`, [s.tenantId]);
+    let piccoli = 0;
+    for (const { code } of aperte.rows) {
+      const url = `/v1/cockpit/oggi?tenantId=${s.tenantId}&ghost=${encodeURIComponent(code)}`;
+      const r = await suite.app.inject({ method: "GET", url, headers: { cookie: pa.cookie } });
+      expect(r.statusCode, code).toBe(200);
+      const b = r.json() as CockpitTodayResponse;
+      if (!b.ghost?.scoped) continue;
+      const piccolo = b.headcount.activePeople < 5;
+      if (piccolo) piccoli++;
+      for (const i of b.items.filter((x) => VALUTAZIONI.has(x.code))) {
+        expect(i.missingReason === "GRUPPO_TROPPO_PICCOLO", `${code} ${i.code}`).toBe(piccolo);
+        if (piccolo) expect(i.value, `${code} ${i.code}`).toBeNull();
+      }
+      // chi ha il mandato HR le vede sempre (I20)
+      const hr = await oggiDi(code);
+      for (const i of hr.body.items) expect(i.missingReason, `${code} ${i.code}`).not.toBe("GRUPPO_TROPPO_PICCOLO");
+    }
+    // senza un'unità di poche persone la prova non avrebbe guardato niente (revisione di #810, R9)
+    if (piccoli === 0) console.warn("GRUPPO PICCOLO: nessuna unità sotto le 5 persone in questo database, prova debole");
+  }, 120_000);
 
   it("COME LO VEDE: chi tiene il ruolo è chi dirige un'unità in testa al perimetro, e vede la sola sua catena", async () => {
     const capo = await oggiDi("CAPO-FILIALE-DIV-RETAIL");

@@ -2,9 +2,9 @@
 
 Lista viva dei criteri con cui si giudica ogni pagina, ogni sezione e ogni dato del frontend di heuresys-advanced. La usa la skill `collaudo-frontend` nel processo B (collaudo dal codice) e nel processo C; il processo A ne usa gli identificativi per classificare ciò che trova. La lista non si consulta a campione: nel processo B ogni criterio si applica a ogni pagina del perimetro, e dove non si applica si scrive perché.
 
-Criteri attivi: 158
+Criteri attivi: 165
 
-Ultimo aggiornamento: 2026-12-07 (prima versione, thread «Estendere la skill di collaudo del frontend»; NV-07 affinato e NV-09, NV-10, NV-11 nuovi dal thread «Proporre una navigazione coerente fra pagine»; PC-11 e PC-12 nuovi dal thread «Limitare Il mio spazio ai dati dell'utente»).
+Ultimo aggiornamento: 2026-12-13 (MK-08, MK-09, MK-10, AC-06, AC-07, AC-08, AC-09 dal thread «Riscrivere la landing page di Heuresys»; prima versione il 2026-12-07, thread «Estendere la skill di collaudo del frontend»; NV-07 affinato e NV-09, NV-10, NV-11 nuovi dal thread «Proporre una navigazione coerente fra pagine»; PC-11 e PC-12 nuovi dal thread «Limitare Il mio spazio ai dati dell'utente»).
 
 ## Come è fatto un criterio
 
@@ -816,6 +816,30 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Difetto tipico:** landmark annidati, titolo h1 mancante.
 - **Origine:** classi K03 e K13 del 2026-11-23.
 
+### AC-06 · Un movimento che dura si può fermare
+- **Domanda:** un'animazione che parte da sola e dura più di cinque secondi ha un comando visibile per metterla in pausa, si ferma con «riduci movimento» e smette di girare fuori vista?
+- **Difetto tipico:** lo schema animato della landing girava a ciclo continuo senza un pulsante di pausa (WCAG 2.2.2, livello A) (/).
+- **Nel codice:** un ciclo `while`/`requestAnimationFrame` o un'animazione CSS `infinite` senza stato di pausa né `prefers-reduced-motion`.
+- **Origine:** revisione di design indipendente del 2026-12-13, thread «Riscrivere la landing page di Heuresys» (rilievo I2).
+
+### AC-07 · Il testo di un disegno resta leggibile al telefono
+- **Domanda:** il testo dentro un SVG o un'immagine che si rimpicciolisce con lo schermo resta almeno a 12 px a 390 px di larghezza, oppure il suo messaggio è ripetuto in testo HTML leggibile?
+- **Difetto tipico:** a 390 px le etichette dello schema degli agenti scendevano a 6-7,6 px (/).
+- **Nel codice:** `<svg viewBox=…>` largo il 100% con `font-size` fissi di 10-12 unità.
+- **Origine:** revisione di design indipendente del 2026-12-13, thread «Riscrivere la landing page di Heuresys» (rilievo I1).
+
+### AC-08 · Un modulo dice che cosa non va, campo per campo
+- **Domanda:** un invio sbagliato mostra accanto a ogni campo un messaggio scritto (non solo `aria-invalid` o un bordo), il consenso mancante lo dice, l'esito è annunciato (`role="status"` o `role="alert"`) e i campi hanno `autocomplete`?
+- **Difetto tipico:** il modulo «Prenota una demo» non diceva niente a un invio vuoto e senza il consenso il clic non faceva nulla (/, /demo, /investors).
+- **Nel codice:** `aria-invalid={!!errors.x}` senza un testo d'errore; nessun `errorText`; nessun `role` sull'esito.
+- **Origine:** revisione di design indipendente del 2026-12-13, thread «Riscrivere la landing page di Heuresys» (rilievo B1).
+
+### AC-09 · Un collegamento non contiene un pulsante
+- **Domanda:** ogni invito è un solo elemento interattivo (`Button asChild` con dentro il collegamento), e non un `<a>` che avvolge un `<button>`?
+- **Difetto tipico:** tre inviti della landing erano un `<a>` con dentro un `<Button>`: HTML non valido e due pressioni di Tab per ciascuno (/).
+- **Nel codice:** `<a …><Button>` o `<Link …><Button>`.
+- **Origine:** revisione di design indipendente del 2026-12-13, thread «Riscrivere la landing page di Heuresys» (rilievo I5).
+
 ## RS — Riservatezza e permessi
 
 ### RS-01 · Dati sensibili mascherati anche negli aggregati
@@ -913,6 +937,24 @@ Un criterio può rimandare a una regola già scritta nel repo (R1-R7 di `docs/kb
 - **Nel codice:** `localStorage` usato per appunti di revisione; testi segnaposto rivolti a chi sviluppa; componenti di revisione senza `useCan(...)`.
 - **Origine:** collaudo B del 2026-12-07, gruppo ORGANIZZAZIONE (/projects/ispeziona, /tenant-processes/ispeziona).
 
+### MK-08 · Una pagina pubblica ha una hero vera, con il logo
+- **Domanda:** la prima schermata di una pagina pubblica (landing, investitori, demo) apre con il logo ufficiale in evidenza, il titolo che dice che cosa è il prodotto, l'invito principale e un elemento che lo fa vedere al lavoro, e non con un titolo centrato su fondo vuoto?
+- **Difetto tipico:** la landing di giugno apriva con un titolo e un pulsante centrati, il logo piccolo in testata e nessuna immagine o schema: «manca una vera e propria hero section con il logo e questo non va bene» (/).
+- **Nel codice:** la prima `section` della pagina senza logo né illustrazione; il logo solo nell'`header`.
+- **Origine:** Enzo, 2026-12-13 17:57 Roma, thread «Riscrivere la landing page di Heuresys».
+
+### MK-09 · Il logo è quello ufficiale
+- **Domanda:** il logo mostrato è quello del file ufficiale (Exo 2 700 per tutte le lettere, corpo #2563EB, «y» #a855f7 anch'essa a 700) e il carattere Exo 2 è davvero caricato dalla pagina, invece di ripiegare su un carattere di sistema?
+- **Difetto tipico:** `HeuresysWordmark` in variante «default» disegna la «y» a peso 500 e il sito non carica Exo 2: il logo appare in un carattere qualunque con la «y» sottile; «quello giusto ha anche la y in grassetto» (/, /investors, /demo, /jobs).
+- **Nel codice:** `<HeuresysWordmark />` senza `variant="brand"`; nessun `Exo_2` di `next/font/google` nel modulo che lo mostra; `document.fonts` senza una faccia «Exo 2» caricata.
+- **Origine:** Enzo, 2026-12-13 18:03 Roma, thread «Riscrivere la landing page di Heuresys»; file ufficiale `ux-design/heuresys_uxix_brand_identity_bundle_v1/assets/logo/heuresys-wordmark.svg`.
+
+### MK-10 · Titolo e anteprima di condivisione nella lingua della pagina
+- **Domanda:** una pagina pubblica ha un titolo, una descrizione, un indirizzo canonico e i dati Open Graph propri, nella lingua in cui è mostrata, invece di ereditare quelli generici del layout?
+- **Difetto tipico:** la landing ereditava «Heuresys» e la descrizione «HRMS / BPM platform — admin console + employee self-service», in inglese anche sulla pagina italiana, senza Open Graph (/).
+- **Nel codice:** una `page.tsx` pubblica con `"use client"` in testa, quindi senza `metadata` o `generateMetadata`.
+- **Origine:** revisione di design indipendente del 2026-12-13, thread «Riscrivere la landing page di Heuresys» (rilievo B2).
+
 ---
 
 ## Registro delle aggiunte
@@ -973,3 +1015,10 @@ Una riga per ogni criterio aggiunto, corretto o ritirato dopo la prima versione:
 | 2026-12-07 | PC-10 | aggiunto: una voce personale mostra la persona, non il tutto | Enzo, 2026-12-07 19:07 UTC, thread «Rifare la pagina La mia posizione» | /me/org-chart |
 | 2026-12-07 | PC-11 | aggiunto: Il mio spazio mostra e gestisce solo il dominio e il perimetro della persona collegata | Enzo, 2026-12-07 19:11 UTC, thread «Limitare Il mio spazio ai dati dell'utente» | /me/org-chart, /me/matching, /me/team, /me/career/target |
 | 2026-12-07 | PC-12 | aggiunto: una proposta di carriera alla persona è una crescita professionale e retributiva, con motivo, distanza, salto e primo passo | Enzo, 2026-12-07 20:51 e 20:54 UTC, thread «Limitare Il mio spazio ai dati dell'utente» | /me/career/target, /me/career, /me/matching |
+| 2026-12-13 | MK-08 | aggiunto: una pagina pubblica ha una hero vera, con il logo | Enzo, 2026-12-13 17:57 Roma, thread «Riscrivere la landing page di Heuresys» | / |
+| 2026-12-13 | MK-09 | aggiunto: il logo è quello ufficiale, con la y a 700 ed Exo 2 caricato | Enzo, 2026-12-13 18:03 Roma, thread «Riscrivere la landing page di Heuresys» | /, /investors, /demo, /jobs |
+| 2026-12-13 | MK-10 | aggiunto: titolo e anteprima di condivisione nella lingua della pagina | revisione di design indipendente, 2026-12-13, thread «Riscrivere la landing page di Heuresys» | / |
+| 2026-12-13 | AC-06 | aggiunto: un movimento che dura si può fermare | revisione di design indipendente, 2026-12-13 | / |
+| 2026-12-13 | AC-07 | aggiunto: il testo di un disegno resta leggibile al telefono | revisione di design indipendente, 2026-12-13 | / |
+| 2026-12-13 | AC-08 | aggiunto: un modulo dice che cosa non va, campo per campo | revisione di design indipendente, 2026-12-13 | /, /demo, /investors |
+| 2026-12-13 | AC-09 | aggiunto: un collegamento non contiene un pulsante | revisione di design indipendente, 2026-12-13 | / |

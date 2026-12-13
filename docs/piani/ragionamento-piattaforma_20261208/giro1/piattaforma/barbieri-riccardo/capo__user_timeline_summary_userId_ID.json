@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Lombardi, Matteo",
+ "metodo": "GET",
+ "path": "/v1/user-timeline/summary?userId=ccaf1a08-0766-4735-80fe-9d46b050cd36",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T06:15:12.958Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: timeline:read",
+   "requestId": "329bf1ed-2247-4c49-ac43-afd65002ad7e"
+  }
+ }
+}

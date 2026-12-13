@@ -137,10 +137,21 @@ function SchedaFonte({ fonte, onApriPagina }: { fonte: Fonte; onApriPagina: (per
   return (
     <div className="flex flex-col gap-4 p-4 text-sm" data-testid="agente-ispettore-fonte">
       <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-        {t(fonte.tipo === "dato" ? "agente.fonteDato" : fonte.tipo === "regola" ? "agente.fonteRegola" : fonte.tipo === "documento" ? "agente.fonteDocumento" : "agente.fontePagina")}
+        {t(fonte.tipo === "dato" ? "agente.fonteDato" : fonte.tipo === "regola" ? "agente.fonteRegola" : fonte.tipo === "documento" ? "agente.fonteDocumento" : fonte.tipo === "web" ? "agente.fonteWeb" : "agente.fontePagina")}
       </p>
+      {fonte.tipo === "web" && <p className="text-xs text-muted-foreground" data-testid="agente-fonte-web-avviso">{t("agente.fonteWebAvviso")}</p>}
       {fonte.dettaglio ? <p className="whitespace-pre-wrap break-words leading-relaxed">{fonte.dettaglio}</p> : <p className="text-muted-foreground">{t("agente.fonteSenzaDettaglio")}</p>}
-      {fonte.percorso && (
+      {fonte.percorso && fonte.tipo === "web" && (
+        <div>
+          <Button variant="outline" size="sm" asChild data-testid="agente-fonte-apri-web">
+            <a href={fonte.percorso} target="_blank" rel="noopener noreferrer nofollow">
+              {t("agente.fonteApriWeb")}
+            </a>
+          </Button>
+          <p className="mt-2 break-all text-xs text-muted-foreground">{fonte.percorso}</p>
+        </div>
+      )}
+      {fonte.percorso && fonte.tipo !== "web" && (
         <div>
           <Button variant="outline" size="sm" onClick={() => onApriPagina(fonte.percorso as string)} data-testid="agente-fonte-apri-pagina">
             {t("agente.fonteApriPagina")}

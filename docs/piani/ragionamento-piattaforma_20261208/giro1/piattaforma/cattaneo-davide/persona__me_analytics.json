@@ -1,0 +1,140 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Cattaneo, Davide",
+ "metodo": "GET",
+ "path": "/v1/me/analytics",
+ "stato": 200,
+ "ms": 24,
+ "raccolto_il": "2026-12-08T06:18:08.309Z",
+ "corpo": {
+  "attendanceTrend": [
+   {
+    "month": "2024-12",
+    "regularHours": 75,
+    "overtimeHours": 1
+   },
+   {
+    "month": "2025-01",
+    "regularHours": 157.5,
+    "overtimeHours": 1
+   },
+   {
+    "month": "2025-02",
+    "regularHours": 112.5,
+    "overtimeHours": 1.5
+   },
+   {
+    "month": "2025-03",
+    "regularHours": 157.5,
+    "overtimeHours": 2.5
+   },
+   {
+    "month": "2025-04",
+    "regularHours": 135,
+    "overtimeHours": 2.5
+   },
+   {
+    "month": "2025-05",
+    "regularHours": 150,
+    "overtimeHours": 1
+   },
+   {
+    "month": "2025-06",
+    "regularHours": 112.5,
+    "overtimeHours": 5.5
+   },
+   {
+    "month": "2025-07",
+    "regularHours": 172.5,
+    "overtimeHours": 4.5
+   },
+   {
+    "month": "2025-08",
+    "regularHours": 97.5,
+    "overtimeHours": 1.5
+   },
+   {
+    "month": "2025-09",
+    "regularHours": 165,
+    "overtimeHours": 11.3
+   },
+   {
+    "month": "2025-10",
+    "regularHours": 172.5,
+    "overtimeHours": 4.5
+   },
+   {
+    "month": "2025-11",
+    "regularHours": 142.5,
+    "overtimeHours": 13
+   },
+   {
+    "month": "2025-12",
+    "regularHours": 142.5,
+    "overtimeHours": 5.5
+   },
+   {
+    "month": "2026-01",
+    "regularHours": 142.5,
+    "overtimeHours": 2.5
+   },
+   {
+    "month": "2026-02",
+    "regularHours": 127.5,
+    "overtimeHours": 3.5
+   },
+   {
+    "month": "2026-03",
+    "regularHours": 165,
+    "overtimeHours": 1
+   },
+   {
+    "month": "2026-04",
+    "regularHours": 135,
+    "overtimeHours": 2.5
+   },
+   {
+    "month": "2026-05",
+    "regularHours": 150,
+    "overtimeHours": 3.5
+   },
+   {
+    "month": "2026-06",
+    "regularHours": 150,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2026-07",
+    "regularHours": 172.5,
+    "overtimeHours": 5
+   },
+   {
+    "month": "2026-08",
+    "regularHours": 97.5,
+    "overtimeHours": 0.5
+   },
+   {
+    "month": "2026-09",
+    "regularHours": 165,
+    "overtimeHours": 2.5
+   },
+   {
+    "month": "2026-10",
+    "regularHours": 142.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2026-11",
+    "regularHours": 157.5,
+    "overtimeHours": 2.5
+   }
+  ],
+  "summary": {
+   "goalsCount": 7,
+   "skillsCount": 11,
+   "latestPerformanceRating": 4.9,
+   "leaveBalanceDays": 19
+  }
+ }
+}

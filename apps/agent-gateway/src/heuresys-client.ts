@@ -14,10 +14,13 @@
  */
 
 import type { StradaDelGiro } from "./strada-del-giro.js";
+import { ValoriLetti } from "./valori-letti.js";
 import { conOmissis, letturaDaConfermare, letturaNegata, type EsitiLetture } from "./omissis.js";
 
 /** ADR-0050 D5: lo stesso codice di `packages/shared/src/schemas/mfa.ts` (il gateway non dipende da shared). */
 const STEP_UP_REQUIRED_CODE = "STEP_UP_REQUIRED";
+/** R5b: la ricerca sul web dell'assistente nell'API (assistant-knowledge/web.ts). */
+export const PERCORSO_WEB = "/assistant-knowledge/web";
 
 export interface Session {
   cookieAccess: string;
@@ -126,6 +129,13 @@ export class HeuresysClient {
 
   /** Le letture del giro in corso, riuscite e negate (omissis.ts): servono al rifiuto deterministico. */
   private esiti: EsitiLetture | undefined;
+  /** R5b: i valori letti nel giro, che la domanda per il web non deve portare fuori (valori-letti.ts). */
+  private readonly valoriLetti = new ValoriLetti();
+
+  /** R5b: vero se la domanda per il web contiene un valore letto in questo giro. */
+  contieneValoreLetto(domanda: string): boolean {
+    return this.valoriLetti.contiene(domanda);
+  }
   private strada: StradaDelGiro | undefined;
 
   /** R3b del piano RAG: le letture del giro dicono da quale strada è arrivata la risposta. */
@@ -296,6 +306,8 @@ export class HeuresysClient {
     else this.scrittureFallite.length = 0; // una scrittura riuscita dopo un rifiuto lo supera
     const grezzi = (await res.json()) as unknown;
     if (lettura && !opzioni.catalogo && !opzioni.rilettura) this.strada?.lettura(path, grezzi);
+    // R5b: ciò che si è letto (anche nelle riletture) non esce nella domanda per il web; i risultati del web non contano.
+    if (lettura && !opzioni.catalogo && !path.startsWith(PERCORSO_WEB)) this.valoriLetti.aggiungi(grezzi);
     // A-14: l'origine del dato del modulo che ha risposto (nativo, importato, ibrido, misto),
     // legata alla risposta stessa: chi la passa all'agente la ritrova senza indovinarla.
     // I campi che l'API ha tolto tornano al loro posto come {omissis} (omissis.ts).

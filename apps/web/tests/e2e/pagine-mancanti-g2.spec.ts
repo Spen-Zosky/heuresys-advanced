@@ -9,6 +9,7 @@
  * (antonio.parisi) non ha le voci degli scenari e dell'abbinamento, e la guardia gli nega le pagine.
  */
 import { test, expect } from "@playwright/test";
+import { attendiPaginaSpenta } from "./spenti";
 
 import { storageStateFor } from "./fixtures";
 
@@ -17,7 +18,6 @@ const PAGINE = [
   { rotta: "/organization/teams", pagina: "teams-page", contenuto: ["teams-table", "teams-empty", "teams-filtered-empty"], errore: "teams-error" },
   { rotta: "/scenarios", pagina: "scenarios-page", contenuto: ["scenarios-table", "scenarios-empty"], errore: "scenarios-error" },
   { rotta: "/learning/paths", pagina: "learning-paths-page", contenuto: ["learning-paths-panel"], errore: "learning-paths-denied" },
-  { rotta: "/recruiting/matching", pagina: "recruiting-matching-page", contenuto: ["recruiting-matching-choose"], errore: "recruiting-matching-denied" },
   { rotta: "/agents/signals", pagina: "agent-signals-page", contenuto: ["agent-signals-table", "agent-signals-empty"], errore: "agent-signals-error" },
   { rotta: "/agents/conversations", pagina: "agent-conversations-page", contenuto: ["agent-conversations-table", "agent-conversations-empty"], errore: "agent-conversations-error" },
   { rotta: "/me/notifications", pagina: "me-notifications-page", contenuto: ["me-notification-preferences"], errore: "me-notifications-denied" },
@@ -38,6 +38,12 @@ test.describe("pagine mancanti della barra, gruppo 2 — con il mandato HR", () 
     });
   }
 
+  // Giro 1, voce G1-18 (giro1/ESITO.md): l'abbinamento interno mostrava a chi guida una struttura
+  // posti sotto il suo; è spento fino al giro 3 e la pagina dice perché.
+  test("/recruiting/matching è spenta e dice perché", async ({ page }) => {
+    await attendiPaginaSpenta(page, "/recruiting/matching", "COMPATIBILI_DI_ALTRI");
+  });
+
   test("un team si apre e mostra i suoi componenti", async ({ page }) => {
     await page.goto("/organization/teams");
     // RTL ha i team derivati dalla struttura (WS-4 R1b): il mandato HR li vede tutti.
@@ -51,7 +57,7 @@ test.describe("pagine mancanti della barra, gruppo 2 — con il mandato HR", () 
 test.describe("pagine mancanti della barra, gruppo 2 — senza permesso", () => {
   test.use({ storageState: storageStateFor("outsider") });
 
-  for (const rotta of ["/scenarios", "/recruiting/matching"] as const) {
+  for (const rotta of ["/scenarios"] as const) {
     test(`${rotta} non ha la voce e la guardia nega la pagina`, async ({ page }) => {
       await page.goto(rotta);
       await expect(page.getByTestId("page-no-access")).toBeVisible({ timeout: 30_000 });

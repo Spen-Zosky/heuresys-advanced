@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Cattaneo, Benedetta",
+ "metodo": "GET",
+ "path": "/v1/talent-review/fit?userId=20b9f687-8b9a-41b9-a677-ec6d55fe2de2",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T04:10:11.155Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: talent:read",
+   "requestId": "33ea3d20-eb69-4e59-86c2-4d43ee9d8959"
+  }
+ }
+}

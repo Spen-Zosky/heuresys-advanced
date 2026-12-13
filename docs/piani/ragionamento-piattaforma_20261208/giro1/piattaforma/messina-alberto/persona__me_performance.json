@@ -1,0 +1,63 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Messina, Alberto",
+ "metodo": "GET",
+ "path": "/v1/me/performance",
+ "stato": 200,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T06:27:58.705Z",
+ "corpo": {
+  "items": [
+   {
+    "type": "MID_YEAR",
+    "status": "COMPLETED",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-06-30",
+    "overallRating": 4.52,
+    "goalRating": 4.52,
+    "competencyRating": 4.62,
+    "potentialRating": "MEDIUM",
+    "performanceBox": 3,
+    "potentialBox": 2
+   },
+   {
+    "type": "ANNUAL",
+    "status": "COMPLETED",
+    "periodStart": "2025-01-01",
+    "periodEnd": "2025-12-31",
+    "overallRating": 4.03,
+    "goalRating": 4.13,
+    "competencyRating": 3.83,
+    "potentialRating": "HIGH",
+    "performanceBox": 3,
+    "potentialBox": 3
+   },
+   {
+    "type": "ANNUAL",
+    "status": "COMPLETED",
+    "periodStart": "2024-01-01",
+    "periodEnd": "2024-12-31",
+    "overallRating": 4.17,
+    "goalRating": 4.18,
+    "competencyRating": 3.85,
+    "potentialRating": "HIGH",
+    "performanceBox": 3,
+    "potentialBox": 2
+   },
+   {
+    "type": "ANNUAL",
+    "status": "COMPLETED",
+    "periodStart": "2023-01-01",
+    "periodEnd": "2023-12-31",
+    "overallRating": 4.5,
+    "goalRating": 4.5,
+    "competencyRating": 4.3,
+    "potentialRating": "MEDIUM",
+    "performanceBox": 3,
+    "potentialBox": 2
+   }
+  ],
+  "total": 4
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fabbri, Daniela",
+ "metodo": "GET",
+ "path": "/v1/performance-reviews?subjectUserId=ff58929e-7740-4529-b82d-8f3a36ad95cb",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:24:32.162Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: performance-review:read",
+   "requestId": "69c5547d-76bc-4e9d-ba72-055ada4d70aa"
+  }
+ }
+}

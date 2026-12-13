@@ -1,0 +1,228 @@
+{
+ "vista": "persona",
+ "profilo": "PROCESS_OWNER",
+ "chi": "Bianchi, Luca",
+ "metodo": "GET",
+ "path": "/v1/me/certifications",
+ "stato": 200,
+ "ms": 10,
+ "raccolto_il": "2026-12-08T04:13:19.447Z",
+ "corpo": {
+  "items": [
+   {
+    "userCertificationId": "69c59d80-62b0-4b0c-a9ee-6aeb877797d3",
+    "name": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+    "issuer": "INAIL",
+    "issuedDate": "2026-11-11",
+    "expiresDate": "2031-11-11",
+    "credentialId": null,
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "allinea": "N",
+     "validity_months": "60"
+    },
+    "createdAt": "2026-11-11T17:42:04.996Z",
+    "updatedAt": "2026-11-11T17:42:04.996Z"
+   },
+   {
+    "userCertificationId": "44dd807d-b0c4-5733-8a1b-8d976364400c",
+    "name": "Addetto primo soccorso - gruppo B (DM 388/2003)",
+    "issuer": "INAIL",
+    "issuedDate": "2026-07-12",
+    "expiresDate": "2029-07-30",
+    "credentialId": "ATT-30FDFFD624",
+    "documentUri": null,
+    "metadata": {
+     "storia36": "C4",
+     "rinnovo_di": "d04c6e2a-f1b1-54bd-be26-86bb10978911",
+     "progressivo": 1
+    },
+    "createdAt": "2026-08-08T15:08:23.224Z",
+    "updatedAt": "2026-08-08T15:08:23.224Z"
+   },
+   {
+    "userCertificationId": "6bdd202c-f0f3-481c-9ff9-2e0ddd3a407d",
+    "name": "Antiriciclaggio AML Specialist",
+    "issuer": "AICOM",
+    "issuedDate": "2026-02-24",
+    "expiresDate": "2028-09-30",
+    "credentialId": "CRED-f6c47756-8a56",
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "validity_months": "24",
+     "verification_status": "verified",
+     "legacy_employee_certification_id": "3162525d-a0c1-4173-b57a-63aa0e191d9f"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "45f03e9d-6667-4b15-8c2f-bbd7ac73f767",
+    "name": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+    "issuer": "INAIL",
+    "issuedDate": "2025-07-31",
+    "expiresDate": "2027-07-31",
+    "credentialId": "ATT-169581B3B4",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "origine": "000291",
+     "storia36": "C4",
+     "progressivo": 3
+    },
+    "createdAt": "2026-08-07T21:08:13.621Z",
+    "updatedAt": "2026-08-07T21:08:13.621Z"
+   },
+   {
+    "userCertificationId": "0b0619bb-57a8-45de-8d47-26a7e5a152de",
+    "name": "Sicurezza Base D.Lgs 81/08",
+    "issuer": "INAIL",
+    "issuedDate": "2024-08-17",
+    "expiresDate": "2027-10-22",
+    "credentialId": "CRED-f6c47756-273b",
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "validity_months": "60",
+     "verification_status": "unverified",
+     "legacy_employee_certification_id": "e44d0120-5c6b-4df9-94da-3327c55a1a87"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "64e86251-7473-5b1c-9d65-8c6a7bfb8e68",
+    "name": "Formazione dirigenti per la sicurezza (D.Lgs 81/08)",
+    "issuer": "INAIL",
+    "issuedDate": "2023-07-24",
+    "expiresDate": "2028-07-30",
+    "credentialId": "ATT-E159DED569",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 2
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "d04c6e2a-f1b1-54bd-be26-86bb10978911",
+    "name": "Addetto primo soccorso - gruppo B (DM 388/2003)",
+    "issuer": "INAIL",
+    "issuedDate": "2023-07-20",
+    "expiresDate": "2026-07-31",
+    "credentialId": "ATT-30FDFFD624",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 2
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "be472ce6-5dde-58ca-a572-b089e75ab251",
+    "name": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+    "issuer": "INAIL",
+    "issuedDate": "2023-07-18",
+    "expiresDate": "2025-07-31",
+    "credentialId": "ATT-D19ED19628",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 2
+    },
+    "createdAt": "2026-08-15T14:35:46.675Z",
+    "updatedAt": "2026-08-15T14:35:46.675Z"
+   },
+   {
+    "userCertificationId": "548ee564-2239-5e49-9852-828b47371d76",
+    "name": "Addetto antincendio - rischio basso (DM 02/09/2021)",
+    "issuer": "INAIL",
+    "issuedDate": "2023-07-16",
+    "expiresDate": "2028-07-30",
+    "credentialId": "ATT-832DB3DCEA",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 2
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "26cf9fac-1830-53c2-b22b-6b446c0239d4",
+    "name": "Aggiornamento preposti (D.Lgs 81/08 art. 37)",
+    "issuer": "INAIL",
+    "issuedDate": "2021-07-20",
+    "expiresDate": "2023-08-01",
+    "credentialId": "ATT-10E53E34C9",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 1
+    },
+    "createdAt": "2026-08-15T14:35:46.675Z",
+    "updatedAt": "2026-08-15T14:35:46.675Z"
+   },
+   {
+    "userCertificationId": "216cf9e1-4e70-5d80-b134-96d6119c9146",
+    "name": "Addetto primo soccorso - gruppo B (DM 388/2003)",
+    "issuer": "INAIL",
+    "issuedDate": "2020-07-26",
+    "expiresDate": "2023-08-01",
+    "credentialId": "ATT-7303F43BAD",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "994fa976-a390-5140-8540-cfc93ee507c8",
+    "name": "Formazione dirigenti per la sicurezza (D.Lgs 81/08)",
+    "issuer": "INAIL",
+    "issuedDate": "2018-08-01",
+    "expiresDate": "2023-08-01",
+    "credentialId": "ATT-EA1F1CA234",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "536e45e0-3d93-56a4-945b-e7bdca91b6fe",
+    "name": "Addetto antincendio - rischio basso (DM 02/09/2021)",
+    "issuer": "INAIL",
+    "issuedDate": "2018-07-22",
+    "expiresDate": "2023-08-01",
+    "credentialId": "ATT-21903E052B",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   }
+  ],
+  "total": 13
+ }
+}

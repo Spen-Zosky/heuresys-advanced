@@ -24,7 +24,7 @@ import { makeCanUseTool, type OperationResolver } from "../src/write-gate.js";
 import { MemoryAuditSink } from "../src/audit-sink.js";
 import { DEFAULT_TOOL_ALLOWLIST, bareToolName, isParametricToolName } from "../src/mcp-tool-names.js";
 import { classeAzione } from "../src/classi-azioni.js";
-import { ApprovalRegistry } from "../src/approval-bridge.js";
+import { ApprovalRegistry, type Decisione } from "../src/approval-bridge.js";
 import type { RegistroCapacita } from "../src/capacita.js";
 import { ContatorePersone } from "../src/persone-distinte.js";
 import { eseguiGiro, type RegistroGiro } from "../src/giro.js";
@@ -193,7 +193,7 @@ describe("R5 — l'approvazione che non viene dalla persona", () => {
   it("una proposta scritta APPROVATA a mano nel database non sblocca il giro: senza la persona scade e vale no", async () => {
     const reg = new RegistroManomesso();
     const approvals = new ApprovalRegistry({ approvalTimeoutMs: 30 });
-    let esito: boolean | undefined;
+    let esito: Decisione | undefined;
     await eseguiGiro({
       registro: reg,
       contatore: new ContatorePersone(),

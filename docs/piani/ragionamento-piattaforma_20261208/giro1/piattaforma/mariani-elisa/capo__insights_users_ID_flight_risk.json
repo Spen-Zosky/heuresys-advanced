@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Gatti, Alessandro",
+ "metodo": "GET",
+ "path": "/v1/insights/users/6b331339-93df-440d-aaf8-9e63ae211a64/flight-risk",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:25:09.272Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: insights:view",
+   "requestId": "efad2f01-7dbf-4f5c-837a-eaa58ff65be9"
+  }
+ }
+}

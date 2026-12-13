@@ -1,0 +1,1175 @@
+{
+ "user_id": "d9afa171-4c89-4c73-9f37-24acd5a7d828",
+ "nome": "Moretti, Valentina",
+ "stato": "ACTIVE",
+ "letto_il": "2026-12-08T03:42:35.986019+00:00",
+ "impiego": {
+  "assunzione": "2009-04-29",
+  "anzianita_dal": "2009-04-29",
+  "livello_impiego": "3A3L",
+  "gruppo": "CCNL_CRED_2024",
+  "retribuzione_impiego": 49583.0,
+  "part_time_pct": 100.0,
+  "stato": "ACTIVE"
+ },
+ "contratti": [
+  {
+   "tipo": "permanent",
+   "dal": "2009-04-29",
+   "al": null,
+   "ccnl": "CCNL Credito 2024",
+   "livello": "3A3L",
+   "ral": 49583.0,
+   "ore": 40.0,
+   "mansione": "Operatore Titoli",
+   "stato": "ACTIVE"
+  }
+ ],
+ "posizione": {
+  "position_id": "f2333c60-e5c4-4f74-98da-98c25d40d402",
+  "codice": "POS-DIR-COORD-SPCO-4",
+  "titolo": "Specialista Sviluppo Commerciale",
+  "ruolo": "Specialista Sviluppo Commerciale",
+  "seniority_ruolo": "MID",
+  "criticita": "LOW",
+  "peso_economico": null,
+  "esco": null,
+  "dal": "2026-08-04",
+  "anni_in_posizione": 0.3,
+  "unita": "Direzione Rete Commerciale",
+  "tipo_unita": "DEPARTMENT",
+  "funzione_controllo": null,
+  "riporta_a_posizione": "Responsabile della Direzione Rete Commerciale",
+  "titolare_riporto": "Martini, Riccardo",
+  "fascia": {
+   "codice": "PR-1",
+   "nome": "Fascia Professionale 1",
+   "min": 55000.0,
+   "punto_medio": 67000.0,
+   "max": 82000.0,
+   "peso_profilo": null
+  },
+  "rilevanza_successione": null
+ },
+ "catena_unita": [
+  {
+   "livello": 0,
+   "unita": "Direzione Rete Commerciale",
+   "tipo": "DEPARTMENT",
+   "responsabile": "Martini, Riccardo"
+  },
+  {
+   "livello": 1,
+   "unita": "Divisione Retail Banking",
+   "tipo": "DIVISION",
+   "responsabile": "Caputo, Sergio"
+  },
+  {
+   "livello": 2,
+   "unita": "Direzione Generale",
+   "tipo": "GENERAL_MANAGEMENT",
+   "responsabile": "Marchetti, Federica"
+  },
+  {
+   "livello": 3,
+   "unita": "RTL Bank S.p.A.",
+   "tipo": "HEADQUARTERS",
+   "responsabile": "Marchetti, Federica"
+  }
+ ],
+ "incarichi": [
+  {
+   "posizione": "Operatore Titoli",
+   "unita": "Direzione Tesoreria e Mercati",
+   "tipo": "PRIMARY",
+   "dal": "2009-04-29",
+   "al": "2026-08-03",
+   "stato": "ENDED",
+   "origine": "MATERIALIZZAZIONE"
+  },
+  {
+   "posizione": "Specialista Sviluppo Commerciale",
+   "unita": "Direzione Rete Commerciale",
+   "tipo": "PRIMARY",
+   "dal": "2026-08-04",
+   "al": null,
+   "stato": "ACTIVE",
+   "origine": "MATERIALIZZAZIONE"
+  }
+ ],
+ "valutazioni": [
+  {
+   "ciclo": null,
+   "dal": "2023-01-01",
+   "al": "2023-12-31",
+   "tipo": "ANNUAL",
+   "stato": "COMPLETED",
+   "complessivo": 3.75,
+   "potenziale": "HIGH",
+   "obiettivi": 3.95,
+   "competenze": 3.75,
+   "autovalutazione": null,
+   "calibrato": null,
+   "box_performance": 2,
+   "box_potenziale": 3,
+   "valutatore": "Martini, Riccardo",
+   "punti_di_forza": "Ottima relazione con la clientela e spirito di squadra",
+   "da_migliorare": "Rafforzare la pianificazione delle attivita' di lungo periodo",
+   "commento_capo": "Risultati oltre le attese su più obiettivi assegnati.",
+   "commento_persona": null,
+   "piano_sviluppo": null,
+   "aspirazioni": null,
+   "azioni": []
+  },
+  {
+   "ciclo": null,
+   "dal": "2024-01-01",
+   "al": "2024-12-31",
+   "tipo": "ANNUAL",
+   "stato": "COMPLETED",
+   "complessivo": 3.81,
+   "potenziale": "MEDIUM",
+   "obiettivi": 3.98,
+   "competenze": 4.12,
+   "autovalutazione": null,
+   "calibrato": null,
+   "box_performance": 2,
+   "box_potenziale": 2,
+   "valutatore": "Martini, Riccardo",
+   "punti_di_forza": "Buone competenze tecniche nel ruolo. Affidabilità e costanza nelle performance. Collaborazione efficace con il team.",
+   "da_migliorare": "Sviluppare competenze di leadership. Migliorare gestione del tempo. Approfondire conoscenze tecniche specifiche del settore.",
+   "commento_capo": "Performance positiva nell'anno. Continuare percorso di sviluppo con focus su competenze identificate.",
+   "commento_persona": null,
+   "piano_sviluppo": null,
+   "aspirazioni": null,
+   "azioni": []
+  },
+  {
+   "ciclo": null,
+   "dal": "2025-01-01",
+   "al": "2025-12-31",
+   "tipo": "ANNUAL",
+   "stato": "COMPLETED",
+   "complessivo": 4.04,
+   "potenziale": "MEDIUM",
+   "obiettivi": 4.04,
+   "competenze": 3.84,
+   "autovalutazione": null,
+   "calibrato": null,
+   "box_performance": 3,
+   "box_potenziale": 2,
+   "valutatore": "Martini, Riccardo",
+   "punti_di_forza": "Solida padronanza del ruolo e affidabilità costante",
+   "da_migliorare": "Gestire con piu' anticipo i picchi di carico stagionali",
+   "commento_capo": "Obiettivi sostanzialmente raggiunti nel periodo di riferimento.",
+   "commento_persona": null,
+   "piano_sviluppo": null,
+   "aspirazioni": null,
+   "azioni": []
+  },
+  {
+   "ciclo": null,
+   "dal": "2026-01-01",
+   "al": "2026-06-30",
+   "tipo": "MID_YEAR",
+   "stato": "COMPLETED",
+   "complessivo": 3.64,
+   "potenziale": "HIGH",
+   "obiettivi": 3.84,
+   "competenze": 3.74,
+   "autovalutazione": null,
+   "calibrato": null,
+   "box_performance": 2,
+   "box_potenziale": 3,
+   "valutatore": "Martini, Riccardo",
+   "punti_di_forza": "Capacità di apprendimento rapido su nuovi strumenti",
+   "da_migliorare": "Approfondire gli strumenti digitali di nuova adozione",
+   "commento_capo": "Periodo con margini di crescita; piano di sviluppo condiviso.",
+   "commento_persona": null,
+   "piano_sviluppo": null,
+   "aspirazioni": null,
+   "azioni": []
+  }
+ ],
+ "obiettivi": [
+  {
+   "titolo": "Retention della clientela affluent — MBO 2023",
+   "tipo": "CUSTOMER",
+   "categoria": null,
+   "priorita": "LOW",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.6,
+   "inizio": "2023-08-20",
+   "scadenza": "2023-12-31",
+   "completato_il": "2023-12-15T11:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Riduzione incidenza NPL del portafoglio — MBO 2023",
+   "tipo": "PERFORMANCE",
+   "categoria": null,
+   "priorita": "LOW",
+   "stato": "CANCELLED",
+   "avanzamento": 25,
+   "peso": 0.4,
+   "inizio": "2023-08-22",
+   "scadenza": "2023-12-31",
+   "completato_il": null,
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Incremento cross-selling prodotti assicurativi — MBO 2024",
+   "tipo": "CUSTOMER",
+   "categoria": null,
+   "priorita": "MEDIUM",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.1,
+   "inizio": "2024-01-13",
+   "scadenza": "2024-12-31",
+   "completato_il": "2024-12-27T09:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Completamento percorso formativo MiFID II — MBO 2024",
+   "tipo": "DEVELOPMENT",
+   "categoria": null,
+   "priorita": "HIGH",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.4,
+   "inizio": "2024-01-20",
+   "scadenza": "2024-12-31",
+   "completato_il": "2024-12-27T16:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Onboarding nuova clientela retail — MBO 2024",
+   "tipo": "INDIVIDUAL",
+   "categoria": null,
+   "priorita": "MEDIUM",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.3,
+   "inizio": "2024-01-16",
+   "scadenza": "2024-12-31",
+   "completato_il": "2024-12-20T15:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Sviluppo competenze di credito specialistico — MBO 2024",
+   "tipo": "DEVELOPMENT",
+   "categoria": null,
+   "priorita": "MEDIUM",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.2,
+   "inizio": "2024-01-15",
+   "scadenza": "2024-12-31",
+   "completato_il": "2024-12-20T11:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Affiancare 2 colleghi junior - 4T 2025",
+   "tipo": "LEADERSHIP",
+   "categoria": "leadership",
+   "priorita": "MEDIUM",
+   "stato": "ON_TRACK",
+   "avanzamento": 73,
+   "peso": 0.43,
+   "inizio": "2025-10-01",
+   "scadenza": "2025-12-31",
+   "completato_il": null,
+   "scaduto_aperto": true
+  },
+  {
+   "titolo": "Completare il programma di formazione sul digital banking - 4T 2025",
+   "tipo": "DEVELOPMENT",
+   "categoria": "sviluppo professionale",
+   "priorita": "LOW",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.29,
+   "inizio": "2025-10-01",
+   "scadenza": "2025-12-31",
+   "completato_il": "2025-12-31T16:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Raggiungere l'obiettivo di volumi di trading mensili",
+   "tipo": "INDIVIDUAL",
+   "categoria": "business",
+   "priorita": "MEDIUM",
+   "stato": "IN_PROGRESS",
+   "avanzamento": 42,
+   "peso": 1.0,
+   "inizio": "2025-01-01",
+   "scadenza": "2025-12-31",
+   "completato_il": null,
+   "scaduto_aperto": true
+  },
+  {
+   "titolo": "Raggiungere il 95% di indice di conformità normativa - 4T 2025",
+   "tipo": "COMPLIANCE",
+   "categoria": "compliance",
+   "priorita": "HIGH",
+   "stato": "ON_TRACK",
+   "avanzamento": 90,
+   "peso": 0.4,
+   "inizio": "2025-10-01",
+   "scadenza": "2025-12-31",
+   "completato_il": null,
+   "scaduto_aperto": true
+  },
+  {
+   "titolo": "Retention della clientela affluent — MBO 2026",
+   "tipo": "CUSTOMER",
+   "categoria": null,
+   "priorita": "LOW",
+   "stato": "AT_RISK",
+   "avanzamento": 41,
+   "peso": 0.3,
+   "inizio": "2026-01-21",
+   "scadenza": "2026-06-30",
+   "completato_il": null,
+   "scaduto_aperto": true
+  },
+  {
+   "titolo": "Contenimento del cost/income di area — MBO 2026",
+   "tipo": "PERFORMANCE",
+   "categoria": null,
+   "priorita": "MEDIUM",
+   "stato": "COMPLETED",
+   "avanzamento": 100,
+   "peso": 0.15,
+   "inizio": "2026-01-20",
+   "scadenza": "2026-06-30",
+   "completato_il": "2026-06-24T16:00:00+00:00",
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Riduzione incidenza NPL del portafoglio — MBO 2026",
+   "tipo": "PERFORMANCE",
+   "categoria": null,
+   "priorita": "MEDIUM",
+   "stato": "ON_TRACK",
+   "avanzamento": 37,
+   "peso": 0.25,
+   "inizio": "2026-01-22",
+   "scadenza": "2026-12-31",
+   "completato_il": null,
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Miglioramento NPS di filiale — MBO 2026",
+   "tipo": "CUSTOMER",
+   "categoria": null,
+   "priorita": "LOW",
+   "stato": "ON_TRACK",
+   "avanzamento": 53,
+   "peso": 0.2,
+   "inizio": "2026-01-14",
+   "scadenza": "2026-12-31",
+   "completato_il": null,
+   "scaduto_aperto": false
+  },
+  {
+   "titolo": "Crescita raccolta gestita del portafoglio — MBO 2026",
+   "tipo": "PERFORMANCE",
+   "categoria": null,
+   "priorita": "MEDIUM",
+   "stato": "AT_RISK",
+   "avanzamento": 43,
+   "peso": 0.1,
+   "inizio": "2026-01-20",
+   "scadenza": "2026-12-31",
+   "completato_il": null,
+   "scaduto_aperto": false
+  }
+ ],
+ "kpi_misure": [
+  {
+   "kpi": "Scadenze",
+   "unita_misura": null,
+   "polarita": "HIGHER_IS_BETTER",
+   "dal": "2024-01-01",
+   "al": "2024-12-31",
+   "valore": 70.17,
+   "fonte": "LEGACY_IMPORT",
+   "obiettivo": 85.0
+  },
+  {
+   "kpi": "Scadenze",
+   "unita_misura": null,
+   "polarita": "HIGHER_IS_BETTER",
+   "dal": "2024-01-01",
+   "al": "2024-12-31",
+   "valore": 70.41,
+   "fonte": "LEGACY_IMPORT",
+   "obiettivo": 85.0
+  }
+ ],
+ "kpi_evidenze": [
+  {
+   "kpi": "Scadenze",
+   "dal": "2024-01-01",
+   "al": "2024-12-31",
+   "misurato": 70.17,
+   "obiettivo": 85.0
+  },
+  {
+   "kpi": "Scadenze",
+   "dal": "2024-01-01",
+   "al": "2024-12-31",
+   "misurato": 70.41,
+   "obiettivo": 85.0
+  }
+ ],
+ "kpi_valutati": [
+  {
+   "kpi": "Scadenze",
+   "dal": "2024-01-01",
+   "al": "2024-12-31",
+   "punteggio": 82.55
+  },
+  {
+   "kpi": "Scadenze",
+   "dal": "2024-01-01",
+   "al": "2024-12-31",
+   "punteggio": 82.84
+  }
+ ],
+ "competenze": [
+  {
+   "competenza": "Conformità MiFID II",
+   "tipo": "KNOWLEDGE",
+   "livello": "COMPETENT",
+   "anni": 1.0,
+   "primaria": true,
+   "verificata": true,
+   "fonte": "MANAGER_OVERRIDE",
+   "confidenza": 0.79,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "COMPETENT",
+    "peso": 1.0,
+    "criticita": "MEDIUM"
+   }
+  },
+  {
+   "competenza": "Gestione del rischio di mercato",
+   "tipo": "SKILL",
+   "livello": "COMPETENT",
+   "anni": 6.0,
+   "primaria": false,
+   "verificata": true,
+   "fonte": "MANAGER_OVERRIDE",
+   "confidenza": 0.89,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "PROFICIENT",
+    "peso": 1.0,
+    "criticita": "HIGH"
+   }
+  },
+  {
+   "competenza": "Trade finance",
+   "tipo": "SKILL",
+   "livello": "COMPETENT",
+   "anni": 4.0,
+   "primaria": false,
+   "verificata": true,
+   "fonte": "MANAGER_OVERRIDE",
+   "confidenza": 0.87,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "COMPETENT",
+    "peso": 1.0,
+    "criticita": "MEDIUM"
+   }
+  },
+  {
+   "competenza": "Trading in valute estere",
+   "tipo": "SKILL",
+   "livello": "PROFICIENT",
+   "anni": 9.0,
+   "primaria": true,
+   "verificata": true,
+   "fonte": "MANAGER_OVERRIDE",
+   "confidenza": 0.84,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "PROFICIENT",
+    "peso": 1.0,
+    "criticita": "HIGH"
+   }
+  },
+  {
+   "competenza": "attuare strategie di vendita",
+   "tipo": "SKILL",
+   "livello": "EXPERT",
+   "anni": 10.0,
+   "primaria": true,
+   "verificata": true,
+   "fonte": "MANAGER_OVERRIDE",
+   "confidenza": 1.0,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "EXPERT",
+    "peso": 1.0,
+    "criticita": "CRITICAL"
+   }
+  },
+  {
+   "competenza": "capacità di negoziazione",
+   "tipo": "SKILL",
+   "livello": "EXPERT",
+   "anni": 10.0,
+   "primaria": false,
+   "verificata": false,
+   "fonte": "SELF_DECLARATION",
+   "confidenza": 1.0,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "EXPERT",
+    "peso": 1.0,
+    "criticita": "CRITICAL"
+   }
+  },
+  {
+   "competenza": "pensare in modo analitico",
+   "tipo": "SKILL",
+   "livello": "EXPERT",
+   "anni": 10.0,
+   "primaria": false,
+   "verificata": false,
+   "fonte": "SELF_DECLARATION",
+   "confidenza": 1.0,
+   "ultimo_uso": null,
+   "richiesta_dalla_posizione": {
+    "livello": "EXPERT",
+    "peso": 1.0,
+    "criticita": "CRITICAL"
+   }
+  }
+ ],
+ "requisiti_posizione": [
+  {
+   "competenza": "Conformità MiFID II",
+   "livello_richiesto": "COMPETENT",
+   "peso": 1.0,
+   "criticita": "MEDIUM",
+   "livello_persona": "COMPETENT"
+  },
+  {
+   "competenza": "Gestione del rischio",
+   "livello_richiesto": "EXPERT",
+   "peso": 1.0,
+   "criticita": "CRITICAL",
+   "livello_persona": null
+  },
+  {
+   "competenza": "Gestione del rischio di mercato",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": "COMPETENT"
+  },
+  {
+   "competenza": "Trade finance",
+   "livello_richiesto": "COMPETENT",
+   "peso": 1.0,
+   "criticita": "MEDIUM",
+   "livello_persona": "COMPETENT"
+  },
+  {
+   "competenza": "Trading in valute estere",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": "PROFICIENT"
+  },
+  {
+   "competenza": "agire con senso degli affari",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "analisi di mercato",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "analisi finanziaria",
+   "livello_richiesto": "EXPERT",
+   "peso": 1.0,
+   "criticita": "CRITICAL",
+   "livello_persona": null
+  },
+  {
+   "competenza": "attuare strategie di vendita",
+   "livello_richiesto": "EXPERT",
+   "peso": 1.0,
+   "criticita": "CRITICAL",
+   "livello_persona": "EXPERT"
+  },
+  {
+   "competenza": "capacità di negoziazione",
+   "livello_richiesto": "EXPERT",
+   "peso": 1.0,
+   "criticita": "CRITICAL",
+   "livello_persona": "EXPERT"
+  },
+  {
+   "competenza": "collaborare allo sviluppo di strategie di marketing",
+   "livello_richiesto": "COMPETENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "collaborare con i dirigenti",
+   "livello_richiesto": "COMPETENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "eseguire le analisi delle vendite",
+   "livello_richiesto": "COMPETENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "individuare le nuove opportunità commerciali",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "pensare in modo analitico",
+   "livello_richiesto": "EXPERT",
+   "peso": 1.0,
+   "criticita": "CRITICAL",
+   "livello_persona": "EXPERT"
+  },
+  {
+   "competenza": "principi di marketing",
+   "livello_richiesto": "COMPETENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "strategie di vendita",
+   "livello_richiesto": "PROFICIENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  },
+  {
+   "competenza": "studiare i livelli di vendita dei prodotti",
+   "livello_richiesto": "COMPETENT",
+   "peso": 1.0,
+   "criticita": "HIGH",
+   "livello_persona": null
+  }
+ ],
+ "lacune_registrate": [
+  {
+   "competenza": null,
+   "richiesto": null,
+   "attuale": null,
+   "gravita": "MEDIUM",
+   "rilevata_il": "2026-04-13T11:10:00+00:00"
+  },
+  {
+   "competenza": null,
+   "richiesto": null,
+   "attuale": null,
+   "gravita": "MEDIUM",
+   "rilevata_il": "2026-03-19T17:51:00+00:00"
+  }
+ ],
+ "formazione_assegnata": [
+  {
+   "modulo": "PSD2, open banking e pagamenti digitali — edizione in aula",
+   "percorso": null,
+   "obbligatoria": true,
+   "scadenza": "2023-11-30",
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": "Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula",
+   "percorso": null,
+   "obbligatoria": true,
+   "scadenza": "2023-12-22",
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": "Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula",
+   "percorso": null,
+   "obbligatoria": true,
+   "scadenza": "2024-01-31",
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": "Tesoreria e mercati finanziari — edizione in aula",
+   "percorso": null,
+   "obbligatoria": true,
+   "scadenza": "2024-07-31",
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": "Internal audit bancario — edizione in aula",
+   "percorso": null,
+   "obbligatoria": true,
+   "scadenza": "2025-02-28",
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": "Tesoreria e mercati finanziari — edizione in aula",
+   "percorso": null,
+   "obbligatoria": true,
+   "scadenza": "2025-03-31",
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": "Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula",
+   "percorso": null,
+   "obbligatoria": true,
+   "scadenza": "2025-09-29",
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Sicurezza sul Lavoro",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "GDPR e Privacy",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Competenze per la trasformazione digitale",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Diversity & Inclusion",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Mercati mobiliari e negoziazione",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Cybersecurity Awareness",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Antiriciclaggio AML",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Conformità MiFID II per i servizi di investimento",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Analisi dei dati per il settore bancario",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "COMPLETED",
+   "scaduta_aperta": false
+  },
+  {
+   "modulo": null,
+   "percorso": "Fondamenti di gestione del portafoglio",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "IN_PROGRESS",
+   "scaduta_aperta": null
+  },
+  {
+   "modulo": null,
+   "percorso": "Gestione del rischio di mercato",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "IN_PROGRESS",
+   "scaduta_aperta": null
+  },
+  {
+   "modulo": null,
+   "percorso": "Formazione obbligatoria annuale",
+   "obbligatoria": true,
+   "scadenza": null,
+   "stato": "IN_PROGRESS",
+   "scaduta_aperta": null
+  }
+ ],
+ "formazione_fatta": [
+  {
+   "modulo": "Antiriciclaggio e contrasto al finanziamento del terrorismo",
+   "completata_il": "2023-08-07T10:57:00+00:00",
+   "punteggio": 94.0
+  },
+  {
+   "modulo": "MiFID II e tutela degli investitori",
+   "completata_il": "2023-11-08T12:49:00+00:00",
+   "punteggio": 74.0
+  },
+  {
+   "modulo": "PSD2, open banking e pagamenti digitali — edizione in aula",
+   "completata_il": "2023-11-24T15:15:00+00:00",
+   "punteggio": 84.0
+  },
+  {
+   "modulo": "Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula",
+   "completata_il": "2023-12-05T15:35:00+00:00",
+   "punteggio": 80.0
+  },
+  {
+   "modulo": "Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula",
+   "completata_il": "2024-01-02T15:36:00+00:00",
+   "punteggio": 72.0
+  },
+  {
+   "modulo": "Antiriciclaggio e contrasto al finanziamento del terrorismo",
+   "completata_il": "2024-04-04T09:14:00+00:00",
+   "punteggio": 99.0
+  },
+  {
+   "modulo": "MiFID II e tutela degli investitori",
+   "completata_il": "2024-05-10T11:16:00+00:00",
+   "punteggio": 83.0
+  },
+  {
+   "modulo": "Tesoreria e mercati finanziari — edizione in aula",
+   "completata_il": "2024-07-30T14:49:00+00:00",
+   "punteggio": 78.0
+  },
+  {
+   "modulo": "Tesoreria e mercati finanziari",
+   "completata_il": "2024-11-15T13:27:00+00:00",
+   "punteggio": 76.0
+  },
+  {
+   "modulo": "Internal audit bancario — edizione in aula",
+   "completata_il": "2025-02-27T15:07:00+00:00",
+   "punteggio": 98.0
+  },
+  {
+   "modulo": "Antiriciclaggio e contrasto al finanziamento del terrorismo",
+   "completata_il": "2025-03-14T11:30:00+00:00",
+   "punteggio": 83.0
+  },
+  {
+   "modulo": "Tesoreria e mercati finanziari — edizione in aula",
+   "completata_il": "2025-03-27T15:52:00+00:00",
+   "punteggio": 91.0
+  },
+  {
+   "modulo": "Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula",
+   "completata_il": "2025-09-17T14:12:00+00:00",
+   "punteggio": 95.0
+  },
+  {
+   "modulo": "MiFID II e tutela degli investitori",
+   "completata_il": "2025-10-16T14:14:00+00:00",
+   "punteggio": 79.0
+  },
+  {
+   "modulo": "Diversity & Inclusion",
+   "completata_il": "2025-10-29T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "GDPR e Privacy",
+   "completata_il": "2025-10-31T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Sicurezza sul Lavoro",
+   "completata_il": "2025-11-10T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Gestione del rischio di mercato",
+   "completata_il": "2025-11-25T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Cybersecurity Awareness",
+   "completata_il": "2025-12-12T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Mercati mobiliari e negoziazione",
+   "completata_il": "2026-01-23T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Antiriciclaggio e contrasto al finanziamento del terrorismo",
+   "completata_il": "2026-02-04T13:09:00+00:00",
+   "punteggio": 95.0
+  },
+  {
+   "modulo": "Antiriciclaggio AML",
+   "completata_il": "2026-02-23T00:00:00+00:00",
+   "punteggio": null
+  },
+  {
+   "modulo": "Gestione del rischio bancario",
+   "completata_il": "2026-04-01T12:56:00+00:00",
+   "punteggio": 74.0
+  },
+  {
+   "modulo": "MiFID II e tutela degli investitori",
+   "completata_il": "2026-07-21T11:20:00+00:00",
+   "punteggio": 76.0
+  }
+ ],
+ "formazione_richiesta_dalla_posizione": [
+  {
+   "percorso": "Mercati mobiliari e negoziazione",
+   "obbligatoria": false,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Diversity & Inclusion",
+   "obbligatoria": true,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Cybersecurity Awareness",
+   "obbligatoria": true,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "GDPR e Privacy",
+   "obbligatoria": true,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Sicurezza sul Lavoro",
+   "obbligatoria": true,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Gestione del rischio di mercato",
+   "obbligatoria": false,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Fondamenti di gestione del portafoglio",
+   "obbligatoria": false,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Analisi dei dati per il settore bancario",
+   "obbligatoria": false,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Conformità MiFID II per i servizi di investimento",
+   "obbligatoria": false,
+   "regola_scadenza": {}
+  },
+  {
+   "percorso": "Antiriciclaggio AML",
+   "obbligatoria": true,
+   "regola_scadenza": {}
+  }
+ ],
+ "certificazioni": [
+  {
+   "nome": "Certificazione EFPA European Financial Advisor (MiFID II)",
+   "ente": "EFPA Italia",
+   "rilasciata": "2016-03-10",
+   "scade": "2021-03-09",
+   "scaduta": true
+  },
+  {
+   "nome": "Sicurezza Base D.Lgs 81/08",
+   "ente": "INAIL",
+   "rilasciata": "2018-07-26",
+   "scade": "2023-08-01",
+   "scaduta": true
+  },
+  {
+   "nome": "Certificazione EFPA European Financial Advisor (MiFID II)",
+   "ente": "EFPA Italia",
+   "rilasciata": "2021-03-01",
+   "scade": "2026-03-08",
+   "scaduta": true
+  },
+  {
+   "nome": "GDPR Data Protection Officer",
+   "ente": "TUV",
+   "rilasciata": "2025-12-29",
+   "scade": "2027-02-02",
+   "scaduta": false
+  },
+  {
+   "nome": "Certificazione Interna Leadership",
+   "ente": "Internal",
+   "rilasciata": "2025-10-23",
+   "scade": "2027-05-05",
+   "scaduta": false
+  },
+  {
+   "nome": "Sicurezza Base D.Lgs 81/08",
+   "ente": "INAIL",
+   "rilasciata": "2023-07-30",
+   "scade": "2028-07-30",
+   "scaduta": false
+  },
+  {
+   "nome": "Antiriciclaggio AML Specialist",
+   "ente": "AICOM",
+   "rilasciata": "2025-03-27",
+   "scade": "2028-09-06",
+   "scaduta": false
+  },
+  {
+   "nome": "Chartered Financial Analyst (CFA)",
+   "ente": "CFA Institute",
+   "rilasciata": "2025-12-22",
+   "scade": "2028-10-04",
+   "scaduta": false
+  },
+  {
+   "nome": "Certificazione EFPA European Financial Advisor (MiFID II)",
+   "ente": "EFPA Italia",
+   "rilasciata": "2026-02-26",
+   "scade": "2031-03-07",
+   "scaduta": false
+  }
+ ],
+ "candidature_successione": null,
+ "successori_della_sua_posizione": null,
+ "obiettivo_di_carriera": [
+  {
+   "posizione": "Specialista Marketing e Comunicazione",
+   "orizzonte": "LONG_TERM",
+   "stato_revisione": "REJECTED",
+   "note": "Rinviato: prerequisiti di ruolo non ancora maturi."
+  },
+  {
+   "posizione": "Responsabile della Direzione Tesoreria e Mercati",
+   "orizzonte": "LONG_TERM",
+   "stato_revisione": "REJECTED",
+   "note": "Rinviato: prerequisiti di ruolo non ancora maturi."
+  }
+ ],
+ "piani_di_carriera": null,
+ "presenze_12_mesi": {
+  "giorni": 252,
+  "ore_ordinarie": 1725.0,
+  "ore_straordinario": 33.2,
+  "ore_totali": 1758.2,
+  "per_stato": {
+   "VACATION": 13,
+   "SICK": 6,
+   "PAID_LEAVE": 3,
+   "REMOTE": 16,
+   "PRESENT": 214
+  },
+  "primo": "2025-12-09",
+  "ultimo": "2026-12-04"
+ },
+ "straordinari_12_mesi": {
+  "richieste": 34,
+  "ore": 33.2,
+  "approvate": 33,
+  "importo": 266.24
+ },
+ "buste_paga_12_mesi": {
+  "n": 12,
+  "lordo": 65487.03,
+  "ultima": "2026-11-30"
+ },
+ "guida": null,
+ "derivati_salvati": {
+  "talento": {
+   "performance": 76.2,
+   "potenziale": 60.0,
+   "fascia": "HIGH_PERFORMER",
+   "calcolato_il": "2026-06-03T21:02:33.192078+00:00"
+  },
+  "rischio_uscita": {
+   "valore": 32.41,
+   "fascia": "LOW",
+   "modello": "flight-risk-v1",
+   "calcolato_il": "2026-12-08T02:17:05.758571+00:00"
+  },
+  "prontezze_calcolate": [
+   {
+    "position_id": "2d77b9bc-1668-4b7f-855c-4873bab7942f",
+    "posizione": "Analista Crediti",
+    "valore": 75.71,
+    "orizzonte": "READY_6_MONTHS",
+    "calcolato_il": "2026-12-08T02:17:06.040079+00:00"
+   },
+   {
+    "position_id": "374c5e8c-993d-4899-b978-68a647ead3de",
+    "posizione": "Analista Crediti",
+    "valore": 75.71,
+    "orizzonte": "READY_6_MONTHS",
+    "calcolato_il": "2026-12-08T02:17:06.040079+00:00"
+   },
+   {
+    "position_id": "ef0ab971-b7fc-4573-bc1d-4ec9f5cfd4e2",
+    "posizione": "Analista Rischio",
+    "valore": 75.55,
+    "orizzonte": "READY_6_MONTHS",
+    "calcolato_il": "2026-12-08T02:17:06.040079+00:00"
+   }
+  ]
+ }
+}

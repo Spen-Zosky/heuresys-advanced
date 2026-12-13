@@ -945,7 +945,7 @@
       "title": "Proposals",
       "use": "Use this proposal",
       "reason": "Approved absence",
-      "note": "The platform agent prepares the proposal; the delegation exists only once you confirm it."
+      "note": "A fixed platform rule prepares the proposal; the delegation exists only once you confirm it."
     },
     "form": {
       "title": "Delegate one of your activities",

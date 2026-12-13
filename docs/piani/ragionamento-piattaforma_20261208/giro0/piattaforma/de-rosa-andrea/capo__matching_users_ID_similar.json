@@ -1,0 +1,65 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Ferri, Giuseppe",
+ "metodo": "GET",
+ "path": "/v1/matching/users/ee67d9da-ef77-4405-918e-5ba3bc0864c6/similar",
+ "stato": 200,
+ "ms": 17,
+ "raccolto_il": "2026-12-08T04:02:35.230Z",
+ "corpo": {
+  "items": [
+   {
+    "userId": "1b620487-9411-40d4-a215-286c4624548f",
+    "displayName": "Cristina Ferri",
+    "score": 1
+   },
+   {
+    "userId": "97a6afee-d961-426b-8bcd-16c0b118b1a9",
+    "displayName": "Marta Russo",
+    "score": 1
+   },
+   {
+    "userId": "09eb4579-7ea4-42e4-ac47-62eaadbb3045",
+    "displayName": "Silvia Martelli",
+    "score": 0.9864269195288125
+   },
+   {
+    "userId": "0f43cad0-8081-4d8a-af53-0364a86e3b37",
+    "displayName": "Elena Fiore",
+    "score": 0.9864269195288125
+   },
+   {
+    "userId": "107a40dd-c2da-4835-a138-670a982c2e95",
+    "displayName": "Michele Monti",
+    "score": 0.9864269195288125
+   },
+   {
+    "userId": "1dc4b053-3e89-4542-b05e-06a5f4e956f2",
+    "displayName": "Marco Ferri",
+    "score": 0.9864269195288125
+   },
+   {
+    "userId": "35afda4d-e169-48ab-934b-1cebc1990f7c",
+    "displayName": "Simone Russo",
+    "score": 0.9864269195288125
+   },
+   {
+    "userId": "434dabf1-8fd1-4625-b926-5bc5b9aa793a",
+    "displayName": "Beatrice Gentile",
+    "score": 0.9864269195288125
+   },
+   {
+    "userId": "5de58008-05dd-4f1b-b46b-48f58a3d4f71",
+    "displayName": "Laura Moretti",
+    "score": 0.9864269195288125
+   },
+   {
+    "userId": "5ede757f-40cc-4d5c-aa47-0abc29a586e7",
+    "displayName": "Laura Ferrari",
+    "score": 0.9864269195288125
+   }
+  ],
+  "total": 10
+ }
+}

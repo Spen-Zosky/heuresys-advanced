@@ -12,7 +12,7 @@
 import dynamic from "next/dynamic";
 import { isValidElement, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Copy, Check, Expand, Database, FileText, Scale, BookOpen } from "lucide-react";
+import { Copy, Check, Expand, Database, FileText, Scale, BookOpen, Globe } from "lucide-react";
 import { MarkdownView } from "@heuresys/ui";
 import type { ContenutoIspezionabile } from "./ispettore-assistente";
 import { leggiFonti, type Fonte } from "@/lib/agente/fonti";
@@ -81,9 +81,9 @@ function TabellaRisposta({ onApri, ...props }: { onApri: Apri } & React.TableHTM
   );
 }
 
-export const ETICHETTA_FONTE = { dato: "agente.fonteDato", pagina: "agente.fontePagina", regola: "agente.fonteRegola", documento: "agente.fonteDocumento" } as const;
+export const ETICHETTA_FONTE = { dato: "agente.fonteDato", pagina: "agente.fontePagina", regola: "agente.fonteRegola", documento: "agente.fonteDocumento", web: "agente.fonteWeb" } as const;
 
-const ICONE_FONTE = { dato: Database, pagina: FileText, regola: Scale, documento: BookOpen } as const;
+const ICONE_FONTE = { dato: Database, pagina: FileText, regola: Scale, documento: BookOpen, web: Globe } as const;
 
 function FontiRisposta({ fonti, onApri }: { fonti: Fonte[]; onApri: Apri }) {
   const { t } = useTranslation("common");

@@ -1,0 +1,14 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/user-career-plans?userId=ff58929e-7740-4529-b82d-8f3a36ad95cb",
+ "stato": 200,
+ "ms": 16,
+ "raccolto_il": "2026-12-08T04:01:35.763Z",
+ "corpo": {
+  "items": [],
+  "total": 0
+ }
+}

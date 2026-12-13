@@ -1,0 +1,97 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/learning-gaps?userId=ccaf1a08-0766-4735-80fe-9d46b050cd36",
+ "stato": 200,
+ "ms": 10,
+ "raccolto_il": "2026-12-08T14:49:13.416Z",
+ "corpo": {
+  "items": [
+   {
+    "learningGapId": "f84848ef-0364-45fa-b11e-d2e7972732c6",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "ccaf1a08-0766-4735-80fe-9d46b050cd36",
+    "userName": "Barbieri, Riccardo",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Risk Management",
+      "currentLevel": 2,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Strategic Planning",
+      "currentLevel": 1,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": 1,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Technical Architecture",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "significant"
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 90.18,
+    "severity": "LOW",
+    "detectedAt": "2025-06-16T13:11:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "7c8a32e2-ffd4-407e-850c-1c973d5e9f71",
+      "skill_gaps": [
+       {
+        "skill_name": "Risk Management",
+        "gap_severity": "significant",
+        "target_level": 5,
+        "current_level": 2
+       },
+       {
+        "skill_name": "Strategic Planning",
+        "gap_severity": "minor",
+        "target_level": 4,
+        "current_level": 1
+       },
+       {
+        "skill_name": "Project Management",
+        "gap_severity": "significant",
+        "target_level": 5,
+        "current_level": 1
+       },
+       {
+        "skill_name": "Technical Architecture",
+        "gap_severity": "significant",
+        "target_level": 3,
+        "current_level": 3
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "individual_role",
+      "coverage_score": 89.47,
+      "proficiency_score": 82.28
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   }
+  ],
+  "total": 1
+ }
+}

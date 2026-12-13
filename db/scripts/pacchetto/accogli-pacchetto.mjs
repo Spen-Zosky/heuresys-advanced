@@ -163,14 +163,17 @@ async function carica(op = {}) {
 // ---- ricevimento di una consegna (C3)
 async function ricevi() {
   const m = consegna.manifesto;
-  esito.consegna = { prototipo: m.prototipo, versione_del_pacchetto: m.versione, impronta: m.impronta.valore, correlazione: m.correlazione, produzione: !PROVA };
+  esito.consegna = { prototipo: m.prototipo, versione_del_pacchetto: m.versione, impronta: m.impronta.valore, correlazione: m.correlazione, schema_del_manifesto: consegna.schemaValidato, adozione: consegna.adozione, produzione: !PROVA };
   const registra = (esitoR, ver, motivo) => q(`INSERT INTO sys.sys_blueprint_content_receipts
       (blueprint_content_receipt_prototype_ref, blueprint_content_receipt_package_version, blueprint_content_receipt_hash, blueprint_content_receipt_schema_version,
        blueprint_content_receipt_variant_version_id, blueprint_content_receipt_outcome, blueprint_content_receipt_reason, blueprint_content_receipt_correlation,
        blueprint_content_receipt_delivered_at, blueprint_content_receipt_delivered_by, blueprint_content_receipt_metadata)
       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)`,
     [m.prototipo, m.versione, m.impronta.valore, m.contratto, ver, esitoR, motivo, m.correlazione, m.consegnatoIl, m.consegnatoDa,
-     JSON.stringify({ fascicoloVersione: m.fascicoloVersione, edizioni: m.edizioni, famiglia: FAMIGLIA, caricatore: "accogli-pacchetto.mjs ricevi" })]);
+     // HEURESYS-AI-20261212, DA-D1 (a): la ricevuta dice con quale schema del manifesto e' stata validata, e per una /2 l'origine del
+     // contenuto e l'esito di adozione; ricevere resta diverso da adottare.
+     JSON.stringify({ fascicoloVersione: m.fascicoloVersione, edizioni: m.edizioni, famiglia: FAMIGLIA, caricatore: "accogli-pacchetto.mjs ricevi",
+       schemaDelManifesto: consegna.schemaValidato, edizioniOrigine: m.edizioniOrigine, generatoDa: m.generatoDa, adozione: consegna.adozione })]);
   await cli.query("BEGIN");
   await q("SELECT pg_advisory_xact_lock(hashtext($1))", ["ricevimento-pacchetto:" + m.prototipo]);
   const gia = (await q(`SELECT blueprint_content_package_hash AS h, blueprint_content_package_version_id AS ver FROM sys.sys_blueprint_content_packages

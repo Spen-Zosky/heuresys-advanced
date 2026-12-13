@@ -80,6 +80,14 @@
     "ragione": "struttura del tenant, non una singola persona"
    }
   },
+  "advisor": {
+   "post_suggestions_record": {
+    "fuori": "governo-agenti",
+    "metodo": "POST",
+    "percorso": "/suggestions/record",
+    "ragione": "registra la traccia delle raccomandazioni di regola fissa che la persona ha visto: è il diario del consigliere, e un agente non scrive il proprio diario (giro 1 del ragionamento, G1-8)"
+   }
+  },
   "agent-capabilities": {
    "post": {
     "fuori": "governo-agenti",
@@ -208,6 +216,12 @@
     "metodo": "POST",
     "percorso": "/:id/steps/:stepId/decide",
     "ragione": "decisione su una richiesta di approvazione: impegna e tocca singole persone"
+   },
+   "post_kpi_proposals": {
+    "fuori": "atto-personale",
+    "metodo": "POST",
+    "percorso": "/kpi-proposals",
+    "ragione": "la proposta di modifica di un indicatore la crea solo la persona collegata, con il clic «Consenti» nella finestra dell'assistente (ADR-0063 D3, decisione D-8 del 2026-12-12): l'API rifiuta il gettone d'agente (KPI_PROPOSAL_PERSON_ONLY), e la scrittura parte solo dall'apply della richiesta che la persona decide"
    }
   },
   "assessment-results": {

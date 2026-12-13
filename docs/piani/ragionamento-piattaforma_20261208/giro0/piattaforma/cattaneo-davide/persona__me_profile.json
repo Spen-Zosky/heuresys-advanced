@@ -1,0 +1,39 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Cattaneo, Davide",
+ "metodo": "GET",
+ "path": "/v1/me/profile",
+ "stato": 200,
+ "ms": 12,
+ "raccolto_il": "2026-12-08T03:59:45.353Z",
+ "corpo": {
+  "userId": "e3db4cba-44f8-4d55-b61b-467246573190",
+  "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+  "email": "davide.cattaneo@rtl-bank.org",
+  "displayName": "Davide Cattaneo",
+  "locale": "it-IT",
+  "timezone": "Europe/Rome",
+  "roles": [
+   "USER"
+  ],
+  "bio": null,
+  "pictureUri": null,
+  "phone": "+39 350 415 8824",
+  "linkedinUri": null,
+  "contactPrefs": {},
+  "metadata": {
+   "source": "ws1-rederive",
+   "phone_work": "+39 02 5732",
+   "address_city": "Brescia",
+   "phone_mobile": "+39 350 415 8824",
+   "address_country": "IT",
+   "legacy_employee_id": "e22a956e-d122-49f4-a753-21d118be4fe4",
+   "emergency_contact_name": "Giuseppe Cattaneo",
+   "emergency_contact_phone": "+39 339 452 3497",
+   "emergency_contact_relationship": "spouse"
+  },
+  "createdAt": "2026-06-01T19:50:37.084Z",
+  "updatedAt": "2026-06-01T19:50:37.084Z"
+ }
+}

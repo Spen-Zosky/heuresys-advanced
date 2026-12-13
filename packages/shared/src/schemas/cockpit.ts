@@ -30,6 +30,8 @@ export const COCKPIT_LIGHT_VALUES = ["NORMALE", "ATTENZIONE", "AVVISO", "NON_MIS
  */
 export const COCKPIT_MISSING_REASON_VALUES = [
   "CALCOLO_NON_DISPONIBILE", "NESSUNA_BASE", "CICLO_IN_BOZZA", "NESSUN_CICLO_ANNUALE", "NESSUNA_RILEVAZIONE_CHIUSA",
+  // Giro 1 del ragionamento (8/12/2026): l'indicatore legge un giudizio spento per tutti (GIUDIZI_SPENTI).
+  "GIUDIZIO_SPENTO",
   // cockpit di unità (costruzione del 2026-12-08): lo strumento parla del tenant e non si restringe
   // a un'unità; l'obiettivo di business c'è ma la sua misura no
   "PERIMETRO_NON_SUPPORTATO", "MISURA_MANCANTE",

@@ -1,0 +1,270 @@
+{
+ "vista": "capo",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/learning-gaps?userId=15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+ "stato": 200,
+ "ms": 21,
+ "raccolto_il": "2026-12-08T03:58:10.935Z",
+ "corpo": {
+  "items": [
+   {
+    "learningGapId": "531e10d3-6057-41dc-8cb5-5d59b2ded8a7",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "userName": "Conti, Valentina",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Technical Architecture",
+      "currentLevel": 1,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "moderate"
+     },
+     {
+      "skillName": "Leadership",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "moderate"
+     },
+     {
+      "skillName": "Risk Management",
+      "currentLevel": 2,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "moderate"
+     },
+     {
+      "skillName": "Regulatory Knowledge",
+      "currentLevel": 3,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Leadership",
+      "currentLevel": 2,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Strategic Planning",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "moderate"
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 46.31,
+    "severity": "CRITICAL",
+    "detectedAt": "2025-10-27T13:48:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "f32bbe34-98d8-4021-8ded-7d1eff331664",
+      "skill_gaps": [
+       {
+        "skill_name": "Technical Architecture",
+        "gap_severity": "moderate",
+        "target_level": 3,
+        "current_level": 1
+       },
+       {
+        "skill_name": "Leadership",
+        "gap_severity": "moderate",
+        "target_level": 3,
+        "current_level": 3
+       },
+       {
+        "skill_name": "Risk Management",
+        "gap_severity": "moderate",
+        "target_level": 5,
+        "current_level": 2
+       },
+       {
+        "skill_name": "Regulatory Knowledge",
+        "gap_severity": "minor",
+        "target_level": 5,
+        "current_level": 3
+       },
+       {
+        "skill_name": "Leadership",
+        "gap_severity": "minor",
+        "target_level": 4,
+        "current_level": 2
+       },
+       {
+        "skill_name": "Strategic Planning",
+        "gap_severity": "moderate",
+        "target_level": 3,
+        "current_level": 3
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "succession_readiness",
+      "coverage_score": 85.18,
+      "proficiency_score": 44.52
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   },
+   {
+    "learningGapId": "58ccb648-2dd7-4942-af7a-a97bf57d913b",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "userName": "Conti, Valentina",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Leadership",
+      "currentLevel": 1,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "moderate"
+     },
+     {
+      "skillName": "Negotiation",
+      "currentLevel": 1,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "moderate"
+     },
+     {
+      "skillName": "Risk Management",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Technical Architecture",
+      "currentLevel": 2,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "moderate"
+     },
+     {
+      "skillName": "Negotiation",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "moderate"
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 54.64,
+    "severity": "HIGH",
+    "detectedAt": "2025-09-25T17:48:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "4b593e01-f749-4cd9-982f-e45526cf6aca",
+      "skill_gaps": [
+       {
+        "skill_name": "Leadership",
+        "gap_severity": "moderate",
+        "target_level": 5,
+        "current_level": 1
+       },
+       {
+        "skill_name": "Negotiation",
+        "gap_severity": "moderate",
+        "target_level": 3,
+        "current_level": 1
+       },
+       {
+        "skill_name": "Risk Management",
+        "gap_severity": "significant",
+        "target_level": 3,
+        "current_level": 3
+       },
+       {
+        "skill_name": "Technical Architecture",
+        "gap_severity": "moderate",
+        "target_level": 4,
+        "current_level": 2
+       },
+       {
+        "skill_name": "Negotiation",
+        "gap_severity": "moderate",
+        "target_level": 3,
+        "current_level": 3
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "succession_readiness",
+      "coverage_score": 95,
+      "proficiency_score": 47.37
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   },
+   {
+    "learningGapId": "5a6cc402-1050-4a6f-8a59-0e1f2221b36f",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "userName": "Conti, Valentina",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Leadership",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 2,
+      "gapSeverity": null
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 1,
+      "gapSeverity": null
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 70,
+    "severity": "MEDIUM",
+    "detectedAt": "2025-07-21T14:27:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "2b6d339c-4e6f-4a25-90b2-cd5e98611606",
+      "skill_gaps": [
+       {
+        "gap": 2,
+        "skill": "Leadership"
+       },
+       {
+        "gap": 1,
+        "skill": "Project Management"
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "individual",
+      "coverage_score": 56.8,
+      "proficiency_score": 62.4
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   }
+  ],
+  "total": 3
+ }
+}

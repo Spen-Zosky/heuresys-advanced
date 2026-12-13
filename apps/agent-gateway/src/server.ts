@@ -56,6 +56,7 @@ import { runHrAgent } from "./sdk-agent.js";
 import { applicaKpiDurevole, kpiDurevoleAcceso, messaggioPerIlModello, richiestaKpiDaChiamata } from "./kpi-durevole.js";
 import { bareToolName } from "./mcp-tool-names.js";
 import { servi, type RichiestaProposta } from "./research-propose.js";
+import { cercaSulWeb, type RichiestaWeb } from "./web-search.js";
 import { giudica, LottoNonValido, traduciMotivi } from "./consolidation-propose.js";
 import type { GatePrincipal } from "./write-gate.js";
 
@@ -367,6 +368,40 @@ const server = createServer(async (req, res) => {
         // registra come corsa FAILED col motivo, e la corsa resta nel registro.
         res.writeHead(502, { "content-type": "application/json" });
         res.end(JSON.stringify({ error: "PROPOSE_FAILED", message: String(err) }));
+      }
+      return;
+    }
+
+    // ADR-0065 R5b — la ricerca sul web dell'assistente: riceve una domanda già filtrata dall'API e
+    // restituisce risultati grezzi. Stesso segreto della ricerca; senza, non esiste (web-search.ts).
+    if (req.method === "POST" && req.url === "/web/search") {
+      if (!RESEARCH_TOKEN) {
+        res.writeHead(503, { "content-type": "application/json" });
+        res.end(JSON.stringify({ error: "WEB_SEARCH_DISABLED", message: "AGENT_GATEWAY_RESEARCH_TOKEN non configurato" }));
+        return;
+      }
+      if (req.headers["x-research-token"] !== RESEARCH_TOKEN) {
+        res.writeHead(401, { "content-type": "application/json" });
+        res.end(JSON.stringify({ error: "BAD_TOKEN" }));
+        return;
+      }
+      let richiesta: RichiestaWeb;
+      try {
+        richiesta = JSON.parse((await readBody(req)) || "{}") as RichiestaWeb;
+      } catch {
+        res.writeHead(400, { "content-type": "application/json" });
+        res.end(JSON.stringify({ error: "BAD_JSON" }));
+        return;
+      }
+      try {
+        const esito = await cercaSulWeb(richiesta);
+        res.writeHead(200, { "content-type": "application/json" });
+        res.end(JSON.stringify(esito));
+      } catch (err) {
+        // Il motivo resta nel log del gateway: all'API basta sapere che non è riuscita.
+        console.error("[web/search]", err);
+        res.writeHead(502, { "content-type": "application/json" });
+        res.end(JSON.stringify({ error: "WEB_SEARCH_FAILED" }));
       }
       return;
     }

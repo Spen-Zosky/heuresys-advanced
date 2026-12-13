@@ -14,7 +14,7 @@ import { pubblicoDi } from "../content/pubblico.js";
 import type {
   DecideKnowledgeProposalBody, KnowledgeConceptsQuery, KnowledgeConceptsResult, KnowledgeCoverageQuery, KnowledgeCoverageResult,
   KnowledgeHit, KnowledgeProposal, KnowledgeProposalList, KnowledgeProposalsQuery, KnowledgeSearchQuery, KnowledgeSearchResult,
-  KnowledgeSource, RecordQuestionRouteBody, RecordQuestionRouteResult,
+  KnowledgeSource, KnowledgeWebSearchQuery, KnowledgeWebSearchResult, RecordQuestionRouteBody, RecordQuestionRouteResult,
 } from "@heuresys/shared";
 import { pool } from "../../db/client.js";
 import type { ActorContext } from "../../lib/actor.js";
@@ -30,6 +30,8 @@ import { serveConferma } from "../../lib/scope/conferma.js";
 import type { DataClass } from "../../lib/scope/data-classes.js";
 import { userPermissionCodes } from "../../middleware/rbac.js";
 import { lunedi, paginaModello, paroleDeiNomi, rendiGenerica } from "./domande.js";
+import { createHash } from "node:crypto";
+import { cercatoreDaAmbiente, filtroInUscita, risultatiEsterni, type CercatoreWeb } from "./web.js";
 
 export const LIMITE_PREDEFINITO = 6;
 
@@ -38,6 +40,8 @@ export const percorsoFonte = (id: string): string => `/assistente/biblioteca/${i
 
 export interface AssistantKnowledgeDeps {
   makeEmbedder: () => Embedder;
+  /** R5b: chi cerca sul web. Assente = quello dell'ambiente; null = nessuno. Le prove ne mettono uno finto. */
+  cercatoreWeb?: CercatoreWeb | null;
 }
 
 const defaultDeps: AssistantKnowledgeDeps = { makeEmbedder: () => withQueryCache(makeEmbedder()) };
@@ -164,6 +168,39 @@ async function vettoreDellaDomanda(q: string, deps: AssistantKnowledgeDeps): Pro
 }
 
 export const assistantKnowledgeService = {
+  /**
+   * R5b (D5): la ricerca sul web. Spenta per difetto per ogni tenant; accesa solo con la firma di
+   * chi l'ha decisa (repo.ricercaWebAccesa). Il filtro in uscita guarda la domanda prima che esca;
+   * ogni ricerca, anche spenta o bloccata, lascia una riga nel diario del cancello.
+   */
+  async cercaSulWeb(a: ActorContext, q: KnowledgeWebSearchQuery, deps: AssistantKnowledgeDeps = defaultDeps): Promise<KnowledgeWebSearchResult> {
+    if (!a.tenantId) throw new ForbiddenError("A web search belongs to a tenant", "WEB_SEARCH_NO_TENANT");
+    const tenantId = a.tenantId;
+    const searchedAt = new Date().toISOString();
+    const argsHash = createHash("sha256").update(q.q).digest("hex");
+    const diario = (allow: boolean, reason: string) =>
+      repo.scriviDiarioWeb(pool, { tenantId, userId: a.userId, argsHash, allow, reason });
+    const esito = async (status: KnowledgeWebSearchResult["status"], reasons: string[] = []): Promise<KnowledgeWebSearchResult> => {
+      await diario(false, reasons.length > 0 ? `${status}:${reasons.join(",")}` : status);
+      return { status, searchedAt, reasons, hits: [] };
+    };
+
+    if (!(await repo.ricercaWebAccesa(pool, tenantId))) return esito("SPENTA");
+    const motivi: string[] = filtroInUscita(q.q, await repo.datiPerIlFiltro(pool, tenantId));
+    if (q.heldBy) motivi.push(q.heldBy);
+    if (motivi.length > 0) return esito("BLOCCATA", motivi);
+    const cercatore = deps.cercatoreWeb !== undefined ? deps.cercatoreWeb : cercatoreDaAmbiente();
+    if (!cercatore) return esito("NON_CONFIGURATA");
+    let hits;
+    try {
+      hits = risultatiEsterni(await cercatore.cerca(q.q));
+    } catch {
+      return esito("NON_RIUSCITA");
+    }
+    await diario(true, `ESEGUITA:${hits.length}`);
+    return { status: "ESEGUITA", searchedAt, reasons: [], hits };
+  },
+
   async cerca(a: ActorContext, q: KnowledgeSearchQuery, deps: AssistantKnowledgeDeps = defaultDeps): Promise<KnowledgeSearchResult> {
     const vettore = await vettoreDellaDomanda(q.q, deps);
     const righe = await repo.cerca(pool, await lettoreDi(a), q.q, vettore, q.limit ?? LIMITE_PREDEFINITO);

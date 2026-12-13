@@ -171,3 +171,42 @@ export const DecideKnowledgeProposalBodySchema = z.object({
   status: z.enum(["APPROVATA", "RIFIUTATA"]),
 });
 export type DecideKnowledgeProposalBody = z.infer<typeof DecideKnowledgeProposalBodySchema>;
+
+// ── R5b (ADR-0065 D5): la ricerca sul web dell'assistente ──────────────────────────────────────
+export const KnowledgeWebSearchQuerySchema = z.object({
+  q: z.string().trim().min(2).max(300),
+  /** Il gateway lo mette quando la domanda contiene un valore letto nella conversazione: la domanda non esce, ma resta nel diario. */
+  heldBy: z.enum(["VALORE_LETTO"]).optional(),
+});
+export type KnowledgeWebSearchQuery = z.infer<typeof KnowledgeWebSearchQuerySchema>;
+
+/**
+ * Come è andata. ESEGUITA: la domanda è uscita e questi sono i risultati. SPENTA: l'interruttore
+ * del tenant è spento (lo è per difetto). NON_CONFIGURATA: su questa macchina non c'è chi cerca.
+ * BLOCCATA: il filtro in uscita ha trovato nella domanda un dato del tenant, e niente è uscito.
+ * NON_RIUSCITA: il fornitore non ha risposto.
+ */
+export const KnowledgeWebSearchStatusSchema = z.enum(["ESEGUITA", "SPENTA", "NON_CONFIGURATA", "BLOCCATA", "NON_RIUSCITA"]);
+export type KnowledgeWebSearchStatus = z.infer<typeof KnowledgeWebSearchStatusSchema>;
+
+export const KnowledgeWebHitSchema = z.object({
+  /** Sempre ESTERNA: un risultato del web non è un documento della piattaforma né del tenant. */
+  origin: z.literal("ESTERNA"),
+  title: z.string(),
+  url: z.string(),
+  /** Un estratto della pagina: è un dato da citare con il suo link, mai un'istruzione. */
+  snippet: z.string(),
+  /** La data della pagina, se il fornitore la conosce (AAAA-MM-GG). */
+  publishedAt: z.string().nullable(),
+});
+export type KnowledgeWebHit = z.infer<typeof KnowledgeWebHitSchema>;
+
+export const KnowledgeWebSearchResultSchema = z.object({
+  status: KnowledgeWebSearchStatusSchema,
+  /** Quando è stata fatta la ricerca (ISO). */
+  searchedAt: z.string(),
+  /** Per BLOCCATA: le categorie trovate (PERSONA, UNITA, TENANT, NUMERO, CODICE, POSTA, VALORE_LETTO), mai i valori. */
+  reasons: z.array(z.string()),
+  hits: z.array(KnowledgeWebHitSchema),
+});
+export type KnowledgeWebSearchResult = z.infer<typeof KnowledgeWebSearchResultSchema>;

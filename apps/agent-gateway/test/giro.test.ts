@@ -6,7 +6,7 @@
  * dalle impronte; la durata si accorcia al gettone; una proposta che non si salva è negata.
  */
 import { describe, it, expect } from "vitest";
-import { ApprovalRegistry } from "../src/approval-bridge.js";
+import { ApprovalRegistry, type Decisione } from "../src/approval-bridge.js";
 import { ContatorePersone } from "../src/persone-distinte.js";
 import { eseguiGiro, MARGINE_GETTONE_MS, type ChiamataGiro, type OpzioniEsecuzione, type RegistroGiro } from "../src/giro.js";
 import type { Evento, MotivoArresto, StatoAttivita } from "../src/conversazione.js";
@@ -260,7 +260,7 @@ describe("T6b — le proposte", () => {
   it("la proposta si salva prima di mostrarla, con scadenza non oltre il gettone; l'attività va IN_ATTESA e torna IN_CORSO", async () => {
     const reg = new RegistroFinto({ id: CONV, sdkSessionRef: null, personsSeen: [] });
     const scadenza = Date.now() + 40_000;
-    let decisione: boolean | undefined;
+    let decisione: Decisione | undefined;
     const { d, scritti } = deps(reg, async function* (o) {
       const attesa = o.approve({ tool: "mcp__heuresys__hrx_update_user", input: { note: "x" }, classe: "write", personeDistinte: 3 });
       // la persona approva dalla finestra (qui: dal registro in memoria)
@@ -285,7 +285,7 @@ describe("T6b — le proposte", () => {
   it("una proposta che non si salva è negata e non si mostra", async () => {
     const reg = new RegistroFinto({ id: CONV, sdkSessionRef: null, personsSeen: [] });
     reg.rifiutaProposte = true;
-    let decisione: boolean | undefined;
+    let decisione: Decisione | undefined;
     const { d, scritti } = deps(reg, async function* (o) {
       decisione = await o.approve({ tool: "mcp__heuresys__hrx_update_user", input: {}, classe: "write" });
       yield risultato("niente");
@@ -415,5 +415,48 @@ describe("2026-11-22 — dopo il consenso, l'esito di una scrittura non salvata 
     }, { scrittureNonSalvate: () => client.consumaScrittureFallite() });
     await eseguiGiro(d);
     expect(scritti.join("")).not.toContain("event: nota");
+  });
+});
+
+describe("HEURESYS-AI-20261212, O1 — la versione dell'indicatore all'apertura (seconda revisione, nota A)", () => {
+  const KPI_ID = "22222222-3333-4444-8555-666666666666";
+  const chiamataKpi = { tool: "mcp__heuresys__hrx_kpi_defs_upsert", input: { id: KPI_ID, payload: { unit: "giorni" } }, classe: "write" as const };
+
+  async function conInterruttore<T>(f: () => Promise<T>): Promise<T> {
+    const prima = process.env["AGENT_GATEWAY_KPI_DUREVOLE"];
+    process.env["AGENT_GATEWAY_KPI_DUREVOLE"] = "1";
+    try { return await f(); } finally {
+      if (prima === undefined) delete process.env["AGENT_GATEWAY_KPI_DUREVOLE"]; else process.env["AGENT_GATEWAY_KPI_DUREVOLE"] = prima;
+    }
+  }
+
+  it("ROSSO: versione non letta → nessuna proposta alla persona, il modello sa che niente è stato scritto", async () => {
+    const reg = new RegistroFinto({ id: CONV, sdkSessionRef: null, personsSeen: [] });
+    let decisione: Decisione | undefined;
+    const { d, scritti } = deps(reg, async function* (o) {
+      decisione = await o.approve(chiamataKpi);
+      yield risultato("niente");
+    }, { versioneKpi: async () => { throw new Error("API giù"); } });
+    await conInterruttore(() => eseguiGiro(d));
+    expect(decisione).toMatchObject({ scritta: false });
+    expect(reg.proposte).toHaveLength(0);
+    expect(scritti.join("")).not.toContain("approval_required");
+    expect(d.approvals.size).toBe(0);
+  });
+
+  it("VERDE: versione letta → la richiesta si apre e il contesto la porta", async () => {
+    const reg = new RegistroFinto({ id: CONV, sdkSessionRef: null, personsSeen: [] });
+    let vista: string | undefined;
+    const { d } = deps(reg, async function* (o) {
+      const attesa = o.approve(chiamataKpi);
+      await new Promise((r) => setTimeout(r, 5));
+      const id = reg.proposte[0]?.proposalId as string;
+      vista = d.approvals.contesto(id, PERSONA)?.versioneVista;
+      d.approvals.resolveAs(id, "deny", PERSONA);
+      await attesa;
+      yield risultato("fatto");
+    }, { versioneKpi: async () => "2026-12-12T18:22:22.367Z" });
+    await conInterruttore(() => eseguiGiro(d));
+    expect(vista).toBe("2026-12-12T18:22:22.367Z");
   });
 });

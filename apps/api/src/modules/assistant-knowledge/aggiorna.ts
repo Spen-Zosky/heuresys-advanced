@@ -21,6 +21,14 @@
  * legge il controllo di freschezza (`docs/kb/tools/db_health.py`).
  *
  * Senza chiave Voyage i vettori si saltano e la ricerca resta per parole: il giro non fallisce.
+ *
+ * I RILIEVI DELLA REVISIONE (2026-12-06, `docs/piani/NOTE_r5-rilievi-minori-fable_20261206.md`):
+ *   a. una famiglia dello scaffale 1 che perderebbe più di metà delle fonti ferma il giro (`carica`);
+ *   b. un PDF che in un giro non si legge non riscrive il documento senza il suo testo (`documenti.ts`);
+ *   c. i due timer prendono lo stesso blocco (`flock` nelle unità), e l'esito della domenica resta
+ *      nel controllo di freschezza finché la domenica dopo non lo sostituisce;
+ *   d. il diario tiene 30 giorni e li pulisce da sé a ogni giro; dopo un ritorno a una copia che non
+ *      ha questo file le unità si saltano invece di fallire (`ExecCondition`).
  */
 import { join } from "node:path";
 import { pool } from "../../db/client.js";
@@ -34,33 +42,54 @@ type Db = { query: <R extends object = Record<string, unknown>>(sql: string, par
 export type TipoGiro = "15m" | "domenica";
 
 /** Scrive il diario di un giro: una riga già chiusa nel registro (D9). */
+/** I giorni di diario che si tengono (rilievo d): una riga per giro, 96 al giorno. */
+export const GIORNI_DI_DIARIO = 30;
+
 export async function scriviDiario(db: Db, tipo: TipoGiro, inizio: Date, errore: string | null): Promise<void> {
   await db.query(
     `INSERT INTO sys.sys_assistant_knowledge_refresh_queue
        (knowledge_refresh_tenant_id, knowledge_refresh_ref, knowledge_refresh_reason,
         knowledge_refresh_enqueued_at, knowledge_refresh_processed_at, knowledge_refresh_attempts, knowledge_refresh_last_error)
-     VALUES (NULL, $1, 'CONTROLLO', $2, now(), 1, $3)`,
+     VALUES (NULL, $1, 'CONTROLLO', $2, clock_timestamp(), 1, $3)`,
     [`giro:${tipo}`, inizio, errore === null ? null : errore.slice(0, 500)],
+  );
+  // La conservazione del diario sta nel rito che lo scrive: solo le righe dei giri, già chiuse.
+  await db.query(
+    `DELETE FROM sys.sys_assistant_knowledge_refresh_queue
+      WHERE knowledge_refresh_ref LIKE 'giro:%' AND knowledge_refresh_processed_at IS NOT NULL
+        AND knowledge_refresh_processed_at < now() - make_interval(days => $1)`,
+    [GIORNI_DI_DIARIO],
   );
 }
 
-export interface Freschezza { ultimoGiro: string | null; minuti: number | null; errore: string | null; ultimoRiuscito: string | null }
+export interface Freschezza {
+  ultimoGiro: string | null; minuti: number | null; errore: string | null; ultimoRiuscito: string | null;
+  /** rilievo c: l'ultimo controllo della domenica, che un giro dei 15 minuti riuscito non copre */
+  domenica: { quando: string | null; errore: string | null };
+}
 
 /** Quando è finito l'ultimo giro, e l'ultimo riuscito. */
 export async function freschezza(db: Db): Promise<Freschezza> {
-  const { rows } = await db.query<{ ultimo: string | null; minuti: number | null; errore: string | null; riuscito: string | null }>(
+  const { rows } = await db.query<{ ultimo: string | null; minuti: number | null; errore: string | null; riuscito: string | null; domenica: string | null; domenica_errore: string | null }>(
     `SELECT (SELECT knowledge_refresh_processed_at::text FROM sys.sys_assistant_knowledge_refresh_queue
               WHERE knowledge_refresh_ref LIKE 'giro:%' ORDER BY knowledge_refresh_processed_at DESC LIMIT 1) AS ultimo,
             (SELECT knowledge_refresh_last_error FROM sys.sys_assistant_knowledge_refresh_queue
               WHERE knowledge_refresh_ref LIKE 'giro:%' ORDER BY knowledge_refresh_processed_at DESC LIMIT 1) AS errore,
             (SELECT max(knowledge_refresh_processed_at)::text FROM sys.sys_assistant_knowledge_refresh_queue
               WHERE knowledge_refresh_ref LIKE 'giro:%' AND knowledge_refresh_last_error IS NULL) AS riuscito,
-            (SELECT floor(extract(epoch FROM now() - max(knowledge_refresh_processed_at)) / 60)::int
+            (SELECT greatest(0, floor(extract(epoch FROM now() - max(knowledge_refresh_processed_at)) / 60))::int
                FROM sys.sys_assistant_knowledge_refresh_queue
-              WHERE knowledge_refresh_ref LIKE 'giro:%' AND knowledge_refresh_last_error IS NULL) AS minuti`,
+              WHERE knowledge_refresh_ref LIKE 'giro:%' AND knowledge_refresh_last_error IS NULL) AS minuti,
+            (SELECT knowledge_refresh_processed_at::text FROM sys.sys_assistant_knowledge_refresh_queue
+              WHERE knowledge_refresh_ref = 'giro:domenica' ORDER BY knowledge_refresh_processed_at DESC LIMIT 1) AS domenica,
+            (SELECT knowledge_refresh_last_error FROM sys.sys_assistant_knowledge_refresh_queue
+              WHERE knowledge_refresh_ref = 'giro:domenica' ORDER BY knowledge_refresh_processed_at DESC LIMIT 1) AS domenica_errore`,
   );
   const r = rows[0];
-  return { ultimoGiro: r?.ultimo ?? null, minuti: r?.minuti ?? null, errore: r?.errore ?? null, ultimoRiuscito: r?.riuscito ?? null };
+  return {
+    ultimoGiro: r?.ultimo ?? null, minuti: r?.minuti ?? null, errore: r?.errore ?? null, ultimoRiuscito: r?.riuscito ?? null,
+    domenica: { quando: r?.domenica ?? null, errore: r?.domenica_errore ?? null },
+  };
 }
 
 export interface Buchi { fontiSenzaPezzi: number; testiSenzaVettore: number }
@@ -82,10 +111,20 @@ export async function aggiorna(opts: { tipo: TipoGiro; radice: string; log?: (o:
   const embedder = env.VOYAGE_API_KEY ? makeEmbedder() : null;
   let errore: string | null = null;
   try {
-    const piattaforma = await carica(opts.radice, { embedder, log: () => {} });
-    log({ fase: "scaffale 1", nuove: piattaforma.nuove, cambiate: piattaforma.cambiate, tolte: piattaforma.tolte, vettori: piattaforma.vettori });
+    // Uno scaffale 1 fermato (rilievo a) non ferma gli scaffali dei tenant: l'errore resta nel diario.
+    try {
+      const piattaforma = await carica(opts.radice, { embedder, log: () => {} });
+      log({ fase: "scaffale 1", nuove: piattaforma.nuove, cambiate: piattaforma.cambiate, tolte: piattaforma.tolte, vettori: piattaforma.vettori });
+    } catch (e) {
+      errore = `scaffale 1: ${e instanceof Error ? e.message : String(e)}`;
+      log({ fase: "scaffale 1", errore });
+    }
     const tenant = await caricaTenants({ embedder, log: () => {} });
     for (const t of tenant.tenant) {
+      // rilievo b: un PDF non letto in questo giro lascia il documento com'era, e lo si dice
+      if (t.documenti.pdfIlleggibili > 0 || t.documenti.pdfSenzaEstrattore > 0) {
+        log({ fase: "avviso", tenantId: t.tenantId, pdfIlleggibili: t.documenti.pdfIlleggibili, pdfSenzaEstrattore: t.documenti.pdfSenzaEstrattore });
+      }
       log({ fase: "tenant", tenantId: t.tenantId, nuove: t.nuove, cambiate: t.cambiate, tolte: t.tolte,
             persone: { nuove: t.persone.nuove, cambiate: t.persone.cambiate, tolte: t.persone.tolte } });
     }
@@ -93,10 +132,10 @@ export async function aggiorna(opts: { tipo: TipoGiro; radice: string; log?: (o:
     if (opts.tipo === "domenica") {
       const b = await buchi(pool, embedder !== null);
       log({ fase: "controllo", ...b });
-      if (b.fontiSenzaPezzi > 0 || b.testiSenzaVettore > 0) errore = `controllo: ${b.fontiSenzaPezzi} fonti senza pezzi, ${b.testiSenzaVettore} testi senza vettore`;
+      if ((b.fontiSenzaPezzi > 0 || b.testiSenzaVettore > 0) && errore === null) errore = `controllo: ${b.fontiSenzaPezzi} fonti senza pezzi, ${b.testiSenzaVettore} testi senza vettore`;
     }
   } catch (e) {
-    errore = e instanceof Error ? e.message : String(e);
+    errore = [errore, e instanceof Error ? e.message : String(e)].filter(Boolean).join("; ");
   }
   await scriviDiario(pool, opts.tipo, inizio, errore);
   log({ fase: "fatto", tipo: opts.tipo, secondi: Math.round((Date.now() - inizio.getTime()) / 1000), errore });

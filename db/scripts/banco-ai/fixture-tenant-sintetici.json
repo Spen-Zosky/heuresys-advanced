@@ -1,0 +1,28 @@
+{
+  "fixture": "heuresys.banco-ai.tenant-sintetici/1",
+  "mandato": "HEURESYS-AI-20261212, corsia A, X-03 (piano docs/piani/heuresys-ai-20261212/PIANO_G1-advanced.md, sezione 5)",
+  "nota": "Tutto inventato per il banco: nessuna riga viene da RTL Bank o da Heuresys System. Gli indirizzi stanno nel dominio riservato .example (RFC 2606) e non ricevono posta. Le parole d'ordine non stanno qui: il seminatore le genera a caso e non le conserva (nessuno entra dal login nel banco; le prove usano l'attore della persona).",
+  "tenant": [
+    {
+      "tenantCode": "BANCO_ALFA",
+      "tenantName": "Alfa Credito (banco)",
+      "tenantCountryCode": "IT",
+      "tenantIndustryCode": "FIN_BANKING",
+      "amministratore": { "email": "amministrazione@alfa-credito.example", "displayName": "Amministrazione, Alfa" },
+      "profili": [
+        { "chiave": "decisore", "email": "anna.alfieri@alfa-credito.example", "firstName": "Anna", "lastName": "Alfieri", "ruoli": ["HRMS_MANAGER", "USER"], "scopo": "process owner del lotto KPI: decide le proposte del suo tenant" },
+        { "chiave": "ristretto", "email": "bruno.bassi@alfa-credito.example", "firstName": "Bruno", "lastName": "Bassi", "ruoli": ["USER"], "scopo": "dipendente senza permesso sul KPI: ogni proposta o decisione sua deve essere rifiutata" }
+      ]
+    },
+    {
+      "tenantCode": "BANCO_BETA",
+      "tenantName": "Beta Distribuzione (banco)",
+      "tenantCountryCode": "IT",
+      "tenantIndustryCode": "RETAIL",
+      "amministratore": { "email": "amministrazione@beta-distribuzione.example", "displayName": "Amministrazione, Beta" },
+      "profili": [
+        { "chiave": "altro_tenant", "email": "carla.bertoli@beta-distribuzione.example", "firstName": "Carla", "lastName": "Bertoli", "ruoli": ["HRMS_MANAGER", "USER"], "scopo": "stesso ruolo del decisore ma in un altro tenant: non deve vedere né decidere niente di ALFA" }
+      ]
+    }
+  ]
+}

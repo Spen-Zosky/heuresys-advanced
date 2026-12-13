@@ -26,4 +26,18 @@ describe("strada del giro (R3b del piano RAG)", () => {
     s.lettura("/assistant-knowledge/concepts?q=ferie", { hits: [{ conceptId: "time-off" }] });
     expect(s.strada()).toBe("NON_COPERTA");
   });
+  it("R5b: un risultato del web copre per WEB, solo se la ricerca è ESEGUITA con risultati", () => {
+    const s = new StradaDelGiro();
+    s.lettura("/assistant-knowledge/web?q=lavoro%20agile", { status: "SPENTA", hits: [] });
+    s.lettura("/assistant-knowledge/web?q=lavoro%20agile", { status: "BLOCCATA", hits: [] });
+    expect(s.strada()).toBe("NON_COPERTA");
+    s.lettura("/assistant-knowledge/web?q=lavoro%20agile", { status: "ESEGUITA", hits: [{ url: "https://e.it" }] });
+    expect(s.strada()).toBe("WEB");
+  });
+  it("R5b: le fonti interne vengono prima del web", () => {
+    const s = new StradaDelGiro();
+    s.lettura("/assistant-knowledge/web?q=x", { status: "ESEGUITA", hits: [{ url: "https://e.it" }] });
+    s.lettura("/assistant-knowledge/search?q=ferie", { hits: [{ title: "Ferie" }] });
+    expect(s.strada()).toBe("BIBLIOTECA");
+  });
 });

@@ -3,6 +3,7 @@
  *
  *   GET /v1/assistant-knowledge/search?q=…&limit=…  ricerca ibrida, al più 8 pezzi con la fonte
  *   GET /v1/assistant-knowledge/sources/:id         la fonte intera, se la persona può vederla
+ *   GET /v1/assistant-knowledge/web?q=…            R5b: la ricerca sul web (assistant_web_search:use; spenta per difetto)
  *   GET /v1/assistant-knowledge/concepts?q=…        R3: i concetti dell'assistente per rango (solo id)
  *   POST /v1/assistant-knowledge/question-routes    R3b: la strada di un giro (solo il gettone dell'agente)
  *   GET /v1/assistant-knowledge/coverage            R3b: la copertura per settimana (mandato tecnico)
@@ -16,7 +17,7 @@
  */
 import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import { z } from "zod";
-import { DecideKnowledgeProposalBodySchema, KnowledgeCoverageQuerySchema, KnowledgeCoverageResultSchema, KnowledgeProposalListSchema, KnowledgeProposalSchema, KnowledgeProposalsQuerySchema, RecordQuestionRouteBodySchema, RecordQuestionRouteResultSchema, KnowledgeConceptsQuerySchema, KnowledgeConceptsResultSchema, KnowledgeSearchQuerySchema, KnowledgeSearchResultSchema, KnowledgeSourceSchema } from "@heuresys/shared";
+import { DecideKnowledgeProposalBodySchema, KnowledgeCoverageQuerySchema, KnowledgeCoverageResultSchema, KnowledgeProposalListSchema, KnowledgeProposalSchema, KnowledgeProposalsQuerySchema, RecordQuestionRouteBodySchema, RecordQuestionRouteResultSchema, KnowledgeConceptsQuerySchema, KnowledgeConceptsResultSchema, KnowledgeSearchQuerySchema, KnowledgeSearchResultSchema, KnowledgeSourceSchema, KnowledgeWebSearchQuerySchema, KnowledgeWebSearchResultSchema } from "@heuresys/shared";
 import { actorFromRequest as actor } from "../../lib/actor.js";
 import { requirePermission } from "../../middleware/rbac.js";
 import { assistantKnowledgeService as svc, type AssistantKnowledgeDeps } from "./service.js";
@@ -32,6 +33,14 @@ export const assistantKnowledgeRoutes: FastifyPluginAsyncZod<AssistantKnowledgeR
     preHandler: [requirePermission("agent_conversation:use:self")],
     schema: { querystring: KnowledgeSearchQuerySchema, response: { 200: KnowledgeSearchResultSchema } },
   }, async (req) => svc.cerca(actor(req), req.query, opts.deps));
+
+  // R5b (D5): GET come la ricerca nella biblioteca, perché l'assistente legge con il gettone della
+  // persona; il permesso per ruolo è `assistant_web_search:use`, l'interruttore lo guarda il servizio.
+  app.get("/web", {
+    config: { orgGate: "service", tenantGate: "service" },
+    preHandler: [requirePermission("assistant_web_search:use")],
+    schema: { querystring: KnowledgeWebSearchQuerySchema, response: { 200: KnowledgeWebSearchResultSchema } },
+  }, async (req) => svc.cercaSulWeb(actor(req), req.query, opts.deps));
 
   app.get("/concepts", {
     config: { orgGate: "service", tenantGate: "service" },

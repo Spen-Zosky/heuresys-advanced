@@ -1,0 +1,17 @@
+{
+ "vista": "vertice",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/advisor/suggestions",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T06:16:36.246Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: org_director:read",
+   "requestId": "774939c9-8c2e-4eba-913d-7d90c9a3cf46"
+  }
+ }
+}

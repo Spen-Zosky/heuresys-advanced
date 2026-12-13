@@ -232,9 +232,10 @@ export interface GiroScaffale { fonti: number; nuove: number; cambiate: number; 
 async function giro(tenantId: string, scaffale: "TENANT" | "PERSONE", fonti: FonteDaCaricare[], prova: boolean): Promise<GiroScaffale> {
   const chiavi = new Set(fonti.map((f) => `${f.kind}\u0000${f.ref}`));
   const esistenti = await repo.impronteDelloScaffale(pool, tenantId, scaffale);
+  // R5, rilievo b: una fonte letta solo in parte che esiste già resta com'era.
   const daScrivere = fonti.filter((f) => {
     const e = esistenti.get(`${f.kind}\u0000${f.ref}`);
-    return !e || e.hash !== f.hash || e.audience !== f.audience;
+    return !e || (!f.incompleta && (e.hash !== f.hash || e.audience !== f.audience));
   });
   const daTogliere = [...esistenti.entries()].filter(([k]) => !chiavi.has(k)).map(([, v]) => v.id);
   const perGenere: Record<string, number> = {};

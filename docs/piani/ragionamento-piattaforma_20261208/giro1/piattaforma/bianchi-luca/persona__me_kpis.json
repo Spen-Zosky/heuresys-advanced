@@ -1,0 +1,84 @@
+{
+ "vista": "persona",
+ "profilo": "PROCESS_OWNER",
+ "chi": "Bianchi, Luca",
+ "metodo": "GET",
+ "path": "/v1/me/kpis",
+ "stato": 200,
+ "ms": 13,
+ "raccolto_il": "2026-12-08T06:15:46.469Z",
+ "corpo": {
+  "items": [
+   {
+    "positionKpiRequirementId": null,
+    "positionId": null,
+    "kpiDefinitionId": "9c51a914-a552-49b1-8e57-de595ed0d07d",
+    "kpiCode": "KPI-015",
+    "kpiName": "Automazione dei processi",
+    "unit": "percentage",
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {},
+    "weight": "0",
+    "latestMeasuredValue": null,
+    "latestTargetValue": null,
+    "latestRecordedAt": null,
+    "assignedTarget": {
+     "kpiTargetId": "eddb0b74-da2d-56cf-a49d-ba90731cb48d",
+     "periodStart": "2026-01-01",
+     "periodEnd": "2026-12-31",
+     "targetValue": "35.0000",
+     "minimumValue": "25.0000",
+     "stretchValue": "50.0000",
+     "unit": "%"
+    }
+   },
+   {
+    "positionKpiRequirementId": null,
+    "positionId": null,
+    "kpiDefinitionId": "2319ee0d-8ad8-448f-875f-e6467d02837c",
+    "kpiCode": "KPI1",
+    "kpiName": "Produttività",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {},
+    "weight": "0",
+    "latestMeasuredValue": "70.3900",
+    "latestTargetValue": "85.0000",
+    "latestRecordedAt": "2025-01-02T16:07:00.000Z",
+    "assignedTarget": {
+     "kpiTargetId": "7e6e1329-ada9-47ce-8903-e2cf0734c790",
+     "periodStart": "2024-01-01",
+     "periodEnd": "2024-12-31",
+     "targetValue": "85.0000",
+     "minimumValue": "70.0000",
+     "stretchValue": "100.0000",
+     "unit": null
+    }
+   },
+   {
+    "positionKpiRequirementId": null,
+    "positionId": null,
+    "kpiDefinitionId": "bea71ff9-9d41-47ce-ad6f-1cd87e091384",
+    "kpiCode": "KPI3",
+    "kpiName": "Scadenze",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {},
+    "weight": "0",
+    "latestMeasuredValue": "70.5000",
+    "latestTargetValue": "85.0000",
+    "latestRecordedAt": "2025-01-07T11:43:00.000Z",
+    "assignedTarget": {
+     "kpiTargetId": "2a82b01e-dcdc-4af1-9058-28c0833f308f",
+     "periodStart": "2024-01-01",
+     "periodEnd": "2024-12-31",
+     "targetValue": "85.0000",
+     "minimumValue": "70.0000",
+     "stretchValue": "100.0000",
+     "unit": null
+    }
+   }
+  ],
+  "total": 3
+ }
+}

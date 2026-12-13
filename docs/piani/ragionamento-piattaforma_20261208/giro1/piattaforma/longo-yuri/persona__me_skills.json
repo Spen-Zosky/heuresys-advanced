@@ -1,0 +1,70 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Longo, Yuri",
+ "metodo": "GET",
+ "path": "/v1/me/skills",
+ "stato": 200,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T06:26:13.617Z",
+ "corpo": {
+  "items": [
+   {
+    "userSkillEvidenceId": "e71d836f-9b21-4d98-ad7a-fa4ea2665b91",
+    "skillId": "80593e55-184a-4292-b3da-539ef79de142",
+    "skillCode": "ESCO::553798f9-245d-451a-9c1c-eb99b5c269d4",
+    "skillName": "Gestione del tempo",
+    "declaredProficiency": "EXPERT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2026-04-07T13:51:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "2630d0a7-f6e5-4b4b-97b1-81a2c35ae82e",
+    "skillId": "a7b44021-c802-41be-96eb-084ce56f7045",
+    "skillCode": "ESCO::95e1b844-b4a7-4f55-9bc5-551c3925c59a",
+    "skillName": "risolvere problemi",
+    "declaredProficiency": "EXPERT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2025-01-13T11:59:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "25fadd2b-b439-4e88-aa6b-a3ac0beffabd",
+    "skillId": "0c12a7f8-1212-440f-8d6a-c60ca5af82bd",
+    "skillCode": "ESCO::29650d5e-f3c6-47b8-98f6-bd91ec366c97",
+    "skillName": "gestire la contabilità",
+    "declaredProficiency": "EXPERT",
+    "source": "MANAGER_ASSESSMENT",
+    "assessedAt": "2024-09-09T11:46:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "afe9b9ad-1a22-4b34-9571-49f7c00709f9",
+    "skillId": "3f1a4a2b-b16f-46ab-8f73-0710f75f2f33",
+    "skillCode": "ESCO::b7ba3ccd-1242-4ecd-9ce6-b63eb29d5100",
+    "skillName": "servizio clienti",
+    "declaredProficiency": "EXPERT",
+    "source": "MANAGER_ASSESSMENT",
+    "assessedAt": "2024-07-08T17:22:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "d27728ed-8504-42b0-81ab-e1d0ef717cb0",
+    "skillId": "a6b3b9a1-7174-453b-acce-3d23b593129a",
+    "skillCode": "ESCO::b97ba676-0a19-423c-a511-304e8ee95810",
+    "skillName": "applicare le competenze tecniche di comunicazione",
+    "declaredProficiency": "EXPERT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2024-06-25T10:49:00.000Z",
+    "score": 1,
+    "comment": null
+   }
+  ],
+  "total": 5
+ }
+}

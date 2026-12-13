@@ -1,0 +1,226 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Martini, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/me/analytics",
+ "stato": 200,
+ "ms": 25,
+ "raccolto_il": "2026-12-08T04:04:57.395Z",
+ "corpo": {
+  "attendanceTrend": [
+   {
+    "month": "2023-08",
+    "regularHours": 112.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2023-09",
+    "regularHours": 150,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2023-10",
+    "regularHours": 150,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2023-11",
+    "regularHours": 157.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2023-12",
+    "regularHours": 127.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2024-01",
+    "regularHours": 165,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2024-02",
+    "regularHours": 120,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2024-03",
+    "regularHours": 157.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2024-04",
+    "regularHours": 150,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2024-05",
+    "regularHours": 165,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2024-06",
+    "regularHours": 150,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2024-07",
+    "regularHours": 172.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2024-08",
+    "regularHours": 105,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2024-09",
+    "regularHours": 157.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2024-10",
+    "regularHours": 135,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2024-11",
+    "regularHours": 150,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2024-12",
+    "regularHours": 150,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2025-01",
+    "regularHours": 157.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2025-02",
+    "regularHours": 142.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2025-03",
+    "regularHours": 150,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2025-04",
+    "regularHours": 150,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2025-05",
+    "regularHours": 157.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2025-06",
+    "regularHours": 135,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2025-07",
+    "regularHours": 165,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2025-08",
+    "regularHours": 82.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2025-09",
+    "regularHours": 165,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2025-10",
+    "regularHours": 172.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2025-11",
+    "regularHours": 150,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2025-12",
+    "regularHours": 90,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2026-01",
+    "regularHours": 127.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2026-02",
+    "regularHours": 150,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2026-03",
+    "regularHours": 165,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2026-04",
+    "regularHours": 142.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2026-05",
+    "regularHours": 150,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2026-06",
+    "regularHours": 157.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2026-07",
+    "regularHours": 172.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2026-08",
+    "regularHours": 82.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2026-09",
+    "regularHours": 142.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2026-10",
+    "regularHours": 165,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2026-11",
+    "regularHours": 157.5,
+    "overtimeHours": 0
+   },
+   {
+    "month": "2026-12",
+    "regularHours": 15,
+    "overtimeHours": 0
+   }
+  ],
+  "summary": {
+   "goalsCount": 14,
+   "skillsCount": 11,
+   "latestPerformanceRating": 2.89,
+   "leaveBalanceDays": 14
+  }
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con MANAGER pi\u00f9 USER"
+}

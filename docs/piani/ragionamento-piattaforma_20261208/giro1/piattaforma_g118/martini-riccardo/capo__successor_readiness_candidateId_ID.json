@@ -1,0 +1,57 @@
+{
+ "vista": "capo",
+ "profilo": "MANAGER",
+ "chi": "Caputo, Sergio",
+ "metodo": "GET",
+ "path": "/v1/successor-readiness?candidateId=765815e7-3c01-5b32-8a36-aca61af4488b",
+ "stato": 200,
+ "ms": 10,
+ "raccolto_il": "2026-12-08T14:48:03.658Z",
+ "corpo": {
+  "items": [
+   {
+    "successorReadinessId": "fcf1b10c-9dd2-5627-b01a-965a165a2e0a",
+    "candidateId": "765815e7-3c01-5b32-8a36-aca61af4488b",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "score": 63,
+    "horizon": "READY_2_YEARS",
+    "payload": {
+     "anno": 2025,
+     "metodo": "comitato nomine — valutazione annuale",
+     "storia36": "C5"
+    },
+    "assessedAt": "2025-11-19T23:00:00.000Z",
+    "createdAt": "2026-08-07T10:54:55.320Z"
+   },
+   {
+    "successorReadinessId": "be0661d1-936b-5655-b0b2-45ebf20354c8",
+    "candidateId": "765815e7-3c01-5b32-8a36-aca61af4488b",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "score": 34,
+    "horizon": "NOT_READY",
+    "payload": {
+     "anno": 2024,
+     "metodo": "comitato nomine — valutazione annuale",
+     "storia36": "C5"
+    },
+    "assessedAt": "2024-11-17T23:00:00.000Z",
+    "createdAt": "2026-08-07T10:54:55.320Z"
+   },
+   {
+    "successorReadinessId": "2534ee21-65ed-536a-b9c8-8026acefd7df",
+    "candidateId": "765815e7-3c01-5b32-8a36-aca61af4488b",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "score": 43,
+    "horizon": "NOT_READY",
+    "payload": {
+     "anno": 2023,
+     "metodo": "comitato nomine — valutazione annuale",
+     "storia36": "C5"
+    },
+    "assessedAt": "2023-11-18T23:00:00.000Z",
+    "createdAt": "2026-08-07T10:54:55.320Z"
+   }
+  ],
+  "total": 3
+ }
+}

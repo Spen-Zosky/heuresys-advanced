@@ -1,0 +1,45 @@
+{
+ "vista": "persona",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fiore, Tommaso",
+ "metodo": "GET",
+ "path": "/v1/me/risk",
+ "stato": 200,
+ "ms": 19,
+ "raccolto_il": "2026-12-08T04:04:21.766Z",
+ "corpo": {
+  "flightRisk": {
+   "value": 31.11,
+   "band": "LOW",
+   "modelVersion": "flight-risk-v1",
+   "computedAt": "2026-12-08T02:17:05.758Z"
+  },
+  "succession": [
+   {
+    "positionId": "3cbdf10f-c4fd-4063-b20e-88ede2d2a3af",
+    "positionTitle": "Gestore Piccole Imprese",
+    "value": 76.61,
+    "horizon": "READY_6_MONTHS",
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "positionId": "6d97a85b-20ec-476a-a050-0e9351a464f5",
+    "positionTitle": "Gestore Piccole Imprese",
+    "value": 76.61,
+    "horizon": "READY_6_MONTHS",
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "positionId": "f1ddb5eb-8cad-4737-8639-d6c8a5400c8a",
+    "positionTitle": "Responsabile Gestione Rischi",
+    "value": 78.12,
+    "horizon": "READY_6_MONTHS",
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   }
+  ]
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con BRANCH_MANAGER pi\u00f9 USER"
+}

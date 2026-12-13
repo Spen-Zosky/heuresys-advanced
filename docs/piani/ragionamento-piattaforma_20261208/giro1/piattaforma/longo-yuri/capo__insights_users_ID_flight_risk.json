@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fabbri, Daniela",
+ "metodo": "GET",
+ "path": "/v1/insights/users/ff58929e-7740-4529-b82d-8f3a36ad95cb/flight-risk",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:24:30.920Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: insights:view",
+   "requestId": "6bfe6e3e-72bd-47fd-9f43-6857139c2fea"
+  }
+ }
+}

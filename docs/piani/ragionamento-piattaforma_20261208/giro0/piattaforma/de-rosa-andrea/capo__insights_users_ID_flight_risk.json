@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Ferri, Giuseppe",
+ "metodo": "GET",
+ "path": "/v1/insights/users/ee67d9da-ef77-4405-918e-5ba3bc0864c6/flight-risk",
+ "stato": 403,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T04:02:35.387Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: insights:view",
+   "requestId": "5fcf26d8-657b-4e8a-b85d-20be4a6cfd4c"
+  }
+ }
+}

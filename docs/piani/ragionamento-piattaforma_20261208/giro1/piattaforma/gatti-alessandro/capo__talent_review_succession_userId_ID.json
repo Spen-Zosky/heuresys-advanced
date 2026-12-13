@@ -1,0 +1,129 @@
+{
+ "vista": "capo",
+ "profilo": "MANAGER",
+ "chi": "Martini, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/talent-review/succession?userId=6dfdd588-013c-488f-822b-31ade7a0b8b7",
+ "stato": 200,
+ "ms": 13,
+ "raccolto_il": "2026-12-08T06:23:26.081Z",
+ "corpo": {
+  "items": [
+   {
+    "successionScoreId": "6aec613b-a91f-4d41-85c1-daa1f98627d6",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "6dfdd588-013c-488f-822b-31ade7a0b8b7",
+    "subjectUserName": "Gatti, Alessandro",
+    "positionId": "21a6006c-5e1a-43b1-a0fb-05ac0d47c08c",
+    "positionTitle": "Direttore di Filiale",
+    "value": 100,
+    "payload": {
+     "legacy": {
+      "source_id": "c237d606-3eb0-4eda-ad7a-65f5cec42d42",
+      "rank_order": 1,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_1_year"
+     }
+    },
+    "horizon": "READY_1_YEAR",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   }
+  ],
+  "total": 1,
+  "equita": {
+   "esito": "NON_SUPERATO",
+   "raccomandabile": false,
+   "metodo": "equita-quattro-quinti@1.1.0",
+   "soglia": 0.8,
+   "minimoGruppo": 5,
+   "esitoFavorevole": "PRONTO_ENTRO_6_MESI",
+   "persone": 42,
+   "tratti": [
+    {
+     "tratto": "GENERE",
+     "esito": "NON_SUPERATO",
+     "rapporto": 0.6,
+     "gruppoMenoFavorito": "MALE",
+     "gruppoPiuFavorito": "FEMALE",
+     "gruppi": [
+      {
+       "gruppo": "FEMALE",
+       "quota": 0.15,
+       "confrontato": true
+      },
+      {
+       "gruppo": "MALE",
+       "quota": 0.09,
+       "confrontato": true
+      }
+     ]
+    },
+    {
+     "tratto": "ETA",
+     "esito": "NON_SUPERATO",
+     "rapporto": 0.48,
+     "gruppoMenoFavorito": "DA_30_A_39",
+     "gruppoPiuFavorito": "DA_40_A_49",
+     "gruppi": [
+      {
+       "gruppo": "DA_30_A_39",
+       "quota": 0.07,
+       "confrontato": true
+      },
+      {
+       "gruppo": "DA_40_A_49",
+       "quota": 0.14,
+       "confrontato": true
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "NAZIONALITA",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "IT",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "STATO_CIVILE",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "MARRIED",
+       "quota": null,
+       "confrontato": false
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    }
+   ],
+   "ingressi": [
+    "readiness_level",
+    "rank_order"
+   ],
+   "ingressiProtetti": [],
+   "ingressiVicini": [],
+   "calcolatoIl": "2026-12-08T06:23:26.077Z"
+  }
+ }
+}

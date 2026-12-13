@@ -1,0 +1,22 @@
+{
+ "vista": "capo",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/matching/users/f2ef1443-7752-4a99-949a-d13e31785cf1/job-roles",
+ "stato": 410,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T14:46:21.920Z",
+ "corpo": {
+  "error": {
+   "code": "JUDGMENT_SWITCHED_OFF",
+   "message": "Giudizio spento: Le posizioni e i ruoli compatibili di un'altra persona sono spenti dall'8/12/2026: misuravano solo la somiglianza delle competenze e proponevano a chi guida una struttura posti sotto il suo, e a chi lavora in una funzione di controllo posti di business senza dirlo. Tornano quando mostreranno solo posti di crescita (giro 3 del piano). Restano le tavole di successione dichiarate e le posizioni della propria crescita.",
+   "details": {
+    "alternativa": null,
+    "motivo": "Le posizioni e i ruoli compatibili di un'altra persona sono spenti dall'8/12/2026: misuravano solo la somiglianza delle competenze e proponevano a chi guida una struttura posti sotto il suo, e a chi lavora in una funzione di controllo posti di business senza dirlo. Tornano quando mostreranno solo posti di crescita (giro 3 del piano). Restano le tavole di successione dichiarate e le posizioni della propria crescita.",
+    "spento": "COMPATIBILI_DI_ALTRI"
+   },
+   "requestId": "bb0e9ad5-42b1-4299-8c19-9d3ec1c266fd"
+  }
+ }
+}

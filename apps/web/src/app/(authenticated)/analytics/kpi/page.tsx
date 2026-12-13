@@ -10,12 +10,14 @@ import { EChartsCard } from "../../_charts-client";
 import { barreOrizzontali } from "@/lib/altezza-grafico";
 import type { KpiAnalyticsResponse } from "@heuresys/shared";
 import { apiFetch } from "@/lib/api/fetch";
+import { useFormat } from "@/lib/format";
 import { StatoCaricamento, StatoErrore, StatoVuoto } from "@/components/stato-pagina";
 
 const ICON_CLS = "h-4 w-4";
 
 export default function AnalyticsKpiPage() {
   const { t } = useTranslation("analytics");
+  const fmt = useFormat();
   const q = useQuery({
     queryKey: ["analytics", "kpi"],
     queryFn: () => apiFetch<KpiAnalyticsResponse>("/v1/analytics/kpi"),
@@ -66,6 +68,10 @@ export default function AnalyticsKpiPage() {
           </Badge>
         }
       />
+      {/* Giro 1 del ragionamento (G1-14): ogni numero dice di quando è il dato che lo produce. */}
+      <p className="text-xs text-muted-foreground" data-testid="analytics-kpi-dato-al">
+        {d.datoAl ? t("kpi.datoAl", { data: fmt.data(d.datoAl) }) : t("kpi.datoAssente")}
+      </p>
 
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <div data-testid="kpi-total-targets">
@@ -86,13 +92,14 @@ export default function AnalyticsKpiPage() {
           data-testid="analytics-kpi-overall-gauge"
           className="flex items-center justify-center rounded-card border border-border bg-card p-4"
         >
-          <RadialGauge
-            value={overallAvg === null ? 0 : Math.round(overallAvg)}
-            max={100}
-            unit="%"
-            label={t("kpi.gaugeLabel")}
-            tone={overallTone}
-          />
+          {/* G1-14: senza un risultato misurato la media non si sa; prima l'indicatore segnava 0%. */}
+          {overallAvg === null ? (
+            <p className="text-center text-sm text-muted-foreground" data-testid="analytics-kpi-non-si-sa">
+              {t("kpi.nonSiSa")}
+            </p>
+          ) : (
+            <RadialGauge value={Math.round(overallAvg)} max={100} unit="%" label={t("kpi.gaugeLabel")} tone={overallTone} />
+          )}
         </div>
       </section>
 

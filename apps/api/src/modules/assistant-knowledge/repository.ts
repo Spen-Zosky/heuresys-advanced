@@ -315,6 +315,11 @@ export interface FonteDaCaricare {
     /** R4c: la classe di dati del testo (ADR-0036), obbligatoria per lo scaffale PERSONE. */
     dataClass?: "PERSONAL" | "SKILL" | "EVALUATION" | "ACTIVITY" | "COMPENSATION";
   };
+  /**
+   * R5, rilievo b: la fonte è stata letta solo in parte (un PDF che in questo giro non si è potuto
+   * leggere). Se esiste già non si riscrive: resta com'era fino al giro che la legge intera.
+   */
+  incompleta?: true;
 }
 
 /** Lo scaffale di una fonte da caricare: la persona fa lo scaffale 3, il tenant lo scaffale 2. */

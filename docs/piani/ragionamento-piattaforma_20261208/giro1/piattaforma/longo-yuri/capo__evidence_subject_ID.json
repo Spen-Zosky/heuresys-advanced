@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fabbri, Daniela",
+ "metodo": "GET",
+ "path": "/v1/evidence/subject/ff58929e-7740-4529-b82d-8f3a36ad95cb",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:24:31.075Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: evidence:read",
+   "requestId": "798b3304-7e7c-4225-a8a9-849b30788739"
+  }
+ }
+}

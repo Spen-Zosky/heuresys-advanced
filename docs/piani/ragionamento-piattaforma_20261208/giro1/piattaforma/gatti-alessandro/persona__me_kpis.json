@@ -1,0 +1,61 @@
+{
+ "vista": "persona",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Gatti, Alessandro",
+ "metodo": "GET",
+ "path": "/v1/me/kpis",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T06:25:03.329Z",
+ "corpo": {
+  "items": [
+   {
+    "positionKpiRequirementId": null,
+    "positionId": null,
+    "kpiDefinitionId": "f2a19342-1a9c-4a11-acc2-12704f20eb57",
+    "kpiCode": "KPI-008",
+    "kpiName": "Cross-Selling Ratio",
+    "unit": "ratio",
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {},
+    "weight": "0",
+    "latestMeasuredValue": null,
+    "latestTargetValue": null,
+    "latestRecordedAt": null,
+    "assignedTarget": {
+     "kpiTargetId": "73dfb9c8-6c21-55e5-b609-8a225b3bd090",
+     "periodStart": "2026-01-01",
+     "periodEnd": "2026-12-31",
+     "targetValue": "2.2000",
+     "minimumValue": "1.8000",
+     "stretchValue": "2.8000",
+     "unit": "rapporto"
+    }
+   },
+   {
+    "positionKpiRequirementId": null,
+    "positionId": null,
+    "kpiDefinitionId": "7df4588d-d836-42d8-bdc0-f90660290790",
+    "kpiCode": "KPI2",
+    "kpiName": "Qualità",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {},
+    "weight": "0",
+    "latestMeasuredValue": "70.3500",
+    "latestTargetValue": "85.0000",
+    "latestRecordedAt": "2025-01-07T15:16:00.000Z",
+    "assignedTarget": {
+     "kpiTargetId": "d18fd35f-780c-4b9a-b15f-919b07071214",
+     "periodStart": "2024-01-01",
+     "periodEnd": "2024-12-31",
+     "targetValue": "85.0000",
+     "minimumValue": "70.0000",
+     "stretchValue": "100.0000",
+     "unit": null
+    }
+   }
+  ],
+  "total": 2
+ }
+}

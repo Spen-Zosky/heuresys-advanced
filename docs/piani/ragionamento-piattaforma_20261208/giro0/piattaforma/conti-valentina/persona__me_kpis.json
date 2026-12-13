@@ -1,0 +1,138 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/me/kpis",
+ "stato": 200,
+ "ms": 12,
+ "raccolto_il": "2026-12-08T04:13:53.289Z",
+ "corpo": {
+  "items": [
+   {
+    "positionKpiRequirementId": "ccbccdce-0c4d-4c70-accc-7f1aab4e15a6",
+    "positionId": "d2555156-09ff-43a9-99ca-d686f97df5c4",
+    "kpiDefinitionId": "033a9432-3069-4830-8d2d-2486ee1c9898",
+    "kpiCode": "KPI4",
+    "kpiName": "Clienti",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {
+     "legacy": {
+      "kpi_code": "KPI4",
+      "source_table": "tenant_job_kpis"
+     },
+     "target_value": 85,
+     "min_acceptable": 70,
+     "stretch_target": 100
+    },
+    "weight": "0.250",
+    "latestMeasuredValue": null,
+    "latestTargetValue": null,
+    "latestRecordedAt": null,
+    "assignedTarget": null
+   },
+   {
+    "positionKpiRequirementId": "b3834beb-b03c-4d7e-b76d-37a707c898c5",
+    "positionId": "d2555156-09ff-43a9-99ca-d686f97df5c4",
+    "kpiDefinitionId": "2319ee0d-8ad8-448f-875f-e6467d02837c",
+    "kpiCode": "KPI1",
+    "kpiName": "Produttività",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {
+     "legacy": {
+      "kpi_code": "KPI1",
+      "source_table": "tenant_job_kpis"
+     },
+     "target_value": 85,
+     "min_acceptable": 70,
+     "stretch_target": 100
+    },
+    "weight": "0.250",
+    "latestMeasuredValue": null,
+    "latestTargetValue": null,
+    "latestRecordedAt": null,
+    "assignedTarget": null
+   },
+   {
+    "positionKpiRequirementId": "5e11bc7c-f7f2-4c41-8be6-6b7bdad3193c",
+    "positionId": "d2555156-09ff-43a9-99ca-d686f97df5c4",
+    "kpiDefinitionId": "7df4588d-d836-42d8-bdc0-f90660290790",
+    "kpiCode": "KPI2",
+    "kpiName": "Qualità",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {
+     "legacy": {
+      "kpi_code": "KPI2",
+      "source_table": "tenant_job_kpis"
+     },
+     "target_value": 85,
+     "min_acceptable": 70,
+     "stretch_target": 100
+    },
+    "weight": "0.250",
+    "latestMeasuredValue": null,
+    "latestTargetValue": null,
+    "latestRecordedAt": null,
+    "assignedTarget": null
+   },
+   {
+    "positionKpiRequirementId": "3b8da987-0d7e-428a-8bd8-db43014194fc",
+    "positionId": "d2555156-09ff-43a9-99ca-d686f97df5c4",
+    "kpiDefinitionId": "bea71ff9-9d41-47ce-ad6f-1cd87e091384",
+    "kpiCode": "KPI3",
+    "kpiName": "Scadenze",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {
+     "legacy": {
+      "kpi_code": "KPI3",
+      "source_table": "tenant_job_kpis"
+     },
+     "target_value": 85,
+     "min_acceptable": 70,
+     "stretch_target": 100
+    },
+    "weight": "0.250",
+    "latestMeasuredValue": "70.9000",
+    "latestTargetValue": "85.0000",
+    "latestRecordedAt": "2025-01-07T16:06:00.000Z",
+    "assignedTarget": {
+     "kpiTargetId": "6c2ae528-47b3-427c-9627-b2c04946188d",
+     "periodStart": "2024-01-01",
+     "periodEnd": "2024-12-31",
+     "targetValue": "85.0000",
+     "minimumValue": "70.0000",
+     "stretchValue": "100.0000",
+     "unit": null
+    }
+   },
+   {
+    "positionKpiRequirementId": null,
+    "positionId": null,
+    "kpiDefinitionId": "95bcbd6f-6f22-46f3-b3a0-857d65fd7cbb",
+    "kpiCode": "KPI-001",
+    "kpiName": "Tasso di turnover",
+    "unit": "percentage",
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {},
+    "weight": "0",
+    "latestMeasuredValue": null,
+    "latestTargetValue": null,
+    "latestRecordedAt": null,
+    "assignedTarget": {
+     "kpiTargetId": "9ffdbd30-4889-54e7-90db-17d490e76848",
+     "periodStart": "2026-01-01",
+     "periodEnd": "2026-12-31",
+     "targetValue": "6.0000",
+     "minimumValue": "9.0000",
+     "stretchValue": "4.0000",
+     "unit": "%"
+    }
+   }
+  ],
+  "total": 5
+ }
+}

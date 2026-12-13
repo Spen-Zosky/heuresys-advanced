@@ -1,0 +1,51 @@
+{
+ "vista": "persona",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Gatti, Alessandro",
+ "metodo": "GET",
+ "path": "/v1/matching/me/positions",
+ "stato": 200,
+ "ms": 22,
+ "raccolto_il": "2026-12-08T06:25:05.777Z",
+ "corpo": {
+  "items": [
+   {
+    "positionId": "30d7df46-0f44-4da6-83e6-96358f1bf475",
+    "positionCode": "POS-CMD-DIR-CREDITI",
+    "positionTitle": "Responsabile della Direzione Istruttoria ed Erogazione",
+    "jobRoleId": "2bb81b9a-abbe-43a3-b717-f789fcf283fa",
+    "score": 0.7025369529554137
+   },
+   {
+    "positionId": "0088c2f9-2c13-5a7a-af68-9a2d062c2c9d",
+    "positionCode": "POS-AUDIT-HEAD",
+    "positionTitle": "Responsabile della Funzione Internal Audit",
+    "jobRoleId": "067e3232-ea51-427a-981c-adc9b278ee07",
+    "score": 0.6749543218698969
+   },
+   {
+    "positionId": "f6400576-b355-5801-8953-5da0cbb6dadc",
+    "positionCode": "POS-LEGAL-HEAD",
+    "positionTitle": "Responsabile della Funzione Compliance",
+    "jobRoleId": "bf63b944-9911-4967-ac1a-4f1d9ca25dd1",
+    "score": 0.6732679776947675
+   },
+   {
+    "positionId": "f900f027-79eb-5109-a175-44e6273c83b3",
+    "positionCode": "POS-TREAS-HEAD",
+    "positionTitle": "Responsabile della Direzione Tesoreria e Mercati",
+    "jobRoleId": "ab0c4391-033d-4eee-bccb-5e4e4f17cec0",
+    "score": 0.596487219563897
+   },
+   {
+    "positionId": "32778617-1ddc-595a-a2b0-e7d2c3ac16a1",
+    "positionCode": "POS-MKT-HEAD",
+    "positionTitle": "Responsabile della Direzione Marketing e Comunicazione",
+    "jobRoleId": "4c671585-ccb8-4b67-9f65-358c00a2e585",
+    "score": 0.554333884206209
+   }
+  ],
+  "total": 5,
+  "evidenceCount": 7
+ }
+}

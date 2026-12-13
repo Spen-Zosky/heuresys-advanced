@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Esposito, Alice",
+ "metodo": "GET",
+ "path": "/v1/goals?subjectUserId=4f22996f-7a39-4a08-88d3-dc4cd5645f35",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T04:03:18.220Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: goal:read",
+   "requestId": "d6cf6e09-4e0d-4d96-a500-2e0962d670b0"
+  }
+ }
+}

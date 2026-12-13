@@ -1,0 +1,70 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Rossi, Roberta",
+ "metodo": "GET",
+ "path": "/v1/me/skills",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T06:29:43.771Z",
+ "corpo": {
+  "items": [
+   {
+    "userSkillEvidenceId": "7623bf8d-9723-4359-8176-6f3ced87e9e2",
+    "skillId": "418f26c0-da0e-470a-ae6b-43a14143142a",
+    "skillCode": "ESCO::b4ad7308-2989-4b64-bb7b-2ffeb6f396c5",
+    "skillName": "Gestione del rischio",
+    "declaredProficiency": "EXPERT",
+    "source": "MANAGER_ASSESSMENT",
+    "assessedAt": "2025-12-24T16:06:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "2cf1335a-e585-4b33-a2dd-df53e4c18dd6",
+    "skillId": "529690d9-b4c4-4205-9e5d-50d2f0e367ed",
+    "skillCode": "ESCO::4add525a-ea16-4146-b237-8f4dba8a5f31",
+    "skillName": "capacità di negoziazione",
+    "declaredProficiency": "EXPERT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2025-03-31T11:36:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "8e8daab8-caf6-4247-9cc3-a0eb24d7b3c2",
+    "skillId": "9d9eecca-de01-43cc-8e1f-774ee70a8dc3",
+    "skillCode": "ESCO::b1493ec0-cb42-407d-9ad6-96c34f77438b",
+    "skillName": "pensare in modo analitico",
+    "declaredProficiency": "EXPERT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2025-02-26T15:11:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "e4869a49-acbc-4f08-96c8-c59843166c0a",
+    "skillId": "31a0241d-377e-4351-bfd6-fe4f684dc08c",
+    "skillCode": "ESCO::9c12dba5-36e2-4fb7-90cc-d071aa9355b9",
+    "skillName": "analisi finanziaria",
+    "declaredProficiency": "EXPERT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2025-01-07T14:08:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "b220d73f-d787-45fd-851e-a408bf95c333",
+    "skillId": "63999215-d581-4511-878a-2aeb49f01370",
+    "skillCode": "ESCO::d924297c-1279-4bcc-b4d8-681c610a6800",
+    "skillName": "attuare strategie di vendita",
+    "declaredProficiency": "EXPERT",
+    "source": "MANAGER_ASSESSMENT",
+    "assessedAt": "2024-07-02T11:39:00.000Z",
+    "score": 1,
+    "comment": null
+   }
+  ],
+  "total": 5
+ }
+}

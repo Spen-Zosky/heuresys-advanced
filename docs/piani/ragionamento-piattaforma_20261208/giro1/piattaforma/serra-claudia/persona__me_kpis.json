@@ -1,0 +1,38 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Serra, Claudia",
+ "metodo": "GET",
+ "path": "/v1/me/kpis",
+ "stato": 200,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T06:30:18.439Z",
+ "corpo": {
+  "items": [
+   {
+    "positionKpiRequirementId": null,
+    "positionId": null,
+    "kpiDefinitionId": "8b2a59e6-fbf3-4935-ae1a-bfd10562e2ad",
+    "kpiCode": "BP-001-KPI-04",
+    "kpiName": "Volume erogato",
+    "unit": "EUR milioni",
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {},
+    "weight": "0",
+    "latestMeasuredValue": null,
+    "latestTargetValue": null,
+    "latestRecordedAt": null,
+    "assignedTarget": {
+     "kpiTargetId": "dc16d31e-a388-58e6-a42c-6f739821229d",
+     "periodStart": "2026-01-01",
+     "periodEnd": "2026-12-31",
+     "targetValue": "180.0000",
+     "minimumValue": "140.0000",
+     "stretchValue": "220.0000",
+     "unit": "EUR milioni"
+    }
+   }
+  ],
+  "total": 1
+ }
+}

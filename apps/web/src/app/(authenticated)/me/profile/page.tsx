@@ -246,8 +246,9 @@ export default function MeProfilePage() {
         }
         badges={
           <Badge variant="secondary" data-testid="me-profile-email">
-            {/* il proprio indirizzo nel proprio profilo è un dato, non un identificativo al posto del nome */}
-            <span data-giro-email-ammessa="">{profile.data?.email ?? "…"}</span>
+            {/* il proprio indirizzo nel proprio profilo è un dato, non un identificativo al posto del nome:
+                `data-grezzo` lo tiene fuori dalla rete di leggibilità, che altrimenti lo renderebbe «Cognome, Nome» */}
+            <span data-giro-email-ammessa="" data-grezzo="">{profile.data?.email ?? "…"}</span>
           </Badge>
         }
       />

@@ -1,0 +1,140 @@
+{
+ "vista": "capo",
+ "profilo": "MANAGER",
+ "chi": "Martini, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/learning-gaps?userId=6dfdd588-013c-488f-822b-31ade7a0b8b7",
+ "stato": 200,
+ "ms": 13,
+ "raccolto_il": "2026-12-08T14:46:56.385Z",
+ "corpo": {
+  "items": [
+   {
+    "learningGapId": "90081fb6-77fa-4598-8ac4-d5d3e16cbc0d",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "6dfdd588-013c-488f-822b-31ade7a0b8b7",
+    "userName": "Gatti, Alessandro",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Regulatory Knowledge",
+      "currentLevel": 1,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Strategic Planning",
+      "currentLevel": 1,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "moderate"
+     },
+     {
+      "skillName": "Customer Insight",
+      "currentLevel": 3,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "significant"
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 78.43,
+    "severity": "MEDIUM",
+    "detectedAt": "2026-05-27T15:07:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "e2085839-8ae8-4207-b573-69a97d4533f7",
+      "skill_gaps": [
+       {
+        "skill_name": "Regulatory Knowledge",
+        "gap_severity": "minor",
+        "target_level": 3,
+        "current_level": 1
+       },
+       {
+        "skill_name": "Strategic Planning",
+        "gap_severity": "moderate",
+        "target_level": 3,
+        "current_level": 1
+       },
+       {
+        "skill_name": "Customer Insight",
+        "gap_severity": "significant",
+        "target_level": 5,
+        "current_level": 3
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "team_benchmark",
+      "coverage_score": 95,
+      "proficiency_score": 71.76
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   },
+   {
+    "learningGapId": "6adbb74e-9d0b-4976-93af-14562c441de9",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "6dfdd588-013c-488f-822b-31ade7a0b8b7",
+    "userName": "Gatti, Alessandro",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Negotiation",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Customer Insight",
+      "currentLevel": 2,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "moderate"
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 67.95,
+    "severity": "HIGH",
+    "detectedAt": "2025-12-01T13:31:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "881a4cb6-5947-4afe-869d-93678d523a2b",
+      "skill_gaps": [
+       {
+        "skill_name": "Negotiation",
+        "gap_severity": "minor",
+        "target_level": 3,
+        "current_level": 3
+       },
+       {
+        "skill_name": "Customer Insight",
+        "gap_severity": "moderate",
+        "target_level": 3,
+        "current_level": 2
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "succession_readiness",
+      "coverage_score": 78.65,
+      "proficiency_score": 64.71
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   }
+  ],
+  "total": 2
+ }
+}

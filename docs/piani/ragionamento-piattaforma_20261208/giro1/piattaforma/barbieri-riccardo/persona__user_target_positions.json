@@ -1,0 +1,17 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Barbieri, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/user-target-positions",
+ "stato": 403,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T06:14:40.469Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "27565545-735e-430e-bb24-effe0746c79d"
+  }
+ }
+}

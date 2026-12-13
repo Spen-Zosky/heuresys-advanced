@@ -1,0 +1,434 @@
+{
+ "vista": "vertice",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/analytics/workforce",
+ "stato": 200,
+ "ms": 19,
+ "raccolto_il": "2026-12-08T06:16:36.415Z",
+ "corpo": {
+  "scope": {
+   "kind": "TEAM",
+   "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0"
+  },
+  "totalHeadcount": 158,
+  "byOrgUnit": [
+   {
+    "dimension": "Direzione Back Office",
+    "headcount": 9
+   },
+   {
+    "dimension": "Filiale Bergamo Centro",
+    "headcount": 8
+   },
+   {
+    "dimension": "Filiale Brescia Centro",
+    "headcount": 8
+   },
+   {
+    "dimension": "Direzione Monitoraggio e Crediti Deteriorati",
+    "headcount": 8
+   },
+   {
+    "dimension": "Filiale Milano Sempione",
+    "headcount": 8
+   },
+   {
+    "dimension": "Filiale Milano Porta Romana",
+    "headcount": 8
+   },
+   {
+    "dimension": "Filiale Sesto San Giovanni",
+    "headcount": 7
+   },
+   {
+    "dimension": "Direzione Rete Commerciale",
+    "headcount": 7
+   },
+   {
+    "dimension": "Filiale Milano Centro",
+    "headcount": 7
+   },
+   {
+    "dimension": "Filiale Monza",
+    "headcount": 6
+   },
+   {
+    "dimension": "Direzione Pagamenti",
+    "headcount": 6
+   },
+   {
+    "dimension": "Filiale Como",
+    "headcount": 5
+   },
+   {
+    "dimension": "Filiale Varese",
+    "headcount": 5
+   },
+   {
+    "dimension": "Ufficio Crediti PMI",
+    "headcount": 5
+   },
+   {
+    "dimension": "Direzione Bilancio e Segnalazioni",
+    "headcount": 5
+   },
+   {
+    "dimension": "Direzione Tesoreria e Mercati",
+    "headcount": 5
+   },
+   {
+    "dimension": "Direzione Governo e Supporto Rete",
+    "headcount": 5
+   },
+   {
+    "dimension": "Filiale Dalmine",
+    "headcount": 5
+   },
+   {
+    "dimension": "Ufficio Crediti Retail",
+    "headcount": 4
+   },
+   {
+    "dimension": "Direzione Gestione dei Rischi",
+    "headcount": 4
+   },
+   {
+    "dimension": "Direzione Internal Audit",
+    "headcount": 4
+   },
+   {
+    "dimension": "Direzione Sviluppo Software e Canali Digitali",
+    "headcount": 4
+   },
+   {
+    "dimension": "Direzione Affari Legali e Societari",
+    "headcount": 3
+   },
+   {
+    "dimension": "Direzione Marketing e Comunicazione",
+    "headcount": 3
+   },
+   {
+    "dimension": "Direzione Infrastrutture",
+    "headcount": 3
+   },
+   {
+    "dimension": "Direzione Compliance e Protezione Dati",
+    "headcount": 2
+   },
+   {
+    "dimension": "Direzione Antiriciclaggio",
+    "headcount": 2
+   },
+   {
+    "dimension": "Ufficio Sviluppo e Formazione",
+    "headcount": 1
+   },
+   {
+    "dimension": "Direzione Istruttoria ed Erogazione",
+    "headcount": 1
+   },
+   {
+    "dimension": "Direzione Organizzazione e Processi",
+    "headcount": 1
+   },
+   {
+    "dimension": "Direzione Risorse Umane",
+    "headcount": 1
+   },
+   {
+    "dimension": "Divisione Crediti",
+    "headcount": 1
+   },
+   {
+    "dimension": "Divisione Finanza e Amministrazione",
+    "headcount": 1
+   },
+   {
+    "dimension": "Divisione IT & Digital",
+    "headcount": 1
+   },
+   {
+    "dimension": "Divisione Operations",
+    "headcount": 1
+   },
+   {
+    "dimension": "Divisione Retail Banking",
+    "headcount": 1
+   },
+   {
+    "dimension": "Divisione Risorse Umane e Organizzazione",
+    "headcount": 1
+   },
+   {
+    "dimension": "RTL Bank S.p.A.",
+    "headcount": 1
+   },
+   {
+    "dimension": "Ufficio Amministrazione del Personale",
+    "headcount": 1
+   }
+  ],
+  "byJobRole": [
+   {
+    "dimension": "Gestore Piccole Imprese",
+    "headcount": 9
+   },
+   {
+    "dimension": "Responsabile Ufficio Consulenza Clienti e Fidi",
+    "headcount": 9
+   },
+   {
+    "dimension": "Consulente Clientela",
+    "headcount": 8
+   },
+   {
+    "dimension": "Analista Crediti",
+    "headcount": 7
+   },
+   {
+    "dimension": "Specialista Back Office",
+    "headcount": 6
+   },
+   {
+    "dimension": "Specialista Pagamenti",
+    "headcount": 5
+   },
+   {
+    "dimension": "Analista Bilancio e Segnalazioni",
+    "headcount": 4
+   },
+   {
+    "dimension": "Gestore Recupero Crediti",
+    "headcount": 4
+   },
+   {
+    "dimension": "Sviluppatore Software",
+    "headcount": 3
+   },
+   {
+    "dimension": "Analista Monitoraggio Crediti",
+    "headcount": 3
+   },
+   {
+    "dimension": "Legale",
+    "headcount": 2
+   },
+   {
+    "dimension": "Consulente di Filiale",
+    "headcount": 2
+   },
+   {
+    "dimension": "Analista Rischio",
+    "headcount": 2
+   },
+   {
+    "dimension": "Internal Auditor",
+    "headcount": 2
+   },
+   {
+    "dimension": "Operatore Titoli",
+    "headcount": 2
+   },
+   {
+    "dimension": "Sistemista",
+    "headcount": 2
+   },
+   {
+    "dimension": "Operatore di Sportello e Cassa",
+    "headcount": 2
+   },
+   {
+    "dimension": "Specialista Qualità e Supporto Rete",
+    "headcount": 2
+   },
+   {
+    "dimension": "Specialista Sviluppo Commerciale",
+    "headcount": 2
+   },
+   {
+    "dimension": "Specialista Sviluppo Vendite",
+    "headcount": 2
+   },
+   {
+    "dimension": "Specialista Compliance",
+    "headcount": 2
+   },
+   {
+    "dimension": "Specialista Marketing e Comunicazione",
+    "headcount": 2
+   },
+   {
+    "dimension": "Cassiere",
+    "headcount": 17
+   },
+   {
+    "dimension": "Direttore di Filiale",
+    "headcount": 10
+   },
+   {
+    "dimension": "Responsabile Ufficio Sportello e Cassa",
+    "headcount": 10
+   },
+   {
+    "dimension": "Responsabile della Direzione Risorse Umane",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Direzione Sviluppo Software e Canali Digitali",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Direzione Tesoreria e Mercati",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Divisione Crediti",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Divisione Finanza e Amministrazione",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Divisione IT & Digital",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Divisione Operations",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Divisione Retail Banking",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Divisione Risorse Umane e Organizzazione",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Funzione Antiriciclaggio",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Funzione Compliance",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Funzione Internal Audit",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Funzione Risk Management",
+    "headcount": 1
+   },
+   {
+    "dimension": "Addetto Chiusura Conti",
+    "headcount": 1
+   },
+   {
+    "dimension": "Specialista Assistenza Clienti e Gestione Reclami",
+    "headcount": 1
+   },
+   {
+    "dimension": "Addetto Customer Care e Qualità",
+    "headcount": 1
+   },
+   {
+    "dimension": "Addetto Mantenimento Conti",
+    "headcount": 1
+   },
+   {
+    "dimension": "Analista Finanziario",
+    "headcount": 1
+   },
+   {
+    "dimension": "Auditor",
+    "headcount": 1
+   },
+   {
+    "dimension": "Coordinatore territoriale Brescia-Bergamo",
+    "headcount": 1
+   },
+   {
+    "dimension": "Coordinatore territoriale Milano e Provincia",
+    "headcount": 1
+   },
+   {
+    "dimension": "Direttore Generale",
+    "headcount": 1
+   },
+   {
+    "dimension": "Operatore Cambi",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile Gestione Rischi",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile dell'Ufficio Amministrazione del Personale",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile dell'Ufficio Crediti PMI",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile dell'Ufficio Crediti Retail",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile dell'Ufficio Sviluppo e Formazione",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Direzione Affari Legali e Societari",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Direzione Back Office",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Direzione Bilancio e Segnalazioni",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Direzione Governo e Supporto Rete",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Direzione Infrastrutture",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Direzione Istruttoria ed Erogazione",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Direzione Marketing e Comunicazione",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Direzione Monitoraggio e Crediti Deteriorati",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Direzione Organizzazione e Processi",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Direzione Pagamenti",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Direzione Rete Commerciale",
+    "headcount": 1
+   }
+  ],
+  "generatedAt": "2026-12-08T06:16:36.411Z"
+ }
+}

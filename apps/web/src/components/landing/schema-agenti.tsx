@@ -11,7 +11,8 @@
  * Con «riduci movimento» attivo lo schema resta fermo, completo, sul passo «Decide».
  * L'animazione gira solo mentre lo schema è visibile e la scheda del browser è in primo piano.
  */
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Pause, Play } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 const NS = "http://www.w3.org/2000/svg";
@@ -43,8 +44,11 @@ export default function SchemaAgenti() {
   const { t, i18n } = useTranslation("landing");
   const radice = useRef<HTMLDivElement>(null);
   const testi = useRef<Testi>({});
+  const [fermo, setFermo] = useState(false);
+  const fermoRif = useRef(false);
+  useEffect(() => { fermoRif.current = fermo; }, [fermo]);
   const chiavi = [
-    "chipAsk", "chipInvolve", "chipDiv", "chipDir", "chipBranch", "chipConfirm", "badgeReady", "badgeConfirmed", "personaReal",
+    "chipAsk", "chipInvolve", "chipDiv", "chipDir", "chipBranch", "chipConfirm", "badgeReady", "badgeConfirmed", "personaReal", "prepareAll",
   ];
   const testiOra: Testi = Object.fromEntries(chiavi.map((k) => [k, t(`schema.${k}`)]));
   useEffect(() => { testi.current = testiOra; });
@@ -62,6 +66,7 @@ export default function SchemaAgenti() {
     const etichettaTesto = q<SVGTextElement>("[data-etichetta] text");
     const barre = qa<HTMLElement>("[data-barra]");
     const nomi = qa<HTMLElement>("[data-passo]");
+    const messaggio = q<HTMLElement>("[data-messaggio]");
     const unita = qa<SVGGElement>("[data-unita]");
     const persona = q<SVGGElement>("[data-persona]");
     const cima = q<SVGGElement>("[data-cima]");
@@ -73,6 +78,8 @@ export default function SchemaAgenti() {
     const passo = (k: number) => {
       barre.forEach((b, i) => { b.style.background = i < k ? BLU : i === k ? GIALLO : BORDO; });
       nomi.forEach((n, i) => { n.dataset.stato = i === k ? "ora" : i < k ? "fatto" : "dopo"; });
+      const T = testi.current;
+      messaggio.textContent = [T.chipAsk, T.chipInvolve, T.prepareAll, T.badgeReady, T.badgeConfirmed][k] ?? "";
     };
     const accendi = (g: SVGGElement, colore: string | null) => {
       const r = g.querySelector("rect")!;
@@ -104,7 +111,7 @@ export default function SchemaAgenti() {
         let prima = performance.now();
         const giro = (ora: number) => {
           if (!vivo) return;
-          if (visibile && !document.hidden) resto -= ora - prima;
+          if (visibile && !document.hidden && !fermoRif.current) resto -= ora - prima;
           prima = ora;
           if (resto <= 0) ok(); else requestAnimationFrame(giro);
         };
@@ -124,7 +131,7 @@ export default function SchemaAgenti() {
         let prima = performance.now();
         const giro = (ora: number) => {
           if (!vivo) { c.remove(); return; }
-          if (visibile && !document.hidden) fatto += ora - prima;
+          if (visibile && !document.hidden && !fermoRif.current) fatto += ora - prima;
           prima = ora;
           const k = Math.min(1, fatto / durata);
           const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
@@ -175,21 +182,23 @@ export default function SchemaAgenti() {
         accendi(persona, GIALLO);
         fumetto(54, 64, T.chipAsk!, GIALLO, 2600);
         await punto("M100 40 H160", GIALLO, 700);
+        await attesa(700);
         if (!vivo) return;
         accendi(cima, BLU);
         passo(1);
         fumetto(230, 94, T.chipInvolve!, BLU, 1900);
         await Promise.all(MID_X.map((x) => punto(`M230 62 V92 H${x} V118`, BLU, 800)));
         unita.forEach((u) => accendi(u, BLU));
+        await attesa(700);
         passo(2);
         fumetto(80, 174, T.chipDiv!, CIANO, 2200);
         fumetto(230, 174, T.chipDir!, CIANO, 2200);
         fumetto(380, 174, T.chipBranch!, CIANO, 2200);
-        await Promise.all(tutte.map((i) => punto(salita(i), CIANO, 700, true)));
+        await Promise.all(tutte.map((i) => punto(salita(i), CIANO, 700)));
         for (const i of tutte) { anello(i); await attesa(90); }
         await attesa(900);
         passo(3);
-        await Promise.all(tutte.map((i) => punto(salita(i), GIALLO, 700)));
+        await Promise.all(tutte.map((i) => punto(salita(i), GIALLO, 700, true)));
         await Promise.all(MID_X.map((x) => punto(`M230 62 V92 H${x} V118`, GIALLO, 800, true)));
         await punto("M100 40 H160", GIALLO, 700, true);
         mostraEtichetta(T.badgeReady!);
@@ -220,10 +229,17 @@ export default function SchemaAgenti() {
 
   const unitaNomi = [t("schema.unitDiv"), t("schema.unitDir"), t("schema.unitBranch")];
   return (
-    <div ref={radice} data-testid="landing-schema" className="rounded-xl border border-border bg-card p-6">
-      <p className="mb-3 whitespace-nowrap text-[11px] uppercase tracking-[0.03em] text-muted-foreground max-sm:whitespace-normal">
-        {t("schema.caption")}
-      </p>
+    <div ref={radice} data-testid="landing-schema" className="rounded-xl border border-[#2e3342] bg-[#0b0e14] p-6 max-sm:px-3 max-sm:py-4">
+      <div className="mb-3 flex items-start justify-between gap-3">
+        <p className="whitespace-nowrap text-[11px] uppercase tracking-[0.03em] text-[#9ca3af] max-sm:whitespace-normal max-sm:text-xs">
+          {t("schema.caption")}
+        </p>
+        <button type="button" data-testid="landing-schema-pausa" onClick={() => setFermo((f) => !f)}
+          aria-label={fermo ? t("schema.play") : t("schema.pause")} title={fermo ? t("schema.play") : t("schema.pause")}
+          className="-mt-2 -mr-2 inline-flex size-9 motion-reduce:hidden shrink-0 items-center justify-center rounded-md text-[#9ca3af] hover:bg-[#1d2230] hover:text-[#f2f4f8] focus-visible:outline-2 focus-visible:outline-[#5e9df5]">
+          {fermo ? <Play aria-hidden="true" className="size-4" /> : <Pause aria-hidden="true" className="size-4" />}
+        </button>
+      </div>
       <svg viewBox="0 0 460 300" width="100%" role="img" aria-label={t("schema.aria")} className="block">
         <defs>
           <filter id="lp-alone" x="-50%" y="-50%" width="200%" height="200%">
@@ -272,12 +288,13 @@ export default function SchemaAgenti() {
           <text x="230" y="288" textAnchor="middle" fill={GIALLO} fontSize="11.5" fontWeight="700" letterSpacing="0.8">{t("schema.decides")}</text>
         </g>
       </svg>
-      <ol className="mx-2 mt-3 flex gap-1.5" aria-hidden="true">
+      <p data-messaggio="" aria-hidden="true" className="mt-3 min-h-10 text-center text-sm text-[#f2f4f8] sm:hidden" />
+      <ol className="mx-2 mt-3 flex gap-1.5 max-sm:mx-0" aria-hidden="true">
         {passi.map((p, i) => (
           <li key={p} className="flex-1">
             <div data-barra="" className="h-[3px] rounded-sm transition-colors duration-500" style={{ background: BORDO }} />
             <div data-passo="" data-stato="dopo"
-              className="mt-1.5 text-center text-[11px] text-[#6b7280] transition-colors duration-500 data-[stato=fatto]:text-muted-foreground data-[stato=ora]:text-foreground max-sm:text-[10px]">
+              className="mt-1.5 text-center text-[11px] text-[#9ca3af] transition-colors duration-500 data-[stato=fatto]:text-[#cbd5e1] data-[stato=ora]:font-semibold data-[stato=ora]:text-[#f2f4f8] max-sm:text-xs">
               <span className="max-sm:hidden">{i + 1} · </span>{p}
             </div>
           </li>

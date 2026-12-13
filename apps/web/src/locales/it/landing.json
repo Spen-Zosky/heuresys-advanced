@@ -20,7 +20,7 @@
   },
   "form": {
     "title": "Prenota una demo",
-    "subtitle": "Raccontaci della tua organizzazione: ti ricontattiamo per una demo guidata.",
+    "subtitle": "Raccontateci la vostra organizzazione: vi ricontattiamo per una demo guidata.",
     "name": "Nome e cognome",
     "company": "Azienda",
     "email": "Email di lavoro",
@@ -33,11 +33,18 @@
       "GT_2000": "Oltre 2000"
     },
     "message": "Messaggio (facoltativo)",
-    "consent": "Acconsento al trattamento dei miei dati per essere ricontattato (vedi <privacy>informativa privacy</privacy>).",
+    "consent": "Acconsento al trattamento dei miei dati per ricevere una risposta (vedi <privacy>informativa privacy</privacy>).",
     "submit": "Invia richiesta",
     "submitting": "Invio…",
-    "success": "Grazie! Ti ricontattiamo a breve.",
-    "error": "Invio non riuscito. Riprova."
+    "success": "Grazie! Vi ricontattiamo a breve.",
+    "error": "Invio non riuscito. Riprova.",
+    "invalid": {
+      "name": "Scrivete nome e cognome.",
+      "company": "Scrivete il nome dell'azienda.",
+      "email": "Serve un indirizzo email valido.",
+      "consent": "Per inviare la richiesta serve il consenso al trattamento dei dati."
+    },
+    "sizePlaceholder": "Scegliete"
   },
   "privacy": {
     "title": "Informativa sulla privacy",
@@ -167,7 +174,10 @@
     "chipBranch": "Processi e scenari",
     "chipConfirm": "Confermo",
     "badgeReady": "Scenario pronto · fonti citate",
-    "badgeConfirmed": "Confermata dalla persona"
+    "badgeConfirmed": "Confermata dalla persona",
+    "pause": "Metti in pausa l'animazione",
+    "play": "Riprendi l'animazione",
+    "prepareAll": "Posizioni e competenze · Persone e ruoli · Processi e scenari"
   },
   "claim": {
     "line1": "Dal com'è al come sarà.",
@@ -275,5 +285,13 @@
   "footerHome": {
     "tagline": "la piattaforma agentica del cambiamento organizzativo.",
     "privacy": "Informativa privacy"
+  },
+  "meta": {
+    "title": "Heuresys — la piattaforma agentica per governare il cambiamento organizzativo",
+    "description": "Agenti IA che conoscono la vostra organizzazione, costruiscono scenari e preparano le decisioni; la persona conferma. Fonti citate, dati in Italia."
+  },
+  "cta": {
+    "title": "Volete vederla sulla vostra organizzazione?",
+    "button": "Prenota una demo"
   }
 }

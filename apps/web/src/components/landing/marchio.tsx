@@ -5,7 +5,7 @@
  * «quello giusto ha anche la y in grassetto»). Usa HeuresysWordmark di @heuresys/ui in variante «brand»
  * (y a 700) e carica Exo 2 con next/font, che il resto del sito non carica.
  */
-import { Exo_2 } from "next/font/google";
+import { Exo_2, Inter } from "next/font/google";
 import { HeuresysWordmark } from "@heuresys/ui";
 
 const exo2 = Exo_2({ subsets: ["latin"], weight: ["700"], display: "swap" });
@@ -34,3 +34,6 @@ export function MarchioInTesto() {
     </span>
   );
 }
+
+/** Il carattere del testo della landing (Inter, quello delle prove approvate da Enzo), servito dal sito. */
+export const interTesto = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], display: "swap" });

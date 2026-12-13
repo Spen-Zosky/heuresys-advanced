@@ -37,7 +37,14 @@
     "submit": "Send request",
     "submitting": "Sending…",
     "success": "Thank you! We'll be in touch soon.",
-    "error": "Submission failed. Please try again."
+    "error": "Submission failed. Please try again.",
+    "invalid": {
+      "name": "Please enter your full name.",
+      "company": "Please enter your company name.",
+      "email": "Please enter a valid email address.",
+      "consent": "Your consent to data processing is required to send the request."
+    },
+    "sizePlaceholder": "Choose"
   },
   "privacy": {
     "title": "Privacy notice",
@@ -167,7 +174,10 @@
     "chipBranch": "Processes and scenarios",
     "chipConfirm": "I confirm",
     "badgeReady": "Scenario ready · sources cited",
-    "badgeConfirmed": "Confirmed by the person"
+    "badgeConfirmed": "Confirmed by the person",
+    "pause": "Pause the animation",
+    "play": "Resume the animation",
+    "prepareAll": "Positions and skills · People and roles · Processes and scenarios"
   },
   "claim": {
     "line1": "From how it is to how it will be.",
@@ -275,5 +285,13 @@
   "footerHome": {
     "tagline": "the agentic platform for organizational change.",
     "privacy": "Privacy notice"
+  },
+  "meta": {
+    "title": "Heuresys — the agentic platform for governing organizational change",
+    "description": "AI agents that know your organization, build scenarios and prepare decisions; a person confirms. Sources cited, data hosted in Italy."
+  },
+  "cta": {
+    "title": "Want to see it on your organization?",
+    "button": "Book a demo"
   }
 }

@@ -27,7 +27,7 @@
       "dashboard_process": "Panoramica dei processi",
       "dashboard_tenant": "Gestione del tenant",
       "process-owner": "Responsabile di processo",
-      "org-director": "Contesto Organizzativo",
+      "org-director": "Contesto Generale",
       "org-director_advisor": "Consulente organizzativo",
       "org-director_health": "Salute organizzativa",
       "org-director_vrio": "Analisi VRIO",
@@ -157,7 +157,8 @@
       "tenant-projects": "Progetti del tenant",
       "dashboard_projects": "Andamento dei progetti",
       "project-catalog": "Catalogo dei progetti",
-      "project-approvals": "Approvazioni dei progetti"
+      "project-approvals": "Approvazioni dei progetti",
+      "dashboard_headquarters": "Sede Centrale"
     },
     "rami": {
       "dash_aree": "Contesti",

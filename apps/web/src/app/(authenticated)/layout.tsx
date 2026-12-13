@@ -182,6 +182,7 @@ import {
   ClipboardPen,
   ScanSearch,
   ScanEye,
+  University,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { PAGINA_SCELTA_PROFILO, useCurrentUser, useLogout, useMyInterfaces, useMyPreferences, useUpdateMyPreferences } from "../../lib/api/auth";
@@ -312,6 +313,7 @@ const ICON_MAP: Record<string, ReactNode> = {
   ClipboardPen: <ClipboardPen className={ICON} />,
   ScanSearch: <ScanSearch className={ICON} />,
   ScanEye: <ScanEye className={ICON} />,
+  University: <University className={ICON} />,
   AppWindow: <AppWindow className={ICON} />,
   Armchair: <Armchair className={ICON} />,
   BookCopy: <BookCopy className={ICON} />,

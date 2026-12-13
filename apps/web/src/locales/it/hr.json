@@ -180,8 +180,8 @@
     "periodEnded": "periodo concluso"
   },
   "orgDirector": {
-    "title": "Direzione organizzativa",
-    "description": "Capability e maturità per unità organizzativa, dai motori MLCE e Maturity.",
+    "title": "Contesto Generale",
+    "description": "L'intero tenant: le Risorse Umane di tutta l'azienda, con le scoperte degli agenti, e la capacità e la maturità per unità organizzativa.",
     "count": "{{count}} unità",
     "count_one": "{{count}} unità",
     "errorMessage": "Impossibile caricare la capability/maturità",
@@ -234,7 +234,8 @@
     },
     "tabs": {
       "units": "Unità organizzative",
-      "essential": "Capacità essenziali"
+      "essential": "Capacità essenziali",
+      "risorseUmane": "Risorse Umane"
     },
     "maturityLevels": {
       "L0": "Improvvisato",
@@ -2507,7 +2508,7 @@
     "staffCorsia": "supporto",
     "tappe": "Tappe del progetto",
     "passo": "Passo {{n}}",
-    "ore": "{{ore}} ore",
+    "ore": "Ore: {{ore}}",
     "oreNonDichiarate": "ore non dichiarate",
     "senzaTempo_one": "{{count}} voce senza date non è nel disegno.",
     "senzaTempo_other": "{{count}} voci senza date non sono nel disegno.",

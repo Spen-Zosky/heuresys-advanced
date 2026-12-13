@@ -140,12 +140,12 @@ BEGIN
    WHERE i.ui_interface_route = '/organization/operating-models';
   IF n <> 0 THEN RAISE EXCEPTION '000558: i modelli operativi non devono dichiarare classi di persona, trovate %', n; END IF;
 
-  -- Il totale ESATTO delle dichiarazioni di classe (protocollo di 000315/000317/000545/000554/000555: lo
-  -- verifica l'ultima migrazione che ne aggiunge). 81 = 61 della 000556 (che la produzione verifica esatto a
-  -- ogni rilascio fino a questa PR) + 12 della 000557 + 8 di qui. Chi ne aggiunge dopo sposta qui una soglia
-  -- minima («< 81») e porta il controllo esatto nel proprio file.
+  -- Il totale delle dichiarazioni di classe: 81 = 61 della 000556 + 12 della 000557 + 8 di qui. Il totale
+  -- ESATTO lo verifica l'ultima migrazione che ne aggiunge (protocollo di 000315/000317/000545/000554/000555):
+  -- dalla 000559 (Sede Centrale, +1) qui resta la soglia minima, perché alla seconda passata della catena
+  -- questo file trova anche le classi dei file successivi.
   SELECT count(*) INTO n FROM sys.sys_ui_interface_data_classes;
-  IF n <> 81 THEN RAISE EXCEPTION '000558: le dichiarazioni di classe totali sono % invece di 81', n; END IF;
+  IF n < 81 THEN RAISE EXCEPTION '000558: le dichiarazioni di classe totali sono % (meno di 81)', n; END IF;
 
   RAISE NOTICE '000558: 9 voci nuove, 8 dichiarazioni di classe, 0 altre voci cambiate';
 END $$;

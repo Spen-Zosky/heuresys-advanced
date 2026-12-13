@@ -29,7 +29,7 @@ export const RAMO_DI: Record<string, string[]> = {
   "/dashboard/company": ["dash_aree"],
   "/dashboard/org": ["dash_aree"],
   "/dashboard/process": ["dash_aree"],
-  "/dashboard/hr": ["dash_aree"],
+  "/dashboard/headquarters": ["dash_aree"],
   "/dashboard/branch": ["dash_aree"],
   "/process-owner": ["dash_ruoli"],
   "/org-director": ["dash_ruoli"],
@@ -240,7 +240,9 @@ export const PERCORSO: Record<string, { gruppo: string; ramo: string[]; ordine: 
   "/dashboard/platform": { gruppo: "dashboards", ramo: ["dash_azienda"], ordine: 40 },
   "/dashboard/org": { gruppo: "dashboards", ramo: ["dash_aree"], ordine: 50 },
   "/org-director": { gruppo: "dashboards", ramo: ["dash_aree"], ordine: 60 },
-  "/dashboard/hr": { gruppo: "dashboards", ramo: ["dash_aree"], ordine: 70 },
+  /* 7/12/2026 (Enzo): «Contesto HRMS» (/dashboard/hr) esce, il suo contenuto è la sezione Risorse Umane di
+     ogni contesto; nasce la Sede Centrale, prima dello Staff del vertice. */
+  "/dashboard/headquarters": { gruppo: "dashboards", ramo: ["dash_aree"], ordine: 70 },
   "/dashboard/staff": { gruppo: "dashboards", ramo: ["dash_aree"], ordine: 80 },
   "/dashboard/divisions": { gruppo: "dashboards", ramo: ["dash_aree"], ordine: 90 },
   "/dashboard/directions": { gruppo: "dashboards", ramo: ["dash_aree"], ordine: 100 },
@@ -548,6 +550,7 @@ export const ICONA_VOCE: Record<string, string> = {
   "/dashboard/divisions": "Boxes",
   "/dashboard/directions": "Columns3",
   "/dashboard/staff": "LifeBuoy",
+  "/dashboard/headquarters": "University",
   "/agents/cockpit": "Joystick",
   "/tenant-processes": "FolderTree",
   "/analytics/org-network": "Orbit",

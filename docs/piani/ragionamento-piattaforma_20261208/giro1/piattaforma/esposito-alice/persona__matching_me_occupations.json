@@ -1,0 +1,22 @@
+{
+ "vista": "persona",
+ "profilo": "TEAM_LEADER",
+ "chi": "Esposito, Alice",
+ "metodo": "GET",
+ "path": "/v1/matching/me/occupations",
+ "stato": 410,
+ "ms": 4,
+ "raccolto_il": "2026-12-08T06:21:35.956Z",
+ "corpo": {
+  "error": {
+   "code": "JUDGMENT_SWITCHED_OFF",
+   "message": "Giudizio spento: Le occupazioni del catalogo europeo non sono più una proposta di carriera dall'8/12/2026 (scelta di Enzo): un mestiere di catalogo non è un posto in azienda. Restano le posizioni e i ruoli della propria crescita, e il catalogo europeo come descrizione di mercato di ogni posizione.",
+   "details": {
+    "alternativa": null,
+    "motivo": "Le occupazioni del catalogo europeo non sono più una proposta di carriera dall'8/12/2026 (scelta di Enzo): un mestiere di catalogo non è un posto in azienda. Restano le posizioni e i ruoli della propria crescita, e il catalogo europeo come descrizione di mercato di ogni posizione.",
+    "spento": "OCCUPAZIONI_COMPATIBILI"
+   },
+   "requestId": "ca1b48ee-77dc-47c0-b83a-e1b8fea9499a"
+  }
+ }
+}

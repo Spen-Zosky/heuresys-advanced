@@ -104,18 +104,24 @@ jobs:
       - name: Genera i segreti effimeri di CI (per corsa)
         run: |
           set -euo pipefail
+          # Il runner stampa nell'intestazione «env:» dei passi successivi i valori messi in
+          # GITHUB_ENV: vanno mascherati PRIMA di scriverli, riga per riga (le PEM sono su piu' righe).
+          maschera() { while IFS= read -r riga; do [ -n "$riga" ] && echo "::add-mask::$riga"; done <<<"$1"; return 0; }
           dev_key="$(openssl rand -base64 48)"
           collaudo_key="$(openssl rand -base64 48)"
           while [ "$collaudo_key" = "$dev_key" ]; do collaudo_key="$(openssl rand -base64 48)"; done
+          cookie_secret="$(openssl rand -base64 48)"
+          maschera "$dev_key"; maschera "$collaudo_key"; maschera "$cookie_secret"
           {
             echo "DEV_ACCESS_MASTER_KEY_B64=$dev_key"
             echo "COLLAUDO_ACCESS_KEY_B64=$collaudo_key"
-            echo "COOKIE_SECRET=$(openssl rand -base64 48)"
+            echo "COOKIE_SECRET=$cookie_secret"
           } >> "$GITHUB_ENV"
           jwt_dir="$(mktemp -d "${RUNNER_TEMP:?}/jwt.XXXXXX")"
           trap 'rm -rf "$jwt_dir"' EXIT
           openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out "$jwt_dir/private.pem" 2>/dev/null
           openssl rsa -in "$jwt_dir/private.pem" -pubout -out "$jwt_dir/public.pem" 2>/dev/null
+          maschera "$(cat "$jwt_dir/private.pem")"; maschera "$(cat "$jwt_dir/public.pem")"
           {
             echo "JWT_PRIVATE_KEY<<__HRS_JWT_PRIV__"
             cat "$jwt_dir/private.pem"

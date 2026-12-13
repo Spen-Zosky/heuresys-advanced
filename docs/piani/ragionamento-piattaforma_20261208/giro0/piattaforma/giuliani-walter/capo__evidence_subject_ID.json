@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Esposito, Alice",
+ "metodo": "GET",
+ "path": "/v1/evidence/subject/4f22996f-7a39-4a08-88d3-dc4cd5645f35",
+ "stato": 403,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T04:03:16.961Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: evidence:read",
+   "requestId": "30eb99a2-d3fe-451f-8cd8-56c2850b432a"
+  }
+ }
+}

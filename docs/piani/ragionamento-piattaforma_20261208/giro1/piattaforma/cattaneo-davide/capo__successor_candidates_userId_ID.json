@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Costa, Cristina",
+ "metodo": "GET",
+ "path": "/v1/successor-candidates?userId=e3db4cba-44f8-4d55-b61b-467246573190",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T06:18:41.710Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "1ced5896-e966-432d-98d2-add65658a31c"
+  }
+ }
+}

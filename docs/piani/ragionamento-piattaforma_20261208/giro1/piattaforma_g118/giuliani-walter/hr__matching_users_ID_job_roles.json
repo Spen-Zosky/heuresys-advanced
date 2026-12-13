@@ -1,0 +1,22 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/matching/users/4f22996f-7a39-4a08-88d3-dc4cd5645f35/job-roles",
+ "stato": 410,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T14:49:28.387Z",
+ "corpo": {
+  "error": {
+   "code": "JUDGMENT_SWITCHED_OFF",
+   "message": "Giudizio spento: Le posizioni e i ruoli compatibili di un'altra persona sono spenti dall'8/12/2026: misuravano solo la somiglianza delle competenze e proponevano a chi guida una struttura posti sotto il suo, e a chi lavora in una funzione di controllo posti di business senza dirlo. Tornano quando mostreranno solo posti di crescita (giro 3 del piano). Restano le tavole di successione dichiarate e le posizioni della propria crescita.",
+   "details": {
+    "alternativa": null,
+    "motivo": "Le posizioni e i ruoli compatibili di un'altra persona sono spenti dall'8/12/2026: misuravano solo la somiglianza delle competenze e proponevano a chi guida una struttura posti sotto il suo, e a chi lavora in una funzione di controllo posti di business senza dirlo. Tornano quando mostreranno solo posti di crescita (giro 3 del piano). Restano le tavole di successione dichiarate e le posizioni della propria crescita.",
+    "spento": "COMPATIBILI_DI_ALTRI"
+   },
+   "requestId": "372cbf47-5305-42ff-a211-ac1f981aa0bf"
+  }
+ }
+}

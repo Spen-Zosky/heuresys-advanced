@@ -1,0 +1,24 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Rossi, Roberta",
+ "metodo": "GET",
+ "path": "/v1/me/skill-gap-scores",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T04:11:21.496Z",
+ "corpo": {
+  "items": [
+   {
+    "skillGapScoreId": "b00f2e76-81aa-478b-9bb4-bc03ca44c21a",
+    "positionId": "7b42a007-f061-46c0-aaa0-aadf2dea3f78",
+    "positionTitle": "Operatore Titoli",
+    "score": "49.74",
+    "segment": "MODERATE_GAP",
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   }
+  ],
+  "total": 1
+ }
+}

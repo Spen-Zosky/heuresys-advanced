@@ -1,0 +1,86 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/matching/users/15c601d0-c78e-4b86-8eb6-5f664c7046d1/positions",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T06:19:33.782Z",
+ "corpo": {
+  "items": [
+   {
+    "positionId": "000006b3-996d-4b88-9fe4-a83733b0684f",
+    "positionCode": "POS-00000338",
+    "positionTitle": "Responsabile della Divisione Operations",
+    "jobRoleId": "81818377-eb33-4b0e-a67d-73797a109cd1",
+    "score": 0.7121353919766054
+   },
+   {
+    "positionId": "f26b09e1-82e7-4bec-965c-b6e3feb29d8a",
+    "positionCode": "POS-UFF-ORG-SPFO-1",
+    "positionTitle": "Responsabile dell'Ufficio Sviluppo e Formazione",
+    "jobRoleId": "2861a2ec-0b0c-4d96-8100-49b2da40c3f9",
+    "score": 0.7097624557186505
+   },
+   {
+    "positionId": "437b2164-9253-4d1e-8001-8e4cb2f8b38a",
+    "positionCode": "POS-UFF-ORG-SPFO-2",
+    "positionTitle": "Specialista Formazione e Sviluppo",
+    "jobRoleId": "2861a2ec-0b0c-4d96-8100-49b2da40c3f9",
+    "score": 0.7097624557186505
+   },
+   {
+    "positionId": "36cc5150-0c6d-4b46-a891-5256c3151416",
+    "positionCode": "POS-CMD-DIR-HR",
+    "positionTitle": "Responsabile della Direzione Risorse Umane",
+    "jobRoleId": "163a63a0-e29c-4ad5-8b29-183a5817ace0",
+    "score": 0.7075039338573212
+   },
+   {
+    "positionId": "3cbdf10f-c4fd-4063-b20e-88ede2d2a3af",
+    "positionCode": "POS-FIL-BG-CEN-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.7011760318761665
+   },
+   {
+    "positionId": "6d97a85b-20ec-476a-a050-0e9351a464f5",
+    "positionCode": "POS-FIL-BG-DAL-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.7011760318761665
+   },
+   {
+    "positionId": "e0baab63-5b98-4e22-ac7c-67c332447c20",
+    "positionCode": "POS-FIL-CO-CEN-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.7011760318761665
+   },
+   {
+    "positionId": "5e8e7f78-c120-42a0-b519-d72dfa5b1fa2",
+    "positionCode": "POS-FIL-MB-MON-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.7011760318761665
+   },
+   {
+    "positionId": "cd9f1ca2-786f-4523-a90a-99306eb59a62",
+    "positionCode": "POS-FIL-MI-CEN-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.7011760318761665
+   },
+   {
+    "positionId": "b7ebd780-8812-49cb-a44a-0af3831c4c7d",
+    "positionCode": "POS-FIL-MI-PRO-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.7011760318761665
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 8
+ }
+}

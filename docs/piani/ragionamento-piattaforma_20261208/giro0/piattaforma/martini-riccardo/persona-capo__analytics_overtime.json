@@ -1,0 +1,316 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Martini, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/analytics/overtime",
+ "stato": 200,
+ "ms": 62,
+ "raccolto_il": "2026-12-08T04:05:06.892Z",
+ "corpo": {
+  "scope": {
+   "kind": "TEAM",
+   "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0"
+  },
+  "totalRequests": 6435,
+  "totalHours": 6660.3,
+  "totalCompensationEur": 12199.9,
+  "byStatus": [
+   {
+    "status": "APPROVED",
+    "count": 6344,
+    "hours": 6378.5,
+    "compensationEur": null
+   },
+   {
+    "status": "PAID",
+    "count": 80,
+    "hours": 251.4,
+    "compensationEur": 12199.9
+   },
+   {
+    "status": "REJECTED",
+    "count": 11,
+    "hours": 30.4,
+    "compensationEur": 2230.5
+   }
+  ],
+  "byType": [
+   {
+    "type": "WEEKDAY",
+    "count": 6411,
+    "hours": 6580
+   },
+   {
+    "type": "WEEKEND",
+    "count": 24,
+    "hours": 80.3
+   }
+  ],
+  "monthly": [
+   {
+    "month": "2023-08",
+    "count": 80,
+    "hours": 78
+   },
+   {
+    "month": "2023-09",
+    "count": 130,
+    "hours": 134
+   },
+   {
+    "month": "2023-10",
+    "count": 121,
+    "hours": 117.5
+   },
+   {
+    "month": "2023-11",
+    "count": 132,
+    "hours": 131
+   },
+   {
+    "month": "2023-12",
+    "count": 98,
+    "hours": 101.5
+   },
+   {
+    "month": "2024-01",
+    "count": 146,
+    "hours": 148.5
+   },
+   {
+    "month": "2024-02",
+    "count": 127,
+    "hours": 123.5
+   },
+   {
+    "month": "2024-03",
+    "count": 133,
+    "hours": 130
+   },
+   {
+    "month": "2024-04",
+    "count": 141,
+    "hours": 141
+   },
+   {
+    "month": "2024-05",
+    "count": 175,
+    "hours": 179
+   },
+   {
+    "month": "2024-06",
+    "count": 153,
+    "hours": 155.5
+   },
+   {
+    "month": "2024-07",
+    "count": 143,
+    "hours": 145
+   },
+   {
+    "month": "2024-08",
+    "count": 115,
+    "hours": 120
+   },
+   {
+    "month": "2024-09",
+    "count": 114,
+    "hours": 113
+   },
+   {
+    "month": "2024-10",
+    "count": 157,
+    "hours": 155.5
+   },
+   {
+    "month": "2024-11",
+    "count": 145,
+    "hours": 154.5
+   },
+   {
+    "month": "2024-12",
+    "count": 127,
+    "hours": 122.5
+   },
+   {
+    "month": "2025-01",
+    "count": 141,
+    "hours": 138
+   },
+   {
+    "month": "2025-02",
+    "count": 123,
+    "hours": 121.5
+   },
+   {
+    "month": "2025-03",
+    "count": 144,
+    "hours": 149
+   },
+   {
+    "month": "2025-04",
+    "count": 144,
+    "hours": 149.5
+   },
+   {
+    "month": "2025-05",
+    "count": 147,
+    "hours": 149.5
+   },
+   {
+    "month": "2025-06",
+    "count": 132,
+    "hours": 131
+   },
+   {
+    "month": "2025-07",
+    "count": 149,
+    "hours": 146
+   },
+   {
+    "month": "2025-08",
+    "count": 91,
+    "hours": 95.5
+   },
+   {
+    "month": "2025-09",
+    "count": 164,
+    "hours": 204.9
+   },
+   {
+    "month": "2025-10",
+    "count": 155,
+    "hours": 217.4
+   },
+   {
+    "month": "2025-11",
+    "count": 876,
+    "hours": 943.8
+   },
+   {
+    "month": "2025-12",
+    "count": 383,
+    "hours": 408.2
+   },
+   {
+    "month": "2026-01",
+    "count": 140,
+    "hours": 147.5
+   },
+   {
+    "month": "2026-02",
+    "count": 117,
+    "hours": 119
+   },
+   {
+    "month": "2026-03",
+    "count": 164,
+    "hours": 168
+   },
+   {
+    "month": "2026-04",
+    "count": 158,
+    "hours": 156.5
+   },
+   {
+    "month": "2026-05",
+    "count": 156,
+    "hours": 155.5
+   },
+   {
+    "month": "2026-06",
+    "count": 153,
+    "hours": 160
+   },
+   {
+    "month": "2026-07",
+    "count": 150,
+    "hours": 143.5
+   },
+   {
+    "month": "2026-08",
+    "count": 90,
+    "hours": 88
+   },
+   {
+    "month": "2026-09",
+    "count": 127,
+    "hours": 123.5
+   },
+   {
+    "month": "2026-10",
+    "count": 151,
+    "hours": 155.5
+   },
+   {
+    "month": "2026-11",
+    "count": 124,
+    "hours": 118.5
+   },
+   {
+    "month": "2026-12",
+    "count": 19,
+    "hours": 20.5
+   }
+  ],
+  "byOrgUnit": [
+   {
+    "dimension": "Filiale Brescia Centro",
+    "count": 711,
+    "hours": 735.2
+   },
+   {
+    "dimension": "Filiale Bergamo Centro",
+    "count": 702,
+    "hours": 726.8
+   },
+   {
+    "dimension": "Filiale Milano Sempione",
+    "count": 709,
+    "hours": 719.7
+   },
+   {
+    "dimension": "Filiale Milano Porta Romana",
+    "count": 611,
+    "hours": 631.7
+   },
+   {
+    "dimension": "Filiale Sesto San Giovanni",
+    "count": 599,
+    "hours": 630.2
+   },
+   {
+    "dimension": "Filiale Milano Centro",
+    "count": 601,
+    "hours": 624.1
+   },
+   {
+    "dimension": "Filiale Varese",
+    "count": 545,
+    "hours": 561.3
+   },
+   {
+    "dimension": "Filiale Monza",
+    "count": 536,
+    "hours": 558.6
+   },
+   {
+    "dimension": "Filiale Como",
+    "count": 506,
+    "hours": 529.8
+   },
+   {
+    "dimension": "Filiale Dalmine",
+    "count": 502,
+    "hours": 528.6
+   },
+   {
+    "dimension": "Direzione Rete Commerciale",
+    "count": 413,
+    "hours": 414.3
+   }
+  ],
+  "generatedAt": "2026-12-08T04:05:06.888Z"
+ }
+}

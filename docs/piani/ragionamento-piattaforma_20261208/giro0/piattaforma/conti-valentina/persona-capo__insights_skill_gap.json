@@ -1,0 +1,206 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/insights/skill-gap",
+ "stato": 200,
+ "ms": 18,
+ "raccolto_il": "2026-12-08T04:00:56.087Z",
+ "corpo": {
+  "scope": {
+   "kind": "TEAM",
+   "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0"
+  },
+  "items": [
+   {
+    "userId": "7202f53e-d7bb-41c4-ba80-094cb65559e3",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Bruno, Marco",
+    "positionId": "61ca9d4d-c275-4896-bf91-5f9ae26b023f",
+    "positionCode": "POS-CMD-UFF-PERS",
+    "positionTitle": "Responsabile dell'Ufficio Amministrazione del Personale",
+    "value": 45.73,
+    "segment": "MODERATE_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.5967144096304527,
+      "normalized": 40.33,
+      "weight": 0.7,
+      "contribution": 28.23
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 5,
+      "normalized": 58.33,
+      "weight": 0.3,
+      "contribution": 17.5
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   },
+   {
+    "userId": "370f670e-776d-4b5f-ab78-73e6fb343e85",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Russo, Beatrice",
+    "positionId": "f26b09e1-82e7-4bec-965c-b6e3feb29d8a",
+    "positionCode": "POS-UFF-ORG-SPFO-1",
+    "positionTitle": "Responsabile dell'Ufficio Sviluppo e Formazione",
+    "value": 40.85,
+    "segment": "MINOR_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.6664157884125484,
+      "normalized": 33.36,
+      "weight": 0.7,
+      "contribution": 23.35
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 5,
+      "normalized": 58.33,
+      "weight": 0.3,
+      "contribution": 17.5
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   },
+   {
+    "userId": "636182b9-ea79-42de-89a7-9ccd8ee999b4",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Barbieri, Paolo",
+    "positionId": "52370c5f-ae34-4bbb-a647-cd2f73672523",
+    "positionCode": "POS-CMD-UFF-ORG",
+    "positionTitle": "Responsabile della Direzione Organizzazione e Processi",
+    "value": 37.83,
+    "segment": "MINOR_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.6739195663705952,
+      "normalized": 32.61,
+      "weight": 0.7,
+      "contribution": 22.83
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 6,
+      "normalized": 50,
+      "weight": 0.3,
+      "contribution": 15
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   },
+   {
+    "userId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "displayName": "Conti, Valentina",
+    "positionId": "d2555156-09ff-43a9-99ca-d686f97df5c4",
+    "positionCode": "POS-00000403",
+    "positionTitle": "Responsabile della Divisione Risorse Umane e Organizzazione",
+    "value": 31.88,
+    "segment": "MINOR_GAP",
+    "features": [
+     {
+      "feature": "role_fit_gap",
+      "raw": 0.6874329177920112,
+      "normalized": 31.26,
+      "weight": 0.7,
+      "contribution": 21.88
+     },
+     {
+      "feature": "evidence_sparsity",
+      "raw": 8,
+      "normalized": 33.33,
+      "weight": 0.3,
+      "contribution": 10
+     }
+    ],
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   }
+  ],
+  "total": 4,
+  "generatedAt": "2026-12-08T04:00:56.083Z",
+  "equita": {
+   "esito": "DATI_INSUFFICIENTI",
+   "raccomandabile": true,
+   "metodo": "equita-quattro-quinti@1.1.0",
+   "soglia": 0.8,
+   "minimoGruppo": 5,
+   "esitoFavorevole": "DIVARIO_AL_PIU_LIEVE",
+   "persone": 4,
+   "tratti": [
+    {
+     "tratto": "GENERE",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "ETA",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "NAZIONALITA",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "STATO_CIVILE",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    }
+   ],
+   "ingressi": [
+    "role_fit_gap",
+    "evidence_sparsity"
+   ],
+   "ingressiProtetti": [],
+   "ingressiVicini": [],
+   "calcolatoIl": "2026-12-08T04:00:56.083Z"
+  }
+ }
+}

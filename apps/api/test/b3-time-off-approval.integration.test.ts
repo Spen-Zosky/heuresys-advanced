@@ -21,6 +21,8 @@ import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { loginRaw } from "./helpers/login.js";
 import { pool } from "../src/db/client.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
+import { isRealPerson } from "../scripts/derive-access.mjs";
+import { findPersonApproverUserId } from "../src/modules/time-off/repository.js";
 
 interface S { cookies: Map<string, string>; csrfToken: string; userId: string }
 const ch = (c: Map<string, string>) => [...c.entries()].map(([n, v]) => `${n}=${v}`).join("; ");
@@ -92,45 +94,56 @@ describe("#34 B3 — time-off request → manager approval → applied effect", 
     // dato: chi chiede ha un capo diretto, ha un saldo FERIE dell'anno in corso con
     // giorni disponibili, ed entrambi possono autenticarsi. La coppia viene ordinata
     // per email, quindi la scelta e' deterministica e non dipende dal planner.
-    const coppia = await pool.query<{ richiedente: string; approvatore: string }>(
-      `SELECT ru.user_email AS richiedente, mu.user_email AS approvatore
+    // Giro 1 (G1-13, 8/12/2026): l'approvatore non è più il titolare della posizione a cui si
+    // riporta, ma chi la persona la può vedere (`findPersonApproverUserId`: il capo per riporto se
+    // guida un'unità della catena, altrimenti il capo d'unità più vicino salendo). La coppia si
+    // sceglie quindi con la stessa funzione che userà il servizio: prima i richiedenti possibili,
+    // poi il loro approvatore, che deve poter autenticarsi e applicare la richiesta.
+    const richiedenti = await pool.query<{ id: string; email: string }>(
+      `SELECT ru.user_id AS id, ru.user_email AS email
          FROM sys.sys_user_position_assignments upa
-         JOIN sys.sys_positions p ON p.position_id = upa.user_position_assignment_position_id
-         JOIN sys.sys_user_position_assignments mgr
-           ON mgr.user_position_assignment_position_id = p.position_reports_to_position_id
-          AND mgr.user_position_assignment_status = 'ACTIVE'
          JOIN sys.sys_users ru ON ru.user_id = upa.user_position_assignment_user_id
-         JOIN sys.sys_users mu ON mu.user_id = mgr.user_position_assignment_user_id
          JOIN sys.sys_time_off_balances b
            ON b.balance_subject_user_id = ru.user_id AND b.balance_leave_type = 'VACATION'
           AND b.balance_year = EXTRACT(year FROM CURRENT_DATE)
         WHERE upa.user_position_assignment_status = 'ACTIVE'
           AND upa.user_position_assignment_kind = 'PRIMARY'
-          AND mgr.user_position_assignment_user_id <> upa.user_position_assignment_user_id
           AND (b.balance_total_days + b.balance_carryover_days
                + b.balance_adjustment_days - b.balance_used_days) >= 2
           AND EXISTS (SELECT 1 FROM sys.sys_auth_mfa_factors f
                        WHERE f.auth_mfa_factor_user_id = ru.user_id)
-          AND EXISTS (SELECT 1 FROM sys.sys_auth_mfa_factors f
-                       WHERE f.auth_mfa_factor_user_id = mu.user_id)
-          -- e il capo deve poter APPLICARE la richiesta: il passo finale del flusso
-          -- chiede 'approval:create'. Il permesso si interroga sulla mappa RBAC viva,
-          -- non si deduce da un ruolo scritto qui: se domani cambiasse la platea, la
-          -- coppia scelta seguirebbe da se'.
-          AND EXISTS (
-            SELECT 1 FROM sys.sys_user_auth_roles ur
-              JOIN sys.sys_auth_role_permissions rp ON rp.auth_role_id = ur.user_auth_role_role_id
-              JOIN sys.sys_auth_permissions perm ON perm.auth_permission_id = rp.auth_permission_id
-             WHERE ur.user_auth_role_user_id = mu.user_id
-               AND ur.user_auth_role_revoked_at IS NULL
-               AND perm.auth_permission_code = 'approval:create')
-        ORDER BY ru.user_email
-        LIMIT 1`,
+        ORDER BY ru.user_email`,
     );
-    const scelta = coppia.rows[0];
+    let scelta: { richiedente: string; approvatore: string } | undefined;
+    for (const r of richiedenti.rows) {
+      const approvatore = await findPersonApproverUserId(pool, r.id);
+      if (!approvatore) continue;
+      // e il capo deve poter APPLICARE la richiesta: il passo finale del flusso
+      // chiede 'approval:create'. Il permesso si interroga sulla mappa RBAC viva,
+      // non si deduce da un ruolo scritto qui: se domani cambiasse la platea, la
+      // coppia scelta seguirebbe da se'.
+      const ok = await pool.query<{ email: string }>(
+        `SELECT mu.user_email AS email FROM sys.sys_users mu
+          WHERE mu.user_id = $1
+            AND EXISTS (SELECT 1 FROM sys.sys_auth_mfa_factors f WHERE f.auth_mfa_factor_user_id = mu.user_id)
+            AND EXISTS (
+              SELECT 1 FROM sys.sys_user_auth_roles ur
+                JOIN sys.sys_auth_role_permissions rp ON rp.auth_role_id = ur.user_auth_role_role_id
+                JOIN sys.sys_auth_permissions perm ON perm.auth_permission_id = rp.auth_permission_id
+               WHERE ur.user_auth_role_user_id = mu.user_id
+                 AND ur.user_auth_role_revoked_at IS NULL
+                 AND perm.auth_permission_code = 'approval:create')`,
+        [approvatore],
+      );
+      const em = ok.rows[0]?.email;
+      if (em && !isRealPerson(em) && !isRealPerson(r.email)) {
+        scelta = { richiedente: r.email, approvatore: em };
+        break;
+      }
+    }
     if (!scelta) {
       throw new Error(
-        "nessuna coppia richiedente/capo con saldo FERIE dell'anno: il flusso B3 non e' " +
+        "nessuna coppia richiedente/approvatore con saldo FERIE dell'anno: il flusso B3 non è " +
           "verificabile su questo dato — indagare i saldi, non adeguare il test",
       );
     }
@@ -157,7 +170,7 @@ describe("#34 B3 — time-off request → manager approval → applied effect", 
     };
     expect(submitted.status).toBe("PENDING");
     expect(submitted.daysRequested).toBe(2);
-    expect(submitted.approverUserId).toBe(paolo.userId); // direct org manager, resolved not supplied
+    expect(submitted.approverUserId).toBe(paolo.userId); // chi può vedere la persona (G1-13), risolto e non fornito
 
     // 2. NOTHING exists in the leave tables yet — the pending state is the approval.
     const noRow = await pool.query(

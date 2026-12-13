@@ -27,11 +27,12 @@
 --
 -- CLASSI DI DATO (cancello domains-f7): ogni voce dichiara la classe della sua resource
 -- (apps/api/src/lib/scope/data-classes.ts): dashboard_org PERSONAL; assessment EVALUATION; mentorship PERSONAL;
--- analytics multiclasse (rete PERSONAL, straordinari PERSONAL + COMPENSATION perché restituiscono importi in
--- euro, come la voce sorella delle presenze; competenze SKILL); compensation_intelligence COMPENSATION;
--- insights EVALUATION; ghost_unit senza dati di persona (nessuna classe). Tredici dichiarazioni in tutto.
+-- analytics multiclasse (rete PERSONAL; straordinari COMPENSATION, perché restituiscono importi in euro e
+-- la voce si offre se ALMENO UNA classe è aperta (me/service.ts, almenoUnaCellaAperta): con PERSONAL in più
+-- arriverebbe anche al capo-squadra, a cui M1 chiude le retribuzioni; competenze SKILL); compensation_intelligence
+-- COMPENSATION; insights EVALUATION; ghost_unit senza dati di persona (nessuna classe). Dodici dichiarazioni.
 -- Il totale ESATTO delle dichiarazioni lo verifica l'ultima migrazione che ne aggiunge (protocollo di
--- 000315/000317/000545/000554/000555): oggi la 000558. Qui solo la soglia minima, 61 + 13 = 74.
+-- 000315/000317/000545/000554/000555): oggi la 000558. Qui solo la soglia minima, 61 + 12 = 73.
 --
 -- IDEMPOTENTE: INSERT ... WHERE NOT EXISTS / ON CONFLICT, UPDATE per rotta. NESSUNA CANCELLAZIONE.
 -- ROLLBACK DICHIARATO (come la 000467): ritirare questo file dalla catena e, sulle righe esistenti,
@@ -136,7 +137,6 @@ SELECT i.ui_interface_id, v.classe
     ('/assessments',                   'EVALUATION'),
     ('/mentorship',                    'PERSONAL'),
     ('/analytics/org-network',         'PERSONAL'),
-    ('/analytics/overtime',            'PERSONAL'),
     ('/analytics/overtime',            'COMPENSATION'),
     ('/compensation-intelligence',     'COMPENSATION'),
     ('/insights/succession-readiness', 'EVALUATION'),
@@ -193,28 +193,28 @@ BEGIN
        '/insights/succession-readiness');
   IF n <> 13 THEN RAISE EXCEPTION '000557: attese 13 traduzioni EN, trovate %', n; END IF;
 
-  -- 5. Le tredici dichiarazioni di classe di questo file (il cockpit non ne ha: ghost_unit non mostra persone).
+  -- 5. Le dodici dichiarazioni di classe di questo file (il cockpit non ne ha: ghost_unit non mostra persone).
   SELECT count(*) INTO n
     FROM sys.sys_ui_interface_data_classes dc
     JOIN sys.sys_ui_interfaces i ON i.ui_interface_id = dc.ui_interface_id
    WHERE (i.ui_interface_route, dc.data_class) IN (
      ('/dashboard/divisions', 'PERSONAL'), ('/dashboard/directions', 'PERSONAL'), ('/dashboard/staff', 'PERSONAL'),
      ('/assessments', 'EVALUATION'), ('/mentorship', 'PERSONAL'), ('/analytics/org-network', 'PERSONAL'),
-     ('/analytics/overtime', 'PERSONAL'), ('/analytics/overtime', 'COMPENSATION'),
+     ('/analytics/overtime', 'COMPENSATION'),
      ('/compensation-intelligence', 'COMPENSATION'),
      ('/insights/succession-readiness', 'EVALUATION'), ('/analytics/skills-by-category', 'SKILL'),
      ('/analytics/skills-group-share', 'SKILL'), ('/insights/skill-gap', 'EVALUATION'));
-  IF n <> 13 THEN RAISE EXCEPTION '000557: attese 13 dichiarazioni di classe, trovate %', n; END IF;
+  IF n <> 12 THEN RAISE EXCEPTION '000557: attese 12 dichiarazioni di classe, trovate %', n; END IF;
   SELECT count(*) INTO n FROM sys.sys_ui_interface_data_classes dc
     JOIN sys.sys_ui_interfaces i ON i.ui_interface_id = dc.ui_interface_id
    WHERE i.ui_interface_route = '/agents/cockpit';
   IF n <> 0 THEN RAISE EXCEPTION '000557: il cockpit non deve dichiarare classi di persona, trovate %', n; END IF;
 
-  -- 6. Soglia minima: le 61 della 000556 più le 13 di qui. Il totale esatto lo verifica la 000558.
+  -- 6. Soglia minima: le 61 della 000556 più le 12 di qui. Il totale esatto lo verifica la 000558.
   SELECT count(*) INTO n FROM sys.sys_ui_interface_data_classes;
-  IF n < 74 THEN RAISE EXCEPTION '000557: le dichiarazioni di classe totali sono % (meno di 74)', n; END IF;
+  IF n < 73 THEN RAISE EXCEPTION '000557: le dichiarazioni di classe totali sono % (meno di 73)', n; END IF;
 
-  RAISE NOTICE '000557: 6 voci nuove, 7 riaccese, 13 dichiarazioni di classe, 0 altre voci cambiate';
+  RAISE NOTICE '000557: 6 voci nuove, 7 riaccese, 12 dichiarazioni di classe, 0 altre voci cambiate';
 END $$;
 
 COMMIT;

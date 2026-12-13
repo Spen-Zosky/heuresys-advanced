@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Costa, Cristina",
+ "metodo": "GET",
+ "path": "/v1/evidence/subject/e3db4cba-44f8-4d55-b61b-467246573190",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T04:00:21.206Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: evidence:read",
+   "requestId": "f8128338-6ea2-4fb0-a57a-23bd1baa60a6"
+  }
+ }
+}

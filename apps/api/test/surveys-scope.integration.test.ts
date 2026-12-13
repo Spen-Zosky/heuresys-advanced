@@ -17,6 +17,11 @@
  * fuori dalla sua catena. Questo file rende quella misura **ripetibile**: la prova live dimostra
  * che oggi funziona, il test impedisce che smetta di funzionare senza che nessuno se ne accorga.
  *
+ * Giro 1 del ragionamento (G1-9, decisione dell'8/12/2026): una risposta NOMINATIVA la legge solo
+ * la persona che l'ha data e chi ha un mandato sul tenant intero (mandati HR, piattaforma). Il capo
+ * non legge più nemmeno le risposte della sua catena: per la squadra ci sono i risultati aggregati
+ * di `/v1/engagement`, con la soglia di anonimato. I casi qui sotto sono stati riscritti per questo.
+ *
  * Gli attori non sono nomi scritti a mano: `attoriDiScena()` li deriva dall'albero delle unità
  * di oggi (#147). Se domani non esistesse più un capo con sottoposti, il file si ferma dicendo
  * cosa manca invece di misurare un caso limite in silenzio.
@@ -88,8 +93,9 @@ let suite: TestApp;
 let capo: S;        // MANAGER — perimetro = la sua catena
 let hr: S;          // TENANT_ADMIN — mandato HR, tutto il tenant (I20)
 let surveyId: string;
-let rispostaDelSottoposto: string; // il capo LA DEVE leggere
+let rispostaDelSottoposto: string; // G1-9: il capo NON la legge più
 let rispostaDellEstraneo: string;  // il capo NON la deve leggere
+let rispostaDelCapo: string;       // la propria, il capo la legge (I17)
 
 describe("/v1/surveys/:id/responses — #235 l'asse organizzativo sulle risposte di clima", () => {
   beforeAll(async () => {
@@ -99,6 +105,7 @@ describe("/v1/surveys/:id/responses — #235 l'asse organizzativo sulle risposte
     surveyId = await unSondaggioDelTenant(capo.userId);
     rispostaDelSottoposto = await seminaRisposta(surveyId, ATTORI.sottoposto.userId);
     rispostaDellEstraneo = await seminaRisposta(surveyId, ATTORI.estraneo.userId);
+    rispostaDelCapo = await seminaRisposta(surveyId, capo.userId);
   });
 
   afterAll(async () => {
@@ -110,7 +117,7 @@ describe("/v1/surveys/:id/responses — #235 l'asse organizzativo sulle risposte
     await closePool();
   });
 
-  it("il capo legge la risposta di chi sta nella sua catena", async () => {
+  it("G1-9: il capo NON legge la risposta nominativa di chi sta nella sua catena, solo la propria", async () => {
     const r = await suite.app.inject({
       method: "GET",
       url: `/v1/surveys/${surveyId}/responses?limit=500`,
@@ -118,7 +125,26 @@ describe("/v1/surveys/:id/responses — #235 l'asse organizzativo sulle risposte
     });
     expect(r.statusCode).toBe(200);
     const b = r.json() as Elenco;
-    expect(b.items.map((i) => i.responseId)).toContain(rispostaDelSottoposto);
+    const ids = b.items.map((i) => i.responseId);
+    expect(ids).not.toContain(rispostaDelSottoposto);
+    expect(ids).toContain(rispostaDelCapo);
+    // Nessuna risposta altrui, di nessuno: l'elenco del capo è fatto solo delle sue.
+    for (const i of b.items) expect(i.subjectUserId).toBe(capo.userId);
+  });
+
+  it("G1-9: la singola risposta del sottoposto risponde 404 al capo; la propria 200", async () => {
+    const altrui = await suite.app.inject({
+      method: "GET",
+      url: `/v1/surveys/responses/${rispostaDelSottoposto}`,
+      headers: { cookie: ch(capo.cookies) },
+    });
+    expect(altrui.statusCode).toBe(404);
+    const propria = await suite.app.inject({
+      method: "GET",
+      url: `/v1/surveys/responses/${rispostaDelCapo}`,
+      headers: { cookie: ch(capo.cookies) },
+    });
+    expect(propria.statusCode).toBe(200);
   });
 
   it("…e NON quella di chi sta fuori: e' il difetto che #235 e' venuta a togliere", async () => {
@@ -161,6 +187,6 @@ describe("/v1/surveys/:id/responses — #235 l'asse organizzativo sulle risposte
     const nHr = (rh.json() as Elenco).items.length;
     // Non un numero scritto a mano: la relazione fra le due letture, che vale su qualunque dataset.
     expect(nCapo).toBeLessThan(nHr);
-    expect(nCapo).toBeGreaterThan(0); // e non zero: una porta murata non e' un cancello
+    expect(nCapo).toBeGreaterThan(0); // e non zero: la propria risposta il capo la legge (I17)
   });
 });

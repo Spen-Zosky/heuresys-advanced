@@ -13,7 +13,10 @@
  * operator). Mirrors the reference-sync CLI pattern (sync-cli.ts).
  */
 import { pool } from "../../db/client.js";
+import { GIUDIZI_SPENTI, type GiudizioSpentoId } from "@heuresys/shared";
 import { insightsService, type ActorContext } from "./service.js";
+
+const spento = (id: GiudizioSpentoId): boolean => GIUDIZI_SPENTI.some((g) => g.id === id);
 
 const log = (o: Record<string, unknown>): void =>
   console.log(JSON.stringify({ cli: "insights-recompute", ...o }));
@@ -33,20 +36,31 @@ export interface InsightsRecomputeCliResult {
   skillGap: number;
 }
 
+/**
+ * Giro 1 del ragionamento (decisione di Enzo dell'8/12/2026): i tre giudizi sono SPENTI per tutti
+ * (`GIUDIZI_SPENTI` di @heuresys/shared). Il timer resta installato e gira, ma non ricalcola né
+ * notifica niente: lo dice nel suo esito. Le righe già scritte restano (ADR-0035). Quando un
+ * giudizio supera la prova sui dati e torna acceso, il suo passo torna qui.
+ */
 export async function runInsightsRecomputeCli(): Promise<InsightsRecomputeCliResult> {
+  const accesi = { flightRisk: !spento("RISCHIO_USCITA"), successionReadiness: !spento("PRONTEZZA_CALCOLATA"), skillGap: !spento("DIVARIO_COMPETENZE") };
   const started = Date.now();
-  // Sequential (each scans the DB; serial avoids pool contention and is fast enough).
-  const fr = await insightsService.recompute(SYSTEM_ACTOR);
-  log({ phase: "flight-risk", scored: fr.scored, modelVersion: fr.modelVersion });
-  const sr = await insightsService.recomputeReadiness(SYSTEM_ACTOR);
-  log({ phase: "succession-readiness", scored: sr.scored, modelVersion: sr.modelVersion });
-  const sg = await insightsService.recomputeSkillGap(SYSTEM_ACTOR);
-  log({ phase: "skill-gap", scored: sg.scored, modelVersion: sg.modelVersion });
-  const out: InsightsRecomputeCliResult = {
-    flightRisk: fr.scored,
-    successionReadiness: sr.scored,
-    skillGap: sg.scored,
-  };
+  const out: InsightsRecomputeCliResult = { flightRisk: 0, successionReadiness: 0, skillGap: 0 };
+  if (accesi.flightRisk) {
+    const fr = await insightsService.recompute(SYSTEM_ACTOR);
+    log({ phase: "flight-risk", scored: fr.scored, modelVersion: fr.modelVersion });
+    out.flightRisk = fr.scored;
+  } else log({ phase: "flight-risk", spento: true });
+  if (accesi.successionReadiness) {
+    const sr = await insightsService.recomputeReadiness(SYSTEM_ACTOR);
+    log({ phase: "succession-readiness", scored: sr.scored, modelVersion: sr.modelVersion });
+    out.successionReadiness = sr.scored;
+  } else log({ phase: "succession-readiness", spento: true });
+  if (accesi.skillGap) {
+    const sg = await insightsService.recomputeSkillGap(SYSTEM_ACTOR);
+    log({ phase: "skill-gap", scored: sg.scored, modelVersion: sg.modelVersion });
+    out.skillGap = sg.scored;
+  } else log({ phase: "skill-gap", spento: true });
   log({ phase: "done", ...out, ms: Date.now() - started });
   return out;
 }

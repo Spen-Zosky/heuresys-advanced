@@ -30,6 +30,9 @@ const PAGES_PER_PERSONA = {
     // rimasto a meta'. Ri-misurato: nessuna directory in apps/web/src/app, 0 righe in
     // `sys.sys_ui_interfaces` con route '%brownfield%'.
     "/system-health", "/provenance", "/seed-acquisition/runs",
+    // Giro 1 del ragionamento (8/12/2026): queste tre pagine mostrano solo lo stato spento del
+    // loro giudizio (`pagina-spenta`). Restano nel censimento: il testo che dice perché è spento
+    // va letto come ogni altra pagina (codici a video, lingua, artefatti).
     "/insights", "/insights/skill-gap", "/insights/succession-readiness",
     "/org-director", "/process-owner", "/content", "/visualizations",
     "/analytics/workforce", "/analytics/kpi", "/analytics/attendance",

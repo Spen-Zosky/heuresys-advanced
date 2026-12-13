@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Cattaneo, Benedetta",
+ "metodo": "GET",
+ "path": "/v1/goals?subjectUserId=3d8156ce-c028-4412-b342-5b1dc9e63d29",
+ "stato": 403,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T04:10:14.976Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: goal:read",
+   "requestId": "bc0fec38-5da3-4c86-bbf8-9ba446f0527d"
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "fine": "2026-12-08T04:13:56.798Z",
+ "accessi": 2,
+ "esiti": [
+  {
+   "chi": "Bianchi, Luca",
+   "compito": "persona Bianchi, Luca",
+   "esito": "ok (PROCESS_OWNER)"
+  },
+  {
+   "chi": "Conti, Valentina",
+   "compito": "persona Conti, Valentina",
+   "esito": "ok (MANAGER)"
+  }
+ ]
+}

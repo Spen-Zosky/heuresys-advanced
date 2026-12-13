@@ -19,6 +19,7 @@
  * un percorso rinominato senza aggiornare qui farebbe un ritiro che non ritira niente.
  */
 import type { FastifyInstance } from "fastify";
+import { GIUDIZI_SPENTI, type GiudizioSpentoId } from "@heuresys/shared";
 import { GoneError } from "../errors/index.js";
 
 export interface RottaRitirata {
@@ -27,6 +28,8 @@ export interface RottaRitirata {
   percorso: string;
   motivo: string;
   alternativa: string | null;
+  /** Se la rotta è spenta come giudizio senza fondamento (giro 1, `GIUDIZI_SPENTI`), quale. */
+  spento?: GiudizioSpentoId;
 }
 
 const DISATTIVA = "Una cancellazione non toglie più la riga: la risorsa si disattiva con lo stato o la validità.";
@@ -47,6 +50,15 @@ const SQUADRE: RottaRitirata[] = [
   { metodo: "PUT", percorso: "/v1/teams/:id/members/:userId", motivo: SQUADRA, alternativa: "PUT /v1/projects/:id/members/:userId" },
   { metodo: "DELETE", percorso: "/v1/teams/:id/members/:userId", motivo: SQUADRA, alternativa: "DELETE /v1/projects/:id/members/:userId" },
 ];
+
+/**
+ * I giudizi SPENTI (decisione di Enzo dell'8/12/2026, piano
+ * docs/piani/ragionamento-piattaforma_20261208/GIRO1.md): stesso meccanismo, motivo dalla fonte
+ * unica di `@heuresys/shared`, che leggono anche la barra laterale e le pagine.
+ */
+const SPENTI: RottaRitirata[] = GIUDIZI_SPENTI.flatMap((g) =>
+  g.rotte.map((r) => ({ metodo: r.metodo, percorso: r.percorso, motivo: g.motivo, alternativa: null, spento: g.id })),
+);
 
 const d = (percorso: string, alternativa: string | null): RottaRitirata => ({ metodo: "DELETE", percorso, motivo: DISATTIVA, alternativa });
 
@@ -86,6 +98,7 @@ export const ROTTE_RITIRATE: readonly RottaRitirata[] = Object.freeze([
   d("/v1/engagement-feedback/:id", "PATCH /v1/engagement-feedback/:id"),
   d("/v1/goals/:id", "PATCH /v1/goals/:id"),
   d("/v1/okrs/:id", "PATCH /v1/okrs/:id"),
+  ...SPENTI,
 ]);
 
 const chiave = (metodo: string, percorso: string) => `${metodo.toUpperCase()} ${percorso.replace(/\/$/, "") || "/"}`;
@@ -107,6 +120,7 @@ export function applicaRitiri(app: FastifyInstance): void {
       if (!r) continue;
       RITIRI_APPLICATI.add(chiave(r.metodo, r.percorso));
       opts.handler = async () => {
+        if (r.spento) throw new GoneError(`Giudizio spento: ${r.motivo}`, { alternativa: null, motivo: r.motivo, spento: r.spento }, "JUDGMENT_SWITCHED_OFF");
         throw new GoneError(
           r.alternativa ? `Rotta ritirata: ${r.motivo} Si usa ${r.alternativa}.` : `Rotta ritirata: ${r.motivo}`,
           { alternativa: r.alternativa, motivo: r.motivo },

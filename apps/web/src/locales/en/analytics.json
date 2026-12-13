@@ -34,7 +34,10 @@
     "nullNote": "{{count}} indicators have no measured result yet: they are not in the chart and not in the average.",
     "nullNote_one": "{{count}} indicator has no measured result yet: it is not in the chart and not in the average.",
     "emptyDesc": "There are no KPI targets within your scope at the moment.",
-    "measuredNote": "The average covers {{measured}} indicators out of {{total}}: the only ones with a measured result."
+    "measuredNote": "The average covers {{measured}} indicators out of {{total}}: the only ones with a measured result.",
+    "datoAl": "Results measured up to {{data}}.",
+    "datoAssente": "No measured result: there is no data date.",
+    "nonSiSa": "Average achievement: unknown, because no indicator has a measured result."
   },
   "attendance": {
     "title": "Attendance & overtime",

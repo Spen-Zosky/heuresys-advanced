@@ -21,7 +21,8 @@ describe("② Fase 3 PSR derivation invariants", () => {
     // db/scripts/rtl-allinea (11/11/2026, i requisiti di competenza della corsa applicati a
     // RTL) non scrive derived_by ma giornalizza ogni riga in staging.rtl_allinea_skill_undo.
     // Una riga senza né l'uno né l'altro resta un difetto, come prima. Su una copia che
-    // precede quello script il giornale non c'è, e conta solo il marcatore.
+    // precede quello script il giornale non c'è, e conta solo il marcatore. [2026-12-13] Il giro 2
+    // del ragionamento (db/scripts/rtl-giro2, onda 2c) dichiara la provenienza in metadata.giro2.
     const giornale = await pool.query<{ c: string | null }>(
       `SELECT to_regclass('staging.rtl_allinea_skill_undo')::text AS c`);
     const nelGiornale = giornale.rows[0]?.c
@@ -32,6 +33,7 @@ describe("② Fase 3 PSR derivation invariants", () => {
     const { rows } = await pool.query<{ derived: string; declared: string; total: string }>(
       `SELECT count(*) FILTER (WHERE r.position_skill_requirement_metadata->>'derived_by' = ANY($1))::text AS derived,
               count(*) FILTER (WHERE r.position_skill_requirement_metadata->>'derived_by' = ANY($1)
+                                  OR r.position_skill_requirement_metadata ? 'giro2'
                                   OR ${nelGiornale})::text AS declared,
               count(*)::text AS total
          FROM sys.sys_position_skill_requirements r`,

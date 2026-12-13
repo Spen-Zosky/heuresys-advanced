@@ -1,0 +1,356 @@
+{
+ "vista": "persona-capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Esposito, Alice",
+ "metodo": "GET",
+ "path": "/v1/me/team",
+ "stato": 200,
+ "ms": 10,
+ "raccolto_il": "2026-12-08T06:21:36.590Z",
+ "corpo": {
+  "teams": [
+   {
+    "teamId": "ab1d2af3-e9dc-42a1-94be-44ec810af6c4",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "code": "DIV-RISK",
+    "name": "Divisione Rischi e Compliance",
+    "organizationUnitId": "aeee7c08-2681-4301-becd-a79d410054da",
+    "leadUserId": "f2ef1443-7752-4a99-949a-d13e31785cf1",
+    "isActive": true,
+    "metadata": {
+     "ou_code": "DIV-RISK",
+     "derived_from": "organization_unit"
+    },
+    "memberCount": 36,
+    "createdAt": "2026-06-01T22:52:36.725Z",
+    "updatedAt": "2026-11-11T17:42:03.857Z",
+    "members": [
+     {
+      "userId": "f2ef1443-7752-4a99-949a-d13e31785cf1",
+      "role": "LEAD",
+      "email": "alice.esposito@rtl-bank.org",
+      "fullName": "Alice Esposito",
+      "isActive": true,
+      "etichetta": "Esposito, Alice",
+      "posizione": "Responsabile della Funzione Risk Management"
+     },
+     {
+      "userId": "0d52178e-edd9-4ac7-aecf-86fca868d4c5",
+      "role": "MEMBER",
+      "email": "alberto.serra@rtl-bank.org",
+      "fullName": "Alberto Serra",
+      "isActive": true,
+      "etichetta": "Serra, Alberto",
+      "posizione": "Direttore di Filiale"
+     },
+     {
+      "userId": "f174e0d6-0436-4477-85f6-5384d27feacf",
+      "role": "MEMBER",
+      "email": "alessio.costa@rtl-bank.org",
+      "fullName": "Alessio Costa",
+      "isActive": true,
+      "etichetta": "Costa, Alessio",
+      "posizione": "Analista Crediti"
+     },
+     {
+      "userId": "0281ede2-04fe-43fe-b8da-b75c5e320d85",
+      "role": "MEMBER",
+      "email": "alice.rossi@rtl-bank.org",
+      "fullName": "Alice Rossi",
+      "isActive": true,
+      "etichetta": "Rossi, Alice",
+      "posizione": "Analista Rischio"
+     },
+     {
+      "userId": "28b3232a-2201-4020-9c0c-cb01ad608da6",
+      "role": "MEMBER",
+      "email": "andrea.greco@rtl-bank.org",
+      "fullName": "Andrea Greco",
+      "isActive": true,
+      "etichetta": "Greco, Andrea",
+      "posizione": "Addetto Customer Care e Qualità"
+     },
+     {
+      "userId": "02a32310-621e-4885-9f22-10e9ad84ad5b",
+      "role": "MEMBER",
+      "email": "claudia.desantis@rtl-bank.org",
+      "fullName": "Claudia De Santis",
+      "isActive": true,
+      "etichetta": "De Santis, Claudia",
+      "posizione": "Responsabile Ufficio Sportello e Cassa"
+     },
+     {
+      "userId": "5bba6e68-9fe8-4005-85ce-72669ad17029",
+      "role": "MEMBER",
+      "email": "cristina.romano@rtl-bank.org",
+      "fullName": "Cristina Romano",
+      "isActive": true,
+      "etichetta": "Romano, Cristina",
+      "posizione": "Cassiere"
+     },
+     {
+      "userId": "4e4e3982-9466-4e3a-9891-fb7667ad62fc",
+      "role": "MEMBER",
+      "email": "cristina.rossi@rtl-bank.org",
+      "fullName": "Cristina Rossi",
+      "isActive": true,
+      "etichetta": "Rossi, Cristina",
+      "posizione": "Specialista Pagamenti"
+     },
+     {
+      "userId": "c3a88ffe-9ff8-42f9-96fc-03bfedcdc0a4",
+      "role": "MEMBER",
+      "email": "dario.fontana@rtl-bank.org",
+      "fullName": "Dario Fontana",
+      "isActive": true,
+      "etichetta": "Fontana, Dario",
+      "posizione": "Analista Crediti"
+     },
+     {
+      "userId": "e3db4cba-44f8-4d55-b61b-467246573190",
+      "role": "MEMBER",
+      "email": "davide.cattaneo@rtl-bank.org",
+      "fullName": "Davide Cattaneo",
+      "isActive": true,
+      "etichetta": "Cattaneo, Davide",
+      "posizione": "Responsabile Ufficio Consulenza Clienti e Fidi"
+     },
+     {
+      "userId": "618fbe2f-cfea-45c1-9341-786406abb298",
+      "role": "MEMBER",
+      "email": "diego.fontana@rtl-bank.org",
+      "fullName": "Diego Fontana",
+      "isActive": true,
+      "etichetta": "Fontana, Diego",
+      "posizione": "Auditor"
+     },
+     {
+      "userId": "a6d75ea5-7733-48a8-86da-b6a7ba30f0db",
+      "role": "MEMBER",
+      "email": "elisa.martini@rtl-bank.org",
+      "fullName": "Elisa Martini",
+      "isActive": true,
+      "etichetta": "Martini, Elisa",
+      "posizione": "Specialista Back Office"
+     },
+     {
+      "userId": "96fd3925-1add-4b43-a33f-0264babe0d9f",
+      "role": "MEMBER",
+      "email": "elisa.monti@rtl-bank.org",
+      "fullName": "Elisa Monti",
+      "isActive": true,
+      "etichetta": "Monti, Elisa",
+      "posizione": "Direttore di Filiale"
+     },
+     {
+      "userId": "4f74b1fd-a02d-4f13-b243-225737a8113e",
+      "role": "MEMBER",
+      "email": "federica.lombardi@rtl-bank.org",
+      "fullName": "Federica Lombardi",
+      "isActive": true,
+      "etichetta": "Lombardi, Federica",
+      "posizione": "Specialista Back Office"
+     },
+     {
+      "userId": "fdeec02a-e279-4e5f-902d-d7fea637d120",
+      "role": "MEMBER",
+      "email": "filippo.colombo@rtl-bank.org",
+      "fullName": "Filippo Colombo",
+      "isActive": true,
+      "etichetta": "Colombo, Filippo",
+      "posizione": "Responsabile Ufficio Sportello e Cassa"
+     },
+     {
+      "userId": "c4c7e6ed-8079-4b7f-915d-7c93cf024cae",
+      "role": "MEMBER",
+      "email": "filippo.galli@rtl-bank.org",
+      "fullName": "Filippo Galli",
+      "isActive": true,
+      "etichetta": "Galli, Filippo",
+      "posizione": "Responsabile della Direzione Monitoraggio e Crediti Deteriorati"
+     },
+     {
+      "userId": "55c7423e-25c6-47ac-bc57-ef35a3d9b82d",
+      "role": "MEMBER",
+      "email": "filippo.greco@rtl-bank.org",
+      "fullName": "Filippo Greco",
+      "isActive": true,
+      "etichetta": "Greco, Filippo",
+      "posizione": "Consulente di Filiale"
+     },
+     {
+      "userId": "72f6458d-f1f7-43a6-915b-b2eefac29433",
+      "role": "MEMBER",
+      "email": "gabriele.amato@rtl-bank.org",
+      "fullName": "Gabriele Amato",
+      "isActive": true,
+      "etichetta": "Amato, Gabriele",
+      "posizione": "Gestore Piccole Imprese"
+     },
+     {
+      "userId": "362f7442-8f31-49c2-9191-505f4043f5e3",
+      "role": "MEMBER",
+      "email": "gabriele.ferrara@rtl-bank.org",
+      "fullName": "Gabriele Ferrara",
+      "isActive": true,
+      "etichetta": "Ferrara, Gabriele",
+      "posizione": "Gestore Piccole Imprese"
+     },
+     {
+      "userId": "74994558-9f53-4945-a000-d4fa53961539",
+      "role": "MEMBER",
+      "email": "gabriele.fontana@rtl-bank.org",
+      "fullName": "Gabriele Fontana",
+      "isActive": true,
+      "etichetta": "Fontana, Gabriele",
+      "posizione": "Analista Crediti"
+     },
+     {
+      "userId": "4da30a71-bfaf-4953-a3eb-3d6429db5b0a",
+      "role": "MEMBER",
+      "email": "giulia.monti@rtl-bank.org",
+      "fullName": "Giulia Monti",
+      "isActive": true,
+      "etichetta": "Monti, Giulia",
+      "posizione": "Legale"
+     },
+     {
+      "userId": "39955458-f72f-445e-a967-14805fba750b",
+      "role": "MEMBER",
+      "email": "laura.santoro@rtl-bank.org",
+      "fullName": "Laura Santoro",
+      "isActive": true,
+      "etichetta": "Santoro, Laura",
+      "posizione": "Specialista Compliance"
+     },
+     {
+      "userId": "01da8b8e-f5cf-4258-8a84-a3e4d16331c5",
+      "role": "MEMBER",
+      "email": "luca.conti@rtl-bank.org",
+      "fullName": "Luca Conti",
+      "isActive": true,
+      "etichetta": "Conti, Luca",
+      "posizione": "Gestore Recupero Crediti"
+     },
+     {
+      "userId": "bc92181f-cdff-44c4-831c-ba53e432636b",
+      "role": "MEMBER",
+      "email": "luca.dangelo@rtl-bank.org",
+      "fullName": "Luca D'Angelo",
+      "isActive": true,
+      "etichetta": "D'Angelo, Luca",
+      "posizione": "Specialista Qualità e Supporto Rete"
+     },
+     {
+      "userId": "feeef7b8-aa4e-4d20-bae9-8220d5a5d03b",
+      "role": "MEMBER",
+      "email": "luca.giordano@rtl-bank.org",
+      "fullName": "Luca Giordano",
+      "isActive": true,
+      "etichetta": "Giordano, Luca",
+      "posizione": "Specialista Qualità e Supporto Rete"
+     },
+     {
+      "userId": "be86d514-e048-4334-9cb7-759ad17b18fd",
+      "role": "MEMBER",
+      "email": "marco.conti@rtl-bank.org",
+      "fullName": "Marco Conti",
+      "isActive": true,
+      "etichetta": "Conti, Marco",
+      "posizione": "Gestore Recupero Crediti"
+     },
+     {
+      "userId": "fd3a690c-0278-4bbc-9749-7c4bb9497d9b",
+      "role": "MEMBER",
+      "email": "marta.gatti@rtl-bank.org",
+      "fullName": "Marta Gatti",
+      "isActive": true,
+      "etichetta": "Gatti, Marta",
+      "posizione": "Responsabile Ufficio Sportello e Cassa"
+     },
+     {
+      "userId": "636182b9-ea79-42de-89a7-9ccd8ee999b4",
+      "role": "MEMBER",
+      "email": "paolo.barbieri@rtl-bank.org",
+      "fullName": "Paolo Barbieri",
+      "isActive": true,
+      "etichetta": "Barbieri, Paolo",
+      "posizione": "Responsabile della Direzione Organizzazione e Processi"
+     },
+     {
+      "userId": "ccaf1a08-0766-4735-80fe-9d46b050cd36",
+      "role": "MEMBER",
+      "email": "riccardo.barbieri@rtl-bank.org",
+      "fullName": "Riccardo Barbieri",
+      "isActive": true,
+      "etichetta": "Barbieri, Riccardo",
+      "posizione": "Internal Auditor"
+     },
+     {
+      "userId": "1381feaf-a63a-47e3-b4bc-ad920b1d833c",
+      "role": "MEMBER",
+      "email": "roberta.benedetti@rtl-bank.org",
+      "fullName": "Roberta Benedetti",
+      "isActive": true,
+      "etichetta": "Benedetti, Roberta",
+      "posizione": "Responsabile della Direzione Affari Legali e Societari"
+     },
+     {
+      "userId": "fb054fde-8abe-4a53-aaf3-18288be82725",
+      "role": "MEMBER",
+      "email": "silvia.mancini@rtl-bank.org",
+      "fullName": "Silvia Mancini",
+      "isActive": true,
+      "etichetta": "Mancini, Silvia",
+      "posizione": "Cassiere"
+     },
+     {
+      "userId": "38357093-dfb6-4346-9114-f7139152263b",
+      "role": "MEMBER",
+      "email": "simone.caruso@rtl-bank.org",
+      "fullName": "Simone Caruso",
+      "isActive": true,
+      "etichetta": "Caruso, Simone",
+      "posizione": "Responsabile Ufficio Sportello e Cassa"
+     },
+     {
+      "userId": "53a93867-1cb0-4560-bc4f-99ba544385aa",
+      "role": "MEMBER",
+      "email": "tatiana.conte@rtl-bank.org",
+      "fullName": "Tatiana Conte",
+      "isActive": true,
+      "etichetta": "Conte, Tatiana",
+      "posizione": "Specialista Pagamenti"
+     },
+     {
+      "userId": "af972093-79a0-4fff-bc19-2e3e72b679dc",
+      "role": "MEMBER",
+      "email": "tommaso.esposito@rtl-bank.org",
+      "fullName": "Tommaso Esposito",
+      "isActive": true,
+      "etichetta": "Esposito, Tommaso",
+      "posizione": "Responsabile Ufficio Sportello e Cassa"
+     },
+     {
+      "userId": "5002ba9c-b9e6-4b2d-9bc0-61b3bbcd6ffe",
+      "role": "MEMBER",
+      "email": "tommaso.palmieri@rtl-bank.org",
+      "fullName": "Tommaso Palmieri",
+      "isActive": true,
+      "etichetta": "Palmieri, Tommaso",
+      "posizione": "Analista Monitoraggio Crediti"
+     },
+     {
+      "userId": "4f22996f-7a39-4a08-88d3-dc4cd5645f35",
+      "role": "MEMBER",
+      "email": "walter.giuliani@rtl-bank.org",
+      "fullName": "Walter Giuliani",
+      "isActive": true,
+      "etichetta": "Giuliani, Walter",
+      "posizione": "Analista Rischio"
+     }
+    ]
+   }
+  ]
+ }
+}

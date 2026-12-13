@@ -1,0 +1,519 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Martini, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/user-career-plans",
+ "stato": 200,
+ "ms": 11,
+ "raccolto_il": "2026-12-08T06:23:21.346Z",
+ "corpo": {
+  "items": [
+   {
+    "userCareerPlanId": "0c81baec-be0e-48c2-b7f5-7a594a2c76a9",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "bb6cde2a-20ef-4b91-90c7-81744820f7ef",
+    "pathId": "b055a7f1-6651-4950-ae84-ee429e9696aa",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "758a0bc4-349d-4de3-92d9-858286b20bc5",
+      "started_at": "2006-04-10T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2009-04-10"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "0f62378d-e9f3-4c56-9327-e82a319dc3ac",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "35afda4d-e169-48ab-934b-1cebc1990f7c",
+    "pathId": "b055a7f1-6651-4950-ae84-ee429e9696aa",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "9ec1cc9b-6db0-4f09-b7e8-807e21783d24",
+      "started_at": "2019-02-06T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2022-02-06"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "11169ec7-6d8b-4d5b-a0d5-85246c9919d8",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "9a9bbae2-98ef-4df5-aa9c-259dd45fcb14",
+    "pathId": "0d0bdb44-1f0d-4302-99fe-2abeba8c3b38",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "f9f0135b-f9f4-48fa-b1b0-18d1d379a43a",
+      "started_at": "2020-09-03T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2023-09-03"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "14b0b24f-3c38-434e-b123-a4ea1255a3cc",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "9c400df3-f91e-449b-b685-219e746126b2",
+    "pathId": "0d8d4333-9a0f-43e3-bc41-4c0849eb0a2d",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "00f58f7f-4bd0-491b-84ed-ddd8d85a31d5",
+      "started_at": "2018-05-13T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2021-05-13"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "42e57390-2f0b-4304-9bd1-c740f23d9936",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "31100f18-b50f-48b5-98c6-c8d1c5cc1bb9",
+    "pathId": "b055a7f1-6651-4950-ae84-ee429e9696aa",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "390e7031-ecb1-48b9-bf22-7b50f5382788",
+      "started_at": "2018-09-27T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2021-09-27"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "4f2e8dab-51d8-481d-8cda-2f8f5e6e296f",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "09eb4579-7ea4-42e4-ac47-62eaadbb3045",
+    "pathId": "6eff1ff1-a428-479d-ad12-9333e4cf186c",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "COMPLETED",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "completed",
+      "source_id": "bec51980-6597-4262-8b06-900be6f2596a",
+      "started_at": "2015-07-26T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2018-07-26"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "6853206b-1f34-4e8b-a106-ec614a54debc",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "f5c22b33-8665-42d2-8e64-f3b4227290b3",
+    "pathId": "b055a7f1-6651-4950-ae84-ee429e9696aa",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "fb10857d-e65e-4bac-bc0e-83d4344d9977",
+      "started_at": "2019-08-22T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2022-08-22"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "6b209410-224f-4862-9ec0-a79404348f72",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "31100f18-b50f-48b5-98c6-c8d1c5cc1bb9",
+    "pathId": "6eff1ff1-a428-479d-ad12-9333e4cf186c",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "b956d29a-434f-48ba-be43-fed9b373403f",
+      "started_at": "2018-09-27T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2021-09-27"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "6d2f9264-6fe2-424f-8d84-376a93562cd4",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "a6494c95-206d-45d8-b19f-12eb20a0a230",
+    "pathId": "b055a7f1-6651-4950-ae84-ee429e9696aa",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "a8a82d26-8c68-47d1-a97b-a357bbeb10f9",
+      "started_at": "2010-12-02T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2013-12-02"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "72f7a1c7-9992-4c69-bc1e-1d7087884ffd",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "9a9bbae2-98ef-4df5-aa9c-259dd45fcb14",
+    "pathId": "b055a7f1-6651-4950-ae84-ee429e9696aa",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "a024b577-c3d2-455d-ae3f-a024d92671ca",
+      "started_at": "2020-09-03T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2023-09-03"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "73895cc2-1cbb-4061-b732-ee41ccd8f7cf",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "9c400df3-f91e-449b-b685-219e746126b2",
+    "pathId": "6eff1ff1-a428-479d-ad12-9333e4cf186c",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "4f430147-eeea-4ee4-aaad-d638dec4e09e",
+      "started_at": "2018-05-13T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2021-05-13"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "7c2fb89b-fbe2-4af9-9e41-d6ad2967d704",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "5e9b0769-b901-41ec-b2a6-2837bfecf5cf",
+    "pathId": "740e4352-dc44-4c28-ba7b-af93acf9a4b2",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "2c449153-6053-46ce-a582-25926162415a",
+      "started_at": "2015-11-30T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2018-11-30"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "870ebd9f-f1c1-439d-a38b-e9c9afc3d5e0",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "f5c22b33-8665-42d2-8e64-f3b4227290b3",
+    "pathId": "6eff1ff1-a428-479d-ad12-9333e4cf186c",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "5ea95c3b-8e22-4936-874c-2247a9399230",
+      "started_at": "2019-08-22T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2022-08-22"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "8836d569-e31f-488c-9ee7-40901c446c30",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "a16edc8e-c1ba-471f-b455-61bcef838cac",
+    "pathId": "0d8d4333-9a0f-43e3-bc41-4c0849eb0a2d",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "COMPLETED",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "completed",
+      "source_id": "f7e60747-1a36-4c55-9d6f-983d29aaf06a",
+      "started_at": "2006-08-22T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2009-08-22"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "8b3c0e68-8fda-489f-bed0-d381496f1098",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "bb6cde2a-20ef-4b91-90c7-81744820f7ef",
+    "pathId": "740e4352-dc44-4c28-ba7b-af93acf9a4b2",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "3584009f-6c37-4604-8a09-93ef1d0407c2",
+      "started_at": "2006-04-10T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2009-04-10"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "8ba8f0a9-9adc-44c6-9e95-aed6ff8ed74d",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "a6494c95-206d-45d8-b19f-12eb20a0a230",
+    "pathId": "740e4352-dc44-4c28-ba7b-af93acf9a4b2",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "e84062de-b3ec-4275-98ee-12ecc13fcaf8",
+      "started_at": "2010-12-02T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2013-12-02"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "9895638c-68b1-4dcc-bd09-15962b0a52e2",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "9b1e08c1-225a-4d4a-945e-90568c15b753",
+    "pathId": "0d0bdb44-1f0d-4302-99fe-2abeba8c3b38",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "COMPLETED",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "completed",
+      "source_id": "e5e4e029-a13f-4c51-ba1d-eca256c7366b",
+      "started_at": "2006-08-09T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2009-08-09"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "a082135c-a9ec-4bc2-af23-88581e03fb0a",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "5e9b0769-b901-41ec-b2a6-2837bfecf5cf",
+    "pathId": "6eff1ff1-a428-479d-ad12-9333e4cf186c",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "COMPLETED",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "completed",
+      "source_id": "d2cc3769-98f0-4b20-b2b2-73dfc0f899b0",
+      "started_at": "2015-11-30T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2018-11-30"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "a33ef752-c348-4560-a13b-ff708c2fd6a4",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "a605df47-f9f6-4202-bb02-0569500d98e9",
+    "pathId": "b055a7f1-6651-4950-ae84-ee429e9696aa",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "8c4585d5-fa13-4ed1-ad49-7e6d53f4f1f8",
+      "started_at": "2024-12-02T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2027-12-02"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "a769124b-de23-472c-9f52-9aa95bf63dea",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "09eb4579-7ea4-42e4-ac47-62eaadbb3045",
+    "pathId": "0d0bdb44-1f0d-4302-99fe-2abeba8c3b38",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "83d760b9-3ed4-4664-8f15-43e0dd4dcbef",
+      "started_at": "2015-07-26T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2018-07-26"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "ab11dc7a-05ce-4fc9-9ba2-4d41e2cfd4ab",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "7b7370ad-659a-4f26-bec1-48947fba3fab",
+    "pathId": "740e4352-dc44-4c28-ba7b-af93acf9a4b2",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "26761bf4-c7ff-4abe-b62c-4a71241c770e",
+      "started_at": "2019-06-24T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2022-06-24"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "e16320f1-a92f-42eb-901e-dcc4e2b0a2d5",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "5e9b0769-b901-41ec-b2a6-2837bfecf5cf",
+    "pathId": "0d0bdb44-1f0d-4302-99fe-2abeba8c3b38",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "2fdc4b0c-676d-433d-9726-9ae50f847207",
+      "started_at": "2015-11-30T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2018-11-30"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "ecaee5ec-b739-4797-8afd-f529255d7274",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "a605df47-f9f6-4202-bb02-0569500d98e9",
+    "pathId": "740e4352-dc44-4c28-ba7b-af93acf9a4b2",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "73d14450-a941-4e2c-aa53-b688a15ec73f",
+      "started_at": "2024-12-02T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2027-12-02"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "f3be16ca-6904-47d1-8edb-3cca2a434469",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "a605df47-f9f6-4202-bb02-0569500d98e9",
+    "pathId": "6eff1ff1-a428-479d-ad12-9333e4cf186c",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "e61d0c79-5706-43e0-94eb-7d1bc876b799",
+      "started_at": "2024-12-02T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2027-12-02"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   }
+  ],
+  "total": 24
+ }
+}

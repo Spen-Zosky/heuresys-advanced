@@ -38,7 +38,7 @@ const SELECT_CLASS =
   "w-full rounded-control border border-border bg-card px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 const WB_DEFAULTS: WhistleblowingSubmit = {
-  azienda: "",
+  tenantCode: "",
   category: WHISTLEBLOWING_CATEGORIES[0],
   subject: "",
   body: "",
@@ -46,13 +46,9 @@ const WB_DEFAULTS: WhistleblowingSubmit = {
   website: "",
 };
 
-/**
- * [collaudo B, P1.1] Ogni azienda ha il suo canale (art. 4 del D.Lgs. 24/2023): l'azienda arriva
- * dall'indirizzo (`?azienda=<codice>`) e la segnalazione nasce con lei. Senza l'azienda il modulo
- * non si apre e la pagina dice dove trovare il link giusto; la verifica dello stato resta aperta.
- */
-function SubmitBlock({ azienda }: { azienda: string }) {
+function SubmitBlock() {
   const { t } = useTranslation("landing");
+  const azienda = useSearchParams()?.get("azienda") ?? "";
   const enumLabel = useEnumLabel();
   const [copied, setCopied] = useState(false);
 
@@ -62,7 +58,9 @@ function SubmitBlock({ azienda }: { azienda: string }) {
     formState: { errors },
   } = useForm<WhistleblowingSubmit>({
     resolver: zodResolver(WhistleblowingSubmitSchema),
-    defaultValues: { ...WB_DEFAULTS, azienda },
+    // Giro 1 del ragionamento (G1-12): la segnalazione appartiene all'azienda di chi segnala.
+    // Il collegamento della propria azienda porta il codice (`?azienda=`); altrimenti lo si scrive.
+    defaultValues: { ...WB_DEFAULTS, tenantCode: azienda },
   });
 
   const submit = useMutation({
@@ -78,9 +76,7 @@ function SubmitBlock({ azienda }: { azienda: string }) {
   const errorText = submit.error
     ? isApiError(submit.error) && submit.error.status === 429
       ? t("whistleblowing.form.errorRateLimited")
-      : isApiError(submit.error) && submit.error.status === 404
-        ? t("whistleblowing.form.errorChannel")
-        : t("whistleblowing.form.error")
+      : t("whistleblowing.form.error")
     : null;
 
   if (submit.isSuccess && submit.data) {
@@ -119,6 +115,21 @@ function SubmitBlock({ azienda }: { azienda: string }) {
         <h2 className="mb-1 text-xl font-semibold text-foreground">{t("whistleblowing.form.title")}</h2>
         <p className="mb-6 text-sm text-muted-foreground">{t("whistleblowing.form.subtitle")}</p>
         <form data-testid="wb-form" onSubmit={(e) => { void onSubmit(e); }} className="space-y-4" noValidate>
+          <div>
+            <label htmlFor="wb-company-input" className="mb-1 block text-sm font-medium text-foreground">
+              {t("whistleblowing.form.companyLabel")}
+            </label>
+            <Input
+              id="wb-company-input"
+              data-testid="wb-company"
+              aria-invalid={!!errors.tenantCode}
+              aria-describedby="wb-company-hint"
+              {...register("tenantCode")}
+            />
+            <p id="wb-company-hint" className="mt-1 text-xs text-muted-foreground">{t("whistleblowing.form.companyHint")}</p>
+            {errors.tenantCode && <p className="mt-1 text-xs text-danger">{t("whistleblowing.form.validation.companyRequired")}</p>}
+          </div>
+
           <div>
             <label htmlFor="wb-category-input" className="mb-1 block text-sm font-medium text-foreground">
               {t("whistleblowing.form.categoryLabel")}
@@ -267,23 +278,6 @@ function StatusBlock() {
   );
 }
 
-function SenzaAzienda() {
-  const { t } = useTranslation("landing");
-  return (
-    <Card data-testid="wb-no-company">
-      <CardContent className="space-y-2 p-6">
-        <h2 className="text-xl font-semibold text-foreground">{t("whistleblowing.noCompany.title")}</h2>
-        <p className="text-sm text-muted-foreground">{t("whistleblowing.noCompany.body")}</p>
-      </CardContent>
-    </Card>
-  );
-}
-
-function CanaleDellAzienda() {
-  const azienda = useSearchParams().get("azienda")?.trim() ?? "";
-  return azienda.length >= 2 ? <SubmitBlock azienda={azienda} /> : <SenzaAzienda />;
-}
-
 export default function WhistleblowingPage() {
   const { t } = useTranslation("landing");
 
@@ -302,9 +296,7 @@ export default function WhistleblowingPage() {
       </section>
 
       <div className="mx-auto max-w-2xl space-y-10 px-6 pb-16">
-        <Suspense fallback={null}>
-          <CanaleDellAzienda />
-        </Suspense>
+        <Suspense fallback={null}><SubmitBlock /></Suspense>
         <StatusBlock />
       </div>
 

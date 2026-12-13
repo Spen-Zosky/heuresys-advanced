@@ -113,17 +113,20 @@ describe("#124 D4 — le evidenze sono mascherate al solo mandato piattaforma", 
   });
 
   it("«perché questo punteggio»: si mascherano ENTRAMBI i piani, o la spiegazione sostituisce il numero", async () => {
-    // Serve un punteggio reale del soggetto: si parte dalla lista flight-risk.
-    const lista = await getAs(hrMandate, "/v1/insights/flight-risk");
-    const items = (lista.body["items"] ?? []) as { userId: string }[];
-    const conPunteggio = items.find((r) => r.userId !== undefined);
-    expect(conPunteggio, "nessun punteggio da spiegare").toBeTruthy();
-
-    const url = `/v1/evidence/for-score?scoreType=FLIGHT_RISK_SCORE&scoreId=${
-      (await pool.query<{ id: string }>(
-        `SELECT flight_risk_score_id AS id FROM sys.sys_flight_risk_scores
-          WHERE flight_risk_score_user_id = $1 LIMIT 1`, [conPunteggio!.userId])).rows[0]?.id
-    }`;
+    // Giro 1 (decisione di Enzo dell'8/12/2026): rischio di uscita, prontezza calcolata e divario
+    // di competenze sono giudizi SPENTI e `for-score` risponde 410 su quei tipi
+    // (giudizi-spenti.integration.test.ts). La trappola si prova sul punteggio ancora acceso,
+    // la lacuna formativa: una riga reale del tenant del mandato HR, su una persona diversa dal
+    // platform-admin.
+    const gap = (await pool.query<{ id: string }>(
+      `SELECT g.learning_gap_id AS id
+         FROM sys.sys_learning_gaps g
+         JOIN sys.sys_users u ON u.user_id = g.learning_gap_user_id
+        WHERE u.user_email <> $1
+          AND g.learning_gap_tenant_id = (SELECT user_tenant_id FROM sys.sys_users WHERE user_email = $2)
+        ORDER BY g.learning_gap_id LIMIT 1`, [PLATFORM_EMAIL, HR_MANDATE_EMAIL])).rows[0];
+    expect(gap, "nessuna lacuna formativa da spiegare").toBeTruthy();
+    const url = `/v1/evidence/for-score?scoreType=LEARNING_GAP&scoreId=${gap!.id}`;
 
     const p = await getAs(platform, url);
     const h = await getAs(hrMandate, url);

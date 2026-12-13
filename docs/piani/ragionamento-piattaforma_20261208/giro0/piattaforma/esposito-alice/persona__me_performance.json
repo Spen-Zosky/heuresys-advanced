@@ -1,0 +1,64 @@
+{
+ "vista": "persona",
+ "profilo": "TEAM_LEADER",
+ "chi": "Esposito, Alice",
+ "metodo": "GET",
+ "path": "/v1/me/performance",
+ "stato": 200,
+ "ms": 15,
+ "raccolto_il": "2026-12-08T04:03:10.756Z",
+ "corpo": {
+  "items": [
+   {
+    "type": "MID_YEAR",
+    "status": "COMPLETED",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-06-30",
+    "overallRating": 2.85,
+    "goalRating": 2.65,
+    "competencyRating": 2.75,
+    "potentialRating": "MEDIUM",
+    "performanceBox": 2,
+    "potentialBox": 2
+   },
+   {
+    "type": "ANNUAL",
+    "status": "COMPLETED",
+    "periodStart": "2025-01-01",
+    "periodEnd": "2025-12-31",
+    "overallRating": 2.77,
+    "goalRating": 2.67,
+    "competencyRating": 2.57,
+    "potentialRating": "LOW",
+    "performanceBox": 2,
+    "potentialBox": 1
+   },
+   {
+    "type": "ANNUAL",
+    "status": "COMPLETED",
+    "periodStart": "2024-01-01",
+    "periodEnd": "2024-12-31",
+    "overallRating": 3.02,
+    "goalRating": 3.19,
+    "competencyRating": 2.82,
+    "potentialRating": "MEDIUM",
+    "performanceBox": 2,
+    "potentialBox": 2
+   },
+   {
+    "type": "ANNUAL",
+    "status": "COMPLETED",
+    "periodStart": "2023-01-01",
+    "periodEnd": "2023-12-31",
+    "overallRating": 3.11,
+    "goalRating": 3.01,
+    "competencyRating": 3.31,
+    "potentialRating": "LOW",
+    "performanceBox": 2,
+    "potentialBox": 1
+   }
+  ],
+  "total": 4
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con TEAM_LEADER pi\u00f9 USER"
+}

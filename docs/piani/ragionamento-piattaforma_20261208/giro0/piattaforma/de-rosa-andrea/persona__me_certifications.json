@@ -1,0 +1,68 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "De Rosa, Andrea",
+ "metodo": "GET",
+ "path": "/v1/me/certifications",
+ "stato": 200,
+ "ms": 14,
+ "raccolto_il": "2026-12-08T04:02:01.490Z",
+ "corpo": {
+  "items": [
+   {
+    "userCertificationId": "cd0ca2ec-d837-473c-86e8-6fc3001c0f0b",
+    "name": "GDPR Data Protection Officer",
+    "issuer": "TUV",
+    "issuedDate": "2025-04-11",
+    "expiresDate": "2028-03-29",
+    "credentialId": "CRED-adf42752-b3e2",
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "validity_months": "24",
+     "verification_status": "verified",
+     "legacy_employee_certification_id": "6187b6d4-5b04-4bbc-be6d-4622710e3182"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "59382b3d-29dd-47d7-bd46-0862495155f2",
+    "name": "Sicurezza Base D.Lgs 81/08",
+    "issuer": "INAIL",
+    "issuedDate": "2024-07-17",
+    "expiresDate": "2027-08-11",
+    "credentialId": "CRED-adf42752-273b",
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "validity_months": "60",
+     "verification_status": "unverified",
+     "legacy_employee_certification_id": "ae5ac711-d36a-4605-9f2b-ea036d3a3a31"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "59545374-76d5-4c12-9ffb-3cdb8d636c0f",
+    "name": "Certificazione Interna Leadership",
+    "issuer": "Internal",
+    "issuedDate": "2024-07-04",
+    "expiresDate": "2028-11-07",
+    "credentialId": "CRED-adf42752-7603",
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "t",
+     "verification_status": "verified",
+     "legacy_employee_certification_id": "5f8a219e-20d0-4c49-968f-8b7d8e680f2b"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   }
+  ],
+  "total": 3
+ }
+}

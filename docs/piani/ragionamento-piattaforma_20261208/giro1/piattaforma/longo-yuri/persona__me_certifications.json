@@ -1,0 +1,83 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Longo, Yuri",
+ "metodo": "GET",
+ "path": "/v1/me/certifications",
+ "stato": 200,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T06:26:14.248Z",
+ "corpo": {
+  "items": [
+   {
+    "userCertificationId": "5953db09-39ec-4fdd-ba6c-39bcac2288d3",
+    "name": "ABA Bank Teller Certificate",
+    "issuer": "American Bankers Association",
+    "issuedDate": "2026-03-21",
+    "expiresDate": "2027-08-28",
+    "credentialId": null,
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "validity_months": "24",
+     "verification_status": "unverified",
+     "legacy_employee_certification_id": "f3e25728-f06f-41a4-b28d-460e3e8b5c90"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "209a21fb-c348-4dcc-b0eb-0bc2bcd9f1ee",
+    "name": "Antiriciclaggio AML Specialist",
+    "issuer": "AICOM",
+    "issuedDate": "2025-03-03",
+    "expiresDate": "2026-12-14",
+    "credentialId": null,
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "validity_months": "24",
+     "verification_status": "unverified",
+     "legacy_employee_certification_id": "223cb46c-4aba-4b6a-b77c-2c3359ab7389"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "79e9e92d-74b6-5396-aebf-629c6a806db5",
+    "name": "Sicurezza Base D.Lgs 81/08",
+    "issuer": "INAIL",
+    "issuedDate": "2024-08-09",
+    "expiresDate": "2029-08-21",
+    "credentialId": "ATT-4FD111BCEF",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 2
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "6c869e59-6fd2-57e0-8158-d76e866b5038",
+    "name": "Sicurezza Base D.Lgs 81/08",
+    "issuer": "INAIL",
+    "issuedDate": "2019-08-24",
+    "expiresDate": "2024-08-22",
+    "credentialId": "ATT-0F1F25B272",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   }
+  ],
+  "total": 4
+ }
+}

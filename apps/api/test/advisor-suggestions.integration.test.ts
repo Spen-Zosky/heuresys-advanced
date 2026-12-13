@@ -32,6 +32,9 @@ let employee: S;   // USER — non ce l'ha
 async function get(s: S, url: string) {
   return suite.app.inject({ method: "GET", url, headers: { cookie: ch(s.cookies) } });
 }
+async function post(s: S, url: string) {
+  return suite.app.inject({ method: "POST", url, headers: { cookie: ch(s.cookies), "x-csrf-token": s.csrfToken } });
+}
 
 /**
  * Rilegge il valore citato dall'endpoint che la citazione stessa dichiara.
@@ -132,7 +135,8 @@ describe("/v1/advisor — raccomandazioni prescrittive con citazioni (#58 F4)", 
       .toEqual(first.items.map((s) => `${s.ruleId}:${s.subjectId}:${s.priority}`));
   });
 
-  it("la traccia è registrata PRIMA di essere mostrata: /audit rilegge le stesse righe", async () => {
+  it("la traccia si registra con il gesto esplicito: /audit rilegge le stesse righe", async () => {
+    expect((await post(director, "/v1/advisor/suggestions/record")).statusCode).toBe(200);
     const audit = (await get(director, "/v1/advisor/audit")).json() as AdvisorSuggestionsResponse;
     expect(audit.total).toBe(first.total);
     expect(audit.items.map((s) => `${s.ruleId}:${s.subjectId}`).sort())
@@ -149,10 +153,24 @@ describe("/v1/advisor — raccomandazioni prescrittive con citazioni (#58 F4)", 
       );
       return Number(r.rows[0]!.n);
     };
+    await post(director, "/v1/advisor/suggestions/record");
     const before = await count();
-    await get(director, "/v1/advisor/suggestions");
-    await get(director, "/v1/advisor/suggestions");
+    await post(director, "/v1/advisor/suggestions/record");
+    await post(director, "/v1/advisor/suggestions/record");
     expect(await count()).toBe(before);
+  });
+
+  // Giro 1 del ragionamento (G1-7): prima ogni lettura cancellava e riscriveva la traccia.
+  it("una lettura non scrive: la traccia resta identica, righe e date", async () => {
+    const impronta = async () => (await pool.query<{ k: string }>(
+      `SELECT coalesce(string_agg(advisor_suggestion_id::text || '@' || created_at::text, ',' ORDER BY advisor_suggestion_id), '') AS k
+         FROM sys.sys_advisor_suggestions
+        WHERE advisor_suggestion_tenant_id = (SELECT user_tenant_id FROM sys.sys_users WHERE user_email = $1)`,
+      ["federica.marchetti@rtl-bank.org"],
+    )).rows[0]!.k;
+    const prima = await impronta();
+    expect((await get(director, "/v1/advisor/suggestions")).statusCode).toBe(200);
+    expect(await impronta()).toBe(prima);
   });
 
   // Caso di controllo derivato dal DB, non nominato: se esiste una capability richiesta da

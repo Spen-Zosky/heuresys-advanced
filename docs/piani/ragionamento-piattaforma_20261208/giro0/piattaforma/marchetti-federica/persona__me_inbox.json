@@ -1,0 +1,508 @@
+{
+ "vista": "persona",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/me/inbox",
+ "stato": 200,
+ "ms": 28,
+ "raccolto_il": "2026-12-08T03:58:03.673Z",
+ "corpo": {
+  "items": [
+   {
+    "notificationId": "edc4004a-de09-4920-ae54-32ebe67f5f95",
+    "type": "APPROVAL_OVERDUE",
+    "subject": "Approvazione scaduta: Adeguamento retributivo \u2014 0 EUR",
+    "body": "Una richiesta che hai aperto \u00e8 ferma da 3 cicli senza decisione dell'approvatore.",
+    "message": {
+     "code": "APPROVAL_OVERDUE",
+     "params": {
+      "title": "Adeguamento retributivo \u2014 0 EUR",
+      "cycles": 3
+     }
+    },
+    "actionUrl": "/approvals",
+    "resourceType": "APPROVAL_STEP",
+    "resourceId": "354a282a-9dff-5dba-8a16-09d779ec73cd",
+    "priority": "CRITICAL",
+    "status": "DISMISSED",
+    "readAt": "2026-09-27T00:27:37.755Z",
+    "dismissedAt": "2026-11-16T01:41:54.178Z",
+    "createdAt": "2026-07-29T01:21:13.792Z"
+   },
+   {
+    "notificationId": "4f6412fc-8c13-42cd-9617-ce1254a81141",
+    "type": "APPROVAL_OVERDUE",
+    "subject": "Approvazione scaduta: Adeguamento retributivo \u2014 0 EUR",
+    "body": "Una richiesta che hai aperto \u00e8 ferma da 3 cicli senza decisione dell'approvatore.",
+    "message": {
+     "code": "APPROVAL_OVERDUE",
+     "params": {
+      "title": "Adeguamento retributivo \u2014 0 EUR",
+      "cycles": 3
+     }
+    },
+    "actionUrl": "/approvals",
+    "resourceType": "APPROVAL_STEP",
+    "resourceId": "005def85-e412-5a4b-8bf7-df6d995ab791",
+    "priority": "CRITICAL",
+    "status": "DISMISSED",
+    "readAt": "2026-09-27T00:27:37.686Z",
+    "dismissedAt": "2026-11-16T01:41:54.178Z",
+    "createdAt": "2026-07-29T01:21:13.786Z"
+   },
+   {
+    "notificationId": "9477bfc7-4ef3-4fc9-b6b2-f292d33e4a31",
+    "type": "APPROVAL_OVERDUE",
+    "subject": "Approvazione scaduta: Adeguamento retributivo \u2014 1.158 EUR",
+    "body": "Una richiesta che hai aperto \u00e8 ferma da 3 cicli senza decisione dell'approvatore.",
+    "message": {
+     "code": "APPROVAL_OVERDUE",
+     "params": {
+      "title": "Adeguamento retributivo \u2014 1.158 EUR",
+      "cycles": 3
+     }
+    },
+    "actionUrl": "/approvals",
+    "resourceType": "APPROVAL_STEP",
+    "resourceId": "e532f14b-640e-5c64-b8c8-3d620299638b",
+    "priority": "CRITICAL",
+    "status": "DISMISSED",
+    "readAt": "2026-09-27T00:27:37.618Z",
+    "dismissedAt": "2026-11-16T01:41:54.178Z",
+    "createdAt": "2026-07-29T01:21:13.780Z"
+   },
+   {
+    "notificationId": "34331919-091a-44e8-9a82-d22337a1b701",
+    "type": "APPROVAL_OVERDUE",
+    "subject": "Approvazione scaduta: Adeguamento retributivo \u2014 2.204 EUR",
+    "body": "Una richiesta che hai aperto \u00e8 ferma da 3 cicli senza decisione dell'approvatore.",
+    "message": {
+     "code": "APPROVAL_OVERDUE",
+     "params": {
+      "title": "Adeguamento retributivo \u2014 2.204 EUR",
+      "cycles": 3
+     }
+    },
+    "actionUrl": "/approvals",
+    "resourceType": "APPROVAL_STEP",
+    "resourceId": "0ed66f35-c0a7-5eda-bf0e-e80aad8f0518",
+    "priority": "CRITICAL",
+    "status": "DISMISSED",
+    "readAt": "2026-09-27T00:27:37.547Z",
+    "dismissedAt": "2026-11-16T01:41:54.178Z",
+    "createdAt": "2026-07-29T01:21:13.773Z"
+   },
+   {
+    "notificationId": "9c015968-e6d8-4d1b-a9c8-fdc4508cfede",
+    "type": "APPROVAL_OVERDUE",
+    "subject": "Approvazione scaduta: Adeguamento retributivo \u2014 2.929 EUR",
+    "body": "Una richiesta che hai aperto \u00e8 ferma da 3 cicli senza decisione dell'approvatore.",
+    "message": {
+     "code": "APPROVAL_OVERDUE",
+     "params": {
+      "title": "Adeguamento retributivo \u2014 2.929 EUR",
+      "cycles": 3
+     }
+    },
+    "actionUrl": "/approvals",
+    "resourceType": "APPROVAL_STEP",
+    "resourceId": "a4f8c89d-d03f-5704-ad73-07e9fa81c703",
+    "priority": "CRITICAL",
+    "status": "DISMISSED",
+    "readAt": "2026-09-27T00:27:37.478Z",
+    "dismissedAt": "2026-11-16T01:41:54.178Z",
+    "createdAt": "2026-07-29T01:21:13.766Z"
+   },
+   {
+    "notificationId": "7b5f4790-7b32-402a-9ed9-fd8f80d6e270",
+    "type": "APPROVAL_OVERDUE",
+    "subject": "Approvazione scaduta: Adeguamento retributivo \u2014 1.750 EUR",
+    "body": "Una richiesta che hai aperto \u00e8 ferma da 3 cicli senza decisione dell'approvatore.",
+    "message": {
+     "code": "APPROVAL_OVERDUE",
+     "params": {
+      "title": "Adeguamento retributivo \u2014 1.750 EUR",
+      "cycles": 3
+     }
+    },
+    "actionUrl": "/approvals",
+    "resourceType": "APPROVAL_STEP",
+    "resourceId": "2bf0d8ea-f1de-5b63-a4cc-77b5b54cd251",
+    "priority": "CRITICAL",
+    "status": "DISMISSED",
+    "readAt": "2026-09-27T00:27:37.406Z",
+    "dismissedAt": "2026-11-16T01:41:54.178Z",
+    "createdAt": "2026-07-29T01:21:13.760Z"
+   },
+   {
+    "notificationId": "f52c4703-9517-492a-9cc5-8265bae5384e",
+    "type": "APPROVAL_OVERDUE",
+    "subject": "Approvazione scaduta: Adeguamento retributivo \u2014 1.050 EUR",
+    "body": "Una richiesta che hai aperto \u00e8 ferma da 3 cicli senza decisione dell'approvatore.",
+    "message": {
+     "code": "APPROVAL_OVERDUE",
+     "params": {
+      "title": "Adeguamento retributivo \u2014 1.050 EUR",
+      "cycles": 3
+     }
+    },
+    "actionUrl": "/approvals",
+    "resourceType": "APPROVAL_STEP",
+    "resourceId": "c6767543-8244-52c6-a2b9-975be7ef870e",
+    "priority": "CRITICAL",
+    "status": "DISMISSED",
+    "readAt": "2026-09-27T00:27:37.284Z",
+    "dismissedAt": "2026-11-16T01:41:54.178Z",
+    "createdAt": "2026-07-29T01:21:13.753Z"
+   },
+   {
+    "notificationId": "3318ed60-ce67-4c41-8bcb-0bb34643b146",
+    "type": "APPROVAL_OVERDUE",
+    "subject": "Approvazione scaduta: Adeguamento retributivo \u2014 1.065 EUR",
+    "body": "Una richiesta che hai aperto \u00e8 ferma da 3 cicli senza decisione dell'approvatore.",
+    "message": {
+     "code": "APPROVAL_OVERDUE",
+     "params": {
+      "title": "Adeguamento retributivo \u2014 1.065 EUR",
+      "cycles": 3
+     }
+    },
+    "actionUrl": "/approvals",
+    "resourceType": "APPROVAL_STEP",
+    "resourceId": "6b3450a9-50dc-5594-9e2b-647019399175",
+    "priority": "CRITICAL",
+    "status": "DISMISSED",
+    "readAt": "2026-09-27T00:27:37.214Z",
+    "dismissedAt": "2026-11-16T01:41:54.178Z",
+    "createdAt": "2026-07-29T01:21:13.746Z"
+   },
+   {
+    "notificationId": "44c82c36-ac42-4131-ac5b-8be0b1fdcaf7",
+    "type": "APPROVAL_OVERDUE",
+    "subject": "Approvazione scaduta: Adeguamento retributivo \u2014 3.587 EUR",
+    "body": "Una richiesta che hai aperto \u00e8 ferma da 3 cicli senza decisione dell'approvatore.",
+    "message": {
+     "code": "APPROVAL_OVERDUE",
+     "params": {
+      "title": "Adeguamento retributivo \u2014 3.587 EUR",
+      "cycles": 3
+     }
+    },
+    "actionUrl": "/approvals",
+    "resourceType": "APPROVAL_STEP",
+    "resourceId": "73922900-82f1-592f-9692-856a5e28d971",
+    "priority": "CRITICAL",
+    "status": "DISMISSED",
+    "readAt": "2026-09-27T00:27:37.138Z",
+    "dismissedAt": "2026-11-16T01:41:54.178Z",
+    "createdAt": "2026-07-29T01:21:13.740Z"
+   },
+   {
+    "notificationId": "10778dbf-9688-4ffb-bb3d-dc5656bce81b",
+    "type": "APPROVAL_OVERDUE",
+    "subject": "Approvazione scaduta: Adeguamento retributivo \u2014 1.050 EUR",
+    "body": "Una richiesta che hai aperto \u00e8 ferma da 3 cicli senza decisione dell'approvatore.",
+    "message": {
+     "code": "APPROVAL_OVERDUE",
+     "params": {
+      "title": "Adeguamento retributivo \u2014 1.050 EUR",
+      "cycles": 3
+     }
+    },
+    "actionUrl": "/approvals",
+    "resourceType": "APPROVAL_STEP",
+    "resourceId": "5b55487e-336f-5a4f-b26c-e36623f712d3",
+    "priority": "CRITICAL",
+    "status": "DISMISSED",
+    "readAt": "2026-09-27T00:27:37.066Z",
+    "dismissedAt": "2026-11-16T01:41:54.178Z",
+    "createdAt": "2026-07-29T01:21:13.733Z"
+   },
+   {
+    "notificationId": "f737118e-3525-4e99-b64b-76feca1fb897",
+    "type": "APPROVAL_OVERDUE",
+    "subject": "Approvazione scaduta: Adeguamento retributivo \u2014 0 EUR",
+    "body": "Una richiesta che hai aperto \u00e8 ferma da 3 cicli senza decisione dell'approvatore.",
+    "message": {
+     "code": "APPROVAL_OVERDUE",
+     "params": {
+      "title": "Adeguamento retributivo \u2014 0 EUR",
+      "cycles": 3
+     }
+    },
+    "actionUrl": "/approvals",
+    "resourceType": "APPROVAL_STEP",
+    "resourceId": "cc5b254d-84ea-5454-b735-a8ba93f0097e",
+    "priority": "CRITICAL",
+    "status": "DISMISSED",
+    "readAt": "2026-09-27T00:27:36.987Z",
+    "dismissedAt": "2026-11-16T01:41:54.178Z",
+    "createdAt": "2026-07-29T01:21:13.727Z"
+   },
+   {
+    "notificationId": "b437689c-ce62-4211-9345-476e58b16b4a",
+    "type": "APPROVAL_OVERDUE",
+    "subject": "Approvazione scaduta: Adeguamento retributivo \u2014 3.453 EUR",
+    "body": "Una richiesta che hai aperto \u00e8 ferma da 3 cicli senza decisione dell'approvatore.",
+    "message": {
+     "code": "APPROVAL_OVERDUE",
+     "params": {
+      "title": "Adeguamento retributivo \u2014 3.453 EUR",
+      "cycles": 3
+     }
+    },
+    "actionUrl": "/approvals",
+    "resourceType": "APPROVAL_STEP",
+    "resourceId": "a77a2f91-2396-5c7d-9422-367bbad003ae",
+    "priority": "CRITICAL",
+    "status": "DISMISSED",
+    "readAt": "2026-09-27T00:27:36.881Z",
+    "dismissedAt": "2026-11-16T01:41:54.178Z",
+    "createdAt": "2026-07-29T01:21:13.717Z"
+   },
+   {
+    "notificationId": "ddede464-8c21-4217-ab7a-851c880060be",
+    "type": "APPROVAL_REMINDER",
+    "subject": "Approvazione in attesa: Adeguamento retributivo \u2014 0 EUR",
+    "body": "Una richiesta di approvazione assegnata a te ha superato la scadenza. Aprila per decidere.",
+    "message": {
+     "code": "APPROVAL_REMINDER",
+     "params": {
+      "title": "Adeguamento retributivo \u2014 0 EUR"
+     }
+    },
+    "actionUrl": "/approvals",
+    "resourceType": "APPROVAL_STEP",
+    "resourceId": "354a282a-9dff-5dba-8a16-09d779ec73cd",
+    "priority": "HIGH",
+    "status": "DISMISSED",
+    "readAt": "2026-09-27T00:27:37.755Z",
+    "dismissedAt": "2026-11-16T01:41:54.178Z",
+    "createdAt": "2026-07-28T23:22:03.331Z"
+   },
+   {
+    "notificationId": "4f1a5812-1cab-4d46-9f1c-328c3a719a9a",
+    "type": "APPROVAL_REMINDER",
+    "subject": "Approvazione in attesa: Adeguamento retributivo \u2014 0 EUR",
+    "body": "Una richiesta di approvazione assegnata a te ha superato la scadenza. Aprila per decidere.",
+    "message": {
+     "code": "APPROVAL_REMINDER",
+     "params": {
+      "title": "Adeguamento retributivo \u2014 0 EUR"
+     }
+    },
+    "actionUrl": "/approvals",
+    "resourceType": "APPROVAL_STEP",
+    "resourceId": "005def85-e412-5a4b-8bf7-df6d995ab791",
+    "priority": "HIGH",
+    "status": "DISMISSED",
+    "readAt": "2026-09-27T00:27:37.686Z",
+    "dismissedAt": "2026-11-16T01:41:54.178Z",
+    "createdAt": "2026-07-28T23:22:03.327Z"
+   },
+   {
+    "notificationId": "dffea9dc-fa50-4207-ae84-60e6f8dcbc4c",
+    "type": "APPROVAL_REMINDER",
+    "subject": "Approvazione in attesa: Adeguamento retributivo \u2014 1.158 EUR",
+    "body": "Una richiesta di approvazione assegnata a te ha superato la scadenza. Aprila per decidere.",
+    "message": {
+     "code": "APPROVAL_REMINDER",
+     "params": {
+      "title": "Adeguamento retributivo \u2014 1.158 EUR"
+     }
+    },
+    "actionUrl": "/approvals",
+    "resourceType": "APPROVAL_STEP",
+    "resourceId": "e532f14b-640e-5c64-b8c8-3d620299638b",
+    "priority": "HIGH",
+    "status": "DISMISSED",
+    "readAt": "2026-09-27T00:27:37.618Z",
+    "dismissedAt": "2026-11-16T01:41:54.178Z",
+    "createdAt": "2026-07-28T23:22:03.324Z"
+   },
+   {
+    "notificationId": "927a3039-cea3-4f57-b941-b441c1a0ea08",
+    "type": "APPROVAL_REMINDER",
+    "subject": "Approvazione in attesa: Adeguamento retributivo \u2014 2.204 EUR",
+    "body": "Una richiesta di approvazione assegnata a te ha superato la scadenza. Aprila per decidere.",
+    "message": {
+     "code": "APPROVAL_REMINDER",
+     "params": {
+      "title": "Adeguamento retributivo \u2014 2.204 EUR"
+     }
+    },
+    "actionUrl": "/approvals",
+    "resourceType": "APPROVAL_STEP",
+    "resourceId": "0ed66f35-c0a7-5eda-bf0e-e80aad8f0518",
+    "priority": "HIGH",
+    "status": "DISMISSED",
+    "readAt": "2026-09-27T00:27:37.547Z",
+    "dismissedAt": "2026-11-16T01:41:54.178Z",
+    "createdAt": "2026-07-28T23:22:03.319Z"
+   },
+   {
+    "notificationId": "c249d2c5-29f9-4b5b-8781-41cf4e6f6ebf",
+    "type": "APPROVAL_REMINDER",
+    "subject": "Approvazione in attesa: Adeguamento retributivo \u2014 2.929 EUR",
+    "body": "Una richiesta di approvazione assegnata a te ha superato la scadenza. Aprila per decidere.",
+    "message": {
+     "code": "APPROVAL_REMINDER",
+     "params": {
+      "title": "Adeguamento retributivo \u2014 2.929 EUR"
+     }
+    },
+    "actionUrl": "/approvals",
+    "resourceType": "APPROVAL_STEP",
+    "resourceId": "a4f8c89d-d03f-5704-ad73-07e9fa81c703",
+    "priority": "HIGH",
+    "status": "DISMISSED",
+    "readAt": "2026-09-27T00:27:37.478Z",
+    "dismissedAt": "2026-11-16T01:41:54.178Z",
+    "createdAt": "2026-07-28T23:22:03.316Z"
+   },
+   {
+    "notificationId": "66608a61-d310-413c-b25d-2f81d31157a7",
+    "type": "APPROVAL_REMINDER",
+    "subject": "Approvazione in attesa: Adeguamento retributivo \u2014 1.750 EUR",
+    "body": "Una richiesta di approvazione assegnata a te ha superato la scadenza. Aprila per decidere.",
+    "message": {
+     "code": "APPROVAL_REMINDER",
+     "params": {
+      "title": "Adeguamento retributivo \u2014 1.750 EUR"
+     }
+    },
+    "actionUrl": "/approvals",
+    "resourceType": "APPROVAL_STEP",
+    "resourceId": "2bf0d8ea-f1de-5b63-a4cc-77b5b54cd251",
+    "priority": "HIGH",
+    "status": "DISMISSED",
+    "readAt": "2026-09-27T00:27:37.406Z",
+    "dismissedAt": "2026-11-16T01:41:54.178Z",
+    "createdAt": "2026-07-28T23:22:03.312Z"
+   },
+   {
+    "notificationId": "f77e9de9-5aea-4bbd-b95b-b037e0d1ea46",
+    "type": "APPROVAL_REMINDER",
+    "subject": "Approvazione in attesa: Adeguamento retributivo \u2014 1.050 EUR",
+    "body": "Una richiesta di approvazione assegnata a te ha superato la scadenza. Aprila per decidere.",
+    "message": {
+     "code": "APPROVAL_REMINDER",
+     "params": {
+      "title": "Adeguamento retributivo \u2014 1.050 EUR"
+     }
+    },
+    "actionUrl": "/approvals",
+    "resourceType": "APPROVAL_STEP",
+    "resourceId": "c6767543-8244-52c6-a2b9-975be7ef870e",
+    "priority": "HIGH",
+    "status": "DISMISSED",
+    "readAt": "2026-09-27T00:27:37.284Z",
+    "dismissedAt": "2026-11-16T01:41:54.178Z",
+    "createdAt": "2026-07-28T23:22:03.308Z"
+   },
+   {
+    "notificationId": "10f40ab2-e6e3-4dc7-a46e-a5e84d0a52b5",
+    "type": "APPROVAL_REMINDER",
+    "subject": "Approvazione in attesa: Adeguamento retributivo \u2014 1.065 EUR",
+    "body": "Una richiesta di approvazione assegnata a te ha superato la scadenza. Aprila per decidere.",
+    "message": {
+     "code": "APPROVAL_REMINDER",
+     "params": {
+      "title": "Adeguamento retributivo \u2014 1.065 EUR"
+     }
+    },
+    "actionUrl": "/approvals",
+    "resourceType": "APPROVAL_STEP",
+    "resourceId": "6b3450a9-50dc-5594-9e2b-647019399175",
+    "priority": "HIGH",
+    "status": "DISMISSED",
+    "readAt": "2026-09-27T00:27:37.214Z",
+    "dismissedAt": "2026-11-16T01:41:54.178Z",
+    "createdAt": "2026-07-28T23:22:03.304Z"
+   },
+   {
+    "notificationId": "fe74e0e7-a054-434c-aa1b-8fd199256af1",
+    "type": "APPROVAL_REMINDER",
+    "subject": "Approvazione in attesa: Adeguamento retributivo \u2014 3.587 EUR",
+    "body": "Una richiesta di approvazione assegnata a te ha superato la scadenza. Aprila per decidere.",
+    "message": {
+     "code": "APPROVAL_REMINDER",
+     "params": {
+      "title": "Adeguamento retributivo \u2014 3.587 EUR"
+     }
+    },
+    "actionUrl": "/approvals",
+    "resourceType": "APPROVAL_STEP",
+    "resourceId": "73922900-82f1-592f-9692-856a5e28d971",
+    "priority": "HIGH",
+    "status": "DISMISSED",
+    "readAt": "2026-09-27T00:27:37.138Z",
+    "dismissedAt": "2026-11-16T01:41:54.178Z",
+    "createdAt": "2026-07-28T23:22:03.301Z"
+   },
+   {
+    "notificationId": "77f957f4-6d6d-45ef-82ae-fbe7d8f6644d",
+    "type": "APPROVAL_REMINDER",
+    "subject": "Approvazione in attesa: Adeguamento retributivo \u2014 1.050 EUR",
+    "body": "Una richiesta di approvazione assegnata a te ha superato la scadenza. Aprila per decidere.",
+    "message": {
+     "code": "APPROVAL_REMINDER",
+     "params": {
+      "title": "Adeguamento retributivo \u2014 1.050 EUR"
+     }
+    },
+    "actionUrl": "/approvals",
+    "resourceType": "APPROVAL_STEP",
+    "resourceId": "5b55487e-336f-5a4f-b26c-e36623f712d3",
+    "priority": "HIGH",
+    "status": "DISMISSED",
+    "readAt": "2026-09-27T00:27:37.066Z",
+    "dismissedAt": "2026-11-16T01:41:54.178Z",
+    "createdAt": "2026-07-28T23:22:03.297Z"
+   },
+   {
+    "notificationId": "9c98ba0a-3f8e-4031-a9e1-9b4c0a2adab2",
+    "type": "APPROVAL_REMINDER",
+    "subject": "Approvazione in attesa: Adeguamento retributivo \u2014 0 EUR",
+    "body": "Una richiesta di approvazione assegnata a te ha superato la scadenza. Aprila per decidere.",
+    "message": {
+     "code": "APPROVAL_REMINDER",
+     "params": {
+      "title": "Adeguamento retributivo \u2014 0 EUR"
+     }
+    },
+    "actionUrl": "/approvals",
+    "resourceType": "APPROVAL_STEP",
+    "resourceId": "cc5b254d-84ea-5454-b735-a8ba93f0097e",
+    "priority": "HIGH",
+    "status": "DISMISSED",
+    "readAt": "2026-09-27T00:27:36.987Z",
+    "dismissedAt": "2026-11-16T01:41:54.178Z",
+    "createdAt": "2026-07-28T23:22:03.292Z"
+   },
+   {
+    "notificationId": "c69f06e3-b35e-481a-92fd-edc6191a3341",
+    "type": "APPROVAL_REMINDER",
+    "subject": "Approvazione in attesa: Adeguamento retributivo \u2014 3.453 EUR",
+    "body": "Una richiesta di approvazione assegnata a te ha superato la scadenza. Aprila per decidere.",
+    "message": {
+     "code": "APPROVAL_REMINDER",
+     "params": {
+      "title": "Adeguamento retributivo \u2014 3.453 EUR"
+     }
+    },
+    "actionUrl": "/approvals",
+    "resourceType": "APPROVAL_STEP",
+    "resourceId": "a77a2f91-2396-5c7d-9422-367bbad003ae",
+    "priority": "HIGH",
+    "status": "DISMISSED",
+    "readAt": "2026-09-27T00:27:36.881Z",
+    "dismissedAt": "2026-11-16T01:41:54.178Z",
+    "createdAt": "2026-07-28T23:22:03.285Z"
+   }
+  ],
+  "total": 24
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con CEO pi\u00f9 USER"
+}

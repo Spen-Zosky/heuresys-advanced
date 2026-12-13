@@ -101,9 +101,11 @@
       "errorRateLimited": "Troppi tentativi — attendi qualche minuto e riprova.",
       "validation": {
         "subjectLength": "L'oggetto deve contenere almeno 3 caratteri.",
-        "bodyLength": "La descrizione deve contenere almeno 10 caratteri."
+        "bodyLength": "La descrizione deve contenere almeno 10 caratteri.",
+        "companyRequired": "Scrivi il codice della tua azienda."
       },
-      "errorChannel": "Il canale di questa azienda non è stato trovato: controlla il link che ti ha dato la tua azienda."
+      "companyLabel": "Codice della tua azienda",
+      "companyHint": "La segnalazione arriva solo al canale della tua azienda. Il codice è nel collegamento che l'azienda ti ha dato, oppure chiedilo all'ufficio del personale."
     },
     "status": {
       "title": "Verifica lo stato della tua segnalazione",
@@ -117,10 +119,6 @@
       "submittedAt": "Inviata il",
       "lastUpdateAt": "Ultimo aggiornamento",
       "publicMessageLabel": "Messaggio dal gestore"
-    },
-    "noCompany": {
-      "title": "Apri il canale della tua azienda",
-      "body": "Ogni azienda ha il proprio canale di segnalazione: usa il link che la tua azienda ti ha dato (contiene il suo codice). Da qui puoi comunque verificare lo stato di una segnalazione con il codice di tracciamento."
     }
   },
   "footer": {

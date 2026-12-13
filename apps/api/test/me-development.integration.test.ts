@@ -2,6 +2,7 @@
  * apps/api/test/me-development.integration.test.ts
  * #59 F/F5 (ADR-0031, supersedes D-6) — GET /v1/me/development: the caller's
  * OWN computed intelligence (flight-risk + capability) with evidence.
+ * Giro 1 (8/12/2026): il rischio di uscita è spento per tutti, `flightRisk` vale null.
  * Self-scope by construction; expected values DERIVED live from the same
  * tables the endpoint reads (no-hardcoded-test-data).
  */
@@ -37,16 +38,17 @@ describe("#59 GET /v1/me/development (ADR-0031)", () => {
     await closePool();
   });
 
-  it("a plain USER sees their OWN scores with evidence (values derived live)", async () => {
+  // Giro 1 (decisione di Enzo dell'8/12/2026, GIUDIZI_SPENTI): il rischio di uscita calcolato è
+  // spento per tutti, anche nella propria area di sviluppo. Il campo resta nel contratto e vale
+  // null anche quando una riga del punteggio esiste (le righe restano, ADR-0035).
+  it("giro 1: flightRisk è null anche quando il punteggio esiste nel database", async () => {
     const uid = (
       await pool.query<{ user_id: string }>(
         `SELECT user_id FROM sys.sys_users WHERE user_email = 'tommaso.fiore@rtl-bank.org'`,
       )
     ).rows[0]!.user_id;
-    const dbFr = await pool.query<{ value: string; band: string }>(
-      `SELECT flight_risk_score_value AS value, flight_risk_score_band AS band
-         FROM sys.sys_flight_risk_scores WHERE flight_risk_score_user_id = $1
-        ORDER BY flight_risk_score_computed_at DESC LIMIT 1`,
+    const dbFr = await pool.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM sys.sys_flight_risk_scores WHERE flight_risk_score_user_id = $1`,
       [uid],
     );
 
@@ -55,21 +57,16 @@ describe("#59 GET /v1/me/development (ADR-0031)", () => {
     });
     expect(r.statusCode).toBe(200);
     const b = r.json() as {
-      flightRisk: { value: number; band: string; factors: Array<{ feature: string; weight: number }> } | null;
+      flightRisk: unknown;
       capability: { value: number } | null;
       generatedAt: string;
     };
-
-    if (dbFr.rows.length > 0) {
-      // the endpoint returns exactly the caller's stored score, evidence included
-      expect(b.flightRisk).not.toBeNull();
-      expect(b.flightRisk!.value).toBe(Number(dbFr.rows[0]!.value));
-      expect(b.flightRisk!.band).toBe(dbFr.rows[0]!.band);
-      expect(b.flightRisk!.factors.length).toBeGreaterThan(0);
-      expect(b.flightRisk!.factors.some((f) => f.weight > 0)).toBe(true);
-    } else {
-      expect(b.flightRisk).toBeNull(); // real empty-state, never fabricated
-    }
+    expect(b).toHaveProperty("flightRisk");
+    expect(b.flightRisk).toBeNull();
+    // Se tommaso ha una riga, la prova distingue «spento» da «vuoto»; senza righe resta valida
+    // ma più debole, e lo si dice invece di tacerlo.
+    if (dbFr.rows[0]!.n === 0) console.warn("me-development: tommaso non ha righe di rischio, la prova è debole");
+    expect(typeof b.generatedAt).toBe("string");
   });
 
   it("self-scope only: the response carries no other user's identifier", async () => {

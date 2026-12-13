@@ -9,6 +9,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { loginRaw } from "./helpers/login.js";
 import { pool, closePool } from "../src/db/client.js";
+import { isRealPerson } from "../scripts/derive-access.mjs";
 
 const HR_EMAIL = "responsabile-hr@collaudo.invalid";
 const PLATFORM_EMAIL = "platform-test-admin@collaudo.invalid";
@@ -38,14 +39,9 @@ beforeAll(async () => {
   cookies.hr = await cookieOf(HR_EMAIL);
   cookies.platform = await cookieOf(PLATFORM_EMAIL);
 
-  // [collaudo B, P1.6] Tutte le valutazioni del tenant tranne le PROPRIE non comunicate: chi legge
-  // l'elenco non vede la propria valutazione prima che gli sia consegnata (ADR-0036 §5).
   dbTotalRtl = Number((await pool.query(
     `SELECT count(*)::int AS n FROM sys.sys_performance_reviews r
-       JOIN sys.sys_users u ON u.user_email = $1
-      WHERE r.review_tenant_id = u.user_tenant_id
-        AND NOT (r.review_subject_user_id = u.user_id
-                 AND r.review_shared_at IS NULL AND r.review_acknowledged_at IS NULL)`,
+      WHERE r.review_tenant_id = (SELECT user_tenant_id FROM sys.sys_users WHERE user_email = $1)`,
     [HR_EMAIL])).rows[0]!.n);
 
   // Un capo di linea autenticabile senza mandato HR/platform (derivato).
@@ -109,23 +105,74 @@ describe("#92 passo 3/7 — /v1/performance-reviews", () => {
          SELECT o.organization_unit_id FROM sys.sys_organization_units o JOIN sue ON o.organization_unit_parent_id = sue.unita
           WHERE o.organization_unit_is_active)
        SELECT count(*)::int AS n FROM sys.sys_performance_reviews r
-        WHERE (r.review_subject_user_id = $1
+        WHERE r.review_subject_user_id = $1
            OR r.review_subject_user_id IN (
              SELECT a.user_position_assignment_user_id
                FROM sue JOIN sys.sys_positions p ON p.position_organization_unit_id = sue.unita
                JOIN sys.sys_user_position_assignments a
                  ON a.user_position_assignment_position_id = p.position_id
-                AND a.user_position_assignment_status = 'ACTIVE'))
-          -- [collaudo B, P1.6] le proprie valutazioni non comunicate non si leggono (ADR-0036 §5)
-          AND NOT (r.review_subject_user_id = $1
-                   AND r.review_shared_at IS NULL AND r.review_acknowledged_at IS NULL)`,
+                AND a.user_position_assignment_status = 'ACTIVE')`,
       [capoId])).rows[0]!.n);
     expect(capoExpected, `${capoEmail}: nessuna valutazione nel sotto-albero — universo vuoto`).toBeGreaterThan(0);
 
     const { items, total } = await listAs("capo");
     expect(total).toBe(capoExpected);
     expect(total).toBeLessThan(dbTotalRtl); // isolamento: il capo non e' l'HR
-    for (const r of items) expect(r["masked"]).toBeUndefined(); // line_management legge (matrice)
+    for (const r of items) {
+      // Giro 1 (G1-8, ADR-0036 §5): la PROPRIA valutazione non ancora comunicata esce senza
+      // giudizi anche al capo; quelle dei suoi le legge intere (line_management, matrice).
+      const propriaNonComunicata = r["subjectUserId"] === capoId && !r["sharedAt"] && !r["acknowledgedAt"];
+      if (propriaNonComunicata) expect(r["masked"]).toEqual([...JUDGMENT].sort());
+      else expect(r["masked"]).toBeUndefined();
+    }
+  });
+
+  it("G1-8: la propria valutazione non comunicata esce senza giudizi; la comunicata resta intera", async () => {
+    // Chi legge: una persona impersonabile con performance-review:read e con almeno una propria
+    // valutazione. Il database della CI può non avere valutazioni non comunicate: la prova ne
+    // prepara una togliendo la comunicazione alla più recente, dentro la transazione del file
+    // (rollback a fine file, test/helpers/tx-isolation.ts). Una comunicata resta, se c'è.
+    const candidati = (await pool.query<{ id: string; email: string }>(
+      `SELECT DISTINCT u.user_id AS id, u.user_email AS email FROM sys.sys_users u
+         JOIN sys.sys_performance_reviews r ON r.review_subject_user_id = u.user_id
+        WHERE u.user_status = 'ACTIVE'
+          AND EXISTS (SELECT 1 FROM sys.sys_auth_mfa_factors f WHERE f.auth_mfa_factor_user_id = u.user_id)
+          AND EXISTS (SELECT 1 FROM sys.sys_user_auth_roles ur
+                       JOIN sys.sys_auth_role_permissions rp ON rp.auth_role_id = ur.user_auth_role_role_id
+                       JOIN sys.sys_auth_permissions p ON p.auth_permission_id = rp.auth_permission_id
+                      WHERE ur.user_auth_role_user_id = u.user_id AND ur.user_auth_role_revoked_at IS NULL
+                        AND p.auth_permission_code = 'performance-review:read')
+        ORDER BY u.user_email`)).rows.filter((c) => !isRealPerson(c.email));
+    expect(candidati.length, "nessuna persona impersonabile con una propria valutazione: prova cieca").toBeGreaterThan(0);
+    const chi = candidati[0]!;
+    const preparata = await pool.query(
+      `UPDATE sys.sys_performance_reviews SET review_shared_at = NULL, review_acknowledged_at = NULL
+        WHERE review_id = (SELECT review_id FROM sys.sys_performance_reviews
+                            WHERE review_subject_user_id = $1
+                            ORDER BY review_period_end DESC NULLS LAST, review_id LIMIT 1)`, [chi.id]);
+    expect(preparata.rowCount, "la valutazione da rendere non comunicata non c'è").toBe(1);
+    const cookie = await cookieOf(chi.email);
+    const res = await t.app.inject({
+      method: "GET", url: `/v1/performance-reviews/?limit=200&subjectUserId=${chi.id}`, headers: { cookie },
+    });
+    expect(res.statusCode, res.body.slice(0, 200)).toBe(200);
+    const proprie = (res.json() as { items: Record<string, unknown>[] }).items;
+    const nonComunicate = proprie.filter((r) => !r["sharedAt"] && !r["acknowledgedAt"]);
+    expect(nonComunicate.length, `${chi.email}: la valutazione non comunicata non è arrivata`).toBeGreaterThan(0);
+    for (const r of nonComunicate) {
+      expect(r["masked"]).toEqual([...JUDGMENT].sort());
+      expect("overallRating" in r, "il voto complessivo esce prima della comunicazione").toBe(false);
+      expect(r["status"], "lo stato resta: la persona sa che la valutazione esiste").toBeTruthy();
+    }
+    for (const r of proprie.filter((x) => x["sharedAt"] || x["acknowledgedAt"])) {
+      expect(r["masked"]).toBeUndefined();
+    }
+    // Il dettaglio dice la stessa cosa dell'elenco.
+    const det = await t.app.inject({
+      method: "GET", url: `/v1/performance-reviews/${String(nonComunicate[0]!["reviewId"])}`, headers: { cookie },
+    });
+    expect(det.statusCode).toBe(200);
+    expect((det.json() as { masked?: string[] }).masked).toEqual([...JUDGMENT].sort());
   });
 
   it("platform: la riga resta, il giudizio no — e la CHIAVE non compare nel body", async () => {
@@ -205,20 +252,6 @@ describe("#92 passo 3/7 — /v1/performance-reviews", () => {
       expect(res.statusCode).toBe(200);
       expect((res.json() as { condivisioneEccezione: unknown }).condivisioneEccezione).toBeNull();
     });
-  });
-
-  it("le proprie valutazioni non comunicate non si leggono, né in elenco né per id (P1.6)", async () => {
-    const proprie = await pool.query<{ id: string; comunicata: boolean }>(
-      `SELECT r.review_id AS id, (r.review_shared_at IS NOT NULL OR r.review_acknowledged_at IS NOT NULL) AS comunicata
-         FROM sys.sys_performance_reviews r WHERE r.review_subject_user_id = $1`, [capoId]);
-    const { items } = await listAs("capo", `limit=200&subjectUserId=${capoId}`);
-    const viste = new Set(items.map((r) => String(r["reviewId"])));
-    for (const r of proprie.rows) expect(viste.has(r.id), `${r.id} comunicata=${r.comunicata}`).toBe(r.comunicata);
-    const nascosta = proprie.rows.find((r) => !r.comunicata);
-    if (nascosta) {
-      const res = await t.app.inject({ method: "GET", url: `/v1/performance-reviews/${nascosta.id}`, headers: { cookie: cookies.capo! } });
-      expect(res.statusCode).toBe(404);
-    }
   });
 
   it("un soggetto esplicito fuori portata risponde pagina vuota, non i dati altrui", async () => {

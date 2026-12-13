@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Ferri, Giuseppe",
+ "metodo": "GET",
+ "path": "/v1/user-target-positions?userId=ee67d9da-ef77-4405-918e-5ba3bc0864c6",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:20:59.940Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "77122d6c-6584-428c-af3c-4e4d3fd79019"
+  }
+ }
+}

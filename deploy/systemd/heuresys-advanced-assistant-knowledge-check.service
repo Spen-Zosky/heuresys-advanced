@@ -23,7 +23,11 @@ WorkingDirectory=@@REPO_DIR@@/apps/api
 Environment=PATH=@@NODE_BIN@@:/usr/local/bin:/usr/bin:/bin
 Environment=NODE_ENV=production
 Environment=HEURESYS_REPO_ROOT=@@REPO_DIR@@
-ExecStart=@@NODE_BIN@@/pnpm assistant-knowledge:aggiorna --controllo
+# Rilievo d: dopo un ritorno a una copia che non ha ancora R5 l'unità si salta invece di fallire.
+ExecCondition=/usr/bin/test -f @@REPO_DIR@@/apps/api/src/modules/assistant-knowledge/aggiorna.ts
+# Rilievo c: il giro dei 15 minuti e quello della domenica prendono lo stesso blocco; chi arriva
+# secondo aspetta fino a 9 minuti, poi rinuncia senza errore (e il giro dopo riprova).
+ExecStart=/usr/bin/flock -E 0 -w 540 /run/lock/heuresys-assistant-knowledge.lock @@NODE_BIN@@/pnpm assistant-knowledge:aggiorna --controllo
 # A round that does not end in 10 minutes is a fault: the next one starts from scratch.
 TimeoutStartSec=600
 Nice=10

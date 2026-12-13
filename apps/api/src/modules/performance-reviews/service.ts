@@ -7,13 +7,8 @@
  * tipo, stato e le date di workflow.
  *
  * Il qualificatore «valutazione non comunicata» (ADR-0036 §5, criterio shared_at OR
- * acknowledged_at) vale qui per il SOGGETTO (collaudo B, P1.6, 2026-12-07): il perimetro
- * organizzativo di un responsabile comprende sé stesso (lib/scope/org.ts), e senza questo
- * filtro il responsabile leggeva qui la propria valutazione, voto compreso, prima del
- * colloquio in cui gliela si comunica — mentre l'area personale (me/repository.ts,
- * loadPerformance) gliela nasconde. Lo stesso dato, la stessa regola in ogni pagina.
- * Se anche il mandato HR debba non vedere le non comunicate è una scelta aperta di Enzo
- * (il registro delle eccezioni di condivisione, 000396, è costruito proprio per lui).
+ * acknowledged_at) vale qui dal giro 1 del ragionamento (G1-8, 8/12/2026): la persona vede
+ * che la propria valutazione esiste e a che punto è, ma non i giudizi finché non le è comunicata.
  */
 import { pool } from "../../db/client.js";
 import type { ActorContext } from "../../lib/actor.js";
@@ -49,8 +44,12 @@ async function orgFilter(
   }
 }
 
+/** La propria valutazione non ancora comunicata (ADR-0036 §5). */
+const propriaNonComunicata = (actor: ActorContext, r: PerformanceReview): boolean =>
+  r.subjectUserId === actor.userId && !r.sharedAt && !r.acknowledgedAt;
+
 function seal(actor: ActorContext, r: PerformanceReview): Masked<PerformanceReview> {
-  return masksUnderPlatformMandate(actor, "EVALUATION", r.subjectUserId)
+  return masksUnderPlatformMandate(actor, "EVALUATION", r.subjectUserId) || propriaNonComunicata(actor, r)
     ? maskFields(r, REVIEW_JUDGMENT_FIELDS)
     : r;
 }
@@ -64,17 +63,13 @@ export const performanceReviewsService = {
         !(await canReadOrgTarget(pool, actor, query.subjectUserId, filter.tenantId ?? null))) {
       return { items: [], total: 0 };
     }
-    const page = await repo.listReviews(pool, { ...filter, nonComunicateNascosteA: actor.userId, query });
+    const page = await repo.listReviews(pool, { ...filter, query });
     return { ...page, items: page.items.map((r) => seal(actor, r)) };
   },
 
   async getById(actor: ActorContext, id: string): Promise<Masked<PerformanceReview>> {
     const review = await repo.findReviewById(pool, id);
     if (!review) throw new NotFoundError("PerformanceReview");
-    // [P1.6] La propria valutazione non ancora comunicata: 404, come se non esistesse.
-    if (review.subjectUserId === actor.userId && !review.sharedAt && !review.acknowledgedAt) {
-      throw new NotFoundError("PerformanceReview");
-    }
     // Fuori portata = 404, non 403: un 403 confermerebbe che la valutazione esiste.
     if (review.subjectUserId &&
         !(await canReadOrgTarget(pool, actor, review.subjectUserId, review.tenantId))) {

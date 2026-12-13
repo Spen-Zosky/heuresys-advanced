@@ -40,6 +40,13 @@ const toReport = (r: Row): WhistleblowingReport => ({
   updatedAt: r.updated_at.toISOString(),
 });
 
+/** L'azienda del canale, dal suo codice (`sys_tenancies.tenant_code`), senza badare alle maiuscole. */
+export async function findTenantIdByCode(q: DbConnector, code: string): Promise<string | null> {
+  const r = await q.query<{ tenant_id: string }>(
+    `SELECT tenant_id FROM sys.sys_tenancies WHERE upper(tenant_code) = upper($1) LIMIT 1`, [code]);
+  return r.rows[0]?.tenant_id ?? null;
+}
+
 export async function insertReport(
   q: DbConnector,
   input: { trackingCode: string; tenantId: string | null; category: string; subject: string; body: string; contact: string | null },
@@ -81,31 +88,14 @@ export async function findStatusByCode(q: DbConnector, code: string): Promise<Wh
   };
 }
 
-/**
- * [collaudo B, P1.1] Il tenant del canale, dal codice nell'indirizzo. Solo un tenant attivo riceve
- * segnalazioni; un codice sconosciuto risponde null (il servizio lo dice come «canale non trovato»).
- */
-export async function findChannelTenantId(q: DbConnector, codice: string): Promise<string | null> {
-  const res = await q.query<{ id: string }>(
-    `SELECT tenant_id AS id FROM sys.sys_tenancies
-      WHERE upper(tenant_code) = upper($1) AND tenant_status = 'ACTIVE'`,
-    [codice],
-  );
-  return res.rows[0]?.id ?? null;
-}
-
-/**
- * CUSTODIAN console — full rows (list view omits body/contact/notes at the schema layer).
- * [collaudo B, P1.1] Solo le segnalazioni dell'azienda del custode (I5): prima l'elenco leggeva
- * tutta la tabella, e il custode di un'azienda leggeva quelle di ogni azienda della piattaforma.
- * Una riga senza azienda non la legge nessuno finché non le si attribuisce l'azienda.
- */
-export async function listReports(q: DbConnector, tenantId: string): Promise<WhistleblowingListItem[]> {
+/** CUSTODIAN console — full rows (list view omits body/contact/notes at the schema layer). */
+export async function listReports(q: DbConnector, tenantId: string | null): Promise<WhistleblowingListItem[]> {
+  // tenantId null = mandato di piattaforma (tutte le aziende, comprese le segnalazioni scritte
+  // prima del giro 1 senza azienda); altrimenti solo il canale della propria azienda (G1-12).
   const res = await q.query<Row>(
     `SELECT * FROM sys.sys_whistleblowing_reports
-      WHERE whistleblowing_report_tenant_id = $1
-      ORDER BY created_at DESC`,
-    [tenantId],
+      WHERE $1::uuid IS NULL OR whistleblowing_report_tenant_id = $1
+      ORDER BY created_at DESC`, [tenantId],
   );
   return res.rows.map((r) => {
     const full = toReport(r);
@@ -115,18 +105,15 @@ export async function listReports(q: DbConnector, tenantId: string): Promise<Whi
   });
 }
 
-export async function findReportById(q: DbConnector, tenantId: string, id: string): Promise<WhistleblowingReport | null> {
+export async function findReportById(q: DbConnector, id: string, tenantId: string | null): Promise<WhistleblowingReport | null> {
   const res = await q.query<Row>(
     `SELECT * FROM sys.sys_whistleblowing_reports
-      WHERE whistleblowing_report_id = $1 AND whistleblowing_report_tenant_id = $2`,
-    [id, tenantId],
-  );
+      WHERE whistleblowing_report_id = $1 AND ($2::uuid IS NULL OR whistleblowing_report_tenant_id = $2)`, [id, tenantId]);
   return res.rows[0] ? toReport(res.rows[0]) : null;
 }
 
 export async function updateReport(
   q: DbConnector,
-  tenantId: string,
   id: string,
   patch: WhistleblowingUpdate,
 ): Promise<WhistleblowingReport | null> {
@@ -137,14 +124,12 @@ export async function updateReport(
   if (patch.assigneeUserId !== undefined) add("whistleblowing_report_assignee_user_id", patch.assigneeUserId);
   if (patch.publicMessage !== undefined) add("whistleblowing_report_public_message", patch.publicMessage);
   if (patch.internalNotes !== undefined) add("whistleblowing_report_internal_notes", patch.internalNotes);
-  if (sets.length === 0) return findReportById(q, tenantId, id);
+  if (sets.length === 0) return findReportById(q, id, null); // il perimetro lo ha già controllato il servizio
   params.push(id);
-  params.push(tenantId);
   const res = await q.query<Row>(
     `UPDATE sys.sys_whistleblowing_reports
         SET ${sets.join(", ")}, updated_at = now()
-      WHERE whistleblowing_report_id = $${params.length - 1}
-        AND whistleblowing_report_tenant_id = $${params.length}
+      WHERE whistleblowing_report_id = $${params.length}
       RETURNING *`,
     params,
   );

@@ -29,7 +29,14 @@ export default defineConfig({
     include: ["test/**/*.test.ts"],
     // D-64: gli unit test (test/unit/*.unit.test.ts) hanno la loro config
     // (vitest.unit.config.ts, no DB/setup) — esclusi qui per non girare due volte.
-    exclude: ["test/unit/**", "**/node_modules/**"],
+    //
+    // Giro 1 del ragionamento (decisione di Enzo dell'8/12/2026, piano
+    // docs/piani/ragionamento-piattaforma_20261208/GIRO1.md): i file in test/_spenti/ provano
+    // giudizi SPENTI per tutti (rischio di uscita, prontezza calcolata, divario di competenze,
+    // previsioni). Le loro rotte rispondono 410, provato in giudizi-spenti.integration.test.ts.
+    // Restano nel deposito, compilati da `typecheck:test`, e tornano qui quando il giudizio si
+    // riaccende dopo la prova sui dati (giro 5): si spostano indietro e si toglie questa riga.
+    exclude: ["test/unit/**", "test/_spenti/**", "**/node_modules/**"],
     environment: "node",
     // [Z-251 F3, 2026-08-19] RIPORTATO a 20s, il valore di prima degli aggiramenti.
     //

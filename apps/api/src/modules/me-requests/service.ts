@@ -19,7 +19,7 @@ import { pool } from "../../db/client.js";
 import type { ActorContext } from "../../lib/actor.js";
 import { ConflictError, ForbiddenError, ValidationError } from "../../errors/index.js";
 import { approvalService } from "../approvals/service.js";
-import { findDirectManagerUserId } from "../time-off/repository.js";
+import { findPersonApproverUserId } from "../time-off/repository.js";
 import { TIME_OFF_REQUEST } from "../approvals/effects/time-off-request.js";
 import * as repo from "./repository.js";
 
@@ -53,7 +53,7 @@ export const meRequestsService = {
     }
     let approvatori: string[];
     if (body.kind === "NOTA_SPESE") {
-      const manager = await findDirectManagerUserId(pool, actor.userId);
+      const manager = await findPersonApproverUserId(pool, actor.userId);
       approvatori = manager ? [manager] : [];
     } else {
       approvatori = await repo.hrManagersOf(pool, actor.tenantId, actor.userId);
